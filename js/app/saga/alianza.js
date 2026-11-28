@@ -4,13 +4,14 @@
    Las Ventajas y Trabas salen de data/alianza.json: cada una con un resumen propio, el texto completo del libro (bajo
    licencia CC BY-SA 4.0, que pide decir de quién es allí donde se enseña) y su página del PDF. Una saga con ficha en su archivo (la «Ficha de Arazas») la tiene hecha con esos datos hasta
    que el máster guarda la suya; la del archivo sigue ahí para compararlas. */
-import { h, LIBROS, norm, R } from '../base.js';
+import { h, LIBROS, norm, R, scrollHint } from '../base.js';
 import { page } from '../views.js';
 import { S } from './state.js';
 import { confirmButton, datalist, field, inp, openModal, sagaChanged, sagaCrumbs, sel, statusNote, toast } from './core.js';
 import { canWrite, curSeason, numv, sagaAura, sname } from './rules.js';
 import { writeEstado } from './seasons.js';
 import { fichaArchivo, sagaCov, sagaTrib, TRIBUNALES, tribName, tribTitle } from './covenant.js';
+import { HOJAS, hojasDesdeArchivo, limpiaHojas, normalizaHojas, viewHoja } from './alianzahojas.js';
 
 /* ---------- the book's data, fetched the first time it is needed */
 let DAT = null, DAT_P = null;
@@ -103,7 +104,8 @@ function desdeArchivo(doc) {
     if (b.t === 'h3' || b.t === 'h4') { tit = String(b.x || ''); return; }
     if (b.t === 'grid') filas(b).forEach(r => f.pc.push([tit, String(r[0]), String(r[1] == null ? '' : r[1])]));
   });
-  return f;
+  // and its other sheets: inhabitants, aura, finances and treasury (saga/alianzahojas.js)
+  return hojasDesdeArchivo(doc, normalizaHojas(f));
 }
 // a sheet saved before Boons and Hooks came from the book (Dones, Ganchos)
 function deVieja(o) {
@@ -116,16 +118,20 @@ function deVieja(o) {
 function normaliza(f) {
   const out = Object.assign(vacia(), f);
   ['vt', 'reputaciones', 'tierras', 'pc'].forEach(x => { if (!Array.isArray(out[x])) out[x] = []; });
-  return out;
+  return normalizaHojas(out);
 }
 // the sheet as it is now: the saved one; else, the archive's (once the book's data is here); else, an empty one
 function fichaDe() {
   const st = S.estado && S.estado.ficha;
-  if (st && st.v === 2) return normaliza(JSON.parse(JSON.stringify(st)));
-  if (st) return normaliza(deVieja(JSON.parse(JSON.stringify(st))));
   const doc = fichaArchivo();
+  if (st) {
+    const f = normaliza(st.v === 2 ? JSON.parse(JSON.stringify(st)) : deVieja(JSON.parse(JSON.stringify(st))));
+    // saved before it had the other sheets: those, from the archive's
+    if (!st.hab && doc && DAT) hojasDesdeArchivo(doc, f);
+    return f;
+  }
   if (doc && DAT) return normaliza(desdeArchivo(doc));
-  return vacia();
+  return normaliza(vacia());
 }
 const guardada = () => !!(S.estado && S.estado.ficha);
 // what is saved: without empty notes nor what the book already says
@@ -142,7 +148,8 @@ function limpia(f) {
     }).filter(o => o.id || o.n),
     reputaciones: f.reputaciones.map(r => r.map(t)).filter(r => r[0]),
     tierras: f.tierras.map(r => r.map(t)).filter(r => r[0]),
-    pc: f.pc.map(r => [t(r[0]), t(r[1]), t(r[2])]).filter(r => r[1] || r[2])
+    pc: f.pc.map(r => [t(r[0]), t(r[1]), t(r[2])]).filter(r => r[1] || r[2]),
+    ...limpiaHojas(f)
   };
 }
 async function guarda(f, extra, msg) {
@@ -209,15 +216,31 @@ function pcGrupos(f) {
 }
 
 /* ---------- the page */
-function viewFicha() {
+function viewFicha(tab) {
   const D = datos();
   const c = sagaCov(), can = canWrite() && S.owner === true, doc = fichaArchivo();
   const f = fichaDe(), niv = nivelDe(f);
-  page.appendChild(sagaCrumbs([['Alianza', null], ['Ficha', null]]));
+  const cur = HOJAS.some(x => x[0] === tab) ? tab : 'ficha', curT = HOJAS.find(x => x[0] === cur)[1];
+  page.appendChild(sagaCrumbs([['Alianza', null], ['Ficha', cur === 'ficha' ? null : '#alianza--propia']].concat(cur === 'ficha' ? [] : [[curT, null]])));
   page.appendChild(h('h1', { class: 'doc-title', text: c.n }));
-  document.title = 'Ficha de ' + c.n + ' — Europa Mítica';
+  document.title = (cur === 'ficha' ? 'Ficha de ' + c.n : curT + ' de ' + c.n) + ' — Europa Mítica';
   page.appendChild(h('div', { class: 'doc-meta' }, [h('span', { text: tribTitle(sagaTrib()) }), f.fundada ? h('span', { text: 'Fundada en ' + f.fundada }) : null,
     f.estacion ? h('span', { text: 'Estación de ' + f.estacion.toLowerCase() }) : null, f.pc.length || f.poder ? h('span', { text: 'Poder ' + niv.n[0].toLowerCase() }) : null]));
+  const tabs = h('div', { class: 'tabs', role: 'navigation', 'aria-label': 'Hojas de la ficha de ' + c.n },
+    HOJAS.map(([k, t]) => h('a', { class: 'tab', href: '#alianza--propia' + (k === 'ficha' ? '' : '--' + k), 'aria-current': k === cur ? 'page' : null, text: t })));
+  page.appendChild(h('div', { class: 'tabs-wrap' }, tabs));
+  scrollHint(tabs, tabs.querySelector('[aria-current="page"]'));
+  if (cur !== 'ficha') {
+    const content = h('div', { class: 'content' });
+    const note = statusNote(); if (note) content.appendChild(note);
+    if (doc && !guardada() && D) content.appendChild(h('p', { class: 'note cov-origen', text: 'Hecha con los datos de «' + doc.title + '», la ficha del archivo, que sigue en el índice para compararlas. Al guardar cualquier cambio queda guardada en la web.' }));
+    if (doc && !D) content.appendChild(h('p', { class: 'note', text: 'Cargando los datos para hacer la ficha con «' + doc.title + '»…' }));
+    content.appendChild(h('h2', { class: 'sheet-h', text: curT }));
+    const vtE = f.vt.map(p => ({ id: p.id, tipo: tipoDe(p), valor: valorDe(p), cat: (ent(p) || {}).cat }));
+    viewHoja(cur, content, f, can, vtE, (ff, msg, extra) => guarda(ff, extra, msg));
+    page.appendChild(content);
+    return;
+  }
   const acts = (can ? [h('button', { type: 'button', class: 'btn', onclick: () => openDatos() }, 'Editar la ficha'),
     h('button', { type: 'button', class: 'btn ghost', onclick: () => openVT() }, 'Ventajas y Trabas'),
     h('button', { type: 'button', class: 'btn ghost', onclick: () => openPC() }, 'Puntos de construcción')] : [])

@@ -37,6 +37,7 @@ js/app/               la aplicación, en módulos de JavaScript (ES modules):
   saga/characters.js    personajes y sus fichas
   saga/pjfile.js        exportar un personaje a un archivo e importarlo (en esta saga o en otra)
   saga/alianza.js       la ficha de la alianza de la saga: datos, Ventajas y Trabas compensadas y Puntos de Construcción
+  saga/alianzahojas.js  sus hojas Habitantes, Aura, Finanzas y Tesorería, con las reglas de «Alianzas», y «Generar desde la creación»
   saga/cronica.js       la crónica: cronograma, entradas con imagen y el importador de resúmenes
   creation/rules.js     compendio de virtudes y defectos y reglas de creación
   creation/editor.js    el editor de personajes
@@ -68,6 +69,14 @@ Los módulos se cargan en el orden de sus `import`. Lo que se ejecuta al cargar 
   - «Editar la ficha»: los datos, las reputaciones, las tierras y las notas.
   - «Ventajas y Trabas»: la lista entera de «Alianzas», con buscador, filtros y las situaciones de ejemplo del libro. Arriba está el balance (al crear la alianza, los puntos de Trabas y de Ventajas tienen que ser iguales; una Traba Desconocida cuenta como Mayor) y los avisos de requisitos e incompatibilidades.
   - «Puntos de construcción»: el nivel de poder y las filas del reparto.
+
+  Además de la ficha tiene, como la hoja de cálculo de Arazas, las pestañas:
+  - Habitantes: el censo por grupos, los puntos de habitante, los sirvientes y transportistas que hacen falta y la Lealtad Predominante.
+  - Aura: el nivel, el área, la regio y su historia.
+  - Finanzas: los ingresos, los gastos calculados con los puntos de habitantes, de laboratorio y de armas, el ahorro de costes y el balance.
+  - Tesorería: los movimientos de antes de la web y los apuntados en ella.
+
+  En cada una, «Generar desde la creación» rellena lo que falta a partir de los personajes de la saga, las Ventajas y Trabas y los Puntos de Construcción. Las reglas son las de «Alianzas», secciones 3 a 5.
 
   Cada Ventaja y Traba lleva un resumen propio, el texto completo del libro y un enlace a su página del PDF. Los datos están en `data/alianza.json`: 215 entradas y 18 situaciones. El texto de los libros de Ars Magica 5.ª edición está bajo licencia CC BY-SA 4.0 (de Atlas Games; la edición española, de Holocubierta). Donde se enseñe hay que decir de quién es y con qué licencia, y la ficha y la ventana lo dicen. Donde el índice del libro y su texto no coinciden en el valor, manda el texto, y la entrada lo dice. Se guarda en `saga/estado`, campo `ficha`. Si la saga tiene una ficha en su archivo (la «Ficha de Arazas»), la ficha de la web sale de sus datos hasta que el máster la guarda. La del archivo sigue en el índice, marcada «archivo», para compararlas.
 - **Crónica:** en «Alianza», «Crónica» es un cronograma de la saga. Arriba hay una barra con un punto por entrada, de la más antigua a la más reciente; al pulsar uno, la página va a esa entrada. Debajo está la línea de tiempo, con cada entrada, su texto y su imagen. «Importar resúmenes» crea varias entradas de golpe con archivos de texto (.txt o .md; de Word, guardados como texto) y sus imágenes:

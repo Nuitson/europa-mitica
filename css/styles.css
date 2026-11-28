@@ -1321,6 +1321,18 @@ button.vdt-d:focus-visible { outline: 2px solid var(--focus); outline-offset: 2p
 .cov-tx { margin: 2px 0 4px; padding-left: 10px; border-left: 2px solid var(--rule-2); }
 .cov-tx[hidden] { display: none; }
 .cov-lic { margin-top: 10px; }
+/* the covenant's other sheets (saga/alianzahojas.js): the census by groups, and the rows of the editors with their labels */
+.hj-g { margin: 6px 0; border: 1px solid var(--rule); border-radius: 8px; background: var(--card); padding: 0 12px; }
+.hj-g > summary { cursor: pointer; padding: 9px 0; font: 500 12.5px/1.3 var(--f-ui); letter-spacing: .07em; text-transform: uppercase; color: var(--ink-2); }
+.hj-g > .tw { margin-bottom: 10px; }
+.hj-head { font: 500 10.5px/1.2 var(--f-ui); letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); }
+.hj-head span { flex: 1 1 160px; min-width: 0; }
+.hj-head span.fa-n { flex: 0 0 78px; }
+.hj-head span.fa-m, .fa-row select.fa-m { flex: 0 1 150px; width: auto !important; }
+.fa-row select.fa-n { flex: 0 0 96px; width: auto !important; }
+.hj-head .hj-q, .fa-row .hj-q { flex: 0 0 48px; }
+.hj-l { flex: 1 1 200px; font: 400 15px/1.3 var(--f-body); color: var(--ink-2); }
+.hj-x { flex: 0 0 78px; text-align: center; color: var(--ink-3); }
 .vdt-pg:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .vdt-pag .gap { min-width: 14px; text-align: center; color: var(--ink-3); }
 .vdt-pg-t { padding: 0 6px; font: italic 400 14px/1.3 var(--f-body); color: var(--ink-3); white-space: nowrap; }

@@ -90,7 +90,7 @@ function openArmEditor(id) {
 /* ---------- other covenants */
 function viewAlianza(id, tab) {
   page.innerHTML = '';
-  if (id === 'propia') { viewFicha(); return; }
+  if (id === 'propia') { viewFicha(tab); return; }
   if (String(id).startsWith('l-')) { viewBookCov(id.slice(2), tab); return; }
   const a = S.al[id];
   page.appendChild(sagaCrumbs([['Alianzas', canWrite() && S.owner === true ? '#master--tribunales' : null], [a ? a.n : 'Alianza', null]]));

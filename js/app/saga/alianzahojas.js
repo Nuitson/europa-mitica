@@ -1,0 +1,523 @@
+/* Las hojas de la ficha de la alianza (saga/alianza.js), como las de la «Ficha de Arazas»: Habitantes, Aura, Finanzas y
+   Tesorería, con las reglas de «Alianzas»:
+   - Habitantes (sección 4): el censo por grupos, los puntos de habitante de cada uno (según el tipo y la estación de la
+     alianza), los sirvientes y transportistas que hacen falta y la Lealtad Predominante (sección 3: la Lealtad Base por
+     el Don del concilio, la Familiaridad, los modificadores y la tabla de avance).
+   - Aura: su nivel (el de la saga), su área, la regio y su historia año a año.
+   - Finanzas (sección 5): las fuentes de ingresos, los gastos anuales calculados con los puntos de habitantes, de
+     laboratorio y de armas y armaduras, el ahorro de costes y el balance.
+   - Tesorería: los movimientos de antes de la web (los del archivo) y los que se apuntan en la web, con el saldo.
+   Todo va en saga/estado → ficha (hab, aura, fin, tes). «Generar» lo rellena a partir de la creación: los personajes
+   de la saga, las Ventajas y Trabas elegidas y los Puntos de Construcción. */
+import { h, norm, R } from '../base.js';
+import { S, SEASONS } from './state.js';
+import { field, inp, openModal, sel, toast } from './core.js';
+import { canWrite, curSeason, numv, sagaAura, skey, sname } from './rules.js';
+import { openTesEditor, tesMiniTable, writeEstado } from './seasons.js';
+import { labCalc, labData } from './laboratory.js';
+
+/* ---------- the inhabitants */
+// [key, name, kind for the points table]
+const GRUPOS = [['consejo', 'Miembros del Consejo', 'magus'], ['companeros', 'Compañeros', 'comp'], ['aprendices', 'Aprendices', 'esp'],
+  ['especialistas', 'Especialistas', 'esp'], ['artesanos', 'Artesanos', 'esp'], ['turba', 'Turba', 'otro'], ['jornaleros', 'Jornaleros', 'otro'],
+  ['sirvientes', 'Sirvientes', 'otro'], ['transportistas', 'Transportistas', 'otro'], ['dependientes', 'Dependientes', 'otro'],
+  ['fuentes', 'Trabajadores de las Fuentes de Ingresos', 'nada'], ['nodep', 'No Dependientes', 'nada'], ['animales', 'Animales', 'caballo']];
+const GRUPO = Object.fromEntries(GRUPOS.map(g => [g[0], g]));
+// «Puntos de Habitantes»: a Spring or Winter covenant, and a Summer or Autumn one (points, Living Conditions modifier).
+// Those who keep themselves and the workers of an income source do not count
+const PTS_TABLA = { pv: { magus: [5, 1], comp: [3, 0], esp: [2, 0], otro: [1, 0], caballo: [1, 0], nada: [0, 0] },
+  vo: { magus: [10, 2], comp: [5, 1], esp: [3, 1], otro: [2, 1], caballo: [1, 0], nada: [0, 0] } };
+// the Gift of the council's members, for the Base Loyalty
+const DONES = [['', 'Sin Don', 0], ['Silencioso', 'El Don Silencioso', 0], ['Estándar', 'El Don', -30], ['Estridente', 'El Don Estridente', -105]];
+const donMod = d => (DONES.find(x => x[0] === d) || DONES[0])[2];
+// Living Conditions (Covenants, section 3): their modifier to the loyalty points
+const CV = [[-20, '−2 a Envejecimiento (−20)'], [-10, '−1 a Envejecimiento (−10)'], [0, 'Sin modificador (0)'], [10, '+1 a Envejecimiento (+10)'], [20, '+2 a Envejecimiento (+20)']];
+const tablaDe = f => (/^(Verano|Otoño)$/.test(f.estacion || '') ? 'vo' : 'pv');
+const ptsDe = (f, p) => (p.pts === '' || p.pts == null || !isFinite(Number(p.pts)) ? PTS_TABLA[tablaDe(f)][(GRUPO[p.g] || GRUPO.dependientes)[2]][0] : Number(p.pts));
+const edadDe = p => { const [a] = curSeason(); const n = parseInt(p.nac, 10); return n ? a - n : null; };
+// a score from its points, as the Abilities («Para Comprar» of the Advancement Table); negative points, a negative score
+function puntuacion(x) { const v = Math.abs(x); let s = 0; while (5 * (s + 1) * (s + 2) / 2 <= v) s++; return x < 0 ? -s : s; }
+const vacioHab = () => ({ personas: [], mods: { cv: 0, equipo: 0, finanzas: 0, otros: [] }, natalidad: '' });
+function calcHab(f) {
+  const hb = f.hab, por = {};
+  GRUPOS.forEach(([k]) => { por[k] = { n: 0, pts: 0 }; });
+  let ph = 0, hombres = 0, mujeres = 0, fecundas = 0;
+  hb.personas.forEach(p => {
+    const g = por[p.g] || por.dependientes, pts = ptsDe(f, p);
+    g.n++; g.pts += pts; ph += pts;
+    if (p.gen === 'Hombre') hombres++;
+    if (p.gen === 'Mujer') { mujeres++; const e = edadDe(p); if (e != null && e >= 15 && e <= 40 && !/muert/i.test(p.nota || '')) fecundas++; }
+  });
+  const base1 = PTS_TABLA[tablaDe(f)].otro[0];
+  const p1 = ph - por.jornaleros.pts - por.sirvientes.pts - por.transportistas.pts;
+  const sirvReq = Math.ceil(Math.max(0, p1) * 2 / 10);
+  const transReq = Math.ceil(Math.max(0, p1 + sirvReq * base1 - 2 * por.jornaleros.n) / 10);
+  const consejo = hb.personas.filter(p => p.g === 'consejo');
+  const mods = consejo.map(p => (p.lm === '' || p.lm == null || !isFinite(Number(p.lm)) ? donMod(p.don) : Number(p.lm)));
+  const base = mods.length ? Math.floor(mods.reduce((s, x) => s + x, 0) / mods.length) : 0;
+  const [a] = curSeason();
+  const anos = Math.max(0, a - (parseInt(f.fundada, 10) || a));
+  const familiaridad = base < 0 ? Math.min(anos * 2, -base) : 0;
+  const m = hb.mods, otros = (m.otros || []).reduce((s, o) => s + (numv(o.pts) || 0), 0);
+  const puntos = base + numv(m.cv) + numv(m.equipo) + numv(m.finanzas) + familiaridad + otros;
+  return { por: por, ph: ph, poblacion: hb.personas.length - por.animales.n, hombres: hombres, mujeres: mujeres, fecundas: fecundas, sirvReq: sirvReq, transReq: transReq,
+    base: base, familiaridad: familiaridad, otros: otros, puntos: puntos, pred: puntuacion(puntos), consejo: consejo.length };
+}
+
+/* ---------- the finances */
+const MANT = { '-5': 1, '-4': 2, '-3': 3, '-2': 5, '-1': 7, 0: 10, 1: 15, 2: 30, 3: 60, 4: 100, 5: 150 };
+const mantPts = m => (m < -5 ? 1 : m > 5 ? 10 * m * (m + 1) / 2 : MANT[m]);
+const USOS = [['0.5', 'Poco uso (×0,5)'], ['1', 'Uso normal (×1)'], ['1.5', 'Mucho uso (×1,5)']];
+const ARMAS = [['arma', 'Arma o escudo', [1, 4, 16]], ['parcial', 'Armadura parcial', [2, 8, 32]], ['completa', 'Armadura completa', [4, 16, 64]],
+  ['balista', 'Balista o catapulta ligera', [null, null, 16]], ['catapulta', 'Catapulta pesada o fundíbulo', [null, null, 32]]];
+const CALIDAD = ['Barata', 'Estándar', 'Cara'];
+const CATS_AHORRO = [['armas', 'Armas y armaduras', 0.5], ['consumibles', 'Consumibles', 0.2], ['edificios', 'Edificios', 0.5], ['laboratorios', 'Laboratorios', 0.2],
+  ['escritura', 'Materiales de escritura', 0.5], ['provisiones', 'Provisiones', 0.2]];
+const TIPOS_AHORRO = [['comun', 'Artesano común (1 + Habilidad/2)'], ['raro', 'Artesano raro (Habilidad)'], ['objeto', 'Objeto mágico (1 por magnitud)'], ['ritual', 'Ritual (5 por magnitud)'], ['libras', 'Otro (libras)']];
+// the income categories (section 5)
+const FUENTES = [['Exigua', 40], ['Normal', 100], ['Abundante', 250], ['Legendaria', 1000]];
+const vacioFin = () => ({ fuentes: [], labs: [], armas: {}, inflacion: 0, escritura: '', soldados: 0, fortif: '', varios: [], ahorro: [] });
+const r2 = x => Math.round(x * 100) / 100;
+function labPts(l) {
+  const lab = l.id && S.lab && S.lab[l.id], D = labData();
+  if (lab && D) { const m = Math.round(numv(labCalc(lab, D).car['Mantenimiento'])); return { m: m, pts: mantPts(m) }; }
+  return { m: null, pts: numv(l.pts) || 0 };
+}
+function calcFin(f, hc, vt) {
+  const fin = f.fin;
+  const ingresos = fin.fuentes.reduce((s, x) => s + (numv(x.libras) || 0), 0);
+  const plab = fin.labs.reduce((s, l) => s + labPts(l).pts * (numv(l.uso) || 1), 0);
+  const parmas = ARMAS.reduce((s, [k, , c]) => s + c.reduce((t, v, i) => t + (v ? v * (numv((fin.armas[k] || [])[i]) || 0) : 0), 0), 0);
+  const ph = hc.ph;
+  // the Boons of Fortifications that make the buildings bigger: 2 pounds a Minor one, 5 a Major one
+  const fort = (vt || []).filter(e => e.tipo === 'Ventaja' && e.cat === 'Fortificaciones');
+  const fortAuto = fort.reduce((s, e) => s + (e.valor === 'Mayor' ? 5 : e.valor === 'Menor' ? 2 : 0), 0);
+  const fortif = fin.fortif === '' || fin.fortif == null ? fortAuto : numv(fin.fortif);
+  const escrAuto = f.hab.personas.filter(p => p.g === 'consejo' && p.don && !/muert/i.test(p.nota || '')).length;
+  const escritura = fin.escritura === '' || fin.escritura == null ? escrAuto : numv(fin.escritura);
+  const g = {
+    armas: ['Armas y armaduras', '1 libra por cada 320 puntos de armas y armaduras', parmas, parmas / 320],
+    consumibles: ['Consumibles', '2 libras por cada 10 puntos de habitantes', ph, ph * 0.2],
+    edificios: ['Edificios', '1 libra por cada 10 puntos de habitantes' + (fortif ? ', más ' + fortif + ' por las Ventajas de Fortificaciones' : ''), ph, ph * 0.1 + fortif],
+    inflacion: ['Inflación', 'Empieza en 0; sube 1 libra por cada 100 de gastos al año', '', numv(fin.inflacion) || 0],
+    laboratorios: ['Laboratorios', '1 libra por cada 10 puntos de laboratorios', plab, plab / 10],
+    escritura: ['Materiales de escritura', '1 libra por magus, escriba, encuadernador e iluminador', escritura, escritura],
+    provisiones: ['Provisiones', '5 libras por cada 10 puntos de habitantes', ph, ph * 0.5],
+    salarios: ['Salarios', '2 libras por cada 10 puntos de habitantes' + (numv(fin.soldados) ? ', más ' + numv(fin.soldados) + ' por la paga de los soldados' : ''), ph, ph * 0.2 + (numv(fin.soldados) || 0)]
+  };
+  const varios = fin.varios.filter(v => String(v.n || '').trim() || numv(v.libras)).map(v => [v.n || 'Otros', '', '', numv(v.libras) || 0]);
+  const gastos = Object.values(g).concat(varios);
+  const bruto = gastos.reduce((s, x) => s + x[3], 0);
+  // the savings: each with its limit (labourers, half the Provisions; craftsmen, a part of their category)
+  const jorn = hc.por.jornaleros.n, ahorro = [];
+  if (jorn) ahorro.push(['Jornaleros', jorn + ' × 1 libra (como mucho la mitad de las Provisiones)', Math.min(jorn, g.provisiones[3] * 0.5)]);
+  const porCat = {};
+  fin.ahorro.forEach(a => {
+    const v = numv(a.v) || 0;
+    let x = a.tipo === 'comun' ? 1 + Math.floor(v / 2) : a.tipo === 'raro' ? v : a.tipo === 'objeto' ? v : a.tipo === 'ritual' ? 5 * v : v;
+    const cat = CATS_AHORRO.find(c => c[0] === a.cat);
+    if (cat && (a.tipo === 'comun' || a.tipo === 'raro')) {
+      const tope = g[cat[0]][3] * cat[2], ya = porCat[cat[0]] || 0;
+      x = Math.max(0, Math.min(x, tope - ya));
+      porCat[cat[0]] = ya + x;
+    }
+    ahorro.push([a.n || (TIPOS_AHORRO.find(t => t[0] === a.tipo) || TIPOS_AHORRO[4])[1], (TIPOS_AHORRO.find(t => t[0] === a.tipo) || TIPOS_AHORRO[4])[1] + (cat ? ' · ' + cat[1] : ''), x]);
+  });
+  const ahorrado = ahorro.reduce((s, x) => s + x[2], 0);
+  const total = Math.ceil(bruto - ahorrado);
+  return { ingresos: ingresos, plab: plab, parmas: parmas, gastos: gastos, bruto: bruto, ahorro: ahorro, ahorrado: ahorrado, total: total, balance: ingresos - total, fortAuto: fortAuto, escrAuto: escrAuto };
+}
+
+/* ---------- the treasury: the movements from before the web (the archive's) and the web's */
+const vacioTes = () => ({ hist: [] });
+function movimientos(f) {
+  const hist = f.tes.hist.map((x, i) => ({ concepto: x.n, libras: numv(x.libras) || 0, anio: x.a, est: null, _h: i }));
+  const web = Object.keys(S.tes).map(id => Object.assign({ _id: id }, S.tes[id], { libras: numv(S.tes[id].libras) || 0 })).sort((x, y) => skey(x.anio, x.est) - skey(y.anio, y.est));
+  let s = 0;
+  return hist.concat(web).map(m => { s += m.libras; return Object.assign(m, { saldo: r2(s) }); });
+}
+
+/* ---------- the aura */
+const vacioAura = () => ({ area: '', regio: '', hist: [] });
+
+function normalizaHojas(f) {
+  f.hab = Object.assign(vacioHab(), f.hab || {});
+  f.hab.mods = Object.assign({ cv: 0, equipo: 0, finanzas: 0, otros: [] }, f.hab.mods || {});
+  if (!Array.isArray(f.hab.personas)) f.hab.personas = [];
+  f.aura = Object.assign(vacioAura(), f.aura || {});
+  if (!Array.isArray(f.aura.hist)) f.aura.hist = [];
+  f.fin = Object.assign(vacioFin(), f.fin || {});
+  ['fuentes', 'labs', 'varios', 'ahorro'].forEach(k => { if (!Array.isArray(f.fin[k])) f.fin[k] = []; });
+  if (!f.fin.armas || typeof f.fin.armas !== 'object') f.fin.armas = {};
+  f.tes = Object.assign(vacioTes(), f.tes || {});
+  if (!Array.isArray(f.tes.hist)) f.tes.hist = [];
+  return f;
+}
+// what is saved: the rows with something in them, and numbers as numbers where they are
+function limpiaHojas(f) {
+  const t = v => String(v == null ? '' : v).trim();
+  const n = v => (t(v) === '' ? '' : isFinite(Number(String(v).replace(',', '.'))) ? Number(String(v).replace(',', '.')) : t(v));
+  const fila = (o, ks) => { const r = {}; ks.forEach(k => { const v = o[k]; if (v != null && t(v) !== '') r[k] = typeof v === 'number' ? v : t(v); }); return r; };
+  return {
+    hab: { personas: f.hab.personas.filter(p => t(p.n)).map(p => fila(p, ['g', 'n', 'nac', 'gen', 'ocu', 'pts', 'cv', 'don', 'lm', 'nota'])),
+      mods: { cv: numv(f.hab.mods.cv) || 0, equipo: numv(f.hab.mods.equipo) || 0, finanzas: numv(f.hab.mods.finanzas) || 0, otros: (f.hab.mods.otros || []).filter(o => t(o.n) || numv(o.pts)).map(o => ({ n: t(o.n), pts: numv(o.pts) || 0 })) },
+      natalidad: t(f.hab.natalidad) },
+    aura: { area: t(f.aura.area), regio: t(f.aura.regio), hist: f.aura.hist.filter(x => t(x.a)).map(x => fila(x, ['a', 'base', 'act', 'peones', 'mod', 'res', 'pifia', 'nota'])) },
+    fin: { fuentes: f.fin.fuentes.filter(x => t(x.n)).map(x => fila(x, ['n', 'tipo', 'det', 'libras'])), labs: f.fin.labs.filter(x => t(x.n) || x.id).map(x => fila(x, ['n', 'id', 'pts', 'uso'])),
+      armas: Object.fromEntries(ARMAS.map(([k]) => [k, [0, 1, 2].map(i => numv((f.fin.armas[k] || [])[i]) || 0)])), inflacion: numv(f.fin.inflacion) || 0,
+      escritura: n(f.fin.escritura), soldados: numv(f.fin.soldados) || 0, fortif: n(f.fin.fortif),
+      varios: f.fin.varios.filter(x => t(x.n) || numv(x.libras)).map(x => fila(x, ['n', 'libras'])), ahorro: f.fin.ahorro.filter(x => t(x.n) || numv(x.v)).map(x => fila(x, ['n', 'tipo', 'v', 'cat'])) },
+    tes: { hist: f.tes.hist.filter(x => t(x.n) || numv(x.libras)).map(x => fila(x, ['n', 'libras', 'a'])) }
+  };
+}
+
+/* ---------- from the archive's sheet (the «Ficha de Arazas») */
+function hojasDesdeArchivo(doc, f) {
+  const k = s => norm(s).replace(/[^a-z0-9]+/g, ' ').trim();
+  const hoja = id => ((doc.sheets || []).find(s => s.id === id) || { blocks: [] }).blocks;
+  const plano = (bl, out) => { (bl || []).forEach(b => { if (b && b.t === 'cols') (b.items || []).forEach(c => plano(c, out)); else if (b) out.push(b); }); return out; };
+  const filas = b => (b.body || []).filter(r => r && String(r[0] || '').trim() && k(r[0]) !== 'total');
+  const num = v => { const x = Number(String(v == null ? '' : v).replace(',', '.')); return isFinite(x) && String(v).trim() !== '' ? x : ''; };
+  // inhabitants: the census, the modifiers and the birth rate
+  const GK = Object.fromEntries(GRUPOS.map(([key, n]) => [k(n), key]));
+  plano(hoja('habitantes'), []).forEach(b => {
+    if (b.t === 'table' && b.rows) b.rows.forEach(r => {
+      const [grupo, n, nac, , gen, fec, ocu, pts, cv, det] = r.map(x => (x == null ? '' : String(x)));
+      // an empty cell of points counted 0 in the old sheet
+      const p = { g: GK[k(grupo)] || (k(grupo).startsWith('anim') ? 'animales' : 'dependientes'), n: n, nac: num(nac) || nac.trim(), gen: gen, ocu: ocu, pts: num(pts) === '' ? 0 : num(pts), cv: num(cv) };
+      const d = det.match(/Don:\s*([^·]+)/i), m = det.match(/Mod\.?\s*lealtad:\s*(-?\d+)/i);
+      if (d) { const x = k(d[1]); p.don = x.startsWith('estrid') ? 'Estridente' : x.startsWith('silen') ? 'Silencioso' : x.startsWith('ningun') || x.startsWith('sin') ? '' : 'Estándar'; }
+      if (m) p.lm = Number(m[1]);
+      if (fec && !/^(true|false|1|0|si|sí|no)$/i.test(fec.trim())) p.nota = fec.trim();
+      f.hab.personas.push(p);
+    });
+    if (b.t === 'kv') (b.items || []).forEach(([kk, v]) => {
+      const x = k(kk);
+      if (x.startsWith('condiciones de vida')) f.hab.mods.cv = num(v) || 0;
+      else if (x === 'equipo') f.hab.mods.equipo = num(v) || 0;
+      else if (x === 'finanzas') f.hab.mods.finanzas = num(v) || 0;
+      else if (x === 'probabilidad') f.hab.natalidad = String(v);
+      else if (x.startsWith('nina')) f.hab.natalidad = (f.hab.natalidad ? f.hab.natalidad + '; ' : '') + 'niña/niño ' + v;
+    });
+  });
+  // the aura: its area, its regio and its history
+  plano(hoja('aura'), []).forEach(b => {
+    if (b.t === 'stats') (b.items || []).forEach(it => { const x = k(it.l); if (x === 'area') f.aura.area = it.v; else if (x === 'regio') f.aura.regio = it.v; });
+    if (b.t === 'grid') filas(b).forEach(r => f.aura.hist.push({ a: num(r[0]), base: num(r[1]), act: num(r[2]), peones: r[3] || '', mod: r[4] || '', res: r[5] || '', pifia: r[6] || '' }));
+  });
+  // the finances
+  let tit = '';
+  plano(hoja('finanzas'), []).forEach(b => {
+    if (b.t === 'h3' || b.t === 'h4') { tit = k(b.x); return; }
+    if (b.t !== 'grid') return;
+    if (tit.startsWith('fuentes de ingresos')) filas(b).forEach(r => f.fin.fuentes.push({ n: r[0], tipo: r[1], det: [r[2], r[3] && r[3] !== '1' ? 'precio ' + r[3] : '', r[4] ? r[4] + ' estaciones' : '', r[5] && r[5] !== '1' ? 'bono ×' + r[5] : ''].filter(x => x && x !== '-' && x !== '- Libras').join(' · '), libras: num(r[6]) || 0 }));
+    else if (tit.startsWith('gastos anuales')) filas(b).forEach(r => {
+      const x = k(r[0]);
+      if (x === 'inflacion') f.fin.inflacion = num(r[4]) || 0;
+      else if (x.startsWith('materiales de escritura')) f.fin.escritura = num(r[3]);
+      else if (!['armas y armaduras', 'consumibles', 'edificios', 'laboratorios', 'provisiones', 'salarios'].includes(x)) f.fin.varios.push({ n: r[0], libras: num(r[4]) || 0 });
+    });
+    else if (tit.startsWith('ahorro de costes')) filas(b).forEach(r => {
+      const x = k(r[0]);
+      if (x === 'jornaleros' || !num(r[3])) return;   // the labourers come from the census
+      f.fin.ahorro.push({ n: r[0], tipo: 'libras', v: Math.abs(num(r[3])) });
+    });
+    else if (tit.startsWith('puntos de laboratorio')) filas(b).forEach(r => f.fin.labs.push({ n: r[0], pts: num(r[1]) || 0, uso: num(r[2]) || 1 }));
+    else if (tit.startsWith('puntos de armas')) filas(b).forEach(r => {
+      const a = ARMAS.find(([, n]) => k(n) === k(r[0]));
+      if (a) f.fin.armas[a[0]] = [num(r[1]) || 0, num(r[3]) || 0, num(r[5]) || 0];
+    });
+  });
+  // the treasury before the web
+  plano(hoja('tesoreria'), []).forEach(b => { if (b.t === 'table' && b.rows) b.rows.forEach(r => f.tes.hist.push({ n: r[0], libras: num(r[1]) || 0, a: num(r[2]) })); });
+  // the fortification Boons: the old sheet did not add them to the buildings
+  f.fin.fortif = '';
+  return f;
+}
+
+/* ---------- «Generar»: from the creation (the saga's characters, the Boons and Hooks, the Build Points) */
+function generar(f, vt, que) {
+  const [ca] = curSeason();
+  const ids = new Set(vt.map(e => e.id));
+  const cuenta = id => vt.filter(e => e.id === id).length;
+  const out = [];
+  if (que.hab) {
+    const ya = new Set(f.hab.personas.map(p => k2(p.n)));
+    const pjs = Object.keys(S.pj).map(id => S.pj[id]).filter(p => p && p.nombre && p.publicado !== false);
+    const donDe = p => { const v = (p.virtudes || []).map(x => k2(x.n)).join(' | '); return /don silencioso/.test(v) ? 'Silencioso' : /don estridente/.test(v) ? 'Estridente' : 'Estándar'; };
+    const nac = p => parseInt(p.nacimiento, 10) || '';
+    const gen = p => (p.genero === 'f' || p.genero === 'mujer' ? 'Mujer' : p.genero === 'm' || p.genero === 'hombre' ? 'Hombre' : '');
+    let n = 0;
+    pjs.forEach(p => {
+      if (ya.has(k2(p.nombre))) return;
+      const tipo = String(p.tipo || '');
+      const g = /^(Magus|Maga)$/.test(tipo) ? 'consejo' : tipo === 'Aprendiz' ? 'aprendices' : tipo === 'Grog' ? 'turba' : 'companeros';
+      const x = { g: g, n: p.nombre, nac: nac(p), gen: gen(p), ocu: g === 'consejo' ? 'Magus' + (p.casa ? ' de ' + p.casa : '') : tipo };
+      if (g === 'consejo') x.don = donDe(p);
+      f.hab.personas.push(x); n++;
+    });
+    // the core book's start: a grog for each magus
+    const magi = f.hab.personas.filter(p => p.g === 'consejo').length, grogs = f.hab.personas.filter(p => p.g === 'turba').length;
+    for (let i = grogs; i < magi; i++) { f.hab.personas.push({ g: 'turba', n: 'Grog ' + (i + 1), ocu: 'Soldado' }); n++; }
+    // the servants and carters the covenant needs (section 4)
+    for (let pasos = 0; pasos < 3; pasos++) {
+      const c = calcHab(f);
+      const fs = c.sirvReq - c.por.sirvientes.n, ft = c.transReq - c.por.transportistas.n;
+      for (let i = 0; i < fs; i++) { f.hab.personas.push({ g: 'sirvientes', n: 'Sirviente ' + (c.por.sirvientes.n + i + 1), ocu: 'Servicio de la casa' }); n++; }
+      for (let i = 0; i < ft; i++) { f.hab.personas.push({ g: 'transportistas', n: 'Transportista ' + (c.por.transportistas.n + i + 1), ocu: 'Traer suministros' }); n++; }
+      if (fs <= 0 && ft <= 0) break;
+    }
+    // Living Conditions: a healthy or unhealthy place
+    const cv = cuenta('ambiente-saludable-v1') - cuenta('ambiente-insalubre-t1');
+    if (cv) f.hab.mods.cv = Math.max(-20, Math.min(20, cv * 10));
+    if (ids.has('habitantes-leales-v1')) f.hab.mods.otros.push({ n: 'Habitantes Leales (hasta Lealtad Predominante +3)', pts: Math.max(0, 30 - calcHab(f).puntos) });
+    if (ids.has('habitantes-rebeldes-t3')) f.hab.mods.otros.push({ n: 'Habitantes Rebeldes (hasta Lealtad Predominante −5)', pts: Math.min(0, -75 - calcHab(f).puntos) });
+    out.push(n + (n === 1 ? ' habitante' : ' habitantes'));
+  }
+  if (que.aura) {
+    // the start (core book): aura 3, and each Boon or Hook that changes it
+    let nivel = ids.has('sin-aura-t3') ? 0 : 3 + cuenta('aura-v1') - cuenta('aura-debil-t1');
+    nivel = Math.max(0, nivel);
+    if (!f.aura.hist.length) f.aura.hist.push({ a: parseInt(f.fundada, 10) || ca, base: nivel, act: nivel, res: 'Fundación' });
+    if (!f.aura.area) f.aura.area = ids.has('aura-inmensa-v1') ? 'Inmensa (hasta unos 8 km)' : 'Normal';
+    if (!f.aura.regio) f.aura.regio = ids.has('regio-v3') || ids.has('regio-v1') ? 'La alianza está en una regio' : ids.has('regio-t3') || ids.has('regio-t1') ? 'Regio cercana' : '';
+    out.push('aura ' + nivel);
+    que._aura = nivel;
+  }
+  if (que.fin) {
+    if (!f.fin.fuentes.length) {
+      // a Normal source; Wealth, Poverty and the Additional Source change it
+      let cat = 'Normal';
+      if (ids.has('riquezas-v3')) cat = 'Legendaria'; else if (ids.has('riquezas-v1')) cat = 'Abundante';
+      if (ids.has('pobreza-t1')) cat = 'Exigua';
+      if (!ids.has('pobreza-t3')) f.fin.fuentes.push({ n: 'Fuente principal de ingresos', tipo: cat, libras: FUENTES.find(x => x[0] === cat)[1] });
+      for (let i = 0; i < cuenta('fuente-de-ingresos-extra-v1'); i++) f.fin.fuentes.push({ n: 'Fuente de ingresos extra', tipo: 'Normal', libras: 100 });
+      if (ids.has('deudas-t3') || ids.has('deudas-t1')) {
+        const base = f.fin.fuentes.reduce((s, x) => s + numv(x.libras), 0);
+        f.fin.varios.push({ n: 'Intereses de las Deudas', libras: Math.round(base * (ids.has('deudas-t3') ? 0.75 : 0.25)) });
+      }
+    }
+    // the magi's labs in the web
+    Object.keys(S.lab || {}).forEach(id => { if (!f.fin.labs.some(l => l.id === id)) f.fin.labs.push({ id: id, n: S.lab[id].n || id, uso: 1 }); });
+    // the grogs: standard weapon and partial armour each
+    if (!Object.keys(f.fin.armas).length) { const g = f.hab.personas.filter(p => p.g === 'turba').length; if (g) f.fin.armas = { arma: [0, g, 0], parcial: [0, g, 0] }; }
+    if (ids.has('guerreros-veteranos-v1') || ids.has('ballesteros-v1')) out.push('recuerda la paga de los soldados');
+    out.push('finanzas');
+  }
+  if (que.tes && !f.tes.hist.length) {
+    // the money bought with Build Points: 10 pounds a point
+    const dinero = f.pc.filter(r => /dinero|libras/i.test(String(r[0]) + ' ' + String(r[1]))).reduce((s, r) => s + (numv(r[2]) || 0) * 10, 0);
+    if (dinero) { f.tes.hist.push({ n: 'Dinero inicial (Puntos de Construcción)', libras: dinero, a: parseInt(f.fundada, 10) || ca }); out.push('tesorería ' + dinero + ' £'); }
+  }
+  return out;
+}
+const k2 = s => norm(s).replace(/[^a-z0-9]+/g, ' ').trim();
+
+/* ---------- the pages */
+const libras = x => (Math.round(x * 100) / 100).toLocaleString('es-ES', { maximumFractionDigits: 2 });
+function grid(head, body, cls) { return R.grid({ head: head, body: body, cls: cls || '' }); }
+function viewHabitantes(content, f, can, editar) {
+  const c = calcHab(f), hb = f.hab;
+  if (!hb.personas.length) {
+    content.appendChild(h('p', { class: 'note', text: can ? 'El censo está vacío: «Generar desde la creación» pone a los personajes de la saga, un grog por magus y los sirvientes y transportistas que hacen falta; luego se edita con «Editar habitantes».' : 'El máster aún no ha hecho el censo de la alianza.' }));
+    return;
+  }
+  content.appendChild(R.stats({ items: [{ l: 'Población', v: String(c.poblacion) }, { l: 'Hombres', v: String(c.hombres) }, { l: 'Mujeres', v: String(c.mujeres), s: 'fecundas (15-40): ' + c.fecundas },
+    { l: 'Puntos de habitantes', v: String(c.ph) }, { l: 'Sirvientes requeridos', v: String(c.sirvReq), s: 'tiene ' + c.por.sirvientes.n }, { l: 'Transportistas requeridos', v: String(c.transReq), s: 'tiene ' + c.por.transportistas.n }] }));
+  const faltan = [c.sirvReq > c.por.sirvientes.n ? 'faltan ' + (c.sirvReq - c.por.sirvientes.n) + ' sirvientes' : '', c.transReq > c.por.transportistas.n ? 'faltan ' + (c.transReq - c.por.transportistas.n) + ' transportistas' : ''].filter(Boolean);
+  if (faltan.length) content.appendChild(h('p', { class: 'note warn', text: 'Para los puntos de habitantes que tiene, ' + faltan.join(' y ') + ' (Alianzas, sección 4).' }));
+  const comp = GRUPOS.filter(([g]) => c.por[g].n).map(([g, n]) => [n, String(c.por[g].n), String(c.por[g].pts)]);
+  const leal = [['Lealtad Base', String(c.base), 'media del Don de los ' + c.consejo + ' del concilio'], ['Condiciones de vida', String(numv(hb.mods.cv)), ''], ['Equipo', String(numv(hb.mods.equipo)), ''],
+    ['Finanzas', String(numv(hb.mods.finanzas)), ''], ['Familiaridad', String(c.familiaridad), '2 por año desde la fundación, hasta compensar la Lealtad Base']]
+    .concat((hb.mods.otros || []).map(o => [o.n || 'Otro', String(numv(o.pts)), ''])).concat([['Puntos de lealtad', String(c.puntos), ''], ['Lealtad Predominante', (c.pred > 0 ? '+' : '') + c.pred, '']]);
+  content.appendChild(R.cols({ items: [[{ t: 'h3', x: 'Composición' }, { t: 'grid', head: ['Grupo', 'Personas', 'Puntos'], body: comp, cls: 'narrow' }],
+    [{ t: 'h3', x: 'Lealtad' }, { t: 'grid', head: ['Concepto', 'Puntos', ''], body: leal, cls: 'narrow' }]] }));
+  const tb = tablaDe(f), T = PTS_TABLA[tb];
+  content.appendChild(h('p', { class: 'fh', text: 'Puntos de habitante de una alianza de ' + (tb === 'vo' ? 'Verano u Otoño' : 'Primavera o Invierno') + ': magus ' + T.magus[0] + ', compañero ' + T.comp[0] + ', especialista o artesano ' + T.esp[0]
+    + ', otro habitante ' + T.otro[0] + ', caballo 1; los que se mantienen solos y los trabajadores de las fuentes de ingresos no cuentan. Una cifra escrita en el censo manda sobre la tabla.' + (hb.natalidad ? ' Natalidad: ' + hb.natalidad + '.' : '') }));
+  content.appendChild(h('h3', { text: 'Censo' }));
+  GRUPOS.forEach(([g, n]) => {
+    const L = hb.personas.filter(p => p.g === g);
+    if (!L.length) return;
+    const head = ['Nombre', 'Nacimiento', 'Edad', 'Género', g === 'consejo' ? 'Don' : 'Ocupación', 'Puntos', 'Notas'];
+    const body = L.map(p => [p.n, String(p.nac || ''), edadDe(p) != null ? String(edadDe(p)) : '', p.gen || '', g === 'consejo' ? ((DONES.find(d => d[0] === (p.don || '')) || DONES[0])[1] + (p.ocu ? ' · ' + p.ocu : '')) : p.ocu || '', String(ptsDe(f, p)), p.nota || '']);
+    content.appendChild(h('details', { class: 'hj-g', open: L.length <= 25 ? true : null }, [h('summary', { text: n + ' · ' + L.length + (L.length === 1 ? ' persona' : ' personas') + ' · ' + c.por[g].pts + (c.por[g].pts === 1 ? ' punto' : ' puntos') }), grid(head, body)]));
+  });
+}
+function viewAura(content, f) {
+  const a = f.aura;
+  content.appendChild(R.stats({ items: [{ l: 'Nivel', v: String(sagaAura()), s: 'el aura de la saga' }, { l: 'Área', v: a.area || '—' }, { l: 'Regio', v: a.regio || '—' }] }));
+  if (!a.hist.length) { content.appendChild(h('p', { class: 'note', text: 'Sin historia del aura todavía.' })); return; }
+  const H = a.hist.slice().sort((x, y) => numv(x.a) - numv(y.a));
+  content.appendChild(R.chart({ kind: 'step', x: H.map(x => String(x.a)), series: [{ n: 'Nivel actual', v: H.map(x => numv(x.act !== '' && x.act != null ? x.act : x.base)) }], y: 'Nivel del aura', cap: 'Evolución del aura', ymin: 0 }));
+  content.appendChild(grid(['Año', 'Nivel base', 'Nivel actual', 'Peones gastados', 'Modificador', 'Resultado', 'Dados de pifia'], H.map(x => [x.a, x.base, x.act, x.peones, x.mod, x.res, x.pifia].map(v => String(v == null ? '' : v)))));
+}
+function viewFinanzas(content, f, vt) {
+  labData();
+  const c = calcFin(f, calcHab(f), vt), saldo = (movimientos(f).slice(-1)[0] || { saldo: 0 }).saldo;
+  content.appendChild(R.stats({ items: [{ l: 'Ingresos', v: libras(c.ingresos), s: 'libras al año' }, { l: 'Gastos', v: libras(c.bruto), s: 'antes del ahorro' }, { l: 'Gastos totales', v: libras(c.total), s: 'tras el ahorro de costes' },
+    { l: 'Balance', v: libras(c.balance), s: 'libras al año' }, { l: 'Tesorería', v: libras(saldo), s: 'libras' }] }));
+  content.appendChild(R.stats({ items: [{ l: 'Puntos de habitantes', v: String(calcHab(f).ph) }, { l: 'Puntos de laboratorios', v: libras(c.plab) }, { l: 'Puntos de armas y armaduras', v: String(c.parmas) }, { l: 'Ahorro de costes', v: '−' + libras(c.ahorrado) }] }));
+  content.appendChild(h('h3', { text: 'Fuentes de ingresos' }));
+  if (f.fin.fuentes.length) content.appendChild(grid(['Fuente', 'Tipo', 'Detalle', 'Beneficio anual (libras)'], f.fin.fuentes.map(x => [x.n, x.tipo || '', x.det || '', libras(numv(x.libras))]).concat([['Total', '', '', libras(c.ingresos)]]), 'total'));
+  else content.appendChild(h('p', { class: 'note', text: 'Sin fuentes de ingresos. Al crear la alianza tiene una Normal (unas 100 libras al año), que cambian Riquezas, Pobreza y Fuente de Ingresos Extra.' }));
+  content.appendChild(h('h3', { text: 'Gastos anuales' }));
+  content.appendChild(grid(['Gasto', 'Regla', 'Puntos', 'Libras'], c.gastos.map(g => [g[0], g[1], g[2] === '' ? '' : libras(g[2]), libras(g[3])]).concat([['Total', '', '', libras(c.bruto)]]), 'total'));
+  content.appendChild(h('h3', { text: 'Ahorro de costes' }));
+  if (c.ahorro.length) content.appendChild(grid(['Concepto', 'Regla', 'Ahorro'], c.ahorro.map(a => [a[0], a[1], '−' + libras(a[2])]).concat([['Total', '', '−' + libras(c.ahorrado)]]), 'total'));
+  else content.appendChild(h('p', { class: 'note', text: 'Sin ahorro: los jornaleros y los artesanos del censo, y los objetos y rituales mágicos, lo dan.' }));
+  const labs = f.fin.labs.map(l => { const p = labPts(l); return [l.n || (S.lab[l.id] || {}).n || 'Laboratorio', p.m != null ? (p.m > 0 ? '+' : '') + p.m : '', libras(p.pts), String(numv(l.uso) || 1), libras(p.pts * (numv(l.uso) || 1))]; });
+  const armas = ARMAS.map(([k, n, cs]) => [n].concat([0, 1, 2].map(i => (cs[i] == null ? '—' : String(numv((f.fin.armas[k] || [])[i]) || 0) + ' × ' + cs[i]))).concat([String(cs.reduce((t, v, i) => t + (v ? v * (numv((f.fin.armas[k] || [])[i]) || 0) : 0), 0))]));
+  content.appendChild(R.cols({ items: [[{ t: 'h3', x: 'Puntos de laboratorio' }, labs.length ? { t: 'grid', head: ['Laboratorio', 'Mantenimiento', 'Puntos', 'Uso', 'Total'], body: labs.concat([['Total', '', '', '', libras(c.plab)]]), cls: 'narrow total' } : { t: 'p', x: 'Sin laboratorios.' }],
+    [{ t: 'h3', x: 'Puntos de armas y armaduras' }, { t: 'grid', head: ['Equipo'].concat(CALIDAD).concat(['Puntos']), body: armas.concat([['Total', '', '', '', String(c.parmas)]]), cls: 'narrow total' }]] }));
+}
+function viewTesoreria(content, f) {
+  const L = movimientos(f), saldo = (L.slice(-1)[0] || { saldo: 0 }).saldo;
+  const webN = Object.keys(S.tes).length;
+  content.appendChild(R.stats({ items: [{ l: 'Saldo actual', v: libras(saldo), s: 'libras de plata' }, { l: 'Movimientos', v: String(L.length), s: webN ? webN + ' de la web' : '' }] }));
+  if (canWrite()) { const [ca, ce] = curSeason(); content.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', onclick: () => openTesEditor(null, ca, ce) }, 'Añadir movimiento de tesorería'))); }
+  if (!L.length) { content.appendChild(h('p', { class: 'note', text: 'Sin movimientos todavía.' })); return; }
+  if (L.length > 1) content.appendChild(R.chart({ kind: 'line', x: L.map(m => String(m.anio || '')), series: [{ n: 'Saldo acumulado', v: L.map(m => m.saldo) }], y: 'Libras', cap: 'Saldo tras cada movimiento', zero: true }));
+  const hist = L.filter(m => m._h != null);
+  if (hist.length) { content.appendChild(h('h3', { text: 'Antes de la web' })); content.appendChild(grid(['Movimiento', 'Libras', 'Año', 'Saldo'], hist.map(m => [m.concepto || '', libras(m.libras), String(m.anio || ''), libras(m.saldo)]))); }
+  const web = L.filter(m => m._id);
+  if (web.length) { content.appendChild(h('h3', { text: 'Apuntados en la web' })); content.appendChild(tesMiniTable(web, true)); }
+}
+
+/* ---------- the editors */
+// rows of objects to edit: cols [key, label, {ph, cls, n: number, o: options}]
+function tabla(rows, cols, nuevo, add) {
+  const box = h('div', { class: 'fa-rows hj-rows' });
+  const ctl = (r, [k, l, o]) => {
+    o = o || {};
+    if (o.o) return sel(o.o, r[k] == null ? '' : String(r[k]), v => { r[k] = v; }, { 'aria-label': l, class: o.cls || 'fa-m' });
+    return inp(r[k] == null ? '' : r[k], v => { r[k] = v; }, { placeholder: o.ph || l, 'aria-label': l, class: o.cls || null, type: o.n ? 'number' : null, inputmode: o.n ? 'decimal' : null, step: o.n ? 'any' : null });
+  };
+  const draw = () => {
+    box.innerHTML = '';
+    if (rows.length) box.appendChild(h('div', { class: 'fa-row hj-head', 'aria-hidden': 'true' }, cols.map(([, l, o]) => h('span', { class: (o && o.cls) || (o && o.o ? 'fa-m' : ''), text: l })).concat(h('span', { class: 'hj-q' }))));
+    rows.forEach((r, i) => box.appendChild(h('div', { class: 'fa-row' }, cols.map(c => ctl(r, c)).concat(h('button', { type: 'button', class: 'lnk hj-q', onclick: () => { rows.splice(i, 1); draw(); } }, 'Quitar')))));
+    box.appendChild(h('button', { type: 'button', class: 'btn ghost', onclick: () => { rows.push(nuevo()); draw(); const x = box.querySelectorAll('.fa-row:not(.hj-head)'); if (x.length) { const el = x[x.length - 1].querySelector('input, select'); if (el) el.focus(); } } }, add));
+  };
+  draw();
+  return box;
+}
+function modal(titulo, body, guardar) {
+  const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
+  const close = openModal(titulo, body, [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
+  save.addEventListener('click', async () => { save.disabled = true; const ok = await guardar(); save.disabled = false; if (ok) close(); });
+  return close;
+}
+const GEN = [['', '—'], 'Hombre', 'Mujer'];
+function editHabitantes(f, guarda) {
+  const hb = f.hab;
+  const st = { g: 'consejo' };
+  const grupoBox = h('div');
+  function drawGrupo() {
+    const L = hb.personas.filter(p => p.g === st.g);
+    // the rows of one group are edited apart, and go back in their place when saved
+    const otros = hb.personas.filter(p => p.g !== st.g);
+    hb.personas.splice(0, hb.personas.length, ...otros, ...L);
+    const cols = [['n', 'Nombre'], ['nac', 'Nacimiento', { cls: 'fa-n', n: true }], ['gen', 'Género', { o: GEN, cls: 'fa-n' }],
+      st.g === 'consejo' ? ['don', 'Don', { o: DONES.map(d => [d[0], d[1]]) }] : ['ocu', 'Ocupación'], ['pts', 'Puntos', { cls: 'fa-n', n: true, ph: 'tabla' }], ['nota', 'Notas']];
+    if (st.g === 'consejo') cols.splice(4, 0, ['ocu', 'Cargos'], ['lm', 'Mod. lealtad', { cls: 'fa-n', n: true, ph: 'Don' }]);
+    const sub = tabla(L, cols, () => ({ g: st.g }), 'Añadir a ' + GRUPO[st.g][1].toLowerCase());
+    // what is added or removed in this group goes to the census
+    const sync = () => { const otros2 = hb.personas.filter(p => p.g !== st.g); hb.personas.splice(0, hb.personas.length, ...otros2, ...L); };
+    sub.addEventListener('click', () => setTimeout(sync, 0));
+    grupoBox.replaceChildren(sub);
+  }
+  const gSel = sel(GRUPOS.map(([k, n]) => [k, n + ' (' + hb.personas.filter(p => p.g === k).length + ')']), st.g, v => { st.g = v; drawGrupo(); }, { 'aria-label': 'Grupo del censo' });
+  drawGrupo();
+  const m = hb.mods;
+  if (!Array.isArray(m.otros)) m.otros = [];
+  const body = [
+    h('p', { class: 'fh', text: 'Elige el grupo y edita su gente. Los puntos vacíos salen de la tabla de puntos de habitante (según la estación de la alianza). En el concilio, el Don da la Lealtad Base; «Mod. lealtad» la cambia para uno (un muerto, un Boina Roja…).' }),
+    field('Grupo', gSel), grupoBox,
+    h('h3', { text: 'Lealtad' }),
+    h('div', { class: 'fld-row tri' }, [field('Condiciones de vida', sel(CV.map(x => [String(x[0]), x[1]]), String(numv(m.cv)), v => { m.cv = Number(v); })),
+      field('Equipo', inp(m.equipo, v => { m.equipo = v; }, { type: 'number', inputmode: 'numeric' }), 'Mejor o peor equipo para la turba'),
+      field('Finanzas', inp(m.finanzas, v => { m.finanzas = v; }, { type: 'number', inputmode: 'numeric' }), 'Salarios por encima o por debajo')]),
+    h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Otros modificadores (especialistas, sucesos…)' }), tabla(m.otros, [['n', 'Concepto'], ['pts', 'Puntos', { cls: 'fa-n', n: true }]], () => ({ n: '', pts: '' }), 'Añadir un modificador')]),
+    field('Natalidad', inp(hb.natalidad, v => { hb.natalidad = v; }, { placeholder: '0,26 al año por mujer de 15 a 40' }))];
+  modal('Habitantes', body, () => guarda(f, 'Habitantes guardados'));
+}
+function editAura(f, guarda) {
+  const a = f.aura;
+  const body = [h('div', { class: 'fld-row' }, [field('Área', inp(a.area, v => { a.area = v; }, { placeholder: 'Normal, Extensa, Inmensa…' })), field('Regio', inp(a.regio, v => { a.regio = v; }, { placeholder: 'Niveles, entradas…' }))]),
+    h('p', { class: 'fh', text: 'El nivel de ahora es el aura de la saga (se cambia en la pantalla del máster o en Estaciones). Aquí va su historia: un año por fila.' }),
+    tabla(a.hist, [['a', 'Año', { cls: 'fa-n', n: true }], ['base', 'Base', { cls: 'fa-n', n: true }], ['act', 'Actual', { cls: 'fa-n', n: true }], ['peones', 'Peones', { cls: 'fa-n' }], ['mod', 'Modificador', { cls: 'fa-n' }], ['res', 'Resultado'], ['pifia', 'Pifia', { cls: 'fa-n' }]],
+      () => { const [ca] = curSeason(); return { a: ca, base: sagaAura(), act: sagaAura() }; }, 'Añadir un año')];
+  modal('Aura', body, () => guarda(f, 'Aura guardada'));
+}
+function editFinanzas(f, guarda, vt) {
+  labData();
+  const fin = f.fin, c = calcFin(f, calcHab(f), vt);
+  const armas = ARMAS.map(([k, n, cs]) => h('div', { class: 'fa-row' }, [h('span', { class: 'hj-l', text: n })].concat(cs.map((v, i) => (v == null ? h('span', { class: 'hj-x', text: '—' })
+    : inp((fin.armas[k] || [])[i] || 0, x => { if (!fin.armas[k]) fin.armas[k] = [0, 0, 0]; fin.armas[k][i] = x; }, { type: 'number', min: '0', class: 'fa-n', 'aria-label': n + ' de calidad ' + CALIDAD[i].toLowerCase(), title: CALIDAD[i] + ' (' + v + ' puntos)' }))))));
+  const webLabs = () => Object.keys(S.lab || {}).filter(id => !fin.labs.some(l => l.id === id));
+  const labsBox = h('div');
+  const drawLabs = () => {
+    labsBox.replaceChildren(tabla(fin.labs, [['n', 'Laboratorio'], ['pts', 'Puntos', { cls: 'fa-n', n: true, ph: 'por Mant.' }], ['uso', 'Uso', { o: USOS }]], () => ({ n: '', pts: '', uso: '1' }), 'Añadir un laboratorio'),
+      webLabs().length ? h('button', { type: 'button', class: 'lnk', onclick: () => { webLabs().forEach(id => fin.labs.push({ id: id, n: S.lab[id].n || id, uso: '1' })); drawLabs(); } }, 'Añadir los laboratorios de la web (' + webLabs().length + ')') : null);
+  };
+  drawLabs();
+  const body = [
+    h('h3', { text: 'Fuentes de ingresos' }),
+    h('p', { class: 'fh', text: 'Categorías del libro: Exigua 40 libras, Normal 100, Abundante 250, Legendaria 1000 (±15 por magus alrededor de 6).' }),
+    tabla(fin.fuentes, [['n', 'Fuente'], ['tipo', 'Tipo', { cls: 'fa-m', ph: 'Normal, Minería…' }], ['det', 'Detalle'], ['libras', 'Libras', { cls: 'fa-n', n: true }]], () => ({ n: '', tipo: 'Normal', libras: 100 }), 'Añadir una fuente'),
+    h('h3', { text: 'Gastos' }),
+    h('div', { class: 'fld-row tri' }, [field('Inflación (libras)', inp(fin.inflacion, v => { fin.inflacion = v; }, { type: 'number', step: 'any' })),
+      field('Materiales de escritura', inp(fin.escritura, v => { fin.escritura = v; }, { type: 'number', placeholder: String(c.escrAuto) }), 'Magi y especialistas de libros (vacío: los magi con Don)'),
+      field('Paga de los soldados (libras)', inp(fin.soldados, v => { fin.soldados = v; }, { type: 'number', step: 'any' }), '1 por cada penique diario por soldado')]),
+    field('Edificios: Ventajas de Fortificaciones (libras)', inp(fin.fortif, v => { fin.fortif = v; }, { type: 'number', placeholder: String(c.fortAuto) }), 'Vacío: 2 por cada Ventaja Menor y 5 por cada Mayor de Fortificaciones elegidas'),
+    h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Otros gastos (diezmos, deudas, impuestos…)' }), tabla(fin.varios, [['n', 'Concepto'], ['libras', 'Libras', { cls: 'fa-n', n: true }]], () => ({ n: '', libras: '' }), 'Añadir un gasto')]),
+    h('h3', { text: 'Ahorro de costes' }),
+    h('p', { class: 'fh', text: 'Los jornaleros salen del censo. Los artesanos ahorran en su categoría hasta su límite (50 % o 20 %).' }),
+    tabla(fin.ahorro, [['n', 'Concepto'], ['tipo', 'Tipo', { o: TIPOS_AHORRO }], ['v', 'Habilidad, magnitud o libras', { cls: 'fa-n', n: true, ph: 'valor' }], ['cat', 'Categoría', { o: [['', '—']].concat(CATS_AHORRO.map(x => [x[0], x[1]])) }]],
+      () => ({ n: '', tipo: 'comun', v: '', cat: 'consumibles' }), 'Añadir un ahorro'),
+    h('h3', { text: 'Puntos de laboratorio' }),
+    h('p', { class: 'fh', text: 'Los de la web calculan sus puntos con su Mantenimiento; los demás, con la cifra que se escriba.' }), labsBox,
+    h('h3', { text: 'Armas y armaduras' }),
+    h('div', { class: 'fa-row hj-head', 'aria-hidden': 'true' }, [h('span', { class: 'hj-l', text: 'Equipo' })].concat(CALIDAD.map(q => h('span', { class: 'fa-n', text: q })))), ...armas];
+  modal('Finanzas', body, () => guarda(f, 'Finanzas guardadas'));
+}
+function editTesoreria(f, guarda) {
+  const body = [h('p', { class: 'fh', text: 'Los movimientos de antes de la web (los de la hoja de cálculo). Los nuevos se apuntan con «Añadir movimiento de tesorería» o en cada estación.' }),
+    tabla(f.tes.hist, [['n', 'Movimiento'], ['libras', 'Libras', { cls: 'fa-n', n: true }], ['a', 'Año', { cls: 'fa-n', n: true }]], () => ({ n: '', libras: '', a: '' }), 'Añadir un movimiento')];
+  modal('Tesorería: antes de la web', body, () => guarda(f, 'Tesorería guardada'));
+}
+// «Generar desde la creación»: what to fill, and the saga's aura if it changes
+function openGenerar(f, vt, guarda) {
+  const que = { hab: !f.hab.personas.length, aura: !f.aura.hist.length, fin: !f.fin.fuentes.length, tes: !f.tes.hist.length };
+  const chk = (k, t) => h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: que[k] ? true : null, onchange: ev => { que[k] = ev.target.checked; } }), h('span', { text: t })]);
+  const body = [h('p', { class: 'fh', text: 'Rellena las hojas con lo elegido al crear la alianza: los personajes de la saga, las Ventajas y Trabas y los Puntos de Construcción. Lo que ya hay se queda; se añade lo que falta.' }),
+    chk('hab', 'Habitantes: los personajes de la saga (magi al concilio, con su Don), un grog por magus y los sirvientes y transportistas que hacen falta'),
+    chk('aura', 'Aura: 3 al fundarla, más o menos lo que den Aura, Aura Débil o Sin Aura (y pone ese nivel a la saga)'),
+    chk('fin', 'Finanzas: una fuente Normal (o la que digan Riquezas, Pobreza y Fuente de Ingresos Extra), los laboratorios de la web y el equipo de la turba'),
+    chk('tes', 'Tesorería: el dinero comprado con Puntos de Construcción (10 libras por punto)')];
+  modal('Generar desde la creación', body, async () => {
+    const hecho = generar(f, vt, que);
+    if (!hecho.length) { toast('No había nada que generar.'); return true; }
+    const extra = que.aura && que._aura != null && que._aura !== sagaAura() ? { aura: que._aura } : null;
+    const ok = await guarda(f, 'Generado: ' + hecho.join(', '), extra);
+    return ok;
+  });
+}
+
+const HOJAS = [['ficha', 'Ficha'], ['habitantes', 'Habitantes'], ['aura', 'Aura'], ['finanzas', 'Finanzas'], ['tesoreria', 'Tesorería']];
+function viewHoja(tab, content, f, can, vt, guarda) {
+  const acts = [];
+  if (tab === 'habitantes') { if (can) acts.push(['Editar habitantes', () => editHabitantes(f, guarda)]); }
+  if (tab === 'aura') { if (can) acts.push(['Editar el aura', () => editAura(f, guarda)]); }
+  if (tab === 'finanzas') { if (can) acts.push(['Editar las finanzas', () => editFinanzas(f, guarda, vt)]); }
+  if (tab === 'tesoreria') { if (can) acts.push(['Editar lo de antes de la web', () => editTesoreria(f, guarda)]); }
+  if (can) acts.push(['Generar desde la creación', () => openGenerar(f, vt, guarda)]);
+  if (acts.length) content.appendChild(h('div', { class: 'actions' }, acts.map(([t, fn], i) => h('button', { type: 'button', class: i ? 'btn ghost' : 'btn', onclick: fn }, t))));
+  if (tab === 'habitantes') viewHabitantes(content, f, can);
+  else if (tab === 'aura') viewAura(content, f);
+  else if (tab === 'finanzas') viewFinanzas(content, f, vt);
+  else if (tab === 'tesoreria') viewTesoreria(content, f);
+}
+
+export { calcFin, calcHab, HOJAS, hojasDesdeArchivo, limpiaHojas, normalizaHojas, viewHoja };
