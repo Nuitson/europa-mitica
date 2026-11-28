@@ -39,6 +39,7 @@ js/app/               la aplicación, en módulos de JavaScript (ES modules):
   saga/alianza.js       la ficha de la alianza de la saga: datos, Ventajas y Trabas compensadas y Puntos de Construcción
   saga/alianzahojas.js  sus hojas Habitantes, Aura, Finanzas y Tesorería, con las reglas de «Alianzas», y «Generar desde la creación»
   saga/cronica.js       la crónica: cronograma, entradas con imagen y el importador de resúmenes
+  saga/documentos.js    leer el texto y las imágenes de un .doc, .docx, .odt, .rtf, .html, .txt o .md en el navegador
   creation/rules.js     compendio de virtudes y defectos y reglas de creación
   creation/editor.js    el editor de personajes
   creation/vdtab.js     la pestaña para elegir virtudes y defectos: buscador, filtros, páginas, casillas y las propias de la saga
@@ -79,10 +80,14 @@ Los módulos se cargan en el orden de sus `import`. Lo que se ejecuta al cargar 
   En cada una, «Generar desde la creación» rellena lo que falta a partir de los personajes de la saga, las Ventajas y Trabas y los Puntos de Construcción. Las reglas son las de «Alianzas», secciones 3 a 5.
 
   Cada Ventaja y Traba lleva un resumen propio, el texto completo del libro y un enlace a su página del PDF. Los datos están en `data/alianza.json`: 215 entradas y 18 situaciones. El texto de los libros de Ars Magica 5.ª edición está bajo licencia CC BY-SA 4.0 (de Atlas Games; la edición española, de Holocubierta). Donde se enseñe hay que decir de quién es y con qué licencia, y la ficha y la ventana lo dicen. Donde el índice del libro y su texto no coinciden en el valor, manda el texto, y la entrada lo dice. Se guarda en `saga/estado`, campo `ficha`. Si la saga tiene una ficha en su archivo (la «Ficha de Arazas»), la ficha de la web sale de sus datos hasta que el máster la guarda. La del archivo sigue en el índice, marcada «archivo», para compararlas.
-- **Crónica:** en «Alianza», «Crónica» es un cronograma de la saga. Arriba hay una barra con un punto por entrada, de la más antigua a la más reciente; al pulsar uno, la página va a esa entrada. Debajo está la línea de tiempo, con cada entrada, su texto y su imagen. «Importar resúmenes» crea varias entradas de golpe con archivos de texto (.txt o .md; de Word, guardados como texto) y sus imágenes:
-  - El título sale de la primera línea del texto.
-  - La estación sale de lo que diga el texto («Primavera de 1225»).
-  - Una imagen con el mismo nombre que un texto va con él.
+- **Crónica:** en «Alianza», «Crónica» es un cronograma de la saga. Arriba hay una barra con un punto por entrada, de la más antigua a la más reciente; al pulsar uno, la página va a esa entrada. Debajo está la línea de tiempo, con cada entrada, su texto y su imagen. «Importar resúmenes» crea varias entradas de golpe en dos pasos:
+  1. Los documentos: Word (.doc y .docx), LibreOffice (.odt), .rtf, páginas web (.html) o texto (.txt, .md). Cada documento da una entrada, o una por título si se marca la casilla.
+     - El título sale del primer título o de la primera línea.
+     - La estación sale de lo que diga el texto («Primavera de 1225»).
+     - Las imágenes que el documento lleva dentro van con su entrada (de un .doc antiguo y de una página web no salen).
+  2. Las imágenes: una con el mismo nombre que un documento va con su entrada; las demás, por orden, con las entradas que no tienen.
+
+  Los documentos se leen en el navegador, sin nada de fuera (saga/documentos.js). Un PDF no se puede leer: hay que guardarlo como .docx o .odt.
 
   Todo se revisa antes de guardar. Las imágenes se reducen a 1280 píxeles y se guardan como los retratos (`retratos/{id}`).
 - **Imágenes ampliables:** el retrato de una ficha y las imágenes de las hojas y de la crónica se ven en grande al pulsarlas (o con Intro).
