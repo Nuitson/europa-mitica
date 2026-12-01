@@ -1377,6 +1377,11 @@ button.vdt-d:focus-visible { outline: 2px solid var(--focus); outline-offset: 2p
 .gf-t { flex: 1; font: 500 13px/1.2 var(--f-ui); letter-spacing: .08em; text-transform: uppercase; }
 .gf-btn { width: 30px; height: 30px; border: 1px solid rgb(255 255 255 / .4); border-radius: 6px; background: transparent; color: inherit; font-size: 20px; line-height: 1; cursor: pointer; }
 .gf-btn:hover, .gf-btn:focus-visible { background: rgb(255 255 255 / .15); outline: none; }
+.gf-aviso { margin: 0; padding: 6px 12px; background: color-mix(in srgb, var(--gold) 22%, var(--card)); font: 500 12.5px/1.35 var(--f-ui); letter-spacing: .03em; color: var(--ink); }
+.gf-aviso[hidden] { display: none; }
+.gf-panel.gf-llama { animation: gf-llama .9s ease-out 1; }
+@keyframes gf-llama { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--gold) 70%, transparent), 0 12px 32px rgb(0 0 0 / .28); } 100% { box-shadow: 0 0 0 14px transparent, 0 12px 32px rgb(0 0 0 / .28); } }
+@media (prefers-reduced-motion: reduce) { .gf-panel.gf-llama { animation: none; } }
 .gf-b { flex: 1; overflow: auto; padding: 10px; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; align-content: start; }
 .gf-it { margin: 0; display: grid; gap: 6px; }
 .gf-img img, .gf-sin { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 8px; border: 1px solid var(--rule); background: var(--paper-2); }

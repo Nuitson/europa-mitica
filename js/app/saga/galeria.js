@@ -69,7 +69,9 @@ function viewGaleria(content) {
     const w = window.open(location.href.split('#')[0] + '#master--galeria', 'em-galeria', 'width=1100,height=820');
     if (!w) toast('El navegador no ha dejado abrir otra ventana: permite las ventanas emergentes de esta web.');
   } }, 'Abrir en otra ventana');
-  content.appendChild(h('div', { class: 'actions gal-top' }, [h('label', { class: 'chk gal-activa' }, [activa, h('span', { text: 'Mostrar la galería a los jugadores' })]), otra]));
+  // what the players see: the same floating window, opened here (and, while it is not shown to them, only here)
+  const ver = h('button', { type: 'button', class: 'btn ghost', onclick: () => verComoJugador() }, 'Ver como los jugadores');
+  content.appendChild(h('div', { class: 'actions gal-top' }, [h('label', { class: 'chk gal-activa' }, [activa, h('span', { text: 'Mostrar la galería a los jugadores' })]), ver, otra]));
   if (!can) return;
   // add: one of the saga's characters, or someone (or somewhere) with a name and photos
   const pjs = pjsSorted(true).filter(p => !g.items.some(x => x.pj === p._id || x.pj === p.id));
@@ -139,12 +141,16 @@ function viewGaleria(content) {
 /* ---------- the floating window, for everyone in the saga */
 const POS_KEY = KEYP + 'galeria-pos', OCULTA_KEY = KEYP + 'galeria-oculta';
 let FLOT = null, FIRMA = '';
+// the master looking at it as the players do, before showing it to them: only in this window
+let PREVIA = false;
+const enPrevia = g => PREVIA && !g.activa && S.owner === true;
 function galeriaFlotante() {
   const g = galeria(), items = g.items.filter(x => x.ver !== false);
-  const on = !!(S.db && g.activa && items.length && !(window.EM_WEB && window.EM_WEB.guest));
+  const on = !!(S.db && (g.activa || enPrevia(g)) && items.length && !(window.EM_WEB && window.EM_WEB.guest));
   if (!on) { if (FLOT) FLOT.root.hidden = true; return; }
   if (!FLOT) FLOT = crear();
   FLOT.root.hidden = false;
+  FLOT.aviso.hidden = !enPrevia(g);
   // hidden by this player: the tab, which says when the master has changed something since
   const oculta = Number(load(OCULTA_KEY) || 0);
   const plegada = oculta > 0;
@@ -164,17 +170,32 @@ function galeriaFlotante() {
       h('figcaption', null, [h('b', { text: x.n }), x.sub ? h('small', { text: x.sub }) : null])]);
   }));
 }
+/* «Ver como los jugadores»: the floating window opens here, as they see it (only what is visible); while the gallery is
+   not shown to them, it says so, and closing it ends the preview */
+function verComoJugador() {
+  const g = galeria();
+  if (!g.items.some(x => x.ver !== false)) { toast('No hay nada visible: marca como «Visible» lo que quieras que vean.'); return; }
+  PREVIA = true;
+  store(OCULTA_KEY, null);
+  galeriaFlotante();
+  if (FLOT) { FLOT.panel.classList.remove('gf-llama'); void FLOT.panel.offsetWidth; FLOT.panel.classList.add('gf-llama'); FLOT.panel.querySelector('.gf-btn').focus(); }
+}
 function crear() {
   const titulo = h('span', { class: 'gf-t' });
   const ocultar = h('button', { type: 'button', class: 'gf-btn', title: 'Ocultar la galería', 'aria-label': 'Ocultar la galería' }, '–');
   const head = h('div', { class: 'gf-h' }, [titulo, ocultar]);
+  const aviso = h('p', { class: 'gf-aviso', hidden: true, text: 'Vista previa: así la verán los jugadores, pero todavía no la ven.' });
   const body = h('div', { class: 'gf-b' });
-  const panel = h('section', { class: 'gf-panel', role: 'dialog', 'aria-label': 'Galería de la sesión' }, [head, body]);
+  const panel = h('section', { class: 'gf-panel', role: 'dialog', 'aria-label': 'Galería de la sesión' }, [head, aviso, body]);
   const tabN = h('span', { class: 'gf-n' });
   const tab = h('button', { type: 'button', class: 'gf-tab', 'aria-label': 'Mostrar la galería de la sesión' }, [document.createTextNode('Galería'), tabN]);
   const root = h('div', { class: 'gf-root' }, [panel, tab]);
   document.body.appendChild(root);
-  ocultar.addEventListener('click', () => { store(OCULTA_KEY, String(galeria().cambio || Date.now())); galeriaFlotante(); tab.focus(); });
+  ocultar.addEventListener('click', () => {
+    // a preview just closes; the real one folds into its tab
+    if (enPrevia(galeria())) { PREVIA = false; galeriaFlotante(); return; }
+    store(OCULTA_KEY, String(galeria().cambio || Date.now())); galeriaFlotante(); tab.focus();
+  });
   tab.addEventListener('click', () => { store(OCULTA_KEY, null); galeriaFlotante(); ocultar.focus(); });
   // where it was and how big, in this browser
   try { const p = JSON.parse(load(POS_KEY) || 'null'); if (p) { Object.assign(panel.style, { left: p.x + 'px', top: p.y + 'px', right: 'auto', bottom: 'auto', width: p.w + 'px', height: p.h + 'px' }); } } catch (e) { /* the default place */ }
@@ -198,7 +219,7 @@ function crear() {
   let t = null;
   if (window.ResizeObserver) new ResizeObserver(() => { clearTimeout(t); t = setTimeout(guardaPos, 300); }).observe(panel);
   window.addEventListener('resize', () => { if (!panel.hidden) dentro(); });
-  return { root: root, panel: panel, body: body, titulo: titulo, tab: tab, tabN: tabN };
+  return { root: root, panel: panel, body: body, titulo: titulo, tab: tab, tabN: tabN, aviso: aviso };
 }
 
 export { galeriaFlotante, viewGaleria };

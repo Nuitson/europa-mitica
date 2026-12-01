@@ -97,6 +97,7 @@ Los módulos se cargan en el orden de sus `import`. Lo que se ejecuta al cargar 
 - **Galería de la sesión:** en la pantalla del máster, pestaña «Galería de la sesión», el máster pone los personajes y lugares de la sesión, de la saga o nuevos, cada uno con su nombre y sus fotos. Esa pestaña se puede abrir en otra ventana del navegador. Con «Mostrar la galería a los jugadores», los que marque como visibles salen a todos en una ventana flotante:
   - Se mueve arrastrando su cabecera y cambia de tamaño desde la esquina; cada navegador recuerda dónde y cómo la dejó.
   - Se oculta en una pestañita, que avisa con «Nuevo» cuando el máster cambia algo.
+  - «Ver como los jugadores» se la abre al máster tal como la ven ellos; si aún no se la enseña, sale como vista previa, solo en su ventana.
 
   Se guarda en `saga/estado`, campo `galeria`; las fotos, como los retratos. Los cambios llegan con la sincronización de la saga (cada 15 segundos).
 - **Crónica:** en «Alianza», «Crónica» es un cronograma de la saga. Arriba hay una barra con un punto por entrada, de la más antigua a la más reciente; al pulsar uno, la página va a esa entrada. Debajo está la línea de tiempo, con cada entrada, su texto y su imagen. «Importar resúmenes» crea varias entradas de golpe en dos pasos:
