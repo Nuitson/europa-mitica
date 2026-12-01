@@ -5,7 +5,7 @@ import { ABIL_CATS, ABIL_STD, CASAS, CAT_OF, CHARS, S, TIPOS, tkey } from '../sa
 import { allSeen, cell, confirmButton, datalist, dbWrite, field, inp, localPut, monogram, sagaCrumbs, sel, shrinkImage, stamp, statusNote, toast } from '../saga/core.js';
 import { borrarPj } from '../saga/pjfile.js';
 import { abCost, abLvl, afXp, artCost, artLvl, calc, canWrite, clone, curSeason, entriesOf, guessCat, isRitual, newId, numv, sgn } from '../saga/rules.js';
-import { spellCap, sobGranted, vdBloqueo, abilityCap, accessOf, ageOf, catOf, CLASE, CLASE_TXT, casaVariantes, creationCheck, DRAFT_KEY, ensureGift, ensureHouse, FX_OBJ, G_HOW, G_RESTR, G_TXT, GENERO, grpOf, isMagic, objOptionsHtml, PRESETS, SLOT_TXT, vdEvolve, vdGen, valorOf, vdEffects, vdEffTxt, REINO_POW, vdReinoFijo, vdSobHab, vdEntry, vdFind, vdFx, vdGrantOf, vdGrantSync, vdIndex, vdLabel, vdNest, vdNormalize, vdNota, vdOptionsHtml, vdRef, vdSlots, vdTarget } from './rules.js';
+import { spellCap, pideNota, sobGranted, vdBloqueo, abilityCap, accessOf, ageOf, catOf, CLASE, CLASE_TXT, casaVariantes, creationCheck, DRAFT_KEY, ensureGift, ensureHouse, FX_OBJ, G_HOW, G_RESTR, G_TXT, GENERO, grpOf, isMagic, objOptionsHtml, PRESETS, SLOT_TXT, vdEvolve, vdGen, valorOf, vdEffects, vdEffTxt, REINO_POW, vdReinoFijo, vdSobHab, vdEntry, vdFind, vdFx, vdGrantOf, vdGrantSync, vdIndex, vdLabel, vdNest, vdNormalize, vdNota, vdOptionsHtml, vdRef, vdSlots, vdTarget } from './rules.js';
 import { hechCat, spellCat } from '../info.js';
 import { openVdTab } from './vdtab.js';
 import { openSpellTab } from './sptab.js';
@@ -28,7 +28,7 @@ function loadDraft() {
 function draftHasContent(d) {
   return !!(String(d.nombre || '').trim() || (d.hab || []).length || (d.defectos || []).some(x => String(x.n || '').trim()) || (d.virtudes || []).some(x => String(x.n || '').trim() && vdFx(x, 'virtud') !== 'don') || (d.hechizos || []).length || String(d.concepto || '').trim());
 }
-const cleanVd = l => (l || []).filter(x => x && String(x.n || '').trim()).map(x => { const o = Object.assign({}, x); delete o._otra; o.n = String(o.n).trim(); if (!String(o.obj || '').trim()) delete o.obj; if (!String(o.obj2 || '').trim()) delete o.obj2; if (!(o.sinOtorgar || []).length) delete o.sinOtorgar; if (!o.por) { delete o.por; delete o.og; } return o; });
+const cleanVd = l => (l || []).filter(x => x && String(x.n || '').trim()).map(x => { const o = Object.assign({}, x); delete o._otra; o.n = String(o.n).trim(); if (!String(o.obj || '').trim()) delete o.obj; if (!String(o.obj2 || '').trim()) delete o.obj2; if (!(o.sinOtorgar || []).length) delete o.sinOtorgar; if (!String(o.detalle || '').trim()) delete o.detalle; else o.detalle = String(o.detalle).trim(); if (!o.por) { delete o.por; delete o.og; } return o; });
 function viewEditor(id, override) {
   const orig = id ? S.pj[id] : null;
   page.innerHTML = '';
@@ -383,15 +383,25 @@ function viewEditor(id, override) {
     const lost = (x.sinOtorgar || []).length ? h('button', { type: 'button', class: 'lnk vd-evo', onclick: () => { delete x.sinOtorgar; afterVd(); } }, 'Volver a añadir lo que otorga') : null;
     const full = canon ? (canon.resumen || canon.desc || '') : '';
     const desc = full.length > 220 ? full.slice(0, 218) + '…' : full;
+    // the player's note (x.detalle): which condition, which creature, which place… It shows under its name on the sheet and
+    // first in its description. One whose text asks to say which has it open, marked until it is written
+    const falta = named && pideNota(x, clase), tieneDet = !!String(x.detalle || '').trim();
+    const detTa = h('textarea', { rows: 2, maxlength: '600', 'aria-label': 'Nota de ' + (vdLabel(x) || 'esta fila'),
+      placeholder: falta ? 'Esta pide que digas cuál: la acción, la criatura, el lugar…' : 'Lo que concreta en este personaje' }, x.detalle || '');
+    const detBox = h('label', { class: 'vd-detalle', hidden: tieneDet || falta ? null : true }, [h('span', { text: 'Nota' }), detTa]);
+    const detBtn = named ? h('button', { type: 'button', class: 'lnk vd-detbtn' + (falta ? ' warn' : ''), 'aria-expanded': String(!detBox.hidden) }, tieneDet ? 'Nota' : falta ? 'Falta la nota' : '+ nota') : null;
+    detTa.addEventListener('input', () => { x.detalle = detTa.value; if (detBtn) { const ok = !!detTa.value.trim(); detBtn.textContent = ok ? 'Nota' : pideNota(Object.assign({}, x, { detalle: '' }), clase) ? 'Falta la nota' : '+ nota'; detBtn.classList.toggle('warn', !ok && detBtn.textContent === 'Falta la nota'); } });
+    if (detBtn) detBtn.addEventListener('click', () => { detBox.hidden = !detBox.hidden; detBtn.setAttribute('aria-expanded', String(!detBox.hidden)); if (!detBox.hidden) detTa.focus(); });
     const row = h('div', { class: 'lrow vd' + (locked ? ' locked' : '') + (kind || slots.length || sobHab ? '' : ' noobj') }, [
       h('label', { class: 'cell vd-t', 'data-l': 'Tipo' }, tipoSel),
-      h('div', { class: 'cell vd-n', 'data-l': clase === 'virtud' ? 'Virtud' : 'Defecto' }, [nameSel, other, evoBtn, lost, porCtl]),
+      h('div', { class: 'cell vd-n', 'data-l': clase === 'virtud' ? 'Virtud' : 'Defecto' }, [nameSel, other, evoBtn, lost, porCtl, detBtn]),
       objCell,
       h('label', { class: 'cell vd-v', 'data-l': 'Valor' }, valSel),
       h('label', { class: 'cell vd-nota', 'data-l': 'Nota' }, notaIn),
       pts,
       locked ? h('span', { class: 'lock', title: 'Obligatorio para los magos', text: 'oblig.' }) : h('button', { type: 'button', class: 'x', 'aria-label': 'Quitar ' + (vdLabel(x) || 'fila'), onclick: () => { vdMutate(() => { dropGranted(x); d[k].splice(i, 1); }); afterVd(); } }, '×'),
-      desc || eff || asTxt ? h('p', { class: 'vd-desc', title: full.length > 220 ? full : null }, [asTxt ? h('i', { text: asTxt }) : null, desc ? document.createTextNode(desc + (eff ? ' ' : '')) : null, eff ? h('b', { text: eff }) : null]) : null]);
+      desc || eff || asTxt ? h('p', { class: 'vd-desc', title: full.length > 220 ? full : null }, [asTxt ? h('i', { text: asTxt }) : null, desc ? document.createTextNode(desc + (eff ? ' ' : '')) : null, eff ? h('b', { text: eff }) : null]) : null,
+      named ? detBox : null]);
     if (focus && focus.el !== 'obj') setTimeout(() => { const t = focus.el === 'other' ? other : focus.el === 'valor' ? valSel : nameSel; if (t && !t.disabled) t.focus(); }, 0);
     return row;
   }

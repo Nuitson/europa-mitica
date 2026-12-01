@@ -7,7 +7,8 @@ import { allSeen, dbWrite, field, inp, localPut, monogram, openModal, pjsSorted,
 import { edadTxt, abCost, abLvl, academic, artLvl, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, curSeason, entriesOf, estadoFisico, formaActiva, formaBlock, formaButtons, formasOf, HER, isRitual, magnitude, labBonos, labDe, malusOf, manaArt, manaHab, numv, pjCar, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, realmMod, refocusCer, sagaAura, saveHurt, sgn, sname, spellTotal, vdCards } from './rules.js';
 import { openXpEditor, viewSeasons } from './seasons.js';
 import { exportPj, importButton } from './pjfile.js';
-import { GENERO_TXT, habReino, magiaFx, REINO_POW_TXT, vdLabel, vdNest } from '../creation/rules.js';
+import { imprimirHoja } from './hojapdf.js';
+import { GENERO_TXT, habReino, magiaFx, pideNota, REINO_POW_TXT, vdLabel, vdNest } from '../creation/rules.js';
 import { viewEditor } from '../creation/editor.js';
 import { labSummary } from './library.js';
 import { pjLab } from './laboratory.js';
@@ -85,8 +86,9 @@ function viewPj(id, tab) {
     acts.push(h('button', { type: 'button', class: 'btn', onclick: () => openXpEditor(id, ca, ce) }, (has ? 'Editar PX de ' : 'Repartir PX de ') + sname(ca, ce)),
       h('a', { class: 'btn ghost', href: '#pj--' + id + '--editar', text: 'Editar ficha' }), ...formaButtons(id, pj));
   }
-  // the tab on screen, on paper (or PDF): the print style drops the index, the buttons and the dark theme
-  acts.push(h('button', { type: 'button', class: 'btn ghost', onclick: () => window.print() }, 'Imprimir'));
+  // on paper: the Ars Magica character sheet, filled in and still editable, in a new tab ready to print (saga/hojapdf.js).
+  // The tab on screen still prints with the browser's own Print (the print style drops the index, the buttons and the dark theme)
+  acts.push(h('button', { type: 'button', class: 'btn ghost', title: 'La hoja de personaje de Ars Magica, rellena con esta ficha y editable, en PDF', onclick: () => imprimirHoja(id) }, 'Imprimir ficha'));
   // a file with the sheet, its seasons and the portrait, to keep or to import into this saga or another one
   acts.push(h('button', { type: 'button', class: 'btn ghost', onclick: () => exportPj(id) }, 'Exportar'));
   hi.appendChild(h('div', { class: 'actions' }, acts));
@@ -158,7 +160,7 @@ function viewPj(id, tab) {
       content.appendChild(h('h3', { text: t }));
       // under each one, what it grants (a flaw given by a virtue goes under the virtue)
       const l = tree[col];
-      if (l.length) content.appendChild(R.grid({ _k: 'vd-' + t, head: ['Nombre', 'Tipo', 'Valor', 'Nota'], body: l.map(it => [vdSub(it) + vdLabel(it.x, pj.genero), (it.x.cat || '') + (REINO_POW_TXT[it.x.reino] ? ', ' + REINO_POW_TXT[it.x.reino] : '') + (it.clase !== col ? ' (' + it.clase + ')' : ''), it.x.valor || '', it.x.nota || '']), fcl: true, stack: true, info: i => vdInfo(l[i].x, l[i].clase, pj.genero) }));
+      if (l.length) content.appendChild(vdTabla(pj, id, l, col));
       else content.appendChild(h('p', { class: 'note', text: 'Ninguno.' }));
     });
     const fa = formaActiva(pj);
@@ -295,7 +297,7 @@ function sheetVd(pj, id) {
   [['Virtudes', 'virtud', 'Ninguna.', 'sh-v'], ['Defectos', 'defecto', 'Ninguno.', 'sh-d']].forEach(([t, col, none, k]) => {
     const L = tree[col];
     cols.appendChild(h('div', { class: 'sh-vdcol' }, [shHead(k, t),
-      L.length ? ledger('sh-vd', L.map(it => { const x = it.x; return { l: vdSub(it) + vdLabel(x, pj.genero), s: String(x.valor || '').toLowerCase() + (it.clase !== col ? ' · ' + it.clase : '') + (REINO_POW_TXT[x.reino] ? ' · ' + REINO_POW_TXT[x.reino] : ''), title: [x.cat, x.nota].filter(Boolean).join(' — ') || null, info: () => vdInfo(x, it.clase, pj.genero) }; }))
+      L.length ? ledger('sh-vd', L.map(it => { const x = it.x; const det = String(x.detalle || '').trim(); return { l: vdSub(it) + vdLabel(x, pj.genero), n: det ? (det.length > 70 ? det.slice(0, 68) + '…' : det) : pideNota(x, it.clase) ? 'falta la nota' : '', s: String(x.valor || '').toLowerCase() + (it.clase !== col ? ' · ' + it.clase : '') + (REINO_POW_TXT[x.reino] ? ' · ' + REINO_POW_TXT[x.reino] : ''), title: [x.cat, x.nota].filter(Boolean).join(' — ') || null, info: () => vdInfo(x, it.clase, pj.genero, notaOpts(id, x, it.clase)) }; }))
         : h('p', { class: 'sh-aside', text: none })]));
   });
   sec.appendChild(cols);
@@ -674,6 +676,48 @@ function openEsp(id, x) {
     const ok = await dbWrite(() => S.db.doc('personajes/' + id).update(datos), v ? 'Especialidad guardada' : 'Especialidad quitada');
     if (ok) { localPut('pj', id, Object.assign({}, S.pj[id] || pj, datos)); close(); } else go.disabled = false;
   });
+}
+
+/* the player's note on a virtue or flaw (x.detalle): which condition, which creature, which place… It shows under its
+   name on the sheet and first in its description. Whoever can change the sheet writes it */
+function notaOpts(id, x, clase) { return id && canWrite() ? { nota: () => openNotaVd(id, x, clase) } : null; }
+function openNotaVd(id, x, clase) {
+  const pj = S.pj[id];
+  if (!pj) return;
+  const k = clase === 'defecto' ? 'defectos' : 'virtudes';
+  const ta = h('textarea', { rows: 4, maxlength: '600', placeholder: pideNota(x, clase) ? 'Esta pide que digas cuál: por ejemplo, la acción de Condición necesaria, la criatura, el lugar…' : 'Lo que concreta esta ' + (clase === 'defecto' ? 'defecto' : 'virtud') + ' en este personaje' }, String(x.detalle || ''));
+  const go = h('button', { type: 'button', class: 'btn' }, 'Guardar');
+  const close = openModal('Nota de ' + vdLabel(x, pj.genero), [field('Nota', ta, 'Sale debajo de su nombre en la ficha y al principio de su descripción.')],
+    [go, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
+  go.addEventListener('click', async () => {
+    const live = S.pj[id] || pj, lista = JSON.parse(JSON.stringify(live[k] || []));
+    // the same one in the saved sheet: by its place, or by its name
+    let i = (live[k] || []).indexOf(x);
+    if (i < 0) i = lista.findIndex(y => y && y.n === x.n && (y.obj || '') === (x.obj || ''));
+    if (i < 0) { toast('No se encuentra en la ficha: edítala y vuelve a probar.'); close(); return; }
+    const v = ta.value.trim();
+    if (v) lista[i].detalle = v; else delete lista[i].detalle;
+    go.disabled = true;
+    const datos = stamp({ [k]: lista }, false);
+    const ok = await dbWrite(() => S.db.doc('personajes/' + id).update(datos), v ? 'Nota guardada' : 'Nota quitada');
+    if (ok) { localPut('pj', id, Object.assign({}, live, datos)); close(); } else go.disabled = false;
+  });
+  setTimeout(() => ta.focus(), 30);
+}
+// the Virtues tab: name (its description), type, value, the player's note, and the button to write it
+function vdTabla(pj, id, l, col) {
+  const can = !!id && canWrite();
+  const tb = h('tbody', null, l.map(it => {
+    const x = it.x, det = String(x.detalle || '').trim(), falta = pideNota(x, it.clase);
+    return h('tr', { class: falta ? 'vd-falta' : null }, [
+      h('th', { scope: 'row', class: 'fcl' }, h('button', { type: 'button', class: 'info-btn', onclick: () => vdInfo(x, it.clase, pj.genero, notaOpts(id, x, it.clase)) }, vdSub(it) + vdLabel(x, pj.genero))),
+      h('td', { text: (x.cat || '') + (REINO_POW_TXT[x.reino] ? ', ' + REINO_POW_TXT[x.reino] : '') + (it.clase !== col ? ' (' + it.clase + ')' : '') }),
+      h('td', { text: String(x.valor || '') }),
+      h('td', { class: 'vd-det' }, [det ? h('span', { text: det }) : falta ? h('span', { class: 'vd-falta-t', text: 'Falta la nota: esta pide que digas cuál.' }) : null,
+        x.nota ? h('small', { text: (det || falta ? ' · ' : '') + x.nota }) : null]),
+      can ? h('td', { class: 'act' }, h('button', { type: 'button', class: 'lnk' + (falta ? ' warn' : ''), onclick: () => openNotaVd(id, x, it.clase) }, det ? 'Editar nota' : 'Añadir nota')) : null]);
+  }));
+  return h('div', { class: 'tw' }, h('table', { class: 'grid vd-tabla' }, [h('thead', null, h('tr', null, ['Nombre', 'Tipo', 'Valor', 'Nota'].concat(can ? [''] : []).map(t => h('th', { scope: 'col', text: t })))), tb]));
 }
 
 function abilBlock(c, mod, sob, ctl) {

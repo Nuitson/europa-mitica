@@ -355,6 +355,15 @@ function vdBloqueo(e, d, master) {
   }
   return master ? '' : 'Se gana por iniciación en su culto: la pone el máster.';
 }
+/* a virtue or flaw whose text asks the player to say which, what or when («debes realizar una acción específica…»,
+   Condición necesaria): its note (x.detalle, the player's) is missing until it is written. Those that already pick their
+   target on the sheet (an Art, an Ability, a Form) do not count */
+const PIDE = /(debes (?:realizar|elegir|escoger|especificar|definir|decidir|describir|nombrar)|tienes que (?:elegir|escoger|especificar|definir|decidir|describir)|\b(?:elige|escoge|especifica|define|determina) (?:un|una|el|la|qu[eé]|cu[aá]l)|acci[oó]n espec[ií]fica|(?:una|un) (?:situaci[oó]n|circunstancia|condici[oó]n|tipo|objeto|lugar|persona|criatura) (?:concret|espec[ií]fic)|el jugador (?:debe|elige|decide))/i;
+function pideNota(x, clase) {
+  if (!x || !String(x.n || '').trim() || String(x.detalle || '').trim() || x.obj) return false;
+  const e = vdEntry(x, clase);
+  return !!(e && PIDE.test(String(e.desc || e.resumen || '').slice(0, 700)));
+}
 /* the supernatural Abilities the character's virtues grant: { keys: the names they go by, names: the Ability of each } */
 // «… te otorga la Habilidad Clarividencia …», «… la Habilidad Sentir lo Santo y lo Profano.»: the Ability's name
 // the capitalised words of a name, with their «de», «lo», «y»… («Clarividencia con una puntuación de» → «Clarividencia»)
@@ -927,4 +936,4 @@ function vdEffTxt(x, clase, f) {
   return acc ? 'Permite habilidades ' + acc.map(g => G_TXT[g]).join(', ').replace(/, ([^,]*)$/, ' y $1') + ' al crearlo.' : '';
 }
 
-export { spellCap, sobGranted, vdBloqueo, vdReset, AFIN_POR, casaVariantes, ensureHouse, habReino, magiaFx, vdReinoFijo, REINO_POW, REINO_POW_TXT, vdSobHab, abilityCap, accessOf, ageOf, catOf, CLASE, CLASE_TXT, creationCheck, DRAFT_KEY, ensureGift, FX_OBJ, G_HOW, G_RESTR, G_TXT, GENERO, GENERO_TXT, grpOf, isMagic, vdGen, objOptionsHtml, PRESETS, PROPIAS, SLOT_TXT, valorOf, vdEffects, vdEffTxt, vdEntry, vdFind, vdFx, vdGrantOf, vdGrantSync, vdIndex, vdLabel, vdNest, vdNormalize, vdEvolve, vdNota, vdRef, vdOptionsHtml, vdSlots, vdTarget };
+export { spellCap, pideNota, sobGranted, vdBloqueo, vdReset, AFIN_POR, casaVariantes, ensureHouse, habReino, magiaFx, vdReinoFijo, REINO_POW, REINO_POW_TXT, vdSobHab, abilityCap, accessOf, ageOf, catOf, CLASE, CLASE_TXT, creationCheck, DRAFT_KEY, ensureGift, FX_OBJ, G_HOW, G_RESTR, G_TXT, GENERO, GENERO_TXT, grpOf, isMagic, vdGen, objOptionsHtml, PRESETS, PROPIAS, SLOT_TXT, valorOf, vdEffects, vdEffTxt, vdEntry, vdFind, vdFx, vdGrantOf, vdGrantSync, vdIndex, vdLabel, vdNest, vdNormalize, vdEvolve, vdNota, vdRef, vdOptionsHtml, vdSlots, vdTarget };

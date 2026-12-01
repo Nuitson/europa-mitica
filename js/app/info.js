@@ -268,13 +268,17 @@ async function saveSpellPatch(pjId, i, s, patch, msg) {
 }
 
 /* a Virtue or Flaw: the compendium's text, its book and the note on the sheet; g, the character's gender, for its name */
-function vdInfo(x, clase, g) {
+/* opts.nota: a function that opens the editor of the player's note (when the sheet may be changed) */
+function vdInfo(x, clase, g, opts) {
   if (!x) return;
   const e = vdEntry(x, clase);
   const body = [];
+  const det = String(x.detalle || '').trim();
   const head = h('div', { class: 'info-head' }, [h('span', { class: 'info-lv', text: [clase === 'defecto' ? 'Defecto' : 'Virtud', String(x.valor || (e && e.valor) || '').toLowerCase()].filter(Boolean).join(' ') }),
     (x.cat || (e && e.cat)) ? h('span', { class: 'info-rdt', text: x.cat || e.cat }) : null]);
   body.push(head);
+  // the player's note (which condition, which creature…): first, before the book's text
+  if (det) body.push(h('div', { class: 'info-detalle' }, [h('b', { text: 'Nota: ' })].concat(paras(det))));
   if (e && e.desc) body.push(h('div', { class: 'info-cat' }, paras(e.desc)));
   else body.push(h('p', { class: 'note', text: 'No está en el compendio de virtudes y defectos.' }));
   // the saga's own (creation/vdtab.js) carry «Propia de la saga» as their note: said once, below
@@ -283,7 +287,9 @@ function vdInfo(x, clase, g) {
     const src = e.propia ? 'Propia de esta saga: no está en los libros' : [e.en && tkey(e.en) !== tkey(e.n) ? '«' + e.en + '»' : '', e.libro, e.pag].filter(Boolean).join(', ');
     if (src) body.push(h('p', { class: 'info-src', text: src + '.' }));
   }
-  const close = openModal(vdLabel(x, g), body, [h('a', { class: 'btn ghost', href: '#virtudes-defectos--' + (clase === 'defecto' ? 'defectos' : 'virtudes'), onclick: () => { close(); }, text: 'Compendio' })]);
+  const acts = [h('a', { class: 'btn ghost', href: '#virtudes-defectos--' + (clase === 'defecto' ? 'defectos' : 'virtudes'), onclick: () => { close(); }, text: 'Compendio' })];
+  if (opts && opts.nota) acts.unshift(h('button', { type: 'button', class: 'btn', onclick: () => { close(); opts.nota(); } }, det ? 'Editar la nota' : 'Añadir una nota'));
+  const close = openModal(vdLabel(x, g), body, acts);
   const card = document.querySelector('.modal-card');
   if (card) card.classList.add('info');
 }

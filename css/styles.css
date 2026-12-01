@@ -1249,6 +1249,19 @@ button.vdt-d:focus-visible { outline: 2px solid var(--focus); outline-offset: 2p
 .vdt-fx { margin: 6px 0 0; font: 600 13.5px/1.35 var(--f-body); color: var(--ink-2); }
 .vdt-lock { margin: 6px 0 0; font: italic 400 13.5px/1.35 var(--f-body); color: var(--ink-3); }
 .vdt-it.blq { opacity: .72; }
+/* the player's note on a virtue or flaw: in the editor's row, on the sheet and first in its description */
+.lrow.vd .vd-detalle { grid-column: 1 / -1; display: grid; gap: 4px; margin: 2px 0 4px; }
+.lrow.vd .vd-detalle[hidden] { display: none; }
+.lrow.vd .vd-detalle > span { font: 500 10.5px/1.2 var(--f-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.lrow.vd .vd-detalle textarea { width: 100%; min-height: 0; }
+.vd-detbtn { display: inline-block; margin-top: 4px; padding: 2px 0; }
+.lnk.warn { color: var(--gold); font-weight: 600; }
+.info-detalle { margin: 0 0 10px; padding: 8px 12px; border-left: 3px solid var(--gold); background: color-mix(in srgb, var(--gold) 10%, var(--card)); border-radius: 0 6px 6px 0; }
+.info-detalle p { margin: 0; display: inline; }
+.info-detalle p + p { display: block; margin-top: 6px; }
+.vd-tabla .vd-det small { color: var(--ink-3); }
+.vd-tabla tr.vd-falta .vd-falta-t { color: var(--gold); font-weight: 600; }
+.vd-tabla td.act { white-space: nowrap; }
 .vdt-it.blq .vdt-cb { cursor: not-allowed; }
 .vdt-blq { color: var(--neg); font-style: normal; }
 /* the saga's own: a mark on the card, «Editar» for whoever made it (or a máster), and the form that makes or changes one */
