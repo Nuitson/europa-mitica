@@ -137,9 +137,11 @@ function openVdTab(o) {
 
   function card(e) {
     const on = o.chosen(e), lock = o.locked(e), id = 'vdt-' + e.i;
-    const li = h('li', { class: 'vdt-it' + (on ? ' on' : '') + (e.clase === 'defecto' ? ' def' : '') + (e.propia ? ' propia' : '') });
-    const cb = h('input', { type: 'checkbox', id: id, class: 'vdt-cb', checked: on ? true : null, disabled: lock ? true : null,
-      'aria-label': (on ? 'Quitar ' : 'Elegir ') + e.n, title: lock ? 'Obligatoria para los magos' : on ? 'Quitar de la ficha' : 'Elegir' });
+    // a Heroic or Mystery one whose requirements the character does not meet: it cannot be chosen (one already on the sheet is kept)
+    const blq = !on && o.bloqueo ? o.bloqueo(e) : '';
+    const li = h('li', { class: 'vdt-it' + (on ? ' on' : '') + (e.clase === 'defecto' ? ' def' : '') + (e.propia ? ' propia' : '') + (blq ? ' blq' : '') });
+    const cb = h('input', { type: 'checkbox', id: id, class: 'vdt-cb', checked: on ? true : null, disabled: lock || blq ? true : null,
+      'aria-label': (on ? 'Quitar ' : 'Elegir ') + e.n + (blq ? ' (no se puede: ' + blq + ')' : ''), title: lock ? 'Obligatoria para los magos' : blq ? blq : on ? 'Quitar de la ficha' : 'Elegir' });
     cb.addEventListener('change', () => {
       o.toggle(e, cb.checked);
       const now = o.chosen(e);
@@ -178,7 +180,8 @@ function openVdTab(o) {
       eff ? h('p', { class: 'vdt-fx', text: 'En la ficha: ' + eff + (FX_OBJ[fx] ? ' A qué se aplica lo eliges en la ficha.' : '') }) : null,
       // «(Reino) estigmático», «Vulnerable a (Forma)»…: what is left to choose once it is on the sheet
       !FX_OBJ[fx] && vdSlots(x, e.clase).length ? h('p', { class: 'vdt-fx', text: 'Al añadirlo, en la ficha eliges ' + vdSlots(x, e.clase).map(s => SLOT_TXT[s.k] || '«' + s.w.toLowerCase() + '»').join(' y ') + '.' }) : null,
-      lock ? h('p', { class: 'vdt-lock', text: 'Obligatoria y gratuita para los magos: no se puede quitar.' }) : null]));
+      lock ? h('p', { class: 'vdt-lock', text: 'Obligatoria y gratuita para los magos: no se puede quitar.' }) : null,
+      blq ? h('p', { class: 'vdt-lock vdt-blq', text: 'No se puede elegir: ' + blq }) : null]));
     return li;
   }
 

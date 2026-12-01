@@ -327,6 +327,59 @@ function habReino(pj, habName) {
   if (!x) return '';
   return vdReinoFijo(x) || (REINO_POW_TXT[x.reino] ? x.reino : '');
 }
+/* the virtues (and flaws) not open to everyone: '' when this character can choose it, or why not.
+   - Heroic (Houses of Hermes: True Lineages): only with Sangre de los Héroes, which is for one without the Gift.
+   - Mystery: gained by initiation into the cult, so only the master puts them (master = true asks only for the rest); a
+     House's mystery, only for a magus of that House; one that needs another («Requiere Magia onírica»), only with it. */
+function vdBloqueo(e, d, master) {
+  if (!e) return '';
+  const vs = (Array.isArray(d && d.virtudes) ? d.virtudes : []).filter(x => x && String(x.n || '').trim());
+  const k2 = s => tkey(s).replace(/s$/, '');
+  const tiene = n => vs.some(x => [x.n, x.en, vdLabel(x)].some(y => y && k2(y) === k2(n)));
+  const sangre = vs.some(x => /sangre de (los )?heroes|blood of heroes/.test(norm((x.n || '') + ' ' + (x.en || ''))));
+  if (/sangre de (los )?heroes|blood of heroes/.test(norm(e.n + ' ' + (e.en || '')))) {
+    return isMagic(CLASE[d.tipo]) || vs.some(x => vdFx(x, 'virtud') === 'don') ? 'Es para quien no tiene el Don.' : '';
+  }
+  if (e.cat === 'Heroica') return sangre ? '' : 'Requiere Sangre de los Héroes.';
+  if (e.cat !== 'Mistérica') return '';
+  const txt = (e.resumen || '') + ' ' + (e.desc || '');
+  const m = txt.match(/casa (Verditius|Bjornaer|Criamon|Merinita)/i);
+  const casa = m ? m[1].charAt(0).toUpperCase() + m[1].slice(1).toLowerCase() : /misterio (arcadio|de la naturaleza|popular|de ilusi[oó]n)/i.test(txt) ? 'Merinita' : '';
+  if (casa && tkey(d.casa || '') !== tkey(casa)) return 'Misterio de la casa ' + casa + ': solo para sus magi.';
+  const r = String(e.resumen || '').match(/^Requiere ([^:.;]+?)(?::|\.|;|, a la que| y da | como )/);
+  if (r) {
+    const falta = r[1].split(/,\s*|\s+y\s+/).map(s => s.replace(/^(el|la|los|las)\s+/i, '').trim()).filter(n => n && vdFind(n, 'virtud') && !tiene(n));
+    if (falta.length) return 'Requiere ' + falta.join(' y ') + '.';
+  }
+  return master ? '' : 'Se gana por iniciación en su culto: la pone el máster.';
+}
+/* the supernatural Abilities the character's virtues grant: { keys: the names they go by, names: the Ability of each } */
+// «… te otorga la Habilidad Clarividencia …», «… la Habilidad Sentir lo Santo y lo Profano.»: the Ability's name
+// the capitalised words of a name, with their «de», «lo», «y»… («Clarividencia con una puntuación de» → «Clarividencia»)
+function soloNombre(s) {
+  const out = [];
+  for (const x of String(s || '').trim().split(/\s+/)) { if (/^[A-ZÁÉÍÓÚÑ]/.test(x) || (out.length && /^(de|del|la|lo|los|las|y|e)$/.test(x))) out.push(x); else break; }
+  while (out.length && /^(de|del|la|lo|los|las|y|e)$/.test(out[out.length - 1])) out.pop();
+  return out.join(' ');
+}
+function habDeTexto(t) {
+  const m = String(t || '').match(/Habilidad(?:\s+Sobrenatural)?\s+(?:de\s+)?«?([^,.;:()»\n]+)/);
+  return m ? soloNombre(m[1]) : '';
+}
+function sobGranted(pj) {
+  const keys = new Set(), names = [];
+  (Array.isArray(pj && pj.virtudes) ? pj.virtudes : []).forEach(v => {
+    // a name, not a piece of sentence («acelerada Destierro con una puntuación de uno»)
+    const nombre = s => { const n = soloNombre(s); return n && n.split(/\s+/).length <= 6 ? n : ''; };
+    let sh = nombre(vdSobHab(v, 'virtud'));
+    if (!sh) { const e = vdEntry(v, 'virtud'); if (e && norm(e.cat) === 'sobrenatural') sh = nombre(habDeTexto(e.desc)); }
+    if (!sh) return;
+    const ge = GEN.get(tkey(v.n));
+    [sh, v.n, v.en, vdLabel(v)].concat(ge ? [ge.f, ge.n] : []).forEach(n => { if (n) keys.add(habKey(n)); });
+    names.push(sh);
+  });
+  return { keys: keys, names: names, has: n => keys.has(habKey(n)) };
+}
 /* the realm a virtue's own rule fixes (Magia Sagrada: Divine), so the player does not choose it */
 const vdReinoFijo = x => { const f = MAGIA_FX[vdKeyOf(x, 'virtud')] || {}; return f.hab || f.reino || ''; };
 /* ---------- virtues that tie a magus's magic to a realm (by their original name). Magia Sagrada and Magia karaita
@@ -412,8 +465,12 @@ const catOf = (x, clase) => x.cat || (vdEntry(x, clase) || {}).cat || '';
 function ensureGift(d) {
   // the House's virtue comes and goes with the type too (only magi have it)
   ensureHouse(d);
-  if (!isMagic(CLASE[d.tipo])) return;
-  if (!(d.virtudes || []).some(x => vdFx(x, 'virtud') === 'don')) d.virtudes.unshift({ n: 'El Don', en: 'The Gift', cat: 'Especial', valor: 'Gratuita', nota: 'ArM 68' });
+  if (!Array.isArray(d.virtudes)) d.virtudes = [];
+  // El Don comes free and on its own for a magus or an apprentice (auto); it goes when the type changes to another. Anyone
+  // else may choose it from the list, and that one stays. (The one added before «auto» existed is told by its note.)
+  const auto = x => vdFx(x, 'virtud') === 'don' && (x.auto || (x.valor === 'Gratuita' && x.nota === 'ArM 68' && x.n === 'El Don'));
+  if (!isMagic(CLASE[d.tipo])) { d.virtudes = d.virtudes.filter(x => !auto(x)); return; }
+  if (!d.virtudes.some(x => vdFx(x, 'virtud') === 'don')) d.virtudes.unshift({ n: 'El Don', en: 'The Gift', cat: 'Especial', valor: 'Gratuita', nota: 'ArM 68', auto: true });
 }
 /* ---------- the House's free virtue (ArM5 p. 39; Casas de Hermes: Castas, Cultos Mistéricos and Societates): a magus of the
    House gains it at creation, at no cost. Branches, lineages, schools and traditions give different ones: the player picks
@@ -719,8 +776,12 @@ function creationCheck(d) {
       if (age != null && age < ea + 15) avisos.push('Con ' + age + ' años y el aprendizaje empezado a los ' + ea + ', aún no habría pasado el Guantelete (el aprendizaje dura 15 años).');
       shared = age != null ? Math.max(0, age - (ea + 15)) * 30 : 0;
     } else {
-      const yrs = age != null ? Math.max(0, Math.min(15, age - ea)) : 0;
-      pool('Aprendizaje (' + yrs + (yrs === 1 ? ' año' : ' años') + ')', 19 * Math.min(yrs, 12) + 6 * Math.max(0, yrs - 12), null, () => true, 7);
+      // the year of the apprenticeship the sheet says it is in (1st to 15th): the px are those of the years completed;
+      // without it, the years since it began
+      const anio = parseInt(cr.anioAprendizaje, 10);
+      const yrs = anio >= 1 ? Math.min(15, anio) - 1 : age != null ? Math.max(0, Math.min(15, age - ea)) : 0;
+      if (anio >= 1 && age != null && age - ea + 1 !== Math.min(15, anio)) avisos.push('Con ' + age + ' años y el aprendizaje empezado a los ' + ea + ', estaría en su ' + Math.max(1, age - ea + 1) + '.º año de aprendizaje, y la ficha dice el ' + Math.min(15, anio) + '.º.');
+      pool('Aprendizaje (' + yrs + (yrs === 1 ? ' año cumplido' : ' años cumplidos') + (anio >= 1 ? ', en su ' + Math.min(15, anio) + '.º año' : '') + ')', 19 * Math.min(yrs, 12) + 6 * Math.max(0, yrs - 12), null, () => true, 7);
       spBudget = 40 * Math.max(0, yrs - 12);
     }
   } else if (cls !== 'otro') {
@@ -864,4 +925,4 @@ function vdEffTxt(x, clase, f) {
   return acc ? 'Permite habilidades ' + acc.map(g => G_TXT[g]).join(', ').replace(/, ([^,]*)$/, ' y $1') + ' al crearlo.' : '';
 }
 
-export { spellCap, vdReset, AFIN_POR, casaVariantes, ensureHouse, habReino, magiaFx, vdReinoFijo, REINO_POW, REINO_POW_TXT, vdSobHab, abilityCap, accessOf, ageOf, catOf, CLASE, CLASE_TXT, creationCheck, DRAFT_KEY, ensureGift, FX_OBJ, G_HOW, G_RESTR, G_TXT, GENERO, GENERO_TXT, grpOf, isMagic, vdGen, objOptionsHtml, PRESETS, PROPIAS, SLOT_TXT, valorOf, vdEffects, vdEffTxt, vdEntry, vdFind, vdFx, vdGrantOf, vdGrantSync, vdIndex, vdLabel, vdNest, vdNormalize, vdEvolve, vdNota, vdRef, vdOptionsHtml, vdSlots, vdTarget };
+export { spellCap, sobGranted, vdBloqueo, vdReset, AFIN_POR, casaVariantes, ensureHouse, habReino, magiaFx, vdReinoFijo, REINO_POW, REINO_POW_TXT, vdSobHab, abilityCap, accessOf, ageOf, catOf, CLASE, CLASE_TXT, creationCheck, DRAFT_KEY, ensureGift, FX_OBJ, G_HOW, G_RESTR, G_TXT, GENERO, GENERO_TXT, grpOf, isMagic, vdGen, objOptionsHtml, PRESETS, PROPIAS, SLOT_TXT, valorOf, vdEffects, vdEffTxt, vdEntry, vdFind, vdFx, vdGrantOf, vdGrantSync, vdIndex, vdLabel, vdNest, vdNormalize, vdEvolve, vdNota, vdRef, vdOptionsHtml, vdSlots, vdTarget };

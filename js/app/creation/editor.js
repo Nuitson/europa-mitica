@@ -5,7 +5,7 @@ import { ABIL_CATS, ABIL_STD, CASAS, CAT_OF, CHARS, S, TIPOS, tkey } from '../sa
 import { allSeen, cell, confirmButton, datalist, dbWrite, field, inp, localPut, monogram, sagaCrumbs, sel, shrinkImage, stamp, statusNote, toast } from '../saga/core.js';
 import { borrarPj } from '../saga/pjfile.js';
 import { abCost, abLvl, afXp, artCost, artLvl, calc, canWrite, clone, curSeason, entriesOf, guessCat, isRitual, newId, numv, sgn } from '../saga/rules.js';
-import { spellCap, abilityCap, accessOf, ageOf, catOf, CLASE, CLASE_TXT, casaVariantes, creationCheck, DRAFT_KEY, ensureGift, ensureHouse, FX_OBJ, G_HOW, G_RESTR, G_TXT, GENERO, grpOf, isMagic, objOptionsHtml, PRESETS, SLOT_TXT, vdEvolve, vdGen, valorOf, vdEffects, vdEffTxt, REINO_POW, vdReinoFijo, vdSobHab, vdEntry, vdFind, vdFx, vdGrantOf, vdGrantSync, vdIndex, vdLabel, vdNest, vdNormalize, vdNota, vdOptionsHtml, vdRef, vdSlots, vdTarget } from './rules.js';
+import { spellCap, sobGranted, vdBloqueo, abilityCap, accessOf, ageOf, catOf, CLASE, CLASE_TXT, casaVariantes, creationCheck, DRAFT_KEY, ensureGift, ensureHouse, FX_OBJ, G_HOW, G_RESTR, G_TXT, GENERO, grpOf, isMagic, objOptionsHtml, PRESETS, SLOT_TXT, vdEvolve, vdGen, valorOf, vdEffects, vdEffTxt, REINO_POW, vdReinoFijo, vdSobHab, vdEntry, vdFind, vdFx, vdGrantOf, vdGrantSync, vdIndex, vdLabel, vdNest, vdNormalize, vdNota, vdOptionsHtml, vdRef, vdSlots, vdTarget } from './rules.js';
 import { hechCat, spellCat } from '../info.js';
 import { openVdTab } from './vdtab.js';
 import { openSpellTab } from './sptab.js';
@@ -72,7 +72,7 @@ function viewEditor(id, override) {
   const sec = (t, kids, key) => { const m = key ? h('span', { class: 'sec-meta', id: 'sm-' + key }) : null; if (m) meta[key] = m; return h('section', { class: 'fs', id: key ? 'fs-' + key : null }, [h('h3', null, [document.createTextNode(t), m])].concat(kids)); };
   // datos
   const casaDl = datalist('dl-casas', CASAS);
-  let artSec = null, eaField = null;
+  let artSec = null, eaField = null, anioField = null, syncAnio = () => {};
   const ageNote = h('span', { class: 'fh' });
   const drawAge = () => { const a = ageOf(d); ageNote.textContent = a != null ? a + ' años en ' + ca : ''; };
   drawAge();
@@ -93,7 +93,7 @@ function viewEditor(id, override) {
   f.appendChild(sec('Datos', [h('div', { class: 'fgrid' }, [
     field('Nombre', inp(d.nombre, v => { d.nombre = v; }, { required: true, placeholder: 'Nombre ex Casa', id: 'pj-nombre', autocomplete: 'off' }), null, 'w2'),
     field('Epíteto o apodo', inp(d.sub, v => { d.sub = v; }, { placeholder: 'fili de…' })),
-    field('Tipo', sel(TIPOS, d.tipo, v => { d.tipo = v; ensureGift(d); drawLin(); drawVd(); drawHab(); if (artSec) artSec.hidden = !showArts(); if (eaField) eaField.hidden = !isMagic(CLASE[d.tipo]); }, { id: 'pj-tipo' })),
+    field('Tipo', sel(TIPOS, d.tipo, v => { d.tipo = v; ensureGift(d); syncAnio(); drawLin(); drawVd(); drawHab(); if (artSec) artSec.hidden = !showArts(); if (eaField) eaField.hidden = !isMagic(CLASE[d.tipo]); }, { id: 'pj-tipo' })),
     // the gender of the names of the virtues and flaws on the sheet: «Compasivo», «Compasiva», «Compasive»
     field('Género', sel(GENERO, d.genero || 'm', v => { d.genero = v; drawVd(); }, { id: 'pj-genero' }), 'Para los nombres de virtudes y defectos; el neutro, en -e.'),
     field('Casa', inp(d.casa, v => { d.casa = v; const ch = ensureHouse(d); drawLin(); if (ch) { drawVd(); drawHab(); } }, { list: casaDl, autocomplete: 'off' }), 'Un mago recibe gratis la virtud de su casa.'),
@@ -112,11 +112,33 @@ function viewEditor(id, override) {
     const tieIn = inp(cr.tierra, () => {}, { placeholder: 'Sobrarbe, Ribagorza, Jaca…', id: 'cr-tierra' });
     tieIn.addEventListener('change', () => { renameSlot(d, 'tierra', cr.tierra, tieIn.value.trim()); cr.tierra = tieIn.value.trim(); drawHab(); });
     const preSel = sel([['', '— Ninguno —']].concat(presets.map(p => [p.n, p.n + ' · ' + p.resumen])), cr.infancia, v => { applyPreset(d, v); drawHab(); }, { id: 'cr-infancia' });
-    eaField = field('Edad al empezar el aprendizaje', inp(cr.edadAprendizaje, v => { cr.edadAprendizaje = parseInt(v, 10) || 10; }, { type: 'number', min: '5', max: '30', inputmode: 'numeric', id: 'cr-ea' }), 'Magos y aprendices; el aprendizaje dura 15 años.');
+    eaField = field('Edad al empezar el aprendizaje', inp(cr.edadAprendizaje, v => { cr.edadAprendizaje = parseInt(v, 10) || 10; syncAnio(); refresh(); }, { type: 'number', min: '5', max: '30', inputmode: 'numeric', id: 'cr-ea' }), 'Magos y aprendices; el aprendizaje dura 15 años.');
     eaField.hidden = !isMagic(CLASE[d.tipo]);
+    // an apprentice: the year of the apprenticeship he is in; his px are those of the years completed, and his age follows
+    const anioIn = h('select', { id: 'cr-anio' }, Array.from({ length: 15 }, (_, i) => h('option', { value: String(i + 1) }, (i + 1) + '.º año')));
+    anioIn.addEventListener('change', () => {
+      cr.anioAprendizaje = Number(anioIn.value);
+      d.nacimiento = ca - ((parseInt(cr.edadAprendizaje, 10) || 10) + cr.anioAprendizaje - 1);
+      const nac = document.getElementById('pj-nac'); if (nac) nac.value = String(d.nacimiento);
+      drawAge(); drawHab();
+    });
+    // with no year written, the one his age says (and the first for a new one)
+    syncAnio = () => {
+      anioField.hidden = d.tipo !== 'Aprendiz';
+      if (d.tipo !== 'Aprendiz') return;
+      if (!(parseInt(cr.anioAprendizaje, 10) >= 1)) {
+        const a = ageOf(d), ea = parseInt(cr.edadAprendizaje, 10) || 10;
+        // a new one starts in the first year (the default age is a magus's); one already made, where his age says
+        if (!orig) { cr.anioAprendizaje = 1; d.nacimiento = ca - ea; const nac = document.getElementById('pj-nac'); if (nac) nac.value = String(d.nacimiento); drawAge(); }
+        else cr.anioAprendizaje = a != null ? Math.max(1, Math.min(15, a - ea + 1)) : 1;
+      }
+      anioIn.value = String(Math.min(15, cr.anioAprendizaje));
+    };
+    anioField = field('Año del aprendizaje', anioIn, 'En qué año está: le cuentan los px de los años ya cumplidos. Al cambiarlo, cambia su año de nacimiento.');
+    syncAnio();
     f.appendChild(sec('Creación', [
       h('div', { class: 'fgrid' }, [field('Lengua materna', lenIn, 'Se empieza con ella a 5; sus 75 px van aparte.'), field('Tierra natal', tieIn, 'Su conocimiento de área.'),
-        field('Paquete de infancia', preSel, 'Los de tu Excel de creación: reparten la infancia (y la lengua materna).', 'w2'), eaField]),
+        field('Paquete de infancia', preSel, 'Los de tu Excel de creación: reparten la infancia (y la lengua materna).', 'w2'), eaField, anioField]),
       panel], 'cr'));
   }
   // portrait
@@ -207,7 +229,7 @@ function viewEditor(id, override) {
     tipoSel.value = tipo;
     tipoSel.addEventListener('change', () => {
       const t = tipoSel.value;
-      if (canon && !t) { nameSel.innerHTML = vdOptionsHtml(clase, ''); nameSel.value = String(canon.i); return; } // just widen the list
+      if (canon && !t) { nameSel.innerHTML = vdOptionsHtml(clase, ''); nameSel.value = String(canon.i); bloquea(nameSel); return; } // just widen the list
       if (canon && canon.cat !== t) vdMutate(() => { x.n = ''; delete x.en; delete x.obj; delete x._otra; x.valor = ''; if (x.nota === auto) x.nota = ''; x.cat = t; });
       else x.cat = t;
       afterVd({ k: k, i: i, el: 'name' });
@@ -225,6 +247,7 @@ function viewEditor(id, override) {
       nameSel.innerHTML = vdOptionsHtml(clase, tipo);
       nameSel.value = canon ? String(canon.i) : manual ? '__otra' : '';
       if (canon && nameSel.value !== String(canon.i)) { nameSel.innerHTML = vdOptionsHtml(clase, ''); nameSel.value = String(canon.i); }
+      bloquea(nameSel);
     }
     nameSel.addEventListener('change', () => {
       const v = nameSel.value;
@@ -407,16 +430,31 @@ function viewEditor(id, override) {
   // the compendium tab (vdtab.js): a box per entry adds it to the sheet or takes it out; the rows below keep the rest
   const vdKind = clase => clase === 'virtud' ? 'virtudes' : 'defectos';
   const sameVd = (x, e) => { const xe = String(x.n || '').trim() ? vdEntry(x, e.clase) : null; return !!xe && xe.dk === e.dk; };
+  // the names this character cannot choose (Heroic or Mystery without their requirements): greyed out, saying why; the chosen one stays
+  function bloquea(s) {
+    const idx = vdIndex();
+    [...s.options].forEach(op => {
+      if (!/^\d+$/.test(op.value) || op.value === s.value) return;
+      const e = idx.list[Number(op.value)];
+      if (!e || !['Heroica', 'Mistérica', 'Especial'].includes(e.cat)) return;
+      const r = vdBloqueo(e, d, S.owner === true);
+      if (r) { op.disabled = true; op.textContent += ' — ' + r.replace(/\.$/, ''); }
+    });
+  }
   const vdTab = {
     pjId: id || null, // to tell this character apart from the saved ones that also have a virtue of the saga
     genero: () => d.genero,
     clase: () => CLASE[d.tipo] || 'otro',
     chosen: e => d[vdKind(e.clase)].some(x => sameVd(x, e)),
     locked: e => e.clase === 'virtud' && vdFx({ n: e.n, en: e.en, valor: e.valor }, 'virtud') === 'don' && isMagic(CLASE[d.tipo]),
+    // Heroic and Mystery virtues: only with their requirements (creation/rules.js, vdBloqueo)
+    bloqueo: e => vdBloqueo(e, d, S.owner === true),
     toggle(e, on) {
       const kind = vdKind(e.clase);
       if (on) {
         if (vdTab.chosen(e)) return;
+        const blq = vdTab.bloqueo(e);
+        if (blq) { toast(e.n + ': ' + blq); return; }
         if (d[kind].some(x => tkey(x.n) === tkey(e.n))) { toast(e.n + ' ya está en la ficha con otro valor.'); return; }
         vdMutate(() => { d[kind].push({ n: e.n, en: e.en, cat: e.cat, valor: e.valor, nota: vdNota(e) }); });
       } else {
@@ -453,7 +491,14 @@ function viewEditor(id, override) {
   function habList() {
     const groups = new Map(ABIL_CATS.map(c => [c, []]));
     const seen = new Set();
-    Object.keys(ABIL_STD).forEach(c => ABIL_STD[c].forEach(n => { seen.add(tkey(n)); groups.get(c).push({ n: n, std: true }); }));
+    // the supernatural Abilities: only those a virtue of the sheet grants (or that already have px)
+    const sob = sobGranted(d);
+    const conPx = n => { const r = rowOf(n); return !!(r && numv(r.base) > 0) || seasonXp(n) > 0; };
+    Object.keys(ABIL_STD).forEach(c => ABIL_STD[c].forEach(n => {
+      if (c === 'Sobrenaturales' && !sob.has(n) && !conPx(n)) return;
+      seen.add(tkey(n)); groups.get(c).push({ n: n, std: true });
+    }));
+    sob.names.forEach(n => { if (!seen.has(tkey(n)) && !ABIL_STD.Sobrenaturales.some(s => sob.has(s) && tkey(s) === tkey(n))) { seen.add(tkey(n)); groups.get('Sobrenaturales').push({ n: n, std: false, cat: 'Sobrenaturales' }); } });
     const own = [];
     d.hab.forEach(x => {
       const n = String(x.n || '').trim(), k = tkey(n);
