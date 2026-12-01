@@ -328,7 +328,8 @@ function habReino(pj, habName) {
   return vdReinoFijo(x) || (REINO_POW_TXT[x.reino] ? x.reino : '');
 }
 /* the virtues (and flaws) not open to everyone: '' when this character can choose it, or why not.
-   - Heroic (Houses of Hermes: True Lineages): only with Sangre de los Héroes, which is for one without the Gift.
+   - Heroic (Houses of Hermes: True Lineages): only with Sangre de los Héroes (which is for one without the Gift) or
+     Sangre Mítica.
    - Mystery: gained by initiation into the cult, so only the master puts them (master = true asks only for the rest); a
      House's mystery, only for a magus of that House; one that needs another («Requiere Magia onírica»), only with it. */
 function vdBloqueo(e, d, master) {
@@ -336,11 +337,12 @@ function vdBloqueo(e, d, master) {
   const vs = (Array.isArray(d && d.virtudes) ? d.virtudes : []).filter(x => x && String(x.n || '').trim());
   const k2 = s => tkey(s).replace(/s$/, '');
   const tiene = n => vs.some(x => [x.n, x.en, vdLabel(x)].some(y => y && k2(y) === k2(n)));
-  const sangre = vs.some(x => /sangre de (los )?heroes|blood of heroes/.test(norm((x.n || '') + ' ' + (x.en || ''))));
+  // Heroic virtues open with Sangre de los Héroes (a mythic companion) or Sangre Mítica (a magus's, Zmey too)
+  const sangre = vs.some(x => /sangre de (los )?heroes|blood of heroes|sangre mitica|mythic blood/.test(norm((x.n || '') + ' ' + (x.en || ''))));
   if (/sangre de (los )?heroes|blood of heroes/.test(norm(e.n + ' ' + (e.en || '')))) {
     return isMagic(CLASE[d.tipo]) || vs.some(x => vdFx(x, 'virtud') === 'don') ? 'Es para quien no tiene el Don.' : '';
   }
-  if (e.cat === 'Heroica') return sangre ? '' : 'Requiere Sangre de los Héroes.';
+  if (e.cat === 'Heroica') return sangre ? '' : 'Requiere Sangre de los Héroes o Sangre Mítica.';
   if (e.cat !== 'Mistérica') return '';
   const txt = (e.resumen || '') + ' ' + (e.desc || '');
   const m = txt.match(/casa (Verditius|Bjornaer|Criamon|Merinita)/i);
