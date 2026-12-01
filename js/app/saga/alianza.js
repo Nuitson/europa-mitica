@@ -11,7 +11,7 @@ import { confirmButton, datalist, field, inp, openModal, sagaChanged, sagaCrumbs
 import { canWrite, curSeason, numv, sagaAura, sname } from './rules.js';
 import { writeEstado } from './seasons.js';
 import { fichaArchivo, sagaCov, sagaTrib, TRIBUNALES, tribName, tribTitle } from './covenant.js';
-import { HOJAS, hojasDesdeArchivo, limpiaHojas, normalizaHojas, viewHoja } from './alianzahojas.js';
+import { generar, HOJAS, hojasDesdeArchivo, limpiaHojas, normalizaHojas, viewHoja } from './alianzahojas.js';
 
 /* ---------- the book's data, fetched the first time it is needed */
 let DAT = null, DAT_P = null;
@@ -28,6 +28,24 @@ const PTS = { Mayor: 3, Menor: 1, Gratuita: 0 };
 // one effect of an enchanted item (null: no limit), and the covenant's minimum age
 const PODER = [['Bajo', 300, 25, 0], ['Medio', 1250, 40, 10], ['Alto', 2500, null, 50], ['Legendario', Infinity, null, 100]];
 const PC_CATS = ['Biblioteca', 'Textos de laboratorio', 'Vis', 'Objetos encantados', 'Especialistas', 'Construcción', 'Personal', 'Dinero', 'Otros'];
+/* the core book's ready-made resources («Recursos de partida de una alianza»): a weak, a medium and a powerful covenant,
+   each row with its Build Points by the book's costs. (The Spanish book says «Setenta summae de Artes» for the powerful
+   one, but its own list adds up to seventeen, and that is what makes its 2000 points.) */
+const summaA = (n, nivel, cal) => ['Biblioteca', (n > 1 ? n + ' summae' : 'Summa') + ' de un Arte, nivel ' + nivel + ', calidad ' + cal, String(n * (nivel + cal))];
+const summaH = (n, nivel, cal) => ['Biblioteca', (n > 1 ? n + ' summae' : 'Summa') + ' de una Habilidad, nivel ' + nivel + ', calidad ' + cal, String(n * (3 * nivel + cal))];
+const tract = (n, cal) => ['Biblioteca', (n > 1 ? n + ' tractatus' : 'Tractatus') + ' de calidad ' + cal, String(n * cal)];
+const PAQUETES = {
+  debil: { n: 'Débil (200 puntos)', poder: 'Bajo', pc: [summaA(1, 15, 12), summaA(1, 12, 12), summaA(1, 6, 21), summaH(1, 4, 10), tract(1, 11), tract(2, 10), tract(1, 9),
+    ['Textos de laboratorio', '200 niveles de hechizos (ninguno por encima de 25)', '40'], ['Vis', 'Fuentes de vis: 4 peones al año', '20']] },
+  media: { n: 'Media (800 puntos)', poder: 'Medio', pc: [summaA(3, 16, 15), summaA(5, 6, 21), summaH(1, 5, 20), summaH(2, 6, 15), tract(2, 11), tract(4, 10), tract(1, 9),
+    ['Textos de laboratorio', '1000 niveles de hechizos (ninguno por encima de 40)', '200'], ['Vis', 'Tres fuentes de vis, cada una de un Arte: 20 peones al año', '100'],
+    ['Vis', 'Reservas de vis: 100 peones', '20'], ['Objetos encantados', '200 niveles de efectos (hasta nivel 40; al menos 100 en encantamientos menores de nivel 20 o menos)', '80']] },
+  poderosa: { n: 'Poderosa (2000 puntos)', poder: 'Alto', pc: [summaA(1, 20, 11), summaA(1, 18, 13), summaA(5, 16, 15), summaA(10, 6, 21), summaH(3, 6, 17), summaH(3, 5, 20),
+    tract(12, 11), tract(9, 10), tract(9, 9), ['Textos de laboratorio', '2500 niveles de hechizos (sin límite de nivel)', '500'],
+    ['Vis', 'Cinco fuentes de vis, cada una de un Arte: 50 peones al año', '250'], ['Vis', 'Reservas de vis: 250 peones', '50'],
+    ['Objetos encantados', '500 niveles de efectos (hasta nivel 40, al menos uno por encima de 30; al menos 100 en encantamientos menores)', '200']] }
+};
+const PREGEN_KEY = 'em:pregen';
 // what an entry needs («requiere …» in the book), as any of these
 const SOLDADOS = ['armas-de-proyectiles-v1', 'ballesteros-v1', 'caballeria-pesada-v3', 'criminales-v1', 'guerreros-veteranos-v1', 'jinetes-v1', 'campesinos-g0', 'cazadores-o-marineros-g0'];
 const REQ = {
@@ -218,6 +236,7 @@ function pcGrupos(f) {
 /* ---------- the page */
 function viewFicha(tab) {
   const D = datos();
+  pregenPendiente();
   const c = sagaCov(), can = canWrite() && S.owner === true, doc = fichaArchivo();
   const f = fichaDe(), niv = nivelDe(f);
   const cur = HOJAS.some(x => x[0] === tab) ? tab : 'ficha', curT = HOJAS.find(x => x[0] === cur)[1];
@@ -243,7 +262,8 @@ function viewFicha(tab) {
   }
   const acts = (can ? [h('button', { type: 'button', class: 'btn', onclick: () => openDatos() }, 'Editar la ficha'),
     h('button', { type: 'button', class: 'btn ghost', onclick: () => openVT() }, 'Ventajas y Trabas'),
-    h('button', { type: 'button', class: 'btn ghost', onclick: () => openPC() }, 'Puntos de construcción')] : [])
+    h('button', { type: 'button', class: 'btn ghost', onclick: () => openPC() }, 'Puntos de construcción'),
+    h('button', { type: 'button', class: 'btn ghost', onclick: () => openPregen() }, 'Alianza pregenerada')] : [])
     .concat(doc ? [h('a', { class: 'btn ghost', href: '#' + doc.id, text: doc.title + ' (archivo)' })] : []);
   if (acts.length) page.appendChild(h('div', { class: 'actions' }, acts));
   const content = h('div', { class: 'content' });
@@ -553,4 +573,60 @@ async function openVT() {
   draw();
 }
 
-export { desdeArchivo, fichaDe, viewFicha };
+/* ---------- a ready-made covenant: one of the book's example situations (its Boons and Hooks), the core book's
+   resources for a weak, medium or powerful covenant (its Build Points) and the season; then the other sheets are
+   generated as with «Generar desde la creación» (inhabitants, aura, finances, treasury) */
+async function aplicaPregen(o) {
+  await cargar();
+  const f = fichaDe(), sit = o.sit === '' || o.sit == null ? null : DAT.situaciones[Number(o.sit)], paq = PAQUETES[o.nivel] || null;
+  if (sit) {
+    f.vt = [];
+    sit.vt.forEach(x => { for (let i = 0; i < (x.x || 1); i++) f.vt.push(Object.assign({ id: x.id }, x.nota ? { nota: x.nota } : {}, x.tipo ? { tipo: x.tipo, valor: x.valor } : {})); });
+    if (!String(f.notas || '').trim()) f.notas = 'Situación del libro: ' + sit.n + '. ' + sit.d;
+  }
+  if (paq) { f.pc = paq.pc.map(r => r.slice()); f.poder = paq.poder; }
+  if (o.estacion) f.estacion = o.estacion;
+  const vtE = f.vt.map(p => ({ id: p.id, tipo: tipoDe(p), valor: valorDe(p), cat: (ent(p) || {}).cat }));
+  const que = { hab: true, aura: true, fin: true, tes: true };
+  const hecho = generar(f, vtE, que);
+  const extra = que._aura != null && que._aura !== sagaAura() ? { aura: que._aura } : null;
+  return guarda(f, extra, 'Alianza pregenerada' + (sit ? ': ' + sit.n : '') + (paq ? ', recursos ' + paq.n.toLowerCase() : '') + (hecho.length ? ' (' + hecho.join(', ') + ')' : ''));
+}
+function pregenPendiente() {
+  let o = null;
+  try { o = JSON.parse(sessionStorage.getItem(PREGEN_KEY) || 'null'); } catch (e) { o = null; }
+  const W = window.EM_WEB;
+  if (!o || !W || !W.saga || o.saga !== W.saga.id || S.owner !== true || !S.seen.estado || !S.db) return;
+  try { sessionStorage.removeItem(PREGEN_KEY); } catch (e) { /* nothing to remove */ }
+  if (guardada()) return;
+  aplicaPregen(o).catch(() => toast('No se ha podido crear la alianza pregenerada: hazlo con «Alianza pregenerada».'));
+}
+async function openPregen() {
+  if (S.owner !== true) return;
+  try { await cargar(); } catch (e) { toast('No se han podido cargar los datos de «Alianzas»: prueba otra vez.'); return; }
+  const o = { sit: '', nivel: 'debil', estacion: fichaDe().estacion || 'Primavera' };
+  const txt = h('p', { class: 'fh' });
+  const draw = () => {
+    const s = o.sit === '' ? null : DAT.situaciones[Number(o.sit)];
+    txt.textContent = (s ? s.d + ' ' : 'Sin situación: no se cambian las Ventajas y Trabas. ') + (PAQUETES[o.nivel] ? 'Recursos del libro básico para una alianza ' + PAQUETES[o.nivel].n.toLowerCase() + '.' : 'Sin recursos: no se cambia el reparto de Puntos de Construcción.');
+  };
+  const body = [h('p', { class: 'fh', text: 'Una alianza hecha: una situación de ejemplo de «Alianzas» (sus Ventajas y Trabas, compensadas) y los recursos de partida del libro básico. Después se generan los habitantes, el aura, las finanzas y la tesorería con los personajes de la saga. Todo se puede cambiar luego.' }),
+    field('Situación', sel([['', '— Ninguna —']].concat(DAT.situaciones.map((s, i) => [String(i), s.n])), o.sit, v => { o.sit = v; draw(); })),
+    h('div', { class: 'fld-row' }, [field('Recursos', sel([['', '— Ninguno —']].concat(Object.entries(PAQUETES).map(([k, p]) => [k, p.n])), o.nivel, v => { o.nivel = v; draw(); })),
+      field('Estación', sel(['Primavera', 'Verano', 'Otoño', 'Invierno'], o.estacion, v => { o.estacion = v; }))]),
+    txt];
+  draw();
+  const lleno = fichaDe().vt.length || fichaDe().pc.length;
+  if (lleno) body.push(h('p', { class: 'note warn', text: 'La ficha ya tiene Ventajas y Trabas o reparto: se sustituyen por los de la alianza pregenerada. Lo demás se queda, y se añade lo que falte.' }));
+  const save = h('button', { type: 'button', class: 'btn' }, 'Crear la alianza');
+  const close = openModal('Alianza pregenerada', body, [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
+  save.addEventListener('click', async () => {
+    if (o.sit === '' && !o.nivel) { toast('Elige una situación, unos recursos o las dos cosas.'); return; }
+    save.disabled = true;
+    const ok = await aplicaPregen(o);
+    save.disabled = false;
+    if (ok) close();
+  });
+}
+
+export { desdeArchivo, fichaDe, PREGEN_KEY, viewFicha };

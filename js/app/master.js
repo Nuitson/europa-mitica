@@ -11,6 +11,8 @@ import { GENERO_TXT } from './creation/rules.js';
 import { masterTribunales } from './saga/covenant.js';
 import { borrarPj } from './saga/pjfile.js';
 import { cargarAstro, cielo, cuando, fechaError, hora, MESES } from './astro.js';
+import { contabilidadSec } from './saga/alianzahojas.js';
+import { viewGaleria } from './saga/galeria.js';
 
 /* ================================================================== PANTALLA DEL MÁSTER
    Solo para el máster (quien es máster de la saga). El aura de la escena —reino y nivel— cambia los totales de lanzamiento
@@ -20,7 +22,7 @@ import { cargarAstro, cielo, cuando, fechaError, hora, MESES } from './astro.js'
    de personalidad, virtudes y defectos de cualquier personaje, y sus hechizos con el aura elegida. */
 const MST = { tipo: null, nivel: null, lugar: null, redraw: null };
 
-const M_TABS = [['escena', 'Escena'], ['tribunales', 'Tribunales'], ['formulas', 'Fórmulas'], ['saga', 'La saga en la web'], ['homebrew', 'Homebrew'], ['libros', 'Libros', 'dev']];
+const M_TABS = [['escena', 'Escena'], ['galeria', 'Galería de la sesión'], ['tribunales', 'Tribunales'], ['formulas', 'Fórmulas'], ['saga', 'La saga en la web'], ['homebrew', 'Homebrew'], ['libros', 'Libros', 'dev']];
 /* «dev»: only for the developers of the web (accounts with the administrator level) */
 const isDev = () => !!(window.EM_WEB && window.EM_WEB.user && window.EM_WEB.user.admin);
 const mTabs = () => M_TABS.filter(t => t[2] !== 'dev' || isDev());
@@ -46,7 +48,8 @@ function viewMaster(tab) {
     content.appendChild(h('p', { class: 'note', text: window.EM_WEB.offline ? 'Sin conexión: la pantalla del máster necesita el servidor de la saga.' : S.owner == null && S.db ? 'Comprobando quién eres…' : 'Esta pantalla es solo para el máster: entra en la saga con el código de máster.' }));
     return;
   }
-  if (cur === 'saga') { content.appendChild(masterWeb()); return; }
+  if (cur === 'saga') { content.appendChild(contabilidadSec()); content.appendChild(masterWeb()); return; }
+  if (cur === 'galeria') { viewGaleria(content); return; }
   if (cur === 'homebrew') { content.appendChild(masterHomebrew()); content.appendChild(masterHbContent()); return; }
   if (cur === 'libros') { content.appendChild(masterLibros()); return; }
   if (cur === 'tribunales') { content.appendChild(masterTribunales()); return; }

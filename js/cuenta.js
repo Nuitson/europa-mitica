@@ -209,6 +209,13 @@ function crear(ctx) {
       const est = el('select', { id: 's-est', 'aria-label': 'Estación' }, SEASONS.map((s, i) => el('option', { value: String(i + 1), text: s })));
       const anio = el('input', { id: 's-anio', type: 'number', min: '600', max: '1600', value: '1220', inputmode: 'numeric', 'aria-label': 'Año' });
       const aura = el('input', { id: 's-aura', type: 'number', min: '0', max: '10', value: '3', inputmode: 'numeric' });
+      // a ready-made covenant: one of the example situations of «Alianzas» (in the order of data/alianza.json) and the core
+      // book's resources; it is made the first time the master opens the covenant's sheet (saga/alianza.js)
+      const SITS = ['Agentes Quaesitoriales', 'Alianza Itinerante', 'Aventurera', 'Campamento Militar', 'Dedicada', 'Eclesiástica', 'Expedicionaria', 'Localización Poderosa',
+        'Lugar de Adoración', 'Mercado Hermético', 'Pleno Verano', 'Poder Otoñal', 'Primavera en la Arboleda', 'Reliquia Romana', 'Ruinas Invernales', 'Señor Mundano', 'Superviviente', 'Urbana'];
+      const sit = el('select', { id: 's-sit' }, [el('option', { value: '', text: 'Ninguna: la crearé yo' })].concat(SITS.map((n, i) => el('option', { value: String(i), text: n }))));
+      const niv = el('select', { id: 's-niv', 'aria-label': 'Recursos de la alianza' }, [['debil', 'Débil (200 puntos)'], ['media', 'Media (800 puntos)'], ['poderosa', 'Poderosa (2000 puntos)'], ['', 'Sin recursos']]
+        .map(([v, t]) => el('option', { value: v, text: t })));
       const go = el('button', { type: 'submit', class: 'gbtn', text: 'Crear la saga' });
       const back = el('button', { type: 'button', class: 'glink', text: 'Volver', onclick: pinta });
       const form = el('form', { class: 'gate-form gate-plain', novalidate: true }, [
@@ -218,11 +225,17 @@ function crear(ctx) {
         el('div', { class: 'gate-row' }, [
           el('div', { class: 'gate-fld' }, [el('span', { class: 'gate-lab', text: 'Primera estación' }), el('div', { class: 'gate-pair' }, [est, anio])]),
           fld('s-aura', 'Aura de la alianza', aura)]),
+        el('div', { class: 'gate-row' }, [fld('s-sit', 'Alianza pregenerada', sit), fld('s-niv', 'Recursos', niv)]),
+        el('p', { class: 'gate-hint', text: 'Si eliges una, la alianza empieza con las Ventajas y Trabas de esa situación de «Alianzas» y los recursos del libro básico, y luego la cambias a tu gusto en su ficha.' }),
         err, el('div', { class: 'gate-act' }, [go, back])]);
       enviar(form, go, err, 'Creando…', async () => {
         if (nombre.value.trim().length < 3) { nombre.focus(); throw new Error('Ponle un nombre a la saga.'); }
         const r = await api('crear', { token: ses.token, nombre: nombre.value, alianza: alianza.value, est: Number(est.value), anio: Number(anio.value), aura: Number(aura.value) });
         ses.perfil = r.perfil;
+        if (sit.value !== '' || niv.value) {
+          try { sessionStorage.setItem('em:pregen', JSON.stringify({ saga: r.saga.id, sit: sit.value, nivel: niv.value, estacion: SEASONS[Number(est.value) - 1] })); } catch (e) { /* without storage it is made from its sheet */ }
+          location.hash = '#alianza--propia';
+        }
         ctx.openSaga(ses, r.saga.id);
       });
       panel.appendChild(form);

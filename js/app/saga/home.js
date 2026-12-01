@@ -7,6 +7,7 @@ import { monogram, pjsSorted, sagaChanged, statusNote } from './core.js';
 import { hbActive, hbSync, hbTitle } from './homebrew.js';
 import { auraNow, auraTxt, canWrite, currentRaw, curSeason, entriesOf, numv, skey, sname } from './rules.js';
 import { openTesEditor, openVisEditor, tesMiniTable } from './seasons.js';
+import { galeriaFlotante } from './galeria.js';
 
 /* ---------- side panel, home and live figures on the Excel pages */
 const SVG = {
@@ -32,6 +33,8 @@ function sagaDocs() {
   return { pj: all.filter(d => d.kind === 'personaje'), cov: all.filter(d => d.kind !== 'personaje').sort((a, b) => rank(a) - rank(b)) };
 }
 function renderSagaSide() {
+  // the session's gallery floats over every page of the saga (saga/galeria.js)
+  galeriaFlotante();
   const box = document.getElementById('sagaside'), mbox = document.getElementById('masterside');
   if (!box) return;
   box.innerHTML = '';

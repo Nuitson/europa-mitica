@@ -1,0 +1,204 @@
+/* La galería de la sesión: el máster pone en ella los personajes (y lugares) que salen en la sesión de juego, cada uno con
+   su nombre y sus fotos, y decide cuáles ven los jugadores. Se guarda en saga/estado → galeria; las fotos, como los
+   retratos (retratos/{id}).
+   - El máster la lleva en su pantalla, pestaña «Galería de la sesión», que puede abrir en otra ventana del navegador.
+   - Todos la ven en una ventana flotante sobre la página: se mueve arrastrando su cabecera, cambia de tamaño desde la
+     esquina y se oculta en una pestañita; cuando el máster cambia algo, la pestañita avisa. El sitio y el tamaño los
+     recuerda cada navegador. Los cambios llegan con la sincronización de la saga (cada pocos segundos). */
+import { h, load, store } from '../base.js';
+import { lightbox, zoomImg } from '../blocks.js';
+import { KEYP, S } from './state.js';
+import { confirmButton, dbWrite, field, inp, pjsSorted, shrinkImage, toast } from './core.js';
+import { canWrite } from './rules.js';
+import { writeEstado } from './seasons.js';
+
+const IMG_MAX = 1280;
+const SUBIDAS = {};   // the photos just uploaded, until the saga's data brings them
+const fotoSrc = id => SUBIDAS[id] || window.EM_WEB.blobUrl(id) || null;
+const nuevoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+function galeria() {
+  const g = (S.estado && S.estado.galeria) || {};
+  return { activa: !!g.activa, cambio: g.cambio || 0, items: Array.isArray(g.items) ? g.items.filter(x => x && x.id) : [] };
+}
+// the photos of one: its own, and the portrait of the saga's character it is
+function fotosDe(x) {
+  const out = (x.fotos || []).map(f => f && f.id && fotoSrc(f.id)).filter(Boolean);
+  const pj = x.pj && S.pj[x.pj];
+  const ret = pj && pj.retrato && pj.retrato.id ? window.EM_WEB.blobUrl(pj.retrato.id) : null;
+  return ret ? [ret].concat(out) : out;
+}
+async function guarda(g, msg) {
+  return writeEstado({ galeria: { activa: !!g.activa, cambio: Date.now(), items: g.items.map(x => {
+    const o = { id: x.id, n: String(x.n || '').trim() || 'Sin nombre', ver: x.ver !== false, fotos: (x.fotos || []).filter(f => f && f.id).map(f => ({ id: f.id })) };
+    if (String(x.sub || '').trim()) o.sub = String(x.sub).trim();
+    if (x.pj) o.pj = x.pj;
+    return o;
+  }) } }, msg);
+}
+async function subir(file) {
+  const small = await shrinkImage(file, IMG_MAX);
+  const up = () => (small ? S.assets.upload(small, { type: 'image/jpeg' }) : S.assets.upload(file));
+  let r;
+  try { r = await up(); } catch (e) { if (e && e.code === 'store_unavailable') r = await up(); else throw e; }
+  SUBIDAS[r.id] = r.url;
+  return { id: r.id };
+}
+// a photo no one else uses (the gallery, the chronicle, a portrait) goes away with it
+function fotoLibre(id, g) {
+  if (g.items.some(x => (x.fotos || []).some(f => f.id === id))) return false;
+  if (Object.values(S.cro || {}).some(c => c && c.img && c.img.id === id)) return false;
+  return !Object.values(S.pj || {}).some(p => p && p.retrato && p.retrato.id === id);
+}
+async function subirFotos(files, x) {
+  const ok = [];
+  for (const f of files) {
+    if (!/^image\//.test(f.type)) continue;
+    try { toast('Subiendo ' + f.name + '…'); ok.push(await subir(f)); } catch (e) { toast('No se ha podido subir ' + f.name + '.'); }
+  }
+  x.fotos = (x.fotos || []).concat(ok);
+  return ok.length;
+}
+
+/* ---------- the master's window */
+function viewGaleria(content) {
+  const g = galeria(), can = canWrite() && S.owner === true;
+  content.appendChild(h('p', { class: 'doc-blurb', text: 'Los personajes y lugares de la sesión, con su nombre y sus fotos. Los que marques como visibles les salen a los jugadores en una ventana flotante, que pueden mover, cambiar de tamaño u ocultar.' }));
+  const activa = h('input', { type: 'checkbox', checked: g.activa ? true : null, disabled: can ? null : true });
+  activa.addEventListener('change', async () => { g.activa = activa.checked; if (!(await guarda(g, g.activa ? 'La galería se ve' : 'Galería oculta a los jugadores'))) activa.checked = !activa.checked; });
+  const otra = h('button', { type: 'button', class: 'btn ghost', onclick: () => {
+    const w = window.open(location.href.split('#')[0] + '#master--galeria', 'em-galeria', 'width=1100,height=820');
+    if (!w) toast('El navegador no ha dejado abrir otra ventana: permite las ventanas emergentes de esta web.');
+  } }, 'Abrir en otra ventana');
+  content.appendChild(h('div', { class: 'actions gal-top' }, [h('label', { class: 'chk gal-activa' }, [activa, h('span', { text: 'Mostrar la galería a los jugadores' })]), otra]));
+  if (!can) return;
+  // add: one of the saga's characters, or someone (or somewhere) with a name and photos
+  const pjs = pjsSorted(true).filter(p => !g.items.some(x => x.pj === p._id || x.pj === p.id));
+  const pjSel = h('select', { 'aria-label': 'Personaje de la saga' }, [h('option', { value: '', text: 'Personaje de la saga…' })].concat(pjs.map(p => h('option', { value: p._id || p.id, text: p.nombre }))));
+  const addPj = h('button', { type: 'button', class: 'btn ghost', onclick: async () => {
+    const id = pjSel.value, pj = S.pj[id];
+    if (!pj) { pjSel.focus(); return; }
+    g.items.push({ id: nuevoId(), n: pj.nombre, pj: id, ver: true, fotos: [] });
+    await guarda(g, pj.nombre + ' en la galería');
+  } }, 'Añadir');
+  const nIn = h('input', { type: 'text', placeholder: 'Nombre: el barón de Jaca, la posada…', 'aria-label': 'Nombre', maxlength: '80' });
+  const subIn = h('input', { type: 'text', placeholder: 'Quién es (opcional)', 'aria-label': 'Quién es', maxlength: '120' });
+  const fotosIn = h('input', { type: 'file', accept: 'image/*', multiple: true, 'aria-label': 'Fotos' });
+  const addNuevo = h('button', { type: 'button', class: 'btn', onclick: async () => {
+    const n = nIn.value.trim();
+    if (!n) { nIn.focus(); toast('Ponle un nombre.'); return; }
+    addNuevo.disabled = true;
+    const x = { id: nuevoId(), n: n, sub: subIn.value.trim(), ver: true, fotos: [] };
+    await subirFotos([...(fotosIn.files || [])], x);
+    g.items.push(x);
+    const ok = await guarda(g, n + ' en la galería');
+    addNuevo.disabled = false;
+    if (ok) { nIn.value = ''; subIn.value = ''; fotosIn.value = ''; }
+  } }, 'Añadir a la galería');
+  content.appendChild(h('section', { class: 'gal-add' }, [h('h3', { text: 'Añadir' }),
+    h('div', { class: 'gal-row' }, [pjSel, addPj]),
+    h('div', { class: 'gal-row' }, [nIn, subIn]),
+    h('div', { class: 'gal-row' }, [field('Fotos', fotosIn), addNuevo])]));
+  // the list
+  if (!g.items.length) { content.appendChild(h('p', { class: 'note', text: 'La galería está vacía.' })); return; }
+  content.appendChild(h('h3', { text: 'En la galería · ' + g.items.length }));
+  const ul = h('ul', { class: 'gal-list' });
+  g.items.forEach((x, i) => {
+    const fotos = fotosDe(x), propias = (x.fotos || []).filter(f => f && f.id);
+    const ver = h('input', { type: 'checkbox', checked: x.ver !== false ? true : null });
+    ver.addEventListener('change', async () => { x.ver = ver.checked; await guarda(g, x.n + (x.ver ? ': la ven los jugadores' : ': oculto a los jugadores')); });
+    const mas = h('input', { type: 'file', accept: 'image/*', multiple: true, 'aria-label': 'Añadir fotos a ' + x.n });
+    mas.addEventListener('change', async () => { const n = await subirFotos([...(mas.files || [])], x); mas.value = ''; if (n) await guarda(g, n + (n === 1 ? ' foto añadida' : ' fotos añadidas') + ' a ' + x.n); });
+    const mueve = d => async () => { const j = i + d; if (j < 0 || j >= g.items.length) return; [g.items[i], g.items[j]] = [g.items[j], g.items[i]]; await guarda(g, 'Orden cambiado'); };
+    const nombre = inp(x.n, v => { x.n = v; }, { 'aria-label': 'Nombre', class: 'gal-n' });
+    const sub = inp(x.sub || '', v => { x.sub = v; }, { 'aria-label': 'Quién es', placeholder: 'Quién es', class: 'gal-sub' });
+    [nombre, sub].forEach(el => el.addEventListener('change', () => guarda(g, 'Galería guardada')));
+    ul.appendChild(h('li', { class: 'gal-it' + (x.ver === false ? ' oculto' : '') }, [
+      h('div', { class: 'gal-fotos' }, fotos.length ? fotos.map((src, k) => {
+        const img = zoomImg(h('img', { src: src, alt: x.n + (fotos.length > 1 ? ', foto ' + (k + 1) : ''), loading: 'lazy' }), src);
+        const f = propias[k - (fotos.length - propias.length)];
+        return h('span', { class: 'gal-f' }, [img, f ? h('button', { type: 'button', class: 'gal-fx', title: 'Quitar esta foto', 'aria-label': 'Quitar la foto ' + (k + 1) + ' de ' + x.n, onclick: async () => {
+          x.fotos = propias.filter(y => y !== f);
+          const ok = await guarda(g, 'Foto quitada');
+          if (ok && fotoLibre(f.id, g)) dbWrite(() => S.db.doc(f.id).delete(), null);
+        } }, '×') : null]);
+      }) : [h('span', { class: 'gal-sin', text: 'Sin fotos' })]),
+      h('div', { class: 'gal-b' }, [nombre, sub, x.pj ? h('small', { class: 'fh', text: 'Personaje de la saga: su retrato va primero.' }) : null,
+        h('div', { class: 'gal-ctl' }, [h('label', { class: 'chk' }, [ver, h('span', { text: 'Visible' })]),
+          h('button', { type: 'button', class: 'lnk', 'aria-label': 'Subir ' + x.n, disabled: i ? null : true, onclick: mueve(-1) }, '↑'),
+          h('button', { type: 'button', class: 'lnk', 'aria-label': 'Bajar ' + x.n, disabled: i < g.items.length - 1 ? null : true, onclick: mueve(1) }, '↓'),
+          h('label', { class: 'lnk gal-mas' }, [document.createTextNode('Añadir fotos'), mas]),
+          confirmButton('Quitar', 'Pulsa otra vez para quitarlo', async () => {
+            g.items.splice(i, 1);
+            const ok = await guarda(g, x.n + ' fuera de la galería');
+            if (ok) propias.forEach(f => { if (fotoLibre(f.id, g)) dbWrite(() => S.db.doc(f.id).delete(), null); });
+          })])])]));
+  });
+  content.appendChild(ul);
+}
+
+/* ---------- the floating window, for everyone in the saga */
+const POS_KEY = KEYP + 'galeria-pos', OCULTA_KEY = KEYP + 'galeria-oculta';
+let FLOT = null, FIRMA = '';
+function galeriaFlotante() {
+  const g = galeria(), items = g.items.filter(x => x.ver !== false);
+  const on = !!(S.db && g.activa && items.length && !(window.EM_WEB && window.EM_WEB.guest));
+  if (!on) { if (FLOT) FLOT.root.hidden = true; return; }
+  if (!FLOT) FLOT = crear();
+  FLOT.root.hidden = false;
+  // hidden by this player: the tab, which says when the master has changed something since
+  const oculta = Number(load(OCULTA_KEY) || 0);
+  const plegada = oculta > 0;
+  FLOT.panel.hidden = plegada;
+  FLOT.tab.hidden = !plegada;
+  FLOT.tab.classList.toggle('nuevo', plegada && g.cambio > oculta);
+  FLOT.tabN.textContent = String(items.length);
+  const firma = JSON.stringify(items.map(x => [x.n, x.sub, fotosDe(x)]));
+  if (firma === FIRMA) return;
+  FIRMA = firma;
+  FLOT.titulo.textContent = 'Galería de la sesión · ' + items.length;
+  FLOT.body.replaceChildren(...items.map(x => {
+    const fotos = fotosDe(x);
+    const principal = fotos[0] ? zoomImg(h('img', { src: fotos[0], alt: x.n, loading: 'lazy' }), fotos[0]) : h('span', { class: 'gf-sin', 'aria-hidden': 'true', text: x.n.slice(0, 1).toUpperCase() });
+    return h('figure', { class: 'gf-it' }, [h('div', { class: 'gf-img' }, principal),
+      fotos.length > 1 ? h('div', { class: 'gf-mas' }, fotos.slice(1).map((src, k) => h('button', { type: 'button', 'aria-label': 'Ver la foto ' + (k + 2) + ' de ' + x.n, onclick: () => lightbox(src) }, h('img', { src: src, alt: '', loading: 'lazy' })))) : null,
+      h('figcaption', null, [h('b', { text: x.n }), x.sub ? h('small', { text: x.sub }) : null])]);
+  }));
+}
+function crear() {
+  const titulo = h('span', { class: 'gf-t' });
+  const ocultar = h('button', { type: 'button', class: 'gf-btn', title: 'Ocultar la galería', 'aria-label': 'Ocultar la galería' }, '–');
+  const head = h('div', { class: 'gf-h' }, [titulo, ocultar]);
+  const body = h('div', { class: 'gf-b' });
+  const panel = h('section', { class: 'gf-panel', role: 'dialog', 'aria-label': 'Galería de la sesión' }, [head, body]);
+  const tabN = h('span', { class: 'gf-n' });
+  const tab = h('button', { type: 'button', class: 'gf-tab', 'aria-label': 'Mostrar la galería de la sesión' }, [document.createTextNode('Galería'), tabN]);
+  const root = h('div', { class: 'gf-root' }, [panel, tab]);
+  document.body.appendChild(root);
+  ocultar.addEventListener('click', () => { store(OCULTA_KEY, String(galeria().cambio || Date.now())); galeriaFlotante(); tab.focus(); });
+  tab.addEventListener('click', () => { store(OCULTA_KEY, null); galeriaFlotante(); ocultar.focus(); });
+  // where it was and how big, in this browser
+  try { const p = JSON.parse(load(POS_KEY) || 'null'); if (p) { Object.assign(panel.style, { left: p.x + 'px', top: p.y + 'px', right: 'auto', bottom: 'auto', width: p.w + 'px', height: p.h + 'px' }); } } catch (e) { /* the default place */ }
+  const guardaPos = () => { const r = panel.getBoundingClientRect(); if (r.width) store(POS_KEY, JSON.stringify({ x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) })); };
+  const dentro = () => {
+    const r = panel.getBoundingClientRect(), W = window.innerWidth, H = window.innerHeight;
+    const x = Math.min(Math.max(0, r.left), Math.max(0, W - 80)), y = Math.min(Math.max(0, r.top), Math.max(0, H - 40));
+    Object.assign(panel.style, { left: x + 'px', top: y + 'px', right: 'auto', bottom: 'auto' });
+  };
+  // dragged by its head
+  head.addEventListener('pointerdown', e => {
+    if (e.target.closest('button')) return;
+    const r = panel.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top;
+    head.setPointerCapture(e.pointerId);
+    const move = ev => { Object.assign(panel.style, { left: (ev.clientX - dx) + 'px', top: (ev.clientY - dy) + 'px', right: 'auto', bottom: 'auto' }); };
+    const up = () => { head.removeEventListener('pointermove', move); head.removeEventListener('pointerup', up); dentro(); guardaPos(); };
+    head.addEventListener('pointermove', move);
+    head.addEventListener('pointerup', up);
+  });
+  // resized from its corner (CSS resize): kept when it stops changing
+  let t = null;
+  if (window.ResizeObserver) new ResizeObserver(() => { clearTimeout(t); t = setTimeout(guardaPos, 300); }).observe(panel);
+  window.addEventListener('resize', () => { if (!panel.hidden) dentro(); });
+  return { root: root, panel: panel, body: body, titulo: titulo, tab: tab, tabN: tabN };
+}
+
+export { galeriaFlotante, viewGaleria };

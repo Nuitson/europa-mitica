@@ -13,7 +13,7 @@ import { h, norm, R } from '../base.js';
 import { S, SEASONS } from './state.js';
 import { field, inp, openModal, sel, toast } from './core.js';
 import { canWrite, curSeason, numv, sagaAura, skey, sname } from './rules.js';
-import { openTesEditor, tesMiniTable, writeEstado } from './seasons.js';
+import { contabilidad, lsd, openTesEditor, tesMiniTable, writeEstado } from './seasons.js';
 import { labCalc, labData } from './laboratory.js';
 
 /* ---------- the inhabitants */
@@ -314,7 +314,10 @@ function generar(f, vt, que) {
 const k2 = s => norm(s).replace(/[^a-z0-9]+/g, ' ').trim();
 
 /* ---------- the pages */
-const libras = x => (Math.round(x * 100) / 100).toLocaleString('es-ES', { maximumFractionDigits: 2 });
+// in pounds with two decimals; with the very complex accounting, in pounds, shillings and pence
+const num = x => (Math.round(x * 100) / 100).toLocaleString('es-ES', { maximumFractionDigits: 2 });
+const libras = x => (contabilidad() === 'compleja' ? lsd(x) : num(x));
+const unidad = t => (contabilidad() === 'compleja' ? t.replace(/^libras ?/, '') : t);   // «2 £ 5 s» already says it is money
 function grid(head, body, cls) { return R.grid({ head: head, body: body, cls: cls || '' }); }
 function viewHabitantes(content, f, can, editar) {
   const c = calcHab(f), hb = f.hab;
@@ -352,29 +355,74 @@ function viewAura(content, f) {
   content.appendChild(R.chart({ kind: 'step', x: H.map(x => String(x.a)), series: [{ n: 'Nivel actual', v: H.map(x => numv(x.act !== '' && x.act != null ? x.act : x.base)) }], y: 'Nivel del aura', cap: 'Evolución del aura', ymin: 0 }));
   content.appendChild(grid(['Año', 'Nivel base', 'Nivel actual', 'Peones gastados', 'Modificador', 'Resultado', 'Dados de pifia'], H.map(x => [x.a, x.base, x.act, x.peones, x.mod, x.res, x.pifia].map(v => String(v == null ? '' : v)))));
 }
+/* the three ways to keep the accounts (Covenants, section 5): the master's choice, in saga/estado → contabilidad */
+const MODOS = [
+  ['ninguna', 'Simple: sin contabilidad', 'No se llevan cuentas: el narrador decide cuándo sobra o falta dinero y lo apunta en la tesorería. Va bien con alianzas muy ricas o sagas fantásticas; cuidado con que no parezca que hay fondos ilimitados.'],
+  ['estandar', 'Estándar', 'La del libro: los ingresos de las fuentes y los gastos anuales por categorías, en libras enteras, calculados con los puntos de habitantes, de laboratorio y de armas.'],
+  ['compleja', 'Compleja: hasta el último penique', 'Como la estándar y, además, cada gasto e ingreso se apunta al detalle, en libras, chelines y peniques y con su categoría; las cuentas del año se comparan con lo previsto. Para alianzas muy pobres o sagas mundanas o comerciales.']];
+function contabilidadSec() {
+  const cur = contabilidad();
+  const sec = h('section', { class: 'm-sec', 'aria-labelledby': 'm-cont-h' }, [h('h2', { class: 'm-h', id: 'm-cont-h', text: 'Contabilidad de la alianza' }),
+    h('p', { class: 'doc-blurb', text: '«Alianzas» (sección 5: Riqueza y pobreza) trae las cuentas estándar y dos opciones: sin contabilidad o con una contabilidad extremadamente compleja. Elige cómo las lleváis; cambia la pestaña Finanzas de la ficha de la alianza y los movimientos de tesorería.' })]);
+  const box = h('div', { class: 'cont-modos', role: 'radiogroup', 'aria-labelledby': 'm-cont-h' });
+  MODOS.forEach(([k, t, d]) => {
+    const r = h('input', { type: 'radio', name: 'cont-modo', value: k, checked: k === cur ? true : null, disabled: canWrite() ? null : true });
+    r.addEventListener('change', async () => { if (r.checked && !(await writeEstado({ contabilidad: k }, 'Contabilidad: ' + t.toLowerCase()))) r.checked = false; });
+    box.appendChild(h('label', { class: 'cont-modo' + (k === cur ? ' on' : '') }, [r, h('span', null, [h('b', { text: t }), h('small', { text: d })])]));
+  });
+  sec.appendChild(box);
+  return sec;
+}
 function viewFinanzas(content, f, vt) {
   labData();
-  const c = calcFin(f, calcHab(f), vt), saldo = (movimientos(f).slice(-1)[0] || { saldo: 0 }).saldo;
-  content.appendChild(R.stats({ items: [{ l: 'Ingresos', v: libras(c.ingresos), s: 'libras al año' }, { l: 'Gastos', v: libras(c.bruto), s: 'antes del ahorro' }, { l: 'Gastos totales', v: libras(c.total), s: 'tras el ahorro de costes' },
-    { l: 'Balance', v: libras(c.balance), s: 'libras al año' }, { l: 'Tesorería', v: libras(saldo), s: 'libras' }] }));
-  content.appendChild(R.stats({ items: [{ l: 'Puntos de habitantes', v: String(calcHab(f).ph) }, { l: 'Puntos de laboratorios', v: libras(c.plab) }, { l: 'Puntos de armas y armaduras', v: String(c.parmas) }, { l: 'Ahorro de costes', v: '−' + libras(c.ahorrado) }] }));
+  const modo = contabilidad();
+  const saldo0 = (movimientos(f).slice(-1)[0] || { saldo: 0 }).saldo;
+  content.appendChild(h('p', { class: 'fh cont-aviso' }, [h('b', { text: 'Contabilidad: ' + MODOS.find(m => m[0] === modo)[1] + '. ' }),
+    document.createTextNode(S.owner === true ? 'Se cambia en la pantalla del máster, pestaña «La saga en la web».' : 'La elige el máster.')]));
+  // without accounting: only the treasury, and the surpluses or deficits the storyguide puts in
+  if (modo === 'ninguna') {
+    content.appendChild(R.stats({ items: [{ l: 'Tesorería', v: libras(saldo0), s: unidad('libras') }] }));
+    content.appendChild(h('p', { class: 'note', text: 'Sin contabilidad: no se calculan ingresos ni gastos. Cuando el narrador decida que hay un excedente o un déficit, se apunta como un movimiento de tesorería.' }));
+    if (canWrite()) { const [ca, ce] = curSeason(); content.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', onclick: () => openTesEditor(null, ca, ce) }, 'Apuntar un excedente o un déficit'))); }
+    return;
+  }
+  const c = calcFin(f, calcHab(f), vt), saldo = saldo0;
+  content.appendChild(R.stats({ items: [{ l: 'Ingresos', v: libras(c.ingresos), s: unidad('libras al año') }, { l: 'Gastos', v: libras(c.bruto), s: 'antes del ahorro' }, { l: 'Gastos totales', v: libras(c.total), s: 'tras el ahorro de costes' },
+    { l: 'Balance', v: libras(c.balance), s: unidad('libras al año') }, { l: 'Tesorería', v: libras(saldo), s: unidad('libras') }] }));
+  content.appendChild(R.stats({ items: [{ l: 'Puntos de habitantes', v: String(calcHab(f).ph) }, { l: 'Puntos de laboratorios', v: num(c.plab) }, { l: 'Puntos de armas y armaduras', v: String(c.parmas) }, { l: 'Ahorro de costes', v: '−' + libras(c.ahorrado) }] }));
   content.appendChild(h('h3', { text: 'Fuentes de ingresos' }));
   if (f.fin.fuentes.length) content.appendChild(grid(['Fuente', 'Tipo', 'Detalle', 'Beneficio anual (libras)'], f.fin.fuentes.map(x => [x.n, x.tipo || '', x.det || '', libras(numv(x.libras))]).concat([['Total', '', '', libras(c.ingresos)]]), 'total'));
   else content.appendChild(h('p', { class: 'note', text: 'Sin fuentes de ingresos. Al crear la alianza tiene una Normal (unas 100 libras al año), que cambian Riquezas, Pobreza y Fuente de Ingresos Extra.' }));
   content.appendChild(h('h3', { text: 'Gastos anuales' }));
-  content.appendChild(grid(['Gasto', 'Regla', 'Puntos', 'Libras'], c.gastos.map(g => [g[0], g[1], g[2] === '' ? '' : libras(g[2]), libras(g[3])]).concat([['Total', '', '', libras(c.bruto)]]), 'total'));
+  content.appendChild(grid(['Gasto', 'Regla', 'Puntos', 'Libras'], c.gastos.map(g => [g[0], g[1], g[2] === '' ? '' : num(g[2]), libras(g[3])]).concat([['Total', '', '', libras(c.bruto)]]), 'total'));
   content.appendChild(h('h3', { text: 'Ahorro de costes' }));
   if (c.ahorro.length) content.appendChild(grid(['Concepto', 'Regla', 'Ahorro'], c.ahorro.map(a => [a[0], a[1], '−' + libras(a[2])]).concat([['Total', '', '−' + libras(c.ahorrado)]]), 'total'));
   else content.appendChild(h('p', { class: 'note', text: 'Sin ahorro: los jornaleros y los artesanos del censo, y los objetos y rituales mágicos, lo dan.' }));
-  const labs = f.fin.labs.map(l => { const p = labPts(l); return [l.n || (S.lab[l.id] || {}).n || 'Laboratorio', p.m != null ? (p.m > 0 ? '+' : '') + p.m : '', libras(p.pts), String(numv(l.uso) || 1), libras(p.pts * (numv(l.uso) || 1))]; });
+  const labs = f.fin.labs.map(l => { const p = labPts(l); return [l.n || (S.lab[l.id] || {}).n || 'Laboratorio', p.m != null ? (p.m > 0 ? '+' : '') + p.m : '', num(p.pts), String(numv(l.uso) || 1), num(p.pts * (numv(l.uso) || 1))]; });
   const armas = ARMAS.map(([k, n, cs]) => [n].concat([0, 1, 2].map(i => (cs[i] == null ? '—' : String(numv((f.fin.armas[k] || [])[i]) || 0) + ' × ' + cs[i]))).concat([String(cs.reduce((t, v, i) => t + (v ? v * (numv((f.fin.armas[k] || [])[i]) || 0) : 0), 0))]));
-  content.appendChild(R.cols({ items: [[{ t: 'h3', x: 'Puntos de laboratorio' }, labs.length ? { t: 'grid', head: ['Laboratorio', 'Mantenimiento', 'Puntos', 'Uso', 'Total'], body: labs.concat([['Total', '', '', '', libras(c.plab)]]), cls: 'narrow total' } : { t: 'p', x: 'Sin laboratorios.' }],
+  content.appendChild(R.cols({ items: [[{ t: 'h3', x: 'Puntos de laboratorio' }, labs.length ? { t: 'grid', head: ['Laboratorio', 'Mantenimiento', 'Puntos', 'Uso', 'Total'], body: labs.concat([['Total', '', '', '', num(c.plab)]]), cls: 'narrow total' } : { t: 'p', x: 'Sin laboratorios.' }],
     [{ t: 'h3', x: 'Puntos de armas y armaduras' }, { t: 'grid', head: ['Equipo'].concat(CALIDAD).concat(['Puntos']), body: armas.concat([['Total', '', '', '', String(c.parmas)]]), cls: 'narrow total' }]] }));
+  if (modo === 'compleja') cuentasDelAnio(content, c);
+}
+/* the very complex accounting: this year's movements by category, to the penny, against what the year was expected to cost */
+function cuentasDelAnio(content, c) {
+  const [ca] = curSeason();
+  const L = Object.keys(S.tes).map(id => Object.assign({ _id: id }, S.tes[id])).filter(m => Number(m.anio) === ca).sort((x, y) => skey(x.anio, x.est) - skey(y.anio, y.est));
+  content.appendChild(h('h3', { text: 'Cuentas de ' + ca }));
+  if (canWrite()) { const [, ce] = curSeason(); content.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', onclick: () => openTesEditor(null, ca, ce) }, 'Apuntar un gasto o un ingreso'))); }
+  if (!L.length) { content.appendChild(h('p', { class: 'note', text: 'Nada apuntado este año. Cada gasto e ingreso va con su categoría, en libras, chelines y peniques.' })); return; }
+  const previsto = new Map(c.gastos.map(g => [g[0], g[3]]));
+  const porCat = new Map();
+  L.forEach(m => { const k = m.cat || (numv(m.libras) > 0 ? 'Ingresos' : 'Sin categoría'); const x = porCat.get(k) || { n: 0, v: 0 }; x.n++; x.v += numv(m.libras); porCat.set(k, x); });
+  const body = [...porCat.entries()].sort((a, b) => a[1].v - b[1].v).map(([k, x]) => [k, String(x.n), lsd(x.v, true), previsto.has(k) ? '−' + lsd(previsto.get(k)) : k === 'Ingresos' ? lsd(c.ingresos, true) : '']);
+  const tot = L.reduce((t, m) => t + numv(m.libras), 0);
+  content.appendChild(grid(['Categoría', 'Movimientos', 'Este año', 'Previsto al año'], body.concat([['Total', String(L.length), lsd(tot, true), lsd(c.balance, true)]]), 'total'));
+  content.appendChild(tesMiniTable(L, true));
 }
 function viewTesoreria(content, f) {
   const L = movimientos(f), saldo = (L.slice(-1)[0] || { saldo: 0 }).saldo;
   const webN = Object.keys(S.tes).length;
-  content.appendChild(R.stats({ items: [{ l: 'Saldo actual', v: libras(saldo), s: 'libras de plata' }, { l: 'Movimientos', v: String(L.length), s: webN ? webN + ' de la web' : '' }] }));
+  content.appendChild(R.stats({ items: [{ l: 'Saldo actual', v: libras(saldo), s: unidad('libras de plata') || 'de plata' }, { l: 'Movimientos', v: String(L.length), s: webN ? webN + ' de la web' : '' }] }));
   if (canWrite()) { const [ca, ce] = curSeason(); content.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', onclick: () => openTesEditor(null, ca, ce) }, 'Añadir movimiento de tesorería'))); }
   if (!L.length) { content.appendChild(h('p', { class: 'note', text: 'Sin movimientos todavía.' })); return; }
   if (L.length > 1) content.appendChild(R.chart({ kind: 'line', x: L.map(m => String(m.anio || '')), series: [{ n: 'Saldo acumulado', v: L.map(m => m.saldo) }], y: 'Libras', cap: 'Saldo tras cada movimiento', zero: true }));
@@ -510,7 +558,7 @@ function viewHoja(tab, content, f, can, vt, guarda) {
   const acts = [];
   if (tab === 'habitantes') { if (can) acts.push(['Editar habitantes', () => editHabitantes(f, guarda)]); }
   if (tab === 'aura') { if (can) acts.push(['Editar el aura', () => editAura(f, guarda)]); }
-  if (tab === 'finanzas') { if (can) acts.push(['Editar las finanzas', () => editFinanzas(f, guarda, vt)]); }
+  if (tab === 'finanzas') { if (can && contabilidad() !== 'ninguna') acts.push(['Editar las finanzas', () => editFinanzas(f, guarda, vt)]); }
   if (tab === 'tesoreria') { if (can) acts.push(['Editar lo de antes de la web', () => editTesoreria(f, guarda)]); }
   if (can) acts.push(['Generar desde la creación', () => openGenerar(f, vt, guarda)]);
   if (acts.length) content.appendChild(h('div', { class: 'actions' }, acts.map(([t, fn], i) => h('button', { type: 'button', class: i ? 'btn ghost' : 'btn', onclick: fn }, t))));
@@ -520,4 +568,4 @@ function viewHoja(tab, content, f, can, vt, guarda) {
   else if (tab === 'tesoreria') viewTesoreria(content, f);
 }
 
-export { calcFin, calcHab, HOJAS, hojasDesdeArchivo, limpiaHojas, normalizaHojas, viewHoja };
+export { calcFin, calcHab, contabilidadSec, generar, HOJAS, hojasDesdeArchivo, limpiaHojas, normalizaHojas, viewHoja };

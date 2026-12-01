@@ -157,11 +157,29 @@ function visMiniTable(rows) {
   t.appendChild(tb);
   return h('div', { class: 'tw' }, t);
 }
+/* the covenant's accounting (Covenants, section 5): 'estandar', the book's rules in whole pounds; 'ninguna', the option
+   «sin contabilidad» (the storyguide puts in any surplus or deficit); 'compleja', the option «contabilidad extremadamente
+   compleja» (to the shilling and the penny, each movement with its category). The master chooses it (saga/estado) */
+const contabilidad = () => { const v = S.estado && S.estado.contabilidad; return v === 'ninguna' || v === 'compleja' ? v : 'estandar'; };
+// pounds, shillings and pence: 1 £ = 20 s = 240 d
+function aLsd(x) {
+  const n = Math.round(Math.abs(numv(x)) * 240);
+  return { neg: numv(x) < 0, l: Math.floor(n / 240), s: Math.floor((n % 240) / 12), d: n % 12 };
+}
+function lsd(x, conSigno) {
+  const v = aLsd(x), partes = [];
+  if (v.l || (!v.s && !v.d)) partes.push(v.l + ' £');
+  if (v.s) partes.push(v.s + ' s');
+  if (v.d) partes.push(v.d + ' d');
+  return (v.neg ? '−' : conSigno && numv(x) > 0 ? '+' : '') + partes.join(' ');
+}
+const libras = x => (contabilidad() === 'compleja' ? lsd(x, true) : signed(numv(x)) + ' £');
 function tesMiniTable(rows, withSeason) {
   const t = h('table', { class: 'mini' });
   const tb = h('tbody');
-  rows.forEach(v => tb.appendChild(h('tr', { 'data-k': 'tw.' + v._id }, [withSeason ? h('td', { class: 'nw', text: sname(v.anio, v.est) }) : null, h('td', { text: v.concepto || 'Movimiento' }),
-    h('td', { class: 'num ' + (numv(v.libras) < 0 ? 'neg' : 'pos'), text: signed(numv(v.libras)) + ' £' }),
+  rows.forEach(v => tb.appendChild(h('tr', { 'data-k': 'tw.' + v._id }, [withSeason ? h('td', { class: 'nw', text: sname(v.anio, v.est) }) : null,
+    h('td', null, [document.createTextNode(v.concepto || 'Movimiento'), v.cat && contabilidad() === 'compleja' ? h('small', { class: 'tes-cat', text: ' · ' + v.cat }) : null]),
+    h('td', { class: 'num ' + (numv(v.libras) < 0 ? 'neg' : 'pos'), text: libras(v.libras) }),
     canWrite() ? h('td', { class: 'act' }, h('button', { type: 'button', class: 'lnk', onclick: () => openTesEditor(v._id) }, 'Editar')) : null])));
   t.appendChild(tb);
   return h('div', { class: 'tw' }, t);
@@ -305,19 +323,33 @@ function openVisEditor(id, anio, est) {
     if (ok) { localPut('vis', ref.id, out); close(); }
   });
 }
+// the categories of a detailed account: the book's yearly expenses, the income and the rest
+const TES_CATS = ['Ingresos', 'Armas y armaduras', 'Consumibles', 'Edificios', 'Laboratorios', 'Materiales de escritura', 'Provisiones', 'Salarios', 'Diezmos e impuestos', 'Viajes', 'Libros', 'Gastos varios'];
 function openTesEditor(id, anio, est) {
   const ex = id ? S.tes[id] : null;
   const d = ex ? clone(ex) : { anio: anio, est: est, concepto: '', libras: '' };
-  const body = [seasonPicker(d), field('Movimiento', inp(d.concepto, v => { d.concepto = v; }, { placeholder: 'Balance de la estación, compra de libros…' })),
-    field('Libras de plata', inp(d.libras, v => { d.libras = v; }, { type: 'number', step: '0.01', inputmode: 'decimal' }), 'En negativo si es un gasto.')];
+  const body = [seasonPicker(d), field('Movimiento', inp(d.concepto, v => { d.concepto = v; }, { placeholder: 'Balance de la estación, compra de libros…' }))];
+  const compleja = contabilidad() === 'compleja';
+  if (compleja) {
+    // to the shilling and the penny, as income or expense, with its category
+    const v = aLsd(d.libras || 0);
+    d._signo = ex ? (v.neg ? '-' : '+') : '-'; d._l = v.l || ''; d._s = v.s || ''; d._d = v.d || '';
+    body.push(h('div', { class: 'fld-row tes-lsd' }, [field('Es un', sel([['+', 'Ingreso'], ['-', 'Gasto']], d._signo, x => { d._signo = x; })),
+      field('Libras', inp(d._l, x => { d._l = x; }, { type: 'number', min: '0', inputmode: 'numeric' })),
+      field('Chelines', inp(d._s, x => { d._s = x; }, { type: 'number', min: '0', max: '19', inputmode: 'numeric' })),
+      field('Peniques', inp(d._d, x => { d._d = x; }, { type: 'number', min: '0', max: '11', inputmode: 'numeric' }))]));
+    body.push(field('Categoría', inp(d.cat || '', x => { d.cat = x; }, { list: datalist('dl-tes-cat', TES_CATS), autocomplete: 'off', placeholder: 'Provisiones, Libros…' }), '1 libra = 20 chelines = 240 peniques.'));
+  } else body.push(field('Libras de plata', inp(d.libras, v => { d.libras = v; }, { type: 'number', step: '0.01', inputmode: 'decimal' }), 'En negativo si es un gasto.'));
   const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
   const actions = [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')];
   if (ex) actions.push(confirmButton('Borrar', 'Pulsa otra vez para borrar', async () => { if (await dbWrite(() => S.db.doc('tesoreria/' + id).delete(), 'Movimiento borrado')) { localDel('tes', id); close(); } }));
   const close = openModal(ex ? 'Movimiento de tesorería' : 'Nuevo movimiento de tesorería', body, actions);
   save.addEventListener('click', async () => {
-    const lb = toNum(d.libras);
-    if (!isFinite(lb) || !lb) { toast('Indica las libras del movimiento.'); return; }
+    const lb = compleja ? (d._signo === '+' ? 1 : -1) * Math.round((numv(d._l) + numv(d._s) / 20 + numv(d._d) / 240) * 1e6) / 1e6 : toNum(d.libras);
+    if (!isFinite(lb) || !lb) { toast('Indica ' + (compleja ? 'cuánto es' : 'las libras') + ' del movimiento.'); return; }
     const out = stamp({ anio: Number(d.anio), est: Number(d.est), concepto: String(d.concepto || '').trim() || 'Movimiento', libras: lb }, !ex);
+    const cat = String(compleja ? d.cat || '' : (ex && ex.cat) || '').trim();
+    if (cat) out.cat = cat;
     if (ex && ex.creado) out.creado = ex.creado;
     const ref = ex ? S.db.doc('tesoreria/' + id) : S.db.collection('tesoreria').doc();
     save.disabled = true;
@@ -327,4 +359,4 @@ function openTesEditor(id, anio, est) {
   });
 }
 
-export { openTesEditor, openVisEditor, openXpEditor, tesMiniTable, viewSeasons, writeEstado };
+export { contabilidad, lsd, openTesEditor, openVisEditor, openXpEditor, TES_CATS, tesMiniTable, viewSeasons, writeEstado };

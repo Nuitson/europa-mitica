@@ -40,6 +40,7 @@ js/app/               la aplicación, en módulos de JavaScript (ES modules):
   saga/alianzahojas.js  sus hojas Habitantes, Aura, Finanzas y Tesorería, con las reglas de «Alianzas», y «Generar desde la creación»
   saga/cronica.js       la crónica: cronograma, entradas con imagen y el importador de resúmenes
   saga/documentos.js    leer el texto y las imágenes de un .doc, .docx, .odt, .rtf, .html, .txt o .md en el navegador
+  saga/galeria.js       la galería de la sesión: la pestaña del máster y la ventana flotante que ven todos
   creation/rules.js     compendio de virtudes y defectos y reglas de creación
   creation/editor.js    el editor de personajes
   creation/vdtab.js     la pestaña para elegir virtudes y defectos: buscador, filtros, páginas, casillas y las propias de la saga
@@ -88,6 +89,16 @@ Los módulos se cargan en el orden de sus `import`. Lo que se ejecuta al cargar 
   En cada una, «Generar desde la creación» rellena lo que falta a partir de los personajes de la saga, las Ventajas y Trabas y los Puntos de Construcción. Las reglas son las de «Alianzas», secciones 3 a 5.
 
   Cada Ventaja y Traba lleva un resumen propio, el texto completo del libro y un enlace a su página del PDF. Los datos están en `data/alianza.json`: 215 entradas y 18 situaciones. El texto de los libros de Ars Magica 5.ª edición está bajo licencia CC BY-SA 4.0 (de Atlas Games; la edición española, de Holocubierta). Donde se enseñe hay que decir de quién es y con qué licencia, y la ficha y la ventana lo dicen. Donde el índice del libro y su texto no coinciden en el valor, manda el texto, y la entrada lo dice. Se guarda en `saga/estado`, campo `ficha`. Si la saga tiene una ficha en su archivo (la «Ficha de Arazas»), la ficha de la web sale de sus datos hasta que el máster la guarda. La del archivo sigue en el índice, marcada «archivo», para compararlas.
+- **Contabilidad:** en la pantalla del máster, pestaña «La saga en la web», se elige cómo se llevan las cuentas de la alianza («Alianzas», sección 5). Se guarda en `saga/estado`, campo `contabilidad`.
+  - Simple, sin contabilidad: no se calculan ingresos ni gastos; el narrador apunta los excedentes o déficits en la tesorería.
+  - Estándar: la del libro, en libras.
+  - Compleja: además, cada movimiento de tesorería va en libras, chelines y peniques y con su categoría, y la pestaña Finanzas compara las cuentas del año con lo previsto.
+- **Alianza pregenerada:** al crear una saga se puede elegir una situación de ejemplo de «Alianzas» y unos recursos del libro básico (débil, media o poderosa). La primera vez que el máster abre la ficha de la alianza, la web la hace: pone las Ventajas y Trabas y el reparto de Puntos de Construcción, y genera los habitantes, el aura, las finanzas y la tesorería. Lo mismo se hace en cualquier momento con el botón «Alianza pregenerada» de la ficha.
+- **Galería de la sesión:** en la pantalla del máster, pestaña «Galería de la sesión», el máster pone los personajes y lugares de la sesión, de la saga o nuevos, cada uno con su nombre y sus fotos. Esa pestaña se puede abrir en otra ventana del navegador. Con «Mostrar la galería a los jugadores», los que marque como visibles salen a todos en una ventana flotante:
+  - Se mueve arrastrando su cabecera y cambia de tamaño desde la esquina; cada navegador recuerda dónde y cómo la dejó.
+  - Se oculta en una pestañita, que avisa con «Nuevo» cuando el máster cambia algo.
+
+  Se guarda en `saga/estado`, campo `galeria`; las fotos, como los retratos. Los cambios llegan con la sincronización de la saga (cada 15 segundos).
 - **Crónica:** en «Alianza», «Crónica» es un cronograma de la saga. Arriba hay una barra con un punto por entrada, de la más antigua a la más reciente; al pulsar uno, la página va a esa entrada. Debajo está la línea de tiempo, con cada entrada, su texto y su imagen. «Importar resúmenes» crea varias entradas de golpe en dos pasos:
   1. Los documentos: Word (.doc y .docx), LibreOffice (.odt), .rtf, páginas web (.html) o texto (.txt, .md). Cada documento da una entrada, o una por título si se marca la casilla.
      - El título sale del primer título o de la primera línea.
