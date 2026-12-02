@@ -19,7 +19,7 @@ import { viewCronica } from './cronica.js';
 import { viewMaster } from '../master.js';
 import { viewCov, viewHb } from './hbview.js';
 import { castCar, castCarTxt } from './homebrew.js';
-import { spellInfo, vdInfo } from '../info.js';
+import { spellDiseno, spellInfo, vdInfo } from '../info.js';
 
 /* ---------- PERSONAJES */
 function viewCharacters() {
@@ -132,8 +132,9 @@ function viewPj(id, tab) {
       content.appendChild(ceremonyToggle(c, refocusCer));
       const imp = impioToggle(pj, refocusCer);
       if (imp) content.appendChild(imp);
-      const cols = ['Hechizo', 'Técnica', 'Forma', 'Nivel', 'Lanzamiento', 'Alcance', 'Duración', 'Objetivo', 'Notas'];
-      if (anyM) cols.splice(4, 0, 'Maestría');
+      // how each level is made: Base + the magnitudes of Range, Duration, Target and complexity (info.js, spellDiseno)
+      const cols = ['Hechizo', 'Técnica', 'Forma', 'Base', 'Alcance', 'Duración', 'Objetivo', 'Complejidad', 'Magnitudes', 'Nivel', 'Lanzamiento', 'Notas'];
+      if (anyM) cols.splice(10, 0, 'Maestría');
       const tabla = h('div', { class: 'sp-tabla' });
       // voice and gestures add to every spell; the vis only to the spell it is spent on (spellCasting)
       const cast = spellCasting(id, pj, c, hz, aura, cer, () => drawTabla());
@@ -142,11 +143,18 @@ function viewPj(id, tab) {
           const m = ms(s);
           const tot = spellTotal(pj, c, s, aura, cer);
           const slow = isRitual(s) || cer ? 'Lanzamiento: ' + ceremonyTime(s) : '';
-          const r = [(s.n || '') + (s.pendiente ? ' · pendiente de aprobar' : ''), s.tec || '', s.forma || '', s.nivel != null ? String(s.nivel) : '', tot == null ? '' : String(tot + cast.extra(i)), s.alc || '', s.dur || '', s.obj || '', [s.nota || '', slow].filter(Boolean).join(' · ')];
-          if (anyM) r.splice(4, 0, m ? String(m) : '');
+          const dz = spellDiseno(s), mag = v => (v == null ? '' : ' (+' + v + ')');
+          const nv = s.nivel != null && s.nivel !== '' ? String(s.nivel) : '';
+          const r = [(s.n || '') + (s.pendiente ? ' · pendiente de aprobar' : ''), s.tec || '', s.forma || '', dz.base != null ? String(dz.base) : '—',
+            (s.alc || '') + mag(dz.a), (s.dur || '') + mag(dz.d), (s.obj || '') + mag(dz.o),
+            dz.base == null ? '—' : (dz.comp ? sgn(dz.comp) : '0') + (dz.compTxt ? ' (' + dz.compTxt + ')' : ''),
+            dz.mags != null ? String(dz.mags) : '—',
+            nv + (dz.nivel != null && nv && Number(nv) !== dz.nivel ? ' (la suma da ' + dz.nivel + ')' : !nv && dz.nivel != null ? String(dz.nivel) : ''),
+            tot == null ? '' : String(tot + cast.extra(i)), [s.nota || '', slow].filter(Boolean).join(' · ')];
+          if (anyM) r.splice(10, 0, m ? String(m) : '');
           return r;
         });
-        tabla.replaceChildren(R.table({ id: 'pjh-' + id, _k: 'pjh', cols: cols, rows: rows, filters: [1, 2], num: anyM ? [3, 4, 5] : [3, 4], art: [1, 2], sort: 3, search: rows.length > 8, info: i => spellInfo(id, i) }));
+        tabla.replaceChildren(R.table({ id: 'pjh-' + id, _k: 'pjh', cols: cols, rows: rows, filters: [1, 2], num: anyM ? [3, 7, 8, 9, 10, 11] : [3, 7, 8, 9, 10], art: [1, 2], sort: 9, search: rows.length > 8, info: i => spellInfo(id, i) }));
       };
       content.appendChild(cast.node);
       drawTabla();

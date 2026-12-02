@@ -1249,6 +1249,12 @@ button.vdt-d:focus-visible { outline: 2px solid var(--focus); outline-offset: 2p
 .vdt-fx { margin: 6px 0 0; font: 600 13.5px/1.35 var(--f-body); color: var(--ink-2); }
 .vdt-lock { margin: 6px 0 0; font: italic 400 13.5px/1.35 var(--f-body); color: var(--ink-3); }
 .vdt-it.blq { opacity: .72; }
+/* a spell's design under its row in the editor: Base + magnitudes = level */
+.sp-dz { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin: 0 0 6px; font-size: 13px; color: var(--ink-2); }
+.sp-dz label { display: inline-flex; gap: 6px; align-items: center; }
+.sp-dz label span { font: 600 10.5px/1.2 var(--f-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.sp-dz input.sp-dz-n, .pj-form .sp-dz input { width: 5.5em; flex: none; }
+.sp-dz-t .lnk { margin-left: 6px; }
 /* rituals: behind a button in the spell window, and waiting for the master's approval (saga/rituales.js) */
 .spt-rit[aria-pressed="true"] { background: color-mix(in srgb, var(--gold) 16%, var(--card)); border-color: var(--gold); }
 .spt-ritp { color: var(--gold); }

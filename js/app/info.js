@@ -1,5 +1,5 @@
 /* Las descripciones al pulsar: hechizos, virtudes y defectos. */
-import { artChip, artOf, h, LIBROS, toNum } from './base.js';
+import { artChip, artOf, h, LIBROS, norm, toNum } from './base.js';
 import { S, tkey } from './saga/state.js';
 import { dbWrite, field, localPut, openModal, stamp, toast } from './saga/core.js';
 import { auraNow, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, entriesOf, isRitual, magiaAura, spellTotal } from './saga/rules.js';
@@ -30,6 +30,38 @@ function hechCat() {
     });
   });
   return HECH;
+}
+/* how a spell's level is made (ArM5, Spell Guidelines): the base of its guideline, plus the magnitudes of its Range,
+   Duration and Target, plus those of complexity (size, requisites, unnatural…); each magnitude adds 5 levels, or 1 while
+   the level is 5 or lower. The base and the complexity come from the catalogue's design note («(Base 4, +2 Voz,
+   +1 Conc.)»), or from the sheet when written by hand (s.base, s.comp). Returns { base, a, d, o, comp, compTxt, mags,
+   nivel }: a figure is null when it is not known (a general spell, a range of a mystery…) */
+const ALC_M = { personal: 0, toque: 1, ojo: 1, ocular: 1, voz: 2, vista: 3, 'conexion arcana': 4, conexion: 4, 'c. a': 4 };
+const DUR_M = { momentaneo: 0, momentanea: 0, mom: 0, concentracion: 1, conc: 1, diametro: 1, diam: 1, solar: 2, sol: 2, anillo: 2, lunar: 3, luna: 3, anual: 4, ano: 4, 'solar y anual': 4 };
+const OBJ_M = { individuo: 0, individual: 0, ind: 0, circulo: 0, gusto: 0, parte: 1, tacto: 1, grupo: 2, habitacion: 2, sala: 2, olfato: 2, estructura: 3, oido: 3, limite: 4, vista: 4 };
+// the words of a design note that are a Range, a Duration or a Target (the rest is complexity)
+const DIS_PAL = /^(toque|ojo|ocular|voz|vista|conexion|conc|concentracion|diam|diametro|solar|sol|anillo|lunar|luna|anual|ano|individuo|individual|circulo|gusto|parte|tacto|grupo|habitacion|sala|olfato|estructura|oido|limite|personal|momentaneo)\b/;
+const nivelDe = (base, mags) => { let l = base; for (let i = 0; i < mags; i++) l = l < 5 ? l + 1 : l + 5; return l; };
+const dato = v => v !== '' && v != null && isFinite(Number(v));
+function spellDiseno(s) {
+  const e = spellCat(s), nota = String((e && e.base) || '');
+  const mb = /base:?\s*(\d+)/i.exec(nota);
+  const base = dato(s.base) ? Number(s.base) : mb ? Number(mb[1]) : null;
+  const terms = [...nota.matchAll(/([+−-])\s*(\d+)\s+([^,;)]+)/g)].map(m => ({ v: Number(m[2]) * (m[1] === '+' ? 1 : -1), l: m[3].replace(/[.\s]+$/, '').trim() }));
+  const k = v => norm(v).replace(/\.+$/, '').trim();
+  const esEsp = t => /^especial/.test(k(t.l));
+  const esp = terms.filter(esEsp).reduce((x, t) => x + t.v, 0);
+  let a = ALC_M[k(s.alc)], d = DUR_M[k(s.dur)], o = OBJ_M[k(s.obj)];
+  // «Especial»: the note's «+4 Especial» is that Duration or Target
+  if (d == null && /^especial/.test(k(s.dur)) && terms.some(esEsp)) d = esp;
+  else if (o == null && /^especial/.test(k(s.obj)) && terms.some(esEsp)) o = esp;
+  const compT = terms.filter(t => !DIS_PAL.test(k(t.l)) && !esEsp(t));
+  const comp = dato(s.comp) ? Number(s.comp) : compT.reduce((x, t) => x + t.v, 0);
+  // what the complexity is for: «tamaño, antinatural» (with each figure when they are not all 1)
+  const compTxt = dato(s.comp) ? '' : compT.map(t => (compT.every(u => u.v === 1) ? '' : (t.v > 0 ? '+' : '−') + Math.abs(t.v) + ' ') + t.l).join(', ');
+  const ok = base != null && a != null && d != null && o != null;
+  const mags = ok ? a + d + o + comp : null;
+  return { base, a: a == null ? null : a, d: d == null ? null : d, o: o == null ? null : o, comp, compTxt, mags, nivel: ok ? nivelDe(base, mags) : null };
 }
 /* the catalogue entry of a character's spell: the one linked by hand, else by name (with or without what is in brackets) */
 function spellCat(s) {
@@ -183,6 +215,10 @@ function spellInfo(pjId, i) {
   } else if (!own) {
     body.push(h('p', { class: 'note', text: 'Este hechizo no está en el catálogo (lo inventasteis o viene de otro libro) y la ficha no trae descripción.' }));
   }
+  // how its level is made: Base + magnitudes = level
+  const dz = spellDiseno(s);
+  if (dz.nivel != null) body.push(h('p', { class: 'info-nota' }, [h('i', { text: 'Nivel: ' }), 'base ' + dz.base + ' + ' + dz.mags + (dz.mags === 1 ? ' magnitud' : ' magnitudes') + ' (' + [[s.alc, dz.a], [s.dur, dz.d], [s.obj, dz.o]].map(([t, v]) => (t || '—') + ' +' + v).concat(dz.comp ? ['complejidad ' + (dz.comp > 0 ? '+' : '−') + Math.abs(dz.comp) + (dz.compTxt ? ' (' + dz.compTxt + ')' : '')] : []).join(', ') + ') = ' + dz.nivel
+    + (s.nivel != null && s.nivel !== '' && Number(s.nivel) !== dz.nivel ? '; en la ficha pone ' + s.nivel : '') + '.']));
   if (s.nota) body.push(h('p', { class: 'info-nota' }, [h('i', { text: 'Notas: ' }), String(s.nota)]));
   if (s.maestria) body.push(h('p', { class: 'info-nota', text: 'Maestría ' + s.maestria + '.' }));
   const actions = [];
@@ -296,4 +332,4 @@ function vdInfo(x, clase, g, opts) {
   if (card) card.classList.add('info');
 }
 
-export { catInfo, hbThanks, hechCat, spellCat, spellInfo, vdInfo };
+export { catInfo, hbThanks, hechCat, nivelDe, spellCat, spellDiseno, spellInfo, vdInfo };

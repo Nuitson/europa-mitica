@@ -6,7 +6,7 @@ import { allSeen, cell, confirmButton, datalist, dbWrite, field, inp, localPut, 
 import { borrarPj } from '../saga/pjfile.js';
 import { abCost, abLvl, afXp, artCost, artLvl, calc, canWrite, clone, curSeason, entriesOf, guessCat, isRitual, newId, numv, sgn } from '../saga/rules.js';
 import { spellCap, pideNota, sobGranted, vdBloqueo, abilityCap, accessOf, ageOf, catOf, CLASE, CLASE_TXT, casaVariantes, creationCheck, DRAFT_KEY, ensureGift, ensureHouse, FX_OBJ, G_HOW, G_RESTR, G_TXT, GENERO, grpOf, isMagic, objOptionsHtml, PRESETS, SLOT_TXT, vdEvolve, vdGen, valorOf, vdEffects, vdEffTxt, REINO_POW, vdReinoFijo, vdSobHab, vdEntry, vdFind, vdFx, vdGrantOf, vdGrantSync, vdIndex, vdLabel, vdNest, vdNormalize, vdNota, vdOptionsHtml, vdRef, vdSlots, vdTarget } from './rules.js';
-import { hechCat, spellCat } from '../info.js';
+import { hechCat, spellCat, spellDiseno } from '../info.js';
 import { openVdTab } from './vdtab.js';
 import { openSpellTab } from './sptab.js';
 
@@ -656,17 +656,35 @@ function viewEditor(id, override) {
     d.hechizos.forEach((x, i) => {
       const nameIn = inp(x.n, v => { x.n = v; if (x.cat && x.cat !== '-') delete x.cat; }, { 'aria-label': 'Hechizo', placeholder: dlHech ? 'Nombre (o elige del catálogo)' : 'Nombre del hechizo', list: dlHech });
       nameIn.addEventListener('change', () => { if (fromCat(x, nameIn.value)) drawSp(); });
+      // how its level is made (info.js, spellDiseno): Base + the magnitudes of Range, Duration, Target and complexity.
+      // The catalogue gives the base and the complexity; for a spell of one's own (or to correct them) they are written here
+      const dzOut = h('span', { class: 'sp-dz-t', 'aria-live': 'polite' });
+      const drawDz = () => {
+        const dz = spellDiseno(x), nv = String(x.nivel == null ? '' : x.nivel).trim();
+        dzOut.textContent = '';
+        if (dz.base == null) { dzOut.textContent = String(x.n || '').trim() ? 'Escribe la base de su guía para ver de dónde sale el nivel.' : ''; return; }
+        const falta = [[dz.a, 'alcance'], [dz.d, 'duración'], [dz.o, 'objetivo']].filter(([v]) => v == null).map(([, t]) => t);
+        if (falta.length) { dzOut.textContent = 'Base ' + dz.base + '; no sé las magnitudes de su ' + falta.join(', ') + '.'; return; }
+        const pz = [[x.alc, dz.a], [x.dur, dz.d], [x.obj, dz.o]].map(([t, v]) => (t || '—') + ' +' + v).concat(dz.comp ? ['complejidad ' + sgn(dz.comp) + (dz.compTxt ? ' (' + dz.compTxt + ')' : '')] : []);
+        dzOut.append('Base ' + dz.base + ' + ' + dz.mags + (dz.mags === 1 ? ' magnitud' : ' magnitudes') + ' (' + pz.join(', ') + ') = nivel ' + dz.nivel + (nv && Number(nv) !== dz.nivel ? '; en la ficha pone ' + nv + '. ' : '.'));
+        if (Number(nv) !== dz.nivel) dzOut.append(h('button', { type: 'button', class: 'lnk', onclick: () => { x.nivel = dz.nivel; drawSp(); } }, 'Poner nivel ' + dz.nivel));
+      };
+      const cat0 = spellDiseno(Object.assign({}, x, { base: '', comp: '' }));
+      const bIn = inp(x.base == null ? '' : x.base, v => { x.base = v; drawDz(); }, { type: 'number', min: '1', inputmode: 'numeric', class: 'sp-dz-n', style: 'width:5.5em;flex:none', 'aria-label': 'Base de ' + (x.n || 'el hechizo'), placeholder: cat0.base != null ? String(cat0.base) : '' });
+      const cIn = inp(x.comp == null ? '' : x.comp, v => { x.comp = v; drawDz(); }, { type: 'number', inputmode: 'numeric', class: 'sp-dz-n', style: 'width:5.5em;flex:none', 'aria-label': 'Magnitudes de complejidad de ' + (x.n || 'el hechizo'), placeholder: cat0.base != null ? String(cat0.comp) : '0' });
       spBox.appendChild(h('div', { class: 'lrow sp' }, [
         cell('Hechizo', nameIn),
         cell('Técnica', sel([['', '—']].concat(ARTS_T), x.tec, v => { x.tec = v; }, { 'aria-label': 'Técnica' })),
         cell('Forma', sel([['', '—']].concat(ARTS_F), x.forma, v => { x.forma = v; }, { 'aria-label': 'Forma' })),
-        cell('Nivel', inp(x.nivel, v => { x.nivel = v; }, { type: 'number', inputmode: 'numeric', 'aria-label': 'Nivel' })),
+        cell('Nivel', inp(x.nivel, v => { x.nivel = v; drawDz(); }, { type: 'number', inputmode: 'numeric', 'aria-label': 'Nivel' })),
         cell('Maestría', inp(x.maestria || '', v => { x.maestria = v; }, { type: 'number', min: '0', max: '10', inputmode: 'numeric', 'aria-label': 'Maestría', placeholder: '0' })),
-        cell('Alcance', inp(x.alc, v => { x.alc = v; }, { 'aria-label': 'Alcance', list: dlAlc })),
-        cell('Duración', inp(x.dur, v => { x.dur = v; }, { 'aria-label': 'Duración', list: dlDur })),
-        cell('Objetivo', inp(x.obj, v => { x.obj = v; }, { 'aria-label': 'Objetivo', list: dlObj })),
+        cell('Alcance', inp(x.alc, v => { x.alc = v; drawDz(); }, { 'aria-label': 'Alcance', list: dlAlc })),
+        cell('Duración', inp(x.dur, v => { x.dur = v; drawDz(); }, { 'aria-label': 'Duración', list: dlDur })),
+        cell('Objetivo', inp(x.obj, v => { x.obj = v; drawDz(); }, { 'aria-label': 'Objetivo', list: dlObj })),
         cell('Notas', inp(x.nota, v => { x.nota = v; }, { 'aria-label': 'Notas' })),
         h('button', { type: 'button', class: 'x', 'aria-label': 'Quitar ' + (x.n || 'hechizo'), onclick: () => { d.hechizos.splice(i, 1); drawSp(); } }, '×')]));
+      spBox.appendChild(h('div', { class: 'sp-dz' }, [h('label', null, [h('span', { text: 'Base' }), bIn]), h('label', null, [h('span', { text: 'Complejidad' }), cIn]), dzOut]));
+      drawDz();
       const catE = spellCat(x);
       const ta = h('textarea', { rows: '3', 'aria-label': 'Descripción de ' + (x.n || 'el hechizo'), placeholder: catE ? 'Se muestra la del manual; escribe aquí solo si en vuestra saga funciona distinto.' : 'Qué hace el hechizo: hace falta si es inventado o de un libro que no está en el catálogo.' });
       ta.value = x.desc || '';
