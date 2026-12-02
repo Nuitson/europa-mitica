@@ -9,6 +9,7 @@ import { openXpEditor, viewSeasons } from './seasons.js';
 import { exportPj, importButton } from './pjfile.js';
 import { imprimirHoja } from './hojapdf.js';
 import { viewEquipo } from './equipo.js';
+import { botones as ritBotones } from './rituales.js';
 import { GENERO_TXT, habReino, magiaFx, pideNota, REINO_POW_TXT, vdLabel, vdNest } from '../creation/rules.js';
 import { viewEditor } from '../creation/editor.js';
 import { labSummary } from './library.js';
@@ -124,6 +125,10 @@ function viewPj(id, tab) {
     const anyM = (pj.hechizos || []).some(s => ms(s) > 0);
     const hz = pj.hechizos || [];
     if (hz.length) {
+      // rituals a player picked, waiting for the master (saga/rituales.js)
+      const pend = hz.map((s, i) => [s, i]).filter(([s]) => s && s.pendiente);
+      if (pend.length) content.appendChild(h('div', { class: 'note rit-note' }, [h('p', { text: (pend.length === 1 ? 'Un ritual está pendiente' : pend.length + ' rituales están pendientes') + ' de que lo apruebe el máster.' }),
+        h('ul', { class: 'rit-list' }, pend.map(([s, i]) => h('li', null, [h('b', { text: s.n }), ritBotones(id, i, s)])))]));
       content.appendChild(ceremonyToggle(c, refocusCer));
       const imp = impioToggle(pj, refocusCer);
       if (imp) content.appendChild(imp);
@@ -137,7 +142,7 @@ function viewPj(id, tab) {
           const m = ms(s);
           const tot = spellTotal(pj, c, s, aura, cer);
           const slow = isRitual(s) || cer ? 'Lanzamiento: ' + ceremonyTime(s) : '';
-          const r = [s.n || '', s.tec || '', s.forma || '', s.nivel != null ? String(s.nivel) : '', tot == null ? '' : String(tot + cast.extra(i)), s.alc || '', s.dur || '', s.obj || '', [s.nota || '', slow].filter(Boolean).join(' · ')];
+          const r = [(s.n || '') + (s.pendiente ? ' · pendiente de aprobar' : ''), s.tec || '', s.forma || '', s.nivel != null ? String(s.nivel) : '', tot == null ? '' : String(tot + cast.extra(i)), s.alc || '', s.dur || '', s.obj || '', [s.nota || '', slow].filter(Boolean).join(' · ')];
           if (anyM) r.splice(4, 0, m ? String(m) : '');
           return r;
         });

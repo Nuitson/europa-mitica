@@ -1249,6 +1249,18 @@ button.vdt-d:focus-visible { outline: 2px solid var(--focus); outline-offset: 2p
 .vdt-fx { margin: 6px 0 0; font: 600 13.5px/1.35 var(--f-body); color: var(--ink-2); }
 .vdt-lock { margin: 6px 0 0; font: italic 400 13.5px/1.35 var(--f-body); color: var(--ink-3); }
 .vdt-it.blq { opacity: .72; }
+/* rituals: behind a button in the spell window, and waiting for the master's approval (saga/rituales.js) */
+.spt-rit[aria-pressed="true"] { background: color-mix(in srgb, var(--gold) 16%, var(--card)); border-color: var(--gold); }
+.spt-ritp { color: var(--gold); }
+.sp-pend { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin: -2px 0 8px; padding: 6px 10px; border-left: 3px solid var(--gold);
+  background: color-mix(in srgb, var(--gold) 10%, var(--card)); font-size: 13.5px; }
+.rit-pend { margin: 0 0 18px; padding: 12px 16px; border: 1px solid color-mix(in srgb, var(--gold) 50%, transparent); border-radius: 10px;
+  background: color-mix(in srgb, var(--gold) 8%, var(--card)); }
+.rit-pend h3 { margin: 0 0 4px; }
+.rit-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+.rit-list li { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; justify-content: space-between; }
+.rit-act { display: inline-flex; gap: 8px; }
+.rit-note p { margin: 0 0 6px; }
 /* the Equipo tab (saga/equipo.js): the slots in use and their figures, like a game's character screen; then the lists */
 .eq { display: grid; gap: 26px; }
 .eq-pj-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 16px; align-items: start; }

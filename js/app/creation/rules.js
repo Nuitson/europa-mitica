@@ -723,6 +723,8 @@ function creationCheck(d) {
     avisos.push(cls === 'mago' ? 'Falta el estatus social: los magos llevan «Magus Hermético», que es gratuito.' : 'Falta el estatus social: todos los personajes llevan uno (hay gratuitos, como Campesino o Habitante de la Alianza).');
   }
   if (cls === 'mago' && hasV('rico')) avisos.push('Según el reglamento, un mago no puede ser Rico.');
+  const pendR = (d.hechizos || []).filter(x => x && x.pendiente).length;
+  if (pendR) avisos.push(pendR === 1 ? 'Un ritual está pendiente de que lo apruebe el máster.' : pendR + ' rituales están pendientes de que los apruebe el máster.');
   const vars = casaVariantes(d), cv = vars.find(v => v.k === d.linaje);
   if (vars.length > 1 && !cv) avisos.push('Elige la variante de la casa ' + String(d.casa || '').trim() + ': cada una da una virtud gratuita distinta.');
   if (cv && cv.aviso) avisos.push(cv.aviso);

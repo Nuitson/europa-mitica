@@ -1,13 +1,14 @@
 /* La ventana para elegir hechizos al crear o editar una ficha: todos los del catálogo (data/hechizos.json y los del
    homebrew activado), con buscador, Técnica y Forma, «Solo los que puede aprender» (nivel hasta Técnica + Forma +
    Inteligencia + Teoría Mágica + 3) y el contador de niveles contra el presupuesto (120 para un mago recién salido del
-   aprendizaje). Marcar un hechizo lo añade a la ficha al momento; desmarcarlo lo quita.
-   o: { list, cap(tec, forma), teo, chosen(e), toggle(e, on), spent(), budget (o null), aMano() } */
+   aprendizaje). Marcar un hechizo lo añade a la ficha al momento; desmarcarlo lo quita. Los rituales no salen hasta
+   pulsar «Mostrar rituales», y los que elige un jugador quedan pendientes hasta que el máster los apruebe (saga/rituales.js).
+   o: { list, cap(tec, forma), teo, chosen(e), toggle(e, on), spent(), budget (o null), aMano(), master } */
 import { ABBR, ARTS_F, ARTS_T, h, norm } from '../base.js';
 import { openModal } from '../saga/core.js';
 
 const PAGE = 60;
-const st = { q: '', tec: '', forma: '', puede: true };   // the filters stay as they were for the next opening
+const st = { q: '', tec: '', forma: '', puede: true, rit: false };   // the filters stay as they were for the next opening
 const lvOf = e => { const n = Number(e.nivel); return e.nivel !== '' && e.nivel != null && isFinite(n) ? n : null; };   // null: a general spell («Gen»), of the level one chooses
 const ORD = [...ARTS_T, ...ARTS_F];
 
@@ -36,8 +37,11 @@ function openSpellTab(o) {
   const tec = opts('Técnica', ARTS_T, st.tec), forma = opts('Forma', ARTS_F, st.forma);
   const pcb = h('input', { type: 'checkbox', id: 'spt-puede', checked: st.puede ? true : null });
   const count = h('p', { class: 'vdt-count', 'aria-live': 'polite' });
-  const help = h('p', { class: 'fh vdt-help', text: 'Puede aprender un hechizo de nivel hasta Técnica + Forma + Inteligencia + ' + o.teo + ' + 3, con las puntuaciones de ahora de la ficha. Los de nivel general (sin nivel fijo) salen siempre: su nivel lo eliges en la ficha.' });
-  const fbar = h('div', { class: 'vdt-f' }, [bal, q, tec, forma, h('label', { class: 'chk', for: 'spt-puede' }, [pcb, h('span', { text: 'Solo los que puede aprender' })]), h('div', { class: 'vdt-cnt' }, [count])]);
+  // the rituals: hidden until this button shows them (and the master has to approve the ones a player picks)
+  const rbtn = h('button', { type: 'button', class: 'btn ghost spt-rit', 'aria-pressed': String(st.rit) }, st.rit ? 'Ocultar rituales' : 'Mostrar rituales');
+  rbtn.addEventListener('click', () => { st.rit = !st.rit; rbtn.setAttribute('aria-pressed', String(st.rit)); rbtn.textContent = st.rit ? 'Ocultar rituales' : 'Mostrar rituales'; draw(); });
+  const help = h('p', { class: 'fh vdt-help', text: 'Puede aprender un hechizo de nivel hasta Técnica + Forma + Inteligencia + ' + o.teo + ' + 3, con las puntuaciones de ahora de la ficha. Los de nivel general (sin nivel fijo) salen siempre: su nivel lo eliges en la ficha. Los rituales solo salen con «Mostrar rituales»' + (o.master ? '; los que elija un jugador te llegan para aprobarlos.' : ', y el máster tiene que aprobarlos: hasta entonces quedan pendientes en la ficha.') });
+  const fbar = h('div', { class: 'vdt-f' }, [bal, q, tec, forma, h('label', { class: 'chk', for: 'spt-puede' }, [pcb, h('span', { text: 'Solo los que puede aprender' })]), rbtn, h('div', { class: 'vdt-cnt' }, [count])]);
   const ul = h('ul', { class: 'vdt-list', tabindex: '-1' });
   const more = h('button', { type: 'button', class: 'btn ghost spt-more' });
   let hits = [], shown = 0;
@@ -71,6 +75,7 @@ function openSpellTab(o) {
         h('span', { text: [e.alc, e.dur, e.obj].filter(Boolean).join(' · ') }),
         e.hb ? h('span', { text: 'Homebrew' + (e.autor ? ' de ' + e.autor : '') }) : e.pag ? h('span', { text: 'pág. ' + e.pag }) : null]),
       alto ? h('p', { class: 'spt-alto', text: 'Por encima de lo que puede aprender ahora: su máximo en ' + (ABBR[e.tec] || e.tec) + (ABBR[e.forma] || e.forma) + ' es ' + cap + '.' }) : null,
+      e.rit && !o.master ? h('p', { class: 'spt-alto spt-ritp', text: 'Ritual: al elegirlo queda pendiente hasta que lo apruebe el máster.' }) : null,
       dEl]));
     return li;
   }
@@ -84,9 +89,11 @@ function openSpellTab(o) {
   function draw() {
     st.q = q.value; st.tec = tec.value; st.forma = forma.value; st.puede = pcb.checked;
     const words = norm(st.q).split(/\s+/).filter(Boolean);
-    hits = all.filter(e => (!st.tec || e.tec === st.tec) && (!st.forma || e.forma === st.forma) && (!st.puede || puede(e))
+    const base = all.filter(e => (!st.tec || e.tec === st.tec) && (!st.forma || e.forma === st.forma) && (!st.puede || puede(e))
       && words.every(w => key(e).includes(w)));
-    count.textContent = hits.length === 1 ? '1 hechizo' : hits.length + ' hechizos' + (st.puede ? ' que puede aprender' : '');
+    hits = st.rit ? base : base.filter(e => !e.rit);
+    const ocultos = base.length - hits.length;
+    count.textContent = (hits.length === 1 ? '1 hechizo' : hits.length + ' hechizos' + (st.puede ? ' que puede aprender' : '')) + (ocultos ? ' · ' + ocultos + (ocultos === 1 ? ' ritual oculto' : ' rituales ocultos') : '');
     ul.innerHTML = '';
     shown = 0;
     if (!hits.length) ul.appendChild(h('li', { class: 'note', text: st.puede ? 'Ninguno a su alcance con estos filtros: quita «Solo los que puede aprender» para verlos todos.' : 'Ningún hechizo con estos filtros.' }));

@@ -13,6 +13,7 @@ import { borrarPj } from './saga/pjfile.js';
 import { cargarAstro, cielo, cuando, fechaError, hora, MESES } from './astro.js';
 import { contabilidadSec } from './saga/alianzahojas.js';
 import { viewGaleria } from './saga/galeria.js';
+import { ritualesSec } from './saga/rituales.js';
 
 /* ================================================================== PANTALLA DEL MÁSTER
    Solo para el máster (quien es máster de la saga). El aura de la escena —reino y nivel— cambia los totales de lanzamiento
@@ -48,6 +49,9 @@ function viewMaster(tab) {
     content.appendChild(h('p', { class: 'note', text: window.EM_WEB.offline ? 'Sin conexión: la pantalla del máster necesita el servidor de la saga.' : S.owner == null && S.db ? 'Comprobando quién eres…' : 'Esta pantalla es solo para el máster: entra en la saga con el código de máster.' }));
     return;
   }
+  // the rituals the players picked, waiting for approval (saga/rituales.js)
+  const rit = ritualesSec();
+  if (rit) content.appendChild(rit);
   if (cur === 'saga') { content.appendChild(contabilidadSec()); content.appendChild(masterWeb()); return; }
   if (cur === 'galeria') { viewGaleria(content); return; }
   if (cur === 'homebrew') { content.appendChild(masterHomebrew()); content.appendChild(masterHbContent()); return; }

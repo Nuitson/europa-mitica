@@ -636,7 +636,8 @@ function viewEditor(id, override) {
   const dlAlc = datalist('dl-alc', ['Personal', 'Toque', 'Ojo', 'Voz', 'Vista', 'Conexión Arcana']);
   const dlDur = datalist('dl-dur', ['Momentáneo', 'Concentración', 'Diámetro', 'Sol', 'Anillo', 'Luna', 'Año']);
   const dlObj = datalist('dl-obj', ['Individuo', 'Círculo', 'Parte', 'Grupo', 'Habitación', 'Estructura', 'Límite']);
-  const dlHech = hechCat().list.length ? datalist('dl-hech', hechCat().list.map(x => x.n)) : null;
+  // the names to pick from as one writes: not the rituals (they are in the spell window, behind «Mostrar rituales»)
+  const dlHech = hechCat().list.length ? datalist('dl-hech', hechCat().list.filter(x => !x.rit).map(x => x.n)) : null;
   /* a name picked from the catalogue fills in what the row is missing */
   function fromCat(x, name) {
     const e = (hechCat().byKey.get(tkey(name)) || [])[0];
@@ -672,6 +673,9 @@ function viewEditor(id, override) {
       ta.addEventListener('input', () => { x.desc = ta.value; });
       spBox.appendChild(h('details', { class: 'sp-desc', open: String(x.desc || '').trim() ? true : null }, [
         h('summary', { text: String(x.desc || '').trim() ? 'Descripción propia' : catE ? 'Descripción: la del manual, «' + catE.n + '»' : 'Añadir una descripción' }), ta]));
+      // a ritual a player picked: waiting for the master, who approves it here (or removes it with ×)
+      if (x.pendiente) spBox.appendChild(h('p', { class: 'sp-pend' }, [h('span', { text: 'Ritual pendiente de aprobar por el máster.' }),
+        S.owner === true ? h('button', { type: 'button', class: 'lnk', onclick: () => { delete x.pendiente; drawSp(); } }, 'Aprobarlo') : null]));
       if (focusLast && i === d.hechizos.length - 1) setTimeout(() => nameIn.focus(), 0);
     });
     spBox.appendChild(h('button', { type: 'button', class: 'lnk', onclick: () => (hechCat().list.length ? openSpells() : aMano()) }, '+ Añadir hechizo'));
@@ -684,13 +688,13 @@ function viewEditor(id, override) {
     const { teo, cap } = spellCap(d, entries);
     const budget = showRules && isMagic(CLASE[d.tipo]) ? creationCheck(d).spBudget : null;
     openSpellTab({
-      list: hechCat().list, teo: teo, cap: cap, budget: budget, aMano: aMano,
+      list: hechCat().list, teo: teo, cap: cap, budget: budget, aMano: aMano, master: S.owner === true,
       chosen: e => d.hechizos.some(x => isCatOf(x, e)),
       spent: () => d.hechizos.filter(x => String(x.n || '').trim()).reduce((s, x) => s + Math.max(0, numv(x.nivel)), 0),
       toggle: (e, on) => {
         if (on) {
           const x = { n: e.n, tec: e.tec, forma: e.forma, nivel: String(e.nivel) === 'Gen' ? '' : e.nivel, alc: e.alc || '', dur: e.dur || '', obj: e.obj || '', nota: '', cat: e.id };
-          if (e.rit) x.ritual = true;
+          if (e.rit) { x.ritual = true; if (S.owner !== true) x.pendiente = true; }   // a player's ritual waits for the master
           d.hechizos.push(x);
         } else {
           const i = d.hechizos.findIndex(x => isCatOf(x, e));
@@ -767,6 +771,16 @@ function viewEditor(id, override) {
     (out.virtudes || []).forEach(x => { if (x && !x.valor && vdFx(x, 'virtud') === 'don') x.valor = 'Gratuita'; });
     // a player's new character starts unpublished: only they and the master see it until they publish it (api/lib.php, leer)
     if (!orig && S.owner !== true) out.publicado = false;
+    // a ritual a player adds (from the window, the catalogue or by hand) waits for the master's approval (saga/rituales.js);
+    // the ones the sheet already had, approved, stay as they were
+    if (S.owner !== true) {
+      const prev = ((orig && S.pj[pid]) || {}).hechizos || [], k = s => s.cat || tkey(s.n || '');
+      (out.hechizos || []).forEach(s => {
+        if (!s || !isRitual(s)) return;
+        const p = prev.find(y => y && k(y) === k(s));
+        if (!p || p.pendiente) s.pendiente = true;
+      });
+    }
     save.disabled = true;
     const ok = await dbWrite(() => S.db.doc('personajes/' + pid).set(stamp(out, !orig)), orig ? 'Ficha guardada' : out.publicado === false ? 'Personaje creado: solo lo veis tú y el máster hasta que lo publiques' : 'Personaje creado');
     save.disabled = false;
