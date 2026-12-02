@@ -1249,6 +1249,56 @@ button.vdt-d:focus-visible { outline: 2px solid var(--focus); outline-offset: 2p
 .vdt-fx { margin: 6px 0 0; font: 600 13.5px/1.35 var(--f-body); color: var(--ink-2); }
 .vdt-lock { margin: 6px 0 0; font: italic 400 13.5px/1.35 var(--f-body); color: var(--ink-3); }
 .vdt-it.blq { opacity: .72; }
+/* the Equipo tab (saga/equipo.js): the slots in use and their figures, like a game's character screen; then the lists */
+.eq { display: grid; gap: 26px; }
+.eq-pj-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 16px; align-items: start; }
+@media (max-width: 760px) { .eq-pj-in { grid-template-columns: 1fr; } }
+.eq-slots { display: grid; gap: 10px; }
+.eq-slot { position: relative; display: grid; gap: 2px; align-content: center; min-height: 74px; padding: 10px 14px 10px 64px; text-align: left; font: inherit; color: inherit;
+  background: linear-gradient(180deg, var(--card), var(--paper-2)); border: 1px solid var(--rule-2); border-radius: 10px;
+  box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--gold) 14%, transparent), 0 1px 0 var(--rule); }
+button.eq-slot { cursor: pointer; }
+button.eq-slot:hover { border-color: var(--gold); }
+.eq-slot.vacio { border-style: dashed; background: var(--card); box-shadow: none; }
+.eq-slot.vacio b { color: var(--ink-3); font-weight: 500; }
+.eq-ico { position: absolute; left: 12px; top: 50%; translate: 0 -50%; width: 40px; height: 40px; padding: 7px; border-radius: 9px;
+  color: var(--gold); background: color-mix(in srgb, var(--gold) 12%, var(--card)); border: 1px solid color-mix(in srgb, var(--gold) 40%, transparent); }
+.eq-ico svg { width: 100%; height: 100%; display: block; }
+.eq-slot.vacio .eq-ico { color: var(--ink-3); background: transparent; border-style: dashed; border-color: var(--rule-2); }
+.eq-slot-k { font: 600 10px/1.2 var(--f-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.eq-slot b { font-size: 16px; }
+.eq-slot small { color: var(--ink-2); }
+.eq-slot-s { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 3px; font: 500 12px/1.3 var(--f-ui); }
+.eq-slot-s i { font-style: normal; color: var(--ink-3); }
+.eq-statblock { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 420px) { .eq-statblock { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.eq-stat { display: grid; gap: 1px; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 10px; background: var(--card); }
+.eq-stat > span { font: 600 10px/1.2 var(--f-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.eq-stat b { font: 600 28px/1.1 var(--f-display); color: var(--ink); }
+.eq-stat small { color: var(--ink-3); font-size: 11.5px; line-height: 1.3; }
+.eq-stat.neg b { color: var(--neg); }
+.eq-armas tr.on th b::after { content: ' · en la mano'; font: 500 11px var(--f-ui); color: var(--gold); }
+.eq-frase { font-style: italic; margin: 0 0 10px; }
+.eq-ropa td input { width: 100%; min-width: 7em; }
+.eq-ropa td input, .eq-coin input { border: 1px solid var(--rule-2); border-radius: 6px; padding: 5px 8px; background: var(--card); font: inherit; color: inherit; }
+.eq-ropa td input:focus, .eq-coin input:focus { outline: 2px solid var(--focus); outline-offset: 1px; }
+.eq-inv { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
+.eq-cell { position: relative; display: grid; align-content: start; gap: 2px; width: 100%; min-height: 86px; padding: 8px 10px; text-align: left; font: inherit; color: inherit;
+  border: 1px solid var(--rule-2); border-radius: 8px; background: linear-gradient(180deg, var(--card), var(--paper-2)); }
+button.eq-cell { cursor: pointer; }
+button.eq-cell:hover { border-color: var(--gold); }
+.eq-cell b { font-size: 14px; line-height: 1.25; padding-right: 26px; }
+.eq-cell small { color: var(--ink-3); font-size: 11.5px; }
+.eq-cell small.d { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--ink-2); }
+.eq-cant { position: absolute; top: 6px; right: 8px; font: 700 12px/1 var(--f-ui); color: var(--gold); }
+.eq-cell.vacia { place-content: center; text-align: center; font-size: 24px; color: var(--ink-3); border-style: dashed; background: transparent; }
+.eq-coins { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.eq-coin { display: inline-flex; gap: 6px; align-items: center; }
+.eq-coin input { width: 6em; }
+.eq-stats-in { display: flex; flex-wrap: wrap; gap: 8px 12px; }
+.eq-stats-in .fld { flex: 0 0 auto; }
+.eq-stats-in input.eq-n { width: 5.5em; }
+.eq-coste { display: block; color: var(--ink-3); font-size: 12px; margin: -4px 0 8px; }
 /* what a virtue does (creation/rules.js, VD_ETQ): each tag its colour, some borrowed from the Arts */
 .vd-etq { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 6px; }
 .vd-etq .etq { font: 600 10px/1.2 var(--f-ui); letter-spacing: .05em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px;

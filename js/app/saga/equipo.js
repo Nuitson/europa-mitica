@@ -1,0 +1,320 @@
+/* The Equipo tab of a character: what they carry. It follows the «Equipo» tab of the saga's Drive sheets (weapons, shield,
+   armour, clothing, backpack and coins) and lays it out like a game's character screen: the slots in use and the combat
+   figures they give. Kept in pj.equipo; whoever can change the sheet changes it here.
+   The tables are ArM5's (core book, weapons, shields and armour), as the sheets' «Data» tab has them. */
+import { h } from '../base.js';
+import { S, tkey } from './state.js';
+import { dbWrite, field, localPut, openModal, stamp } from './core.js';
+import { calc, canWrite, entriesOf, estadoFisico, habLevel, numv, pjCar, sgn } from './rules.js';
+
+/* ---------- the tables */
+// [name, Ability, Initiative, Attack, Defence, Damage, range (paces), minimum Strength, load, cost]
+const ARMAS = [
+  ['Cuchillo', 'Pelea', 0, 1, 0, 2, '', -6, 0, 'Barato'], ['Daga', 'Pelea', 0, 2, 0, 3, '', -3, 0, 'Barato'],
+  ['Guantelete', 'Pelea', 0, 0, 1, 2, '', null, 0, 'Barato'], ['Porra', 'Pelea', 0, 2, 0, 2, '', -2, 0, 'Barato'],
+  ['Clava', 'Un arma', 1, 2, 1, 3, '', -3, 1, 'Estándar'], ['Espada corta', 'Un arma', 1, 3, 1, 5, '', -1, 2, 'Caro'],
+  ['Espada larga', 'Un arma', 2, 4, 1, 6, '', 0, 2, 'Estándar'], ['Hacha', 'Un arma', 1, 4, 0, 6, '', 0, 1, 'Barato'],
+  ['Hacha de mano', 'Un arma', 0, 3, 0, 4, '', -2, 1, 'Estándar'], ['Lanza', 'Un arma', 2, 4, 0, 6, '', 0, 2, 'Barato'],
+  ['Lanza corta', 'Un arma', 2, 2, 0, 5, '', -1, 1, 'Estándar'], ['Maza', 'Un arma', 1, 3, 0, 8, '', 0, 2, 'Estándar'],
+  ['Maza con cadena', 'Un arma', 2, 3, 0, 7, '', 0, 2, 'Estándar'], ['Gran hacha', 'Arma grande', 2, 5, 0, 11, '', 1, 2, 'Estándar'],
+  ['Arma de asta', 'Arma grande', 3, 4, 1, 8, '', 0, 2, 'Estándar'], ['Cayado', 'Arma grande', 2, 3, 3, 2, '', -1, 2, 'Barato'],
+  ['Garrote', 'Arma grande', 1, 4, 1, 7, '', 1, 2, 'Barato'], ['Herramienta de labranza', 'Arma grande', 1, 3, 1, 5, '', 0, 2, 'Barato'],
+  ['Lanza larga', 'Arma grande', 3, 3, 1, 7, '', 0, 2, 'Barato'], ['Mandoble', 'Arma grande', 2, 5, 2, 9, '', 1, 2, 'Caro'],
+  ['Martillo de guerra', 'Arma grande', 0, 6, 0, 12, '', 2, 3, 'Estándar'], ['Mayal', 'Arma grande', 1, 3, 1, 8, '', 0, 2, 'Barato'],
+  ['Arco corto', 'Arco', -1, 3, 0, 6, 15, -1, 2, 'Estándar'], ['Arco largo', 'Arco', -2, 4, 0, 8, 30, 2, 2, 'Caro'],
+  ['Cuchillo arrojadizo', 'Arrojadiza', 0, 1, 0, 2, 5, -2, 0, 'Barato'], ['Hacha arrojadiza', 'Arrojadiza', 0, 2, 0, 6, 5, 0, 1, 'Estándar'],
+  ['Honda', 'Arrojadiza', -3, 1, 0, 4, 20, -3, 0, 'Barato'], ['Jabalina', 'Arrojadiza', 0, 2, 0, 5, 10, 0, 1, 'Estándar'],
+  ['Piedra', 'Arrojadiza', 0, 1, 0, 2, 5, -1, 1, 'Barato']];
+const HABS = ['Pelea', 'Un arma', 'Arma grande', 'Arco', 'Arrojadiza'];
+// [name, Defence, minimum Strength, load, cost]
+const ESCUDOS = [['Escudo', 2, -1, 2, 'Barato'], ['Escudo cometa', 3, 0, 2, 'Estándar'], ['Rodela', 1, -2, 1, 'Estándar']];
+// [name, partial: Protection, load; full: Protection, load (null: there is none); cost]
+const ARMADURAS = [['Acolchada o pieles', 1, 2, null, null, 'Barato'], ['Cuero endurecido', 2, 3, null, null, 'Barato'],
+  ['Cuero reforzado con metal', 2, 2, 4, 4, 'Estándar'], ['Placas de cuero', 3, 3, 5, 5, 'Estándar'],
+  ['Escamas de metal', 4, 4, 7, 7, 'Estándar'], ['Cota de malla', 6, 4, 9, 6, 'Caro']];
+// Burden from the total load (ArM5, Encumbrance): 1 from a load of 1, 2 from 3, 3 from 6… (the triangular numbers)
+const SOBRE = [0, 1, 3, 6, 10, 15, 21, 28, 36, 45, 55, 66, 78];
+const sobrecarga = peso => Math.max(0, SOBRE.filter(t => peso >= t).length - 1);
+// the clothes, part by part, and how the sentence says each
+const ROPA = [['cabeza', 'Cabeza', 'En la cabeza lleva'], ['cara', 'Cara', 'En la cara,'], ['torso', 'Torso', 'Viste'],
+  ['capa', 'Por encima', 'Por encima,'], ['piernas', 'Piernas', 'En las piernas,'], ['pies', 'Pies', 'Calza']];
+const ROPA_F = [['p', 'Prenda'], ['m', 'Material'], ['c', 'Color'], ['e', 'Estado']];
+
+/* ---------- the data: pj.equipo, always complete */
+const num = (v, d) => { const n = Number(String(v == null ? '' : v).replace(',', '.')); return isFinite(n) && String(v).trim() !== '' ? n : (d == null ? 0 : d); };
+const txt = v => String(v == null ? '' : v).trim();
+function equipoDe(pj) {
+  const e = (pj && pj.equipo && typeof pj.equipo === 'object') ? pj.equipo : {};
+  const arma = w => ({ t: txt(w.t), n: txt(w.n), d: txt(w.d), hab: HABS.includes(w.hab) ? w.hab : 'Un arma', ini: num(w.ini), ata: num(w.ata), def: num(w.def),
+    dan: num(w.dan), alc: txt(w.alc), fue: w.fue == null || w.fue === '' ? null : num(w.fue), peso: num(w.peso), coste: txt(w.coste) });
+  const armas = (Array.isArray(e.armas) ? e.armas : []).filter(w => w && (txt(w.t) || txt(w.n))).slice(0, 8).map(arma);
+  const es = e.escudo && (txt(e.escudo.t) || txt(e.escudo.n)) ? { t: txt(e.escudo.t), n: txt(e.escudo.n), d: txt(e.escudo.d), def: num(e.escudo.def),
+    fue: e.escudo.fue == null || e.escudo.fue === '' ? null : num(e.escudo.fue), peso: num(e.escudo.peso), coste: txt(e.escudo.coste) } : null;
+  const ar = e.armadura && (txt(e.armadura.t) || txt(e.armadura.n)) ? { t: txt(e.armadura.t), cob: e.armadura.cob === 'Completa' ? 'Completa' : 'Parcial',
+    n: txt(e.armadura.n), d: txt(e.armadura.d), mag: txt(e.armadura.mag), prot: num(e.armadura.prot), peso: num(e.armadura.peso), coste: txt(e.armadura.coste) } : null;
+  const ropa = {};
+  ROPA.forEach(([k]) => { const r = (e.ropa && e.ropa[k]) || {}; ropa[k] = { p: txt(r.p), m: txt(r.m), c: txt(r.c), e: txt(r.e) }; });
+  const mochila = (Array.isArray(e.mochila) ? e.mochila : []).filter(x => x && txt(x.n)).map(x => ({ n: txt(x.n), cant: Math.max(1, Math.round(num(x.cant, 1))), peso: num(x.peso), d: txt(x.d) }));
+  const di = e.dinero || {};
+  const enUso = Math.min(Math.max(0, Math.round(num(e.enUso))), Math.max(0, armas.length - 1));
+  return { armas, enUso, escudo: es, armadura: ar, ropa, mochila, dinero: { l: num(di.l), s: num(di.s), d: num(di.d) } };
+}
+// what a cleaned equipment saves: no empty parts
+function limpio(eq) {
+  const o = { armas: eq.armas, enUso: eq.enUso, escudo: eq.escudo, armadura: eq.armadura, ropa: {}, mochila: eq.mochila, dinero: eq.dinero };
+  ROPA.forEach(([k]) => { const r = eq.ropa[k]; if (r && (r.p || r.m || r.c || r.e)) o.ropa[k] = r; });
+  return o;
+}
+
+/* ---------- the combat figures (ArM5, Combat): Initiative = Quickness + weapon − Encumbrance; Attack = Dexterity + Ability +
+   weapon; Defence = Quickness + Ability + weapon (+ the shield, with Single Weapon); Damage = Strength + weapon;
+   Soak = Stamina + armour's Protection (+3 with Tough). Encumbrance = Burden of the total load − Strength (when positive). */
+const PUNOS = { t: 'Sin armas', n: '', hab: 'Pelea', ini: 0, ata: 0, def: 0, dan: 0, alc: '', fue: null, peso: 0 };
+const esDuro = pj => (pj.virtudes || []).some(x => x && (tkey(x.en || '') === 'tough' || tkey(x.n || '') === 'duro'));
+function combate(pj, c, eq) {
+  eq = eq || equipoDe(pj);
+  c = c || calc(pj, []);
+  const car = pjCar(pj), F = n => numv(car[n]);
+  const peso = eq.armas.reduce((s, w) => s + w.peso, 0) + (eq.escudo ? eq.escudo.peso : 0) + (eq.armadura ? eq.armadura.peso : 0)
+    + eq.mochila.reduce((s, x) => s + x.peso * x.cant, 0);
+  const sob = sobrecarga(peso), carga = Math.max(0, sob - Math.max(0, F('Fuerza')));
+  const duro = esDuro(pj), prot = eq.armadura ? eq.armadura.prot : 0;
+  const fila = w => {
+    const hab = habLevel(c, w.hab), conEscudo = !!eq.escudo && w.hab === 'Un arma';
+    return { w: w, hab: hab, escudo: conEscudo ? eq.escudo.def : 0, falta: w.fue != null && F('Fuerza') < w.fue ? w.fue - F('Fuerza') : 0,
+      ini: F('Rapidez') + w.ini - carga, ata: F('Destreza') + hab + w.ata, def: F('Rapidez') + hab + w.def + (conEscudo ? eq.escudo.def : 0), dan: F('Fuerza') + w.dan };
+  };
+  const armas = eq.armas.map(fila);
+  return { peso, sob, carga, prot, duro, soak: F('Vitalidad') + prot + (duro ? 3 : 0), armas, mano: armas[eq.enUso] || fila(PUNOS), car: F };
+}
+
+/* ---------- saving */
+async function guardar(id, eq, msg) {
+  const pj = S.pj[id];
+  if (!pj) return false;
+  const datos = stamp({ equipo: limpio(eq) }, false);
+  const ok = await dbWrite(() => S.db.doc('personajes/' + id).update(datos), msg);
+  if (ok) localPut('pj', id, Object.assign({}, S.pj[id] || pj, datos));
+  return ok;
+}
+const nInp = (v, lab, o) => h('input', Object.assign({ type: 'number', step: '1', inputmode: 'numeric', value: v == null ? '' : String(v), 'aria-label': lab, class: 'eq-n' }, o || {}));
+const tInp = (v, lab, o) => h('input', Object.assign({ type: 'text', value: v || '', 'aria-label': lab, maxlength: '120', autocomplete: 'off' }, o || {}));
+const optList = (list, cur, first) => [h('option', { value: '' }, first)].concat(list.map(r => h('option', { value: r[0], selected: r[0] === cur ? true : null }, r[0])));
+
+/* a weapon: from the table (which fills its figures) or made by hand; i = null for a new one */
+function openArma(id, eq, i) {
+  const w = i == null ? { t: '', n: '', d: '', hab: 'Un arma', ini: 0, ata: 0, def: 0, dan: 0, alc: '', fue: null, peso: 0, coste: '' } : Object.assign({}, eq.armas[i]);
+  const tSel = h('select', { 'aria-label': 'Arma' }, optList(ARMAS, w.t, 'Otra (sus valores a mano)'));
+  const hSel = h('select', { 'aria-label': 'Habilidad' }, HABS.map(x => h('option', { value: x, selected: x === w.hab ? true : null }, x)));
+  const I = { ini: nInp(w.ini, 'Iniciativa'), ata: nInp(w.ata, 'Ataque'), def: nInp(w.def, 'Defensa'), dan: nInp(w.dan, 'Daño'),
+    alc: tInp(w.alc, 'Alcance', { class: 'eq-n' }), fue: nInp(w.fue, 'Fuerza mínima'), peso: nInp(w.peso, 'Carga', { min: '0' }) };
+  const nIn = tInp(w.n, 'Nombre propio', { placeholder: 'La espada de su padre…' });
+  const dIn = h('textarea', { rows: 2, maxlength: '400', 'aria-label': 'Descripción', placeholder: 'Calidad, adornos, historia, encantamientos…' }, w.d || '');
+  const coste = h('span', { class: 'eq-coste', text: w.coste ? 'Coste: ' + w.coste : '' });
+  tSel.addEventListener('change', () => {
+    const r = ARMAS.find(x => x[0] === tSel.value);
+    if (!r) return;
+    hSel.value = r[1]; I.ini.value = r[2]; I.ata.value = r[3]; I.def.value = r[4]; I.dan.value = r[5]; I.alc.value = r[6]; I.fue.value = r[7] == null ? '' : r[7]; I.peso.value = r[8];
+    coste.textContent = 'Coste: ' + r[9];
+  });
+  const go = h('button', { type: 'button', class: 'btn' }, 'Guardar');
+  const del = i == null ? null : h('button', { type: 'button', class: 'btn ghost' }, 'Quitar');
+  const close = openModal(i == null ? 'Nueva arma' : 'Arma: ' + (w.n || w.t), [
+    h('div', { class: 'fld-row' }, [field('Arma', tSel), field('Nombre propio', nIn)]),
+    h('div', { class: 'eq-stats-in' }, [field('Habilidad', hSel), field('Iniciativa', I.ini), field('Ataque', I.ata), field('Defensa', I.def), field('Daño', I.dan),
+      field('Alcance', I.alc), field('Fuerza', I.fue), field('Carga', I.peso)]), coste,
+    field('Descripción', dIn)], [go, del, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')].filter(Boolean));
+  go.addEventListener('click', async () => {
+    const r = ARMAS.find(x => x[0] === tSel.value);
+    const nw = { t: tSel.value, n: nIn.value.trim(), d: dIn.value.trim(), hab: hSel.value, ini: num(I.ini.value), ata: num(I.ata.value), def: num(I.def.value),
+      dan: num(I.dan.value), alc: I.alc.value.trim(), fue: I.fue.value.trim() === '' ? null : num(I.fue.value), peso: Math.max(0, num(I.peso.value)), coste: r ? r[9] : w.coste || '' };
+    if (!nw.t && !nw.n) { nIn.focus(); return; }
+    const e2 = equipoDe(S.pj[id]);
+    if (i == null) e2.armas.push(nw); else e2.armas[i] = nw;
+    go.disabled = true;
+    if (await guardar(id, e2, i == null ? 'Arma añadida' : 'Arma guardada')) close(); else go.disabled = false;
+  });
+  if (del) del.addEventListener('click', async () => {
+    const e2 = equipoDe(S.pj[id]);
+    e2.armas.splice(i, 1);
+    if (e2.enUso >= e2.armas.length) e2.enUso = Math.max(0, e2.armas.length - 1);
+    if (await guardar(id, e2, 'Arma quitada')) close();
+  });
+}
+function openEscudo(id, eq) {
+  const w = eq.escudo || { t: '', n: '', d: '', def: 0, fue: null, peso: 0, coste: '' };
+  const tSel = h('select', { 'aria-label': 'Escudo' }, optList(ESCUDOS, w.t, 'Otro (sus valores a mano)'));
+  const I = { def: nInp(w.def, 'Defensa'), fue: nInp(w.fue, 'Fuerza mínima'), peso: nInp(w.peso, 'Carga', { min: '0' }) };
+  const nIn = tInp(w.n, 'Nombre propio'), dIn = h('textarea', { rows: 2, maxlength: '400', 'aria-label': 'Descripción' }, w.d || '');
+  tSel.addEventListener('change', () => { const r = ESCUDOS.find(x => x[0] === tSel.value); if (r) { I.def.value = r[1]; I.fue.value = r[2]; I.peso.value = r[3]; } });
+  const go = h('button', { type: 'button', class: 'btn' }, 'Guardar');
+  const del = eq.escudo ? h('button', { type: 'button', class: 'btn ghost' }, 'Sin escudo') : null;
+  const close = openModal('Escudo', [h('div', { class: 'fld-row' }, [field('Escudo', tSel), field('Nombre propio', nIn)]),
+    h('div', { class: 'eq-stats-in' }, [field('Defensa', I.def), field('Fuerza', I.fue), field('Carga', I.peso)]),
+    h('p', { class: 'fh', text: 'Su Defensa se suma con la habilidad Un arma.' }), field('Descripción', dIn)],
+  [go, del, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')].filter(Boolean));
+  go.addEventListener('click', async () => {
+    const r = ESCUDOS.find(x => x[0] === tSel.value);
+    if (!tSel.value && !nIn.value.trim()) { nIn.focus(); return; }
+    const e2 = equipoDe(S.pj[id]);
+    e2.escudo = { t: tSel.value, n: nIn.value.trim(), d: dIn.value.trim(), def: num(I.def.value), fue: I.fue.value.trim() === '' ? null : num(I.fue.value), peso: Math.max(0, num(I.peso.value)), coste: r ? r[4] : w.coste || '' };
+    if (await guardar(id, e2, 'Escudo guardado')) close();
+  });
+  if (del) del.addEventListener('click', async () => { const e2 = equipoDe(S.pj[id]); e2.escudo = null; if (await guardar(id, e2, 'Sin escudo')) close(); });
+}
+function openArmadura(id, eq) {
+  const w = eq.armadura || { t: '', cob: 'Parcial', n: '', d: '', mag: '', prot: 0, peso: 0, coste: '' };
+  const tSel = h('select', { 'aria-label': 'Armadura' }, optList(ARMADURAS, w.t, 'Otra (sus valores a mano)'));
+  const cSel = h('select', { 'aria-label': 'Cobertura' }, ['Parcial', 'Completa'].map(x => h('option', { value: x, selected: x === w.cob ? true : null }, x)));
+  const I = { prot: nInp(w.prot, 'Protección', { min: '0' }), peso: nInp(w.peso, 'Carga', { min: '0' }) };
+  const nIn = tInp(w.n, 'Nombre propio'), mIn = tInp(w.mag, 'Propiedad mágica', { placeholder: 'Si está encantada…' });
+  const dIn = h('textarea', { rows: 2, maxlength: '400', 'aria-label': 'Descripción' }, w.d || '');
+  const fill = () => {
+    const r = ARMADURAS.find(x => x[0] === tSel.value);
+    if (!r) return;
+    const full = cSel.value === 'Completa' && r[3] != null;
+    if (cSel.value === 'Completa' && r[3] == null) cSel.value = 'Parcial';
+    I.prot.value = full ? r[3] : r[1]; I.peso.value = full ? r[4] : r[2];
+  };
+  tSel.addEventListener('change', fill); cSel.addEventListener('change', fill);
+  const go = h('button', { type: 'button', class: 'btn' }, 'Guardar');
+  const del = eq.armadura ? h('button', { type: 'button', class: 'btn ghost' }, 'Sin armadura') : null;
+  const close = openModal('Armadura', [h('div', { class: 'fld-row' }, [field('Armadura', tSel), field('Cobertura', cSel)]),
+    h('div', { class: 'eq-stats-in' }, [field('Protección', I.prot), field('Carga', I.peso)]),
+    h('p', { class: 'fh', text: 'El acolchado y el cuero endurecido solo existen como armadura parcial.' }),
+    h('div', { class: 'fld-row' }, [field('Nombre propio', nIn), field('Propiedad mágica', mIn)]), field('Descripción', dIn)],
+  [go, del, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')].filter(Boolean));
+  go.addEventListener('click', async () => {
+    const r = ARMADURAS.find(x => x[0] === tSel.value);
+    if (!tSel.value && !nIn.value.trim()) { nIn.focus(); return; }
+    const e2 = equipoDe(S.pj[id]);
+    e2.armadura = { t: tSel.value, cob: cSel.value, n: nIn.value.trim(), d: dIn.value.trim(), mag: mIn.value.trim(), prot: Math.max(0, num(I.prot.value)), peso: Math.max(0, num(I.peso.value)), coste: r ? r[5] : w.coste || '' };
+    if (await guardar(id, e2, 'Armadura guardada')) close();
+  });
+  if (del) del.addEventListener('click', async () => { const e2 = equipoDe(S.pj[id]); e2.armadura = null; if (await guardar(id, e2, 'Sin armadura')) close(); });
+}
+function openObjeto(id, eq, i) {
+  const x = i == null ? { n: '', cant: 1, peso: 0, d: '' } : eq.mochila[i];
+  const nIn = tInp(x.n, 'Objeto', { placeholder: 'Cuerda, antorcha, libro de oraciones…' }), cIn = nInp(x.cant, 'Cantidad', { min: '1' }), pIn = nInp(x.peso, 'Carga de cada uno', { min: '0', step: '0.5' });
+  const dIn = h('textarea', { rows: 3, maxlength: '600', 'aria-label': 'Descripción', placeholder: 'Material, color, estado, para qué sirve…' }, x.d || '');
+  const go = h('button', { type: 'button', class: 'btn' }, 'Guardar');
+  const del = i == null ? null : h('button', { type: 'button', class: 'btn ghost' }, 'Sacar de la mochila');
+  const close = openModal(i == null ? 'A la mochila' : x.n, [field('Objeto', nIn), h('div', { class: 'eq-stats-in' }, [field('Cantidad', cIn), field('Carga', pIn, 'De cada uno; casi todo pesa 0')]),
+    field('Descripción', dIn)], [go, del, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')].filter(Boolean));
+  go.addEventListener('click', async () => {
+    if (!nIn.value.trim()) { nIn.focus(); return; }
+    const e2 = equipoDe(S.pj[id]);
+    const o = { n: nIn.value.trim(), cant: Math.max(1, Math.round(num(cIn.value, 1))), peso: Math.max(0, num(pIn.value)), d: dIn.value.trim() };
+    if (i == null) e2.mochila.push(o); else e2.mochila[i] = o;
+    if (await guardar(id, e2, i == null ? o.n + ' a la mochila' : 'Guardado')) close();
+  });
+  if (del) del.addEventListener('click', async () => { const e2 = equipoDe(S.pj[id]); e2.mochila.splice(i, 1); if (await guardar(id, e2, x.n + ' fuera de la mochila')) close(); });
+  setTimeout(() => nIn.focus(), 30);
+}
+
+/* ---------- the clothing as a sentence, like the sheets' «Texto» */
+function ropaTxt(ropa) {
+  return ROPA.map(([k, , pre]) => {
+    const r = ropa[k];
+    if (!r || !r.p) return '';
+    return pre + ' ' + r.p + (r.m ? ' de ' + r.m.replace(/^de\s+/i, '') : '') + (r.c ? ' ' + r.c : '') + (r.e ? ' (' + r.e + ')' : '') + '.';
+  }).filter(Boolean).join(' ');
+}
+// how a figure reads: +2, −1, 0
+const fig = v => sgn(v);
+// the slots' pictures: a sword, a shield, a breastplate (fixed drawings)
+const ICO = {
+  mano: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 3.5H20.5V9.5L9 21 3 15z"/><path d="M5 13l6 6M3.5 20.5l2-2"/></svg>',
+  escudo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2.5l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10v-6z"/><path d="M12 2.5v19M4 10h16"/></svg>',
+  armadura: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M8 3h8l1 3 4 2-2 5-2-1v9H7v-9l-2 1-2-5 4-2z"/><path d="M9 11h6M9 15h6"/></svg>'
+};
+const icono = k => { const s = h('span', { class: 'eq-ico', 'aria-hidden': 'true' }); s.innerHTML = ICO[k] || ''; return s; };
+
+/* ---------- the tab */
+function viewEquipo(content, pj, id) {
+  const eq = equipoDe(pj), c = calc(pj, entriesOf(id)), cb = combate(pj, c, eq);
+  const can = !!id && canWrite() && !!S.db;
+  const btn = (t, f, cls) => can ? h('button', { type: 'button', class: cls || 'lnk', onclick: f }, t) : null;
+  const wrap = h('div', { class: 'eq' });
+
+  // 1. in use: the slots and the figures they give, like a game's character screen
+  const slot = (k, label, item, sub, stats, onEdit) => h(can ? 'button' : 'div', { type: can ? 'button' : null, class: 'eq-slot ' + k + (item ? '' : ' vacio'), onclick: can ? onEdit : null,
+    'aria-label': can ? label + ': ' + (item || 'vacío') + '. Cambiar' : null }, [
+    icono(k), h('span', { class: 'eq-slot-k', text: label }), h('b', { text: item || (can ? 'Vacío: elegir' : 'Vacío') }), sub ? h('small', { text: sub }) : null,
+    stats && stats.length ? h('span', { class: 'eq-slot-s' }, stats.map(([l, v]) => h('span', null, [h('i', { text: l }), ' ' + v]))) : null]);
+  const m = cb.mano, w = m.w;
+  const slots = h('div', { class: 'eq-slots' }, [
+    slot('mano', 'En la mano', eq.armas.length ? (w.n || w.t) : 'Sin armas', eq.armas.length ? [w.n ? w.t : '', w.hab].filter(Boolean).join(' · ') : 'Pelea, a puñetazos',
+      [['Ini', fig(w.ini)], ['Ata', fig(w.ata)], ['Def', fig(w.def)], ['Daño', fig(w.dan)]], () => openArma(id, eq, eq.armas.length ? eq.enUso : null)),
+    slot('escudo', 'Escudo', eq.escudo ? (eq.escudo.n || eq.escudo.t) : '', eq.escudo ? (eq.escudo.n ? eq.escudo.t : '') : '', eq.escudo ? [['Def', fig(eq.escudo.def)]] : null, () => openEscudo(id, eq)),
+    slot('armadura', 'Armadura', eq.armadura ? (eq.armadura.n || eq.armadura.t) : '', eq.armadura ? [eq.armadura.n ? eq.armadura.t : '', eq.armadura.cob.toLowerCase(), eq.armadura.mag].filter(Boolean).join(' · ') : '',
+      eq.armadura ? [['Prot', '+' + eq.armadura.prot], ['Carga', String(eq.armadura.peso)]] : null, () => openArmadura(id, eq))]);
+  const e = estadoFisico(pj);
+  const stat = (l, v, s, cls) => h('div', { class: 'eq-stat' + (cls ? ' ' + cls : '') }, [h('span', { text: l }), h('b', { text: v }), s ? h('small', { text: s }) : null]);
+  const stats = h('div', { class: 'eq-statblock', 'aria-label': 'Totales de combate' }, [
+    stat('Iniciativa', fig(m.ini), 'Rap ' + fig(cb.car('Rapidez')) + (w.ini ? ' · arma ' + fig(w.ini) : '') + (cb.carga ? ' · carga −' + cb.carga : '')),
+    stat('Ataque', fig(m.ata), 'Des ' + fig(cb.car('Destreza')) + ' · ' + w.hab + ' ' + m.hab + (w.ata ? ' · arma ' + fig(w.ata) : '')),
+    stat('Defensa', fig(m.def), 'Rap ' + fig(cb.car('Rapidez')) + ' · ' + w.hab + ' ' + m.hab + (w.def ? ' · arma ' + fig(w.def) : '') + (m.escudo ? ' · escudo +' + m.escudo : '')),
+    stat('Daño', fig(m.dan), 'Fue ' + fig(cb.car('Fuerza')) + (w.dan ? ' · arma ' + fig(w.dan) : '')),
+    stat('Absorción', fig(cb.soak), 'Vit ' + fig(cb.car('Vitalidad')) + (cb.prot ? ' · armadura +' + cb.prot : '') + (cb.duro ? ' · Duro +3' : '')),
+    stat('Carga', String(cb.carga), 'peso ' + cb.peso + ' → sobrecarga ' + cb.sob + ' − Fue', cb.carga ? 'neg' : '')]);
+  wrap.appendChild(h('section', { class: 'eq-pj', 'aria-labelledby': 'eq-h1' }, [h('h3', { id: 'eq-h1', class: 'sh-h', text: 'En uso' }), h('div', { class: 'eq-pj-in' }, [slots, stats]),
+    h('p', { class: 'fh', text: 'Sin el dado. ' + (e.total ? 'Ahora tiene un malus de ' + sgn(e.total) + ' por heridas y fatiga (salvo a la absorción). ' : '') + (m.falta ? 'Le falta ' + m.falta + ' de Fuerza para esta arma. ' : '') + 'La carga resta a la Iniciativa y a las tiradas de fatiga.' })]));
+
+  // 2. the weapons: all, with their totals; one is in the hand
+  const sw = h('section', { class: 'eq-sec', 'aria-labelledby': 'eq-h2' }, [h('h3', { id: 'eq-h2', class: 'sh-h', text: 'Armas' })]);
+  if (cb.armas.length) {
+    const tb = h('tbody', null, cb.armas.map((r, i) => h('tr', { class: i === eq.enUso ? 'on' : null }, [
+      h('td', null, can ? h('input', { type: 'radio', name: 'eq-mano-' + id, checked: i === eq.enUso ? true : null, 'aria-label': 'En la mano: ' + (r.w.n || r.w.t),
+        onchange: () => { const e2 = equipoDe(S.pj[id]); e2.enUso = i; guardar(id, e2, (r.w.n || r.w.t) + ' en la mano'); } }) : (i === eq.enUso ? '✋' : '')),
+      h('th', { scope: 'row' }, [h('b', { text: r.w.n || r.w.t }), r.w.n && r.w.t ? h('small', { text: ' ' + r.w.t }) : null, r.w.d ? h('div', { class: 'note', text: r.w.d }) : null]),
+      h('td', { text: r.w.hab + ' ' + r.hab }), h('td', { class: 'num', text: fig(r.ini) }), h('td', { class: 'num', text: fig(r.ata) }), h('td', { class: 'num', text: fig(r.def) }),
+      h('td', { class: 'num', text: fig(r.dan) }), h('td', { class: 'num', text: r.w.alc ? r.w.alc + ' p' : '—' }), h('td', { class: 'num', text: String(r.w.peso) }),
+      can ? h('td', { class: 'act' }, btn('Editar', () => openArma(id, eq, i))) : null])));
+    sw.appendChild(h('div', { class: 'tw' }, h('table', { class: 'grid eq-armas' }, [h('thead', null, h('tr', null, ['', 'Arma', 'Habilidad', 'Ini', 'Ata', 'Def', 'Daño', 'Alcance', 'Carga'].concat(can ? [''] : [])
+      .map(t => h('th', { scope: 'col', text: t })))), tb])));
+  } else sw.appendChild(h('p', { class: 'note', text: 'No lleva armas: pelea a puñetazos (Pelea).' }));
+  if (can) sw.appendChild(h('button', { type: 'button', class: 'btn ghost', onclick: () => openArma(id, eq, null) }, 'Añadir arma'));
+  wrap.appendChild(sw);
+
+  // 3. clothing, part by part, and the sentence that describes it
+  const sr = h('section', { class: 'eq-sec', 'aria-labelledby': 'eq-h3' }, [h('h3', { id: 'eq-h3', class: 'sh-h', text: 'Vestimenta' })]);
+  const frase = h('p', { class: 'eq-frase', text: ropaTxt(eq.ropa) || 'Sin describir.' });
+  let tm = null;
+  const rtb = h('tbody', null, ROPA.map(([k, label]) => h('tr', null, [h('th', { scope: 'row', text: label })].concat(ROPA_F.map(([f, fl]) => h('td', null, can
+    ? tInp(eq.ropa[k][f], label + ': ' + fl.toLowerCase(), { maxlength: '60', oninput: ev => {
+      eq.ropa[k][f] = ev.target.value.trim(); frase.textContent = ropaTxt(eq.ropa) || 'Sin describir.';
+      clearTimeout(tm); tm = setTimeout(() => { const e2 = equipoDe(S.pj[id]); e2.ropa = eq.ropa; guardar(id, e2, 'Vestimenta guardada'); }, 900);
+    } }) : eq.ropa[k][f] || '—'))))));
+  sr.appendChild(frase);
+  sr.appendChild(h('div', { class: 'tw' }, h('table', { class: 'grid eq-ropa' }, [h('thead', null, h('tr', null, [''].concat(ROPA_F.map(x => x[1])).map(t => h('th', { scope: 'col', text: t })))), rtb])));
+  wrap.appendChild(sr);
+
+  // 4. the backpack, as a game's inventory: a square for each thing, and empty squares to fill
+  const sm = h('section', { class: 'eq-sec', 'aria-labelledby': 'eq-h4' }, [h('h3', { id: 'eq-h4', class: 'sh-h', text: 'Mochila' })]);
+  const grid = h('ul', { class: 'eq-inv' });
+  eq.mochila.forEach((x, i) => grid.appendChild(h('li', null, h(can ? 'button' : 'div', { type: can ? 'button' : null, class: 'eq-cell', title: x.d || null, onclick: can ? () => openObjeto(id, eq, i) : null },
+    [h('b', { text: x.n }), x.cant > 1 ? h('span', { class: 'eq-cant', text: '×' + x.cant }) : null, x.peso ? h('small', { text: 'carga ' + x.peso * x.cant }) : null, x.d ? h('small', { class: 'd', text: x.d }) : null]))));
+  const vacias = can ? Math.max(1, 12 - eq.mochila.length) : 0;
+  for (let i = 0; i < vacias; i++) grid.appendChild(h('li', null, h('button', { type: 'button', class: 'eq-cell vacia', 'aria-label': 'Meter algo en la mochila', onclick: () => openObjeto(id, eq, null) }, '+')));
+  if (!eq.mochila.length && !can) sm.appendChild(h('p', { class: 'note', text: 'Vacía.' }));
+  else sm.appendChild(grid);
+  wrap.appendChild(sm);
+
+  // 5. the purse: coins, the character's vis, and what the covenant's armoury says they carry
+  const sb = h('section', { class: 'eq-sec', 'aria-labelledby': 'eq-h5' }, [h('h3', { id: 'eq-h5', class: 'sh-h', text: 'Bolsa' })]);
+  const coin = (k, l, max) => can ? h('label', { class: 'eq-coin' }, [nInp(eq.dinero[k], l, { min: '0', max: max ? String(max) : null, onchange: ev => {
+    const e2 = equipoDe(S.pj[id]); e2.dinero[k] = Math.max(0, num(ev.target.value)); guardar(id, e2, 'Dinero guardado');
+  } }), h('span', { text: l })]) : h('span', { class: 'eq-coin' }, [h('b', { text: String(eq.dinero[k]) }), ' ' + l]);
+  sb.appendChild(h('div', { class: 'eq-coins' }, [coin('l', 'libras'), coin('s', 'sueldos', 19), coin('d', 'dineros', 11)]));
+  sb.appendChild(h('p', { class: 'fh', text: '1 libra = 20 sueldos = 240 dineros.' }));
+  const vis = Object.entries(pj.vis || {}).map(([a, n]) => [a, Math.max(0, Math.round(numv(n)))]).filter(([, n]) => n);
+  if (vis.length) sb.appendChild(h('p', null, [h('b', { text: 'Vis: ' }), vis.map(([a, n]) => n + ' de ' + a).join(', ') + '.']));
+  const quien = String(pj.nombre || '').split(/\s+/)[0].toLowerCase();
+  const arm = quien.length >= 3 ? Object.values(S.arm || {}).filter(x => x && x.n && String(x.donde || '').toLowerCase().split(/[^a-záéíóúñü0-9]+/).includes(quien)) : [];
+  if (arm.length) sb.appendChild(h('p', null, [h('b', { text: 'De la armería de la alianza: ' }), arm.map(x => x.n).join(', ') + '.']));
+  wrap.appendChild(sb);
+  content.appendChild(wrap);
+}
+
+export { ARMAS, ESCUDOS, ARMADURAS, combate, equipoDe, ropaTxt, viewEquipo };

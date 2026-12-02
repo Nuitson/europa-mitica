@@ -8,6 +8,7 @@ import { edadTxt, abCost, abLvl, academic, artLvl, auraNow, auraTxt, botchDice, 
 import { openXpEditor, viewSeasons } from './seasons.js';
 import { exportPj, importButton } from './pjfile.js';
 import { imprimirHoja } from './hojapdf.js';
+import { viewEquipo } from './equipo.js';
 import { GENERO_TXT, habReino, magiaFx, pideNota, REINO_POW_TXT, vdLabel, vdNest } from '../creation/rules.js';
 import { viewEditor } from '../creation/editor.js';
 import { labSummary } from './library.js';
@@ -105,7 +106,7 @@ function viewPj(id, tab) {
   head.appendChild(hi);
   page.appendChild(head);
   // the laboratory: for the magi (and anyone who has one assigned)
-  const TABS = [['ficha', 'Ficha'], ['avance', 'Avance'], ['hechizos', 'Hechizos'], ['laboratorio', 'Laboratorio'], ['virtudes', 'Virtudes y defectos'], ['notas', 'Notas']]
+  const TABS = [['ficha', 'Ficha'], ['avance', 'Avance'], ['hechizos', 'Hechizos'], ['laboratorio', 'Laboratorio'], ['virtudes', 'Virtudes y defectos'], ['equipo', 'Equipo'], ['notas', 'Notas']]
     .filter(t => t[0] !== 'hechizos' || (pj.hechizos || []).length || /^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '') || tab === 'hechizos')
     .filter(t => t[0] !== 'laboratorio' || /^(Magus|Maga)$/.test(pj.tipo || '') || labDe(id) || tab === 'laboratorio');
   const cur = TABS.some(t => t[0] === tab) ? tab : 'ficha';
@@ -168,6 +169,9 @@ function viewPj(id, tab) {
       content.appendChild(h('h3', { text: 'Del ' + fa.n.toLowerCase() + ', mientras está transformado' }));
       content.appendChild(vdCards((fa.virtudes || []).concat(fa.defectos || []), x => (fa.defectos || []).includes(x) ? 'defecto' : 'virtud', pj.genero));
     }
+  } else if (cur === 'equipo') {
+    // what they carry: weapons, shield, armour, clothing, backpack and purse (saga/equipo.js)
+    viewEquipo(content, pj, id);
   } else {
     if (pj.notas) String(pj.notas).split(/\n+/).forEach(p => content.appendChild(h('p', { text: p })));
     else content.appendChild(h('p', { class: 'note', text: 'Sin notas.' }));

@@ -213,6 +213,8 @@ car = check('car', rows(sel(1, lambda f: f['x0'] < 295 and 370 < f['y'] < 485 an
 hab = check('hab', rows(sel(1, lambda f: f['x0'] > 295 and f['y'] < 485)), 4)
 pers = check('pers', rows(sel(2, lambda f: f['x0'] < 215 and 610 < f['y'] < 725)), 2)
 rep = check('rep', rows(sel(2, lambda f: f['x0'] > 215 and 610 < f['y'] < 725)), 3)
+# the weapons: name, Rap + weapon − Load = INI, Des + Ab + weapon = ATA, Rap + Ab + weapon = DEF, Fue + weapon = Damage, Load, Range
+armas = check('armas', rows(sel(2, lambda f: 225 < f['y'] < 305)), 18)
 artes_r = check('artes', rows(sel(3, lambda f: 570 < f['y'] < 655)), 6)
 T = ['Creo', 'Intellego', 'Muto', 'Perdo', 'Rego']; F1 = ['Animal', 'Aquam', 'Auram', 'Corpus', 'Herbam']; F2 = ['Ignem', 'Imaginem', 'Mentem', 'Terram', 'Vim']
 artes = {}
@@ -233,7 +235,7 @@ for p in range(4, 9):
             blocks[(i, col)] = [nm['n'], forma, tec, nivel, bono, alc, dur, obj, exp, dom, notas]
     hz += [blocks[k] for k in sorted(blocks)]
 tras = [PAGES[p][0]['n'] for p in range(8, 13)]
-assert len(car) == 8 and len(hab) >= 30 and len(pers) == 8 and len(rep) == 8 and len(vis) == 7 and len(hz) == 50, (len(car), len(hab), len(pers), len(rep), len(vis), len(hz))
+assert len(armas) == 6 and len(car) == 8 and len(hab) >= 30 and len(pers) == 8 and len(rep) == 8 and len(vis) == 7 and len(hz) == 50, (len(car), len(hab), len(pers), len(rep), len(vis), len(hz))
 
 # ---------- 4. the fields' font: Times-Roman with the PDFDocEncoding differences of the AcroForm (/DR /TiRo)
 acro = ref(dic(ROOT_N), b'AcroForm')
@@ -294,7 +296,7 @@ w = [round(adv(glyph(u)) * 1000 / upem) if u else 0 for u in enc]
 datos = {
     'fuente': 'Hoja de personaje de Ars Magica 5.ª edición: Holocubierta Ediciones (2013), bajo licencia de Atlas Games; versión ampliada y editable de ArsRolica (2021).',
     'pdf': 'data/hoja-arm5.pdf', 'tamPdf': len(out), 'font': font, 'enc': enc, 'w': w,
-    'campos': campos, 'renglones': renglones, 'car': car, 'hab': hab, 'pers': pers, 'rep': rep, 'artes': artes, 'vis': vis, 'hz': hz, 'tras': tras,
+    'campos': campos, 'renglones': renglones, 'armas': armas, 'car': car, 'hab': hab, 'pers': pers, 'rep': rep, 'artes': artes, 'vis': vis, 'hz': hz, 'tras': tras,
 }
 json.dump(datos, open(os.path.join(ROOT, 'data', 'hoja-arm5.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print('hoja-arm5.pdf', len(out), 'bytes;', len(OBJS) - len(LIN), 'objetos; xref en', xref)

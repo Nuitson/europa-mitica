@@ -11,6 +11,7 @@ import { ABIL_CATS, CHARS, S } from './state.js';
 import { toast } from './core.js';
 import { abLvl, artLvl, calc, curSeason, entriesOf, habLevel, HER, malusOf, manaArt, manaHab, numv, pjCar, sagaAura, sgn, spellTotal } from './rules.js';
 import { GENERO_TXT, vdLabel, vdNest } from '../creation/rules.js';
+import { combate, equipoDe, ropaTxt } from './equipo.js';
 
 let CARGA = null;
 function cargar() {
@@ -216,11 +217,23 @@ function valores(J, pj, id) {
   filas(J.rep, c.hab.filter(x => x.xp > 0 && x.cat === 'Reputaciones'), (r, x) => { put(r[0], x.n); put(r[1], x.esp); put(r[2], abLvl(x.xp)); });
   const rr = Math.max(1, 5 + numv(pj.tam)), rg = [[1, rr], [rr + 1, 2 * rr], [2 * rr + 1, 3 * rr], [3 * rr + 1, 4 * rr], [4 * rr + 1, null]];
   put(F.heridas, 'Por daño, con Tamaño ' + num(numv(pj.tam)) + ': ' + HER.map(([, n, p], i) => n + ' ' + (rg[i][1] == null ? rg[i][0] + '+' : rg[i][0] + '–' + rg[i][1]) + (p ? ' (' + num(p) + ')' : '')).join(' · ') + '.');
+  // the Equipo tab (saga/equipo.js): weapons with their totals, armour, soak, load, and what else they carry
+  const eq = equipoDe(pj), cb = combate(pj, c, eq), Fc = cb.car;
+  if (J.armas) filas(J.armas, cb.armas, (r, a) => {
+    const w = a.w;
+    [w.n || w.t, Fc('Rapidez'), w.ini, cb.carga, a.ini, Fc('Destreza'), a.hab, w.ata, a.ata, Fc('Rapidez'), a.hab, w.def + a.escudo, a.def, Fc('Fuerza'), w.dan, a.dan, w.peso, w.alc]
+      .forEach((v, i) => put(r[i], typeof v === 'number' ? num(v) : v));
+  });
+  if (eq.armadura) { put(F.armadura, [eq.armadura.n || eq.armadura.t, eq.armadura.n && eq.armadura.t ? eq.armadura.t : '', eq.armadura.cob.toLowerCase(), 'protección ' + eq.armadura.prot, eq.armadura.mag].filter(Boolean).join(', ')); put(F.pesoArm, eq.armadura.peso); }
+  put(F.aguante, num(cb.soak));
+  if (cb.peso) put(F.carga, cb.peso + (cb.carga ? ' (carga ' + cb.carga + ')' : ''));
   const quien = norm(String(pj.nombre || '').split(/\s+/)[0] || '');
-  if (quien.length >= 3) {
-    const lleva = Object.values(S.arm || {}).filter(x => x && x.n && norm(x.donde || '').split(/[^a-z0-9]+/).includes(quien));
-    put(F.equipo, lleva.map(x => x.n + (x.cant !== '' && x.cant != null && numv(x.cant) !== 1 ? ' (×' + numv(x.cant) + ')' : '') + (x.nota ? ': ' + x.nota : '')));
-  }
+  const lleva = quien.length >= 3 ? Object.values(S.arm || {}).filter(x => x && x.n && norm(x.donde || '').split(/[^a-z0-9]+/).includes(quien)) : [];
+  const di = eq.dinero, bolsa = [di.l ? di.l + ' libras' : '', di.s ? di.s + ' sueldos' : '', di.d ? di.d + ' dineros' : ''].filter(Boolean).join(', ');
+  put(F.equipo, [eq.escudo ? 'Escudo: ' + (eq.escudo.n || eq.escudo.t) + ' (Def ' + num(eq.escudo.def) + ')' : '']
+    .concat(eq.mochila.map(x => x.n + (x.cant > 1 ? ' (×' + x.cant + ')' : '') + (x.d ? ': ' + x.d : '')))
+    .concat(lleva.map(x => x.n + (x.cant !== '' && x.cant != null && numv(x.cant) !== 1 ? ' (×' + numv(x.cant) + ')' : '') + ' (armería)'))
+    .concat([bolsa ? 'Bolsa: ' + bolsa : '', ropaTxt(eq.ropa)]));
   // page 3: the magus
   if (ARTS.some(a => c.arts[a] > 0) || /^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '')) {
     put(F.casaM, pj.casa); put(F.alianzaM, saga.alianza);
