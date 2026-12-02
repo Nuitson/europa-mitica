@@ -288,7 +288,7 @@ function openVdTab(o) {
     fTipo.value = st.tipo;
   }
   const fValor = sel(VALORES, st.valor, v => { st.valor = v; draw(); }, { 'aria-label': 'Valor' });
-  // what they do: Mejora combate, Mejora magia, Reparto px, Desbloqueo reparto (the flaws have none)
+  // what they do: Mejora combate, Mejora magia, Artes, Reparto px… (rules.js, VD_ETQ; the flaws have none)
   const fEtq = sel([['', 'Hagan lo que hagan']].concat(VD_ETQ.map(t => [t, t])), st.etq, v => { st.etq = v; draw(); }, { 'aria-label': 'Qué hacen' });
   // the books: several at once, in groups; the box at the top says which are ticked
   const libSum = h('span', { class: 'vdt-lib-sum' });

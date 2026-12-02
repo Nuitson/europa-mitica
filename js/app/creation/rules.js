@@ -100,11 +100,13 @@ const G_HOW = { Marciales: 'Guerrero, Caballero, Capitán mercenario o Infancia 
 const PROPIAS = 'Propias de la saga';
 /* what a virtue does, as tags (the «Etiquetas» column of the compendium, made by herramientas/etiquetas_virtudes.py and
    editable there by an administrator; the saga's own carry them in x.tags) */
-const VD_ETQ = ['Mejora combate', 'Mejora magia', 'Reparto px', 'Desbloqueo reparto'];
+const VD_ETQ = ['Mejora combate', 'Mejora magia', 'Artes', 'Mejora del laboratorio', 'Mejora del estudio', 'Reparto px', 'Multiplicador de px',
+  'Desbloqueo reparto', 'Mejoras sociales', 'Mejora al subterfugio', 'Mejora de la artesanía'];
 const etqDe = v => (Array.isArray(v) ? v : String(v || '').split(/\s*[·,;]\s*/)).map(t => String(t || '').trim()).filter(Boolean)
   .map(t => VD_ETQ.find(c => norm(c) === norm(t)) || t);
 // the tags as small labels, each with its colour (css: .vd-etq)
-const ETQ_CLS = { 'Mejora combate': 'com', 'Mejora magia': 'mag', 'Reparto px': 'px', 'Desbloqueo reparto': 'des' };
+const ETQ_CLS = { 'Mejora combate': 'com', 'Mejora magia': 'mag', 'Artes': 'art', 'Mejora del laboratorio': 'lab', 'Mejora del estudio': 'est',
+  'Reparto px': 'px', 'Multiplicador de px': 'mul', 'Desbloqueo reparto': 'des', 'Mejoras sociales': 'soc', 'Mejora al subterfugio': 'sub', 'Mejora de la artesanía': 'arte' };
 const etqChips = tags => (tags && tags.length ? h('div', { class: 'vd-etq', 'aria-label': 'Qué hace' }, tags.map(t => h('span', { class: 'etq ' + (ETQ_CLS[t] || 'otra'), text: t }))) : null);
 let VD_IDX = null;
 const vdReset = () => { VD_IDX = null; }; // an administrator edited the compendium: the index is built again on the next use
