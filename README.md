@@ -106,6 +106,11 @@ Los módulos se cargan en el orden de sus `import`. Lo que se ejecuta al cargar 
   - «Ver como los jugadores» se la abre al máster tal como la ven ellos; si aún no se la enseña, sale como vista previa, solo en su ventana.
 
   Se guarda en `saga/estado`, campo `galeria`; las fotos, como los retratos. Los cambios llegan con la sincronización de la saga (cada 15 segundos).
+
+  **Partidas.** Dentro de la galería están las partidas, como tarjetas con su título, su descripción breve, su estado (en preparación, en curso, terminada) y una foto. Cada partida guarda sus personajes no jugadores, lugares, imágenes y mapas (con fotos y notas del máster), su resumen y las notas secretas del máster.
+  - Cada máster solo ve sus partidas y las que otro le deja ver («Quién más puede verla»); esos másteres pueden cambiarla, pero solo su autor la borra o cambia los permisos. El servidor no manda las partidas a nadie más, tampoco a los jugadores (`partidas/{id}`, `api/lib.php`: `partidasOcultas`).
+  - «Mostrar a los jugadores» pone un personaje, lugar, imagen o mapa en la galería flotante. Ahí los jugadores pueden apuntar notas sobre él (`pnotas/{id}`: cada uno cambia solo las suyas), que el máster lee dentro de la partida.
+  - «Terminar la partida» la lleva al cronograma de la crónica con su estación, su título, su resumen y una de sus fotos, y la deja como terminada.
 - **Crónica:** en «Alianza», «Crónica» es un cronograma de la saga. Arriba hay una barra con un punto por entrada, de la más antigua a la más reciente; al pulsar uno, la página va a esa entrada. Debajo está la línea de tiempo, con cada entrada, su texto y su imagen. «Importar resúmenes» crea varias entradas de golpe en dos pasos:
   1. Los documentos: Word (.doc y .docx), LibreOffice (.odt), .rtf, páginas web (.html) o texto (.txt, .md). Cada documento da una entrada, o una por título si se marca la casilla.
      - El título sale del primer título o de la primera línea.

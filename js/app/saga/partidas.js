@@ -1,0 +1,296 @@
+/* Las partidas, dentro de la galería de la sesión (partidas/{id}). Cada máster prepara las suyas: sus personajes no
+   jugadores, lugares, imágenes, mapas, el resumen y sus notas. Solo las ve quien las preparó y los másteres a los que da
+   permiso (ver: [usuario…]); el servidor no se las manda a nadie más (api/lib.php, partidasOcultas), tampoco a los jugadores.
+   - Se ven como tarjetas con su título, su descripción breve y su estado (en preparación, en curso, terminada).
+   - Lo que el máster muestra de una partida sale a los jugadores en la ventana flotante de la galería (saga/galeria.js), y
+     ahí pueden apuntar notas sobre cada personaje o lugar (pnotas/{id}: par, ref, texto, autor, nombre), que el máster lee
+     dentro de la partida. Cada nota solo la cambia quien la escribió (o un máster).
+   - Al terminarla, pasa al cronograma de la crónica (cronica/{id}) con su resumen y la imagen que se elija. */
+import { h } from '../base.js';
+import { zoomImg } from '../blocks.js';
+import { S } from './state.js';
+import { confirmButton, dbWrite, field, localDel, localPut, openModal, seasonPicker, stamp, toast } from './core.js';
+import { curSeason, newId, sname } from './rules.js';
+import { fotoSrc, galeria, guarda, nuevoId, subirFotos } from './galeria.js';
+
+const ESTADOS = [['preparacion', 'En preparación'], ['curso', 'En curso'], ['terminada', 'Terminada']];
+const ESTADO_TXT = Object.fromEntries(ESTADOS);
+// the parts of a game: [key, heading, one of them]
+const SECC = [['pnj', 'Personajes no jugadores', 'personaje'], ['lugares', 'Lugares', 'lugar'], ['imagenes', 'Imágenes', 'imagen'], ['mapas', 'Mapas', 'mapa']];
+const W = () => window.EM_WEB || {};
+const yo = () => String((W().user && W().user.usuario) || '');
+const txt = v => String(v == null ? '' : v).trim();
+const esMaster = () => S.owner === true && !!S.db;
+
+/* ---------- the data, always complete */
+function partidaDe(x) {
+  x = x || {};
+  const o = { n: txt(x.n) || 'Sin título', desc: txt(x.desc), estado: ESTADO_TXT[x.estado] ? x.estado : 'preparacion', autor: txt(x.autor), autorN: txt(x.autorN),
+    ver: Array.isArray(x.ver) ? x.ver.map(String) : [], resumen: txt(x.resumen), notas: txt(x.notas), cro: txt(x.cro), creado: x.creado || 0, actualizado: x.actualizado || 0 };
+  SECC.forEach(([k]) => { o[k] = (Array.isArray(x[k]) ? x[k] : []).filter(e => e && e.id).map(e => ({ id: e.id, n: txt(e.n) || 'Sin nombre', sub: txt(e.sub), d: txt(e.d),
+    fotos: (e.fotos || []).filter(f => f && f.id).map(f => ({ id: f.id })) })); });
+  return o;
+}
+const ORD = { curso: 0, preparacion: 1, terminada: 2 };
+const lista = () => Object.entries(S.par || {}).map(([id, x]) => Object.assign({ _id: id }, partidaDe(x)))
+  .sort((a, b) => ORD[a.estado] - ORD[b.estado] || (b.actualizado || 0) - (a.actualizado || 0));
+const mia = p => !p.autor || p.autor === S.uid;
+// its picture on the card: the first image, else the first photo of anything
+const portada = p => { for (const k of ['imagenes', 'lugares', 'pnj', 'mapas']) for (const e of p[k]) if (e.fotos[0]) return fotoSrc(e.fotos[0].id); return null; };
+async function guardaPar(id, p, msg, nueva) {
+  const o = Object.assign({}, p);
+  delete o._id;
+  const datos = stamp(o, !!nueva);
+  if (!nueva && S.par[id] && S.par[id].creado) datos.creado = S.par[id].creado;
+  const ok = await dbWrite(() => S.db.doc('partidas/' + id).set(datos), msg);
+  if (ok) { localPut('par', id, datos); sincroniza(id, datos); }
+  return ok;
+}
+// a photo nothing else uses (another part, the gallery, the chronicle, a portrait) goes away with it
+function fotoUsada(fid) {
+  if (galeria().items.some(x => (x.fotos || []).some(f => f.id === fid))) return true;
+  if (Object.values(S.cro || {}).some(c => c && c.img && c.img.id === fid)) return true;
+  if (Object.values(S.pj || {}).some(p => p && p.retrato && p.retrato.id === fid)) return true;
+  return Object.values(S.par || {}).some(x => SECC.some(([k]) => (Array.isArray(x[k]) ? x[k] : []).some(e => (e.fotos || []).some(f => f && f.id === fid))));
+}
+const borraFotos = fotos => fotos.forEach(f => { if (!fotoUsada(f.id)) dbWrite(() => S.db.doc(f.id).delete(), null); });
+
+/* ---------- what the players see: the gallery's copy of a part (par, ref), kept in step with it */
+const enGaleria = (pid, e) => galeria().items.find(x => x.par === pid && x.ref === e.id);
+async function mostrar(pid, e, on) {
+  const g = galeria();
+  if (on) g.items.push({ id: nuevoId(), n: e.n, sub: e.sub, fotos: e.fotos, ver: true, par: pid, ref: e.id });
+  else g.items = g.items.filter(x => !(x.par === pid && x.ref === e.id));
+  return guarda(g, on ? e.n + ': lo ven los jugadores' : e.n + ' fuera de la galería');
+}
+function sincroniza(pid, p) {
+  const g = galeria();
+  let cambia = false;
+  g.items.forEach(x => {
+    if (x.par !== pid) return;
+    const e = SECC.map(([k]) => (p[k] || []).find(y => y && y.id === x.ref)).find(Boolean);
+    if (!e) return;
+    const fotos = (e.fotos || []).filter(f => f && f.id).map(f => ({ id: f.id }));
+    if (x.n !== e.n || (x.sub || '') !== (e.sub || '') || JSON.stringify(x.fotos || []) !== JSON.stringify(fotos)) { x.n = e.n; x.sub = e.sub; x.fotos = fotos; cambia = true; }
+  });
+  if (cambia) guarda(g, null);
+}
+
+/* ---------- the players' notes on a part shown in the gallery (pnotas/{id}) */
+const notasDe = (pid, ref) => Object.entries(S.pno || {}).map(([id, x]) => Object.assign({ _id: id }, x))
+  .filter(x => x.par === pid && (ref == null || x.ref === ref)).sort((a, b) => (a.creado || 0) - (b.creado || 0));
+const fecha = t => { try { return new Date(t).toLocaleString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } };
+function notaLi(x, puede) {
+  return h('li', { class: 'pn-it' }, [h('p', { text: x.texto }), h('small', null, [(x.nombre || 'Alguien') + (x.creado ? ' · ' + fecha(x.creado) : ''),
+    puede ? h('button', { type: 'button', class: 'lnk', onclick: async ev => { ev.currentTarget.disabled = true; if (await dbWrite(() => S.db.doc('pnotas/' + x._id).delete(), 'Nota borrada')) localDel('pno', x._id); } }, 'Borrar') : null])]);
+}
+/* the window with the notes of one part (from the floating gallery: item = { par, ref, n }) */
+function openNotas(item) {
+  if (!S.db || !item || !item.par || !item.ref) return;
+  const list = h('ul', { class: 'pn-list' });
+  const pinta = () => {
+    const L = notasDe(item.par, item.ref);
+    list.replaceChildren(...(L.length ? L.map(x => notaLi(x, x.autor === S.uid || S.owner === true)) : [h('li', { class: 'note', text: 'Todavía no hay notas.' })]));
+  };
+  pinta();
+  const ta = h('textarea', { rows: 3, maxlength: '1500', 'aria-label': 'Tu nota sobre ' + item.n, placeholder: 'Lo que sabéis, sospecháis o queréis recordar de ' + item.n + '…' });
+  const go = h('button', { type: 'button', class: 'btn' }, 'Añadir la nota');
+  const close = openModal('Notas sobre ' + item.n, [h('p', { class: 'fh', text: 'Las ven todos los de la saga; el máster, dentro de su partida.' }), list, field('Nueva nota', ta)],
+    [go, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')]);
+  go.addEventListener('click', async () => {
+    const t = ta.value.trim();
+    if (!t) { ta.focus(); return; }
+    const id = newId('nota');
+    const datos = stamp({ par: item.par, ref: item.ref, n: item.n, texto: t, autor: S.uid, nombre: (W().user && W().user.nombre) || yo() }, true);
+    go.disabled = true;
+    if (await dbWrite(() => S.db.doc('pnotas/' + id).set(datos), 'Nota guardada')) { localPut('pno', id, datos); ta.value = ''; pinta(); }
+    go.disabled = false;
+  });
+  setTimeout(() => ta.focus(), 30);
+}
+
+/* ---------- the cards */
+function viewPartidas(content) {
+  const L = lista(), can = esMaster();
+  const sec = h('section', { class: 'par-sec', 'aria-labelledby': 'par-h' }, [h('h3', { id: 'par-h', text: 'Partidas' }),
+    h('p', { class: 'fh', text: 'Cada máster ve sus partidas y las que otro le deja ver. Dentro preparas los personajes no jugadores, los lugares, las imágenes, los mapas y el resumen; lo que muestres sale a los jugadores en la ventana flotante, y al terminarla pasa al cronograma de la crónica.' })]);
+  const cards = L.map(p => {
+    const src = portada(p), n = SECC.map(([k, , una]) => p[k].length ? p[k].length + ' ' + (p[k].length === 1 ? una : k === 'pnj' ? 'personajes' : k) : '').filter(Boolean);
+    return h('li', null, h('a', { class: 'par-card', href: '#master--galeria--' + p._id }, [
+      src ? h('img', { class: 'par-img', src: src, alt: '', loading: 'lazy' }) : h('span', { class: 'par-img vacia', 'aria-hidden': 'true', text: p.n.slice(0, 1).toUpperCase() }),
+      h('span', { class: 'par-est ' + p.estado, text: ESTADO_TXT[p.estado] }),
+      h('b', { class: 'par-t', text: p.n }), p.desc ? h('span', { class: 'par-desc', text: p.desc }) : null,
+      h('small', { class: 'par-meta', text: [mia(p) ? '' : 'de ' + (p.autorN || 'otro máster'), n.join(' · ')].filter(Boolean).join(' · ') })]));
+  });
+  if (can) cards.push(h('li', null, h('button', { type: 'button', class: 'par-card par-nueva', onclick: openNueva }, [h('span', { class: 'par-mas', 'aria-hidden': 'true', text: '+' }), h('b', { text: 'Nueva partida' })])));
+  if (!cards.length) sec.appendChild(h('p', { class: 'note', text: 'Todavía no hay partidas.' }));
+  else sec.appendChild(h('ul', { class: 'par-cards' }, cards));
+  content.appendChild(sec);
+}
+function openNueva() {
+  const nIn = h('input', { type: 'text', maxlength: '120', 'aria-label': 'Título', placeholder: 'El asedio de Jaca, la feria de Monzón…' });
+  const dIn = h('textarea', { rows: 3, maxlength: '600', 'aria-label': 'Descripción breve', placeholder: 'De qué va, en un par de líneas' });
+  const go = h('button', { type: 'button', class: 'btn' }, 'Crear la partida');
+  const close = openModal('Nueva partida', [field('Título', nIn), field('Descripción breve', dIn, 'Es lo que sale en su tarjeta.')], [go, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
+  go.addEventListener('click', async () => {
+    const n = nIn.value.trim();
+    if (!n) { nIn.focus(); return; }
+    const id = newId(n);
+    const p = partidaDe({ n: n, desc: dIn.value.trim(), estado: 'preparacion', autor: S.uid, autorN: (W().user && W().user.nombre) || yo(), ver: [] });
+    go.disabled = true;
+    if (await guardaPar(id, p, 'Partida creada', true)) { close(); location.hash = '#master--galeria--' + id; } else go.disabled = false;
+  });
+  setTimeout(() => nIn.focus(), 30);
+}
+
+/* ---------- one game */
+function viewPartida(content, id) {
+  const back = h('a', { class: 'lnk par-back', href: '#master--galeria', text: '← Todas las partidas' });
+  if (!S.par || !S.par[id]) {
+    content.appendChild(back);
+    content.appendChild(h('p', { class: 'note', text: S.status === 'ready' ? 'Esta partida no existe o no tienes permiso para verla.' : 'Cargando…' }));
+    return;
+  }
+  const p = partidaDe(S.par[id]), can = esMaster(), autor = mia(p);
+  const save = msg => guardaPar(id, p, msg);
+  content.appendChild(back);
+  // the head: title, short description, state; who prepared it
+  const tIn = h('input', { type: 'text', class: 'par-tin', value: p.n, maxlength: '120', 'aria-label': 'Título de la partida', disabled: can ? null : true });
+  tIn.addEventListener('change', () => { p.n = tIn.value.trim() || p.n; save('Título guardado'); });
+  const dIn = h('textarea', { rows: 2, maxlength: '600', 'aria-label': 'Descripción breve', placeholder: 'De qué va, en un par de líneas', disabled: can ? null : true }, p.desc);
+  dIn.addEventListener('change', () => { p.desc = dIn.value.trim(); save('Descripción guardada'); });
+  const eSel = h('select', { 'aria-label': 'Estado', disabled: can ? null : true }, ESTADOS.map(([k, t]) => h('option', { value: k, selected: k === p.estado ? true : null }, t)));
+  eSel.addEventListener('change', () => { p.estado = eSel.value; save(ESTADO_TXT[p.estado]); });
+  const acts = [];
+  if (can) acts.push(p.cro && S.cro && S.cro[p.cro] ? h('a', { class: 'btn ghost', href: '#cronica', text: 'Ver en la crónica' }) : null,
+    h('button', { type: 'button', class: 'btn', onclick: () => openTerminar(id) }, p.cro ? 'Rehacer su entrada en la crónica' : 'Terminar la partida'));
+  if (can && autor) acts.push(confirmButton('Borrar la partida', 'Pulsa otra vez para borrarla', async () => {
+    const fotos = SECC.flatMap(([k]) => p[k].flatMap(e => e.fotos));
+    const g = galeria(), antes = g.items.length;
+    g.items = g.items.filter(x => x.par !== id);
+    if (g.items.length !== antes) await guarda(g, null);
+    if (await dbWrite(() => S.db.doc('partidas/' + id).delete(), 'Partida borrada')) { localDel('par', id); location.hash = '#master--galeria'; setTimeout(() => borraFotos(fotos), 500); }
+  }));
+  content.appendChild(h('header', { class: 'par-head' }, [tIn, dIn, h('div', { class: 'par-head-r' }, [field('Estado', eSel),
+    h('small', { class: 'fh', text: autor ? 'La has preparado tú.' : 'La ha preparado ' + (p.autorN || 'otro máster') + ': puedes verla y cambiarla.' })]),
+    h('div', { class: 'actions' }, acts.filter(Boolean))]));
+  // who else may see it (its author decides): the saga's other masters
+  if (can && autor) content.appendChild(permisos(id, p));
+  // the parts
+  SECC.forEach(([k, titulo, una]) => content.appendChild(seccion(id, p, k, titulo, una, can)));
+  // the summary (it goes to the chronicle) and the master's notes (only for whoever sees the game)
+  const rIn = h('textarea', { rows: 6, maxlength: '20000', 'aria-label': 'Resumen de la partida', placeholder: 'Qué pasó: es lo que irá a la crónica al terminarla.', disabled: can ? null : true }, p.resumen);
+  rIn.addEventListener('change', () => { p.resumen = rIn.value.trim(); save('Resumen guardado'); });
+  const nIn = h('textarea', { rows: 4, maxlength: '20000', 'aria-label': 'Notas del máster', placeholder: 'Secretos, ganchos, lo que no deben saber…', disabled: can ? null : true }, p.notas);
+  nIn.addEventListener('change', () => { p.notas = nIn.value.trim(); save('Notas guardadas'); });
+  content.appendChild(h('section', { class: 'par-txt' }, [h('h3', { text: 'Resumen' }), rIn, h('h3', { text: 'Notas del máster' }),
+    h('p', { class: 'fh', text: 'Solo las ven los másteres que ven esta partida.' }), nIn]));
+  // every note the players wrote on this game
+  const L = notasDe(id);
+  if (L.length) content.appendChild(h('section', { class: 'par-txt' }, [h('h3', { text: 'Notas de los jugadores · ' + L.length }),
+    h('ul', { class: 'pn-list' }, L.map(x => { const li = notaLi(x, can); li.prepend(h('b', { class: 'pn-de', text: x.n })); return li; }))]));
+}
+function permisos(id, p) {
+  const box = h('div', { class: 'par-ver' }, [h('span', { class: 'note', text: 'Cargando los másteres…' })]);
+  const sec = h('details', { class: 'par-perm', open: p.ver.length ? true : null }, [h('summary', { text: 'Quién más puede verla' + (p.ver.length ? ' · ' + p.ver.length : '') }),
+    h('p', { class: 'fh', text: 'Los másteres a los que se la dejes ver la verán y podrán cambiarla; solo tú puedes borrarla o cambiar esto. Los jugadores nunca la ven: solo lo que muestres en la galería.' }), box]);
+  W().api('miembros').then(r => {
+    const M = (r.miembros || []).filter(m => m.rol === 'master' && m.usuario !== yo());
+    box.replaceChildren(...(M.length ? M.map(m => {
+      const cb = h('input', { type: 'checkbox', checked: p.ver.includes(m.usuario) ? true : null });
+      cb.addEventListener('change', () => {
+        p.ver = cb.checked ? [...new Set(p.ver.concat(m.usuario))] : p.ver.filter(u => u !== m.usuario);
+        guardaPar(id, p, cb.checked ? m.nombre + ' ya puede verla' : m.nombre + ' ya no la ve');
+      });
+      return h('label', { class: 'chk' }, [cb, h('span', { text: m.nombre + ' (' + m.usuario + ')' })]);
+    }) : [h('p', { class: 'note', text: 'No hay otros másteres en la saga.' })]));
+  }, () => box.replaceChildren(h('p', { class: 'note', text: 'No se han podido cargar los miembros.' })));
+  return sec;
+}
+function seccion(id, p, k, titulo, una, can) {
+  const L = p[k];
+  const sec = h('section', { class: 'par-parte', 'aria-labelledby': 'par-' + k }, [h('h3', { id: 'par-' + k, text: titulo + (L.length ? ' · ' + L.length : '') })]);
+  const ul = h('ul', { class: 'par-ents' });
+  L.forEach((e, i) => {
+    const gal = enGaleria(id, e), notas = notasDe(id, e.id);
+    const fotos = h('div', { class: 'par-fotos' }, e.fotos.length ? e.fotos.map((f, j) => {
+      const src = fotoSrc(f.id);
+      return h('span', { class: 'gal-f' }, [src ? zoomImg(h('img', { src: src, alt: e.n + (e.fotos.length > 1 ? ', foto ' + (j + 1) : ''), loading: 'lazy' }), src) : h('span', { class: 'gal-sin', text: '…' }),
+        can ? h('button', { type: 'button', class: 'gal-fx', 'aria-label': 'Quitar la foto ' + (j + 1) + ' de ' + e.n, onclick: async () => {
+          e.fotos = e.fotos.filter(y => y !== f);
+          if (await guardaPar(id, p, 'Foto quitada')) borraFotos([f]);
+        } }, '×') : null]);
+    }) : [h('span', { class: 'gal-sin', text: 'Sin fotos' })]);
+    const nIn = h('input', { type: 'text', value: e.n, maxlength: '100', 'aria-label': 'Nombre', class: 'gal-n', disabled: can ? null : true });
+    const sIn = h('input', { type: 'text', value: e.sub, maxlength: '140', 'aria-label': 'Quién es o qué es', placeholder: k === 'pnj' ? 'Quién es' : 'Qué es', class: 'gal-sub', disabled: can ? null : true });
+    const dIn = h('textarea', { rows: 2, maxlength: '4000', 'aria-label': 'Notas de ' + e.n, placeholder: 'Para el máster: lo que sabe, lo que quiere, lo que esconde…', disabled: can ? null : true }, e.d);
+    nIn.addEventListener('change', () => { e.n = nIn.value.trim() || e.n; guardaPar(id, p, 'Guardado'); });
+    sIn.addEventListener('change', () => { e.sub = sIn.value.trim(); guardaPar(id, p, 'Guardado'); });
+    dIn.addEventListener('change', () => { e.d = dIn.value.trim(); guardaPar(id, p, 'Guardado'); });
+    const mas = h('input', { type: 'file', accept: 'image/*', multiple: true, 'aria-label': 'Añadir fotos a ' + e.n });
+    mas.addEventListener('change', async () => { const n = await subirFotos([...(mas.files || [])], e); mas.value = ''; if (n) guardaPar(id, p, n + (n === 1 ? ' foto añadida' : ' fotos añadidas')); });
+    ul.appendChild(h('li', { class: 'par-ent' + (gal ? ' visible' : '') }, [fotos, h('div', { class: 'gal-b' }, [nIn, sIn, dIn,
+      can ? h('div', { class: 'gal-ctl' }, [
+        h('button', { type: 'button', class: gal ? 'btn ghost' : 'btn', onclick: ev => { ev.currentTarget.disabled = true; mostrar(id, e, !gal); } }, gal ? 'Quitar de la galería' : 'Mostrar a los jugadores'),
+        h('label', { class: 'lnk gal-mas' }, [document.createTextNode('Añadir fotos'), mas]),
+        confirmButton('Quitar', 'Pulsa otra vez para quitarlo', async () => {
+          p[k].splice(i, 1);
+          if (gal) await mostrar(id, e, false);
+          if (await guardaPar(id, p, e.n + ' quitado')) borraFotos(e.fotos);
+        })]) : null,
+      notas.length ? h('details', { class: 'pn-box' }, [h('summary', { text: 'Notas de los jugadores · ' + notas.length }), h('ul', { class: 'pn-list' }, notas.map(x => notaLi(x, can)))]) : null])]));
+  });
+  if (L.length) sec.appendChild(ul);
+  if (can) {
+    const n = h('input', { type: 'text', maxlength: '100', 'aria-label': 'Nombre del nuevo ' + una, placeholder: k === 'pnj' ? 'Nombre: el barón de Jaca…' : k === 'lugares' ? 'Nombre: la posada del Puente…' : 'Nombre' });
+    const s = h('input', { type: 'text', maxlength: '140', 'aria-label': 'Quién o qué es', placeholder: k === 'pnj' ? 'Quién es (opcional)' : 'Qué es (opcional)' });
+    const f = h('input', { type: 'file', accept: 'image/*', multiple: true, 'aria-label': 'Fotos' });
+    const add = h('button', { type: 'button', class: 'btn ghost', onclick: async () => {
+      const nn = n.value.trim();
+      if (!nn) { n.focus(); toast('Ponle un nombre.'); return; }
+      add.disabled = true;
+      const e = { id: nuevoId(), n: nn, sub: s.value.trim(), d: '', fotos: [] };
+      await subirFotos([...(f.files || [])], e);
+      p[k].push(e);
+      if (!(await guardaPar(id, p, nn + ' añadido'))) add.disabled = false;
+    } }, 'Añadir');
+    sec.appendChild(h('div', { class: 'gal-row par-add' }, [n, s, f, add]));
+  } else if (!L.length) sec.appendChild(h('p', { class: 'note', text: 'Nada todavía.' }));
+  return sec;
+}
+
+/* ---------- finishing it: an entry in the chronicle with its summary and an image (one already in the game) */
+function openTerminar(id) {
+  const p = partidaDe(S.par[id]);
+  const [ca, ce] = curSeason();
+  const ex = p.cro && S.cro && S.cro[p.cro];
+  const d = { anio: ex ? ex.anio : ca, est: ex ? ex.est : ce };
+  const imgs = SECC.flatMap(([k]) => p[k].flatMap(e => e.fotos.map((f, j) => [f.id, e.n + (e.fotos.length > 1 ? ' ' + (j + 1) : '')])));
+  const tIn = h('input', { type: 'text', value: ex ? ex.titulo || p.n : p.n, maxlength: '140', 'aria-label': 'Título en la crónica' });
+  const rIn = h('textarea', { rows: 8, maxlength: '20000', 'aria-label': 'Resumen' }, ex && !p.resumen ? ex.texto || '' : p.resumen);
+  const iSel = h('select', { 'aria-label': 'Imagen' }, [h('option', { value: '' }, 'Sin imagen')].concat(imgs.map(([fid, n]) => h('option', { value: fid, selected: (ex && ex.img ? ex.img.id === fid : fid === (imgs[0] || [])[0]) ? true : null }, n))));
+  const prev = h('div', { class: 'par-prev' });
+  const pintaPrev = () => { const src = iSel.value ? fotoSrc(iSel.value) : null; prev.replaceChildren(src ? h('img', { src: src, alt: 'La imagen elegida' }) : h('span', { class: 'note', text: 'Sin imagen.' })); };
+  iSel.addEventListener('change', pintaPrev); pintaPrev();
+  const go = h('button', { type: 'button', class: 'btn' }, ex ? 'Guardar en la crónica' : 'Terminar y llevar a la crónica');
+  const close = openModal(ex ? 'La partida en la crónica' : 'Terminar la partida', [h('p', { class: 'fh', text: 'Se añade al cronograma de la crónica con su resumen y su imagen, y la partida queda como terminada.' }),
+    seasonPicker(d), field('Título', tIn), field('Resumen', rIn), field('Imagen', iSel, imgs.length ? 'Una de las fotos de la partida.' : 'La partida no tiene fotos: se puede poner después desde la crónica.'), prev],
+  [go, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
+  go.addEventListener('click', async () => {
+    const titulo = tIn.value.trim() || p.n, texto = rIn.value.trim();
+    if (!texto) { rIn.focus(); toast('Escribe el resumen.'); return; }
+    go.disabled = true;
+    const croId = p.cro && S.cro && S.cro[p.cro] ? p.cro : newId('cronica ' + titulo);
+    const ent = stamp({ anio: Number(d.anio), est: Number(d.est), titulo: titulo, texto: texto, partida: id }, !ex);
+    if (ex && ex.creado) ent.creado = ex.creado;
+    if (iSel.value) ent.img = { id: iSel.value };
+    if (!(await dbWrite(() => S.db.doc('cronica/' + croId).set(ent), (ex ? 'Crónica actualizada: ' : 'En la crónica: ') + titulo + ', ' + sname(ent.anio, ent.est).toLowerCase()))) { go.disabled = false; return; }
+    localPut('cro', croId, ent);
+    const p2 = partidaDe(S.par[id]);
+    p2.estado = 'terminada'; p2.cro = croId; if (!p2.resumen) p2.resumen = texto;
+    await guardaPar(id, p2, null);
+    close();
+  });
+}
+
+export { fotoUsada, notasDe, openNotas, viewPartida, viewPartidas };

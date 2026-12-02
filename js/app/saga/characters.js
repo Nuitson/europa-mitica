@@ -809,7 +809,7 @@ function sagaRoute(raw) {
   if (raw === 'armeria') { viewArmeria(); return true; }
   if (raw === 'cronica') { viewCronica(); return true; }
   if (raw.startsWith('alianza--')) { const p = raw.split('--'); viewAlianza(p[1], p[2]); return true; }
-  if (raw === 'master' || raw.startsWith('master--')) { viewMaster(raw.split('--')[1]); return true; }
+  if (raw === 'master' || raw.startsWith('master--')) { viewMaster(raw.split('--')[1], raw.split('--').slice(2).join('--')); return true; }
   if (raw === 'hb' || raw.startsWith('hb--')) { const p = raw.split('--'); viewHb(p[1], p[2]); return true; }
   if (raw.startsWith('hbal--')) { const p = raw.split('--'); viewCov(p[1], p[2]); return true; }
   if (raw === 'pj-nuevo') { viewEditor(null); return true; }

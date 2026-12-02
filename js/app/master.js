@@ -28,7 +28,8 @@ const M_TABS = [['escena', 'Escena'], ['galeria', 'Galería de la sesión'], ['t
 const isDev = () => !!(window.EM_WEB && window.EM_WEB.user && window.EM_WEB.user.admin);
 const mTabs = () => M_TABS.filter(t => t[2] !== 'dev' || isDev());
 
-function viewMaster(tab) {
+/* sub: what comes after the tab in the address (#master--galeria--{partida}) */
+function viewMaster(tab, sub) {
   page.innerHTML = '';
   MST.redraw = null; MST.drawAura = null;
   page.appendChild(sagaCrumbs([['Pantalla del máster', null]]));
@@ -53,7 +54,7 @@ function viewMaster(tab) {
   const rit = ritualesSec();
   if (rit) content.appendChild(rit);
   if (cur === 'saga') { content.appendChild(contabilidadSec()); content.appendChild(masterWeb()); return; }
-  if (cur === 'galeria') { viewGaleria(content); return; }
+  if (cur === 'galeria') { viewGaleria(content, sub); return; }
   if (cur === 'homebrew') { content.appendChild(masterHomebrew()); content.appendChild(masterHbContent()); return; }
   if (cur === 'libros') { content.appendChild(masterLibros()); return; }
   if (cur === 'tribunales') { content.appendChild(masterTribunales()); return; }

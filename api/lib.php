@@ -10,7 +10,7 @@ const ESQUEMA = '4';
 const DIAS_SESION = 120;
 const MAX_DOC = 2500000;        // un retrato reducido cabe de sobra
 const MAX_AVATAR = 200000;      // caracteres del avatar (la web lo reduce a 256 px)
-const RUTA_OK = '#^(personajes|avance|vis|tesoreria|retratos|virtudes|textos|armeria|cronica|alianzas|laboratorios)/[A-Za-z0-9_.\-]{1,120}$|^saga/estado$#';
+const RUTA_OK = '#^(personajes|avance|vis|tesoreria|retratos|virtudes|textos|armeria|cronica|alianzas|laboratorios|partidas|pnotas)/[A-Za-z0-9_.\-]{1,120}$|^saga/estado$#';
 const JSON_OUT = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRESERVE_ZERO_FRACTION;
 
 /* ============================================================== utilidades */
@@ -584,27 +584,47 @@ function deOculto(string $ruta, array $ocultos): bool {
     return false;
 }
 
+/* las partidas (partidas/{id}, la galería de la sesión): de quien las prepara (autor) y de los másteres a los que les da
+   permiso (ver: [usuario…]). Nadie más las recibe, tampoco los jugadores: ven lo que el máster pone en la galería (saga/estado).
+   {ruta: true} de las que esta cuenta no ve */
+function partidaVer(?string $json): array {
+    $d = json_decode((string) $json);
+    return isset($d->ver) && is_array($d->ver) ? array_values(array_map('strval', $d->ver)) : [];
+}
+function partidasOcultas(string $saga, string $rol, string $uid): array {
+    $usuario = $rol === 'master' ? (string) ((usuarioPorId($uid) ?? [])['usuario'] ?? '') : '';
+    $o = [];
+    foreach (consulta("SELECT ruta, autor, datos FROM docs WHERE saga = ? AND ruta LIKE 'partidas/%'", [$saga]) as $f) {
+        if ($rol === 'master' && ($f['autor'] === $uid || ($usuario !== '' && in_array($usuario, partidaVer($f['datos']), true)))) continue;
+        $o[$f['ruta']] = true;
+    }
+    return $o;
+}
+
 function leer(array $saga, array $p, string $rol = 'master', string $uid = ''): Crudo {
     $rev = $saga['rev'];
     if (!empty($p['rev']) && (string) $p['rev'] === $rev) return new Crudo(json_encode(['rev' => $rev, 'igual' => true]));
     $t = ahora();
     $desde = (int) ($p['desde'] ?? 0);
     $ocultos = ocultosPara($saga['id'], $rol, $uid);
+    $ocultas = partidasOcultas($saga['id'], $rol, $uid);
     $trozos = [];
     $rutas = null;
     if ($desde) {
-        $rutas = array_values(array_filter(array_column(consulta('SELECT ruta FROM docs WHERE saga = ?', [$saga['id']])->fetchAll(), 'ruta'), fn($r) => !deOculto($r, $ocultos)));
+        $rutas = array_values(array_filter(array_column(consulta('SELECT ruta FROM docs WHERE saga = ?', [$saga['id']])->fetchAll(), 'ruta'), fn($r) => !deOculto($r, $ocultos) && !isset($ocultas[$r])));
         $st = consulta('SELECT ruta, datos FROM docs WHERE saga = ? AND actualizado >= ?', [$saga['id'], $desde - 120000]);
     } else {
         $st = consulta('SELECT ruta, datos FROM docs WHERE saga = ?', [$saga['id']]);
     }
-    foreach ($st as $f) if (!deOculto($f['ruta'], $ocultos)) $trozos[] = json_encode($f['ruta'], JSON_OUT) . ':' . $f['datos'];
+    foreach ($st as $f) if (!deOculto($f['ruta'], $ocultos) && !isset($ocultas[$f['ruta']])) $trozos[] = json_encode($f['ruta'], JSON_OUT) . ':' . $f['datos'];
     return new Crudo('{"rev":' . json_encode($rev) . ',"ahora":' . $t . ',"docs":{' . implode(',', $trozos) . '},"rutas":'
         . ($rutas === null ? 'null' : json_encode($rutas, JSON_OUT)) . '}');
 }
 
-/* ops: [{op: set|update|delete, ruta, datos}], todas o ninguna */
-function escribir(array $saga, array $u, $ops): array {
+/* ops: [{op: set|update|delete, ruta, datos}], todas o ninguna. Una partida solo la cambian su autor y los másteres con
+   permiso, y solo su autor la borra o cambia a quién deja verla; una nota de los jugadores (pnotas/) solo la cambia quien
+   la escribió o un máster */
+function escribir(array $saga, array $u, $ops, string $rol = 'master'): array {
     if (!is_array($ops) || !$ops) throw new Fallo('peticion', 'No hay nada que guardar.');
     if (count($ops) > 300) throw new Fallo('peticion', 'Demasiados cambios a la vez.');
     foreach ($ops as $op) {
@@ -613,11 +633,23 @@ function escribir(array $saga, array $u, $ops): array {
         if (($op->op ?? '') !== 'delete' && !(($op->datos ?? null) instanceof stdClass)) throw new Fallo('peticion', 'Datos no válidos en ' . $ruta);
     }
     $t = ahora();
-    return transaccion(function () use ($saga, $u, $ops, $t) {
+    return transaccion(function () use ($saga, $u, $ops, $t, $rol) {
         bloquear($saga['id']);
         foreach ($ops as $op) {
             $ruta = (string) $op->ruta;
             $que = $op->op ?? 'set';
+            if (str_starts_with($ruta, 'partidas/')) {
+                if ($rol !== 'master') throw new Fallo('permiso', 'Solo los másteres preparan partidas.');
+                $fila = consulta('SELECT autor, datos FROM docs WHERE saga = ? AND ruta = ?', [$saga['id'], $ruta])->fetch();
+                if ($fila && $fila['autor'] !== $u['id']) {
+                    if (!in_array((string) $u['usuario'], partidaVer($fila['datos']), true)) throw new Fallo('permiso', 'Esa partida es de otro máster.');
+                    if ($que === 'delete') throw new Fallo('permiso', 'Solo quien preparó la partida puede borrarla.');
+                    $op->datos->ver = partidaVer($fila['datos']);   // a quién se enseña lo decide su autor
+                }
+            } elseif (str_starts_with($ruta, 'pnotas/') && $rol !== 'master') {
+                $autor = consulta('SELECT autor FROM docs WHERE saga = ? AND ruta = ?', [$saga['id'], $ruta])->fetchColumn();
+                if ($autor !== false && $autor !== $u['id']) throw new Fallo('permiso', 'Solo puedes cambiar tus notas.');
+            }
             if ($que === 'delete') { consulta('DELETE FROM docs WHERE saga = ? AND ruta = ?', [$saga['id'], $ruta]); continue; }
             $datos = $op->datos;
             if ($que === 'update') {
@@ -734,7 +766,7 @@ function atender(array $p) {
             // una saga
             case 'info': [$s, $rol] = acceso($p); return ['saga' => publica($s), 'rol' => $rol];
             case 'leer': [$s, $rol, $u] = acceso($p); return leer($s, $p, $rol, $u['id']);
-            case 'escribir': [$s, , $u] = acceso($p); return escribir($s, $u, $p['ops'] ?? null);
+            case 'escribir': [$s, $rol, $u] = acceso($p); return escribir($s, $u, $p['ops'] ?? null, $rol);
             case 'archivo': [$s] = acceso($p); return archivo($s);
             case 'exportar': [$s] = acceso($p, 'master'); return exportar($s);
             case 'importar': [$s, , $u] = acceso($p, 'master'); return importar($s, $u, $p);

@@ -4,13 +4,16 @@
    - El máster la lleva en su pantalla, pestaña «Galería de la sesión», que puede abrir en otra ventana del navegador.
    - Todos la ven en una ventana flotante sobre la página: se mueve arrastrando su cabecera, cambia de tamaño desde la
      esquina y se oculta en una pestañita; cuando el máster cambia algo, la pestañita avisa. El sitio y el tamaño los
-     recuerda cada navegador. Los cambios llegan con la sincronización de la saga (cada pocos segundos). */
+     recuerda cada navegador. Los cambios llegan con la sincronización de la saga (cada pocos segundos).
+   - Dentro están las partidas (saga/partidas.js): tarjetas con lo que cada máster prepara; lo que muestra de ellas entra en
+     esta galería con su partida y su parte (par, ref), y los jugadores pueden apuntar notas sobre ello desde la ventana. */
 import { h, load, store } from '../base.js';
 import { lightbox, zoomImg } from '../blocks.js';
 import { KEYP, S } from './state.js';
 import { confirmButton, dbWrite, field, inp, pjsSorted, shrinkImage, toast } from './core.js';
 import { canWrite } from './rules.js';
 import { writeEstado } from './seasons.js';
+import { notasDe, openNotas, viewPartida, viewPartidas } from './partidas.js';
 
 const IMG_MAX = 1280;
 const SUBIDAS = {};   // the photos just uploaded, until the saga's data brings them
@@ -32,6 +35,7 @@ async function guarda(g, msg) {
     const o = { id: x.id, n: String(x.n || '').trim() || 'Sin nombre', ver: x.ver !== false, fotos: (x.fotos || []).filter(f => f && f.id).map(f => ({ id: f.id })) };
     if (String(x.sub || '').trim()) o.sub = String(x.sub).trim();
     if (x.pj) o.pj = x.pj;
+    if (x.par && x.ref) { o.par = x.par; o.ref = x.ref; }   // shown from a game: its game and its part (saga/partidas.js)
     return o;
   }) } }, msg);
 }
@@ -47,6 +51,7 @@ async function subir(file) {
 function fotoLibre(id, g) {
   if (g.items.some(x => (x.fotos || []).some(f => f.id === id))) return false;
   if (Object.values(S.cro || {}).some(c => c && c.img && c.img.id === id)) return false;
+  if (Object.values(S.par || {}).some(p => p && ['pnj', 'lugares', 'imagenes', 'mapas'].some(k => (Array.isArray(p[k]) ? p[k] : []).some(e => e && (e.fotos || []).some(f => f && f.id === id))))) return false;
   return !Object.values(S.pj || {}).some(p => p && p.retrato && p.retrato.id === id);
 }
 async function subirFotos(files, x) {
@@ -60,7 +65,9 @@ async function subirFotos(files, x) {
 }
 
 /* ---------- the master's window */
-function viewGaleria(content) {
+/* sub: a game's id (#master--galeria--{id}): that game; else the controls, the games' cards and what the gallery shows now */
+function viewGaleria(content, sub) {
+  if (sub) { viewPartida(content, sub); return; }
   const g = galeria(), can = canWrite() && S.owner === true;
   content.appendChild(h('p', { class: 'doc-blurb', text: 'Los personajes y lugares de la sesión, con su nombre y sus fotos. Los que marques como visibles les salen a los jugadores en una ventana flotante, que pueden mover, cambiar de tamaño u ocultar.' }));
   const activa = h('input', { type: 'checkbox', checked: g.activa ? true : null, disabled: can ? null : true });
@@ -73,6 +80,7 @@ function viewGaleria(content) {
   const ver = h('button', { type: 'button', class: 'btn ghost', onclick: () => verComoJugador() }, 'Ver como los jugadores');
   content.appendChild(h('div', { class: 'actions gal-top' }, [h('label', { class: 'chk gal-activa' }, [activa, h('span', { text: 'Mostrar la galería a los jugadores' })]), ver, otra]));
   if (!can) return;
+  viewPartidas(content);
   // add: one of the saga's characters, or someone (or somewhere) with a name and photos
   const pjs = pjsSorted(true).filter(p => !g.items.some(x => x.pj === p._id || x.pj === p.id));
   const pjSel = h('select', { 'aria-label': 'Personaje de la saga' }, [h('option', { value: '', text: 'Personaje de la saga…' })].concat(pjs.map(p => h('option', { value: p._id || p.id, text: p.nombre }))));
@@ -96,13 +104,13 @@ function viewGaleria(content) {
     addNuevo.disabled = false;
     if (ok) { nIn.value = ''; subIn.value = ''; fotosIn.value = ''; }
   } }, 'Añadir a la galería');
-  content.appendChild(h('section', { class: 'gal-add' }, [h('h3', { text: 'Añadir' }),
+  content.appendChild(h('section', { class: 'gal-add' }, [h('h3', { text: 'Añadir a la galería sin partida' }),
     h('div', { class: 'gal-row' }, [pjSel, addPj]),
     h('div', { class: 'gal-row' }, [nIn, subIn]),
     h('div', { class: 'gal-row' }, [field('Fotos', fotosIn), addNuevo])]));
   // the list
   if (!g.items.length) { content.appendChild(h('p', { class: 'note', text: 'La galería está vacía.' })); return; }
-  content.appendChild(h('h3', { text: 'En la galería · ' + g.items.length }));
+  content.appendChild(h('h3', { text: 'En la galería ahora · ' + g.items.length }));
   const ul = h('ul', { class: 'gal-list' });
   g.items.forEach((x, i) => {
     const fotos = fotosDe(x), propias = (x.fotos || []).filter(f => f && f.id);
@@ -125,6 +133,7 @@ function viewGaleria(content) {
         } }, '×') : null]);
       }) : [h('span', { class: 'gal-sin', text: 'Sin fotos' })]),
       h('div', { class: 'gal-b' }, [nombre, sub, x.pj ? h('small', { class: 'fh', text: 'Personaje de la saga: su retrato va primero.' }) : null,
+        x.par && S.par && S.par[x.par] ? h('small', { class: 'fh' }, ['De la partida ', h('a', { href: '#master--galeria--' + x.par, text: S.par[x.par].n || 'sin título' }), '.']) : null,
         h('div', { class: 'gal-ctl' }, [h('label', { class: 'chk' }, [ver, h('span', { text: 'Visible' })]),
           h('button', { type: 'button', class: 'lnk', 'aria-label': 'Subir ' + x.n, disabled: i ? null : true, onclick: mueve(-1) }, '↑'),
           h('button', { type: 'button', class: 'lnk', 'aria-label': 'Bajar ' + x.n, disabled: i < g.items.length - 1 ? null : true, onclick: mueve(1) }, '↓'),
@@ -158,7 +167,7 @@ function galeriaFlotante() {
   FLOT.tab.hidden = !plegada;
   FLOT.tab.classList.toggle('nuevo', plegada && g.cambio > oculta);
   FLOT.tabN.textContent = String(items.length);
-  const firma = JSON.stringify(items.map(x => [x.n, x.sub, fotosDe(x)]));
+  const firma = JSON.stringify(items.map(x => [x.n, x.sub, fotosDe(x), x.par && x.ref ? notasDe(x.par, x.ref).length : null]));
   if (firma === FIRMA) return;
   FIRMA = firma;
   FLOT.titulo.textContent = 'Galería de la sesión · ' + items.length;
@@ -167,7 +176,9 @@ function galeriaFlotante() {
     const principal = fotos[0] ? zoomImg(h('img', { src: fotos[0], alt: x.n, loading: 'lazy' }), fotos[0]) : h('span', { class: 'gf-sin', 'aria-hidden': 'true', text: x.n.slice(0, 1).toUpperCase() });
     return h('figure', { class: 'gf-it' }, [h('div', { class: 'gf-img' }, principal),
       fotos.length > 1 ? h('div', { class: 'gf-mas' }, fotos.slice(1).map((src, k) => h('button', { type: 'button', 'aria-label': 'Ver la foto ' + (k + 2) + ' de ' + x.n, onclick: () => lightbox(src) }, h('img', { src: src, alt: '', loading: 'lazy' })))) : null,
-      h('figcaption', null, [h('b', { text: x.n }), x.sub ? h('small', { text: x.sub }) : null])]);
+      h('figcaption', null, [h('b', { text: x.n }), x.sub ? h('small', { text: x.sub }) : null,
+        // a part of a game: the players' notes on it, and a way to add one
+        x.par && x.ref ? h('button', { type: 'button', class: 'lnk gf-notas', onclick: () => openNotas(x) }, (n => n ? 'Notas · ' + n : 'Añadir una nota')(notasDe(x.par, x.ref).length)) : null])]);
   }));
 }
 /* «Ver como los jugadores»: the floating window opens here, as they see it (only what is visible); while the gallery is
@@ -222,4 +233,4 @@ function crear() {
   return { root: root, panel: panel, body: body, titulo: titulo, tab: tab, tabN: tabN, aviso: aviso };
 }
 
-export { galeriaFlotante, viewGaleria };
+export { fotoSrc, galeria, galeriaFlotante, guarda, nuevoId, subirFotos, viewGaleria };
