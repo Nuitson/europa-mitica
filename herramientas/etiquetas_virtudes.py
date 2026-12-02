@@ -91,7 +91,7 @@ ARREGLOS_N = {
     # magic words that are not about magic
     'Afinidad con (Habilidad)': ((), (M,)), 'Amor verdadero (PJ)': ((), (M,)), 'Criado en el circo': ((), (M,)), 'Reflejos rápidos': ((), (M,)),
     'Vigoroso': ((C,), (M,)), 'Predestinado': ((), (M,)), 'Clérigo Veterano': ((), (M,)), 'Compañero de Forja': ((), (M,)),
-    'Maña con (Habilidad)': ((), (M,)), 'Fascinante para los (Tipo de Ser)': ((), (M,)),
+    'Maña con (Habilidad)': ((), (M, E)), 'Fascinante para los (Tipo de Ser)': ((), (M,)),
     # study words that do not change the character's own px
     'Arte Escudriñar': ((), (X,)), 'Guardián Espectral': ((), (X,)), 'Poder mayor': ((), (X,)), 'Poder focalizado': ((), (X,)),
     'Licencia de Ausencia': ((), (X,)), 'Naturalización': ((), (X,)), 'Magus leproso': ((), (X,)),
@@ -103,7 +103,7 @@ ARREGLOS_N = {
     'Ferocidad': ((C,), ()),
     # the new tags: what the words miss or get wrong
     'Afinidad con Arte': ((A, T), ()), 'Afinidad con (Habilidad)': ((T,), (M, A)), 'Afinidad con Habilidad': ((T,), ()),
-    'Maña con Arte': ((A,), ()), 'Estudiante Aplicado': ((E,), ()), 'Estudio Independiente': ((E,), ()), 'Estudiante Competente': ((E,), ()),
+    'Maña con Arte': ((A,), (E,)), 'Estudiante Aplicado': ((E,), ()), 'Estudio Independiente': ((E,), ()), 'Estudiante Competente': ((E,), ()),
     'Bono de estudio': ((E,), ()), 'Estudio Polivalente': ((E,), ()), 'Lingüista': ((E,), ()), 'Experimentador': ((L,), ()),
     'Cara poco memorable': ((U,), ()), 'Chismoso': ((S,), ()), 'Contactos sociales': ((S,), ()), 'Famoso': ((S,), ()),
     'Bendición de Venus': ((S,), ()), 'Alentador': ((S,), ()), 'Enardecedor de Multitudes': ((S,), ()), 'Mirada penetrante': ((S,), ()),
@@ -116,6 +116,7 @@ ARREGLOS_N = {
     'Perpetuidad': ((), (U,)), 'Sentido de lo Místico': ((), (U,)), 'Trotamundos': ((), (U,)), 'Maestro (Tribunal del Rin)': ((), (U,)),
     'Magia Rúnica Hermética': ((), (U,)), 'Perspicaz': ((S,), (U,)), 'Mirada penetrante': ((S,), (U,)), 'Sonámbulo': ((), (U,)),
     'Afinidad con (Pecado)': ((), (U,)),
+    'Cambiapieles': ((), (R,)), 'Característica Notable': ((), (S,)), 'Sangre Feérica': ((), (R,)),
 }
 ARREGLOS = {key(k): v for k, v in ARREGLOS_N.items()}  # a name given twice: the last one counts
 

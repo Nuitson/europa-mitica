@@ -540,7 +540,7 @@ const CASA_VD = {
     { k: 'vilano-mana', n: 'Escuela de Vilano (si lo permite el narrador)', vd: [gv('Maña con (Habilidad)', { obj: 'Precisión' })] },
     { k: 'vilano-cuidadoso', n: 'Escuela de Vilano (si lo permite el narrador)', vd: [gv('Cuidadoso con Habilidad', { nota: 'Precisión' })] }],
   guernicus: solo('guernicus', [gv('Prestigio Hermético')]),
-  jerbiton: JERBITON.map(n => ({ k: tkey(n), n: '', vd: [gv(n)] })),
+  jerbiton: [], // made from the compendium's tags: jerbitonVars
   mercere: [
     { k: 'creo', n: '', vd: [gv('Maña con Arte', { obj: 'Creo' })] },
     { k: 'muto', n: '', vd: [gv('Maña con Arte', { obj: 'Muto' })] },
@@ -554,6 +554,29 @@ const CASA_VD = {
   tytalus: solo('tytalus', [gv('Determinación')]),
   verditius: solo('verditius', [gv('Magia Verditius')])
 };
+/* Jerbiton: any Minor Virtue of study, the arts or mundane interaction, by the compendium's tags (herramientas/etiquetas_virtudes.py:
+   «Mejora del estudio», «Mejora de la artesanía», «Mejoras sociales»), plus the ones Societates names (JERBITON). Common,
+   Hermetic or Supernatural virtues, or the saga's own; grouped by what they are about */
+// [tag, group, the categories it takes]: mundane interaction, only common virtues; study, also Hermetic; the arts, also Supernatural
+const JERB_ETQ = [['Mejora del estudio', 'Estudio', ['General', 'Hermética']], ['Mejora de la artesanía', 'Las artes', ['General', 'Sobrenatural']],
+  ['Mejoras sociales', 'La interacción mundana', ['General']]];
+// tagged so, but of another House or lineage, or of demons
+const JERB_NO = new Set(['Entrenado por Demonios', 'Legado de Grigorus', 'Colens Arcanorum', 'Clan Ilfetu', 'Harenarius', 'Prestigio Templario', 'Prestigio Hermético', 'Gorgiasista'].map(tkey));
+let JERB = null;
+function jerbitonVars() {
+  const idx = vdIndex();
+  if (JERB && JERB.idx === idx) return JERB.v;
+  const seen = new Set(), out = [];
+  const grupo = e => { const t = e && !JERB_NO.has(tkey(e.n)) && JERB_ETQ.find(([tag, , cats]) => (e.tags || []).includes(tag) && (e.propia || cats.includes(e.cat))); return t ? t[1] : ''; };
+  const add = (n, g) => { const k = tkey(n); if (!k || seen.has(k)) return; seen.add(k); out.push({ k: k, n: '', g: g, vd: [gv(n)] }); };
+  [...idx.canon.values()].filter(e => e.clase === 'virtud' && e.valor === 'Menor' && grupo(e)).forEach(e => add(e.n, grupo(e)));
+  JERBITON.forEach(n => add(n, grupo(vdFind(n, 'virtud')) || 'Otras que propone Societates'));
+  const ord = g => { const i = JERB_ETQ.findIndex(x => x[1] === g); return i < 0 ? 9 : i; };
+  out.sort((a, b) => ord(a.g) - ord(b.g) || a.vd[0].n.localeCompare(b.vd[0].n, 'es'));
+  JERB = { idx: idx, v: out };
+  return out;
+}
+const varsDe = k => (k === 'jerbiton' ? jerbitonVars() : CASA_VD[k] || []);
 const casaKey = d => Object.keys(CASA_VD).find(k => tkey(d && d.casa).includes(k)) || '';
 const isMerinita = d => casaKey(d) === 'merinita';
 // what a variant gives: the compendium's entry when it has one, and the key that tells whether the character has it
@@ -565,11 +588,12 @@ const giftList = (d, s) => s.clase === 'virtud' ? (d.virtudes || (d.virtudes = [
 const giftHas = (x, s) => !!x && !!String(x.n || '').trim() && vdKeyOf(x, s.clase) === s.key && (!s.obj || tkey(x.obj) === tkey(s.obj));
 // «Maña con Intriga», «Condición necesaria (runas)»: for the variant list
 const giftTxt = s => { const t = vdLabel({ n: s.e ? s.e.n : s.n, obj: s.obj }); return s.nota ? t + ' (' + s.nota + ')' : t; };
-/* the variants of the character's House: [{ k, n, txt, aviso }] ([] for a House the page does not know, or not a magus) */
+/* the variants of the character's House: [{ k, n, txt, aviso, g }] ([] for a House the page does not know, or not a magus); g: the
+   group in the list (Jerbiton's: what the virtue is about) */
 function casaVariantes(d) {
-  return (CLASE[d.tipo] === 'mago' ? CASA_VD[casaKey(d)] || [] : []).map(v => {
+  return (CLASE[d.tipo] === 'mago' ? varsDe(casaKey(d)) : []).map(v => {
     const g = casaGifts(v), vs = g.filter(s => s.clase === 'virtud').map(giftTxt), ds = g.filter(s => s.clase === 'defecto').map(giftTxt);
-    return { k: v.k, n: v.n, aviso: v.aviso || '', txt: vs.join(', ') + (ds.length ? '; defecto: ' + ds.join(', ') : '') };
+    return { k: v.k, n: v.n, g: v.g || '', aviso: v.aviso || '', txt: vs.join(', ') + (ds.length ? '; defecto: ' + ds.join(', ') : '') };
   });
 }
 /* adds the free virtues (and flaw) of the House's variant to a magus who lacks them, and takes out those of a House or variant
@@ -577,7 +601,7 @@ function casaVariantes(d) {
    keeps the one its free virtue shows (Bonisagus with Maña con Intriga → Trianomae), else the player picks it. True if it changed */
 function ensureHouse(d) {
   const k = CLASE[d.tipo] === 'mago' ? casaKey(d) : '';
-  const vars = CASA_VD[k] || [];
+  const vars = varsDe(k);
   let ch = false;
   if (vars.length && !vars.some(v => v.k === d.linaje)) {
     // (only from what this House gave: another House's gift is not a clue)

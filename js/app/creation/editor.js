@@ -83,8 +83,15 @@ function viewEditor(id, override) {
     const vars = casaVariantes(d);
     linFld.hidden = vars.length < 2;
     linSel.innerHTML = '';
-    linSel.appendChild(h('option', { value: '' }, '— Elige la variante —'));
-    vars.forEach(v => linSel.appendChild(h('option', { value: v.k }, (v.n ? v.n + ': ' : '') + v.txt)));
+    // Jerbiton picks a virtue, not a branch: grouped by what it is about (study, the arts, mundane interaction)
+    const jerb = vars.some(v => v.g);
+    const fl = linFld.querySelector('.fl'), fh = linFld.querySelector('.fh');
+    if (fl) fl.textContent = jerb ? 'Virtud de la casa' : 'Variante de la casa';
+    if (fh) fh.textContent = jerb ? 'Una virtud menor gratuita de estudio, de las artes o de la interacción mundana (por las etiquetas del compendio).' : 'Rama, linaje, escuela o tradición: cada una da su virtud gratuita.';
+    linSel.appendChild(h('option', { value: '' }, jerb ? '— Elige la virtud —' : '— Elige la variante —'));
+    const opt = v => h('option', { value: v.k }, (v.n ? v.n + ': ' : '') + v.txt);
+    if (jerb) [...new Set(vars.map(v => v.g))].forEach(g => linSel.appendChild(h('optgroup', { label: g }, vars.filter(v => v.g === g).map(opt))));
+    else vars.forEach(v => linSel.appendChild(opt(v)));
     linSel.value = vars.some(v => v.k === d.linaje) ? d.linaje : '';
     linSel.classList.toggle('need', !linSel.value);
   };
