@@ -2,7 +2,7 @@
    armour, clothing, backpack and coins) and lays it out like a game's character screen: the slots in use and the combat
    figures they give. Kept in pj.equipo; whoever can change the sheet changes it here.
    The tables are ArM5's (core book, weapons, shields and armour), as the sheets' «Data» tab has them. */
-import { h } from '../base.js';
+import { ARTS, artVar, h, norm } from '../base.js';
 import { S, tkey } from './state.js';
 import { dbWrite, field, localPut, openModal, stamp } from './core.js';
 import { calc, canWrite, entriesOf, estadoFisico, habLevel, numv, pjCar, sgn } from './rules.js';
@@ -46,15 +46,15 @@ const txt = v => String(v == null ? '' : v).trim();
 function equipoDe(pj) {
   const e = (pj && pj.equipo && typeof pj.equipo === 'object') ? pj.equipo : {};
   const arma = w => ({ t: txt(w.t), n: txt(w.n), d: txt(w.d), hab: HABS.includes(w.hab) ? w.hab : 'Un arma', ini: num(w.ini), ata: num(w.ata), def: num(w.def),
-    dan: num(w.dan), alc: txt(w.alc), fue: w.fue == null || w.fue === '' ? null : num(w.fue), peso: num(w.peso), coste: txt(w.coste) });
+    dan: num(w.dan), alc: txt(w.alc), fue: w.fue == null || w.fue === '' ? null : num(w.fue), peso: num(w.peso), coste: txt(w.coste), ars: txt(w.ars) });
   const armas = (Array.isArray(e.armas) ? e.armas : []).filter(w => w && (txt(w.t) || txt(w.n))).slice(0, 8).map(arma);
   const es = e.escudo && (txt(e.escudo.t) || txt(e.escudo.n)) ? { t: txt(e.escudo.t), n: txt(e.escudo.n), d: txt(e.escudo.d), def: num(e.escudo.def),
-    fue: e.escudo.fue == null || e.escudo.fue === '' ? null : num(e.escudo.fue), peso: num(e.escudo.peso), coste: txt(e.escudo.coste) } : null;
+    fue: e.escudo.fue == null || e.escudo.fue === '' ? null : num(e.escudo.fue), peso: num(e.escudo.peso), coste: txt(e.escudo.coste), ars: txt(e.escudo.ars) } : null;
   const ar = e.armadura && (txt(e.armadura.t) || txt(e.armadura.n)) ? { t: txt(e.armadura.t), cob: e.armadura.cob === 'Completa' ? 'Completa' : 'Parcial',
-    n: txt(e.armadura.n), d: txt(e.armadura.d), mag: txt(e.armadura.mag), prot: num(e.armadura.prot), peso: num(e.armadura.peso), coste: txt(e.armadura.coste) } : null;
+    n: txt(e.armadura.n), d: txt(e.armadura.d), mag: txt(e.armadura.mag), prot: num(e.armadura.prot), peso: num(e.armadura.peso), coste: txt(e.armadura.coste), ars: txt(e.armadura.ars) } : null;
   const ropa = {};
   ROPA.forEach(([k]) => { const r = (e.ropa && e.ropa[k]) || {}; ropa[k] = { p: txt(r.p), m: txt(r.m), c: txt(r.c), e: txt(r.e) }; });
-  const mochila = (Array.isArray(e.mochila) ? e.mochila : []).filter(x => x && txt(x.n)).map(x => ({ n: txt(x.n), cant: Math.max(1, Math.round(num(x.cant, 1))), peso: num(x.peso), d: txt(x.d) }));
+  const mochila = (Array.isArray(e.mochila) ? e.mochila : []).filter(x => x && txt(x.n)).map(x => ({ n: txt(x.n), cant: Math.max(1, Math.round(num(x.cant, 1))), peso: num(x.peso), d: txt(x.d), ars: txt(x.ars) }));
   const di = e.dinero || {};
   const enUso = Math.min(Math.max(0, Math.round(num(e.enUso))), Math.max(0, armas.length - 1));
   return { armas, enUso, escudo: es, armadura: ar, ropa, mochila, dinero: { l: num(di.l), s: num(di.s), d: num(di.d) } };
@@ -99,6 +99,33 @@ async function guardar(id, eq, msg) {
 }
 const nInp = (v, lab, o) => h('input', Object.assign({ type: 'number', step: '1', inputmode: 'numeric', value: v == null ? '' : String(v), 'aria-label': lab, class: 'eq-n' }, o || {}));
 const tInp = (v, lab, o) => h('input', Object.assign({ type: 'text', value: v || '', 'aria-label': lab, maxlength: '120', autocomplete: 'off' }, o || {}));
+/* ---------- the covenant's armoury (saga/covenant.js, armeria/{id}: n, tipo, cant, donde, nota): its weapons, shields,
+   armour and things can be taken. A single one that was in the armoury (or nowhere) then says who carries it, and goes back
+   when the character leaves it; a lot of them (cant > 1) keeps saying where they are */
+const ARS_TIPOS = { arma: ['Arma'], escudo: ['Escudo'], armadura: ['Armadura'], objeto: ['Objeto mágico', 'Equipo', 'Munición', 'Otro'] };
+const enArmeria = d => !txt(d) || /^en la armer/i.test(txt(d));
+const cantArs = x => (x.cant === '' || x.cant == null ? 1 : numv(x.cant));
+function arsenalSel(clase, cur, onPick) {
+  const L = Object.entries(S.arm || {}).filter(([, x]) => x && x.n && ARS_TIPOS[clase].includes(x.tipo || 'Otro')).sort((a, b) => String(a[1].n).localeCompare(String(b[1].n), 'es'));
+  if (!L.length) return null;
+  const sel = h('select', { 'aria-label': 'Del arsenal de la alianza' }, [h('option', { value: '' }, '— No es del arsenal —')].concat(L.map(([k, x]) =>
+    h('option', { value: k, selected: k === cur ? true : null }, x.n + (cantArs(x) !== 1 ? ' ×' + cantArs(x) : '') + (enArmeria(x.donde) ? '' : ' · lo lleva ' + x.donde)))));
+  sel.addEventListener('change', () => { const x = S.arm[sel.value]; if (x) onPick(x); });
+  return sel;
+}
+// the table row a name from the armoury means («Espada larga de Gareth» → Espada larga): the longest that fits
+const deTabla = (list, n) => list.filter(r => norm(n).includes(norm(r[0]))).sort((a, b) => b[0].length - a[0].length)[0] || null;
+async function marcarArsenal(antes, ahora, quien) {
+  if (antes === ahora || !S.db) return;
+  const put = async (k, donde, msg) => {
+    const x = S.arm && S.arm[k];
+    if (!x || cantArs(x) > 1) return;
+    const datos = stamp({ donde: donde }, false);
+    if (await dbWrite(() => S.db.doc('armeria/' + k).update(datos), msg)) localPut('arm', k, Object.assign({}, x, datos));
+  };
+  if (antes && S.arm[antes] && txt(S.arm[antes].donde) === quien) await put(antes, 'En la armería', S.arm[antes].n + ' vuelve a la armería');
+  if (ahora && S.arm[ahora] && enArmeria(S.arm[ahora].donde)) await put(ahora, quien, S.arm[ahora].n + ': en la armería ya pone que lo lleva ' + quien);
+}
 const optList = (list, cur, first) => [h('option', { value: '' }, first)].concat(list.map(r => h('option', { value: r[0], selected: r[0] === cur ? true : null }, r[0])));
 
 /* a weapon: from the table (which fills its figures) or made by hand; i = null for a new one */
@@ -111,6 +138,11 @@ function openArma(id, eq, i) {
   const nIn = tInp(w.n, 'Nombre propio', { placeholder: 'La espada de su padre…' });
   const dIn = h('textarea', { rows: 2, maxlength: '400', 'aria-label': 'Descripción', placeholder: 'Calidad, adornos, historia, encantamientos…' }, w.d || '');
   const coste = h('span', { class: 'eq-coste', text: w.coste ? 'Coste: ' + w.coste : '' });
+  const aSel = arsenalSel('arma', w.ars, x => {
+    nIn.value = x.n; if (!dIn.value.trim() && x.nota) dIn.value = x.nota;
+    const r = deTabla(ARMAS, x.n);
+    if (r) { tSel.value = r[0]; tSel.dispatchEvent(new Event('change')); }
+  });
   tSel.addEventListener('change', () => {
     const r = ARMAS.find(x => x[0] === tSel.value);
     if (!r) return;
@@ -120,6 +152,7 @@ function openArma(id, eq, i) {
   const go = h('button', { type: 'button', class: 'btn' }, 'Guardar');
   const del = i == null ? null : h('button', { type: 'button', class: 'btn ghost' }, 'Quitar');
   const close = openModal(i == null ? 'Nueva arma' : 'Arma: ' + (w.n || w.t), [
+    aSel ? field('Del arsenal de la alianza', aSel, 'Sus valores salen de la tabla si el nombre es de una (espada larga, lanza…); si no, ponlos a mano.') : null,
     h('div', { class: 'fld-row' }, [field('Arma', tSel), field('Nombre propio', nIn)]),
     h('div', { class: 'eq-stats-in' }, [field('Habilidad', hSel), field('Iniciativa', I.ini), field('Ataque', I.ata), field('Defensa', I.def), field('Daño', I.dan),
       field('Alcance', I.alc), field('Fuerza', I.fue), field('Carga', I.peso)]), coste,
@@ -127,18 +160,19 @@ function openArma(id, eq, i) {
   go.addEventListener('click', async () => {
     const r = ARMAS.find(x => x[0] === tSel.value);
     const nw = { t: tSel.value, n: nIn.value.trim(), d: dIn.value.trim(), hab: hSel.value, ini: num(I.ini.value), ata: num(I.ata.value), def: num(I.def.value),
-      dan: num(I.dan.value), alc: I.alc.value.trim(), fue: I.fue.value.trim() === '' ? null : num(I.fue.value), peso: Math.max(0, num(I.peso.value)), coste: r ? r[9] : w.coste || '' };
+      dan: num(I.dan.value), alc: I.alc.value.trim(), fue: I.fue.value.trim() === '' ? null : num(I.fue.value), peso: Math.max(0, num(I.peso.value)), coste: r ? r[9] : w.coste || '',
+      ars: aSel ? aSel.value : w.ars || '' };
     if (!nw.t && !nw.n) { nIn.focus(); return; }
     const e2 = equipoDe(S.pj[id]);
     if (i == null) e2.armas.push(nw); else e2.armas[i] = nw;
     go.disabled = true;
-    if (await guardar(id, e2, i == null ? 'Arma añadida' : 'Arma guardada')) close(); else go.disabled = false;
+    if (await guardar(id, e2, i == null ? 'Arma añadida' : 'Arma guardada')) { close(); marcarArsenal(w.ars, nw.ars, S.pj[id].nombre); } else go.disabled = false;
   });
   if (del) del.addEventListener('click', async () => {
     const e2 = equipoDe(S.pj[id]);
     e2.armas.splice(i, 1);
     if (e2.enUso >= e2.armas.length) e2.enUso = Math.max(0, e2.armas.length - 1);
-    if (await guardar(id, e2, 'Arma quitada')) close();
+    if (await guardar(id, e2, 'Arma quitada')) { close(); marcarArsenal(w.ars, '', S.pj[id].nombre); }
   });
 }
 function openEscudo(id, eq) {
@@ -147,9 +181,14 @@ function openEscudo(id, eq) {
   const I = { def: nInp(w.def, 'Defensa'), fue: nInp(w.fue, 'Fuerza mínima'), peso: nInp(w.peso, 'Carga', { min: '0' }) };
   const nIn = tInp(w.n, 'Nombre propio'), dIn = h('textarea', { rows: 2, maxlength: '400', 'aria-label': 'Descripción' }, w.d || '');
   tSel.addEventListener('change', () => { const r = ESCUDOS.find(x => x[0] === tSel.value); if (r) { I.def.value = r[1]; I.fue.value = r[2]; I.peso.value = r[3]; } });
+  const aSel = arsenalSel('escudo', w.ars, x => {
+    nIn.value = x.n; if (!dIn.value.trim() && x.nota) dIn.value = x.nota;
+    const r = deTabla(ESCUDOS, x.n);
+    if (r) { tSel.value = r[0]; tSel.dispatchEvent(new Event('change')); }
+  });
   const go = h('button', { type: 'button', class: 'btn' }, 'Guardar');
   const del = eq.escudo ? h('button', { type: 'button', class: 'btn ghost' }, 'Sin escudo') : null;
-  const close = openModal('Escudo', [h('div', { class: 'fld-row' }, [field('Escudo', tSel), field('Nombre propio', nIn)]),
+  const close = openModal('Escudo', [aSel ? field('Del arsenal de la alianza', aSel) : null, h('div', { class: 'fld-row' }, [field('Escudo', tSel), field('Nombre propio', nIn)]),
     h('div', { class: 'eq-stats-in' }, [field('Defensa', I.def), field('Fuerza', I.fue), field('Carga', I.peso)]),
     h('p', { class: 'fh', text: 'Su Defensa se suma con la habilidad Un arma.' }), field('Descripción', dIn)],
   [go, del, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')].filter(Boolean));
@@ -157,10 +196,10 @@ function openEscudo(id, eq) {
     const r = ESCUDOS.find(x => x[0] === tSel.value);
     if (!tSel.value && !nIn.value.trim()) { nIn.focus(); return; }
     const e2 = equipoDe(S.pj[id]);
-    e2.escudo = { t: tSel.value, n: nIn.value.trim(), d: dIn.value.trim(), def: num(I.def.value), fue: I.fue.value.trim() === '' ? null : num(I.fue.value), peso: Math.max(0, num(I.peso.value)), coste: r ? r[4] : w.coste || '' };
-    if (await guardar(id, e2, 'Escudo guardado')) close();
+    e2.escudo = { t: tSel.value, n: nIn.value.trim(), d: dIn.value.trim(), def: num(I.def.value), fue: I.fue.value.trim() === '' ? null : num(I.fue.value), peso: Math.max(0, num(I.peso.value)), coste: r ? r[4] : w.coste || '', ars: aSel ? aSel.value : w.ars || '' };
+    if (await guardar(id, e2, 'Escudo guardado')) { close(); marcarArsenal(w.ars, e2.escudo.ars, S.pj[id].nombre); }
   });
-  if (del) del.addEventListener('click', async () => { const e2 = equipoDe(S.pj[id]); e2.escudo = null; if (await guardar(id, e2, 'Sin escudo')) close(); });
+  if (del) del.addEventListener('click', async () => { const e2 = equipoDe(S.pj[id]); e2.escudo = null; if (await guardar(id, e2, 'Sin escudo')) { close(); marcarArsenal(w.ars, '', S.pj[id].nombre); } });
 }
 function openArmadura(id, eq) {
   const w = eq.armadura || { t: '', cob: 'Parcial', n: '', d: '', mag: '', prot: 0, peso: 0, coste: '' };
@@ -177,9 +216,15 @@ function openArmadura(id, eq) {
     I.prot.value = full ? r[3] : r[1]; I.peso.value = full ? r[4] : r[2];
   };
   tSel.addEventListener('change', fill); cSel.addEventListener('change', fill);
+  const aSel = arsenalSel('armadura', w.ars, x => {
+    nIn.value = x.n; if (!dIn.value.trim() && x.nota) dIn.value = x.nota;
+    if (/complet/i.test(x.n)) cSel.value = 'Completa'; else if (/parcial/i.test(x.n)) cSel.value = 'Parcial';
+    const r = deTabla(ARMADURAS, x.n.replace(/\b(cota|armadura) de malla\b/i, 'Cota de malla'));
+    if (r) { tSel.value = r[0]; fill(); }
+  });
   const go = h('button', { type: 'button', class: 'btn' }, 'Guardar');
   const del = eq.armadura ? h('button', { type: 'button', class: 'btn ghost' }, 'Sin armadura') : null;
-  const close = openModal('Armadura', [h('div', { class: 'fld-row' }, [field('Armadura', tSel), field('Cobertura', cSel)]),
+  const close = openModal('Armadura', [aSel ? field('Del arsenal de la alianza', aSel) : null, h('div', { class: 'fld-row' }, [field('Armadura', tSel), field('Cobertura', cSel)]),
     h('div', { class: 'eq-stats-in' }, [field('Protección', I.prot), field('Carga', I.peso)]),
     h('p', { class: 'fh', text: 'El acolchado y el cuero endurecido solo existen como armadura parcial.' }),
     h('div', { class: 'fld-row' }, [field('Nombre propio', nIn), field('Propiedad mágica', mIn)]), field('Descripción', dIn)],
@@ -188,27 +233,28 @@ function openArmadura(id, eq) {
     const r = ARMADURAS.find(x => x[0] === tSel.value);
     if (!tSel.value && !nIn.value.trim()) { nIn.focus(); return; }
     const e2 = equipoDe(S.pj[id]);
-    e2.armadura = { t: tSel.value, cob: cSel.value, n: nIn.value.trim(), d: dIn.value.trim(), mag: mIn.value.trim(), prot: Math.max(0, num(I.prot.value)), peso: Math.max(0, num(I.peso.value)), coste: r ? r[5] : w.coste || '' };
-    if (await guardar(id, e2, 'Armadura guardada')) close();
+    e2.armadura = { t: tSel.value, cob: cSel.value, n: nIn.value.trim(), d: dIn.value.trim(), mag: mIn.value.trim(), prot: Math.max(0, num(I.prot.value)), peso: Math.max(0, num(I.peso.value)), coste: r ? r[5] : w.coste || '', ars: aSel ? aSel.value : w.ars || '' };
+    if (await guardar(id, e2, 'Armadura guardada')) { close(); marcarArsenal(w.ars, e2.armadura.ars, S.pj[id].nombre); }
   });
-  if (del) del.addEventListener('click', async () => { const e2 = equipoDe(S.pj[id]); e2.armadura = null; if (await guardar(id, e2, 'Sin armadura')) close(); });
+  if (del) del.addEventListener('click', async () => { const e2 = equipoDe(S.pj[id]); e2.armadura = null; if (await guardar(id, e2, 'Sin armadura')) { close(); marcarArsenal(w.ars, '', S.pj[id].nombre); } });
 }
 function openObjeto(id, eq, i) {
   const x = i == null ? { n: '', cant: 1, peso: 0, d: '' } : eq.mochila[i];
   const nIn = tInp(x.n, 'Objeto', { placeholder: 'Cuerda, antorcha, libro de oraciones…' }), cIn = nInp(x.cant, 'Cantidad', { min: '1' }), pIn = nInp(x.peso, 'Carga de cada uno', { min: '0', step: '0.5' });
   const dIn = h('textarea', { rows: 3, maxlength: '600', 'aria-label': 'Descripción', placeholder: 'Material, color, estado, para qué sirve…' }, x.d || '');
+  const aSel = arsenalSel('objeto', x.ars, a => { nIn.value = a.n; if (!dIn.value.trim() && a.nota) dIn.value = a.nota; });
   const go = h('button', { type: 'button', class: 'btn' }, 'Guardar');
   const del = i == null ? null : h('button', { type: 'button', class: 'btn ghost' }, 'Sacar de la mochila');
-  const close = openModal(i == null ? 'A la mochila' : x.n, [field('Objeto', nIn), h('div', { class: 'eq-stats-in' }, [field('Cantidad', cIn), field('Carga', pIn, 'De cada uno; casi todo pesa 0')]),
+  const close = openModal(i == null ? 'A la mochila' : x.n, [aSel ? field('Del arsenal de la alianza', aSel, 'Objetos mágicos, equipo, munición y otros de la armería.') : null, field('Objeto', nIn), h('div', { class: 'eq-stats-in' }, [field('Cantidad', cIn), field('Carga', pIn, 'De cada uno; casi todo pesa 0')]),
     field('Descripción', dIn)], [go, del, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')].filter(Boolean));
   go.addEventListener('click', async () => {
     if (!nIn.value.trim()) { nIn.focus(); return; }
     const e2 = equipoDe(S.pj[id]);
-    const o = { n: nIn.value.trim(), cant: Math.max(1, Math.round(num(cIn.value, 1))), peso: Math.max(0, num(pIn.value)), d: dIn.value.trim() };
+    const o = { n: nIn.value.trim(), cant: Math.max(1, Math.round(num(cIn.value, 1))), peso: Math.max(0, num(pIn.value)), d: dIn.value.trim(), ars: aSel ? aSel.value : x.ars || '' };
     if (i == null) e2.mochila.push(o); else e2.mochila[i] = o;
-    if (await guardar(id, e2, i == null ? o.n + ' a la mochila' : 'Guardado')) close();
+    if (await guardar(id, e2, i == null ? o.n + ' a la mochila' : 'Guardado')) { close(); marcarArsenal(x.ars, o.ars, S.pj[id].nombre); }
   });
-  if (del) del.addEventListener('click', async () => { const e2 = equipoDe(S.pj[id]); e2.mochila.splice(i, 1); if (await guardar(id, e2, x.n + ' fuera de la mochila')) close(); });
+  if (del) del.addEventListener('click', async () => { const e2 = equipoDe(S.pj[id]); e2.mochila.splice(i, 1); if (await guardar(id, e2, x.n + ' fuera de la mochila')) { close(); marcarArsenal(x.ars, '', S.pj[id].nombre); } });
   setTimeout(() => nIn.focus(), 30);
 }
 
@@ -231,7 +277,8 @@ const ICO = {
 const icono = k => { const s = h('span', { class: 'eq-ico', 'aria-hidden': 'true' }); s.innerHTML = ICO[k] || ''; return s; };
 
 /* ---------- the tab */
-function viewEquipo(content, pj, id) {
+/* opts.editVis: opens the editor of the magus's vis (saga/characters.js, openVisPj) */
+function viewEquipo(content, pj, id, opts) {
   const eq = equipoDe(pj), c = calc(pj, entriesOf(id)), cb = combate(pj, c, eq);
   const can = !!id && canWrite() && !!S.db;
   const btn = (t, f, cls) => can ? h('button', { type: 'button', class: cls || 'lnk', onclick: f }, t) : null;
@@ -244,10 +291,10 @@ function viewEquipo(content, pj, id) {
     stats && stats.length ? h('span', { class: 'eq-slot-s' }, stats.map(([l, v]) => h('span', null, [h('i', { text: l }), ' ' + v]))) : null]);
   const m = cb.mano, w = m.w;
   const slots = h('div', { class: 'eq-slots' }, [
-    slot('mano', 'En la mano', eq.armas.length ? (w.n || w.t) : 'Sin armas', eq.armas.length ? [w.n ? w.t : '', w.hab].filter(Boolean).join(' · ') : 'Pelea, a puñetazos',
+    slot('mano', 'En la mano', eq.armas.length ? (w.n || w.t) : 'Sin armas', eq.armas.length ? [w.n ? w.t : '', w.hab, w.ars ? 'del arsenal' : ''].filter(Boolean).join(' · ') : 'Pelea, a puñetazos',
       [['Ini', fig(w.ini)], ['Ata', fig(w.ata)], ['Def', fig(w.def)], ['Daño', fig(w.dan)]], () => openArma(id, eq, eq.armas.length ? eq.enUso : null)),
-    slot('escudo', 'Escudo', eq.escudo ? (eq.escudo.n || eq.escudo.t) : '', eq.escudo ? (eq.escudo.n ? eq.escudo.t : '') : '', eq.escudo ? [['Def', fig(eq.escudo.def)]] : null, () => openEscudo(id, eq)),
-    slot('armadura', 'Armadura', eq.armadura ? (eq.armadura.n || eq.armadura.t) : '', eq.armadura ? [eq.armadura.n ? eq.armadura.t : '', eq.armadura.cob.toLowerCase(), eq.armadura.mag].filter(Boolean).join(' · ') : '',
+    slot('escudo', 'Escudo', eq.escudo ? (eq.escudo.n || eq.escudo.t) : '', eq.escudo ? [eq.escudo.n ? eq.escudo.t : '', eq.escudo.ars ? 'del arsenal' : ''].filter(Boolean).join(' · ') : '', eq.escudo ? [['Def', fig(eq.escudo.def)]] : null, () => openEscudo(id, eq)),
+    slot('armadura', 'Armadura', eq.armadura ? (eq.armadura.n || eq.armadura.t) : '', eq.armadura ? [eq.armadura.n ? eq.armadura.t : '', eq.armadura.cob.toLowerCase(), eq.armadura.mag, eq.armadura.ars ? 'del arsenal' : ''].filter(Boolean).join(' · ') : '',
       eq.armadura ? [['Prot', '+' + eq.armadura.prot], ['Carga', String(eq.armadura.peso)]] : null, () => openArmadura(id, eq))]);
   const e = estadoFisico(pj);
   const stat = (l, v, s, cls) => h('div', { class: 'eq-stat' + (cls ? ' ' + cls : '') }, [h('span', { text: l }), h('b', { text: v }), s ? h('small', { text: s }) : null]);
@@ -267,7 +314,7 @@ function viewEquipo(content, pj, id) {
     const tb = h('tbody', null, cb.armas.map((r, i) => h('tr', { class: i === eq.enUso ? 'on' : null }, [
       h('td', null, can ? h('input', { type: 'radio', name: 'eq-mano-' + id, checked: i === eq.enUso ? true : null, 'aria-label': 'En la mano: ' + (r.w.n || r.w.t),
         onchange: () => { const e2 = equipoDe(S.pj[id]); e2.enUso = i; guardar(id, e2, (r.w.n || r.w.t) + ' en la mano'); } }) : (i === eq.enUso ? '✋' : '')),
-      h('th', { scope: 'row' }, [h('b', { text: r.w.n || r.w.t }), r.w.n && r.w.t ? h('small', { text: ' ' + r.w.t }) : null, r.w.d ? h('div', { class: 'note', text: r.w.d }) : null]),
+      h('th', { scope: 'row' }, [h('b', { text: r.w.n || r.w.t }), r.w.n && r.w.t ? h('small', { text: ' ' + r.w.t }) : null, r.w.ars ? h('small', { class: 'eq-ars', text: ' del arsenal' }) : null, r.w.d ? h('div', { class: 'note', text: r.w.d }) : null]),
       h('td', { text: r.w.hab + ' ' + r.hab }), h('td', { class: 'num', text: fig(r.ini) }), h('td', { class: 'num', text: fig(r.ata) }), h('td', { class: 'num', text: fig(r.def) }),
       h('td', { class: 'num', text: fig(r.dan) }), h('td', { class: 'num', text: r.w.alc ? r.w.alc + ' p' : '—' }), h('td', { class: 'num', text: String(r.w.peso) }),
       can ? h('td', { class: 'act' }, btn('Editar', () => openArma(id, eq, i))) : null])));
@@ -294,25 +341,36 @@ function viewEquipo(content, pj, id) {
   const sm = h('section', { class: 'eq-sec', 'aria-labelledby': 'eq-h4' }, [h('h3', { id: 'eq-h4', class: 'sh-h', text: 'Mochila' })]);
   const grid = h('ul', { class: 'eq-inv' });
   eq.mochila.forEach((x, i) => grid.appendChild(h('li', null, h(can ? 'button' : 'div', { type: can ? 'button' : null, class: 'eq-cell', title: x.d || null, onclick: can ? () => openObjeto(id, eq, i) : null },
-    [h('b', { text: x.n }), x.cant > 1 ? h('span', { class: 'eq-cant', text: '×' + x.cant }) : null, x.peso ? h('small', { text: 'carga ' + x.peso * x.cant }) : null, x.d ? h('small', { class: 'd', text: x.d }) : null]))));
+    [h('b', { text: x.n }), x.cant > 1 ? h('span', { class: 'eq-cant', text: '×' + x.cant }) : null, x.ars ? h('small', { class: 'eq-ars', text: 'del arsenal' }) : null, x.peso ? h('small', { text: 'carga ' + x.peso * x.cant }) : null, x.d ? h('small', { class: 'd', text: x.d }) : null]))));
   const vacias = can ? Math.max(1, 12 - eq.mochila.length) : 0;
   for (let i = 0; i < vacias; i++) grid.appendChild(h('li', null, h('button', { type: 'button', class: 'eq-cell vacia', 'aria-label': 'Meter algo en la mochila', onclick: () => openObjeto(id, eq, null) }, '+')));
   if (!eq.mochila.length && !can) sm.appendChild(h('p', { class: 'note', text: 'Vacía.' }));
   else sm.appendChild(grid);
   wrap.appendChild(sm);
 
-  // 5. the purse: coins, the character's vis, and what the covenant's armoury says they carry
+  // 5. the magus's vis, by Art, as squares of the inventory (pj.vis; edited where the sheet edits it)
+  const visN = a => Math.max(0, Math.round(numv((pj.vis || {})[a])));
+  const mago = /^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '');
+  if (mago || ARTS.some(visN)) {
+    const total = ARTS.reduce((t, a) => t + visN(a), 0);
+    const sv = h('section', { class: 'eq-sec', 'aria-labelledby': 'eq-hv' }, [h('h3', { id: 'eq-hv', class: 'sh-h', text: 'Vis' }),
+      h('p', { class: 'fh', text: total ? total + (total === 1 ? ' peón' : ' peones') + ' de vis en su poder. Los que gaste al lanzar se restan de aquí.' : 'No lleva vis.' }),
+      h('ul', { class: 'eq-vis' }, ARTS.map(a => h('li', { class: 'eq-vis-c' + (visN(a) ? '' : ' cero'), style: '--a:' + artVar(a) }, [h('span', { text: a }), h('b', { text: String(visN(a)) })])))]);
+    if (can && opts && opts.editVis) sv.appendChild(h('button', { type: 'button', class: 'btn ghost', onclick: opts.editVis }, 'Cambiar el vis'));
+    wrap.appendChild(sv);
+  }
+
+  // 6. the purse: coins, and what the covenant's armoury says they carry (what is already in the slots or the backpack apart)
   const sb = h('section', { class: 'eq-sec', 'aria-labelledby': 'eq-h5' }, [h('h3', { id: 'eq-h5', class: 'sh-h', text: 'Bolsa' })]);
   const coin = (k, l, max) => can ? h('label', { class: 'eq-coin' }, [nInp(eq.dinero[k], l, { min: '0', max: max ? String(max) : null, onchange: ev => {
     const e2 = equipoDe(S.pj[id]); e2.dinero[k] = Math.max(0, num(ev.target.value)); guardar(id, e2, 'Dinero guardado');
   } }), h('span', { text: l })]) : h('span', { class: 'eq-coin' }, [h('b', { text: String(eq.dinero[k]) }), ' ' + l]);
   sb.appendChild(h('div', { class: 'eq-coins' }, [coin('l', 'libras'), coin('s', 'sueldos', 19), coin('d', 'dineros', 11)]));
   sb.appendChild(h('p', { class: 'fh', text: '1 libra = 20 sueldos = 240 dineros.' }));
-  const vis = Object.entries(pj.vis || {}).map(([a, n]) => [a, Math.max(0, Math.round(numv(n)))]).filter(([, n]) => n);
-  if (vis.length) sb.appendChild(h('p', null, [h('b', { text: 'Vis: ' }), vis.map(([a, n]) => n + ' de ' + a).join(', ') + '.']));
   const quien = String(pj.nombre || '').split(/\s+/)[0].toLowerCase();
-  const arm = quien.length >= 3 ? Object.values(S.arm || {}).filter(x => x && x.n && String(x.donde || '').toLowerCase().split(/[^a-záéíóúñü0-9]+/).includes(quien)) : [];
-  if (arm.length) sb.appendChild(h('p', null, [h('b', { text: 'De la armería de la alianza: ' }), arm.map(x => x.n).join(', ') + '.']));
+  const usados = new Set(eq.armas.map(x => x.ars).concat([eq.escudo && eq.escudo.ars, eq.armadura && eq.armadura.ars], eq.mochila.map(x => x.ars)).filter(Boolean));
+  const arm = quien.length >= 3 ? Object.entries(S.arm || {}).filter(([k, x]) => x && x.n && !usados.has(k) && String(x.donde || '').toLowerCase().split(/[^a-záéíóúñü0-9]+/).includes(quien)).map(([, x]) => x) : [];
+  if (arm.length) sb.appendChild(h('p', null, [h('b', { text: 'Además, según la armería de la alianza: ' }), arm.map(x => x.n).join(', ') + '.']));
   wrap.appendChild(sb);
   content.appendChild(wrap);
 }

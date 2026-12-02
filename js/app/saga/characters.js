@@ -184,7 +184,7 @@ function viewPj(id, tab) {
     }
   } else if (cur === 'equipo') {
     // what they carry: weapons, shield, armour, clothing, backpack and purse (saga/equipo.js)
-    viewEquipo(content, pj, id);
+    viewEquipo(content, pj, id, { editVis: () => openVisPj(id) });
   } else {
     if (pj.notas) String(pj.notas).split(/\n+/).forEach(p => content.appendChild(h('p', { text: p })));
     else content.appendChild(h('p', { class: 'note', text: 'Sin notas.' }));
