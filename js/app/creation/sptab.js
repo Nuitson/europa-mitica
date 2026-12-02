@@ -1,14 +1,14 @@
 /* La ventana para elegir hechizos al crear o editar una ficha: todos los del catálogo (data/hechizos.json y los del
    homebrew activado), con buscador, Técnica y Forma, «Solo los que puede aprender» (nivel hasta Técnica + Forma +
    Inteligencia + Teoría Mágica + 3) y el contador de niveles contra el presupuesto (120 para un mago recién salido del
-   aprendizaje). Marcar un hechizo lo añade a la ficha al momento; desmarcarlo lo quita. Los rituales no salen hasta
+   aprendizaje), y por nivel. Marcar un hechizo lo añade a la ficha al momento; desmarcarlo lo quita. Los rituales no salen hasta
    pulsar «Mostrar rituales», y los que elige un jugador quedan pendientes hasta que el máster los apruebe (saga/rituales.js).
    o: { list, cap(tec, forma), teo, chosen(e), toggle(e, on), spent(), budget (o null), aMano(), master } */
 import { ABBR, ARTS_F, ARTS_T, h, norm } from '../base.js';
 import { openModal } from '../saga/core.js';
 
 const PAGE = 60;
-const st = { q: '', tec: '', forma: '', puede: true, rit: false };   // the filters stay as they were for the next opening
+const st = { q: '', tec: '', forma: '', nivel: '', puede: true, rit: false };   // the filters stay as they were for the next opening
 const lvOf = e => { const n = Number(e.nivel); return e.nivel !== '' && e.nivel != null && isFinite(n) ? n : null; };   // null: a general spell («Gen»), of the level one chooses
 const ORD = [...ARTS_T, ...ARTS_F];
 
@@ -35,13 +35,19 @@ function openSpellTab(o) {
   const opts = (lab, arr, v) => h('select', { 'aria-label': lab }, [h('option', { value: '', text: lab === 'Técnica' ? 'Todas las Técnicas' : 'Todas las Formas' })]
     .concat(arr.map(a => h('option', { value: a, text: a, selected: a === v ? true : null }))));
   const tec = opts('Técnica', ARTS_T, st.tec), forma = opts('Forma', ARTS_F, st.forma);
+  // the level: the ones in the catalogue, and the general ones (no fixed level)
+  const niveles = [...new Set(all.map(lvOf).filter(v => v != null))].sort((a, b) => a - b);
+  if (st.nivel && st.nivel !== 'gen' && !niveles.includes(Number(st.nivel))) st.nivel = '';
+  const nivel = h('select', { 'aria-label': 'Nivel' }, [h('option', { value: '', text: 'Todos los niveles' })]
+    .concat(niveles.map(v => h('option', { value: String(v), text: 'Nivel ' + v, selected: String(v) === st.nivel ? true : null })),
+      [h('option', { value: 'gen', text: 'Nivel general', selected: st.nivel === 'gen' ? true : null })]));
   const pcb = h('input', { type: 'checkbox', id: 'spt-puede', checked: st.puede ? true : null });
   const count = h('p', { class: 'vdt-count', 'aria-live': 'polite' });
   // the rituals: hidden until this button shows them (and the master has to approve the ones a player picks)
   const rbtn = h('button', { type: 'button', class: 'btn ghost spt-rit', 'aria-pressed': String(st.rit) }, st.rit ? 'Ocultar rituales' : 'Mostrar rituales');
   rbtn.addEventListener('click', () => { st.rit = !st.rit; rbtn.setAttribute('aria-pressed', String(st.rit)); rbtn.textContent = st.rit ? 'Ocultar rituales' : 'Mostrar rituales'; draw(); });
   const help = h('p', { class: 'fh vdt-help', text: 'Puede aprender un hechizo de nivel hasta Técnica + Forma + Inteligencia + ' + o.teo + ' + 3, con las puntuaciones de ahora de la ficha. Los de nivel general (sin nivel fijo) salen siempre: su nivel lo eliges en la ficha. Los rituales solo salen con «Mostrar rituales»' + (o.master ? '; los que elija un jugador te llegan para aprobarlos.' : ', y el máster tiene que aprobarlos: hasta entonces quedan pendientes en la ficha.') });
-  const fbar = h('div', { class: 'vdt-f' }, [bal, q, tec, forma, h('label', { class: 'chk', for: 'spt-puede' }, [pcb, h('span', { text: 'Solo los que puede aprender' })]), rbtn, h('div', { class: 'vdt-cnt' }, [count])]);
+  const fbar = h('div', { class: 'vdt-f' }, [bal, q, tec, forma, nivel, h('label', { class: 'chk', for: 'spt-puede' }, [pcb, h('span', { text: 'Solo los que puede aprender' })]), rbtn, h('div', { class: 'vdt-cnt' }, [count])]);
   const ul = h('ul', { class: 'vdt-list', tabindex: '-1' });
   const more = h('button', { type: 'button', class: 'btn ghost spt-more' });
   let hits = [], shown = 0;
@@ -87,9 +93,10 @@ function openSpellTab(o) {
     more.textContent = 'Ver más (' + (hits.length - shown) + ')';
   }
   function draw() {
-    st.q = q.value; st.tec = tec.value; st.forma = forma.value; st.puede = pcb.checked;
+    st.q = q.value; st.tec = tec.value; st.forma = forma.value; st.nivel = nivel.value; st.puede = pcb.checked;
     const words = norm(st.q).split(/\s+/).filter(Boolean);
     const base = all.filter(e => (!st.tec || e.tec === st.tec) && (!st.forma || e.forma === st.forma) && (!st.puede || puede(e))
+      && (!st.nivel || (st.nivel === 'gen' ? lvOf(e) == null : lvOf(e) === Number(st.nivel)))
       && words.every(w => key(e).includes(w)));
     hits = st.rit ? base : base.filter(e => !e.rit);
     const ocultos = base.length - hits.length;
@@ -101,7 +108,7 @@ function openSpellTab(o) {
   }
   let tm = null;
   q.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(draw, 120); });
-  [tec, forma, pcb].forEach(c => c.addEventListener('change', draw));
+  [tec, forma, nivel, pcb].forEach(c => c.addEventListener('change', draw));
   more.addEventListener('click', showMore);
 
   const done = h('button', { type: 'button', class: 'btn' }, 'Listo');

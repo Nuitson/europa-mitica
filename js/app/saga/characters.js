@@ -154,7 +154,7 @@ function viewPj(id, tab) {
           if (anyM) r.splice(10, 0, m ? String(m) : '');
           return r;
         });
-        tabla.replaceChildren(R.table({ id: 'pjh-' + id, _k: 'pjh', cols: cols, rows: rows, filters: [1, 2], num: anyM ? [3, 7, 8, 9, 10, 11] : [3, 7, 8, 9, 10], art: [1, 2], sort: 9, search: rows.length > 8, info: i => spellInfo(id, i) }));
+        tabla.replaceChildren(R.table({ id: 'pjh-' + id, _k: 'pjh', cols: cols, rows: rows, filters: [1, 2, 9], num: anyM ? [3, 7, 8, 9, 10, 11] : [3, 7, 8, 9, 10], art: [1, 2], sort: 9, search: rows.length > 8, info: i => spellInfo(id, i) }));
       };
       content.appendChild(cast.node);
       drawTabla();
