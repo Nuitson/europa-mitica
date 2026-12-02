@@ -1,5 +1,5 @@
 /* Creación de personajes: el compendio de virtudes y defectos y las reglas de creación. */
-import { artOf, ARTS, ARTS_F, ARTS_T, DATA, DOCS, esc, norm } from '../base.js';
+import { artOf, ARTS, ARTS_F, ARTS_T, DATA, DOCS, esc, h, norm } from '../base.js';
 import { ABIL_STD, CASAS, CAT_OF, CHARS, KEYP, S, tkey, VD_CATS } from '../saga/state.js';
 import { abCost, abLvl, afXp, artLvl, calc, curSeason, guessCat, numv, sgn } from '../saga/rules.js';
 import { GEN_F } from './generos.js';
@@ -98,6 +98,14 @@ const G_HOW = { Marciales: 'Guerrero, Caballero, Capitán mercenario o Infancia 
 // the saga's own virtues and flaws (virtudes/{id}, in S.vd) join the shared compendium as one more book, «Propias de la
 // saga»; they live in this saga alone. Each snapshot of them is a new object, so the index is built again when they change
 const PROPIAS = 'Propias de la saga';
+/* what a virtue does, as tags (the «Etiquetas» column of the compendium, made by herramientas/etiquetas_virtudes.py and
+   editable there by an administrator; the saga's own carry them in x.tags) */
+const VD_ETQ = ['Mejora combate', 'Mejora magia', 'Reparto px', 'Desbloqueo reparto'];
+const etqDe = v => (Array.isArray(v) ? v : String(v || '').split(/\s*[·,;]\s*/)).map(t => String(t || '').trim()).filter(Boolean)
+  .map(t => VD_ETQ.find(c => norm(c) === norm(t)) || t);
+// the tags as small labels, each with its colour (css: .vd-etq)
+const ETQ_CLS = { 'Mejora combate': 'com', 'Mejora magia': 'mag', 'Reparto px': 'px', 'Desbloqueo reparto': 'des' };
+const etqChips = tags => (tags && tags.length ? h('div', { class: 'vd-etq', 'aria-label': 'Qué hace' }, tags.map(t => h('span', { class: 'etq ' + (ETQ_CLS[t] || 'otra'), text: t }))) : null);
 let VD_IDX = null;
 const vdReset = () => { VD_IDX = null; }; // an administrator edited the compendium: the index is built again on the next use
 function vdIndex() {
@@ -109,7 +117,8 @@ function vdIndex() {
     if (!String(e.n || '').trim()) return;
     e.i = VD_IDX.list.length;
     const ge = GEN.get(tkey(e.n));
-    e.key = norm([e.n, e.en, e.cat, e.desc, e.resumen].concat(ge ? [ge.f, ge.n] : []).join(' ')); // «compasiva» finds «Compasivo»
+    e.tags = etqDe(e.tags);
+    e.key = norm([e.n, e.en, e.cat, e.desc, e.resumen].concat(e.tags, ge ? [ge.f, ge.n] : []).join(' ')); // «compasiva» finds «Compasivo»
     e.core = e.libro === 'Core Rulebook';
     // one option per virtue: the same rule from several books (or two Spanish names of it) shows once, from the core book if it is there;
     // the saga's own are always apart
@@ -129,12 +138,12 @@ function vdIndex() {
   const doc = DOCS['virtudes-defectos'];
   if (doc) doc.sheets.slice(0, 2).forEach((s, si) => s.blocks.forEach(b => {
     if (b.t !== 'table') return;
-    b.rows.forEach(r => add({ clase: si === 0 ? 'virtud' : 'defecto', n: r[0], en: r[1] || '', cat: r[2] || '', valor: r[3] || '', libro: r[4] || '', pag: r[5] || '', resumen: r[6] || '', desc: r[7] || r[6] || '' })); // r[6] = Resumen, r[7] = Descripción (el texto del libro, si lo hay)
+    b.rows.forEach(r => add({ clase: si === 0 ? 'virtud' : 'defecto', n: r[0], en: r[1] || '', cat: r[2] || '', valor: r[3] || '', libro: r[4] || '', pag: r[5] || '', resumen: r[6] || '', desc: r[7] || r[6] || '', tags: r[8] || '' })); // r[6] = Resumen, r[7] = Descripción (el texto del libro, si lo hay), r[8] = Etiquetas
   }));
   Object.keys(own).sort().forEach(id => {
     const x = own[id];
     if (!x || (x.clase !== 'virtud' && x.clase !== 'defecto')) return;
-    add({ clase: x.clase, n: String(x.n || '').trim(), en: '', cat: String(x.cat || ''), valor: String(x.valor || ''), libro: PROPIAS, pag: '', desc: String(x.desc || ''), propia: id, autor: x.autor || null });
+    add({ clase: x.clase, n: String(x.n || '').trim(), en: '', cat: String(x.cat || ''), valor: String(x.valor || ''), libro: PROPIAS, pag: '', desc: String(x.desc || ''), tags: x.tags || [], propia: id, autor: x.autor || null });
   });
   // the feminine and neutral forms find the same entries as the masculine: «Compasiva» written by hand is «Compasivo»
   GEN.forEach((g, k) => ['virtud', 'defecto'].forEach(cl => {
@@ -936,4 +945,4 @@ function vdEffTxt(x, clase, f) {
   return acc ? 'Permite habilidades ' + acc.map(g => G_TXT[g]).join(', ').replace(/, ([^,]*)$/, ' y $1') + ' al crearlo.' : '';
 }
 
-export { spellCap, pideNota, sobGranted, vdBloqueo, vdReset, AFIN_POR, casaVariantes, ensureHouse, habReino, magiaFx, vdReinoFijo, REINO_POW, REINO_POW_TXT, vdSobHab, abilityCap, accessOf, ageOf, catOf, CLASE, CLASE_TXT, creationCheck, DRAFT_KEY, ensureGift, FX_OBJ, G_HOW, G_RESTR, G_TXT, GENERO, GENERO_TXT, grpOf, isMagic, vdGen, objOptionsHtml, PRESETS, PROPIAS, SLOT_TXT, valorOf, vdEffects, vdEffTxt, vdEntry, vdFind, vdFx, vdGrantOf, vdGrantSync, vdIndex, vdLabel, vdNest, vdNormalize, vdEvolve, vdNota, vdRef, vdOptionsHtml, vdSlots, vdTarget };
+export { etqChips, VD_ETQ, spellCap, pideNota, sobGranted, vdBloqueo, vdReset, AFIN_POR, casaVariantes, ensureHouse, habReino, magiaFx, vdReinoFijo, REINO_POW, REINO_POW_TXT, vdSobHab, abilityCap, accessOf, ageOf, catOf, CLASE, CLASE_TXT, creationCheck, DRAFT_KEY, ensureGift, FX_OBJ, G_HOW, G_RESTR, G_TXT, GENERO, GENERO_TXT, grpOf, isMagic, vdGen, objOptionsHtml, PRESETS, PROPIAS, SLOT_TXT, valorOf, vdEffects, vdEffTxt, vdEntry, vdFind, vdFx, vdGrantOf, vdGrantSync, vdIndex, vdLabel, vdNest, vdNormalize, vdEvolve, vdNota, vdRef, vdOptionsHtml, vdSlots, vdTarget };

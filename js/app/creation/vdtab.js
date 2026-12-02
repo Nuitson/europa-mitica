@@ -8,7 +8,7 @@ import { h, norm } from '../base.js';
 import { S, tkey, VD_CATS } from '../saga/state.js';
 import { confirmButton, dbWrite, field, openModal, sel, stamp } from '../saga/core.js';
 import { newId } from '../saga/rules.js';
-import { FX_OBJ, PROPIAS, SLOT_TXT, vdEffTxt, vdEntry, vdFx, vdGen, vdIndex, vdSlots } from './rules.js';
+import { etqChips, FX_OBJ, PROPIAS, SLOT_TXT, VD_ETQ, vdEffTxt, vdEntry, vdFx, vdGen, vdIndex, vdSlots } from './rules.js';
 
 const PAGE = 24;   // cards per page: whole rows with one, two, three or four columns
 const SHORT = 150; // characters of the short description
@@ -63,7 +63,7 @@ function compendium() {
 
 // the filters stay as they were while the page is open: reopening the tab finds the same search, on the same page.
 // libDef: the books are the default ones, and follow them (when the saga gets its first virtue of its own)
-const st = { q: '', clase: '', tipo: '', valor: '', libros: null, libDef: true, solo: false, pag: 0 };
+const st = { q: '', clase: '', tipo: '', valor: '', etq: '', libros: null, libDef: true, solo: false, pag: 0 };
 // the books ticked when the tab first opens, and again after «Quitar filtros»: the basic rulebook and the saga's own
 const defLibros = () => new Set([HAS_CORE ? CORE : '', HAS_OWN ? PROPIAS : ''].filter(Boolean));
 const isDefLibros = s => { const d = defLibros(); return s.size === d.size && [...d].every(b => s.has(b)); };
@@ -176,6 +176,7 @@ function openVdTab(o) {
         canEdit(e) ? h('button', { type: 'button', class: 'lnk vdt-edit', 'aria-label': 'Editar ' + e.n, onclick: () => openForm(e) }, 'Editar') : null]),
       h('div', { class: 'vdt-m' }, [h('span', { class: 'k', text: (e.clase === 'virtud' ? 'Virtud' : 'Defecto') + (e.valor ? ' · ' + e.valor : '') }),
         e.cat ? h('span', { text: e.cat }) : null, e.propia ? h('span', { class: 'own', text: 'Propia de la saga' }) : h('span', { text: [bookOf(e), e.pag].filter(Boolean).join(' · ') })]),
+      etqChips(e.tags),
       dEl,
       eff ? h('p', { class: 'vdt-fx', text: 'En la ficha: ' + eff + (FX_OBJ[fx] ? ' A qué se aplica lo eliges en la ficha.' : '') }) : null,
       // «(Reino) estigmático», «Vulnerable a (Forma)»…: what is left to choose once it is on the sheet
@@ -247,12 +248,12 @@ function openVdTab(o) {
     const terms = norm(st.q).split(/\s+/).filter(t => t.length > 1);
     // what matches all the filters but the books: the difference is in the books that are not ticked
     const all = LIST.filter(e => (!st.clase || e.clase === st.clase) && (!st.tipo || e.cat === st.tipo) && (!st.valor || e.valor === st.valor)
-      && (!st.solo || o.chosen(e)) && terms.every(t => e.key.includes(t)));
+      && (!st.etq || (e.tags || []).includes(st.etq)) && (!st.solo || o.chosen(e)) && terms.every(t => e.key.includes(t)));
     hits = st.libros.size ? all.filter(e => st.libros.has(bookOf(e))) : all;
     const first = terms[0] || '';
     hits.sort((a, b) => (first ? norm(b.n).includes(first) - norm(a.n).includes(first) : 0) || (a.clase === b.clase ? 0 : a.clase === 'virtud' ? -1 : 1) || sortKey(a).localeCompare(sortKey(b), 'es'));
     const otros = all.length - hits.length;
-    const any = st.q.trim() || st.clase || st.tipo || st.valor || !isDefLibros(st.libros) || st.solo;
+    const any = st.q.trim() || st.clase || st.tipo || st.valor || st.etq || !isDefLibros(st.libros) || st.solo;
     libSum.textContent = !st.libros.size ? 'Todos los libros' : st.libros.size === 1 ? [...st.libros][0] : bothDef(st.libros) ? 'Libro básico y propias' : st.libros.size + ' libros';
     // the counter, with a way to what matches in the books that are not ticked, or to make what is not anywhere
     const verOtros = t => h('button', { type: 'button', class: 'lnk', onclick: () => setLibros(new Set()) }, t);
@@ -287,6 +288,8 @@ function openVdTab(o) {
     fTipo.value = st.tipo;
   }
   const fValor = sel(VALORES, st.valor, v => { st.valor = v; draw(); }, { 'aria-label': 'Valor' });
+  // what they do: Mejora combate, Mejora magia, Reparto px, Desbloqueo reparto (the flaws have none)
+  const fEtq = sel([['', 'Hagan lo que hagan']].concat(VD_ETQ.map(t => [t, t])), st.etq, v => { st.etq = v; draw(); }, { 'aria-label': 'Qué hacen' });
   // the books: several at once, in groups; the box at the top says which are ticked
   const libSum = h('span', { class: 'vdt-lib-sum' });
   const libPanel = h('div', { class: 'vdt-lib-panel' });
@@ -312,14 +315,14 @@ function openVdTab(o) {
   const fSolo = h('input', { type: 'checkbox', id: 'vdt-solo', checked: st.solo ? true : null });
   fSolo.addEventListener('change', () => { st.solo = fSolo.checked; draw(); });
   const clear = h('button', { type: 'button', class: 'lnk', onclick: () => {
-    Object.assign(st, { q: '', clase: '', tipo: '', valor: '', libros: defLibros(), libDef: true, solo: false });
-    q.value = ''; fClase.value = ''; fTipo.value = ''; fValor.value = ''; libBoxes.forEach(([b, cb]) => { cb.checked = st.libros.has(b); }); fSolo.checked = false;
+    Object.assign(st, { q: '', clase: '', tipo: '', valor: '', etq: '', libros: defLibros(), libDef: true, solo: false });
+    q.value = ''; fClase.value = ''; fTipo.value = ''; fValor.value = ''; fEtq.value = ''; libBoxes.forEach(([b, cb]) => { cb.checked = st.libros.has(b); }); fSolo.checked = false;
     draw(); q.focus();
   } }, 'Quitar filtros');
   // after making or changing one: the list shows it first (searched by its name), with the other filters off
   function showEntry(e) {
-    Object.assign(st, { q: e.n, clase: '', tipo: '', valor: '', solo: false });
-    q.value = e.n; fClase.value = ''; fTipo.value = ''; fValor.value = ''; fSolo.checked = false;
+    Object.assign(st, { q: e.n, clase: '', tipo: '', valor: '', etq: '', solo: false });
+    q.value = e.n; fClase.value = ''; fTipo.value = ''; fValor.value = ''; fEtq.value = ''; fSolo.checked = false;
     if (st.libros.size && !st.libros.has(PROPIAS)) { st.libros.add(PROPIAS); st.libDef = isDefLibros(st.libros); libBoxes.forEach(([b, cb]) => { cb.checked = st.libros.has(b); }); }
     draw();
     const cb = ul.querySelector('.vdt-cb');
@@ -327,7 +330,7 @@ function openVdTab(o) {
   }
 
   /* ---------- the saga's own: a form in place of the list, to make one or to change it */
-  const fbar = h('div', { class: 'vdt-f' }, [bal, q, fClase, fTipo, fValor, fLibro, h('label', { class: 'chk', for: 'vdt-solo' }, [fSolo, h('span', { text: 'Solo las elegidas' })]), clear,
+  const fbar = h('div', { class: 'vdt-f' }, [bal, q, fClase, fTipo, fValor, fEtq, fLibro, h('label', { class: 'chk', for: 'vdt-solo' }, [fSolo, h('span', { text: 'Solo las elegidas' })]), clear,
     h('div', { class: 'vdt-cnt' }, [count, pagTop])]);
   const help = h('p', { class: 'fh vdt-help', text: 'Marca la casilla para elegir una virtud o un defecto, y desmárcala para quitarlo. Pulsa la descripción para leerla entera. De entrada se ve el Libro básico, y las propias de la saga si las hay: añade otros libros en «Libros». Si falta alguna, créala con «Crear virtud o defecto»: solo existirá en esta saga.' });
   const rules = vdRules(o.clase ? o.clase() : 'otro');
@@ -348,7 +351,7 @@ function openVdTab(o) {
   function openForm(e, nombre) {
     const edit = !!e;
     const x = edit ? Object.assign({ clase: e.clase, valor: e.valor, cat: e.cat }, S.vd[e.propia])
-      : { n: nombre || '', clase: st.clase || 'virtud', valor: 'Menor', cat: st.tipo || 'General', desc: '' };
+      : { n: nombre || '', clase: st.clase || 'virtud', valor: 'Menor', cat: st.tipo || 'General', desc: '', tags: st.etq ? [st.etq] : [] };
     const users = edit ? usersOf(e) : [];
     // the sheets find it by its name: once a character has it, the name and whether it is a virtue or a flaw stay
     const fixed = users.length > 0;
@@ -373,6 +376,9 @@ function openVdTab(o) {
     fillVals();
     const dIn = h('textarea', { rows: '6', maxlength: '4000' });
     dIn.value = x.desc || '';
+    // what it does: the same tags as the compendium's
+    const tCbs = VD_ETQ.map(t => [t, h('input', { type: 'checkbox', checked: (x.tags || []).includes(t) ? true : null })]);
+    const tBox = h('fieldset', { class: 'vdt-etq-f' }, [h('legend', { text: 'Qué hace' })].concat(tCbs.map(([t, cb]) => h('label', { class: 'chk' }, [cb, h('span', { text: t })]))));
     const addCb = edit ? null : h('input', { type: 'checkbox', id: 'vdt-new-add', checked: true });
     const save = h('button', { type: 'button', class: 'btn' }, edit ? 'Guardar cambios' : 'Crear');
     const cancel = h('button', { type: 'button', class: 'btn ghost', onclick: () => closeForm(true) }, 'Cancelar');
@@ -399,7 +405,7 @@ function openVdTab(o) {
       save.disabled = true;
       const id = edit ? e.propia : newId('vd ' + n);
       const prev = (edit && S.vd[id]) || {};
-      const data = stamp({ n: n, clase: x.clase, valor: vSel.value, cat: x.cat, desc: desc, autor: prev.autor || S.uid || null }, !edit);
+      const data = stamp({ n: n, clase: x.clase, valor: vSel.value, cat: x.cat, desc: desc, tags: tCbs.filter(([, cb]) => cb.checked).map(([t]) => t), autor: prev.autor || S.uid || null }, !edit);
       if (prev.creado) data.creado = prev.creado;
       const ok = await dbWrite(() => S.db.doc('virtudes/' + id).set(data), (edit ? 'Guardad' : 'Cread') + (x.clase === 'defecto' ? 'o' : 'a') + ' «' + n + '»' + (edit ? '.' : ' en esta saga.'));
       save.disabled = false;
@@ -416,6 +422,7 @@ function openVdTab(o) {
       h('div', { class: 'fld-row' }, [field('Nombre', nIn), field('Virtud o defecto', cSel)]),
       h('div', { class: 'fld-row' }, [field('Valor', vSel), field('Tipo', tSel)]),
       field('Descripción', dIn, 'Lo que hace, como en los libros: es lo que se lee en esta lista y en las fichas.'),
+      tBox,
       fixed ? h('p', { class: 'note warn', text: (x.clase === 'defecto' ? 'Lo ' : 'La ') + (users.length > 1 ? 'tienen ' : 'tiene ') + andList(users) + ': el nombre y si es virtud o defecto ya no se pueden cambiar. Si ' + lo() + ' borras, en esas fichas se queda solo el nombre.' }) : null,
       addCb ? h('label', { class: 'chk', for: 'vdt-new-add' }, [addCb, addTxt]) : null,
       err,

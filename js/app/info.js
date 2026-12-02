@@ -3,7 +3,7 @@ import { artChip, artOf, h, LIBROS, toNum } from './base.js';
 import { S, tkey } from './saga/state.js';
 import { dbWrite, field, localPut, openModal, stamp, toast } from './saga/core.js';
 import { auraNow, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, entriesOf, isRitual, magiaAura, spellTotal } from './saga/rules.js';
-import { vdEntry, vdLabel } from './creation/rules.js';
+import { etqChips, vdEntry, vdLabel } from './creation/rules.js';
 import { hbGroup, hbSpells, hbSpellSig } from './saga/homebrew.js';
 
 /* ================================================================== DESCRIPCIONES AL PULSAR
@@ -277,6 +277,8 @@ function vdInfo(x, clase, g, opts) {
   const head = h('div', { class: 'info-head' }, [h('span', { class: 'info-lv', text: [clase === 'defecto' ? 'Defecto' : 'Virtud', String(x.valor || (e && e.valor) || '').toLowerCase()].filter(Boolean).join(' ') }),
     (x.cat || (e && e.cat)) ? h('span', { class: 'info-rdt', text: x.cat || e.cat }) : null]);
   body.push(head);
+  // what it does (Mejora combate, Mejora magia…)
+  if (e && e.tags && e.tags.length) body.push(etqChips(e.tags));
   // the player's note (which condition, which creature…): first, before the book's text
   if (det) body.push(h('div', { class: 'info-detalle' }, [h('b', { text: 'Nota: ' })].concat(paras(det))));
   if (e && e.desc) body.push(h('div', { class: 'info-cat' }, paras(e.desc)));

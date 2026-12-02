@@ -323,6 +323,9 @@ R.table = (b, ctx) => {
   const tools = h('div', { class: 'dt-tools' });
   const count = h('span', { class: 'dt-count' });
   const num = new Set(b.num || []), long = new Set(b.long || []), art = new Set(b.art || []), auto = new Set(b.auto || []), nw = new Set(b.nw || []);
+  // columns with several values in a cell («Mejora combate · Mejora magia»): their filter offers each value apart
+  const multi = new Set(b.multi || []);
+  const valsOf = (r, ci) => { const v = r[ci]; return !v ? [] : multi.has(ci) ? String(v).split(/\s*·\s*/).filter(Boolean) : [v]; };
   let input = null;
   if (b.search !== false) {
     input = h('input', { type: 'search', id: 'q-' + b.id, placeholder: 'Filtrar ' + b.rows.length + ' filas…', 'aria-label': 'Filtrar tabla', autocomplete: 'off' });
@@ -332,7 +335,7 @@ R.table = (b, ctx) => {
   const selects = [];
   (b.filters || []).forEach(ci => {
     const vals = {};
-    b.rows.forEach(r => { const v = r[ci]; if (v) vals[v] = (vals[v] || 0) + 1; });
+    b.rows.forEach(r => valsOf(r, ci).forEach(v => { vals[v] = (vals[v] || 0) + 1; }));
     const keys = Object.keys(vals).sort((x, y) => isFinite(toNum(x)) && isFinite(toNum(y)) ? toNum(x) - toNum(y) : x.localeCompare(y, 'es'));
     if (keys.length < 2) return;
     const sel = h('select', { id: 'f-' + b.id + '-' + ci, 'aria-label': b.cols[ci] || 'Filtro' }, [h('option', { value: '' }, (b.cols[ci] || 'Filtro') + ': todos')].concat(keys.map(k => h('option', { value: k }, k + ' (' + vals[k] + ')'))));
@@ -405,7 +408,7 @@ R.table = (b, ctx) => {
   }
   function draw() {
     const terms = st.q.split(/\s+/).filter(Boolean);
-    let rows = rowsN.filter(o => terms.every(tm => o.n.includes(tm)) && Object.keys(st.f).every(ci => !st.f[ci] || o.r[ci] === st.f[ci]));
+    let rows = rowsN.filter(o => terms.every(tm => o.n.includes(tm)) && Object.keys(st.f).every(ci => !st.f[ci] || valsOf(o.r, +ci).includes(st.f[ci])));
     if (st.sort != null) rows = rows.slice().sort(cmp);
     ths.forEach((th, ci) => th.setAttribute('aria-sort', st.sort === ci ? (st.dir > 0 ? 'ascending' : 'descending') : 'none'));
     tb.innerHTML = '';
