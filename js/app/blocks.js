@@ -1,4 +1,5 @@
 /* Los bloques de las ayudas de juego: texto, tablas, registro de vis y gráficos (R). */
+import { efectosDe } from './guias.js';
 import { LIBROS, ABBR, artChip, artOf, ARTS, ARTS_F, ARTS_T, artVar, br, esc, fmt, h, ICON, IMG, inertOthers, load, norm, opify, R, signed, store, toNum } from './base.js';
 import { cell, field, openModal, sel, toast } from './saga/core.js';
 import { resetIndex } from './search.js';
@@ -47,33 +48,64 @@ R.sec = (b, ctx) => {
   const n = h('div', { class: 'sec', id: 'a-' + b.id });
   n.appendChild(h('h3', { html: esc(b.a) + (b.b ? ' <em>' + esc(b.b) + '</em>' : '') }));
   if (tech && form) n.appendChild(h('span', { class: 'abbr', text: ABBR[tech] + ABBR[form] }));
+  if (ctx && ctx.doc && /^guias-/.test(ctx.doc.id) && ctx.sheet && ctx.sheet.id !== 'principal') n.appendChild(guiaTools(n));
   return n;
 };
+/* the level tables of the guides, as one card per effect (js/app/guias.js cleans the sheet's split sentences): the title, how
+   the sentence starts, and a line for each level. The sheet's wide tables were mostly empty cells. */
 R.levels = (b) => {
-  const hasHead = b.cols.some(c => c);
-  const wrap = h('div', { class: 'tw' });
-  const t = h('table', { class: 'lv' + (b.cols.length <= 1 ? ' one' : '') });
-  if (hasHead) {
-    const tr = h('tr', null, [h('th', { class: 'lvl', scope: 'col', text: 'Nivel' })]);
-    b.cols.forEach(c => {
-      const parts = (c || '').split('\n');
-      tr.appendChild(h('th', { scope: 'col', html: esc(parts[0]) + (parts.length > 1 ? '<small>' + esc(parts.slice(1).join(' ')) + '</small>' : '') }));
-    });
-    t.appendChild(h('thead', null, tr));
-  }
-  const tb = h('tbody');
-  b.rows.forEach((r, i) => {
-    const tr = h('tr', { 'data-k': b._k + '.' + i }, [h('th', { class: 'lvl', scope: 'row', text: r[0] === 'General' ? 'Gen.' : r[0], title: r[0] === 'General' ? 'General' : 'Nivel ' + r[0] })]);
-    r[1].forEach(cell => tr.appendChild(h('td', null, cell.map(e => h('div', { class: 'e', html: br(e).replace(/&lt;=\s*/g, '≤ ').replace(/&gt;=\s*/g, '≥ ') })))));
-    tb.appendChild(tr);
+  const efs = efectosDe(b);
+  const grid = h('div', { class: 'gl' });
+  efs.forEach(c => {
+    const card = h('section', { class: 'gl-c' });
+    if (c.nombre) card.appendChild(h('h4', { class: 'gl-n', text: c.nombre }));
+    if (c.nota) card.appendChild(h('p', { class: 'gl-nota', html: br(c.nota) }));
+    if (c.lead) card.appendChild(h('p', { class: 'gl-lead', html: br(c.lead) }));
+    if (c.ref) card.appendChild(h('p', { class: 'gl-ref', text: c.ref }));
+    if (c.entradas.length) {
+      card.appendChild(h('ul', { class: 'gl-l' }, c.entradas.map(e => h('li', { class: e.ref ? 'ref' : null, 'data-k': b._k + '.' + e.k, 'data-n': e.num == null ? '' : String(e.num) }, [
+        e.ref ? null : h('span', { class: 'gl-lv', title: e.num == null ? 'Nivel general' : 'Nivel ' + e.nivel, text: e.nivel === 'General' ? 'Gen.' : e.nivel }),
+        h('span', { class: 'gl-t', html: br(e.txt).replace(/&lt;=\s*/g, '≤ ').replace(/&gt;=\s*/g, '≥ ') })]))));
+    }
+    grid.appendChild(card);
   });
-  t.appendChild(tb);
-  wrap.appendChild(t);
-  if (!b.notes) return wrap;
-  const box = h('div', { class: 'content', style: 'gap:8px' }, [wrap]);
+  if (!b.notes) return grid;
+  const box = h('div', { class: 'content', style: 'gap:8px' }, [grid]);
   box.appendChild(h('details', { class: 'lv-notes' }, [h('summary', { text: 'Notas al margen de la tabla' })].concat(b.notes.map(x => h('p', { html: br(x) })))));
   return box;
 };
+/* the bar under the title of each pair of a guide: a search and the highest level to show; what is left out is hidden in the
+   cards that follow, up to the next pair */
+function guiaTools(n) {
+  const q = h('input', { type: 'search', placeholder: 'Buscar un efecto…', 'aria-label': 'Buscar un efecto de esta guía' });
+  const niv = h('select', { 'aria-label': 'Nivel más alto' }, [h('option', { value: '', text: 'Todos los niveles' })].concat([5, 10, 15, 20, 25, 30, 40].map(v => h('option', { value: String(v), text: 'Hasta el nivel ' + v }))));
+  const info = h('span', { class: 'gl-cnt', 'aria-live': 'polite' });
+  const bar = h('div', { class: 'gl-tools' }, [q, niv, info]);
+  function aplica() {
+    const w = norm(q.value).split(/\s+/).filter(Boolean), max = niv.value === '' ? Infinity : Number(niv.value);
+    let nx = n.nextElementSibling, cards = 0, shown = 0;
+    while (nx && !nx.classList.contains('sec')) {
+      nx.querySelectorAll('.gl-c').forEach(c => {
+        const nombre = norm(c.querySelector('.gl-n') ? c.querySelector('.gl-n').textContent : '') + ' ' + norm(c.querySelector('.gl-lead') ? c.querySelector('.gl-lead').textContent : '');
+        let vis = 0;
+        c.querySelectorAll('.gl-l li').forEach(li => {
+          const v = li.dataset.n === '' ? 0 : Number(li.dataset.n);
+          const ok = v <= max && w.every(x => (nombre + ' ' + norm(li.textContent)).includes(x));
+          li.hidden = !ok;
+          if (ok) vis++;
+        });
+        const sinFilas = !c.querySelector('.gl-l');
+        c.hidden = sinFilas ? (w.length > 0 || max !== Infinity) && !w.every(x => nombre.includes(x)) : !vis;
+        cards++; if (!c.hidden) shown++;
+      });
+      nx = nx.nextElementSibling;
+    }
+    info.textContent = q.value || niv.value ? shown + ' de ' + cards + ' efectos' : '';
+  }
+  q.addEventListener('input', aplica);
+  niv.addEventListener('change', aplica);
+  return bar;
+}
 R.grid = b => {
   const narrow = /narrow|calc/.test(b.cls || '');
   const wrap = h('div', { class: 'tw' + (narrow ? ' fit' : '') });

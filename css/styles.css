@@ -2056,3 +2056,23 @@ img.zoom:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .hoja-res:hover b { color: var(--blood-ink); }
 @media (max-width: 760px) { .hoja-head, .hoja-3 { grid-template-columns: 1fr; } }
 .hoja-head .lab, .hoja-res .lab, .hoja-dl .lab { font: 500 11px/1.4 var(--f-ui); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+
+/* guides: one card per effect, a line per level (blocks.js R.levels, guias.js) */
+.gl-tools { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 6px; }
+.gl-tools input, .gl-tools select { font: 400 15.5px/1.2 var(--f-body); color: var(--ink); background: var(--card); border: 1px solid var(--rule-2); border-radius: 6px; padding: 7px 10px; min-height: 36px; max-width: 100%; }
+.gl-tools input { flex: 1 1 220px; }
+.gl-cnt { font: 400 12.5px/1 var(--f-ui); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); }
+.gl { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; align-items: start; }
+.gl-c { background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px; min-width: 0; }
+.gl-c[hidden] { display: none; }
+.gl-n { margin: 0 0 4px; font: 500 12.5px/1.3 var(--f-ui); letter-spacing: .07em; text-transform: uppercase; color: var(--lav-ink); }
+.gl-nota, .gl-lead { margin: 0 0 6px; font-size: 15px; line-height: 1.4; color: var(--ink-2); }
+.gl-lead { font-style: italic; }
+.gl-ref { margin: 0; font: 400 12.5px/1.3 var(--f-ui); color: var(--ink-3); }
+.gl-l { list-style: none; margin: 6px 0 0; padding: 0; }
+.gl-l li { display: grid; grid-template-columns: 2.4em 1fr; gap: 8px; align-items: baseline; padding: 4px 0; border-top: 1px dashed var(--rule); font-size: 15.5px; line-height: 1.35; }
+.gl-l li:first-child { border-top: 0; }
+.gl-l li[hidden] { display: none; }
+.gl-l li.ref { grid-template-columns: 1fr; font: 400 12.5px/1.3 var(--f-ui); color: var(--ink-3); }
+.gl-lv { font: 400 22px/1 var(--f-head); color: var(--blood-ink); text-align: right; font-variant-numeric: lining-nums; }
+.gl-l li.flash { background: color-mix(in srgb, var(--accent, var(--blood-ink)) 14%, transparent); }
