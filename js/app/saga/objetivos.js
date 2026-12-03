@@ -1,0 +1,195 @@
+/* Objetivos de los personajes y propuesta de actividades de estación.
+   Un personaje guarda sus objetivos en pj.objetivos: [{ id, tipo, nombre, arte, meta, nivel, via, nota, hecho }].
+   Para el primero sin cumplir, la web mira lo que hay en la saga (biblioteca, vis, maestros, laboratorio) y propone, ordenadas, las
+   actividades de estación del libro básico que más lo acercan, con los PX de cada una:
+     - Estudio de una summa (calidad, hasta el nivel de la summa) o de un tractatus (calidad), si lee su idioma (4 o más)
+     - Estudio de vis (solo Artes): dado de estrés + aura, si hay vis de ese Arte en la reserva
+     - Enseñanza: Comunicación del maestro + Enseñanza + 3, y Entrenamiento: puntuación del maestro + 3; ambos hasta la puntuación del maestro
+     - Práctica (4, solo Habilidades), Aventura (5 como mínimo) y Exposición (2)
+     - Para un hechizo: aprenderlo de un texto de la biblioteca o inventarlo; para un objeto o un familiar: trabajo de laboratorio
+   El dado lo tira la web al pulsar «Usar esta»; se abre el reparto ya rellenado y el máster lo puede cambiar o repetir. */
+import { ARTS, artOf, fmt, h } from '../base.js';
+import { ABIL_STD, S } from './state.js';
+import { confirmButton, datalist, dbWrite, field, inp, localPut, openModal, pjLink, pjsSorted, sel, stamp, toast } from './core.js';
+import { abCost, abLvl, artCost, artLvl, calc, canWrite, curSeason, entriesOf, newId, numv, pjCar, sagaAura, sname, traitLevel } from './rules.js';
+import { openXpEditor } from './seasons.js';
+import { dadoEstres } from './envejecimiento.js';
+import { first, txList } from './library.js';
+
+const TIPOS = [
+  ['arte', 'Subir un Arte'], ['hab', 'Subir una Habilidad'], ['hechizo', 'Aprender o inventar un hechizo'], ['objeto', 'Crear un objeto encantado'],
+  ['familiar', 'Crear un familiar'], ['libro', 'Escribir un libro'], ['vis', 'Reunir vis'], ['otro', 'Otro']
+];
+const tipoTxt = t => (TIPOS.find(x => x[0] === t) || TIPOS[7])[1];
+const objetivosDe = pj => ((pj && pj.objetivos) || []).filter(o => o && o.tipo);
+const costo = (nombre, lv) => (artOf(nombre) ? artCost(lv) : abCost(lv));
+const nivelDe = (nombre, xp) => (artOf(nombre) ? artLvl(xp) : abLvl(xp));
+const rasgoDe = o => (o.tipo === 'arte' ? artOf(o.arte) || o.arte : o.tipo === 'hab' ? o.nombre : '');
+
+/* what an objective needs: { txt, hecho, falta (px) } */
+function progreso(pjId, o) {
+  const pj = S.pj[pjId];
+  if (o.hecho) return { txt: 'Cumplido', hecho: true };
+  if (o.tipo === 'arte' || o.tipo === 'hab') {
+    const r = rasgoDe(o), meta = numv(o.meta);
+    if (!r || !meta) return { txt: 'Falta indicar el nivel que quiere alcanzar', hecho: false };
+    const c = calc(pj, entriesOf(pjId)), t = traitLevel(c, r), falta = Math.max(0, costo(r, meta) - t.xp);
+    return { txt: r + ': nivel ' + t.lv + ' de ' + meta + (falta ? ' · faltan ' + fmt(falta) + ' px' : ''), hecho: falta <= 0, falta: falta, rasgo: r, lv: t.lv, xp: t.xp, meta: meta };
+  }
+  return { txt: o.nota || '', hecho: false };
+}
+
+/* the covenant's stock of vis of an Art, in pawns */
+const visDe = arte => Object.values(S.vis).reduce((s, v) => s + (numv((v.v || {})[arte]) || 0), 0);
+
+/* the activities that serve the objective: [{ tipo, actividad, reparto, px, dado, porque, ok }] best first */
+function opciones(pjId, o, a, e) {
+  const pj = S.pj[pjId], c = calc(pj, entriesOf(pjId)), out = [];
+  const add = x => out.push(Object.assign({ reparto: [], px: 0, ok: true }, x));
+  if (o.tipo === 'arte' || o.tipo === 'hab') {
+    const r = rasgoDe(o), pr = progreso(pjId, o);
+    if (!r || pr.rasgo == null || pr.hecho) return out;
+    const arte = !!artOf(r), tope = x => Math.max(0, Math.min(x, pr.falta));
+    // library: summae and tractatus on that subject
+    const libros = Object.keys(S.li || {}).map(id => Object.assign({ _id: id }, S.li[id])).filter(l => (artOf(l.tema) || l.tema) === r || String(l.tema || '').toLowerCase() === r.toLowerCase());
+    libros.forEach(l => {
+      const idi = l.idioma || 'Latín', lee = traitLevel(c, idi).lv >= 4;
+      const tipo = l.tipo === 'Tractatus' ? 'Estudio: tractatus' : 'Estudio: summa';
+      let px = numv(l.calidad);
+      if (l.tipo !== 'Tractatus') { const lim = costo(r, numv(l.nivel)) - pr.xp; if (lim <= 0) return; px = Math.min(px, lim); }
+      if (px <= 0) return;
+      add({ tipo: tipo, actividad: 'Estudiar «' + (l.n || l.tipo) + '»', reparto: [{ r: r, px: px }], px: px, ok: lee,
+        porque: (l.tipo === 'Tractatus' ? 'Tractatus de calidad ' + l.calidad + '. Solo se lee una vez.' : 'Summa de nivel ' + l.nivel + ' y calidad ' + l.calidad + '.') + (lee ? '' : ' Necesita ' + idi + ' 4 para leerlo.') });
+    });
+    if (arte) {
+      const stock = visDe(r);
+      if (stock >= 1) add({ tipo: 'Estudio: vis', actividad: 'Estudiar vis de ' + r, reparto: [{ r: r, px: 0 }], px: 5.5 + sagaAura(), dado: true, porque: 'Dado de estrés + aura ' + sagaAura() + ' (la reserva tiene ' + stock + ' peones de ' + r + '). Se tira al usarla.' });
+    }
+    // teachers: another character with a higher score
+    pjsSorted(false).filter(p => p._id !== pjId).forEach(p => {
+      const cp = calc(p, entriesOf(p._id)), tp = traitLevel(cp, r);
+      if (tp.lv <= pr.lv) return;
+      const com = numv(pjCar(p).Comunicación), ens = traitLevel(cp, 'Enseñanza').lv, lim = costo(r, tp.lv) - pr.xp;
+      const ense = Math.min(com + ens + 3, lim), entr = Math.min(tp.lv + 3, lim);
+      if (ense > 0) add({ tipo: 'Enseñanza', actividad: 'Aprender ' + r + ' con ' + p.nombre, reparto: [{ r: r, px: ense }], px: ense, porque: p.nombre + ' tiene ' + r + ' ' + tp.lv + '; enseña con Comunicación ' + com + ' + Enseñanza ' + ens + ' + 3.' });
+      if (entr > 0) add({ tipo: 'Entrenamiento', actividad: 'Entrenar ' + r + ' con ' + p.nombre, reparto: [{ r: r, px: entr }], px: entr, porque: p.nombre + ' tiene ' + r + ' ' + tp.lv + '; entrenar da su puntuación + 3, sin pasar de su nivel.' });
+    });
+    if (!arte) add({ tipo: 'Práctica', actividad: 'Practicar ' + r, reparto: [{ r: r, px: tope(4) }], px: tope(4), porque: '4 px, a 8 si el máster lo permite.' });
+    add({ tipo: 'Aventura', actividad: 'Una aventura donde use ' + r, reparto: [{ r: r, px: tope(5) }], px: tope(5), porque: '5 a 10 px según la aventura; aquí, el mínimo.' });
+    add({ tipo: 'Exposición', actividad: 'Exposición a ' + r, reparto: [{ r: r, px: tope(2) }], px: tope(2), porque: '2 px por estar en contacto con ello.' });
+  } else if (o.tipo === 'hechizo') {
+    const nom = String(o.nombre || '').trim().toLowerCase(), txt = nom ? txList().filter(t => String(t.n || '').toLowerCase() === nom && !(t.agotado || []).some(n => first(n) === first(pj.nombre))) : [];
+    if (o.via !== 'inventar' && txt.length) txt.forEach(t => add({ tipo: 'Laboratorio: aprender de textos', actividad: 'Aprender «' + t.n + '» de la biblioteca', px: 100, porque: 'Hay un texto en la biblioteca (' + (t.autor || 'sin autor') + ', nivel ' + t.nivel + ').' }));
+    else if (o.via !== 'inventar') add({ tipo: 'Laboratorio: aprender de textos', actividad: 'Aprender «' + (o.nombre || 'el hechizo') + '»', px: 60, porque: 'No hay texto con ese nombre en la biblioteca: hay que conseguirlo o inventarlo.', ok: false });
+    if (o.via !== 'aprender') add({ tipo: 'Laboratorio: inventar un hechizo', actividad: 'Inventar «' + (o.nombre || 'el hechizo') + '»', px: 80, porque: 'Su total de laboratorio con la Técnica y la Forma debe llegar al nivel' + (o.nivel ? ' ' + o.nivel : ' del hechizo') + '; si no, se acumula por estaciones.' });
+  } else if (o.tipo === 'objeto' || o.tipo === 'familiar') {
+    add({ tipo: 'Laboratorio', actividad: (o.tipo === 'familiar' ? 'Trabajar en el familiar ' : 'Trabajar en el objeto ') + (o.nombre ? '«' + o.nombre + '»' : ''), px: 80, porque: 'Trabajo de laboratorio; el progreso se anota en la nota de la estación.' });
+  } else if (o.tipo === 'libro') {
+    add({ tipo: 'Otro', actividad: 'Escribir ' + (o.nombre ? '«' + o.nombre + '»' : 'el libro'), px: 70, porque: 'Una estación de escritura; la calidad sale de la Comunicación y la Latín.' });
+  } else if (o.tipo === 'vis') {
+    add({ tipo: 'Otro', actividad: 'Reunir vis' + (o.arte ? ' de ' + o.arte : ''), px: 60, porque: 'Una estación buscando o recogiendo vis; se anota en la reserva.' });
+  }
+  // best first: what is possible, then the most experience
+  return out.sort((x, y) => (y.ok - x.ok) || (y.px - x.px));
+}
+
+/* the proposal for a season, with the dice rolled when the user takes it */
+function usa(pjId, o, op, a, e) {
+  const rep = op.reparto.map(r => ({ r: r.r, px: r.px }));
+  let nota = 'Propuesto por la web para «' + (o.nombre || tipoTxt(o.tipo)) + '».';
+  if (op.dado) {
+    const d = dadoEstres(), px = d.v + sagaAura();
+    rep[0].px = px;
+    nota += ' Estudio de vis: dado ' + d.caras.join(' → ') + ' = ' + d.v + ' + aura ' + sagaAura() + ' = ' + px + '.';
+    toast('Dado de estrés ' + d.v + ' + aura ' + sagaAura() + ' = ' + px + ' px');
+  }
+  openXpEditor(pjId, a, e, { tipo: op.tipo, actividad: op.actividad, reparto: rep, nota: nota });
+}
+
+async function guarda(pjId, lista, msg) {
+  const ok = await dbWrite(() => S.db.doc('personajes/' + pjId).update(stamp({ objetivos: lista })), msg);
+  if (ok) localPut('pj', pjId, Object.assign({}, S.pj[pjId], { objetivos: lista }));
+  return ok;
+}
+
+/* add or edit an objective */
+function openObjetivo(pjId, id) {
+  const pj = S.pj[pjId], lista = objetivosDe(pj), ex = id ? lista.find(x => x.id === id) : null;
+  const d = ex ? Object.assign({}, ex) : { id: newId('obj'), tipo: 'arte', nombre: '', arte: '', meta: '', nivel: '', via: 'inventar', nota: '' };
+  const c = calc(pj, entriesOf(pjId));
+  const dl = datalist('dl-obj-hab', c.hab.map(x => x.n).concat(...Object.values(ABIL_STD)));
+  const box = h('div', { class: 'fx' });
+  function draw() {
+    box.replaceChildren();
+    if (d.tipo === 'arte') box.appendChild(h('div', { class: 'fld-row' }, [field('Arte', sel([['', '—']].concat(ARTS), d.arte, v => { d.arte = v; })), field('Nivel que quiere alcanzar', inp(d.meta, v => { d.meta = v; }, { type: 'number', min: '1', inputmode: 'numeric' }))]));
+    else if (d.tipo === 'hab') box.appendChild(h('div', { class: 'fld-row' }, [field('Habilidad', inp(d.nombre, v => { d.nombre = v; }, { list: dl, autocomplete: 'off', placeholder: 'Teoría Mágica, Latín…' })), field('Nivel que quiere alcanzar', inp(d.meta, v => { d.meta = v; }, { type: 'number', min: '1', inputmode: 'numeric' }))]));
+    else if (d.tipo === 'hechizo') box.appendChild(h('div', { class: 'fx' }, [h('div', { class: 'fld-row' }, [field('Hechizo', inp(d.nombre, v => { d.nombre = v; }, { placeholder: 'Nombre del hechizo' })), field('Nivel', inp(d.nivel, v => { d.nivel = v; }, { type: 'number', min: '1', inputmode: 'numeric' }))]),
+      field('Cómo', sel([['aprender', 'Aprenderlo de un texto'], ['inventar', 'Inventarlo'], ['', 'Las dos']], d.via, v => { d.via = v; }))]));
+    else if (d.tipo === 'vis') box.appendChild(h('div', { class: 'fld-row' }, [field('Arte', sel([['', '—']].concat(ARTS), d.arte, v => { d.arte = v; })), field('Peones', inp(d.meta, v => { d.meta = v; }, { type: 'number', min: '1', inputmode: 'numeric' }))]));
+    else box.appendChild(field(d.tipo === 'otro' ? 'Qué quiere conseguir' : 'Nombre', inp(d.nombre, v => { d.nombre = v; }, { placeholder: d.tipo === 'familiar' ? 'El familiar' : d.tipo === 'objeto' ? 'El objeto' : '' })));
+    box.appendChild(field('Nota', inp(d.nota, v => { d.nota = v; }, { placeholder: 'Opcional' })));
+  }
+  draw();
+  const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
+  const actions = [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')];
+  if (ex) actions.push(confirmButton('Borrar', 'Pulsa otra vez para borrar', async () => { if (await guarda(pjId, lista.filter(x => x.id !== id), 'Objetivo borrado')) close(); }));
+  const close = openModal(ex ? 'Objetivo' : 'Nuevo objetivo', [field('Tipo', sel(TIPOS, d.tipo, v => { d.tipo = v; draw(); })), box], actions);
+  save.addEventListener('click', async () => {
+    if ((d.tipo === 'arte' && !d.arte) || (d.tipo === 'hab' && !String(d.nombre).trim())) { toast('Indica qué quiere subir.'); return; }
+    const o = { id: d.id, tipo: d.tipo, nombre: String(d.nombre || '').trim(), arte: d.arte || '', meta: numv(d.meta) || 0, nivel: numv(d.nivel) || 0, via: d.via || '', nota: String(d.nota || '').trim(), hecho: !!d.hecho };
+    save.disabled = true;
+    const ok = await guarda(pjId, ex ? lista.map(x => (x.id === id ? o : x)) : lista.concat([o]), 'Objetivo guardado');
+    save.disabled = false;
+    if (ok) close();
+  });
+}
+
+const tituloDe = o => (o.tipo === 'arte' ? 'Subir ' + (o.arte || 'un Arte') + (numv(o.meta) ? ' a ' + o.meta : '') : o.tipo === 'hab' ? 'Subir ' + (o.nombre || 'una Habilidad') + (numv(o.meta) ? ' a ' + o.meta : '')
+  : o.tipo === 'hechizo' ? (o.via === 'aprender' ? 'Aprender ' : o.via === 'inventar' ? 'Inventar ' : 'Conseguir ') + '«' + (o.nombre || 'un hechizo') + '»' + (numv(o.nivel) ? ' (nivel ' + o.nivel + ')' : '')
+  : o.tipo === 'vis' ? 'Reunir ' + (numv(o.meta) ? o.meta + ' peones de ' : 'vis de ') + (o.arte || 'un Arte') : tipoTxt(o.tipo) + (o.nombre ? ': ' + o.nombre : ''));
+
+/* the proposals of an objective as a list with a button each */
+function listaPropuestas(pjId, o, a, e) {
+  const ops = opciones(pjId, o, a, e);
+  if (!ops.length) return h('p', { class: 'fh', text: 'No hay actividad que proponer para este objetivo.' });
+  return h('ol', { class: 'obj-ops' }, ops.slice(0, 6).map((op, i) => h('li', { class: i === 0 && op.ok ? 'best' : '' }, [
+    h('b', { text: op.tipo + ': ' }), op.actividad, h('span', { class: 'obj-px', text: op.dado ? ' ≈ ' + fmt(op.px) + ' px' : op.px && op.px < 90 ? ' · ' + fmt(op.px) + ' px' : '' }),
+    i === 0 && op.ok ? h('span', { class: 'obj-rec', text: 'Recomendada' }) : null,
+    h('div', { class: 'fh', text: op.porque }),
+    canWrite() ? h('button', { type: 'button', class: 'btn ghost', onclick: () => usa(pjId, o, op, a, e) }, 'Usar esta') : null])));
+}
+
+/* the «Objetivos» tab of a character */
+function pjObjetivos(content, pjId) {
+  const pj = S.pj[pjId], [a, e] = curSeason(), lista = objetivosDe(pj);
+  content.appendChild(h('p', { class: 'sh-aside', text: 'Lo que el personaje quiere conseguir. Para el primero sin cumplir, la web propone qué hacer esta estación, con los PX de cada actividad.' }));
+  if (canWrite()) content.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn', onclick: () => openObjetivo(pjId) }, 'Añadir un objetivo')));
+  if (!lista.length) { content.appendChild(h('p', { class: 'note', text: 'Todavía no tiene objetivos.' })); return; }
+  let activo = true;
+  lista.forEach(o => {
+    const pr = progreso(pjId, o), hecho = o.hecho || pr.hecho;
+    const card = h('section', { class: 'obj-card' + (hecho ? ' done' : '') }, [h('h3', { class: 'sh-h', text: tituloDe(o) }), h('p', { class: 'fh', text: [tipoTxt(o.tipo), pr.txt, o.nota].filter(Boolean).join(' · ') })]);
+    if (canWrite()) card.appendChild(h('div', { class: 'actions' }, [
+      h('button', { type: 'button', class: 'btn ghost', onclick: () => openObjetivo(pjId, o.id) }, 'Editar'),
+      h('button', { type: 'button', class: 'btn ghost', onclick: () => guarda(pjId, lista.map(x => (x.id === o.id ? Object.assign({}, x, { hecho: !x.hecho }) : x)), o.hecho ? 'Objetivo reabierto' : 'Objetivo cumplido') }, o.hecho ? 'Reabrir' : 'Marcar cumplido')]));
+    if (!hecho && activo) { activo = false; card.appendChild(h('h4', { class: 'sh-h', text: 'Propuesta para ' + sname(a, e) })); card.appendChild(listaPropuestas(pjId, o, a, e)); }
+    content.appendChild(card);
+  });
+}
+
+/* the master's panel on the season's page: each character's objective and the best activity */
+function panelMaestro(a, e) {
+  const filas = [];
+  pjsSorted(false).forEach(p => {
+    const o = objetivosDe(p).find(x => !x.hecho && !progreso(p._id, x).hecho);
+    if (!o) return;
+    const op = opciones(p._id, o, a, e).find(x => x.ok);
+    filas.push(h('div', { class: 'obj-row' }, [pjLink(p._id), h('span', { class: 'fh', text: tituloDe(o) }),
+      op ? h('span', null, [h('b', { text: op.tipo }), ' · ' + op.actividad + (op.px && !op.dado && op.px < 90 ? ' · ' + fmt(op.px) + ' px' : '')]) : h('span', { class: 'fh', text: 'Sin propuesta' }),
+      op && canWrite() ? h('button', { type: 'button', class: 'btn ghost', onclick: () => usa(p._id, o, op, a, e) }, 'Usar') : null]));
+  });
+  if (!filas.length) return null;
+  return h('section', { class: 'obj-panel' }, [h('h3', { text: 'Objetivos y propuestas' }), ...filas]);
+}
+
+export { objetivosDe, opciones, panelMaestro, pjObjetivos, progreso };

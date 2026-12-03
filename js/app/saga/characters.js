@@ -6,6 +6,7 @@ import { ABIL_CATS, CHARS, S, SEASONS, TIPOS, TIPOS_PL, tkey } from './state.js'
 import { allSeen, dbWrite, field, inp, localPut, monogram, openModal, pjsSorted, sagaCrumbs, stamp, statusNote, sumRep, toast } from './core.js';
 import { edadTxt, abCost, abLvl, academic, artLvl, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, curSeason, entriesOf, estadoFisico, formaActiva, formaBlock, formaButtons, formasOf, HER, isRitual, magnitude, labBonos, labDe, malusOf, manaArt, manaHab, numv, pjCar, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, realmMod, refocusCer, sagaAura, saveHurt, sgn, sname, spellTotal, vdCards } from './rules.js';
 import { vidaDePj } from './alianzahojas.js';
+import { pjObjetivos } from './objetivos.js';
 import { openXpEditor, viewSeasons } from './seasons.js';
 import { exportPj, importButton } from './pjfile.js';
 import { imprimirHoja } from './hojapdf.js';
@@ -112,7 +113,7 @@ function viewPj(id, tab) {
   head.appendChild(hi);
   page.appendChild(head);
   // the laboratory: for the magi (and anyone who has one assigned)
-  const TABS = [['ficha', 'Ficha'], ['avance', 'Avance'], ['hechizos', 'Hechizos'], ['laboratorio', 'Laboratorio'], ['virtudes', 'Virtudes y defectos'], ['equipo', 'Equipo'], ['notas', 'Notas']]
+  const TABS = [['ficha', 'Ficha'], ['avance', 'Avance'], ['objetivos', 'Objetivos'], ['hechizos', 'Hechizos'], ['laboratorio', 'Laboratorio'], ['virtudes', 'Virtudes y defectos'], ['equipo', 'Equipo'], ['notas', 'Notas']]
     .filter(t => t[0] !== 'hechizos' || (pj.hechizos || []).length || /^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '') || tab === 'hechizos')
     .filter(t => t[0] !== 'laboratorio' || /^(Magus|Maga)$/.test(pj.tipo || '') || labDe(id) || tab === 'laboratorio');
   const cur = TABS.some(t => t[0] === tab) ? tab : 'ficha';
@@ -123,6 +124,7 @@ function viewPj(id, tab) {
   const note = statusNote(); if (note) content.appendChild(note);
   if (cur === 'ficha') pjFicha(content, pj, c, id);
   else if (cur === 'avance') pjAvance(content, id, entries, c);
+  else if (cur === 'objetivos') pjObjetivos(content, id);
   else if (cur === 'laboratorio') pjLab(content, id, pj);
   else if (cur === 'hechizos') {
     const aura = castAura(pj, c), cer = ceremonialOn() && canCeremony(c);

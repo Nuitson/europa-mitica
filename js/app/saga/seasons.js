@@ -8,6 +8,7 @@ import { applyLocal, LAB_KIND, labOps, labPanel } from './labwork.js';
 import { labSummary } from './library.js';
 import { openEnvejecimiento, pendientes } from './envejecimiento.js';
 import { openPasar } from './estacion.js';
+import { panelMaestro } from './objetivos.js';
 
 /* ---------- ESTACIONES */
 function viewSeasons(slug) {
@@ -56,6 +57,7 @@ function viewSeasons(slug) {
     { l: 'PX repartidos', v: fmt(pxTotal) },
     { l: 'Vis', v: String(visRows.length), s: visRows.length === 1 ? 'movimiento' : 'movimientos' },
     { l: 'Tesorería', v: String(tesRows.length), s: tesRows.length === 1 ? 'movimiento' : 'movimientos' }] }));
+  if (isCur && canWrite() && S.owner === true) { const po = panelMaestro(a, e); if (po) content.appendChild(po); }
   content.appendChild(h('h3', { text: 'Experiencia de la estación' }));
   if (!pjs.length) {
     if (S.status === 'ready' || allSeen()) content.appendChild(h('div', { class: 'empty' }, [h('p', { text: 'Todavía no hay personajes. Crea el primero y aquí aparecerá para repartirle la experiencia de cada estación.' }),
@@ -192,12 +194,14 @@ function tesMiniTable(rows, withSeason) {
 }
 
 /* ---------- XP editor */
-function openXpEditor(pjId, anio, est) {
+/* pre: a proposal to start from { tipo, actividad, reparto: [{ r, px }], nota } (objetivos.js) */
+function openXpEditor(pjId, anio, est, pre) {
   const pj = S.pj[pjId];
   if (!pj) return;
   const origId = pjId + '--' + anio + '-' + est;
   const existing = S.av[origId];
   const d = existing ? clone(existing) : { pj: pjId, anio: anio, est: est, tipo: '', actividad: '', reparto: [], nota: '' };
+  if (!existing && pre) { d.tipo = pre.tipo || ''; d.actividad = pre.actividad || ''; d.nota = pre.nota || ''; d.reparto = (pre.reparto || []).map(r => ({ r: r.r, px: r.px })); }
   // what the player types: the advancement total; with Affinity the page stores it ×1.5 (and keeps the typed figure as raw).
   // Entries written before this (e.g. from the Excel) already hold the final px and are left as they are.
   (d.reparto || []).forEach(r => { r._in = r.raw != null ? r.raw : r.px; r._raw = r.raw != null; });

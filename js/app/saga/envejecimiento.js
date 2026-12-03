@@ -175,4 +175,4 @@ function openEnvejecimiento(anio) {
   if (card) card.classList.add('env-card');
 }
 
-export { debeTirar, decrepitud, edadEn, envDe, openEnvejecimiento, pendientes, resultado, reparte, tira };
+export { dadoEstres, debeTirar, decrepitud, edadEn, envDe, openEnvejecimiento, pendientes, resultado, reparte, tira };
