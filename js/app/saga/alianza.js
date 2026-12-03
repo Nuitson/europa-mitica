@@ -308,7 +308,7 @@ function viewFicha(tab) {
   const dl = [['Año actual', sname(a, e)], ['Fundada', f.fundada ? String(f.fundada) : ''], ['Lugar', f.lugar], ['Tribunal', tribName(sagaTrib()).replace(/^(el|los) /, '')],
     ['Condiciones de vida', 'Magi ' + sg(vida.magi.mod) + ' · Compañeros ' + sg(vida.comp.mod) + ' · Grogs ' + sg(vida.grogs.mod)],
     ['Lealtad predominante', hab.consejo ? sg(hab.pred) : ''], ['Reputaciones', f.reputaciones.map(r => (Array.isArray(r) ? r.join(' ') : String(r))).join(' · ')]].filter(x => String(x[1]).trim());
-  content.appendChild(h('div', { class: 'hoja-head' }, [
+  content.appendChild(h('div', { class: 'hoja-head aura-glow', style: '--aura:' + Math.max(0, Math.min(10, sagaAura())) }, [
     h('div', { class: 'hoja-mods' }, [big('Aura', 'Mágica ' + sagaAura()), big('Regio', f.aura.regio || '—'), big('Aegis', f.aegis || '—')]),
     h('dl', { class: 'hoja-dl' }, [].concat(...dl.map(([x, v]) => [h('dt', { class: 'lab', text: x }), h('dd', { text: v })])))]));
   const rev = revisaEl(revisa(f));

@@ -7,6 +7,7 @@ import { sagaInit } from './saga/core.js';
 import { renderSagaSide } from './saga/home.js';
 import { sagaRoute } from './saga/characters.js';
 import './search.js';
+import { iniciaEfectos } from './efectos.js';
 import './blocks.js';
 import './saga/state.js';
 import './saga/rules.js';
@@ -129,3 +130,5 @@ function sideToggle() {
 export { route };
 
 init();
+
+iniciaEfectos();

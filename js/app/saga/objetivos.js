@@ -14,6 +14,7 @@ import { confirmButton, datalist, dbWrite, field, inp, localPut, openModal, pjLi
 import { abCost, abLvl, artCost, artLvl, calc, canWrite, curSeason, entriesOf, newId, numv, pjCar, sagaAura, sname, traitLevel } from './rules.js';
 import { openXpEditor } from './seasons.js';
 import { dadoEstres } from './envejecimiento.js';
+import { destello } from '../efectos.js';
 import { first, txList } from './library.js';
 
 const TIPOS = [
@@ -103,6 +104,7 @@ function usa(pjId, o, op, a, e) {
     const d = dadoEstres(), px = d.v + sagaAura();
     rep[0].px = px;
     nota += ' Estudio de vis: dado ' + d.caras.join(' → ') + ' = ' + d.v + ' + aura ' + sagaAura() + ' = ' + px + '.';
+    destello(null, 'dado');
     toast('Dado de estrés ' + d.v + ' + aura ' + sagaAura() + ' = ' + px + ' px');
   }
   openXpEditor(pjId, a, e, { tipo: op.tipo, actividad: op.actividad, reparto: rep, nota: nota });

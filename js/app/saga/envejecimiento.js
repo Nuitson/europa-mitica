@@ -9,6 +9,7 @@
    Se guarda en el personaje (campo env): { pts: {Característica: puntos}, tot, rit: {mod} | null, hist: [{ a, die, edad, mod, rit, total, res, car, crisis, antes }] }.
    La web tira y el máster puede repetir la tirada o poner otro dado: cada tirada guarda cómo estaba el personaje («antes») para deshacerla. */
 import { h } from '../base.js';
+import { destello } from '../efectos.js';
 import { CHARS, S } from './state.js';
 import { dbWrite, field, inp, localPut, openModal, pjLink, pjsSorted, stamp } from './core.js';
 import { abLvl, abCost, canWrite, numv } from './rules.js';
@@ -150,6 +151,7 @@ function openEnvejecimiento(anio) {
       if (r0 === '' && prev != null) { if (!(await guardaPj(id, { env: Object.assign({}, envDe(p), { rit: null }) }))) return; pj2 = S.pj[id]; }
       const t = tira(Object.assign({ _id: id }, pj2), anio, dadoIn.value === '' ? null : dadoIn.value);
       muestra(t, pj2);
+      destello(go, 'dado');
     });
     function muestra(t, pj2) {
       out.replaceChildren(h('p', null, [h('b', { text: 'Dado ' + t.caras.join(' → ') + (t.caras.length > 1 ? ' = ' + t.die : '') + ' + edad ' + Math.ceil(t.edad / 10) + ' ' + sg(t.mod) + (t.rit ? ' − ' + t.rit : '') + ' = ' + t.total + '. ' }), ' ' + t.res.texto]));

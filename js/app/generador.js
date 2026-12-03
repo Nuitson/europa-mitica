@@ -8,6 +8,7 @@
      No tiene maestría: un hechizo nuevo la empieza en 0.
    o: { tec, forma, totales(t, f) → { form, esp, espSin } | null, quien (nombre del personaje), alAnadir(x) → true si se guardó,
         textoAnadir, master } */
+import { destello } from './efectos.js';
 import { ABBR, ARTS_F, ARTS_T, artChip, h, load, norm, store } from './base.js';
 import { openModal, toast } from './saga/core.js';
 import { ALCANCES, basesDe, DURACIONES, ETQ, ETQ_TODAS, etiquetas, grupoDe, guiaDe, magsMax, nivelDe, OBJETIVOS, SOLO_RITUAL } from './guias.js';
@@ -257,6 +258,7 @@ function openGenerador(o) {
     anadir.disabled = true;
     const r = await o.alAnadir(hechizo());
     if (r === false) { anadir.disabled = false; return; }
+    destello(anadir, 'hechizo');
     toast('Hechizo «' + g.n.trim() + '» añadido.');
     close();
   });

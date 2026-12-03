@@ -2134,3 +2134,9 @@ td.mx-go:hover { outline: 2px solid var(--blood-ink); outline-offset: -2px; }
 .obj-px { opacity: .8; }
 .obj-panel { margin: 14px 0; padding: 10px 14px; border: 1px solid var(--line, #0002); border-radius: 8px; background: var(--card); }
 .obj-row { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; padding: 6px 0; border-top: 1px solid var(--line, #0001); }
+
+/* efectos de luz */
+.fx-btn { margin-left: auto; background: none; border: 0; color: inherit; font-size: 1.2rem; cursor: pointer; padding: 4px 10px; }
+.aura-glow { position: relative; border-radius: 10px; box-shadow: 0 0 calc(var(--aura, 0) * 5px) calc(var(--aura, 0) * 1px) color-mix(in srgb, #d6b05c calc(var(--aura, 0) * 4%), transparent); animation: aura-pulso 5s ease-in-out infinite; }
+@keyframes aura-pulso { 50% { box-shadow: 0 0 calc(var(--aura, 0) * 9px) calc(var(--aura, 0) * 2px) color-mix(in srgb, #d6b05c calc(var(--aura, 0) * 5%), transparent); } }
+@media (prefers-reduced-motion: reduce) { .aura-glow { animation: none; } }
