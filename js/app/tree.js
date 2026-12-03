@@ -30,7 +30,7 @@ function foldLi(key, label, list, open0) {
 }
 const folderLabel = (name, icon) => h('div', { class: 't-folder', html: (icon || ICON.folder) + '<span>' + esc(name) + '</span>' });
 
-/* the shared aids (game aids, homework…); the saga's own folder goes in its sections (saga/home.js) */
+/* the shared aids (game aids…); the saga's own folder goes in its sections (saga/home.js) */
 function renderTree() {
   const root = document.getElementById('tree');
   function ul(nodes, trail) {
