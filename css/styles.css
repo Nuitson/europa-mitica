@@ -2011,3 +2011,5 @@ img.zoom:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .sit-col ul { margin: 4px 0 0 18px; padding: 0; line-height: 1.45; }
 .sit-col li { cursor: help; }
 @media (max-width: 560px) { .sit-cols { grid-template-columns: 1fr; } }
+.cov-own-i { display: grid; gap: 4px; margin-bottom: 8px; }
+.cov-own textarea { width: 100%; box-sizing: border-box; font: inherit; }

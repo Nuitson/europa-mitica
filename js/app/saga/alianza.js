@@ -160,6 +160,7 @@ function limpia(f) {
     v: 2, lugar: t(f.lugar), fundada: parseInt(f.fundada, 10) || '', estacion: f.estacion || '', aegis: t(f.aegis), notas: t(f.notas), poder: f.poder || '',
     vt: f.vt.map(p => {
       const e = ent(p), o = e ? { id: e.id } : { n: t(p.n), tipo: p.tipo || 'Ventaja', valor: p.valor || 'Menor' };
+      if (!e && t(p.d)) o.d = t(p.d);
       if (e && p.tipo && p.valor && (p.tipo !== e.tipo || p.valor !== e.valor)) { o.tipo = p.tipo; o.valor = p.valor; }
       if (t(p.nota)) o.nota = t(p.nota);
       if (p.desc && tipoDe(o) === 'Traba') o.desc = true;
@@ -326,7 +327,8 @@ function itemVista(p) {
   const e = ent(p), otro = otroValor(p);
   return h('details', { class: 'cov-i' + (tipoDe(p) === 'Traba' ? ' tr' : '') }, [
     h('summary', null, [h('b', { text: nombreDe(p) }), p.nota ? h('span', { class: 'cov-nota', text: p.nota }) : null, h('span', { class: 'cov-tag', text: valorTxt(p) })]),
-    e ? h('p', { class: 'cov-r', text: e.r }) : h('p', { class: 'cov-r none', text: 'Propia de la saga: no está en el libro.' }),
+    e ? h('p', { class: 'cov-r', text: e.r }) : p.d ? h('p', { class: 'cov-r', text: p.d }) : h('p', { class: 'cov-r none', text: 'Propia de la saga: no está en el libro y no tiene descripción.' }),
+    !e && p.d ? h('p', { class: 'cov-src', text: 'Propia de la saga: no está en el libro.' }) : null,
     e ? textoCompleto(e) : null,
     e ? h('p', { class: 'cov-src' }, [h('span', { text: e.cat + (e.req ? ' · requiere ' + e.req : '') + ' · ' }), libro(e.p)]) : null,
     otro ? h('p', { class: 'cov-src', text: otro + '.' }) : null,
@@ -539,21 +541,23 @@ async function openVT() {
   function drawOwn() {
     const L = vt.filter(p => !p.id);
     const nIn = h('input', { type: 'text', placeholder: 'Nombre', 'aria-label': 'Nombre de la Ventaja o Traba propia', maxlength: '80' });
+    const dIn = h('textarea', { rows: 2, placeholder: 'Descripción: qué es y qué efecto tiene', 'aria-label': 'Descripción de la Ventaja o Traba propia', maxlength: '2000' });
     let tv = 'Ventaja|Menor';
     const tvSel = sel(TV, tv, v => { tv = v; }, { 'aria-label': 'Valor de la propia' });
     const add = h('button', { type: 'button', class: 'btn ghost', onclick: () => {
       const n = nIn.value.trim();
       if (!n) { nIn.focus(); return; }
       const [t, x] = tv.split('|');
-      vt.push({ n: n, tipo: t, valor: x });
+      vt.push(Object.assign({ n: n, tipo: t, valor: x }, dIn.value.trim() ? { d: dIn.value.trim() } : {}));
       drawOwn(); drawBal();
     } }, 'Añadir');
-    ownBox.replaceChildren(h('h3', { text: 'Propias de la saga' }), h('p', { class: 'fh', text: 'Las que no están en el libro: solo un nombre y su valor.' }),
-      ...L.map(p => h('div', { class: 'cov-pick' }, [inp(p.n || '', v => { p.n = v; }, { 'aria-label': 'Nombre' }),
+    ownBox.replaceChildren(h('h3', { text: 'Propias de la saga' }), h('p', { class: 'fh', text: 'Las que no están en el libro: un nombre, su valor y una descripción para que se sepa qué hacen.' }),
+      ...L.map(p => h('div', { class: 'cov-own-i' }, [h('div', { class: 'cov-pick' }, [inp(p.n || '', v => { p.n = v; }, { 'aria-label': 'Nombre' }),
         sel(TV, tipoDe(p) + '|' + valorDe(p), v => { const [t, x] = v.split('|'); p.tipo = t; p.valor = x; if (t !== 'Traba') delete p.desc; drawBal(); }, { 'aria-label': 'Valor' }),
         inp(p.nota || '', v => { p.nota = v; }, { placeholder: 'Nota', 'aria-label': 'Nota' }),
-        h('button', { type: 'button', class: 'lnk', onclick: () => { vt.splice(vt.indexOf(p), 1); drawOwn(); drawBal(); } }, 'Quitar')])),
-      h('div', { class: 'cov-pick' }, [nIn, tvSel, add]));
+        h('button', { type: 'button', class: 'lnk', onclick: () => { vt.splice(vt.indexOf(p), 1); drawOwn(); drawBal(); } }, 'Quitar')]),
+        h('textarea', { rows: 2, class: 'cov-own-d', placeholder: 'Descripción: qué es y qué efecto tiene', 'aria-label': 'Descripción de ' + (p.n || 'la propia'), oninput: ev => { p.d = ev.target.value; } }, p.d || '')])),
+      h('div', { class: 'cov-pick' }, [nIn, tvSel]), dIn, h('div', { class: 'actions' }, [add]));
   }
   drawOwn();
 
