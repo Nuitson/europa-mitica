@@ -45,8 +45,8 @@ function homebrew(root, sit) {
   const datos = [sit.tribunal ? 'Tribunal: ' + sit.tribunal : '', sit.fundada ? 'fundada en ' + sit.fundada : '', sit.estacion ? 'estación: ' + sit.estacion : '', sit.lugar || '']
     .filter(Boolean).join(' · ');
   if (datos) root.appendChild(mk('p', 'fh', datos + '.'));
-  const autores = [...new Set(sit.fuentes.map(x => x.a))];
-  const src = mk('p', 'fh sit-hb', 'Homebrew: ' + sit.serie + ', de ' + autores.join(' y ') + '. Partes: ');
+  const autores = new Intl.ListFormat('es').format([...new Set(sit.fuentes.map(x => x.a))]);
+  const src = mk('p', 'fh sit-hb', 'Homebrew: ' + sit.serie + ', de ' + autores + '. Partes: ');
   sit.fuentes.forEach((x, i) => {
     if (i) src.appendChild(document.createTextNode(' · '));
     const a = mk('a', null, x.p);

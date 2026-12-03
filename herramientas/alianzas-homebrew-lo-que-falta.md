@@ -6,40 +6,45 @@ Este archivo dice qué les falta para estar completas y qué valores se han dedu
 
 ## Noviembre Hermético 2024 (9 alianzas)
 
-Cada alianza de la serie tiene 10 partes, escritas entre tres blogs: Descripción, Trabas, Ventajas, Recursos, Hechizos y biblioteca, Fuentes de vis, Magi, Especialistas, Objetos encantados y Compañeros y grogs. La web tiene las de dos blogs: Ars Rolica (Teotimus) y La Atalaya de Mizomura (Kuni Mizomura). **Las partes que faltan son las del tercer blog de la serie**, que no está en los CSV.
+Cada alianza de la serie tiene 10 partes, repartidas entre tres blogs: Descripción, Trabas, Ventajas, Hechizos y biblioteca, Recursos, Fuentes de vis, Especialistas, Magi, Objetos encantados y Compañeros y grogs. Los blogs son Ars Rolica (Teotimus), La Atalaya de Mizomura (Kuni Mizomura) y [Arcaneum](https://arsarcaneum.wordpress.com/blog-2/) (tadeln). **Ya están las 10 partes de las 9 alianzas**: todas tienen sus Ventajas y Trabas completas, el tribunal, el año de fundación y la estación, y un enlace a cada parte, en orden.
 
-| Alianza | Partes que faltan | Ventajas / Trabas en el formato | Tribunal, año y estación |
-|---|---|---|---|
-| Nummularia | Ventajas, Fuentes de vis, Objetos encantados | Solo Trabas (8 puntos) | Sí |
-| Ferox Domus | Ventajas, Fuentes de vis, Objetos encantados | Solo Trabas (8 puntos) | Sí |
-| Melkonius | Ventajas, Fuentes de vis, Objetos encantados | Solo Trabas (8 puntos) | Sí |
-| Audentes Fortuna | Trabas, Recursos, Magi | Solo Ventajas (6 puntos) | Sí |
-| Strażnicy Zmarłych | Trabas, Recursos, Magi | Solo Ventajas (10 puntos) | Sí |
-| Éirinn go Brach | Trabas, Recursos, Magi | Solo Ventajas (9 puntos) | Sí |
-| Wanilia | Descripción, Hechizos y biblioteca, Especialistas, Compañeros y grogs | Las dos: 6 y 5, sin compensar | No |
-| Nausicoíkos | Descripción, Hechizos y biblioteca, Especialistas, Compañeros y grogs | Las dos: 9 y 9, compensadas | No |
-| La Corte de las Ratas | Descripción, Hechizos y biblioteca, Especialistas, Compañeros y grogs | Las dos: 11 y 11, compensadas | No |
+| Alianza | Ventajas / Trabas | Tribunal, año y estación |
+|---|---|---|
+| Nummularia | 8 / 8 | Roma, 1210, Primavera |
+| Wanilia | 6 / 5, **sin compensar** | Provenza, 1220, Primavera |
+| Audentes Fortuna | 6 / 6 | Fuera de los Tribunales (África), 1225, Primavera |
+| Ferox Domus | 8 / 8 | Transilvania, 1145, Verano |
+| Nausicoíkos | 9 / 9 | Roma, 1148, Verano |
+| Strażnicy Zmarłych | 12 / 12 | Novgorod, 1160, Verano |
+| Melkonius | 8 / 8 | Normandía, 908, Invierno |
+| La Corte de las Ratas | 11 / 11 | Rin, 984 (cayó en 1250), Invierno |
+| Éirinn go Brach | 9 / 9 | Hibernia, 1145, Verano |
 
-- **Sin la mitad de Ventajas y Trabas (6 alianzas).** Al elegirlas, la ficha se queda sin compensar hasta que el máster añada la otra mitad a mano o lleguen los textos del tercer blog.
-- **Sin el post de descripción (Wanilia, Nausicoíkos, La Corte de las Ratas).** La descripción se ha escrito con lo que cuentan sus otras partes. El tribunal, el año de fundación y la estación no aparecen en ninguna de ellas. Por el lugar serían Provenza (la Camarga), Roma (islas Eolias) y Rin, pero no se han puesto.
+Lo que todavía falta:
+
+- **Los textos de Arcaneum no están en el homebrew de la web.** Los grupos de alianzas salen de los CSV, y los CSV solo traen Ars Rolica y La Atalaya de Mizomura. Las alianzas enlazan las partes de Arcaneum, pero esos textos no se pueden leer dentro de la web, y las alianzas se activan con los grupos de Teotimus o de Kuni Mizomura. Para tenerlos dentro, habría que añadirlos al CSV y volver a pasar `herramientas/homebrew_csv.py`.
+- **Wanilia no compensa:** 6 puntos de Ventajas y 5 de Trabas. Ninguna parte dice si el Monstruo y el Rival son Mayores o Menores, y con cualquiera de los dos Mayor serían 6 y 7.
+- **Dos Trabas son «desconocidas»** (los magi aún no saben de ellas): el Error Ancestral de Audentes Fortuna y la Zona de Guerra de Strażnicy Zmarłych (los mongoles). Cuentan en los puntos y lo dice su nota.
 
 ### Valores que los textos no dicen
 
 Los textos nombran cada Ventaja o Traba con su página de «Alianzas», pero casi nunca dicen si es Mayor o Menor. Cuando en el libro solo hay una, no hay duda. En estas se ha elegido por lo que cuenta el texto:
 
 - **Wanilia.** Monstruo Menor: la sierpe vive en lo hondo del bosque, cerca y no dentro de la alianza. Rival Menor: el infante Ludo no puede actuar abiertamente. Así quedan 6 Ventajas y 5 Trabas; con el Monstruo Mayor serían 6 y 7. Su aura 5 se ha pasado como Aura ×2.
-- **Ferox Domus.** Rival Mayor: es Strażnicy Zmarłych, otra alianza fundada para desmantelarla.
+- **Ferox Domus.** Rival Mayor: es Strażnicy Zmarłych, otra alianza fundada para desmantelarla. Con las Ventajas de Arcaneum queda 8 y 8, así que cuadra.
 - **Nausicoíkos.** Riquezas Mayor: riquezas «inmensas» y una fuente de ingresos Legendaria. «Casa Jerbiton» es la Traba «Alianza de la (Casa Hermética)», con la nota Jerbiton.
-- **Strażnicy Zmarłych.** Inmunidad Menor: solo protege de enfermedades menores. Aura +1 (aura 4) y Aura Inmensa.
+- **Strażnicy Zmarłych.** Inmunidad **Mayor**: antes se puso Menor porque solo protege de enfermedades menores. El blog la cita en la página 11, la misma que Aislamiento, que en el libro es la 12, como la Inmunidad Mayor (la Menor está en la 13). Además, con la Mayor las Ventajas (12) cuadran con las Trabas de Arcaneum (12). Aura +1 (aura 4) y Aura Inmensa.
 - **La Corte de las Ratas.** Regio Mayor: en ella vive el demonio que destruyó la alianza; así quedan 11 y 11. El libro suma otra Traba Menor a una regio que no es mágica, y no se ha añadido.
+- **Wanilia, el lugar.** La Descripción la pone en un valle a una jornada de Arlés, y las Ventajas, junto a los estanques de Vaccarès y des Aulnes. Se han puesto las dos cosas.
 
 ### Recursos, biblioteca, vis y objetos
 
-Las partes de Recursos, Hechizos y biblioteca, Fuentes de vis y Objetos encantados están en texto, pero **no se han pasado a Puntos de Construcción**. El formato de las situaciones no los lleva: en «Alianza pregenerada» los recursos se eligen aparte (débil, media o poderosa). Algunas dan cifras que se podrían pasar:
+Las partes de Recursos, Hechizos y biblioteca, Fuentes de vis y Objetos encantados están en texto, pero **no se han pasado a Puntos de Construcción**. El formato de las situaciones no los lleva: en «Alianza pregenerada» los recursos se eligen aparte (débil, media o poderosa). Casi todas dan cifras que se podrían pasar:
 
-- Bibliotecas con summae y tractatus de nivel y calidad: Nummularia, Ferox Domus, Audentes Fortuna, Strażnicy Zmarłych y Éirinn go Brach.
-- Fuentes de vis con peones al año: Wanilia, Nausicoíkos, Audentes Fortuna, Strażnicy Zmarłych, La Corte de las Ratas y Éirinn go Brach.
-- Fuentes de ingresos del libro: Agricultura Normal (Wanilia), Comercio Legendario (Nausicoíkos), Servicios y Hechicería (La Corte de las Ratas), Delito Normal de 100 libras (Éirinn go Brach). Solo la de Éirinn va en una nota, la de Fuente de Ingresos Extra.
+- Bibliotecas con summae y tractatus de nivel y calidad: todas menos Melkonius.
+- Fuentes de vis con peones al año: las 9. Las de Arcaneum son Nummularia (8 de Aquam), Ferox Domus (4 de Corpus) y Melkonius (24 de Rego).
+- Fuentes de ingresos: Agricultura Normal (Wanilia), Comercio Legendario (Nausicoíkos), Servicios y Hechicería (La Corte de las Ratas), Delito de 100 libras (Audentes Fortuna), una destilería de 40 libras (Strażnicy Zmarłych), la trata de esclavos, 250 libras, y Delito Normal de 100 libras como Fuente de Ingresos Extra (Éirinn go Brach). El vado de Nummularia da unas 250 libras, que van con su Riquezas. Solo la de Nummularia y la extra de Éirinn van en una nota.
+- Objetos encantados: los de Arcaneum (Nummularia, Ferox Domus y Melkonius) dan los peones para abrirlos y los niveles de efectos.
 
 ## The Iron-Bound Tome (Typhoonandrew, en inglés)
 

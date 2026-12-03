@@ -651,7 +651,7 @@ async function openVT() {
    them on, one of the blogs' (homebrew), the core book's resources for a weak, medium or powerful covenant (its Build
    Points) and the season; then the other sheets are generated as with «Generar desde la creación» (inhabitants, aura,
    finances, treasury) */
-const autoresHb = s => [...new Set((s.fuentes || []).map(x => x.a))].join(' y ');
+const autoresHb = s => new Intl.ListFormat('es').format([...new Set((s.fuentes || []).map(x => x.a))]);
 async function aplicaPregen(o) {
   await cargar();
   if (String(o.sit || '').startsWith('hb:')) await cargarHb();
