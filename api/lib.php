@@ -6,7 +6,9 @@
 declare(strict_types=1);
 
 const VERSION = '2026-11-27';
-const ESQUEMA = '4';
+const ESQUEMA = '5';
+/* las sagas que puede llevar como máster una cuenta que no es administradora */
+const MAX_SAGAS = 5;
 const DIAS_SESION = 120;
 const MAX_DOC = 2500000;        // un retrato reducido cabe de sobra
 const MAX_AVATAR = 200000;      // caracteres del avatar (la web lo reduce a 256 px)
@@ -140,6 +142,8 @@ function crearTablas(): void {
     if (!tieneColumna('sagas', 'invitacion')) $db->exec('ALTER TABLE sagas ADD COLUMN invitacion VARCHAR(20) NULL');
     foreach (consulta('SELECT id FROM sagas WHERE invitacion IS NULL')->fetchAll(PDO::FETCH_COLUMN) as $id) consulta('UPDATE sagas SET invitacion = ? WHERE id = ?', [nuevoCodigoInvitacion(), $id]);
     $db->exec("DELETE FROM ajustes WHERE clave = 'crear'");
+    // esquema 5: todas las cuentas pueden crear sagas (con un máximo por cuenta); crea_sagas pasa a ser un bloqueo que se puede quitar a mano
+    if ((int) (ajuste('esquema') ?? 0) < 5) $db->exec('UPDATE usuarios SET crea_sagas = 1');
     ponerAjuste('esquema', ESQUEMA);
 }
 
@@ -251,10 +255,9 @@ function registrar(array $p): array {
     $u = transaccion(function () use ($usuario, $nombre, $email, $pass) {
         if (usuarioPorNombre($usuario)) throw new Fallo('usuario', 'Ese usuario ya existe.');
         if (usuarioPorEmail($email)) throw new Fallo('email', 'Ese correo ya tiene una cuenta.');
-        $primero = (int) consulta('SELECT COUNT(*) FROM usuarios')->fetchColumn() === 0;   // quien abre la web puede crear sagas
         $id = nuevoId('u');
         consulta('INSERT INTO usuarios (id, usuario, nombre, email, hash, crea_sagas, gen, creado) VALUES (?, ?, ?, ?, ?, ?, 1, ?)',
-            [$id, $usuario, $nombre, $email, password_hash($pass, PASSWORD_DEFAULT), $primero ? 1 : 0, ahora()]);
+            [$id, $usuario, $nombre, $email, password_hash($pass, PASSWORD_DEFAULT), 1, ahora()]);
         return usuarioPorId($id);
     });
     $anotar();
@@ -281,9 +284,13 @@ function sagasDe(string $uid, bool $admin = false): array {
     return $l;
 }
 
+/* cuántas sagas lleva como máster; un administrador no tiene máximo */
+function sagasComoMaster(string $uid): int { return (int) consulta("SELECT COUNT(*) FROM miembros WHERE usuario = ? AND rol = 'master'", [$uid])->fetchColumn(); }
+function puedeCrearSagas(array $u): bool { return (bool) $u['admin'] || ((bool) $u['crea_sagas'] && sagasComoMaster($u['id']) < MAX_SAGAS); }
+
 function perfil(array $u): array {
     return ['id' => $u['id'], 'usuario' => $u['usuario'], 'nombre' => $u['nombre'], 'email' => $u['email'], 'avatar' => $u['avatar'] ?: null,
-        'creaSagas' => (bool) $u['crea_sagas'] || (bool) $u['admin'], 'admin' => (bool) $u['admin'], 'sagas' => sagasDe($u['id'], (bool) $u['admin'])];
+        'creaSagas' => puedeCrearSagas($u), 'maxSagas' => MAX_SAGAS, 'admin' => (bool) $u['admin'], 'sagas' => sagasDe($u['id'], (bool) $u['admin'])];
 }
 
 function actualizarPerfil(array $u, array $p): array {
@@ -412,7 +419,8 @@ function nuevaSaga(string $nombre, string $alianza, int $anio, int $est, int $au
 }
 
 function crear(array $u, array $p): array {
-    if (!$u['crea_sagas'] && !$u['admin']) throw new Fallo('permiso', 'Tu cuenta no puede crear sagas. Pídeselo a quien administra la web.');
+    if (!$u['admin'] && !$u['crea_sagas']) throw new Fallo('permiso', 'Tu cuenta no puede crear sagas. Pídeselo a quien administra la web.');
+    if (!puedeCrearSagas($u)) throw new Fallo('limite', 'Ya llevas ' . MAX_SAGAS . ' sagas como máster, que es el máximo por cuenta. Pásale el máster de alguna a otra persona o elimínala.');
     $nombre = trim((string) preg_replace('/\s+/', ' ', (string) ($p['nombre'] ?? '')));
     if (mb_strlen($nombre) < 3) throw new Fallo('nombre', 'Ponle un nombre a la saga.');
     $nombre = mb_substr($nombre, 0, 80);

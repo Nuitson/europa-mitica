@@ -5,7 +5,7 @@
      php api/usuarios.php miembro <usuario> <saga> [rol]  la añade como jugador (o como master)
      php api/usuarios.php admin <usuario> [si|no]         hace administrador a esa cuenta (o le quita el nivel): ve y edita todas las sagas
                                                           y puede cambiar cualquier celda de las ayudas de juego
-     php api/usuarios.php crea-sagas <usuario> [si|no]    permite (o no) a esa cuenta crear sagas
+     php api/usuarios.php crea-sagas <usuario> [si|no]    permite (o bloquea) a esa cuenta crear sagas; todas pueden, hasta 5 como máster
      php api/usuarios.php contrasena <usuario>            pone una contraseña nueva al azar y la muestra (cierra sus sesiones)
    Los usuarios se escriben como en la web (sin importar mayúsculas). */
 declare(strict_types=1);
