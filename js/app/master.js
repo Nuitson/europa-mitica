@@ -3,7 +3,7 @@ import { ABBR, artOf, DOCS, esc, h, LIBROS, load, R, scrollHint, store, toNum } 
 import { castCarTxt, HB_KEY, hbActive, hbGroups, hbOn, HOMEBREW, homebrewOf, homebrewOn } from './saga/homebrew.js';
 import { page } from './views.js';
 import { KEYP, S, TIPOS, TIPOS_PL, tkey } from './saga/state.js';
-import { confirmButton, field, monogram, pjsSorted, sagaCrumbs, statusNote, toast } from './saga/core.js';
+import { confirmButton, field, monogram, openModal, pjsSorted, sagaCrumbs, statusNote, toast } from './saga/core.js';
 import { edadTxt, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, ceremonialOn, ceremonyToggle, curSeason, entriesOf, estadoFisico, estadoTxt, formaActiva, formaButtons, formasOf, isRitual, malusOf, numv, REALM_POW, realmMod, refocusCer, sagaAura, sgn, spellTotal, vdCards, vdTreeCards, impioToggle, magiaAura, magiaAuraTxt } from './saga/rules.js';
 import { writeEstado } from './saga/seasons.js';
 import { spellInfo } from './info.js';
@@ -648,7 +648,35 @@ function masterWeb() {
   sec.appendChild(h('h3', { class: 'm-sub', text: 'Copia de seguridad' }));
   sec.appendChild(h('p', { class: 'note', text: 'Una copia de todos los personajes, estaciones y movimientos en un archivo, con las hojas de cálculo de la saga si las tiene. Importarla junta su contenido con el de la saga (las hojas que traiga sustituyen a las que hay); marca la casilla para sustituir todo lo demás.' }));
   sec.appendChild(h('div', { class: 'actions' }, [down, up, file, h('label', { class: 'chk', for: 'm-repl' }, [repl, h('span', { text: 'Sustituir lo que hay' })])]));
+  sec.appendChild(h('h3', { class: 'm-sub', text: 'Eliminar la saga' }));
+  sec.appendChild(h('p', { class: 'note', text: 'Borra la saga entera, para siempre, con todo lo que contiene. Antes de hacerlo, descarga una copia.' }));
+  sec.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn danger', onclick: () => eliminarSaga(W, s) }, 'Eliminar la saga…')]));
   return sec;
+}
+
+/* what the saga holds, by class of document (the first part of its path in the database) */
+const CLASES = { personajes: ['personaje', 'personajes'], avance: ['reparto de estación', 'repartos de estación'], vis: ['movimiento de vis', 'movimientos de vis'], tesoreria: ['movimiento de tesorería', 'movimientos de tesorería'],
+  retratos: ['retrato e imagen', 'retratos e imágenes'], virtudes: ['virtud o defecto propio', 'virtudes y defectos propios'], textos: ['texto de la biblioteca', 'textos de la biblioteca'], armeria: ['objeto de la armería', 'objetos de la armería'],
+  cronica: ['entrada de la crónica', 'entradas de la crónica'], alianzas: ['alianza', 'alianzas'], laboratorios: ['laboratorio', 'laboratorios'], partidas: ['partida de la galería', 'partidas de la galería'], pnotas: ['nota de jugador', 'notas de jugadores'],
+  saga: ['estado de la saga (estación, aura, ficha de la alianza, homebrew y galería)', 'estado de la saga']};
+async function eliminarSaga(W, s) {
+  let r;
+  try { r = await W.api('resumenSaga'); } catch (e) { toast(e.message || 'No se ha podido leer lo que contiene la saga.'); return; }
+  const li = [];
+  Object.keys(r.docs || {}).forEach(k => { const n = r.docs[k], c = CLASES[k]; li.push(h('li', { text: n + ' ' + (c ? (n === 1 ? c[0] : c[1]) : k) })); });
+  if (r.hojas) li.push(h('li', { text: r.hojas + (r.hojas === 1 ? ' hoja de cálculo de su archivo' : ' hojas de cálculo de su archivo') }));
+  li.push(h('li', { text: 'la pertenencia de ' + r.miembros + (r.miembros === 1 ? ' persona' : ' personas') + ' (sus cuentas no se borran) y el código de invitación' }));
+  const del = h('button', { type: 'button', class: 'btn danger' }, 'Eliminar para siempre');
+  const close = openModal('¿Eliminar la ' + s.nombre + '?', [
+    h('p', { text: 'El borrado es permanente y no se puede deshacer: ni tú ni nadie podrá recuperar la saga desde la web. Se borra todo esto:' }),
+    h('ul', { class: 'del-list' }, li),
+    h('p', { class: 'fh', text: 'Si quieres conservar algo, cierra esta ventana y pulsa antes «Descargar una copia»: esa copia se puede importar en otra saga.' })],
+    [del, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
+  del.addEventListener('click', async () => {
+    del.disabled = true;
+    try { await W.api('eliminarSaga'); } catch (e) { del.disabled = false; toast(e.message || 'No se ha podido eliminar la saga.'); return; }
+    W.zona('La ' + s.nombre + ' se ha eliminado.');
+  });
 }
 
 export { viewMaster };

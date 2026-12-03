@@ -679,6 +679,28 @@ function archivo(array $saga): Crudo {
     return new Crudo('{"rev":' . json_encode($saga['archivo_rev']) . ',"archivo":' . $a . '}');
 }
 
+/* qué hay en la saga, por clases, para avisar de lo que se perdería al eliminarla */
+function resumenSaga(array $saga): array {
+    $n = [];
+    foreach (consulta('SELECT ruta FROM docs WHERE saga = ?', [$saga['id']])->fetchAll(PDO::FETCH_COLUMN) as $r) {
+        $c = strpos($r, '/') === false ? $r : substr($r, 0, strpos($r, '/'));
+        $n[$c] = ($n[$c] ?? 0) + 1;
+    }
+    $arc = consulta('SELECT datos FROM archivos WHERE saga = ?', [$saga['id']])->fetchColumn();
+    $hojas = 0;
+    if (is_string($arc) && $arc !== '') { $a = json_decode($arc, true); $hojas = is_array($a) && isset($a['docs']) && is_array($a['docs']) ? count($a['docs']) : 1; }
+    return ['docs' => $n, 'hojas' => $hojas, 'miembros' => (int) consulta('SELECT COUNT(*) FROM miembros WHERE saga = ?', [$saga['id']])->fetchColumn()];
+}
+
+/* elimina la saga para siempre: sus documentos, su archivo y sus miembros. Solo la pide un máster (o un administrador) */
+function eliminarSaga(array $saga): array {
+    transaccion(function () use ($saga) {
+        foreach (['docs', 'archivos', 'miembros'] as $t) consulta("DELETE FROM $t WHERE saga = ?", [$saga['id']]);
+        consulta('DELETE FROM sagas WHERE id = ?', [$saga['id']]);
+    });
+    return ['ok' => true];
+}
+
 /* la copia de la saga: sus documentos y, si tiene, su archivo (las hojas de cálculo traídas de Drive), que «importar» vuelve a poner */
 function exportar(array $saga): Crudo {
     $trozos = [];
@@ -777,6 +799,8 @@ function atender(array $p) {
             case 'escribir': [$s, $rol, $u] = acceso($p); return escribir($s, $u, $p['ops'] ?? null, $rol);
             case 'archivo': [$s] = acceso($p); return archivo($s);
             case 'exportar': [$s] = acceso($p, 'master'); return exportar($s);
+            case 'resumenSaga': [$s] = acceso($p, 'master'); return resumenSaga($s);
+            case 'eliminarSaga': [$s] = acceso($p, 'master'); return eliminarSaga($s);
             case 'importar': [$s, , $u] = acceso($p, 'master'); return importar($s, $u, $p);
             case 'miembros': [$s] = acceso($p); return miembros($s);
             case 'anadirMiembro': [$s] = acceso($p, 'master'); return anadirMiembro($s, $p);

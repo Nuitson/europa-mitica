@@ -1992,3 +1992,5 @@ img.zoom:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 @media print { .sp-cast { display: none; } }
 .sp-cast-vis { display: contents; }
 .sp-cast-vis small { margin: 0; }
+
+.del-list { margin: 8px 0 12px 20px; line-height: 1.6; }
