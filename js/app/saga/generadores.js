@@ -151,7 +151,8 @@ function openGenerarLibros() {
 
 /* ================================================================== laboratorio */
 const ACTIVIDADES = ['Hechizos', 'Objetos', 'Textos', 'Extracción de vis', 'Enseñanza', 'Experimentación', 'Familiar', 'Rituales de longevidad'];
-const ESPECIALES = ['Restricción', 'Vacío', 'Estudio', 'Sin Decorar', 'Sin Iluminación', 'Invisible', 'Velado'];
+// the ones that are only «whatever adjustment is appropriate»: they have no figures of their own to choose
+const LIBRES = ['Encantamiento', 'Objeto Mágico', 'Lugar de Leyenda', 'Maldito'];
 const NOMBRES_LAB = ['El sótano', 'La torre', 'El claustro', 'La cripta', 'El taller del ala norte', 'La buhardilla', 'El invernadero', 'La bodega'];
 const DOTACION = { modesto: { tam: 0, perf: 0, defectos: 1 }, medio: { tam: 1, perf: 1, defectos: 0 }, rico: { tam: 2, perf: 2, defectos: 0 } };
 
@@ -171,6 +172,16 @@ function generaLab(D, o) {
       x.dist = (bien.length ? pick(bien) : pick(D.distintivos)).n;
     }
     x.sel = [];
+    // the ones that ask for a figure or a choice: the Ability of a helper, the Intelligence of a guard, a restriction, an empty room…
+    (dd.var || []).map(t => /^\+\((.+)\) (Calidad General|Seguridad)$/.exec(t)).filter(Boolean).forEach((m, i) => {
+      const v = m[2] === 'Seguridad' ? rnd(1, 4) : rnd(2, 5);
+      if (i) { x.vals = x.vals || []; x.vals[i] = v; } else x.val = v;
+    });
+    if (dd.n === 'Restricción') x.alt = Math.random() < .5;
+    if (dd.n === 'Vacío') x.alt = pick(['Mantenimiento', 'Salubridad']);
+    if (dd.n === 'Estudio') x.val = rnd(1, 3);
+    if (dd.n === 'Calefacción Mágica') x.alt = pick(['Calefacción de Calidad', 'Calefacción Excesiva']);
+    if (dd.n === 'Iluminación Mágica') x.alt = pick(['Iluminación de Calidad', 'Iluminación Excesiva']);
     const used = new Set();
     (efectivo(dd, x, D).esp || []).forEach(g => {
       if (!g.libre && g.de && g.de.length === 1) return;
@@ -183,7 +194,7 @@ function generaLab(D, o) {
     (v.esp || []).forEach(g => { if (g.de && g.de.some(e => pref.has(e))) s += 3 * g.v; else if (g.libre) s += 1; });
     return s;
   };
-  const sinVar = v => !(v.var && v.var.length) && !ESPECIALES.includes(v.n) && !/^(Ayudante|Ocupante|Guardia|Sirviente|Esclavos)$/.test(v.n);
+  const sinVar = v => !LIBRES.includes(v.n);
   const prueba = (v) => {
     if (!v.multi && lab.vd.some(y => y.n === v.n)) return false;
     const x = { n: v.n };
@@ -196,6 +207,8 @@ function generaLab(D, o) {
   // the defects first (they make room), then the paid virtues, then some free ones
   const defs = D.vd.filter(v => v.clase === 'Defecto' && v.valor === 'Menor' && sinVar(v) && !['Pequeño Foco', 'Al Raso', 'Diminuto'].includes(v.n)).sort(() => Math.random() - .5);
   for (let i = 0; i < o.defectos && i < defs.length; i++) prueba(defs[i]);
+  // and, in a modest laboratory, a free Flaw now and then (an empty room, a restriction…)
+  if (o.defectos) D.vd.filter(v => v.clase === 'Defecto' && !PTS[v.valor] && sinVar(v)).sort(() => Math.random() - .5).slice(0, rnd(0, 2)).forEach(v => prueba(v));
   const pagas = D.vd.filter(v => v.clase === 'Virtud' && PTS[v.valor] && sinVar(v)).sort((a, b) => puntaje(b) - puntaje(a));
   pagas.forEach(v => prueba(v));
   const libres = D.vd.filter(v => v.clase === 'Virtud' && !PTS[v.valor] && sinVar(v) && !/^Distintivo/.test(v.n)).sort(() => Math.random() - .5);
