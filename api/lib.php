@@ -324,6 +324,54 @@ function cerrarSesiones(array $u): array {
 }
 
 /* ---------- recuperar la contraseña por correo */
+/* envío por SMTP con usuario y contraseña (config.php → correo: modo 'smtp', host, puerto, seguridad 'ssl' | 'tls' | 'ninguna', usuario, clave, desde).
+   Es lo que entrega de verdad en un hosting donde mail() no sale: el correo lo manda un buzón real del dominio. Devuelve null si ha ido bien o el motivo del fallo */
+function smtpEnviar(array $c, string $a, string $asunto, string $texto, string $desde): ?string {
+    $host = (string) ($c['host'] ?? 'localhost');
+    $seg = (string) ($c['seguridad'] ?? 'tls');
+    $puerto = (int) ($c['puerto'] ?? ($seg === 'ssl' ? 465 : ($seg === 'tls' ? 587 : 25)));
+    $f = @stream_socket_client(($seg === 'ssl' ? 'ssl://' : 'tcp://') . $host . ':' . $puerto, $en, $es, 15);
+    if (!$f) return "no conecta con $host:$puerto ($es)";
+    stream_set_timeout($f, 15);
+    $leer = function () use ($f): array {   // una respuesta SMTP, que puede ir en varias líneas «250-…» y acaba en «250 …»
+        $t = '';
+        while (($l = fgets($f, 1024)) !== false) { $t .= $l; if (strlen($l) < 4 || $l[3] !== '-') break; }
+        return [(int) substr($t, 0, 3), $t];
+    };
+    $cmd = function (string $x, array $ok) use ($f, $leer): ?string {
+        fwrite($f, $x . "\r\n");
+        [$n, $t] = $leer();
+        return in_array($n, $ok, true) ? null : trim($t);
+    };
+    try {
+        [$n, $t] = $leer();
+        if ($n !== 220) return 'saludo inesperado: ' . trim($t);
+        $yo = preg_replace('/^www\./', '', (string) ($_SERVER['HTTP_HOST'] ?? 'localhost'));
+        if ($e = $cmd("EHLO $yo", [250])) return $e;
+        if ($seg === 'tls') {
+            if ($e = $cmd('STARTTLS', [220])) return $e;
+            if (!@stream_socket_enable_crypto($f, true, STREAM_CRYPTO_METHOD_TLS_CLIENT)) return 'no se pudo cifrar la conexión (STARTTLS)';
+            if ($e = $cmd("EHLO $yo", [250])) return $e;
+        }
+        if (!empty($c['usuario'])) {
+            if ($e = $cmd('AUTH LOGIN', [334])) return $e;
+            if ($e = $cmd(base64_encode((string) $c['usuario']), [334])) return $e;
+            if ($e = $cmd(base64_encode((string) ($c['clave'] ?? '')), [235])) return 'usuario o contraseña del correo rechazados: ' . $e;
+        }
+        if ($e = $cmd("MAIL FROM:<$desde>", [250])) return $e;
+        if ($e = $cmd("RCPT TO:<$a>", [250, 251])) return $e;
+        if ($e = $cmd('DATA', [354])) return $e;
+        $msg = "From: " . mb_encode_mimeheader('Europa Mítica', 'UTF-8') . " <$desde>\r\nTo: <$a>\r\nSubject: " . mb_encode_mimeheader($asunto, 'UTF-8') . "\r\nDate: " . date('r')
+            . "\r\nMessage-ID: <" . bin2hex(random_bytes(12)) . "@" . $yo . ">\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n"
+            . chunk_split(base64_encode($texto), 76, "\r\n");
+        fwrite($f, $msg . "\r\n.\r\n");
+        [$n, $t] = $leer();
+        if ($n !== 250) return 'el servidor no aceptó el mensaje: ' . trim($t);
+        $cmd('QUIT', [221]);
+        return null;
+    } finally { fclose($f); }
+}
+
 function enviarCorreo(string $a, string $asunto, string $texto): void {
     $c = config()['correo'] ?? [];
     if (($c['modo'] ?? 'mail') === 'archivo') {
@@ -331,6 +379,11 @@ function enviarCorreo(string $a, string $asunto, string $texto): void {
         return;
     }
     $desde = $c['desde'] ?? ('no-responder@' . preg_replace('/^www\./', '', (string) ($_SERVER['HTTP_HOST'] ?? 'localhost')));
+    if (($c['modo'] ?? 'mail') === 'smtp') {
+        $fallo = smtpEnviar($c, $a, $asunto, $texto, $desde);
+        if ($fallo !== null) error_log("Europa Mítica: no se pudo enviar el correo a $a por SMTP: $fallo");
+        return;
+    }
     $cab = "From: Europa Mítica <$desde>\r\nContent-Type: text/plain; charset=UTF-8\r\nMIME-Version: 1.0";
     if (!@mail($a, mb_encode_mimeheader($asunto, 'UTF-8'), $texto, $cab)) error_log("Europa Mítica: no se pudo enviar el correo a $a");
 }

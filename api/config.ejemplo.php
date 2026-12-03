@@ -10,6 +10,9 @@ return [
     'pass' => 'contraseña',
     // Correo para «He olvidado mi contraseña». En el hosting, 'mail' usa el correo del servidor.
     'correo' => ['modo' => 'mail', 'desde' => 'no-responder@tu-dominio.es'],
+    // Si el correo no llega (en Plesk, mail() suele no entregar), usa un buzón real del dominio por SMTP: créalo en Plesk → Correo y pon aquí sus datos.
+    // 'correo' => ['modo' => 'smtp', 'host' => 'mail.tu-dominio.es', 'puerto' => 587, 'seguridad' => 'tls',   // 'tls' (587), 'ssl' (465) o 'ninguna' (25)
+    //     'usuario' => 'no-responder@tu-dominio.es', 'clave' => 'la contraseña del buzón', 'desde' => 'no-responder@tu-dominio.es'],
     // 'url' => 'https://tu-dominio.es',   // opcional: la dirección de la web, para los enlaces de los correos
 ];
 
