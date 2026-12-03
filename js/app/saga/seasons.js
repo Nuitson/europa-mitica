@@ -7,6 +7,7 @@ import { abLvl, artLvl, calc, canWrite, clone, curSeason, entriesOf, numv, sagaA
 import { applyLocal, LAB_KIND, labOps, labPanel } from './labwork.js';
 import { labSummary } from './library.js';
 import { openEnvejecimiento, pendientes } from './envejecimiento.js';
+import { openPasar } from './estacion.js';
 
 /* ---------- ESTACIONES */
 function viewSeasons(slug) {
@@ -35,7 +36,7 @@ function viewSeasons(slug) {
   if (canWrite()) {
     const actions = h('div', { class: 'actions' });
     if (isCur) {
-      if (master) actions.appendChild(h('button', { type: 'button', class: 'btn', onclick: () => advanceSeason(a, e) }, 'Pasar a ' + sname(na, ne)));
+      if (master) actions.appendChild(h('button', { type: 'button', class: 'btn', onclick: () => openPasar(a, e) }, 'Pasar a ' + sname(na, ne)));
       if (pending && pjs.length) actions.appendChild(h('span', { class: 'fh', text: pending === 1 ? 'Queda 1 personaje sin reparto en esta estación.' : 'Quedan ' + pending + ' personajes sin reparto en esta estación.' }));
     } else if (master) actions.appendChild(h('button', { type: 'button', class: 'btn ghost', onclick: () => setCurrent(a, e) }, 'Marcar como estación actual'));
     if (e === 4) {

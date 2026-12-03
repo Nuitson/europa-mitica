@@ -52,6 +52,7 @@ js/app/               la aplicación, en módulos de JavaScript (ES modules):
   guias.js              las guías de hechizos como datos (efecto, nivel, texto por Técnica y Forma), magnitudes, etiquetas
   generador.js          el generador de hechizos y la ayuda rápida de las guías
   saga/generadores.js   los generadores de la biblioteca (libros) y del laboratorio
+  saga/estacion.js      «Pasar a…»: pendientes de la estación y movimientos de vis y tesorería propuestos solos
   saga/envejecimiento.js  el envejecimiento de invierno: tirada, Puntos de Envejecimiento, Decrepitud, Ritual de Longevidad
 data/ayudas.json      las ayudas de juego compartidas (guías, virtudes y defectos, pantalla del jugador…)
 data/hechizos.json    el catálogo de hechizos

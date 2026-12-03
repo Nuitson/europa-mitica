@@ -2123,3 +2123,6 @@ td.mx-go:hover { outline: 2px solid var(--blood-ink); outline-offset: -2px; }
 .env-row.done { opacity: .85; }
 .env-h { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; margin-bottom: 6px; }
 .env-row .fld-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.pasar-pend { margin: 4px 0; }
+.pasar-mov { display: flex; gap: 8px; align-items: baseline; padding: 4px 0; cursor: pointer; }
+.pasar-tag { font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; opacity: .7; min-width: 5.5em; }

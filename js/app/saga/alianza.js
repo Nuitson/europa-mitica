@@ -692,4 +692,10 @@ async function openPregen() {
   });
 }
 
-export { desdeArchivo, fichaDe, PREGEN_KEY, viewFicha };
+/* the year's accounts of the covenant from its saved sheet: calcFin's result and the sheet, or null while there is none */
+function finDeAlianza() {
+  if (!(S.estado && S.estado.ficha)) return null;
+  const f = fichaDe(), vtE = f.vt.map(p => ({ id: p.id, tipo: tipoDe(p), valor: valorDe(p), cat: (ent(p) || {}).cat }));
+  return { f: f, fin: calcFin(f, calcHab(f), vtE) };
+}
+export { desdeArchivo, fichaDe, finDeAlianza, PREGEN_KEY, viewFicha };

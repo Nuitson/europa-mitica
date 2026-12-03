@@ -1,0 +1,96 @@
+/* Pasar de estación: lo que queda pendiente y los movimientos que la web propone sola.
+   - Vis: las fuentes de la hoja de Finanzas (fin.visf) dan sus peones en la estación en que se recogen.
+   - Tesorería: al entrar en Primavera se cierra el año anterior con las cuentas de la hoja de Finanzas (ingresos, gastos y ahorro);
+     en la contabilidad sencilla es un solo movimiento, y en la detallada uno por ingreso y por gasto, con su categoría.
+   Cada movimiento propuesto lleva una marca (auto) para no repetirlo si se vuelve a pasar por esa estación. */
+import { ARTS, h } from '../base.js';
+import { S, SEASONS } from './state.js';
+import { dbWrite, localPut, openModal, pjLink, pjsSorted, stamp, toast } from './core.js';
+import { canWrite, numv, snext, sname } from './rules.js';
+import { finDeAlianza } from './alianza.js';
+import { contabilidad, writeEstado } from './seasons.js';
+import { pendientes } from './envejecimiento.js';
+
+const r2 = x => Math.round(x * 100) / 100;
+const CAT_GASTO = { 'Armas y armaduras': 'Armas y armaduras', 'Consumibles': 'Consumibles', 'Edificios': 'Edificios', 'Laboratorios': 'Laboratorios', 'Materiales de escritura': 'Materiales de escritura', 'Provisiones': 'Provisiones', 'Salarios': 'Salarios' };
+const lb = x => (x > 0 ? '+' : x < 0 ? '−' : '') + String(Math.abs(r2(x))).replace('.', ',') + ' libras';
+
+/* the movements for entering the season (na, ne): { col: 'vis'|'tesoreria', key, doc, txt } */
+function propuestas(na, ne) {
+  const out = [], fd = finDeAlianza();
+  if (!fd) return out;
+  const hay = (col, key) => Object.values(col === 'vis' ? S.vis : S.tes).some(x => x.auto === key);
+  fd.f.fin.visf.forEach((x, i) => {
+    const p = numv(x.peones) || 0, a = ARTS.find(y => y === x.arte);
+    if (!p || !a || (numv(x.est) || 3) !== ne) return;
+    const key = 'visf-' + i + '-' + na + '-' + ne;
+    if (hay('vis', key)) return;
+    out.push({ col: 'vis', key: key, txt: (x.n || 'Fuente de vis') + ': ' + p + (p === 1 ? ' peón' : ' peones') + ' de ' + a,
+      doc: { anio: na, est: ne, tipo: 'Recolección', nota: x.n || '', v: { [a]: p }, auto: key } });
+  });
+  if (ne === 1 && contabilidad() !== 'ninguna') {
+    const y = na - 1, fin = fd.fin, base = 'bal-' + y;
+    const yaHecho = Object.values(S.tes).some(x => String(x.auto || '').startsWith(base + '-') || x.auto === base);
+    if (!yaHecho && (fin.ingresos || fin.bruto)) {
+      if (contabilidad() === 'compleja') {
+        let j = 0;
+        const add = (concepto, libras, cat) => { if (!r2(libras)) return; out.push({ col: 'tesoreria', key: base + '-' + (j++), txt: concepto + ': ' + lb(libras), doc: { anio: na, est: ne, concepto: concepto, libras: r2(libras), cat: cat, auto: base + '-' + (j - 1) } }); };
+        add('Ingresos de ' + y, fin.ingresos, 'Ingresos');
+        fin.gastos.forEach(g => add(g[0] + ' de ' + y, -g[3], CAT_GASTO[g[0]] || 'Gastos varios'));
+        add('Ahorro de costes de ' + y, fin.ahorrado, 'Gastos varios');
+        add('Redondeo de ' + y, -(fin.total - (fin.bruto - fin.ahorrado)), 'Gastos varios');
+      } else {
+        const key = base + '-0';
+        out.push({ col: 'tesoreria', key: key, txt: 'Balance de ' + y + ' (ingresos ' + r2(fin.ingresos) + ' − gastos ' + fin.total + '): ' + lb(fin.balance),
+          doc: { anio: na, est: ne, concepto: 'Balance de ' + y, libras: r2(fin.balance), auto: key } });
+      }
+    }
+  }
+  return out;
+}
+
+/* what is left to do in the season that ends (a, e), in lines { txt, links? } */
+function pendientesDe(a, e) {
+  const k = '--' + a + '-' + e, out = [];
+  const sinReparto = pjsSorted(false).filter(p => !S.av[p._id + k]);
+  if (sinReparto.length) out.push({ txt: 'Sin reparto de experiencia en esta estación', pjs: sinReparto });
+  if (e === 4) {
+    const env = pendientes(a);
+    if (env.length) out.push({ txt: 'Sin tirada de envejecimiento de este invierno', pjs: env });
+  }
+  return out;
+}
+
+/* the window of «Pasar a …»: the pending and the proposed movements, with a tick each */
+function openPasar(a, e) {
+  const [na, ne] = snext(a, e), prop = propuestas(na, ne), pend = pendientesDe(a, e);
+  const body = [];
+  if (pend.length) {
+    body.push(h('p', { class: 'note warn', text: 'Queda esto por hacer en ' + sname(a, e) + ' (puedes pasar igualmente):' }));
+    pend.forEach(x => body.push(h('div', { class: 'pasar-pend' }, [h('b', { text: x.txt + ': ' }), ...x.pjs.flatMap((p, i) => (i ? [', ', pjLink(p._id)] : [pjLink(p._id)]))])));
+  } else body.push(h('p', { class: 'note', text: 'Todo está hecho en ' + sname(a, e) + '.' }));
+  const ticks = [];
+  if (prop.length) {
+    body.push(h('p', { class: 'fh', text: 'La web propone estos movimientos para ' + sname(na, ne) + '. Quita la marca a los que no quieras.' }));
+    prop.forEach(x => {
+      const c = h('input', { type: 'checkbox', checked: true, 'aria-label': x.txt });
+      ticks.push([c, x]);
+      body.push(h('label', { class: 'pasar-mov' }, [c, h('span', { class: 'pasar-tag', text: x.col === 'vis' ? 'Vis' : 'Tesorería' }), ' ' + x.txt]));
+    });
+  }
+  const go = h('button', { type: 'button', class: 'btn' }, 'Pasar a ' + sname(na, ne));
+  const close = openModal('Pasar a ' + sname(na, ne), body, [go, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
+  go.addEventListener('click', async () => {
+    if (!canWrite()) return;
+    go.disabled = true;
+    for (const [c, x] of ticks) {
+      if (!c.checked) continue;
+      const ref = S.db.collection(x.col).doc(), doc = stamp(x.doc, true);
+      if (!(await dbWrite(() => ref.set(doc), null))) { go.disabled = false; toast('No se pudo guardar un movimiento; la estación no ha cambiado.'); return; }
+      localPut(x.col === 'vis' ? 'vis' : 'tes', ref.id, doc);
+    }
+    if (await writeEstado({ anio: na, est: ne }, 'La saga pasa a ' + sname(na, ne))) { close(); location.hash = '#estaciones'; } else go.disabled = false;
+  });
+}
+
+export { openPasar, pendientesDe, propuestas };
