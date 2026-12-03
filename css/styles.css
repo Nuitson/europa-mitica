@@ -2039,11 +2039,24 @@ img.zoom:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .au-list { margin: 0; padding-left: 18px; font-size: .92em; }
 .au-roll { margin: 0; padding: 6px 10px; border-left: 3px solid var(--rule-2); }
 /* ficha de la alianza: hoja de pergamino */
-.hoja-head { display: grid; grid-template-columns: 1.1fr 1fr; gap: 26px; border-bottom: 2px solid var(--rule-2); padding-bottom: 18px; margin-bottom: 16px; }
-.hoja-mods { display: flex; gap: 32px; align-items: flex-start; flex-wrap: wrap; }
-.hoja-mods b { display: block; font: 400 26px/1.2 var(--f-head); color: var(--ink); }
-.hoja-dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; align-content: start; margin: 0; }
+/* la cabecera: arriba aura, regio y Aegis en tres columnas iguales; debajo los datos, en dos columnas de pares */
+.hoja-head { display: grid; gap: 14px; padding: 16px 22px; border: 1px solid var(--rule-2); border-radius: 10px; background: var(--card); margin-bottom: 16px; }
+.hoja-mods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-bottom: 14px; border-bottom: 1px solid var(--rule-2); }
+.hoja-mods > div { min-width: 0; padding: 2px 18px; text-align: center; }
+.hoja-mods > div + div { border-left: 1px solid var(--rule-2); }
+.hoja-mods b { display: block; font: 400 26px/1.2 var(--f-head); color: var(--ink); text-wrap: balance; overflow-wrap: anywhere; }
+.hoja-dl { display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content minmax(0, 1fr); gap: 6px 16px; align-items: baseline; margin: 0; }
 .hoja-dl dd { margin: 0; }
+@media (max-width: 760px) { .hoja-dl { grid-template-columns: max-content minmax(0, 1fr); } }
+@media (max-width: 560px) {
+  .hoja-head { padding: 14px 16px; }
+  .hoja-mods { grid-template-columns: 1fr; padding-bottom: 6px; }
+  .hoja-mods > div { display: flex; gap: 12px; justify-content: space-between; align-items: baseline; padding: 6px 0; text-align: right; }
+  .hoja-mods > div + div { border-left: 0; border-top: 1px solid var(--rule-2); }
+  .hoja-mods b { font-size: 22px; }
+  .hoja-dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .hoja-dl dd + dt { margin-top: 8px; }
+}
 .hoja-strip { display: flex; gap: 12px 18px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; margin-bottom: 8px; }
 .hoja-strip .cov-rev { flex: 1 1 340px; margin: 0; }
 .hoja-strip .actions { margin: 0; }
@@ -2054,7 +2067,7 @@ img.zoom:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .hoja-res { display: block; text-decoration: none; color: inherit; padding: 8px 0; border-top: 1px solid var(--rule-2); }
 .hoja-res b { display: block; font: 400 24px/1.25 var(--f-head); }
 .hoja-res:hover b { color: var(--blood-ink); }
-@media (max-width: 760px) { .hoja-head, .hoja-3 { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .hoja-3 { grid-template-columns: 1fr; } }
 .hoja-head .lab, .hoja-res .lab, .hoja-dl .lab { font: 500 11px/1.4 var(--f-ui); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
 
 /* guides: one card per effect, a line per level (blocks.js R.levels, guias.js) */
