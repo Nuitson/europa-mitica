@@ -90,7 +90,7 @@ Los módulos se cargan en el orden de sus `import`. Lo que se ejecuta al cargar 
 
   Además de la ficha tiene, como la hoja de cálculo de Arazas, las pestañas:
   - Habitantes: el censo por grupos, los puntos de habitante, los sirvientes y transportistas que hacen falta y la Lealtad Predominante.
-  - Aura: el nivel, el área, la regio y su historia.
+  - Aura: el nivel, el área, la regio y su historia. El nivel que usan las fichas y los laboratorios es el de la última fila de la historia. «Calcular el año» aplica el modificador anual de «Reinos de Poder: Magia» (invasiones, actividad, pifias, vis; límite ±9), tira en la tabla de Fortalecimiento o Debilitamiento si pasa de ±3 (el máster puede repetir o corregir) y solo se puede hacer cuando todos los personajes activos han pasado el invierno de ese año.
   - Finanzas: los ingresos, los gastos calculados con los puntos de habitantes, de laboratorio y de armas, el ahorro de costes y el balance.
   - Tesorería: los movimientos de antes de la web y los apuntados en ella.
 

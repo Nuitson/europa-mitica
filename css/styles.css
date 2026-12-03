@@ -2034,3 +2034,7 @@ img.zoom:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .pc-pick { display: grid; gap: 8px; }
 .pc-new { display: grid; gap: 8px; padding: 10px; border: 1px dashed var(--rule-2); border-radius: 6px; }
 .pc-new[hidden] { display: none; }
+.au-calc { display: grid; gap: 8px; margin-top: 6px; }
+.au-calc h4 { margin: 0; }
+.au-list { margin: 0; padding-left: 18px; font-size: .92em; }
+.au-roll { margin: 0; padding: 6px 10px; border-left: 3px solid var(--rule-2); }

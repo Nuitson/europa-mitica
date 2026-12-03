@@ -19,7 +19,14 @@ function curSeason() {
   if (e && Number(e.anio) && Number(e.est) >= 1 && Number(e.est) <= 4) return [Number(e.anio), Number(e.est)];
   return [DATA.saga.anio, DATA.saga.est];
 }
-function sagaAura() { const e = S.estado; return e && e.aura != null && isFinite(Number(e.aura)) ? Number(e.aura) : DATA.saga.aura; }
+/* the covenant's aura: the last year of the history on the covenant's sheet (saga/aura.js), and, before there is one, the number the master set */
+function sagaAura() {
+  const e = S.estado, H = e && e.ficha && e.ficha.aura && e.ficha.aura.hist;
+  if (Array.isArray(H) && H.length) {
+    const r = H.slice().sort((x, y) => numv(x.a) - numv(y.a))[H.length - 1], v = r.act !== '' && r.act != null ? r.act : r.base;
+    if (v !== '' && v != null && isFinite(Number(v))) return Number(v);
+  }
+  return e && e.aura != null && isFinite(Number(e.aura)) ? Number(e.aura) : DATA.saga.aura; }
 /* Realm Interaction Table (ArM5, ch. 12 «Realms»): AURA_X[aura realm][power realm] multiplies the aura level */
 const AURA_TIPOS = [['magica', 'Mágica'], ['feerica', 'Feérica'], ['divina', 'Divina'], ['infernal', 'Infernal']];
 const AURA_ADJ = { magica: 'mágica', feerica: 'feérica', divina: 'divina', infernal: 'infernal' };

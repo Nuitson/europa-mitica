@@ -29,7 +29,7 @@ function viewSeasons(slug) {
   meta.appendChild(h('span', { text: 'Aura de la alianza ' + sagaAura() }));
   // the saga's season and the covenant aura are the master's to change
   const master = canWrite() && S.owner === true;
-  if (master) meta.appendChild(h('button', { type: 'button', class: 'lnk', onclick: editAura }, 'Cambiar aura'));
+  if (master) meta.appendChild(h('button', { type: 'button', class: 'lnk', onclick: () => { const H = S.estado && S.estado.ficha && S.estado.ficha.aura && S.estado.ficha.aura.hist; if (H && H.length) location.hash = '#alianza--propia--aura'; else editAura(); } }, 'Cambiar aura'));
   page.appendChild(meta);
   if (canWrite()) {
     const actions = h('div', { class: 'actions' });

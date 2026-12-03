@@ -15,6 +15,7 @@ import { field, inp, openModal, sel, toast } from './core.js';
 import { canWrite, curSeason, numv, sagaAura, skey, sname } from './rules.js';
 import { contabilidad, lsd, openTesEditor, tesMiniTable, writeEstado } from './seasons.js';
 import { labCalc, labData } from './laboratory.js';
+import { openCalculoAura } from './aura.js';
 
 /* ---------- the inhabitants */
 // [key, name, kind for the points table]
@@ -162,7 +163,7 @@ function limpiaHojas(f) {
     hab: { personas: f.hab.personas.filter(p => t(p.n)).map(p => fila(p, ['g', 'n', 'nac', 'gen', 'ocu', 'pts', 'cv', 'don', 'lm', 'nota'])),
       mods: { cv: numv(f.hab.mods.cv) || 0, equipo: numv(f.hab.mods.equipo) || 0, finanzas: numv(f.hab.mods.finanzas) || 0, otros: (f.hab.mods.otros || []).filter(o => t(o.n) || numv(o.pts)).map(o => ({ n: t(o.n), pts: numv(o.pts) || 0 })) },
       natalidad: t(f.hab.natalidad) },
-    aura: { area: t(f.aura.area), regio: t(f.aura.regio), hist: f.aura.hist.filter(x => t(x.a)).map(x => fila(x, ['a', 'base', 'act', 'peones', 'mod', 'res', 'pifia', 'nota'])) },
+    aura: { area: t(f.aura.area), regio: t(f.aura.regio), hist: f.aura.hist.filter(x => t(x.a)).map(x => fila(x, ['a', 'base', 'act', 'peones', 'mod', 'res', 'pifia', 'lat', 'nota'])) },
     fin: { fuentes: f.fin.fuentes.filter(x => t(x.n)).map(x => fila(x, ['n', 'tipo', 'det', 'libras'])), labs: f.fin.labs.filter(x => t(x.n) || x.id).map(x => fila(x, ['n', 'id', 'pts', 'uso'])),
       armas: Object.fromEntries(ARMAS.map(([k]) => [k, [0, 1, 2].map(i => numv((f.fin.armas[k] || [])[i]) || 0)])), inflacion: numv(f.fin.inflacion) || 0,
       escritura: n(f.fin.escritura), soldados: numv(f.fin.soldados) || 0, fortif: n(f.fin.fortif),
@@ -493,7 +494,7 @@ function editHabitantes(f, guarda) {
 function editAura(f, guarda) {
   const a = f.aura;
   const body = [h('div', { class: 'fld-row' }, [field('Área', inp(a.area, v => { a.area = v; }, { placeholder: 'Normal, Extensa, Inmensa…' })), field('Regio', inp(a.regio, v => { a.regio = v; }, { placeholder: 'Niveles, entradas…' }))]),
-    h('p', { class: 'fh', text: 'El nivel de ahora es el aura de la saga (se cambia en la pantalla del máster o en Estaciones). Aquí va su historia: un año por fila.' }),
+    h('p', { class: 'fh', text: 'El nivel de ahora es el de la última fila de la historia (el que usan las fichas y los laboratorios). «Calcular el año» añade la fila con las reglas del libro; aquí puedes corregirla a mano.' }),
     tabla(a.hist, [['a', 'Año', { cls: 'fa-n', n: true }], ['base', 'Base', { cls: 'fa-n', n: true }], ['act', 'Actual', { cls: 'fa-n', n: true }], ['peones', 'Peones', { cls: 'fa-n' }], ['mod', 'Modificador', { cls: 'fa-n' }], ['res', 'Resultado'], ['pifia', 'Pifia', { cls: 'fa-n' }]],
       () => { const [ca] = curSeason(); return { a: ca, base: sagaAura(), act: sagaAura() }; }, 'Añadir un año')];
   modal('Aura', body, () => guarda(f, 'Aura guardada'));
@@ -557,7 +558,7 @@ const HOJAS = [['ficha', 'Ficha'], ['habitantes', 'Habitantes'], ['aura', 'Aura'
 function viewHoja(tab, content, f, can, vt, guarda) {
   const acts = [];
   if (tab === 'habitantes') { if (can) acts.push(['Editar habitantes', () => editHabitantes(f, guarda)]); }
-  if (tab === 'aura') { if (can) acts.push(['Editar el aura', () => editAura(f, guarda)]); }
+  if (tab === 'aura') { if (can) { acts.push(['Calcular el año', () => openCalculoAura(f, guarda, sagaAura)]); acts.push(['Editar el aura', () => editAura(f, guarda)]); } }
   if (tab === 'finanzas') { if (can && contabilidad() !== 'ninguna') acts.push(['Editar las finanzas', () => editFinanzas(f, guarda, vt)]); }
   if (tab === 'tesoreria') { if (can) acts.push(['Editar lo de antes de la web', () => editTesoreria(f, guarda)]); }
   if (can) acts.push(['Generar desde la creación', () => openGenerar(f, vt, guarda)]);
