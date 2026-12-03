@@ -9,7 +9,7 @@
    - Tesorería: los movimientos de antes de la web (los del archivo) y los que se apuntan en la web, con el saldo.
    Todo va en saga/estado → ficha (hab, aura, fin, tes). «Generar» lo rellena a partir de la creación: los personajes
    de la saga, las Ventajas y Trabas elegidas y los Puntos de Construcción. */
-import { h, norm, R } from '../base.js';
+import { ARTS, h, norm, R } from '../base.js';
 import { S, SEASONS } from './state.js';
 import { field, inp, openModal, sel, toast } from './core.js';
 import { canWrite, curSeason, numv, sagaAura, skey, sname } from './rules.js';
@@ -98,7 +98,7 @@ const CATS_AHORRO = [['armas', 'Armas y armaduras', 0.5], ['consumibles', 'Consu
 const TIPOS_AHORRO = [['comun', 'Artesano común (1 + Habilidad/2)'], ['raro', 'Artesano raro (Habilidad)'], ['objeto', 'Objeto mágico (1 por magnitud)'], ['ritual', 'Ritual (5 por magnitud)'], ['libras', 'Otro (libras)']];
 // the income categories (section 5)
 const FUENTES = [['Exigua', 40], ['Normal', 100], ['Abundante', 250], ['Legendaria', 1000]];
-const vacioFin = () => ({ vida: { magi: '', comp: '', grogs: '' }, fuentes: [], labs: [], armas: {}, inflacion: 0, escritura: '', soldados: 0, fortif: '', varios: [], ahorro: [] });
+const vacioFin = () => ({ vida: { magi: '', comp: '', grogs: '' }, fuentes: [], visf: [], labs: [], armas: {}, inflacion: 0, escritura: '', soldados: 0, fortif: '', varios: [], ahorro: [] });
 const r2 = x => Math.round(x * 100) / 100;
 function labPts(l) {
   const lab = l.id && S.lab && S.lab[l.id], D = labData();
@@ -172,7 +172,7 @@ function normalizaHojas(f) {
   if (!Array.isArray(f.aura.hist)) f.aura.hist = [];
   f.fin = Object.assign(vacioFin(), f.fin || {});
   f.fin.vida = Object.assign({ magi: '', comp: '', grogs: '' }, f.fin.vida || {});
-  ['fuentes', 'labs', 'varios', 'ahorro'].forEach(k => { if (!Array.isArray(f.fin[k])) f.fin[k] = []; });
+  ['fuentes', 'visf', 'labs', 'varios', 'ahorro'].forEach(k => { if (!Array.isArray(f.fin[k])) f.fin[k] = []; });
   if (!f.fin.armas || typeof f.fin.armas !== 'object') f.fin.armas = {};
   f.tes = Object.assign(vacioTes(), f.tes || {});
   if (!Array.isArray(f.tes.hist)) f.tes.hist = [];
@@ -188,7 +188,7 @@ function limpiaHojas(f) {
       mods: { cv: numv(f.hab.mods.cv) || 0, equipo: numv(f.hab.mods.equipo) || 0, finanzas: numv(f.hab.mods.finanzas) || 0, otros: (f.hab.mods.otros || []).filter(o => t(o.n) || numv(o.pts)).map(o => ({ n: t(o.n), pts: numv(o.pts) || 0 })) },
       natalidad: t(f.hab.natalidad) },
     aura: { area: t(f.aura.area), regio: t(f.aura.regio), hist: f.aura.hist.filter(x => t(x.a)).map(x => fila(x, ['a', 'base', 'act', 'peones', 'mod', 'res', 'pifia', 'lat', 'nota'])) },
-    fin: { vida: { magi: n(f.fin.vida.magi), comp: n(f.fin.vida.comp), grogs: n(f.fin.vida.grogs) }, fuentes: f.fin.fuentes.filter(x => t(x.n)).map(x => fila(x, ['n', 'tipo', 'det', 'libras'])), labs: f.fin.labs.filter(x => t(x.n) || x.id).map(x => fila(x, ['n', 'id', 'pts', 'uso'])),
+    fin: { vida: { magi: n(f.fin.vida.magi), comp: n(f.fin.vida.comp), grogs: n(f.fin.vida.grogs) }, fuentes: f.fin.fuentes.filter(x => t(x.n)).map(x => fila(x, ['n', 'tipo', 'det', 'libras'])), visf: f.fin.visf.filter(x => t(x.n) || t(x.arte)).map(x => fila(x, ['n', 'arte', 'peones', 'est'])), labs: f.fin.labs.filter(x => t(x.n) || x.id).map(x => fila(x, ['n', 'id', 'pts', 'uso'])),
       armas: Object.fromEntries(ARMAS.map(([k]) => [k, [0, 1, 2].map(i => numv((f.fin.armas[k] || [])[i]) || 0)])), inflacion: numv(f.fin.inflacion) || 0,
       escritura: n(f.fin.escritura), soldados: numv(f.fin.soldados) || 0, fortif: n(f.fin.fortif),
       varios: f.fin.varios.filter(x => t(x.n) || numv(x.libras)).map(x => fila(x, ['n', 'libras'])), ahorro: f.fin.ahorro.filter(x => t(x.n) || numv(x.v)).map(x => fila(x, ['n', 'tipo', 'v', 'cat'])) },
@@ -424,6 +424,9 @@ function viewFinanzas(content, f, vt, guarda) {
   ed('fuentes', 'Fuentes de ingresos');
   if (f.fin.fuentes.length) content.appendChild(grid(['Fuente', 'Tipo', 'Detalle', 'Beneficio anual (libras)'], f.fin.fuentes.map(x => [x.n, x.tipo || '', x.det || '', libras(numv(x.libras))]).concat([['Total', '', '', libras(c.ingresos)]]), 'total'));
   else content.appendChild(h('p', { class: 'note', text: 'Sin fuentes de ingresos. Al crear la alianza tiene una Normal (unas 100 libras al año), que cambian Riquezas, Pobreza y Fuente de Ingresos Extra.' }));
+  ed('visf', 'Fuentes de vis');
+  if (f.fin.visf.length) content.appendChild(grid(['Fuente', 'Arte', 'Peones al año', 'Se recoge en'], f.fin.visf.map(x => [x.n, x.arte || '', String(numv(x.peones) || 0), SEASONS[(numv(x.est) || 3) - 1] || 'Otoño']).concat([['Total', '', String(f.fin.visf.reduce((s, x) => s + (numv(x.peones) || 0), 0)), '']]), 'total'));
+  else content.appendChild(h('p', { class: 'note', text: 'Sin fuentes de vis. Si las apuntas aquí, al pasar a la estación en que se recogen la web añade sola el movimiento de vis.' }));
   ed('gastos', 'Gastos anuales');
   content.appendChild(grid(['Gasto', 'Regla', 'Puntos', 'Libras'], c.gastos.map(g => [g[0], g[1], g[2] === '' ? '' : num(g[2]), libras(g[3])]).concat([['Total', '', '', libras(c.bruto)]]), 'total'));
   ed('ahorro', 'Ahorro de costes');
@@ -560,6 +563,10 @@ function editFinanzas(f, guarda, vt, parte) {
     h('p', { class: 'fh', text: 'Categorías del libro: Exigua 40 libras, Normal 100, Abundante 250, Legendaria 1000 (±15 por magus alrededor de 6).' }),
     tabla(fin.fuentes, [['n', 'Fuente'], ['tipo', 'Tipo', { cls: 'fa-m', ph: 'Normal, Minería…' }], ['det', 'Detalle'], ['libras', 'Libras', { cls: 'fa-n', n: true }]], () => ({ n: '', tipo: 'Normal', libras: 100 }), 'Añadir una fuente'),
   ];
+  P.visf = [
+    h('p', { class: 'fh', text: 'Cada fuente da sus peones de un Arte al año, en la estación que elijas. Al pasar a esa estación, la web propone el movimiento de vis.' }),
+    tabla(fin.visf, [['n', 'Fuente'], ['arte', 'Arte', { o: [['', '—']].concat(ARTS) }], ['peones', 'Peones al año', { cls: 'fa-n', n: true }], ['est', 'Se recoge en', { o: SEASONS.map((s, i) => [String(i + 1), s]) }]], () => ({ n: '', arte: '', peones: '', est: '3' }), 'Añadir una fuente de vis'),
+  ];
   P.gastos = [
     h('div', { class: 'fld-row tri' }, [field('Inflación (libras)', inp(fin.inflacion, v => { fin.inflacion = v; }, { type: 'number', step: 'any' })),
       field('Materiales de escritura', inp(fin.escritura, v => { fin.escritura = v; }, { type: 'number', placeholder: String(c.escrAuto) }), 'Magi y especialistas de libros (vacío: los magi con Don)'),
@@ -578,7 +585,7 @@ function editFinanzas(f, guarda, vt, parte) {
   P.armas = [
     h('div', { class: 'fa-row hj-head', 'aria-hidden': 'true' }, [h('span', { class: 'hj-l', text: 'Equipo' })].concat(CALIDAD.map(q => h('span', { class: 'fa-n', text: q })))), ...armas
   ];
-  const T = { vida: 'Nivel de vida', fuentes: 'Fuentes de ingresos', gastos: 'Gastos', ahorro: 'Ahorro de costes', labs: 'Laboratorios', armas: 'Armas y armaduras' };
+  const T = { vida: 'Nivel de vida', fuentes: 'Fuentes de ingresos', visf: 'Fuentes de vis', gastos: 'Gastos', ahorro: 'Ahorro de costes', labs: 'Laboratorios', armas: 'Armas y armaduras' };
   const body = P[parte] || [];
   modal(T[parte] || 'Finanzas', body, () => guarda(f, T[parte] + ': guardado'));
 }

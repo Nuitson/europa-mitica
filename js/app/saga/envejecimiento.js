@@ -1,0 +1,178 @@
+/* El envejecimiento de los personajes (ArM5, «Envejecimiento»): cada Invierno, a partir del primero después de cumplir 35 años (o desde
+   antes, con un Ritual de Longevidad), se tira:
+     total = dado de estrés (sin pifia) + edad/10 (hacia arriba) + Condiciones de Vida (la hoja de Finanzas de la alianza y, en un magus,
+             la mitad de la Salubridad de su laboratorio) − el modificador del Ritual de Longevidad
+   ≤ 2 no aparenta más edad; 3 o más, un año más; de 10 en adelante gana Puntos de Envejecimiento en una o dos Características, y con
+   13 o 22+ los suficientes para llegar al siguiente nivel de Decrepitud y sufre una Crisis. Una Característica pierde 1 punto cuando sus
+   Puntos de Envejecimiento superan su valor absoluto (y vuelven a 0). Los Puntos de Envejecimiento cuentan también como experiencia de
+   Decrepitud (se sube como una Habilidad); con Decrepitud 5, el personaje muere.
+   Se guarda en el personaje (campo env): { pts: {Característica: puntos}, tot, rit: {mod} | null, hist: [{ a, die, edad, mod, rit, total, res, car, crisis, antes }] }.
+   La web tira y el máster puede repetir la tirada o poner otro dado: cada tirada guarda cómo estaba el personaje («antes») para deshacerla. */
+import { h } from '../base.js';
+import { CHARS, S } from './state.js';
+import { dbWrite, field, inp, localPut, openModal, pjLink, pjsSorted, stamp } from './core.js';
+import { abLvl, abCost, canWrite, numv } from './rules.js';
+import { vidaDePj } from './alianzahojas.js';
+
+const d10 = () => { const r = new Uint32Array(1); crypto.getRandomValues(r); return r[0] % 10; };
+// stress die without a botch: a 1 rolls again and doubles; a 0 is a 10
+function dadoEstres() {
+  let r = d10(), x = 1;
+  const caras = [r];
+  while (r === 1) { x *= 2; r = d10(); caras.push(r); }
+  return { v: x * (r === 0 ? 10 : r), caras: caras };
+}
+const dadoSimple = () => d10() || 10;
+const sg = n => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n);
+const envDe = pj => Object.assign({ pts: {}, tot: 0, rit: null, hist: [] }, (pj && pj.env) || {});
+const decrepitud = pj => abLvl(envDe(pj).tot);
+const edadEn = (pj, anio) => { const n = parseInt(pj.nacimiento, 10); return n ? anio - n : null; };
+/* does it roll this winter? (35 or more, or a longevity ritual), and has not rolled yet */
+const debeTirar = (pj, anio) => { const e = edadEn(pj, anio); return pj.activo !== false && e != null && (e >= 35 || !!envDe(pj).rit) && (pj.muerto !== true); };
+const hecho = (pj, anio) => envDe(pj).hist.find(x => x.a === anio);
+function pendientes(anio) { return pjsSorted(true).filter(p => debeTirar(p, anio) && !hecho(p, anio)); }
+
+/* the table: what the total gives { texto, aparente, puntos: [Característica…], cualquiera, crisis } */
+function resultado(total) {
+  const r = { aparente: total >= 3, puntos: [], cualquiera: 0, crisis: false, texto: '' };
+  if (total <= 2) r.texto = 'No aparenta más edad.';
+  else if (total <= 9) r.texto = 'Aparenta un año más.';
+  else if (total <= 12) { r.cualquiera = 1; r.texto = 'Aparenta un año más y gana 1 Punto de Envejecimiento en la Característica que elija.'; }
+  else if (total === 13 || total >= 22) { r.crisis = true; r.texto = 'Gana los Puntos de Envejecimiento que le faltan para el siguiente nivel de Decrepitud, en la Característica que elija, y sufre una Crisis.'; }
+  else {
+    const T = { 14: ['Rapidez'], 15: ['Vitalidad'], 16: ['Percepción'], 17: ['Presencia'], 18: ['Fuerza', 'Vitalidad'], 19: ['Destreza', 'Rapidez'], 20: ['Comunicación', 'Presencia'], 21: ['Inteligencia', 'Percepción'] };
+    r.puntos = T[total];
+    r.texto = 'Aparenta un año más y gana 1 Punto de Envejecimiento en ' + r.puntos.join(' y ') + '.';
+  }
+  return r;
+}
+function crisisTxt(t) {
+  return t <= 8 ? 'En cama una semana.' : t <= 14 ? 'En cama un mes.' : t === 15 ? 'Enfermedad menor: Vitalidad 3+ o CrCo 20 para sobrevivir.' : t === 16 ? 'Enfermedad seria: Vitalidad 6+ o CrCo 25.'
+    : t === 17 ? 'Enfermedad grave: Vitalidad 9+ o CrCo 30.' : t === 18 ? 'Enfermedad crítica: Vitalidad 12+ o CrCo 35.' : 'Enfermedad terminal: necesita CrCo 40 para sobrevivir.';
+}
+
+/* applies points to characteristics: returns { car, pts, bajan: [Característica…] } without touching the character */
+function reparte(car, pts, lista) {
+  const c = Object.assign({}, car), p = Object.assign({}, pts), bajan = [];
+  lista.forEach(k => {
+    p[k] = (p[k] || 0) + 1;
+    if (p[k] > Math.abs(numv(c[k]))) { c[k] = numv(c[k]) - 1; p[k] = 0; bajan.push(k); }
+  });
+  return { car: c, pts: p, bajan: bajan };
+}
+
+/* one roll: the die, the figures and what it gives. dado: a die to use (to correct it), or nothing to roll */
+function tira(pj, anio, dado) {
+  const env = envDe(pj), edad = edadEn(pj, anio), vida = (vidaDePj(pj) || { mod: 0 }).mod, rit = env.rit ? numv(env.rit.mod) : 0;
+  const d = dado != null ? { v: Number(dado), caras: [Number(dado)] } : dadoEstres();
+  let total = d.v + Math.ceil(edad / 10) + vida - rit;
+  if (edad < 35 && total >= 10) total = 9;   // under 35, a longevity ritual only makes them look younger
+  return { die: d.v, caras: d.caras, edad: edad, mod: vida, rit: rit, total: total, res: resultado(total) };
+}
+
+/* what the roll does to the character, with the choices made (elige: Característica for the points of «any»; todos: for the Crisis's points) */
+function aplica(pj, t, elige) {
+  const env = envDe(pj), car = Object.assign({}, pj.car || {});
+  let lista = t.res.puntos.slice(), crisis = null;
+  if (t.res.cualquiera) lista = [elige || 'Vitalidad'];
+  if (t.res.crisis) {
+    const L = abLvl(env.tot), falta = Math.max(1, abCost(L + 1) - env.tot);
+    lista = Array.from({ length: falta }, () => elige || 'Vitalidad');
+  }
+  const r = reparte(car, env.pts || {}, lista);
+  const tot = env.tot + lista.length;
+  let rit = env.rit;
+  if (t.res.crisis) {
+    const dec = abLvl(tot), dado = dadoSimple(), total = dado + Math.ceil(t.edad / 10) + dec;
+    crisis = { dado: dado, total: total, txt: crisisTxt(total), dec: dec, muere: dec >= 5 };
+    rit = null;   // the longevity ritual is spent
+  }
+  return { car: r.car, bajan: r.bajan, env: { pts: r.pts, tot: tot, rit: rit, hist: env.hist }, lista: lista, crisis: crisis };
+}
+
+async function guardaPj(id, patch, msg) {
+  const pj = S.pj[id];
+  const ok = await dbWrite(() => S.db.doc('personajes/' + id).update(stamp(patch)), msg);
+  if (ok) localPut('pj', id, Object.assign({}, pj, patch));
+  return ok;
+}
+/* the character's aging, as an entry of the history */
+async function registra(id, anio, t, elige) {
+  const pj = S.pj[id], ap = aplica(pj, t, elige);
+  const antes = { car: pj.car || {}, env: { pts: envDe(pj).pts, tot: envDe(pj).tot, rit: envDe(pj).rit } };
+  const entrada = { a: anio, die: t.die, edad: t.edad, mod: t.mod, rit: t.rit, total: t.total, res: t.res.texto, puntos: ap.lista, bajan: ap.bajan, crisis: ap.crisis, antes: antes };
+  const patch = { car: ap.car, env: Object.assign({}, ap.env, { hist: envDe(pj).hist.filter(x => x.a !== anio).concat([entrada]) }) };
+  if (t.res.aparente && /^\d+$/.test(String(pj.aparenta || '').trim())) patch.aparenta = String(Number(pj.aparenta) + 1);
+  entrada.aparenta = pj.aparenta == null ? null : pj.aparenta;
+  return guardaPj(id, patch, (pj.nombre || 'El personaje') + ': envejecimiento de ' + anio + ' guardado');
+}
+/* undoes the year's roll (puts the character back as it was before) */
+async function deshace(id, anio) {
+  const pj = S.pj[id], e = hecho(pj, anio);
+  if (!e) return true;
+  const patch = { car: e.antes.car, env: Object.assign({}, e.antes.env, { hist: envDe(pj).hist.filter(x => x.a !== anio) }) };
+  if (e.aparenta != null) patch.aparenta = e.aparenta;
+  return guardaPj(id, patch, 'Tirada de ' + anio + ' deshecha');
+}
+
+/* ---------------------------------------------------------------- the window of the winter's rolls */
+function openEnvejecimiento(anio) {
+  const body = h('div', { class: 'env' });
+  const lista = () => pjsSorted(true).filter(p => debeTirar(p, anio) || hecho(p, anio));
+  let close = null;
+  function draw() {
+    body.replaceChildren();
+    const L = lista();
+    body.appendChild(h('p', { class: 'fh', text: 'Invierno de ' + anio + '. Tiran los personajes que cumplen 35 años o más ese año, o con un Ritual de Longevidad. Total = dado de estrés (sin pifia) + edad/10 hacia arriba + Condiciones de Vida − Ritual de Longevidad.' }));
+    if (!L.length) { body.appendChild(h('p', { class: 'note', text: 'Nadie tira este invierno (hace falta la fecha de nacimiento en la ficha).' })); return; }
+    L.forEach(p => body.appendChild(fila(p)));
+  }
+  function fila(p) {
+    const id = p._id, e = hecho(p, anio), env = envDe(p), edad = edadEn(p, anio);
+    const cab = h('div', { class: 'env-h' }, [pjLink(id), h('span', { class: 'fh', text: edad + ' años · Condiciones de Vida ' + sg((vidaDePj(p) || { mod: 0 }).mod) + (env.rit ? ' · Ritual de Longevidad ' + sg(numv(env.rit.mod)) : '') + ' · Decrepitud ' + decrepitud(p) + ' (' + env.tot + ' puntos)' })]);
+    const row = h('div', { class: 'env-row' + (e ? ' done' : '') }, [cab]);
+    if (e) {
+      row.appendChild(h('p', { text: 'Dado ' + e.die + ' + edad ' + Math.ceil(e.edad / 10) + ' ' + sg(e.mod) + (e.rit ? ' − ' + e.rit : '') + ' = ' + e.total + '. ' + e.res + (e.puntos && e.puntos.length ? ' (' + e.puntos.join(', ') + (e.bajan && e.bajan.length ? '; baja ' + e.bajan.join(', ') : '') + ')' : '') }));
+      if (e.crisis) row.appendChild(h('p', { class: 'warn', text: 'Crisis: dado ' + e.crisis.dado + ' + edad + Decrepitud ' + e.crisis.dec + ' = ' + e.crisis.total + '. ' + e.crisis.txt + (e.crisis.muere ? ' Decrepitud 5: muere.' : '') + ' El Ritual de Longevidad se agota; si sobrevive, descansa el resto de la estación.' }));
+      if (canWrite() && S.owner === true) row.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', onclick: async () => { if (await deshace(id, anio)) draw(); } }, 'Deshacer y volver a tirar')));
+      return row;
+    }
+    if (!canWrite()) { row.appendChild(h('p', { class: 'fh', text: 'Pendiente de tirar.' })); return row; }
+    const out = h('div');
+    const dadoIn = inp('', () => {}, { type: 'number', min: '1', inputmode: 'numeric', placeholder: 'dado', 'aria-label': 'Poner el dado a mano', style: 'width:5.5em' });
+    const rit = inp(env.rit ? env.rit.mod : '', () => {}, { type: 'number', inputmode: 'numeric', placeholder: 'Ritual', 'aria-label': 'Modificador del Ritual de Longevidad', style: 'width:5.5em' });
+    const go = h('button', { type: 'button', class: 'btn' }, 'Tirar');
+    go.addEventListener('click', async () => {
+      // the ritual written here is part of the roll
+      const r0 = String(rit.value).trim(), prev = envDe(p).rit ? numv(envDe(p).rit.mod) : null;
+      let pj2 = p;
+      if (r0 !== '' && numv(r0) !== prev) { if (!(await guardaPj(id, { env: Object.assign({}, envDe(p), { rit: { mod: numv(r0) } }) }, 'Ritual de Longevidad apuntado'))) return; pj2 = S.pj[id]; }
+      if (r0 === '' && prev != null) { if (!(await guardaPj(id, { env: Object.assign({}, envDe(p), { rit: null }) }))) return; pj2 = S.pj[id]; }
+      const t = tira(Object.assign({ _id: id }, pj2), anio, dadoIn.value === '' ? null : dadoIn.value);
+      muestra(t, pj2);
+    });
+    function muestra(t, pj2) {
+      out.replaceChildren(h('p', null, [h('b', { text: 'Dado ' + t.caras.join(' → ') + (t.caras.length > 1 ? ' = ' + t.die : '') + ' + edad ' + Math.ceil(t.edad / 10) + ' ' + sg(t.mod) + (t.rit ? ' − ' + t.rit : '') + ' = ' + t.total + '. ' }), ' ' + t.res.texto]));
+      let elige = null;
+      if (t.res.cualquiera || t.res.crisis) {
+        const car = pj2.car || {}, mejor = CHARS.slice().sort((a, b) => Math.abs(numv(car[b])) - Math.abs(numv(car[a])))[0];
+        elige = mejor;
+        out.appendChild(field('En qué Característica', h('select', { 'aria-label': 'Característica', onchange: ev => { elige = ev.target.value; } }, CHARS.map(k => h('option', { value: k, text: k + ' (' + sg(numv(car[k])) + ', ' + ((envDe(pj2).pts || {})[k] || 0) + ' puntos)', selected: k === mejor ? true : null })))));
+      }
+      const ok = h('button', { type: 'button', class: 'btn' }, 'Aplicar');
+      ok.addEventListener('click', async () => { ok.disabled = true; if (await registra(id, anio, t, elige)) draw(); else ok.disabled = false; });
+      const otra = h('button', { type: 'button', class: 'btn ghost' }, 'Tirar otra vez');
+      otra.addEventListener('click', () => { dadoIn.value = ''; go.click(); });
+      out.appendChild(h('div', { class: 'actions' }, [ok, otra]));
+    }
+    row.appendChild(h('div', { class: 'fld-row' }, [go, h('label', { class: 'fh' }, ['o dado: ', dadoIn]), h('label', { class: 'fh' }, ['Ritual de Longevidad: ', rit])]));
+    row.appendChild(out);
+    return row;
+  }
+  draw();
+  close = openModal('Envejecimiento · invierno de ' + anio, [body], [h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')]);
+  const card = document.querySelector('.modal-card');
+  if (card) card.classList.add('env-card');
+}
+
+export { debeTirar, decrepitud, edadEn, envDe, openEnvejecimiento, pendientes, resultado, reparte, tira };

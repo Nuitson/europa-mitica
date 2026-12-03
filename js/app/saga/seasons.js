@@ -6,6 +6,7 @@ import { allSeen, confirmButton, datalist, dbWrite, field, inp, localDel, localP
 import { abLvl, artLvl, calc, canWrite, clone, curSeason, entriesOf, numv, sagaAura, skey, sname, snext, sprev, traitLevel } from './rules.js';
 import { applyLocal, LAB_KIND, labOps, labPanel } from './labwork.js';
 import { labSummary } from './library.js';
+import { openEnvejecimiento, pendientes } from './envejecimiento.js';
 
 /* ---------- ESTACIONES */
 function viewSeasons(slug) {
@@ -37,6 +38,10 @@ function viewSeasons(slug) {
       if (master) actions.appendChild(h('button', { type: 'button', class: 'btn', onclick: () => advanceSeason(a, e) }, 'Pasar a ' + sname(na, ne)));
       if (pending && pjs.length) actions.appendChild(h('span', { class: 'fh', text: pending === 1 ? 'Queda 1 personaje sin reparto en esta estación.' : 'Quedan ' + pending + ' personajes sin reparto en esta estación.' }));
     } else if (master) actions.appendChild(h('button', { type: 'button', class: 'btn ghost', onclick: () => setCurrent(a, e) }, 'Marcar como estación actual'));
+    if (e === 4) {
+      const faltan = pendientes(a).length;
+      actions.appendChild(h('button', { type: 'button', class: 'btn ghost', onclick: () => openEnvejecimiento(a) }, 'Envejecimiento' + (faltan ? ' (' + faltan + ' por tirar)' : '')));
+    }
     if (actions.firstChild) page.appendChild(actions);
   }
   const content = h('div', { class: 'content', style: 'margin-top:22px' });

@@ -2116,3 +2116,10 @@ td.mx-go { cursor: pointer; }
 td.mx-go:hover { outline: 2px solid var(--blood-ink); outline-offset: -2px; }
 .gl-tools .chk { display: inline-flex; gap: 8px; align-items: center; white-space: nowrap; font: 400 15px/1.2 var(--f-body); }
 .gl-tools .chk input { width: 18px; height: 18px; }
+
+/* envejecimiento de invierno */
+.env-card { max-width: 720px; }
+.env-row { border: 1px solid var(--line, #0002); border-radius: 8px; padding: 10px 12px; margin-top: 10px; background: var(--card); }
+.env-row.done { opacity: .85; }
+.env-h { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; margin-bottom: 6px; }
+.env-row .fld-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
