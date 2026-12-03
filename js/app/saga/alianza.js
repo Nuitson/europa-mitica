@@ -14,7 +14,7 @@ import { fichaArchivo, sagaCov, sagaTrib, TRIBUNALES, tribName, tribTitle } from
 import { calcFin, calcHab, generar, HOJAS, movimientos, nivelVida, hojasDesdeArchivo, limpiaHojas, normalizaHojas, viewHoja } from './alianzahojas.js';
 import { detalleSituacion } from '../situacion.js';
 import { pcEditor, pcFila, pcProblemas, pcTotal } from './pcedit.js';
-import { hbActive } from './homebrew.js';
+import { hbActive, hbPregen, hbPregenData } from './homebrew.js';
 
 /* ---------- the book's data, fetched the first time it is needed */
 let DAT = null, DAT_P = null;
@@ -25,17 +25,11 @@ function cargar() {
   return DAT_P;
 }
 function datos() { if (!DAT) cargar().catch(() => null); return DAT; }
-/* the blog covenants (data/homebrew/alianzas-pregeneradas.json), in the format of the book's situations: they are offered
-   in «Alianza pregenerada» when the master has switched on one of the homebrew groups they come from (hb) */
-let HBA = null, HBA_P = null;
-function cargarHb() {
-  if (!HBA_P) HBA_P = fetch('data/homebrew/alianzas-pregeneradas.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(d => { HBA = Array.isArray(d.alianzas) ? d.alianzas : []; return HBA; })
-    .catch(e => { HBA_P = null; throw e; });
-  return HBA_P;
-}
+/* the blog covenants (data/homebrew/alianzas-pregeneradas.json, loaded by homebrew.js), in the format of the book's situations:
+   they are offered in «Alianza pregenerada» when the master has switched on one of the homebrew groups they come from (hb) */
+const cargarHb = hbPregen;
 const hbAlianzasOn = () => hbActive().some(g => g.tipo === 'Alianzas');
-const hbAlianzas = () => { const on = new Set(hbActive().map(g => g.k)); return (HBA || []).filter(a => (a.hb || []).some(k => on.has(k))); };
+const hbAlianzas = () => { const on = new Set(hbActive().map(g => g.k)); return (hbPregenData() || []).filter(a => (a.hb || []).some(k => on.has(k))); };
 // a situation by its key: the book's by its index, the homebrew ones as «hb:<k>»
 const situacion = k => (k === '' || k == null ? null : String(k).startsWith('hb:') ? hbAlianzas().find(a => 'hb:' + a.k === String(k)) || null : (DAT.situaciones[Number(k)] || null));
 

@@ -1,6 +1,6 @@
 /* El detalle de una situación de ejemplo de «Alianzas» (data/alianza.json), o de una alianza homebrew de los blogs con el mismo
    formato (data/homebrew/alianzas-pregeneradas.json): su descripción, sus Ventajas y Trabas con el valor de cada una y el balance
-   de puntos; las homebrew, además, de dónde sale cada parte (lo que les falta va aparte, en herramientas/alianzas-homebrew-lo-que-falta.md). Sin dependencias: lo usan la creación de sagas (js/cuenta.js) y la ventana «Alianza pregenerada»
+   de puntos; las homebrew, además, de dónde sale cada parte y el agradecimiento a cada blog (lo que les falta va aparte, en herramientas/alianzas-homebrew-lo-que-falta.md). Sin dependencias: lo usan la creación de sagas (js/cuenta.js) y la ventana «Alianza pregenerada»
    (saga/alianza.js), para que se vea qué trae cada una antes de elegirla. */
 const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const PTS = { Mayor: 3, Menor: 1 };
@@ -55,6 +55,28 @@ function homebrew(root, sit) {
   });
   src.appendChild(document.createTextNode('.'));
   root.appendChild(src);
+  root.appendChild(gracias(sit.fuentes));
+}
+/* the thanks to every author, with a link to their blog, as hbThanks in info.js does it (this file has no dependencies):
+   «Gracias a A, de su blog, a B, de su blog, y a C, de su blog, por crear y compartir esta alianza…» */
+function gracias(fuentes) {
+  const p = mk('p', 'hb-thanks'), vistos = new Set(), txt = t => p.appendChild(document.createTextNode(t));
+  const gente = fuentes.filter(x => x.a && !vistos.has(x.a) && vistos.add(x.a));
+  let open = false; // the last thing written is an aside (the blog) still to close
+  txt('Gracias a ');
+  gente.forEach((x, i) => {
+    if (i) txt((open ? ', ' : i === gente.length - 1 ? ' ' : ', ') + (i === gente.length - 1 ? 'y a ' : 'a '));
+    open = false;
+    p.appendChild(mk('b', null, x.a));
+    if (!x.b) return;
+    let site = '';
+    try { site = x.url ? new URL(x.url).origin + '/' : ''; } catch (e) { site = ''; }
+    txt(', de ');
+    if (site) { const a = mk('a', null, x.b); a.href = site; a.target = '_blank'; a.rel = 'noopener'; p.appendChild(a); } else txt(x.b);
+    open = true;
+  });
+  txt((open ? ', ' : ' ') + 'por crear y compartir esta alianza con la comunidad de Ars Magica.');
+  return p;
 }
 
 /* lo que trae cada nivel de recursos (los del libro básico) */

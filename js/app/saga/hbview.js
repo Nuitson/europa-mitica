@@ -6,7 +6,7 @@ import { renderBlocks } from '../blocks.js';
 import { page } from '../views.js';
 import { S } from './state.js';
 import { sagaChanged, sagaCrumbs, statusNote } from './core.js';
-import { hbActive, hbData, hbGroup, hbGroups, hbLoad, hbOn, hbTitle } from './homebrew.js';
+import { hbActive, hbData, hbGroup, hbGroups, hbLoad, hbOn, hbPregen, hbPregenAutores, hbPregenData, hbPregenDe, hbTitle } from './homebrew.js';
 import { catInfo, hbThanks } from '../info.js';
 
 const IDIOMA = { en: 'en inglés', es: '' };
@@ -122,7 +122,9 @@ function hbIndex() {
   const own = S.owner === true, list = own ? hbGroups() : hbActive();
   content.appendChild(h('p', { class: 'doc-blurb', text: 'Material fanmade de blogs de Ars Magica, por tipo y autor. ' + (own ? 'Actívalo en «Opciones», pestaña «Homebrew», para que lo vean los jugadores.' : 'El máster decide qué se usa en la saga.') }));
   if (!list.length) { content.appendChild(h('p', { class: 'note', text: 'No hay material homebrew activo en la saga.' })); return; }
-  content.appendChild(hbThanks(list.map(g => ({ autor: g.autor, blog: (g.blogs || [])[0] }))));
+  // and the blogs whose parts of the covenants of these groups are only linked (Arcaneum): drawn again once that file is here
+  if (!hbPregenData()) hbPregen().then(() => sagaChanged(), () => null);
+  content.appendChild(hbThanks(list.map(g => ({ autor: g.autor, blog: (g.blogs || [])[0] })).concat(hbPregenAutores(list.map(g => g.k)))));
   const grid = h('div', { class: 'docs' });
   list.forEach(g => grid.appendChild(h('a', { class: 'dcard' + (hbOn(g.k) ? '' : ' hb-card-off'), href: '#hb--' + g.k }, h('div', { class: 'in' }, [
     h('div', { class: 'dp', text: g.tipo + (own && !hbOn(g.k) ? ' · no activo' : '') }),
@@ -133,8 +135,9 @@ function hbIndex() {
 }
 
 /* ================================================================== THE COVENANTS, AS A SHEET LIKE ARAZAS'S
-   The 2024 posts split each covenant in parts, written by two authors in turns (description, boons, hooks, resources,
-   vis, magi…); the English ones are one post each. A covenant gathers its parts from the Alianzas groups that are on
+   The 2024 posts split each covenant in parts, written by three blogs in turns (description, boons, hooks, resources,
+   vis, magi…); the English ones are one post each. The third blog (Arcaneum) is not in the groups: its parts are only
+   linked, from data/homebrew/alianzas-pregeneradas.json, and thanked. A covenant gathers its parts from the Alianzas groups that are on
    (and, for the master, from all of them): a «Ficha» tab with its facts and its boons and hooks from the book, a
    «Descripción» tab and one tab per part. */
 const PARTES = ['Descripción', 'Ventajas', 'Trabas', 'Recursos', 'Fuentes de vis', 'Magi', 'Hechizos y biblioteca', 'Especialistas', 'Compañeros y grogs', 'Objetos encantados'];
@@ -195,9 +198,10 @@ function viewCov(slug, tab) {
     page.appendChild(h('h1', { class: 'doc-title', text: 'Alianza' }));
     page.appendChild(content);
     content.appendChild(h('p', { class: 'note', text: 'Cargando las alianzas…' }));
-    Promise.all(need.map(g => hbLoad(g.k).catch(() => null))).then(() => sagaChanged());
+    Promise.all(need.map(g => hbLoad(g.k).catch(() => null)).concat(hbPregen().catch(() => null))).then(() => sagaChanged());
     return;
   }
+  if (!hbPregenData()) hbPregen().then(() => sagaChanged(), () => null); // for the thanks: drawn again when it comes
   const c = covenants().get(slug);
   if (!c) {
     page.appendChild(h('h1', { class: 'doc-title', text: 'Alianza' }));
@@ -214,11 +218,15 @@ function viewCov(slug, tab) {
     sheets.push({ id: id, title: x.parte || x.n, x: x });
   });
   const sheet = sheets.find(s => s.id === tab) || sheets[0];
-  const autores = [...new Set(c.parts.map(x => x.g.autor))];
+  // the parts in blogs whose texts are not in the groups (Arcaneum, in the 2024 posts): only their link, from the covenant's sources
+  const pregen = hbPregenDe(c.n), urls = new Set(c.parts.map(x => x.url)), hay = new Set(c.parts.map(x => x.parte || 'Descripción'));
+  const fuera = ((pregen && pregen.fuentes) || []).filter(x => x.url && !urls.has(x.url) && !hay.has(x.p));
+  const descFuera = desc ? null : fuera.find(x => x.p === 'Descripción') || null;
+  const autores = [...new Set(c.parts.map(x => x.g.autor).concat(fuera.map(x => x.a)))];
   const kv = Object.fromEntries(head.items.map(([k, v]) => [k.toLowerCase(), v]));
   document.title = c.n + (sheet.id !== 'ficha' ? ' · ' + sheet.title : '') + ' — Europa Mítica';
   page.appendChild(h('h1', { class: 'doc-title', text: c.n }));
-  page.appendChild(h('div', { class: 'doc-meta' }, ['Homebrew de ' + autores.join(' y '), sheets.length + ' pestañas'].map(t => h('span', { text: t }))));
+  page.appendChild(h('div', { class: 'doc-meta' }, ['Homebrew de ' + new Intl.ListFormat('es').format(autores), sheets.length + ' pestañas'].map(t => h('span', { text: t }))));
   const blurb = [kv.tribunal ? 'Tribunal de ' + kv.tribunal : '', kv['año de fundación'] ? 'fundada en ' + kv['año de fundación'] : '', kv['estación'] ? 'estación de ' + kv['estación'].toLowerCase() : ''].filter(Boolean);
   page.appendChild(h('p', { class: 'doc-blurb', text: 'Alianza fanmade' + (blurb.length ? ': ' + blurb.join(', ') : '') + '. No es de los libros de Ars Magica.' }));
   const tabs = h('div', { class: 'tabs', role: 'navigation', 'aria-label': 'Pestañas de ' + c.n },
@@ -236,17 +244,26 @@ function viewCov(slug, tab) {
     if (vent.length) cols.push([{ t: 'h3', x: 'Ventajas' }, { t: 'grid', head: ['Ventaja', 'Alianzas'], body: vent, cls: 'narrow' }]);
     if (trab.length) cols.push([{ t: 'h3', x: 'Trabas' }, { t: 'grid', head: ['Traba', 'Alianzas'], body: trab, cls: 'narrow' }]);
     if (cols.length) blocks.push({ t: 'cols', items: cols });
-    content.appendChild(hbThanks(c.parts.map(x => ({ autor: x.g.autor, blog: x.blog, url: x.url, colab: x.colab })), 'esta alianza'));
+    content.appendChild(hbThanks(c.parts.map(x => ({ autor: x.g.autor, blog: x.blog, url: x.url, colab: x.colab }))
+      .concat(fuera.map(x => ({ autor: x.a, blog: x.b, url: x.url }))), 'esta alianza'));
     content.appendChild(renderBlocks(blocks, { doc: { id: 'hbal-' + slug }, sheet: { id: 'ficha' } }));
     if (cols.length) content.appendChild(h('p', { class: 'note', text: 'Ventajas y trabas nombradas en los textos, con su página del suplemento Alianzas (Covenants).' }));
     content.appendChild(h('h3', { text: 'Partes' }));
-    content.appendChild(h('ul', { class: 'hb-list-e' }, sheets.slice(1).map(s => {
+    // the tabs, and in their place among them the parts that are only a link to their blog
+    const partes = sheets.slice(1).filter(s => !(s.id === 'descripcion' && descFuera)).map(s => {
       const x = s.x || desc;
-      return h('li', null, [h('a', { href: '#hbal--' + slug + '--' + s.id, text: s.title }), x ? h('small', { class: 'xt', text: [x.g.autor, fechaTxt(x.fecha), hbOn(x.g.k) ? '' : 'no activo'].filter(Boolean).join(' · ') }) : h('small', { class: 'xt', text: 'sin entrada' })]);
-    })));
+      return { i: x ? partIdx(x) : 0, li: h('li', null, [h('a', { href: '#hbal--' + slug + '--' + s.id, text: s.title }), x ? h('small', { class: 'xt', text: [x.g.autor, fechaTxt(x.fecha), hbOn(x.g.k) ? '' : 'no activo'].filter(Boolean).join(' · ') }) : h('small', { class: 'xt', text: 'sin entrada' })]) };
+    }).concat(fuera.map(x => ({ i: partIdx({ parte: x.p }), li: h('li', null, [h('a', { href: x.url, target: '_blank', rel: 'noopener', text: x.p + ' ↗' }), h('small', { class: 'xt', text: x.a + ' · ' + x.b + ' · en su blog' })]) })));
+    content.appendChild(h('ul', { class: 'hb-list-e' }, partes.sort((a, b) => a.i - b.i).map(o => o.li)));
     return;
   }
   const x = sheet.id === 'descripcion' ? desc : sheet.x;
+  if (!x && descFuera) { // only in a blog whose texts are not here (Arcaneum): its link
+    content.appendChild(h('p', { class: 'note' }, ['La descripción de esta alianza está en ' + descFuera.b + ', de ' + descFuera.a + ': ',
+      h('a', { href: descFuera.url, target: '_blank', rel: 'noopener', text: 'leer la entrada original' }), '.']));
+    content.appendChild(hbThanks([{ autor: descFuera.a, blog: descFuera.b, url: descFuera.url }], 'este texto'));
+    return;
+  }
   if (!x) {
     content.appendChild(h('p', { class: 'note', text: S.owner === true
       ? 'Esta alianza no tiene una entrada de descripción en ningún blog: su historia y su lugar están repartidos por las otras pestañas.'

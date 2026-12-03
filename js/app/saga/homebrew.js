@@ -44,6 +44,27 @@ function hbSync(then) {
   const miss = hbActive().filter(g => !HBD[g.k]);
   if (miss.length) Promise.all(miss.map(g => hbLoad(g.k).catch(() => null))).then(() => then && then());
 }
+/* the blog covenants in the format of the book's situations (data/homebrew/alianzas-pregeneradas.json): «Alianza pregenerada»
+   offers them, and their sources (fuentes: {p, n, a, b, url}) name every blog a covenant's parts come from, also the ones
+   whose texts are not in the groups (Arcaneum), for the thanks */
+let HBP = null, HBP_P = null;
+const hbPregenData = () => HBP;
+function hbPregen() {
+  if (HBP) return Promise.resolve(HBP);
+  if (!HBP_P) HBP_P = fetch('data/homebrew/alianzas-pregeneradas.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(d => { HBP = Array.isArray(d.alianzas) ? d.alianzas : []; return HBP; })
+    .catch(e => { HBP_P = null; throw e; });
+  return HBP_P;
+}
+// a name as a key: «Strażnicy Zmarłych» and «straznicy zmarlych» are the same covenant (the ł does not decompose)
+const hbNameKey = s => String(s || '').toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '');
+/* the blog covenant called n, once the file is here */
+const hbPregenDe = n => (HBP || []).find(a => hbNameKey(a.n) === hbNameKey(n)) || null;
+/* the people to thank for the blog covenants that come from the groups in the list ks (their keys) */
+const hbPregenAutores = ks => {
+  const on = new Set(ks);
+  return (HBP || []).filter(a => (a.hb || []).some(k => on.has(k))).flatMap(a => (a.fuentes || []).map(x => ({ autor: x.a, blog: x.b, url: x.url })));
+};
 /* the spells of the active groups, for the catalogue; the signature changes when a group comes or goes */
 let hbSpellMemo = { sig: null, list: [] };
 const hbSpellSig = () => hbActive().filter(g => g.hechizos && hbData(g.k)).map(g => g.k).join('|');
@@ -57,4 +78,4 @@ function hbSpells() {
   return hbSpellMemo.list;
 }
 
-export { CAST_CAR, castCar, castCarTxt, HB_KEY, hbActive, hbData, hbGroup, hbGroups, hbLoad, hbOn, hbSpells, hbSpellSig, hbSync, hbTitle, HOMEBREW, homebrewOf, homebrewOn };
+export { CAST_CAR, castCar, castCarTxt, HB_KEY, hbActive, hbData, hbGroup, hbGroups, hbLoad, hbOn, hbPregen, hbPregenAutores, hbPregenData, hbPregenDe, hbSpells, hbSpellSig, hbSync, hbTitle, HOMEBREW, homebrewOf, homebrewOn };
