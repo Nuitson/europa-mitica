@@ -73,7 +73,7 @@ const REGLAS = [
   'Con el juego se ganan y se pierden Ventajas y Trabas: solo se compensan al crear la alianza. Las alianzas que no son de los jugadores no tienen por qué estar compensadas.'];
 
 /* ---------- the sheet: saga/estado → ficha (v: 2) */
-const vacia = () => ({ v: 2, lugar: '', fundada: '', estacion: '', aegis: '', notas: '', poder: '', presupuesto: '', vt: [], reputaciones: [], tierras: [], pc: [] });
+const vacia = () => ({ v: 2, lugar: '', mapa: '', fundada: '', estacion: '', aegis: '', notas: '', poder: '', presupuesto: '', vt: [], reputaciones: [], tierras: [], pc: [] });
 const ent = p => (p && p.id && DAT && DAT.byId.get(p.id)) || null;
 const tipoDe = p => p.tipo || (ent(p) || {}).tipo || 'Ventaja';
 const valorDe = p => p.valor || (ent(p) || {}).valor || 'Menor';
@@ -147,6 +147,17 @@ function normaliza(f) {
   ['vt', 'reputaciones', 'tierras', 'pc'].forEach(x => { if (!Array.isArray(out[x])) out[x] = []; });
   return normalizaHojas(out);
 }
+/* where the covenant is, in Google Maps (f.mapa, optional): coordinates («42.6409, -0.0306», «42°38′N 0°02′W») or a Google Maps
+   link. The link always goes to Google Maps: a typed address elsewhere is searched there, never opened */
+function mapaUrl(v) {
+  const t = String(v || '').trim();
+  if (!t) return '';
+  try {
+    const u = new URL(t);
+    if (/^https?:$/.test(u.protocol) && /(^|\.)(google\.[a-z]{2,3}(\.[a-z]{2})?|goo\.gl)$/i.test(u.hostname) && (/^\/maps/.test(u.pathname) || /^maps\./.test(u.hostname) || u.hostname === 'goo.gl')) return u.href;
+  } catch (e) { /* not a link: coordinates or a place */ }
+  return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(t);
+}
 // the sheet as it is now: the saved one; else, the archive's (once the book's data is here); else, an empty one
 function fichaDe() {
   const st = S.estado && S.estado.ficha;
@@ -165,7 +176,7 @@ const guardada = () => !!(S.estado && S.estado.ficha);
 function limpia(f) {
   const t = v => String(v == null ? '' : v).trim();
   return {
-    v: 2, lugar: t(f.lugar), fundada: parseInt(f.fundada, 10) || '', estacion: f.estacion || '', aegis: t(f.aegis), notas: t(f.notas), poder: f.poder || '', presupuesto: numv(f.presupuesto) > 0 ? numv(f.presupuesto) : '',
+    v: 2, lugar: t(f.lugar), mapa: t(f.mapa), fundada: parseInt(f.fundada, 10) || '', estacion: f.estacion || '', aegis: t(f.aegis), notas: t(f.notas), poder: f.poder || '', presupuesto: numv(f.presupuesto) > 0 ? numv(f.presupuesto) : '',
     vt: f.vt.map(p => {
       const e = ent(p), o = e ? { id: e.id } : { n: t(p.n), tipo: p.tipo || 'Ventaja', valor: p.valor || 'Menor' };
       if (!e && t(p.d)) o.d = t(p.d);
@@ -313,12 +324,13 @@ function viewFicha(tab) {
   // the head of the sheet, as the printed one: the aura, the regio and the Aegis, and the data and the modifiers of the covenant
   const hab = calcHab(f), vida = nivelVida(f), sg = n => (n > 0 ? '+' : '') + n;
   const big = (l, v) => h('div', null, [h('span', { class: 'lab', text: l }), h('b', { text: v })]);
-  const dl = [['Año actual', sname(a, e)], ['Fundada', f.fundada ? String(f.fundada) : ''], ['Lugar', f.lugar], ['Tribunal', tribName(sagaTrib()).replace(/^(el|los) /, '')],
+  const mapa = mapaUrl(f.mapa) ? h('a', { href: mapaUrl(f.mapa), target: '_blank', rel: 'noopener noreferrer', class: 'cov-mapa', text: 'Ver en Google Maps' }) : null;
+  const dl = [['Año actual', sname(a, e)], ['Fundada', f.fundada ? String(f.fundada) : ''], ['Lugar', f.lugar || mapa ? [f.lugar || '', f.lugar && mapa ? ' · ' : '', mapa] : ''], ['Tribunal', tribName(sagaTrib()).replace(/^(el|los) /, '')],
     ['Condiciones de vida', 'Magi ' + sg(vida.magi.mod) + ' · Compañeros ' + sg(vida.comp.mod) + ' · Grogs ' + sg(vida.grogs.mod)],
-    ['Lealtad predominante', hab.consejo ? sg(hab.pred) : ''], ['Reputaciones', f.reputaciones.map(r => (Array.isArray(r) ? r.join(' ') : String(r))).join(' · ')]].filter(x => String(x[1]).trim());
+    ['Lealtad predominante', hab.consejo ? sg(hab.pred) : ''], ['Reputaciones', f.reputaciones.map(r => (Array.isArray(r) ? r.join(' ') : String(r))).join(' · ')]].filter(x => Array.isArray(x[1]) || String(x[1]).trim());
   content.appendChild(h('div', { class: 'hoja-head aura-glow', style: '--aura:' + Math.max(0, Math.min(10, sagaAura())) }, [
     h('div', { class: 'hoja-mods' }, [big('Aura', 'Mágica ' + sagaAura()), big('Regio', f.aura.regio || '—'), big('Aegis', f.aegis || '—')]),
-    h('dl', { class: 'hoja-dl' }, [].concat(...dl.map(([x, v]) => [h('dt', { class: 'lab', text: x }), h('dd', { text: v })])))]));
+    h('dl', { class: 'hoja-dl' }, [].concat(...dl.map(([x, v]) => [h('dt', { class: 'lab', text: x }), Array.isArray(v) ? h('dd', null, v.filter(Boolean)) : h('dd', { text: v })])))]));
   const rev = revisaEl(revisa(f));
   if (rev || acts.length) content.appendChild(h('div', { class: 'hoja-strip' }, [rev, acts.length ? h('div', { class: 'actions' }, acts) : null]));
 
@@ -414,6 +426,8 @@ async function openDatos() {
       field('Estación', sel([['', '—'], 'Primavera', 'Verano', 'Otoño', 'Invierno'], f.estacion, v => { f.estacion = v; }))]),
     h('div', { class: 'fld-row' }, [field('Lugar', inp(f.lugar, v => { f.lugar = v; }, { placeholder: 'Al pie de las Tres Sorores…' })),
       field('Aegis de la Alianza', inp(f.aegis, v => { f.aegis = v; }, { placeholder: 'Nivel 40' }))]),
+    field('Coordenadas en Google Maps (opcional)', inp(f.mapa, v => { f.mapa = v; }, { placeholder: '42.6409, -0.0306 o el enlace de Google Maps', maxlength: '300', autocomplete: 'off' }),
+      'Las coordenadas o el enlace que da Google Maps al compartir un sitio. En la ficha sale «Ver en Google Maps».'),
     grupo('Reputaciones', 'reputaciones', [['Reputación', 'Hechiceros…'], ['Nivel', '1', 'fa-n']], 'Añadir una reputación'),
     grupo('Tierras y posesiones', 'tierras', [['Tierra', 'Valle de Ordesa…'], ['Área', '4,5 km²', 'fa-m'], ['Habitantes', '70', 'fa-n'], ['Notas', 'Notas']], 'Añadir una tierra'),
     field('Notas', h('textarea', { rows: 5, oninput: ev => { f.notas = ev.target.value; } }, f.notas || ''), 'Su historia, sus vecinos… Una línea en blanco separa los párrafos.')];
