@@ -7,6 +7,7 @@ import { page } from '../views.js';
 import { ABIL_STD, S, tkey } from './state.js';
 import { confirmButton, datalist, dbWrite, field, inp, localDel, localPut, openModal, sagaCrumbs, sel, stamp, statusNote, toast } from './core.js';
 import { canWrite, numv } from './rules.js';
+import { openGenerarLibros } from './generadores.js';
 
 const LIBRO_TIPOS = ['Summa', 'Tractatus'];
 const IDIOMAS = ['Latín', 'Griego', 'Árabe', 'Hebreo'];
@@ -107,7 +108,8 @@ function viewLibros() {
   page.appendChild(h('h1', { class: 'doc-title', text: 'Libros' }));
   document.title = 'Libros — Europa Mítica';
   page.appendChild(h('p', { class: 'doc-blurb', text: 'Las summae y los tractatus de la alianza. Los de la ficha de la alianza (Puntos de Construcción) salen de aquí, y los personajes los estudian en las estaciones.' }));
-  if (canWrite()) page.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn', onclick: () => openLibroEditor(null) }, 'Añadir un libro')));
+  if (canWrite()) page.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn', onclick: () => openLibroEditor(null) }, 'Añadir un libro'),
+    h('button', { type: 'button', class: 'btn ghost', onclick: () => openGenerarLibros() }, 'Generar libros')]));
   const content = h('div', { class: 'content', style: 'margin-top:18px' });
   const note = statusNote(); if (note) content.appendChild(note);
   const L = libros();

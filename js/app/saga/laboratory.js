@@ -15,6 +15,7 @@ import { h, R } from '../base.js';
 import { S } from './state.js';
 import { confirmButton, dbWrite, field, inp, localPut, openModal, sagaChanged, sel, stamp, toast } from './core.js';
 import { canWrite, labDe, numv, sgn } from './rules.js';
+import { openGenerarLab } from './generadores.js';
 
 let LD = null, LD_P = null;
 /* las reglas del libro: se piden la primera vez que hacen falta; al llegar, se vuelve a pintar */
@@ -133,7 +134,8 @@ function pjLab(content, id, pj) {
   const D = labData(), lab = labDe(id), mio = canWrite();
   if (mio) content.appendChild(h('div', { class: 'actions lab-acts' }, [
     h('button', { type: 'button', class: 'btn', onclick: () => openLabEditor(null, id) }, 'Crear un laboratorio'),
-    h('button', { type: 'button', class: 'btn', onclick: () => openLabChooser(id) }, 'Elegir un laboratorio')]));
+    h('button', { type: 'button', class: 'btn', onclick: () => openLabChooser(id) }, 'Elegir un laboratorio'),
+    h('button', { type: 'button', class: 'btn ghost', onclick: () => openGenerarLab(id) }, 'Generar un laboratorio')]));
   if (!lab) {
     content.appendChild(h('p', { class: 'note', text: (pj.nombre || 'Este magus') + ' no tiene laboratorio asignado: sus Totales de Laboratorio son los de uno estándar (todo a 0). ' +
       (mio ? 'Crea uno a su medida o elige uno de la alianza o de los ejemplos del libro.' : '') }));
@@ -370,4 +372,4 @@ function desdeEjemplo(e, D, pj) {
   return lab;
 }
 
-export { desdeEjemplo, labCalc, labData, openLabChooser, openLabEditor, pjLab };
+export { desdeEjemplo, efectivo, labCalc, labData, openLabChooser, openLabEditor, opciones, pjLab, PTS };
