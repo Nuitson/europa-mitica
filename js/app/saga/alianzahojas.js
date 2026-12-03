@@ -84,10 +84,12 @@ function labPts(l) {
   if (lab && D) { const m = Math.round(numv(labCalc(lab, D).car['Mantenimiento'])); return { m: m, pts: mantPts(m) }; }
   return { m: null, pts: numv(l.pts) || 0 };
 }
+/* the laboratories of the covenant's accounts: the ones written down, and the web's own that are not yet (each used once) */
+const labsFin = fin => fin.labs.concat(Object.keys(S.lab || {}).filter(id => !fin.labs.some(l => l.id === id)).map(id => ({ id: id, n: S.lab[id].n || id, uso: 1 })));
 function calcFin(f, hc, vt) {
   const fin = f.fin;
   const ingresos = fin.fuentes.reduce((s, x) => s + (numv(x.libras) || 0), 0);
-  const plab = fin.labs.reduce((s, l) => s + labPts(l).pts * (numv(l.uso) || 1), 0);
+  const plab = labsFin(fin).reduce((s, l) => s + labPts(l).pts * (numv(l.uso) || 1), 0);
   const parmas = ARMAS.reduce((s, [k, , c]) => s + c.reduce((t, v, i) => t + (v ? v * (numv((fin.armas[k] || [])[i]) || 0) : 0), 0), 0);
   const ph = hc.ph;
   // the Boons of Fortifications that make the buildings bigger: 2 pounds a Minor one, 5 a Major one
@@ -374,7 +376,7 @@ function contabilidadSec() {
   sec.appendChild(box);
   return sec;
 }
-function viewFinanzas(content, f, vt) {
+function viewFinanzas(content, f, vt, guarda) {
   labData();
   const modo = contabilidad();
   const saldo0 = (movimientos(f).slice(-1)[0] || { saldo: 0 }).saldo;
@@ -391,19 +393,33 @@ function viewFinanzas(content, f, vt) {
   content.appendChild(R.stats({ items: [{ l: 'Ingresos', v: libras(c.ingresos), s: unidad('libras al año') }, { l: 'Gastos', v: libras(c.bruto), s: 'antes del ahorro' }, { l: 'Gastos totales', v: libras(c.total), s: 'tras el ahorro de costes' },
     { l: 'Balance', v: libras(c.balance), s: unidad('libras al año') }, { l: 'Tesorería', v: libras(saldo), s: unidad('libras') }] }));
   content.appendChild(R.stats({ items: [{ l: 'Puntos de habitantes', v: String(calcHab(f).ph) }, { l: 'Puntos de laboratorios', v: num(c.plab) }, { l: 'Puntos de armas y armaduras', v: String(c.parmas) }, { l: 'Ahorro de costes', v: '−' + libras(c.ahorrado) }] }));
-  content.appendChild(h('h3', { text: 'Fuentes de ingresos' }));
+  const ed = (parte, t) => { content.appendChild(h('h3', { text: t })); if (guarda && canWrite()) content.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', onclick: () => editFinanzas(f, guarda, vt, parte) }, 'Editar'))); };
+  graficasFin(content, f, c);
+  ed('fuentes', 'Fuentes de ingresos');
   if (f.fin.fuentes.length) content.appendChild(grid(['Fuente', 'Tipo', 'Detalle', 'Beneficio anual (libras)'], f.fin.fuentes.map(x => [x.n, x.tipo || '', x.det || '', libras(numv(x.libras))]).concat([['Total', '', '', libras(c.ingresos)]]), 'total'));
   else content.appendChild(h('p', { class: 'note', text: 'Sin fuentes de ingresos. Al crear la alianza tiene una Normal (unas 100 libras al año), que cambian Riquezas, Pobreza y Fuente de Ingresos Extra.' }));
-  content.appendChild(h('h3', { text: 'Gastos anuales' }));
+  ed('gastos', 'Gastos anuales');
   content.appendChild(grid(['Gasto', 'Regla', 'Puntos', 'Libras'], c.gastos.map(g => [g[0], g[1], g[2] === '' ? '' : num(g[2]), libras(g[3])]).concat([['Total', '', '', libras(c.bruto)]]), 'total'));
-  content.appendChild(h('h3', { text: 'Ahorro de costes' }));
+  ed('ahorro', 'Ahorro de costes');
   if (c.ahorro.length) content.appendChild(grid(['Concepto', 'Regla', 'Ahorro'], c.ahorro.map(a => [a[0], a[1], '−' + libras(a[2])]).concat([['Total', '', '−' + libras(c.ahorrado)]]), 'total'));
   else content.appendChild(h('p', { class: 'note', text: 'Sin ahorro: los jornaleros y los artesanos del censo, y los objetos y rituales mágicos, lo dan.' }));
-  const labs = f.fin.labs.map(l => { const p = labPts(l); return [l.n || (S.lab[l.id] || {}).n || 'Laboratorio', p.m != null ? (p.m > 0 ? '+' : '') + p.m : '', num(p.pts), String(numv(l.uso) || 1), num(p.pts * (numv(l.uso) || 1))]; });
+  const labs = labsFin(f.fin).map(l => { const p = labPts(l); return [l.n || (S.lab[l.id] || {}).n || 'Laboratorio', p.m != null ? (p.m > 0 ? '+' : '') + p.m : '', num(p.pts), String(numv(l.uso) || 1), num(p.pts * (numv(l.uso) || 1))]; });
   const armas = ARMAS.map(([k, n, cs]) => [n].concat([0, 1, 2].map(i => (cs[i] == null ? '—' : String(numv((f.fin.armas[k] || [])[i]) || 0) + ' × ' + cs[i]))).concat([String(cs.reduce((t, v, i) => t + (v ? v * (numv((f.fin.armas[k] || [])[i]) || 0) : 0), 0))]));
+  if (guarda && canWrite()) content.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => editFinanzas(f, guarda, vt, 'labs') }, 'Editar los laboratorios'), h('button', { type: 'button', class: 'btn ghost', onclick: () => editFinanzas(f, guarda, vt, 'armas') }, 'Editar las armas y armaduras')]));
   content.appendChild(R.cols({ items: [[{ t: 'h3', x: 'Puntos de laboratorio' }, labs.length ? { t: 'grid', head: ['Laboratorio', 'Mantenimiento', 'Puntos', 'Uso', 'Total'], body: labs.concat([['Total', '', '', '', num(c.plab)]]), cls: 'narrow total' } : { t: 'p', x: 'Sin laboratorios.' }],
     [{ t: 'h3', x: 'Puntos de armas y armaduras' }, { t: 'grid', head: ['Equipo'].concat(CALIDAD).concat(['Puntos']), body: armas.concat([['Total', '', '', '', String(c.parmas)]]), cls: 'narrow total' }]] }));
   if (modo === 'compleja') cuentasDelAnio(content, c);
+}
+/* the charts of the economy: where the pounds go, income against expenses, and the treasury over the years */
+function graficasFin(content, f, c) {
+  const G = c.gastos.filter(g => numv(g[3]) > 0);
+  if (G.length) content.appendChild(R.chart({ kind: 'bars', x: G.map(g => g[0]), series: [{ n: 'Libras al año', v: G.map(g => r2(numv(g[3]))) }], y: 'Libras', cap: 'En qué se van las libras cada año' }));
+  const [ca] = curSeason(), L = movimientos(f);
+  if (L.length > 1) {
+    const porAnio = new Map(); L.forEach(m => { if (m.anio) porAnio.set(Number(m.anio), m.saldo); });
+    const ys = [...porAnio.keys()].sort((a, b) => a - b);
+    if (ys.length > 1) content.appendChild(R.chart({ kind: 'line', x: ys.map(String), series: [{ n: 'Tesorería a fin de año', v: ys.map(y => porAnio.get(y)) }], y: 'Libras', cap: 'La tesorería año a año (hasta ' + ca + ')', zero: true }));
+  }
 }
 /* the very complex accounting: this year's movements by category, to the penny, against what the year was expected to cost */
 function cuentasDelAnio(content, c) {
@@ -499,42 +515,44 @@ function editAura(f, guarda) {
       () => { const [ca] = curSeason(); return { a: ca, base: sagaAura(), act: sagaAura() }; }, 'Añadir un año')];
   modal('Aura', body, () => guarda(f, 'Aura guardada'));
 }
-function editFinanzas(f, guarda, vt) {
+function editFinanzas(f, guarda, vt, parte) {
   labData();
   const fin = f.fin, c = calcFin(f, calcHab(f), vt);
   const armas = ARMAS.map(([k, n, cs]) => h('div', { class: 'fa-row' }, [h('span', { class: 'hj-l', text: n })].concat(cs.map((v, i) => (v == null ? h('span', { class: 'hj-x', text: '—' })
     : inp((fin.armas[k] || [])[i] || 0, x => { if (!fin.armas[k]) fin.armas[k] = [0, 0, 0]; fin.armas[k][i] = x; }, { type: 'number', min: '0', class: 'fa-n', 'aria-label': n + ' de calidad ' + CALIDAD[i].toLowerCase(), title: CALIDAD[i] + ' (' + v + ' puntos)' }))))));
-  const webLabs = () => Object.keys(S.lab || {}).filter(id => !fin.labs.some(l => l.id === id));
+  const webLabs = () => [];
   const labsBox = h('div');
   const drawLabs = () => {
     labsBox.replaceChildren(tabla(fin.labs, [['n', 'Laboratorio'], ['pts', 'Puntos', { cls: 'fa-n', n: true, ph: 'por Mant.' }], ['uso', 'Uso', { o: USOS }]], () => ({ n: '', pts: '', uso: '1' }), 'Añadir un laboratorio'),
       webLabs().length ? h('button', { type: 'button', class: 'lnk', onclick: () => { webLabs().forEach(id => fin.labs.push({ id: id, n: S.lab[id].n || id, uso: '1' })); drawLabs(); } }, 'Añadir los laboratorios de la web (' + webLabs().length + ')') : null);
   };
   drawLabs();
-  const body = [
-    h('h3', { text: 'Fuentes de ingresos' }),
+  const P = {};
+  P.fuentes = [
     h('p', { class: 'fh', text: 'Categorías del libro: Exigua 40 libras, Normal 100, Abundante 250, Legendaria 1000 (±15 por magus alrededor de 6).' }),
     tabla(fin.fuentes, [['n', 'Fuente'], ['tipo', 'Tipo', { cls: 'fa-m', ph: 'Normal, Minería…' }], ['det', 'Detalle'], ['libras', 'Libras', { cls: 'fa-n', n: true }]], () => ({ n: '', tipo: 'Normal', libras: 100 }), 'Añadir una fuente'),
-    h('h3', { text: 'Gastos' }),
+  ];
+  P.gastos = [
     h('div', { class: 'fld-row tri' }, [field('Inflación (libras)', inp(fin.inflacion, v => { fin.inflacion = v; }, { type: 'number', step: 'any' })),
       field('Materiales de escritura', inp(fin.escritura, v => { fin.escritura = v; }, { type: 'number', placeholder: String(c.escrAuto) }), 'Magi y especialistas de libros (vacío: los magi con Don)'),
       field('Paga de los soldados (libras)', inp(fin.soldados, v => { fin.soldados = v; }, { type: 'number', step: 'any' }), '1 por cada penique diario por soldado')]),
     field('Edificios: Ventajas de Fortificaciones (libras)', inp(fin.fortif, v => { fin.fortif = v; }, { type: 'number', placeholder: String(c.fortAuto) }), 'Vacío: 2 por cada Ventaja Menor y 5 por cada Mayor de Fortificaciones elegidas'),
     h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Otros gastos (diezmos, deudas, impuestos…)' }), tabla(fin.varios, [['n', 'Concepto'], ['libras', 'Libras', { cls: 'fa-n', n: true }]], () => ({ n: '', libras: '' }), 'Añadir un gasto')]),
-    h('h3', { text: 'Ahorro de costes' }),
+  ];
+  P.ahorro = [
     h('p', { class: 'fh', text: 'Los jornaleros salen del censo. Los artesanos ahorran en su categoría hasta su límite (50 % o 20 %).' }),
     tabla(fin.ahorro, [['n', 'Concepto'], ['tipo', 'Tipo', { o: TIPOS_AHORRO }], ['v', 'Habilidad, magnitud o libras', { cls: 'fa-n', n: true, ph: 'valor' }], ['cat', 'Categoría', { o: [['', '—']].concat(CATS_AHORRO.map(x => [x[0], x[1]])) }]],
       () => ({ n: '', tipo: 'comun', v: '', cat: 'consumibles' }), 'Añadir un ahorro'),
-    h('h3', { text: 'Puntos de laboratorio' }),
+  ];
+  P.labs = [
     h('p', { class: 'fh', text: 'Los de la web calculan sus puntos con su Mantenimiento; los demás, con la cifra que se escriba.' }), labsBox,
-    h('h3', { text: 'Armas y armaduras' }),
-    h('div', { class: 'fa-row hj-head', 'aria-hidden': 'true' }, [h('span', { class: 'hj-l', text: 'Equipo' })].concat(CALIDAD.map(q => h('span', { class: 'fa-n', text: q })))), ...armas];
-  modal('Finanzas', body, () => guarda(f, 'Finanzas guardadas'));
-}
-function editTesoreria(f, guarda) {
-  const body = [h('p', { class: 'fh', text: 'Los movimientos de antes de la web (los de la hoja de cálculo). Los nuevos se apuntan con «Añadir movimiento de tesorería» o en cada estación.' }),
-    tabla(f.tes.hist, [['n', 'Movimiento'], ['libras', 'Libras', { cls: 'fa-n', n: true }], ['a', 'Año', { cls: 'fa-n', n: true }]], () => ({ n: '', libras: '', a: '' }), 'Añadir un movimiento')];
-  modal('Tesorería: antes de la web', body, () => guarda(f, 'Tesorería guardada'));
+  ];
+  P.armas = [
+    h('div', { class: 'fa-row hj-head', 'aria-hidden': 'true' }, [h('span', { class: 'hj-l', text: 'Equipo' })].concat(CALIDAD.map(q => h('span', { class: 'fa-n', text: q })))), ...armas
+  ];
+  const T = { fuentes: 'Fuentes de ingresos', gastos: 'Gastos', ahorro: 'Ahorro de costes', labs: 'Laboratorios', armas: 'Armas y armaduras' };
+  const body = P[parte] || [];
+  modal(T[parte] || 'Finanzas', body, () => guarda(f, T[parte] + ': guardado'));
 }
 // «Generar desde la creación»: what to fill, and the saga's aura if it changes
 function openGenerar(f, vt, guarda) {
@@ -559,13 +577,11 @@ function viewHoja(tab, content, f, can, vt, guarda) {
   const acts = [];
   if (tab === 'habitantes') { if (can) acts.push(['Editar habitantes', () => editHabitantes(f, guarda)]); }
   if (tab === 'aura') { if (can) { acts.push(['Calcular el año', () => openCalculoAura(f, guarda, sagaAura)]); acts.push(['Editar el aura', () => editAura(f, guarda)]); } }
-  if (tab === 'finanzas') { if (can && contabilidad() !== 'ninguna') acts.push(['Editar las finanzas', () => editFinanzas(f, guarda, vt)]); }
-  if (tab === 'tesoreria') { if (can) acts.push(['Editar lo de antes de la web', () => editTesoreria(f, guarda)]); }
   if (can) acts.push(['Generar desde la creación', () => openGenerar(f, vt, guarda)]);
   if (acts.length) content.appendChild(h('div', { class: 'actions' }, acts.map(([t, fn], i) => h('button', { type: 'button', class: i ? 'btn ghost' : 'btn', onclick: fn }, t))));
   if (tab === 'habitantes') viewHabitantes(content, f, can);
   else if (tab === 'aura') viewAura(content, f);
-  else if (tab === 'finanzas') viewFinanzas(content, f, vt);
+  else if (tab === 'finanzas') viewFinanzas(content, f, vt, guarda);
   else if (tab === 'tesoreria') viewTesoreria(content, f);
 }
 
