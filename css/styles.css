@@ -2013,3 +2013,13 @@ img.zoom:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 @media (max-width: 560px) { .sit-cols { grid-template-columns: 1fr; } }
 .cov-own-i { display: grid; gap: 4px; margin-bottom: 8px; }
 .cov-own textarea { width: 100%; box-sizing: border-box; font: inherit; }
+.cov-rev { display: grid; gap: 10px; margin: 14px 0; }
+.cov-rev ul { margin: 4px 0 0 20px; padding: 0; line-height: 1.5; }
+.cov-rev-e, .cov-rev-a { padding: 10px 14px; border-radius: 8px; border: 1px solid var(--rule-2); }
+.cov-rev-e { border-color: var(--neg); background: color-mix(in srgb, var(--neg) 8%, var(--card)); }
+.cov-rev-e b { color: var(--neg); }
+.cov-rev-a { border-color: var(--gold); background: color-mix(in srgb, var(--gold) 8%, var(--card)); }
+.cov-rev-a b { color: var(--gold); }
+.modal-guard { padding: 12px 18px; border-top: 1px solid var(--neg); background: color-mix(in srgb, var(--neg) 9%, var(--card)); }
+.modal-guard p { margin: 0 0 8px; font-weight: 600; }
+.modal-guard .actions { display: flex; gap: 8px; flex-wrap: wrap; }

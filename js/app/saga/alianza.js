@@ -65,7 +65,7 @@ const REGLAS = [
   'Con el juego se ganan y se pierden Ventajas y Trabas: solo se compensan al crear la alianza. Las alianzas que no son de los jugadores no tienen por qué estar compensadas.'];
 
 /* ---------- the sheet: saga/estado → ficha (v: 2) */
-const vacia = () => ({ v: 2, lugar: '', fundada: '', estacion: '', aegis: '', notas: '', poder: '', vt: [], reputaciones: [], tierras: [], pc: [] });
+const vacia = () => ({ v: 2, lugar: '', fundada: '', estacion: '', aegis: '', notas: '', poder: '', presupuesto: '', vt: [], reputaciones: [], tierras: [], pc: [] });
 const ent = p => (p && p.id && DAT && DAT.byId.get(p.id)) || null;
 const tipoDe = p => p.tipo || (ent(p) || {}).tipo || 'Ventaja';
 const valorDe = p => p.valor || (ent(p) || {}).valor || 'Menor';
@@ -157,7 +157,7 @@ const guardada = () => !!(S.estado && S.estado.ficha);
 function limpia(f) {
   const t = v => String(v == null ? '' : v).trim();
   return {
-    v: 2, lugar: t(f.lugar), fundada: parseInt(f.fundada, 10) || '', estacion: f.estacion || '', aegis: t(f.aegis), notas: t(f.notas), poder: f.poder || '',
+    v: 2, lugar: t(f.lugar), fundada: parseInt(f.fundada, 10) || '', estacion: f.estacion || '', aegis: t(f.aegis), notas: t(f.notas), poder: f.poder || '', presupuesto: numv(f.presupuesto) > 0 ? numv(f.presupuesto) : '',
     vt: f.vt.map(p => {
       const e = ent(p), o = e ? { id: e.id } : { n: t(p.n), tipo: p.tipo || 'Ventaja', valor: p.valor || 'Menor' };
       if (!e && t(p.d)) o.d = t(p.d);
@@ -198,6 +198,33 @@ function avisos(vt) {
   desc.filter(p => { const e = ent(p); return e && (!e.desc || e.valor !== 'Menor'); }).forEach(p => out.push(nombreDe(p) + ': el libro no la da como Traba Menor que pueda ser Desconocida.'));
   return out;
 }
+/* the review of the whole sheet: what the book does not allow (errores: a change that adds one is not saved) and what is left to do (avisos) */
+function revisa(f) {
+  const errores = avisos(f.vt).slice(), pend = [];
+  if (f.vt.length) {
+    const b = balance(f.vt), d = b.t - b.v;
+    if (d > 0) pend.push('Las Trabas pasan de las Ventajas en ' + plural(d, 'punto', 'puntos') + ': la alianza de los personajes tiene que estar compensada.');
+    else if (d < 0) pend.push('Las Ventajas pasan de las Trabas en ' + plural(-d, 'punto', 'puntos') + ': la alianza de los personajes tiene que estar compensada.');
+  }
+  if (f.pc.length || f.poder) {
+    const n = nivelDe(f);
+    if (n.pasa) errores.push('Se reparten ' + n.tot + ' Puntos de Construcción y el nivel ' + n.n[0].toLowerCase() + ' llega a ' + n.n[1] + '.');
+    const pres = numv(f.presupuesto);
+    if (pres > 0 && n.tot > pres) errores.push('Se reparten ' + n.tot + ' Puntos de Construcción y la alianza solo tiene ' + pres + '.');
+    else if (pres > 0 && n.tot < pres) pend.push('Quedan ' + plural(pres - n.tot, 'Punto de Construcción', 'Puntos de Construcción') + ' sin repartir (de ' + pres + ').');
+    else if (!(pres > 0) && f.pc.length) pend.push('Indica cuántos Puntos de Construcción tiene la alianza para saber si falta repartir alguno.');
+  } else if (f.vt.length) pend.push('Todavía no se han repartido los Puntos de Construcción.');
+  return { errores: errores, avisos: pend };
+}
+const revisaEl = r => (r.errores.length || r.avisos.length ? h('div', { class: 'cov-rev', role: 'status' }, [
+  r.errores.length ? h('div', { class: 'cov-rev-e' }, [h('b', { text: 'Contra las reglas' }), h('ul', null, r.errores.map(t => h('li', { text: t })))]) : null,
+  r.avisos.length ? h('div', { class: 'cov-rev-a' }, [h('b', { text: 'Por hacer' }), h('ul', null, r.avisos.map(t => h('li', { text: t })))]) : null]) : null);
+/* what a change adds: the errors the new sheet has and the old one did not (one that was already wrong is not stopped from being fixed) */
+const erroresNuevos = (antes, despues) => { const a = new Set(revisa(antes).errores); return revisa(despues).errores.filter(t => !a.has(t)); };
+// the saved sheet already has Boons, Hooks or Build Points: closing a window of it without saving asks first
+const conTrabajo = f => !!(f.vt.length || f.pc.length);
+const guardiaDe = (antes, ahora) => { const snap = JSON.stringify(ahora()); return () => (conTrabajo(antes) && JSON.stringify(ahora()) !== snap ? 'Tienes cambios sin guardar en la alianza. Si cierras ahora se pierden.' : ''); };
+
 function balanceEl(vt) {
   const b = balance(vt), d = b.t - b.v;
   const [cls, msg] = d === 0 ? ['ok', 'Compensadas'] : d < 0 ? ['over', 'Las Ventajas pasan de las Trabas en ' + plural(-d, 'punto', 'puntos')]
@@ -278,6 +305,9 @@ function viewFicha(tab) {
     ['Aura', 'Mágica de nivel ' + sagaAura()], ['Aegis de la Alianza', f.aegis]].filter(x => String(x[1]).trim());
   content.appendChild(R.kv({ items: kv.map(([x, v]) => [x, String(v)]) }));
 
+  const rev = revisaEl(revisa(f));
+  if (rev) content.appendChild(rev);
+
   // Ventajas y Trabas
   content.appendChild(h('h2', { class: 'sheet-h', text: 'Ventajas y Trabas' }));
   if (!D) content.appendChild(h('p', { class: 'note', text: 'Cargando las Ventajas y Trabas de «Alianzas»…' }));
@@ -350,7 +380,7 @@ function filas(rows, cols, add) {
 async function openDatos() {
   if (S.owner !== true) return;
   try { await cargar(); } catch (e) { /* the data and the lands do not need the book */ }
-  const f = fichaDe(), d = { tribunal: sagaTrib() };
+  const f = fichaDe(), f0 = fichaDe(), d = { tribunal: sagaTrib() };
   const grupo = (t, x, cols, add) => h('div', { class: 'fld' }, [h('span', { class: 'fl', text: t }), filas(f[x], cols, add)]);
   const body = [
     h('div', { class: 'fld-row tri' }, [field('Tribunal', sel(TRIBUNALES, d.tribunal, v => { d.tribunal = v; })),
@@ -362,7 +392,7 @@ async function openDatos() {
     grupo('Tierras y posesiones', 'tierras', [['Tierra', 'Valle de Ordesa…'], ['Área', '4,5 km²', 'fa-m'], ['Habitantes', '70', 'fa-n'], ['Notas', 'Notas']], 'Añadir una tierra'),
     field('Notas', h('textarea', { rows: 5, oninput: ev => { f.notas = ev.target.value; } }, f.notas || ''), 'Su historia, sus vecinos… Una línea en blanco separa los párrafos.')];
   const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
-  const close = openModal('Ficha de ' + sagaCov().n, body, [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
+  const close = openModal('Ficha de ' + sagaCov().n, body, [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close.ask() }, 'Cancelar')], guardiaDe(f0, () => [f, d]));
   save.addEventListener('click', async () => {
     save.disabled = true;
     const ok = await guarda(f, { tribunal: d.tribunal }, 'Ficha de la alianza guardada');
@@ -375,21 +405,24 @@ async function openDatos() {
 async function openPC() {
   if (S.owner !== true) return;
   try { await cargar(); } catch (e) { /* not needed here */ }
-  const f = fichaDe();
+  const f = fichaDe(), f0 = fichaDe();
   const tot = h('p', { class: 'cov-pc-tot', 'aria-live': 'polite' });
+  const errBox = h('div', { class: 'cov-rev-box', role: 'alert' });
   const dl = datalist('dl-pc-cat', PC_CATS.concat(f.pc.map(r => r[0])));
   function drawTot() {
     const n = nivelDe(f);
-    tot.textContent = 'Repartidos ' + n.tot + ' Puntos de Construcción: nivel ' + n.n[0].toLowerCase() + (n.elegido ? '' : ' (por los puntos)') + '. ' + poderTxt(n.n) + '.'
-      + (n.pasa ? ' Pasan de los ' + n.n[1] + ' del nivel elegido.' : '');
-    tot.classList.toggle('bad', n.pasa);
+    const pres = numv(f.presupuesto);
+    tot.textContent = 'Repartidos ' + n.tot + (pres > 0 ? ' de ' + pres : '') + ' Puntos de Construcción' + (pres > 0 ? (n.tot < pres ? ': quedan ' + (pres - n.tot) + ' por repartir' : n.tot > pres ? ': te pasas en ' + (n.tot - pres) : ': todos repartidos') : '')
+      + '. Nivel ' + n.n[0].toLowerCase() + (n.elegido ? '' : ' (por los puntos)') + '. ' + poderTxt(n.n) + '.' + (n.pasa ? ' Pasan de los ' + n.n[1] + ' del nivel elegido.' : '');
+    tot.classList.toggle('bad', n.pasa || (pres > 0 && n.tot > pres));
   }
   const cols = [['Grupo', 'Biblioteca…', 'fa-m', { list: dl, autocomplete: 'off' }], ['Concepto', 'Summa de Vim, nivel 10, calidad 10…'], ['Puntos', '20', 'fa-n', { type: 'number', inputmode: 'numeric' }]];
   cols.onChange = drawTot;
   const body = [
     field('Nivel de poder', sel([['', 'Según los puntos repartidos']].concat(PODER.map(n => [n[0], n[0] + ' (' + rango(n) + ' puntos)'])), f.poder, v => { f.poder = v; drawTot(); }),
       'Lo que tienen a mano los personajes: en una alianza de Otoño con mucha jerarquía puede ser bajo aunque la alianza sea rica.'),
-    tot,
+    field('Puntos de Construcción de la alianza', inp(f.presupuesto, v => { f.presupuesto = v; drawTot(); }, { type: 'number', min: '0', inputmode: 'numeric', placeholder: '200, 800, 2000…' }), 'Cuántos tiene para repartir (débil: 200, media: 800, poderosa: 2000 en el libro básico). La ficha avisa si faltan por repartir o si te pasas.'),
+    tot, errBox,
     h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Reparto' }), filas(f.pc, cols, 'Añadir una fila')]),
     h('details', { class: 'vdr cov-costes' }, [h('summary', { text: 'Lo que cuesta cada cosa (libro básico)' }), h('ul', null, [
       'Summa de un Arte: nivel + calidad. Nivel 20 como mucho; calidad hasta 11 + 1 por cada punto de nivel por debajo de 20, y nunca más de 22.',
@@ -402,8 +435,11 @@ async function openPC() {
       'Dinero: 1 punto por cada 10 libras de plata.'].map(t => h('li', { text: t })))])];
   drawTot();
   const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
-  const close = openModal('Puntos de construcción', body, [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
+  const close = openModal('Puntos de construcción', body, [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close.ask() }, 'Cancelar')], guardiaDe(f0, () => [f.pc, f.poder]));
   save.addEventListener('click', async () => {
+    const nuevos = erroresNuevos(f0, f);
+    errBox.replaceChildren(...(nuevos.length ? [h('p', { class: 'note warn', text: 'No se puede guardar así: va contra las reglas.' }), h('ul', { class: 'cov-av' }, nuevos.map(t => h('li', { text: t })))] : []));
+    if (nuevos.length) return;
     save.disabled = true;
     const ok = await guarda(f, null, 'Puntos de construcción guardados');
     save.disabled = false;
@@ -417,7 +453,8 @@ const TV = [['Ventaja|Mayor', 'Ventaja Mayor (3)'], ['Ventaja|Menor', 'Ventaja M
 async function openVT() {
   if (S.owner !== true) return;
   try { await cargar(); } catch (e) { toast('No se han podido cargar las Ventajas y Trabas del libro: prueba otra vez.'); return; }
-  const f = fichaDe(), vt = f.vt.map(p => Object.assign({}, p)), st = VT_ST;
+  const f = fichaDe(), f0 = fichaDe(), vt = f.vt.map(p => Object.assign({}, p)), st = VT_ST;
+  const errBox = h('div', { class: 'cov-rev-box', role: 'alert' });
   const ORD_T = { Ventaja: 0, Traba: 1, Gratuita: 2 };
   const LIST = DAT.vt.slice().sort((a, b) => ORD_T[a.tipo] - ORD_T[b.tipo] || DAT.cats.indexOf(a.cat) - DAT.cats.indexOf(b.cat) || a.n.localeCompare(b.n, 'es'));
   const balBox = h('div', { class: 'cov-bal-box' });
@@ -562,12 +599,15 @@ async function openVT() {
   drawOwn();
 
   const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
-  const cancel = h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar');
-  const close = openModal('Ventajas y Trabas de ' + sagaCov().n, [fbar, h('p', { class: 'fh vdt-help', text: 'Marca la casilla para elegirla y desmárcala para quitarla. Debajo de cada elegida se le pone una nota (a quién, cuál…) o se cambia su valor si la saga la usa de otra forma. Cada una tiene su resumen y, con «Leer el texto completo», el texto del libro.' }),
-    rules, sitBox, ul, ownBox, licencia()].filter(Boolean), [sum, save, cancel]);
+  const cancel = h('button', { type: 'button', class: 'btn ghost', onclick: () => close.ask() }, 'Cancelar');
+  const close = openModal('Ventajas y Trabas de ' + sagaCov().n, [fbar, errBox, h('p', { class: 'fh vdt-help', text: 'Marca la casilla para elegirla y desmárcala para quitarla. Debajo de cada elegida se le pone una nota (a quién, cuál…) o se cambia su valor si la saga la usa de otra forma. Cada una tiene su resumen y, con «Leer el texto completo», el texto del libro.' }),
+    rules, sitBox, ul, ownBox, licencia()].filter(Boolean), [sum, save, cancel], guardiaDe(f0, () => vt));
   save.addEventListener('click', async () => {
-    save.disabled = true;
     f.vt = vt;
+    const nuevos = erroresNuevos(f0, f);
+    errBox.replaceChildren(...(nuevos.length ? [h('p', { class: 'note warn', text: 'No se puede guardar así: va contra las reglas del libro.' }), h('ul', { class: 'cov-av' }, nuevos.map(t => h('li', { text: t })))] : []));
+    if (nuevos.length) { errBox.scrollIntoView({ block: 'nearest' }); return; }
+    save.disabled = true;
     const ok = await guarda(f, null, 'Ventajas y Trabas guardadas');
     save.disabled = false;
     if (ok) close();
@@ -589,7 +629,7 @@ async function aplicaPregen(o) {
     sit.vt.forEach(x => { for (let i = 0; i < (x.x || 1); i++) f.vt.push(Object.assign({ id: x.id }, x.nota ? { nota: x.nota } : {}, x.tipo ? { tipo: x.tipo, valor: x.valor } : {})); });
     if (!String(f.notas || '').trim()) f.notas = 'Situación del libro: ' + sit.n + '. ' + sit.d;
   }
-  if (paq) { f.pc = paq.pc.map(r => r.slice()); f.poder = paq.poder; }
+  if (paq) { f.pc = paq.pc.map(r => r.slice()); f.poder = paq.poder; f.presupuesto = f.pc.reduce((s, r) => s + (numv(r[2]) || 0), 0); }
   if (o.estacion) f.estacion = o.estacion;
   const vtE = f.vt.map(p => ({ id: p.id, tipo: tipoDe(p), valor: valorDe(p), cat: (ent(p) || {}).cat }));
   const que = { hab: true, aura: true, fin: true, tes: true };

@@ -120,17 +120,29 @@ function toast(msg) {
 }
 
 /* ---------- form bits */
-function openModal(title, body, actions) {
+/* guard (optional): a function that says, when closing would lose something, what the player would lose (a text), or '' / null if nothing.
+   The ×, Escape and a click outside ask first; the returned close() always closes (after saving), and close.ask() is the asking one (for «Cancelar»). */
+function openModal(title, body, actions, guard) {
   modalOpen = true;
   const opener = document.activeElement;
   const box = h('div', { class: 'modal' });
   const card = h('div', { class: 'modal-card', role: 'dialog', 'aria-modal': 'true', 'aria-label': title });
-  card.appendChild(h('div', { class: 'modal-h' }, [h('h2', { text: title }), h('button', { type: 'button', class: 'x', 'aria-label': 'Cerrar', onclick: () => close() }, '×')]));
+  card.appendChild(h('div', { class: 'modal-h' }, [h('h2', { text: title }), h('button', { type: 'button', class: 'x', 'aria-label': 'Cerrar', onclick: () => ask() }, '×')]));
   card.appendChild(h('div', { class: 'modal-b fx' }, body));
   card.appendChild(h('div', { class: 'modal-f' }, actions));
   box.appendChild(card);
-  const onkey = e => { if (e.key === 'Escape') close(); };
+  const onkey = e => { if (e.key === 'Escape') ask(); };
   let release = () => {};
+  function ask() {
+    const msg = guard ? guard() : '';
+    if (!msg) { close(); return; }
+    if (card.querySelector('.modal-guard')) return;
+    const bar = h('div', { class: 'modal-guard', role: 'alertdialog', 'aria-label': 'Cambios sin guardar' }, [h('p', { text: msg }),
+      h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn danger', onclick: () => close() }, 'Descartar los cambios'),
+        h('button', { type: 'button', class: 'btn', onclick: () => { bar.remove(); const f0 = card.querySelector('.modal-b input, .modal-b select, .modal-b textarea'); if (f0) f0.focus(); } }, 'Seguir editando')])]);
+    card.insertBefore(bar, card.querySelector('.modal-f'));
+    bar.querySelector('.btn:last-child').focus();
+  }
   function close() {
     if (!box.isConnected) return;
     release(); window.removeEventListener('hashchange', close);
@@ -138,7 +150,7 @@ function openModal(title, body, actions) {
     if (opener && opener.isConnected) opener.focus();
     if (pendingRerender) { pendingRerender = false; sagaChanged(); }
   }
-  box.addEventListener('mousedown', e => { if (e.target === box) close(); });
+  box.addEventListener('mousedown', e => { if (e.target === box) ask(); });
   document.addEventListener('keydown', onkey);
   window.addEventListener('hashchange', close); // Back, or a link inside: the dialog belongs to the page it was opened on
   document.body.appendChild(box);
@@ -148,6 +160,7 @@ function openModal(title, body, actions) {
   const first = card.querySelector('.modal-b input, .modal-b select, .modal-b textarea');
   card.setAttribute('tabindex', '-1');
   setTimeout(() => (first || card).focus(), 30);
+  close.ask = ask;
   return close;
 }
 function confirmButton(label, confirmLabel, fn) {
