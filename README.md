@@ -88,6 +88,8 @@ Los módulos se cargan en el orden de sus `import`. Lo que se ejecuta al cargar 
   - «Ventajas y Trabas»: la lista entera de «Alianzas», con buscador, filtros y las situaciones de ejemplo del libro. Arriba está el balance (al crear la alianza, los puntos de Trabas y de Ventajas tienen que ser iguales; una Traba Desconocida cuenta como Mayor) y los avisos de requisitos e incompatibilidades.
   - «Puntos de construcción»: el nivel de poder y las filas del reparto.
 
+  La pestaña Ficha se lee como la hoja impresa del libro: arriba el aura, la regio, el Aegis y los datos y modificadores de la alianza (condiciones de vida, lealtad, reputaciones); luego la revisión con los botones, las Ventajas y Trabas, los Puntos de Construcción con su barra de reparto y un resumen de Aura, Habitantes y Finanzas que lleva a cada hoja.
+
   Además de la ficha tiene, como la hoja de cálculo de Arazas, las pestañas:
   - Habitantes: el censo por grupos, los puntos de habitante, los sirvientes y transportistas que hacen falta y la Lealtad Predominante.
   - Aura: el nivel, el área, la regio y su historia. El nivel que usan las fichas y los laboratorios es el de la última fila de la historia. «Calcular el año» aplica el modificador anual de «Reinos de Poder: Magia» (invasiones, actividad, pifias, vis; límite ±9), tira en la tabla de Fortalecimiento o Debilitamiento si pasa de ±3 (el máster puede repetir o corregir) y solo se puede hacer cuando todos los personajes activos han pasado el invierno de ese año.

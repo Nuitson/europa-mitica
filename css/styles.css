@@ -2038,3 +2038,21 @@ img.zoom:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .au-calc h4 { margin: 0; }
 .au-list { margin: 0; padding-left: 18px; font-size: .92em; }
 .au-roll { margin: 0; padding: 6px 10px; border-left: 3px solid var(--rule-2); }
+/* ficha de la alianza: hoja de pergamino */
+.hoja-head { display: grid; grid-template-columns: 1.1fr 1fr; gap: 26px; border-bottom: 2px solid var(--rule-2); padding-bottom: 18px; margin-bottom: 16px; }
+.hoja-mods { display: flex; gap: 32px; align-items: flex-start; flex-wrap: wrap; }
+.hoja-mods b { display: block; font: 400 26px/1.2 var(--f-head); color: var(--ink); }
+.hoja-dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; align-content: start; margin: 0; }
+.hoja-dl dd { margin: 0; }
+.hoja-strip { display: flex; gap: 12px 18px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; margin-bottom: 8px; }
+.hoja-strip .cov-rev { flex: 1 1 340px; margin: 0; }
+.hoja-strip .actions { margin: 0; }
+.hoja-h { color: var(--blood-ink); border-bottom: 1px solid var(--rule-2); padding-bottom: 4px; margin-top: 28px; }
+.pc-bar { height: 8px; border-radius: 99px; background: var(--rule-2); overflow: hidden; margin: 4px 0 12px; }
+.pc-bar i { display: block; height: 100%; background: var(--blood-ink); }
+.hoja-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.hoja-res { display: block; text-decoration: none; color: inherit; padding: 8px 0; border-top: 1px solid var(--rule-2); }
+.hoja-res b { display: block; font: 400 24px/1.25 var(--f-head); }
+.hoja-res:hover b { color: var(--blood-ink); }
+@media (max-width: 760px) { .hoja-head, .hoja-3 { grid-template-columns: 1fr; } }
+.hoja-head .lab, .hoja-res .lab, .hoja-dl .lab { font: 500 11px/1.4 var(--f-ui); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }

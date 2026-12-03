@@ -613,4 +613,4 @@ function viewHoja(tab, content, f, can, vt, guarda) {
   else if (tab === 'tesoreria') viewTesoreria(content, f);
 }
 
-export { nivelVida, vidaDePj, calcFin, calcHab, contabilidadSec, generar, HOJAS, hojasDesdeArchivo, limpiaHojas, normalizaHojas, viewHoja };
+export { movimientos, nivelVida, vidaDePj, calcFin, calcHab, contabilidadSec, generar, HOJAS, hojasDesdeArchivo, limpiaHojas, normalizaHojas, viewHoja };
