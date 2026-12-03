@@ -10,6 +10,7 @@ import { canWrite, numv, snext, sname } from './rules.js';
 import { finDeAlianza } from './alianza.js';
 import { contabilidad, writeEstado } from './seasons.js';
 import { pendientes } from './envejecimiento.js';
+import { propuestasPnj } from './agencia.js';
 
 const r2 = x => Math.round(x * 100) / 100;
 const CAT_GASTO = { 'Armas y armaduras': 'Armas y armaduras', 'Consumibles': 'Consumibles', 'Edificios': 'Edificios', 'Laboratorios': 'Laboratorios', 'Materiales de escritura': 'Materiales de escritura', 'Provisiones': 'Provisiones', 'Salarios': 'Salarios' };
@@ -63,7 +64,7 @@ function pendientesDe(a, e) {
 
 /* the window of «Pasar a …»: the pending and the proposed movements, with a tick each */
 function openPasar(a, e) {
-  const [na, ne] = snext(a, e), prop = propuestas(na, ne), pend = pendientesDe(a, e);
+  const [na, ne] = snext(a, e), prop = propuestas(na, ne), pend = pendientesDe(a, e), pnj = S.owner === true ? propuestasPnj(a, e) : [];
   const body = [];
   if (pend.length) {
     body.push(h('p', { class: 'note warn', text: 'Queda esto por hacer en ' + sname(a, e) + ' (puedes pasar igualmente):' }));
@@ -78,6 +79,14 @@ function openPasar(a, e) {
       body.push(h('label', { class: 'pasar-mov' }, [c, h('span', { class: 'pasar-tag', text: x.col === 'vis' ? 'Vis' : 'Tesorería' }), ' ' + x.txt]));
     });
   }
+  if (pnj.length) {
+    body.push(h('p', { class: 'fh', text: 'Los PNJ avanzan hacia sus objetivos en ' + sname(a, e) + ' (las tiradas se repiten si cierras y vuelves a abrir):' }));
+    pnj.forEach(x => {
+      const c = h('input', { type: 'checkbox', checked: true, 'aria-label': x.txt });
+      ticks.push([c, x]);
+      body.push(h('label', { class: 'pasar-mov' }, [c, h('span', { class: 'pasar-tag', text: x.tag }), ' ' + x.txt]));
+    });
+  }
   const go = h('button', { type: 'button', class: 'btn' }, 'Pasar a ' + sname(na, ne));
   const close = openModal('Pasar a ' + sname(na, ne), body, [go, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
   go.addEventListener('click', async () => {
@@ -85,6 +94,7 @@ function openPasar(a, e) {
     go.disabled = true;
     for (const [c, x] of ticks) {
       if (!c.checked) continue;
+      if (x.run) { if (!(await x.run())) { go.disabled = false; toast('No se pudo guardar un avance; la estación no ha cambiado.'); return; } continue; }
       const ref = S.db.collection(x.col).doc(), doc = stamp(x.doc, true);
       if (!(await dbWrite(() => ref.set(doc), null))) { go.disabled = false; toast('No se pudo guardar un movimiento; la estación no ha cambiado.'); return; }
       localPut(x.col === 'vis' ? 'vis' : 'tes', ref.id, doc);

@@ -36,6 +36,8 @@ function progreso(pjId, o) {
     const c = calc(pj, entriesOf(pjId)), t = traitLevel(c, r), falta = Math.max(0, costo(r, meta) - t.xp);
     return { txt: r + ': nivel ' + t.lv + ' de ' + meta + (falta ? ' · faltan ' + fmt(falta) + ' px' : ''), hecho: falta <= 0, falta: falta, rasgo: r, lv: t.lv, xp: t.xp, meta: meta };
   }
+  const dif = numv(o.dif) || 0, av = numv(o.avance) || 0;
+  if (dif) return { txt: 'Avance ' + av + ' de ' + dif, hecho: av >= dif, av: av, dif: dif };
   return { txt: o.nota || '', hecho: false };
 }
 
@@ -127,6 +129,7 @@ function openObjetivo(pjId, id) {
       field('Cómo', sel([['aprender', 'Aprenderlo de un texto'], ['inventar', 'Inventarlo'], ['', 'Las dos']], d.via, v => { d.via = v; }))]));
     else if (d.tipo === 'vis') box.appendChild(h('div', { class: 'fld-row' }, [field('Arte', sel([['', '—']].concat(ARTS), d.arte, v => { d.arte = v; })), field('Peones', inp(d.meta, v => { d.meta = v; }, { type: 'number', min: '1', inputmode: 'numeric' }))]));
     else box.appendChild(field(d.tipo === 'otro' ? 'Qué quiere conseguir' : 'Nombre', inp(d.nombre, v => { d.nombre = v; }, { placeholder: d.tipo === 'familiar' ? 'El familiar' : d.tipo === 'objeto' ? 'El objeto' : '' })));
+    if (d.tipo !== 'arte' && d.tipo !== 'hab') box.appendChild(field('Dificultad (puntos de avance)', inp(d.dif, v => { d.dif = v; }, { type: 'number', min: '0', inputmode: 'numeric', placeholder: '20' }), 'Si la lleva un PNJ, la web le suma avance cada estación hasta llegar aquí.'));
     box.appendChild(field('Nota', inp(d.nota, v => { d.nota = v; }, { placeholder: 'Opcional' })));
   }
   draw();
@@ -136,7 +139,7 @@ function openObjetivo(pjId, id) {
   const close = openModal(ex ? 'Objetivo' : 'Nuevo objetivo', [field('Tipo', sel(TIPOS, d.tipo, v => { d.tipo = v; draw(); })), box], actions);
   save.addEventListener('click', async () => {
     if ((d.tipo === 'arte' && !d.arte) || (d.tipo === 'hab' && !String(d.nombre).trim())) { toast('Indica qué quiere subir.'); return; }
-    const o = { id: d.id, tipo: d.tipo, nombre: String(d.nombre || '').trim(), arte: d.arte || '', meta: numv(d.meta) || 0, nivel: numv(d.nivel) || 0, via: d.via || '', nota: String(d.nota || '').trim(), hecho: !!d.hecho };
+    const o = { id: d.id, tipo: d.tipo, nombre: String(d.nombre || '').trim(), arte: d.arte || '', meta: numv(d.meta) || 0, nivel: numv(d.nivel) || 0, via: d.via || '', nota: String(d.nota || '').trim(), hecho: !!d.hecho, dif: numv(d.dif) || 0, avance: numv(d.avance) || 0, hist: d.hist || [] };
     save.disabled = true;
     const ok = await guarda(pjId, ex ? lista.map(x => (x.id === id ? o : x)) : lista.concat([o]), 'Objetivo guardado');
     save.disabled = false;
@@ -163,7 +166,8 @@ function listaPropuestas(pjId, o, a, e) {
 function pjObjetivos(content, pjId) {
   const pj = S.pj[pjId], [a, e] = curSeason(), lista = objetivosDe(pj);
   content.appendChild(h('p', { class: 'sh-aside', text: 'Lo que el personaje quiere conseguir. Para el primero sin cumplir, la web propone qué hacer esta estación, con los PX de cada actividad.' }));
-  if (canWrite()) content.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn', onclick: () => openObjetivo(pjId) }, 'Añadir un objetivo')));
+  if (canWrite()) content.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn', onclick: () => openObjetivo(pjId) }, 'Añadir un objetivo'),
+    S.owner === true ? h('label', { class: 'fh' }, [h('input', { type: 'checkbox', checked: !!pj.pnj, onchange: async ev => { const v = ev.target.checked; if (await dbWrite(() => S.db.doc('personajes/' + pjId).update(stamp({ pnj: v })), v ? 'Lo lleva el máster: avanza solo' : 'Ya no avanza solo')) localPut('pj', pjId, Object.assign({}, S.pj[pjId], { pnj: v })); } }), ' Lo lleva el máster (PNJ): al pasar de estación la web propone su avance']) : null]));
   if (!lista.length) { content.appendChild(h('p', { class: 'note', text: 'Todavía no tiene objetivos.' })); return; }
   let activo = true;
   lista.forEach(o => {
@@ -192,4 +196,4 @@ function panelMaestro(a, e) {
   return h('section', { class: 'obj-panel' }, [h('h3', { text: 'Objetivos y propuestas' }), ...filas]);
 }
 
-export { objetivosDe, opciones, panelMaestro, pjObjetivos, progreso };
+export { guarda, objetivosDe, opciones, panelMaestro, pjObjetivos, progreso };

@@ -1,0 +1,41 @@
+/* Agencia de los PNJ: un personaje marcado «lo lleva el máster» (pj.pnj) con un objetivo sin cumplir avanza solo al pasar de estación.
+   - Objetivo de Arte o Habilidad: hace la mejor actividad propuesta (objetivos.js) y se le reparte su experiencia (dado de estrés si estudia vis).
+   - Cualquier otro: suma avance = (dado de estrés + Inteligencia + el mayor de sus Artes) ÷ 2 hacia la dificultad del objetivo.
+   Todo se propone en «Pasar a…» con una marca por PNJ; el máster quita lo que no quiera y, al reabrir el diálogo, se vuelve a tirar. */
+import { ARTS, fmt } from '../base.js';
+import { S } from './state.js';
+import { dbWrite, localPut, pjsSorted, stamp } from './core.js';
+import { artLvl, calc, entriesOf, numv, pjCar, sagaAura } from './rules.js';
+import { dadoEstres } from './envejecimiento.js';
+import { guarda, objetivosDe, opciones, progreso } from './objetivos.js';
+
+function propuestasPnj(a, e) {
+  const out = [];
+  pjsSorted(false).filter(p => p.pnj && !S.av[p._id + '--' + a + '-' + e]).forEach(p => {
+    const id = p._id, o = objetivosDe(p).find(x => !x.hecho && !progreso(id, x).hecho);
+    if (!o) return;
+    if (o.tipo === 'arte' || o.tipo === 'hab') {
+      const op = opciones(id, o, a, e).find(x => x.ok);
+      if (!op) return;
+      let px = op.px, nota = 'Avance automático del PNJ hacia su objetivo.';
+      if (op.dado) { const d = dadoEstres(); px = d.v + sagaAura(); nota += ' Dado ' + d.v + ' + aura ' + sagaAura() + '.'; }
+      px = Math.round(px);
+      out.push({ tag: 'PNJ', txt: p.nombre + ': ' + op.actividad + ' (+' + fmt(px) + ' px)', run: async () => {
+        const docId = id + '--' + a + '-' + e, doc = stamp({ pj: id, anio: a, est: e, tipo: op.tipo, actividad: op.actividad, reparto: [{ r: op.reparto[0].r, px: px }], nota: nota }, true);
+        const ok = await dbWrite(() => S.db.doc('avance/' + docId).set(doc), null);
+        if (ok) localPut('av', docId, doc);
+        return ok;
+      } });
+    } else {
+      const c = calc(S.pj[id], entriesOf(id)), mejor = Math.max(0, ...ARTS.map(x => artLvl(c.arts[x] || 0)));
+      const d = dadoEstres(), gan = Math.max(0, Math.floor((d.v + numv(pjCar(p).Inteligencia) + mejor) / 2));
+      const dif = numv(o.dif) || 20, nuevo = (numv(o.avance) || 0) + gan, hecho = nuevo >= dif;
+      out.push({ tag: 'PNJ', txt: p.nombre + ': avanza «' + (o.nombre || o.tipo) + '» +' + gan + ' (dado ' + d.v + ') → ' + Math.min(nuevo, dif) + ' de ' + dif + (hecho ? ' · lo cumple' : ''), run: () => {
+        const lista = objetivosDe(S.pj[id]).map(x => (x.id === o.id ? Object.assign({}, x, { avance: nuevo, dif: dif, hecho: hecho, hist: (x.hist || []).concat([{ a: a, e: e, dado: d.v, gan: gan }]) }) : x));
+        return guarda(id, lista, null);
+      } });
+    }
+  });
+  return out;
+}
+export { propuestasPnj };

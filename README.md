@@ -52,6 +52,7 @@ js/app/               la aplicación, en módulos de JavaScript (ES modules):
   guias.js              las guías de hechizos como datos (efecto, nivel, texto por Técnica y Forma), magnitudes, etiquetas
   generador.js          el generador de hechizos y la ayuda rápida de las guías
   saga/generadores.js   los generadores de la biblioteca (libros) y del laboratorio
+  saga/agencia.js       los PNJ (pj.pnj) avanzan solos hacia su objetivo al pasar de estación
   saga/objetivos.js     los objetivos de los personajes y la propuesta de actividades de estación
   saga/estacion.js      «Pasar a…»: pendientes de la estación y movimientos de vis y tesorería propuestos solos
   saga/envejecimiento.js  el envejecimiento de invierno: tirada, Puntos de Envejecimiento, Decrepitud, Ritual de Longevidad
