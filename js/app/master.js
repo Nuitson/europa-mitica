@@ -23,7 +23,7 @@ import { ritualesSec } from './saga/rituales.js';
    de personalidad, virtudes y defectos de cualquier personaje, y sus hechizos con el aura elegida. */
 const MST = { tipo: null, nivel: null, lugar: null, redraw: null };
 
-const M_TABS = [['escena', 'Escena'], ['galeria', 'Galería de la sesión'], ['tribunales', 'Tribunales'], ['formulas', 'Fórmulas'], ['saga', 'La saga en la web'], ['homebrew', 'Homebrew'], ['libros', 'Libros', 'dev']];
+const M_TABS = [['escena', 'Escena'], ['galeria', 'Galería de la sesión'], ['tribunales', 'Tribunales'], ['formulas', 'Fórmulas'],  ['libros', 'Libros', 'dev']];
 /* «dev»: only for the developers of the web (accounts with the administrator level) */
 const isDev = () => !!(window.EM_WEB && window.EM_WEB.user && window.EM_WEB.user.admin);
 const mTabs = () => M_TABS.filter(t => t[2] !== 'dev' || isDev());
@@ -39,7 +39,7 @@ function viewMaster(tab, sub) {
   if (S.owner === true) {
     const tabs = h('div', { class: 'tabs', role: 'navigation', 'aria-label': 'Pestañas de la pantalla del máster' },
       mTabs().map(([k, t]) => h('a', { class: 'tab', href: k === 'escena' ? '#master' : '#master--' + k, 'aria-current': k === cur ? 'page' : null,
-        text: t + (k === 'homebrew' && hbCount() ? ' · ' + hbCount() : '') })));
+        text: t })));
     page.appendChild(h('div', { class: 'tabs-wrap' }, tabs));
     scrollHint(tabs, tabs.querySelector('[aria-current="page"]'));
   }
@@ -53,9 +53,7 @@ function viewMaster(tab, sub) {
   // the rituals the players picked, waiting for approval (saga/rituales.js)
   const rit = ritualesSec();
   if (rit) content.appendChild(rit);
-  if (cur === 'saga') { content.appendChild(contabilidadSec()); content.appendChild(masterWeb()); return; }
   if (cur === 'galeria') { viewGaleria(content, sub); return; }
-  if (cur === 'homebrew') { content.appendChild(masterHomebrew()); content.appendChild(masterHbContent()); return; }
   if (cur === 'libros') { content.appendChild(masterLibros()); return; }
   if (cur === 'tribunales') { content.appendChild(masterTribunales()); return; }
   if (cur === 'formulas') { content.appendChild(masterFormulas()); return; }
@@ -64,6 +62,34 @@ function viewMaster(tab, sub) {
   // the scene's aura on the left, the day and its sky on the right; each folds away
   content.appendChild(h('div', { class: 'm-duo' }, [foldable(masterAura(), 'aura'), foldable(masterFecha(), 'fecha')]));
   content.appendChild(masterPjs());
+}
+
+/* ---------- OPCIONES: lo que se ajusta de la saga y casi nunca cambia (solo el máster): sus miembros, la invitación y las copias de
+   seguridad, la contabilidad de la alianza y las reglas caseras con el material de blogs */
+const O_TABS = [['saga', 'Miembros y copias'], ['contabilidad', 'Contabilidad'], ['homebrew', 'Homebrew']];
+function viewOpciones(tab) {
+  page.innerHTML = '';
+  page.appendChild(sagaCrumbs([['Opciones', null]]));
+  page.appendChild(h('h1', { class: 'doc-title', text: 'Opciones' }));
+  document.title = 'Opciones — Europa Mítica';
+  const cur = O_TABS.some(t => t[0] === tab) ? tab : 'saga';
+  if (S.owner === true) {
+    const tabs = h('div', { class: 'tabs', role: 'navigation', 'aria-label': 'Pestañas de las opciones' },
+      O_TABS.map(([k, t]) => h('a', { class: 'tab', href: k === 'saga' ? '#opciones' : '#opciones--' + k, 'aria-current': k === cur ? 'page' : null,
+        text: t + (k === 'homebrew' && hbCount() ? ' · ' + hbCount() : '') })));
+    page.appendChild(h('div', { class: 'tabs-wrap' }, tabs));
+    scrollHint(tabs, tabs.querySelector('[aria-current="page"]'));
+  }
+  const content = h('div', { class: 'content fx' });
+  page.appendChild(content);
+  const note = statusNote(); if (note) content.appendChild(note);
+  if (S.owner !== true) {
+    content.appendChild(h('p', { class: 'note', text: window.EM_WEB.offline ? 'Sin conexión: las opciones de la saga necesitan el servidor.' : S.owner == null && S.db ? 'Comprobando quién eres…' : 'Las opciones de la saga son solo del máster.' }));
+    return;
+  }
+  if (cur === 'saga') content.appendChild(masterWeb());
+  else if (cur === 'contabilidad') content.appendChild(contabilidadSec());
+  else { content.appendChild(masterHomebrew()); content.appendChild(masterHbContent()); }
 }
 
 /* a section that folds away: the button by its heading hides the rest, and this browser remembers it */
@@ -503,7 +529,7 @@ function masterCard(p, compact) {
    The saga's members, who plays each character (and deleting one), a backup copy and importing one. */
 function masterWeb() {
   const W = window.EM_WEB;
-  const sec = h('section', { class: 'm-sec m-web', 'aria-labelledby': 'm-web-h' }, [h('h2', { class: 'm-h', id: 'm-web-h', text: 'La saga en la web' })]);
+  const sec = h('section', { class: 'm-sec m-web', 'aria-labelledby': 'm-web-h' }, [h('h2', { class: 'm-h', id: 'm-web-h', text: 'Miembros y copias de seguridad' })]);
   const s = W.saga;
   sec.appendChild(h('p', { class: 'doc-blurb', text: 'Los datos de la ' + s.nombre + ' se guardan en la base de datos de la web.' }));
 
@@ -679,4 +705,4 @@ async function eliminarSaga(W, s) {
   });
 }
 
-export { viewMaster };
+export { viewMaster, viewOpciones };

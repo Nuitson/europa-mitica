@@ -378,7 +378,7 @@ function viewFinanzas(content, f, vt) {
   const modo = contabilidad();
   const saldo0 = (movimientos(f).slice(-1)[0] || { saldo: 0 }).saldo;
   content.appendChild(h('p', { class: 'fh cont-aviso' }, [h('b', { text: 'Contabilidad: ' + MODOS.find(m => m[0] === modo)[1] + '. ' }),
-    document.createTextNode(S.owner === true ? 'Se cambia en la pantalla del máster, pestaña «La saga en la web».' : 'La elige el máster.')]));
+    document.createTextNode(S.owner === true ? 'Se cambia en la página «Opciones», pestaña «Contabilidad».' : 'La elige el máster.')]));
   // without accounting: only the treasury, and the surpluses or deficits the storyguide puts in
   if (modo === 'ninguna') {
     content.appendChild(R.stats({ items: [{ l: 'Tesorería', v: libras(saldo0), s: unidad('libras') }] }));

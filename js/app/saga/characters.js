@@ -16,7 +16,7 @@ import { labSummary } from './library.js';
 import { pjLab } from './laboratory.js';
 import { viewAlianza, viewArmeria } from './covenant.js';
 import { viewCronica } from './cronica.js';
-import { viewMaster } from '../master.js';
+import { viewMaster, viewOpciones } from '../master.js';
 import { viewCov, viewHb } from './hbview.js';
 import { castCar, castCarTxt } from './homebrew.js';
 import { spellDiseno, spellInfo, vdInfo } from '../info.js';
@@ -809,6 +809,9 @@ function sagaRoute(raw) {
   if (raw === 'armeria') { viewArmeria(); return true; }
   if (raw === 'cronica') { viewCronica(); return true; }
   if (raw.startsWith('alianza--')) { const p = raw.split('--'); viewAlianza(p[1], p[2]); return true; }
+  if (raw === 'opciones' || raw.startsWith('opciones--')) { viewOpciones(raw.split('--')[1]); return true; }
+  // the old tabs of the master's screen moved to the options
+  if (raw === 'master--saga' || raw === 'master--homebrew') { location.replace('#opciones' + (raw === 'master--homebrew' ? '--homebrew' : '')); return true; }
   if (raw === 'master' || raw.startsWith('master--')) { viewMaster(raw.split('--')[1], raw.split('--').slice(2).join('--')); return true; }
   if (raw === 'hb' || raw.startsWith('hb--')) { const p = raw.split('--'); viewHb(p[1], p[2]); return true; }
   if (raw.startsWith('hbal--')) { const p = raw.split('--'); viewCov(p[1], p[2]); return true; }

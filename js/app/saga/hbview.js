@@ -1,5 +1,5 @@
 /* El material homebrew de blogs en la web: la lista de lo activo (#hb), cada grupo de tipo y autor (#hb--grupo)
-   y cada entrada (#hb--grupo--id). Los grupos se activan en la pestaña «Homebrew» de la pantalla del máster;
+   y cada entrada (#hb--grupo--id). Los grupos se activan en la pestaña «Homebrew» de las Opciones;
    quien no es máster solo ve los activos. */
 import { esc, h, R, scrollHint } from '../base.js';
 import { renderBlocks } from '../blocks.js';
@@ -120,7 +120,7 @@ function hbIndex() {
   const content = h('div', { class: 'content fx' });
   page.appendChild(content);
   const own = S.owner === true, list = own ? hbGroups() : hbActive();
-  content.appendChild(h('p', { class: 'doc-blurb', text: 'Material fanmade de blogs de Ars Magica, por tipo y autor. ' + (own ? 'Actívalo en la pestaña «Homebrew» de la pantalla del máster para que lo vean los jugadores.' : 'El máster decide qué se usa en la saga.') }));
+  content.appendChild(h('p', { class: 'doc-blurb', text: 'Material fanmade de blogs de Ars Magica, por tipo y autor. ' + (own ? 'Actívalo en «Opciones», pestaña «Homebrew», para que lo vean los jugadores.' : 'El máster decide qué se usa en la saga.') }));
   if (!list.length) { content.appendChild(h('p', { class: 'note', text: 'No hay material homebrew activo en la saga.' })); return; }
   content.appendChild(hbThanks(list.map(g => ({ autor: g.autor, blog: (g.blogs || [])[0] }))));
   const grid = h('div', { class: 'docs' });
