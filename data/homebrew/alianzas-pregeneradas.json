@@ -1,0 +1,1024 @@
+{
+ "v": 1,
+ "nota": "Alianzas de los blogs del homebrew pasadas al formato de las situaciones de «Alianzas» (data/alianza.json): nombre, descripción y Ventajas y Trabas con los id del libro. Salen en «Alianza pregenerada» cuando el máster activa alguno de sus grupos (hb). falta: lo que no traen los textos que tiene la web; deducido: valores que el texto no dice.",
+ "alianzas": [
+  {
+   "k": "nummularia",
+   "n": "Nummularia",
+   "serie": "Noviembre Hermético 2024",
+   "hb": [
+    "alianzas-kuni-mizomura",
+    "alianzas-teotimus"
+   ],
+   "tribunal": "Roma (en la frontera con Normandía y los Grandes Alpes)",
+   "fundada": 1210,
+   "estacion": "Primavera",
+   "lugar": "Un vado del alto Ródano, en los Alpes",
+   "d": "Alianza joven de dos magi Mercere, Heinrich y Pravum, disfrazada de casa de peajes junto a un vado del alto Ródano, a caballo de tres Tribunales. Quieren que sea paso obligado de los Boinas Rojas que cruzan los Alpes.",
+   "vt": [
+    {
+     "id": "casa-mercer-t3",
+     "x": 1
+    },
+    {
+     "id": "vado-t1",
+     "x": 1,
+     "nota": "las casas de peaje a ambos lados del río"
+    },
+    {
+     "id": "frontera-del-tribunal-t3",
+     "x": 1,
+     "nota": "Roma, Normandía y los Grandes Alpes"
+    },
+    {
+     "id": "espias-t1",
+     "x": 1,
+     "nota": "Massimo, capitán de la turba, espía de Génova"
+    }
+   ],
+   "falta": [
+    "Ventajas",
+    "Fuentes de vis",
+    "Objetos encantados"
+   ],
+   "fuentes": [
+    {
+     "p": "Trabas",
+     "n": "Nummularia. Trabas",
+     "a": "Kuni Mizomura",
+     "b": "La Atalaya de Mizomura (La Leprosería Tytalus)",
+     "url": "https://laatalayademizomura.wordpress.com/2024/11/02/nummularia-trabas/"
+    },
+    {
+     "p": "Recursos",
+     "n": "Nummularia. Recursos",
+     "a": "Kuni Mizomura",
+     "b": "La Atalaya de Mizomura (La Leprosería Tytalus)",
+     "url": "https://laatalayademizomura.wordpress.com/2024/11/05/nummularia-recursos/"
+    },
+    {
+     "p": "Magi",
+     "n": "Nummularia. Magi",
+     "a": "Kuni Mizomura",
+     "b": "La Atalaya de Mizomura (La Leprosería Tytalus)",
+     "url": "https://laatalayademizomura.wordpress.com/2024/11/08/nummularia-magi/"
+    },
+    {
+     "p": "Descripción",
+     "n": "Nummularia",
+     "a": "Teotimus",
+     "b": "Ars Rolica",
+     "url": "https://arsrolica.wordpress.com/2024/11/01/noviembre-hermetico-i-nummularia/"
+    },
+    {
+     "p": "Hechizos y biblioteca",
+     "n": "Nummularia, hechizos y biblioteca",
+     "a": "Teotimus",
+     "b": "Ars Rolica",
+     "url": "https://arsrolica.wordpress.com/2024/11/04/noviembre-hermetico-iv-nummularia-hechizos-y-biblioteca/"
+    },
+    {
+     "p": "Especialistas",
+     "n": "Nummularia, especialistas",
+     "a": "Teotimus",
+     "b": "Ars Rolica",
+     "url": "https://arsrolica.wordpress.com/2024/11/07/noviembre-hermetico-vii-nummularia-especialistas/"
+    },
+    {
+     "p": "Compañeros y grogs",
+     "n": "Nummularia, compañeros y grogs",
+     "a": "Teotimus",
+     "b": "Ars Rolica",
+     "url": "https://arsrolica.wordpress.com/2024/11/10/noviembre-hermetico-x-nummularia-companeros-y-grogs/"
+    }
+   ]
+  },
+  {
+   "k": "wanilia",
+   "n": "Wanilia",
+   "serie": "Noviembre Hermético 2024",
+   "hb": [
+    "alianzas-kuni-mizomura",
+    "alianzas-teotimus"
+   ],
+   "lugar": "Un bosque junto a los estanques de Vaccarès y des Aulnes (la Camarga)",
+   "d": "Alianza recién fundada por Ianola de Bonisagus, Darius de Flambeau y Flop ex Miscellanea en un bosque junto a las lagunas de la Camarga. Brisas y fuentes de agua dulce y salada le dan un aura alta (5) y un ambiente saludable; en el bosque vive una gran sierpe y el hermano del barón quiere echarlos.",
+   "vt": [
+    {
+     "id": "ambiente-saludable-v1",
+     "x": 1
+    },
+    {
+     "id": "aura-v1",
+     "x": 2,
+     "nota": "aura 5"
+    },
+    {
+     "id": "comunidad-unida-v1",
+     "x": 1
+    },
+    {
+     "id": "recursos-secretos-v1",
+     "x": 1,
+     "nota": "vis dedicada de Creo Animal y Muto Aquam"
+    },
+    {
+     "id": "derecho-a-vis-v1",
+     "x": 1
+    },
+    {
+     "id": "monstruo-t1",
+     "x": 1,
+     "nota": "una enorme sierpe en lo hondo del bosque"
+    },
+    {
+     "id": "rival-t1",
+     "x": 1,
+     "nota": "el infante Ludo, hermano del barón"
+    },
+    {
+     "id": "iglesia-domestica-t1",
+     "x": 1
+    },
+    {
+     "id": "tierras-enajenables-t1",
+     "x": 1
+    },
+    {
+     "id": "lugar-de-acogida-t1",
+     "x": 1
+    }
+   ],
+   "falta": [
+    "Descripción",
+    "Hechizos y biblioteca",
+    "Especialistas",
+    "Compañeros y grogs"
+   ],
+   "deducido": [
+    "Monstruo: Menor (la sierpe vive «en lo más profundo del bosque», cerca y no dentro de la alianza).",
+    "Rival: Menor (el infante Ludo no puede actuar abiertamente porque lo frena su hermano).",
+    "Así no quedan compensadas: Ventajas 6, Trabas 5. Con el Monstruo Mayor serían 6 y 7."
+   ],
+   "fuentes": [
+    {
+     "p": "Ventajas",
+     "n": "Wanilia. Ventajas",
+     "a": "Kuni Mizomura",
+     "b": "La Atalaya de Mizomura (La Leprosería Tytalus)",
+     "url": "https://laatalayademizomura.wordpress.com/2024/11/03/villa-vanilla-ventajas/"
+    },
+    {
+     "p": "Fuentes de vis",
+     "n": "Wanilia. Fuentes de vis",
+     "a": "Kuni Mizomura",
+     "b": "La Atalaya de Mizomura (La Leprosería Tytalus)",
+     "url": "https://laatalayademizomura.wordpress.com/2024/11/06/wanilia-fuentes-de-vis/"
+    },
+    {
+     "p": "Objetos encantados",
+     "n": "Wanilia. Objetos encantados",
+     "a": "Kuni Mizomura",
+     "b": "La Atalaya de Mizomura (La Leprosería Tytalus)",
+     "url": "https://laatalayademizomura.wordpress.com/2024/11/09/wanilia-objetos-encantados/"
+    },
+    {
+     "p": "Trabas",
+     "n": "Wanilia, trabas",
+     "a": "Teotimus",
+     "b": "Ars Rolica",
+     "url": "https://arsrolica.wordpress.com/2024/11/02/noviembre-hermetico-ii-wanilia-trabas/"
+    },
+    {
+     "p": "Recursos",
+     "n": "Wanilia, recursos",
+     "a": "Teotimus",
+     "b": "Ars Rolica",
+     "url": "https://arsrolica.wordpress.com/2024/11/05/noviembre-hermetico-v-wanilia-recursos/"
+    },
+    {
+     "p": "Magi",
+     "n": "Wanilia, magi",
+     "a": "Teotimus",
+     "b": "Ars Rolica",
+     "url": "https://arsrolica.wordpress.com/2024/11/08/noviembre-hermetico-viii-wanilia-magi/"
+    }
+   ]
+  },
+  {
+   "k": "audentes-fortuna",
+   "n": "Audentes Fortuna",
+   "serie": "Noviembre Hermético 2024",
+   "hb": [
+    "alianzas-kuni-mizomura",
+    "alianzas-teotimus"
+   ],
+   "tribunal": "¿África? (fuera de los Tribunales)",
+   "fundada": 1225,
+   "estacion": "Primavera",
+   "lugar": "Un opidio en la frontera africana, al sur del Estrecho",
+   "d": "Cuatro magi (Gimmi ex Jerbiton, la sahira Umm al-Kirām, Baal ex Merinita y Danāʾ al-Verditiyya) se instalan en África en 1225, el año en que expira el pacto con los sahirs que hacía del Estrecho la frontera sur de la Orden durante trescientos años.",
+   "vt": [
+    {
+     "id": "acceso-complicado-v1",
+     "x": 1
+    },
+    {
+     "id": "criminales-v1",
+     "x": 1
+    },
+    {
+     "id": "autonomia-v3",
+     "x": 1
+    },
+    {
+     "id": "portal-mistico-v1",
+     "x": 1
+    }
+   ],
+   "falta": [
+    "Trabas",
+    "Recursos",
+    "Magi"
+   ],
+   "fuentes": [
+    {
+     "p": "Descripción",
+     "n": "Audentes Fortuna. Opidio en la frontera africana",
+     "a": "Kuni Mizomura",
+     "b": "La Atalaya de Mizomura (La Leprosería Tytalus)",
+     "url": "https://laatalayademizomura.wordpress.com/2024/11/01/audentes-fortuna-opidio-en-la-frontera-africana/"
+    },
+    {
+     "p": "Hechizos y biblioteca",
+     "n": "Audentes Fortuna. Hechizos necesarios/Biblioteca",
+     "a": "Kuni Mizomura",
+     "b": "La Atalaya de Mizomura (La Leprosería Tytalus)",
+     "url": "https://laatalayademizomura.wordpress.com/2024/11/04/audentes-fortuna-hechizos-necesarios-biblioteca/"
+    },
+    {
+     "p": "Especialistas",
+     "n": "Audentes Fortuna. Especialistas",
+     "a": "Kuni Mizomura",
+     "b": "La Atalaya de Mizomura (La Leprosería Tytalus)",
+     "url": "https://laatalayademizomura.wordpress.com/2024/11/07/audentes-fortuna-especialistas/"
+    },
+    {
+     "p": "Compañeros y grogs",
+     "n": "Audentes Fortuna. Compañeros y Grogs",
+     "a": "Kuni Mizomura",
+     "b": "La Atalaya de Mizomura (La Leprosería Tytalus)",
+     "url": "https://laatalayademizomura.wordpress.com/2024/11/10/audentes-fortuna-companeros-y-grogs/"
+    },
+    {
+     "p": "Ventajas",
+     "n": "Audentes Fortuna, ventajas",
+     "a": "Teotimus",
+     "b": "Ars Rolica",
+     "url": "https://arsrolica.wordpress.com/2024/11/03/noviembre-hermetico-iii-audentes-fortuna-ventajas/"
+    },
+    {
+     "p": "Fuentes de vis",
+     "n": "Audentes Fortuna, fuentes de vis",
+     "a": "Teotimus",
+     "b": "Ars Rolica",
+     "url": "https://arsrolica.wordpress.com/2024/11/06/noviembre-hermetico-vi-audentes-fortuna-fuentes-de-vis/"
+    },
+    {
+     "p": "Objetos encantados",
+     "n": "Audentes Fortuna, objetos encantados",
+     "a": "Teotimus",
+     "b": "Ars Rolica",
+     "url": "https://arsrolica.wordpress.com/2024/11/09/noviembre-hermetico-ix-audentes-fortuna-objetos-encantados/"
+    }
+   ]
+  },
+  {
+   "k": "ferox-domus",
+   "n": "Ferox Domus",
+   "serie": "Noviembre Hermético 2024",
+   "hb": [
+    "alianzas-kuni-mizomura",
+    "alianzas-teotimus"
+   ],
+   "tribunal": "Transilvania",
+   "fundada": 1145,
+   "estacion": "Verano",
+   "lugar": "Unas cavernas de los Cárpatos donde vivió un dragón negro",
+   "d": "Oppidum de la Casa Tremere en los Cárpatos, fundado por el hoplita Improbus Venator en la antigua guarida de un dragón negro, como base para cazar las criaturas mágicas de las montañas y sacar de ellas vis. Atrae a magi de todo el Tribunal en busca de aventura.",
+   "vt": [
+    {
+     "id": "informidad-pautada-t1",
+     "x": 1
+    },
+    {
+     "id": "habitantes-informes-t1",
+     "x": 1
+    },
+    {
+     "id": "rival-t3",
+     "x": 1,
+     "nota": "Strażnicy Zmarłych"
+    },
+    {
+     "id": "sala-capitular-t3",
+     "x": 1,
+     "nota": "de la Casa Tremere"
+    }
+   ],
+   "falta": [
+    "Ventajas",
+    "Fuentes de vis",
+    "Objetos encantados"
+   ],
+   "deducido": [
+    "Rival: Mayor (es otra alianza, Strażnicy Zmarłych, fundada para desmantelarla)."
+   ],
+   "fuentes": [
+    {
+     "p": "Trabas",
+     "n": "Ferox Domus. Trabas",
+     "a": "Kuni Mizomura",
+     "b": "La Atalaya de Mizomura (La Leprosería Tytalus)",
+     "url": "https://laatalayademizomura.wordpress.com/2024/11/12/ferox-domus-trabas/"
+    },
+    {
+     "p": "Recursos",
+     "n": "Ferox Domus. Recursos",
+     "a": "Kuni Mizomura",
+     "b": "La Atalaya de Mizomura (La Leprosería Tytalus)",
+     "url": "https://laatalayademizomura.wordpress.com/2024/11/15/ferox-domus-recursos/"
+    },
+    {
+     "p": "Magi",
+     "n": "Ferox Domus. Magi",
+     "a": "Kuni Mizomura",
+     "b": "La Atalaya de Mizomura (La Leprosería Tytalus)",
+     "url": "https://laatalayademizomura.wordpress.com/2024/11/18/ferox-domus-magi/"
+    },
+    {
+     "p": "Descripción",
+     "n": "Ferox Domus",
+     "a": "Teotimus",
+     "b": "Ars Rolica",
+     "url": "https://arsrolica.wordpress.com/2024/11/11/noviembre-hermetico-xi-ferox-domus/"
+    },
+    {
+     "p": "Hechizos y biblioteca",
+     "n": "Ferox Domus, hechizos y biblioteca",
+     "a": "Teotimus",
+     "b": "Ars Rolica",
+     "url": "https://arsrolica.wordpress.com/2024/11/14/noviembre-hermetico-xiv-ferox-domus-hechizos-y-biblioteca/"
+    },
+    {
+     "p": "Especialistas",
+     "n": "Ferox Domus, especialistas",
+     "a": "Teotimus",
+     "b": "Ars Rolica",
+     "url": "https://arsrolica.wordpress.com/2024/11/17/noviembre-hermetico-xvii-ferox-domus-especialistas/"
+    },
+    {
+     "p": "Compañeros y grogs",
+     "n": "Ferox Domus, compañeros y grogs",
+     "a": "Teotimus",
+     "b": "Ars Rolica",
+     "url": "https://arsrolica.wordpress.com/2024/11/20/noviembre-hermetico-xx-ferox-domus-companeros-y-grogs/"
+    }
+   ]
+  },
+  {
+   "k": "nausicoikos",
+   "n": "Nausicoíkos",
+   "serie": "Noviembre Hermético 2024",
+   "hb": [
+    "alianzas-kuni-mizomura",
+    "alianzas-teotimus"
+   ],
+   "lugar": "Las islas Eolias",
+   "d": "Alianza de la Casa Jerbiton en las islas Eolias, fundada por Alcinoo y Arete en un lugar bellísimo pero sin aura. Es inmensamente rica gracias al comercio mundano y hermético, se gobierna por sufragio y guarda un secreto oscuro.",
+   "vt": [
+    {
+     "id": "entorno-pintoresco-v1",
+     "x": 1
+    },
+    {
+     "id": "ambiente-saludable-v1",
+     "x": 1
+    },
+    {
+     "id": "habitantes-leales-v1",
+     "x": 1
+    },
+    {
+     "id": "acceso-complicado-v1",
+     "x": 1
+    },
+    {
+     "id": "riquezas-v3",
+     "x": 1,
+     "nota": "comercio: fuente de ingresos Legendaria"
+    },
+    {
+     "id": "habitantes-cultos-v1",
+     "x": 1
+    },
+    {
+     "id": "informadores-v1",
+     "x": 1
+    },
+    {
+     "id": "sin-aura-t3",
+     "x": 1
+    },
+    {
+     "id": "alianza-de-la-casa-hermetica-t1",
+     "x": 1,
+     "nota": "Jerbiton"
+    },
+    {
+     "id": "politica-mundana-t3",
+     "x": 1
+    },
+    {
+     "id": "sufragio-t1",
+     "x": 1
+    },
+    {
+     "id": "secreto-oscuro-t1",
+     "x": 1
+    }
+   ],
+   "falta": [
+    "Descripción",
+    "Hechizos y biblioteca",
+    "Especialistas",
+    "Compañeros y grogs"
+   ],
+   "deducido": [
+    "Riquezas: Mayor (el texto habla de riquezas «inmensas» y de una fuente de ingresos Legendaria de Comercio).",
+    "«Casa Jerbiton» es la Traba «Alianza de la (Casa Hermética)», con la nota Jerbiton."
+   ],
+   "fuentes": [
+    {
+     "p": "Ventajas",
+     "n": "Nausicoíkos. Ventajas",
+     "a": "Kuni Mizomura",
+     "b": "La Atalaya de Mizomura (La Leprosería Tytalus)",
+     "url": "https://laatalayademizomura.wordpress.com/2024/11/13/nausicoikos-ventajas/"
+    },
+    {
+     "p": "Fuentes de vis",
+     "n": "Nausicoíkos. Fuentes de vis",
+     "a": "Kuni Mizomura",
+     "b": "La Atalaya de Mizomura (La Leprosería Tytalus)",
+     "url": "https://laatalayademizomura.wordpress.com/2024/11/16/nausicoikos-fuentes-de-vis/"
+    },
+    {
+     "p": "Objetos encantados",
+     "n": "Nausicoíkos. Objetos encantados",
+     "a": "Kuni Mizomura",
+     "b": "La Atalaya de Mizomura (La Leprosería Tytalus)",
+     "url": "https://laatalayademizomura.wordpress.com/2024/11/19/nausicoikos-objetos-encantados/"
+    },
+    {
+     "p": "Trabas",
+     "n": "Nausicoíkos, trabas",
+     "a": "Teotimus",
+     "b": "Ars Rolica",
+     "url": "https://arsrolica.wordpress.com/2024/11/12/noviembre-hermetico-xii-nausicoikos-trabas/"
+    },
+    {
+     "p": "Recursos",
+     "n": "Nausicoíkos, recursos",
+     "a": "Teotimus",
+     "b": "Ars Rolica",
+     "url": "https://arsrolica.wordpress.com/2024/11/15/noviembre-hermetico-xv-nausicoikos-recursos/"
+    },
+    {
+     "p": "Magi",
+     "n": "Nausicoíkos, magi",
+     "a": "Teotimus",
+     "b": "Ars Rolica",
+     "url": "https://arsrolica.wordpress.com/2024/11/18/noviembre-hermetico-xviii-nausicoikos-magi/"
+    }
+   ]
+  },
+  {
+   "k": "straznicy-zmarlych",
+   "n": "Strażnicy Zmarłych",
+   "serie": "Noviembre Hermético 2024",
+   "hb": [
+    "alianzas-kuni-mizomura",
+    "alianzas-teotimus"
+   ],
+   "tribunal": "Novgorod",
+   "fundada": 1160,
+   "estacion": "Verano",
+   "lugar": "Los pantanos de turba de Polesia, cerca de Lublin",
+   "d": "Refugio para los animales tocados por el reino mágico en los pantanos de Polesia, fundado por Orłosęp ex Bjornaer para oponerse a la caza de bestias de Ferox Domus, con Protervo ex Verditius, que estudia a los muertos, y una farmacopea. Su aura es 4 e inmensa.",
+   "vt": [
+    {
+     "id": "inmunidad-v1",
+     "x": 1,
+     "nota": "a las enfermedades menores"
+    },
+    {
+     "id": "maldicion-beneficiosa-v1",
+     "x": 1,
+     "nota": "la piel se endurece como el cuero"
+    },
+    {
+     "id": "aislamiento-v1",
+     "x": 1
+    },
+    {
+     "id": "comunidad-unida-v1",
+     "x": 1
+    },
+    {
+     "id": "anarquia-v1",
+     "x": 1
+    },
+    {
+     "id": "aliados-misticos-v3",
+     "x": 1
+    },
+    {
+     "id": "aura-v1",
+     "x": 1,
+     "nota": "aura 4"
+    },
+    {
+     "id": "aura-inmensa-v1",
+     "x": 1
+    }
+   ],
+   "falta": [
+    "Trabas",
+    "Recursos",
+    "Magi"
+   ],
+   "deducido": [
+    "Inmunidad: Menor (solo a enfermedades menores, sin Defectos ligados)."
+   ],
+   "fuentes": [
+    {
+     "p": "Descripción",
+     "n": "Strażnicy zmarłych. Descripción-resumen",
+     "a": "Kuni Mizomura",
+     "b": "La Atalaya de Mizomura (La Leprosería Tytalus)",
+     "url": "https://laatalayademizomura.wordpress.com/2024/11/11/straznicy-zmarlych-descripcion-resumen/"
+    },
+    {
+     "p": "Hechizos y biblioteca",
+     "n": "Strażnicy zmarłych. Hechizos necesarios/Biblioteca",
+     "a": "Kuni Mizomura",
+     "b": "La Atalaya de Mizomura (La Leprosería Tytalus)",
+     "url": "https://laatalayademizomura.wordpress.com/2024/11/14/straznicy-zmarlych-hechizos-necesarios-biblioteca/"
+    },
+    {
+     "p": "Especialistas",
+     "n": "Strażnicy zmarłych. Especialistas",
+     "a": "Kuni Mizomura",
+     "b": "La Atalaya de Mizomura (La Leprosería Tytalus)",
+     "url": "https://laatalayademizomura.wordpress.com/2024/11/17/straznicy-zmarlych-especialistas/"
+    },
+    {
+     "p": "Compañeros y grogs",
+     "n": "Strażnicy zmarłych. Compañeros y Grogs",
+     "a": "Kuni Mizomura",
+     "b": "La Atalaya de Mizomura (La Leprosería Tytalus)",
+     "url": "https://laatalayademizomura.wordpress.com/2024/11/20/straznicy-zmarlych-companeros-y-grogs/"
+    },
+    {
+     "p": "Ventajas",
+     "n": "Strażnicy Zmarłych, ventajas",
+     "a": "Teotimus",
+     "b": "Ars Rolica",
+     "url": "https://arsrolica.wordpress.com/2024/11/13/noviembre-hermetico-xiii-straznicy-zmarlych-ventajas/"
+    },
+    {
+     "p": "Fuentes de vis",
+     "n": "Strażnicy Zmarłych, fuentes de vis",
+     "a": "Teotimus",
+     "b": "Ars Rolica",
+     "url": "https://arsrolica.wordpress.com/2024/11/16/noviembre-hermetico-xvi-straznicy-zmarlych-fuentes-de-vis/"
+    },
+    {
+     "p": "Objetos encantados",
+     "n": "Strażnicy Zmarłych, objetos encantados",
+     "a": "Teotimus",
+     "b": "Ars Rolica",
+     "url": "https://arsrolica.wordpress.com/2024/11/19/noviembre-hermetico-xix-straznicy-zmarlych-objetos-encantados/"
+    }
+   ]
+  },
+  {
+   "k": "melkonius",
+   "n": "Melkonius",
+   "serie": "Noviembre Hermético 2024",
+   "hb": [
+    "alianzas-kuni-mizomura",
+    "alianzas-teotimus"
+   ],
+   "tribunal": "Normandía",
+   "fundada": 908,
+   "estacion": "Invierno",
+   "lugar": "Las ruinas de un templo de Ogmios, en lo más recóndito de Bretaña",
+   "d": "Antigua alianza (antes Mons Arcanorum) en las ruinas de un templo de Ogmios en Bretaña, fundada por dos magae Diedne y Timorus de Bonisagus, atraídos por sus inscripciones ogham. Hoy es una casa de retiro ruinosa, infame y embrujada.",
+   "vt": [
+    {
+     "id": "infame-t1",
+     "x": 1
+    },
+    {
+     "id": "ruinosa-t1",
+     "x": 1
+    },
+    {
+     "id": "casa-de-retiro-t1",
+     "x": 1
+    },
+    {
+     "id": "paganos-t3",
+     "x": 1
+    },
+    {
+     "id": "templo-caido-t1",
+     "x": 1,
+     "nota": "el templo de Ogmios"
+    },
+    {
+     "id": "embrujada-t1",
+     "x": 1
+    }
+   ],
+   "falta": [
+    "Ventajas",
+    "Fuentes de vis",
+    "Objetos encantados"
+   ],
+   "fuentes": [
+    {
+     "p": "Trabas",
+     "n": "Melkonius. Trabas",
+     "a": "Kuni Mizomura",
+     "b": "La Atalaya de Mizomura (La Leprosería Tytalus)",
+     "url": "https://laatalayademizomura.wordpress.com/2024/11/22/melkonius-trabas/"
+    },
+    {
+     "p": "Recursos",
+     "n": "Melkonius. Recursos",
+     "a": "Kuni Mizomura",
+     "b": "La Atalaya de Mizomura (La Leprosería Tytalus)",
+     "url": "https://laatalayademizomura.wordpress.com/2024/11/25/melkonius-recursos/"
+    },
+    {
+     "p": "Magi",
+     "n": "Melkonius. Magi",
+     "a": "Kuni Mizomura",
+     "b": "La Atalaya de Mizomura (La Leprosería Tytalus)",
+     "url": "https://laatalayademizomura.wordpress.com/2024/11/28/melkonius-magi/"
+    },
+    {
+     "p": "Descripción",
+     "n": "Melkonius, descripción",
+     "a": "Teotimus",
+     "b": "Ars Rolica",
+     "url": "https://arsrolica.wordpress.com/2024/11/21/noviembre-hermetico-xxi-melkonius-descripcion/"
+    },
+    {
+     "p": "Hechizos y biblioteca",
+     "n": "Melkonius, hechizos y biblioteca",
+     "a": "Teotimus",
+     "b": "Ars Rolica",
+     "url": "https://arsrolica.wordpress.com/2024/11/24/noviembre-hermetico-xxiv-melkonius-hechizos-y-biblioteca/"
+    },
+    {
+     "p": "Especialistas",
+     "n": "Melkonius, especialistas",
+     "a": "Teotimus",
+     "b": "Ars Rolica",
+     "url": "https://arsrolica.wordpress.com/2024/11/27/noviembre-hermetico-xxvii-melkonius-especialistas/"
+    },
+    {
+     "p": "Compañeros y grogs",
+     "n": "Melkonius, compañeros y grogs",
+     "a": "Teotimus",
+     "b": "Ars Rolica",
+     "url": "https://arsrolica.wordpress.com/2024/11/30/noviembre-hermetico-xxx-melkonius-companeros-y-grogs/"
+    }
+   ]
+  },
+  {
+   "k": "corte-de-las-ratas",
+   "n": "La Corte de las Ratas",
+   "serie": "Noviembre Hermético 2024",
+   "hb": [
+    "alianzas-kuni-mizomura",
+    "alianzas-teotimus"
+   ],
+   "lugar": "Las ruinas de un castillo de cinco torres, en el Rin",
+   "d": "La antigua y poderosa Des Rat der Ratten, en el Rin, quedó en ruinas la noche de Walpurgis de 1250, cuando el Flambeau Bedeuten despertó a un demonio de fuego. Siegfried de Flambeau la mantiene viva como compañía mercenaria itinerante, con una caballería feérica, y sueña con reconstruir el castillo.",
+   "vt": [
+    {
+     "id": "caballeria-pesada-v3",
+     "x": 1
+    },
+    {
+     "id": "soldados-magicos-v3",
+     "x": 1,
+     "nota": "la caballería es feérica"
+    },
+    {
+     "id": "comunidad-unida-v1",
+     "x": 1
+    },
+    {
+     "id": "residentes-no-humanos-v1",
+     "x": 1
+    },
+    {
+     "id": "autonomia-v3",
+     "x": 1,
+     "nota": "compañía libre mercenaria"
+    },
+    {
+     "id": "catastrofe-magica-t3",
+     "x": 1,
+     "nota": "Walpurgis de 1250"
+    },
+    {
+     "id": "aura-debil-t1",
+     "x": 1
+    },
+    {
+     "id": "regio-t3",
+     "x": 1,
+     "nota": "infernal: en ella vive el demonio que arruinó la alianza"
+    },
+    {
+     "id": "maldicion-t1",
+     "x": 1
+    },
+    {
+     "id": "tocados-por-selene-t1",
+     "x": 1
+    },
+    {
+     "id": "ruinosa-t1",
+     "x": 1
+    },
+    {
+     "id": "recurso-decadente-t1",
+     "x": 1
+    }
+   ],
+   "falta": [
+    "Descripción",
+    "Hechizos y biblioteca",
+    "Especialistas",
+    "Compañeros y grogs"
+   ],
+   "deducido": [
+    "Regio: Mayor (vive en ella el demonio que destruyó la alianza); así quedan compensadas, 11 y 11. Por no ser mágica, el libro le suma otra Traba Menor, que no se ha añadido."
+   ],
+   "fuentes": [
+    {
+     "p": "Ventajas",
+     "n": "Des Rat der Ratten. Ventajas",
+     "a": "Kuni Mizomura",
+     "b": "La Atalaya de Mizomura (La Leprosería Tytalus)",
+     "url": "https://laatalayademizomura.wordpress.com/2024/11/23/des-rat-der-ratten-ventajas/"
+    },
+    {
+     "p": "Fuentes de vis",
+     "n": "Des Rat der Ratten. Fuentes de vis",
+     "a": "Kuni Mizomura",
+     "b": "La Atalaya de Mizomura (La Leprosería Tytalus)",
+     "url": "https://laatalayademizomura.wordpress.com/2024/11/26/des-rat-der-ratten-fuentes-de-vis/"
+    },
+    {
+     "p": "Objetos encantados",
+     "n": "Des Rat der Ratten. Objetos encantados",
+     "a": "Kuni Mizomura",
+     "b": "La Atalaya de Mizomura (La Leprosería Tytalus)",
+     "url": "https://laatalayademizomura.wordpress.com/2024/11/29/des-rat-der-ratten-objetos-encantados/"
+    },
+    {
+     "p": "Trabas",
+     "n": "La Corte de las Ratas, trabas",
+     "a": "Teotimus",
+     "b": "Ars Rolica",
+     "url": "https://arsrolica.wordpress.com/2024/11/22/noviembre-hermetico-xxii-la-corte-de-las-ratas-trabas/"
+    },
+    {
+     "p": "Recursos",
+     "n": "La Corte de las Ratas, recursos",
+     "a": "Teotimus",
+     "b": "Ars Rolica",
+     "url": "https://arsrolica.wordpress.com/2024/11/25/noviembre-hermetico-xxv-la-corte-de-las-ratas-recursos/"
+    },
+    {
+     "p": "Magi",
+     "n": "La Corte de las Ratas, magi",
+     "a": "Teotimus",
+     "b": "Ars Rolica",
+     "url": "https://arsrolica.wordpress.com/2024/11/28/noviembre-hermetico-xxviii-la-corte-de-las-ratas-magi/"
+    }
+   ]
+  },
+  {
+   "k": "eirinn-go-brach",
+   "n": "Éirinn go Brach",
+   "serie": "Noviembre Hermético 2024",
+   "hb": [
+    "alianzas-kuni-mizomura",
+    "alianzas-teotimus"
+   ],
+   "tribunal": "Hibernia",
+   "fundada": 1145,
+   "estacion": "Verano",
+   "lugar": "La isla de Gola (Oileán Ghabhla), frente a Gweedore",
+   "d": "Alianza nada convencional en la isla de Gola, a un kilómetro de la costa de Gweedore, llena de calas donde se esconden contrabandistas. Vive del robo y el contrabando, con informadores, jinetes y un aliado en tierra firme.",
+   "vt": [
+    {
+     "id": "entorno-pintoresco-v1",
+     "x": 1
+    },
+    {
+     "id": "sendas-secretas-v1",
+     "x": 1
+    },
+    {
+     "id": "criminales-v1",
+     "x": 1
+    },
+    {
+     "id": "jinetes-v1",
+     "x": 1
+    },
+    {
+     "id": "aliado-local-v1",
+     "x": 1
+    },
+    {
+     "id": "informadores-v1",
+     "x": 1
+    },
+    {
+     "id": "idioma-local-v1",
+     "x": 1
+    },
+    {
+     "id": "fuente-de-ingresos-extra-v1",
+     "x": 1,
+     "nota": "Delito, Normal: 100 libras al año"
+    },
+    {
+     "id": "derecho-a-vis-v1",
+     "x": 1
+    }
+   ],
+   "falta": [
+    "Trabas",
+    "Recursos",
+    "Magi"
+   ],
+   "fuentes": [
+    {
+     "p": "Descripción",
+     "n": "Éirinn go Brach. Descripción-resumen",
+     "a": "Kuni Mizomura",
+     "b": "La Atalaya de Mizomura (La Leprosería Tytalus)",
+     "url": "https://laatalayademizomura.wordpress.com/2024/11/21/eirinn-go-brach-descripcion-resumen/"
+    },
+    {
+     "p": "Hechizos y biblioteca",
+     "n": "Éirinn go Brach. Hechizos necesarios/Biblioteca",
+     "a": "Kuni Mizomura",
+     "b": "La Atalaya de Mizomura (La Leprosería Tytalus)",
+     "url": "https://laatalayademizomura.wordpress.com/2024/11/24/eirinn-go-brach-hechizos-necesarios-biblioteca/"
+    },
+    {
+     "p": "Especialistas",
+     "n": "Éirinn go Brach. Especialistas",
+     "a": "Kuni Mizomura",
+     "b": "La Atalaya de Mizomura (La Leprosería Tytalus)",
+     "url": "https://laatalayademizomura.wordpress.com/2024/11/27/eirinn-go-brach-especialistas/"
+    },
+    {
+     "p": "Compañeros y grogs",
+     "n": "Éirinn go Brach. Compañeros y Grogs",
+     "a": "Kuni Mizomura",
+     "b": "La Atalaya de Mizomura (La Leprosería Tytalus)",
+     "url": "https://laatalayademizomura.wordpress.com/2024/11/30/eirinn-go-brach-companeros-y-grogs/"
+    },
+    {
+     "p": "Ventajas",
+     "n": "Éirinn go Brach, ventajas",
+     "a": "Teotimus",
+     "b": "Ars Rolica",
+     "url": "https://arsrolica.wordpress.com/2024/11/23/noviembre-hermetico-xxiii-eirinn-go-brach-ventajas/"
+    },
+    {
+     "p": "Fuentes de vis",
+     "n": "Éirinn go Brach, fuentes de vis",
+     "a": "Teotimus",
+     "b": "Ars Rolica",
+     "url": "https://arsrolica.wordpress.com/2024/11/26/noviembre-hermetico-xxvi-eirinn-go-brach-fuentes-de-vis/"
+    },
+    {
+     "p": "Objetos encantados",
+     "n": "Éirinn go Brach, objetos encantados",
+     "a": "Teotimus",
+     "b": "Ars Rolica",
+     "url": "https://arsrolica.wordpress.com/2024/11/29/noviembre-hermetico-xxix-eirinn-go-brach-objetos-encantados/"
+    }
+   ]
+  },
+  {
+   "k": "storm-watch",
+   "n": "Storm Watch",
+   "serie": "The Iron-Bound Tome · Ascendency of the Warp",
+   "hb": [
+    "alianzas-typhoonandrew"
+   ],
+   "lugar": "Una isla remota al oeste de Mull (Escocia)",
+   "d": "Alianza levantada sobre las ruinas de otra destruida hacia el año 1000, en una isla remota frente a Mull. La torre está maltrecha y aún no tiene ingresos, pero conserva un aura 5 y la Orden la ha provisto de mucha vis. En inglés.",
+   "vt": [
+    {
+     "id": "aura-v1",
+     "x": 2,
+     "nota": "aura 5"
+    }
+   ],
+   "falta": [
+    "Ventajas y Trabas: no las nombra; solo se ha pasado el aura 5. Por el texto encajarían Pobreza (sin ingresos), Ruinosa y Aislamiento, pero hay que decidirlo.",
+    "Tribunal, año de fundación y estación.",
+    "Biblioteca, textos de laboratorio y fuentes de vis: vienen en el texto, pero no se pasan a Puntos de Construcción (las fuentes de vis están «por decidir»)."
+   ],
+   "fuentes": [
+    {
+     "p": "Covenant of Storm Watch",
+     "n": "Covenant of Storm Watch",
+     "a": "Typhoonandrew",
+     "b": "The Iron-Bound Tome",
+     "url": "https://ironboundtome.wordpress.com/ars-magica/saga-ascendency-of-the-warp/covenant-of-storm-watch/"
+    }
+   ]
+  },
+  {
+   "k": "horsingas",
+   "n": "Horsingas",
+   "serie": "The Iron-Bound Tome · Ascendency of the Warp",
+   "hb": [
+    "alianzas-typhoonandrew"
+   ],
+   "lugar": "Las colinas Cheviot, junto al muro de Adriano",
+   "d": "Alianza de magi sajones fundada tras la conquista normanda, en las colinas Cheviot, junto al muro de Adriano: fortaleza con ciudad y un gran ejército, que saquea burgos, clanes, monasterios y alianzas. En inglés.",
+   "vt": [],
+   "falta": [
+    "Ventajas y Trabas: no trae ninguna.",
+    "Tribunal, año de fundación y estación.",
+    "Recursos.",
+    "El apartado «Discoverable Facts and Rumours» está vacío."
+   ],
+   "fuentes": [
+    {
+     "p": "Covenant of Horsingas",
+     "n": "Covenant of Horsingas",
+     "a": "Typhoonandrew",
+     "b": "The Iron-Bound Tome",
+     "url": "https://ironboundtome.wordpress.com/ars-magica/saga-ascendency-of-the-warp/covenant-of-horsingas/"
+    }
+   ]
+  },
+  {
+   "k": "six-pillars",
+   "n": "Six Pillars",
+   "serie": "The Iron-Bound Tome · Ascendency of the Warp",
+   "hb": [
+    "alianzas-typhoonandrew"
+   ],
+   "lugar": "Junto a la colina de Six Pillar Hill, cerca de Comrie",
+   "d": "Alianza de hace unos diez años disfrazada de granja, con los laboratorios bajo tierra. Perdió a dos de sus cinco fundadores y su lugar mágico en una guerra de magos contra Horsingas; quedan tres magi. En inglés.",
+   "vt": [],
+   "falta": [
+    "Ventajas y Trabas: no trae ninguna.",
+    "Tribunal, año de fundación y estación.",
+    "Recursos.",
+    "El apartado de objetivos está a medias."
+   ],
+   "fuentes": [
+    {
+     "p": "Covenant of Six Pillars",
+     "n": "Covenant of Six Pillars",
+     "a": "Typhoonandrew",
+     "b": "The Iron-Bound Tome",
+     "url": "https://ironboundtome.wordpress.com/ars-magica/saga-ascendency-of-the-warp/covenant-of-six-pillars/"
+    }
+   ]
+  }
+ ]
+}

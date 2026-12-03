@@ -16,6 +16,7 @@ libros/en, libros/es  los PDF de los libros (en inglés y en castellano) a los q
                         herramientas/descripciones_libros.py rellena la columna «Descripción» del compendio con el texto de los libros en castellano y
                         aplica herramientas/nombres_libros.json, los nombres que el libro llama de otra forma, revisados a mano)
                         homebrew_csv.py: convierte los CSV de material de blogs en data/homebrew/
+                        alianzas-homebrew-lo-que-falta.md: lo que les falta a las alianzas de los blogs pasadas a «Alianza pregenerada»
 sw.js                 la copia de la web en el navegador, para abrir las ayudas de juego sin conexión
 .htaccess             quita las ETag, que el hosting no reconoce al revalidar: así contesta 304 por fecha y no vuelve a mandar cada archivo
 CLAUDE.md             las normas de trabajo (ramas, publicación, Fork); no se sirve en la web
@@ -62,6 +63,7 @@ data/hechizos.json    el catálogo de hechizos
 data/alianza.json     las Ventajas, Trabas y situaciones de «Alianzas», con un resumen propio y su página del PDF
 data/imagenes.json    la lista de imágenes de las ayudas (id → archivo)
 data/homebrew/        material fanmade de blogs por tipo y autor (index.json y un archivo por grupo), de herramientas/homebrew_csv.py
+                      alianzas-pregeneradas.json: las alianzas de los blogs pasadas al formato de las situaciones (se edita a mano; homebrew_csv.py no lo toca)
 img/                  las imágenes de las ayudas
 ```
 
@@ -118,7 +120,7 @@ Los módulos se cargan en el orden de sus `import`. Lo que se ejecuta al cargar 
   - Estándar: la del libro, en libras.
   - Compleja: además, cada movimiento de tesorería va en libras, chelines y peniques y con su categoría, y la pestaña Finanzas compara las cuentas del año con lo previsto.
 - **Tribunal de la saga:** al crearla se elige su tribunal (Iberia por defecto) en un desplegable o pulsando su punto en un esquema de Europa; debajo sale su descripción. Se guarda en `saga/estado`, campo `tribunal`. Los nombres, las descripciones y el esquema están en `js/app/tribunales.js`.
-- **Alianza pregenerada:** al crear una saga se puede elegir una situación de ejemplo de «Alianzas» y unos recursos del libro básico (débil, media o poderosa). Al elegir una situación (al crear la saga o en el botón «Alianza pregenerada»), un panel enseña antes lo que trae: su descripción, sus Ventajas y Trabas con el valor de cada una y el balance de puntos (`js/app/situacion.js`). La primera vez que el máster abre la ficha de la alianza, la web la hace: pone las Ventajas y Trabas y el reparto de Puntos de Construcción, y genera los habitantes, el aura, las finanzas y la tesorería. Lo mismo se hace en cualquier momento con el botón «Alianza pregenerada» de la ficha.
+- **Alianza pregenerada:** al crear una saga se puede elegir una situación de ejemplo de «Alianzas» y unos recursos del libro básico (débil, media o poderosa). Al elegir una situación (al crear la saga o en el botón «Alianza pregenerada»), un panel enseña antes lo que trae: su descripción, sus Ventajas y Trabas con el valor de cada una y el balance de puntos (`js/app/situacion.js`). La primera vez que el máster abre la ficha de la alianza, la web la hace: pone las Ventajas y Trabas y el reparto de Puntos de Construcción, y genera los habitantes, el aura, las finanzas y la tesorería. Lo mismo se hace en cualquier momento con el botón «Alianza pregenerada» de la ficha. Si el máster ha activado en «Homebrew» algún grupo de alianzas de blogs, el desplegable de situaciones trae también sus alianzas, aparte y marcadas con ✦ y «homebrew» (`data/homebrew/alianzas-pregeneradas.json`, con las Ventajas y Trabas del libro que nombran sus textos). Su panel dice de qué blogs sale cada parte, lo que le falta y los valores que los textos no dan; si no trae Ventajas ni Trabas, se quedan las de la ficha, y rellena el lugar y el año de fundación si están vacíos.
 - **Eliminar la saga:** al final de «Opciones», pestaña «Miembros y copias», «Eliminar la saga…» (máster o administrador) enseña todo lo que se borra (personajes, estaciones, textos, hojas del archivo, miembros…), avisa de que es permanente y, al aceptar, la borra de la base de datos (`eliminarSaga` en `api/lib.php`). Las cuentas de los miembros no se tocan. Conviene descargar antes la copia de seguridad.
 - **Galería de la sesión:** en la pantalla del máster, pestaña «Galería de la sesión», el máster pone los personajes y lugares de la sesión, de la saga o nuevos, cada uno con su nombre y sus fotos. Esa pestaña se puede abrir en otra ventana del navegador. Con «Mostrar la galería a los jugadores», los que marque como visibles salen a todos en una ventana flotante:
   - Se mueve arrastrando su cabecera y cambia de tamaño desde la esquina; cada navegador recuerda dónde y cómo la dejó.

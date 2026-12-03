@@ -1,5 +1,6 @@
-/* El detalle de una situación de ejemplo de «Alianzas» (data/alianza.json): su descripción, sus Ventajas y Trabas con el valor de
-   cada una y el balance de puntos. Sin dependencias: lo usan la creación de sagas (js/cuenta.js) y la ventana «Alianza pregenerada»
+/* El detalle de una situación de ejemplo de «Alianzas» (data/alianza.json), o de una alianza homebrew de los blogs con el mismo
+   formato (data/homebrew/alianzas-pregeneradas.json): su descripción, sus Ventajas y Trabas con el valor de cada una y el balance
+   de puntos; las homebrew, además, de dónde sale cada parte y lo que les falta. Sin dependencias: lo usan la creación de sagas (js/cuenta.js) y la ventana «Alianza pregenerada»
    (saga/alianza.js), para que se vea qué trae cada una antes de elegirla. */
 const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const PTS = { Mayor: 3, Menor: 1 };
@@ -35,7 +36,38 @@ function detalleSituacion(sit, dat) {
   root.appendChild(cols);
   if (g.length) root.appendChild(col('Elecciones gratuitas', g, null));
   if (sit.p) root.appendChild(mk('p', 'fh', 'De «Alianzas», pág. ' + sit.p + '. Pasa el ratón por cada una para ver su resumen.'));
+  if (sit.fuentes) homebrew(root, sit);
   return root;
+}
+
+/* a blog covenant (data/homebrew/alianzas-pregeneradas.json): its data, where each part comes from, what is missing and
+   the values its texts do not give */
+function homebrew(root, sit) {
+  const datos = [sit.tribunal ? 'Tribunal: ' + sit.tribunal : '', sit.fundada ? 'fundada en ' + sit.fundada : '', sit.estacion ? 'estación: ' + sit.estacion : '', sit.lugar || '']
+    .filter(Boolean).join(' · ');
+  if (datos) root.appendChild(mk('p', 'fh', datos + '.'));
+  const autores = [...new Set(sit.fuentes.map(x => x.a))];
+  const src = mk('p', 'fh sit-hb', 'Homebrew: ' + sit.serie + ', de ' + autores.join(' y ') + '. Partes: ');
+  sit.fuentes.forEach((x, i) => {
+    if (i) src.appendChild(document.createTextNode(' · '));
+    const a = mk('a', null, x.p);
+    a.href = x.url; a.target = '_blank'; a.rel = 'noopener'; a.title = x.n + ' (' + x.a + ', ' + x.b + ')';
+    src.appendChild(a);
+  });
+  src.appendChild(document.createTextNode('.'));
+  root.appendChild(src);
+  if (sit.falta && sit.falta.length) {
+    const fr = sit.falta.every(t => t.length < 30);
+    if (fr) root.appendChild(mk('p', 'note warn', 'Le falta: ' + sit.falta.join(', ') + ' (no están en los blogs que tiene la web).'));
+    else { const ul = mk('ul', 'note warn sit-falta'); sit.falta.forEach(t => ul.appendChild(mk('li', null, t))); root.appendChild(mk('b', 'sit-falta-h', 'Le falta:')); root.appendChild(ul); }
+  }
+  if (sit.deducido && sit.deducido.length) {
+    const d = mk('details', 'sit-ded');
+    d.appendChild(mk('summary', null, 'Valores que los textos no dicen'));
+    const ul = mk('ul'); sit.deducido.forEach(t => ul.appendChild(mk('li', null, t)));
+    d.appendChild(ul);
+    root.appendChild(d);
+  }
 }
 
 /* lo que trae cada nivel de recursos (los del libro básico) */

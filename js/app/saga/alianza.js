@@ -14,6 +14,7 @@ import { fichaArchivo, sagaCov, sagaTrib, TRIBUNALES, tribName, tribTitle } from
 import { calcFin, calcHab, generar, HOJAS, movimientos, nivelVida, hojasDesdeArchivo, limpiaHojas, normalizaHojas, viewHoja } from './alianzahojas.js';
 import { detalleSituacion } from '../situacion.js';
 import { pcEditor, pcFila, pcProblemas, pcTotal } from './pcedit.js';
+import { hbActive } from './homebrew.js';
 
 /* ---------- the book's data, fetched the first time it is needed */
 let DAT = null, DAT_P = null;
@@ -24,6 +25,19 @@ function cargar() {
   return DAT_P;
 }
 function datos() { if (!DAT) cargar().catch(() => null); return DAT; }
+/* the blog covenants (data/homebrew/alianzas-pregeneradas.json), in the format of the book's situations: they are offered
+   in «Alianza pregenerada» when the master has switched on one of the homebrew groups they come from (hb) */
+let HBA = null, HBA_P = null;
+function cargarHb() {
+  if (!HBA_P) HBA_P = fetch('data/homebrew/alianzas-pregeneradas.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(d => { HBA = Array.isArray(d.alianzas) ? d.alianzas : []; return HBA; })
+    .catch(e => { HBA_P = null; throw e; });
+  return HBA_P;
+}
+const hbAlianzasOn = () => hbActive().some(g => g.tipo === 'Alianzas');
+const hbAlianzas = () => { const on = new Set(hbActive().map(g => g.k)); return (HBA || []).filter(a => (a.hb || []).some(k => on.has(k))); };
+// a situation by its key: the book's by its index, the homebrew ones as «hb:<k>»
+const situacion = k => (k === '' || k == null ? null : String(k).startsWith('hb:') ? hbAlianzas().find(a => 'hb:' + a.k === String(k)) || null : (DAT.situaciones[Number(k)] || null));
 
 const PTS = { Mayor: 3, Menor: 1, Gratuita: 0 };
 // the power levels (core book, «Niveles de poder accesibles»): name, most Build Points, highest level of one lab text or of
@@ -633,16 +647,24 @@ async function openVT() {
   draw();
 }
 
-/* ---------- a ready-made covenant: one of the book's example situations (its Boons and Hooks), the core book's
-   resources for a weak, medium or powerful covenant (its Build Points) and the season; then the other sheets are
-   generated as with «Generar desde la creación» (inhabitants, aura, finances, treasury) */
+/* ---------- a ready-made covenant: one of the book's example situations (its Boons and Hooks) or, if the master switched
+   them on, one of the blogs' (homebrew), the core book's resources for a weak, medium or powerful covenant (its Build
+   Points) and the season; then the other sheets are generated as with «Generar desde la creación» (inhabitants, aura,
+   finances, treasury) */
+const autoresHb = s => [...new Set((s.fuentes || []).map(x => x.a))].join(' y ');
 async function aplicaPregen(o) {
   await cargar();
-  const f = fichaDe(), sit = o.sit === '' || o.sit == null ? null : DAT.situaciones[Number(o.sit)], paq = PAQUETES[o.nivel] || null;
-  if (sit) {
+  if (String(o.sit || '').startsWith('hb:')) await cargarHb();
+  const f = fichaDe(), sit = situacion(o.sit), paq = PAQUETES[o.nivel] || null;
+  // one without Boons or Hooks (some blog covenants) leaves the sheet's as they are
+  if (sit && sit.vt.length) {
     f.vt = [];
     sit.vt.forEach(x => { for (let i = 0; i < (x.x || 1); i++) f.vt.push(Object.assign({ id: x.id }, x.nota ? { nota: x.nota } : {}, x.tipo ? { tipo: x.tipo, valor: x.valor } : {})); });
-    if (!String(f.notas || '').trim()) f.notas = 'Situación del libro: ' + sit.n + '. ' + sit.d;
+  }
+  if (sit && !String(f.notas || '').trim()) f.notas = (sit.hb ? 'Alianza homebrew: ' + sit.n + ' (' + sit.serie + ', de ' + autoresHb(sit) + '). ' : 'Situación del libro: ' + sit.n + '. ') + sit.d;
+  if (sit && sit.hb) {
+    if (!String(f.lugar || '').trim() && sit.lugar) f.lugar = sit.lugar;
+    if (!f.fundada && sit.fundada) f.fundada = sit.fundada;
   }
   if (paq) { f.pc = paq.pc.map(r => r.slice()); f.poder = paq.poder; f.presupuesto = f.pc.reduce((s, r) => s + (numv(r[2]) || 0), 0); }
   if (o.estacion) f.estacion = o.estacion;
@@ -664,20 +686,35 @@ function pregenPendiente() {
 async function openPregen() {
   if (S.owner !== true) return;
   try { await cargar(); } catch (e) { toast('No se han podido cargar los datos de «Alianzas»: prueba otra vez.'); return; }
+  // the blog covenants, when the master has switched on a group of homebrew covenants
+  if (hbAlianzasOn()) try { await cargarHb(); } catch (e) { toast('No se han podido cargar las alianzas homebrew: salen solo las del libro.'); }
+  const hbL = hbAlianzas();
   const o = { sit: '', nivel: 'debil', estacion: fichaDe().estacion || 'Primavera' };
   const txt = h('p', { class: 'fh' });
   const det = h('div', { class: 'sit-box', 'aria-live': 'polite' });
   const draw = () => {
-    const s = o.sit === '' ? null : DAT.situaciones[Number(o.sit)];
+    const s = situacion(o.sit);
     det.innerHTML = '';
     if (s) det.appendChild(detalleSituacion(s, DAT));
-    txt.textContent = (s ? '' : 'Sin situación: no se cambian las Ventajas y Trabas. ') + (PAQUETES[o.nivel] ? 'Recursos del libro básico para una alianza ' + PAQUETES[o.nivel].n.toLowerCase() + '.' : 'Sin recursos: no se cambia el reparto de Puntos de Construcción.');
+    txt.textContent = (s ? (s.vt.length ? '' : 'No trae Ventajas ni Trabas: se quedan las que tenga la ficha. ') : 'Sin situación: no se cambian las Ventajas y Trabas. ') + (PAQUETES[o.nivel] ? 'Recursos del libro básico para una alianza ' + PAQUETES[o.nivel].n.toLowerCase() + '.' : 'Sin recursos: no se cambia el reparto de Puntos de Construcción.');
   };
-  const body = [h('p', { class: 'fh', text: 'Una alianza hecha: una situación de ejemplo de «Alianzas» (sus Ventajas y Trabas, compensadas) y los recursos de partida del libro básico. Después se generan los habitantes, el aura, las finanzas y la tesorería con los personajes de la saga. Todo se puede cambiar luego.' }),
-    field('Situación', sel([['', '— Ninguna —']].concat(DAT.situaciones.map((s, i) => [String(i), s.n])), o.sit, v => { o.sit = v; draw(); })),
+  // the book's and, apart and marked, the homebrew ones
+  const sitSel = h('select', null, [h('option', { value: '' }, '— Ninguna —'),
+    h('optgroup', { label: 'Del libro «Alianzas»' }, DAT.situaciones.map((s, i) => h('option', { value: String(i) }, s.n))),
+    hbL.length ? h('optgroup', { label: 'Homebrew de blogs (activado por el máster)' }, hbL.map(a => h('option', { value: 'hb:' + a.k }, '✦ ' + a.n + ' · homebrew'))) : null]);
+  const estSel = sel(['Primavera', 'Verano', 'Otoño', 'Invierno'], o.estacion, v => { o.estacion = v; });
+  sitSel.addEventListener('change', () => {
+    o.sit = sitSel.value;
+    const s = situacion(o.sit);
+    if (s && s.estacion) { o.estacion = s.estacion; estSel.value = s.estacion; }
+    draw();
+  });
+  const body = [h('p', { class: 'fh', text: 'Una alianza hecha: una situación de ejemplo de «Alianzas» (sus Ventajas y Trabas, compensadas) o una alianza homebrew de los blogs que haya activado el máster, y los recursos de partida del libro básico. Después se generan los habitantes, el aura, las finanzas y la tesorería con los personajes de la saga. Todo se puede cambiar luego.' }),
+    field('Situación', sitSel),
+    hbL.length ? null : h('p', { class: 'fh' }, ['Las alianzas homebrew de los blogs salen aquí, marcadas con ✦, si activas sus grupos en ', h('a', { href: '#opciones--homebrew', text: 'Homebrew' }), '.']),
     h('div', { class: 'fld-row' }, [field('Recursos', sel([['', '— Ninguno —']].concat(Object.entries(PAQUETES).map(([k, p]) => [k, p.n])), o.nivel, v => { o.nivel = v; draw(); })),
-      field('Estación', sel(['Primavera', 'Verano', 'Otoño', 'Invierno'], o.estacion, v => { o.estacion = v; }))]),
-    det, txt];
+      field('Estación', estSel)]),
+    det, txt].filter(Boolean);
   draw();
   const lleno = fichaDe().vt.length || fichaDe().pc.length;
   if (lleno) body.push(h('p', { class: 'note warn', text: 'La ficha ya tiene Ventajas y Trabas o reparto: se sustituyen por los de la alianza pregenerada. Lo demás se queda, y se añade lo que falte.' }));
