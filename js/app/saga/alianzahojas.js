@@ -61,8 +61,29 @@ function calcHab(f) {
   const familiaridad = base < 0 ? Math.min(anos * 2, -base) : 0;
   const m = hb.mods, otros = (m.otros || []).reduce((s, o) => s + (numv(o.pts) || 0), 0);
   const puntos = base + numv(m.cv) + numv(m.equipo) + numv(m.finanzas) + familiaridad + otros;
-  return { por: por, ph: ph, poblacion: hb.personas.length - por.animales.n, hombres: hombres, mujeres: mujeres, fecundas: fecundas, sirvReq: sirvReq, transReq: transReq,
+  return { por: por, ph: ph, poblacion: hb.personas.length - por.animales.n, hombres: hombres, mujeres: mujeres, fecundas: fecundas, sirvReq: sirvReq, transReq: transReq, grogReq: consejo.length,
     base: base, familiaridad: familiaridad, otros: otros, puntos: puntos, pred: puntuacion(puntos), consejo: consejo.length };
+}
+
+/* ---------- the standard of living (Covenants, «Puntos de Habitantes»): the Living Conditions modifier, added to Aging rolls, of each group.
+   By the book it is what the table gives for the covenant's type (a magus +1 or +2, a companion 0 or +1, any other inhabitant 0 or +1);
+   the Finances sheet can set another one for a group (a poor covenant, a rich one). */
+const VIDA = [['magi', 'Magi', 'magus'], ['comp', 'Compañeros y aprendices', 'comp'], ['grogs', 'Grogs y otros habitantes', 'otro']];
+function nivelVida(f) {
+  const tb = PTS_TABLA[tablaDe(f)], o = {};
+  VIDA.forEach(([k, , g]) => { const v = f.fin.vida && f.fin.vida[k], auto = tb[g][1], manual = v !== '' && v != null && isFinite(Number(v)); o[k] = { auto: auto, mod: manual ? Number(v) : auto, manual: manual }; });
+  return o;
+}
+/* the modifier of a character from the saved sheet of the covenant: { mod, grupo, base, lab } or null while there is no sheet */
+function vidaDePj(pj) {
+  const st = S.estado && S.estado.ficha;
+  if (!st || !st.estacion) return null;
+  const f = normalizaHojas(JSON.parse(JSON.stringify(st))), tipo = pj.tipo || '';
+  const k = /^(Magus|Maga)$/.test(tipo) ? 'magi' : /^(Compañero|Aprendiz)$/.test(tipo) ? 'comp' : 'grogs';
+  const base = nivelVida(f)[k].mod;
+  let lab = 0;
+  if (k === 'magi') { const l = (S.lab || {})[Object.keys(S.lab || {}).find(id => S.lab[id] && S.lab[id].dueno === pj._id)]; lab = l && l.calc && l.calc.car ? Math.floor(numv(l.calc.car['Salubridad']) / 2) : 0; }
+  return { mod: base + lab, grupo: VIDA.find(v => v[0] === k)[1], base: base, lab: lab };
 }
 
 /* ---------- the finances */
@@ -77,7 +98,7 @@ const CATS_AHORRO = [['armas', 'Armas y armaduras', 0.5], ['consumibles', 'Consu
 const TIPOS_AHORRO = [['comun', 'Artesano común (1 + Habilidad/2)'], ['raro', 'Artesano raro (Habilidad)'], ['objeto', 'Objeto mágico (1 por magnitud)'], ['ritual', 'Ritual (5 por magnitud)'], ['libras', 'Otro (libras)']];
 // the income categories (section 5)
 const FUENTES = [['Exigua', 40], ['Normal', 100], ['Abundante', 250], ['Legendaria', 1000]];
-const vacioFin = () => ({ fuentes: [], labs: [], armas: {}, inflacion: 0, escritura: '', soldados: 0, fortif: '', varios: [], ahorro: [] });
+const vacioFin = () => ({ vida: { magi: '', comp: '', grogs: '' }, fuentes: [], labs: [], armas: {}, inflacion: 0, escritura: '', soldados: 0, fortif: '', varios: [], ahorro: [] });
 const r2 = x => Math.round(x * 100) / 100;
 function labPts(l) {
   const lab = l.id && S.lab && S.lab[l.id], D = labData();
@@ -150,6 +171,7 @@ function normalizaHojas(f) {
   f.aura = Object.assign(vacioAura(), f.aura || {});
   if (!Array.isArray(f.aura.hist)) f.aura.hist = [];
   f.fin = Object.assign(vacioFin(), f.fin || {});
+  f.fin.vida = Object.assign({ magi: '', comp: '', grogs: '' }, f.fin.vida || {});
   ['fuentes', 'labs', 'varios', 'ahorro'].forEach(k => { if (!Array.isArray(f.fin[k])) f.fin[k] = []; });
   if (!f.fin.armas || typeof f.fin.armas !== 'object') f.fin.armas = {};
   f.tes = Object.assign(vacioTes(), f.tes || {});
@@ -166,7 +188,7 @@ function limpiaHojas(f) {
       mods: { cv: numv(f.hab.mods.cv) || 0, equipo: numv(f.hab.mods.equipo) || 0, finanzas: numv(f.hab.mods.finanzas) || 0, otros: (f.hab.mods.otros || []).filter(o => t(o.n) || numv(o.pts)).map(o => ({ n: t(o.n), pts: numv(o.pts) || 0 })) },
       natalidad: t(f.hab.natalidad) },
     aura: { area: t(f.aura.area), regio: t(f.aura.regio), hist: f.aura.hist.filter(x => t(x.a)).map(x => fila(x, ['a', 'base', 'act', 'peones', 'mod', 'res', 'pifia', 'lat', 'nota'])) },
-    fin: { fuentes: f.fin.fuentes.filter(x => t(x.n)).map(x => fila(x, ['n', 'tipo', 'det', 'libras'])), labs: f.fin.labs.filter(x => t(x.n) || x.id).map(x => fila(x, ['n', 'id', 'pts', 'uso'])),
+    fin: { vida: { magi: n(f.fin.vida.magi), comp: n(f.fin.vida.comp), grogs: n(f.fin.vida.grogs) }, fuentes: f.fin.fuentes.filter(x => t(x.n)).map(x => fila(x, ['n', 'tipo', 'det', 'libras'])), labs: f.fin.labs.filter(x => t(x.n) || x.id).map(x => fila(x, ['n', 'id', 'pts', 'uso'])),
       armas: Object.fromEntries(ARMAS.map(([k]) => [k, [0, 1, 2].map(i => numv((f.fin.armas[k] || [])[i]) || 0)])), inflacion: numv(f.fin.inflacion) || 0,
       escritura: n(f.fin.escritura), soldados: numv(f.fin.soldados) || 0, fortif: n(f.fin.fortif),
       varios: f.fin.varios.filter(x => t(x.n) || numv(x.libras)).map(x => fila(x, ['n', 'libras'])), ahorro: f.fin.ahorro.filter(x => t(x.n) || numv(x.v)).map(x => fila(x, ['n', 'tipo', 'v', 'cat'])) },
@@ -329,8 +351,8 @@ function viewHabitantes(content, f, can, editar) {
     return;
   }
   content.appendChild(R.stats({ items: [{ l: 'Población', v: String(c.poblacion) }, { l: 'Hombres', v: String(c.hombres) }, { l: 'Mujeres', v: String(c.mujeres), s: 'fecundas (15-40): ' + c.fecundas },
-    { l: 'Puntos de habitantes', v: String(c.ph) }, { l: 'Sirvientes requeridos', v: String(c.sirvReq), s: 'tiene ' + c.por.sirvientes.n }, { l: 'Transportistas requeridos', v: String(c.transReq), s: 'tiene ' + c.por.transportistas.n }] }));
-  const faltan = [c.sirvReq > c.por.sirvientes.n ? 'faltan ' + (c.sirvReq - c.por.sirvientes.n) + ' sirvientes' : '', c.transReq > c.por.transportistas.n ? 'faltan ' + (c.transReq - c.por.transportistas.n) + ' transportistas' : ''].filter(Boolean);
+    { l: 'Puntos de habitantes', v: String(c.ph) }, { l: 'Grogs de partida', v: String(c.grogReq), s: 'tiene ' + c.por.turba.n }, { l: 'Sirvientes requeridos', v: String(c.sirvReq), s: 'tiene ' + c.por.sirvientes.n }, { l: 'Transportistas requeridos', v: String(c.transReq), s: 'tiene ' + c.por.transportistas.n }] }));
+  const faltan = [c.grogReq > c.por.turba.n ? 'faltan ' + (c.grogReq - c.por.turba.n) + ' grogs (uno por magus en la turba, como al fundar la alianza)' : '', c.sirvReq > c.por.sirvientes.n ? 'faltan ' + (c.sirvReq - c.por.sirvientes.n) + ' sirvientes' : '', c.transReq > c.por.transportistas.n ? 'faltan ' + (c.transReq - c.por.transportistas.n) + ' transportistas' : ''].filter(Boolean);
   if (faltan.length) content.appendChild(h('p', { class: 'note warn', text: 'Para los puntos de habitantes que tiene, ' + faltan.join(' y ') + ' (Alianzas, sección 4).' }));
   const comp = GRUPOS.filter(([g]) => c.por[g].n).map(([g, n]) => [n, String(c.por[g].n), String(c.por[g].pts)]);
   const leal = [['Lealtad Base', String(c.base), 'media del Don de los ' + c.consejo + ' del concilio'], ['Condiciones de vida', String(numv(hb.mods.cv)), ''], ['Equipo', String(numv(hb.mods.equipo)), ''],
@@ -395,6 +417,10 @@ function viewFinanzas(content, f, vt, guarda) {
   content.appendChild(R.stats({ items: [{ l: 'Puntos de habitantes', v: String(calcHab(f).ph) }, { l: 'Puntos de laboratorios', v: num(c.plab) }, { l: 'Puntos de armas y armaduras', v: String(c.parmas) }, { l: 'Ahorro de costes', v: '−' + libras(c.ahorrado) }] }));
   const ed = (parte, t) => { content.appendChild(h('h3', { text: t })); if (guarda && canWrite()) content.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', onclick: () => editFinanzas(f, guarda, vt, parte) }, 'Editar'))); };
   graficasFin(content, f, c);
+  ed('vida', 'Nivel de vida');
+  const nv = nivelVida(f);
+  content.appendChild(grid(['Grupo', 'Condiciones de Vida', 'Origen'], VIDA.map(([k, n]) => [n, (nv[k].mod > 0 ? '+' : '') + nv[k].mod, nv[k].manual ? 'Puesto aquí (la tabla da ' + (nv[k].auto > 0 ? '+' : '') + nv[k].auto + ')' : 'La tabla de Puntos de Habitantes'])));
+  content.appendChild(h('p', { class: 'fh', text: 'Se suma a las tiradas de Envejecimiento. En la ficha de cada personaje sale el de su grupo (y, en un magus, la mitad de la Salubridad de su laboratorio).' }));
   ed('fuentes', 'Fuentes de ingresos');
   if (f.fin.fuentes.length) content.appendChild(grid(['Fuente', 'Tipo', 'Detalle', 'Beneficio anual (libras)'], f.fin.fuentes.map(x => [x.n, x.tipo || '', x.det || '', libras(numv(x.libras))]).concat([['Total', '', '', libras(c.ingresos)]]), 'total'));
   else content.appendChild(h('p', { class: 'note', text: 'Sin fuentes de ingresos. Al crear la alianza tiene una Normal (unas 100 libras al año), que cambian Riquezas, Pobreza y Fuente de Ingresos Extra.' }));
@@ -528,6 +554,8 @@ function editFinanzas(f, guarda, vt, parte) {
   };
   drawLabs();
   const P = {};
+  P.vida = [h('p', { class: 'fh', text: 'Por el libro: un magus +1 (alianza de Primavera o Invierno) o +2 (Verano u Otoño); un compañero 0 o +1; los demás habitantes 0 o +1. Déjalo vacío para usar el de la tabla, o pon otro si la alianza vive mejor o peor.' }),
+    h('div', { class: 'fld-row tri' }, VIDA.map(([k, n]) => field(n, inp(fin.vida[k], v => { fin.vida[k] = v; }, { type: 'number', step: '1', inputmode: 'numeric', placeholder: String(nivelVida(f)[k].auto) }))))];
   P.fuentes = [
     h('p', { class: 'fh', text: 'Categorías del libro: Exigua 40 libras, Normal 100, Abundante 250, Legendaria 1000 (±15 por magus alrededor de 6).' }),
     tabla(fin.fuentes, [['n', 'Fuente'], ['tipo', 'Tipo', { cls: 'fa-m', ph: 'Normal, Minería…' }], ['det', 'Detalle'], ['libras', 'Libras', { cls: 'fa-n', n: true }]], () => ({ n: '', tipo: 'Normal', libras: 100 }), 'Añadir una fuente'),
@@ -550,7 +578,7 @@ function editFinanzas(f, guarda, vt, parte) {
   P.armas = [
     h('div', { class: 'fa-row hj-head', 'aria-hidden': 'true' }, [h('span', { class: 'hj-l', text: 'Equipo' })].concat(CALIDAD.map(q => h('span', { class: 'fa-n', text: q })))), ...armas
   ];
-  const T = { fuentes: 'Fuentes de ingresos', gastos: 'Gastos', ahorro: 'Ahorro de costes', labs: 'Laboratorios', armas: 'Armas y armaduras' };
+  const T = { vida: 'Nivel de vida', fuentes: 'Fuentes de ingresos', gastos: 'Gastos', ahorro: 'Ahorro de costes', labs: 'Laboratorios', armas: 'Armas y armaduras' };
   const body = P[parte] || [];
   modal(T[parte] || 'Finanzas', body, () => guarda(f, T[parte] + ': guardado'));
 }
@@ -585,4 +613,4 @@ function viewHoja(tab, content, f, can, vt, guarda) {
   else if (tab === 'tesoreria') viewTesoreria(content, f);
 }
 
-export { calcFin, calcHab, contabilidadSec, generar, HOJAS, hojasDesdeArchivo, limpiaHojas, normalizaHojas, viewHoja };
+export { nivelVida, vidaDePj, calcFin, calcHab, contabilidadSec, generar, HOJAS, hojasDesdeArchivo, limpiaHojas, normalizaHojas, viewHoja };
