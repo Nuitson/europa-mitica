@@ -2023,3 +2023,14 @@ img.zoom:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .modal-guard { padding: 12px 18px; border-top: 1px solid var(--neg); background: color-mix(in srgb, var(--neg) 9%, var(--card)); }
 .modal-guard p { margin: 0 0 8px; font-weight: 600; }
 .modal-guard .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.lib-pts.bad { color: var(--neg); }
+.pc-ed { display: grid; gap: 10px; }
+.pc-row { border: 1px solid var(--rule-2); border-radius: 8px; padding: 10px 12px; background: var(--card); display: grid; gap: 8px; }
+.pc-head { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.pc-head select { flex: 0 1 220px; }
+.pc-pts { margin-left: auto; font-weight: 600; color: var(--ink-2); }
+.pc-lig { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: space-between; }
+.pc-lig .bad { color: var(--neg); }
+.pc-pick { display: grid; gap: 8px; }
+.pc-new { display: grid; gap: 8px; padding: 10px; border: 1px dashed var(--rule-2); border-radius: 6px; }
+.pc-new[hidden] { display: none; }

@@ -81,6 +81,8 @@ function renderSagaSide() {
   const nAl = window.EM_WEB.saga && window.EM_WEB.saga.alianza;
   cov.insertBefore(h('li', null, docLink('#alianza--propia', ICON.sheet, nAl ? 'Ficha de ' + nAl : 'Ficha de la alianza', raw === 'alianza--propia')), cov.firstChild);
   cov.appendChild(h('li', null, docLink('#armeria', SVG.arm, 'Armería', raw === 'armeria', narm ? String(narm) : '')));
+  const nli = Object.keys(S.li).length;
+  cov.appendChild(h('li', null, docLink('#libros', ICON.sheet, 'Libros', raw === 'libros', nli ? String(nli) : '')));
   cov.appendChild(h('li', null, docLink('#cronica', SVG.cro, 'Crónica', raw === 'cronica', ncro ? String(ncro) : '')));
   box.appendChild(h('div', { class: 'tree t-sec' }, h('ul', null, foldLi('alianza', folderLabel('Alianza'), cov))));
   // the master's: the screen, and the Tribunals with their covenants (the master hides the ones the saga does not use)

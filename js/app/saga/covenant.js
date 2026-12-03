@@ -81,7 +81,8 @@ function openArmEditor(id) {
   saveModal(ex ? 'Armería' : 'Añadir a la armería', 'armeria', 'arm', id, ex, body, () => {
     const n = String(d.n || '').trim();
     if (!n) { toast('Escribe qué es.'); return null; }
-    return { n: n, tipo: d.tipo, cant: d.cant === '' || d.cant == null ? 1 : Math.max(0, parseInt(d.cant, 10) || 0), donde: String(d.donde || '').trim(), nota: String(d.nota || '').trim() };
+    return Object.assign({ n: n, tipo: d.tipo, cant: d.cant === '' || d.cant == null ? 1 : Math.max(0, parseInt(d.cant, 10) || 0), donde: String(d.donde || '').trim(), nota: String(d.nota || '').trim() },
+      ex && ex.nivel ? { nivel: ex.nivel } : {});   // the level of the effects of a magic item, when the covenant's sheet put it there (saga/pcedit.js)
   });
 }
 

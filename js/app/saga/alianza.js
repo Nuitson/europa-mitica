@@ -13,6 +13,7 @@ import { writeEstado } from './seasons.js';
 import { fichaArchivo, sagaCov, sagaTrib, TRIBUNALES, tribName, tribTitle } from './covenant.js';
 import { generar, HOJAS, hojasDesdeArchivo, limpiaHojas, normalizaHojas, viewHoja } from './alianzahojas.js';
 import { detalleSituacion } from '../situacion.js';
+import { pcEditor, pcFila, pcProblemas, pcTotal } from './pcedit.js';
 
 /* ---------- the book's data, fetched the first time it is needed */
 let DAT = null, DAT_P = null;
@@ -28,7 +29,6 @@ const PTS = { Mayor: 3, Menor: 1, Gratuita: 0 };
 // the power levels (core book, «Niveles de poder accesibles»): name, most Build Points, highest level of one lab text or of
 // one effect of an enchanted item (null: no limit), and the covenant's minimum age
 const PODER = [['Bajo', 300, 25, 0], ['Medio', 1250, 40, 10], ['Alto', 2500, null, 50], ['Legendario', Infinity, null, 100]];
-const PC_CATS = ['Biblioteca', 'Textos de laboratorio', 'Vis', 'Objetos encantados', 'Especialistas', 'Construcción', 'Personal', 'Dinero', 'Otros'];
 /* the core book's ready-made resources («Recursos de partida de una alianza»): a weak, a medium and a powerful covenant,
    each row with its Build Points by the book's costs. (The Spanish book says «Setenta summae de Artes» for the powerful
    one, but its own list adds up to seventeen, and that is what makes its 2000 points.) */
@@ -168,7 +168,7 @@ function limpia(f) {
     }).filter(o => o.id || o.n),
     reputaciones: f.reputaciones.map(r => r.map(t)).filter(r => r[0]),
     tierras: f.tierras.map(r => r.map(t)).filter(r => r[0]),
-    pc: f.pc.map(r => [t(r[0]), t(r[1]), t(r[2])]).filter(r => r[1] || r[2]),
+    pc: f.pc.map(r => { const x = pcFila(r), o = [t(r[0]), t(r[1]), t(x.ligado || t(r[4]) !== '' ? x.pts : r[2])]; if (t(r[3]) || t(r[4])) o.push(t(r[3]), t(r[4])); return o; }).filter(r => r[1] || r[2] || r[3]),
     ...limpiaHojas(f)
   };
 }
@@ -208,6 +208,8 @@ function revisa(f) {
   }
   if (f.pc.length || f.poder) {
     const n = nivelDe(f);
+    const pp = pcProblemas(f.pc, n.n);
+    pp.errores.forEach(t => errores.push(t)); pp.avisos.forEach(t => pend.push(t));
     if (n.pasa) errores.push('Se reparten ' + n.tot + ' Puntos de Construcción y el nivel ' + n.n[0].toLowerCase() + ' llega a ' + n.n[1] + '.');
     const pres = numv(f.presupuesto);
     if (pres > 0 && n.tot > pres) errores.push('Se reparten ' + n.tot + ' Puntos de Construcción y la alianza solo tiene ' + pres + '.');
@@ -248,7 +250,7 @@ const valorTxt = p => (tipoDe(p) === 'Gratuita' ? 'Gratuita' : valorDe(p)) + (p.
 const otroValor = p => { const e = ent(p); return e && (p.tipo || p.valor) && (tipoDe(p) !== e.tipo || valorDe(p) !== e.valor) ? 'En el libro, ' + (e.tipo === 'Gratuita' ? 'Elección Gratuita' : e.tipo + ' ' + e.valor) : ''; };
 
 /* ---------- the power level and the Build Points */
-const totalPC = f => f.pc.reduce((s, r) => s + (numv(r[2]) || 0), 0);
+const totalPC = f => pcTotal(f.pc);
 function nivelDe(f) {
   const tot = totalPC(f), auto = PODER.find(n => tot <= n[1]);
   const elegido = f.poder ? PODER.find(n => n[0] === f.poder) || null : null;
@@ -339,7 +341,7 @@ function viewFicha(tab) {
     if (niv.pasa) content.appendChild(h('p', { class: 'note warn', text: 'Se reparten ' + niv.tot + ' puntos: pasan de los ' + niv.n[1] + ' del nivel ' + niv.n[0].toLowerCase() + '.' }));
     const g = pcGrupos(f);
     if (g.size) {
-      const items = [...g.entries()].map(([cat, rows]) => [{ t: 'h3', x: cat }, { t: 'grid', head: ['Concepto', 'Puntos'], body: rows.map(r => [r[1], r[2]]).concat([['Total', String(rows.reduce((s, r) => s + (numv(r[2]) || 0), 0))]]), cls: 'narrow total' }]);
+      const items = [...g.entries()].map(([cat, rows]) => [{ t: 'h3', x: cat }, { t: 'grid', head: ['Concepto', 'Puntos'], body: rows.map(r => { const x = pcFila(r); return [x.falta ? r[1] + ' (ya no existe)' : x.texto, String(x.pts)]; }).concat([['Total', String(rows.reduce((s, r) => s + pcFila(r).pts, 0))]]), cls: 'narrow total' }]);
       for (let i = 0; i < items.length; i += 3) content.appendChild(R.cols({ items: items.slice(i, i + 3) }));
     }
   }
@@ -408,7 +410,6 @@ async function openPC() {
   const f = fichaDe(), f0 = fichaDe();
   const tot = h('p', { class: 'cov-pc-tot', 'aria-live': 'polite' });
   const errBox = h('div', { class: 'cov-rev-box', role: 'alert' });
-  const dl = datalist('dl-pc-cat', PC_CATS.concat(f.pc.map(r => r[0])));
   function drawTot() {
     const n = nivelDe(f);
     const pres = numv(f.presupuesto);
@@ -416,14 +417,12 @@ async function openPC() {
       + '. Nivel ' + n.n[0].toLowerCase() + (n.elegido ? '' : ' (por los puntos)') + '. ' + poderTxt(n.n) + '.' + (n.pasa ? ' Pasan de los ' + n.n[1] + ' del nivel elegido.' : '');
     tot.classList.toggle('bad', n.pasa || (pres > 0 && n.tot > pres));
   }
-  const cols = [['Grupo', 'Biblioteca…', 'fa-m', { list: dl, autocomplete: 'off' }], ['Concepto', 'Summa de Vim, nivel 10, calidad 10…'], ['Puntos', '20', 'fa-n', { type: 'number', inputmode: 'numeric' }]];
-  cols.onChange = drawTot;
   const body = [
     field('Nivel de poder', sel([['', 'Según los puntos repartidos']].concat(PODER.map(n => [n[0], n[0] + ' (' + rango(n) + ' puntos)'])), f.poder, v => { f.poder = v; drawTot(); }),
       'Lo que tienen a mano los personajes: en una alianza de Otoño con mucha jerarquía puede ser bajo aunque la alianza sea rica.'),
     field('Puntos de Construcción de la alianza', inp(f.presupuesto, v => { f.presupuesto = v; drawTot(); }, { type: 'number', min: '0', inputmode: 'numeric', placeholder: '200, 800, 2000…' }), 'Cuántos tiene para repartir (débil: 200, media: 800, poderosa: 2000 en el libro básico). La ficha avisa si faltan por repartir o si te pasas.'),
     tot, errBox,
-    h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Reparto' }), filas(f.pc, cols, 'Añadir una fila')]),
+    h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Reparto' }), pcEditor(f, drawTot)]),
     h('details', { class: 'vdr cov-costes' }, [h('summary', { text: 'Lo que cuesta cada cosa (libro básico)' }), h('ul', null, [
       'Summa de un Arte: nivel + calidad. Nivel 20 como mucho; calidad hasta 11 + 1 por cada punto de nivel por debajo de 20, y nunca más de 22.',
       'Summa de una Habilidad: 3 × nivel + calidad. Nivel 8 como mucho; calidad hasta 11 + 3 por cada punto de nivel por debajo de 8, y nunca más de 22.',

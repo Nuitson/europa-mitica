@@ -17,6 +17,7 @@ import { pjLab } from './laboratory.js';
 import { viewAlianza, viewArmeria } from './covenant.js';
 import { viewCronica } from './cronica.js';
 import { viewMaster, viewOpciones } from '../master.js';
+import { viewLibros } from './libros.js';
 import { viewCov, viewHb } from './hbview.js';
 import { castCar, castCarTxt } from './homebrew.js';
 import { spellDiseno, spellInfo, vdInfo } from '../info.js';
@@ -807,6 +808,7 @@ function sagaRoute(raw) {
   if (raw === 'estaciones' || raw.startsWith('estaciones--')) { viewSeasons(raw.split('--')[1]); return true; }
   if (raw === 'personajes') { viewCharacters(); return true; }
   if (raw === 'armeria') { viewArmeria(); return true; }
+  if (raw === 'libros') { viewLibros(); return true; }
   if (raw === 'cronica') { viewCronica(); return true; }
   if (raw.startsWith('alianza--')) { const p = raw.split('--'); viewAlianza(p[1], p[2]); return true; }
   if (raw === 'opciones' || raw.startsWith('opciones--')) { viewOpciones(raw.split('--')[1]); return true; }

@@ -9,6 +9,7 @@ import { norm } from '../base.js';
      tesoreria/{id}       treasury movements recorded from the web
      saga/estado          the saga's current season and the covenant aura
      virtudes/{id}        virtues and flaws made for this saga alone (creation/vdtab.js); new sagas start without them
+     libros/{id}          the covenant's books, summae and tractatus: title, subject, level, quality (saga/libros.js); the Build Points of its sheet point to them
      textos/{id}          laboratory texts added in the web to the saga's library sheet (saga/library.js), which the seasons learn, invent, decipher and translate
      armeria/{id}         the covenant's armoury: weapons, armour and gear (saga/covenant.js)
      laboratorios/{id}    the magi's laboratories (Covenants, section 9): dueno = the character's id, or '' when free (saga/laboratory.js)
@@ -56,7 +57,7 @@ Object.keys(ABIL_STD).forEach(c => ABIL_STD[c].forEach(n => { CAT_OF[tkey(n)] = 
 
 /* js/gate.js sets window.EM_WEB (saga, role, database) before starting the page; keys in this browser carry the saga */
 const KEYP = (window.EM_WEB.saga ? window.EM_WEB.saga.id : 'invitado') + ':';
-const S = { db: null, assets: null, uid: null, canWrite: null, owner: null, status: 'loading', pj: {}, av: {}, vis: {}, tes: {}, vd: {}, tx: {}, arm: {}, cro: {}, al: {}, lab: {}, par: {}, pno: {}, estado: null, seen: {}, fresh: {}, timer: null };
-const SUBS = [['personajes', 'pj'], ['avance', 'av'], ['vis', 'vis'], ['tesoreria', 'tes'], ['virtudes', 'vd'], ['textos', 'tx'], ['armeria', 'arm'], ['cronica', 'cro'], ['alianzas', 'al'], ['laboratorios', 'lab'], ['partidas', 'par'], ['pnotas', 'pno'], ['saga/estado', 'estado']];
+const S = { db: null, assets: null, uid: null, canWrite: null, owner: null, status: 'loading', pj: {}, av: {}, vis: {}, tes: {}, vd: {}, tx: {}, li: {}, arm: {}, cro: {}, al: {}, lab: {}, par: {}, pno: {}, estado: null, seen: {}, fresh: {}, timer: null };
+const SUBS = [['personajes', 'pj'], ['avance', 'av'], ['vis', 'vis'], ['tesoreria', 'tes'], ['virtudes', 'vd'], ['textos', 'tx'], ['libros', 'li'], ['armeria', 'arm'], ['cronica', 'cro'], ['alianzas', 'al'], ['laboratorios', 'lab'], ['partidas', 'par'], ['pnotas', 'pno'], ['saga/estado', 'estado']];
 
 export { ABIL_CATS, ABIL_STD, ACT_TIPOS, CASAS, CAT_OF, CHARS, KEYP, S, SEASONS, SUBS, TIPOS, TIPOS_PL, tkey, VD_CATS };
