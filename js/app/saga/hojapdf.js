@@ -11,6 +11,7 @@ import { ABIL_CATS, CHARS, S } from './state.js';
 import { toast } from './core.js';
 import { abLvl, artLvl, calc, curSeason, entriesOf, habLevel, HER, malusOf, manaArt, manaHab, numv, pjCar, sagaAura, sgn, spellTotal } from './rules.js';
 import { GENERO_TXT, vdLabel, vdNest } from '../creation/rules.js';
+import { spellCat } from '../info.js';
 
 let CARGA = null;
 function cargar() {
@@ -87,6 +88,14 @@ function apariencia(J, f, val) {
     } else if (!ys) {
       for (fs = 10; fs > 4; fs -= 0.5) { lines = partir(J, txt, fs, maxW); if (lines.length * fs * LH <= f.h - 2 * PAD) break; }
       lines = partir(J, txt, fs, maxW);
+      // still too long at the smallest size: the lines that fit, the last one ending in «…» (the whole text stays in /V)
+      const cab = Math.max(1, Math.floor((f.h - 2 * PAD) / (fs * LH)));
+      if (lines.length > cab) {
+        lines = lines.slice(0, cab);
+        let u = lines[cab - 1].replace(/[\s.,;:·—-]+$/, '');
+        while (u && ancho(J, codes(J, u + '…'), fs) > maxW) u = u.replace(/\s*\S+$/, '').replace(/[\s.,;:·—-]+$/, '');
+        lines[cab - 1] = u + '…';
+      }
     }
   } else {
     let t = txt, w1 = ancho(J, codes(J, t), 1);
@@ -233,11 +242,14 @@ function valores(J, pj, id) {
       [F.parma, parma], [F.resTot, parma * 5], [F.muInt, int], [F.muPrec, prec], [F.muTot, int + prec]].forEach(([n, v]) => put(n, num(v)));
     const vis = Object.entries(pj.vis || {}).map(([a, n]) => [a, Math.max(0, Math.round(numv(n)))]).filter(([a, n]) => ARTS.includes(a) && n);
     filas(J.vis, vis, (r, [a, n]) => { put(r[0], a); put(r[1], n); });
-    // spells: the Bonus is the Casting Total without aura, wounds or fatigue
+    // spells: the Bonus is the Casting Total without aura, wounds or fatigue; the Notes box, the sheet's note and then
+    // the description (the one written for the saga, else the catalogue's, as in the card the web opens: info.js)
+    const descDe = s => { const cat = spellCat(s); return String(String(s.desc || '').trim() || (cat && cat.desc) || '').replace(/\s+/g, ' ').trim(); };
     filas(J.hz, (pj.hechizos || []).filter(s => s && String(s.n || '').trim()), (r, s) => {
       const tot = spellTotal(pj, c, s, 0, false), m = Math.max(0, Math.round(numv(s.maestria)));
       put(r[0], s.n); put(r[1], s.forma); put(r[2], s.tec); put(r[3], s.nivel); put(r[4], tot == null ? '' : num(tot - malusOf(pj)));
-      put(r[5], s.alc); put(r[6], s.dur); put(r[7], s.obj); put(r[9], m ? 'Maestría ' + m : ''); put(r[10], s.nota);
+      put(r[5], s.alc); put(r[6], s.dur); put(r[7], s.obj); put(r[9], m ? 'Maestría ' + m : '');
+      put(r[10], [String(s.nota || '').trim(), descDe(s)].filter(Boolean).join(' · '));
     });
   }
   return V;
