@@ -16,6 +16,23 @@ Formato de data/astro.json, compacto porque son 180.000 filas:
   planetas {Planeta: {t, d}}  d separado por comas: diferencia en base 36, signo en una cifra base 36 y «r» si entra
                      retrógrado
   signos, planetasRef  las tablas de «Referencias» tal cual
+Y los sucesos y tablas de las demás hojas (v 2), con los días contados desde el 1 de enero de 900 (d) y las horas en
+texto como en la hoja:
+  ev      [d, tipo, detalle, dónde y cómo se ve (, fecha en texto si no es un día: «otoño de 967»)]   «Eventos destacados»
+  eclS    [d, hora TU, tipo, franja, punto de máximo, en Arazas]          «Eclipses de Sol»
+  eclL    [d, hora TU, tipo, magnitud, empieza, termina, totalidad, en Arazas]   «Eclipses de Luna»
+  com     [nombre, d visto desde (o perihelio), días a simple vista, perihelio, más cerca, distancia, brillo máximo,
+           magnitud, notas]                                               «Cometas y supernovas», primera tabla
+  sn      [nombre, d, constelación, brillo y duración, notas, altura en Arazas, d hasta el que se vio]   segunda y tercera tabla
+  leo     [d, Luna iluminada %, en Arazas, nota (, fecha en texto)]       «Lluvias de estrellas», Leónidas
+  per     [d de la primera noche, Luna iluminada %, en Arazas]            Perseidas
+  agr     [d, separación °, signos, distancia al Sol °, se ven, cuándo, nota]    «Alineaciones», agrupaciones
+  gc      [d, separación °, signo, triple, se ve, cuándo, nota]           grandes conjunciones de Júpiter y Saturno
+  cj      [d, planetas, separación ′, signo, se ve, cuándo]               «Conjunciones cerradas»
+  casas   {lugar: [[Sol en, sale el Sol, se pone, hora planetaria de día, de noche, ascendente de 0 a 23 h en 24
+           cifras base 36 (0 = Aries)]]}                                  «Tabla de casas»
+  lugares [lugar, latitud, longitud, punto de la rejilla, diferencia con la hora de las tablas]   «Lugares»
+Las hojas «por lugar» de los eclipses (una rejilla de 56 puntos) no van: la web da los de Arazas.
 """
 import json, os, re, sys, zipfile
 import xml.etree.ElementTree as ET
@@ -77,6 +94,36 @@ J0 = jdn(900, 1, 1)
 def momento(y, mes, d, hora):
     hh, mm = map(int, hora.split(':'))
     return (jdn(y, MESES.index(mes) + 1, d) - J0) * 1440 + hh * 60 + mm
+
+
+def dia(y, mes, d):
+    """días desde el 1 de enero de 900"""
+    return jdn(y, MESES.index(mes) + 1, d) - J0
+
+
+FECHA = re.compile(r'(\d{1,2})(?:\s*[–-]\s*\d{1,2})?\s+(ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic)\w*\.?\s+(\d{3,4})')
+
+
+def dia_txt(t):
+    """«23 ene 901», «c. 4 jul 1054», «23–24 jul 915» → días desde el 1 de enero de 900 (el primero, si son dos)"""
+    m = FECHA.search(str(t or ''))
+    if m: return dia(int(m.group(3)), m.group(2), int(m.group(1)))
+    # «otoño de 967»: a mitad de la estación (se enseña el texto, no la fecha)
+    m = re.search(r'(primavera|verano|otoño|invierno) de (\d{3,4})', str(t or ''))
+    return dia(int(m.group(2)), {'primavera': 'abr', 'verano': 'jul', 'otoño': 'oct', 'invierno': 'ene'}[m.group(1)], 15) if m else None
+
+
+def texto(v):
+    v = '' if v is None else str(v).strip()
+    return '' if v == 'None' else v
+
+
+def num(v):
+    try:
+        f = float(str(v).replace(',', '.'))
+        return int(f) if f == int(f) else f
+    except (TypeError, ValueError):
+        return texto(v) or None
 
 
 def b36(n, ancho=0):
@@ -146,15 +193,71 @@ def main():
         planetas_ref[r[0]] = {'dia': r[1], 'car': r[2], 'ambito': r[7]}
     assert set(planetas_ref) == set(PLANETAS + ['Sol', 'Luna']), planetas_ref
 
-    out = {'v': 1, 'desde': 900, 'hasta': 1600, 'fuente': os.path.basename(sys.argv[1]),
+    # ---- los sucesos y las tablas de las demás hojas
+    es_fila = lambda r: r and isinstance(r[0], int)
+    ev = [[dia_txt(r[1]), texto(r[2]), texto(r[3]), texto(r[4])] + ([texto(r[1])] if not FECHA.search(texto(r[1])) else []) for r in x['Eventos destacados'] if es_fila(r)]
+    eclS = [[dia(r[0], r[1], r[2]), texto(r[4]), texto(r[5]), texto(r[6]), texto(r[7]), texto(r[8])] for r in x['Eclipses de Sol'] if es_fila(r)]
+    eclL = [[dia(r[0], r[1], r[2]), texto(r[4]), texto(r[5]), num(r[6]), texto(r[7]), texto(r[8]), texto(r[9]), texto(r[10])] for r in x['Eclipses de Luna'] if es_fila(r)]
+    cs = x['Cometas y supernovas']
+    i_sn = next(i for i, r in enumerate(cs) if r and texto(r[0]).startswith('Supernovas'))
+    i_alt = next(i for i, r in enumerate(cs) if r and texto(r[0]).startswith('Altura'))
+    com = []
+    for r in cs[2:i_sn]:
+        if not r or not texto(r[0]) or texto(r[0]).startswith('Magnitud'): continue
+        d0 = dia_txt(r[1]) if dia_txt(r[1]) is not None else dia_txt(r[3])
+        com.append([texto(r[0]), d0, num(r[2]), texto(r[3]), texto(r[4]), num(r[5]), texto(r[6]), texto(r[7]), texto(r[8])])
+    alt = {}
+    cab = cs[i_alt + 1]
+    for r in cs[i_alt + 2:]:
+        if r and texto(r[0]) == 'Arazas':
+            for j in range(1, len(cab)): alt[texto(cab[j])] = texto(r[j])
+    def hasta_sn(desde, t):
+        # hasta cuándo se vio, según su texto: «hasta el 6 feb 1182», «hasta c. 6 abr 1056», «hasta marzo de 1574»,
+        # «varios años» (unos tres)
+        m = re.search(r'hasta (?:el |c\. )?(\d{1,2} \w+ \d{3,4})', t)
+        if m: return dia_txt(m.group(1))
+        m = re.search(r'hasta (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre) de (\d{3,4})', t)
+        if m: return dia(int(m.group(2)), m.group(1)[:3], 15)
+        return desde + 3 * 365 if 'varios años' in t else desde + 180
+    sn = []
+    for r in cs[i_sn + 2:i_alt]:
+        if not (r and texto(r[0]).startswith('SN')): continue
+        notas = next((texto(v) for v in r[4:] if texto(v)), '')
+        d0 = dia_txt(r[1])
+        sn.append([texto(r[0]), d0, texto(r[2]), texto(r[3]), notas, alt.get(texto(r[0]), ''), hasta_sn(d0, texto(r[3]))])
+    ll = x['Lluvias de estrellas']
+    i_per = next(i for i, r in enumerate(ll) if r and texto(r[0]).startswith('Perseidas'))
+    # Leónidas sin día («otoño de 967» o sin fecha): a mediados de octubre, con el texto de la hoja
+    leo = [[dia_txt(r[1]) if dia_txt(r[1]) is not None else dia(r[0], 'oct', 15), num(r[2]), texto(r[3]), texto(r[12]) if len(r) > 12 else '']
+           + ([texto(r[1]) or 'otoño de %d' % r[0]] if not FECHA.search(texto(r[1])) else []) for r in ll[2:i_per] if es_fila(r)]
+    per = [[dia_txt(r[1]), num(r[2]), texto(r[3])] for r in ll[i_per + 2:] if es_fila(r)]
+    al = x['Alineaciones']
+    i_gc = next(i for i, r in enumerate(al) if r and texto(r[0]).startswith('Grandes conjunciones'))
+    agr = [[dia(r[0], r[1], r[2]), num(r[3]), texto(r[4]), num(r[5]), texto(r[6]), texto(r[7]), texto(r[8])] for r in al[2:i_gc] if es_fila(r)]
+    gc = [[dia(r[0], r[1], r[2]), num(r[3]), texto(r[4]), texto(r[5]), texto(r[6]), texto(r[7]), texto(r[8])] for r in al[i_gc + 2:] if es_fila(r)]
+    cj = [[dia(r[0], r[1], r[2]), texto(r[3]), num(r[4]), texto(r[5]), texto(r[6]), texto(r[7])] for r in x['Conjunciones cerradas'] if es_fila(r)]
+    casas = {}
+    for r in x['Tabla de casas']:
+        if not r or len(r) < 30 or texto(r[1]) == 'Sol en' or not re.match(r'^(Arazas|\d+° N)$', texto(r[0])): continue
+        casas.setdefault(texto(r[0]), []).append([texto(r[1]), texto(r[2]), texto(r[3]), num(r[4]), num(r[5]), ''.join(b36(SIGNOS.index(texto(v)), 1) for v in r[6:30])])
+    assert all(len(v) == 36 for v in casas.values()), {k: len(v) for k, v in casas.items()}
+    lugares = [[texto(r[0]), texto(r[1]), texto(r[2]), texto(r[3]), texto(r[4])] for r in x['Lugares'][2:] if r and texto(r[0]) and texto(r[1])]
+    assert all(e[0] is not None for e in ev + leo + per) and all(c[1] is not None for c in com + sn), 'una fecha sin leer'
+
+    out = {'v': 2, 'desde': 900, 'hasta': 1600, 'fuente': os.path.basename(sys.argv[1]),
            'signos': signos, 'planetasRef': planetas_ref,
-           'sol': sol, 'luna': luna, 'fases': fases, 'planetas': planetas}
+           'sol': sol, 'luna': luna, 'fases': fases, 'planetas': planetas,
+           'ev': ev, 'eclS': eclS, 'eclL': eclL, 'com': com, 'sn': sn, 'leo': leo, 'per': per, 'agr': agr, 'gc': gc, 'cj': cj,
+           'casas': casas, 'lugares': lugares}
     dst = os.path.join(RAIZ, 'data', 'astro.json')
     with open(dst, 'w', encoding='utf8', newline='\n') as fh:
         fh.write(json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '\n')
     print('data/astro.json: %d KB · Luna en signos %d · fases %d · Sol %d · planetas %s' % (
         os.path.getsize(dst) // 1024, len(lunas), len(fs), len(sol_f),
         ', '.join('%s %d' % (p, planetas[p]['d'].count(',') + 1) for p in PLANETAS)))
+    print('sucesos: destacados %d · eclipses de Sol %d y de Luna %d · cometas %d · supernovas %d · Leónidas %d · Perseidas %d · '
+          'agrupaciones %d · grandes conjunciones %d · conjunciones %d · casas %s · lugares %d' % (
+              len(ev), len(eclS), len(eclL), len(com), len(sn), len(leo), len(per), len(agr), len(gc), len(cj), ', '.join(casas), len(lugares)))
 
 
 if __name__ == '__main__':

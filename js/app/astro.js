@@ -1,7 +1,10 @@
 /* El cielo de un día entre los años 900 y 1600, para la pantalla del máster: data/astro.json, que hace
    herramientas/calendario_astrologico.py con el calendario astrológico (Swiss Ephemeris) en hora solar de Arazas.
    Calendario juliano hasta el 4 de octubre de 1582 y gregoriano desde el 15 (del 5 al 14 no existen).
-   astro.json (600 KB) se pide solo al abrir la pantalla del máster; el service worker lo guarda entonces. */
+   Además del Sol, la Luna y los planetas, los sucesos de la hoja (eclipses, cometas y supernovas, lluvias de estrellas,
+   alineaciones y conjunciones, los destacados) y, para Arazas, la salida y la puesta del Sol, las horas planetarias y el
+   ascendente de cada hora (sucesos).
+   astro.json (950 KB) se pide solo al abrir la pantalla del máster; el service worker lo guarda entonces. */
 
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 const DIAS = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo']; // JDN % 7: 0 = lunes
@@ -60,7 +63,9 @@ function decode(A) {
     });
     pl[p] = o;
   });
-  return { signos: A.signos, ref: A.planetasRef, sol: sol, luna: { s: A.luna.s, t: serie(A.luna, 3) }, fases: { f: A.fases.f, t: serie(A.fases, 3) }, pl: pl };
+  const sucesos = {};
+  ['ev', 'eclS', 'eclL', 'com', 'sn', 'leo', 'per', 'agr', 'gc', 'cj', 'casas', 'lugares'].forEach(k => { sucesos[k] = A[k] || (k === 'casas' ? {} : []); });
+  return Object.assign(sucesos, { signos: A.signos, ref: A.planetasRef, sol: sol, luna: { s: A.luna.s, t: serie(A.luna, 3) }, fases: { f: A.fases.f, t: serie(A.fases, 3) }, pl: pl });
 }
 function cargarAstro() {
   if (!ASTRO) ASTRO = fetch('data/astro.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(decode)
@@ -130,4 +135,70 @@ function cielo(A, y, m, d) {
   return { jd: jd, dia: dia, diaPl: diaPl, diaRef: A.ref[diaPl], gregoriano: jd >= 2299161, sol: sol, luna: luna, planetas: planetas, hoy: hoy };
 }
 
-export { cargarAstro, cielo, cuando, fechaError, hora, MESES };
+/* ---------- the day's events (the sheet's other tabs): days counted from 1-1-900 */
+const fechaD = (dd, y0) => { const f = fechaDe(J0 + dd); return f.d + ' de ' + MESES[f.m - 1] + (f.y !== y0 ? ' de ' + f.y : ''); };
+const minutos = s => { const m = /^(\d{1,2}):(\d\d)/.exec(String(s || '')); return m ? +m[1] * 60 + +m[2] : null; };
+// the Chaldean order, and the ruler of each day's first hour
+const CALDEO = ['Saturno', 'Júpiter', 'Marte', 'Sol', 'Venus', 'Mercurio', 'Luna'];
+const RECTOR = { domingo: 'Sol', lunes: 'Luna', martes: 'Marte', 'miércoles': 'Mercurio', jueves: 'Júpiter', viernes: 'Venus', 'sábado': 'Saturno' };
+const DECANOS = ['0–10°', '10–20°', '20–30°'];
+// «75 % 19:05», «<1 % 17:32 *»: how much of the Sun is hidden in Arazas, and when
+function solArazas(t) {
+  const m = /^(<?\d+) % (\d\d:\d\d)( \*)?/.exec(String(t || ''));
+  return m ? 'En Arazas, ' + m[1] + ' % del Sol tapado a las ' + m[2] + (m[3] ? ', con el Sol saliendo o poniéndose' : '') + '.' : 'No se ve en Arazas.';
+}
+const LUNA_ARAZAS = { Entero: 'En Arazas se ve entero.', 'En parte': 'En Arazas se ve solo en parte: sale o se pone la Luna.', 'Máximo': 'En Arazas se ve el máximo.' };
+const lunaArazas = t => LUNA_ARAZAS[t] || 'No se ve en Arazas.';
+const veArazas = t => (t ? 'En Arazas, visibilidad ' + String(t).toLowerCase() + '.' : '');
+/* what happens in the sky around the day y-m-d: { hoy, cerca (a few days before or after), proximos (the next eclipses seen
+   in Arazas and the next notable events), horas (Arazas: sunrise, sunset and the planetary hours), asc (Arazas: the ascendant
+   hour by hour) }. c: the day's sky (cielo), for the Sun's sign and decan */
+function sucesos(A, y, m, d, c) {
+  const D = jdn(y, m, d) - J0, hoy = [], cerca = [], proximos = [];
+  const lejos = dd => (dd === D ? hoy : Math.abs(dd - D) <= 7 ? cerca : null);
+  const put = (dd, tipo, txt) => { const L = lejos(dd); if (L) L.push({ d: dd, cuando: dd === D ? '' : fechaD(dd, y), tipo: tipo, txt: txt }); };
+  A.eclS.forEach(e => put(e[0], 'Eclipse de Sol', 'Eclipse ' + e[2].toLowerCase() + ' de Sol, máximo a las ' + e[1] + ' (TU)' + (e[3] ? '. Franja total o anular: ' + e[3].charAt(0).toLowerCase() + e[3].slice(1) : '') + '. ' + solArazas(e[5])));
+  A.eclL.forEach(e => put(e[0], 'Eclipse de Luna', 'Eclipse ' + e[2].toLowerCase() + ' de Luna, máximo a las ' + e[1] + ' (TU)' + (e[3] != null ? ', magnitud ' + e[3] : '') + (e[6] ? '; totalidad ' + e[6] : '') + '. ' + lunaArazas(e[7])));
+  A.leo.forEach(e => put(e[0], 'Lluvia de estrellas', 'Leónidas' + (e[4] ? ' (' + e[4] + ')' : '') + (e[3] ? ': ' + e[3] : '') + (e[1] != null ? ' Luna iluminada al ' + e[1] + ' %.' : '') + ' ' + veArazas(e[2])));
+  A.per.forEach(e => put(e[0], 'Lluvia de estrellas', 'Perseidas: máximo la noche del ' + fechaD(e[0], y) + ' al siguiente, de 50 a 75 por hora con cielo oscuro; Luna iluminada al ' + e[1] + ' %. ' + veArazas(e[2])));
+  A.agr.forEach(e => put(e[0], 'Agrupación de planetas', 'Los cinco planetas en ' + String(e[1]).replace('.', ',') + '° (' + e[2] + '), a ' + e[3] + '° del Sol. ' + (e[4] ? '¿Se ven? ' + e[4] + (e[5] ? ', ' + e[5] : '') + '.' : '') + (e[6] ? ' ' + e[6] : '')));
+  A.gc.forEach(e => put(e[0], 'Gran conjunción', 'Júpiter y Saturno a ' + String(e[1]).replace('.', ',') + '° en ' + e[2] + (e[3] ? ' (triple)' : '') + '. ' + (e[4] ? '¿Se ve? ' + e[4] + (e[5] ? ', ' + e[5] : '') + '.' : '') + (e[6] ? ' ' + e[6] : '')));
+  A.cj.forEach(e => { if (Math.abs(e[0] - D) <= 3) put(e[0], 'Conjunción', e[1] + ' a ' + e[2] + '′ en ' + e[3] + '. ¿Se ve? ' + e[4] + (e[5] ? ', ' + e[5] : '') + '.'); });
+  // comets and supernovae: while they are seen with the naked eye (a comet with no such days: a month around its perihelion)
+  A.com.forEach(e => {
+    const a = e[2] ? e[1] : e[1] - 30, b = e[2] ? e[1] + e[2] - 1 : e[1] + 30;
+    if (D >= a && D <= b) hoy.push({ d: D, cuando: '', tipo: 'Cometa', txt: e[0] + (e[2] ? ': a simple vista del ' + fechaD(e[1], y) + ' al ' + fechaD(b, y) : ': perihelio el ' + e[3]) + (e[6] ? '; brillo máximo el ' + e[6] + (e[7] ? ' (magnitud ' + e[7] + ')' : '') : '') + '.' + (e[8] ? ' ' + e[8] : '') });
+  });
+  A.sn.forEach(e => {
+    if (D >= e[1] && D <= e[6]) hoy.push({ d: D, cuando: '', tipo: 'Supernova', txt: e[0] + ' en ' + e[2] + ', vista desde el ' + fechaD(e[1], y) + ': ' + e[3] + (e[5] ? ' En Arazas: ' + e[5].toLowerCase() + '.' : '') + (e[4] ? ' ' + e[4] : '') });
+  });
+  const orden = (a, b) => a.d - b.d;
+  hoy.sort(orden); cerca.sort(orden);
+  // what comes next: the next eclipses seen in Arazas, and the next notable events
+  // (not the penumbral ones, which can hardly be seen)
+  const sigS = A.eclS.find(e => e[0] > D && e[5] && e[5] !== '—'), sigL = A.eclL.find(e => e[0] > D && LUNA_ARAZAS[e[7]] && !/^Penumbral/.test(e[2]));
+  if (sigS) proximos.push({ d: sigS[0], cuando: fechaD(sigS[0], y), tipo: 'Eclipse de Sol visto en Arazas', txt: 'Eclipse ' + sigS[2].toLowerCase() + '. ' + solArazas(sigS[5]) });
+  if (sigL) proximos.push({ d: sigL[0], cuando: fechaD(sigL[0], y), tipo: 'Eclipse de Luna visto en Arazas', txt: 'Eclipse ' + sigL[2].toLowerCase() + '. ' + lunaArazas(sigL[7]) });
+  // the notable ones, but not an eclipse already there
+  A.ev.filter(e => e[0] > D && !proximos.some(p => p.d === e[0] && /^Eclipse/.test(p.tipo) && /^Eclipse/.test(e[1]))).slice(0, 4).forEach(e => {
+    // «Dónde y cómo se ve»: a place, or whether it can be seen («No (junto al Sol)»)
+    const donde = e[3] && !/^Luna al/.test(e[3]) ? (/^(Sí|No|Difícil)/.test(e[3]) ? '¿Se ve? ' + e[3] : e[3]) : '';
+    proximos.push({ d: e[0], cuando: e[4] || fechaD(e[0], y), tipo: e[1], txt: e[2].replace(/\.?$/, '.') + (donde ? ' ' + donde.replace(/\.?$/, '.') : '') });
+  });
+  proximos.sort(orden);
+  // Arazas: the row of the Sun's sign and decan in the table of houses
+  let horas = null, asc = null;
+  const fila = c && c.sol && (A.casas.Arazas || []).find(r => r[0] === c.sol.signo.n + ' ' + DECANOS[c.sol.dec]);
+  if (fila) {
+    const sale = minutos(fila[1]), pone = minutos(fila[2]), hd = Number(fila[3]), hn = Number(fila[4]);
+    const k0 = CALDEO.indexOf(RECTOR[c.dia]);
+    const h24 = mi => hora(((Math.round(mi) % 1440) + 1440) % 1440);
+    horas = { sale: fila[1], pone: fila[2], hd: hd, hn: hn,
+      dia: Array.from({ length: 12 }, (_, i) => ({ t: h24(sale + i * hd), p: CALDEO[(k0 + i) % 7] })),
+      noche: Array.from({ length: 12 }, (_, i) => ({ t: h24(pone + i * hn), p: CALDEO[(k0 + 12 + i) % 7] })) };
+    asc = Array.from(fila[5], ch => SIGNOS[parseInt(ch, 36)]);
+  }
+  return { hoy: hoy, cerca: cerca, proximos: proximos, horas: horas, asc: asc };
+}
+
+export { cargarAstro, cielo, cuando, fechaError, hora, MESES, sucesos };
