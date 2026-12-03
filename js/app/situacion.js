@@ -1,6 +1,6 @@
 /* El detalle de una situación de ejemplo de «Alianzas» (data/alianza.json), o de una alianza homebrew de los blogs con el mismo
    formato (data/homebrew/alianzas-pregeneradas.json): su descripción, sus Ventajas y Trabas con el valor de cada una y el balance
-   de puntos; las homebrew, además, de dónde sale cada parte y lo que les falta. Sin dependencias: lo usan la creación de sagas (js/cuenta.js) y la ventana «Alianza pregenerada»
+   de puntos; las homebrew, además, de dónde sale cada parte (lo que les falta va aparte, en herramientas/alianzas-homebrew-lo-que-falta.md). Sin dependencias: lo usan la creación de sagas (js/cuenta.js) y la ventana «Alianza pregenerada»
    (saga/alianza.js), para que se vea qué trae cada una antes de elegirla. */
 const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const PTS = { Mayor: 3, Menor: 1 };
@@ -40,8 +40,7 @@ function detalleSituacion(sit, dat) {
   return root;
 }
 
-/* a blog covenant (data/homebrew/alianzas-pregeneradas.json): its data, where each part comes from, what is missing and
-   the values its texts do not give */
+/* a blog covenant (data/homebrew/alianzas-pregeneradas.json): its data and where each part comes from */
 function homebrew(root, sit) {
   const datos = [sit.tribunal ? 'Tribunal: ' + sit.tribunal : '', sit.fundada ? 'fundada en ' + sit.fundada : '', sit.estacion ? 'estación: ' + sit.estacion : '', sit.lugar || '']
     .filter(Boolean).join(' · ');
@@ -56,18 +55,6 @@ function homebrew(root, sit) {
   });
   src.appendChild(document.createTextNode('.'));
   root.appendChild(src);
-  if (sit.falta && sit.falta.length) {
-    const fr = sit.falta.every(t => t.length < 30);
-    if (fr) root.appendChild(mk('p', 'note warn', 'Le falta: ' + sit.falta.join(', ') + ' (no están en los blogs que tiene la web).'));
-    else { const ul = mk('ul', 'note warn sit-falta'); sit.falta.forEach(t => ul.appendChild(mk('li', null, t))); root.appendChild(mk('b', 'sit-falta-h', 'Le falta:')); root.appendChild(ul); }
-  }
-  if (sit.deducido && sit.deducido.length) {
-    const d = mk('details', 'sit-ded');
-    d.appendChild(mk('summary', null, 'Valores que los textos no dicen'));
-    const ul = mk('ul'); sit.deducido.forEach(t => ul.appendChild(mk('li', null, t)));
-    d.appendChild(ul);
-    root.appendChild(d);
-  }
 }
 
 /* lo que trae cada nivel de recursos (los del libro básico) */

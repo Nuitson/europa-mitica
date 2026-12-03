@@ -1,6 +1,6 @@
 {
  "v": 1,
- "nota": "Alianzas de los blogs del homebrew pasadas al formato de las situaciones de «Alianzas» (data/alianza.json): nombre, descripción y Ventajas y Trabas con los id del libro. Salen en «Alianza pregenerada» cuando el máster activa alguno de sus grupos (hb). falta: lo que no traen los textos que tiene la web; deducido: valores que el texto no dice.",
+ "nota": "Alianzas de los blogs del homebrew pasadas al formato de las situaciones de «Alianzas» (data/alianza.json): nombre, descripción y Ventajas y Trabas con los id del libro, y de dónde sale cada parte (fuentes). Salen en «Alianza pregenerada» cuando el máster activa alguno de sus grupos (hb). Lo que les falta y los valores deducidos van aparte, en herramientas/alianzas-homebrew-lo-que-falta.md.",
  "alianzas": [
   {
    "k": "nummularia",
@@ -35,11 +35,6 @@
      "x": 1,
      "nota": "Massimo, capitán de la turba, espía de Génova"
     }
-   ],
-   "falta": [
-    "Ventajas",
-    "Fuentes de vis",
-    "Objetos encantados"
    ],
    "fuentes": [
     {
@@ -149,17 +144,6 @@
      "x": 1
     }
    ],
-   "falta": [
-    "Descripción",
-    "Hechizos y biblioteca",
-    "Especialistas",
-    "Compañeros y grogs"
-   ],
-   "deducido": [
-    "Monstruo: Menor (la sierpe vive «en lo más profundo del bosque», cerca y no dentro de la alianza).",
-    "Rival: Menor (el infante Ludo no puede actuar abiertamente porque lo frena su hermano).",
-    "Así no quedan compensadas: Ventajas 6, Trabas 5. Con el Monstruo Mayor serían 6 y 7."
-   ],
    "fuentes": [
     {
      "p": "Ventajas",
@@ -235,11 +219,6 @@
      "id": "portal-mistico-v1",
      "x": 1
     }
-   ],
-   "falta": [
-    "Trabas",
-    "Recursos",
-    "Magi"
    ],
    "fuentes": [
     {
@@ -325,14 +304,6 @@
      "x": 1,
      "nota": "de la Casa Tremere"
     }
-   ],
-   "falta": [
-    "Ventajas",
-    "Fuentes de vis",
-    "Objetos encantados"
-   ],
-   "deducido": [
-    "Rival: Mayor (es otra alianza, Strażnicy Zmarłych, fundada para desmantelarla)."
    ],
    "fuentes": [
     {
@@ -448,16 +419,6 @@
      "x": 1
     }
    ],
-   "falta": [
-    "Descripción",
-    "Hechizos y biblioteca",
-    "Especialistas",
-    "Compañeros y grogs"
-   ],
-   "deducido": [
-    "Riquezas: Mayor (el texto habla de riquezas «inmensas» y de una fuente de ingresos Legendaria de Comercio).",
-    "«Casa Jerbiton» es la Traba «Alianza de la (Casa Hermética)», con la nota Jerbiton."
-   ],
    "fuentes": [
     {
      "p": "Ventajas",
@@ -553,14 +514,6 @@
      "x": 1
     }
    ],
-   "falta": [
-    "Trabas",
-    "Recursos",
-    "Magi"
-   ],
-   "deducido": [
-    "Inmunidad: Menor (solo a enfermedades menores, sin Defectos ligados)."
-   ],
    "fuentes": [
     {
      "p": "Descripción",
@@ -652,11 +605,6 @@
      "id": "embrujada-t1",
      "x": 1
     }
-   ],
-   "falta": [
-    "Ventajas",
-    "Fuentes de vis",
-    "Objetos encantados"
    ],
    "fuentes": [
     {
@@ -774,15 +722,6 @@
      "x": 1
     }
    ],
-   "falta": [
-    "Descripción",
-    "Hechizos y biblioteca",
-    "Especialistas",
-    "Compañeros y grogs"
-   ],
-   "deducido": [
-    "Regio: Mayor (vive en ella el demonio que destruyó la alianza); así quedan compensadas, 11 y 11. Por no ser mágica, el libro le suma otra Traba Menor, que no se ha añadido."
-   ],
    "fuentes": [
     {
      "p": "Ventajas",
@@ -880,11 +819,6 @@
      "x": 1
     }
    ],
-   "falta": [
-    "Trabas",
-    "Recursos",
-    "Magi"
-   ],
    "fuentes": [
     {
      "p": "Descripción",
@@ -953,11 +887,6 @@
      "nota": "aura 5"
     }
    ],
-   "falta": [
-    "Ventajas y Trabas: no las nombra; solo se ha pasado el aura 5. Por el texto encajarían Pobreza (sin ingresos), Ruinosa y Aislamiento, pero hay que decidirlo.",
-    "Tribunal, año de fundación y estación.",
-    "Biblioteca, textos de laboratorio y fuentes de vis: vienen en el texto, pero no se pasan a Puntos de Construcción (las fuentes de vis están «por decidir»)."
-   ],
    "fuentes": [
     {
      "p": "Covenant of Storm Watch",
@@ -978,12 +907,6 @@
    "lugar": "Las colinas Cheviot, junto al muro de Adriano",
    "d": "Alianza de magi sajones fundada tras la conquista normanda, en las colinas Cheviot, junto al muro de Adriano: fortaleza con ciudad y un gran ejército, que saquea burgos, clanes, monasterios y alianzas. En inglés.",
    "vt": [],
-   "falta": [
-    "Ventajas y Trabas: no trae ninguna.",
-    "Tribunal, año de fundación y estación.",
-    "Recursos.",
-    "El apartado «Discoverable Facts and Rumours» está vacío."
-   ],
    "fuentes": [
     {
      "p": "Covenant of Horsingas",
@@ -1004,12 +927,6 @@
    "lugar": "Junto a la colina de Six Pillar Hill, cerca de Comrie",
    "d": "Alianza de hace unos diez años disfrazada de granja, con los laboratorios bajo tierra. Perdió a dos de sus cinco fundadores y su lugar mágico en una guerra de magos contra Horsingas; quedan tres magi. En inglés.",
    "vt": [],
-   "falta": [
-    "Ventajas y Trabas: no trae ninguna.",
-    "Tribunal, año de fundación y estación.",
-    "Recursos.",
-    "El apartado de objetivos está a medias."
-   ],
    "fuentes": [
     {
      "p": "Covenant of Six Pillars",

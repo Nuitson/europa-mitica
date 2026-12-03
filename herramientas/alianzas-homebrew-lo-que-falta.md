@@ -2,7 +2,7 @@
 
 Las alianzas de los blogs están en `data/homebrew/alianzas-pregeneradas.json`, en el formato de las situaciones de «Alianzas» (`data/alianza.json`): nombre, descripción y Ventajas y Trabas con los id del libro. Además llevan el tribunal, el año de fundación, la estación y el lugar cuando los textos los dan, y un enlace a cada parte. Salen en «Alianza pregenerada», marcadas con ✦ y «homebrew», cuando el máster activa en «Homebrew» alguno de los grupos de alianzas de los que salen.
 
-Este archivo dice qué les falta para estar completas.
+Este archivo dice qué les falta para estar completas y qué valores se han deducido. Va aparte de la aplicación: la web no lo enseña ni lo sirve (la carpeta `herramientas/` no se sube al hosting), y el JSON de las alianzas no lleva estos datos.
 
 ## Noviembre Hermético 2024 (9 alianzas)
 
