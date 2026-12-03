@@ -9,10 +9,8 @@ import { confirmButton, datalist, dbWrite, field, inp, localDel, localPut, openM
 import { canWrite, numv } from './rules.js';
 import { writeEstado } from './seasons.js';
 import { viewFicha } from './alianza.js';
+import { TRIBUNALES } from '../tribunales.js';
 
-const TRIBUNALES = [['hibernia', 'Hibernia'], ['loch-leglean', 'Loch Leglean'], ['stonehenge', 'Stonehenge'], ['normandia', 'Normandía'], ['rin', 'el Rin'],
-  ['alpes', 'los Grandes Alpes'], ['provenza', 'Provenza'], ['iberia', 'Iberia'], ['roma', 'Roma'], ['tebas', 'Tebas'], ['levante', 'Levante'],
-  ['transilvania', 'Transilvania'], ['novgorod', 'Nóvgorod']];
 const tribName = k => { const t = TRIBUNALES.find(x => x[0] === k); return t ? t[1] : k; };
 const tribTitle = k => { const n = tribName(k); return 'Tribunal ' + (/^(el|los) /.test(n) ? n.replace(/^el /, 'del ').replace(/^los /, 'de los ') : 'de ' + n); };
 const sagaTrib = () => (S.estado && S.estado.tribunal) || 'iberia';

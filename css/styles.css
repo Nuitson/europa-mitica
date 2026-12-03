@@ -1994,3 +1994,13 @@ img.zoom:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .sp-cast-vis small { margin: 0; }
 
 .del-list { margin: 8px 0 12px 20px; line-height: 1.6; }
+.trib-box { display: grid; gap: 6px; }
+.trib-map { width: 100%; max-height: 220px; background: var(--paper-2); color: var(--ink); border-radius: 8px; }
+.trib-map .tm-frame { fill: none; stroke: currentColor; stroke-opacity: .25; stroke-width: .5; }
+.trib-map .tm-dot { cursor: pointer; outline: none; }
+.trib-map .tm-dot circle { fill: currentColor; fill-opacity: .35; }
+.trib-map .tm-dot text { font-size: 3px; fill: currentColor; fill-opacity: .7; pointer-events: none; }
+.trib-map .tm-dot:hover circle, .trib-map .tm-dot:focus-visible circle { fill-opacity: .7; }
+.trib-map .tm-dot.on circle { fill: var(--blood); fill-opacity: 1; r: 3.4; }
+.trib-map .tm-dot.on text { fill-opacity: 1; font-weight: 700; }
+.trib-map .tm-note { font-size: 2.4px; fill: currentColor; fill-opacity: .5; }

@@ -7,6 +7,8 @@ declare(strict_types=1);
 
 const VERSION = '2026-11-27';
 const ESQUEMA = '5';
+/* las claves de los tribunales (las mismas que js/app/tribunales.js) */
+const TRIBUNALES = ['hibernia', 'loch-leglean', 'stonehenge', 'normandia', 'rin', 'alpes', 'provenza', 'iberia', 'roma', 'tebas', 'levante', 'transilvania', 'novgorod'];
 /* las sagas que puede llevar como máster una cuenta que no es administradora */
 const MAX_SAGAS = 5;
 const DIAS_SESION = 120;
@@ -407,13 +409,13 @@ function idDe(string $nombre): string {
 }
 
 /* crea la saga con su estado inicial y su primer máster; la usan «crear» y las herramientas de línea de órdenes */
-function nuevaSaga(string $nombre, string $alianza, int $anio, int $est, int $aura, string $masterId): array {
-    return transaccion(function () use ($nombre, $alianza, $anio, $est, $aura, $masterId) {
+function nuevaSaga(string $nombre, string $alianza, int $anio, int $est, int $aura, string $masterId, string $tribunal = ''): array {
+    return transaccion(function () use ($nombre, $alianza, $anio, $est, $aura, $masterId, $tribunal) {
         $id = idDe($nombre);
         consulta('INSERT INTO sagas (id, nombre, alianza, anio, est, aura, rev, invitacion, creada) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
             [$id, $nombre, $alianza, $anio, $est, $aura, (string) ahora(), nuevoCodigoInvitacion(), ahora()]);
         consulta('INSERT INTO miembros (saga, usuario, rol, desde) VALUES (?, ?, \'master\', ?)', [$id, $masterId, ahora()]);
-        guardarDoc($id, 'saga/estado', json_encode(['anio' => $anio, 'est' => $est, 'aura' => $aura, 'actualizado' => ahora()], JSON_OUT), ahora(), $masterId);
+        guardarDoc($id, 'saga/estado', json_encode(array_merge(['anio' => $anio, 'est' => $est, 'aura' => $aura], $tribunal !== '' ? ['tribunal' => $tribunal] : [], ['actualizado' => ahora()]), JSON_OUT), ahora(), $masterId);
         return sagaPorId($id);
     });
 }
@@ -428,7 +430,9 @@ function crear(array $u, array $p): array {
     $alianza = mb_substr(trim((string) ($p['alianza'] ?? '')), 0, 60);
     $anio = (int) ($p['anio'] ?? 0) ?: 1220;
     $est = min(4, max(1, (int) ($p['est'] ?? 0) ?: 1));
-    $saga = nuevaSaga($nombre, $alianza, $anio, $est, (int) ($p['aura'] ?? 0), $u['id']);
+    $tribunal = (string) ($p['tribunal'] ?? '');
+    if (!in_array($tribunal, TRIBUNALES, true)) $tribunal = '';
+    $saga = nuevaSaga($nombre, $alianza, $anio, $est, (int) ($p['aura'] ?? 0), $u['id'], $tribunal);
     return ['saga' => publica($saga), 'rol' => 'master', 'perfil' => perfil(usuarioPorId($u['id']))];
 }
 
