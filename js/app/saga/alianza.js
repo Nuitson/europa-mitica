@@ -12,6 +12,7 @@ import { canWrite, curSeason, numv, sagaAura, sname } from './rules.js';
 import { writeEstado } from './seasons.js';
 import { fichaArchivo, sagaCov, sagaTrib, TRIBUNALES, tribName, tribTitle } from './covenant.js';
 import { generar, HOJAS, hojasDesdeArchivo, limpiaHojas, normalizaHojas, viewHoja } from './alianzahojas.js';
+import { detalleSituacion } from '../situacion.js';
 
 /* ---------- the book's data, fetched the first time it is needed */
 let DAT = null, DAT_P = null;
@@ -606,15 +607,18 @@ async function openPregen() {
   try { await cargar(); } catch (e) { toast('No se han podido cargar los datos de «Alianzas»: prueba otra vez.'); return; }
   const o = { sit: '', nivel: 'debil', estacion: fichaDe().estacion || 'Primavera' };
   const txt = h('p', { class: 'fh' });
+  const det = h('div', { class: 'sit-box', 'aria-live': 'polite' });
   const draw = () => {
     const s = o.sit === '' ? null : DAT.situaciones[Number(o.sit)];
-    txt.textContent = (s ? s.d + ' ' : 'Sin situación: no se cambian las Ventajas y Trabas. ') + (PAQUETES[o.nivel] ? 'Recursos del libro básico para una alianza ' + PAQUETES[o.nivel].n.toLowerCase() + '.' : 'Sin recursos: no se cambia el reparto de Puntos de Construcción.');
+    det.innerHTML = '';
+    if (s) det.appendChild(detalleSituacion(s, DAT));
+    txt.textContent = (s ? '' : 'Sin situación: no se cambian las Ventajas y Trabas. ') + (PAQUETES[o.nivel] ? 'Recursos del libro básico para una alianza ' + PAQUETES[o.nivel].n.toLowerCase() + '.' : 'Sin recursos: no se cambia el reparto de Puntos de Construcción.');
   };
   const body = [h('p', { class: 'fh', text: 'Una alianza hecha: una situación de ejemplo de «Alianzas» (sus Ventajas y Trabas, compensadas) y los recursos de partida del libro básico. Después se generan los habitantes, el aura, las finanzas y la tesorería con los personajes de la saga. Todo se puede cambiar luego.' }),
     field('Situación', sel([['', '— Ninguna —']].concat(DAT.situaciones.map((s, i) => [String(i), s.n])), o.sit, v => { o.sit = v; draw(); })),
     h('div', { class: 'fld-row' }, [field('Recursos', sel([['', '— Ninguno —']].concat(Object.entries(PAQUETES).map(([k, p]) => [k, p.n])), o.nivel, v => { o.nivel = v; draw(); })),
       field('Estación', sel(['Primavera', 'Verano', 'Otoño', 'Invierno'], o.estacion, v => { o.estacion = v; }))]),
-    txt];
+    det, txt];
   draw();
   const lleno = fichaDe().vt.length || fichaDe().pc.length;
   if (lleno) body.push(h('p', { class: 'note warn', text: 'La ficha ya tiene Ventajas y Trabas o reparto: se sustituyen por los de la alianza pregenerada. Lo demás se queda, y se añade lo que falte.' }));

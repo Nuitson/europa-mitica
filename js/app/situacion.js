@@ -1,0 +1,49 @@
+/* El detalle de una situación de ejemplo de «Alianzas» (data/alianza.json): su descripción, sus Ventajas y Trabas con el valor de
+   cada una y el balance de puntos. Sin dependencias: lo usan la creación de sagas (js/cuenta.js) y la ventana «Alianza pregenerada»
+   (saga/alianza.js), para que se vea qué trae cada una antes de elegirla. */
+const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const PTS = { Mayor: 3, Menor: 1 };
+
+/* sit: una entrada de situaciones; dat: el archivo entero (para buscar cada Ventaja y Traba por su id) */
+function detalleSituacion(sit, dat) {
+  const root = mk('div', 'sit-det');
+  if (!sit) { root.appendChild(mk('p', 'fh', 'Sin situación: la alianza empieza sin Ventajas ni Trabas y las eliges tú en su ficha.')); return root; }
+  const porId = {};
+  (dat.vt || []).forEach(v => { porId[v.id] = v; });
+  root.appendChild(mk('p', 'sit-d', sit.d));
+  const v = [], t = [], g = [];
+  let pv = 0, pt = 0;
+  (sit.vt || []).forEach(x => {
+    const e = porId[x.id] || { n: x.id, tipo: x.tipo || '', valor: x.valor || '' };
+    const tipo = x.tipo || e.tipo, valor = x.valor || e.valor, n = x.x || 1;
+    const li = mk('li', null, e.n + (n > 1 ? ' ×' + n : '') + (x.nota ? ' (' + x.nota + ')' : '') + (valor && tipo !== 'Gratuita' ? ' · ' + valor : ''));
+    if (e.r) li.title = e.r;
+    if (tipo === 'Ventaja') { v.push(li); pv += (PTS[valor] || 0) * n; }
+    else if (tipo === 'Traba') { t.push(li); pt += (PTS[valor] || 0) * n; }
+    else g.push(li);
+  });
+  const col = (titulo, lis, pts) => {
+    const c = mk('div', 'sit-col');
+    c.appendChild(mk('b', null, titulo + (pts != null ? ' · ' + pts + ' puntos' : '')));
+    const ul = mk('ul'); lis.forEach(l => ul.appendChild(l));
+    c.appendChild(lis.length ? ul : mk('p', 'fh', 'Ninguna.'));
+    return c;
+  };
+  const cols = mk('div', 'sit-cols');
+  cols.appendChild(col('Ventajas', v, pv));
+  cols.appendChild(col('Trabas', t, pt));
+  root.appendChild(cols);
+  if (g.length) root.appendChild(col('Elecciones gratuitas', g, null));
+  if (sit.p) root.appendChild(mk('p', 'fh', 'De «Alianzas», pág. ' + sit.p + '. Pasa el ratón por cada una para ver su resumen.'));
+  return root;
+}
+
+/* lo que trae cada nivel de recursos (los del libro básico) */
+const RECURSOS = {
+  debil: 'Recursos débiles: 200 puntos de construcción (poder bajo).',
+  media: 'Recursos medios: 800 puntos de construcción (poder medio).',
+  poderosa: 'Recursos poderosos: 2000 puntos de construcción (poder alto).',
+  '': 'Sin recursos: el reparto de puntos de construcción queda vacío.'
+};
+
+export { detalleSituacion, RECURSOS };

@@ -1,6 +1,7 @@
 /* Las pantallas de la cuenta: entrar, crear una cuenta, recuperar la contraseña y «Mi zona» (sagas, creaciones y perfil).
    js/gate.js lo carga cuando hace falta y le pasa sus utilidades (ctx): el servidor, la pantalla de entrada y cómo abrir una saga. */
 import { mapaTribunales, TRIB_INFO, TRIBUNALES } from './app/tribunales.js';
+import { detalleSituacion, RECURSOS } from './app/situacion.js';
 
 const SEASONS = ['Primavera', 'Verano', 'Otoño', 'Invierno'];
 
@@ -226,6 +227,22 @@ function crear(ctx) {
       function pintaTrib() { tribTxt.textContent = TRIB_INFO[trib.value][0]; mapa.set(trib.value); }
       trib.addEventListener('change', pintaTrib);
       pintaTrib();
+      // what the chosen situation and resources bring, before choosing: its description, its Advantages and Hindrances and their points
+      const sitDet = el('div', { class: 'sit-box', 'aria-live': 'polite' });
+      let alianzaDat = null;
+      async function pintaSit() {
+        sitDet.innerHTML = '';
+        const rec = el('p', { class: 'fh', text: RECURSOS[niv.value] || RECURSOS[''] });
+        if (sit.value === '') { sitDet.appendChild(detalleSituacion(null)); sitDet.appendChild(rec); return; }
+        try {
+          if (!alianzaDat) alianzaDat = await (await fetch('data/alianza.json')).json();
+          sitDet.innerHTML = '';
+          sitDet.appendChild(detalleSituacion(alianzaDat.situaciones[Number(sit.value)], alianzaDat));
+        } catch (e) { sitDet.appendChild(el('p', { class: 'fh', text: 'No se han podido cargar los detalles de la situación.' })); }
+        sitDet.appendChild(rec);
+      }
+      sit.addEventListener('change', pintaSit); niv.addEventListener('change', pintaSit);
+      pintaSit();
       const go = el('button', { type: 'submit', class: 'gbtn', text: 'Crear la saga' });
       const back = el('button', { type: 'button', class: 'glink', text: 'Volver', onclick: pinta });
       const form = el('form', { class: 'gate-form gate-plain', novalidate: true }, [
@@ -237,6 +254,7 @@ function crear(ctx) {
           fld('s-aura', 'Aura de la alianza', aura)]),
         fld('s-trib', 'Tribunal de la alianza', trib), el('div', { class: 'trib-box' }, [mapa.el, tribTxt]),
         el('div', { class: 'gate-row' }, [fld('s-sit', 'Alianza pregenerada', sit), fld('s-niv', 'Recursos', niv)]),
+        sitDet,
         el('p', { class: 'gate-hint', text: 'Si eliges una, la alianza empieza con las Ventajas y Trabas de esa situación de «Alianzas» y los recursos del libro básico, y luego la cambias a tu gusto en su ficha.' }),
         err, el('div', { class: 'gate-act' }, [go, back])]);
       enviar(form, go, err, 'Creando…', async () => {
