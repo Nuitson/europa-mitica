@@ -21,7 +21,8 @@ import { viewMaster, viewOpciones } from '../master.js';
 import { viewLibros } from './libros.js';
 import { viewCov, viewHb } from './hbview.js';
 import { castCar, castCarTxt } from './homebrew.js';
-import { spellDiseno, spellInfo, vdInfo } from '../info.js';
+import { addSpell, spellDiseno, spellInfo, vdInfo } from '../info.js';
+import { openGenerador, openGuiaRapida } from '../generador.js';
 
 /* ---------- PERSONAJES */
 function viewCharacters() {
@@ -168,7 +169,10 @@ function viewPj(id, tab) {
       content.appendChild(h('p', { class: 'note', text: 'Lanzamiento: Técnica + Forma (con sus Mañas) + ' + castCarTxt() + ' + aura (' + castAuraTxt(pj, c) + ')' + (anyM ? ' + maestría' : '') + (malusOf(pj) ? ' + malus por heridas y fatiga (' + sgn(malusOf(pj)) + ')' : '') + ' + voz y gestos + vis (en el hechizo elegido, de cada Arte no más peones que su puntuación)' + (cer ? ' + Artes Liberales + Filosofía (ceremonial)' : hz.some(isRitual) ? '; los rituales suman además Artes Liberales + Filosofía' : '') + (imp && impioOn() ? ' + el Arte más bajo otra vez (acto impío)' : '') + ', sin dado. Un hechizo formulaico se lanza sin fatiga si el total más el dado iguala su nivel.' + (bd ? ' En esta aura se tiran ' + bd + ' dados de pifia más.' : '') }));
       content.appendChild(h('p', { class: 'note', text: 'Ceremonial y rituales: 15 minutos por magnitud. En ArM5 el lanzamiento ceremonial es para hechizos espontáneos; con un formulaico hace falta la maestría Lanzamiento ceremonial (Houses of Hermes: Societates p. 60). La casilla se recuerda en este navegador.' }));
     } else content.appendChild(h('p', { class: 'note', text: 'Sin hechizos todavía.' }));
-    if (canWrite()) content.appendChild(h('a', { class: 'btn ghost', href: '#pj--' + id + '--editar', style: 'align-self:flex-start', text: 'Añadir o cambiar hechizos' }));
+    content.appendChild(h('div', { class: 'actions' }, [
+      canWrite() ? h('button', { type: 'button', class: 'btn', onclick: () => abreGenerador(id, pj, c) }, 'Diseñar un hechizo') : null,
+      h('a', { class: 'btn ghost', href: '#guias-hechizos', text: 'Guías de hechizos' }),
+      canWrite() ? h('a', { class: 'btn ghost', href: '#pj--' + id + '--editar', text: 'Añadir o cambiar hechizos' }) : null]));
   } else if (cur === 'virtudes') {
     const pts = l => l.reduce((s, x) => s + (x.valor === 'Mayor' ? 3 : x.valor === 'Menor' ? 1 : 0), 0);
     const V = pj.virtudes || [], D = pj.defectos || [];
@@ -547,6 +551,12 @@ function sheetArts(pj, c, id) {
   sec.appendChild(h('div', { class: 'mx-frame' }, table));
   const note = h('p', { class: 'sh-aside mx-note' });
   sec.appendChild(note);
+  // the same, without the mouse: a Technique and a Form, and the guide up to what the table says
+  const gT = h('select', { 'aria-label': 'Técnica' }, ARTS_T.map(a => h('option', { value: a, text: a }))), gF = h('select', { 'aria-label': 'Forma' }, ARTS_F.map(a => h('option', { value: a, text: a })));
+  const gB = h('button', { type: 'button', class: 'btn ghost', onclick: () => { const t = gT.value, f = gF.value; const v = cellVal(t, f); guiaDeCasilla(t, f, v, mode === 'Espontáneo', pj, c, id); } }, 'Qué efectos llegan');
+  const gBox = h('div', { class: 'sh-esp fx' }, [h('span', { class: 'fl', text: 'Guía' }), gT, gF, gB]);
+  sec.appendChild(gBox);
+  let cellVal = () => 0;
   if (visBox) sec.appendChild(visBox);
   function draw() {
     const lab = mode === 'Laboratorio', esp = mode === 'Espontáneo';
@@ -567,13 +577,17 @@ function sheetArts(pj, c, id) {
     const post = (t, f) => lab ? 0 : ESP.voz + ESP.gestos + (conVis(t, f) ? 2 * peones : 0);
     const postTxt = (t, f) => lab ? '' : vozGestosTxt().concat(conVis(t, f) ? ['vis +' + 2 * peones] : []).join(' + ');
     const val = (t, f) => { const sc = lv(t) + lv(f) + low(t, f) + extra + labB(t, f) + (lab ? 0 : carT(t)); return (esp ? (ESP.fat ? (sc + roll) / 2 : sc / 5) : sc) + post(t, f); };
+    cellVal = val;
+    gBox.hidden = lab;
     const vals = ARTS_F.map(f => ARTS_T.map(t => val(t, f)));
     const all = [].concat(...vals), max = Math.max(...all), min = Math.min(...all);
     tb.innerHTML = '';
     ARTS_F.forEach((f, i) => tb.appendChild(h('tr', null, [artTh(f, 'row', 'mx-f')].concat(vals[i].map((v, j) => {
       const k = max > min ? (v - min) / (max - min) : 0;
       const expr = parts(ARTS_T[j], f), pt = postTxt(ARTS_T[j], f);
-      return h('td', { style: '--k:' + Math.round(4 + k * 24) + '%', title: (esp ? '(' + expr + ') ÷ ' + (ESP.fat ? 2 : 5) : expr) + (pt ? ' + ' + pt : '') + ' = ' + decs(v), text: decs(v) });
+      const td = h('td', { class: lab ? null : 'mx-go', style: '--k:' + Math.round(4 + k * 24) + '%', title: (esp ? '(' + expr + ') ÷ ' + (ESP.fat ? 2 : 5) : expr) + (pt ? ' + ' + pt : '') + ' = ' + decs(v) + (lab ? '' : '. Pulsa para ver qué efectos llegan.'), text: decs(v) });
+      if (!lab) td.addEventListener('click', () => guiaDeCasilla(ARTS_T[j], f, v, esp, pj, c, id));
+      return td;
     })))));
     table.setAttribute('aria-label', (lab ? 'Totales de laboratorio' : esp ? 'Totales de lanzamiento espontáneo' : 'Totales de lanzamiento') + ' por Técnica y Forma');
     seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.m === mode ? 'true' : 'false'));
@@ -620,6 +634,18 @@ function sheetArts(pj, c, id) {
   table.addEventListener('mouseleave', clear);
   draw();
   return sec;
+}
+/* the generator, with what this character can cast: the formulaic total, and what the spontaneous ones reach */
+function abreGenerador(id, pj, c, pre) {
+  const aura = castAura(pj, c), cer = ceremonialOn() && canCeremony(c);
+  openGenerador(Object.assign({ quien: pj.nombre, master: S.owner === true, textoAnadir: 'Añadir a la ficha', alAnadir: canWrite() && id ? x => addSpell(id, x) : null,
+    totales: (t, f) => { const tot = spellTotal(pj, c, { tec: t, forma: f }, aura, cer); return tot == null ? null : { form: tot, esp: tot / 2, espSin: tot / 5 }; } }, pre || {}));
+}
+/* a cell of the totals table: the guide of its Technique and Form, up to the level it reaches */
+function guiaDeCasilla(t, f, v, esp, pj, c, id) {
+  const que = esp ? (ESP.fat ? 'Espontáneo con fatiga: el nivel que alcanzas es el total ÷ 2 (' + decs(v) + '), y cuesta un nivel de fatiga.' : 'Espontáneo sin fatiga: el nivel que alcanzas es el total ÷ 5 (' + decs(v) + '), sin tirada.')
+    : 'Un hechizo formulaico de este nivel sale con el total de lanzamiento (' + decs(v) + ', sin el dado); con el dado de estrés puede llegar algo más.';
+  openGuiaRapida({ tec: t, forma: f, tope: v, que: que, onGenerar: () => abreGenerador(id, pj, c, { tec: t, forma: f }) });
 }
 const habLv = (c, x) => abLvl(x.xp) + manaHab(c, x.n);
 /* the floating buttons of the Abilities, one per Characteristic by its initials: pressing one turns each Ability into

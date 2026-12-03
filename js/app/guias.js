@@ -101,42 +101,43 @@ const ETQ = {
 };
 const ETQ_GRUPO = Object.fromEntries(Object.entries(ETQ).flatMap(([g, l]) => l.map(e => [e, g])));
 const ETQ_TODAS = Object.values(ETQ).flat();
-const PAL = {
-  daño: /\b(da[ñn]|herid|quema|incendi|fuego|abras|mata|muert|destruy|aplast|desgarr|golpe|rayo|rel[aá]mpago|cuchill|lanza\b|flecha|veneno|enferm|paraliz|ceg|ensordec|marchit|pudr|corro[ie]|disuelv|desintegr|arruin|rompe|romp|quebr)/i,
-  defensa: /\b(protec|escudo|barrera|defiend|resist|inmun|repele|repel|muro|coraza|armadura|aegis|parma|ward|bloquea|contrahechiz|disipa|anula|cura|sana|sanaci[oó]n|regener|restaur)/i,
-  detección: /\b(detect|percib|siente|sentir|descubr|revela|localiza|encuentra|vision|visi[oó]n|ver\b|oye|escucha|averigu|conoce|conoc[ei]|identific|examina|analiza|rastre|presiente|adivin)/i,
-  movimiento: /\b(vuela|vuelo|volar|levita|teletrans|transporta|salta|salto|viaja|desplaza|mueve|lanza\b|arrastra|corre|velocidad|camina|nada\b|flota|empuj|atrae|trae)/i,
-  transformación: /\b(transform|convierte|conviert|cambia\b|cambio de forma|forma de|metamorf|endurece|ablanda|funde|derrite|congela|disfraz|crece|encoge|aumenta|reduce)/i,
-  influencia: /\b(influ|persuad|convenc|encant|seduc|amistad|confianza|amor|miedo|terror|obedi|ordena|domina|controla|compel|fascin|hechiz|doblega|somete)/i,
-  ilusión: /\b(ilusi|espejismo|apariencia|aparenta|disfraz|invisib|oculta|camufl|imagen|glamour|engañ|simula|parece)/i,
-  mente: /\b(mente|mental|pensamiento|memoria|recuerd|sueño|dorm|olvid|emoci|ment[ae]|lee los|sentimiento|conciencia|calma|tranquil)/i
+/* what each Technique and Form say by themselves (the surest sign), then the words of the name and of the first sentence */
+const POR_ARTES = (t, f) => {
+  const o = [];
+  if (t === 'Intellego') o.push('detección');
+  if (f === 'Mentem' && t !== 'Muto') o.push('mente');
+  if (f === 'Imaginem' && t !== 'Intellego') o.push('ilusión');
+  if (f === 'Imaginem' && t === 'Intellego') o.push('ilusión');
+  if (t === 'Muto' && f !== 'Imaginem' && f !== 'Mentem') o.push('transformación');
+  if (t === 'Perdo' && ['Corpus', 'Animal', 'Herbam'].includes(f)) o.push('daño');
+  if (t === 'Creo' && f === 'Ignem') o.push('daño');
+  if (t === 'Rego' && ['Terram', 'Aquam', 'Auram', 'Ignem', 'Herbam'].includes(f)) o.push('movimiento');
+  if (t === 'Rego' && f === 'Mentem') o.push('influencia');
+  if (f === 'Vim' && ['Perdo', 'Rego', 'Creo'].includes(t)) o.push('defensa');
+  return o;
 };
-/* e: un hechizo del catálogo o de una ficha (n, tec, forma, desc) → las etiquetas, de a lo más tres */
+const PAL = {
+  daño: /\b(da[ñn]o|hiere|herid[ao]s? (grave|de|que)|mata|muerte|mortal|quema|abrasa|incinera|calcina|aplasta|desgarra|rayo|relámpago|cuchill|veneno|enferm|paraliz|ciega|ensordece|marchita|pudre|corroe|desintegra|arruina|rompe|destroza)/i,
+  defensa: /\b(protec|protege|purific|cicatriz|alivia|escudo|barrera|defiende|resist|inmun|repele|muro|coraza|armadura|aegis|parma|contrahechizo|disipa|anula|cura|sana|sanaci|regenera|restaura)/i,
+  detección: /\b(detect|percib|siente|descubre|revela|localiza|encuentra|visión|oye|escucha|averigua|conoce|identifica|examina|rastrea|presiente|adivina|ve\b)/i,
+  movimiento: /\b(vuela|vuelo|levita|teletransporta|transporta|salta|viaja|desplaza|mueve|arrastra|velocidad|camina|flota|empuja|atrae|lanza|propulsa)/i,
+  transformación: /\b(transforma|convierte|cambia de forma|metamorf|endurece|ablanda|funde|derrite|congela|disfraza|crece|encoge)/i,
+  influencia: /\b(influye|persuade|convence|seduce|amistad|confianza|amor|miedo|terror|obedece|ordena|domina|compele|fascina|doblega|somete|calma)/i,
+  ilusión: /\b(ilusi|espejismo|apariencia|invisib|oculta|camufl|glamour|engaña|simula)/i,
+  mente: /\b(mente|mental|pensamiento|memoria|recuerd|sueño|duerm|olvid|emoci)/i
+};
+/* e: a spell of the catalogue or of a sheet (n, tec, forma, desc) → its tags, at most three */
 function etiquetas(e) {
   if (!e) return [];
   if (Array.isArray(e.etq) && e.etq.length) return e.etq.filter(x => ETQ_TODAS.includes(x));
   const t = artOf(e.tec) || e.tec, f = artOf(e.forma) || e.forma;
-  const txt = String(e.n || '') + ' ' + String(e.desc || '').slice(0, 400);
-  const out = new Set();
-  // by the Art: some pairs say what they are for even before reading the text
-  if (t === 'Perdo' && ['Corpus', 'Animal', 'Herbam', 'Ignem', 'Aquam', 'Auram', 'Terram'].includes(f)) out.add('daño');
-  if (t === 'Creo' && f === 'Ignem') out.add('daño');
-  if (t === 'Intellego') out.add('detección');
-  if (t === 'Muto' && f !== 'Imaginem' && f !== 'Mentem') out.add('transformación');
-  if (t === 'Rego' && f === 'Mentem') { out.add('mente'); out.add('influencia'); }
-  if (t === 'Creo' && f === 'Mentem') out.add('mente');
-  if (t === 'Perdo' && f === 'Mentem') out.add('mente');
-  if (f === 'Imaginem' && t !== 'Intellego') out.add('ilusión');
-  if (f === 'Mentem' && t === 'Intellego') out.add('mente');
-  if (t === 'Rego' && ['Terram', 'Aquam', 'Auram', 'Ignem'].includes(f)) out.add('movimiento');
-  if (t === 'Rego' && f === 'Corpus') out.add('movimiento');
-  if (f === 'Vim' && (t === 'Perdo' || t === 'Rego' || t === 'Creo')) out.add('defensa');
-  // and by the words
-  Object.keys(PAL).forEach(k => { if (PAL[k].test(txt)) out.add(k); });
-  // an Intellego is for detecting, and little else
-  if (t === 'Intellego') { ['daño', 'movimiento', 'transformación', 'defensa'].forEach(k => out.delete(k)); }
-  // a Perdo that only «cures» is not harm: harm needs a word of harm or Corpus/Animal
-  return [...out].slice(0, 3);
+  const txt = String(e.n || '') + ' ' + String(e.desc || '').split(/(?<=[.!?])\s/)[0].slice(0, 200);
+  const out = POR_ARTES(t, f);
+  Object.keys(PAL).forEach(k => { if (PAL[k].test(txt) && !out.includes(k)) out.push(k); });
+  // a Creo or Rego that cures is not harm; an Intellego only detects
+  if (/\b(cura|curar|sana|sanaci|regenera|restaura|purific|cicatriz|alivia)/i.test(txt) && t !== 'Perdo') { const i = out.indexOf('daño'); if (i >= 0) out.splice(i, 1); if (!out.includes('defensa')) out.push('defensa'); }
+  if (t === 'Intellego') return out.filter(x => ['detección', 'mente', 'ilusión'].includes(x)).slice(0, 2);
+  return out.slice(0, 3);
 }
 const grupoDe = etq => ETQ_GRUPO[etq] || '';
 

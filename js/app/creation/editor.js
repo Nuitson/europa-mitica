@@ -9,6 +9,7 @@ import { spellCap, pideNota, sobGranted, vdBloqueo, abilityCap, accessOf, ageOf,
 import { hechCat, spellCat, spellDiseno } from '../info.js';
 import { openVdTab } from './vdtab.js';
 import { openSpellTab } from './sptab.js';
+import { openGenerador } from '../generador.js';
 
 /* ---------- editor */
 let EDITOR = null; // {d, isNew} of the form on screen
@@ -703,7 +704,8 @@ function viewEditor(id, override) {
         S.owner === true ? h('button', { type: 'button', class: 'lnk', onclick: () => { delete x.pendiente; drawSp(); } }, 'Aprobarlo') : null]));
       if (focusLast && i === d.hechizos.length - 1) setTimeout(() => nameIn.focus(), 0);
     });
-    spBox.appendChild(h('button', { type: 'button', class: 'lnk', onclick: () => (hechCat().list.length ? openSpells() : aMano()) }, '+ Añadir hechizo'));
+    spBox.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'lnk', onclick: () => (hechCat().list.length ? openSpells() : aMano()) }, '+ Añadir hechizo'),
+      h('button', { type: 'button', class: 'lnk', onclick: () => openGenerador({ master: S.owner === true, textoAnadir: 'Añadir a la ficha', alAnadir: x => { d.hechizos.push(x); drawSp(); return true; } }) }, '+ Diseñar un hechizo nuevo')]));
     refresh();
   }
   const aMano = () => { d.hechizos.push({ n: '', tec: '', forma: '', nivel: '', alc: '', dur: '', obj: '', nota: '' }); drawSp(true); };

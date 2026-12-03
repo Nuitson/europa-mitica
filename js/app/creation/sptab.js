@@ -6,9 +6,10 @@
    o: { list, cap(tec, forma), teo, chosen(e), toggle(e, on), spent(), budget (o null), aMano(), master } */
 import { ABBR, ARTS_F, ARTS_T, h, norm } from '../base.js';
 import { openModal } from '../saga/core.js';
+import { ETQ, etiquetas } from '../guias.js';
 
 const PAGE = 60;
-const st = { q: '', tec: '', forma: '', nivel: '', puede: true, rit: false };   // the filters stay as they were for the next opening
+const st = { q: '', tec: '', forma: '', nivel: '', etq: '', puede: true, rit: false };   // the filters stay as they were for the next opening
 const lvOf = e => { const n = Number(e.nivel); return e.nivel !== '' && e.nivel != null && isFinite(n) ? n : null; };   // null: a general spell («Gen»), of the level one chooses
 const ORD = [...ARTS_T, ...ARTS_F];
 
@@ -16,6 +17,8 @@ function openSpellTab(o) {
   const all = o.list.slice().sort((a, b) => ORD.indexOf(a.tec) - ORD.indexOf(b.tec) || ORD.indexOf(a.forma) - ORD.indexOf(b.forma)
     || (lvOf(a) ?? -1) - (lvOf(b) ?? -1) || String(a.n).localeCompare(String(b.n), 'es'));
   const key = e => norm([e.n, e.en].concat(e.alias || []).join(' '));
+  const cache = new Map();   // the tags of each spell, worked out once
+  const etq = e => { if (!cache.has(e)) cache.set(e, etiquetas(e)); return cache.get(e); };
   const puede = e => lvOf(e) == null || lvOf(e) <= o.cap(e.tec, e.forma);
 
   // the counter: the levels of the sheet's spells against the budget
@@ -41,13 +44,16 @@ function openSpellTab(o) {
   const nivel = h('select', { 'aria-label': 'Nivel' }, [h('option', { value: '', text: 'Todos los niveles' })]
     .concat(niveles.map(v => h('option', { value: String(v), text: 'Nivel ' + v, selected: String(v) === st.nivel ? true : null })),
       [h('option', { value: 'gen', text: 'Nivel general', selected: st.nivel === 'gen' ? true : null })]));
+  // what it is for: Combate (daño, defensa), Utilidad (detección, movimiento, transformación), Social (influencia, ilusión, mente)
+  const etqS = h('select', { 'aria-label': 'Para qué sirve' }, [h('option', { value: '', text: 'Para todo' })].concat(Object.entries(ETQ).map(([g, l]) =>
+    h('optgroup', { label: g }, l.map(x => h('option', { value: x, text: x, selected: x === st.etq ? true : null }))))));
   const pcb = h('input', { type: 'checkbox', id: 'spt-puede', checked: st.puede ? true : null });
   const count = h('p', { class: 'vdt-count', 'aria-live': 'polite' });
   // the rituals: hidden until this button shows them (and the master has to approve the ones a player picks)
   const rbtn = h('button', { type: 'button', class: 'btn ghost spt-rit', 'aria-pressed': String(st.rit) }, st.rit ? 'Ocultar rituales' : 'Mostrar rituales');
   rbtn.addEventListener('click', () => { st.rit = !st.rit; rbtn.setAttribute('aria-pressed', String(st.rit)); rbtn.textContent = st.rit ? 'Ocultar rituales' : 'Mostrar rituales'; draw(); });
   const help = h('p', { class: 'fh vdt-help', text: 'Puede aprender un hechizo de nivel hasta Técnica + Forma + Inteligencia + ' + o.teo + ' + 3, con las puntuaciones de ahora de la ficha. Los de nivel general (sin nivel fijo) salen siempre: su nivel lo eliges en la ficha. Los rituales solo salen con «Mostrar rituales»' + (o.master ? '; los que elija un jugador te llegan para aprobarlos.' : ', y el máster tiene que aprobarlos: hasta entonces quedan pendientes en la ficha.') });
-  const fbar = h('div', { class: 'vdt-f' }, [bal, q, tec, forma, nivel, h('label', { class: 'chk', for: 'spt-puede' }, [pcb, h('span', { text: 'Solo los que puede aprender' })]), rbtn, h('div', { class: 'vdt-cnt' }, [count])]);
+  const fbar = h('div', { class: 'vdt-f' }, [bal, q, tec, forma, nivel, etqS, h('label', { class: 'chk', for: 'spt-puede' }, [pcb, h('span', { text: 'Solo los que puede aprender' })]), rbtn, h('div', { class: 'vdt-cnt' }, [count])]);
   const ul = h('ul', { class: 'vdt-list', tabindex: '-1' });
   const more = h('button', { type: 'button', class: 'btn ghost spt-more' });
   let hits = [], shown = 0;
@@ -78,6 +84,7 @@ function openSpellTab(o) {
       h('div', { class: 'vdt-m' }, [
         h('span', { class: 'k', text: (ABBR[e.tec] || e.tec) + (ABBR[e.forma] || e.forma) + ' ' + (lv != null ? lv : 'general') }),
         e.rit ? h('span', { text: 'Ritual' }) : null,
+        etq(e).length ? h('span', { class: 'etq-m', title: 'Para qué sirve', text: etq(e).join(' · ') }) : null,
         h('span', { text: [e.alc, e.dur, e.obj].filter(Boolean).join(' · ') }),
         e.hb ? h('span', { text: 'Homebrew' + (e.autor ? ' de ' + e.autor : '') }) : e.pag ? h('span', { text: 'pág. ' + e.pag }) : null]),
       alto ? h('p', { class: 'spt-alto', text: 'Por encima de lo que puede aprender ahora: su máximo en ' + (ABBR[e.tec] || e.tec) + (ABBR[e.forma] || e.forma) + ' es ' + cap + '.' }) : null,
@@ -93,10 +100,10 @@ function openSpellTab(o) {
     more.textContent = 'Ver más (' + (hits.length - shown) + ')';
   }
   function draw() {
-    st.q = q.value; st.tec = tec.value; st.forma = forma.value; st.nivel = nivel.value; st.puede = pcb.checked;
+    st.q = q.value; st.tec = tec.value; st.forma = forma.value; st.nivel = nivel.value; st.etq = etqS.value; st.puede = pcb.checked;
     const words = norm(st.q).split(/\s+/).filter(Boolean);
     const base = all.filter(e => (!st.tec || e.tec === st.tec) && (!st.forma || e.forma === st.forma) && (!st.puede || puede(e))
-      && (!st.nivel || (st.nivel === 'gen' ? lvOf(e) == null : lvOf(e) === Number(st.nivel)))
+      && (!st.nivel || (st.nivel === 'gen' ? lvOf(e) == null : lvOf(e) === Number(st.nivel))) && (!st.etq || etq(e).includes(st.etq))
       && words.every(w => key(e).includes(w)));
     hits = st.rit ? base : base.filter(e => !e.rit);
     const ocultos = base.length - hits.length;
@@ -108,7 +115,7 @@ function openSpellTab(o) {
   }
   let tm = null;
   q.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(draw, 120); });
-  [tec, forma, nivel, pcb].forEach(c => c.addEventListener('change', draw));
+  [tec, forma, nivel, etqS, pcb].forEach(c => c.addEventListener('change', draw));
   more.addEventListener('click', showMore);
 
   const done = h('button', { type: 'button', class: 'btn' }, 'Listo');

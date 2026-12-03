@@ -5,6 +5,8 @@ import { dbWrite, field, localPut, openModal, stamp, toast } from './saga/core.j
 import { auraNow, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, entriesOf, isRitual, magiaAura, spellTotal } from './saga/rules.js';
 import { etqChips, vdEntry, vdLabel } from './creation/rules.js';
 import { hbGroup, hbSpells, hbSpellSig } from './saga/homebrew.js';
+import { openGuiaRapida, openGenerador } from './generador.js';
+import { etiquetas } from './guias.js';
 
 /* ================================================================== DESCRIPCIONES AL PULSAR
    On a character, a spell or a Virtue/Flaw opens a card with its description: the catalogue's (summarised in Spanish
@@ -202,6 +204,8 @@ function spellInfo(pjId, i) {
   const rdt = rdtTxt(s) || (cat ? rdtTxt(cat) : '');
   if (rdt) head.appendChild(h('span', { class: 'info-rdt', text: rdt }));
   if (isRitual(s) || (cat && cat.rit)) head.appendChild(h('span', { class: 'info-rdt', text: 'ritual' }));
+  const etq = etiquetas(Object.assign({}, cat || {}, s, { desc: String(s.desc || '') + ' ' + String((cat && cat.desc) || '') }));
+  etq.forEach(x => head.appendChild(h('span', { class: 'info-etq', title: 'Para qué sirve', text: x })));
   body.push(head);
   // a ritual of Fenicil is not cast with Technique + Form: no Hermetic casting total for it
   const cast = cat && cat.fenicil ? null : castBox(pj, pjId, s);
@@ -257,6 +261,7 @@ function spellInfo(pjId, i) {
       } }, 'No es este hechizo'));
     }
   }
+  if (t && f) actions.unshift(h('button', { type: 'button', class: 'btn ghost', onclick: () => { close(); openGuiaRapida({ tec: t, forma: f, que: dz.base != null ? 'Este hechizo parte de la base ' + dz.base + '.' : '' }); } }, 'Ver su guía'));
   close = openModal(s.n || 'Hechizo', body, actions);
   const card = document.querySelector('.modal-card');
   if (card) card.classList.add('info');
@@ -276,6 +281,8 @@ function catInfo(x) {
   const body = [head];
   if (x.req) body.push(h('p', { class: 'info-req', text: 'Requisito: ' + x.req }));
   if (x.etiq) body.push(h('p', { class: 'info-req', text: 'Etiquetas: ' + x.etiq }));
+  const et = etiquetas(x);
+  if (et.length) head.appendChild(h('span', { class: 'info-etq', title: 'Para qué sirve', text: et.join(' · ') }));
   body.push(h('div', { class: 'info-cat' }, paras(x.desc).concat(x.base ? [h('p', { class: 'info-base', text: x.base })] : [], catNotes(x))));
   body.push(catSource(x));
   openModal(x.n || 'Hechizo', body, []);
@@ -287,6 +294,15 @@ function spellCands(s) {
   if (!t || !f) return [];
   return hechCat().list.filter(x => x.tec === t && x.forma === f)
     .sort((a, b) => Math.abs((toNum(a.nivel) || 0) - (lv || 0)) - Math.abs((toNum(b.nivel) || 0) - (lv || 0))).slice(0, 8);
+}
+/* a new spell (from the generator) goes at the end of the character's list */
+async function addSpell(pjId, x) {
+  const pj = S.pj[pjId];
+  if (!pj) return false;
+  const list = (pj.hechizos || []).concat([x]);
+  const ok = await dbWrite(() => S.db.doc('personajes/' + pjId).update(stamp({ hechizos: list })), null);
+  if (ok) localPut('pj', pjId, Object.assign({}, pj, { hechizos: list }));
+  return ok;
 }
 /* one spell changes inside the character's list; the list is written back whole */
 async function saveSpellPatch(pjId, i, s, patch, msg) {
@@ -332,4 +348,4 @@ function vdInfo(x, clase, g, opts) {
   if (card) card.classList.add('info');
 }
 
-export { catInfo, hbThanks, hechCat, nivelDe, spellCat, spellDiseno, spellInfo, vdInfo };
+export { addSpell, catInfo, hbThanks, hechCat, nivelDe, spellCat, spellDiseno, spellInfo, vdInfo };

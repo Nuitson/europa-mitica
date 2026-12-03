@@ -1,5 +1,6 @@
 /* Los bloques de las ayudas de juego: texto, tablas, registro de vis y gráficos (R). */
 import { efectosDe } from './guias.js';
+import { openGenerador } from './generador.js';
 import { LIBROS, ABBR, artChip, artOf, ARTS, ARTS_F, ARTS_T, artVar, br, esc, fmt, h, ICON, IMG, inertOthers, load, norm, opify, R, signed, store, toNum } from './base.js';
 import { cell, field, openModal, sel, toast } from './saga/core.js';
 import { resetIndex } from './search.js';
@@ -48,7 +49,7 @@ R.sec = (b, ctx) => {
   const n = h('div', { class: 'sec', id: 'a-' + b.id });
   n.appendChild(h('h3', { html: esc(b.a) + (b.b ? ' <em>' + esc(b.b) + '</em>' : '') }));
   if (tech && form) n.appendChild(h('span', { class: 'abbr', text: ABBR[tech] + ABBR[form] }));
-  if (ctx && ctx.doc && /^guias-/.test(ctx.doc.id) && ctx.sheet && ctx.sheet.id !== 'principal') n.appendChild(guiaTools(n));
+  if (ctx && ctx.doc && /^guias-/.test(ctx.doc.id) && ctx.sheet && ctx.sheet.id !== 'principal') n.appendChild(guiaTools(n, b.a, b.b));
   return n;
 };
 /* the level tables of the guides, as one card per effect (js/app/guias.js cleans the sheet's split sentences): the title, how
@@ -76,11 +77,13 @@ R.levels = (b) => {
 };
 /* the bar under the title of each pair of a guide: a search and the highest level to show; what is left out is hidden in the
    cards that follow, up to the next pair */
-function guiaTools(n) {
+function guiaTools(n, tec, forma) {
   const q = h('input', { type: 'search', placeholder: 'Buscar un efecto…', 'aria-label': 'Buscar un efecto de esta guía' });
   const niv = h('select', { 'aria-label': 'Nivel más alto' }, [h('option', { value: '', text: 'Todos los niveles' })].concat([5, 10, 15, 20, 25, 30, 40].map(v => h('option', { value: String(v), text: 'Hasta el nivel ' + v }))));
   const info = h('span', { class: 'gl-cnt', 'aria-live': 'polite' });
-  const bar = h('div', { class: 'gl-tools' }, [q, niv, info]);
+  const dis = h('button', { type: 'button', class: 'btn ghost gl-dis' }, 'Diseñar un hechizo');
+  dis.addEventListener('click', () => openGenerador({ tec: artOf(tec), forma: artOf(forma) }));
+  const bar = h('div', { class: 'gl-tools' }, [q, niv, dis, info]);
   function aplica() {
     const w = norm(q.value).split(/\s+/).filter(Boolean), max = niv.value === '' ? Infinity : Number(niv.value);
     let nx = n.nextElementSibling, cards = 0, shown = 0;

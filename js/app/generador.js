@@ -1,0 +1,276 @@
+/* El generador de hechizos y la ayuda rápida de las guías.
+   - openGuiaRapida: una ventana con los efectos de una Técnica y una Forma (js/app/guias.js), con los que están al alcance
+     marcados y, para cada uno, cuántas magnitudes caben todavía sobre su base. Se abre desde la ficha (un hechizo, o una casilla
+     de la tabla de totales) y desde el generador.
+   - openGenerador: diseña un hechizo: Técnica y Forma, efecto de la guía (da la base), Alcance, Duración y Objetivo
+     (cada uno suma magnitudes), complejidad, nombre, descripción y etiquetas. El nivel sale solo (base + magnitudes: 1 por
+     magnitud hasta el nivel 5, 5 a partir de ahí). Se puede rellenar «paso a paso» o en un «formulario» con todo a la vista.
+     No tiene maestría: un hechizo nuevo la empieza en 0.
+   o: { tec, forma, totales(t, f) → { form, esp, espSin } | null, quien (nombre del personaje), alAnadir(x) → true si se guardó,
+        textoAnadir, master } */
+import { ABBR, ARTS_F, ARTS_T, artChip, h, load, norm, store } from './base.js';
+import { openModal, toast } from './saga/core.js';
+import { ALCANCES, basesDe, DURACIONES, ETQ, ETQ_TODAS, etiquetas, grupoDe, guiaDe, magsMax, nivelDe, OBJETIVOS, SOLO_RITUAL } from './guias.js';
+
+const sg = n => (n > 0 ? '+' : n < 0 ? '−' : '±') + Math.abs(n);
+const plural = (n, a, b) => n + ' ' + (n === 1 ? a : b);
+const fmt = n => String(Math.round(n * 10) / 10).replace('.', ',');
+const mag = (lista, v) => { const x = lista.find(y => y[0] === v); return x ? x[1] : 0; };
+const arrib5 = n => Math.ceil(n / 5) * 5;
+/* «Individuo base: un humano de hasta tamaño +1»; vacío cuando la hoja solo trae imágenes */
+const baseTxt = forma => { const b = basesDe(forma)[0]; const t = b ? b.x.replace(/^individuo base\s*[,:]?\s*(de\s+)?/i, '').replace(/[:\s]+$/, '') : ''; return t ? 'Individuo base: ' + t : ''; };
+
+/* ---------------------------------------------------------------- los efectos de una guía, como fichas */
+/* tope: el nivel más alto que se puede lanzar (null: sin límite); pick(entrada, efecto): al elegir una, o null para solo mirar */
+function fichasDeEfectos(g, tope, pick, sel) {
+  const grid = h('div', { class: 'gl gl-modal' });
+  if (!g) return grid;
+  g.cats.forEach(c => {
+    const card = h('section', { class: 'gl-c' });
+    if (c.nombre) card.appendChild(h('h4', { class: 'gl-n', text: c.nombre }));
+    if (c.nota) card.appendChild(h('p', { class: 'gl-nota', text: c.nota }));
+    if (c.lead) card.appendChild(h('p', { class: 'gl-lead', text: c.lead }));
+    if (c.ref) card.appendChild(h('p', { class: 'gl-ref', text: c.ref }));
+    const ul = h('ul', { class: 'gl-l' });
+    c.entradas.forEach(e => {
+      if (e.ref) { ul.appendChild(h('li', { class: 'ref' }, h('span', { class: 'gl-t', text: e.txt }))); return; }
+      const alcanza = e.num != null && (tope == null || e.num <= tope);
+      const m = e.num != null && tope != null ? magsMax(e.num, tope) : null;
+      const body = [h('span', { class: 'gl-lv', text: e.nivel === 'General' ? 'Gen.' : e.nivel }), h('span', { class: 'gl-t' }, [e.txt,
+        m != null && m >= 0 ? h('small', { class: 'gl-m', text: m === 0 ? 'ya sin magnitudes de sobra' : 'caben ' + plural(m, 'magnitud', 'magnitudes') + ' más' }) : null])];
+      const li = h('li', { class: (alcanza ? '' : 'lejos') + (sel && sel(e, c) ? ' on' : ''), 'data-n': e.num == null ? '' : String(e.num), 'data-e': c.nombre + ' ' + c.lead });
+      if (pick && e.num != null) {
+        const b = h('button', { type: 'button', class: 'gl-pick', 'aria-pressed': sel && sel(e, c) ? 'true' : 'false', title: 'Usar este efecto: base ' + e.num }, body);
+        b.addEventListener('click', () => pick(e, c, li));
+        li.appendChild(b);
+      } else body.forEach(x => li.appendChild(x));
+      ul.appendChild(li);
+    });
+    if (ul.children.length) card.appendChild(ul);
+    grid.appendChild(card);
+  });
+  return grid;
+}
+
+/* ---------------------------------------------------------------- ayuda rápida */
+/* o: { tec, forma, tope, que (a qué corresponde el tope), onGenerar() } */
+function openGuiaRapida(o) {
+  const g = guiaDe(o.tec, o.forma);
+  const body = [h('div', { class: 'info-head' }, [artChip(o.tec), artChip(o.forma),
+    o.tope != null ? h('span', { class: 'info-lv', text: 'hasta el nivel ' + fmt(Math.floor(o.tope)) }) : null])];
+  if (o.que) body.push(h('p', { class: 'fh', text: o.que }));
+  if (!g) { body.push(h('p', { class: 'note', text: 'No hay guía de ' + o.tec + ' ' + o.forma + ' en las hojas de la saga.' })); openModal('Guía de ' + o.tec + ' ' + o.forma, body, []); return; }
+  const q = h('input', { type: 'search', placeholder: 'Buscar un efecto…', 'aria-label': 'Buscar un efecto' });
+  const solo = h('input', { type: 'checkbox', id: 'gr-solo', checked: o.tope != null ? true : null });
+  const soloL = h('label', { class: 'chk', for: 'gr-solo' }, [solo, h('span', { text: 'Solo los que llegan' })]);
+  const cnt = h('span', { class: 'gl-cnt', 'aria-live': 'polite' });
+  const bar = h('div', { class: 'gl-tools' }, [q].concat(o.tope != null ? [soloL] : [], [cnt]));
+  const box = h('div');
+  const bs = baseTxt(o.forma);
+  function draw() {
+    const w = norm(q.value).split(/\s+/).filter(Boolean);
+    box.replaceChildren(fichasDeEfectos(g, o.tope, null));
+    let n = 0, t = 0;
+    box.querySelectorAll('.gl-c').forEach(c => {
+      let vis = 0;
+      c.querySelectorAll('.gl-l li').forEach(li => {
+        if (li.classList.contains('ref')) return;
+        const ok = (!solo.checked || !li.classList.contains('lejos')) && w.every(x => norm(li.textContent + ' ' + (li.dataset.e || '')).includes(x)) && (li.dataset.n !== '' || true);
+        li.hidden = !ok; if (ok) vis++;
+      });
+      c.hidden = !vis; t++; if (vis) n++;
+    });
+    cnt.textContent = n + ' de ' + t + ' efectos';
+  }
+  q.addEventListener('input', draw); solo.addEventListener('change', draw);
+  body.push(bar);
+  if (bs) body.push(h('p', { class: 'fh', text: bs }));
+  body.push(box);
+  const acts = [];
+  const ficha = h('a', { class: 'btn ghost', href: '#guias-hechizos--' + o.forma.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '') + '--' + g.id, text: 'Abrir la guía entera' });
+  acts.push(ficha);
+  if (o.onGenerar) acts.push(h('button', { type: 'button', class: 'btn', onclick: () => { close(); o.onGenerar(); } }, 'Diseñar un hechizo'));
+  const close = openModal('Guía de ' + o.tec + ' ' + o.forma, body, acts);
+  ficha.addEventListener('click', () => close());
+  const card = document.querySelector('.modal-card');
+  if (card) card.classList.add('info', 'gr');
+  draw();
+}
+
+/* ---------------------------------------------------------------- generador */
+const PASOS = ['Artes', 'Efecto', 'Alcance, duración y objetivo', 'Nombre y descripción'];
+function openGenerador(o) {
+  o = o || {};
+  const g = { tec: o.tec || '', forma: o.forma || '', base: null, guia: '', alc: 'Personal', dur: 'Momentáneo', obj: 'Individuo', comp: 0, compTxt: '', n: '', desc: '', etq: null, ritual: false };
+  let modo = load('gen:modo') === 'formulario' ? 'formulario' : 'pasos', paso = o.tec && o.forma ? 1 : 0;
+  const magsTot = () => mag(ALCANCES, g.alc) + mag(DURACIONES, g.dur) + mag(OBJETIVOS, g.obj) + g.comp;
+  const ritualForzado = () => SOLO_RITUAL.has(g.dur) || SOLO_RITUAL.has(g.obj);
+  const esRitual = () => g.ritual || ritualForzado();
+  const nivelBruto = () => (g.base == null ? null : nivelDe(g.base, magsTot()));
+  const nivel = () => { const l = nivelBruto(); return l == null ? null : esRitual() ? arrib5(l) : l; };
+  const etqAct = () => g.etq || etiquetas({ n: g.n, tec: g.tec, forma: g.forma, desc: g.desc });
+
+  /* 1 Artes */
+  const optsArt = (arr, v, vacio) => [h('option', { value: '', text: vacio })].concat(arr.map(a => h('option', { value: a, text: a, selected: a === v ? true : null })));
+  const tecS = h('select', { id: 'gn-tec', 'aria-label': 'Técnica' }, optsArt(ARTS_T, g.tec, 'Elige la Técnica'));
+  const formaS = h('select', { id: 'gn-forma', 'aria-label': 'Forma' }, optsArt(ARTS_F, g.forma, 'Elige la Forma'));
+  const sArtes = h('section', { class: 'gn-s' }, [h('h3', { text: 'Artes' }),
+    h('p', { class: 'fh', text: 'La Técnica es lo que hace el hechizo (Crear, Entender, Transformar, Destruir, Controlar) y la Forma, sobre qué.' }),
+    h('div', { class: 'gn-fila' }, [h('label', { for: 'gn-tec' }, [h('span', { class: 'fl', text: 'Técnica' }), tecS]), h('label', { for: 'gn-forma' }, [h('span', { class: 'fl', text: 'Forma' }), formaS])])]);
+
+  /* 2 Efecto */
+  const efQ = h('input', { type: 'search', placeholder: 'Buscar un efecto…', 'aria-label': 'Buscar un efecto de la guía' });
+  const efBox = h('div');
+  const baseIn = h('input', { type: 'number', min: '1', inputmode: 'numeric', 'aria-label': 'Base a mano', style: 'width:6em' });
+  const efInfo = h('p', { class: 'fh' });
+  const sEfecto = h('section', { class: 'gn-s' }, [h('h3', { text: 'Efecto' }), efInfo,
+    h('div', { class: 'gl-tools' }, [efQ]), efBox,
+    h('div', { class: 'gn-mano' }, [h('label', null, [h('span', { class: 'fl', text: '¿No está en la guía? Escribe su base a mano' }), baseIn])])]);
+  function drawEfecto() {
+    const gd = guiaDe(g.tec, g.forma);
+    const bs = baseTxt(g.forma);
+    efInfo.textContent = !g.tec || !g.forma ? 'Elige antes la Técnica y la Forma.' : gd
+      ? 'El efecto que elijas da la base del hechizo: su nivel en la guía.' + (bs ? ' ' + bs : '')
+      : 'No hay guía de ' + g.tec + ' ' + g.forma + ' en las hojas; escribe la base a mano.';
+    const w = norm(efQ.value).split(/\s+/).filter(Boolean);
+    efBox.replaceChildren(fichasDeEfectos(gd, null, (e, c) => { g.base = e.num; g.guia = (c.nombre ? c.nombre + ': ' : '') + (c.lead ? c.lead + ' ' : '') + e.txt; baseIn.value = ''; drawEfecto(); drawRes(); },
+      (e, c) => g.guia && g.base === e.num && g.guia === (c.nombre ? c.nombre + ': ' : '') + (c.lead ? c.lead + ' ' : '') + e.txt));
+    efBox.querySelectorAll('.gl-c').forEach(c => {
+      let vis = 0;
+      c.querySelectorAll('.gl-l li').forEach(li => { const ok = w.every(x => norm(li.textContent + ' ' + (li.dataset.e || '')).includes(x)); li.hidden = !ok; if (ok) vis++; });
+      c.hidden = !vis;
+    });
+    efQ.hidden = !gd;
+  }
+  efQ.addEventListener('input', drawEfecto);
+  baseIn.addEventListener('input', () => { const v = parseInt(baseIn.value, 10); g.base = v > 0 ? v : null; g.guia = ''; efBox.querySelectorAll('.on').forEach(x => x.classList.remove('on')); drawRes(); });
+  const cambiaArte = () => { g.tec = tecS.value; g.forma = formaS.value; g.base = null; g.guia = ''; baseIn.value = ''; drawEfecto(); drawRes(); };
+  tecS.addEventListener('change', cambiaArte); formaS.addEventListener('change', cambiaArte);
+
+  /* 3 Alcance, duración, objetivo y complejidad */
+  const selRDO = (lab, lista, k) => {
+    const s = h('select', { 'aria-label': lab }, lista.map(([n, m]) => h('option', { value: n, text: n + ' (+' + m + ')' + (SOLO_RITUAL.has(n) ? ' · ritual' : ''), selected: n === g[k] ? true : null })));
+    s.addEventListener('change', () => { g[k] = s.value; drawRes(); });
+    return h('label', null, [h('span', { class: 'fl', text: lab }), s]);
+  };
+  const compIn = h('input', { type: 'number', inputmode: 'numeric', value: '0', style: 'width:6em', 'aria-label': 'Magnitudes de complejidad' });
+  const compT = h('input', { type: 'text', placeholder: 'Tamaño, requisito de Rego, antinatural…', maxlength: '80', 'aria-label': 'Qué añade complejidad' });
+  compIn.addEventListener('input', () => { g.comp = Math.max(0, parseInt(compIn.value, 10) || 0); drawRes(); });
+  compT.addEventListener('input', () => { g.compTxt = compT.value; });
+  const sRdo = h('section', { class: 'gn-s' }, [h('h3', { text: 'Alcance, duración y objetivo' }),
+    h('p', { class: 'fh', text: 'Cada uno suma las magnitudes que dice entre paréntesis. Año y Límite solo valen para rituales.' }),
+    h('div', { class: 'gn-fila' }, [selRDO('Alcance', ALCANCES, 'alc'), selRDO('Duración', DURACIONES, 'dur'), selRDO('Objetivo', OBJETIVOS, 'obj')]),
+    h('div', { class: 'gn-fila' }, [h('label', null, [h('span', { class: 'fl', text: 'Magnitudes de complejidad' }), compIn]), h('label', { class: 'gn-ancho' }, [h('span', { class: 'fl', text: 'Qué las añade' }), compT])]),
+    h('p', { class: 'fh', text: 'Complejidad: un objetivo mayor que el de la guía, un requisito de otra Arte, un efecto añadido o antinatural. Suma una magnitud cada uno.' })]);
+
+  /* 4 Nombre, descripción y etiquetas */
+  const nIn = h('input', { type: 'text', maxlength: '80', placeholder: 'Nombre del hechizo', 'aria-label': 'Nombre del hechizo', autocomplete: 'off' });
+  const dIn = h('textarea', { rows: '4', 'aria-label': 'Descripción', placeholder: 'Qué hace, cómo se lanza, sus efectos…' });
+  nIn.addEventListener('input', () => { g.n = nIn.value; drawRes(); });
+  dIn.addEventListener('input', () => { g.desc = dIn.value; });
+  const ritIn = h('input', { type: 'checkbox', id: 'gn-rit' });
+  ritIn.addEventListener('change', () => { g.ritual = ritIn.checked; drawRes(); });
+  const ritL = h('label', { class: 'chk', for: 'gn-rit' }, [ritIn, h('span', { text: 'Es un ritual' })]);
+  const ritNota = h('p', { class: 'fh' });
+  const etqBox = h('div', { class: 'gn-etq', role: 'group', 'aria-label': 'Etiquetas' });
+  function drawEtq() {
+    const act = etqAct();
+    etqBox.replaceChildren(...Object.entries(ETQ).map(([gr, lista]) => h('div', { class: 'gn-gr' }, [h('span', { class: 'fl', text: gr })].concat(lista.map(e => {
+      const b = h('button', { type: 'button', class: 'etq' + (act.includes(e) ? ' on' : ''), 'aria-pressed': String(act.includes(e)), text: e });
+      b.addEventListener('click', () => { const cur = etqAct().slice(); const i = cur.indexOf(e); if (i >= 0) cur.splice(i, 1); else cur.push(e); g.etq = cur; drawEtq(); });
+      return b;
+    })))));
+  }
+  const sNombre = h('section', { class: 'gn-s' }, [h('h3', { text: 'Nombre y descripción' }),
+    h('label', null, [h('span', { class: 'fl', text: 'Nombre' }), nIn]), h('label', null, [h('span', { class: 'fl', text: 'Descripción' }), dIn]),
+    h('div', { class: 'gn-fila' }, [ritL]), ritNota,
+    h('p', { class: 'fl', text: 'Etiquetas (para qué sirve)' }), etqBox]);
+
+  /* el resumen, siempre a la vista */
+  const res = h('div', { class: 'gn-res', 'aria-live': 'polite' });
+  function drawRes() {
+    ritIn.checked = esRitual(); ritIn.disabled = ritualForzado();
+    ritNota.textContent = ritualForzado() ? 'Con duración Año u objetivo Límite solo puede ser un ritual.' : esRitual() ? 'Los rituales se lanzan en ceremonia (15 minutos por magnitud) y un jugador necesita que el máster lo apruebe.' : '';
+    const L = nivel(), b = nivelBruto();
+    res.replaceChildren();
+    if (!g.tec || !g.forma) { res.appendChild(h('p', { class: 'fh', text: 'Elige la Técnica y la Forma para empezar.' })); drawEtq(); return; }
+    const partes = [['Alcance', g.alc, mag(ALCANCES, g.alc)], ['Duración', g.dur, mag(DURACIONES, g.dur)], ['Objetivo', g.obj, mag(OBJETIVOS, g.obj)]].filter(p => p[2]).map(p => p[1] + ' ' + sg(p[2]));
+    if (g.comp) partes.push('complejidad ' + sg(g.comp));
+    res.appendChild(h('div', { class: 'gn-niv' }, [h('span', { class: 'fl', text: ABBR[g.tec] + ABBR[g.forma] }), h('b', { text: L == null ? '—' : 'Nivel ' + L })]));
+    res.appendChild(h('p', { class: 'gn-calc', text: b == null ? 'Elige un efecto de la guía (o escribe su base a mano) para ver el nivel.'
+      : 'Base ' + g.base + (magsTot() ? ' + ' + plural(magsTot(), 'magnitud', 'magnitudes') + ' (' + (partes.join(', ') || '—') + ')' : ' · sin magnitudes de más') + ' = ' + b + (esRitual() && L !== b ? ' · como ritual, ' + L + ' (múltiplo de 5)' : '') }));
+    if (L != null) {
+      const tot = o.totales ? o.totales(g.tec, g.forma) : null;
+      const lin = [['Formulaico', L], ['Espontáneo con fatiga', L * 2], ['Espontáneo sin fatiga', L * 5]];
+      res.appendChild(h('p', { class: 'fh', text: 'Total de lanzamiento (sin el dado) que hace falta: ' + lin.map(([t, v]) => t.toLowerCase() + ' ' + v).join(' · ') + '.' }));
+      if (tot) {
+        const ok = (v, need) => v + 1e-9 >= need;
+        res.appendChild(h('p', { class: 'gn-puede' }, [h('b', { text: (o.quien || 'El personaje') + ': ' }),
+          'formulaico ' + (ok(tot.form, L) ? 'sí' : 'no') + ' (' + fmt(tot.form) + ') · espontáneo con fatiga ' + (ok(tot.esp, L) ? 'sí' : 'no') + ' (hasta ' + fmt(tot.esp) + ') · sin fatiga ' + (ok(tot.espSin, L) ? 'sí' : 'no') + ' (hasta ' + fmt(tot.espSin) + ').']));
+      }
+    }
+    if (g.guia) res.appendChild(h('p', { class: 'fh', text: 'Guía: ' + g.tec + ' ' + g.forma + ' · ' + g.guia }));
+    drawEtq();
+    ok(); // refresh the buttons
+  }
+  const secs = [sArtes, sEfecto, sRdo, sNombre];
+  const body = h('div', { class: 'gn' });
+  const modoS = h('div', { class: 'cg-tools', role: 'group', 'aria-label': 'Cómo rellenarlo' });
+  [['pasos', 'Paso a paso'], ['formulario', 'Formulario']].forEach(([k, t]) => modoS.appendChild(h('button', { type: 'button', class: 'seg', 'data-m': k, 'aria-pressed': String(modo === k), onclick: () => { modo = k; store('gen:modo', k); vista(); } }, t)));
+  const pasoT = h('p', { class: 'gn-paso' });
+  body.append(modoS, pasoT, ...secs, res);
+
+  const atras = h('button', { type: 'button', class: 'btn ghost' }, 'Atrás');
+  const sigue = h('button', { type: 'button', class: 'btn' }, 'Siguiente');
+  const anadir = h('button', { type: 'button', class: 'btn' }, o.textoAnadir || 'Añadir el hechizo');
+  const copia = h('button', { type: 'button', class: 'btn ghost' }, 'Copiar');
+  const valido = () => !!(g.tec && g.forma && g.base != null && g.n.trim());
+  const pasoOk = i => i === 0 ? !!(g.tec && g.forma) : i === 1 ? g.base != null : true;
+  function ok() {
+    atras.hidden = modo !== 'pasos' || paso === 0;
+    sigue.hidden = modo !== 'pasos' || paso === secs.length - 1;
+    sigue.disabled = !pasoOk(paso);
+    anadir.hidden = copia.hidden = modo === 'pasos' && paso < secs.length - 1;
+    anadir.hidden = anadir.hidden || !o.alAnadir;
+    anadir.disabled = copia.disabled = !valido();
+  }
+  function vista() {
+    modoS.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === modo)));
+    secs.forEach((s, i) => { s.hidden = modo === 'pasos' && i !== paso; });
+    pasoT.hidden = modo !== 'pasos';
+    pasoT.textContent = 'Paso ' + (paso + 1) + ' de ' + secs.length + ' · ' + PASOS[paso];
+    ok();
+  }
+  atras.addEventListener('click', () => { paso = Math.max(0, paso - 1); vista(); });
+  sigue.addEventListener('click', () => { if (pasoOk(paso)) { paso = Math.min(secs.length - 1, paso + 1); vista(); const f = secs[paso].querySelector('input,select,textarea'); if (f) f.focus(); } });
+
+  const hechizo = () => {
+    const L = nivel(), x = { n: g.n.trim(), tec: g.tec, forma: g.forma, nivel: L, alc: g.alc, dur: g.dur, obj: g.obj, base: g.base, comp: g.comp, nota: g.compTxt.trim() };
+    if (g.desc.trim()) x.desc = g.desc.trim();
+    if (esRitual()) { x.ritual = true; if (!o.master) x.pendiente = true; }
+    const et = etqAct();
+    if (et.length) x.etq = et;
+    return x;
+  };
+  anadir.addEventListener('click', async () => {
+    if (!valido()) return;
+    anadir.disabled = true;
+    const r = await o.alAnadir(hechizo());
+    if (r === false) { anadir.disabled = false; return; }
+    toast('Hechizo «' + g.n.trim() + '» añadido.');
+    close();
+  });
+  copia.addEventListener('click', async () => {
+    const x = hechizo();
+    const t = x.n + ' (' + x.tec + ' ' + x.forma + ' ' + x.nivel + ')\nAlcance ' + x.alc + ' · Duración ' + x.dur + ' · Objetivo ' + x.obj + (x.nota ? '\nComplejidad: ' + x.nota : '') + (x.desc ? '\n' + x.desc : '');
+    try { await navigator.clipboard.writeText(t); toast('Copiado.'); } catch (e) { toast('No se pudo copiar.'); }
+  });
+  const sinGuardar = () => (g.n.trim() || g.desc.trim() || g.base != null) && !cerrando ? 'Hay un hechizo a medias: si cierras, se pierde.' : '';
+  let cerrando = false;
+  const close = openModal('Diseñar un hechizo', [body], [atras, sigue, copia, anadir], sinGuardar);
+  const card = document.querySelector('.modal-card');
+  if (card) card.classList.add('gn-card');
+  drawEfecto(); drawRes(); vista();
+}
+
+export { openGenerador, openGuiaRapida };
