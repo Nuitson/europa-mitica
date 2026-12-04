@@ -15,6 +15,7 @@ import { dbWrite, field, inp, localDel, localPut, openModal, pjLink, pjsSorted, 
 import { abLvl, abCost, calc, canWrite, entriesOf, numv, traitLevel } from './rules.js';
 import { vidaDePj } from './alianzahojas.js';
 import { efectosDe } from './virtudesjuego.js';
+import { crcoDeCrisis, decrepitudTxt, informidadCrCo } from './pasoregla.js';
 
 const d10 = () => { const r = new Uint32Array(1); crypto.getRandomValues(r); return r[0] % 10; };
 // stress die without a botch: a 1 rolls again and doubles; a 0 is a 10
@@ -198,9 +199,10 @@ function openEnvejecimiento(anio) {
     const id = p._id, e = hecho(p, anio), env = envDe(p), edad = edadEn(p, anio);
     const cab = h('div', { class: 'env-h' }, [pjLink(id), h('span', { class: 'fh', text: edad + ' años' + (efectosDe(p).rapido ? ' (edad efectiva ' + (edad + anosExtra(p, anio)) + ', Envejecimiento Rápido)' : '') + (efectosDe(p).sinVejez ? ' · Resistente a la Edad: solo suma Decrepitud' : '') + ' · Condiciones de Vida ' + sg((vidaDePj(p) || { mod: 0 }).mod) + (env.rit ? ' · Ritual de Longevidad ' + sg(numv(env.rit.mod)) : '') + ' · Decrepitud ' + decrepitud(p) + ' (' + env.tot + ' puntos)' })]);
     const row = h('div', { class: 'env-row' + (e ? ' done' : '') }, [cab]);
+    if (decrepitud(p) >= 4) row.appendChild(h('p', { class: 'warn', text: decrepitudTxt(decrepitud(p)) }));
     if (e) {
       row.appendChild(h('p', { text: 'Dado ' + e.die + ' + edad ' + Math.ceil(e.edad / 10) + ' ' + sg(e.mod) + (e.rit ? ' − ' + e.rit : '') + ' = ' + e.total + '. ' + e.res + (e.seg ? ' Segunda tirada (Envejecimiento Rápido): dado ' + e.seg.die + ' = ' + e.seg.total + '. ' + e.seg.res : '') + (e.puntos && e.puntos.length ? ' (' + e.puntos.join(', ') + (e.bajan && e.bajan.length ? '; baja ' + e.bajan.join(', ') : '') + ')' : '') }));
-      if (e.crisis) row.appendChild(h('p', { class: 'warn', text: 'Crisis: dado ' + e.crisis.dado + ' + edad + Decrepitud ' + e.crisis.dec + ' = ' + e.crisis.total + '. ' + e.crisis.txt + (e.crisis.muere ? ' Decrepitud 5: muere.' : '') + ' El Ritual de Longevidad se agota; si sobrevive, descansa el resto de la estación.' }));
+      if (e.crisis) row.appendChild(h('p', { class: 'warn', text: 'Crisis: dado ' + e.crisis.dado + ' + edad + Decrepitud ' + e.crisis.dec + ' = ' + e.crisis.total + '. ' + e.crisis.txt + (e.crisis.muere ? ' Decrepitud 5: muere.' : '') + ' El Ritual de Longevidad se agota; si sobrevive, descansa el resto de la estación.' + (crcoDeCrisis(e.crisis.total) ? ' Un magus puede posponer la crisis o resolverla con un ritual Momentáneo de Creo Corpus de nivel ' + crcoDeCrisis(e.crisis.total) + (informidadCrCo(crcoDeCrisis(e.crisis.total)) ? ' (de sexta magnitud o más: da Puntos de Informidad)' : '') + '. Las Virtudes que mejoran el envejecimiento no ayudan a sobrevivir.' : '') }));
       if (e.crisis && e.crisis.req !== undefined) row.appendChild(supervivencia(p, e));
       if (canWrite() && S.owner === true) row.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', onclick: async () => { if (await deshace(id, anio)) draw(); } }, 'Deshacer y volver a tirar')));
       return row;

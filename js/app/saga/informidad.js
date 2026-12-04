@@ -81,6 +81,16 @@ async function anotaInformidad(id, px, nota) {
   return ok;
 }
 
+/* un punto o más de experiencia de un rasgo (una Reputación…) en el reparto de la estación en curso */
+async function anotaAvance(id, rasgo, px, nota, tipo) {
+  const cs = curSeason(), a = cs[0], e = cs[1], docId = id + '--' + a + '-' + e, ex = S.av[docId], row = { r: rasgo, px: px };
+  const doc = ex ? stamp(Object.assign({}, ex, { reparto: (ex.reparto || []).concat([row]) }), false)
+    : stamp({ pj: id, anio: a, est: e, tipo: tipo || 'Otro', actividad: nota || rasgo, reparto: [row], nota: nota || '' }, true);
+  const ok = await dbWrite(() => S.db.doc('avance/' + docId).set(doc), px + (px === 1 ? ' punto' : ' puntos') + ' de ' + rasgo + ' anotados');
+  if (ok) localPut('av', docId, doc);
+  return ok;
+}
+
 /* what the score does (Reglas básicas): slots for the Flaws and the Virtue the character gets */
 function huecos(pj, lv) {
   if (esMago(pj)) return [];
@@ -168,4 +178,4 @@ function openInformidad(pjId) {
   const close = openModal('Informidad · ' + pj.nombre, body, actions);
 }
 
-export { anotaInformidad, efectosDe, huecos, openInformidad, propuestasInf, puntosDe, tasaAura };
+export { anotaAvance, anotaInformidad, efectosDe, huecos, openInformidad, propuestasInf, puntosDe, tasaAura };

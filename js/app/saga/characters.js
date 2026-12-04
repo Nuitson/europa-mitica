@@ -12,6 +12,7 @@ import { openInformidad } from './informidad.js';
 import { filasFicha, openResistencia } from './resistencia.js';
 import { openMagia, tiraLanzamiento } from './magiaasist.js';
 import { openHechizoAsist } from './hechizoasist.js';
+import { openPasoAsist } from './pasoasist.js';
 import { danoDe } from './hechizoregla.js';
 import { ESPECIALES, vozGestosEsp } from './magiaregla.js';
 import { openDano, openFatiga, openRecuperacion } from './combate.js';
@@ -287,7 +288,7 @@ function sheetState(pj, c, id) {
   if (id && conConfianza(pj)) sec.appendChild(h('button', { type: 'button', class: 'lnk', onclick: () => openConfianza(id) }, 'Puntos de Confianza'));
   if (id) sec.appendChild(h('button', { type: 'button', class: 'lnk', onclick: () => openInformidad(id) }, 'Exposición mística e Informidad'));
   if (id) sec.appendChild(h('button', { type: 'button', class: 'lnk', onclick: () => openResistencia(id) }, 'Resistencia Mágica y Penetración'));
-  if (id && (/^(Magus|Maga)$/.test(pj.tipo || '') || Object.keys(c.arts || {}).some(a => c.arts[a] > 0))) sec.append(h('button', { type: 'button', class: 'lnk', onclick: () => openMagia(id) }, 'Magia Hermética: Crepúsculo, Certamen, Concentración…'), h('button', { type: 'button', class: 'lnk', onclick: () => openHechizoAsist(id) }, 'Asistente de hechizos: variantes, tamaño, sentidos y duraciones'));
+  if (id && (/^(Magus|Maga)$/.test(pj.tipo || '') || Object.keys(c.arts || {}).some(a => c.arts[a] > 0))) sec.append(h('button', { type: 'button', class: 'lnk', onclick: () => openMagia(id) }, 'Magia Hermética: Crepúsculo, Certamen, Concentración…'), h('button', { type: 'button', class: 'lnk', onclick: () => openHechizoAsist(id) }, 'Asistente de hechizos: variantes, tamaño, sentidos y duraciones'), h('button', { type: 'button', class: 'lnk', onclick: () => openPasoAsist(id) }, 'Libros y enseñanza: escribir una summa, enseñar a varios'));
   return sec;
 }
 function sheetHurt(pj, id) {

@@ -8,6 +8,9 @@ import { S } from './state.js';
 import { field, openModal, sel, toast } from './core.js';
 import { abLvl, calc, entriesOf, numv, sgn } from './rules.js';
 import { dadoEstres } from './envejecimiento.js';
+import { anotaAvance } from './informidad.js';
+import { libraseDe, sumaRep } from './pasoregla.js';
+import { canWrite } from './rules.js';
 
 const PERS_DF = [
   [0, 'No da miedo. Enfrentarse a un perro que ladra.', 'La lealtad y el interés propio coinciden. Alertar a los magi de que tu enemigo va a atacar la alianza.', 'La mayoría de la gente siempre lo haría.'],
@@ -71,6 +74,31 @@ function openTiradasPers(id) {
   });
   body.push(h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, [nom, dl]), h('label', { class: 'fh' }, ['nivel ', niv]), h('label', { class: 'fh' }, [tp]), h('label', { class: 'fh' }, [al]), tr]), lr);
   body.push(out);
+  // changing a Reputation (ArM5, Time Passing): a Reputation is raised like an Ability, one experience point for each notable deed
+  body.push(h('h3', { text: 'Cambiar una Reputación' }));
+  body.push(h('p', { class: 'fh', text: 'Una Reputación nace con puntuación 1 al hacer algo notorio con testigos que lo cuenten. Después se trata como una Habilidad: cada acción notoria que no la contradiga da un punto de experiencia (diez acciones llevan de 1 a 2). Casi ningún personaje debería tener más de dos.' }));
+  const cr = h('p', { class: 'note', 'aria-live': 'polite' }), accI = h('input', { type: 'number', min: '1', inputmode: 'numeric', value: '1', 'aria-label': 'Acciones notorias', style: 'width:4.5em' });
+  const rsel = sel(reps.length ? reps.map((r, i) => [String(i), r.n + ' ' + r.v]) : [['', 'Sin Reputaciones en la ficha']], '0', () => pintaC());
+  const anota = h('button', { type: 'button', class: 'btn', disabled: !canWrite() || !reps.length ? true : null }, 'Anotar en el reparto de la estación');
+  function pintaC() {
+    const r = c.hab.filter(x => x.cat === 'Reputaciones' && x.xp > 0)[Number(rsel.value)];
+    if (!r) { cr.textContent = 'Sin Reputaciones con puntos.'; return; }
+    const s = sumaRep(r.xp, Math.max(0, numv(accI.value)));
+    cr.textContent = r.n + ': ' + r.xp + ' puntos (nivel ' + s.de + ') + ' + numv(accI.value) + ' acciones = ' + s.xp + (s.a > s.de ? ' → sube a ' + s.a : ' → sigue en ' + s.a) + '; para el siguiente nivel faltan ' + s.falta + '.';
+  }
+  accI.addEventListener('input', pintaC);
+  anota.addEventListener('click', async () => {
+    const r = c.hab.filter(x => x.cat === 'Reputaciones' && x.xp > 0)[Number(rsel.value)], n = Math.max(0, Math.round(numv(accI.value)));
+    if (!r || !n) return;
+    anota.disabled = true; await anotaAvance(id, r.n, n, 'Acciones notorias: ' + r.n); anota.disabled = false;
+  });
+  body.push(h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, [rsel]), h('label', { class: 'fh' }, ['acciones notorias ', accI]), anota]), cr);
+  pintaC();
+  const vv = h('input', { type: 'number', min: '0', inputmode: 'numeric', value: '3', 'aria-label': 'Nivel de la mala Reputación', style: 'width:4.5em' }), nn = h('input', { type: 'number', min: '0', inputmode: 'numeric', value: '1', 'aria-label': 'Nivel de la nueva Reputación', style: 'width:4.5em' }), lib = h('p', { class: 'note', 'aria-live': 'polite' });
+  const pintaL = () => { lib.textContent = libraseDe(numv(vv.value), numv(nn.value)); };
+  vv.addEventListener('input', pintaL); nn.addEventListener('input', pintaL); pintaL();
+  body.push(h('p', { class: 'fh', text: 'Librarse de una mala Reputación: hay que ganar otra nueva con algo realmente espectacular; después, las acciones específicas de la nueva la suben, y las que no son específicas siguen alimentando la vieja hasta que la nueva la supera. Con dos Reputaciones el narrador tira por las dos para ver qué ha oído una persona.' }),
+    h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['mala Reputación ', vv]), h('label', { class: 'fh' }, ['nueva ', nn])]), lib);
   const close = openModal('Personalidad y reputación · ' + pj.nombre, body, [h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')]);
 }
 export { openTiradasPers, PERS_DF, REP_DF };
