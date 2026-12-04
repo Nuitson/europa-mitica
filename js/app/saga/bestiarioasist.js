@@ -6,9 +6,14 @@ import { dbWrite, inp, localPut, openModal, sel, stamp, toast } from './core.js'
 import { canWrite, newId, numv, sgn } from './rules.js';
 import { heridasTxt } from './criaturas.js';
 import * as G from './bestiarioregla.js';
-import { ANIMALES, CRIATURAS, REINOS_LIB } from './bestiariodatos.js';
+import { ANIMALES, CRIATURAS, REINOS_LIB, REINO_TXT } from './bestiariodatos.js';
 
 const nota = t => h('p', { class: 'fh', text: t });
+const notas = l => l.map(nota);
+/* «Ejemplos de Tamaño» del libro */
+const tablaTamano = () => h('div', { class: 'tw' }, h('table', { class: 'mini' }, [h('caption', { text: 'Ejemplos de Tamaño' }),
+  h('thead', null, h('tr', null, ['Tamaño', 'Ejemplo'].map(t => h('th', { scope: 'col', text: t })))),
+  h('tbody', null, G.EJEMPLOS_TAMANO.map(x => h('tr', null, [h('th', { scope: 'row', text: x[0] }), h('td', { text: x[1] })])))]));
 const salida = () => h('p', { class: 'note', 'aria-live': 'polite' });
 const ABR = { Inteligencia: 'Ast', Percepción: 'Per', Presencia: 'Pre', Comunicación: 'Com', Fuerza: 'Fue', Vitalidad: 'Vit', Destreza: 'Des', Rapidez: 'Rap' };
 const REINO_NOM = { magica: 'Poder Mágico', divina: 'Poder Divino', feerica: 'Poder Feérico', infernal: 'Poder Infernal' };
@@ -45,7 +50,7 @@ function openBestiario(panel) {
   const ctx = { ir: k => show(k), can: canWrite() };
   const show = k => { tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k ? 'true' : 'false')); area.replaceChildren((PAN.find(p => p[0] === k) || PAN[0])[2](ctx)); };
   PAN.forEach(p => tabs.appendChild(h('button', { type: 'button', class: 'seg', 'data-k': p[0], onclick: () => show(p[0]) }, p[1])));
-  const pie = h('p', { class: 'fh', text: 'Resumen propio de «Ars Magica» 5.ª edición, cap. XIII «Bestiario» (Atlas Games; edición española de Holocubierta), licencia CC BY-SA 4.0.' });
+  const pie = h('p', { class: 'fh', text: 'Texto de «Ars Magica» 5.ª edición, cap. XIII «Bestiario» (Atlas Games; edición española de Holocubierta), licencia CC BY-SA 4.0.' });
   close = openModal('Bestiario del libro básico', [tabs, area, pie], [h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')]);
   show(PAN.some(p => p[0] === panel) ? panel : 'cri');
 }
@@ -55,11 +60,11 @@ function detalle(e) {
   const c = e.c, animal = !!c.animal, partes = [];
   partes.push(h('p', null, [h('b', { text: 'Características: ' }), carTxt(e.car, animal) + '. Tamaño ' + sgn(numv(e.tam)) + (c.edad ? '. Edad ' + c.edad : '') + (c.confianza ? '. Confianza ' + c.confianza : '') + '.']));
   if (c.ataques && c.ataques.length) partes.push(h('p', null, [h('b', { text: 'Combate: ' }), c.ataques.map(ataqueTxt).join(' · ') + '. Aguante ' + sgn(numv(c.aguante)) + '.']));
-  else partes.push(h('p', null, [h('b', { text: 'Combate: ' }), 'no suele luchar. Aguante ' + sgn(numv(c.aguante)) + '.']));
+  else partes.push(h('p', null, [h('b', { text: 'Aguante ' + sgn(numv(c.aguante)) }), '.']));
   partes.push(h('p', { class: 'fh', text: 'Fatiga: ' + (c.fatiga || '—') + '. Heridas con Tamaño ' + sgn(numv(e.tam)) + ': ' + heridasTxt(e.tam) + '.' }));
   if (c.habilidades && c.habilidades.length) partes.push(h('p', null, [h('b', { text: 'Habilidades: ' }), c.habilidades.map(x => x.n + ' ' + x.v + (x.esp ? ' (' + x.esp + ')' : '')).join(', ') + '.']));
   (c.poderes || []).forEach(p => partes.push(h('p', null, [h('b', { text: p.n }), ', ' + p.coste + (Number(p.coste) === 1 ? ' punto' : ' puntos') + ', Ini ' + sgn(numv(p.ini)) + (p.forma ? ', ' + p.forma : '') + ': ' + p.desc])));
-  [['Cualidades, Virtudes y Defectos', c.cualidades], ['Ferocidad', c.ferocidad ? 'solo puede gastar Confianza ' + c.ferocidad : ''], ['Rasgos de personalidad', c.rasgos], ['Reputaciones', c.reputaciones], ['Equipo', c.equipo], ['Vis', c.vis], ['Apariencia', c.apariencia]]
+  [['Cualidades, Virtudes y Defectos', c.cualidades], ['Ferocidad', c.ferocidad || ''], ['Rasgos de personalidad', c.rasgos], ['Reputaciones', c.reputaciones], ['Equipo', c.equipo], ['Vis', c.vis], ['Apariencia', c.apariencia]]
     .filter(x => String(x[1] || '').trim()).forEach(x => partes.push(h('p', null, [h('b', { text: x[0] + ': ' }), x[1]])));
   return h('div', { class: 'cr-det' }, partes);
 }
@@ -72,10 +77,10 @@ function tarjeta(e, ctx, resumen) {
 /* =================================================================== Criaturas del libro */
 function pCriaturas(ctx) {
   const root = h('div');
-  root.append(nota('Las criaturas de ejemplo del libro, listas para añadir a la saga como fichas de Criatura (se pueden editar después). Las criaturas feéricas nunca se cansan; todas las infernales pueden volverse espíritu a voluntad; las divinas no tienen Fe Verdadera y no se molestan con el Don.'));
+  root.append(...notas(G.LIBRO.intro), nota('Cada criatura se puede añadir a la saga como ficha de Criatura (y editarla después).'));
   REINOS_LIB.forEach(([k, titulo]) => {
-    root.append(h('p', { class: 'fl', text: titulo }));
-    CRIATURAS.filter(e => e.reino === k).forEach(e => root.append(tarjeta(e, ctx, REINO_NOM[k] + ' ' + e.c.poder + ' (' + e.c.forma + ') · ' + e.concepto)));
+    root.append(h('p', { class: 'fl', text: titulo }), ...notas(REINO_TXT[k] || []));
+    CRIATURAS.filter(e => e.reino === k).forEach(e => root.append(tarjeta(e, ctx, REINO_NOM[k] + ' ' + e.c.poder + ' (' + e.c.forma + ')')));
   });
   if (!ctx.can) root.append(nota('Para añadir criaturas hace falta poder escribir en la saga.'));
   return root;
@@ -84,7 +89,7 @@ function pCriaturas(ctx) {
 /* =================================================================== Bestias */
 function pBestias(ctx) {
   const root = h('div');
-  root.append(nota('Los animales mundanos de la Europa Mítica son más fieros que los reales. Sus Características pueden salirse del rango −5 a +5 sin Virtudes ni Defectos; en vez de Inteligencia tienen Astucia, y no aprenden Habilidades nuevas (solo mejoran las que tienen). Ningún animal mundano tiene Poder ni vis. Solo uno de sus ataques por asalto; el mejor va primero.'));
+  root.append(h('p', { class: 'fl', text: 'Animales Mundanos' }), ...notas(G.LIBRO.animales), h('p', { class: 'fl', text: 'Estadísticas de los Animales' }), ...notas(G.LIBRO.estadisticas));
   ANIMALES.forEach(e => root.append(tarjeta(e, ctx, e.lat + ' · Tamaño ' + sgn(e.tam) + ' · ' + (e.c.ataques[0] ? e.c.ataques[0].n + ' Ataq ' + dato(e.c.ataques[0].ata) + ' Daño ' + dato(e.c.ataques[0].dan) : 'sin ataque'))));
   if (!ctx.can) root.append(nota('Para añadir bestias hace falta poder escribir en la saga.'));
   return root;
@@ -99,7 +104,7 @@ function pCualidades() {
     lista.replaceChildren(...G.CUALIDADES.filter(q => !t || (q.n + ' ' + q.t).toLowerCase().includes(t)).map(q => h('li', null, [h('b', { text: q.n + (q.rep ? ' (repetible)' : '') + ': ' }), q.t])));
   };
   dibuja('');
-  root.append(nota('Las Cualidades son los rasgos que afectan a las capacidades de un animal: coge las que quieras para un perfil básico, o inventa las tuyas. Si una Cualidad da una Habilidad que la criatura ya tiene, vale la puntuación más alta (y la especialidad más apropiada). Una Cualidad con Fatiga adicional alarga la tabla: un nivel más de Sofocado, dos otro de Sofocado y uno de Fatigado, etc. Para aplicarlas a una bestia, usa «Crear bestia».'), h('div', { class: 'fld' }, [filtro]), lista);
+  root.append(h('p', { class: 'fl', text: 'Virtudes, Defectos y Cualidades de los Animales' }), ...notas(G.LIBRO.virtudesAnimales), h('p', { class: 'fl', text: 'Cualidades' }), ...notas(G.LIBRO.cualidades), nota('Para aplicar las Cualidades a una bestia, usa «Crear bestia».'), h('div', { class: 'fld' }, [filtro]), lista);
   return root;
 }
 
@@ -107,11 +112,11 @@ function pCualidades() {
 function pArmas() {
   const root = h('div');
   const fila = (n, a) => h('tr', null, [h('th', { scope: 'row', text: n })].concat(a.map(v => h('td', { class: 'num', text: v == null ? 'n/a' : sgn(v) }))));
-  root.append(nota('Todas las armas naturales usan la Habilidad Pelea. Para ellas no cuentan la Fuerza, el peso ni el coste. Se dan sus valores de arma: se suman a la Rapidez (Iniciativa y Defensa), a la Destreza + Pelea (Ataque) y a la Fuerza (Daño).'),
-    h('div', { class: 'tw' }, h('table', { class: 'mini' }, [h('thead', null, h('tr', null, ['Arma natural', 'Ini', 'Ataq', 'Def', 'Daño'].map(t => h('th', { scope: 'col', text: t })))),
+  root.append(h('p', { class: 'fl', text: 'Las Bestias en el Combate' }), ...notas(G.LIBRO.combate),
+    h('div', { class: 'tw' }, h('table', { class: 'mini' }, [h('caption', { text: 'Tabla de Armas Naturales' }), h('thead', null, h('tr', null, ['Armas Naturales', 'Ini', 'Ataq', 'Def', 'Daño'].map(t => h('th', { scope: 'col', text: t })))),
       h('tbody', null, G.ARMAS_NOMBRES.map(n => fila(n, G.ARMAS[n])))])),
-    nota('Presa (ver «Las bestias en el combate»): la criatura puede apresar en vez de atacar contra un oponente de su Tamaño +1 o menor; si tiene otra arma natural, suma la Fuerza de la presa a su Ataque en los asaltos siguientes. Contra quien no tenga apresado, se defiende con la Defensa de Presa.'),
-    nota('Combate de bestias: igual que el de los hombres (retirada, grupo no entrenado, sobresfuerzo, combate no letal). Solo unos pocos animales tienen instinto para luchar como grupo entrenado. Un animal solo usa un ataque por asalto, aunque tenga varios; el mejor aparece primero.'));
+    ...notas(G.LIBRO.armas),
+    nota('En «Crear bestia», los valores del arma se suman a la Rapidez (Iniciativa y Defensa), a la Destreza + Pelea (Ataque) y a la Fuerza (Daño).'));
   return root;
 }
 
@@ -140,7 +145,7 @@ function pCrear(ctx) {
     add.addEventListener('click', async () => {
       add.disabled = true;
       const cual = Object.keys(st.cual).filter(k => st.cual[k] > 0).map(k => k + (st.cual[k] > 1 ? ' ×' + st.cual[k] : ''));
-      const e = { nombre: nombre, concepto: 'Bestia creada con las Cualidades del libro', tam: tam, car: b.car, c: { reino: '', poder: 0, animal: true, edad: '', confianza: '', aguante: b.aguante, fatiga: b.fatiga, carga: '', ataques: b.ataques, habilidades: b.habilidades, poderes: [], cualidades: cual.join(', '), rasgos: '', reputaciones: '', equipo: '', vis: '', apariencia: '', ferocidad: '', penBono: 0 } };
+      const e = { nombre: nombre, concepto: '', tam: tam, car: b.car, c: { reino: '', poder: 0, animal: true, edad: '', confianza: '', aguante: b.aguante, fatiga: b.fatiga, carga: '', ataques: b.ataques, habilidades: b.habilidades, poderes: [], cualidades: cual.join(', '), rasgos: '', reputaciones: '', equipo: '', vis: '', apariencia: '', ferocidad: '', penBono: 0 } };
       const r = await añade(e);
       if (!r) add.disabled = false;
     });
@@ -162,7 +167,7 @@ function pCrear(ctx) {
       h('div', { class: 'fld-row' }, CHARS.map(k => num(ABR[k], 0, v => { st.car[k] = v === '' ? 0 : Number(v); dibuja(); }, { style: 'width:4.5em' })))]),
     h('div', { class: 'fld-row' }, [num('Tamaño', 0, v => { st.tam = v === '' ? 0 : Number(v); dibuja(); }), num('Pelea', 0, v => { st.pelea = v === '' ? 0 : Number(v); dibuja(); }), num('Duro (Aguante +3)', 0, v => { st.duro = v === '' ? 0 : Number(v); dibuja(); }, { style: 'width:4.5em' }), num('Fatiga extra', 0, v => { st.fatiga = v === '' ? 0 : Number(v); dibuja(); }, { style: 'width:4.5em' })]),
     h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Armas naturales' }), armaBox]),
-    h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Cualidades' }), cualBox]), out, nota(G.EJEMPLOS_TAMANO));
+    h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Cualidades' }), cualBox]), out, ...notas(G.LIBRO.tamano), tablaTamano());
   dibuja();
   return root;
 }
@@ -191,9 +196,9 @@ function pTamano(ctx) {
     c.push(h('div', { class: 'actions' }, [add]));
     out.replaceChildren(...c);
   }
-  root.append(nota('Por cada punto que sube el Tamaño de un animal, suma 2 a su Fuerza y resta 1 a su Rapidez; por cada punto que baja, resta 2 a la Fuerza y suma 1 a la Rapidez. Se actualizan las puntuaciones de combate: más grande es más fuerte, pero más lento. Cualquier bestia puede cambiar su Tamaño con magia.'),
+  root.append(h('p', { class: 'fl', text: 'Modificar el Tamaño de los Animales' }), ...notas(G.LIBRO.modificarTamano),
     h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Criatura ', sel(entradas(), st.id, v => { st.id = v; dibuja(); }, { 'aria-label': 'Criatura' })]), num('Cambio de Tamaño', 0, v => { st.delta = v === '' ? 0 : Math.round(Number(v)); dibuja(); }, { style: 'width:4.5em' })]),
-    out, nota('La copia no toca la ficha original.'));
+    out, nota('La copia no toca la ficha original.'), ...notas(G.LIBRO.tamano), tablaTamano());
   dibuja();
   return root;
 }
@@ -207,13 +212,14 @@ function pGuia() {
     const cc = G.costeParaPenetracion(st.poder, st.pen);
     r2.textContent = 'Para una Penetración de ' + st.pen + ' con Poder ' + st.poder + ': coste ' + cc + ' (Penetración ' + G.penetracion(st.poder, cc) + ').';
   };
-  root.append(h('p', { class: 'fl', text: 'Poder de referencia' }),
-    h('ul', { class: 'ef-list' }, G.PODER_GUIA.map(x => h('li', { text: x[1] }))),
+  root.append(h('p', { class: 'fl', text: 'Crear Criaturas' }), ...notas(G.CONSEJOS.slice(0, 4)),
+    h('p', { class: 'fl', text: 'Poder' }), ...notas(G.PODER_GUIA),
+    ...notas(G.CONSEJOS.slice(4)),
     h('p', { class: 'fl', text: 'Calculadora de poderes' }),
+    nota('Penetración del Poder de la Criatura: Puntuación de Poder – (5 x coste de Puntos de Poder del poder) + Bono de Penetración'),
     h('div', { class: 'fld-row' }, [num('Poder', st.poder, v => { st.poder = v === '' ? 0 : Number(v); dib(); }), num('Coste del poder', st.coste, v => { st.coste = v === '' ? 0 : Number(v); dib(); }), num('Penetración que busco', st.pen, v => { st.pen = v === '' ? 0 : Number(v); dib(); })]),
     r1, r2,
-    h('p', { class: 'fl', text: 'Consejos del libro' }), h('ul', { class: 'ef-list' }, G.CONSEJOS.map(t => h('li', { text: t }))),
-    h('p', { class: 'fl', text: 'Ferocidad' }), nota(G.FEROCIDAD));
+    h('p', { class: 'fl', text: 'Nueva Virtud para los Animales' }), nota(G.FEROCIDAD));
   dib();
   return root;
 }

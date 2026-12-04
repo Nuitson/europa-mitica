@@ -52,7 +52,7 @@ function confianzaBloque(pj, id, c, can) {
   };
   const fila = [h('p', null, ['Puntos de Confianza: ', txt])];
   if (can) fila.push(h('div', { class: 'fld-row' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => mover(1) }, 'Gastar uno'), h('button', { type: 'button', class: 'btn ghost', onclick: () => mover(-1) }, 'Recuperar uno')]));
-  if (c.ferocidad) fila.push(h('p', { class: 'fh', text: 'Ferocidad: solo puede gastar Confianza ' + c.ferocidad + '. ' + FEROCIDAD }));
+  if (c.ferocidad) fila.push(h('p', { class: 'fh', text: 'Ferocidad (' + c.ferocidad + '). ' + FEROCIDAD }));
   return fila;
 }
 
@@ -79,7 +79,7 @@ function pjCriatura(content, pj, id, ayuda) {
       res_.push(h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Pasan ', horas, ' horas']),
         h('button', { type: 'button', class: 'btn ghost', onclick: () => { const g = recupera(poder, horas.value); ponla(reservaDe(S.pj[id] || pj) + g); toast('Recupera ' + g + (g === 1 ? ' punto' : ' puntos') + ' de Poder.'); } }, 'Descansar'),
         h('button', { type: 'button', class: 'btn ghost', onclick: () => { ponla(poder); toast('Reserva de Poder al máximo (un día entero).'); } }, 'Pasa un día')]));
-      res_.push(h('p', { class: 'fh', text: 'La Reserva se recupera entera en un día, a ritmo constante (Poder 25: un punto en algo menos de una hora), salvo que la descripción diga otra cosa.' }));
+      res_.push(h('p', { class: 'fh', text: 'La mayoría de las veces, la Reserva de Poder se recupera (hasta alcanzar la Puntuación de Poder) en el transcurso de un día. A menos que se indique lo contrario, la Reserva se va recuperando a un ritmo constante, de forma que una criatura que tenga una Puntuación de Poder de 25 ganará un punto cuando pase algo menos de una hora. Si la reserva de la criatura se recupera de distinta forma, se indicará en su descripción.' }));
     }
   }
   content.appendChild(sec('Poder', cab.concat(res_)));
@@ -113,7 +113,7 @@ function pjCriatura(content, pj, id, ayuda) {
       lista.appendChild(h('div', { class: 'cr-poder-row' }, [h('b', { text: p.n }), h('span', { class: 'fh', text: ', ' + coste + (coste === 1 ? ' punto' : ' puntos') + ', Ini ' + sgn(numv(p.ini)) + (p.forma ? ', ' + p.forma : '') + ' · Penetración ' + fmt(pen) }), usa,
         p.desc ? h('p', { class: 'fh', text: p.desc }) : null]));
     });
-    content.appendChild(sec('Poderes', [lista, h('p', { class: 'fh', text: 'Penetración del poder: Poder − 5 × su coste + bono de Penetración' + (numv(c.penBono) ? ' (' + sgn(numv(c.penBono)) + ')' : '') + '. Un poder continuo se disipa con un nivel igual al Poder (' + poder + ').' })]));
+    content.appendChild(sec('Poderes', [lista, h('p', { class: 'fh', text: 'Penetración del Poder de la Criatura: Puntuación de Poder – (5 x coste de Puntos de Poder del poder) + Bono de Penetración' + (numv(c.penBono) ? ' (Bono de Penetración ' + sgn(numv(c.penBono)) + ')' : '') + '. ' + 'Algunos poderes tienen un efecto continuo, aunque dichos poderes pueden ser disipados. Su nivel efectivo es igual a la Puntuación de Poder de la criatura.' + ' Nivel del Poder de la Criatura para ser Disipado: Puntuación de Poder de la Criatura (' + poder + ').' })]));
   }
   const extra = [['Rasgos de personalidad', c.rasgos], ['Reputaciones', c.reputaciones], ['Equipo', c.equipo + (c.carga ? (c.equipo ? ' · ' : '') + 'Carga ' + c.carga : '')], ['Vis', c.vis], ['Apariencia', c.apariencia]].filter(x => String(x[1] || '').trim());
   if (extra.length) content.appendChild(sec('Descripción', extra.map(([t, v]) => h('p', null, [h('b', { text: t + ': ' }), v]))));
