@@ -11,6 +11,7 @@ import { hechCat, spellCat, spellDiseno } from '../info.js';
 import { openVdTab } from './vdtab.js';
 import { openSpellTab } from './sptab.js';
 import { openGenerador } from '../generador.js';
+import { tomaPlantilla } from '../saga/plantillas.js';
 
 /* ---------- editor */
 let EDITOR = null; // {d, isNew} of the form on screen
@@ -38,7 +39,7 @@ function viewEditor(id, override) {
   if (id && !orig) { page.appendChild(h('h1', { class: 'doc-title', text: S.status === 'ready' || allSeen() ? 'Personaje no encontrado' : 'Cargando…' })); const n = statusNote(); if (n) page.appendChild(n); return; }
   if (!canWrite()) { page.appendChild(h('h1', { class: 'doc-title', text: orig ? orig.nombre : 'Nuevo personaje' })); page.appendChild(statusNote() || h('p', { class: 'note', text: 'No tienes permiso para guardar cambios.' })); return; }
   let restored = false;
-  let d = override ? clone(override) : null;
+  let d = override ? clone(override) : (!orig ? tomaPlantilla() : null);
   if (!d && !orig) { d = loadDraft(); restored = !!(d && draftHasContent(d)); if (!restored) d = null; }
   if (!d) d = orig ? clone(orig) : blankPj();
   ['virtudes', 'defectos', 'hab', 'hechizos', 'personalidad'].forEach(k => { d[k] = Array.isArray(d[k]) ? d[k].filter(x => x && typeof x === 'object') : []; });
