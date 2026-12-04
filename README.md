@@ -148,14 +148,15 @@ Los módulos se cargan en el orden de sus `import`. Lo que se ejecuta al cargar 
 
   Se guarda en `saga/estado`, campo `galeria`; las fotos, como los retratos. Los cambios llegan con la sincronización de la saga (cada 15 segundos); las demás ventanas del mismo navegador (otra del máster, la presentación) los leen al momento.
 
-  **Modo presentación.** El botón «Modo presentación» de la pestaña abre una ventana aparte (`#presentacion`, solo para el máster) para la pantalla o la tele que ven los jugadores:
+  **Modo presentación.** El botón «Modo presentación» (en la pestaña y dentro de cada partida) abre una ventana aparte (`#presentacion`, solo para el máster) para la pantalla o la tele que ven los jugadores:
   - A la derecha salen siempre los retratos de los personajes de los jugadores de la partida. Se eligen en «Jugadores de la partida»; sin elegir, salen los que tienen jugador en su ficha.
-  - El resto de la pantalla enseña lo que esté visible en la galería, aunque todavía no se muestre a los jugadores. Los botones «Imagen» y «Nombre» (en la pestaña y en la propia ventana, o las teclas I y N) eligen si se ve la imagen, el nombre o las dos cosas. Con solo la imagen no sale lo que no tiene foto, para no descubrir quién es.
-  - Lo nuevo entra con un fundido; los nombres, despacio, con las letras que se juntan y dos rayas doradas que se abren a los lados.
+  - El resto de la pantalla enseña lo que el máster activa con los botones «Imagen» y «Nombre» de cada personaje, lugar, imagen o mapa dentro de la partida (y de cada cosa de la lista de la galería): su imagen, su nombre o las dos cosas. Así se puede enseñar una cara y descubrir el nombre después. «Imagen» no se puede pulsar en lo que no tiene fotos. Si solo hay nombres, salen grandes en el centro. «Quitar todo de la pantalla» lo apaga todo de una vez.
+  - Lo de una partida que va a la pantalla entra en la galería, pero no sale en la ventana flotante de los jugadores mientras no se pulse «Mostrar a los jugadores»; al apagar sus dos botones, sale de la galería (salvo que los jugadores lo vean).
+  - Lo nuevo entra con un fundido; los nombres, despacio, saliendo de un desenfoque y abriéndose desde el centro, con dos rayas doradas que crecen a los lados.
   - Se pone a pantalla completa con su botón, con la tecla F o con doble clic. La barra de botones y el puntero se esconden si el ratón no se mueve. Mientras está abierta, la pantalla no se apaga (si el navegador lo permite).
   - Si está en otro ordenador (con la sesión del máster), lee la saga cada 4 segundos.
 
-  Lo que enseña se guarda en `galeria.pres` (`img`, `nom` y `pjs`).
+  Lo que sale de cada cosa se guarda en su elemento de la galería (`pi`: la imagen, `pn`: el nombre); los personajes de los jugadores elegidos, en `galeria.pres.pjs`.
 
   **Partidas.** Dentro de la galería están las partidas, como tarjetas con su título, su descripción breve, su estado (en preparación, en curso, terminada) y una foto. Cada partida guarda sus personajes no jugadores, lugares, imágenes y mapas (con fotos y notas del máster), su resumen y las notas secretas del máster.
   - Cada máster solo ve sus partidas y las que otro le deja ver («Quién más puede verla»); esos másteres pueden cambiarla, pero solo su autor la borra o cambia los permisos. El servidor no manda las partidas a nadie más, tampoco a los jugadores (`partidas/{id}`, `api/lib.php`: `partidasOcultas`).

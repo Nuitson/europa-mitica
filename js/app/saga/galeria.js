@@ -7,9 +7,11 @@
      recuerda cada navegador. Los cambios llegan con la sincronización de la saga (cada pocos segundos).
    - Dentro están las partidas (saga/partidas.js): tarjetas con lo que cada máster prepara; lo que muestra de ellas entra en
      esta galería con su partida y su parte (par, ref), y los jugadores pueden apuntar notas sobre ello desde la ventana.
-   - El modo presentación (saga/presentacion.js) la enseña en una ventana aparte, para la pantalla o la tele de la mesa; lo
-     que muestra (la imagen, el nombre o las dos cosas) y los personajes de los jugadores que salen a su lado se guardan
-     aquí, en galeria.pres. Cuando una ventana cambia la galería, las demás de este navegador la leen al momento. */
+   - El modo presentación (saga/presentacion.js) la enseña en una ventana aparte, para la pantalla o la tele de la mesa. Lo
+     que sale en ella lo decide el máster en cada cosa con los botones «Imagen» y «Nombre» (pi, pn), dentro de la partida o
+     en la lista de la galería; lo de una partida que va a la pantalla entra en la galería, oculto a la ventana de los
+     jugadores mientras no se lo muestre, y sale de ella al apagar los dos. Los personajes de los jugadores que salen a su
+     lado se guardan en galeria.pres. Cuando una ventana cambia la galería, las demás de este navegador la leen al momento. */
 import { h, load, store } from '../base.js';
 import { lightbox, zoomImg } from '../blocks.js';
 import { KEYP, S } from './state.js';
@@ -22,9 +24,9 @@ const IMG_MAX = 1280;
 const SUBIDAS = {};   // the photos just uploaded, until the saga's data brings them
 const fotoSrc = id => SUBIDAS[id] || window.EM_WEB.blobUrl(id) || null;
 const nuevoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-// the presentation mode: whether it shows the pictures, the names or both, and which characters go at its side (pjs: null,
-// those with a player in their sheet)
-const presDe = p => { p = p || {}; return { img: p.img !== false, nom: p.nom !== false, pjs: Array.isArray(p.pjs) ? p.pjs.map(String) : null }; };
+// the presentation mode: which characters go at its side (pjs: null, those with a player in their sheet); what of each thing
+// goes on its screen is in the thing (pi: its picture, pn: its name)
+const presDe = p => { p = p || {}; return { pjs: Array.isArray(p.pjs) ? p.pjs.map(String) : null }; };
 function galeria() {
   const g = (S.estado && S.estado.galeria) || {};
   return { activa: !!g.activa, cambio: g.cambio || 0, items: Array.isArray(g.items) ? g.items.filter(x => x && x.id) : [], pres: presDe(g.pres) };
@@ -41,46 +43,87 @@ function fotosDe(x) {
 }
 /* quieto: a change of the presentation alone, which does not tell the players there is something new */
 async function guarda(g, msg, quieto) {
-  const p = presDe(g.pres), pres = { img: p.img, nom: p.nom };
+  const p = presDe(g.pres), pres = {};
   if (p.pjs) pres.pjs = p.pjs;
   const ok = await writeEstado({ galeria: { activa: !!g.activa, cambio: quieto ? g.cambio || 0 : Date.now(), pres: pres, items: g.items.map(x => {
     const o = { id: x.id, n: String(x.n || '').trim() || 'Sin nombre', ver: x.ver !== false, fotos: (x.fotos || []).filter(f => f && f.id).map(f => ({ id: f.id })) };
     if (String(x.sub || '').trim()) o.sub = String(x.sub).trim();
     if (x.pj) o.pj = x.pj;
     if (x.par && x.ref) { o.par = x.par; o.ref = x.ref; }   // shown from a game: its game and its part (saga/partidas.js)
+    if (x.pi) o.pi = true;   // on the screen of the presentation: its picture,
+    if (x.pn) o.pn = true;   // its name
     return o;
   }) } }, msg);
   if (ok && CANAL) CANAL.postMessage('galeria');
   return ok;
 }
 // changes the presentation, after reading the saga again (it may be open in another window, or on another computer); one
-// change after another, so that two quick clicks do not undo each other
+// change after another, so that two quick clicks do not undo each other. cambia(g) works on a copy; false: nothing to save
 let PRES_COLA = Promise.resolve();
-function guardaPres(cambio) {
+function enCola(cambia) {
   const r = PRES_COLA.then(async () => {
     if (S.db && S.db._poll) { try { await S.db._poll(); } catch (e) { /* with what there is */ } }
     const g = galeria();
-    g.pres = Object.assign(g.pres, cambio);
-    return guarda(g, null, true);
+    g.items = g.items.map(x => Object.assign({}, x));
+    return cambia(g) === false ? true : guarda(g, null, true);
   });
   PRES_COLA = r.catch(() => false);
   return r;
+}
+const guardaPres = cambio => enCola(g => { Object.assign(g.pres, cambio); });
+/* «Imagen» or «Nombre» (k: pi, pn) of one thing on the screen. base: an item of the gallery, or a part of a game ({ par, ref,
+   n, sub, fotos }), which comes into the gallery when it goes on the screen (hidden from the players' window) and leaves it
+   when both go off, unless the players see it */
+const mismo = base => x => (!!base.id && x.id === base.id) || (!!base.par && x.par === base.par && x.ref === base.ref);
+function enPantalla(base, k, on) {
+  return enCola(g => {
+    let x = g.items.find(mismo(base));
+    if (!x) {
+      if (!on || !base.par) return false;
+      x = { id: nuevoId(), n: base.n, sub: base.sub, fotos: base.fotos || [], ver: false, par: base.par, ref: base.ref };
+      g.items.push(x);
+    }
+    x[k] = on;
+    if (x.par && x.ver === false && !x.pi && !x.pn) g.items = g.items.filter(y => y !== x);
+  });
+}
+const enPantallaN = () => galeria().items.filter(x => x.pi || x.pn).length;
+// nothing on the screen: everything off
+const vaciaPantalla = () => enCola(g => {
+  if (!g.items.some(x => x.pi || x.pn)) return false;
+  g.items.forEach(x => { delete x.pi; delete x.pn; });
+  g.items = g.items.filter(x => !(x.par && x.ver === false));
+});
+// the two buttons of one thing (x: its item in the gallery, if it is there; base: as for enPantalla). Without a photo there
+// is no picture to show
+function botonesPantalla(x, base) {
+  const fotos = (x && fotosDe(x).length) || (base.fotos || []).length;
+  const tog = (k, t, title) => h('button', { type: 'button', class: 'seg', 'aria-pressed': String(!!(x && x[k])), disabled: k === 'pi' && !fotos && !(x && x.pi) ? true : null,
+    title: k === 'pi' && !fotos ? 'No tiene fotos' : title, onclick: async ev => {
+      const b = ev.currentTarget, on = b.getAttribute('aria-pressed') !== 'true';
+      b.setAttribute('aria-pressed', String(on));
+      if (!(await enPantalla(base, k, on))) b.setAttribute('aria-pressed', String(!on));
+    } }, t);
+  return h('div', { class: 'pres-tog', role: 'group', 'aria-label': 'En la presentación: ' + (base.n || (x && x.n) || '') }, [h('span', { class: 'pres-se', text: 'Pantalla' }),
+    tog('pi', 'Imagen', 'Su imagen en la presentación'), tog('pn', 'Nombre', 'Su nombre en la presentación')]);
+}
+// opens the presentation in a window of its own (saga/presentacion.js)
+function abrePresentacion() {
+  const w = window.open(location.href.split('#')[0] + '#presentacion', 'em-presentacion', 'width=1280,height=760');
+  if (!w) toast('El navegador no ha dejado abrir otra ventana: permite las ventanas emergentes de esta web.'); else w.focus();
+}
+// «Modo presentación» and «Quitar todo de la pantalla», for the gallery's tab and for a game
+function presAcciones() {
+  const n = enPantallaN();
+  const vacia = h('button', { type: 'button', class: 'btn ghost', disabled: n ? null : true, onclick: async ev => { ev.currentTarget.disabled = true; if (await vaciaPantalla()) toast('La pantalla, vacía'); } },
+    'Quitar todo de la pantalla' + (n ? ' · ' + n : ''));
+  return h('div', { class: 'gal-row pres-row' }, [h('button', { type: 'button', class: 'btn', onclick: abrePresentacion }, 'Modo presentación'), vacia]);
 }
 // the players' characters at the side of the presentation
 function jugadoresPres(pres) {
   if (!pres.pjs) return pjsSorted(false).filter(p => String(p.jugador || '').trim());
   const L = pjsSorted(true);
   return pres.pjs.map(id => L.find(p => p._id === id)).filter(Boolean);
-}
-// «Imagen» and «Nombre»: what the presentation shows of what is visible (both, one of them, or nothing but the players)
-function presBotones() {
-  const p = galeria().pres;
-  const tog = (k, t, title) => h('button', { type: 'button', class: 'seg', 'aria-pressed': String(p[k]), title: title, onclick: async ev => {
-    const b = ev.currentTarget, on = b.getAttribute('aria-pressed') !== 'true';
-    b.setAttribute('aria-pressed', String(on));
-    if (!(await guardaPres({ [k]: on }))) b.setAttribute('aria-pressed', String(!on));
-  } }, t);
-  return h('div', { class: 'pres-tog', role: 'group', 'aria-label': 'Qué se ve en la presentación' }, [tog('img', 'Imagen', 'Las imágenes (tecla I en la presentación)'), tog('nom', 'Nombre', 'Los nombres (tecla N en la presentación)')]);
 }
 let PJS_ABIERTO = false;
 function presJugadores() {
@@ -136,15 +179,9 @@ function viewGaleria(content, sub) {
   content.appendChild(h('div', { class: 'actions gal-top' }, [h('label', { class: 'chk gal-activa' }, [activa, h('span', { text: 'Mostrar la galería a los jugadores' })]), ver, otra]));
   if (!can) return;
   // the presentation mode: a window of its own for the screen the players look at (saga/presentacion.js)
-  const presBtn = h('button', { type: 'button', class: 'btn', onclick: () => {
-    const w = window.open(location.href.split('#')[0] + '#presentacion', 'em-presentacion', 'width=1280,height=760');
-    if (!w) toast('El navegador no ha dejado abrir otra ventana: permite las ventanas emergentes de esta web.'); else w.focus();
-  } }, 'Modo presentación');
   content.appendChild(h('section', { class: 'pres-sec' }, [h('h3', { text: 'Modo presentación' }),
-    h('p', { class: 'fh', text: 'Una ventana aparte para la pantalla o la tele que ven los jugadores: a la derecha, siempre, los personajes de los jugadores de la partida; en el resto, lo que esté visible en la galería (aunque todavía no se muestre a los jugadores). Elige si se ve la imagen, el nombre o las dos cosas. Se pone a pantalla completa con su botón, con la tecla F o con un doble clic.' }),
-    h('div', { class: 'gal-row pres-row' }, [presBtn, h('span', { class: 'pres-se', text: 'Se ve:' }), presBotones()]),
-    !g.pres.img && !g.pres.nom ? h('p', { class: 'fh', text: 'Con los dos apagados la presentación solo enseña a los jugadores.' }) : null,
-    presJugadores()]));
+    h('p', { class: 'fh', text: 'Una ventana aparte para la pantalla o la tele que ven los jugadores: a la derecha, siempre, los personajes de los jugadores de la partida; en el resto, lo que actives con los botones «Imagen» y «Nombre» de cada personaje, lugar, imagen o mapa dentro de la partida (o en la lista de abajo): la imagen, el nombre o las dos cosas. Se pone a pantalla completa con su botón, con la tecla F o con un doble clic.' }),
+    presAcciones(), presJugadores()]));
   viewPartidas(content);
   // add: one of the saga's characters, or someone (or somewhere) with a name and photos
   const pjs = pjsSorted(true).filter(p => !g.items.some(x => x.pj === p._id || x.pj === p.id));
@@ -199,6 +236,7 @@ function viewGaleria(content, sub) {
       }) : [h('span', { class: 'gal-sin', text: 'Sin fotos' })]),
       h('div', { class: 'gal-b' }, [nombre, sub, x.pj ? h('small', { class: 'fh', text: 'Personaje de la saga: su retrato va primero.' }) : null,
         x.par && S.par && S.par[x.par] ? h('small', { class: 'fh' }, ['De la partida ', h('a', { href: '#master--galeria--' + x.par, text: S.par[x.par].n || 'sin título' }), '.']) : null,
+        botonesPantalla(x, x),
         h('div', { class: 'gal-ctl' }, [h('label', { class: 'chk' }, [ver, h('span', { text: 'Visible' })]),
           h('button', { type: 'button', class: 'lnk', 'aria-label': 'Subir ' + x.n, disabled: i ? null : true, onclick: mueve(-1) }, '↑'),
           h('button', { type: 'button', class: 'lnk', 'aria-label': 'Bajar ' + x.n, disabled: i < g.items.length - 1 ? null : true, onclick: mueve(1) }, '↓'),
@@ -299,4 +337,4 @@ function crear() {
   return { root: root, panel: panel, body: body, titulo: titulo, tab: tab, tabN: tabN, aviso: aviso };
 }
 
-export { fotoSrc, fotosDe, galeria, galeriaFlotante, guarda, guardaPres, jugadoresPres, nuevoId, presBotones, subirFotos, viewGaleria };
+export { botonesPantalla, fotoSrc, fotosDe, galeria, galeriaFlotante, guarda, jugadoresPres, nuevoId, presAcciones, subirFotos, viewGaleria };
