@@ -76,7 +76,7 @@ js/app/               la aplicación, en módulos de JavaScript (ES modules):
   saga/tablas.js        Pestaña «Tablas» del máster: riesgo de pifia por dados y Factores de Dificultad (Reglas básicas, cap. 1); también se despliegan al pie del asistente de combate y de «Peligros y viajes»
   saga/auras.js         Referencia de auras habituales por reino (con «Usar» en la escena del máster) y tabla de interacción de reinos
   saga/criaturas.js     Fichas de criaturas del Bestiario (Poder y reino, Reserva de Poder, ataques, poderes con su Penetración, Resistencia); entran en el asistente de combate
-  saga/combate.js       combate: asistente del máster (iniciativa, ataque, grupos, retirada, presas), daño y recuperación de heridas, peligros y viajes
+  saga/combate.js       combate: asistente del máster (iniciativa, ataque, grupos con aviso si sus totales difieren más de 5, defensores o «grogs escudo» que protegen a otro hasta que caen o pifian, retirada, presas), daño y recuperación de heridas, peligros y viajes
   saga/informidad.js    Informidad: exposición mística (aura y efectos), puntos por estación propuestos en «Pasar a…» y efectos de la puntuación
   saga/objetivos.js     los objetivos de los personajes y la propuesta de actividades de estación
   saga/proyectos.js     los proyectos de los magos: lo diseñado en los generadores, guardado como objetivo

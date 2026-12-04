@@ -172,6 +172,9 @@ function openCombate() {
   const setHw = (c, w) => { if (c.pj && S.pj[c.pj]) saveHurt(c.pj, { heridas: w }); else c.heridas = w; };
   const fuera = c => { const w = hw(c); return w.incapacitado || w.muerto; };
   const unidadDe = c => E.u.find(u => u.m.includes(c.id));
+  // defenders («grogs escudo»): someone defended can only be hurt once all his defenders are down, or if one of them botches his defence that round
+  const defensoresDe = c => (c.defs || []).map(C).filter(Boolean);
+  const protegido = c => defensoresDe(c).some(d => !fuera(d)) && c.expuesto !== E.ronda;
   const statsDe = c => { const u = unidadDe(c); return u ? C(u.vang) || c : c; };
   const nuevoId = () => 'c' + (E.n++);
   function desdePj(id) {
@@ -260,6 +263,7 @@ function openCombate() {
       } else txt += aplica(obj, v, c, a);
     }
     else txt += 'El ataque falla.';
+    if (dfn.d.pifia) { const expu = E.c.filter(x => (x.defs || []).includes(obj.id) || (unidadDe(obj) && (x.defs || []).some(z => unidadDe(obj).m.includes(z)))); expu.forEach(x => { x.expuesto = E.ronda; }); if (expu.length) txt += ' ¡Pifia del defensor! ' + expu.map(x => x.nombre).join(' y ') + ' queda expuesto este asalto.'; }
     log(txt); obj.atacadoPor = (obj.atacadoPor || []).concat([c.id]); c.ultimo = E.ronda;
     guarda(); destello(null, 'dado'); draw();
   }
@@ -310,12 +314,14 @@ function openCombate() {
       const hechas = KEYS.filter(k => w[k]).map(k => w[k] + ' ' + NOM[k].toLowerCase()).join(', ');
       lista.appendChild(h('div', { class: 'cbt-row' + (fuera(c) ? ' out' : '') }, [
         h('b', { text: c.nombre + (u ? ' · ' + u.nombre + (u.vang === c.id ? ' (vanguardia)' : '') : '') }),
-        h('span', { class: 'fh', text: (hechas || 'sin heridas') + (nm ? ' · ' + sgn(nm) : '') + (c.presa ? ' · apresado (' + c.presa.f + ')' : '') }),
-        h('div', { class: 'fld-row' }, [num(c, 'ini', 'Ini'), num(c, 'ata', 'Atq'), num(c, 'def', 'Def'), num(c, 'dan', 'Daño'), num(c, 'agu', 'Agu'), num(c, 'tam', 'Tam'), num(c, 'hab', 'Hab. combate'), num(c, 'esc', 'Escudo'), num(c, 'lid', 'Liderazgo'),
-          h('button', { type: 'button', class: 'x', 'aria-label': 'Quitar', onclick: () => { E.c = E.c.filter(x => x !== c); E.u.forEach(z => { z.m = z.m.filter(x => x !== c.id); }); E.u = E.u.filter(z => z.m.length > 1); E.orden = E.orden.filter(x => x !== c.id); guarda(); draw(); } }, '×')])]));
+        h('span', { class: 'fh', text: (defensoresDe(c).length ? 'Defendido por ' + defensoresDe(c).map(d => d.nombre + (fuera(d) ? ' (caído)' : '')).join(', ') + (protegido(c) ? ' · protegido' : '') + ' · ' : '') + (hechas || 'sin heridas') + (nm ? ' · ' + sgn(nm) : '') + (c.presa ? ' · apresado (' + c.presa.f + ')' : '') }),
+        h('div', { class: 'fld-row' }, [sel([['', 'Defendido por…']].concat(E.c.filter(x => x.id !== c.id && !(c.defs || []).includes(x.id) && !(x.defs || []).includes(c.id)).map(x => [x.id, x.nombre])), '', v => { if (!v) return; c.defs = (c.defs || []).concat([v]); guarda(); draw(); }, { 'aria-label': 'Defendido por' })].concat((c.defs || []).map(id => h('button', { type: 'button', class: 'lnk', title: 'Quitar al defensor', onclick: () => { c.defs = c.defs.filter(x => x !== id); guarda(); draw(); } }, '× ' + ((C(id) || {}).nombre || '?')))).concat([num(c, 'ini', 'Ini'), num(c, 'ata', 'Atq'), num(c, 'def', 'Def'), num(c, 'dan', 'Daño'), num(c, 'agu', 'Agu'), num(c, 'tam', 'Tam'), num(c, 'hab', 'Hab. combate'), num(c, 'esc', 'Escudo'), num(c, 'lid', 'Liderazgo'),
+          h('button', { type: 'button', class: 'x', 'aria-label': 'Quitar', onclick: () => { E.c = E.c.filter(x => x !== c); E.u.forEach(z => { z.m = z.m.filter(x => x !== c.id); }); E.u = E.u.filter(z => z.m.length > 1); E.orden = E.orden.filter(x => x !== c.id); E.c.forEach(z => { z.defs = (z.defs || []).filter(x => x !== c.id); }); guarda(); draw(); } }, '×')]))]));
     });
     box.appendChild(h('p', { class: 'fh', text: 'Ini · Atq · Def · Daño · Aguante · Tamaño · Habilidad de combate · Escudo (su bono de Defensa) · Liderazgo' }));
     box.appendChild(lista);
+    { const dfd = E.c.filter(x => (x.defs || []).length), dfs = [...new Set(E.c.flatMap(x => x.defs || []))];
+      if (dfd.length > dfs.length) box.appendChild(h('p', { class: 'warn', text: 'Hay más personajes defendidos (' + dfd.length + ') que defensores (' + dfs.length + '): el número de defendidos no puede superar al de defensores.' })); }
     // groups
     const gs = h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Grupos' })]);
     E.u.forEach(u => {
@@ -330,7 +336,7 @@ function openCombate() {
       const bonoSel = sel([['ata', 'Bono al ataque'], ['def', 'Bono a la defensa']], (u.bono && u.bono.a) || 'ata', v => { u.bono = { a: v }; guarda(); });
       gs.appendChild(h('div', { class: 'cbt-row' }, [h('b', { text: u.nombre + ' (' + u.m.length + ')' }),
         h('span', { class: 'fh', text: dif > 5 ? 'Aviso: los totales difieren en más de 5 puntos; no cumplen la regla de grupo.' : 'Totales parejos.' }),
-        h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Vanguardia ', vang]), h('label', { class: 'fh' }, ['Líder ', lider]), h('label', { class: 'fh' }, [ent, ' entrenado (máx. ' + max + ' luchadores)']), bonoSel,
+        h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Vanguardia ', vang]), h('label', { class: 'fh' }, ['Líder ', lider]), h('label', { class: 'fh' }, [ent, ' entrenado (han pasado juntos una estación mejorando habilidades de combate; máx. ' + max + ' luchadores)']), bonoSel,
           h('span', { class: 'fh', text: u.ent && !entrenable ? 'Más luchadores que su Liderazgo: se trata como no entrenado (sin bono)' : u.ent ? 'Bono de grupo +' + u.bonoPx : 'Sin bono (no entrenado)' }),
           h('button', { type: 'button', class: 'lnk', onclick: () => { E.u = E.u.filter(z => z !== u); guarda(); draw(); } }, 'Deshacer grupo')])]));
     });
@@ -338,7 +344,9 @@ function openCombate() {
     if (sinGrupo.length > 1) {
       const marcas = sinGrupo.map(c => [c, h('input', { type: 'checkbox' })]);
       const mk = h('button', { type: 'button', class: 'btn ghost' }, 'Formar grupo con los marcados');
-      mk.addEventListener('click', () => { const ids = marcas.filter(([, k]) => k.checked).map(([c]) => c.id); if (ids.length < 2) { toast('Marca al menos dos.'); return; } if (ids.length > 6) { toast('Un grupo tiene de uno a seis personajes.'); return; } E.u.push({ id: nuevoId(), nombre: 'Grupo ' + (E.u.length + 1), m: ids, vang: ids[0], lider: ids[0], ent: false, bono: { a: 'ata' } }); guarda(); draw(); });
+      mk.addEventListener('click', () => { const ids = marcas.filter(([, k]) => k.checked).map(([c]) => c.id); if (ids.length < 2) { toast('Marca al menos dos.'); return; } if (ids.length > 6) { toast('Un grupo tiene de uno a seis personajes.'); return; } const ms = ids.map(C), dif = Math.max(0, ...['ata', 'def', 'dan', 'agu', 'ini'].map(k => { const v = ms.map(x => numv(x[k])); return Math.max(...v) - Math.min(...v); }));
+        if (dif > 5) toast('Ojo: sus totales difieren en ' + dif + ' puntos; en un grupo no pueden variar más de 5 (el mejor sobre el peor). Se forma igualmente.');
+        E.u.push({ id: nuevoId(), nombre: 'Grupo ' + (E.u.length + 1), m: ids, vang: ids[0], lider: ids[0], ent: false, bono: { a: 'ata' } }); guarda(); draw(); });
       gs.appendChild(h('div', { class: 'fld-row' }, marcas.map(([c, k]) => h('label', { class: 'fh' }, [k, ' ' + c.nombre])).concat([mk])));
     }
     box.appendChild(gs);
@@ -351,7 +359,8 @@ function openCombate() {
     const actorId = ordenado[E.turno];
     if (E.ronda && actorId) {
       const c = C(actorId), u = unidadDe(c);
-      const objetivos = E.c.filter(x => x.id !== c.id && !fuera(x) && !(u && u.m.includes(x.id)) && (!unidadDe(x) || unidadDe(x).vang === x.id));
+      const objetivos = E.c.filter(x => x.id !== c.id && !fuera(x) && !(u && u.m.includes(x.id)) && (!unidadDe(x) || unidadDe(x).vang === x.id) && !protegido(x));
+      const amparados = E.c.filter(x => !fuera(x) && protegido(x));
       const obj = sel(objetivos.map(x => [x.id, unidadDe(x) ? unidadDe(x).nombre : x.nombre]), objetivos[0] && objetivos[0].id, () => {});
       const o = { sobre: false, dist: 0, mont: 0, refriega: false, presa: false, maniobra: '', fraccionar: false, partes: 2, proy: false };
       const ck = (k, t) => h('label', { class: 'fh' }, [h('input', { type: 'checkbox', onchange: ev => { o[k] = ev.target.checked; } }), ' ' + t]);
@@ -359,6 +368,7 @@ function openCombate() {
       const man = sel([['', '— ataque normal —']].concat(MANIOBRAS.map(m => [m[0], m[0] + ' (Ventaja ' + m[1] + ')'])), '', v => { o.maniobra = v; });
       const atk = h('button', { type: 'button', class: 'btn' }, 'Atacar');
       atk.addEventListener('click', () => { if (!obj.value) { toast('No hay objetivo.'); return; } ataca(statsDe(c) === c ? c : C(u.vang), obj.value, o); });
+      if (amparados.length) box.appendChild(h('p', { class: 'fh', text: amparados.map(x => x.nombre + ' está defendido por ' + defensoresDe(x).filter(d => !fuera(d)).map(d => d.nombre).join(' y ') + ': hay que atacar antes a sus defensores (si uno pifia su defensa, queda expuesto ese asalto)').join('. ') + '.' }));
       box.appendChild(h('div', { class: 'cbt-act' }, [h('b', { text: 'Turno de ' + (u ? u.nombre : c.nombre) + ' (' + c.nombre + ')' }), h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Contra ', obj]), man, ck('sobre', 'sobresfuerzo (−1 Fatiga, + Hab. combate)'), ck('refriega', 'refriega'), ck('presa', 'apresar'), ck('fraccionar', 'romper grupo (solo cuerpo a cuerpo)'), nIn('partes', 'en partes'), ck('proy', 'proyectil'), nIn('dist', 'incrementos de alcance'), nIn('mont', 'Montar (máx. +3)')]),
         h('div', { class: 'fld-row' }, [atk, h('button', { type: 'button', class: 'btn ghost', onclick: () => retirada(c) }, 'Retirarse')])]));
     }
