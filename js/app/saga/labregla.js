@@ -1,5 +1,5 @@
 /* Laboratorio (libro básico, cap. VIII, págs. 150–173): las reglas y las tablas que no son del laboratorio de la alianza ni del generador
-   de objetos, sin pantalla (la pantalla es labasist.js). No importa nada. Los textos son resúmenes propios del libro de Ars Magica 5.ª ed.
+   de objetos, sin pantalla (la pantalla es labasist.js). No importa nada. Los textos son literales del libro de Ars Magica 5.ª ed.
    (Atlas Games; edición española de Holocubierta), bajo licencia CC BY-SA 4.0. */
 
 /* ---- Vis ---- */
@@ -46,10 +46,10 @@ const COSTE_LAZO = [0, 5, 15, 30, 50, 75];
 const costeLazos = l => COSTE_LAZO[Math.max(0, Math.min(5, l.oro | 0))] + COSTE_LAZO[Math.max(0, Math.min(5, l.plata | 0))] + COSTE_LAZO[Math.max(0, Math.min(5, l.bronce | 0))];
 const fortalecerVis = (totalActual, gastadas) => Math.max(0, Math.ceil(totalActual / 5) - gastadas);
 const LAZOS = {
-  oro: 'Lazo de oro (habilidades mágicas): resta su puntuación a los dados de pifia que tira el magus al usar magia (siempre uno, al menos).',
-  plata: 'Lazo de plata (mentes): su puntuación se suma a las tiradas de Rasgos de Personalidad, a la resistencia natural a la magia mental y a proteger la mente de la intimidación; si la mente del magus es dominada, el familiar puede liberarle con 9+ en dado de estrés + el lazo (un intento al día; si pifia, cae con él).',
-  bronce: 'Lazo de bronce (cuerpos): su puntuación se suma al Aguante, a las tiradas de curación, a resistir carencias (aguantar la respiración, el sueño) y al envejecimiento; no ayuda contra la Fatiga.' };
-const FAMILIAR_EN_JUEGO = 'Se vinculan con la Virtud Amistad Verdadera y el Rasgo Leal (compañero) +3. El familiar no muere de viejo mientras viva el magus, gana Inteligencia −3 si no tenía, los idiomas del magus y puede aprender Habilidades y Teoría Mágica (y ayudar en el laboratorio), pero no magia. Son Conexiones Arcanas el uno del otro y no tienen que superar la Resistencia Mágica entre sí. El familiar usa su mejor Resistencia Mágica o la de la Forma del magus (no se suma a la Parma). Si uno muere, el otro sufre. Solo se puede tener uno.';
+  oro: 'El Lazo de Oro: El familiar te ayuda a evitar errores mágicos, permitiéndote tirar menos dados de pifia cuando utilices magia. Resta la puntuación de tu lazo de oro al número de dados de pifia que tengas que tirar (aunque debes tirar siempre al menos uno).',
+  plata: 'El Lazo de Plata: Puedes aplicar la puntuación de tu lazo de plata como un bono a todas las tiradas relacionadas con Rasgos de Personalidad, a todas las tiradas de resistencia natural contra magia mental, y a las tiradas para proteger tu mente de las influencias naturales como la intimidación o artimañas verbales. Además, si tu mente se viera dominada alguna vez por cualquier fuerza, tu familiar podría ser capaz de liberarte. Para conseguirlo, tendrá que sacar un 9+ en un dado de estrés con la puntuación del lazo de plata como bono (un intento por día). Si pifia la tirada, la mente del animal quedará dominada junto con la tuya.',
+  bronce: 'El Lazo de Bronce: Puedes aplicar la puntuación de tu lazo de bronce como un bono a los totales de Aguante, a las tiradas de curación, a las tiradas para resistir carencias (como contener la respiración o resistirse al sueño), y a las tiradas de envejecimiento. No te ayudará a resistir la Fatiga.' };
+const FAMILIAR_EN_JUEGO = 'El vínculo otorga al familiar y al magus la Virtud Menor Amistad Verdadera, en relación a la otra parte de la pareja. Además, ganan el Rasgo de Personalidad de Leal (compañero) +3. El familiar no morirá de viejo mientras el magus continúe con vida, y solo sufrirá los efectos de las enfermedades cuando el magus se vea afligido por ellas. Si el familiar no tenía inteligencia humana, ahora la consigue, con una puntuación de –3. El familiar gana una puntuación igual a la del magus en cualquier idioma que este hable; cualquier familiar puede entender los idiomas que comprenda su amo, y puede hablarlos si dispone de una laringe capaz de articularlos. Los familiares pueden aprender Habilidades de la misma forma que los humanos, pero no pueden aprender magia, aunque sí pueden aprender Teoría Mágica y servir como ayudantes de laboratorio. El magus y el familiar están mágicamente unidos, por lo que ambos sirven como Conexiones Arcanas el uno del otro. Tampoco necesitan superar su Resistencia Mágica entre sí para poder afectarse con hechizos o con habilidades mágicas. El familiar utiliza la mejor de sus Resistencias Mágicas, o la resistencia de la Forma del magus, para aguantar hechizos, pero esta resistencia no se acumula con la Parma Magica. El magus puede elegir usar la Resistencia Mágica del familiar, aunque tampoco se acumula con la Parma Magica. El familiar y el magus mantienen cualquier habilidad que tuvieran antes de la realización del ritual para vincularse. Solo puedes tener un familiar a la vez.';
 /* poderes imbuidos en el vínculo: +5 si comparte una Técnica o Forma con las del vínculo, +10 si las dos; varios a la vez si son de la misma Técnica y Forma y suman la mitad del Total */
 const bonoVinculo = (tecFam, formaFam, tec, forma) => (tec === tecFam ? 5 : 0) + (forma === formaFam ? 5 : 0);
 
@@ -81,48 +81,47 @@ const FILAS_EXTRA = [
 const filaExtra = (tirada, pifia) => pifia ? FILAS_EXTRA[0] : FILAS_EXTRA.slice(1).find(f => tirada >= f.desde && tirada <= f.hasta) || FILAS_EXTRA[1];
 /* Desastre: dado simple + riesgo − Percepción */
 function desastre(v) {
-  if (v <= 0) return 'Te anticipas al desastre antes de que ocurra. Aun así pierdes la estación (Completo Fracaso).';
+  if (v <= 0) return 'Te anticipas al desastre antes de que ocurra. Aun así pierdes la estación: ver «Completo Fracaso».';
   if (v <= 2) return 'Tu creación se destruye.';
-  if (v <= 4) return 'Tu creación se destruye, junto con algún otro objeto de valor de tu laboratorio.';
-  if (v <= 6) return '¡Explosión! Tu equipo de laboratorio queda inservible; tira un dado simple por cada cosa valiosa del laboratorio (un 0 la destruye). Recibes daño igual a un dado simple + el nivel del hechizo o del efecto.';
-  if (v <= 8) return 'Toda la alianza se ve amenazada por tu experimento fallido (un incendio, una gran amenaza invocada u otra calamidad del narrador).';
-  if (v <= 10) return 'Ganas Puntos de Informidad igual al número de ceros de la tirada de pifia; si son dos o más, tira para evitar el Crepúsculo.';
+  if (v <= 4) return 'Tu creación se destruye, junto con algún otro objeto de valor que guardes en tu laboratorio.';
+  if (v <= 6) return '¡Explosión! Tu equipo de laboratorio queda inservible, y tienes que tirar un dado simple por cada cosa valiosa que haya en tu laboratorio. Con un 0, se destruirá. Recibes una cantidad de daño igual a un dado simple + el nivel del hechizo o del efecto en el que estuvieras trabajando.';
+  if (v <= 8) return 'Toda la alianza se verá amenazada debido tu experimentación fallida, ya sea por un incendio, por la invocación de una gran amenaza o cualquier otra calamidad que el narrador invente.';
+  if (v <= 10) return 'Ganas un número de Puntos de Informidad igual al número de ceros que hayas sacado en la tirada de pifia. Tira para evitar el Crepúsculo si ganas dos puntos o más de Informidad.';
   return 'Tira dos veces más en esta tabla.';
 }
 /* Efecto secundario: dado simple (1 a 10) */
 function secundario(d) {
-  if (d <= 1) return 'La fuerza de tu impronta se amplifica de forma exagerada y se vuelve parte importante del efecto.';
-  if (d <= 3) return 'El efecto tiene un defecto menor.';
-  if (d <= 5) return 'El efecto tiene un efecto secundario menor.';
-  if (d === 6) return 'El efecto tiene un beneficio secundario menor.';
-  if (d === 7) return 'El efecto tiene un defecto mayor.';
-  if (d === 8) return 'El efecto tiene un efecto secundario mayor.';
-  if (d === 9) return 'El efecto tiene un beneficio secundario mayor.';
-  return 'El efecto tiene un defecto fatal.';
+  if (d <= 1) return 'La fuerza de tu impronta se amplifica de forma exagerada, convirtiéndose en una parte significativa del efecto.';
+  if (d <= 3) return 'El efecto tiene un defecto menor. Por ejemplo, un hechizo que te permita comunicarte con animales podría hacer que conservaras algunos de los patrones del habla del animal durante un tiempo después de que terminara el hechizo.';
+  if (d <= 5) return 'El hechizo tiene un efecto secundario menor. Por ejemplo, un hechizo que controle un animal podría hacer brotar la hierba bajo sus patas.';
+  if (d === 6) return 'El hechizo tiene un beneficio secundario menor. Por ejemplo, un hechizo de aire tendría un aroma agradable y podría repeler a los insectos voladores.';
+  if (d === 7) return 'El hechizo tiene un defecto mayor. Por ejemplo, un hechizo de curación podría causar gran dolor a su objetivo.';
+  if (d === 8) return 'El hechizo tiene un efecto secundario mayor. Por ejemplo, un hechizo para controlar plantas podría atraer a todos los pájaros en 100 metros a la redonda.';
+  if (d === 9) return 'El hechizo tiene un beneficio secundario mayor. Por ejemplo, un hechizo que te transforme en lobo podría permitirte hablar con todas las bestias mientras estés transformado.';
+  return 'El hechizo tiene un defecto fatal. Por ejemplo, un hechizo de invisibilidad te haría brillar.';
 }
 /* Efecto modificado: dado simple + riesgo */
 function modificado(v) {
   if (v <= 3) return 'El hechizo o el efecto se reduce en alcance, duración, objetivo o potencia.';
-  if (v <= 6) return 'El alcance, la duración, el objetivo o la potencia del hechizo o del efecto aumenta.';
-  if (v <= 8) return 'El uso del hechizo o del efecto queda restringido (por ejemplo, no funciona si llueve).';
-  if (v <= 10) return 'El efecto actual de la experimentación se modifica (el hechizo hace algo parecido pero distinto).';
-  return 'El efecto cambia por completo, sin cambiar Técnica ni Forma, con un nivel parecido.';
+  if (v <= 6) return 'El alcance, la duración, el objetivo o la potencia del hechizo o del efecto se incrementa.';
+  if (v <= 8) return 'El uso del hechizo o del efecto queda restringido. Por ejemplo, podría no funcionar en circunstancias especiales, como cuando está lloviendo.';
+  if (v <= 10) return 'El efecto actual de tu experimentación se ve modificado. Por ejemplo, un hechizo como La Maldición de Circe (página 201), transformaría al objetivo en cabra en vez de en cerdo.';
+  return 'El efecto actual de tu experimentación cambia completamente, sin que cambien la Técnica y la Forma, y manteniendo un nivel similar.';
 }
 /* Descubrimiento: dado simple + riesgo */
 function descubrimiento(v) {
   if (v <= 4) return 'Ganas 15 puntos de experiencia en Teoría Mágica.';
-  if (v <= 6) return 'Ganas 15 puntos de experiencia en una Habilidad relacionada con la experimentación.';
-  if (v <= 8) return 'Ganas 3 puntos de experiencia en una de las Artes que usaste.';
-  if (v === 9) return 'Ganas puntos para subir al siguiente nivel una de las Artes relacionadas (o 3 puntos, lo que más te convenga).';
-  return 'Tira dos veces más en esta subtabla (y otra vez si vuelve a salir este resultado).';
+  if (v <= 6) return 'Ganas 15 puntos de experiencia en alguna Habilidad relacionada con la experimentación.';
+  if (v <= 8) return 'Ganas 3 puntos de experiencia en una de las Artes utilizadas en la experimentación.';
+  if (v === 9) return 'Ganas los suficientes puntos de experiencia para aumentar una de las Artes relacionadas con la experimentación hasta su siguiente nivel (o 3 puntos de experiencia, lo que sea más beneficioso para el personaje).';
+  return 'Tira dos veces, y vuelve a tirar por este resultado si sale de nuevo.';
 }
 const TEXTO_FILA = {
-  nada: 'Tu experimentación funciona sin producir efectos no deseados.',
-  sinben: 'No produce resultados: pierdes los beneficios del dado simple y del riesgo; vuelve a calcular el Total sin ellos. Si ya no llega, el proyecto se abandona.',
-  fracaso: 'No obtienes nada y pierdes la estación. Si trabajabas en un familiar o un objeto encantado, tira un dado simple: con un 0, se destruye.',
-  especial: 'Ocurre algo distinto a lo de la tabla o, a discreción del narrador, un suceso que involucra a toda la alianza.' };
-/* un hechizo reinventado tras un experimento defectuoso: la Teoría Mágica de entonces se suma otra vez; el hechizo defectuoso se queda si no se reinventa */
-const REINVENTAR = 'Si el hechizo sale defectuoso puedes vivir con ello o reinventarlo en otra estación (sin experimentar): tu Teoría Mágica de entonces se suma otra vez al Total.';
+  nada: 'Sin Efectos Extraordinarios: Tu experimentación funciona sin producir efectos no deseados.',
+  sinben: 'Sin Beneficios: Tu experimentación no produce resultados. Pierdes los beneficios por el dado simple y el modificador de riesgo; calcula nuevamente tu Total de Laboratorio sin estos modificadores. Si tu nuevo Total de Laboratorio es demasiado bajo para realizar el proyecto, tendrá que ser abandonado.',
+  fracaso: 'Completo Fracaso: No obtienes nada de tus esfuerzos y pierdes la estación. Si estabas trabajando en un familiar o en un objeto encantado, tendrás que tirar un dado simple. Si sacas un 0, se destruye.',
+  especial: 'Resultado Especial o Relato Asociado: O bien ocurre algún efecto distinto a los aquí recogidos o, a discreción del narrador, se producirá un suceso como resultado de tu trabajo que involucrará a toda la alianza.' };
+const REINVENTAR = 'Si tu hechizo resultara defectuoso o difícil de lanzar debido a la tirada en la tabla de Resultados Extraordinarios, te quedan dos opciones: vivir con la anomalía o reinventar el hechizo. Si lo reinventas, utiliza las reglas normales para inventar hechizos. Sin embargo, después de haber aprendido algo de tu casi exitosa experimentación, tendrás como bono tu puntuación en Teoría Mágica (la puntuación que tuvieras cuando experimentaste) para realizar tu invención. Por lo tanto, tu puntuación en Teoría Mágica se aplicará dos veces a tu Total de Laboratorio cuando hagas la reinvención. Este proceso tendrá que acometerse en otra estación, en la que no tienes por qué experimentar.';
 
 export { COSTE_LAZO, FAMILIAR_EN_JUEGO, LAZOS, REINVENTAR, TEXTO_FILA, ayudaDe, bonoLongevidad, bonoVinculo, buscaAprendiz, copiaPropios, copiaTraducidos, costeFamiliar, costeLazos, costeLongevidad,
   descubrimiento, desastre, extraccion, filaExtra, fortalecerVis, introduceAprendiz, investiga, limiteVis, maxAyudantes, modificado, nivelFamiliar, penDistraccion, revisaProfesor, secundario };
