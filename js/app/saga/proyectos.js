@@ -3,16 +3,32 @@
    hechizo) o «Crear un objeto encantado» (campo objeto), con proyecto: true. Así sale en su pestaña Objetivos y en la propuesta
    de cada estación, y el hechizo se elige como proyecto en «Laboratorio: inventar un hechizo» (labwork.js), que lo va acumulando
    estación a estación con el id del objetivo. */
-import { ABBR } from '../base.js';
+import { ABBR, ARTS_F, ARTS_T, artOf } from '../base.js';
 import { S } from './state.js';
 import { dbWrite, localPut, pjsSorted, stamp } from './core.js';
-import { canWrite, newId, numv } from './rules.js';
+import { artLvl, calc, canWrite, entriesOf, habLevel, labTotal, manaArt, newId, numv } from './rules.js';
 
 const esMago = p => /^(Magus|Aprendiz)$/.test(p.tipo || '');
 
 /* [[id, nombre]] de los magos a los que se puede añadir un proyecto: vacío fuera de una saga o sin permiso para escribir */
 function magosProyecto() {
   return S.db && canWrite() && S.pj ? pjsSorted(false).filter(esMago).map(p => [p._id, p.nombre || p._id]) : [];
+}
+
+/* what the item generator (objetos.js) needs of a magus: his Magic Theory, the Lab Total for an item in a Technique and Form
+   (with his laboratory and its specialization in Objetos), his spells (for the similar-spell bonus) and, for a talisman, his
+   highest Technique and Form. null if there is no such character */
+function contextoMago(pjId) {
+  const pj = S.pj && S.pj[pjId];
+  if (!pj) return null;
+  const c = calc(pj, entriesOf(pjId));
+  const lv = a => artLvl(c.arts[a] || 0) + manaArt(c, a);
+  return {
+    id: pjId, nombre: pj.nombre || pjId, mt: habLevel(c, 'Teoría Mágica'),
+    tecMax: Math.max(...ARTS_T.map(lv)), formaMax: Math.max(...ARTS_F.map(lv)),
+    lab: (tec, forma) => labTotal(pj, c, tec, forma, { pjId: pjId, act: ['Objetos'] }),
+    hechizos: (pj.hechizos || []).filter(s => s && s.n && artOf(s.tec) && artOf(s.forma) && numv(s.nivel)).map(s => ({ n: s.n, tec: artOf(s.tec), forma: artOf(s.forma), nivel: numv(s.nivel) }))
+  };
 }
 
 /* «CrIg 15 · Voz, Momentáneo, Individuo» */
@@ -34,4 +50,4 @@ async function anadirProyecto(pjId, tipo, x) {
   return o;
 }
 
-export { anadirProyecto, hechizoTxt, magosProyecto };
+export { anadirProyecto, contextoMago, hechizoTxt, magosProyecto };

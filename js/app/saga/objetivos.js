@@ -134,7 +134,8 @@ function opciones(pjId, o, a, e) {
       add({ tipo: 'Laboratorio: inventar un hechizo', actividad: 'Inventar «' + (o.nombre || 'el hechizo') + '»', px: 80, porque: porque, ok: ok, proyecto: x ? o.id : null });
     }
   } else if (o.tipo === 'objeto' || o.tipo === 'familiar') {
-    add({ tipo: 'Laboratorio', actividad: (o.tipo === 'familiar' ? 'Trabajar en el familiar ' : 'Trabajar en el objeto ') + (o.nombre ? '«' + o.nombre + '»' : ''), px: 80, porque: 'Trabajo de laboratorio; el progreso se anota en la nota de la estación.' });
+    add({ tipo: 'Laboratorio', actividad: (o.tipo === 'familiar' ? 'Trabajar en el familiar ' : 'Trabajar en el objeto ') + (o.nombre ? '«' + o.nombre + '»' : ''), px: 80,
+      porque: (o.objeto && o.objeto.resumen ? 'Proyecto: ' + o.objeto.resumen + '. ' : '') + 'Trabajo de laboratorio; el progreso se anota en la nota de la estación.' });
   } else if (o.tipo === 'libro') {
     const tema = String(o.nombre || '').trim(), t = artOf(tema) || tema, arteL = !!artOf(tema), lv = t ? traitLevel(c, t).lv : 0;
     const com = numv(pjCar(pj).Comunicación), len = traitLevel(c, 'Latín').lv, escrito = Object.values(S.li || {}).filter(l => l.tipo === 'Tractatus' && first(l.autor) === first(pj.nombre) && (artOf(l.tema) || l.tema) === t).length;

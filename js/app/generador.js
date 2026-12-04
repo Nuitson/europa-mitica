@@ -292,4 +292,4 @@ function openGenerador(o) {
   drawEfecto(); drawRes(); vista();
 }
 
-export { openGenerador, openGuiaRapida };
+export { baseTxt, fichasDeEfectos, openGenerador, openGuiaRapida };
