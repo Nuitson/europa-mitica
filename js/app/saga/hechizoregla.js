@@ -6,7 +6,9 @@ export const ALCANCES = [['Personal', 0], ['Toque', 1], ['Ocular', 1], ['Voz', 2
 export const DURACIONES = [['Momentánea', 0], ['Concentración', 1], ['Diámetro', 1], ['Solar', 2], ['Anillo', 2], ['Lunar', 3], ['Anual', 4]];
 export const OBJETIVOS = [['Individuo', 0], ['Círculo', 0], ['Parte', 1], ['Grupo', 2], ['Sala', 2], ['Estructura', 3], ['Límite', 4]];
 /* los sentidos mágicos son objetivos equivalentes (Intellego): el de la Vista, sin ritual */
-export const SENTIDOS = [['Gusto', 'Individuo', 0], ['Tacto', 'Parte', 1], ['Olfato', 'Grupo', 2], ['Oído', 'Estructura', 3], ['Vista', 'Límite, pero sin Magia Ritual', 4]];
+export const SENTIDOS = [['Gusto', 'Individuo', 0, 'La información viene a través del sentido del gusto. El objetivo es equivalente a Individuo.'], ['Tacto', 'Parte', 1, 'Percibes la información a través del sentido del tacto. El objetivo es equivalente a Parte.'],
+  ['Olfato', 'Grupo', 2, 'Percibes la información a través del sentido del olfato. El objetivo es equivalente a Grupo.'], ['Oído', 'Estructura', 3, 'Percibes la información a través del sentido del oído. El objetivo es equivalente a Estructura.'],
+  ['Vista', 'Límite, pero sin Magia Ritual', 4, 'Percibes la información a través del sentido de la vista. El objetivo es equivalente a Límite, pero no requiere el uso de Magia Ritual.']];
 
 const sinTilde = s => String(s == null ? '' : s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 const ALIAS = {
@@ -52,13 +54,13 @@ export function limites(o) {
   const av = [], rit = !!o.ritual, niv = Number(o.nivel) || 0;
   const dur = sinTilde(o.dur), obj = sinTilde(o.obj), esSentidoVista = obj === 'vista';
   if (!rit) {
-    if (mag('dur', o.dur) === 4 && /anual|ano/.test(dur)) av.push('Los hechizos formulaicos y espontáneos no pueden tener duración Anual: tiene que ser un ritual.');
-    if (obj === 'limite') av.push('Los hechizos formulaicos y espontáneos no pueden tener objetivo Límite: tiene que ser un ritual.');
-    if (niv > 50) av.push('Un hechizo formulaico o espontáneo no puede pasar del nivel 50 (tiene ' + niv + '): tiene que ser un ritual.');
+    if (mag('dur', o.dur) === 4 && /anual|ano/.test(dur)) av.push('Los hechizos formulaicos y espontáneos no pueden tener duración Anual.');
+    if (obj === 'limite') av.push('Los hechizos formulaicos y espontáneos no pueden tener Objetivo Límite.');
+    if (niv > 50) av.push('Los hechizos formulaicos y espontáneos no pueden tener un nivel mayor a 50 (este tiene ' + niv + ').');
   }
-  if (rit && niv > 0 && niv < 20) av.push('Los rituales son siempre de nivel 20 como mínimo: cuenta como nivel 20.');
-  if (esSentidoVista && rit) av.push('El objetivo Vista de un sentido mágico no necesita Magia Ritual.');
-  if (/anillo/.test(dur)) av.push('Duración Anillo: hay que dibujar el anillo al lanzar (a no más de diez metros por asalto); un hechizo que no sea ritual solo admite un anillo de poco diámetro, y el lanzador tira Inteligencia + Concentración (6+) cada asalto.');
+  if (rit && niv > 0 && niv < 20) av.push('Los hechizos rituales son siempre al menos de nivel 20, incluso si el cálculo de su nivel fuera menor.');
+  if (esSentidoVista && rit) av.push('Vista: Percibes la información a través del sentido de la vista. El objetivo es equivalente a Límite, pero no requiere el uso de Magia Ritual.');
+  if (/anillo/.test(dur)) av.push('Anillo: El anillo debe dibujarse físicamente mientras se lanza el hechizo. El magus puede utilizar la magia para hacerlo, pero no debe tener un Alcance mayor que Toque. El magus no puede moverse más rápidamente que diez metros por asalto (un metro por segundo) mientras lo dibuja. El lanzamiento de un hechizo que no sea un ritual debe extenderse para permitir el dibujo de un anillo mayor. De todas maneras, el lanzador debe hacer tiradas de Inteligencia + Concentración de 6+ cada asalto para mantener la concentración en el hechizo, y si alguien destruye el anillo en cualquier momento antes de completarse, el hechizo pifia automáticamente.');
   const obligado = !rit && (/anual/.test(dur) || obj === 'limite' || niv > 50);
   return { av: av, ritualObligado: obligado, nivelRitual: rit ? Math.max(20, niv) : niv };
 }
@@ -66,9 +68,9 @@ export function limites(o) {
 /* ---- tamaño del objetivo ---- */
 /* Individuos estándar que caben en el tamaño base de cada objetivo */
 export const TAM_BASE = { Individuo: 1, Parte: 1, Grupo: 10, Sala: 100, Estructura: 1000 };
-export const TAM_TXT = { Individuo: 'Un Individuo: lo fija la Forma (en Corpus, un humano de hasta tamaño +1).', Parte: 'Una Parte: como un Individuo, pero cuesta una magnitud más que el Individuo del mismo tamaño.',
-  Grupo: 'Un Grupo: la masa de diez Individuos estándar, repartida como se quiera.', Sala: 'Una Sala: cabrían cien Individuos algo apretujados (en Corpus, unos 130 m²); la altura del techo no importa.',
-  Estructura: 'Una Estructura: diez Salas estándar, en una o más plantas.', Límite: 'Un Límite: cien metros de diámetro para todas las Formas.' };
+export const TAM_TXT = { Individuo: 'Base Individuo: Lo determina la Forma.', Parte: 'Una Parte que sea el objetivo de un hechizo podría ser hasta de tamaño base Individuo.',
+  Grupo: 'El tamaño base Grupo contiene tanta masa como diez Individuos estándar de la Forma dada.', Sala: 'El tamaño base Sala es lo suficientemente grande como para albergar a cien Individuos estándar algo apretujados.',
+  Estructura: 'El tamaño base Estructura contiene diez Salas estándar, repartidas entre una o más plantas.', Límite: 'El tamaño base Límite es el mismo para todas las Formas, cien metros de diámetro.' };
 /* magnitudes que hay que añadir para afectar «veces» veces el tamaño base del objetivo (Límite: veces es el diámetro en metros) */
 export function magsDeTamano(tipo, veces) {
   const v = Number(veces) || 0;

@@ -163,10 +163,10 @@ function openGenerador(o) {
   compIn.addEventListener('input', () => { g.comp = Math.max(0, parseInt(compIn.value, 10) || 0); drawRes(); });
   compT.addEventListener('input', () => { g.compTxt = compT.value; });
   const sRdo = h('section', { class: 'gn-s' }, [h('h3', { text: 'Alcance, duración y objetivo' }),
-    h('p', { class: 'fh', text: 'Cada uno suma las magnitudes que dice entre paréntesis. Año y Límite solo valen para rituales.' }),
+    h('p', { class: 'fh', text: 'Cada uno suma las magnitudes que dice entre paréntesis.' }),
     h('div', { class: 'gn-fila' }, [selRDO('Alcance', ALCANCES, 'alc'), selRDO('Duración', DURACIONES, 'dur'), selRDO('Objetivo', OBJETIVOS, 'obj')]),
     h('div', { class: 'gn-fila' }, [h('label', null, [h('span', { class: 'fl', text: 'Magnitudes de complejidad' }), compIn]), h('label', { class: 'gn-ancho' }, [h('span', { class: 'fl', text: 'Qué las añade' }), compT])]),
-    h('p', { class: 'fh', text: 'Complejidad: un objetivo mayor que el de la guía, un requisito de otra Arte, un efecto añadido o antinatural. Suma una magnitud cada uno.' })]);
+    h('p', { class: 'fh', text: 'Como regla general, en el caso de que el hechizo aumentara su poder, cada requisito sumaría al menos una magnitud al nivel del hechizo.' })]);
 
   /* 4 Nombre, descripción y etiquetas */
   const nIn = h('input', { type: 'text', maxlength: '80', placeholder: 'Nombre del hechizo', 'aria-label': 'Nombre del hechizo', autocomplete: 'off' });
@@ -195,7 +195,7 @@ function openGenerador(o) {
   const res = h('div', { class: 'gn-res', 'aria-live': 'polite' });
   function drawRes() {
     ritIn.checked = esRitual(); ritIn.disabled = ritualForzado();
-    ritNota.textContent = ritualForzado() ? 'Con duración Año u objetivo Límite solo puede ser un ritual.' : esRitual() ? 'Los rituales se lanzan en ceremonia (15 minutos por magnitud) y un jugador necesita que el máster lo apruebe.' : '';
+    ritNota.textContent = ritualForzado() ? (SOLO_RITUAL.has(g.dur) ? 'Un hechizo con esta duración debe ser un ritual.' : 'Un hechizo con este objetivo debe ser un ritual.') : esRitual() ? 'Los hechizos rituales tardan más en lanzarse que los formulaicos y requieren el uso de vis. Un jugador necesita que el máster lo apruebe.' : '';
     const L = nivel(), b = nivelBruto();
     res.replaceChildren();
     if (!g.tec || !g.forma) { res.appendChild(h('p', { class: 'fh', text: 'Elige la Técnica y la Forma para empezar.' })); drawEtq(); return; }
@@ -205,7 +205,7 @@ function openGenerador(o) {
     res.appendChild(h('p', { class: 'gn-calc', text: b == null ? 'Elige un efecto de la guía (o escribe su base a mano) para ver el nivel.'
       : 'Base ' + g.base + (magsTot() ? ' + ' + plural(magsTot(), 'magnitud', 'magnitudes') + ' (' + (partes.join(', ') || '—') + ')' : ' · sin magnitudes de más') + ' = ' + b + (esRitual() && L !== b ? ' · como ritual, ' + L + ' (múltiplo de 5)' : '') }));
     if (L != null) {
-      limites({ nivel: L, alc: g.alc, dur: g.dur, obj: g.obj, ritual: esRitual() }).av.filter(t => !/^Duración Anillo/.test(t)).concat(!esRitual() && L > 50 ? [] : []).forEach(t => res.appendChild(h('p', { class: 'fh', role: 'status', text: '⚠ ' + t })));
+      limites({ nivel: L, alc: g.alc, dur: g.dur, obj: g.obj, ritual: esRitual() }).av.filter(t => !/^Anillo:/.test(t)).concat(!esRitual() && L > 50 ? [] : []).forEach(t => res.appendChild(h('p', { class: 'fh', role: 'status', text: '⚠ ' + t })));
       const tot = o.totales ? o.totales(g.tec, g.forma) : null;
       const lin = [['Formulaico', L], ['Espontáneo con fatiga', L * 2], ['Espontáneo sin fatiga', L * 5]];
       res.appendChild(h('p', { class: 'fh', text: 'Total de lanzamiento (sin el dado) que hace falta: ' + lin.map(([t, v]) => t.toLowerCase() + ' ' + v).join(' · ') + '.' }));
