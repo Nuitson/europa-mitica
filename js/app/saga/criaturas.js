@@ -9,6 +9,7 @@ import { dbWrite, field, inp, localPut, openModal, sel, stamp, toast } from './c
 import { auraNow, auraTxt, canWrite, newId, numv, saveHurt, sgn } from './rules.js';
 import { resistencias } from './resistencia.js';
 import { destello } from '../efectos.js';
+import { confianzaDe, FEROCIDAD } from './bestiarioregla.js';
 
 const REINOS = [['', 'Mundana (sin Poder)'], ['magica', 'Mágica'], ['divina', 'Divina'], ['feerica', 'Feérica'], ['infernal', 'Infernal']];
 const REINO_NOM = { magica: 'Mágico', divina: 'Divino', feerica: 'Feérico', infernal: 'Infernal' };
@@ -18,7 +19,7 @@ const criaturasSorted = () => Object.keys(S.pj).filter(id => esCriatura(S.pj[id]
 
 /* what the sheet holds, with defaults */
 function datosDe(pj) {
-  const c = Object.assign({ reino: '', poder: 0, forma: '', animal: false, edad: '', confianza: '', aguante: 0, fatiga: '', carga: '', ataques: [], habilidades: [], poderes: [], cualidades: '', rasgos: '', reputaciones: '', equipo: '', vis: '', apariencia: '', penBono: 0 }, pj.criatura || {});
+  const c = Object.assign({ reino: '', poder: 0, forma: '', animal: false, edad: '', confianza: '', aguante: 0, fatiga: '', carga: '', ataques: [], habilidades: [], poderes: [], cualidades: '', ferocidad: '', rasgos: '', reputaciones: '', equipo: '', vis: '', apariencia: '', penBono: 0 }, pj.criatura || {});
   c.ataques = (c.ataques || []).map(a => Object.assign({ n: '', ini: 0, ata: 0, def: 0, dan: 0 }, a));
   c.habilidades = (c.habilidades || []).map(a => Object.assign({ n: '', v: 0, esp: '' }, a));
   c.poderes = (c.poderes || []).map(a => Object.assign({ n: '', coste: 0, ini: 0, forma: '', desc: '' }, a));
@@ -33,6 +34,27 @@ function heridasTxt(tam) {
 const reservaDe = pj => { const p = numv((pj.criatura || {}).poder); return pj.reserva == null || pj.reserva === '' ? p : Math.max(0, Math.min(p, numv(pj.reserva))); };
 /* Power regained over time: the whole Power in a day, at a steady pace (Power 25: one point in a little under an hour) */
 const recupera = (poder, horas) => Math.floor(numv(poder) * numv(horas) / 24 + 1e-9);
+
+/* Puntos de Confianza de una criatura («1 (3)»: Puntuación 1, tres Puntos). Un animal con Ferocidad solo los gasta en su situación. */
+function confianzaBloque(pj, id, c, can) {
+  const cf = confianzaDe(c.confianza);
+  if (!cf.pts) return c.ferocidad ? [h('p', { class: 'fh', text: 'Ferocidad: ' + c.ferocidad })] : [];
+  const txt = h('b', { text: '' });
+  const gastadas = () => Math.min(cf.pts, Math.max(0, numv((S.pj[id] || pj).confGastada)));
+  const dib = () => { txt.textContent = (cf.pts - gastadas()) + ' de ' + cf.pts; };
+  dib();
+  const mover = d => {
+    if (!id) return;
+    const g = gastadas();
+    if (d > 0 && g >= cf.pts) { toast('No le quedan Puntos de Confianza.'); return; }
+    saveHurt(id, { confGastada: Math.max(0, Math.min(cf.pts, g + d)) }); dib();
+    if (d > 0 && c.ferocidad) toast('Solo en su situación: ' + c.ferocidad + '.');
+  };
+  const fila = [h('p', null, ['Puntos de Confianza: ', txt])];
+  if (can) fila.push(h('div', { class: 'fld-row' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => mover(1) }, 'Gastar uno'), h('button', { type: 'button', class: 'btn ghost', onclick: () => mover(-1) }, 'Recuperar uno')]));
+  if (c.ferocidad) fila.push(h('p', { class: 'fh', text: 'Ferocidad: solo puede gastar Confianza ' + c.ferocidad + '. ' + FEROCIDAD }));
+  return fila;
+}
 
 /* ---------------------------------------------------------------- the sheet */
 function pjCriatura(content, pj, id, ayuda) {
@@ -65,11 +87,11 @@ function pjCriatura(content, pj, id, ayuda) {
   const car = pj.car || {}, tam = numv(pj.tam);
   const carTxt = CHARS.map(k => (k === 'Inteligencia' && c.animal ? 'Ast' : ABR[k]) + ' ' + sgn(numv(car[k]))).join(', ');
   content.appendChild(sec('Características', [h('p', { text: carTxt }),
-    h('p', { class: 'fh', text: 'Tamaño ' + sgn(tam) + (c.edad ? ' · Edad ' + c.edad : '') + (c.confianza !== '' && c.confianza != null ? ' · Confianza ' + c.confianza : '') })]));
+    h('p', { class: 'fh', text: 'Tamaño ' + sgn(tam) + (c.edad ? ' · Edad ' + c.edad : '') + (c.confianza !== '' && c.confianza != null ? ' · Confianza ' + c.confianza : '') })].concat(confianzaBloque(pj, id, c, can))));
   // combat
   const cb = [];
   if (c.ataques.length) cb.push(h('div', { class: 'tw' }, h('table', { class: 'mini' }, [h('thead', null, h('tr', null, ['Ataque', 'Ini', 'Atq', 'Def', 'Daño'].map(t => h('th', { scope: 'col', text: t })))),
-    h('tbody', null, c.ataques.map(a => h('tr', null, [h('td', { text: a.n }), ...['ini', 'ata', 'def', 'dan'].map(k => h('td', { class: 'num', text: sgn(numv(a[k])) }))])))])));
+    h('tbody', null, c.ataques.map(a => h('tr', null, [h('td', { text: a.n }), ...['ini', 'ata', 'def', 'dan'].map(k => h('td', { class: 'num', text: a[k] == null || a[k] === 'n/a' ? 'n/a' : sgn(numv(a[k])) }))])))])));
   cb.push(h('p', null, [h('b', { text: 'Aguante ' + sgn(numv(c.aguante)) }), c.fatiga ? ' · Fatiga: ' + c.fatiga : '']));
   cb.push(h('p', { class: 'fh', text: 'Heridas con Tamaño ' + sgn(tam) + ': ' + heridasTxt(tam) }));
   content.appendChild(sec('Combate', cb));
@@ -115,7 +137,7 @@ function openCriatura(id) {
   body.push(h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Características (los animales pueden salirse de −5 a +5)' }),
     h('div', { class: 'fld-row' }, CHARS.map(k => h('label', { class: 'fh' }, [ABR[k] + ' ', num(() => car[k], v => { car[k] = v === '' ? 0 : v; }, ABR[k], 4.5)])))]));
   body.push(h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Tamaño ', num(() => d.tam, v => { d.tam = v === '' ? 0 : v; }, 'Tamaño')]), h('label', { class: 'fh' }, ['Edad ', txt(() => c.edad, v => { c.edad = v; }, 'n/a', 7)]),
-    h('label', { class: 'fh' }, ['Confianza ', num(() => c.confianza, v => { c.confianza = v; }, 'Conf.')]), h('label', { class: 'fh' }, ['Aguante ', num(() => c.aguante, v => { c.aguante = v === '' ? 0 : v; }, 'Aguante')]),
+    h('label', { class: 'fh' }, ['Confianza ', txt(() => c.confianza, v => { c.confianza = v; }, '1 (3)', 6)]), h('label', { class: 'fh' }, ['Aguante ', num(() => c.aguante, v => { c.aguante = v === '' ? 0 : v; }, 'Aguante')]),
     h('label', { class: 'fh' }, ['Carga ', txt(() => c.carga, v => { c.carga = v; }, '0 (0)', 7)]), h('label', { class: 'fh' }, ['Bono de Penetración ', num(() => c.penBono, v => { c.penBono = v === '' ? 0 : v; }, '0')])]));
   body.push(field('Niveles de Fatiga (o «n/a» si no se cansa)', txt(() => c.fatiga, v => { c.fatiga = v; }, 'OK, 0/0, −1/−1, −3, −5, Inconsciente')));
   // repeating rows
@@ -134,6 +156,7 @@ function openCriatura(id) {
   body.push(rows('Habilidades', c.habilidades, { n: '', v: 0, esp: '' }, [['n', 'Pelea', 't', 14], ['v', 'Nivel', 'n', 4.5], ['esp', 'especialidad', 't', 12]]));
   body.push(rows('Poderes (coste de Poder, iniciativa, Forma)', c.poderes, { n: '', coste: 0, ini: 0, forma: '', desc: '' }, [['n', 'Aullido terrorífico', 't', 14], ['coste', 'Coste', 'n', 4.5], ['ini', 'Ini', 'n', 4.5], ['forma', 'Forma', 't', 8], ['desc', 'Qué hace', 't', 22]]));
   body.push(field('Cualidades, Virtudes y Defectos', area('cualidades', 'Ninguna / Ferocidad, Vigoroso…')));
+  body.push(field('Ferocidad (solo animales: cuándo puede gastar Confianza)', txt(() => c.ferocidad, v => { c.ferocidad = v; }, 'cuando está acorralado')));
   body.push(field('Rasgos de personalidad', area('rasgos', 'Líder +3, Leal +2')));
   body.push(field('Reputaciones', area('reputaciones', 'Ninguna')));
   body.push(field('Equipo', area('equipo', 'Ninguno')));
@@ -145,7 +168,7 @@ function openCriatura(id) {
     if (!nombre) { toast('Ponle un nombre.'); return; }
     save.disabled = true;
     const poder = numv(c.poder);
-    const crit = { reino: c.reino || '', poder: poder, forma: c.forma || '', animal: !!c.animal, edad: String(c.edad || ''), confianza: c.confianza === '' || c.confianza == null ? '' : numv(c.confianza), aguante: numv(c.aguante), fatiga: String(c.fatiga || ''), carga: String(c.carga || ''),
+    const crit = { reino: c.reino || '', poder: poder, forma: c.forma || '', animal: !!c.animal, edad: String(c.edad || ''), confianza: c.confianza === '' || c.confianza == null ? '' : String(c.confianza).trim(), ferocidad: String(c.ferocidad || '').trim(), aguante: numv(c.aguante), fatiga: String(c.fatiga || ''), carga: String(c.carga || ''),
       ataques: c.ataques.filter(a => String(a.n || '').trim()), habilidades: c.habilidades.filter(a => String(a.n || '').trim()), poderes: c.poderes.filter(a => String(a.n || '').trim()),
       cualidades: String(c.cualidades || '').trim(), rasgos: String(c.rasgos || '').trim(), reputaciones: String(c.reputaciones || '').trim(), equipo: String(c.equipo || '').trim(), vis: String(c.vis || '').trim(), apariencia: String(c.apariencia || '').trim(), penBono: numv(c.penBono) };
     const doc = Object.assign({}, orig || { activo: true, publicado: S.owner === true }, { nombre: nombre, tipo: 'Criatura', concepto: String(d.concepto || '').trim(), car: d.car, tam: numv(d.tam), criatura: crit, poder: crit.reino && poder > 0 ? { reino: crit.reino, puntos: poder } : null, penBono: crit.penBono });
