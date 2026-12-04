@@ -15,6 +15,7 @@ import { contabilidadSec } from './saga/alianzahojas.js';
 import { viewGaleria } from './saga/galeria.js';
 import { ritualesSec } from './saga/rituales.js';
 import { auraReferencia } from './saga/auras.js';
+import { masterTablas } from './saga/tablas.js';
 
 /* ================================================================== PANTALLA DEL MÁSTER
    Solo para el máster (quien es máster de la saga). El aura de la escena —reino y nivel— cambia los totales de lanzamiento
@@ -24,7 +25,7 @@ import { auraReferencia } from './saga/auras.js';
    de personalidad, virtudes y defectos de cualquier personaje, y sus hechizos con el aura elegida. */
 const MST = { tipo: null, nivel: null, lugar: null, redraw: null };
 
-const M_TABS = [['escena', 'Escena'], ['galeria', 'Galería de la sesión'], ['tribunales', 'Tribunales'], ['formulas', 'Fórmulas'],  ['libros', 'Libros', 'dev']];
+const M_TABS = [['escena', 'Escena'], ['galeria', 'Galería de la sesión'], ['tribunales', 'Tribunales'], ['formulas', 'Fórmulas'], ['tablas', 'Tablas'], ['libros', 'Libros', 'dev']];
 /* «dev»: only for the developers of the web (accounts with the administrator level) */
 const isDev = () => !!(window.EM_WEB && window.EM_WEB.user && window.EM_WEB.user.admin);
 const mTabs = () => M_TABS.filter(t => t[2] !== 'dev' || isDev());
@@ -58,6 +59,7 @@ function viewMaster(tab, sub) {
   if (cur === 'libros') { content.appendChild(masterLibros()); return; }
   if (cur === 'tribunales') { content.appendChild(masterTribunales()); return; }
   if (cur === 'formulas') { content.appendChild(masterFormulas()); return; }
+  if (cur === 'tablas') { content.appendChild(masterTablas()); return; }
   content.appendChild(h('p', { class: 'doc-blurb', text: 'Elige el aura de la escena: al aplicarla cambian los totales de lanzamiento de todas las fichas. Debajo, cualquier personaje con sus rasgos de personalidad, virtudes y defectos.' }));
   content.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', onclick: () => window.print() }, 'Imprimir la pantalla')));
   // the scene's aura on the left, the day and its sky on the right; each folds away
