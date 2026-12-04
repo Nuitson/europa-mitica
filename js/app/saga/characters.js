@@ -646,7 +646,7 @@ function sheetArts(pj, c, id) {
 /* the generator, with what this character can cast: the formulaic total, and what the spontaneous ones reach */
 function abreGenerador(id, pj, c, pre) {
   const aura = castAura(pj, c), cer = ceremonialOn() && canCeremony(c);
-  openGenerador(Object.assign({ quien: pj.nombre, master: S.owner === true, textoAnadir: 'Añadir a la ficha', alAnadir: canWrite() && id ? x => addSpell(id, x) : null,
+  openGenerador(Object.assign({ quien: pj.nombre, pjId: id, master: S.owner === true, textoAnadir: 'Añadir a la ficha', alAnadir: canWrite() && id ? x => addSpell(id, x) : null,
     totales: (t, f) => { const tot = spellTotal(pj, c, { tec: t, forma: f }, aura, cer); return tot == null ? null : { form: tot, esp: tot / 2, espSin: tot / 5 }; } }, pre || {}));
 }
 /* a cell of the totals table: the guide of its Technique and Form, up to the level it reaches */

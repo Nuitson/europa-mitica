@@ -13,15 +13,17 @@ import { hechCat } from '../info.js';
 
 const LAB_KIND = { 'Laboratorio: aprender de textos': 'aprender', 'Laboratorio: inventar un hechizo': 'inventar', 'Laboratorio: descifrar un texto': 'descifrar', 'Traducir textos de laboratorio': 'traducir' };
 const POR_LATIN = 20; // levels of lab text translated per point of Latin in a season (ArM5 p. 161)
-const SPELL_KEYS = ['n', 'tec', 'forma', 'nivel', 'alc', 'dur', 'obj', 'cat', 'ritual'];
+// base, comp, desc, etq: what the spell generator designs (a project of the magus, saga/proyectos.js) goes on to the sheet
+const SPELL_KEYS = ['n', 'tec', 'forma', 'nivel', 'alc', 'dur', 'obj', 'cat', 'ritual', 'base', 'comp', 'desc', 'etq'];
 const spellOf = t => { const s = {}; SPELL_KEYS.forEach(k => { if (t[k] != null && t[k] !== '' && t[k] !== false) s[k] = t[k]; }); s.nivel = numv(s.nivel); return s; };
 const warnList = l => l.length ? h('ul', { class: 'lab-warn' }, l.map(t => h('li', { text: t }))) : null;
 const okLine = t => h('p', { class: 'lab-ok', text: t });
 const BLANK = () => ({ n: '', tec: '', forma: '', nivel: '', alc: '', dur: '', obj: '' });
 
 /* the panel inside the season's editor. pj: the sheet; base: calc() without this season; origId: the entry being edited (or
-   null). Returns { box, draw(kind), collect() → { lab, add } or { error } } */
-function labPanel(pjId, pj, base, origId) {
+   null); pre: for a new entry, what it starts from ({ proyecto }: the magus's project to invent, objetivos.js).
+   Returns { box, draw(kind), collect() → { lab, add } or { error } } */
+function labPanel(pjId, pj, base, origId, pre) {
   const ex = origId ? S.av[origId] : null;
   const prev = ex && ex.lab ? clone(ex.lab) : null;
   const w = { textos: [], mod: '', proyecto: '', texto: '', hechizo: BLANK(), q: '' };
@@ -31,7 +33,7 @@ function labPanel(pjId, pj, base, origId) {
     if (prev.tipo === 'traducir') w.textos = (prev.textos || []).map(x => x.id || x);
     if (prev.tipo === 'inventar') { w.proyecto = prev.proyecto || ''; w.hechizo = Object.assign(BLANK(), prev.hechizo || {}); }
     if (prev.tipo === 'descifrar') w.texto = prev.texto || '';
-  }
+  } else if (pre && pre.proyecto) w.proyecto = pre.proyecto;
   // the library as it was before this season
   const lib = txList(origId), byId = new Map(lib.map(t => [t._id, t]));
   const cif = cifrasDe(pjId, origId);
@@ -107,11 +109,17 @@ function labPanel(pjId, pj, base, origId) {
     });
     return m;
   }
+  // the spells the magus has among his projects (designed with the generator) and has not started yet: the id of the objective
+  // becomes the id of the project, so the seasons that follow carry on with it
+  const planes = () => (pj.objetivos || []).filter(o => o && o.tipo === 'hechizo' && o.hechizo && !o.hecho && o.via !== 'aprender');
   function drawInventar() {
     const P = projects(), open = [...P.values()].filter(p => !p.fin);
-    const cur = P.get(w.proyecto);
-    if (open.length || cur) box.appendChild(field('Proyecto', sel([['', 'Un hechizo nuevo']].concat(open.concat(cur && cur.fin ? [cur] : []).map(p => [p.id, txLabel(p.hechizo) + ' · lleva ' + p.acc + ' de ' + numv(p.hechizo.nivel) + ' puntos'])),
-      cur ? w.proyecto : '', v => { w.proyecto = v; if (!v) w.hechizo = BLANK(); draw(kind); })));
+    const plan = planes().filter(o => !P.has(o.id));
+    const cur = P.get(w.proyecto), pl = cur ? null : plan.find(o => o.id === w.proyecto);
+    if (pl && !String(w.hechizo.n || '').trim()) w.hechizo = Object.assign(BLANK(), pl.hechizo);
+    if (open.length || cur || plan.length) box.appendChild(field('Proyecto', sel([['', 'Un hechizo nuevo']].concat(open.concat(cur && cur.fin ? [cur] : []).map(p => [p.id, txLabel(p.hechizo) + ' · lleva ' + p.acc + ' de ' + numv(p.hechizo.nivel) + ' puntos']),
+      plan.map(o => [o.id, txLabel(o.hechizo) + ' · proyecto sin empezar'])),
+      cur || pl ? w.proyecto : '', v => { w.proyecto = v; const p2 = plan.find(o => o.id === v); if (!v || p2) w.hechizo = p2 ? Object.assign(BLANK(), p2.hechizo) : BLANK(); draw(kind); })));
     if (!cur) {
       const x = w.hechizo, cat = hechCat();
       const dl = cat.list.length ? datalist('dl-lab-hech', cat.list.map(e => e.n)) : null;

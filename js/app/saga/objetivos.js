@@ -7,11 +7,13 @@
      - Enseñanza: Comunicación del maestro + Enseñanza + 3, y Entrenamiento: puntuación del maestro + 3; ambos hasta la puntuación del maestro
      - Práctica (4, solo Habilidades), Aventura (5 como mínimo) y Exposición (2)
      - Para un hechizo: aprenderlo de un texto de la biblioteca o inventarlo; para un objeto o un familiar: trabajo de laboratorio
-   El dado lo tira la web al pulsar «Usar esta»; se abre el reparto ya rellenado y el máster lo puede cambiar o repetir. */
+   El dado lo tira la web al pulsar «Usar esta»; se abre el reparto ya rellenado y el máster lo puede cambiar o repetir.
+   Los proyectos de los magos (saga/proyectos.js) son objetivos con el diseño entero (campo hechizo u objeto, proyecto: true). */
 import { ARTS, artOf, fmt, h } from '../base.js';
 import { ABIL_STD, CAT_OF, S, tkey } from './state.js';
 import { confirmButton, datalist, dbWrite, field, inp, localPut, openModal, pjLink, pjsSorted, sel, stamp, toast } from './core.js';
-import { abCost, abLvl, artCost, artLvl, calc, canWrite, curSeason, entriesOf, newId, numv, pjCar, sagaAura, sname, traitLevel } from './rules.js';
+import { abCost, abLvl, artCost, artLvl, calc, canWrite, curSeason, entriesOf, labTotal, newId, numv, pjCar, sagaAura, sname, traitLevel } from './rules.js';
+import { hechizoTxt } from './proyectos.js';
 import { openXpEditor } from './seasons.js';
 import { destello } from '../efectos.js';
 import { first, txList } from './library.js';
@@ -31,6 +33,7 @@ const rasgoDe = o => (o.tipo === 'arte' ? artOf(o.arte) || o.arte : o.tipo === '
 function progreso(pjId, o) {
   const pj = S.pj[pjId];
   if (o.hecho) return { txt: 'Cumplido', hecho: true };
+  if (o.tipo === 'hechizo' && String(o.nombre || '').trim() && ((pj && pj.hechizos) || []).some(s => tkey(s.n) === tkey(o.nombre))) return { txt: 'Ya está en su ficha', hecho: true };
   if (o.tipo === 'arte' || o.tipo === 'hab') {
     const r = rasgoDe(o), meta = numv(o.meta);
     if (!r || !meta) return { txt: 'Falta indicar el nivel que quiere alcanzar', hecho: false };
@@ -117,7 +120,19 @@ function opciones(pjId, o, a, e) {
     const nom = String(o.nombre || '').trim().toLowerCase(), txt = nom ? txList().filter(t => String(t.n || '').toLowerCase() === nom && !(t.agotado || []).some(n => first(n) === first(pj.nombre))) : [];
     if (o.via !== 'inventar' && txt.length) txt.forEach(t => add({ tipo: 'Laboratorio: aprender de textos', actividad: 'Aprender «' + t.n + '» de la biblioteca', px: 100, porque: 'Hay un texto en la biblioteca (' + (t.autor || 'sin autor') + ', nivel ' + t.nivel + ').' }));
     else if (o.via !== 'inventar') add({ tipo: 'Laboratorio: aprender de textos', actividad: 'Aprender «' + (o.nombre || 'el hechizo') + '»', px: 60, porque: 'No hay texto con ese nombre en la biblioteca: hay que conseguirlo o inventarlo.', ok: false });
-    if (o.via !== 'aprender') add({ tipo: 'Laboratorio: inventar un hechizo', actividad: 'Inventar «' + (o.nombre || 'el hechizo') + '»', px: 80, porque: 'Su total de laboratorio con la Técnica y la Forma debe llegar al nivel' + (o.nivel ? ' ' + o.nivel : ' del hechizo') + '; si no, se acumula por estaciones.' });
+    if (o.via !== 'aprender') {
+      // a project designed with the generator: its Lab Total, the points a season adds and what it carries from the seasons before
+      const x = o.hechizo, niv = numv(o.nivel) || (x ? numv(x.nivel) : 0);
+      let porque = 'Su total de laboratorio con la Técnica y la Forma debe llegar al nivel' + (o.nivel ? ' ' + o.nivel : ' del hechizo') + '; si no, se acumula por estaciones.', ok = true;
+      if (x && artOf(x.tec) && artOf(x.forma) && niv) {
+        const LT = labTotal(pj, c, x.tec, x.forma, { inventar: true, pjId: pjId, act: ['Hechizos'] }).total, pts = LT - niv;
+        const lleva = Object.values(S.av || {}).filter(y => y && y.pj === pjId && y.lab && y.lab.tipo === 'inventar' && y.lab.proyecto === o.id).reduce((s, y) => s + (numv(y.lab.puntos) || 0), 0);
+        const falta = Math.max(0, niv - lleva), est = pts > 0 ? Math.ceil(falta / pts) : 0;
+        porque = 'Proyecto: ' + hechizoTxt(x) + '. Total de Laboratorio ' + LT + (pts > 0 ? ': suma ' + pts + ' puntos por estación' + (lleva ? ' y lleva ' + lleva + ' de ' + niv : '') + (est <= 1 ? '; lo termina en una estación.' : '; le quedan unas ' + est + ' estaciones.') : ': no supera el nivel ' + niv + ', así que todavía no puede inventarlo.');
+        ok = pts > 0;
+      }
+      add({ tipo: 'Laboratorio: inventar un hechizo', actividad: 'Inventar «' + (o.nombre || 'el hechizo') + '»', px: 80, porque: porque, ok: ok, proyecto: x ? o.id : null });
+    }
   } else if (o.tipo === 'objeto' || o.tipo === 'familiar') {
     add({ tipo: 'Laboratorio', actividad: (o.tipo === 'familiar' ? 'Trabajar en el familiar ' : 'Trabajar en el objeto ') + (o.nombre ? '«' + o.nombre + '»' : ''), px: 80, porque: 'Trabajo de laboratorio; el progreso se anota en la nota de la estación.' });
   } else if (o.tipo === 'libro') {
@@ -165,7 +180,7 @@ function usa(pjId, o, op, a, e) {
     destello(null, 'dado');
     toast(t.texto);
   }
-  openXpEditor(pjId, a, e, { tipo: op.tipo, actividad: op.actividad, reparto: rep, nota: nota, vis: op.vis || null });
+  openXpEditor(pjId, a, e, { tipo: op.tipo, actividad: op.actividad, reparto: rep, nota: nota, vis: op.vis || null, proyecto: op.proyecto || null });
 }
 
 async function guarda(pjId, lista, msg) {
@@ -200,6 +215,8 @@ function openObjetivo(pjId, id) {
   save.addEventListener('click', async () => {
     if ((d.tipo === 'arte' && !d.arte) || (d.tipo === 'hab' && !String(d.nombre).trim())) { toast('Indica qué quiere subir.'); return; }
     const o = { id: d.id, tipo: d.tipo, nombre: String(d.nombre || '').trim(), arte: d.arte || '', meta: numv(d.meta) || 0, nivel: numv(d.nivel) || 0, via: d.via || '', nota: String(d.nota || '').trim(), hecho: !!d.hecho, dif: numv(d.dif) || 0, avance: numv(d.avance) || 0, hist: d.hist || [] };
+    // a project keeps its design while it stays of the same kind
+    if (ex && ex.proyecto && ex.tipo === d.tipo) { o.proyecto = true; if (ex.hechizo) o.hechizo = ex.hechizo; if (ex.objeto) o.objeto = ex.objeto; }
     save.disabled = true;
     const ok = await guarda(pjId, ex ? lista.map(x => (x.id === id ? o : x)) : lista.concat([o]), 'Objetivo guardado');
     save.disabled = false;
@@ -210,6 +227,10 @@ function openObjetivo(pjId, id) {
 const tituloDe = o => (o.tipo === 'arte' ? 'Subir ' + (o.arte || 'un Arte') + (numv(o.meta) ? ' a ' + o.meta : '') : o.tipo === 'hab' ? 'Subir ' + (o.nombre || 'una Habilidad') + (numv(o.meta) ? ' a ' + o.meta : '')
   : o.tipo === 'hechizo' ? (o.via === 'aprender' ? 'Aprender ' : o.via === 'inventar' ? 'Inventar ' : 'Conseguir ') + '«' + (o.nombre || 'un hechizo') + '»' + (numv(o.nivel) ? ' (nivel ' + o.nivel + ')' : '')
   : o.tipo === 'vis' ? 'Reunir ' + (numv(o.meta) ? o.meta + ' peones de ' : 'vis de ') + (o.arte || 'un Arte') : tipoTxt(o.tipo) + (o.nombre ? ': ' + o.nombre : ''));
+
+/* what a project's design adds to its card: the spell's base and complexity and its description; the item's description */
+const disenoTxt = o => o.hechizo ? [o.hechizo.base != null ? 'Base ' + o.hechizo.base + (numv(o.hechizo.comp) ? ' + complejidad ' + o.hechizo.comp : '') : '', o.hechizo.desc || ''].filter(Boolean).join(' · ')
+  : o.objeto ? String(o.objeto.desc || '') : '';
 
 /* the proposals of an objective as a list with a button each */
 function listaPropuestas(pjId, o, a, e) {
@@ -232,7 +253,9 @@ function pjObjetivos(content, pjId) {
   let activo = true;
   lista.forEach(o => {
     const pr = progreso(pjId, o), hecho = o.hecho || pr.hecho;
-    const card = h('section', { class: 'obj-card' + (hecho ? ' done' : '') }, [h('h3', { class: 'sh-h', text: tituloDe(o) }), h('p', { class: 'fh', text: [tipoTxt(o.tipo), pr.txt, o.nota].filter(Boolean).join(' · ') })]);
+    const card = h('section', { class: 'obj-card' + (hecho ? ' done' : '') }, [h('h3', { class: 'sh-h', text: tituloDe(o) }), h('p', { class: 'fh', text: [...new Set([o.proyecto ? (o.tipo === 'hechizo' ? 'Proyecto: inventar un hechizo' : 'Proyecto: ' + tipoTxt(o.tipo).toLowerCase()) : tipoTxt(o.tipo), pr.txt, o.nota].filter(Boolean))].join(' · ') })]);
+    const dz = disenoTxt(o);
+    if (dz) card.appendChild(h('p', { class: 'fh', text: dz }));
     if (canWrite()) card.appendChild(h('div', { class: 'actions' }, [
       h('button', { type: 'button', class: 'btn ghost', onclick: () => openObjetivo(pjId, o.id) }, 'Editar'),
       h('button', { type: 'button', class: 'btn ghost', onclick: () => guarda(pjId, lista.map(x => (x.id === o.id ? Object.assign({}, x, { hecho: !x.hecho }) : x)), o.hecho ? 'Objetivo reabierto' : 'Objetivo cumplido') }, o.hecho ? 'Reabrir' : 'Marcar cumplido')]));
