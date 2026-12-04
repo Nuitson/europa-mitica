@@ -13,12 +13,14 @@ import { dbWrite, field, inp, localPut, openModal, sel, stamp, toast } from './c
 const REINO_NOM = { magica: 'mágico', divina: 'divino', feerica: 'feérico', infernal: 'infernal' };
 
 /* the character's resistances against the aura given: [{ k, n, base, mod, total, nota }] */
-function resistencias(pj, c, aura) {
+function resistencias(pj, c, aura, protege) {
   aura = aura || auraNow();
   const out = [], parma = habLevel(c, 'Parma Mágica');
   if (parma > 0) {
     const mod = realmMod(aura.tipo, aura.nivel, 'magica');
-    out.push({ k: 'hermetica', n: 'Resistencia hermética (Parma Mágica ' + parma + ')', base: 5 * parma, mod: mod, total: 5 * parma + mod, nota: '5 × Parma Mágica, más el nivel de la Forma del hechizo que resiste.' + parmaNota(pj) });
+    // protecting others takes 3 points off the Parma, for the magus and for them (with 3 or less, Resistance 0)
+    const prot = Math.max(0, Math.min(numv(protege), parma)), ef = prot ? Math.max(0, parma - 3) : parma;
+    out.push({ k: 'hermetica', n: 'Resistencia hermética (Parma Mágica ' + parma + (prot ? ', protegiendo a ' + prot + ': efectiva ' + ef : '') + ')', base: 5 * ef, mod: mod, total: 5 * ef + mod, nota: '5 × Parma Mágica, más el nivel de la Forma del hechizo que resiste.' + parmaNota(pj) });
   }
   const fe = Math.max(numv(pj.fe), numv(pj.reliquia));
   if (fe > 0) {
@@ -50,13 +52,13 @@ function openResistencia(pjId) {
   const pj = S.pj[pjId];
   if (!pj) return;
   const can = canWrite(), c = calc(pj, entriesOf(pjId));
-  const d = { fe: numv(pj.fe), reliquia: numv(pj.reliquia), poder: Object.assign({ reino: 'magica', puntos: '' }, pj.poder || {}), penBono: numv(pj.penBono) };
+  const d = { protege: 0, fe: numv(pj.fe), reliquia: numv(pj.reliquia), poder: Object.assign({ reino: 'magica', puntos: '' }, pj.poder || {}), penBono: numv(pj.penBono) };
   const aura = { tipo: auraNow().tipo, nivel: auraNow().nivel };
   const tabla = h('div', { class: 'res-tab' });
   const tmp = () => Object.assign({}, pj, { fe: d.fe, reliquia: d.reliquia, poder: d.poder, penBono: d.penBono });
   const dibuja = () => {
     tabla.replaceChildren();
-    const rs = resistencias(tmp(), c, aura);
+    const rs = resistencias(tmp(), c, aura, d.protege);
     if (!rs.length) tabla.appendChild(h('p', { class: 'note', text: 'Sin Parma Mágica, Fe Verdadera ni Puntuación de Poder: no tiene Resistencia Mágica.' }));
     rs.forEach(r => tabla.appendChild(h('div', { class: 'rep-row' }, [h('b', { text: r.n }), h('span', { class: 'fh', text: r.base + (r.mod ? ' ' + sgn(r.mod) + ' (aura)' : '') + ' = ' }), h('b', { text: String(r.total) }), h('small', { class: 'fh', text: r.nota })])));
     tabla.appendChild(h('p', { class: 'fh', text: 'Penetración: bono de Penetración ' + sgn(penBase(tmp(), c)) + ' (Habilidad ' + habLevel(c, 'Penetración') + (d.penBono ? ', otras fuentes ' + sgn(d.penBono) : '') + ').' }));
@@ -65,6 +67,7 @@ function openResistencia(pjId) {
   const auraNiv = inp(String(aura.nivel), v => { aura.nivel = numv(v); dibuja(); }, { type: 'number', inputmode: 'numeric', min: '0', max: '10', style: 'width:5em', 'aria-label': 'Nivel del aura' });
   const body = [h('p', { class: 'fh', text: 'La Resistencia que depende de un reino cambia con el aura del lugar (tabla de interacción de reinos). Aquí se parte del aura de la escena; puedes probar otra.' }),
     h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Aura ', auraTipo]), h('label', { class: 'fh' }, ['nivel ', auraNiv])]), tabla];
+  body.push(field('Parma Mágica: personas a las que protege además de a sí mismo (hasta su puntuación)', inp('', v => { d.protege = numv(v); dibuja(); }, { type: 'number', inputmode: 'numeric', min: '0', placeholder: '0' }), 'Mientras protege a otros, su Parma efectiva baja 3 puntos, para él y para ellos; con 3 o menos, Resistencia 0 (más la de la Forma).'));
   if (can) {
     body.push(field('Puntos de Fe Verdadera', inp(String(d.fe || ''), v => { d.fe = numv(v); dibuja(); }, { type: 'number', inputmode: 'numeric', min: '0', placeholder: '0' })));
     body.push(field('Puntos de Fe de la reliquia que lleva (solo cuenta una)', inp(String(d.reliquia || ''), v => { d.reliquia = numv(v); dibuja(); }, { type: 'number', inputmode: 'numeric', min: '0', placeholder: '0' })));

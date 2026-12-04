@@ -63,6 +63,7 @@ js/app/               la aplicación, en módulos de JavaScript (ES modules):
   saga/plantillas.js    «Empezar desde una plantilla»: los 23 personajes hechos del libro (grogs, compañeros y un magus por Casa; datos en data/plantillas.json)
   saga/virtudesjuego.js Lo que las Virtudes y Defectos hacen en el juego (Aguante, Tamaño, combate, lanzamiento, vejez, estudio…); lógica sin pantalla
   saga/virtudesficha.js Panel «Efectos en juego» de la ficha (lo automático y los recordatorios; botón de berserker y de Reflejos Rápidos)
+  saga/habilidades.js   Guía de las Habilidades del libro (botón «?» junto a cada una y «Guía de Habilidades»): descripción, especialidades, dificultades de las sobrenaturales, fluidez de idiomas, asterisco y dados de pifia sin puntuación, y tirada; datos en data/habilidades.json
   saga/confianza.js     Puntos de Confianza: gastar (+3 por punto), ganar y repartir los de la sesión (botón del máster)
   saga/tablas.js        Pestaña «Tablas» del máster: riesgo de pifia por dados y Factores de Dificultad (Reglas básicas, cap. 1); también se despliegan al pie del asistente de combate y de «Peligros y viajes»
   saga/auras.js         Referencia de auras habituales por reino (con «Usar» en la escena del máster) y tabla de interacción de reinos

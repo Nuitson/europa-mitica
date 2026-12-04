@@ -34,6 +34,7 @@ import { openGenerador, openGuiaRapida } from '../generador.js';
 import { viewPresentacion } from './presentacion.js';
 import { tamEf, efectosDe } from './virtudesjuego.js';
 import { panelEfectos } from './virtudesficha.js';
+import { botonInfo, openGuiaHabilidades } from './habilidades.js';
 
 /* ---------- PERSONAJES */
 function viewCharacters() {
@@ -699,6 +700,7 @@ function sheetAbil(c, id, pj, fa) {
     return sec;
   }
   const car = pjCar(pj, fa), e = estadoFisico(pj);
+  const ctxHab = { c: c, car: car, malus: e.total, pj: pj };
   const note = h('p', { class: 'sh-aside hab-roll', 'aria-live': 'polite' });
   const block = h('div');
   const bar = h('div', { class: 'hab-cars', role: 'group', 'aria-label': 'Sumar una característica a las habilidades' });
@@ -715,13 +717,14 @@ function sheetAbil(c, id, pj, fa) {
       + ': nivel + característica' + (e.total ? ' + malus' : '') + ', sin el dado.' + (e.fuera ? ' ' + e.fuera + '.' : '')
       + (anySob ? ' Las sobrenaturales suman además el aura según su reino (' + (an.escena && an.lugar ? an.lugar + ', ' : '') + 'aura ' + auraTxt(an.tipo, an.nivel) + ').' : '')
       + ' Pulsa ' + CAR_INI[habCar] + ' otra vez para ver solo los niveles.';
-    block.replaceChildren(abilBlock(c, habCar ? cv + e.total : null, sob, espCtl(id)));
+    block.replaceChildren(abilBlock(c, habCar ? cv + e.total : null, sob, espCtl(id), x => botonInfo(x, ctxHab)));
     bar.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.car === habCar)));
   };
   CHARS.forEach(n => bar.appendChild(h('button', { type: 'button', class: 'hab-car', 'data-car': n, title: n + ' ' + sgn(numv(car[n])), 'aria-label': 'Sumar ' + n + ' (' + sgn(numv(car[n])) + ')',
     onclick: () => { habCar = habCar === n ? '' : n; draw(); } }, CAR_INI[n])));
   draw();
   [note, block, more, bar].forEach(x => { if (x) sec.appendChild(x); });
+  sec.appendChild(h('button', { type: 'button', class: 'lnk', onclick: () => openGuiaHabilidades(ctxHab) }, 'Guía de Habilidades del libro'));
   return sec;
 }
 // the sheet lists the Abilities of level 1 or more; the ones still on their way to level 1 are in Avance (pjAvance).
@@ -803,7 +806,7 @@ function vdTabla(pj, id, l, col) {
   return h('div', { class: 'tw' }, h('table', { class: 'grid vd-tabla' }, [h('thead', null, h('tr', null, ['Nombre', 'Tipo', 'Valor', 'Nota'].concat(can ? [''] : []).map(t => h('th', { scope: 'col', text: t })))), tb]));
 }
 
-function abilBlock(c, mod, sob, ctl) {
+function abilBlock(c, mod, sob, ctl, info) {
   const groups = {};
   c.hab.forEach(x => { if (habLv(c, x) >= 1) (groups[x.cat || 'Otras'] = groups[x.cat || 'Otras'] || []).push(x); });
   const order = ABIL_CATS.filter(g => groups[g]).concat(Object.keys(groups).filter(g => !ABIL_CATS.includes(g)));
@@ -812,7 +815,7 @@ function abilBlock(c, mod, sob, ctl) {
     const roll = mod == null ? null : lv + mod + (so ? so.aura : 0);
     const tags = [b ? 'Maña ' + sgn(b) : '', x.af ? 'Afinidad' : '', so ? REINO_POW_TXT[so.reino] + (mod == null ? '' : ' · aura ' + sgn(so.aura)) : ''].filter(Boolean);
     return h('div', { 'data-base': String(L), title: fmt(x.xp) + ' px · faltan ' + fmt(need) + ' para el nivel ' + (L + 1) + (b ? ' · ' + L + ' + ' + b + ' de Maña' : '') + (so ? ' · reino ' + REINO_POW_TXT[so.reino] + ': el aura le da ' + sgn(so.aura) : '') }, [
-      h('span', null, [h('span', { html: esc(x.n) + (x.esp ? ' <em>(' + esc(x.esp) + ')</em>' : '') + tags.map(t => ' <small class="vtag">' + esc(t) + '</small>').join('') }), ctl ? ctl(x) : null]),
+      h('span', null, [h('span', { html: esc(x.n) + (x.esp ? ' <em>(' + esc(x.esp) + ')</em>' : '') + tags.map(t => ' <small class="vtag">' + esc(t) + '</small>').join('') }), ctl ? ctl(x) : null, info ? info(x) : null]),
       h('span', { class: 'ab-r' }, [h('small', { text: roll == null ? fmt(x.xp) + ' px' : 'nivel ' + lv }), h('b', { class: roll != null && roll < 0 ? 'neg' : null, text: roll == null ? String(lv) : sgn(roll) })])]);
   })))));
 }

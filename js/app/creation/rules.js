@@ -920,6 +920,8 @@ function creationCheck(d) {
   // 6. what the book recommends for new characters (Creación detallada, pp. 58-65): the Abilities a magus needs, how far an Art may go,
   //    the age to start at
   const habLv = key => { const x = (d.hab || []).find(a => tkey(a.n) === key); return x ? abLvl(afXp(numv(x.base), fx.af.hab.has(key))) : 0; };
+  const acad = (d.hab || []).filter(x => numv(x.base) > 0 && (x.cat || guessCat(x.n)) === 'Académicas' && !/^(latin|griego|hebreo|arabe)$/.test(tkey(x.n)));
+  if (acad.length && Math.max(habLv('latin'), habLv('griego'), habLv('hebreo'), habLv('arabe')) < 3) avisos.push('Según el libro, un Conocimiento Académico (' + acad.map(x => x.n).join(', ') + ') pide 3 puntos como mínimo en Latín, Griego, Hebreo o Árabe.');
   if (cls === 'mago') {
     const parma = habLv('parma-magica'), teo = habLv('teoria-magica'), lat = habLv('latin'), al = habLv('artes-liberales');
     const falta = [];

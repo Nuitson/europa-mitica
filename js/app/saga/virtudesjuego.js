@@ -136,7 +136,8 @@ function estudioTxt(pj, tipo) {
   } else if (/^Escribir|^Copiar/.test(t)) {
     if (e.escribe) out.push('Pedagogo: +' + e.escribe + ' a la Calidad del libro que escribe');
   }
-  return out.length ? 'Por sus Virtudes y Defectos: ' + out.join('; ') + '.' : '';
+  const idioma = /^Estudio: (summa|tractatus)/.test(t) ? ' Leer un libro pide el idioma a 4 y Artes Liberales.' : /^Escribir/.test(t) ? ' Escribir un libro pide el idioma a 5.' : '';
+  return (out.length ? 'Por sus Virtudes y Defectos: ' + out.join('; ') + '.' : '') + idioma;
 }
 /* the advancement total of a student: a teacher's Pedagogo, the student's Competente / Mediocre (min. 1 after a Mediocre) */
 function avanceEnsenado(alumno, maestro, px) {
