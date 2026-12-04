@@ -55,6 +55,18 @@ const ABIL_STD = {
   'Lenguas muertas': ['Latin', 'Griego', 'Hebreo'],
   'Conocimientos de Organización': ['Orden de Hermes', 'Iglesia']
 };
+/* what each Characteristic stands for (Reglas básicas, «Aspectos básicos del personaje», p. 25) */
+const CHAR_DESC = {
+  Inteligencia: 'Capacidad de análisis y síntesis de conceptos, y la memoria. Importa para lo que pide razonar y es primordial para las Artes herméticas (y el trabajo de laboratorio). Una Inteligencia baja no es ser estúpido: el sentido común y la sabiduría no dependen de ella.',
+  Percepción: 'El talento para darse cuenta de las cosas y el poder de la intuición. Importa para Atención, Cazar y Don de gentes.',
+  Fuerza: 'El poderío físico: levantar, empujar, derribar, tirar. Importa al blandir un arma cuerpo a cuerpo y en la fuerza bruta.',
+  Vitalidad: 'El límite de esfuerzo y el castigo físico que se aguanta; la resistencia mental y física. De ella depende el lanzamiento de hechizos, la Carga, ignorar la fatiga y aguantar las heridas.',
+  Presencia: 'La apariencia, la conducta y el carisma. Importa para causar buena impresión y liderar; mide lo imponente o intimidatorio que resulta alguien.',
+  Comunicación: 'La aptitud para expresarse, de palabra o de otro modo. Importa para influir o comunicarse, y para escribir buenos libros.',
+  Destreza: 'Moverse con agilidad y manipular objetos con precisión: coordinación, motricidad, elegancia. Ayuda a blandir una espada o lanzar un cuchillo.',
+  Rapidez: 'La velocidad de reacción y los reflejos: quién actúa primero. También mide lo bien que se hace algo con prisa. Se resta la Carga.'
+};
+const TAM_DESC = 'Tamaño: casi todos los humanos tienen 0 (adulto medio). Cada 3 puntos son diez veces más o menos de masa; un humano adulto puede ir de −2 a +2 con las Virtudes o Defectos adecuados. Las heridas son de 5 + Tamaño puntos.';
 const tkey = s => norm(s).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 const CAT_OF = {};
 Object.keys(ABIL_STD).forEach(c => ABIL_STD[c].forEach(n => { CAT_OF[tkey(n)] = c; }));
@@ -64,4 +76,4 @@ const KEYP = (window.EM_WEB.saga ? window.EM_WEB.saga.id : 'invitado') + ':';
 const S = { db: null, assets: null, uid: null, canWrite: null, owner: null, status: 'loading', pj: {}, av: {}, vis: {}, tes: {}, vd: {}, tx: {}, li: {}, arm: {}, cro: {}, al: {}, lab: {}, par: {}, pno: {}, estado: null, seen: {}, fresh: {}, timer: null };
 const SUBS = [['personajes', 'pj'], ['avance', 'av'], ['vis', 'vis'], ['tesoreria', 'tes'], ['virtudes', 'vd'], ['textos', 'tx'], ['libros', 'li'], ['armeria', 'arm'], ['cronica', 'cro'], ['alianzas', 'al'], ['laboratorios', 'lab'], ['partidas', 'par'], ['pnotas', 'pno'], ['saga/estado', 'estado']];
 
-export { ABIL_CATS, ABIL_STD, ACT_TIPOS, CASAS, CAT_OF, CHARS, KEYP, S, SEASONS, SUBS, TIPOS, TIPOS_PL, tkey, VD_CATS };
+export { CHAR_DESC, TAM_DESC, ABIL_CATS, ABIL_STD, ACT_TIPOS, CASAS, CAT_OF, CHARS, KEYP, S, SEASONS, SUBS, TIPOS, TIPOS_PL, tkey, VD_CATS };

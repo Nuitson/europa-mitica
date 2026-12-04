@@ -2,7 +2,7 @@
 import { ABBR, artOf, ARTS, ARTS_F, ARTS_T, artVar, DOCS, esc, fmt, h, load, R, scrollHint, signed, store } from '../base.js';
 import { page } from '../views.js';
 import { zoomImg } from '../blocks.js';
-import { ABIL_CATS, CHARS, S, SEASONS, TIPOS, TIPOS_PL, tkey } from './state.js';
+import { ABIL_CATS, CHAR_DESC, CHARS, S, SEASONS, TIPOS, TIPOS_PL, tkey } from './state.js';
 import { allSeen, dbWrite, field, inp, localPut, monogram, openModal, pjsSorted, sagaCrumbs, stamp, statusNote, sumRep, toast } from './core.js';
 import { edadTxt, abCost, abLvl, academic, artLvl, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, curSeason, entriesOf, estadoFisico, formaActiva, formaBlock, formaButtons, formasOf, HER, isRitual, magnitude, labBonos, labDe, malusOf, manaArt, manaHab, numv, pjCar, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, realmMod, refocusCer, sagaAura, saveHurt, sgn, sname, spellTotal, vdCards } from './rules.js';
 import { vidaDePj } from './alianzahojas.js';
@@ -237,6 +237,7 @@ function pjFicha(content, pj, c, id) {
   rail.appendChild(sheetHurt(pj, id));
   const pers = sheetPers(pj);
   if (pers) rail.appendChild(pers);
+  if (String(pj.cicatrices || '').trim()) rail.appendChild(h('section', { class: 'sh-sec s-cic', 'aria-label': 'Cicatrices del Crepúsculo' }, [shHead('sh-cic', 'Cicatrices del Crepúsculo'), h('p', { text: String(pj.cicatrices).trim() })]));
   rail.appendChild(sheetVd(pj, id));
   if (fa) main.appendChild(formaBlock(pj, c, fa));
   const hasArts = ARTS.some(a => c.arts[a] > 0);
@@ -251,7 +252,7 @@ function sheetChars(pj, fa) {
   // the ArM5 pairs side by side: Inteligencia–Percepción, Fuerza–Vitalidad, Presencia–Comunicación, Destreza–Rapidez
   sec.appendChild(h('div', { class: 'chars sh-chars' }, CHARS.map(n => {
     const v = numv(car[n]), hum = fa && fa.car && n in fa.car ? 'humano ' + sgn(numv(pj.car && pj.car[n])) : '';
-    return h('div', { class: hum ? 'alt' : null }, [h('div', { class: 'l', text: n }), h('div', { class: 'v' + (v < 0 ? ' neg' : ''), text: sgn(v) }), h('div', { class: 'd', text: hum })]);
+    return h('div', { class: hum ? 'alt' : null, title: CHAR_DESC[n] || null }, [h('div', { class: 'l', text: n }), h('div', { class: 'v' + (v < 0 ? ' neg' : ''), text: sgn(v) }), h('div', { class: 'd', text: hum })]);
   })));
   if (fa) sec.appendChild(h('p', { class: 'sh-aside', text: 'Las físicas son las del ' + fa.n.toLowerCase() + '; la mente sigue siendo la suya.' }));
   else if (formasOf(pj).length) {

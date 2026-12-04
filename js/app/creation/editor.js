@@ -2,6 +2,7 @@
 import { ARTS, ARTS_F, ARTS_T, artVar, fmt, h, load, norm, scrollHint, store } from '../base.js';
 import { page } from '../views.js';
 import { ABIL_CATS, ABIL_STD, CASAS, CAT_OF, CHARS, S, TIPOS, tkey } from '../saga/state.js';
+import { CHAR_DESC, TAM_DESC } from '../saga/state.js';
 import { allSeen, cell, confirmButton, datalist, dbWrite, field, inp, localPut, monogram, sagaCrumbs, sel, shrinkImage, stamp, statusNote, toast } from '../saga/core.js';
 import { borrarPj } from '../saga/pjfile.js';
 import { abCost, abLvl, afXp, artCost, artLvl, calc, canWrite, clone, curSeason, entriesOf, guessCat, isRitual, newId, numv, sgn } from '../saga/rules.js';
@@ -182,10 +183,11 @@ function viewEditor(id, override) {
   };
   f.appendChild(sec('Características', [
     showRules ? h('p', { class: 'fh', text: '7 puntos: +1 cuesta 1, +2 cuesta 3 y +3 cuesta 6; −1 da 1 punto, −2 da 3 y −3 da 6. Característica Notable y Mediocre suben o bajan un punto más sin coste.' }) : null,
+    h('p', { class: 'fh', text: TAM_DESC + ' Pasa el ratón (o mantén pulsado) sobre una Característica para ver qué mide.' }),
     h('div', { class: 'fgrid chars-in' }, CHARS.map(n => {
       carIns[n] = inp(d.car[n] != null ? d.car[n] : 0, v => { d.car[n] = parseInt(v, 10) || 0; drawCarHints(); }, { type: 'number', min: '-6', max: '6', inputmode: 'numeric', 'data-car': n });
       carHints[n] = h('span', { class: 'fh car-adj' });
-      return h('label', { class: 'fld' }, [h('span', { class: 'fl', text: n }), carIns[n], carHints[n]]);
+      return h('label', { class: 'fld', title: CHAR_DESC[n] || null }, [h('span', { class: 'fl', text: n }), carIns[n], carHints[n]]);
     }))], 'car'));
   drawCarHints();
   // personality
@@ -737,6 +739,7 @@ function viewEditor(id, override) {
     field('Informidad (puntos iniciales)', inp(d.informidad || 0, v => { d.informidad = numv(v); }, { type: 'number', min: '0', inputmode: 'numeric' })),
     field('Puntuación de Confianza', inp(d.confianza != null ? d.confianza : 1, v => { d.confianza = numv(v); }, { type: 'number', min: '0', inputmode: 'numeric' }), 'Normalmente 1. Los grogs no tienen Confianza.'),
     field('Puntos de Confianza', inp(d.confPts != null ? d.confPts : 3, v => { d.confPts = numv(v); }, { type: 'number', min: '0', inputmode: 'numeric' }), 'Se empieza con 3; se gastan para +3 a una tirada.'),
+    /^(Magus|Maga)$/.test(d.tipo || '') ? field('Cicatrices del Crepúsculo', h('textarea', { rows: 3, oninput: ev => { d.cicatrices = ev.target.value; } }, d.cicatrices || ''), 'Efectos permanentes de un Crepúsculo del mago (como una Virtud o Defecto menor), si los hay.') : null,
     field('Notas: historia, familia, equipo…', h('textarea', { rows: 6, oninput: ev => { d.notas = ev.target.value; } }, d.notas || ''), null, 'w3')])]));
   // save bar with the live budget
   const chips = scrollHint(h('div', { class: 'cc-chips', 'aria-live': 'polite' }));
