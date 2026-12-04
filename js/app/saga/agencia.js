@@ -7,7 +7,7 @@ import { S } from './state.js';
 import { dbWrite, localPut, pjsSorted, stamp } from './core.js';
 import { artLvl, calc, entriesOf, numv, pjCar, sagaAura } from './rules.js';
 import { dadoEstres } from './envejecimiento.js';
-import { guarda, objetivosDe, opciones, progreso } from './objetivos.js';
+import { guarda, objetivosDe, opciones, progreso, tiraVis } from './objetivos.js';
 
 function propuestasPnj(a, e) {
   const out = [];
@@ -18,7 +18,7 @@ function propuestasPnj(a, e) {
       const op = opciones(id, o, a, e).find(x => x.ok);
       if (!op) return;
       let px = op.px, nota = 'Avance automático del PNJ hacia su objetivo.';
-      if (op.dado) { const d = dadoEstres(); px = d.v + sagaAura(); nota += ' Dado ' + d.v + ' + aura ' + sagaAura() + '.'; }
+      if (op.dado) { const t = tiraVis(op.vis.peones); px = t.px; nota += ' ' + t.texto + '.'; }
       px = Math.round(px);
       out.push({ tag: 'PNJ', txt: p.nombre + ': ' + op.actividad + ' (+' + fmt(px) + ' px)', run: async () => {
         const docId = id + '--' + a + '-' + e, doc = stamp({ pj: id, anio: a, est: e, tipo: op.tipo, actividad: op.actividad, reparto: [{ r: op.reparto[0].r, px: px }], nota: nota }, true);

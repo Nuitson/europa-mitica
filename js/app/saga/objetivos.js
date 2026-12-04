@@ -13,7 +13,6 @@ import { ABIL_STD, S } from './state.js';
 import { confirmButton, datalist, dbWrite, field, inp, localPut, openModal, pjLink, pjsSorted, sel, stamp, toast } from './core.js';
 import { abCost, abLvl, artCost, artLvl, calc, canWrite, curSeason, entriesOf, newId, numv, pjCar, sagaAura, sname, traitLevel } from './rules.js';
 import { openXpEditor } from './seasons.js';
-import { dadoEstres } from './envejecimiento.js';
 import { destello } from '../efectos.js';
 import { first, txList } from './library.js';
 
@@ -40,6 +39,23 @@ function progreso(pjId, o) {
   const dif = numv(o.dif) || 0, av = numv(o.avance) || 0;
   if (dif) return { txt: 'Avance ' + av + ' de ' + dif, hecho: av >= dif, av: av, dif: dif };
   return { txt: o.nota || '', hecho: false };
+}
+
+/* study from raw vis (Reglas básicas, «Vis»): one pawn of the Art for each five levels or fraction in it (at least one), all spent in the
+   season. Quality of the source: stress die + aura. A 0 on the stress die is a botch: as many botch dice as pawns used; two or more
+   zeros among them is a double botch (the magus may fall into Twilight). */
+const d10 = () => { const r = new Uint32Array(1); crypto.getRandomValues(r); return r[0] % 10; };
+const peonesDe = lv => Math.max(1, Math.ceil(lv / 5));
+function tiraVis(peones) {
+  let r = d10(), x = 1;
+  const caras = [r];
+  if (r === 0) {
+    const pif = Array.from({ length: peones }, d10), ceros = pif.filter(n => n === 0).length;
+    return { px: 0, caras: caras, pifia: ceros, texto: 'Pifia (0 en el dado de estrés): ' + peones + (peones === 1 ? ' dado' : ' dados') + ' de pifia → ' + pif.join(', ') + (ceros >= 2 ? ' · pifia doble: puede caer en el Crepúsculo de los Magi' : ceros === 1 ? ' · pifia simple' : ' · sin pifia, pero sin PX') };
+  }
+  while (r === 1) { x *= 2; r = d10(); caras.push(r); if (r === 0) r = 10; }
+  const v = x * r;
+  return { px: v + sagaAura(), caras: caras, pifia: 0, texto: 'Dado ' + caras.join(' → ') + ' = ' + v + ' + aura ' + sagaAura() + ' = ' + (v + sagaAura()) + ' px' };
 }
 
 /* has this character already studied that tractatus? (a season of «Estudio: tractatus» whose activity names the book) */
@@ -69,8 +85,8 @@ function opciones(pjId, o, a, e) {
         porque: (l.tipo === 'Tractatus' ? 'Tractatus de calidad ' + l.calidad + '. Solo se lee una vez.' : 'Summa de nivel ' + l.nivel + ' y calidad ' + l.calidad + '.') + (lee ? '' : ' Necesita ' + idi + ' 4 para leerlo.') });
     });
     if (arte) {
-      const stock = visDe(r);
-      if (stock >= 1) add({ tipo: 'Estudio: vis', actividad: 'Estudiar vis de ' + r, reparto: [{ r: r, px: 0 }], px: 5.5 + sagaAura(), dado: true, vis: { arte: r, peones: 1 }, porque: 'Dado de estrés + aura ' + sagaAura() + '; gasta 1 peón (la reserva tiene ' + stock + ' de ' + r + '). Se tira al usarla.' });
+      const stock = visDe(r), pe = peonesDe(pr.lv);
+      if (stock >= pe) add({ tipo: 'Estudio: vis', actividad: 'Estudiar vis de ' + r, reparto: [{ r: r, px: 0 }], px: 5.5 + sagaAura(), dado: true, vis: { arte: r, peones: pe }, porque: 'Dado de estrés + aura ' + sagaAura() + '; gasta ' + pe + (pe === 1 ? ' peón' : ' peones') + ' (1 por cada 5 niveles; la reserva tiene ' + stock + ' de ' + r + '). Con un 0 en el dado hay pifia: ' + pe + (pe === 1 ? ' dado' : ' dados') + '. Se tira al usarla.' });
     }
     // teachers: another character with a higher score
     pjsSorted(false).filter(p => p._id !== pjId).forEach(p => {
@@ -109,11 +125,11 @@ function usa(pjId, o, op, a, e) {
   const rep = op.reparto.map(r => ({ r: r.r, px: r.px }));
   let nota = 'Propuesto por la web para «' + (o.nombre || tipoTxt(o.tipo)) + '».';
   if (op.dado) {
-    const d = dadoEstres(), px = d.v + sagaAura();
-    rep[0].px = px;
-    nota += ' Estudio de vis: dado ' + d.caras.join(' → ') + ' = ' + d.v + ' + aura ' + sagaAura() + ' = ' + px + '.';
+    const t = tiraVis(op.vis.peones);
+    rep[0].px = t.px;
+    nota += ' Estudio de vis (' + op.vis.peones + ' ' + (op.vis.peones === 1 ? 'peón' : 'peones') + '): ' + t.texto + '.';
     destello(null, 'dado');
-    toast('Dado de estrés ' + d.v + ' + aura ' + sagaAura() + ' = ' + px + ' px');
+    toast(t.texto);
   }
   openXpEditor(pjId, a, e, { tipo: op.tipo, actividad: op.actividad, reparto: rep, nota: nota, vis: op.vis || null });
 }
@@ -206,4 +222,4 @@ function panelMaestro(a, e) {
   return h('section', { class: 'obj-panel' }, [h('h3', { text: 'Objetivos y propuestas' }), ...filas]);
 }
 
-export { guarda, objetivosDe, opciones, panelMaestro, pjObjetivos, progreso };
+export { tiraVis, guarda, objetivosDe, opciones, panelMaestro, pjObjetivos, progreso };
