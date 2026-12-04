@@ -210,13 +210,24 @@ function openXpEditor(pjId, anio, est, pre) {
   // the season's lab work: learning from texts, inventing, deciphering, translating (labwork.js)
   const lab = labPanel(pjId, pj, base, existing ? origId : null, existing);
   const affOn = name => { const a = artOf(name); return a ? base.fx.af.art.has(a) : base.fx.af.hab.has(tkey(name)); };
-  const effPx = r => { const v = numv(r._in); return r._raw && affOn(r.r) ? Math.ceil(v * 1.5) : v; };
+  // Distracciones duraderas: por cada mes completo perdido, un tercio menos del total (fracciones hacia arriba)
+  const perdidos = () => Math.max(0, Math.min(3, Number(d.meses) || 0));
+  const effPx = r => { const v0 = numv(r._in), v = r._raw && affOn(r.r) ? Math.ceil(v0 * 1.5) : v0; return perdidos() ? Math.ceil(v * (3 - perdidos()) / 3) : v; };
+  // one source of advancement per season (Reglas básicas, «Experiencia y Avance»)
+  const avisoFuente = () => {
+    const rs = d.reparto.filter(r => String(r.r || '').trim()), n = rs.length, tot = rs.reduce((s, r) => s + effPx(r), 0), t = d.tipo || '';
+    if (t === 'Aventura' && rs.some(r => effPx(r) > 5)) return 'Una aventura da un máximo de 5 px en un mismo rasgo; el resto se reparte entre otros.';
+    if (t === 'Exposición' && (tot > 2 || n > 2)) return 'La exposición da 2 px, repartibles entre dos rasgos como mucho.';
+    if (/^(Estudio|Enseñanza|Entrenamiento|Práctica)/.test(t) && n > 1 && t !== 'Estudio: vis') return 'Esta fuente da experiencia en un solo rasgo; con varios, solo la Práctica y la Aventura se reparten (y solo si no mezcla otra fuente en la misma estación).';
+    return '';
+  };
+  const aviso = h('p', { class: 'fh', style: 'color:var(--warn,#b8860b)' });
   const dl = datalist('dl-rasgos', ARTS.concat(base.hab.map(x => x.n), ['Informidad'], ...Object.values(ABIL_STD)));
   const hint = h('p', { class: 'fh' });
   const setHint = () => { const t = ACT_TIPOS.find(x => x[0] === d.tipo); hint.textContent = t && t[1] ? 'PX de referencia: ' + t[1] : ''; hint.hidden = !hint.textContent; };
   const rows = h('div', { class: 'rep-rows' });
   const total = h('div', { class: 'rep-total' });
-  const updTotal = () => { total.textContent = 'Total: ' + fmt(d.reparto.reduce((s, r) => s + (String(r.r || '').trim() ? effPx(r) : 0), 0)) + ' px'; };
+  const updTotal = () => { total.textContent = 'Total: ' + fmt(d.reparto.reduce((s, r) => s + (String(r.r || '').trim() ? effPx(r) : 0), 0)) + ' px' + (perdidos() ? ' (tras ' + perdidos() + (perdidos() === 1 ? ' mes perdido' : ' meses perdidos') + ')' : ''); aviso.textContent = avisoFuente(); aviso.hidden = !aviso.textContent; };
   function drawRows(focusLast) {
     rows.innerHTML = '';
     rows.appendChild(h('div', { class: 'rep-head', 'aria-hidden': 'true' }, [h('span', { text: 'Arte o habilidad' }), h('span', { text: 'PX' }), h('span', { text: 'Nivel' }), h('span')]));
@@ -246,7 +257,8 @@ function openXpEditor(pjId, anio, est, pre) {
     hint,
     lab.box,
     field('Actividad', inp(d.actividad, v => { d.actividad = v; }, { placeholder: 'Estudiar la summa de Vim de la biblioteca…' })),
-    h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Reparto de experiencia' }), rows,
+    field('Meses perdidos por distracciones', sel([[0, 'Ninguno'], [1, 'Uno (un tercio menos)'], [2, 'Dos (solo un tercio)'], [3, 'Tres (nada)']], d.meses || 0, v => { d.meses = Number(v) || 0; drawRows(); })),
+    h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Reparto de experiencia' }), rows, aviso,
       h('div', { class: 'rep-foot' }, [h('button', { type: 'button', class: 'lnk', onclick: () => { d.reparto.push({ r: '', px: '', _in: '', _raw: true }); drawRows(true); } }, '+ Añadir arte o habilidad'), total])]),
     field('Nota', h('textarea', { rows: 2, oninput: ev => { d.nota = ev.target.value; } }, d.nota || ''))];
   setHint();
@@ -273,6 +285,7 @@ function openXpEditor(pjId, anio, est, pre) {
       if (r._raw && affOn(name)) row.raw = Number(r._in);
       out.reparto.push(row);
     }
+    if (perdidos()) out.meses = perdidos();
     if (existing && existing.origen) out.origen = existing.origen;
     if (existing && existing.creado) out.creado = existing.creado;
     if (!out.anio) { toast('Indica el año.'); return; }

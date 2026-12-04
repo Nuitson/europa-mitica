@@ -72,6 +72,13 @@ function opciones(pjId, o, a, e) {
     const r = rasgoDe(o), pr = progreso(pjId, o);
     if (!r || pr.rasgo == null || pr.hecho) return out;
     const arte = !!artOf(r), tope = x => Math.max(0, Math.min(x, pr.falta));
+    // Habilidades Sobrenaturales: a la calidad de la fuente se le resta el total de las que ya tiene y, si es mago, 15 o la suma de sus Artes
+    const sob = (CAT_OF[tkey(r)] || '') === 'Sobrenaturales';
+    const sumSob = sob ? c.hab.filter(x => (CAT_OF[tkey(x.n)] || '') === 'Sobrenaturales' && tkey(x.n) !== tkey(r)).reduce((s, x) => s + abLvl(x.xp || 0), 0) : 0;
+    const sumArt = sob ? ARTS.reduce((s, x) => s + artLvl(c.arts[x] || 0), 0) : 0;
+    const pen = sob ? sumSob + (sumArt > 0 ? Math.max(15, sumArt) : 0) : 0;
+    const calid = x => Math.max(0, x - pen);
+    const nota = pen ? ' Habilidad Sobrenatural: se resta ' + pen + ' a la calidad de la fuente.' : '';
     // library: summae and tractatus on that subject
     const libros = Object.keys(S.li || {}).map(id => Object.assign({ _id: id }, S.li[id])).filter(l => (artOf(l.tema) || l.tema) === r || String(l.tema || '').toLowerCase() === r.toLowerCase());
     libros.forEach(l => {
@@ -79,11 +86,11 @@ function opciones(pjId, o, a, e) {
       if (l.tipo === 'Tractatus' && l.autor && first(l.autor) === first(pj.nombre)) return;
       const tipo = l.tipo === 'Tractatus' ? 'Estudio: tractatus' : 'Estudio: summa';
       if (l.tipo === 'Tractatus' && leido(pjId, l)) return;
-      let px = numv(l.calidad);
+      let px = calid(numv(l.calidad));
       if (l.tipo !== 'Tractatus') { const lim = costo(r, numv(l.nivel)) - pr.xp; if (lim <= 0) return; px = Math.min(px, lim); }
       if (px <= 0) return;
       add({ tipo: tipo, actividad: 'Estudiar «' + (l.n || l.tipo) + '»', reparto: [{ r: r, px: px }], px: px, ok: lee,
-        porque: (l.tipo === 'Tractatus' ? 'Tractatus de calidad ' + l.calidad + '. Solo se lee una vez.' : 'Summa de nivel ' + l.nivel + ' y calidad ' + l.calidad + '.') + (lee ? '' : ' Necesita ' + idi + ' 4 o más y Artes Liberales para leerlo.') });
+        porque: (l.tipo === 'Tractatus' ? 'Tractatus de calidad ' + l.calidad + '. Solo se lee una vez.' : 'Summa de nivel ' + l.nivel + ' y calidad ' + l.calidad + '.') + (lee ? '' : ' Necesita ' + idi + ' 4 o más y Artes Liberales para leerlo.') + nota });
     });
     if (arte) {
       const stock = visDe(r), pe = peonesDe(pr.lv);
@@ -94,14 +101,14 @@ function opciones(pjId, o, a, e) {
       const cp = calc(p, entriesOf(p._id)), tp = traitLevel(cp, r);
       if (tp.lv <= pr.lv) return;
       const com = numv(pjCar(p).Comunicación), ens = traitLevel(cp, 'Enseñanza').lv, lim = costo(r, tp.lv) - pr.xp;
-      const ense = Math.min(com + ens + 3 + 6, lim), entr = Math.min(tp.lv + 3, lim);
-      if (ense > 0 && tp.lv >= (arte ? 5 : 2)) add({ tipo: 'Enseñanza', actividad: 'Aprender ' + r + ' con ' + p.nombre, reparto: [{ r: r, px: ense }], px: ense, porque: p.nombre + ' tiene ' + r + ' ' + tp.lv + '; enseña con Comunicación ' + com + ' + Enseñanza ' + ens + ' + 3, y +6 si es su único alumno' + (arte ? ' (un Arte hermético solo se enseña a un alumno)' : ' (+3 si son dos)') + '. Sin pasar de su nivel.' });
-      if (!arte && tp.lv >= 2 && entr > 0) add({ tipo: 'Entrenamiento', actividad: 'Entrenar ' + r + ' con ' + p.nombre, reparto: [{ r: r, px: entr }], px: entr, porque: p.nombre + ' tiene ' + r + ' ' + tp.lv + '; entrenar da su puntuación + 3, sin pasar de su nivel. Las Artes no se entrenan.' });
+      const ense = calid(Math.min(com + ens + 3 + 6, lim)), entr = calid(Math.min(tp.lv + 3, lim));
+      if (ense > 0 && tp.lv >= (arte ? 5 : 2)) add({ tipo: 'Enseñanza', actividad: 'Aprender ' + r + ' con ' + p.nombre, reparto: [{ r: r, px: ense }], px: ense, porque: p.nombre + ' tiene ' + r + ' ' + tp.lv + '; enseña con Comunicación ' + com + ' + Enseñanza ' + ens + ' + 3, y +6 si es su único alumno' + (arte ? ' (un Arte hermético solo se enseña a un alumno)' : ' (+3 si son dos)') + '. Sin pasar de su nivel.' + nota });
+      if (!arte && tp.lv >= 2 && entr > 0) add({ tipo: 'Entrenamiento', actividad: 'Entrenar ' + r + ' con ' + p.nombre, reparto: [{ r: r, px: entr }], px: entr, porque: p.nombre + ' tiene ' + r + ' ' + tp.lv + '; entrenar da su puntuación + 3, sin pasar de su nivel. Las Artes no se entrenan.' + nota });
     });
     if (!arte) {
       const cat = CAT_OF[tkey(r)] || '', idioma = /^Idiomas|^Lenguas/.test(cat), area = /^Conocimientos de área/.test(cat);
-      const q = idioma && pr.lv < 5 ? 8 : area ? 5 : 4;
-      add({ tipo: 'Práctica', actividad: 'Practicar ' + r, reparto: [{ r: r, px: tope(q) }], px: tope(q), porque: idioma ? 'Practicar un idioma en una comunidad nativa da 8 hasta llegar a 5; después, 4.' : area ? 'Viajar o vivir en la zona da de 5 a 7, según lo a fondo que la explore (aquí, 5).' : '4 px (de 4 a 8 según el entorno; 5 si trabaja en contacto directo con ello). Una estación entera dedicada a ello.' });
+      const q = calid(idioma && pr.lv < 5 ? 8 : area ? 5 : 4);
+      add({ tipo: 'Práctica', actividad: 'Practicar ' + r, reparto: [{ r: r, px: tope(q) }], px: tope(q), porque: idioma ? 'Practicar un idioma en una comunidad nativa da 8 hasta llegar a 5; después, 4.' : area ? 'Viajar o vivir en la zona da de 5 a 7, según lo a fondo que la explore (aquí, 5).' : '4 px (de 4 a 8 según el entorno; 5 si trabaja en contacto directo con ello). Una estación entera dedicada a ello.' + nota });
     }
     add({ tipo: 'Aventura', actividad: 'Una aventura donde use ' + r, reparto: [{ r: r, px: tope(5) }], px: tope(5), porque: '5 a 10 px según la aventura, repartibles entre varias Habilidades, con un máximo de 5 en una sola. Una estación entera.' });
     add({ tipo: 'Exposición', actividad: 'Exposición a ' + r, reparto: [{ r: r, px: tope(2) }], px: tope(2), porque: '2 px, repartibles entre dos rasgos que use a diario; solo si ese año no estudia de otra fuente.' });
@@ -123,7 +130,15 @@ function opciones(pjId, o, a, e) {
       const niv = Math.floor(lv / 2), pts = com + len, tot = arteL ? niv : 5 * niv;
       if (niv >= 1) add({ tipo: 'Escribir un libro', actividad: 'Escribir una summa de ' + t + ' de nivel ' + niv, px: 70, ok: okTema && pts > 0, porque: 'Nivel máximo ' + niv + ' (la mitad de ' + lv + '); acumula Comunicación + Latín = ' + pts + ' por estación hasta ' + tot + (pts > 0 ? ' (' + Math.ceil(tot / pts) + ' estaciones)' : '') + '; calidad ' + (com + 6) + ' más la bonificación si baja el nivel.' });
     }
-    add({ tipo: 'Copiar un libro', actividad: 'Copiar un libro', px: 40, ok: false, porque: 'Detallada: un tractatus por estación o 6 + Profesión: Escriba puntos para una summa; rápida: el triple, con un punto menos de calidad. Hace falta leer y escribir el idioma (3 basta) y Teoría Mágica 1 para libros de Artes.' });
+    {
+      // copiar: sin la competencia el libro sale corrupto y no sirve (idioma 3, Teoría Mágica 1 en Artes, el Reino o la Habilidad en Sobrenaturales)
+      const escriba = traitLevel(c, 'Profesión: Escriba').lv, idi = Object.values(S.li || {}).filter(l => String(l.tema || '').trim() && (!t || (artOf(l.tema) || l.tema) === t));
+      const falta = [];
+      if (traitLevel(c, 'Latín').lv < 3) falta.push('idioma del libro 3 (por ejemplo, Latín)');
+      if ((arteL || !t) && traitLevel(c, 'Teoría Mágica').lv < 1) falta.push('Teoría Mágica 1 para libros de Artes o de Parma Magica');
+      if (t && !arteL && (CAT_OF[tkey(t)] || '') === 'Sobrenaturales' && lv < 1) falta.push(t + ' 1 (o el Conocimiento del Reino) para copiar un texto sobrenatural');
+      add({ tipo: 'Copiar un libro', actividad: 'Copiar ' + (t ? 'un libro de ' + t : 'un libro'), px: 40, ok: !falta.length, porque: 'Detallada: un tractatus por estación o 6 + Profesión: Escriba (' + escriba + ') = ' + (6 + escriba) + ' puntos para una summa; rápida: el triple, con un punto menos de calidad.' + (falta.length ? ' Saldría corrupta (inútil): falta ' + falta.join('; ') + '.' : ' Con tus competencias la copia sale exacta.') });
+    }
   } else if (o.tipo === 'aprendiz') {
     add({ tipo: 'Enseñanza', actividad: 'Enseñar a ' + (o.nombre || 'su aprendiz'), px: 60, porque: 'Una estación de enseñanza; se anota en el reparto del aprendiz.' });
   } else if (o.tipo === 'investigar') {

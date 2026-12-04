@@ -41,6 +41,8 @@ const ACT_TIPOS = [
   ['Traducir textos de laboratorio', 'exposición: 2 px en algo relacionado.'],
   ['Escribir un libro', 'summa: Comunicación + Lenguaje puntos por estación hasta el nivel (Artes) o 5 × nivel (Habilidades); tractatus: una estación.'],
   ['Copiar un libro', 'detallada: un tractatus por estación o 6 + Profesión: Escriba puntos para una summa; rápida: el triple, con un punto menos de calidad.'],
+  ['Reputación', '1 px por cada acción notable que encaje con la Reputación (de 1 a 2 hacen falta 10); se anota con su nombre en el reparto.'],
+  ['Informidad', 'puntos de Informidad (no de experiencia): 5 × la puntuación que va a alcanzar; se ganan viviendo en un aura de 6 o más o por efectos místicos poderosos.'],
   ['Otro', '']
 ];
 const ABIL_CATS = ['Generales', 'Marciales', 'Académicas', 'Arcanas', 'Sobrenaturales', 'Idiomas vivos', 'Lenguas muertas', 'Conocimientos de área', 'Conocimientos de Organización', 'Profesiones', 'Reputaciones', 'Otras'];
