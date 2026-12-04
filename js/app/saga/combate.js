@@ -430,7 +430,7 @@ function openPeligros(preselect) {
     h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Aura ', rAura]), h('label', { class: 'fh' }, ['nivel ', rNivel]), h('label', { class: 'fh' }, ['poder del ', rPoder])]), rOut]));
   calcR();
   body.appendChild(res);
-  const close = openModal('Peligros y viajes', [body], [h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')]);
+  const close = openModal('Peligros y viajes', [body, tablasDesplegable()], [h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')]);
 }
 
 /* ---------------------------------------------------------------- fatigue (Fatiga) */

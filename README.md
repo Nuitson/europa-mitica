@@ -58,7 +58,7 @@ js/app/               la aplicación, en módulos de JavaScript (ES modules):
   efectos.js            fondo de niebla y motas de luz, destellos de dados y hechizos (se apaga con el botón ✦ de la barra)
   saga/agencia.js       los PNJ (pj.pnj) avanzan solos hacia su objetivo al pasar de estación
   saga/resistencia.js   Resistencia Mágica (Parma, Fe Verdadera, Poder) con el aura y calculadora de Penetración
-  saga/tablas.js        Pestaña «Tablas» del máster: riesgo de pifia por dados y Factores de Dificultad (Reglas básicas, cap. 1); también se despliegan al pie del asistente de combate
+  saga/tablas.js        Pestaña «Tablas» del máster: riesgo de pifia por dados y Factores de Dificultad (Reglas básicas, cap. 1); también se despliegan al pie del asistente de combate y de «Peligros y viajes»
   saga/auras.js         Referencia de auras habituales por reino (con «Usar» en la escena del máster) y tabla de interacción de reinos
   saga/criaturas.js     Fichas de criaturas del Bestiario (Poder y reino, Reserva de Poder, ataques, poderes con su Penetración, Resistencia); entran en el asistente de combate
   saga/combate.js       combate: asistente del máster (iniciativa, ataque, grupos, retirada, presas), daño y recuperación de heridas, peligros y viajes
