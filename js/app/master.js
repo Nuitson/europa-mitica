@@ -10,7 +10,7 @@ import { spellInfo } from './info.js';
 import { GENERO_TXT } from './creation/rules.js';
 import { masterTribunales } from './saga/covenant.js';
 import { borrarPj } from './saga/pjfile.js';
-import { cargarAstro, cielo, cuando, fechaError, hora, MESES, sucesos } from './astro.js';
+import { cargarAstro, cielo, coordsDe, coordsTxt, cuando, fechaError, hora, lugarDe, MESES, sucesos } from './astro.js';
 import { contabilidadSec } from './saga/alianzahojas.js';
 import { viewGaleria } from './saga/galeria.js';
 import { ritualesSec } from './saga/rituales.js';
@@ -115,7 +115,7 @@ const EST_DIA = { 1: [3, 21], 2: [6, 21], 3: [9, 21], 4: [12, 21] };
 function masterFecha() {
   const sec = h('section', { class: 'm-sec', 'aria-labelledby': 'm-fe-h' });
   sec.appendChild(h('h2', { class: 'm-h', id: 'm-fe-h', text: 'Fecha de la partida' }));
-  sec.appendChild(h('p', { class: 'doc-blurb', text: 'El cielo del día de la partida: el Sol, la Luna y los planetas en los signos, la fase de la Luna y lo que cambia ese día; los eclipses, cometas, lluvias de estrellas y conjunciones de esos días y los próximos; y en Arazas, las horas planetarias y el ascendente de cada hora. Calendario juliano hasta el 4 de octubre de 1582; horas en hora solar de Arazas (el meridiano 0°).' }));
+  sec.appendChild(h('p', { class: 'doc-blurb', text: 'El cielo del día de la partida visto desde la alianza: el Sol, la Luna y los planetas en los signos, la fase de la Luna y lo que cambia ese día; los eclipses, cometas, lluvias de estrellas y conjunciones de esos días y los próximos; y allí, las horas planetarias y el ascendente de cada hora. Calendario juliano hasta el 4 de octubre de 1582; horas en la hora solar del lugar.' }));
   let f = null;
   try { f = JSON.parse(load(KEYP + 'master-fecha') || 'null'); } catch (e) { f = null; }
   if (!f || !f.y) { const [y, est] = curSeason(), md = EST_DIA[est] || [3, 21]; f = { y: y, m: md[0], d: md[1] }; }
@@ -135,15 +135,23 @@ function masterFecha() {
     cargarAstro().then(A => {
       if (fechaError(parseInt(anio.value, 10), parseInt(mes.value, 10), parseInt(dia.value, 10)) || parseInt(anio.value, 10) !== y || parseInt(mes.value, 10) !== m || parseInt(dia.value, 10) !== d) return;
       out.innerHTML = '';
-      out.appendChild(astroView(cielo(A, y, m, d), y, m, d, A));
+      // from the covenant's coordinates (its sheet: «Coordenadas», or the Google Maps link), else from Arazas
+      const fi = (S.estado && S.estado.ficha) || {}, co = coordsDe(fi.coords) || coordsDe(fi.mapa);
+      const W = window.EM_WEB || {}, lugar = lugarDe(A, co ? (W.saga && W.saga.alianza) || 'la alianza' : 'Arazas', co);
+      out.appendChild(astroView(cielo(A, y, m, d, lugar), y, m, d, A, lugar, !co && !!String(fi.mapa || '').trim()));
     }).catch(() => { out.innerHTML = ''; out.appendChild(h('p', { class: 'note', text: 'No se ha podido cargar el calendario astrológico (data/astro.json).' })); });
   };
   [dia, mes, anio].forEach(x => x.addEventListener(x === mes ? 'change' : 'input', draw));
   draw();
   return sec;
 }
-function astroView(c, y, m, d, A) {
+/* lugar: where it is seen from (astro.js, lugarDe); sinLeer: the covenant has a map link with no coordinates in it */
+function astroView(c, y, m, d, A, lugar, sinLeer) {
   const box = h('div', { class: 'm-astro' });
+  const P = lugar || lugarDe(A, 'Arazas', null);
+  box.appendChild(h('p', { class: 'm-donde' }, [h('span', { class: 'fl', text: 'Visto desde' }), h('span', { text: P.co
+    ? P.n + ' (' + coordsTxt(P.co) + '). Horas en su hora solar' + (P.off ? ', ' + Math.abs(P.off) + ' minutos ' + (P.off > 0 ? 'por delante' : 'por detrás') + ' de Arazas' : '') + (P.arazas ? '; en el valle de Arazas, con sus datos.' : '; salida del Sol, horas planetarias, ascendente y lluvias de estrellas de la latitud ' + P.tabla + ', y eclipses del punto de la rejilla más cercano.') + (P.fuera ? ' Queda fuera de las tablas (30–65° N, 20° O–40° E): se usa lo más cercano.' : '')
+    : 'Arazas: ' + (sinLeer ? 'el enlace de Google Maps de la alianza no trae las coordenadas (los enlaces cortos no las llevan); escríbelas en su ficha, en «Coordenadas», para verlo desde allí.' : 'la alianza no tiene coordenadas en su ficha; con ellas, se ve desde allí.') })]));
   const cap = s => s[0].toUpperCase() + s.slice(1);
   box.appendChild(h('p', { class: 'm-now' }, [h('span', { class: 'fl', text: 'Ese día' }),
     h('span', { text: cap(c.dia) + ', ' + d + ' de ' + MESES[m - 1] + ' de ' + y + (c.gregoriano ? ' (gregoriano)' : '') + ' · día de ' + c.diaPl + (c.diaRef ? ': ' + c.diaRef.ambito : '') })]));
@@ -180,7 +188,7 @@ function astroView(c, y, m, d, A) {
   box.appendChild(c.hoy.length ? h('ul', { class: 'm-hoy' }, c.hoy.map(e => h('li', null, [h('b', { text: e.t == null ? 'Todo el día' : hora(e.t) }), document.createTextNode(e.txt)])))
     : h('p', { class: 'note', text: 'Ese día no cambia nada: ni signos ni fases.' }));
   // the events of the sheet: that day, a few days around, and what comes next (js/app/astro.js, sucesos)
-  const su = A ? sucesos(A, y, m, d, c) : null;
+  const su = A ? sucesos(A, y, m, d, c, P) : null;
   if (su) {
     const lista = L => h('ul', { class: 'm-suc' }, L.map(e => h('li', null, [h('b', { text: e.tipo + (e.cuando ? ' · ' + e.cuando : '') }), h('span', { text: e.txt })])));
     box.appendChild(h('h3', { class: 'm-sub', text: 'Sucesos en el cielo' }));
@@ -189,7 +197,7 @@ function astroView(c, y, m, d, A) {
     if (su.proximos.length) { box.appendChild(h('h4', { class: 'm-sub4', text: 'Lo próximo' })); box.appendChild(lista(su.proximos)); }
     if (su.horas) {
       const H = su.horas;
-      box.appendChild(h('h3', { class: 'm-sub', text: 'Horas planetarias en Arazas' }));
+      box.appendChild(h('h3', { class: 'm-sub', text: 'Horas planetarias en ' + P.n }));
       box.appendChild(h('p', { class: 'note', text: 'Sale el Sol a las ' + H.sale + ' y se pone a las ' + H.pone + '. Las horas del día duran ' + H.hd + ' minutos y las de la noche, ' + H.hn + ' (horas desiguales, en hora solar verdadera). La primera la rige el planeta del día.' }));
       box.appendChild(R.grid({ _k: 'm-astro-hp', cls: 'm-astro-t m-hp', head: [''].concat(Array.from({ length: 12 }, (_, i) => (i + 1) + '.ª')),
         body: [['Día'].concat(H.dia.map(x => x.t + ' ' + x.p)), ['Noche'].concat(H.noche.map(x => x.t + ' ' + x.p))] }));
@@ -198,7 +206,7 @@ function astroView(c, y, m, d, A) {
       // the ascendant hour by hour, by runs: «0–1 h Sagitario · 2–3 h Capricornio…»
       const runs = [];
       su.asc.forEach((g, i) => { const r = runs[runs.length - 1]; if (r && r.g === g) r.b = i; else runs.push({ g: g, a: i, b: i }); });
-      box.appendChild(h('h3', { class: 'm-sub', text: 'Ascendente en Arazas, hora a hora' }));
+      box.appendChild(h('h3', { class: 'm-sub', text: 'Ascendente en ' + P.n + ', hora a hora' }));
       box.appendChild(h('p', { class: 'm-asc' }, runs.map(r => h('span', null, [h('b', { text: (r.a === r.b ? r.a : r.a + '–' + r.b) + ' h' }), ' ' + r.g]))));
       box.appendChild(h('p', { class: 'note', text: 'Casas de signo entero: la casa I es el signo ascendente y las demás siguen en orden. Hora solar verdadera (las 12 h, el Sol en lo más alto).' }));
     }

@@ -6,6 +6,7 @@
    que el máster guarda la suya; la del archivo sigue ahí para compararlas. */
 import { h, LIBROS, norm, R, scrollHint } from '../base.js';
 import { page } from '../views.js';
+import { coordsDe, coordsTxt } from '../astro.js';
 import { S } from './state.js';
 import { confirmButton, datalist, field, inp, openModal, sagaChanged, sagaCrumbs, sel, statusNote, toast } from './core.js';
 import { canWrite, curSeason, numv, sagaAura, sname } from './rules.js';
@@ -73,7 +74,7 @@ const REGLAS = [
   'Con el juego se ganan y se pierden Ventajas y Trabas: solo se compensan al crear la alianza. Las alianzas que no son de los jugadores no tienen por qué estar compensadas.'];
 
 /* ---------- the sheet: saga/estado → ficha (v: 2) */
-const vacia = () => ({ v: 2, lugar: '', mapa: '', fundada: '', estacion: '', aegis: '', notas: '', poder: '', presupuesto: '', vt: [], reputaciones: [], tierras: [], pc: [] });
+const vacia = () => ({ v: 2, lugar: '', coords: '', mapa: '', fundada: '', estacion: '', aegis: '', notas: '', poder: '', presupuesto: '', vt: [], reputaciones: [], tierras: [], pc: [] });
 const ent = p => (p && p.id && DAT && DAT.byId.get(p.id)) || null;
 const tipoDe = p => p.tipo || (ent(p) || {}).tipo || 'Ventaja';
 const valorDe = p => p.valor || (ent(p) || {}).valor || 'Menor';
@@ -147,6 +148,19 @@ function normaliza(f) {
   ['vt', 'reputaciones', 'tierras', 'pc'].forEach(x => { if (!Array.isArray(out[x])) out[x] = []; });
   return normalizaHojas(out);
 }
+/* the box of the coordinates (f.coords, optional): what they are understood as, while they are written. They set where the
+   sky of the master's screen is seen from (astro.js, lugarDe) */
+function coordsFld(f) {
+  const hint = h('span', { class: 'fh', 'aria-live': 'polite' });
+  const pinta = () => {
+    const v = String(f.coords || '').trim(), co = coordsDe(v);
+    hint.textContent = !v ? 'Opcional: 42.6409, -0.0306 (las de Google Maps, con clic derecho en el sitio). El cielo de la pantalla del máster se calcula desde aquí.'
+      : co ? 'Se entiende: ' + coordsTxt(co) + '.' : 'No se entienden: escribe la latitud y la longitud, por ejemplo 42.6409, -0.0306.';
+  };
+  const input = inp(f.coords, v => { f.coords = v; pinta(); }, { placeholder: '42.6409, -0.0306', maxlength: '80', autocomplete: 'off', inputmode: 'decimal' });
+  pinta();
+  return h('label', { class: 'fld' }, [h('span', { class: 'fl', text: 'Coordenadas' }), input, hint]);
+}
 /* where the covenant is, in Google Maps (f.mapa, optional): coordinates («42.6409, -0.0306», «42°38′N 0°02′W») or a Google Maps
    link. The link always goes to Google Maps: a typed address elsewhere is searched there, never opened */
 function mapaUrl(v) {
@@ -176,7 +190,7 @@ const guardada = () => !!(S.estado && S.estado.ficha);
 function limpia(f) {
   const t = v => String(v == null ? '' : v).trim();
   return {
-    v: 2, lugar: t(f.lugar), mapa: t(f.mapa), fundada: parseInt(f.fundada, 10) || '', estacion: f.estacion || '', aegis: t(f.aegis), notas: t(f.notas), poder: f.poder || '', presupuesto: numv(f.presupuesto) > 0 ? numv(f.presupuesto) : '',
+    v: 2, lugar: t(f.lugar), coords: t(f.coords), mapa: t(f.mapa), fundada: parseInt(f.fundada, 10) || '', estacion: f.estacion || '', aegis: t(f.aegis), notas: t(f.notas), poder: f.poder || '', presupuesto: numv(f.presupuesto) > 0 ? numv(f.presupuesto) : '',
     vt: f.vt.map(p => {
       const e = ent(p), o = e ? { id: e.id } : { n: t(p.n), tipo: p.tipo || 'Ventaja', valor: p.valor || 'Menor' };
       if (!e && t(p.d)) o.d = t(p.d);
@@ -324,8 +338,11 @@ function viewFicha(tab) {
   // the head of the sheet, as the printed one: the aura, the regio and the Aegis, and the data and the modifiers of the covenant
   const hab = calcHab(f), vida = nivelVida(f), sg = n => (n > 0 ? '+' : '') + n;
   const big = (l, v) => h('div', null, [h('span', { class: 'lab', text: l }), h('b', { text: v })]);
-  const mapa = mapaUrl(f.mapa) ? h('a', { href: mapaUrl(f.mapa), target: '_blank', rel: 'noopener noreferrer', class: 'cov-mapa', text: 'Ver en Google Maps' }) : null;
-  const dl = [['Año actual', sname(a, e)], ['Fundada', f.fundada ? String(f.fundada) : ''], ['Lugar', f.lugar || mapa ? [f.lugar || '', f.lugar && mapa ? ' · ' : '', mapa] : ''], ['Tribunal', tribName(sagaTrib()).replace(/^(el|los) /, '')],
+  // where it is: the place, its coordinates (they set the sky of the master's screen, master.js) and the Google Maps link
+  const co = coordsDe(f.coords) || coordsDe(f.mapa), url = mapaUrl(f.mapa) || (co ? mapaUrl(co.lat + ',' + co.lon) : '');
+  const mapa = url ? h('a', { href: url, target: '_blank', rel: 'noopener noreferrer', class: 'cov-mapa', text: 'Ver en Google Maps' }) : null;
+  const dl = [['Año actual', sname(a, e)], ['Fundada', f.fundada ? String(f.fundada) : ''], ['Lugar', f.lugar || mapa ? [f.lugar || '', f.lugar && mapa ? ' · ' : '', mapa] : ''],
+    ['Coordenadas', co ? coordsTxt(co) : ''], ['Tribunal', tribName(sagaTrib()).replace(/^(el|los) /, '')],
     ['Condiciones de vida', 'Magi ' + sg(vida.magi.mod) + ' · Compañeros ' + sg(vida.comp.mod) + ' · Grogs ' + sg(vida.grogs.mod)],
     ['Lealtad predominante', hab.consejo ? sg(hab.pred) : ''], ['Reputaciones', f.reputaciones.map(r => (Array.isArray(r) ? r.join(' ') : String(r))).join(' · ')]].filter(x => Array.isArray(x[1]) || String(x[1]).trim());
   content.appendChild(h('div', { class: 'hoja-head aura-glow', style: '--aura:' + Math.max(0, Math.min(10, sagaAura())) }, [
@@ -424,10 +441,10 @@ async function openDatos() {
     h('div', { class: 'fld-row tri' }, [field('Tribunal', sel(TRIBUNALES, d.tribunal, v => { d.tribunal = v; })),
       field('Fundada en', inp(f.fundada, v => { f.fundada = v; }, { type: 'number', inputmode: 'numeric' })),
       field('Estación', sel([['', '—'], 'Primavera', 'Verano', 'Otoño', 'Invierno'], f.estacion, v => { f.estacion = v; }))]),
-    h('div', { class: 'fld-row' }, [field('Lugar', inp(f.lugar, v => { f.lugar = v; }, { placeholder: 'Al pie de las Tres Sorores…' })),
-      field('Aegis de la Alianza', inp(f.aegis, v => { f.aegis = v; }, { placeholder: 'Nivel 40' }))]),
-    field('Coordenadas en Google Maps (opcional)', inp(f.mapa, v => { f.mapa = v; }, { placeholder: '42.6409, -0.0306 o el enlace de Google Maps', maxlength: '300', autocomplete: 'off' }),
-      'Las coordenadas o el enlace que da Google Maps al compartir un sitio. En la ficha sale «Ver en Google Maps».'),
+    h('div', { class: 'fld-row' }, [field('Lugar', inp(f.lugar, v => { f.lugar = v; }, { placeholder: 'Al pie de las Tres Sorores…' })), coordsFld(f)]),
+    h('div', { class: 'fld-row' }, [field('Aegis de la Alianza', inp(f.aegis, v => { f.aegis = v; }, { placeholder: 'Nivel 40' })),
+      field('Enlace de Google Maps (opcional)', inp(f.mapa, v => { f.mapa = v; }, { placeholder: 'https://maps.app.goo.gl/…', maxlength: '300', autocomplete: 'off' }),
+        'El que da Google Maps al compartir el sitio. En la ficha sale «Ver en Google Maps».')]),
     grupo('Reputaciones', 'reputaciones', [['Reputación', 'Hechiceros…'], ['Nivel', '1', 'fa-n']], 'Añadir una reputación'),
     grupo('Tierras y posesiones', 'tierras', [['Tierra', 'Valle de Ordesa…'], ['Área', '4,5 km²', 'fa-m'], ['Habitantes', '70', 'fa-n'], ['Notas', 'Notas']], 'Añadir una tierra'),
     field('Notas', h('textarea', { rows: 5, oninput: ev => { f.notas = ev.target.value; } }, f.notas || ''), 'Su historia, sus vecinos… Una línea en blanco separa los párrafos.')];
