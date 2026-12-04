@@ -28,6 +28,7 @@ import { viewCov, viewHb } from './hbview.js';
 import { castCar, castCarTxt } from './homebrew.js';
 import { addSpell, spellDiseno, spellInfo, vdInfo } from '../info.js';
 import { openGenerador, openGuiaRapida } from '../generador.js';
+import { viewPresentacion } from './presentacion.js';
 
 /* ---------- PERSONAJES */
 function viewCharacters() {
@@ -868,6 +869,7 @@ function sagaRoute(raw) {
   if (raw === 'opciones' || raw.startsWith('opciones--')) { viewOpciones(raw.split('--')[1]); return true; }
   // the old tabs of the master's screen moved to the options
   if (raw === 'master--saga' || raw === 'master--homebrew') { location.replace('#opciones' + (raw === 'master--homebrew' ? '--homebrew' : '')); return true; }
+  if (raw === 'presentacion') { viewPresentacion(); return true; }
   if (raw === 'master' || raw.startsWith('master--')) { viewMaster(raw.split('--')[1], raw.split('--').slice(2).join('--')); return true; }
   if (raw === 'hb' || raw.startsWith('hb--')) { const p = raw.split('--'); viewHb(p[1], p[2]); return true; }
   if (raw.startsWith('hbal--')) { const p = raw.split('--'); viewCov(p[1], p[2]); return true; }

@@ -44,6 +44,7 @@ js/app/               la aplicación, en módulos de JavaScript (ES modules):
   saga/cronica.js       la crónica: cronograma, entradas con imagen y el importador de resúmenes
   saga/documentos.js    leer el texto y las imágenes de un .doc, .docx, .odt, .rtf, .html, .txt o .md en el navegador
   saga/galeria.js       la galería de la sesión: la pestaña del máster y la ventana flotante que ven todos
+  saga/presentacion.js  el modo presentación de la galería: la ventana para la pantalla de la mesa, con los jugadores a la derecha
   creation/rules.js     compendio de virtudes y defectos y reglas de creación
   creation/editor.js    el editor de personajes
   creation/vdtab.js     la pestaña para elegir virtudes y defectos: buscador, filtros, páginas, casillas y las propias de la saga
@@ -139,7 +140,16 @@ Los módulos se cargan en el orden de sus `import`. Lo que se ejecuta al cargar 
   - Se oculta en una pestañita, que avisa con «Nuevo» cuando el máster cambia algo.
   - «Ver como los jugadores» se la abre al máster tal como la ven ellos; si aún no se la enseña, sale como vista previa, solo en su ventana.
 
-  Se guarda en `saga/estado`, campo `galeria`; las fotos, como los retratos. Los cambios llegan con la sincronización de la saga (cada 15 segundos).
+  Se guarda en `saga/estado`, campo `galeria`; las fotos, como los retratos. Los cambios llegan con la sincronización de la saga (cada 15 segundos); las demás ventanas del mismo navegador (otra del máster, la presentación) los leen al momento.
+
+  **Modo presentación.** El botón «Modo presentación» de la pestaña abre una ventana aparte (`#presentacion`, solo para el máster) para la pantalla o la tele que ven los jugadores:
+  - A la derecha salen siempre los retratos de los personajes de los jugadores de la partida. Se eligen en «Jugadores de la partida»; sin elegir, salen los que tienen jugador en su ficha.
+  - El resto de la pantalla enseña lo que esté visible en la galería, aunque todavía no se muestre a los jugadores. Los botones «Imagen» y «Nombre» (en la pestaña y en la propia ventana, o las teclas I y N) eligen si se ve la imagen, el nombre o las dos cosas. Con solo la imagen no sale lo que no tiene foto, para no descubrir quién es.
+  - Lo nuevo entra con un fundido; los nombres, despacio, con las letras que se juntan y dos rayas doradas que se abren a los lados.
+  - Se pone a pantalla completa con su botón, con la tecla F o con doble clic. La barra de botones y el puntero se esconden si el ratón no se mueve. Mientras está abierta, la pantalla no se apaga (si el navegador lo permite).
+  - Si está en otro ordenador (con la sesión del máster), lee la saga cada 4 segundos.
+
+  Lo que enseña se guarda en `galeria.pres` (`img`, `nom` y `pjs`).
 
   **Partidas.** Dentro de la galería están las partidas, como tarjetas con su título, su descripción breve, su estado (en preparación, en curso, terminada) y una foto. Cada partida guarda sus personajes no jugadores, lugares, imágenes y mapas (con fotos y notas del máster), su resumen y las notas secretas del máster.
   - Cada máster solo ve sus partidas y las que otro le deja ver («Quién más puede verla»); esos másteres pueden cambiarla, pero solo su autor la borra o cambia los permisos. El servidor no manda las partidas a nadie más, tampoco a los jugadores (`partidas/{id}`, `api/lib.php`: `partidasOcultas`).
