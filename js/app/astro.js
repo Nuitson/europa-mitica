@@ -4,7 +4,8 @@
    Además del Sol, la Luna y los planetas, los sucesos de la hoja (eclipses, cometas y supernovas, lluvias de estrellas,
    alineaciones y conjunciones, los destacados) y, para Arazas, la salida y la puesta del Sol, las horas planetarias y el
    ascendente de cada hora (sucesos).
-   astro.json (950 KB) se pide solo al abrir la pantalla del máster; el service worker lo guarda entonces. */
+   Todo se calcula desde las coordenadas de la alianza (lugarDe), o desde Arazas si no las tiene.
+   astro.json (1,3 MB) se pide solo al abrir la pantalla del máster; el service worker lo guarda entonces. */
 
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 const DIAS = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo']; // JDN % 7: 0 = lunes
@@ -64,7 +65,8 @@ function decode(A) {
     pl[p] = o;
   });
   const sucesos = {};
-  ['ev', 'eclS', 'eclL', 'com', 'sn', 'leo', 'per', 'agr', 'gc', 'cj', 'casas', 'lugares'].forEach(k => { sucesos[k] = A[k] || (k === 'casas' ? {} : []); });
+  ['ev', 'eclS', 'eclL', 'com', 'sn', 'leo', 'per', 'agr', 'gc', 'cj', 'lugares', 'leoL', 'perL', 'comoS', 'comoL', 'lats'].forEach(k => { sucesos[k] = A[k] || []; });
+  ['casas', 'snL', 'eclSP', 'eclLP', 'rejilla'].forEach(k => { sucesos[k] = A[k] || {}; });
   return Object.assign(sucesos, { signos: A.signos, ref: A.planetasRef, sol: sol, luna: { s: A.luna.s, t: serie(A.luna, 3) }, fases: { f: A.fases.f, t: serie(A.fases, 3) }, pl: pl });
 }
 function cargarAstro() {
@@ -88,9 +90,53 @@ function cuando(t, y0, sinHora) {
 }
 const hora = t => String(Math.floor((t % 1440) / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0');
 
-/* the sky of the day y-m-d: at noon (the signs) and what changes during the day */
-function cielo(A, y, m, d) {
-  const jd = jdn(y, m, d), t0 = (jd - J0) * 1440, noon = t0 + 720, t1 = t0 + 1440;
+/* ---------- where the sky is seen from (the covenant's coordinates, saga/alianza.js): the sheet gives its figures for Arazas
+   (meridian 0°, 42,6° N), by latitude (30° to 65° N, every 5°) and for a grid of 56 points; elsewhere, the local mean time is
+   4 minutes ahead for each degree east, and the latitude and the point are the nearest */
+/* «42.6409, -0.0306», «42,64 -0,03», «42°38′N 0°02′W», a Google Maps link with «@42.64,-0.03» or «!3d42.64!4d-0.03» or
+   «q=42.64,-0.03» → { lat, lon } (lon positive to the east), or null */
+function coordsDe(v) {
+  let t = String(v || '').trim();
+  if (!t) return null;
+  const ok = (la, lo) => (isFinite(la) && isFinite(lo) && Math.abs(la) <= 90 && Math.abs(lo) <= 180 ? { lat: la, lon: lo } : null);
+  let m = /!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/.exec(t) || /@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/.exec(t) || /[?&](?:q|query|ll|center)=(-?\d+(?:\.\d+)?)(?:,|%2C)\s*(-?\d+(?:\.\d+)?)/i.exec(t);
+  if (m) return ok(+m[1], +m[2]);
+  if (/^https?:/i.test(t)) return null;
+  // degrees, minutes and seconds, with N/S and E/O/W
+  const dms = [...t.matchAll(/(\d+(?:[.,]\d+)?)\s*°\s*(?:(\d+(?:[.,]\d+)?)\s*['′]\s*)?(?:(\d+(?:[.,]\d+)?)\s*(?:"|″|'')\s*)?([NSEOW])/gi)];
+  if (dms.length === 2) {
+    const val = x => { const n = s => (s ? parseFloat(s.replace(',', '.')) : 0); const g = n(x[1]) + n(x[2]) / 60 + n(x[3]) / 3600; return /[SOW]/i.test(x[4]) ? -g : g; };
+    const la = dms.find(x => /[NS]/i.test(x[4])), lo = dms.find(x => /[EOW]/i.test(x[4]));
+    return la && lo ? ok(val(la), val(lo)) : null;
+  }
+  // two decimal numbers: «42.64, -0.03» or «42,64 -0,03»
+  t = t.replace(/(\d),(\d)/g, '$1.$2');
+  m = /^(-?\d+(?:\.\d+)?)\s*[,;\s]\s*(-?\d+(?:\.\d+)?)$/.exec(t);
+  return m ? ok(+m[1], +m[2]) : null;
+}
+// «42,64° N, 0,03° O»
+const grados = (g, pos, neg) => String(Math.abs(Math.round(g * 100) / 100)).replace('.', ',') + '° ' + (g < 0 ? neg : pos);
+const coordsTxt = co => (co ? grados(co.lat, 'N', 'S') + ', ' + grados(co.lon, 'E', 'O') : '');
+/* the place: { n, co, off (minutes ahead of the tables' time), arazas (the sheet's own figures for Arazas), li (latitude index),
+   tabla (the table of houses), punto (the grid point), dPunto (minutes from that point's local time to the place's), fuera (outside
+   the tables: 30–65° N, 20° W–40° E) } */
+function lugarDe(A, n, co) {
+  const nom = String(n || '').trim() || 'Arazas';
+  if (!co) return { n: nom, co: null, off: 0, arazas: true, tabla: 'Arazas', li: 2, punto: null, dPunto: 0, fuera: false };
+  const L = A.lats || [30, 35, 40, 45, 50, 55, 60, 65], G = (A.rejilla && A.rejilla.lons) || [-20, -10, 0, 10, 20, 30, 40];
+  const cerca = (v, xs) => xs.reduce((b, x, i) => (Math.abs(x - v) < Math.abs(xs[b] - v) ? i : b), 0);
+  const li = cerca(co.lat, L), gi = cerca(co.lon, G);
+  // in the valley itself, the sheet's figures for Arazas
+  const arazas = Math.abs(co.lat - 42.6) < 0.25 && Math.abs(co.lon) < 0.25;
+  return { n: nom, co: co, off: Math.round(co.lon * 4), arazas: arazas, tabla: arazas ? 'Arazas' : L[li] + '° N', li: li, punto: li * G.length + gi,
+    dPunto: Math.round((co.lon - G[gi]) * 4), fuera: co.lat < L[0] - 2.5 || co.lat > L[L.length - 1] + 2.5 || co.lon < G[0] - 5 || co.lon > G[G.length - 1] + 5 };
+}
+
+/* the sky of the day y-m-d, seen from a place (lugar: its local mean time; Arazas if none): at noon (the signs) and what
+   changes during the day. Every moment it returns is already in the place's time */
+function cielo(A, y, m, d, lugar) {
+  const off = lugar ? lugar.off : 0, loc = t => (t == null ? t : t + off);
+  const jd = jdn(y, m, d), t0 = (jd - J0) * 1440 - off, noon = t0 + 720, t1 = t0 + 1440;
   const dia = DIAS[jd % 7], diaPl = Object.keys(A.ref).find(p => A.ref[p].dia === dia);
   const hoy = [];
   const enDia = t => t >= t0 && t < t1;
@@ -104,32 +150,32 @@ function cielo(A, y, m, d) {
     const est = [];
     for (let i = antes(S.t, t0 - 1) + 1; i < S.t.length && est.length < 4; i++) {
       const g = (S.s + i) % 12;
-      if (ESTACION[g] != null) est.push({ n: ESTACION[g], t: S.t[i] });
+      if (ESTACION[g] != null) est.push({ n: ESTACION[g], t: loc(S.t[i]) });
     }
-    sol = { signo: A.signos[sg], desde: S.t[si], hasta: S.t[si + 1], sigue: SIGNOS[(sg + 1) % 12], dec: k, decTxt: A.signos[sg].decanatos[k], est: est };
+    sol = { signo: A.signos[sg], desde: loc(S.t[si]), hasta: loc(S.t[si + 1]), sigue: SIGNOS[(sg + 1) % 12], dec: k, decTxt: A.signos[sg].decanatos[k], est: est };
     if (jd === j2 || jd === j3) hoy.push({ t: null, txt: 'Empieza el ' + ORD[k] + ' decanato de ' + SIGNOS[sg] + ': ' + A.signos[sg].decanatos[k] });
-    [si, si + 1].forEach(i => { if (i < S.t.length && enDia(S.t[i])) { const g = (S.s + i) % 12; hoy.push({ t: S.t[i], txt: 'El Sol entra en ' + SIGNOS[g] + (ESTACION[g] ? ' (' + ESTACION[g].toLowerCase() + ')' : '') }); } });
+    [si, si + 1].forEach(i => { if (i < S.t.length && enDia(S.t[i])) { const g = (S.s + i) % 12; hoy.push({ t: loc(S.t[i]), txt: 'El Sol entra en ' + SIGNOS[g] + (ESTACION[g] ? ' (' + ESTACION[g].toLowerCase() + ')' : '') }); } });
   }
 
   // the Moon: sign at noon, phase between the last event and the next
   const L = A.luna, li = antes(L.t, noon);
-  for (let i = Math.max(0, antes(L.t, t0)); i < L.t.length && L.t[i] < t1; i++) if (enDia(L.t[i])) hoy.push({ t: L.t[i], txt: 'La Luna entra en ' + SIGNOS[(L.s + i) % 12] });
+  for (let i = Math.max(0, antes(L.t, t0)); i < L.t.length && L.t[i] < t1; i++) if (enDia(L.t[i])) hoy.push({ t: loc(L.t[i]), txt: 'La Luna entra en ' + SIGNOS[(L.s + i) % 12] });
   const F = A.fases, fi = antes(F.t, noon);
   let fase = null;
   if (fi >= 0 && fi + 1 < F.t.length) {
     const f = (F.f + fi) % 4;
-    const prox = n => { for (let i = Math.max(fi, 0); i < F.t.length; i++) if ((F.f + i) % 4 === n && F.t[i] >= t0) return F.t[i]; return null; };
-    fase = { ant: FASES[f], antT: F.t[fi], sig: FASES[(f + 1) % 4], sigT: F.t[fi + 1], crece: f < 2, nueva: prox(0), llena: prox(2) };
+    const prox = n => { for (let i = Math.max(fi, 0); i < F.t.length; i++) if ((F.f + i) % 4 === n && F.t[i] >= t0) return loc(F.t[i]); return null; };
+    fase = { ant: FASES[f], antT: loc(F.t[fi]), sig: FASES[(f + 1) % 4], sigT: loc(F.t[fi + 1]), crece: f < 2, nueva: prox(0), llena: prox(2) };
   }
-  for (let i = Math.max(0, antes(F.t, t0)); i < F.t.length && F.t[i] < t1; i++) if (enDia(F.t[i])) hoy.push({ t: F.t[i], txt: FASES[(F.f + i) % 4] });
-  const luna = li >= 0 ? { signo: A.signos[(L.s + li) % 12], desde: L.t[li], hasta: L.t[li + 1], fase: fase } : null;
+  for (let i = Math.max(0, antes(F.t, t0)); i < F.t.length && F.t[i] < t1; i++) if (enDia(F.t[i])) hoy.push({ t: loc(F.t[i]), txt: FASES[(F.f + i) % 4] });
+  const luna = li >= 0 ? { signo: A.signos[(L.s + li) % 12], desde: loc(L.t[li]), hasta: loc(L.t[li + 1]), fase: fase } : null;
 
   // the planets
   const planetas = PLANETAS.map(p => {
     const o = A.pl[p], i = antes(o.t, noon);
     for (let j = Math.max(0, antes(o.t, t0)); j < o.t.length && o.t[j] < t1; j++)
-      if (enDia(o.t[j])) hoy.push({ t: o.t[j], txt: p + ' entra en ' + SIGNOS[o.s[j]] + (o.r[j] ? ', retrógrado' : '') });
-    return { n: p, ref: A.ref[p], signo: i >= 0 ? A.signos[o.s[i]] : null, desde: i >= 0 ? o.t[i] : null, retro: i >= 0 && o.r[i], hasta: i + 1 < o.t.length ? o.t[i + 1] : null };
+      if (enDia(o.t[j])) hoy.push({ t: loc(o.t[j]), txt: p + ' entra en ' + SIGNOS[o.s[j]] + (o.r[j] ? ', retrógrado' : '') });
+    return { n: p, ref: A.ref[p], signo: i >= 0 ? A.signos[o.s[i]] : null, desde: i >= 0 ? loc(o.t[i]) : null, retro: i >= 0 && o.r[i], hasta: i + 1 < o.t.length ? loc(o.t[i + 1]) : null };
   });
   hoy.sort((a, b) => (a.t == null ? -1 : a.t) - (b.t == null ? -1 : b.t));
   return { jd: jd, dia: dia, diaPl: diaPl, diaRef: A.ref[diaPl], gregoriano: jd >= 2299161, sol: sol, luna: luna, planetas: planetas, hoy: hoy };
@@ -138,29 +184,53 @@ function cielo(A, y, m, d) {
 /* ---------- the day's events (the sheet's other tabs): days counted from 1-1-900 */
 const fechaD = (dd, y0) => { const f = fechaDe(J0 + dd); return f.d + ' de ' + MESES[f.m - 1] + (f.y !== y0 ? ' de ' + f.y : ''); };
 const minutos = s => { const m = /^(\d{1,2}):(\d\d)/.exec(String(s || '')); return m ? +m[1] * 60 + +m[2] : null; };
+const h24 = mi => hora(((Math.round(mi) % 1440) + 1440) % 1440);
 // the Chaldean order, and the ruler of each day's first hour
 const CALDEO = ['Saturno', 'Júpiter', 'Marte', 'Sol', 'Venus', 'Mercurio', 'Luna'];
 const RECTOR = { domingo: 'Sol', lunes: 'Luna', martes: 'Marte', 'miércoles': 'Mercurio', jueves: 'Júpiter', viernes: 'Venus', 'sábado': 'Saturno' };
 const DECANOS = ['0–10°', '10–20°', '20–30°'];
-// «75 % 19:05», «<1 % 17:32 *»: how much of the Sun is hidden in Arazas, and when
-function solArazas(t) {
-  const m = /^(<?\d+) % (\d\d:\d\d)( \*)?/.exec(String(t || ''));
-  return m ? 'En Arazas, ' + m[1] + ' % del Sol tapado a las ' + m[2] + (m[3] ? ', con el Sol saliendo o poniéndose' : '') + '.' : 'No se ve en Arazas.';
+const VIS = { A: 'alta', M: 'media', B: 'baja', N: 'noche clara (no llega a oscurecer del todo)' };
+const LUNA_COMO = { Entero: 'se ve entero', 'El máximo': 'se ve el máximo', 'Máximo': 'se ve el máximo', 'En parte': 'se ve solo en parte: sale o se pone la Luna' };
+const lunaComo = t => LUNA_COMO[t] || (/^Solo en parte/.test(t) ? LUNA_COMO['En parte'] : '');
+/* the entry of a grid point in a «por lugar» eclipse: { min (the point's local time), como (index) } or null */
+function enPunto(cad, punto, ancho) {
+  if (!cad || punto == null) return null;
+  for (let i = 0; i + ancho <= cad.length; i += ancho) if (parseInt(cad.substr(i, 2), 36) === punto) return { min: parseInt(cad.substr(i + 2, 3), 36), como: parseInt(cad.substr(i + 5, ancho - 5), 36) };
+  return null;
 }
-const LUNA_ARAZAS = { Entero: 'En Arazas se ve entero.', 'En parte': 'En Arazas se ve solo en parte: sale o se pone la Luna.', 'Máximo': 'En Arazas se ve el máximo.' };
-const lunaArazas = t => LUNA_ARAZAS[t] || 'No se ve en Arazas.';
-const veArazas = t => (t ? 'En Arazas, visibilidad ' + String(t).toLowerCase() + '.' : '');
-/* what happens in the sky around the day y-m-d: { hoy, cerca (a few days before or after), proximos (the next eclipses seen
-   in Arazas and the next notable events), horas (Arazas: sunrise, sunset and the planetary hours), asc (Arazas: the ascendant
-   hour by hour) }. c: the day's sky (cielo), for the Sun's sign and decan */
-function sucesos(A, y, m, d, c) {
+/* what happens in the sky around the day y-m-d, seen from the place (lugarDe): { hoy, cerca (a few days before or after),
+   proximos (the next eclipses seen there and the next notable events), horas (sunrise, sunset and the planetary hours), asc
+   (the ascendant hour by hour), tabla }. c: the day's sky (cielo), for the Sun's sign and decan */
+function sucesos(A, y, m, d, c, lugar) {
+  const P = lugar || lugarDe(A, null, null), n = P.n;
   const D = jdn(y, m, d) - J0, hoy = [], cerca = [], proximos = [];
   const lejos = dd => (dd === D ? hoy : Math.abs(dd - D) <= 7 ? cerca : null);
   const put = (dd, tipo, txt) => { const L = lejos(dd); if (L) L.push({ d: dd, cuando: dd === D ? '' : fechaD(dd, y), tipo: tipo, txt: txt }); };
-  A.eclS.forEach(e => put(e[0], 'Eclipse de Sol', 'Eclipse ' + e[2].toLowerCase() + ' de Sol, máximo a las ' + e[1] + ' (TU)' + (e[3] ? '. Franja total o anular: ' + e[3].charAt(0).toLowerCase() + e[3].slice(1) : '') + '. ' + solArazas(e[5])));
-  A.eclL.forEach(e => put(e[0], 'Eclipse de Luna', 'Eclipse ' + e[2].toLowerCase() + ' de Luna, máximo a las ' + e[1] + ' (TU)' + (e[3] != null ? ', magnitud ' + e[3] : '') + (e[6] ? '; totalidad ' + e[6] : '') + '. ' + lunaArazas(e[7])));
-  A.leo.forEach(e => put(e[0], 'Lluvia de estrellas', 'Leónidas' + (e[4] ? ' (' + e[4] + ')' : '') + (e[3] ? ': ' + e[3] : '') + (e[1] != null ? ' Luna iluminada al ' + e[1] + ' %.' : '') + ' ' + veArazas(e[2])));
-  A.per.forEach(e => put(e[0], 'Lluvia de estrellas', 'Perseidas: máximo la noche del ' + fechaD(e[0], y) + ' al siguiente, de 50 a 75 por hora con cielo oscuro; Luna iluminada al ' + e[1] + ' %. ' + veArazas(e[2])));
+  const aLocal = t => (minutos(t) == null ? t : h24(minutos(t) + P.off));
+  // how an eclipse is seen there: the sheet's column for Arazas, or the nearest grid point («por lugar»); null if not seen
+  const solVis = e => {
+    if (P.arazas) {
+      const mm = /^(<?\d+) % (\d\d:\d\d)( \*)?/.exec(String(e[5] || ''));
+      return mm ? mm[1] + ' % del Sol tapado a las ' + mm[2] + (mm[3] ? ', con el Sol saliendo o poniéndose' : '') : null;
+    }
+    const x = enPunto((A.eclSP || {})[e[0]], P.punto, 7);
+    return x ? String(A.comoS[x.como] || '').replace(/^./, ch => ch.toLowerCase()) + ', a las ' + h24(x.min + P.dPunto) : null;
+  };
+  const lunaVis = e => {
+    if (P.arazas) return lunaComo(e[7]) || null;
+    const x = enPunto((A.eclLP || {})[e[0]], P.punto, 6);
+    return x ? lunaComo(A.comoL[x.como]) || null : null;
+  };
+  const solTxt = e => { const v = solVis(e); return v ? 'En ' + n + ', ' + v + '.' : 'No se ve en ' + n + '.'; };
+  const lunaTxt = e => { const v = lunaVis(e); return v ? 'En ' + n + ' ' + v + '.' : /^Penumbral/.test(e[2]) ? 'Penumbral: apenas se nota.' : 'No se ve en ' + n + '.'; };
+  const lat = (arr, i) => (P.arazas ? '' : (arr && arr[i] && arr[i][P.li]) || '');
+  const veTxt = v => (v ? 'En ' + n + ', visibilidad ' + v + '.' : '');
+  const lluvia = (e, L, i) => veTxt(P.arazas ? String(e[2] || '').toLowerCase() : VIS[lat(L, i)] || '');
+  const hl = ' (hora ' + (P.arazas && !P.co ? 'de Arazas' : 'de ' + n) + ')';
+  A.eclS.forEach(e => put(e[0], 'Eclipse de Sol', 'Eclipse ' + e[2].toLowerCase() + ' de Sol, máximo a las ' + aLocal(e[1]) + hl + (e[3] ? '. Franja total o anular: ' + e[3].charAt(0).toLowerCase() + e[3].slice(1) : '') + '. ' + solTxt(e)));
+  A.eclL.forEach(e => put(e[0], 'Eclipse de Luna', 'Eclipse ' + e[2].toLowerCase() + ' de Luna, máximo a las ' + aLocal(e[1]) + hl + (e[3] != null ? ', magnitud ' + e[3] : '') + (e[6] ? '; totalidad ' + e[6].split(/[–-]/).map(aLocal).join('–') : '') + '. ' + lunaTxt(e)));
+  A.leo.forEach((e, i) => put(e[0], 'Lluvia de estrellas', 'Leónidas' + (e[4] ? ' (' + e[4] + ')' : '') + (e[3] ? ': ' + e[3] : '') + (e[1] != null ? ' Luna iluminada al ' + e[1] + ' %.' : '') + ' ' + lluvia(e, A.leoL, i)));
+  A.per.forEach((e, i) => put(e[0], 'Lluvia de estrellas', 'Perseidas: máximo la noche del ' + fechaD(e[0], y) + ' al siguiente, de 50 a 75 por hora con cielo oscuro; Luna iluminada al ' + e[1] + ' %. ' + lluvia(e, A.perL, i)));
   A.agr.forEach(e => put(e[0], 'Agrupación de planetas', 'Los cinco planetas en ' + String(e[1]).replace('.', ',') + '° (' + e[2] + '), a ' + e[3] + '° del Sol. ' + (e[4] ? '¿Se ven? ' + e[4] + (e[5] ? ', ' + e[5] : '') + '.' : '') + (e[6] ? ' ' + e[6] : '')));
   A.gc.forEach(e => put(e[0], 'Gran conjunción', 'Júpiter y Saturno a ' + String(e[1]).replace('.', ',') + '° en ' + e[2] + (e[3] ? ' (triple)' : '') + '. ' + (e[4] ? '¿Se ve? ' + e[4] + (e[5] ? ', ' + e[5] : '') + '.' : '') + (e[6] ? ' ' + e[6] : '')));
   A.cj.forEach(e => { if (Math.abs(e[0] - D) <= 3) put(e[0], 'Conjunción', e[1] + ' a ' + e[2] + '′ en ' + e[3] + '. ¿Se ve? ' + e[4] + (e[5] ? ', ' + e[5] : '') + '.'); });
@@ -170,15 +240,15 @@ function sucesos(A, y, m, d, c) {
     if (D >= a && D <= b) hoy.push({ d: D, cuando: '', tipo: 'Cometa', txt: e[0] + (e[2] ? ': a simple vista del ' + fechaD(e[1], y) + ' al ' + fechaD(b, y) : ': perihelio el ' + e[3]) + (e[6] ? '; brillo máximo el ' + e[6] + (e[7] ? ' (magnitud ' + e[7] + ')' : '') : '') + '.' + (e[8] ? ' ' + e[8] : '') });
   });
   A.sn.forEach(e => {
-    if (D >= e[1] && D <= e[6]) hoy.push({ d: D, cuando: '', tipo: 'Supernova', txt: e[0] + ' en ' + e[2] + ', vista desde el ' + fechaD(e[1], y) + ': ' + e[3] + (e[5] ? ' En Arazas: ' + e[5].toLowerCase() + '.' : '') + (e[4] ? ' ' + e[4] : '') });
+    const alt = P.arazas ? e[5] : ((A.snL || {})[e[0]] || [])[P.li] || '';
+    if (D >= e[1] && D <= e[6]) hoy.push({ d: D, cuando: '', tipo: 'Supernova', txt: e[0] + ' en ' + e[2] + ', vista desde el ' + fechaD(e[1], y) + ': ' + e[3] + (alt ? ' En ' + n + ': ' + alt.toLowerCase() + '.' : '') + (e[4] ? ' ' + e[4] : '') });
   });
   const orden = (a, b) => a.d - b.d;
   hoy.sort(orden); cerca.sort(orden);
-  // what comes next: the next eclipses seen in Arazas, and the next notable events
-  // (not the penumbral ones, which can hardly be seen)
-  const sigS = A.eclS.find(e => e[0] > D && e[5] && e[5] !== '—'), sigL = A.eclL.find(e => e[0] > D && LUNA_ARAZAS[e[7]] && !/^Penumbral/.test(e[2]));
-  if (sigS) proximos.push({ d: sigS[0], cuando: fechaD(sigS[0], y), tipo: 'Eclipse de Sol visto en Arazas', txt: 'Eclipse ' + sigS[2].toLowerCase() + '. ' + solArazas(sigS[5]) });
-  if (sigL) proximos.push({ d: sigL[0], cuando: fechaD(sigL[0], y), tipo: 'Eclipse de Luna visto en Arazas', txt: 'Eclipse ' + sigL[2].toLowerCase() + '. ' + lunaArazas(sigL[7]) });
+  // what comes next: the next eclipses seen there (not the penumbral ones, which can hardly be seen), and the next notable events
+  const sigS = A.eclS.find(e => e[0] > D && solVis(e)), sigL = A.eclL.find(e => e[0] > D && !/^Penumbral/.test(e[2]) && lunaVis(e));
+  if (sigS) proximos.push({ d: sigS[0], cuando: fechaD(sigS[0], y), tipo: 'Eclipse de Sol visto en ' + n, txt: 'Eclipse ' + sigS[2].toLowerCase() + '. ' + solTxt(sigS) });
+  if (sigL) proximos.push({ d: sigL[0], cuando: fechaD(sigL[0], y), tipo: 'Eclipse de Luna visto en ' + n, txt: 'Eclipse ' + sigL[2].toLowerCase() + '. ' + lunaTxt(sigL) });
   // the notable ones, but not an eclipse already there
   A.ev.filter(e => e[0] > D && !proximos.some(p => p.d === e[0] && /^Eclipse/.test(p.tipo) && /^Eclipse/.test(e[1]))).slice(0, 4).forEach(e => {
     // «Dónde y cómo se ve»: a place, or whether it can be seen («No (junto al Sol)»)
@@ -186,19 +256,18 @@ function sucesos(A, y, m, d, c) {
     proximos.push({ d: e[0], cuando: e[4] || fechaD(e[0], y), tipo: e[1], txt: e[2].replace(/\.?$/, '.') + (donde ? ' ' + donde.replace(/\.?$/, '.') : '') });
   });
   proximos.sort(orden);
-  // Arazas: the row of the Sun's sign and decan in the table of houses
+  // the row of the Sun's sign and decan in the table of houses of the place's latitude (true solar time: any longitude)
   let horas = null, asc = null;
-  const fila = c && c.sol && (A.casas.Arazas || []).find(r => r[0] === c.sol.signo.n + ' ' + DECANOS[c.sol.dec]);
+  const fila = c && c.sol && (A.casas[P.tabla] || []).find(r => r[0] === c.sol.signo.n + ' ' + DECANOS[c.sol.dec]);
   if (fila) {
     const sale = minutos(fila[1]), pone = minutos(fila[2]), hd = Number(fila[3]), hn = Number(fila[4]);
     const k0 = CALDEO.indexOf(RECTOR[c.dia]);
-    const h24 = mi => hora(((Math.round(mi) % 1440) + 1440) % 1440);
     horas = { sale: fila[1], pone: fila[2], hd: hd, hn: hn,
       dia: Array.from({ length: 12 }, (_, i) => ({ t: h24(sale + i * hd), p: CALDEO[(k0 + i) % 7] })),
       noche: Array.from({ length: 12 }, (_, i) => ({ t: h24(pone + i * hn), p: CALDEO[(k0 + 12 + i) % 7] })) };
     asc = Array.from(fila[5], ch => SIGNOS[parseInt(ch, 36)]);
   }
-  return { hoy: hoy, cerca: cerca, proximos: proximos, horas: horas, asc: asc };
+  return { hoy: hoy, cerca: cerca, proximos: proximos, horas: horas, asc: asc, tabla: P.tabla };
 }
 
-export { cargarAstro, cielo, cuando, fechaError, hora, MESES, sucesos };
+export { cargarAstro, cielo, coordsDe, coordsTxt, cuando, fechaError, hora, lugarDe, MESES, sucesos };

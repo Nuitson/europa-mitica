@@ -1011,6 +1011,7 @@ table.lib-t td.num { text-align: right; font-variant-numeric: tabular-nums linin
 .hb-off-t { color: var(--blood); }
 .hb-text h4 { margin-top: 10px; }
 .content h2.m-h { font: 400 30px/1.15 var(--f-head); color: var(--blood-ink); margin: 6px 0 -2px; }
+.m-donde { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0 0 8px; padding: 8px 12px; border-radius: 8px; background: color-mix(in srgb, var(--gold) 8%, var(--card)); border: 1px solid var(--rule); font-size: 14.5px; }
 .m-now { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font: 400 17px/1.4 var(--f-body); color: var(--ink); }
 .m-form { display: flex; flex-direction: column; gap: 12px; background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 14px 16px 16px; }
 .m-row { grid-template-columns: 140px minmax(0, 1fr); }

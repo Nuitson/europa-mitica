@@ -32,7 +32,15 @@ texto como en la hoja:
   casas   {lugar: [[Sol en, sale el Sol, se pone, hora planetaria de día, de noche, ascendente de 0 a 23 h en 24
            cifras base 36 (0 = Aries)]]}                                  «Tabla de casas»
   lugares [lugar, latitud, longitud, punto de la rejilla, diferencia con la hora de las tablas]   «Lugares»
-Las hojas «por lugar» de los eclipses (una rejilla de 56 puntos) no van: la web da los de Arazas.
+  lats    las latitudes de las columnas «por latitud»: 30, 35… 65 (° N)
+  leoL, perL  [visibilidad en cada latitud de lats, una letra: A alta, M media, B baja, N noche clara, - sin dato], en el
+           orden de leo y per
+  snL     {supernova: [altura en cada latitud de lats]}
+  rejilla {lats, lons}: los 56 puntos de las hojas «por lugar» (latitudes de 30 a 65 cada 5, longitudes de -20 a 40
+           cada 10; punto = índice de latitud × 7 + índice de longitud)
+  eclSP, eclLP  {d: entradas de 7 (Sol) o 6 (Luna) cifras base 36: punto (2), hora local en minutos (3), cómo se ve (2 o 1,
+           índice en comoS / comoL)}; un punto que no está, no lo ve
+  comoS, comoL  los textos de «Cómo se ve allí» y «Qué se ve allí»
 """
 import json, os, re, sys, zipfile
 import xml.etree.ElementTree as ET
@@ -124,6 +132,11 @@ def num(v):
         return int(f) if f == int(f) else f
     except (TypeError, ValueError):
         return texto(v) or None
+
+
+def minutos_hora(t):
+    hh, mm = t.split(':')
+    return int(hh) * 60 + int(mm)
 
 
 def b36(n, ancho=0):
@@ -244,11 +257,42 @@ def main():
     lugares = [[texto(r[0]), texto(r[1]), texto(r[2]), texto(r[3]), texto(r[4])] for r in x['Lugares'][2:] if r and texto(r[0]) and texto(r[1])]
     assert all(e[0] is not None for e in ev + leo + per) and all(c[1] is not None for c in com + sn), 'una fecha sin leer'
 
-    out = {'v': 2, 'desde': 900, 'hasta': 1600, 'fuente': os.path.basename(sys.argv[1]),
+    # ---- by latitude and by place (the columns of each latitude, and the «por lugar» sheets)
+    LATS = [30, 35, 40, 45, 50, 55, 60, 65]
+    LONS = [-20, -10, 0, 10, 20, 30, 40]
+    VIS = {'Alta': 'A', 'Media': 'M', 'Baja': 'B', 'Noche clara': 'N'}
+    vis8 = lambda r: ''.join(VIS.get(texto(r[4 + i]) if len(r) > 4 + i else '', '-') for i in range(8))
+    leoL = [vis8(r) for r in ll[2:i_per] if es_fila(r)]
+    perL = [vis8(r) for r in ll[i_per + 2:] if es_fila(r)]
+    snL = {}
+    for r in cs[i_alt + 2:]:
+        if r and re.match(r'^\d+° N$', texto(r[0])):
+            for j in range(1, len(cab)): snL.setdefault(texto(cab[j]), {})[int(texto(r[0]).split('°')[0])] = texto(r[j])
+    snL = {k: [v.get(la, '') for la in LATS] for k, v in snL.items()}
+    def grado(t):
+        m = re.match(r'^(\d+)° ?([NSEO])$', texto(t))
+        return (int(m.group(1)) * (-1 if m.group(2) in 'SO' else 1)) if m else None
+    def por_lugar(hoja, ancho_como):
+        comos, out = [], {}
+        for r in x[hoja]:
+            if not (r and len(r) > 7 and isinstance(r[2], int)): continue
+            la, lo = grado(r[0]), grado(r[1])
+            if la not in LATS or lo not in LONS: continue
+            c = texto(r[7])
+            if c not in comos: comos.append(c)
+            out.setdefault(dia(r[2], r[3], r[4]), []).append(b36(LATS.index(la) * 7 + LONS.index(lo), 2) + b36(minutos_hora(texto(r[5])), 3) + b36(comos.index(c), ancho_como))
+        return {k: ''.join(v) for k, v in out.items()}, comos
+    eclSP, comoS = por_lugar('Eclipses de Sol por lugar', 2)
+    eclLP, comoL = por_lugar('Eclipses de Luna por lugar', 1)
+    assert len(comoS) < 36 * 36 and len(comoL) < 36
+
+    out = {'v': 3, 'desde': 900, 'hasta': 1600, 'fuente': os.path.basename(sys.argv[1]),
            'signos': signos, 'planetasRef': planetas_ref,
            'sol': sol, 'luna': luna, 'fases': fases, 'planetas': planetas,
            'ev': ev, 'eclS': eclS, 'eclL': eclL, 'com': com, 'sn': sn, 'leo': leo, 'per': per, 'agr': agr, 'gc': gc, 'cj': cj,
-           'casas': casas, 'lugares': lugares}
+           'casas': casas, 'lugares': lugares,
+           'lats': LATS, 'leoL': leoL, 'perL': perL, 'snL': snL, 'rejilla': {'lats': LATS, 'lons': LONS},
+           'eclSP': eclSP, 'eclLP': eclLP, 'comoS': comoS, 'comoL': comoL}
     dst = os.path.join(RAIZ, 'data', 'astro.json')
     with open(dst, 'w', encoding='utf8', newline='\n') as fh:
         fh.write(json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '\n')
@@ -258,6 +302,7 @@ def main():
     print('sucesos: destacados %d · eclipses de Sol %d y de Luna %d · cometas %d · supernovas %d · Leónidas %d · Perseidas %d · '
           'agrupaciones %d · grandes conjunciones %d · conjunciones %d · casas %s · lugares %d' % (
               len(ev), len(eclS), len(eclL), len(com), len(sn), len(leo), len(per), len(agr), len(gc), len(cj), ', '.join(casas), len(lugares)))
+    print('por lugar: eclipses de Sol %d (%d textos), de Luna %d (%d textos)' % (len(eclSP), len(comoS), len(eclLP), len(comoL)))
 
 
 if __name__ == '__main__':
