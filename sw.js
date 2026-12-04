@@ -57,6 +57,7 @@ const FILES = [
   'js/app/saga/documentos.js',
   'js/app/saga/galeria.js',
   'js/app/saga/partidas.js',
+  'js/app/saga/presentacion.js',
   'js/app/saga/hojapdf.js',
   'js/app/saga/equipo.js',
   'js/app/saga/rituales.js',
