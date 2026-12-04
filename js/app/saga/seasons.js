@@ -284,17 +284,22 @@ function openXpEditor(pjId, anio, est, pre) {
     if (!out.reparto.length && !out.actividad && !out.lab) { toast('Añade al menos un arte o habilidad con sus PX, o describe la actividad.'); return; }
     save.disabled = true;
     // moved to another season: the new entry and the removal of the old one go in one request, never half of it
-    let local = [];
+    let local = [], visDoc = null, visRef = null;
     const ok = await dbWrite(() => {
       const b = S.db.batch();
       b.set('avance/' + id, stamp(out, !existing));
+      // the vis studied (proposed by objetivos.js): one pawn spent, written with the entry so it is never half done
+      if (!existing && pre && pre.vis && ARTS.includes(pre.vis.arte) && !Object.values(S.vis).some(x => x.auto === 'estudio-' + id)) {
+        visDoc = stamp({ anio: out.anio, est: out.est, tipo: 'Estudio', nota: pj.nombre + ' estudia vis de ' + pre.vis.arte, v: { [pre.vis.arte]: -(pre.vis.peones || 1) }, auto: 'estudio-' + id }, true);
+        visRef = S.db.collection('vis').doc(); b.set('vis/' + visRef.id, visDoc);
+      }
       if (existing && id !== origId) b.delete('avance/' + origId);
       // and what its lab work changes: spells on the sheet, texts in the library (undoing what the entry did before)
       local = labOps(b, pjId, existing ? origId : null, { id: id, lab: out.lab || null, add: lw.add || [], tx: lw.tx || [] });
       return b.commit();
     }, 'Reparto guardado: ' + sname(out.anio, out.est));
     save.disabled = false;
-    if (ok) { if (existing && id !== origId) localDel('av', origId); localPut('av', id, out); applyLocal(local); close(); }
+    if (ok) { if (existing && id !== origId) localDel('av', origId); localPut('av', id, out); if (visDoc) localPut('vis', visRef.id, visDoc); applyLocal(local); close(); }
   });
 }
 

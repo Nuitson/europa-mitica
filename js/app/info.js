@@ -6,7 +6,7 @@ import { auraNow, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt,
 import { etqChips, vdEntry, vdLabel } from './creation/rules.js';
 import { hbGroup, hbSpells, hbSpellSig } from './saga/homebrew.js';
 import { openGuiaRapida, openGenerador } from './generador.js';
-import { etiquetas } from './guias.js';
+import { ETQ, ETQ_TODAS, etiquetas } from './guias.js';
 
 /* ================================================================== DESCRIPCIONES AL PULSAR
    On a character, a spell or a Virtue/Flaw opens a card with its description: the catalogue's (summarised in Spanish
@@ -228,6 +228,22 @@ function spellInfo(pjId, i) {
   const actions = [];
   let close = null;
   if (canWrite()) {
+    const etqBtn = h('button', { type: 'button', class: 'btn ghost' }, 'Cambiar las etiquetas');
+    etqBtn.addEventListener('click', () => {
+      etqBtn.remove();
+      const actual = new Set(etiquetas(Object.assign({}, cat || {}, s, { desc: String(s.desc || '') + ' ' + String((cat && cat.desc) || '') })));
+      const marcas = ETQ_TODAS.map(x => { const c = h('input', { type: 'checkbox', checked: actual.has(x) }); return [x, c]; });
+      const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
+      const auto = h('button', { type: 'button', class: 'btn ghost' }, 'Volver a las automáticas');
+      const guarda = async v => { save.disabled = auto.disabled = true; if (await saveSpellPatch(pjId, i, s, { etq: v }, 'Etiquetas guardadas')) { close(); spellInfo(pjId, i); } else save.disabled = auto.disabled = false; };
+      save.addEventListener('click', () => guarda(marcas.filter(([, c]) => c.checked).map(([x]) => x)));
+      auto.addEventListener('click', () => guarda(null));
+      const grupos = Object.keys(ETQ).map(g => h('div', { class: 'fld' }, [h('span', { class: 'fl', text: g }), h('div', { class: 'actions' }, ETQ[g].map(x => h('label', { class: 'fh' }, [marcas.find(m => m[0] === x)[1], ' ' + x])))]));
+      const box = h('div', { class: 'info-edit' }, [...grupos, h('div', { class: 'actions' }, [save, auto])]);
+      const b = document.querySelector('.modal-card.info .modal-b');
+      if (b) b.appendChild(box);
+    });
+    actions.push(etqBtn);
     const edit = h('button', { type: 'button', class: 'btn' + (own || cat ? ' ghost' : '') }, own ? 'Cambiar la descripción' : cat ? 'Añadir una descripción propia' : 'Escribir la descripción');
     edit.addEventListener('click', () => {
       edit.remove();

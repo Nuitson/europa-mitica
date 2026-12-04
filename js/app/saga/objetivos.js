@@ -19,9 +19,9 @@ import { first, txList } from './library.js';
 
 const TIPOS = [
   ['arte', 'Subir un Arte'], ['hab', 'Subir una Habilidad'], ['hechizo', 'Aprender o inventar un hechizo'], ['objeto', 'Crear un objeto encantado'],
-  ['familiar', 'Crear un familiar'], ['libro', 'Escribir un libro'], ['vis', 'Reunir vis'], ['otro', 'Otro']
+  ['familiar', 'Crear un familiar'], ['libro', 'Escribir un libro'], ['vis', 'Reunir vis'], ['aprendiz', 'Formar a un aprendiz'], ['investigar', 'Investigar (Virtud, Arte nuevo…)'], ['otro', 'Otro']
 ];
-const tipoTxt = t => (TIPOS.find(x => x[0] === t) || TIPOS[7])[1];
+const tipoTxt = t => (TIPOS.find(x => x[0] === t) || TIPOS[TIPOS.length - 1])[1];
 const objetivosDe = pj => ((pj && pj.objetivos) || []).filter(o => o && o.tipo);
 const costo = (nombre, lv) => (artOf(nombre) ? artCost(lv) : abCost(lv));
 const nivelDe = (nombre, xp) => (artOf(nombre) ? artLvl(xp) : abLvl(xp));
@@ -42,6 +42,9 @@ function progreso(pjId, o) {
   return { txt: o.nota || '', hecho: false };
 }
 
+/* has this character already studied that tractatus? (a season of «Estudio: tractatus» whose activity names the book) */
+const leido = (pjId, l) => Object.values(S.av).some(x => x.pj === pjId && x.tipo === 'Estudio: tractatus' && l.n && String(x.actividad || '').toLowerCase().includes(String(l.n).toLowerCase()));
+
 /* the covenant's stock of vis of an Art, in pawns */
 const visDe = arte => Object.values(S.vis).reduce((s, v) => s + (numv((v.v || {})[arte]) || 0), 0);
 
@@ -58,6 +61,7 @@ function opciones(pjId, o, a, e) {
     libros.forEach(l => {
       const idi = l.idioma || 'Latín', lee = traitLevel(c, idi).lv >= 4;
       const tipo = l.tipo === 'Tractatus' ? 'Estudio: tractatus' : 'Estudio: summa';
+      if (l.tipo === 'Tractatus' && leido(pjId, l)) return;
       let px = numv(l.calidad);
       if (l.tipo !== 'Tractatus') { const lim = costo(r, numv(l.nivel)) - pr.xp; if (lim <= 0) return; px = Math.min(px, lim); }
       if (px <= 0) return;
@@ -66,7 +70,7 @@ function opciones(pjId, o, a, e) {
     });
     if (arte) {
       const stock = visDe(r);
-      if (stock >= 1) add({ tipo: 'Estudio: vis', actividad: 'Estudiar vis de ' + r, reparto: [{ r: r, px: 0 }], px: 5.5 + sagaAura(), dado: true, porque: 'Dado de estrés + aura ' + sagaAura() + ' (la reserva tiene ' + stock + ' peones de ' + r + '). Se tira al usarla.' });
+      if (stock >= 1) add({ tipo: 'Estudio: vis', actividad: 'Estudiar vis de ' + r, reparto: [{ r: r, px: 0 }], px: 5.5 + sagaAura(), dado: true, vis: { arte: r, peones: 1 }, porque: 'Dado de estrés + aura ' + sagaAura() + '; gasta 1 peón (la reserva tiene ' + stock + ' de ' + r + '). Se tira al usarla.' });
     }
     // teachers: another character with a higher score
     pjsSorted(false).filter(p => p._id !== pjId).forEach(p => {
@@ -89,6 +93,10 @@ function opciones(pjId, o, a, e) {
     add({ tipo: 'Laboratorio', actividad: (o.tipo === 'familiar' ? 'Trabajar en el familiar ' : 'Trabajar en el objeto ') + (o.nombre ? '«' + o.nombre + '»' : ''), px: 80, porque: 'Trabajo de laboratorio; el progreso se anota en la nota de la estación.' });
   } else if (o.tipo === 'libro') {
     add({ tipo: 'Otro', actividad: 'Escribir ' + (o.nombre ? '«' + o.nombre + '»' : 'el libro'), px: 70, porque: 'Una estación de escritura; la calidad sale de la Comunicación y la Latín.' });
+  } else if (o.tipo === 'aprendiz') {
+    add({ tipo: 'Enseñanza', actividad: 'Enseñar a ' + (o.nombre || 'su aprendiz'), px: 60, porque: 'Una estación de enseñanza; se anota en el reparto del aprendiz.' });
+  } else if (o.tipo === 'investigar') {
+    add({ tipo: 'Laboratorio', actividad: 'Investigar ' + (o.nombre || 'el tema'), px: 70, porque: 'Trabajo de laboratorio de investigación; el progreso va en la nota de la estación.' });
   } else if (o.tipo === 'vis') {
     add({ tipo: 'Otro', actividad: 'Reunir vis' + (o.arte ? ' de ' + o.arte : ''), px: 60, porque: 'Una estación buscando o recogiendo vis; se anota en la reserva.' });
   }
@@ -107,7 +115,7 @@ function usa(pjId, o, op, a, e) {
     destello(null, 'dado');
     toast('Dado de estrés ' + d.v + ' + aura ' + sagaAura() + ' = ' + px + ' px');
   }
-  openXpEditor(pjId, a, e, { tipo: op.tipo, actividad: op.actividad, reparto: rep, nota: nota });
+  openXpEditor(pjId, a, e, { tipo: op.tipo, actividad: op.actividad, reparto: rep, nota: nota, vis: op.vis || null });
 }
 
 async function guarda(pjId, lista, msg) {

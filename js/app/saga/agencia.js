@@ -22,8 +22,10 @@ function propuestasPnj(a, e) {
       px = Math.round(px);
       out.push({ tag: 'PNJ', txt: p.nombre + ': ' + op.actividad + ' (+' + fmt(px) + ' px)', run: async () => {
         const docId = id + '--' + a + '-' + e, doc = stamp({ pj: id, anio: a, est: e, tipo: op.tipo, actividad: op.actividad, reparto: [{ r: op.reparto[0].r, px: px }], nota: nota }, true);
-        const ok = await dbWrite(() => S.db.doc('avance/' + docId).set(doc), null);
-        if (ok) localPut('av', docId, doc);
+        const visRef = op.vis && ARTS.includes(op.vis.arte) ? S.db.collection('vis').doc() : null;
+        const visDoc = visRef ? stamp({ anio: a, est: e, tipo: 'Estudio', nota: p.nombre + ' estudia vis de ' + op.vis.arte, v: { [op.vis.arte]: -(op.vis.peones || 1) }, auto: 'estudio-' + docId }, true) : null;
+        const ok = await dbWrite(() => { const b = S.db.batch(); b.set('avance/' + docId, doc); if (visRef) b.set('vis/' + visRef.id, visDoc); return b.commit(); }, null);
+        if (ok) { localPut('av', docId, doc); if (visRef) localPut('vis', visRef.id, visDoc); }
         return ok;
       } });
     } else {
