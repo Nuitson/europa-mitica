@@ -2,6 +2,7 @@
    Es una pestaña de la pantalla del máster (#master--tablas). El riesgo se calcula con la regla del libro: hay que sacar primero un cero
    en el dado de estrés (10 %) y después al menos un cero en los dados de pifia: 10 % × (1 − 0,9^dados). */
 import { h } from '../base.js';
+import { PERS_DF, REP_DF } from './tiradas.js';
 
 const PIFIA = [
   [1, 'Buenas condiciones: es el número de dados por defecto.'],
@@ -53,6 +54,12 @@ function tablasNodos(sec) {
   sec.appendChild(h('h3', { text: 'Factores de Dificultad' }));
   sec.appendChild(tabla(['Factor', 'Dificultad', 'Qué significa'], DIFICULTAD.map(([f, n, t]) => h('tr', null, [h('td', { class: 'num', text: f === 24 ? '24+' : String(f) }), h('td', { text: n }), h('td', { text: t })]))));
   sec.appendChild(h('p', { class: 'fh', text: 'Un personaje normal tiene 0 en la Característica apropiada, y uno con gran talento +3. «Algo de entrenamiento» es una puntuación de 3 en la Habilidad, «Entrenado» 6 y «Muy entrenado» 9.' }));
+  sec.appendChild(h('h3', { text: 'Tiradas de Personalidad' }));
+  sec.appendChild(tabla(['Factor', 'Valiente', 'Leal', 'Otro rasgo'], PERS_DF.map(r => h('tr', null, [h('td', { class: 'num', text: String(r[0]) }), h('td', { text: r[1] }), h('td', { text: r[2] }), h('td', { text: r[3] })]))));
+  sec.appendChild(h('p', { class: 'fh', text: 'Se tira un dado de estrés y se suma solo la puntuación del rasgo. Todos los grogs deberían tener Leal, y los guerreros Valiente.' }));
+  sec.appendChild(h('h3', { text: 'Factores de Dificultad de las Reputaciones' }));
+  sec.appendChild(tabla(['Factor', 'Local', 'Eclesiástica', 'Hermética', 'Qué se sabe'], REP_DF.map(r => h('tr', null, [h('td', { class: 'num', text: String(r[0]) }), h('td', { text: r[1] }), h('td', { text: r[2] }), h('td', { text: r[3] }), h('td', { text: r[4] })]))));
+  sec.appendChild(h('p', { class: 'fh', text: 'Alguien ha oído hablar del personaje si su dado de estrés más la Reputación iguala o supera el Factor. Cuanto más pasa, más ha oído. Los Factores de las filas intermedias están leídos de una tabla del libro que se extrae con las celdas mezcladas: conviene comprobarlos (p. 27).' }));
   return sec;
 }
 function masterTablas() {
@@ -63,6 +70,6 @@ function masterTablas() {
 }
 /* a folding block with both tables, for the combat assistant: it stays closed until pressed */
 function tablasDesplegable() {
-  return tablasNodos(h('details', { class: 'aura-ref' }, [h('summary', { text: 'Tablas: riesgo de pifia y Factores de Dificultad' })]));
+  return tablasNodos(h('details', { class: 'aura-ref' }, [h('summary', { text: 'Tablas: pifias, Dificultades, personalidad y reputaciones' })]));
 }
 export { DIFICULTAD, masterTablas, PIFIA, riesgo, tablasDesplegable };

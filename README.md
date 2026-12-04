@@ -59,6 +59,7 @@ js/app/               la aplicación, en módulos de JavaScript (ES modules):
   efectos.js            fondo de niebla y motas de luz, destellos de dados y hechizos (se apaga con el botón ✦ de la barra)
   saga/agencia.js       los PNJ (pj.pnj) avanzan solos hacia su objetivo al pasar de estación
   saga/resistencia.js   Resistencia Mágica (Parma, Fe Verdadera, Poder) con el aura y calculadora de Penetración
+  saga/tiradas.js       Tiradas de Personalidad y de Reputación (¿han oído hablar de él?) con las tablas del libro
   saga/confianza.js     Puntos de Confianza: gastar (+3 por punto), ganar y repartir los de la sesión (botón del máster)
   saga/tablas.js        Pestaña «Tablas» del máster: riesgo de pifia por dados y Factores de Dificultad (Reglas básicas, cap. 1); también se despliegan al pie del asistente de combate y de «Peligros y viajes»
   saga/auras.js         Referencia de auras habituales por reino (con «Usar» en la escena del máster) y tabla de interacción de reinos
