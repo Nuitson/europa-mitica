@@ -11,6 +11,7 @@ import { finDeAlianza } from './alianza.js';
 import { contabilidad, writeEstado } from './seasons.js';
 import { pendientes } from './envejecimiento.js';
 import { propuestasPnj } from './agencia.js';
+import { propuestasInf } from './informidad.js';
 
 const r2 = x => Math.round(x * 100) / 100;
 const CAT_GASTO = { 'Armas y armaduras': 'Armas y armaduras', 'Consumibles': 'Consumibles', 'Edificios': 'Edificios', 'Laboratorios': 'Laboratorios', 'Materiales de escritura': 'Materiales de escritura', 'Provisiones': 'Provisiones', 'Salarios': 'Salarios' };
@@ -64,7 +65,7 @@ function pendientesDe(a, e) {
 
 /* the window of «Pasar a …»: the pending and the proposed movements, with a tick each */
 function openPasar(a, e) {
-  const [na, ne] = snext(a, e), prop = propuestas(na, ne), pend = pendientesDe(a, e), pnj = S.owner === true ? propuestasPnj(a, e) : [];
+  const [na, ne] = snext(a, e), prop = propuestas(na, ne), pend = pendientesDe(a, e), pnj = (S.owner === true ? propuestasPnj(a, e) : []).concat(propuestasInf(a, e));
   const body = [];
   if (pend.length) {
     body.push(h('p', { class: 'note warn', text: 'Queda esto por hacer en ' + sname(a, e) + ' (puedes pasar igualmente):' }));
@@ -80,7 +81,7 @@ function openPasar(a, e) {
     });
   }
   if (pnj.length) {
-    body.push(h('p', { class: 'fh', text: 'Los PNJ avanzan hacia sus objetivos en ' + sname(a, e) + ' (las tiradas se repiten si cierras y vuelves a abrir):' }));
+    body.push(h('p', { class: 'fh', text: 'Avances de ' + sname(a, e) + ' (PNJ hacia sus objetivos e Informidad por la exposición mística; las tiradas se repiten si cierras y vuelves a abrir):' }));
     pnj.forEach(x => {
       const c = h('input', { type: 'checkbox', checked: true, 'aria-label': x.txt });
       ticks.push([c, x]);

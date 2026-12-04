@@ -7,6 +7,7 @@ import { allSeen, dbWrite, field, inp, localPut, monogram, openModal, pjsSorted,
 import { edadTxt, abCost, abLvl, academic, artLvl, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, curSeason, entriesOf, estadoFisico, formaActiva, formaBlock, formaButtons, formasOf, HER, isRitual, magnitude, labBonos, labDe, malusOf, manaArt, manaHab, numv, pjCar, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, realmMod, refocusCer, sagaAura, saveHurt, sgn, sname, spellTotal, vdCards } from './rules.js';
 import { vidaDePj } from './alianzahojas.js';
 import { pjObjetivos } from './objetivos.js';
+import { openInformidad } from './informidad.js';
 import { openXpEditor, viewSeasons } from './seasons.js';
 import { exportPj, importButton } from './pjfile.js';
 import { imprimirHoja } from './hojapdf.js';
@@ -212,7 +213,7 @@ function pjFicha(content, pj, c, id) {
   const fa = formaActiva(pj);
   const rail = h('div', { class: 'sheet-rail' }), main = h('div', { class: 'sheet-main' });
   rail.appendChild(sheetChars(pj, fa));
-  rail.appendChild(sheetState(pj, c));
+  rail.appendChild(sheetState(pj, c, id));
   rail.appendChild(sheetHurt(pj, id));
   const pers = sheetPers(pj);
   if (pers) rail.appendChild(pers);
@@ -245,12 +246,13 @@ function ledger(cls, rows) {
     h('span', null, [r.info ? h('button', { type: 'button', class: 'info-btn', onclick: r.info }, r.l) : r.l].concat(r.n ? [' ', h('small', { text: r.n })] : [])), ' ',
     r.v != null ? h('b', { class: numv(r.neg) ? 'neg' : null }, [r.v].concat(r.u ? [h('small', { text: ' ' + r.u })] : [])) : h('i', { class: 'sh-val', text: r.s || '' })])));
 }
-function sheetState(pj, c) {
+function sheetState(pj, c, id) {
   const sec = h('section', { class: 'sh-sec s-est', 'aria-label': 'Confianza, informidad y experiencia' });
   sec.appendChild(ledger('sh-est', [
     { l: 'Confianza', v: String(numv(pj.confianza)) },
     { l: 'Informidad', n: fmt(c.inf) + ' puntos', v: String(abLvl(c.inf)) },
     { l: 'Experiencia anotada', v: fmt(c.total), u: 'px' }]));
+  if (id) sec.appendChild(h('button', { type: 'button', class: 'lnk', onclick: () => openInformidad(id) }, 'Exposición mística e Informidad'));
   return sec;
 }
 function sheetHurt(pj, id) {

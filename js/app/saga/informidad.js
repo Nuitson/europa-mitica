@@ -1,0 +1,155 @@
+/* Informidad (Reglas básicas, «Informidad»): los puntos se ganan por vivir en un aura de 6 o más, por efectos místicos poderosos o
+   constantes y por pifias místicas; la puntuación sube como una Habilidad (5 × la puntuación que se va a alcanzar).
+   - Cada personaje guarda su exposición (pj.exposicion): el aura en que vive y cuánto tiempo, y sus efectos místicos.
+   - «Pasar a…» propone los puntos de cada estación (propuestasInf); se anotan en el reparto de la estación como «Informidad».
+   - Los efectos de la puntuación (Defectos, Virtud mística, Defectos Mayores) se apuntan en pj.infNotas. */
+import { h, fmt } from '../base.js';
+import { S, SEASONS } from './state.js';
+import { dbWrite, field, inp, localPut, openModal, pjsSorted, sel, stamp, toast } from './core.js';
+import { abCost, abLvl, calc, canWrite, curSeason, entriesOf, numv } from './rules.js';
+import { envDe } from './envejecimiento.js';
+
+/* Vivir en auras poderosas: lo que gana quien está siempre dentro, la mitad del tiempo o con visitas frecuentes (aura 6 a 10) */
+const TASA = { siempre: ['1/a', '1/a', '2/a', '1/e', '1/m'], mitad: [0, '1/2a', '1/a', '2/a', '1/e'], visitas: [0, 0, 0, '1/a', '2/a'] };
+const TASA_TXT = { '1/a': '1 al año', '2/a': '2 al año', '1/2a': '1 cada dos años', '1/e': '1 por estación', '1/m': '1 al mes (3 por estación)' };
+const TIEMPOS = [['', '— no vive en un aura poderosa —'], ['siempre', 'Siempre dentro (vive, trabaja y duerme)'], ['mitad', 'La mitad del tiempo (duerme o trabaja fuera, o 2 semanas sí y 2 no)'], ['visitas', 'Visitas frecuentes (un cuarto del tiempo)']];
+const esMago = pj => /^(Magus|Maga)$/.test(pj.tipo || '');
+const idx = (a, e) => a * 4 + e - 1;
+const enEst = (k, a, e) => (k === '1/a' ? (e === 4 ? 1 : 0) : k === '2/a' ? (e === 2 || e === 4 ? 1 : 0) : k === '1/2a' ? (e === 4 && a % 2 === 0 ? 1 : 0) : k === '1/e' ? 1 : k === '1/m' ? 3 : 0);
+const exposDe = pj => Object.assign({ aura: { nivel: '', tiempo: '' }, mismoReino: false, efectos: [] }, pj.exposicion || {});
+
+function tasaAura(ex) {
+  const n = Math.round(numv(ex.aura && ex.aura.nivel)), t = ex.aura && ex.aura.tiempo;
+  if (n < 6 || !TASA[t] || ex.mismoReino) return null;
+  return TASA[t][Math.min(n, 10) - 6] || null;
+}
+
+/* the effects that touch the character: the ones written down and, if the longevity ritual is on, the ritual */
+function efectosDe(pj) {
+  const l = (exposDe(pj).efectos || []).map(x => Object.assign({}, x));
+  if (envDe(pj).rit) l.push({ n: 'Ritual de Longevidad', poderoso: false, constante: true, propio: true, ritual: true });
+  return l;
+}
+
+/* the points the character gains in the season (a, e): [{ txt, px }] */
+function puntosDe(pj, a, e) {
+  const ex = exposDe(pj), out = [], i = idx(a, e), k = tasaAura(ex);
+  if (k) { const px = enEst(k, a, e); if (px) out.push({ txt: 'aura de ' + ex.aura.nivel + ': ' + TASA_TXT[k], px: px }); }
+  efectosDe(pj).forEach(x => {
+    const d = x.desde ? idx(numv(x.desde.a), numv(x.desde.e)) : null, f = x.hasta ? idx(numv(x.hasta.a), numv(x.hasta.e)) : null;
+    if (d != null && i < d) return;
+    if (f != null && i > f) return;
+    const ajeno = x.poderoso && !x.propio, nom = x.n || 'efecto';
+    if (ajeno && d === i) out.push({ txt: nom + ' (poderoso, al aplicarse)', px: 1 });
+    if (x.constante) {
+      if (e === 4) out.push({ txt: nom + ' (constante, 1 al año)', px: 1 });
+      if (ajeno) out.push({ txt: nom + ' (poderoso y continuo, 1 por estación)', px: 1 });
+    }
+  });
+  return out;
+}
+
+/* what «Pasar a…» proposes: the points of the season that ends */
+function propuestasInf(a, e) {
+  const out = [];
+  pjsSorted(false).forEach(p => {
+    const ps = puntosDe(p, a, e), px = ps.reduce((s, x) => s + x.px, 0);
+    if (!px) return;
+    const ex = S.av[p._id + '--' + a + '-' + e];
+    if (ex && (ex.reparto || []).some(r => r.auto === 'inf-auto')) return;
+    out.push({ tag: 'Informidad', txt: p.nombre + ': +' + px + (px === 1 ? ' punto' : ' puntos') + ' de Informidad (' + ps.map(x => x.txt).join('; ') + ')', run: () => escribe(p._id, a, e, px, ps) });
+  });
+  return out;
+}
+async function escribe(id, a, e, px, ps) {
+  const docId = id + '--' + a + '-' + e, ex = S.av[docId], row = { r: 'Informidad', px: px, auto: 'inf-auto' };
+  const doc = ex ? stamp(Object.assign({}, ex, { reparto: (ex.reparto || []).concat([row]) }), false)
+    : stamp({ pj: id, anio: a, est: e, tipo: 'Informidad', actividad: 'Exposición mística', reparto: [row], nota: ps.map(x => x.txt).join('; ') }, true);
+  const ok = await dbWrite(() => S.db.doc('avance/' + docId).set(doc), null);
+  if (ok) localPut('av', docId, doc);
+  return ok;
+}
+
+/* what the score does (Reglas básicas): slots for the Flaws and the Virtue the character gets */
+function huecos(pj, lv) {
+  if (esMago(pj)) return [];
+  const l = [];
+  if (lv >= 1) l.push('Defecto Menor');
+  if (lv >= 3) l.push('Segundo Defecto Menor');
+  if (lv >= 5) l.push('Virtud mística Menor');
+  for (let i = 6; i <= lv; i++) l.push('Defecto Mayor (puntuación ' + i + ')');
+  return l;
+}
+
+function openInformidad(pjId) {
+  const pj = S.pj[pjId];
+  if (!pj) return;
+  const can = canWrite();
+  const c = calc(pj, entriesOf(pjId)), lv = abLvl(c.inf);
+  const ex = exposDe(pj), efectos = (ex.efectos || []).map(x => Object.assign({}, x));
+  const notas = Array.isArray(pj.infNotas) ? pj.infNotas.map(x => Object.assign({}, x)) : [];
+  const cs = curSeason(), csA = cs[0], csE = cs[1], body = [];
+  const falta = abCost(lv + 1) - c.inf;
+  body.push(h('p', { class: 'fh', text: 'Puntuación ' + lv + ' (' + fmt(c.inf) + ' puntos). Para la ' + (lv + 1) + ' faltan ' + fmt(falta) + ' puntos. Las pifias místicas dan 1 punto por cada 0 de los dados de pifia: anótalos como «Informidad» en el reparto de la estación.' }));
+  // aura
+  const resumen = h('p', { class: 'note' });
+  const upd = () => {
+    const tmp = Object.assign({}, pj, { exposicion: { aura: ex.aura, mismoReino: ex.mismoReino, efectos: efectos } });
+    const a = csA;
+    const anual = [1, 2, 3, 4].reduce((s, e) => s + puntosDe(tmp, a, e).filter(x => !/al aplicarse/.test(x.txt)).reduce((t, x) => t + x.px, 0), 0);
+    resumen.textContent = anual ? 'Gana unos ' + anual + (anual === 1 ? ' punto' : ' puntos') + ' de Informidad al año con esta exposición.' : 'Con esta exposición no gana puntos de Informidad.';
+  };
+  body.push(field('Aura en la que vive (6 a 10)', inp(ex.aura.nivel, v => { ex.aura.nivel = v === '' ? '' : Number(v); upd(); }, { type: 'number', min: '0', max: '10', inputmode: 'numeric', placeholder: 'nivel', disabled: !can })));
+  body.push(field('Tiempo dentro del aura', sel(TIEMPOS, ex.aura.tiempo || '', v => { ex.aura.tiempo = v; upd(); }, { disabled: !can })));
+  body.push(h('label', { class: 'fh' }, [h('input', { type: 'checkbox', checked: !!ex.mismoReino, disabled: !can, onchange: ev => { ex.mismoReino = ev.target.checked; upd(); } }),
+    ' Sus habilidades místicas son del mismo reino que el aura (un magus en un aura mágica): no gana puntos por vivir en ella']));
+  // effects
+  const lista = h('div', { class: 'inf-ef' });
+  function draw() {
+    lista.replaceChildren();
+    if (envDe(pj).rit) lista.appendChild(h('p', { class: 'fh', text: 'Ritual de Longevidad activo: efecto constante diseñado para él, 1 punto al año.' }));
+    efectos.forEach((x, i) => {
+      const d = x.desde || (x.desde = { a: csA, e: csE });
+      lista.appendChild(h('div', { class: 'rep-row' }, [
+        inp(x.n || '', v => { x.n = v; upd(); }, { placeholder: 'Efecto (Vuelo, protección…)', disabled: !can }),
+        h('label', { class: 'fh' }, [h('input', { type: 'checkbox', checked: !!x.poderoso, disabled: !can, onchange: ev => { x.poderoso = ev.target.checked; upd(); } }), ' poderoso (magnitud 6+)']),
+        h('label', { class: 'fh' }, [h('input', { type: 'checkbox', checked: !!x.constante, disabled: !can, onchange: ev => { x.constante = ev.target.checked; upd(); } }), ' constante']),
+        h('label', { class: 'fh' }, [h('input', { type: 'checkbox', checked: !!x.propio, disabled: !can, onchange: ev => { x.propio = ev.target.checked; upd(); } }), ' lo lanzó él o es para él']),
+        inp(d.a, v => { d.a = v === '' ? '' : Number(v); upd(); }, { type: 'number', inputmode: 'numeric', placeholder: 'año', 'aria-label': 'Año desde el que le afecta', style: 'width:5.5em', disabled: !can }),
+        sel(SEASONS.map((s, k) => [k + 1, s]), d.e || 1, v => { d.e = Number(v); upd(); }, { disabled: !can }),
+        can ? h('button', { type: 'button', class: 'x', 'aria-label': 'Quitar el efecto', onclick: () => { efectos.splice(i, 1); draw(); upd(); } }, '×') : null]));
+    });
+    if (can) lista.appendChild(h('button', { type: 'button', class: 'lnk', onclick: () => { efectos.push({ n: '', poderoso: false, constante: true, propio: false }); draw(); upd(); } }, '+ Añadir efecto místico'));
+  }
+  draw();
+  body.push(h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Efectos místicos que le afectan' }),
+    h('p', { class: 'fh', text: 'Constante: 1 punto al año. Poderoso y no hecho para él: 1 al aplicarse. Poderoso y continuo: además 1 por estación. No cuentan Parma Magica, el Aegis ni el vínculo con el familiar; un efecto que solo actúa la mitad del tiempo cuenta como constante.' }), lista]));
+  body.push(resumen);
+  upd();
+  // effects of the score
+  const hs = huecos(pj, lv);
+  const efTxt = h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Efectos de la puntuación ' + lv })]);
+  if (esMago(pj)) efTxt.appendChild(h('p', { class: 'fh', text: 'Un magus hermético con Informidad es más propenso al Crepúsculo (sustituye a los efectos normales).' }));
+  else if (!hs.length) efTxt.appendChild(h('p', { class: 'fh', text: 'Un personaje mundano gana un Defecto Menor al llegar a 1, otro a 3, una Virtud mística Menor a 5 y un Defecto Mayor por cada punto desde 6.' }));
+  hs.forEach((t, i) => {
+    notas[i] = notas[i] || { tipo: t, nombre: '' };
+    efTxt.appendChild(field(t, inp(notas[i].nombre || '', v => { notas[i].nombre = v; notas[i].tipo = t; }, { placeholder: 'Cuál es (debe reflejar la fuente principal de la Informidad)', disabled: !can })));
+  });
+  if (lv >= 5 && !esMago(pj)) efTxt.appendChild(h('p', { class: 'fh', text: 'La Virtud mística Menor detiene los puntos por vivir en auras poderosas del mismo tipo.' }));
+  body.push(efTxt);
+  const actions = [];
+  if (can) {
+    const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
+    save.addEventListener('click', async () => {
+      save.disabled = true;
+      const patch = { exposicion: { aura: { nivel: ex.aura.nivel === '' ? '' : numv(ex.aura.nivel), tiempo: ex.aura.tiempo || '' }, mismoReino: !!ex.mismoReino, efectos: efectos.filter(x => String(x.n || '').trim() || x.poderoso || x.constante) }, infNotas: notas.filter(x => x && x.nombre) };
+      const ok = await dbWrite(() => S.db.doc('personajes/' + pjId).update(stamp(patch)), 'Exposición mística guardada');
+      if (ok) { localPut('pj', pjId, Object.assign({}, S.pj[pjId], patch)); close(); } else { save.disabled = false; toast('No se pudo guardar.'); }
+    });
+    actions.push(save);
+  }
+  actions.push(h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, can ? 'Cancelar' : 'Cerrar'));
+  const close = openModal('Informidad · ' + pj.nombre, body, actions);
+}
+
+export { efectosDe, huecos, openInformidad, propuestasInf, puntosDe, tasaAura };

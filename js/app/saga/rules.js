@@ -271,11 +271,10 @@ function calc(pj, entries, skip) {
     (e.reparto || []).forEach(r => {
       const px = numv(r.px);
       if (!r.r || !px) return;
+      const art = artOf(r.r), k = tkey(r.r);
+      if (!art && k === 'informidad') { inf += px; return; }   // Informidad points are not experience
       total += px;
-      const art = artOf(r.r);
       if (art) { arts[art] += px; return; }
-      const k = tkey(r.r);
-      if (k === 'informidad') { inf += px; return; }
       if (!hab.has(k)) hab.set(k, { n: String(r.r).trim(), esp: '', cat: guessCat(r.r), base: 0, paid: 0, xp: 0, implicit: true, af: fx.af.hab.has(k) });
       hab.get(k).xp += px;
     });

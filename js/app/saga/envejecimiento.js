@@ -11,8 +11,8 @@
 import { h } from '../base.js';
 import { destello } from '../efectos.js';
 import { CHARS, S } from './state.js';
-import { dbWrite, field, inp, localPut, openModal, pjLink, pjsSorted, stamp } from './core.js';
-import { abLvl, abCost, canWrite, numv } from './rules.js';
+import { dbWrite, field, inp, localDel, localPut, openModal, pjLink, pjsSorted, stamp, toast } from './core.js';
+import { abLvl, abCost, calc, canWrite, entriesOf, numv, traitLevel } from './rules.js';
 import { vidaDePj } from './alianzahojas.js';
 
 const d10 = () => { const r = new Uint32Array(1); crypto.getRandomValues(r); return r[0] % 10; };
@@ -52,6 +52,9 @@ function crisisTxt(t) {
     : t === 17 ? 'Enfermedad grave: Vitalidad 9+ o CrCo 30.' : t === 18 ? 'Enfermedad crítica: Vitalidad 12+ o CrCo 35.' : 'Enfermedad terminal: necesita CrCo 40 para sobrevivir.';
 }
 
+/* what the crisis total asks to survive: { vit, crco } (vit null: only Creo Corpus helps) */
+const crisisReq = t => (t >= 19 ? { vit: null, crco: 40 } : t === 18 ? { vit: 12, crco: 35 } : t === 17 ? { vit: 9, crco: 30 } : t === 16 ? { vit: 6, crco: 25 } : t === 15 ? { vit: 3, crco: 20 } : null);
+
 /* applies points to characteristics: returns { car, pts, bajan: [Característica…] } without touching the character */
 function reparte(car, pts, lista) {
   const c = Object.assign({}, car), p = Object.assign({}, pts), bajan = [];
@@ -85,7 +88,7 @@ function aplica(pj, t, elige) {
   let rit = env.rit;
   if (t.res.crisis) {
     const dec = abLvl(tot), dado = dadoSimple(), total = dado + Math.ceil(t.edad / 10) + dec;
-    crisis = { dado: dado, total: total, txt: crisisTxt(total), dec: dec, muere: dec >= 5 };
+    crisis = { dado: dado, total: total, txt: crisisTxt(total), dec: dec, muere: dec >= 5, req: crisisReq(total) };
     rit = null;   // the longevity ritual is spent
   }
   return { car: r.car, bajan: r.bajan, env: { pts: r.pts, tot: tot, rit: rit, hist: env.hist }, lista: lista, crisis: crisis };
@@ -105,7 +108,17 @@ async function registra(id, anio, t, elige) {
   const patch = { car: ap.car, env: Object.assign({}, ap.env, { hist: envDe(pj).hist.filter(x => x.a !== anio).concat([entrada]) }) };
   if (t.res.aparente && /^\d+$/.test(String(pj.aparenta || '').trim())) patch.aparenta = String(Number(pj.aparenta) + 1);
   entrada.aparenta = pj.aparenta == null ? null : pj.aparenta;
-  return guardaPj(id, patch, (pj.nombre || 'El personaje') + ': envejecimiento de ' + anio + ' guardado');
+  const ok = await guardaPj(id, patch, (pj.nombre || 'El personaje') + ': envejecimiento de ' + anio + ' guardado');
+  // who survives a crisis rests the rest of the season: the winter is written as rest if it has no activity yet
+  if (ok && ap.crisis) {
+    const docId = id + '--' + anio + '-4';
+    if (S.av[docId]) toast('Tiene una actividad ese invierno; tras la crisis debería descansar el resto de la estación.');
+    else {
+      const doc = stamp({ pj: id, anio: anio, est: 4, tipo: 'Otro', actividad: 'Descanso: se recupera de una crisis de envejecimiento', reparto: [], nota: 'Quien sobrevive a una crisis descansa el resto de la estación, sin otra actividad.', descanso: true }, true);
+      if (await dbWrite(() => S.db.doc('avance/' + docId).set(doc), null)) localPut('av', docId, doc);
+    }
+  }
+  return ok;
 }
 /* undoes the year's roll (puts the character back as it was before) */
 async function deshace(id, anio) {
@@ -113,7 +126,39 @@ async function deshace(id, anio) {
   if (!e) return true;
   const patch = { car: e.antes.car, env: Object.assign({}, e.antes.env, { hist: envDe(pj).hist.filter(x => x.a !== anio) }) };
   if (e.aparenta != null) patch.aparenta = e.aparenta;
+  const docId = id + '--' + anio + '-4';
+  if (e.crisis && S.av[docId] && S.av[docId].descanso) { if (await dbWrite(() => S.db.doc('avance/' + docId).delete(), null)) localDel('av', docId); }
   return guardaPj(id, patch, 'Tirada de ' + anio + ' deshecha');
+}
+
+/* surviving a crisis: Vitalidad (or Creo Corpus) against what the table asks, with a doctor's help (Int + Medicina 6+ adds his Medicina;
+   a botched doctor takes 3 off). The Virtues that change the ageing roll do not apply here. */
+function supervivencia(p, e) {
+  const req = e.crisis.req, box = h('div', { class: 'env-sup' });
+  if (!req) { box.appendChild(h('p', { class: 'fh', text: 'Sin enfermedad: basta descansar. Quien sobrevive a una crisis descansa el resto de la estación sin otra actividad.' })); return box; }
+  const medicos = pjsSorted(true).filter(x => x._id !== p._id).map(x => ({ p: x, med: traitLevel(calc(x, entriesOf(x._id)), 'Medicina').lv })).filter(x => x.med >= 1);
+  const doc = h('select', { 'aria-label': 'Médico' }, [h('option', { value: '', text: 'Sin médico' })].concat(medicos.map(x => h('option', { value: x.p._id, text: x.p.nombre + ' (Medicina ' + x.med + ')' }))));
+  const pifia = h('input', { type: 'checkbox', 'aria-label': 'El médico pifió' });
+  const out = h('p', { class: 'fh', 'aria-live': 'polite' });
+  const go = h('button', { type: 'button', class: 'btn ghost' }, 'Tirar supervivencia');
+  go.addEventListener('click', () => {
+    let bono = 0, txt = '';
+    const m = medicos.find(x => x.p._id === doc.value);
+    if (m) {
+      const d = dadoEstres(), t = d.v + numv((m.p.car || {}).Inteligencia) + m.med;
+      if (pifia.checked) { bono = -3; txt = 'El médico pifió: −3. '; }
+      else if (t >= 6) { bono = m.med; txt = 'Médico: ' + d.v + ' + Inteligencia + Medicina = ' + t + ' (6+): suma ' + m.med + '. '; }
+      else txt = 'Médico: ' + d.v + ' + Inteligencia + Medicina = ' + t + ' (menos de 6): no ayuda. ';
+    }
+    if (req.vit == null) { out.textContent = txt + 'Solo se sobrevive con Creo Corpus ' + req.crco + ' (ritual momentáneo).'; return; }
+    const d = dadoEstres(), v = numv((p.car || {}).Vitalidad), t = d.v + v + bono, ok = t >= req.vit;
+    out.textContent = txt + 'Vitalidad: ' + d.v + ' + ' + v + (bono ? ' ' + (bono > 0 ? '+ ' : '− ') + Math.abs(bono) : '') + ' = ' + t + ' contra ' + req.vit + ': ' + (ok ? 'sobrevive' : 'no basta; solo un hechizo de Creo Corpus ' + req.crco + ' lo salva') + '.';
+    destello(go, 'dado');
+  });
+  box.appendChild(h('p', { class: 'fh', text: 'Para sobrevivir: Vitalidad ' + (req.vit != null ? req.vit + '+' : '—') + ' o Creo Corpus ' + req.crco + ' (ritual momentáneo; con magnitud 6 o más, nivel 30+, el hechizo da Informidad a quien lo recibe). Quien sobrevive descansa el resto de la estación.' }));
+  box.appendChild(h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Médico: ', doc]), h('label', { class: 'fh' }, [pifia, ' pifió']), go]));
+  box.appendChild(out);
+  return box;
 }
 
 /* ---------------------------------------------------------------- the window of the winter's rolls */
@@ -135,6 +180,7 @@ function openEnvejecimiento(anio) {
     if (e) {
       row.appendChild(h('p', { text: 'Dado ' + e.die + ' + edad ' + Math.ceil(e.edad / 10) + ' ' + sg(e.mod) + (e.rit ? ' − ' + e.rit : '') + ' = ' + e.total + '. ' + e.res + (e.puntos && e.puntos.length ? ' (' + e.puntos.join(', ') + (e.bajan && e.bajan.length ? '; baja ' + e.bajan.join(', ') : '') + ')' : '') }));
       if (e.crisis) row.appendChild(h('p', { class: 'warn', text: 'Crisis: dado ' + e.crisis.dado + ' + edad + Decrepitud ' + e.crisis.dec + ' = ' + e.crisis.total + '. ' + e.crisis.txt + (e.crisis.muere ? ' Decrepitud 5: muere.' : '') + ' El Ritual de Longevidad se agota; si sobrevive, descansa el resto de la estación.' }));
+      if (e.crisis && e.crisis.req !== undefined) row.appendChild(supervivencia(p, e));
       if (canWrite() && S.owner === true) row.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', onclick: async () => { if (await deshace(id, anio)) draw(); } }, 'Deshacer y volver a tirar')));
       return row;
     }
