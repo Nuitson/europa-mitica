@@ -44,6 +44,27 @@ const PODER = [['Bajo', 300, 25, 0], ['Medio', 1250, 40, 10], ['Alto', 2500, nul
 const summaA = (n, nivel, cal) => ['Biblioteca', (n > 1 ? n + ' summae' : 'Summa') + ' de un Arte, nivel ' + nivel + ', calidad ' + cal, String(n * (nivel + cal))];
 const summaH = (n, nivel, cal) => ['Biblioteca', (n > 1 ? n + ' summae' : 'Summa') + ' de una Habilidad, nivel ' + nivel + ', calidad ' + cal, String(n * (3 * nivel + cal))];
 const tract = (n, cal) => ['Biblioteca', (n > 1 ? n + ' tractatus' : 'Tractatus') + ' de calidad ' + cal, String(n * cal)];
+/* the four example covenants of the core book («Estaciones de las Alianzas», pp. 111-114): each with its season, its resources and the
+   situation of the book it uses */
+const EJEMPLOS = [
+  { n: 'Vernus (Primavera)', est: 'Primavera', nivel: 'debil', sit: 'Superviviente', p: 111,
+    d: 'Acaba de nacer: tiendas de campaña junto a un megalito, en un claro de un bosque feérico, en una regio mágica de aura 2 en el nivel base y 5 donde está. Lo que más les preocupa son los recursos mundanos (ni siquiera tienen comida regular: quieren una aldea de campesinos y ingresos con viñedos o una mina de plata). Su única fuente de vis está en disputa con las hadas que la guardan, y la disputa nunca se resuelve con un simple combate.' },
+  { n: 'Aestas (Verano)', est: 'Verano', nivel: 'media', sit: 'Señor Mundano', p: 112,
+    d: 'Un gran castillo con las murallas algo descuidadas; cada magus vive en una torre y la torre del homenaje guarda la biblioteca, la sala de concilios y el refectorio. Son los señores mundanos del pueblo. Un magus con el Don Silencioso hace de enlace con el mundo exterior; han logrado mantenerse neutrales con favores y amenazas, pero eso no durará, así que buscan un noble «manso». Discretos en la política Hermética, generosos con los Boinas Rojas y con quien quiera estudiar o copiar sus libros: los Quaesitores los dejan en paz mientras no se metan más en política mundana.' },
+  { n: 'Autumnus (Otoño)', est: 'Otoño', nivel: 'poderosa', sit: 'Poder Otoñal', p: 113,
+    d: 'Una única construcción enorme en la cima de una montaña, mantenida cálida por la magia; opulenta, con objetos mágicos menores por todas partes. Más de una docena de magi, y un concilio de los cuatro más ancianos, los únicos con acceso libre a los recursos; los jóvenes obedecen sus órdenes, razonables, a cambio de recursos increíbles. Tiene otra alianza más pequeña bajo su protección en otro Tribunal (a los jóvenes se les manda a ayudarla) y una alianza rival igual de poderosa: se boicotean sin salirse del Código… por ahora.' },
+  { n: 'Hiems (Invierno)', est: 'Invierno', nivel: 'media', sit: 'Ruinas Invernales', p: 114,
+    d: 'Cavernas, túneles y torres en un bosque mágico, casi todo deshabitado: quedan seis magi donde hubo más de una docena. Los caminos entre las residencias y los edificios principales están cuidados; otros lugares llevan años sin pisarse. Un antiguo laboratorio está en la guarida de un dragón y parece que ha vuelto: hay desapariciones. Tuvo muchas fuentes de vis y apenas puede recolectarlas, y otras alianzas intentan quitárselas. Aún quedan muchos recursos perdidos entre las ruinas.' }
+];
+/* the starting point of every covenant (p. 115) */
+const PUNTO_PARTIDA = [
+  'Se parte de un edificio de piedra con habitaciones para los magi y los demás habitantes, en un aura mágica de nivel 3, apartado de la sociedad mundana (una torre en una colina, edificios en el claro de un bosque, un complejo de cavernas…).',
+  'Sin recursos mágicos, pero con los mundanos suficientes para que los magi no se preocupen del día a día.',
+  'Aproximadamente, un grog (guerrero) y otros dos habitantes (sirvientes o artesanos: herreros, carpinteros, quizás encuadernadores; nada más raro) por cada magus.',
+  'Es difícil asaltarla, pero no aguantaría un asalto militar a gran escala sin magia.',
+  'El modificador por defecto a las Condiciones de Vida de la alianza es 0.'
+];
+const puntoPartida = () => h('details', { class: 'vdr' }, [h('summary', { text: 'Punto de partida de una alianza (libro básico)' }), h('ul', null, PUNTO_PARTIDA.map(t => h('li', { text: t })))]);
 const PAQUETES = {
   debil: { n: 'Débil (200 puntos)', poder: 'Bajo', pc: [summaA(1, 15, 12), summaA(1, 12, 12), summaA(1, 6, 21), summaH(1, 4, 10), tract(1, 11), tract(2, 10), tract(1, 9),
     ['Textos de laboratorio', '200 niveles de hechizos (ninguno por encima de 25)', '40'], ['Vis', 'Fuentes de vis: 4 peones al año', '20']] },
@@ -655,7 +676,7 @@ async function openVT() {
   const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
   const cancel = h('button', { type: 'button', class: 'btn ghost', onclick: () => close.ask() }, 'Cancelar');
   const close = openModal('Ventajas y Trabas de ' + sagaCov().n, [fbar, errBox, h('p', { class: 'fh vdt-help', text: 'Marca la casilla para elegirla y desmárcala para quitarla. Debajo de cada elegida se le pone una nota (a quién, cuál…) o se cambia su valor si la saga la usa de otra forma. Cada una tiene su resumen y, con «Leer el texto completo», el texto del libro.' }),
-    rules, sitBox, ul, ownBox, licencia()].filter(Boolean), [sum, save, cancel], guardiaDe(f0, () => vt));
+    rules, puntoPartida(), sitBox, ul, ownBox, licencia()].filter(Boolean), [sum, save, cancel], guardiaDe(f0, () => vt));
   save.addEventListener('click', async () => {
     f.vt = vt;
     const nuevos = erroresNuevos(f0, f);
@@ -728,6 +749,17 @@ async function openPregen() {
     h('optgroup', { label: 'Del libro «Alianzas»' }, DAT.situaciones.map((s, i) => h('option', { value: String(i) }, s.n))),
     hbL.length ? h('optgroup', { label: 'Homebrew de blogs (activado por el máster)' }, hbL.map(a => h('option', { value: 'hb:' + a.k }, '✦ ' + a.n + ' · homebrew'))) : null]);
   const estSel = sel(['Primavera', 'Verano', 'Otoño', 'Invierno'], o.estacion, v => { o.estacion = v; });
+  const nivSel = sel([['', '— Ninguno —']].concat(Object.entries(PAQUETES).map(([k, p]) => [k, p.n])), o.nivel, v => { o.nivel = v; draw(); });
+  const ejTxt = h('p', { class: 'fh' });
+  const ejSel = sel([['', '— Ninguno —']].concat(EJEMPLOS.map((x, i) => [String(i), x.n])), '', v => {
+    const x = EJEMPLOS[Number(v)];
+    ejTxt.textContent = x ? x.d + ' (libro básico, p. ' + x.p + ')' : '';
+    if (!x) return;
+    const i = DAT.situaciones.findIndex(s => s.n === x.sit);
+    if (i >= 0) { o.sit = String(i); sitSel.value = String(i); }
+    o.nivel = x.nivel; nivSel.value = x.nivel; o.estacion = x.est; estSel.value = x.est;
+    draw();
+  }, { 'aria-label': 'Alianza de ejemplo del libro básico' });
   sitSel.addEventListener('change', () => {
     o.sit = sitSel.value;
     const s = situacion(o.sit);
@@ -735,11 +767,12 @@ async function openPregen() {
     draw();
   });
   const body = [h('p', { class: 'fh', text: 'Una alianza hecha: una situación de ejemplo de «Alianzas» (sus Ventajas y Trabas, compensadas) o una alianza homebrew de los blogs que haya activado el máster, y los recursos de partida del libro básico. Después se generan los habitantes, el aura, las finanzas y la tesorería con los personajes de la saga. Todo se puede cambiar luego.' }),
+    field('Alianza de ejemplo del libro básico', ejSel, 'Vernus, Aestas, Autumnus o Hiems: rellena de golpe la situación, los recursos y la estación que les da el libro.'), ejTxt,
     field('Situación', sitSel),
     hbL.length ? null : h('p', { class: 'fh' }, ['Las alianzas homebrew de los blogs salen aquí, marcadas con ✦, si activas sus grupos en ', h('a', { href: '#opciones--homebrew', text: 'Homebrew' }), '.']),
-    h('div', { class: 'fld-row' }, [field('Recursos', sel([['', '— Ninguno —']].concat(Object.entries(PAQUETES).map(([k, p]) => [k, p.n])), o.nivel, v => { o.nivel = v; draw(); })),
+    h('div', { class: 'fld-row' }, [field('Recursos', nivSel),
       field('Estación', estSel)]),
-    det, txt].filter(Boolean);
+    det, txt, puntoPartida()].filter(Boolean);
   draw();
   const lleno = fichaDe().vt.length || fichaDe().pc.length;
   if (lleno) body.push(h('p', { class: 'note warn', text: 'La ficha ya tiene Ventajas y Trabas o reparto: se sustituyen por los de la alianza pregenerada. Lo demás se queda, y se añade lo que falte.' }));
