@@ -264,7 +264,7 @@ function sagaCrumbs(items) {
   return c;
 }
 function pjsSorted(includeInactive) {
-  return Object.keys(S.pj).map(id => Object.assign({ _id: id }, S.pj[id])).filter(p => includeInactive || p.activo !== false)
+  return Object.keys(S.pj).map(id => Object.assign({ _id: id }, S.pj[id])).filter(p => p.tipo !== 'Criatura' && (includeInactive || p.activo !== false))
     .sort((a, b) => (TIPOS.indexOf(a.tipo) + 9) % 9 - (TIPOS.indexOf(b.tipo) + 9) % 9 || String(a.nombre).localeCompare(String(b.nombre), 'es'));
 }
 

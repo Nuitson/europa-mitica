@@ -173,7 +173,12 @@ function openCombate() {
   const statsDe = c => { const u = unidadDe(c); return u ? C(u.vang) || c : c; };
   const nuevoId = () => 'c' + (E.n++);
   function desdePj(id) {
-    const pj = conId(id), cb = (() => { try { return combatePj(pj, calc(pj, entriesOf(id)), equipoDe(pj)); } catch (e) { return null; } })();
+    const pj = conId(id);
+    if (pj.tipo === 'Criatura' && pj.criatura) {   // a creature fights with its first attack and its Soak; its other attacks are on the sheet
+      const k = pj.criatura, a = (k.ataques || [])[0] || {};
+      return { id: nuevoId(), pj: id, nombre: pj.nombre, ini: numv(a.ini), ata: numv(a.ata), def: numv(a.def), dan: numv(a.dan), agu: numv(k.aguante), tam: numv(pj.tam), hab: 0, esc: 0, lid: 0, heridas: {}, fl: 0 };
+    }
+    const cb = (() => { try { return combatePj(pj, calc(pj, entriesOf(id)), equipoDe(pj)); } catch (e) { return null; } })();
     const m = cb ? cb.mano : null;
     return { id: nuevoId(), pj: id, nombre: pj.nombre, ini: m ? m.ini : numv(pjCar(pj).Rapidez), ata: m ? m.ata : 0, def: m ? m.def : 0, dan: m ? m.dan : 0, agu: cb ? cb.soak : numv(pjCar(pj).Vitalidad), tam: tamDe(pj), hab: m ? m.hab : 0, esc: m ? numv(m.escudo) : 0, lid: habLevel(calc(pj, entriesOf(id)), 'Liderazgo'), heridas: {}, fl: 0 };
   }
@@ -291,7 +296,7 @@ function openCombate() {
   function draw() {
     box.replaceChildren();
     // add combatants
-    const pick = h('select', { 'aria-label': 'Añadir personaje' }, [h('option', { value: '', text: 'Añadir un personaje de la saga…' })].concat(pjsSorted(true).map(p => h('option', { value: p._id, text: p.nombre }))));
+    const pick = h('select', { 'aria-label': 'Añadir personaje' }, [h('option', { value: '', text: 'Añadir un personaje de la saga…' })].concat(pjsSorted(true).concat(Object.keys(S.pj).filter(k => S.pj[k].tipo === 'Criatura').map(k => Object.assign({ _id: k }, S.pj[k]))).map(p => h('option', { value: p._id, text: p.nombre + (p.tipo === 'Criatura' ? ' (criatura)' : '') }))));
     pick.addEventListener('change', () => { if (pick.value) { E.c.push(desdePj(pick.value)); guarda(); draw(); } });
     const add = h('button', { type: 'button', class: 'btn ghost', onclick: () => { E.c.push({ id: nuevoId(), nombre: 'Enemigo ' + E.n, ini: 0, ata: 5, def: 5, dan: 5, agu: 5, tam: 0, hab: 3, esc: 0, lid: 0, heridas: {}, fl: 0 }); guarda(); draw(); } }, '+ Enemigo a mano');
     box.appendChild(h('div', { class: 'fld-row' }, [pick, add, h('button', { type: 'button', class: 'btn ghost', onclick: () => { E.c = []; E.u = []; E.orden = []; E.ronda = 0; E.log = []; guarda(); draw(); } }, 'Vaciar')]));

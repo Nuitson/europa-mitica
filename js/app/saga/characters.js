@@ -10,6 +10,7 @@ import { pjObjetivos } from './objetivos.js';
 import { openInformidad } from './informidad.js';
 import { filasFicha, openResistencia } from './resistencia.js';
 import { openDano, openFatiga, openRecuperacion } from './combate.js';
+import { criaturasSorted, openCriatura, pjCriatura } from './criaturas.js';
 import { openXpEditor, viewSeasons } from './seasons.js';
 import { exportPj, importButton } from './pjfile.js';
 import { imprimirHoja } from './hojapdf.js';
@@ -34,7 +35,7 @@ function viewCharacters() {
   page.appendChild(sagaCrumbs([['Personajes', null]]));
   page.appendChild(h('h1', { class: 'doc-title', text: 'Personajes' }));
   page.appendChild(h('p', { class: 'doc-blurb', text: 'Las fichas vivas de la saga. Cada estación se reparte la experiencia y los niveles se recalculan solos.' }));
-  if (canWrite()) page.appendChild(h('div', { class: 'actions' }, [h('a', { class: 'btn', href: '#pj-nuevo', text: 'Nuevo personaje' }), ...importButton()]));
+  if (canWrite()) page.appendChild(h('div', { class: 'actions' }, [h('a', { class: 'btn', href: '#pj-nuevo', text: 'Nuevo personaje' }), h('button', { type: 'button', class: 'btn ghost', onclick: () => openCriatura(null) }, 'Nueva criatura'), ...importButton()]));
   const content = h('div', { class: 'content', style: 'margin-top:22px' });
   const note = statusNote();
   if (note) content.appendChild(note);
@@ -56,6 +57,17 @@ function viewCharacters() {
     });
     content.appendChild(grid);
   });
+  const crias = criaturasSorted();
+  if (crias.length) {
+    content.appendChild(h('h3', { text: 'Criaturas' }));
+    const grid = h('div', { class: 'docs saga-cards' });
+    crias.forEach(p => grid.appendChild(h('a', { class: 'dcard pj-card' + (p.activo === false ? ' inactive' : ''), href: '#pj--' + p._id }, [monogram(p, 'mono big'), h('div', { class: 'in' }, [
+      h('div', { class: 'dp', text: p.criatura && p.criatura.reino ? 'Poder ' + p.criatura.poder + ' · reino ' + p.criatura.reino : 'Criatura mundana' }),
+      h('div', { class: 'dt1', text: p.nombre }),
+      p.concepto ? h('div', { class: 'db', text: p.concepto }) : null,
+      h('div', { class: 'dm', text: (p.activo === false ? 'fuera de juego' : '') + (p.publicado === false ? (p.activo === false ? ' · ' : '') + 'sin publicar' : '') })])])));
+    content.appendChild(grid);
+  }
   page.appendChild(content);
   document.title = 'Personajes — Europa Mítica';
 }
@@ -94,7 +106,8 @@ function viewPj(id, tab) {
   const acts = [];
   if (canWrite()) {
     const has = S.av[id + '--' + ca + '-' + ce];
-    acts.push(h('button', { type: 'button', class: 'btn', onclick: () => openXpEditor(id, ca, ce) }, (has ? 'Editar PX de ' : 'Repartir PX de ') + sname(ca, ce)),
+    if (pj.tipo === 'Criatura') acts.push(h('button', { type: 'button', class: 'btn', onclick: () => openCriatura(id) }, 'Editar criatura'));
+    else acts.push(h('button', { type: 'button', class: 'btn', onclick: () => openXpEditor(id, ca, ce) }, (has ? 'Editar PX de ' : 'Repartir PX de ') + sname(ca, ce)),
       h('a', { class: 'btn ghost', href: '#pj--' + id + '--editar', text: 'Editar ficha' }), ...formaButtons(id, pj));
   }
   // on paper: the Ars Magica character sheet, filled in and still editable, in a new tab ready to print (saga/hojapdf.js).
@@ -118,14 +131,16 @@ function viewPj(id, tab) {
   // the laboratory: for the magi (and anyone who has one assigned)
   const TABS = [['ficha', 'Ficha'], ['avance', 'Avance'], ['objetivos', 'Objetivos'], ['hechizos', 'Hechizos'], ['laboratorio', 'Laboratorio'], ['virtudes', 'Virtudes y defectos'], ['equipo', 'Equipo'], ['notas', 'Notas']]
     .filter(t => t[0] !== 'hechizos' || (pj.hechizos || []).length || /^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '') || tab === 'hechizos')
-    .filter(t => t[0] !== 'laboratorio' || /^(Magus|Maga)$/.test(pj.tipo || '') || labDe(id) || tab === 'laboratorio');
+    .filter(t => t[0] !== 'laboratorio' || /^(Magus|Maga)$/.test(pj.tipo || '') || labDe(id) || tab === 'laboratorio')
+    .filter(t => pj.tipo !== 'Criatura' || t[0] === 'ficha' || t[0] === 'notas');
   const cur = TABS.some(t => t[0] === tab) ? tab : 'ficha';
   const tabs = h('div', { class: 'tabs', role: 'navigation', 'aria-label': 'Pestañas de ' + pj.nombre }, TABS.map(([k, t]) => h('a', { class: 'tab', href: '#pj--' + id + '--' + k, 'aria-current': k === cur ? 'page' : null, text: t + (k === 'avance' && entries.length ? ' · ' + entries.length : k === 'hechizos' && (pj.hechizos || []).length ? ' · ' + pj.hechizos.length : '') })));
   page.appendChild(h('div', { class: 'tabs-wrap' }, tabs));
   scrollHint(tabs, tabs.querySelector('[aria-current="page"]'));
   const content = h('div', { class: 'content' });
   const note = statusNote(); if (note) content.appendChild(note);
-  if (cur === 'ficha') pjFicha(content, pj, c, id);
+  if (cur === 'ficha' && pj.tipo === 'Criatura') pjCriatura(content, pj, id, { hurt: sheetHurt });
+  else if (cur === 'ficha') pjFicha(content, pj, c, id);
   else if (cur === 'avance') pjAvance(content, id, entries, c);
   else if (cur === 'objetivos') pjObjetivos(content, id);
   else if (cur === 'laboratorio') pjLab(content, id, pj);
@@ -857,7 +872,7 @@ function sagaRoute(raw) {
   if (raw === 'hb' || raw.startsWith('hb--')) { const p = raw.split('--'); viewHb(p[1], p[2]); return true; }
   if (raw.startsWith('hbal--')) { const p = raw.split('--'); viewCov(p[1], p[2]); return true; }
   if (raw === 'pj-nuevo') { viewEditor(null); return true; }
-  if (raw.startsWith('pj--')) { const p = raw.split('--'); if (p[2] === 'editar') viewEditor(p[1]); else viewPj(p[1], p[2]); return true; }
+  if (raw.startsWith('pj--')) { const p = raw.split('--'); if (p[2] === 'editar' && S.pj[p[1]] && S.pj[p[1]].tipo === 'Criatura') { viewPj(p[1]); openCriatura(p[1]); } else if (p[2] === 'editar') viewEditor(p[1]); else viewPj(p[1], p[2]); return true; }
   return false;
 }
 
