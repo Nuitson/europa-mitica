@@ -14,6 +14,12 @@ import { REINOS } from './combate.js';
 const TASA = { siempre: ['1/a', '1/a', '2/a', '1/e', '1/m'], mitad: [0, '1/2a', '1/a', '2/a', '1/e'], visitas: [0, 0, 0, '1/a', '2/a'] };
 const TASA_TXT = { '1/a': '1 al año', '2/a': '2 al año', '1/2a': '1 cada dos años', '1/e': '1 por estación', '1/m': '1 al mes (3 por estación)' };
 const TIEMPOS = [['', '— no vive en un aura poderosa —'], ['siempre', 'Siempre dentro (vive, trabaja y duerme)'], ['mitad', 'La mitad del tiempo (duerme o trabaja fuera, o 2 semanas sí y 2 no)'], ['visitas', 'Visitas frecuentes (un cuarto del tiempo)']];
+/* Texto literal de «Ars Magica» 5.ª edición, cap. X «El Paso del Tiempo» (Informidad) */
+const TXT_EF = ["Un personaje sometido constantemente a la influencia de uno o más efectos místicos gana un Punto de Informidad al año por cada efecto. El poder del efecto es irrelevante, sin que importe tampoco si es para el lanzador o para un objetivo diseñado específicamente.", "Cualquiera que esté sometido a un efecto místico poderoso gana un Punto de Informidad, a menos que haya sido responsable del efecto o haya sido diseñado específicamente para él.", "Un efecto poderoso y continuo que no esté diseñado específicamente para un individuo otorga un Punto de Informidad cuando se aplica por primera vez, y cinco cada año a partir de ese momento: uno porque es un efecto místico constante y uno por estación (cuatro en total) porque es un efecto místico poderoso y continuado.", "Las protecciones se consideran efectos místicos activos mientras protejan a alguien. Dos excepciones notables son Parma Magica y Aegis de la Alianza, que se basan en los avances de Bonisagus.", "El vínculo entre un magus Hermético y su familiar no otorga Puntos de Informidad, ni tampoco los poderes que hayan sido imbuidos en el vínculo.", "Para este propósito, un efecto que esté activo la mitad del tiempo cuenta como constante. Si es menos tiempo, entonces no."];
+const TXT_PUNT = ['Los personajes mundanos ganan un Defecto Menor cuando llegan a uno en su Puntuación de Informidad.',
+  'Cuando la Puntuación de Informidad llega a 3, el personaje gana un segundo Defecto Menor.',
+  'Cuando llega a 5, el personaje gana una Virtud mística Menor vinculada a la fuente primaria de los Puntos de Informidad. Esto detiene la obtención de Puntos de Informidad a partir de ese momento por vivir en auras poderosas del mismo tipo que la Virtud Menor.',
+  'Con una Puntuación de Informidad de 6, y por cada punto a partir de ese momento, el personaje gana un Defecto Mayor relacionado con la fuente principal de Informidad.'];
 const esMago = pj => /^(Magus|Maga)$/.test(pj.tipo || '');
 const idx = (a, e) => a * 4 + e - 1;
 const enEst = (k, a, e) => (k === '1/a' ? (e === 4 ? 1 : 0) : k === '2/a' ? (e === 2 || e === 4 ? 1 : 0) : k === '1/2a' ? (e === 4 && a % 2 === 0 ? 1 : 0) : k === '1/e' ? 1 : k === '1/m' ? 3 : 0);
@@ -111,7 +117,7 @@ function openInformidad(pjId) {
   const notas = Array.isArray(pj.infNotas) ? pj.infNotas.map(x => Object.assign({}, x)) : [];
   const cs = curSeason(), csA = cs[0], csE = cs[1], body = [];
   const falta = abCost(lv + 1) - c.inf;
-  body.push(h('p', { class: 'fh', text: 'Puntuación ' + lv + ' (' + fmt(c.inf) + ' puntos). Para la ' + (lv + 1) + ' faltan ' + fmt(falta) + ' puntos. Las pifias místicas dan 1 punto por cada 0 de los dados de pifia: anótalos como «Informidad» en el reparto de la estación.' }));
+  body.push(h('p', { class: 'fh', text: 'Puntuación ' + lv + ' (' + fmt(c.inf) + ' puntos). Para la ' + (lv + 1) + ' faltan ' + fmt(falta) + ' puntos. Cuando un personaje pifia una tirada para invocar un efecto místico (por ejemplo, un hechizo Hermético o una habilidad excepcional), gana un Punto de Informidad por cada cero que saque en los dados de pifia. Anótalos como «Informidad» en el reparto de la estación.' }));
   // aura
   const resumen = h('p', { class: 'note' });
   const upd = () => {
@@ -128,7 +134,7 @@ function openInformidad(pjId) {
   const lista = h('div', { class: 'inf-ef' });
   function draw() {
     lista.replaceChildren();
-    if (envDe(pj).rit) lista.appendChild(h('p', { class: 'fh', text: 'Ritual de Longevidad activo: efecto constante diseñado para él, 1 punto al año.' }));
+    if (envDe(pj).rit) lista.appendChild(h('p', { class: 'fh', text: 'Ritual de Longevidad activo. Los efectos con duración Momentánea no son efectos continuos. Los Rituales de Longevidad Herméticos sí lo son, y por ello otorgan un Punto de Informidad al año como efecto místico continuo, aunque no lo hagan por ser un efecto místico poderoso.' }));
     efectos.forEach((x, i) => {
       const d = x.desde || (x.desde = { a: csA, e: csE });
       lista.appendChild(h('div', { class: 'rep-row' }, [
@@ -144,24 +150,23 @@ function openInformidad(pjId) {
   }
   draw();
   body.push(h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Efectos místicos que le afectan' }),
-    h('p', { class: 'fh', text: 'Constante: 1 punto al año. Poderoso y no hecho para él: 1 al aplicarse. Poderoso y continuo: además 1 por estación. No cuentan Parma Magica, el Aegis ni el vínculo con el familiar; un efecto que solo actúa la mitad del tiempo cuenta como constante.' }), lista]));
+    h('div', null, TXT_EF.map(t => h('p', { class: 'fh', text: t }))), lista]));
   body.push(resumen);
   upd();
   // the realm the character is tied to (Auras de los Reinos): belongs to one (its own power) or is akin to several
   const reinos = Object.assign({ pertenece: '', afin: [] }, pj.reinos || {}); reinos.afin = (reinos.afin || []).slice();
   body.push(field('Reino al que pertenece', sel(REINOS, reinos.pertenece || '', v => { reinos.pertenece = v; if (v) reinos.afin = []; }, { disabled: !can })));
   body.push(h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Reinos a los que es afín' }), h('div', { class: 'actions' }, REINOS.filter(r => r[0]).map(r => h('label', { class: 'fh' }, [h('input', { type: 'checkbox', checked: reinos.afin.includes(r[0]), disabled: !can, onchange: ev => { reinos.afin = ev.target.checked ? reinos.afin.concat([r[0]]) : reinos.afin.filter(x => x !== r[0]); if (ev.target.checked) reinos.pertenece = ''; } }), ' ' + r[1]]))),
-    h('p', { class: 'fh', text: 'Quien pertenece a un reino no es afín a otro. Un magus es afín al reino mágico. Las criaturas con puntuaciones de Poder son inmunes a la Informidad.' })]));
+    h('p', { class: 'fh', text: 'Quien pertenece a un reino no es afín a otro. Un magus es afín al reino mágico. Las criaturas con puntuaciones de Poder son completamente inmunes a la Informidad, pues ya son parte de uno de los reinos místicos.' })]));
   // effects of the score
   const hs = huecos(pj, lv);
   const efTxt = h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Efectos de la puntuación ' + lv })]);
-  if (esMago(pj)) efTxt.appendChild(h('p', { class: 'fh', text: 'Un magus hermético con Informidad es más propenso al Crepúsculo (sustituye a los efectos normales).' }));
-  else if (!hs.length) efTxt.appendChild(h('p', { class: 'fh', text: 'Un personaje mundano gana un Defecto Menor al llegar a 1, otro a 3, una Virtud mística Menor a 5 y un Defecto Mayor por cada punto desde 6.' }));
+  if (esMago(pj)) efTxt.appendChild(h('p', { class: 'fh', text: 'Los magi Herméticos son más propensos al Crepúsculo debido a su Puntuación de Informidad. Esto remplaza los efectos normales.' }));
+  else TXT_PUNT.forEach(t => efTxt.appendChild(h('p', { class: 'fh', text: t })));
   hs.forEach((t, i) => {
     notas[i] = notas[i] || { tipo: t, nombre: '' };
     efTxt.appendChild(field(t, inp(notas[i].nombre || '', v => { notas[i].nombre = v; notas[i].tipo = t; }, { placeholder: 'Cuál es (debe reflejar la fuente principal de la Informidad)', disabled: !can })));
   });
-  if (lv >= 5 && !esMago(pj)) efTxt.appendChild(h('p', { class: 'fh', text: 'La Virtud mística Menor detiene los puntos por vivir en auras poderosas del mismo tipo.' }));
   body.push(efTxt);
   const actions = [];
   if (can) {

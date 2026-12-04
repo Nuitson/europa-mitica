@@ -24,15 +24,15 @@ export function ensenanza(com, ens, lv, alumnos, arte, bono) {
   const max = arte ? 1 : Math.max(0, ens) === 0 ? 1 : 5 * ens, n = Math.max(1, Math.floor(alumnos) || 1);
   const por = n === 1 ? 6 : n === 2 ? 3 : 0, calidad = com + Math.max(0, ens) + 3 + por + (bono || 0);
   const av = [];
-  if (n > max) av.push(arte ? 'Un Arte Hermético solo se enseña a un alumno.' : 'Con Enseñanza ' + ens + ' como mucho puede tener ' + max + (max === 1 ? ' alumno.' : ' alumnos.'));
-  if (lv < (arte ? 5 : 2)) av.push('Para enseñar hacen falta ' + (arte ? '5 en el Arte' : '2 en la Habilidad') + '.');
+  if (n > max) av.push(arte ? 'Las Artes Herméticas se pueden enseñar, pero solamente a un alumno, aplicándose el bono de +6 por tener un único estudiante.' : 'El número máximo de estudiantes es igual a cinco veces la Habilidad de Enseñanza del profesor. Si el profesor tiene una puntuación de cero en Enseñanza, solo puede tener un único estudiante.');
+  if (lv < (arte ? 5 : 2)) av.push('Un personaje debe tener una puntuación de al menos dos en una Habilidad o cinco en un Arte antes de que pueda enseñar a otros.');
   return { max: max, bono: por, calidad: calidad, limite: lv, av: av, ok: !av.length };
 }
 
 /* ---- Decrepitud ---- */
 export function decrepitudTxt(dec) {
-  if (dec >= 5) return 'Decrepitud 5: no puede levantarse de la cama y expirará en pocos meses a lo sumo, sin que lo salve ningún medio mortal.';
-  if (dec >= 4) return 'Decrepitud 4: está muy débil y enteco; tira en la tabla de Crisis si hace algo extenuante, como un viaje largo o un combate.';
+  if (dec >= 5) return 'Los personajes con una Puntuación de Decrepitud de 5 no podrán levantarse de la cama y expirarán en pocos meses a lo sumo, sin posibilidad de ser salvados por medios mortales.';
+  if (dec >= 4) return 'Los personajes con una puntuación de Decrepitud de 4 están muy débiles y entecos, y tendrán que tirar en la tabla de Crisis si llevan a cabo actividades extenuantes, como largos viajes o combates.';
   return '';
 }
 /* qué nivel de Creo Corpus ritual (Momentáneo) pospone o resuelve una crisis según su total */
@@ -50,7 +50,7 @@ export function sumaRep(xp, acciones) {
 /* librarse de una mala Reputación: la nueva tiene que superar a la vieja; entonces, con experiencia suficiente, se baja la vieja un punto
    en vez de subir la nueva */
 export function libraseDe(vieja, nueva) {
-  if (nueva < 1) return 'Primero tiene que hacer algo realmente espectacular para ganar la nueva Reputación con puntuación 1.';
-  if (nueva <= vieja) return 'La nueva (' + nueva + ') aún no supera a la vieja (' + vieja + '): solo las acciones específicas de la nueva la suben; las que no son específicas siguen alimentando la vieja.';
-  return 'La nueva (' + nueva + ') ya supera a la vieja (' + vieja + '): las acciones no específicas dan experiencia a la nueva, y con la suficiente puede bajar la vieja un punto en vez de subir la nueva.';
+  if (nueva < 1) return 'Primero tendrá que hacer algo que sea realmente espectacular para ganarse una nueva Reputación y conseguir una puntuación de 1 en ella.';
+  if (nueva <= vieja) return 'Nueva ' + nueva + ', vieja ' + vieja + '. Entonces podrá realizar acciones notables, específicas de la nueva Reputación, para que ayuden a incrementarla en vez de alimentar la mala Reputación; las acciones notorias que no sean específicas seguirán incrementando la Reputación original.';
+  return 'Nueva ' + nueva + ', vieja ' + vieja + '. Una vez la nueva Reputación supere a la vieja, cualquier acción no específica otorgará experiencia a la nueva Reputación. En este momento, cuando haya ganado la suficiente experiencia, el personaje puede decidir reducir la vieja Reputación en un punto en vez de incrementar la nueva.';
 }

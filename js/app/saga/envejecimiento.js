@@ -17,6 +17,14 @@ import { vidaDePj } from './alianzahojas.js';
 import { efectosDe } from './virtudesjuego.js';
 import { crcoDeCrisis, decrepitudTxt, informidadCrCo } from './pasoregla.js';
 
+/* Texto literal de «Ars Magica» 5.ª edición, cap. X «El Paso del Tiempo» (Envejecimiento y Crisis) */
+const TXT_ENV = ['Los personajes comienzan a envejecer en el primer Invierno después de haber cumplido 35 años. Cada año, el personaje debe tirar en la tabla de Envejecimiento.',
+  'Total de Envejecimiento: Dado de Estrés (sin pifia) + edad/10 (redondeando hacia arriba) – modificador de Condiciones de Vida – modificadores de Ritual de Longevidad',
+  'Un personaje bajo los efectos de un Ritual de Longevidad tendrá que tirar en la tabla, sin importar su edad, pero si tuviera menos de 35 años trataría todas las tiradas de 10 o más como si fueran tiradas de 9.'];
+const TXT_CRISIS = ['Cualquiera que sufra una crisis puede ser ayudado si recibe atención médica. Una tirada de Inteligencia + Medicina de 6+ permitirá al personaje sumar la puntuación de Medicina del que le atendió para sobrevivir a la crisis. Solo un doctor puede atender con éxito a un paciente y, si el doctor pifia, el personaje tendrá que restar tres a la tirada de supervivencia.',
+  'Las Virtudes que afectan a las tiradas de envejecimiento no afectan a las tiradas de supervivencia de una crisis.',
+  'La magia de Creo Corpus puede posponer una crisis o resolverla si se lanza como un ritual Momentáneo. El nivel requerido del hechizo depende de la severidad de la crisis, tal y como está indicado en la tabla. Ten en cuenta que la magia necesaria para resolver una enfermedad grave, o peor, provocada por una crisis, será lo suficientemente poderosa como para provocar Informidad (ya que tendrá una magnitud de 6 o más).',
+  'Un personaje que sobreviva a una crisis tendrá que descansar el resto de la estación para recuperarse completamente, por lo que no podrá realizar ninguna otra actividad.'];
 const d10 = () => { const r = new Uint32Array(1); crypto.getRandomValues(r); return r[0] % 10; };
 // stress die without a botch: a 1 rolls again and doubles; a 0 is a 10
 function dadoEstres() {
@@ -38,20 +46,20 @@ function pendientes(anio) { return pjsSorted(true).filter(p => debeTirar(p, anio
 /* the table: what the total gives { texto, aparente, puntos: [Característica…], cualquiera, crisis } */
 function resultado(total) {
   const r = { aparente: total >= 3, puntos: [], cualquiera: 0, crisis: false, texto: '' };
-  if (total <= 2) r.texto = 'No aparenta más edad.';
-  else if (total <= 9) r.texto = 'Aparenta un año más.';
-  else if (total <= 12) { r.cualquiera = 1; r.texto = 'Aparenta un año más y gana 1 Punto de Envejecimiento en la Característica que elija.'; }
-  else if (total === 13 || total >= 22) { r.crisis = true; r.texto = 'Gana los Puntos de Envejecimiento que le faltan para el siguiente nivel de Decrepitud, en la Característica que elija, y sufre una Crisis.'; }
+  if (total <= 2) r.texto = 'La edad aparente no aumenta.';
+  else if (total <= 9) r.texto = 'La edad aparente aumenta un año.';
+  else if (total <= 12) { r.cualquiera = 1; r.texto = 'La edad aparente aumenta un año. Gana 1 Punto de Envejecimiento en cualquier Característica.'; }
+  else if (total === 13 || total >= 22) { r.crisis = true; r.texto = 'Gana los suficientes Puntos de Envejecimiento (en cualquier Característica) para alcanzar el siguiente nivel en Decrepitud, y sufre una Crisis.'; }
   else {
     const T = { 14: ['Rapidez'], 15: ['Vitalidad'], 16: ['Percepción'], 17: ['Presencia'], 18: ['Fuerza', 'Vitalidad'], 19: ['Destreza', 'Rapidez'], 20: ['Comunicación', 'Presencia'], 21: ['Inteligencia', 'Percepción'] };
     r.puntos = T[total];
-    r.texto = 'Aparenta un año más y gana 1 Punto de Envejecimiento en ' + r.puntos.join(' y ') + '.';
+    r.texto = 'La edad aparente aumenta un año. Gana 1 Punto de Envejecimiento en ' + r.puntos.join(' y ') + '.';
   }
   return r;
 }
 function crisisTxt(t) {
-  return t <= 8 ? 'En cama una semana.' : t <= 14 ? 'En cama un mes.' : t === 15 ? 'Enfermedad menor: Vitalidad 3+ o CrCo 20 para sobrevivir.' : t === 16 ? 'Enfermedad seria: Vitalidad 6+ o CrCo 25.'
-    : t === 17 ? 'Enfermedad grave: Vitalidad 9+ o CrCo 30.' : t === 18 ? 'Enfermedad crítica: Vitalidad 12+ o CrCo 35.' : 'Enfermedad terminal: necesita CrCo 40 para sobrevivir.';
+  return t <= 8 ? 'En cama durante una semana.' : t <= 14 ? 'En cama durante un mes.' : t === 15 ? 'Enfermedad menor. Tirada de Vitalidad 3+ o CrCo 20 para sobrevivir.' : t === 16 ? 'Enfermedad seria. Tirada de Vitalidad 6+ o CrCo 25 para sobrevivir.'
+    : t === 17 ? 'Enfermedad grave. Tirada de Vitalidad 9+ o CrCo 30 para sobrevivir.' : t === 18 ? 'Enfermedad crítica. Tirada de Vitalidad 12+ o CrCo 35 para sobrevivir.' : 'Enfermedad terminal. Necesita de CrCo 40 para sobrevivir.';
 }
 
 /* what the crisis total asks to survive: { vit, crco } (vit null: only Creo Corpus helps) */
@@ -134,9 +142,9 @@ async function registra(id, anio, t, elige) {
   // who survives a crisis rests the rest of the season: the winter is written as rest if it has no activity yet
   if (ok && ap.crisis) {
     const docId = id + '--' + anio + '-4';
-    if (S.av[docId]) toast('Tiene una actividad ese invierno; tras la crisis debería descansar el resto de la estación.');
+    if (S.av[docId]) toast('Tiene una actividad ese invierno. Un personaje que sobreviva a una crisis tendrá que descansar el resto de la estación para recuperarse completamente, por lo que no podrá realizar ninguna otra actividad.');
     else {
-      const doc = stamp({ pj: id, anio: anio, est: 4, tipo: 'Otro', actividad: 'Descanso: se recupera de una crisis de envejecimiento', reparto: [], nota: 'Quien sobrevive a una crisis descansa el resto de la estación, sin otra actividad.', descanso: true }, true);
+      const doc = stamp({ pj: id, anio: anio, est: 4, tipo: 'Otro', actividad: 'Descanso: se recupera de una crisis de envejecimiento', reparto: [], nota: 'Un personaje que sobreviva a una crisis tendrá que descansar el resto de la estación para recuperarse completamente, por lo que no podrá realizar ninguna otra actividad.', descanso: true }, true);
       if (await dbWrite(() => S.db.doc('avance/' + docId).set(doc), null)) localPut('av', docId, doc);
     }
   }
@@ -157,7 +165,7 @@ async function deshace(id, anio) {
    a botched doctor takes 3 off). The Virtues that change the ageing roll do not apply here. */
 function supervivencia(p, e) {
   const req = e.crisis.req, box = h('div', { class: 'env-sup' });
-  if (!req) { box.appendChild(h('p', { class: 'fh', text: 'Sin enfermedad: basta descansar. Quien sobrevive a una crisis descansa el resto de la estación sin otra actividad.' })); return box; }
+  if (!req) { box.appendChild(h('p', { class: 'fh', text: 'Un personaje que sobreviva a una crisis tendrá que descansar el resto de la estación para recuperarse completamente, por lo que no podrá realizar ninguna otra actividad.' })); return box; }
   const medicos = pjsSorted(true).filter(x => x._id !== p._id).map(x => ({ p: x, med: traitLevel(calc(x, entriesOf(x._id)), 'Medicina').lv })).filter(x => x.med >= 1);
   const doc = h('select', { 'aria-label': 'Médico' }, [h('option', { value: '', text: 'Sin médico' })].concat(medicos.map(x => h('option', { value: x.p._id, text: x.p.nombre + ' (Medicina ' + x.med + ')' }))));
   const pifia = h('input', { type: 'checkbox', 'aria-label': 'El médico pifió' });
@@ -177,7 +185,7 @@ function supervivencia(p, e) {
     out.textContent = txt + 'Vitalidad: ' + d.v + ' + ' + v + (bono ? ' ' + (bono > 0 ? '+ ' : '− ') + Math.abs(bono) : '') + ' = ' + t + ' contra ' + req.vit + ': ' + (ok ? 'sobrevive' : 'no basta; solo un hechizo de Creo Corpus ' + req.crco + ' lo salva') + '.';
     destello(go, 'dado');
   });
-  box.appendChild(h('p', { class: 'fh', text: 'Para sobrevivir: Vitalidad ' + (req.vit != null ? req.vit + '+' : '—') + ' o Creo Corpus ' + req.crco + ' (ritual momentáneo; con magnitud 6 o más, nivel 30+, el hechizo da Informidad a quien lo recibe). Quien sobrevive descansa el resto de la estación.' }));
+  TXT_CRISIS.forEach(t => box.appendChild(h('p', { class: 'fh', text: t })));
   box.appendChild(h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Médico: ', doc]), h('label', { class: 'fh' }, [pifia, ' pifió']), go]));
   box.appendChild(out);
   return box;
@@ -191,7 +199,8 @@ function openEnvejecimiento(anio) {
   function draw() {
     body.replaceChildren();
     const L = lista();
-    body.appendChild(h('p', { class: 'fh', text: 'Invierno de ' + anio + '. Tiran los personajes que cumplen 35 años o más ese año, o con un Ritual de Longevidad. Total = dado de estrés (sin pifia) + edad/10 hacia arriba + Condiciones de Vida − Ritual de Longevidad.' }));
+    body.appendChild(h('p', { class: 'fh', text: 'Invierno de ' + anio + '.' }));
+    TXT_ENV.forEach(t => body.appendChild(h('p', { class: 'fh', text: t })));
     if (!L.length) { body.appendChild(h('p', { class: 'note', text: 'Nadie tira este invierno (hace falta la fecha de nacimiento en la ficha).' })); return; }
     L.forEach(p => body.appendChild(fila(p)));
   }
@@ -202,7 +211,7 @@ function openEnvejecimiento(anio) {
     if (decrepitud(p) >= 4) row.appendChild(h('p', { class: 'warn', text: decrepitudTxt(decrepitud(p)) }));
     if (e) {
       row.appendChild(h('p', { text: 'Dado ' + e.die + ' + edad ' + Math.ceil(e.edad / 10) + ' ' + sg(e.mod) + (e.rit ? ' − ' + e.rit : '') + ' = ' + e.total + '. ' + e.res + (e.seg ? ' Segunda tirada (Envejecimiento Rápido): dado ' + e.seg.die + ' = ' + e.seg.total + '. ' + e.seg.res : '') + (e.puntos && e.puntos.length ? ' (' + e.puntos.join(', ') + (e.bajan && e.bajan.length ? '; baja ' + e.bajan.join(', ') : '') + ')' : '') }));
-      if (e.crisis) row.appendChild(h('p', { class: 'warn', text: 'Crisis: dado ' + e.crisis.dado + ' + edad + Decrepitud ' + e.crisis.dec + ' = ' + e.crisis.total + '. ' + e.crisis.txt + (e.crisis.muere ? ' Decrepitud 5: muere.' : '') + ' El Ritual de Longevidad se agota; si sobrevive, descansa el resto de la estación.' + (crcoDeCrisis(e.crisis.total) ? ' Un magus puede posponer la crisis o resolverla con un ritual Momentáneo de Creo Corpus de nivel ' + crcoDeCrisis(e.crisis.total) + (informidadCrCo(crcoDeCrisis(e.crisis.total)) ? ' (de sexta magnitud o más: da Puntos de Informidad)' : '') + '. Las Virtudes que mejoran el envejecimiento no ayudan a sobrevivir.' : '') }));
+      if (e.crisis) row.appendChild(h('p', { class: 'warn', text: 'Crisis: dado ' + e.crisis.dado + ' + edad + Decrepitud ' + e.crisis.dec + ' = ' + e.crisis.total + '. ' + e.crisis.txt + (e.crisis.muere ? ' ' + decrepitudTxt(5) : '') + ' Cuando suceda la crisis, el ritual asegurará la supervivencia del personaje, pero su poder se agotará y tendrá que realizar de nuevo el ritual (ver página 160).' + (crcoDeCrisis(e.crisis.total) ? ' La magia de Creo Corpus puede posponer una crisis o resolverla si se lanza como un ritual Momentáneo (nivel ' + crcoDeCrisis(e.crisis.total) + ').' + (informidadCrCo(crcoDeCrisis(e.crisis.total)) ? ' La magia necesaria para resolver una enfermedad grave, o peor, provocada por una crisis, será lo suficientemente poderosa como para provocar Informidad (ya que tendrá una magnitud de 6 o más).' : '') : '') + ' Las Virtudes que afectan a las tiradas de envejecimiento no afectan a las tiradas de supervivencia de una crisis.' }));
       if (e.crisis && e.crisis.req !== undefined) row.appendChild(supervivencia(p, e));
       if (canWrite() && S.owner === true) row.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', onclick: async () => { if (await deshace(id, anio)) draw(); } }, 'Deshacer y volver a tirar')));
       return row;
