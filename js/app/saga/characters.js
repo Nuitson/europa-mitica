@@ -560,7 +560,9 @@ function sheetArts(pj, c, id) {
   // the same, without the mouse: a Technique and a Form, and the guide up to what the table says
   const gT = h('select', { 'aria-label': 'Técnica' }, ARTS_T.map(a => h('option', { value: a, text: a }))), gF = h('select', { 'aria-label': 'Forma' }, ARTS_F.map(a => h('option', { value: a, text: a })));
   const gB = h('button', { type: 'button', class: 'btn ghost', onclick: () => { const t = gT.value, f = gF.value; const v = cellVal(t, f); guiaDeCasilla(t, f, v, mode === 'Espontáneo', pj, c, id); } }, 'Qué efectos llegan');
-  const gBox = h('div', { class: 'sh-esp fx' }, [h('span', { class: 'fl', text: 'Guía' }), gT, gF, gB]);
+  // the spell generator, with this Technique and Form and what the magus reaches (formulaic and spontaneous)
+  const gD = h('button', { type: 'button', class: 'btn ghost', onclick: () => abreGenerador(id, pj, c, { tec: gT.value, forma: gF.value }) }, 'Diseñar un hechizo');
+  const gBox = h('div', { class: 'sh-esp fx' }, [h('span', { class: 'fl', text: 'Guía' }), gT, gF, gB, gD]);
   sec.appendChild(gBox);
   let cellVal = () => 0;
   if (visBox) sec.appendChild(visBox);
