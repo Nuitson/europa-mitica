@@ -7,10 +7,13 @@
      magnitud hasta el nivel 5, 5 a partir de ahí). Se puede rellenar «paso a paso» o en un «formulario» con todo a la vista.
      No tiene maestría: un hechizo nuevo la empieza en 0.
    o: { tec, forma, totales(t, f) → { form, esp, espSin } | null, quien (nombre del personaje), alAnadir(x) → true si se guardó,
-        textoAnadir, master } */
+        textoAnadir, master, pjId (el mago que sale elegido para «Añadir a los proyectos del mago») }
+   «Añadir a los proyectos del mago» (si hay una saga abierta con magos y se puede escribir) guarda el diseño como proyecto del
+   mago elegido: un objetivo «Inventar un hechizo» con el hechizo entero (saga/proyectos.js). */
 import { destello } from './efectos.js';
 import { ABBR, ARTS_F, ARTS_T, artChip, h, load, norm, store } from './base.js';
 import { openModal, toast } from './saga/core.js';
+import { anadirProyecto, magosProyecto } from './saga/proyectos.js';
 import { ALCANCES, basesDe, DURACIONES, ETQ, ETQ_TODAS, etiquetas, grupoDe, guiaDe, magsMax, nivelDe, OBJETIVOS, SOLO_RITUAL } from './guias.js';
 
 const sg = n => (n > 0 ? '+' : n < 0 ? '−' : '±') + Math.abs(n);
@@ -225,6 +228,11 @@ function openGenerador(o) {
   const sigue = h('button', { type: 'button', class: 'btn' }, 'Siguiente');
   const anadir = h('button', { type: 'button', class: 'btn' }, o.textoAnadir || 'Añadir el hechizo');
   const copia = h('button', { type: 'button', class: 'btn ghost' }, 'Copiar');
+  // the magus's projects: a magus to choose (the one whose sheet opened the generator, if he is one) and the button
+  const magos = magosProyecto();
+  const magoS = magos.length ? h('select', { 'aria-label': 'Mago del proyecto', title: 'El mago a cuyos proyectos se añade' }, magos.map(([id, n]) => h('option', { value: id, text: n, selected: id === o.pjId ? true : null }))) : null;
+  const proy = magos.length ? h('button', { type: 'button', class: 'btn ghost' }, 'Añadir a los proyectos del mago') : null;
+  const proyBox = magos.length ? h('span', { class: 'gn-proy' }, [magoS, proy]) : null;
   const valido = () => !!(g.tec && g.forma && g.base != null && g.n.trim());
   const pasoOk = i => i === 0 ? !!(g.tec && g.forma) : i === 1 ? g.base != null : true;
   function ok() {
@@ -234,6 +242,7 @@ function openGenerador(o) {
     anadir.hidden = copia.hidden = modo === 'pasos' && paso < secs.length - 1;
     anadir.hidden = anadir.hidden || !o.alAnadir;
     anadir.disabled = copia.disabled = !valido();
+    if (proyBox) { proyBox.hidden = copia.hidden; proy.disabled = !valido(); }
   }
   function vista() {
     modoS.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === modo)));
@@ -262,6 +271,14 @@ function openGenerador(o) {
     toast('Hechizo «' + g.n.trim() + '» añadido.');
     close();
   });
+  if (proy) proy.addEventListener('click', async () => {
+    if (!valido()) return;
+    proy.disabled = true;
+    const r = await anadirProyecto(magoS.value, 'hechizo', hechizo());
+    if (!r) { proy.disabled = false; return; }
+    destello(proy, 'hechizo');
+    close();
+  });
   copia.addEventListener('click', async () => {
     const x = hechizo();
     const t = x.n + ' (' + x.tec + ' ' + x.forma + ' ' + x.nivel + ')\nAlcance ' + x.alc + ' · Duración ' + x.dur + ' · Objetivo ' + x.obj + (x.nota ? '\nComplejidad: ' + x.nota : '') + (x.desc ? '\n' + x.desc : '');
@@ -269,10 +286,10 @@ function openGenerador(o) {
   });
   const sinGuardar = () => (g.n.trim() || g.desc.trim() || g.base != null) && !cerrando ? 'Hay un hechizo a medias: si cierras, se pierde.' : '';
   let cerrando = false;
-  const close = openModal('Diseñar un hechizo', [body], [atras, sigue, copia, anadir], sinGuardar);
+  const close = openModal('Diseñar un hechizo', [body], [atras, sigue, copia, proyBox, anadir].filter(Boolean), sinGuardar);
   const card = document.querySelector('.modal-card');
   if (card) card.classList.add('gn-card');
   drawEfecto(); drawRes(); vista();
 }
 
-export { openGenerador, openGuiaRapida };
+export { baseTxt, fichasDeEfectos, openGenerador, openGuiaRapida };

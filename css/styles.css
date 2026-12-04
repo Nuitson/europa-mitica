@@ -2123,6 +2123,15 @@ img.zoom:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .gn-paso { margin: 0; font: 500 12.5px/1.3 var(--f-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
 .gn-res { border: 1px solid var(--rule-2); border-radius: 8px; padding: 10px 14px; background: var(--card); box-shadow: 0 -8px 12px -6px rgba(0,0,0,.45); position: sticky; bottom: 0; }
 .modal-f [hidden] { display: none !important; }
+.ob-tipos { display: grid; gap: 6px; }
+.gn-s label.ob-tipo { align-items: flex-start; }
+.gn-s label.ob-tipo input[type=radio] { flex: 0 0 auto; width: auto; height: auto; min-height: 0; margin: 4px 2px 0 0; padding: 0; }
+.ob-tipo small { display: inline; }
+.ob-fym { display: grid; gap: 2px; max-height: 220px; overflow-y: auto; border: 1px solid var(--rule-2); border-radius: 6px; padding: 6px 10px; background: var(--card); }
+.gn-s .ob-fym label.chk { font-size: 15px; }
+.ob-fym label.on b { color: var(--blood-ink); }
+.gn-proy { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.gn-proy select { font: 400 15px/1.3 var(--f-body); color: var(--ink); background: var(--card); border: 1px solid var(--rule-2); border-radius: 6px; padding: 6px 8px; max-width: 16em; }
 .gn-niv { display: flex; gap: 12px; align-items: baseline; }
 .gn-niv b { font: 400 30px/1.1 var(--f-head); color: var(--blood-ink); }
 .gn-calc, .gn-puede { margin: 4px 0 0; font-size: 15.5px; }

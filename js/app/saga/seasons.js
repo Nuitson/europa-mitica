@@ -209,7 +209,7 @@ function openXpEditor(pjId, anio, est, pre) {
   if (!d.reparto || !d.reparto.length) d.reparto = [{ r: '', px: '', _in: '', _raw: true }];
   const base = calc(pj, entriesOf(pjId), origId);
   // the season's lab work: learning from texts, inventing, deciphering, translating (labwork.js)
-  const lab = labPanel(pjId, pj, base, existing ? origId : null, existing);
+  const lab = labPanel(pjId, pj, base, existing ? origId : null, existing ? null : pre);
   const affOn = name => { const a = artOf(name); return a ? base.fx.af.art.has(a) : base.fx.af.hab.has(tkey(name)); };
   // Distracciones duraderas: por cada mes completo perdido, un tercio menos del total (fracciones hacia arriba)
   const perdidos = () => Math.max(0, Math.min(3, Number(d.meses) || 0));

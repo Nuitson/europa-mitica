@@ -28,6 +28,8 @@ function viewDoc(doc, sheetId, anchor, keepY) {
   ]);
   page.appendChild(meta);
   if (doc.blurb) page.appendChild(h('p', { class: 'doc-blurb', text: doc.blurb }));
+  // the item guide opens the enchanted-item generator (loaded on demand: objetos.js)
+  if (doc.id === 'guia-creacion-objetos') page.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn', onclick: () => import('./objetos.js').then(m => m.openObjeto({})) }, 'Diseñar un objeto mágico')]));
   if (doc.sheets.length > 1) {
     const tabs = h('div', { class: 'tabs', role: 'navigation', 'aria-label': 'Pestañas de ' + doc.title });
     doc.sheets.forEach(s => {
