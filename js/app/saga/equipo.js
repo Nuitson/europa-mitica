@@ -5,6 +5,7 @@
 import { ARTS, artVar, h, norm } from '../base.js';
 import { S, tkey } from './state.js';
 import { dbWrite, field, localPut, openModal, stamp } from './core.js';
+import { efectosDe } from './virtudesjuego.js';
 import { calc, canWrite, entriesOf, estadoFisico, habLevel, numv, pjCar, sgn } from './rules.js';
 
 /* ---------- the tables */
@@ -70,7 +71,6 @@ function limpio(eq) {
    weapon; Defence = Quickness + Ability + weapon (+ the shield, with Single Weapon); Damage = Strength + weapon;
    Soak = Stamina + armour's Protection (+3 with Tough). Encumbrance = Burden of the total load − Strength (when positive). */
 const PUNOS = { t: 'Sin armas', n: '', hab: 'Pelea', ini: 0, ata: 0, def: 0, dan: 0, alc: '', fue: null, peso: 0 };
-const esDuro = pj => (pj.virtudes || []).some(x => x && (tkey(x.en || '') === 'tough' || tkey(x.n || '') === 'duro'));
 function combate(pj, c, eq) {
   eq = eq || equipoDe(pj);
   c = c || calc(pj, []);
@@ -78,14 +78,14 @@ function combate(pj, c, eq) {
   const peso = eq.armas.reduce((s, w) => s + w.peso, 0) + (eq.escudo ? eq.escudo.peso : 0) + (eq.armadura ? eq.armadura.peso : 0)
     + eq.mochila.reduce((s, x) => s + x.peso * x.cant, 0);
   const sob = sobrecarga(peso), carga = Math.max(0, sob - Math.max(0, F('Fuerza')));
-  const duro = esDuro(pj), prot = eq.armadura ? eq.armadura.prot : 0;
+  const ef = efectosDe(pj), prot = eq.armadura ? eq.armadura.prot : 0;
   const fila = w => {
     const hab = habLevel(c, w.hab), conEscudo = !!eq.escudo && w.hab === 'Un arma';
     return { w: w, hab: hab, escudo: conEscudo ? eq.escudo.def : 0, falta: w.fue != null && F('Fuerza') < w.fue ? w.fue - F('Fuerza') : 0,
-      ini: F('Rapidez') + w.ini - carga, ata: F('Destreza') + hab + w.ata, def: F('Rapidez') + hab + w.def + (conEscudo ? eq.escudo.def : 0), dan: F('Fuerza') + w.dan };
+      ini: F('Rapidez') + w.ini - carga + ef.ini, ata: F('Destreza') + hab + w.ata + ef.ata, def: F('Rapidez') + hab + w.def + (conEscudo ? eq.escudo.def : 0) + ef.def, dan: F('Fuerza') + w.dan + ef.dan };
   };
   const armas = eq.armas.map(fila);
-  return { peso, sob, carga, prot, duro, soak: F('Vitalidad') + prot + (duro ? 3 : 0), armas, mano: armas[eq.enUso] || fila(PUNOS), car: F };
+  return { peso, sob, carga, prot, ef, soak: F('Vitalidad') + prot + ef.ag, armas, mano: armas[eq.enUso] || fila(PUNOS), car: F };
 }
 
 /* ---------- saving */
@@ -299,11 +299,11 @@ function viewEquipo(content, pj, id, opts) {
   const e = estadoFisico(pj);
   const stat = (l, v, s, cls) => h('div', { class: 'eq-stat' + (cls ? ' ' + cls : '') }, [h('span', { text: l }), h('b', { text: v }), s ? h('small', { text: s }) : null]);
   const stats = h('div', { class: 'eq-statblock', 'aria-label': 'Totales de combate' }, [
-    stat('Iniciativa', fig(m.ini), 'Rap ' + fig(cb.car('Rapidez')) + (w.ini ? ' · arma ' + fig(w.ini) : '') + (cb.carga ? ' · carga −' + cb.carga : '')),
-    stat('Ataque', fig(m.ata), 'Des ' + fig(cb.car('Destreza')) + ' · ' + w.hab + ' ' + m.hab + (w.ata ? ' · arma ' + fig(w.ata) : '')),
-    stat('Defensa', fig(m.def), 'Rap ' + fig(cb.car('Rapidez')) + ' · ' + w.hab + ' ' + m.hab + (w.def ? ' · arma ' + fig(w.def) : '') + (m.escudo ? ' · escudo +' + m.escudo : '')),
-    stat('Daño', fig(m.dan), 'Fue ' + fig(cb.car('Fuerza')) + (w.dan ? ' · arma ' + fig(w.dan) : '')),
-    stat('Absorción', fig(cb.soak), 'Vit ' + fig(cb.car('Vitalidad')) + (cb.prot ? ' · armadura +' + cb.prot : '') + (cb.duro ? ' · Duro +3' : '')),
+    stat('Iniciativa', fig(m.ini), 'Rap ' + fig(cb.car('Rapidez')) + (w.ini ? ' · arma ' + fig(w.ini) : '') + (cb.carga ? ' · carga −' + cb.carga : '') + (cb.ef.ini ? ' · virtudes ' + sgn(cb.ef.ini) : '')),
+    stat('Ataque', fig(m.ata), 'Des ' + fig(cb.car('Destreza')) + ' · ' + w.hab + ' ' + m.hab + (w.ata ? ' · arma ' + fig(w.ata) : '') + (cb.ef.ata ? ' · virtudes ' + sgn(cb.ef.ata) : '')),
+    stat('Defensa', fig(m.def), 'Rap ' + fig(cb.car('Rapidez')) + ' · ' + w.hab + ' ' + m.hab + (w.def ? ' · arma ' + fig(w.def) : '') + (m.escudo ? ' · escudo +' + m.escudo : '') + (cb.ef.def ? ' · virtudes ' + sgn(cb.ef.def) : '')),
+    stat('Daño', fig(m.dan), 'Fue ' + fig(cb.car('Fuerza')) + (w.dan ? ' · arma ' + fig(w.dan) : '') + (cb.ef.dan ? ' · virtudes ' + sgn(cb.ef.dan) : '')),
+    stat('Absorción', fig(cb.soak), 'Vit ' + fig(cb.car('Vitalidad')) + (cb.prot ? ' · armadura +' + cb.prot : '') + (cb.ef.ag ? ' · virtudes ' + sgn(cb.ef.ag) : '')),
     stat('Carga', String(cb.carga), 'peso ' + cb.peso + ' → sobrecarga ' + cb.sob + ' − Fue', cb.carga ? 'neg' : '')]);
   wrap.appendChild(h('section', { class: 'eq-pj', 'aria-labelledby': 'eq-h1' }, [h('h3', { id: 'eq-h1', class: 'sh-h', text: 'En uso' }), h('div', { class: 'eq-pj-in' }, [slots, stats]),
     h('p', { class: 'fh', text: 'Sin el dado. ' + (e.total ? 'Ahora tiene un malus de ' + sgn(e.total) + ' por heridas y fatiga (salvo a la absorción). ' : '') + (m.falta ? 'Le falta ' + m.falta + ' de Fuerza para esta arma. ' : '') + 'La carga resta a la Iniciativa y a las tiradas de fatiga.' })]));

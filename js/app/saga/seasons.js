@@ -1,5 +1,6 @@
 /* Estaciones: reparto de experiencia, vis y tesorería. */
 import { ABBR, artOf, ARTS, artVar, DOCS, esc, fmt, h, R, signed, toNum } from '../base.js';
+import { estudioTxt } from './virtudesjuego.js';
 import { page } from '../views.js';
 import { ABIL_STD, ACT_TIPOS, S, SEASONS, tkey } from './state.js';
 import { allSeen, confirmButton, datalist, dbWrite, field, inp, localDel, localPut, monogram, openModal, pjLink, pjsSorted, repChips, sagaChanged, sagaCrumbs, seasonPicker, sel, stamp, statusNote, sumRep, toast } from './core.js';
@@ -228,7 +229,7 @@ function openXpEditor(pjId, anio, est, pre) {
   const avisoHeridas = heridas ? h('p', { class: 'fh', style: 'color:var(--warn,#b8860b)', text: heridas.txt }) : null;
   const dl = datalist('dl-rasgos', ARTS.concat(base.hab.map(x => x.n), ['Informidad'], ...Object.values(ABIL_STD)));
   const hint = h('p', { class: 'fh' });
-  const setHint = () => { const t = ACT_TIPOS.find(x => x[0] === d.tipo); hint.textContent = t && t[1] ? 'PX de referencia: ' + t[1] : ''; hint.hidden = !hint.textContent; };
+  const setHint = () => { const t = ACT_TIPOS.find(x => x[0] === d.tipo); hint.textContent = ((t && t[1] ? 'PX de referencia: ' + t[1] : '') + ' ' + estudioTxt(pj, d.tipo)).trim(); hint.hidden = !hint.textContent; };
   const rows = h('div', { class: 'rep-rows' });
   const total = h('div', { class: 'rep-total' });
   const updTotal = () => { total.textContent = 'Total: ' + fmt(d.reparto.reduce((s, r) => s + (String(r.r || '').trim() ? effPx(r) : 0), 0)) + ' px' + (perdidos() ? ' (tras ' + perdidos() + (perdidos() === 1 ? ' mes perdido' : ' meses perdidos') + ')' : ''); aviso.textContent = avisoFuente(); aviso.hidden = !aviso.textContent; };

@@ -1,0 +1,149 @@
+/* Lo que las Virtudes y los Defectos hacen durante el juego (Reglas básicas, «Virtudes y Defectos», pp. 68-101).
+   Aquí solo está la lógica, sin pantalla (la ficha la pinta en virtudesficha.js), para que la importen las reglas sin ciclos.
+   Cada efecto se busca por el nombre de la Virtud o del Defecto en la ficha (el del compendio o el escrito a mano).
+   Una cifra puede ser:
+     - automática: se suma sola (Aguante, Tamaño, Ataque…);
+     - condicional (cond): solo en una situación que decide el narrador o el jugador (+3 a la vista…): se enseña como recordatorio;
+     - acción (acc): algo que se hace en la partida (Reflejos Rápidos, Reservas de Fuerza). */
+import { tkey } from './state.js';
+
+const sg = n => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n);
+
+/* [nombre normalizado (regex), efecto]. Campos: ag, ini, ata, def, dan (combate), tam, iniLanz, lanz (todos los lanzamientos),
+   penDiv (divide la Penetración), resiste, sinVejez, rapido, furia {ata, ag, def}, y los textos: t (qué hace), cond (cuándo) */
+const E = [
+  [/^duro$/, { ag: 3, t: 'Aguante +3.' }],
+  [/^berserker$/, { furia: { ata: 2, ag: 2, def: -2 }, cond: 'En estado berserker: Ataque +2, Aguante +2, Defensa −2; no puede retirarse ni dar cuartel. Entra con dado de estrés + Furioso, 9+ (6+ si lo busca al ser herido o herir a alguien).' }],
+  [/^constitucion-resistente$/, { resiste: true, t: 'Una penalización menos por pérdida de Fatiga y por heridas (nunca por debajo de 0).', cond: '+3 a las tiradas para resistir el dolor.' }],
+  [/^vigoroso$/, { cond: '+3 a todas las tiradas de Fatiga (no al lanzar hechizos).' }],
+  [/^obeso$/, { cond: '−1 a las tiradas para moverse rápido o con elegancia y −3 a las de Fatiga.' }],
+  [/^tullido$/, { ini: -1, ata: -1, def: -1, dan: -1, t: 'Combate −1 (Iniciativa, Ataque, Defensa y Daño).', cond: '−6 a moverse con rapidez o agilidad y −3 a Esquivar.' }],
+  [/^manco$/, { cond: '−3 o más a lo que normalmente requiere las dos manos (escalar, combatir…).' }],
+  [/^torpe$/, { cond: '−3 a las tiradas de destreza torpe y un dado extra de pifia con acciones de Destreza.' }],
+  [/^manos-temblorosas$/, { ata: -2, def: -2, t: 'Ataque y Defensa −2 (sujetar o blandir).', cond: 'Todas las tiradas de sujetar objetos, −2; un mago tira un dado de pifia extra al lanzar si saca un 0.' }],
+  [/^curacion-rapida$/, { cond: '+3 a las tiradas para recuperarse de las heridas.' }],
+  [/^constitucion-fragil$/, { cond: '−3 a las tiradas para recuperarse de heridas y enfermedades.' }],
+  [/^hechizos-rapidos$/, { iniLanz: 3, t: 'Iniciativa +3 al lanzar hechizos en combate.' }],
+  [/^grande$/, { tam: 1, t: 'Tamaño +1: las heridas suben cada 6 puntos.' }],
+  [/^pequeno$/, { tam: -1, t: 'Tamaño −1: las heridas suben cada 4 puntos.' }],
+  [/^enano$/, { tam: -2, t: 'Tamaño −2: las heridas suben cada 3 puntos. Además −1 en Fuerza y Vitalidad (hasta −6): ya debe estar en las Características.' }],
+  [/^sangre-de-gigantes$/, { tam: 2, t: 'Tamaño +2: las heridas suben cada 7 puntos. Además +1 en Fuerza y Vitalidad (hasta +6): ya debe estar en las Características.' }],
+  [/^vista-aguda$/, { cond: '+3 a las tiradas de vista (no a ataques con proyectiles).' }],
+  [/^oido-fino$/, { cond: '+3 a las tiradas de oído.' }],
+  [/^corto-de-vista$/, { cond: '−3 a las tiradas de vista, ataque y defensa incluidos.' }],
+  [/^duro-de-oido$/, { cond: '−3 a las tiradas de oído.' }],
+  [/^perspicaz$/, { cond: '+3 a resistir mentiras, confusión, ofuscación y subterfugio, mundanos o mágicos.' }],
+  [/^voluntad-de-hierro$/, { cond: '+3 a toda tirada de fuerza de voluntad.' }],
+  [/^mirada-penetrante$/, { cond: '+3 a las tiradas de intimidación (no afecta a hadas ni demonios).' }],
+  [/^erudito-del/, { cond: '+2 a cualquier actividad relacionada con su Conocimiento del Reino.' }],
+  [/^handicap-social$/, { cond: '−3 en las tiradas sociales apropiadas.' }],
+  [/^suerte$/, { cond: '+1 a +3 (lo decide el narrador) en las tiradas donde pese la suerte.' }],
+  [/^reservas-de-fuerza$/, { acc: 'Una vez al día, en apuros: +3 a la Fuerza efectiva mientras dure la acción; después, dos tiradas de Fatiga.' }],
+  [/^reflejos-rapidos$/, { acc: 'Ante una sorpresa: dado de estrés + Rapidez; con 3 o más reacciona por instinto (tú dices qué acción).', reflejos: true }],
+  // magia
+  [/^mudo$/, { lanzMago: -10, t: 'Un magus mudo lanza con −10 (se ignora con Magia Silenciosa).' }],
+  [/^magia-metodica$/, { cond: '+3 a los hechizos formulaicos si repite exactamente su método (gestos y voz).' }],
+  [/^magia-ciclica-positiva$/, { cond: '+3 a las Puntuaciones de Lanzamiento durante el periodo del ciclo (y al Laboratorio si cubre toda la estación).' }],
+  [/^magia-ciclica-negativa$/, { cond: '−3 a las Puntuaciones de Lanzamiento durante el periodo del ciclo (y al Laboratorio si cubre toda la estación).' }],
+  [/^magia-silenciosa$/, { cond: 'Voz tenue sin penalización y sin hablar solo −5; sin beneficio por voz firme (sí por voz atronadora). Dos veces: sin ninguna penalización.' }],
+  [/^magia-discreta$/, { cond: 'Sin penalización por no hacer gestos; sin beneficio por gestos normales (sí por exagerados).' }],
+  [/^hechizos-lentos$/, { cond: 'Tarda dos asaltos en lanzar hechizos formulaicos; los espontáneos también salvo lanzamiento rápido (un asalto).' }],
+  [/^estimulo-vital$/, { cond: 'Cada nivel de Fatiga gastado da +5 a la tirada de un hechizo formulaico (con riesgo de heridas si gasta más de los que tiene).' }],
+  [/^magia-espontanea-debil$/, { cond: 'Su Lanzamiento espontáneo siempre se divide entre cinco y el dado no se suma.' }],
+  [/^magia-espontanea-dificil$/, { cond: 'No lanza hechizos espontáneos sin cansarse.' }],
+  [/^magia-debil$/, { penDiv: 2, t: 'La Penetración de sus hechizos se divide entre dos (tras restar el nivel).' }],
+  [/^parma-magica-defectuosa$/, { cond: 'Su Parma Magica da la mitad de Resistencia Mágica contra una Forma concreta.' }],
+  [/^resistencia-magica-limitada$/, { cond: 'Sin bono de Forma a la Resistencia Mágica de una Forma concreta (y 0 si lo pillan sin la Parma Magica).' }],
+  // edad
+  [/^resistente-a-la-edad$/, { sinVejez: true, t: 'Los puntos de envejecimiento no bajan sus Características: solo suman Decrepitud.' }],
+  [/^envejecimiento-rapido$/, { rapido: true, t: 'Envejece al doble: su edad efectiva sube dos años por año y tira dos veces al año.' }],
+  // estudio
+  [/^lector-perceptivo$/, { libro: 3, t: 'Estudiando con libros, los trata como de 3 niveles más de Calidad.' }],
+  [/^bono-de-estudio$/, { cond: '+2 a la tirada al estudiar vis, o +2 a la Calidad de los textos que estudie (con el entorno que pide su puntuación del Arte).', visDado: 2, libroCond: 2 }],
+  [/^experimentador$/, { visDado: 3, t: '+3 a la tirada al estudiar con vis en bruto.' }],
+  [/^pedagogo$/, { escribe: 3, alumnos: 5, t: '+3 a la Calidad de los libros que escribe y +5 a los Totales de Avance de quien estudia con él.' }],
+  [/^estudiante-competente$/, { ense: 5, t: '+5 a su Total de Avance cuando alguien le enseña.' }],
+  [/^estudiante-mediocre$/, { ense: -3, libro: -3, t: '−3 a los Totales de Avance de enseñanza y de libros (mínimo 1).' }],
+  [/^estudiante-aplicado$/, { labTexto: 6, t: '+6 a los Totales de Laboratorio al trabajar con textos de laboratorio ajenos.' }],
+  [/^mal-estudiante$/, { labTexto: -6, t: '−6 a los Totales de Laboratorio al trabajar con textos de laboratorio ajenos.' }]
+];
+
+const clave = x => [tkey(x.n || ''), tkey(x.en || '')].filter(Boolean);
+const NUM = ['ag', 'ini', 'ata', 'def', 'dan', 'iniLanz', 'libro', 'libroCond', 'visDado', 'escribe', 'alumnos', 'ense', 'labTexto'];
+
+/* all the effects of a sheet: { it: [{ n, clase, t, cond, acc }], ag, ini, ata, def, dan, tam, iniLanz, lanz, … } */
+function efectosDe(pj) {
+  const r = { it: [], tam: null, penDiv: 1, resiste: false, sinVejez: false, rapido: false, reflejos: false, furia: false, tieneFuria: false, lanz: 0 };
+  NUM.forEach(k => { r[k] = 0; });
+  if (!pj) return r;
+  const mago = pj.tipo === 'Magus';
+  const lista = (pj.virtudes || []).map(x => ['virtud', x]).concat((pj.defectos || []).map(x => ['defecto', x]));
+  lista.forEach(([clase, x]) => {
+    if (!x || typeof x !== 'object') return;
+    const ks = clave(x);
+    const e = E.find(([re]) => ks.some(k => re.test(k)));
+    if (!e) return;
+    const f = e[1];
+    const nombre = String(x.n || x.en || '').trim() + (x.obj ? ' (' + x.obj + ')' : '');
+    r.it.push({ n: nombre, clase: clase, t: f.t || '', cond: f.cond || '', acc: f.acc || '' });
+    NUM.forEach(k => { if (f[k]) r[k] += f[k]; });
+    if (f.lanzMago && mago) r.lanz += f.lanzMago;
+    if (f.tam != null) r.tam = f.tam;
+    if (f.penDiv) r.penDiv = Math.max(r.penDiv, f.penDiv);
+    if (f.resiste) r.resiste = true;
+    if (f.sinVejez) r.sinVejez = true;
+    if (f.rapido) r.rapido = true;
+    if (f.reflejos) r.reflejos = true;
+    if (f.furia) {
+      r.tieneFuria = true;
+      if (pj.furia) { r.furia = true; r.ata += f.furia.ata; r.ag += f.furia.ag; r.def += f.furia.def; }
+    }
+  });
+  if (r.lanz < 0 && r.it.some(x => /^magia silenciosa/i.test(x.n))) r.lanz = 0; // Magia Silenciosa cancels the penalty of the mute
+  return r;
+}
+/* the size: set by a Virtue or Flaw of size when there is one; otherwise what is written on the sheet */
+function tamEf(pj) {
+  const e = efectosDe(pj);
+  return e.tam != null ? e.tam : Number(pj && pj.tam) || 0;
+}
+/* the penalty of wounds and fatigue after Constitución Resistente: one point less (never below 0) */
+function ajustaMalus(pj, pen) {
+  return pen < 0 && efectosDe(pj).resiste ? Math.min(0, pen + 1) : pen;
+}
+const hay = pj => efectosDe(pj).it.length > 0;
+/* what the virtues add to a season's activity, for the hint of the form: «Lector Perceptivo: +3 a la Calidad…» */
+function estudioTxt(pj, tipo) {
+  const e = efectosDe(pj), out = [];
+  const t = String(tipo || '');
+  const por = (re) => e.it.filter(x => re.test(tkey(x.n)));
+  if (/^Estudio: (summa|tractatus)/.test(t)) {
+    if (e.libro) out.push('libros: ' + sg(e.libro) + ' a la Calidad o al Total (' + e.it.filter(x => /lector|mediocre/.test(tkey(x.n))).map(x => x.n).join(', ') + ')');
+    if (e.libroCond) out.push('Bono de Estudio: +' + e.libroCond + ' a la Calidad si el entorno lo permite');
+  } else if (t === 'Estudio: vis') {
+    if (e.visDado) out.push(sg(e.visDado) + ' a la tirada (' + por(/experimentador|bono-de-estudio/).map(x => x.n).join(', ') + ')');
+  } else if (t === 'Enseñanza' || t === 'Entrenamiento') {
+    if (e.ense) out.push('como alumno ' + sg(e.ense) + ' a su Total (' + por(/estudiante/).map(x => x.n).join(', ') + ')');
+    if (e.alumnos) out.push('como maestro ' + sg(e.alumnos) + ' al Total del alumno (Pedagogo)');
+  } else if (/^Laboratorio: aprender/.test(t)) {
+    if (e.labTexto) out.push(sg(e.labTexto) + ' al Total de Laboratorio con textos ajenos (' + por(/estudiante-aplicado|mal-estudiante/).map(x => x.n).join(', ') + ')');
+  } else if (/^Escribir|^Copiar/.test(t)) {
+    if (e.escribe) out.push('Pedagogo: +' + e.escribe + ' a la Calidad del libro que escribe');
+  }
+  return out.length ? 'Por sus Virtudes y Defectos: ' + out.join('; ') + '.' : '';
+}
+/* the advancement total of a student: a teacher's Pedagogo, the student's Competente / Mediocre (min. 1 after a Mediocre) */
+function avanceEnsenado(alumno, maestro, px) {
+  const a = efectosDe(alumno), m = efectosDe(maestro);
+  let v = px + (a.ense > 0 ? a.ense : 0) + m.alumnos;
+  if (a.ense < 0) v = Math.max(1, v + a.ense);
+  return v;
+}
+/* the Total of a book: the reader's Lector Perceptivo (+3 to the Quality) and Estudiante Mediocre (−3, min. 1) */
+function avanceLibro(pj, px) {
+  const e = efectosDe(pj);
+  let v = px + (e.libro > 0 ? e.libro : 0);
+  if (e.libro < 0) v = Math.max(1, v + e.libro);
+  return v;
+}
+export { avanceEnsenado, avanceLibro, ajustaMalus, efectosDe, estudioTxt, hay, tamEf };

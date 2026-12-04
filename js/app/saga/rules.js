@@ -8,6 +8,7 @@ import { AFIN_POR, magiaFx, vdEffects, vdLabel, vdNest } from '../creation/rules
 import { spellCat, vdInfo } from '../info.js';
 import { castCar } from './homebrew.js';
 import { route } from '../main.js';
+import { ajustaMalus, tamEf } from './virtudesjuego.js';
 
 /* ---------- small helpers */
 const skey = (a, e) => Number(a) * 10 + Number(e);
@@ -138,10 +139,10 @@ function fatTrack(pj) {
 function estadoFisico(pj) {
   const hw = pj && pj.heridas && typeof pj.heridas === 'object' ? pj.heridas : {};
   const n = k => Math.max(0, Math.round(numv(hw[k])));
-  const her = HER.reduce((t, x) => t + (x[2] ? x[2] * n(x[0]) : 0), 0);
+  const her = ajustaMalus(pj, HER.reduce((t, x) => t + (x[2] ? x[2] * n(x[0]) : 0), 0));
   const tr = fatTrack(pj);
   const fl = Math.min(tr.length - 1, Math.max(0, Math.round(numv(pj && pj.fatiga))));
-  const fat = tr[fl].p || 0;
+  const fat = ajustaMalus(pj, tr[fl].p || 0);
   const fuera = n('muerto') ? 'Muerto' : n('incapacitado') ? 'Incapacitado: no puede actuar' : tr[fl].p === null ? 'Inconsciente' : '';
   return { her: her, fat: fat, total: her + fat, fl: fl, tr: tr, n: n, fuera: fuera };
 }
@@ -194,7 +195,7 @@ function formaBlock(pj, c, f) {
   const tam = numv(f.tam), r = 5 + tam;
   const sec = h('section', { class: 'sh-sec forma', 'aria-labelledby': 'sh-forma' }, [shHead('sh-forma', 'Forma de ' + f.n.toLowerCase())]);
   sec.appendChild(ledger('forma-st', [
-    { l: 'Tamaño', n: 'humano ' + sgn(numv(pj.tam)) + '; las heridas se cuentan con este tamaño', v: sgn(tam) },
+    { l: 'Tamaño', n: 'humano ' + sgn(tamEf(pj)) + '; las heridas se cuentan con este tamaño', v: sgn(tam) },
     { l: 'Absorción', n: ['Vitalidad ' + sgn(V)].concat(abs.map(x => x[0] + ' ' + sgn(numv(x[1])))).join(', '), v: sgn(soak) },
     { l: ab, n: 'su habilidad de combate', v: String(lv) }]));
   const m = malusOf(pj);

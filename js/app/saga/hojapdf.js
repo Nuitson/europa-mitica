@@ -13,6 +13,7 @@ import { abLvl, artLvl, calc, curSeason, entriesOf, habLevel, HER, malusOf, mana
 import { GENERO_TXT, vdLabel, vdNest } from '../creation/rules.js';
 import { combate, equipoDe, ropaTxt } from './equipo.js';
 import { spellCat } from '../info.js';
+import { tamEf } from './virtudesjuego.js';
 
 let CARGA = null;
 function cargar() {
@@ -196,7 +197,7 @@ function valores(J, pj, id) {
   const nac = parseInt(pj.nacimiento, 10);
   if (nac && ca >= nac) put(F.edad, ca - nac);
   put(F.nacimiento, pj.nacimiento);
-  put(F.tam, num(numv(pj.tam)));
+  put(F.tam, num(tamEf(pj)));
   put(F.confianza, pj.confianza != null && pj.confianza !== '' ? num(numv(pj.confianza)) : '');
   put(F.informidad, abLvl(c.inf) + (c.inf ? ' (' + fmt(c.inf) + ')' : ''));
   put(F.efEdad, pj.aparenta);
@@ -224,8 +225,8 @@ function valores(J, pj, id) {
   // page 2: Personality, Reputations, wounds, equipment
   filas(J.pers, (pj.personalidad || []).filter(t => t && String(t.n || '').trim()), (r, t) => { put(r[0], t.n); put(r[1], sgn(numv(t.v))); });
   filas(J.rep, c.hab.filter(x => x.xp > 0 && x.cat === 'Reputaciones'), (r, x) => { put(r[0], x.n); put(r[1], x.esp); put(r[2], abLvl(x.xp)); });
-  const rr = Math.max(1, 5 + numv(pj.tam)), rg = [[1, rr], [rr + 1, 2 * rr], [2 * rr + 1, 3 * rr], [3 * rr + 1, 4 * rr], [4 * rr + 1, null]];
-  put(F.heridas, 'Por daño, con Tamaño ' + num(numv(pj.tam)) + ': ' + HER.map(([, n, p], i) => n + ' ' + (rg[i][1] == null ? rg[i][0] + '+' : rg[i][0] + '–' + rg[i][1]) + (p ? ' (' + num(p) + ')' : '')).join(' · ') + '.');
+  const rr = Math.max(1, 5 + tamEf(pj)), rg = [[1, rr], [rr + 1, 2 * rr], [2 * rr + 1, 3 * rr], [3 * rr + 1, 4 * rr], [4 * rr + 1, null]];
+  put(F.heridas, 'Por daño, con Tamaño ' + num(tamEf(pj)) + ': ' + HER.map(([, n, p], i) => n + ' ' + (rg[i][1] == null ? rg[i][0] + '+' : rg[i][0] + '–' + rg[i][1]) + (p ? ' (' + num(p) + ')' : '')).join(' · ') + '.');
   // the Equipo tab (saga/equipo.js): weapons with their totals, armour, soak, load, and what else they carry
   const eq = equipoDe(pj), cb = combate(pj, c, eq), Fc = cb.car;
   if (J.armas) filas(J.armas, cb.armas, (r, a) => {

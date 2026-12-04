@@ -32,6 +32,8 @@ import { castCar, castCarTxt } from './homebrew.js';
 import { addSpell, spellDiseno, spellInfo, vdInfo } from '../info.js';
 import { openGenerador, openGuiaRapida } from '../generador.js';
 import { viewPresentacion } from './presentacion.js';
+import { tamEf, efectosDe } from './virtudesjuego.js';
+import { panelEfectos } from './virtudesficha.js';
 
 /* ---------- PERSONAJES */
 function viewCharacters() {
@@ -236,6 +238,8 @@ function pjFicha(content, pj, c, id) {
   rail.appendChild(sheetChars(pj, fa));
   rail.appendChild(sheetState(pj, c, id));
   rail.appendChild(sheetHurt(pj, id));
+  const efs = panelEfectos(pj, id);
+  if (efs) rail.appendChild(efs);
   const pers = sheetPers(pj);
   if (pers) rail.appendChild(pers);
   if (String(pj.cicatrices || '').trim()) rail.appendChild(h('section', { class: 'sh-sec s-cic', 'aria-label': 'Cicatrices del Crepúsculo' }, [shHead('sh-cic', 'Cicatrices del Crepúsculo'), h('p', { text: String(pj.cicatrices).trim() })]));
@@ -281,7 +285,7 @@ function sheetState(pj, c, id) {
   return sec;
 }
 function sheetHurt(pj, id) {
-  const fa = formaActiva(pj), tam = fa ? numv(fa.tam) : numv(pj.tam), r = Math.max(1, 5 + tam);
+  const fa = formaActiva(pj), tam = fa ? numv(fa.tam) : tamEf(pj), r = Math.max(1, 5 + tam);
   const can = canWrite() && !!id;
   let e = estadoFisico(pj);
   const sec = h('section', { class: 'sh-sec s-her', 'aria-labelledby': 'sh-her' }, [shHead('sh-her', 'Heridas y fatiga')]);
@@ -514,7 +518,7 @@ function sheetArts(pj, c, id) {
   const carT = t => numv(car[castCar(t)]); // Vitalidad, or with the homebrew rule the Technique's Characteristic
   const carNote = () => castCar('Creo') === 'Vitalidad' ? 'Vitalidad (' + sgn(numv(car['Vitalidad'])) + ')' : castCarTxt();
   const lv = a => artLvl(c.arts[a]) + manaArt(c, a);
-  const est = estadoFisico(pj), mal = est.total;
+  const est = estadoFisico(pj), mal = est.total, efC = efectosDe(pj);
   const ac = academic(c), canCer = ac.xp > 0;
   const sec = h('section', { class: 'sh-sec s-artes', 'aria-labelledby': 'sh-artes' });
   const seg = h('div', { class: 'cg-tools', role: 'group', 'aria-label': 'Totales que se muestran' });
@@ -598,9 +602,9 @@ function sheetArts(pj, c, id) {
     const mt = mtOf(), teo = teoOf();
     const imp = impBox && impioOn();
     const low = (t, f) => imp ? Math.min(lv(t), lv(f)) : 0;
-    const extra = lab ? int + mt + labAura : aura + cer + mal;
+    const extra = lab ? int + mt + labAura : aura + cer + mal + efC.lanz;
     const parts = (t, f) => [t + ' ' + lv(t), f + ' ' + lv(f)].concat(imp ? ['acto impío ' + low(t, f)] : []).concat(lab ? ['Inteligencia ' + sgn(int), teo + ' ' + mt, 'aura ' + sgn(labAura)].concat(labBonos(labDe(id), t, f).map(([l, v]) => l + ' ' + sgn(v)))
-      : [castCar(t) + ' ' + sgn(carT(t)), 'aura ' + sgn(aura)].concat(cer ? ['ceremonial ' + sgn(cer)] : [], mal ? ['malus ' + sgn(mal)] : [], esp && ESP.fat ? ['tirada ' + roll] : [])).join(' + ');
+      : [castCar(t) + ' ' + sgn(carT(t)), 'aura ' + sgn(aura)].concat(cer ? ['ceremonial ' + sgn(cer)] : [], mal ? ['malus ' + sgn(mal)] : [], efC.lanz ? ['virtudes ' + sgn(efC.lanz)] : [], esp && ESP.fat ? ['tirada ' + roll] : [])).join(' + ');
     const labB = (t, f) => lab ? labBonos(labDe(id), t, f).reduce((s, x) => s + x[1], 0) : 0;
     // voice, gestures and vis: on casting totals only, after dividing a spontaneous one. The vis counts only where its Art
     // is the Technique or the Form, and no more than the magus has of it
@@ -629,7 +633,7 @@ function sheetArts(pj, c, id) {
     if (oscBox) oscBox.hidden = !lab;
     tirIn.disabled = !ESP.fat;
     if (spend) spend.hidden = !ESP.fat;
-    const malTxt = mal ? ' + malus por heridas y fatiga (' + sgn(mal) + ')' : '';
+    const malTxt = (mal ? ' + malus por heridas y fatiga (' + sgn(mal) + ')' : '') + (efC.lanz ? ' + Defecto de la voz (' + sgn(efC.lanz) + ')' : '');
     const auraTxt = String(aura) === String(castAura(pj, c)) ? castAuraTxt(pj, c) : sgn(aura);
     note.textContent = lab
       ? 'Laboratorio: Técnica + Forma + Inteligencia (' + sgn(int) + ') + ' + teo + ' (' + mt + ') + aura de la alianza (' + (labA.reino !== 'magica' || labA.lore ? magiaAuraTxt(labA) : sagaAura()) + ')'

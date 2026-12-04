@@ -14,6 +14,7 @@ import { CHARS, S } from './state.js';
 import { dbWrite, field, inp, localDel, localPut, openModal, pjLink, pjsSorted, stamp, toast } from './core.js';
 import { abLvl, abCost, calc, canWrite, entriesOf, numv, traitLevel } from './rules.js';
 import { vidaDePj } from './alianzahojas.js';
+import { efectosDe } from './virtudesjuego.js';
 
 const d10 = () => { const r = new Uint32Array(1); crypto.getRandomValues(r); return r[0] % 10; };
 // stress die without a botch: a 1 rolls again and doubles; a 0 is a 10
@@ -66,16 +67,19 @@ function reparte(car, pts, lista) {
 }
 
 /* one roll: the die, the figures and what it gives. dado: a die to use (to correct it), or nothing to roll */
-function tira(pj, anio, dado) {
-  const env = envDe(pj), edad = edadEn(pj, anio), vida = (vidaDePj(pj) || { mod: 0 }).mod, rit = env.rit ? numv(env.rit.mod) : 0;
+function tira(pj, anio, dado, extra) {
+  const env = envDe(pj), ef = efectosDe(pj), edad = edadEn(pj, anio) + (ef.rapido ? (env.ex || 0) + (extra || 0) : 0), vida = (vidaDePj(pj) || { mod: 0 }).mod, rit = env.rit ? numv(env.rit.mod) : 0;
   const d = dado != null ? { v: Number(dado), caras: [Number(dado)] } : dadoEstres();
   let total = d.v + Math.ceil(edad / 10) + vida - rit;
   if (edad < 35 && total >= 10) total = 9;   // under 35, a longevity ritual only makes them look younger
-  return { die: d.v, caras: d.caras, edad: edad, mod: vida, rit: rit, total: total, res: resultado(total) };
+  const t = { die: d.v, caras: d.caras, edad: edad, mod: vida, rit: rit, total: total, res: resultado(total) };
+  // Envejecimiento Rápido: two rolls a year, the second with one more year of effective age (with a die set by hand, only the first)
+  if (ef.rapido && !extra && dado == null) t.seg = tira(pj, anio, null, 1);
+  return t;
 }
 
 /* what the roll does to the character, with the choices made (elige: Característica for the points of «any»; todos: for the Crisis's points) */
-function aplica(pj, t, elige) {
+function aplica1(pj, t, elige) {
   const env = envDe(pj), car = Object.assign({}, pj.car || {});
   let lista = t.res.puntos.slice(), crisis = null;
   if (t.res.cualquiera) lista = [elige || 'Vitalidad'];
@@ -83,7 +87,7 @@ function aplica(pj, t, elige) {
     const L = abLvl(env.tot), falta = Math.max(1, abCost(L + 1) - env.tot);
     lista = Array.from({ length: falta }, () => elige || 'Vitalidad');
   }
-  const r = reparte(car, env.pts || {}, lista);
+  const r = efectosDe(pj).sinVejez ? { car: car, pts: env.pts || {}, bajan: [] } : reparte(car, env.pts || {}, lista);   // Resistente a la Edad: only Decrepitud
   const tot = env.tot + lista.length;
   let rit = env.rit;
   if (t.res.crisis) {
@@ -91,7 +95,18 @@ function aplica(pj, t, elige) {
     crisis = { dado: dado, total: total, txt: crisisTxt(total), dec: dec, muere: dec >= 5, req: crisisReq(total) };
     rit = null;   // the longevity ritual is spent
   }
-  return { car: r.car, bajan: r.bajan, env: { pts: r.pts, tot: tot, rit: rit, hist: env.hist }, lista: lista, crisis: crisis };
+  return { car: r.car, bajan: r.bajan, env: { pts: r.pts, tot: tot, rit: rit, hist: env.hist, ex: env.ex }, lista: lista, crisis: crisis };
+}
+/* both rolls of a Rapid Ageing year, one after the other */
+function aplica(pj, t, elige) {
+  let r = aplica1(pj, t, elige);
+  if (t.seg) {
+    const b = aplica1(Object.assign({}, pj, { car: r.car, env: Object.assign({}, r.env) }), t.seg, elige);
+    b.lista = r.lista.concat(b.lista); b.bajan = r.bajan.concat(b.bajan); b.crisis = b.crisis || r.crisis;
+    r = b;
+  }
+  if (efectosDe(pj).rapido) r.env = Object.assign({}, r.env, { ex: (envDe(pj).ex || 0) + 1 });   // one more year of effective age
+  return r;
 }
 
 async function guardaPj(id, patch, msg) {
@@ -103,10 +118,11 @@ async function guardaPj(id, patch, msg) {
 /* the character's aging, as an entry of the history */
 async function registra(id, anio, t, elige) {
   const pj = S.pj[id], ap = aplica(pj, t, elige);
-  const antes = { car: pj.car || {}, env: { pts: envDe(pj).pts, tot: envDe(pj).tot, rit: envDe(pj).rit } };
-  const entrada = { a: anio, die: t.die, edad: t.edad, mod: t.mod, rit: t.rit, total: t.total, res: t.res.texto, puntos: ap.lista, bajan: ap.bajan, crisis: ap.crisis, antes: antes };
+  const antes = { car: pj.car || {}, env: { pts: envDe(pj).pts, tot: envDe(pj).tot, rit: envDe(pj).rit, ex: envDe(pj).ex || 0 } };
+  const entrada = { a: anio, die: t.die, edad: t.edad, mod: t.mod, rit: t.rit, total: t.total, res: t.res.texto, seg: t.seg ? { die: t.seg.die, edad: t.seg.edad, total: t.seg.total, res: t.seg.res.texto } : null, puntos: ap.lista, bajan: ap.bajan, crisis: ap.crisis, antes: antes };
   const patch = { car: ap.car, env: Object.assign({}, ap.env, { hist: envDe(pj).hist.filter(x => x.a !== anio).concat([entrada]) }) };
-  if (t.res.aparente && /^\d+$/.test(String(pj.aparenta || '').trim())) patch.aparenta = String(Number(pj.aparenta) + 1);
+  const mas = (t.res.aparente ? 1 : 0) + (t.seg && t.seg.res.aparente ? 1 : 0);
+  if (mas && /^\d+$/.test(String(pj.aparenta || '').trim())) patch.aparenta = String(Number(pj.aparenta) + mas);
   entrada.aparenta = pj.aparenta == null ? null : pj.aparenta;
   const ok = await guardaPj(id, patch, (pj.nombre || 'El personaje') + ': envejecimiento de ' + anio + ' guardado');
   // who survives a crisis rests the rest of the season: the winter is written as rest if it has no activity yet
@@ -175,10 +191,10 @@ function openEnvejecimiento(anio) {
   }
   function fila(p) {
     const id = p._id, e = hecho(p, anio), env = envDe(p), edad = edadEn(p, anio);
-    const cab = h('div', { class: 'env-h' }, [pjLink(id), h('span', { class: 'fh', text: edad + ' años · Condiciones de Vida ' + sg((vidaDePj(p) || { mod: 0 }).mod) + (env.rit ? ' · Ritual de Longevidad ' + sg(numv(env.rit.mod)) : '') + ' · Decrepitud ' + decrepitud(p) + ' (' + env.tot + ' puntos)' })]);
+    const cab = h('div', { class: 'env-h' }, [pjLink(id), h('span', { class: 'fh', text: edad + ' años' + (efectosDe(p).rapido ? ' (edad efectiva ' + (edad + (env.ex || 0)) + ', Envejecimiento Rápido)' : '') + (efectosDe(p).sinVejez ? ' · Resistente a la Edad: solo suma Decrepitud' : '') + ' · Condiciones de Vida ' + sg((vidaDePj(p) || { mod: 0 }).mod) + (env.rit ? ' · Ritual de Longevidad ' + sg(numv(env.rit.mod)) : '') + ' · Decrepitud ' + decrepitud(p) + ' (' + env.tot + ' puntos)' })]);
     const row = h('div', { class: 'env-row' + (e ? ' done' : '') }, [cab]);
     if (e) {
-      row.appendChild(h('p', { text: 'Dado ' + e.die + ' + edad ' + Math.ceil(e.edad / 10) + ' ' + sg(e.mod) + (e.rit ? ' − ' + e.rit : '') + ' = ' + e.total + '. ' + e.res + (e.puntos && e.puntos.length ? ' (' + e.puntos.join(', ') + (e.bajan && e.bajan.length ? '; baja ' + e.bajan.join(', ') : '') + ')' : '') }));
+      row.appendChild(h('p', { text: 'Dado ' + e.die + ' + edad ' + Math.ceil(e.edad / 10) + ' ' + sg(e.mod) + (e.rit ? ' − ' + e.rit : '') + ' = ' + e.total + '. ' + e.res + (e.seg ? ' Segunda tirada (Envejecimiento Rápido): dado ' + e.seg.die + ' = ' + e.seg.total + '. ' + e.seg.res : '') + (e.puntos && e.puntos.length ? ' (' + e.puntos.join(', ') + (e.bajan && e.bajan.length ? '; baja ' + e.bajan.join(', ') : '') + ')' : '') }));
       if (e.crisis) row.appendChild(h('p', { class: 'warn', text: 'Crisis: dado ' + e.crisis.dado + ' + edad + Decrepitud ' + e.crisis.dec + ' = ' + e.crisis.total + '. ' + e.crisis.txt + (e.crisis.muere ? ' Decrepitud 5: muere.' : '') + ' El Ritual de Longevidad se agota; si sobrevive, descansa el resto de la estación.' }));
       if (e.crisis && e.crisis.req !== undefined) row.appendChild(supervivencia(p, e));
       if (canWrite() && S.owner === true) row.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', onclick: async () => { if (await deshace(id, anio)) draw(); } }, 'Deshacer y volver a tirar')));
@@ -200,9 +216,9 @@ function openEnvejecimiento(anio) {
       destello(go, 'dado');
     });
     function muestra(t, pj2) {
-      out.replaceChildren(h('p', null, [h('b', { text: 'Dado ' + t.caras.join(' → ') + (t.caras.length > 1 ? ' = ' + t.die : '') + ' + edad ' + Math.ceil(t.edad / 10) + ' ' + sg(t.mod) + (t.rit ? ' − ' + t.rit : '') + ' = ' + t.total + '. ' }), ' ' + t.res.texto]));
+      out.replaceChildren(h('p', null, [h('b', { text: 'Dado ' + t.caras.join(' → ') + (t.caras.length > 1 ? ' = ' + t.die : '') + ' + edad ' + Math.ceil(t.edad / 10) + ' ' + sg(t.mod) + (t.rit ? ' − ' + t.rit : '') + ' = ' + t.total + '. ' }), ' ' + t.res.texto + (t.seg ? ' Segunda tirada (Envejecimiento Rápido): dado ' + t.seg.die + ', total ' + t.seg.total + '. ' + t.seg.res.texto : '')]));
       let elige = null;
-      if (t.res.cualquiera || t.res.crisis) {
+      if (t.res.cualquiera || t.res.crisis || (t.seg && (t.seg.res.cualquiera || t.seg.res.crisis))) {
         const car = pj2.car || {}, mejor = CHARS.slice().sort((a, b) => Math.abs(numv(car[b])) - Math.abs(numv(car[a])))[0];
         elige = mejor;
         out.appendChild(field('En qué Característica', h('select', { 'aria-label': 'Característica', onchange: ev => { elige = ev.target.value; } }, CHARS.map(k => h('option', { value: k, text: k + ' (' + sg(numv(car[k])) + ', ' + ((envDe(pj2).pts || {})[k] || 0) + ' puntos)', selected: k === mejor ? true : null })))));

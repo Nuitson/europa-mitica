@@ -10,6 +10,7 @@
    El dado lo tira la web al pulsar «Usar esta»; se abre el reparto ya rellenado y el máster lo puede cambiar o repetir.
    Los proyectos de los magos (saga/proyectos.js) son objetivos con el diseño entero (campo hechizo u objeto, proyecto: true). */
 import { ARTS, artOf, fmt, h } from '../base.js';
+import { avanceEnsenado, avanceLibro, efectosDe } from './virtudesjuego.js';
 import { ABIL_STD, CAT_OF, S, tkey } from './state.js';
 import { confirmButton, datalist, dbWrite, field, inp, localPut, openModal, pjLink, pjsSorted, sel, stamp, toast } from './core.js';
 import { abCost, abLvl, artCost, artLvl, calc, canWrite, curSeason, entriesOf, labTotal, newId, numv, pjCar, sagaAura, sname, traitLevel } from './rules.js';
@@ -102,7 +103,7 @@ function opciones(pjId, o, a, e) {
       if (l.tipo === 'Tractatus' && l.autor && first(l.autor) === first(pj.nombre)) return;
       const tipo = l.tipo === 'Tractatus' ? 'Estudio: tractatus' : 'Estudio: summa';
       if (l.tipo === 'Tractatus' && leido(pjId, l)) return;
-      let px = calid(numv(l.calidad));
+      let px = calid(avanceLibro(pj, numv(l.calidad)));
       if (l.tipo !== 'Tractatus') { const lim = costo(r, numv(l.nivel)) - pr.xp; if (lim <= 0) return; px = Math.min(px, lim); }
       if (px <= 0) return;
       add({ tipo: tipo, actividad: 'Estudiar «' + (l.n || l.tipo) + '»', reparto: [{ r: r, px: px }], px: px, ok: lee,
@@ -110,14 +111,14 @@ function opciones(pjId, o, a, e) {
     });
     if (arte) {
       const stock = visDe(r), pe = peonesDe(pr.lv);
-      if (stock >= pe) add({ tipo: 'Estudio: vis', actividad: 'Estudiar vis de ' + r, reparto: [{ r: r, px: 0 }], px: 5.5 + sagaAura(), dado: true, vis: { arte: r, peones: pe }, porque: 'Dado de estrés + aura ' + sagaAura() + '; gasta ' + pe + (pe === 1 ? ' peón' : ' peones') + ' (1 por cada 5 niveles; la reserva tiene ' + stock + ' de ' + r + '). Con un 0 en el dado hay pifia: ' + pe + (pe === 1 ? ' dado' : ' dados') + '. Se tira al usarla.' });
+      if (stock >= pe) add({ tipo: 'Estudio: vis', actividad: 'Estudiar vis de ' + r, reparto: [{ r: r, px: 0 }], px: 5.5 + sagaAura() + efectosDe(pj).visDado, dado: true, vis: { arte: r, peones: pe }, porque: 'Dado de estrés + aura ' + sagaAura() + '; gasta ' + pe + (pe === 1 ? ' peón' : ' peones') + ' (1 por cada 5 niveles; la reserva tiene ' + stock + ' de ' + r + '). Con un 0 en el dado hay pifia: ' + pe + (pe === 1 ? ' dado' : ' dados') + '. Se tira al usarla.' });
     }
     // teachers: another character with a higher score
     pjsSorted(false).filter(p => p._id !== pjId).forEach(p => {
       const cp = calc(p, entriesOf(p._id)), tp = traitLevel(cp, r);
       if (tp.lv <= pr.lv) return;
       const com = numv(pjCar(p).Comunicación), ens = traitLevel(cp, 'Enseñanza').lv, lim = costo(r, tp.lv) - pr.xp;
-      const ense = calid(Math.min(com + ens + 3 + 6, lim)), entr = calid(Math.min(tp.lv + 3, lim));
+      const ense = calid(Math.min(avanceEnsenado(pj, p, com + ens + 3 + 6), lim)), entr = calid(Math.min(avanceEnsenado(pj, p, tp.lv + 3), lim));
       if (ense > 0 && tp.lv >= (arte ? 5 : 2)) add({ tipo: 'Enseñanza', actividad: 'Aprender ' + r + ' con ' + p.nombre, reparto: [{ r: r, px: ense }], px: ense, porque: p.nombre + ' tiene ' + r + ' ' + tp.lv + '; enseña con Comunicación ' + com + ' + Enseñanza ' + ens + ' + 3, y +6 si es su único alumno' + (arte ? ' (un Arte hermético solo se enseña a un alumno)' : ' (+3 si son dos)') + '. Sin pasar de su nivel.' + nota });
       if (!arte && tp.lv >= 2 && entr > 0) add({ tipo: 'Entrenamiento', actividad: 'Entrenar ' + r + ' con ' + p.nombre, reparto: [{ r: r, px: entr }], px: entr, porque: p.nombre + ' tiene ' + r + ' ' + tp.lv + '; entrenar da su puntuación + 3, sin pasar de su nivel. Las Artes no se entrenan.' + nota });
     });

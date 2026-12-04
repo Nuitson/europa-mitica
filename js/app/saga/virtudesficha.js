@@ -1,0 +1,53 @@
+/* El panel «Efectos en juego» de la ficha: lo que sus Virtudes y Defectos suman o restan mientras se juega (virtudesjuego.js).
+   Lo automático ya está en las cifras (Aguante, Tamaño, combate…); lo condicional sale como recordatorio. */
+import { h } from '../base.js';
+import { S } from './state.js';
+import { canWrite, numv, pjCar, sgn } from './rules.js';
+import { dbWrite, localPut, stamp, toast } from './core.js';
+import { shHead } from './characters.js';
+import { dadoEstres } from './envejecimiento.js';
+import { efectosDe } from './virtudesjuego.js';
+
+function panelEfectos(pj, id) {
+  const ef = efectosDe(pj);
+  if (!ef.it.length) return null;
+  const sec = h('section', { class: 'sh-sec s-efectos', 'aria-labelledby': 'sh-efectos' }, [shHead('sh-efectos', 'Efectos en juego')]);
+  const auto = [];
+  if (ef.ag) auto.push('Aguante ' + sgn(ef.ag));
+  if (ef.ini) auto.push('Iniciativa ' + sgn(ef.ini));
+  if (ef.ata) auto.push('Ataque ' + sgn(ef.ata));
+  if (ef.def) auto.push('Defensa ' + sgn(ef.def));
+  if (ef.dan) auto.push('Daño ' + sgn(ef.dan));
+  if (ef.iniLanz) auto.push('Iniciativa al lanzar ' + sgn(ef.iniLanz));
+  if (ef.tam != null) auto.push('Tamaño ' + sgn(ef.tam));
+  if (ef.lanz) auto.push('Lanzamiento ' + sgn(ef.lanz));
+  if (ef.resiste) auto.push('un punto menos de malus por heridas y fatiga');
+  if (auto.length) sec.appendChild(h('p', { class: 'ef-auto', text: 'Ya sumado en las cifras: ' + auto.join(' · ') + '.' }));
+  const ul = h('ul', { class: 'ef-list' });
+  ef.it.forEach(x => ul.appendChild(h('li', { class: 'ef-' + x.clase }, [h('b', { text: x.n + ': ' }), x.t ? x.t + ' ' : '', x.cond ? h('i', { text: (x.t ? 'Además, ' : 'Si procede: ') + x.cond.charAt(0).toLowerCase() + x.cond.slice(1) }) : '', x.acc ? x.acc : ''])));
+  sec.appendChild(ul);
+  const acts = h('div', { class: 'actions' }), out = h('p', { class: 'fh', 'aria-live': 'polite' });
+  if (ef.tieneFuria && id && canWrite()) {
+    const chk = h('input', { type: 'checkbox', checked: pj.furia ? true : null, 'aria-label': 'En estado berserker' });
+    chk.addEventListener('change', async () => {
+      chk.disabled = true;
+      const patch = { furia: chk.checked };
+      const ok = await dbWrite(() => S.db.doc('personajes/' + id).update(stamp(patch)), chk.checked ? 'En estado berserker' : 'Se calma');
+      if (ok) localPut('pj', id, Object.assign({}, S.pj[id], patch)); else { chk.checked = !chk.checked; toast('No se pudo guardar.'); }
+      chk.disabled = false;
+    });
+    acts.appendChild(h('label', { class: 'chk' }, [chk, h('span', { text: 'En estado berserker (Ataque +2, Aguante +2, Defensa −2)' })]));
+  }
+  if (ef.reflejos) {
+    const b = h('button', { type: 'button', class: 'btn ghost' }, 'Reflejos Rápidos: tirar');
+    b.addEventListener('click', () => {
+      const d = dadoEstres(), rap = numv(pjCar(pj).Rapidez), t = d.v + rap;
+      out.textContent = 'Reflejos Rápidos: dado ' + d.caras.join(' → ') + (d.caras.length > 1 ? ' = ' + d.v : '') + ' + Rapidez ' + sgn(rap) + ' = ' + t + (t >= 3 ? ': reacciona por instinto (di qué acción eliges).' : ': no reacciona a tiempo.');
+    });
+    acts.appendChild(b);
+  }
+  if (acts.childNodes.length) sec.appendChild(acts);
+  sec.appendChild(out);
+  return sec;
+}
+export { panelEfectos };

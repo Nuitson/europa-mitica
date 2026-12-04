@@ -7,6 +7,7 @@
 import { AURA_TIPOS, auraNow, auraTxt, calc, canWrite, entriesOf, habLevel, numv, realmMod, sgn } from './rules.js';
 import { h, fmt } from '../base.js';
 import { S } from './state.js';
+import { efectosDe } from './virtudesjuego.js';
 import { dbWrite, field, inp, localPut, openModal, sel, stamp, toast } from './core.js';
 
 const REINO_NOM = { magica: 'mágico', divina: 'divino', feerica: 'feérico', infernal: 'infernal' };
@@ -17,7 +18,7 @@ function resistencias(pj, c, aura) {
   const out = [], parma = habLevel(c, 'Parma Mágica');
   if (parma > 0) {
     const mod = realmMod(aura.tipo, aura.nivel, 'magica');
-    out.push({ k: 'hermetica', n: 'Resistencia hermética (Parma Mágica ' + parma + ')', base: 5 * parma, mod: mod, total: 5 * parma + mod, nota: '5 × Parma Mágica, más el nivel de la Forma del hechizo que resiste.' });
+    out.push({ k: 'hermetica', n: 'Resistencia hermética (Parma Mágica ' + parma + ')', base: 5 * parma, mod: mod, total: 5 * parma + mod, nota: '5 × Parma Mágica, más el nivel de la Forma del hechizo que resiste.' + parmaNota(pj) });
   }
   const fe = Math.max(numv(pj.fe), numv(pj.reliquia));
   if (fe > 0) {
@@ -31,6 +32,8 @@ function resistencias(pj, c, aura) {
   }
   return out;
 }
+const sinAc = t => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const parmaNota = pj => { const n = efectosDe(pj).it.map(x => sinAc(x.n)); return (n.some(x => x.startsWith('parma magica defectuosa')) ? ' Parma Magica Defectuosa: contra su Forma concreta, solo la mitad.' : '') + (n.some(x => x.startsWith('resistencia magica limitada')) ? ' Resistencia Mágica Limitada: sin el bono de su Forma concreta.' : ''); };
 const penBase = (pj, c) => habLevel(c, 'Penetración') + numv(pj.penBono);
 
 /* a short summary for the sheet: [{ l, n, v }] */
@@ -83,8 +86,9 @@ function openResistencia(pjId) {
   }
   function calcP() {
     const m = modo.value, bono = penBase(tmp(), c), obj = numv(r.value);
-    const pen = m === 'hechizo' ? numv(a.value) - numv(b.value) + bono : m === 'poder' ? numv(a.value) - 5 * numv(b.value) + bono : numv(a.value) - numv(b.value) + bono;
-    res.textContent = !a.value && !b.value ? '' : 'Penetración ' + fmt(pen) + (obj ? ' contra Resistencia ' + obj + ': ' + (pen > obj ? 'atraviesa (sobran ' + fmt(pen - obj) + ').' : 'no atraviesa.') : '.') + (m === 'hechizo' ? ' El aura ya está en el Lanzamiento: no se resta otra vez.' : '');
+    const div = m === 'hechizo' ? efectosDe(pj).penDiv : 1;
+    const pen = m === 'hechizo' ? Math.floor((numv(a.value) - numv(b.value) + bono) / div) : m === 'poder' ? numv(a.value) - 5 * numv(b.value) + bono : numv(a.value) - numv(b.value) + bono;
+    res.textContent = !a.value && !b.value ? '' : 'Penetración ' + fmt(pen) + (obj ? ' contra Resistencia ' + obj + ': ' + (pen > obj ? 'atraviesa (sobran ' + fmt(pen - obj) + ').' : 'no atraviesa.') : '.') + (m === 'hechizo' ? ' El aura ya está en el Lanzamiento: no se resta otra vez.' + (div > 1 ? ' Magia Débil: la Penetración se divide entre ' + div + '.' : '') : '');
   }
   body.push(h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Calculadora de Penetración' }), h('div', { class: 'fld-row' }, [modo, la, lb, h('label', { class: 'fh' }, ['contra Resistencia ', r])]), res]));
   pinta();

@@ -12,6 +12,7 @@ import { combate as combatePj, equipoDe } from './equipo.js';
 import { dadoEstres } from './envejecimiento.js';
 import { tablasDesplegable } from './tablas.js';
 import { destello } from '../efectos.js';
+import { tamEf } from './virtudesjuego.js';
 
 const d10 = () => { const r = new Uint32Array(1); crypto.getRandomValues(r); return r[0] % 10; };
 const KEYS = ['ligera', 'media', 'grave', 'incapacitado', 'muerto'];   // as HER in rules.js (not read here at load: the modules import each other)
@@ -68,7 +69,7 @@ function aplicaRecup(pj, k, r) {
 }
 
 /* ---------------------------------------------------------------- the character's windows */
-const tamDe = pj => numv(pj.tam);
+const tamDe = pj => tamEf(pj);
 const soakDe = pj => { try { return combatePj(pj, calc(pj, entriesOf(pj._id || '')), equipoDe(pj)).soak; } catch (e) { return numv(pjCar(pj).Vitalidad); } };
 const conId = id => Object.assign({ _id: id }, S.pj[id]);
 
