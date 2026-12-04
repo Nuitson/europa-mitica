@@ -18,6 +18,7 @@ import { openXpEditor } from './seasons.js';
 import { destello } from '../efectos.js';
 import { first, txList } from './library.js';
 import { limiteActividad } from './combate.js';
+import { vdSobHab } from '../creation/rules.js';
 
 const TIPOS = [
   ['arte', 'Subir un Arte'], ['hab', 'Subir una Habilidad'], ['hechizo', 'Aprender o inventar un hechizo'], ['objeto', 'Crear un objeto encantado'],
@@ -65,6 +66,17 @@ function tiraVis(peones) {
 /* has this character already studied that tractatus? (a season of «Estudio: tractatus» whose activity names the book) */
 const leido = (pjId, l) => Object.values(S.av).some(x => x.pj === pjId && x.tipo === 'Estudio: tractatus' && l.n && String(x.actividad || '').toLowerCase().includes(String(l.n).toLowerCase()));
 
+/* is it a Supernatural Ability of this character? The standard list, one marked so on the sheet, or the one a supernatural Virtue
+   grants (Música encantada, Empatía animal, Fuerza de las bestias…: «Da la habilidad sobrenatural …» in the compendium) */
+const sinS = s => tkey(s).replace(/s$/, '');
+function esSobre(pj, c, nombre) {
+  if (!nombre) return false;
+  if ((CAT_OF[tkey(nombre)] || '') === 'Sobrenaturales') return true;
+  const x = (c.hab || []).find(a => tkey(a.n) === tkey(nombre));
+  if (x && x.cat === 'Sobrenaturales') return true;
+  return (Array.isArray(pj && pj.virtudes) ? pj.virtudes : []).some(v => { try { const n = vdSobHab(v, 'virtud'); return !!n && sinS(n) === sinS(nombre); } catch (e) { return false; } });
+}
+
 /* the covenant's stock of vis of an Art, in pawns */
 const visDe = arte => Object.values(S.vis).reduce((s, v) => s + (numv((v.v || {})[arte]) || 0), 0);
 
@@ -77,8 +89,8 @@ function opciones(pjId, o, a, e) {
     if (!r || pr.rasgo == null || pr.hecho) return out;
     const arte = !!artOf(r), tope = x => Math.max(0, Math.min(x, pr.falta));
     // Habilidades Sobrenaturales: a la calidad de la fuente se le resta el total de las que ya tiene y, si es mago, 15 o la suma de sus Artes
-    const sob = (CAT_OF[tkey(r)] || '') === 'Sobrenaturales';
-    const sumSob = sob ? c.hab.filter(x => (CAT_OF[tkey(x.n)] || '') === 'Sobrenaturales' && tkey(x.n) !== tkey(r)).reduce((s, x) => s + abLvl(x.xp || 0), 0) : 0;
+    const sob = !arte && esSobre(pj, c, r);
+    const sumSob = sob ? c.hab.filter(x => esSobre(pj, c, x.n) && tkey(x.n) !== tkey(r)).reduce((s, x) => s + abLvl(x.xp || 0), 0) : 0;
     const sumArt = sob ? ARTS.reduce((s, x) => s + artLvl(c.arts[x] || 0), 0) : 0;
     const pen = sob ? sumSob + (sumArt > 0 ? Math.max(15, sumArt) : 0) : 0;
     const calid = x => Math.max(0, x - pen);
@@ -153,7 +165,7 @@ function opciones(pjId, o, a, e) {
       const falta = [];
       if (traitLevel(c, 'Latín').lv < 3) falta.push('idioma del libro 3 (por ejemplo, Latín)');
       if ((arteL || !t) && traitLevel(c, 'Teoría Mágica').lv < 1) falta.push('Teoría Mágica 1 para libros de Artes o de Parma Magica');
-      if (t && !arteL && (CAT_OF[tkey(t)] || '') === 'Sobrenaturales' && lv < 1) falta.push(t + ' 1 (o el Conocimiento del Reino) para copiar un texto sobrenatural');
+      if (t && !arteL && esSobre(pj, c, t) && lv < 1) falta.push(t + ' 1 (o el Conocimiento del Reino) para copiar un texto sobrenatural');
       add({ tipo: 'Copiar un libro', actividad: 'Copiar ' + (t ? 'un libro de ' + t : 'un libro'), px: 40, ok: !falta.length, porque: 'Detallada: un tractatus por estación o 6 + Profesión: Escriba (' + escriba + ') = ' + (6 + escriba) + ' puntos para una summa; rápida: el triple, con un punto menos de calidad.' + (falta.length ? ' Saldría corrupta (inútil): falta ' + falta.join('; ') + '.' : ' Con tus competencias la copia sale exacta.') });
     }
   } else if (o.tipo === 'aprendiz') {
@@ -280,4 +292,4 @@ function panelMaestro(a, e) {
   return h('section', { class: 'obj-panel' }, [h('h3', { text: 'Objetivos y propuestas' }), ...filas]);
 }
 
-export { tiraVis, guarda, objetivosDe, opciones, panelMaestro, pjObjetivos, progreso };
+export { esSobre, tiraVis, guarda, objetivosDe, opciones, panelMaestro, pjObjetivos, progreso };
