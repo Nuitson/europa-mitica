@@ -393,13 +393,14 @@ function masterFormulas() {
 /* ---------- the scene aura */
 function masterAura() {
   const now = auraNow();
-  if (MST.tipo == null) { MST.tipo = now.tipo; MST.nivel = now.nivel; MST.lugar = now.escena ? now.lugar : ''; }
+  const raw = (S.estado && S.estado.escena) || null;   // the master edits what he set (the first aura), not the one that prevails now
+  if (MST.tipo == null) { MST.tipo = raw && now.escena ? raw.tipo : now.tipo; MST.nivel = raw && now.escena ? Number(raw.nivel) : now.nivel; MST.lugar = now.escena ? now.lugar : ''; const rv = raw && raw.rival; MST.rTipo = rv ? rv.tipo : ''; MST.rNivel = rv ? numv(rv.nivel) : 1; MST.prev = rv && rv.prevalece ? rv.prevalece : 'auto'; }
   const sec = h('section', { class: 'm-sec', 'aria-labelledby': 'm-aura-h' });
   sec.appendChild(h('h2', { class: 'm-h', id: 'm-aura-h', text: 'Aura de la escena' }));
   const nowP = h('p', { class: 'm-now' });
   const modNow = realmMod(now.tipo, now.nivel, 'magica');
   nowP.appendChild(h('span', { class: 'fl', text: 'Ahora en la saga' }));
-  nowP.appendChild(h('span', { text: (now.escena ? (now.lugar || 'Escena') : 'Alianza') + ': aura ' + auraTxt(now.tipo, now.nivel) + ' → magia hermética ' + sgn(modNow) }));
+  nowP.appendChild(h('span', { text: (now.escena ? (now.lugar || 'Escena') : 'Alianza') + ': aura ' + auraTxt(now.tipo, now.nivel) + (now.doble ? ' (prevalece sobre la ' + auraTxt(now.otra.tipo, now.otra.nivel) + ')' : '') + ' → magia hermética ' + sgn(modNow) }));
   sec.appendChild(nowP);
 
   const segs = h('div', { class: 'cg-tools', role: 'group', 'aria-label': 'Tipo de aura' });
@@ -408,9 +409,17 @@ function masterAura() {
   nivel.addEventListener('input', () => { const n = parseInt(nivel.value, 10); MST.nivel = isFinite(n) ? Math.max(0, Math.min(10, n)) : 0; draw(); });
   const lugar = h('input', { type: 'text', id: 'm-lugar', value: MST.lugar || '', placeholder: 'Por ejemplo, la iglesia de Boltaña', autocomplete: 'off' });
   lugar.addEventListener('input', () => { MST.lugar = lugar.value; });
+  const rSegs = h('div', { class: 'cg-tools', role: 'group', 'aria-label': 'Reino del segundo poder' });
+  [['', 'Ninguno']].concat(AURA_TIPOS).forEach(([k, t]) => rSegs.appendChild(h('button', { type: 'button', class: 'seg', 'data-r': k, onclick: () => { MST.rTipo = k; draw(); } }, t)));
+  const rNivel = h('input', { type: 'number', min: '0', max: '10', step: '1', inputmode: 'numeric', value: String(MST.rNivel), 'aria-label': 'Nivel del segundo reino' });
+  rNivel.addEventListener('input', () => { const n = parseInt(rNivel.value, 10); MST.rNivel = isFinite(n) ? Math.max(0, Math.min(10, n)) : 0; draw(); });
+  const prev = h('select', { 'aria-label': 'Cuál prevalece' }, [['auto', 'La más fuerte'], ['a', 'La primera (la de arriba)'], ['b', 'La segunda']].map(([v, t]) => h('option', { value: v, text: t, selected: MST.prev === v ? '' : null })));
+  prev.addEventListener('change', () => { MST.prev = prev.value; draw(); });
   sec.appendChild(h('div', { class: 'm-form' }, [
     field('Reino del aura', segs),
-    h('div', { class: 'fld-row m-row' }, [field('Nivel (0 a 10)', nivel), field('Lugar', lugar, 'Opcional: sale en las fichas.')])]));
+    h('div', { class: 'fld-row m-row' }, [field('Nivel (0 a 10)', nivel), field('Lugar', lugar, 'Opcional: sale en las fichas.')]),
+    field('Otro reino sobre el mismo lugar', rSegs, 'Dos reinos pueden influir en un lugar, pero solo prevalece uno a la vez: el más fuerte, o el que tú digas (por la noche, en las fiestas paganas…).'),
+    h('div', { class: 'fld-row m-row' }, [field('Nivel del segundo reino', rNivel), field('Prevalece', prev)])]));
 
   const eff = h('div', { class: 'm-eff' });
   sec.appendChild(eff);
@@ -418,20 +427,21 @@ function masterAura() {
   apply.addEventListener('click', async () => {
     apply.disabled = true;
     const esc0 = { tipo: MST.tipo, nivel: MST.nivel, lugar: String(MST.lugar || '').trim() };
+    if (MST.rTipo && MST.rTipo !== MST.tipo) esc0.rival = { tipo: MST.rTipo, nivel: MST.rNivel, prevalece: MST.prev };
     await writeEstado({ escena: esc0 }, 'Aura de la escena: ' + (esc0.lugar ? esc0.lugar + ', ' : '') + auraTxt(esc0.tipo, esc0.nivel));
     apply.disabled = false;
   });
   const back = h('button', { type: 'button', class: 'btn ghost', id: 'm-back' }, 'Volver a la alianza');
   back.addEventListener('click', async () => {
     back.disabled = true;
-    if (await writeEstado({ escena: null }, 'De vuelta en la alianza: aura ' + auraTxt('magica', sagaAura()))) { MST.tipo = 'magica'; MST.nivel = sagaAura(); MST.lugar = ''; }
+    if (await writeEstado({ escena: null }, 'De vuelta en la alianza: aura ' + auraTxt('magica', sagaAura()))) { MST.tipo = 'magica'; MST.nivel = sagaAura(); MST.lugar = ''; MST.rTipo = ''; }
     back.disabled = false;
   });
   const keep = h('button', { type: 'button', class: 'btn ghost', id: 'm-keep' }, 'Guardar lugar');
   keep.addEventListener('click', async () => {
     const n = String(MST.lugar || '').trim();
     if (!n) { toast('Escribe el nombre del lugar para guardarlo.'); lugar.focus(); return; }
-    const list = lugaresOf().filter(x => tkey(x.n) !== tkey(n)).concat([{ n: n, tipo: MST.tipo, nivel: MST.nivel }]);
+    const list = lugaresOf().filter(x => tkey(x.n) !== tkey(n)).concat([Object.assign({ n: n, tipo: MST.tipo, nivel: MST.nivel }, MST.rTipo && MST.rTipo !== MST.tipo ? { rival: { tipo: MST.rTipo, nivel: MST.rNivel, prevalece: MST.prev } } : {})]);
     keep.disabled = true;
     await writeEstado({ lugares: list }, 'Lugar guardado: ' + n);
     keep.disabled = false;
@@ -442,7 +452,7 @@ function masterAura() {
   if (places.length) {
     const box = h('div', { class: 'm-places', role: 'list', 'aria-label': 'Lugares guardados' });
     places.forEach((x, i) => {
-      const go = h('button', { type: 'button', class: 'chip m-place', title: 'Usar este lugar', onclick: () => { MST.tipo = x.tipo; MST.nivel = numv(x.nivel); MST.lugar = x.n; nivel.value = String(MST.nivel); lugar.value = x.n; draw(); } },
+      const go = h('button', { type: 'button', class: 'chip m-place', title: 'Usar este lugar', onclick: () => { MST.tipo = x.tipo; MST.nivel = numv(x.nivel); MST.lugar = x.n; MST.rTipo = x.rival ? x.rival.tipo : ''; MST.rNivel = x.rival ? numv(x.rival.nivel) : 1; MST.prev = x.rival && x.rival.prevalece || 'auto'; rNivel.value = String(MST.rNivel); prev.value = MST.prev; nivel.value = String(MST.nivel); lugar.value = x.n; draw(); } },
         [document.createTextNode(x.n + ' '), h('small', { text: auraTxt(x.tipo, numv(x.nivel)) })]);
       const del = canWrite() ? h('button', { type: 'button', class: 'x m-del', 'aria-label': 'Quitar ' + x.n, title: 'Quitar', onclick: async () => {
         await writeEstado({ lugares: places.filter((_, j) => j !== i) }, 'Lugar quitado: ' + x.n);
@@ -455,13 +465,17 @@ function masterAura() {
 
   function draw() {
     segs.querySelectorAll('.seg').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === MST.tipo ? 'true' : 'false'));
-    const m = realmMod(MST.tipo, MST.nivel, 'magica'), bd = botchDice(MST.tipo, MST.nivel, 'magica');
+    rSegs.querySelectorAll('.seg').forEach(b => b.setAttribute('aria-pressed', b.dataset.r === (MST.rTipo || '') ? 'true' : 'false'));
+    const dob = MST.rTipo && MST.rTipo !== MST.tipo, quien = !dob ? 'a' : MST.prev === 'a' || MST.prev === 'b' ? MST.prev : (MST.rNivel > MST.nivel ? 'b' : 'a');
+    const ef = quien === 'b' ? { tipo: MST.rTipo, nivel: MST.rNivel } : { tipo: MST.tipo, nivel: MST.nivel };
+    const m = realmMod(ef.tipo, ef.nivel, 'magica'), bd = botchDice(ef.tipo, ef.nivel, 'magica');
     eff.innerHTML = '';
     eff.appendChild(R.stats({ items: [
       { l: 'Magia hermética', v: sgn(m), s: 'a los totales de lanzamiento' },
       { l: 'Dados de pifia', v: bd ? '+' + bd : '0', s: bd ? 'más al lanzar en esta aura' : 'sin dados extra' }] }));
     eff.appendChild(R.grid({ _k: 'm-realms', cls: 'narrow', head: ['Poder de reino', 'Modificador', 'Dados de pifia'], fcl: true,
-      body: AURA_TIPOS.map(([k]) => [REALM_POW[k], sgn(realmMod(MST.tipo, MST.nivel, k)), String(botchDice(MST.tipo, MST.nivel, k) || '—')]) }));
+      body: AURA_TIPOS.map(([k]) => [REALM_POW[k], sgn(realmMod(ef.tipo, ef.nivel, k)), String(botchDice(ef.tipo, ef.nivel, k) || '—')]) }));
+    if (dob) eff.appendChild(h('p', { class: 'fh', text: 'Prevalece el aura ' + auraTxt(ef.tipo, ef.nivel) + '; la otra no se aplica.' }));
     if (MST.redraw) MST.redraw();
   }
   MST.drawAura = draw;

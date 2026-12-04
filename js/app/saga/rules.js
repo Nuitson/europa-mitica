@@ -44,7 +44,16 @@ const auraTxt = (tipo, nivel) => (AURA_ADJ[tipo] || 'mágica') + ' ' + numv(nive
 /* where the troupe is now: the master's scene aura, or the covenant's (magic) */
 function auraNow() {
   const e = S.estado && S.estado.escena;
-  if (e && AURA_X[e.tipo] && isFinite(Number(e.nivel))) return { tipo: e.tipo, nivel: Number(e.nivel), lugar: String(e.lugar || ''), escena: true };
+  if (e && AURA_X[e.tipo] && isFinite(Number(e.nivel))) {
+    const a = { tipo: e.tipo, nivel: Number(e.nivel), lugar: String(e.lugar || ''), escena: true }, r = e.rival;
+    // two realms on the same place: only one prevails at a time (the stronger, or the one the master says: night, a pagan feast…)
+    if (r && AURA_X[r.tipo] && isFinite(Number(r.nivel)) && r.tipo !== e.tipo) {
+      const rv = { tipo: r.tipo, nivel: Number(r.nivel) }, quien = r.prevalece === 'a' || r.prevalece === 'b' ? r.prevalece : (rv.nivel > a.nivel ? 'b' : 'a');
+      a.otra = quien === 'b' ? { tipo: a.tipo, nivel: a.nivel } : rv; a.doble = true;
+      if (quien === 'b') { a.tipo = rv.tipo; a.nivel = rv.nivel; }
+    }
+    return a;
+  }
   return { tipo: 'magica', nivel: sagaAura(), lugar: '', escena: false };
 }
 /* the aura as a character's magic takes it: its realm (Magia Sagrada: Divine) and, with Verdadera Comprensión de los Reinos,

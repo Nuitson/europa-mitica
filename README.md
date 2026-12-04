@@ -155,6 +155,7 @@ Los módulos se cargan en el orden de sus `import`. Lo que se ejecuta al cargar 
 
   Todo se revisa antes de guardar. Las imágenes se reducen a 1280 píxeles y se guardan como los retratos (`retratos/{id}`).
 - **Imágenes ampliables:** el retrato de una ficha y las imágenes de las hojas y de la crónica se ven en grande al pulsarlas (o con Intro).
+- **Dos reinos en un lugar:** en la pestaña Escena del máster se puede poner un segundo reino sobre el mismo lugar (por ejemplo, un pueblo divino sobre un túmulo feérico). Solo prevalece uno a la vez: el más fuerte, o el que elija el máster (por la noche, en las fiestas paganas…). Las fichas usan el que prevalece.
 - **Tiradas:** la descripción de cada hechizo de una ficha tiene «Tirar dado de estrés». Suma el dado de estrés de ArM5 al total de lanzamiento (con el aura de la escena) y dice si sale, si cuesta fatiga o si falla. Con un 0 tira los dados de pifia: uno, más uno por punto de aura de otro reino y menos uno por punto de maestría.
 
 ## Sin conexión
