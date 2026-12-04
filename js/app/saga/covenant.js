@@ -8,6 +8,7 @@ import { S } from './state.js';
 import { confirmButton, datalist, dbWrite, field, inp, localDel, localPut, openModal, pjsSorted, sagaChanged, sagaCrumbs, sel, stamp, statusNote, toast } from './core.js';
 import { canWrite, numv } from './rules.js';
 import { writeEstado } from './seasons.js';
+import { openCombate, openPeligros } from './combate.js';
 import { viewFicha } from './alianza.js';
 import { TRIBUNALES } from '../tribunales.js';
 
@@ -52,7 +53,9 @@ function viewArmeria() {
   page.appendChild(h('h1', { class: 'doc-title', text: 'Armería' }));
   document.title = 'Armería — Europa Mítica';
   page.appendChild(h('p', { class: 'doc-blurb', text: 'Las armas, armaduras y el equipo de la alianza, y quién los lleva.' }));
-  if (canWrite()) page.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn', onclick: () => openArmEditor(null) }, 'Añadir a la armería')));
+  page.appendChild(h('div', { class: 'actions' }, [canWrite() ? h('button', { type: 'button', class: 'btn', onclick: () => openArmEditor(null) }, 'Añadir a la armería') : null,
+    S.owner === true ? h('button', { type: 'button', class: 'btn ghost', onclick: () => openCombate() }, 'Asistente de combate') : null,
+    h('button', { type: 'button', class: 'btn ghost', onclick: () => openPeligros() }, 'Peligros y viajes')]));
   const content = h('div', { class: 'content', style: 'margin-top:18px' });
   const note = statusNote(); if (note) content.appendChild(note);
   const L = Object.keys(S.arm).map(id => Object.assign({ _id: id }, S.arm[id]))

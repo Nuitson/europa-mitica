@@ -9,6 +9,7 @@ import { labSummary } from './library.js';
 import { openEnvejecimiento, pendientes } from './envejecimiento.js';
 import { openPasar } from './estacion.js';
 import { panelMaestro } from './objetivos.js';
+import { limiteActividad } from './combate.js';
 
 /* ---------- ESTACIONES */
 function viewSeasons(slug) {
@@ -222,6 +223,8 @@ function openXpEditor(pjId, anio, est, pre) {
     return '';
   };
   const aviso = h('p', { class: 'fh', style: 'color:var(--warn,#b8860b)' });
+  const heridas = limiteActividad(pj);
+  const avisoHeridas = heridas ? h('p', { class: 'fh', style: 'color:var(--warn,#b8860b)', text: heridas.txt }) : null;
   const dl = datalist('dl-rasgos', ARTS.concat(base.hab.map(x => x.n), ['Informidad'], ...Object.values(ABIL_STD)));
   const hint = h('p', { class: 'fh' });
   const setHint = () => { const t = ACT_TIPOS.find(x => x[0] === d.tipo); hint.textContent = t && t[1] ? 'PX de referencia: ' + t[1] : ''; hint.hidden = !hint.textContent; };
@@ -253,6 +256,7 @@ function openXpEditor(pjId, anio, est, pre) {
   drawRows();
   const body = [
     seasonPicker(d),
+    avisoHeridas,
     field('Tipo de actividad', sel([['', '—']].concat(ACT_TIPOS.map(x => x[0])), d.tipo, v => { d.tipo = v; setHint(); lab.draw(LAB_KIND[v]); })),
     hint,
     lab.box,

@@ -15,6 +15,7 @@ import { abCost, abLvl, artCost, artLvl, calc, canWrite, curSeason, entriesOf, n
 import { openXpEditor } from './seasons.js';
 import { destello } from '../efectos.js';
 import { first, txList } from './library.js';
+import { limiteActividad } from './combate.js';
 
 const TIPOS = [
   ['arte', 'Subir un Arte'], ['hab', 'Subir una Habilidad'], ['hechizo', 'Aprender o inventar un hechizo'], ['objeto', 'Crear un objeto encantado'],
@@ -146,6 +147,9 @@ function opciones(pjId, o, a, e) {
   } else if (o.tipo === 'vis') {
     add({ tipo: 'Otro', actividad: 'Reunir vis' + (o.arte ? ' de ' + o.arte : ''), px: 60, porque: 'Una estación buscando o recogiendo vis; se anota en la reserva.' });
   }
+  // wounds limit what a season can be (Actuar cuando se está herido)
+  const lim = limiteActividad(Object.assign({ _id: pjId }, pj));
+  if (lim && lim.nivel >= 1) out.forEach(x => { if (lim.nivel === 2 || /^(Estudio|Laboratorio|Escribir|Copiar|Enseñanza|Entrenamiento|Práctica)/.test(x.tipo)) { x.porque += ' ' + lim.txt; if (lim.nivel === 2 || /^Laboratorio|^Escribir|^Copiar/.test(x.tipo)) x.ok = false; else x.px = Math.floor(x.px / 2); } });
   // best first: what is possible, then the most experience
   return out.sort((x, y) => (y.ok - x.ok) || (y.px - x.px));
 }
