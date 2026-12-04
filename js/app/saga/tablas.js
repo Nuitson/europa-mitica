@@ -34,10 +34,8 @@ function tabla(cab, filas, cls) {
   return h('div', { class: 'tw' }, h('table', { class: 'mini ' + (cls || '') }, [h('thead', null, h('tr', null, cab.map(t => h('th', { scope: 'col', text: t })))), h('tbody', null, filas)]));
 }
 
-function masterTablas() {
-  const sec = h('section', { class: 'm-sec', 'aria-labelledby': 'm-tab-h' });
-  sec.appendChild(h('h2', { class: 'm-h', id: 'm-tab-h', text: 'Tablas de consulta' }));
-  sec.appendChild(h('p', { class: 'doc-blurb', text: 'De las Reglas básicas (capítulo 1, «Dados de pifia» y «Factores de Dificultad»), para tenerlas a mano en la mesa.' }));
+/* the two tables, to put inside a section or a dialog */
+function tablasNodos(sec) {
 
   // botch dice: pick a number and read the risk and what it means
   const quin = h('input', { type: 'number', min: '0', max: '20', step: '1', inputmode: 'numeric', value: '1', 'aria-label': 'Dados de pifia', style: 'width:5em' });
@@ -57,4 +55,14 @@ function masterTablas() {
   sec.appendChild(h('p', { class: 'fh', text: 'Un personaje normal tiene 0 en la Característica apropiada, y uno con gran talento +3. «Algo de entrenamiento» es una puntuación de 3 en la Habilidad, «Entrenado» 6 y «Muy entrenado» 9.' }));
   return sec;
 }
-export { DIFICULTAD, masterTablas, PIFIA, riesgo };
+function masterTablas() {
+  const sec = h('section', { class: 'm-sec', 'aria-labelledby': 'm-tab-h' });
+  sec.appendChild(h('h2', { class: 'm-h', id: 'm-tab-h', text: 'Tablas de consulta' }));
+  sec.appendChild(h('p', { class: 'doc-blurb', text: 'De las Reglas básicas (capítulo 1, «Dados de pifia» y «Factores de Dificultad»), para tenerlas a mano en la mesa.' }));
+  return tablasNodos(sec);
+}
+/* a folding block with both tables, for the combat assistant: it stays closed until pressed */
+function tablasDesplegable() {
+  return tablasNodos(h('details', { class: 'aura-ref' }, [h('summary', { text: 'Tablas: riesgo de pifia y Factores de Dificultad' })]));
+}
+export { DIFICULTAD, masterTablas, PIFIA, riesgo, tablasDesplegable };

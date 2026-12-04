@@ -10,6 +10,7 @@ import { field, inp, openModal, pjsSorted, sel, toast } from './core.js';
 import { AURA_TIPOS, botchDice, calc, canWrite, entriesOf, estadoFisico, fatTrack, HER, habLevel, numv, pjCar, realmMod, saveHurt, sgn } from './rules.js';
 import { combate as combatePj, equipoDe } from './equipo.js';
 import { dadoEstres } from './envejecimiento.js';
+import { tablasDesplegable } from './tablas.js';
 import { destello } from '../efectos.js';
 
 const d10 = () => { const r = new Uint32Array(1); crypto.getRandomValues(r); return r[0] % 10; };
@@ -364,7 +365,7 @@ function openCombate() {
     box.appendChild(lg);
   }
   draw();
-  close = openModal('Asistente de combate', [box], [h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')]);
+  close = openModal('Asistente de combate', [box, tablasDesplegable()], [h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')]);
   const card = document.querySelector('.modal-card'); if (card) card.classList.add('env-card');
 }
 
