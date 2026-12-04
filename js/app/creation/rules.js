@@ -917,6 +917,32 @@ function creationCheck(d) {
     if (big.length) avisos.push('Hechizos por encima de Técnica + Forma + Inteligencia + ' + teo + ' + 3: ' + big.join(', ') + '.');
   }
   if (cls !== 'otro' && !(d.personalidad || []).some(t => String(t.n || '').trim())) avisos.push('Faltan los rasgos de personalidad: tres, con valores de −3 a +3.');
+  // 6. what the book recommends for new characters (Creación detallada, pp. 58-65): the Abilities a magus needs, how far an Art may go,
+  //    the age to start at
+  const habLv = key => { const x = (d.hab || []).find(a => tkey(a.n) === key); return x ? abLvl(afXp(numv(x.base), fx.af.hab.has(key))) : 0; };
+  if (cls === 'mago') {
+    const parma = habLv('parma-magica'), teo = habLv('teoria-magica'), lat = habLv('latin'), al = habLv('artes-liberales');
+    const falta = [];
+    if (parma < 1) falta.push('Parma Mágica 1');
+    if (teo < 1) falta.push('Teoría Mágica 1');
+    if (lat < 1) falta.push('Latín 1');
+    if (falta.length) avisos.push('Según el libro, un magus necesita como mínimo ' + falta.join(', ') + ': con menos no lo admiten en la Orden.');
+    else {
+      if (lat < 4 || al < 1) avisos.push('Con Latín menor de 4 o sin Artes Liberales, no puede leer los libros de la Orden (Latín ' + lat + ', Artes Liberales ' + al + ').');
+      if (lat < 5) avisos.push('Con Latín menor de 5 no puede escribir libros (Latín ' + lat + ').');
+      if (teo < 3) avisos.push('Una Teoría Mágica por debajo de 3 es mediocre y no deja construir un laboratorio propio (tiene ' + teo + ').');
+    }
+    if (parma > 1 && age != null && age <= ea + 16) avisos.push('Parma Mágica ' + parma + ' nada más acabar el aprendizaje es raro: es lo último que se enseña (y el secreto final, solo tras jurar el Código).');
+    const post = age != null ? Math.max(0, age - (ea + 15)) : 0, tope = 10 + Math.floor(post / 4), alto = [];
+    ARTS.forEach(a => { const b = numv(d.artes && d.artes[a]); if (b) { const L = artLvl(afXp(b, fx.af.art.has(a))); if (L > tope) alto.push(a + ' ' + L); } });
+    if (alto.length) avisos.push('Un Arte no debería pasar de ' + tope + ' (10 más 1 por cada cuatro años tras el aprendizaje' + (post ? '; ' + post + ' años' : '') + '): ' + alto.join(', ') + '. Pasarse de 55 px en un Arte es sobreespecializarse.');
+  }
+  if (age != null && age > 35) avisos.push('Con ' + age + ' años hay que tirar el envejecimiento de cada año desde los 36 antes de empezar a jugar (hasta ' + (age - 35) + ' tiradas), y puede morir antes; si pasa, se vuelve un año atrás. El editor de envejecimiento de la ficha lo hace.');
+  if (cls === 'companero' && age != null && age >= 30) avisos.push('Los compañeros conviene crearlos jóvenes (menos de 30 años): un compañero adulto corre el riesgo de morir de viejo sin haber llegado a jugar una docena de veces.');
+  if (age != null && age < 14) {
+    const mod = age < 8 ? -4 : age < 10 ? -3 : age < 12 ? -2 : -1;
+    avisos.push('Es un niño de ' + age + ' años: se aplica ' + mod + ' a todas las Características mientras tanto (6-7: −4, 8-9: −3, 10-11: −2, 12-13: −1), y un niño de siete años no es más fuerte que un adulto aunque tenga Fuerza +3. Adapta con sentido común las virtudes y defectos.');
+  }
   return { cls, age, lines, errors, avisos, parts, reparto: reparto.pools, sinOrigen, xpBudget, xpSpent, spBudget, spSpent, shared, cBudget, cSpent, vdCap, pv, pd, cap, unknown, msXp, msBonus };
 }
 
