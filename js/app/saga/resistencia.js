@@ -26,12 +26,12 @@ function resistencias(pj, c, aura, protege) {
   const fe = Math.max(numv(pj.fe), numv(pj.reliquia));
   if (fe > 0) {
     const mod = realmMod(aura.tipo, aura.nivel, 'divina');
-    out.push({ k: 'fe', n: 'Fe Verdadera (' + fe + (fe === 1 ? ' punto' : ' puntos') + ')', base: 10 * fe, mod: mod, total: 10 * fe + mod, nota: 'Puntos de Fe × 10; protege contra todo poder sobrenatural. Una reliquia (solo una) vale como los Puntos de Fe de quien la lleva.' });
+    out.push({ k: 'fe', n: 'Fe Verdadera (' + fe + (fe === 1 ? ' punto' : ' puntos') + ')', base: 10 * fe, mod: mod, total: 10 * fe + mod, nota: 'Los Puntos de Fe protegen de toda clase de poderes sobrenaturales. Un personaje con Fe Verdadera tiene una Resistencia Mágica igual a diez veces su número de Puntos de Fe. Solo te puedes proteger con una reliquia a la vez; los que intenten protegerse con muchas reliquias pierden la protección de todas ellas.' });
   }
   const po = pj.poder && numv(pj.poder.puntos) > 0 ? pj.poder : null;
   if (po) {
     const mod = realmMod(aura.tipo, aura.nivel, po.reino || 'magica');
-    out.push({ k: 'poder', n: 'Puntuación de Poder ' + numv(po.puntos) + ' (reino ' + (REINO_NOM[po.reino] || 'mágico') + ')', base: numv(po.puntos), mod: mod, total: numv(po.puntos) + mod, nota: 'Funciona como la hermética: resiste poderes de todos los reinos, pero no los milagros.' });
+    out.push({ k: 'poder', n: 'Puntuación de Poder ' + numv(po.puntos) + ' (reino ' + (REINO_NOM[po.reino] || 'mágico') + ')', base: numv(po.puntos), mod: mod, total: numv(po.puntos) + mod, nota: 'La Resistencia Mágica basada en el Poder funciona como la resistencia Hermética, pudiendo resistir poderes de todos los reinos y todos los tipos de poderes místicos.' });
   }
   return out;
 }

@@ -19,14 +19,14 @@ export const resistenciaFe = fe => 10 * Math.max(0, Number(fe) || 0);
 /* ---- fuentes de vis ---- */
 export const FUENTES = [
   { n: 'Bellotas de oro de un árbol', artes: ['Creo', 'Herbam', 'Terram'] },
-  { n: 'Los huesos de los cadáveres de un antiguo cementerio pagano, enterrados durante el último año', artes: ['Perdo', 'Corpus', 'Mentem'] },
-  { n: 'La primera helada del invierno que se forma en una charca', artes: ['Rego', 'Aquam'] },
+  { n: 'Los huesos de los cadáveres enterrados en un antiguo cementerio pagano, siempre que hayan sido enterrados durante el último año', artes: ['Perdo', 'Corpus', 'Mentem'] },
+  { n: 'La primera helada del invierno que se forme en una charca', artes: ['Rego', 'Aquam'] },
   { n: 'Los capullos de las crisálidas de las mariposas de un bosque mágico', artes: ['Muto', 'Animal', 'Imaginem'] },
-  { n: 'Los ecos de un grito en un valle en un momento dado', artes: ['Intellego', 'Imaginem'] },
+  { n: 'Los ecos de un grito en un valle en particular en un momento dado', artes: ['Intellego', 'Imaginem'] },
   { n: 'El viento avivando un fuego en un bosque mágico', artes: ['Auram', 'Ignem'] },
-  { n: 'Piedras de formas extrañas de unas cuevas profundas y laberínticas', artes: ['Imaginem', 'Terram', 'Vim'] },
-  { n: 'Cristales que difractan la luz con destellos, en el pico de una montaña', artes: ['Ignem', 'Imaginem', 'Vim'] }];
-export const RECOLECCION = ['Basta con recogerla: se ve a simple vista.', 'Hay que saber cuáles de las muchas piezas ordinarias son la vis.', 'Hace falta un hechizo para recolectarla (por ejemplo, en la brisa al amanecer del solsticio de verano).'];
+  { n: 'Piedras de formas extrañas encontradas en unas profundas y laberínticas cuevas', artes: ['Imaginem', 'Terram', 'Vim'] },
+  { n: 'Cristales que difractan la luz con brillantes destellos, y que crecen en el pico de una montaña', artes: ['Ignem', 'Imaginem', 'Vim'] }];
+export const RECOLECCION = ['La vis podría encontrarse en las tres bellotas de oro que produce un árbol, por lo que solo habría que recogerlas para obtenerla.', 'La vis podría tener la forma de hojas ordinarias en un árbol, de forma que tendrías que saber cuáles de ellas son vis para cogerlas.', 'Para terminar, podría ser necesario el uso de hechizos para recolectar la vis. Por ejemplo, la vis podría encontrarse en la brisa que sopla a través de las ramas de un árbol en el amanecer del solsticio de verano.'];
 /* una fuente al azar; r() devuelve un entero 0..n-1 al darle n */
 export function generaFuente(r) {
   const f = FUENTES[r(FUENTES.length)], arte = f.artes[r(f.artes.length)], variable = r(6) === 0;
