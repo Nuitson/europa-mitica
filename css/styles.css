@@ -1016,6 +1016,9 @@ table.lib-t td.num { text-align: right; font-variant-numeric: tabular-nums linin
 .m-row { grid-template-columns: 140px minmax(0, 1fr); }
 .m-row input[type="number"] { width: 100%; }
 .m-eff { display: flex; flex-direction: column; gap: 10px; }
+.aura-ref { margin: 14px 0; }
+.aura-ref summary { cursor: pointer; font-weight: 600; }
+.aura-ul { margin: 4px 0 10px 18px; padding: 0; }
 .m-places { display: flex; flex-wrap: wrap; gap: 6px 8px; }
 .m-pl { display: inline-flex; align-items: center; gap: 2px; }
 .m-place { cursor: pointer; font: inherit; font: 500 12px/1 var(--f-ui); }

@@ -14,6 +14,7 @@ import { cargarAstro, cielo, cuando, fechaError, hora, MESES, sucesos } from './
 import { contabilidadSec } from './saga/alianzahojas.js';
 import { viewGaleria } from './saga/galeria.js';
 import { ritualesSec } from './saga/rituales.js';
+import { auraReferencia } from './saga/auras.js';
 
 /* ================================================================== PANTALLA DEL MÁSTER
    Solo para el máster (quien es máster de la saga). El aura de la escena —reino y nivel— cambia los totales de lanzamiento
@@ -392,6 +393,7 @@ function masterFormulas() {
 
 /* ---------- the scene aura */
 function masterAura() {
+  let lugar_ = null;
   const now = auraNow();
   const raw = (S.estado && S.estado.escena) || null;   // the master edits what he set (the first aura), not the one that prevails now
   if (MST.tipo == null) { MST.tipo = raw && now.escena ? raw.tipo : now.tipo; MST.nivel = raw && now.escena ? Number(raw.nivel) : now.nivel; MST.lugar = now.escena ? now.lugar : ''; const rv = raw && raw.rival; MST.rTipo = rv ? rv.tipo : ''; MST.rNivel = rv ? numv(rv.nivel) : 1; MST.prev = rv && rv.prevalece ? rv.prevalece : 'auto'; }
@@ -407,7 +409,7 @@ function masterAura() {
   AURA_TIPOS.forEach(([k, t]) => segs.appendChild(h('button', { type: 'button', class: 'seg', 'data-t': k, onclick: () => { MST.tipo = k; draw(); } }, t)));
   const nivel = h('input', { type: 'number', id: 'm-nivel', min: '0', max: '10', step: '1', inputmode: 'numeric', value: String(MST.nivel) });
   nivel.addEventListener('input', () => { const n = parseInt(nivel.value, 10); MST.nivel = isFinite(n) ? Math.max(0, Math.min(10, n)) : 0; draw(); });
-  const lugar = h('input', { type: 'text', id: 'm-lugar', value: MST.lugar || '', placeholder: 'Por ejemplo, la iglesia de Boltaña', autocomplete: 'off' });
+  const lugar = lugar_ = h('input', { type: 'text', id: 'm-lugar', value: MST.lugar || '', placeholder: 'Por ejemplo, la iglesia de Boltaña', autocomplete: 'off' });
   lugar.addEventListener('input', () => { MST.lugar = lugar.value; });
   const rSegs = h('div', { class: 'cg-tools', role: 'group', 'aria-label': 'Reino del segundo poder' });
   [['', 'Ninguno']].concat(AURA_TIPOS).forEach(([k, t]) => rSegs.appendChild(h('button', { type: 'button', class: 'seg', 'data-r': k, onclick: () => { MST.rTipo = k; draw(); } }, t)));
@@ -461,6 +463,7 @@ function masterAura() {
     });
     sec.appendChild(h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Lugares guardados' }), box]));
   }
+  sec.appendChild(auraReferencia((tipo, n, lugar) => { MST.tipo = tipo; MST.nivel = n; MST.lugar = lugar; MST.rTipo = ''; nivel.value = String(n); lugar_.value = lugar; draw(); }));
   sec.appendChild(h('p', { class: 'note', html: 'Tabla de interacción de reinos de <i>Ars Magica</i> 5ª ed., cap. 12 (Reinos): el modificador se suma a los totales de lanzamiento; los medios se redondean hacia arriba. En un aura de otro reino se tira un dado de pifia más por cada punto de aura. El laboratorio usa el aura de la alianza (' + esc(auraTxt('magica', sagaAura())) + ').' }));
 
   function draw() {
