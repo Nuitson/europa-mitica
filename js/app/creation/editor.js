@@ -708,6 +708,15 @@ function viewEditor(id, override) {
         return e.dos ? h('span', null, [mk(1, e.n), mk(2, e.n + ' (2.ª vez)')]) : mk(1, e.n);
       }));
       spBox.appendChild(h('details', { class: 'sp-desc', open: Array.isArray(x.domEsp) && x.domEsp.length ? true : null }, [h('summary', { text: 'Habilidades especiales del hechizo dominado' }), h('p', { class: 'fh', text: 'Una por cada nivel de la Maestría: ' }), espBox, espCnt]));
+      // requirements of the spell (Hermetic Spells): the lowest Art of each kind counts
+      const reqLista = () => (Array.isArray(x.req) ? x.req : []);
+      const reqBox = h('div', { class: 'actions' });
+      const drawReq = () => {
+        reqBox.replaceChildren(...reqLista().map(a => h('button', { type: 'button', class: 'chip', title: 'Quitar el requisito de ' + a, onclick: () => { x.req = reqLista().filter(y => y !== a); drawReq(); } }, a + ' ×')),
+          sel([['', 'Añadir un requisito…']].concat(ARTS_T.concat(ARTS_F).filter(a => !reqLista().includes(a) && a !== x.tec && a !== x.forma)), '', v => { if (v) { x.req = reqLista().concat([v]); drawReq(); } }, { 'aria-label': 'Añadir un requisito a ' + (x.n || 'el hechizo') }));
+      };
+      drawReq();
+      spBox.appendChild(h('details', { class: 'sp-desc', open: reqLista().length ? true : null }, [h('summary', { text: 'Requisitos' + (reqLista().length ? ' (' + reqLista().join(', ') + ')' : '') }), h('p', { class: 'fh', text: 'Artes extra que el hechizo necesita para funcionar (un hechizo que vuelve a un hombre pájaro pide Animal además de Muto y Corpus). Al aprenderlo, inventarlo o lanzarlo se usa la más baja de las Técnicas y la más baja de las Formas; no cambian la Resistencia Mágica del defensor, que sigue siendo la de la Forma principal.' }), reqBox]));
       const catE = spellCat(x);
       const ta = h('textarea', { rows: '3', 'aria-label': 'Descripción de ' + (x.n || 'el hechizo'), placeholder: catE ? 'Se muestra la del manual; escribe aquí solo si en vuestra saga funciona distinto.' : 'Qué hace el hechizo: hace falta si es inventado o de un libro que no está en el catálogo.' });
       ta.value = x.desc || '';
@@ -794,7 +803,7 @@ function viewEditor(id, override) {
     // abilities without px or specialty are not stored when the sheet lists them anyway (standard ones, or learnt in a season)
     out.hab = out.hab.filter(x => String(x.n || '').trim()).map(x => ({ n: String(x.n).trim(), cat: x.cat || guessCat(x.n), esp: String(x.esp || '').trim(), base: numv(x.base) }))
       .filter(x => x.base > 0 || x.esp || x.cat !== guessCat(x.n) || !(CAT_OF[tkey(x.n)] || now.hab.some(y => y.implicit && tkey(y.n) === tkey(x.n))));
-    out.hechizos = out.hechizos.filter(x => String(x.n || '').trim()).map(x => { const m = Math.max(0, Math.round(numv(x.maestria))); const o = Object.assign({}, x); if (m) o.maestria = m; else delete o.maestria; if (Array.isArray(o.domEsp) && o.domEsp.length && m) o.domEsp = o.domEsp.slice(); else delete o.domEsp; if (String(o.desc || '').trim()) o.desc = String(o.desc).trim(); else delete o.desc; return o; });
+    out.hechizos = out.hechizos.filter(x => String(x.n || '').trim()).map(x => { const m = Math.max(0, Math.round(numv(x.maestria))); const o = Object.assign({}, x); if (Array.isArray(o.req) && !o.req.length) delete o.req; if (m) o.maestria = m; else delete o.maestria; if (Array.isArray(o.domEsp) && o.domEsp.length && m) o.domEsp = o.domEsp.slice(); else delete o.domEsp; if (String(o.desc || '').trim()) o.desc = String(o.desc).trim(); else delete o.desc; return o; });
     out.virtudes = cleanVd(out.virtudes);
     out.defectos = cleanVd(out.defectos);
     out.personalidad = (out.personalidad || []).filter(t => String(t.n || '').trim()).map(t => ({ n: String(t.n).trim(), v: numv(t.v) }));

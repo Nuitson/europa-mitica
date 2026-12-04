@@ -9,6 +9,7 @@ import { spellCat, vdInfo } from '../info.js';
 import { castCar } from './homebrew.js';
 import { route } from '../main.js';
 import { ajustaMalus, carEf, tamEf } from './virtudesjuego.js';
+import { conRequisitos, reqDe } from './hechizoregla.js';
 
 /* ---------- small helpers */
 const skey = (a, e) => Number(a) * 10 + Number(e);
@@ -218,7 +219,10 @@ function spellTotal(pj, c, s, aura, cer) {
   const t = artOf(s.tec), f = artOf(s.forma);
   if (!t || !f) return null;
   const ac = isRitual(s) || (cer && canCeremony(c)) ? academic(c).sum : 0;
-  return artLvl(c.arts[t]) + manaArt(c, t) + artLvl(c.arts[f]) + manaArt(c, f) + numv(pjCar(pj, formaActiva(pj))[castCar(t)]) + aura + Math.max(0, Math.round(numv(s.maestria))) + ac + malusOf(pj) + impioBonus(pj, c, t, f);
+  let tv = artLvl(c.arts[t]) + manaArt(c, t), fv = artLvl(c.arts[f]) + manaArt(c, f);
+  const rq = reqDe(s, spellCat(s));   // with requirements, the lowest Art of each kind counts (ArM5, Hermetic Spells)
+  if (rq.length) { const r = conRequisitos(t, f, rq, a => artLvl(c.arts[a]) + manaArt(c, a)); tv = r.tec; fv = r.forma; }
+  return tv + fv + numv(pjCar(pj, formaActiva(pj))[castCar(t)]) + aura + Math.max(0, Math.round(numv(s.maestria))) + ac + malusOf(pj) + impioBonus(pj, c, t, f);
 }
 /* Ceremonial casting and Ritual spells (ArM5, Hermetic Magic): + Artes Liberales + Filosofía, fifteen minutes per magnitude.
    Ceremony needs some experience in at least one of the two; a Ritual always adds them. */

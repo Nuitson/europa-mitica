@@ -14,6 +14,7 @@ import { destello } from './efectos.js';
 import { ABBR, ARTS_F, ARTS_T, artChip, h, load, norm, store } from './base.js';
 import { openModal, toast } from './saga/core.js';
 import { anadirProyecto, magosProyecto } from './saga/proyectos.js';
+import { limites } from './saga/hechizoregla.js';
 import { ALCANCES, basesDe, DURACIONES, ETQ, ETQ_TODAS, etiquetas, grupoDe, guiaDe, magsMax, nivelDe, OBJETIVOS, SOLO_RITUAL } from './guias.js';
 
 const sg = n => (n > 0 ? '+' : n < 0 ? '−' : '±') + Math.abs(n);
@@ -111,7 +112,7 @@ function openGenerador(o) {
   const ritualForzado = () => SOLO_RITUAL.has(g.dur) || SOLO_RITUAL.has(g.obj);
   const esRitual = () => g.ritual || ritualForzado();
   const nivelBruto = () => (g.base == null ? null : nivelDe(g.base, magsTot()));
-  const nivel = () => { const l = nivelBruto(); return l == null ? null : esRitual() ? arrib5(l) : l; };
+  const nivel = () => { const l = nivelBruto(); return l == null ? null : esRitual() ? Math.max(20, arrib5(l)) : l; };
   const etqAct = () => g.etq || etiquetas({ n: g.n, tec: g.tec, forma: g.forma, desc: g.desc });
 
   /* 1 Artes */
@@ -204,6 +205,7 @@ function openGenerador(o) {
     res.appendChild(h('p', { class: 'gn-calc', text: b == null ? 'Elige un efecto de la guía (o escribe su base a mano) para ver el nivel.'
       : 'Base ' + g.base + (magsTot() ? ' + ' + plural(magsTot(), 'magnitud', 'magnitudes') + ' (' + (partes.join(', ') || '—') + ')' : ' · sin magnitudes de más') + ' = ' + b + (esRitual() && L !== b ? ' · como ritual, ' + L + ' (múltiplo de 5)' : '') }));
     if (L != null) {
+      limites({ nivel: L, alc: g.alc, dur: g.dur, obj: g.obj, ritual: esRitual() }).av.filter(t => !/^Duración Anillo/.test(t)).concat(!esRitual() && L > 50 ? [] : []).forEach(t => res.appendChild(h('p', { class: 'fh', role: 'status', text: '⚠ ' + t })));
       const tot = o.totales ? o.totales(g.tec, g.forma) : null;
       const lin = [['Formulaico', L], ['Espontáneo con fatiga', L * 2], ['Espontáneo sin fatiga', L * 5]];
       res.appendChild(h('p', { class: 'fh', text: 'Total de lanzamiento (sin el dado) que hace falta: ' + lin.map(([t, v]) => t.toLowerCase() + ' ' + v).join(' · ') + '.' }));

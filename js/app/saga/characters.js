@@ -11,6 +11,8 @@ import { pjObjetivos } from './objetivos.js';
 import { openInformidad } from './informidad.js';
 import { filasFicha, openResistencia } from './resistencia.js';
 import { openMagia, tiraLanzamiento } from './magiaasist.js';
+import { openHechizoAsist } from './hechizoasist.js';
+import { danoDe } from './hechizoregla.js';
 import { ESPECIALES, vozGestosEsp } from './magiaregla.js';
 import { openDano, openFatiga, openRecuperacion } from './combate.js';
 import { criaturasSorted, openCriatura, pjCriatura } from './criaturas.js';
@@ -31,7 +33,7 @@ import { viewMaster, viewOpciones } from '../master.js';
 import { viewLibros } from './libros.js';
 import { viewCov, viewHb } from './hbview.js';
 import { castCar, castCarTxt } from './homebrew.js';
-import { addSpell, spellDiseno, spellInfo, vdInfo } from '../info.js';
+import { addSpell, spellCat, spellDiseno, spellInfo, vdInfo } from '../info.js';
 import { openGenerador, openGuiaRapida } from '../generador.js';
 import { viewPresentacion } from './presentacion.js';
 import { tamEf, efectosDe } from './virtudesjuego.js';
@@ -285,7 +287,7 @@ function sheetState(pj, c, id) {
   if (id && conConfianza(pj)) sec.appendChild(h('button', { type: 'button', class: 'lnk', onclick: () => openConfianza(id) }, 'Puntos de Confianza'));
   if (id) sec.appendChild(h('button', { type: 'button', class: 'lnk', onclick: () => openInformidad(id) }, 'Exposición mística e Informidad'));
   if (id) sec.appendChild(h('button', { type: 'button', class: 'lnk', onclick: () => openResistencia(id) }, 'Resistencia Mágica y Penetración'));
-  if (id && (/^(Magus|Maga)$/.test(pj.tipo || '') || Object.keys(c.arts || {}).some(a => c.arts[a] > 0))) sec.appendChild(h('button', { type: 'button', class: 'lnk', onclick: () => openMagia(id) }, 'Magia Hermética: Crepúsculo, Certamen, Concentración…'));
+  if (id && (/^(Magus|Maga)$/.test(pj.tipo || '') || Object.keys(c.arts || {}).some(a => c.arts[a] > 0))) sec.append(h('button', { type: 'button', class: 'lnk', onclick: () => openMagia(id) }, 'Magia Hermética: Crepúsculo, Certamen, Concentración…'), h('button', { type: 'button', class: 'lnk', onclick: () => openHechizoAsist(id) }, 'Asistente de hechizos: variantes, tamaño, sentidos y duraciones'));
   return sec;
 }
 function sheetHurt(pj, id) {
@@ -508,16 +510,25 @@ function spellCasting(id, pj, c, hz, aura, cer, onChange) {
   // the roll of the chosen spell: stress die, botch dice, Fatigue and Informidad (magiaasist.js)
   const sint = (pj.talisman && pj.talisman.sint) || [];
   const talSel = sint.length ? sel([['', 'Sin sintonización del talismán']].concat(sint.map((t, i) => [String(i), '+' + t.b + ' ' + t.para + ' (' + t.obj + ')'])), '', () => {}, { 'aria-label': 'Sintonización del talismán' }) : null;
+  const reqSel = sel([['', 'Sin requisito de lanzamiento']].concat(ARTS.filter(a => true)), '', () => {}, { 'aria-label': 'Requisito de lanzamiento (Arte)' });
+  const dadoDano = () => { const r = () => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % 10; }; let m = 1, v = r(); const tir = [v]; while (v === 1) { m *= 2; v = r(); tir.push(v); } if (v === 0) v = 10; return { v: v * m, tir: tir, m: m }; };
   const calma = h('input', { type: 'checkbox', 'aria-label': 'Con calma, sin presión' }), lanza = h('button', { type: 'button', class: 'btn' }, 'Lanzar el hechizo'), lanzado = h('div');
   lanza.addEventListener('click', () => {
     const x = elegido();
     if (!x) { lanzado.replaceChildren(h('p', { class: 'note', text: 'Elige primero el hechizo.' })); return; }
-    const tot = spellTotal(pj, c, x, aura, cer);
+    const xr = reqSel.value ? Object.assign({}, x, { req: (Array.isArray(x.req) ? x.req : []).concat([reqSel.value]) }) : x;
+    const tot = spellTotal(pj, c, xr, aura, cer);
     if (tot == null) { lanzado.replaceChildren(h('p', { class: 'note', text: 'El hechizo no tiene Técnica y Forma.' })); return; }
     lanzado.replaceChildren(tiraLanzamiento({ pj: pj, id: id, c: c, x: x, punt: tot + extra(Number(ESP.hz)) + (talSel && talSel.value !== '' ? numv(sint[Number(talSel.value)] && sint[Number(talSel.value)].b) : 0), ritual: isRitual(x), calma: calma.checked, vis: cuenta().n }));
+    const dn = danoDe(x.desc, x.nota, (spellCat(x) || {}).desc);
+    if (dn != null) {
+      const tira = h('button', { type: 'button', class: 'btn ghost' }, 'Tirar el daño (dado de estrés +' + dn + ')'), sal = h('p', { class: 'note', 'aria-live': 'polite' });
+      tira.addEventListener('click', () => { const d = dadoDano(); sal.textContent = 'Daño: dado de estrés ' + d.tir.join(' → ') + (d.m > 1 ? ' (×' + d.m + ')' : '') + ' = ' + d.v + ' + ' + dn + ' = ' + (d.v + dn) + ' (menos el Aguante del objetivo; si el hechizo penetra su Resistencia Mágica).'; });
+      lanzado.append(tira, sal);
+    }
   });
   const node = h('div', { class: 'sp-cast' }, [h('div', { class: 'sh-esp sh-cast fx' }, [...vozGestos(cambia), hzSel, campos, gasta]), res,
-    h('div', { class: 'sh-esp fx' }, [lanza, h('label', { class: 'chk' }, [calma, h('span', { text: 'Con calma (sin presión: dado simple, sin pifia)' })]), talSel]), lanzado, visReserva(id, pj)]);
+    h('div', { class: 'sh-esp fx' }, [reqSel, lanza, h('label', { class: 'chk' }, [calma, h('span', { text: 'Con calma (sin presión: dado simple, sin pifia)' })]), talSel]), lanzado, visReserva(id, pj)]);
   return { node: node, extra: extra };
 }
 function sheetArts(pj, c, id) {
