@@ -13,6 +13,7 @@ import { dadoEstres } from './envejecimiento.js';
 import { anotaInformidad } from './informidad.js';
 import { efectosDe } from './virtudesjuego.js';
 import * as M from './magiaregla.js';
+import { pifiaDoble } from './reinosregla.js';
 
 const simple = () => { const r = new Uint32Array(1); crypto.getRandomValues(r); return r[0] % 10 + 1; };
 const caras = d => d.caras.join(' → ') + (d.caras.length > 1 ? ' = ' + d.v : '');
@@ -34,7 +35,7 @@ const botchAura = (pj, c) => numv(magiaAura(pj, c).botch);
 /* x: el hechizo; punt: su puntuación de lanzamiento con todo (aura, voz, gestos, vis…); ritual: Magia Ritual; calma: sin presión; vis: peones gastados */
 function tiraLanzamiento(o) {
   const { pj, id, c, x, punt } = o, nivel = numv(x.nivel), dom = Math.max(0, Math.round(numv(x.maestria)));
-  const oro = Math.max(0, numv(pj.familiar && pj.familiar.lazos && pj.familiar.lazos.oro)), bot = Math.max(1, 1 + botchAura(pj, c) + (o.vis || 0) - oro) - dom;
+  const oro = Math.max(0, numv(pj.familiar && pj.familiar.lazos && pj.familiar.lazos.oro)), bot0 = Math.max(1, 1 + botchAura(pj, c) + (o.vis || 0) - oro) - dom, bot = pifiaDoble(bot0, (o.regioExtrana ? 1 : 0) + (o.visInfernal ? 1 : 0));
   let d, plano = false;
   if (o.ritual) d = estresN(bot);
   else if (o.calma && !dom) { d = { v: simple(), caras: [0], pifia: false, dados: [] }; d.caras = [d.v]; plano = true; }

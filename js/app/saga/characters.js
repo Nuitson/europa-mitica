@@ -13,6 +13,7 @@ import { filasFicha, openResistencia } from './resistencia.js';
 import { openMagia, tiraLanzamiento } from './magiaasist.js';
 import { openHechizoAsist } from './hechizoasist.js';
 import { openPasoAsist } from './pasoasist.js';
+import { openReinos } from './reinosasist.js';
 import { danoDe } from './hechizoregla.js';
 import { ESPECIALES, vozGestosEsp } from './magiaregla.js';
 import { openDano, openFatiga, openRecuperacion } from './combate.js';
@@ -288,7 +289,7 @@ function sheetState(pj, c, id) {
   if (id && conConfianza(pj)) sec.appendChild(h('button', { type: 'button', class: 'lnk', onclick: () => openConfianza(id) }, 'Puntos de Confianza'));
   if (id) sec.appendChild(h('button', { type: 'button', class: 'lnk', onclick: () => openInformidad(id) }, 'Exposición mística e Informidad'));
   if (id) sec.appendChild(h('button', { type: 'button', class: 'lnk', onclick: () => openResistencia(id) }, 'Resistencia Mágica y Penetración'));
-  if (id && (/^(Magus|Maga)$/.test(pj.tipo || '') || Object.keys(c.arts || {}).some(a => c.arts[a] > 0))) sec.append(h('button', { type: 'button', class: 'lnk', onclick: () => openMagia(id) }, 'Magia Hermética: Crepúsculo, Certamen, Concentración…'), h('button', { type: 'button', class: 'lnk', onclick: () => openHechizoAsist(id) }, 'Asistente de hechizos: variantes, tamaño, sentidos y duraciones'), h('button', { type: 'button', class: 'lnk', onclick: () => openPasoAsist(id) }, 'Libros y enseñanza: escribir una summa, enseñar a varios'));
+  if (id && (/^(Magus|Maga)$/.test(pj.tipo || '') || Object.keys(c.arts || {}).some(a => c.arts[a] > 0))) sec.append(h('button', { type: 'button', class: 'lnk', onclick: () => openMagia(id) }, 'Magia Hermética: Crepúsculo, Certamen, Concentración…'), h('button', { type: 'button', class: 'lnk', onclick: () => openHechizoAsist(id) }, 'Asistente de hechizos: variantes, tamaño, sentidos y duraciones'), h('button', { type: 'button', class: 'lnk', onclick: () => openPasoAsist(id) }, 'Libros y enseñanza: escribir una summa, enseñar a varios'), h('button', { type: 'button', class: 'lnk', onclick: () => openReinos(id) }, 'Reinos: regiones, Fe Verdadera y fuentes de vis'));
   return sec;
 }
 function sheetHurt(pj, id) {
@@ -513,6 +514,7 @@ function spellCasting(id, pj, c, hz, aura, cer, onChange) {
   const talSel = sint.length ? sel([['', 'Sin sintonización del talismán']].concat(sint.map((t, i) => [String(i), '+' + t.b + ' ' + t.para + ' (' + t.obj + ')'])), '', () => {}, { 'aria-label': 'Sintonización del talismán' }) : null;
   const reqSel = sel([['', 'Sin requisito de lanzamiento']].concat(ARTS.filter(a => true)), '', () => {}, { 'aria-label': 'Requisito de lanzamiento (Arte)' });
   const dadoDano = () => { const r = () => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % 10; }; let m = 1, v = r(); const tir = [v]; while (v === 1) { m *= 2; v = r(); tir.push(v); } if (v === 0) v = 10; return { v: v * m, tir: tir, m: m }; };
+  const regioX = h('input', { type: 'checkbox', 'aria-label': 'En una regio extraña' }), visInf = h('input', { type: 'checkbox', 'aria-label': 'Con vis Infernal' });
   const calma = h('input', { type: 'checkbox', 'aria-label': 'Con calma, sin presión' }), lanza = h('button', { type: 'button', class: 'btn' }, 'Lanzar el hechizo'), lanzado = h('div');
   lanza.addEventListener('click', () => {
     const x = elegido();
@@ -520,7 +522,7 @@ function spellCasting(id, pj, c, hz, aura, cer, onChange) {
     const xr = reqSel.value ? Object.assign({}, x, { req: (Array.isArray(x.req) ? x.req : []).concat([reqSel.value]) }) : x;
     const tot = spellTotal(pj, c, xr, aura, cer);
     if (tot == null) { lanzado.replaceChildren(h('p', { class: 'note', text: 'El hechizo no tiene Técnica y Forma.' })); return; }
-    lanzado.replaceChildren(tiraLanzamiento({ pj: pj, id: id, c: c, x: x, punt: tot + extra(Number(ESP.hz)) + (talSel && talSel.value !== '' ? numv(sint[Number(talSel.value)] && sint[Number(talSel.value)].b) : 0), ritual: isRitual(x), calma: calma.checked, vis: cuenta().n }));
+    lanzado.replaceChildren(tiraLanzamiento({ pj: pj, id: id, c: c, x: x, punt: tot + extra(Number(ESP.hz)) + (talSel && talSel.value !== '' ? numv(sint[Number(talSel.value)] && sint[Number(talSel.value)].b) : 0), ritual: isRitual(x), calma: calma.checked, vis: cuenta().n, regioExtrana: regioX.checked, visInfernal: visInf.checked }));
     const dn = danoDe(x.desc, x.nota, (spellCat(x) || {}).desc);
     if (dn != null) {
       const tira = h('button', { type: 'button', class: 'btn ghost' }, 'Tirar el daño (dado de estrés +' + dn + ')'), sal = h('p', { class: 'note', 'aria-live': 'polite' });
@@ -529,7 +531,7 @@ function spellCasting(id, pj, c, hz, aura, cer, onChange) {
     }
   });
   const node = h('div', { class: 'sp-cast' }, [h('div', { class: 'sh-esp sh-cast fx' }, [...vozGestos(cambia), hzSel, campos, gasta]), res,
-    h('div', { class: 'sh-esp fx' }, [reqSel, lanza, h('label', { class: 'chk' }, [calma, h('span', { text: 'Con calma (sin presión: dado simple, sin pifia)' })]), talSel]), lanzado, visReserva(id, pj)]);
+    h('div', { class: 'sh-esp fx' }, [reqSel, lanza, h('label', { class: 'chk' }, [calma, h('span', { text: 'Con calma (sin presión: dado simple, sin pifia)' })]), h('label', { class: 'chk', title: 'Cualquier poder usado en una regio de otro reino tira el doble de dados de pifia' }, [regioX, h('span', { text: 'En una regio extraña (×2 dados de pifia)' })]), h('label', { class: 'chk', title: 'La vis Infernal duplica los dados de pifia al lanzar; al encantar objetos obliga a tirar en la tabla de Resultados Extraordinarios' }, [visInf, h('span', { text: 'Con vis Infernal (×2 dados de pifia)' })]), talSel]), lanzado, visReserva(id, pj)]);
   return { node: node, extra: extra };
 }
 function sheetArts(pj, c, id) {
