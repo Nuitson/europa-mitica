@@ -39,7 +39,8 @@ function aBorrador(t) {
   const d = {
     nombre: '', sub: '', tipo: TIPO[t.grupo] || 'Magus', casa: t.casa || '', jugador: '', nacimiento: ca - (t.edad || 25), activo: true,
     concepto: t.nombre || t.n, car: car, tam: t.tam || 0, virtudes: virtudes, defectos: defectos,
-    hab: (t.hab || []).map(x => ({ n: x.n, cat: guessCat(x.n), esp: x.esp || '', base: 5 * x.v * (x.v + 1) / 2 })),
+    hab: (t.hab || []).map(x => ({ n: x.n, cat: guessCat(x.n), esp: x.esp || '', base: 5 * x.v * (x.v + 1) / 2 }))
+      .concat((t.rep || []).map(r => ({ n: r.n, cat: 'Reputaciones', esp: r.tipo || '', base: 5 * r.v * (r.v + 1) / 2 }))),
     artes: artes, informidad: t.informidad || 0, confianza: t.confianza != null ? t.confianza : 1,
     hechizos: (t.hechizos || []).map(s => ({ n: s.n, tec: s.tec, forma: s.forma, nivel: String(s.nivel), alc: '', dur: '', obj: '', nota: '' })),
     notas: ['Plantilla «' + t.n + '» del libro básico.' + (t.combate ? ' Combate: ' + t.combate + '.' : ''), t.equipo ? 'Equipo: ' + t.equipo : '', t.notas || ''].filter(Boolean).join('\n'),
@@ -47,7 +48,6 @@ function aBorrador(t) {
     creacion: { lengua: '', tierra: '', infancia: '', edadAprendizaje: 10, infAplicada: [], nativaAuto: false }
   };
   if (t.cicatrices) d.cicatrices = t.cicatrices;
-  if (t.rep && t.rep.length) d.notas += '\nReputaciones: ' + t.rep.map(r => typeof r === 'string' ? r : Object.values(r).join(' ')).join('; ') + '.';
   return d;
 }
 
