@@ -4,7 +4,7 @@ import { ABBR, artOf, ARTS, ARTS_F, ARTS_T, artVar, DOCS, esc, fmt, h, load, R, 
 import { page } from '../views.js';
 import { zoomImg } from '../blocks.js';
 import { ABIL_CATS, CHAR_DESC, CHARS, S, SEASONS, TIPOS, TIPOS_PL, tkey } from './state.js';
-import { allSeen, dbWrite, field, inp, localPut, monogram, openModal, pjsSorted, sagaCrumbs, stamp, statusNote, sumRep, toast } from './core.js';
+import { allSeen, dbWrite, field, inp, localPut, monogram, openModal, pjsSorted, sagaCrumbs, sel, stamp, statusNote, sumRep, toast } from './core.js';
 import { edadTxt, abCost, abLvl, academic, artLvl, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, curSeason, entriesOf, estadoFisico, formaActiva, formaBlock, formaButtons, formasOf, HER, isRitual, magnitude, labBonos, labDe, malusOf, manaArt, manaHab, numv, pjCar, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, realmMod, refocusCer, sagaAura, saveHurt, sgn, sname, spellTotal, vdCards } from './rules.js';
 import { vidaDePj } from './alianzahojas.js';
 import { pjObjetivos } from './objetivos.js';
@@ -506,16 +506,18 @@ function spellCasting(id, pj, c, hz, aura, cer, onChange) {
   fill();
   draw();
   // the roll of the chosen spell: stress die, botch dice, Fatigue and Informidad (magiaasist.js)
+  const sint = (pj.talisman && pj.talisman.sint) || [];
+  const talSel = sint.length ? sel([['', 'Sin sintonización del talismán']].concat(sint.map((t, i) => [String(i), '+' + t.b + ' ' + t.para + ' (' + t.obj + ')'])), '', () => {}, { 'aria-label': 'Sintonización del talismán' }) : null;
   const calma = h('input', { type: 'checkbox', 'aria-label': 'Con calma, sin presión' }), lanza = h('button', { type: 'button', class: 'btn' }, 'Lanzar el hechizo'), lanzado = h('div');
   lanza.addEventListener('click', () => {
     const x = elegido();
     if (!x) { lanzado.replaceChildren(h('p', { class: 'note', text: 'Elige primero el hechizo.' })); return; }
     const tot = spellTotal(pj, c, x, aura, cer);
     if (tot == null) { lanzado.replaceChildren(h('p', { class: 'note', text: 'El hechizo no tiene Técnica y Forma.' })); return; }
-    lanzado.replaceChildren(tiraLanzamiento({ pj: pj, id: id, c: c, x: x, punt: tot + extra(Number(ESP.hz)), ritual: isRitual(x), calma: calma.checked, vis: cuenta().n }));
+    lanzado.replaceChildren(tiraLanzamiento({ pj: pj, id: id, c: c, x: x, punt: tot + extra(Number(ESP.hz)) + (talSel && talSel.value !== '' ? numv(sint[Number(talSel.value)] && sint[Number(talSel.value)].b) : 0), ritual: isRitual(x), calma: calma.checked, vis: cuenta().n }));
   });
   const node = h('div', { class: 'sp-cast' }, [h('div', { class: 'sh-esp sh-cast fx' }, [...vozGestos(cambia), hzSel, campos, gasta]), res,
-    h('div', { class: 'sh-esp fx' }, [lanza, h('label', { class: 'chk' }, [calma, h('span', { text: 'Con calma (sin presión: dado simple, sin pifia)' })])]), lanzado, visReserva(id, pj)]);
+    h('div', { class: 'sh-esp fx' }, [lanza, h('label', { class: 'chk' }, [calma, h('span', { text: 'Con calma (sin presión: dado simple, sin pifia)' })]), talSel]), lanzado, visReserva(id, pj)]);
   return { node: node, extra: extra };
 }
 function sheetArts(pj, c, id) {

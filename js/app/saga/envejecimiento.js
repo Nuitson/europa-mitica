@@ -74,7 +74,7 @@ function anosExtra(pj, anio) {
 }
 /* one roll: the die, the figures and what it gives. dado: a die to use (to correct it), or nothing to roll */
 function tira(pj, anio, dado, extra) {
-  const env = envDe(pj), ef = efectosDe(pj), edad = edadEn(pj, anio) + (ef.rapido ? anosExtra(pj, anio) + (extra || 0) : 0), vida = (vidaDePj(pj) || { mod: 0 }).mod, rit = env.rit ? numv(env.rit.mod) : 0;
+  const env = envDe(pj), ef = efectosDe(pj), edad = edadEn(pj, anio) + (ef.rapido ? anosExtra(pj, anio) + (extra || 0) : 0), vida = (vidaDePj(pj) || { mod: 0 }).mod, rit = (env.rit ? numv(env.rit.mod) : 0) + Math.max(0, numv(pj.familiar && pj.familiar.lazos && pj.familiar.lazos.bronce));
   const d = dado != null ? { v: Number(dado), caras: [Number(dado)] } : dadoEstres();
   let total = d.v + Math.ceil(edad / 10) + vida - rit;
   if (edad < 35 && total >= 10) total = 9;   // under 35, a longevity ritual only makes them look younger

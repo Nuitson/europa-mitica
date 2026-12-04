@@ -104,6 +104,13 @@ function efectosDe(pj) {
       if (pj.furia) { r.furia = true; r.ata += f.furia.ata; r.ag += f.furia.ag; r.def += f.furia.def; }
     }
   });
+  const fl = pj.familiar && pj.familiar.lazos;
+  if (fl) {
+    const nf = pj.familiar.n ? ' (' + pj.familiar.n + ')' : '';
+    if (fl.oro > 0) r.it.push({ n: 'Familiar: lazo de oro +' + fl.oro + nf, clase: 'virtud', t: 'Resta ' + fl.oro + ' a los dados de pifia al usar magia (siempre tira uno, al menos).', cond: '', acc: '', bono: 0 });
+    if (fl.plata > 0) r.it.push({ n: 'Familiar: lazo de plata +' + fl.plata + nf, clase: 'virtud', t: 'Suma ' + fl.plata + ' a las tiradas de Rasgos de Personalidad y a la resistencia natural a la magia mental.', cond: '', acc: '', bono: 0 });
+    if (fl.bronce > 0) { r.ag += Number(fl.bronce); r.it.push({ n: 'Familiar: lazo de bronce +' + fl.bronce + nf, clase: 'virtud', t: 'Suma ' + fl.bronce + ' al Aguante, a la curación y al envejecimiento.', cond: '', acc: '', bono: 0 }); }
+  }
   if (r.lanz < 0 && r.it.some(x => /^magia silenciosa/i.test(x.n))) r.lanz = 0; // Magia Silenciosa cancels the penalty of the mute
   return r;
 }

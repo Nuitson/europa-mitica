@@ -57,6 +57,8 @@ const FILES = [
   'js/app/saga/virtudesficha.js',
   'js/app/saga/magiaregla.js',
   'js/app/saga/magiaasist.js',
+  'js/app/saga/labregla.js',
+  'js/app/saga/labasist.js',
   'js/app/saga/habilidades.js',
   'data/habilidades.json',
   'data/plantillas.json',

@@ -17,6 +17,7 @@ import { confirmButton, dbWrite, field, inp, localPut, openModal, sagaChanged, s
 import { canWrite, labDe, numv, sgn } from './rules.js';
 import { openGenerarLab } from './generadores.js';
 import { openObjeto } from '../objetos.js';
+import { openLabAsist } from './labasist.js';
 
 let LD = null, LD_P = null;
 /* las reglas del libro: se piden la primera vez que hacen falta; al llegar, se vuelve a pintar */
@@ -134,12 +135,12 @@ const espTxt = esp => Object.keys(esp).sort((a, b) => esp[b] - esp[a]).map(k => 
 function pjLab(content, id, pj) {
   const D = labData(), lab = labDe(id), mio = canWrite();
   // the enchanted-item generator, with this magus's Lab Totals (objetos.js)
-  const disenar = h('button', { type: 'button', class: 'btn ghost', onclick: () => openObjeto({ pjId: id }) }, 'Diseñar un objeto mágico');
+  const disenar = h('button', { type: 'button', class: 'btn ghost', onclick: () => openObjeto({ pjId: id }) }, 'Diseñar un objeto mágico'), asist = h('button', { type: 'button', class: 'btn ghost', onclick: () => openLabAsist(id) }, 'Asistentes de laboratorio');
   if (mio) content.appendChild(h('div', { class: 'actions lab-acts' }, [
     h('button', { type: 'button', class: 'btn', onclick: () => openLabEditor(null, id) }, 'Crear un laboratorio'),
     h('button', { type: 'button', class: 'btn', onclick: () => openLabChooser(id) }, 'Elegir un laboratorio'),
-    h('button', { type: 'button', class: 'btn ghost', onclick: () => openGenerarLab(id) }, 'Generar un laboratorio'), disenar]));
-  else content.appendChild(h('div', { class: 'actions lab-acts' }, [disenar]));
+    h('button', { type: 'button', class: 'btn ghost', onclick: () => openGenerarLab(id) }, 'Generar un laboratorio'), disenar, asist]));
+  else content.appendChild(h('div', { class: 'actions lab-acts' }, [disenar, asist]));
   if (!lab) {
     content.appendChild(h('p', { class: 'note', text: (pj.nombre || 'Este magus') + ' no tiene laboratorio asignado: sus Totales de Laboratorio son los de uno estándar (todo a 0). ' +
       (mio ? 'Crea uno a su medida o elige uno de la alianza o de los ejemplos del libro.' : '') }));
