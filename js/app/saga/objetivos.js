@@ -9,7 +9,7 @@
      - Para un hechizo: aprenderlo de un texto de la biblioteca o inventarlo; para un objeto o un familiar: trabajo de laboratorio
    El dado lo tira la web al pulsar «Usar esta»; se abre el reparto ya rellenado y el máster lo puede cambiar o repetir. */
 import { ARTS, artOf, fmt, h } from '../base.js';
-import { ABIL_STD, S } from './state.js';
+import { ABIL_STD, CAT_OF, S, tkey } from './state.js';
 import { confirmButton, datalist, dbWrite, field, inp, localPut, openModal, pjLink, pjsSorted, sel, stamp, toast } from './core.js';
 import { abCost, abLvl, artCost, artLvl, calc, canWrite, curSeason, entriesOf, newId, numv, pjCar, sagaAura, sname, traitLevel } from './rules.js';
 import { openXpEditor } from './seasons.js';
@@ -75,14 +75,15 @@ function opciones(pjId, o, a, e) {
     // library: summae and tractatus on that subject
     const libros = Object.keys(S.li || {}).map(id => Object.assign({ _id: id }, S.li[id])).filter(l => (artOf(l.tema) || l.tema) === r || String(l.tema || '').toLowerCase() === r.toLowerCase());
     libros.forEach(l => {
-      const idi = l.idioma || 'Latín', lee = traitLevel(c, idi).lv >= 4;
+      const idi = l.idioma || 'Latín', lee = traitLevel(c, idi).lv >= 4 && traitLevel(c, 'Artes Liberales').lv >= 1;
+      if (l.tipo === 'Tractatus' && l.autor && first(l.autor) === first(pj.nombre)) return;
       const tipo = l.tipo === 'Tractatus' ? 'Estudio: tractatus' : 'Estudio: summa';
       if (l.tipo === 'Tractatus' && leido(pjId, l)) return;
       let px = numv(l.calidad);
       if (l.tipo !== 'Tractatus') { const lim = costo(r, numv(l.nivel)) - pr.xp; if (lim <= 0) return; px = Math.min(px, lim); }
       if (px <= 0) return;
       add({ tipo: tipo, actividad: 'Estudiar «' + (l.n || l.tipo) + '»', reparto: [{ r: r, px: px }], px: px, ok: lee,
-        porque: (l.tipo === 'Tractatus' ? 'Tractatus de calidad ' + l.calidad + '. Solo se lee una vez.' : 'Summa de nivel ' + l.nivel + ' y calidad ' + l.calidad + '.') + (lee ? '' : ' Necesita ' + idi + ' 4 para leerlo.') });
+        porque: (l.tipo === 'Tractatus' ? 'Tractatus de calidad ' + l.calidad + '. Solo se lee una vez.' : 'Summa de nivel ' + l.nivel + ' y calidad ' + l.calidad + '.') + (lee ? '' : ' Necesita ' + idi + ' 4 o más y Artes Liberales para leerlo.') });
     });
     if (arte) {
       const stock = visDe(r), pe = peonesDe(pr.lv);
@@ -93,13 +94,17 @@ function opciones(pjId, o, a, e) {
       const cp = calc(p, entriesOf(p._id)), tp = traitLevel(cp, r);
       if (tp.lv <= pr.lv) return;
       const com = numv(pjCar(p).Comunicación), ens = traitLevel(cp, 'Enseñanza').lv, lim = costo(r, tp.lv) - pr.xp;
-      const ense = Math.min(com + ens + 3, lim), entr = Math.min(tp.lv + 3, lim);
-      if (ense > 0) add({ tipo: 'Enseñanza', actividad: 'Aprender ' + r + ' con ' + p.nombre, reparto: [{ r: r, px: ense }], px: ense, porque: p.nombre + ' tiene ' + r + ' ' + tp.lv + '; enseña con Comunicación ' + com + ' + Enseñanza ' + ens + ' + 3.' });
-      if (entr > 0) add({ tipo: 'Entrenamiento', actividad: 'Entrenar ' + r + ' con ' + p.nombre, reparto: [{ r: r, px: entr }], px: entr, porque: p.nombre + ' tiene ' + r + ' ' + tp.lv + '; entrenar da su puntuación + 3, sin pasar de su nivel.' });
+      const ense = Math.min(com + ens + 3 + 6, lim), entr = Math.min(tp.lv + 3, lim);
+      if (ense > 0 && tp.lv >= (arte ? 5 : 2)) add({ tipo: 'Enseñanza', actividad: 'Aprender ' + r + ' con ' + p.nombre, reparto: [{ r: r, px: ense }], px: ense, porque: p.nombre + ' tiene ' + r + ' ' + tp.lv + '; enseña con Comunicación ' + com + ' + Enseñanza ' + ens + ' + 3, y +6 si es su único alumno' + (arte ? ' (un Arte hermético solo se enseña a un alumno)' : ' (+3 si son dos)') + '. Sin pasar de su nivel.' });
+      if (!arte && tp.lv >= 2 && entr > 0) add({ tipo: 'Entrenamiento', actividad: 'Entrenar ' + r + ' con ' + p.nombre, reparto: [{ r: r, px: entr }], px: entr, porque: p.nombre + ' tiene ' + r + ' ' + tp.lv + '; entrenar da su puntuación + 3, sin pasar de su nivel. Las Artes no se entrenan.' });
     });
-    if (!arte) add({ tipo: 'Práctica', actividad: 'Practicar ' + r, reparto: [{ r: r, px: tope(4) }], px: tope(4), porque: '4 px, a 8 si el máster lo permite.' });
-    add({ tipo: 'Aventura', actividad: 'Una aventura donde use ' + r, reparto: [{ r: r, px: tope(5) }], px: tope(5), porque: '5 a 10 px según la aventura; aquí, el mínimo.' });
-    add({ tipo: 'Exposición', actividad: 'Exposición a ' + r, reparto: [{ r: r, px: tope(2) }], px: tope(2), porque: '2 px por estar en contacto con ello.' });
+    if (!arte) {
+      const cat = CAT_OF[tkey(r)] || '', idioma = /^Idiomas|^Lenguas/.test(cat), area = /^Conocimientos de área/.test(cat);
+      const q = idioma && pr.lv < 5 ? 8 : area ? 5 : 4;
+      add({ tipo: 'Práctica', actividad: 'Practicar ' + r, reparto: [{ r: r, px: tope(q) }], px: tope(q), porque: idioma ? 'Practicar un idioma en una comunidad nativa da 8 hasta llegar a 5; después, 4.' : area ? 'Viajar o vivir en la zona da de 5 a 7, según lo a fondo que la explore (aquí, 5).' : '4 px (de 4 a 8 según el entorno; 5 si trabaja en contacto directo con ello). Una estación entera dedicada a ello.' });
+    }
+    add({ tipo: 'Aventura', actividad: 'Una aventura donde use ' + r, reparto: [{ r: r, px: tope(5) }], px: tope(5), porque: '5 a 10 px según la aventura, repartibles entre varias Habilidades, con un máximo de 5 en una sola. Una estación entera.' });
+    add({ tipo: 'Exposición', actividad: 'Exposición a ' + r, reparto: [{ r: r, px: tope(2) }], px: tope(2), porque: '2 px, repartibles entre dos rasgos que use a diario; solo si ese año no estudia de otra fuente.' });
   } else if (o.tipo === 'hechizo') {
     const nom = String(o.nombre || '').trim().toLowerCase(), txt = nom ? txList().filter(t => String(t.n || '').toLowerCase() === nom && !(t.agotado || []).some(n => first(n) === first(pj.nombre))) : [];
     if (o.via !== 'inventar' && txt.length) txt.forEach(t => add({ tipo: 'Laboratorio: aprender de textos', actividad: 'Aprender «' + t.n + '» de la biblioteca', px: 100, porque: 'Hay un texto en la biblioteca (' + (t.autor || 'sin autor') + ', nivel ' + t.nivel + ').' }));
@@ -108,7 +113,17 @@ function opciones(pjId, o, a, e) {
   } else if (o.tipo === 'objeto' || o.tipo === 'familiar') {
     add({ tipo: 'Laboratorio', actividad: (o.tipo === 'familiar' ? 'Trabajar en el familiar ' : 'Trabajar en el objeto ') + (o.nombre ? '«' + o.nombre + '»' : ''), px: 80, porque: 'Trabajo de laboratorio; el progreso se anota en la nota de la estación.' });
   } else if (o.tipo === 'libro') {
-    add({ tipo: 'Otro', actividad: 'Escribir ' + (o.nombre ? '«' + o.nombre + '»' : 'el libro'), px: 70, porque: 'Una estación de escritura; la calidad sale de la Comunicación y la Latín.' });
+    const tema = String(o.nombre || '').trim(), t = artOf(tema) || tema, arteL = !!artOf(tema), lv = t ? traitLevel(c, t).lv : 0;
+    const com = numv(pjCar(pj).Comunicación), len = traitLevel(c, 'Latín').lv, escrito = Object.values(S.li || {}).filter(l => l.tipo === 'Tractatus' && first(l.autor) === first(pj.nombre) && (artOf(l.tema) || l.tema) === t).length;
+    const okTema = t && lv >= (arteL ? 5 : 2) && len >= 5;
+    if (!t) add({ tipo: 'Escribir un libro', actividad: 'Escribir el libro', px: 70, ok: false, porque: 'Indica en el objetivo el Arte o la Habilidad del libro para calcular su nivel y su calidad.' });
+    else {
+      const maxTr = arteL ? Math.ceil(lv / 5) : Math.ceil(lv / 2);
+      add({ tipo: 'Escribir un libro', actividad: 'Escribir un tractatus de ' + t, px: 75, ok: okTema && escrito < maxTr, porque: 'Una estación; calidad Comunicación ' + com + ' + 6 = ' + (com + 6) + '. Puede escribir ' + maxTr + ' de ' + t + ' (lleva ' + escrito + '). Pide ' + (arteL ? 'Arte 5' : 'Habilidad 2') + ' y Latín 5.' });
+      const niv = Math.floor(lv / 2), pts = com + len, tot = arteL ? niv : 5 * niv;
+      if (niv >= 1) add({ tipo: 'Escribir un libro', actividad: 'Escribir una summa de ' + t + ' de nivel ' + niv, px: 70, ok: okTema && pts > 0, porque: 'Nivel máximo ' + niv + ' (la mitad de ' + lv + '); acumula Comunicación + Latín = ' + pts + ' por estación hasta ' + tot + (pts > 0 ? ' (' + Math.ceil(tot / pts) + ' estaciones)' : '') + '; calidad ' + (com + 6) + ' más la bonificación si baja el nivel.' });
+    }
+    add({ tipo: 'Copiar un libro', actividad: 'Copiar un libro', px: 40, ok: false, porque: 'Detallada: un tractatus por estación o 6 + Profesión: Escriba puntos para una summa; rápida: el triple, con un punto menos de calidad. Hace falta leer y escribir el idioma (3 basta) y Teoría Mágica 1 para libros de Artes.' });
   } else if (o.tipo === 'aprendiz') {
     add({ tipo: 'Enseñanza', actividad: 'Enseñar a ' + (o.nombre || 'su aprendiz'), px: 60, porque: 'Una estación de enseñanza; se anota en el reparto del aprendiz.' });
   } else if (o.tipo === 'investigar') {
@@ -154,7 +169,7 @@ function openObjetivo(pjId, id) {
     else if (d.tipo === 'hechizo') box.appendChild(h('div', { class: 'fx' }, [h('div', { class: 'fld-row' }, [field('Hechizo', inp(d.nombre, v => { d.nombre = v; }, { placeholder: 'Nombre del hechizo' })), field('Nivel', inp(d.nivel, v => { d.nivel = v; }, { type: 'number', min: '1', inputmode: 'numeric' }))]),
       field('Cómo', sel([['aprender', 'Aprenderlo de un texto'], ['inventar', 'Inventarlo'], ['', 'Las dos']], d.via, v => { d.via = v; }))]));
     else if (d.tipo === 'vis') box.appendChild(h('div', { class: 'fld-row' }, [field('Arte', sel([['', '—']].concat(ARTS), d.arte, v => { d.arte = v; })), field('Peones', inp(d.meta, v => { d.meta = v; }, { type: 'number', min: '1', inputmode: 'numeric' }))]));
-    else box.appendChild(field(d.tipo === 'otro' ? 'Qué quiere conseguir' : 'Nombre', inp(d.nombre, v => { d.nombre = v; }, { placeholder: d.tipo === 'familiar' ? 'El familiar' : d.tipo === 'objeto' ? 'El objeto' : '' })));
+    else box.appendChild(field(d.tipo === 'otro' ? 'Qué quiere conseguir' : 'Nombre', inp(d.nombre, v => { d.nombre = v; }, { placeholder: d.tipo === 'familiar' ? 'El familiar' : d.tipo === 'objeto' ? 'El objeto' : d.tipo === 'libro' ? 'Arte o Habilidad del libro (Vim, Teoría Mágica…)' : '' })));
     if (d.tipo !== 'arte' && d.tipo !== 'hab') box.appendChild(field('Dificultad (puntos de avance)', inp(d.dif, v => { d.dif = v; }, { type: 'number', min: '0', inputmode: 'numeric', placeholder: '20' }), 'Si la lleva un PNJ, la web le suma avance cada estación hasta llegar aquí.'));
     box.appendChild(field('Nota', inp(d.nota, v => { d.nota = v; }, { placeholder: 'Opcional' })));
   }
