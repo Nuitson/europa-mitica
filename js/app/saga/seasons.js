@@ -10,6 +10,7 @@ import { openEnvejecimiento, pendientes } from './envejecimiento.js';
 import { openPasar } from './estacion.js';
 import { panelMaestro } from './objetivos.js';
 import { limiteActividad } from './combate.js';
+import { VIS_AVISO, VIS_NOM, VIS_REINOS } from './auras.js';
 
 /* ---------- ESTACIONES */
 function viewSeasons(slug) {
@@ -161,7 +162,7 @@ function visChips(v) {
 function visMiniTable(rows) {
   const t = h('table', { class: 'mini' });
   const tb = h('tbody');
-  rows.forEach(v => tb.appendChild(h('tr', { 'data-k': 'vw.' + v._id }, [h('td', null, [h('div', { text: v.tipo || 'Movimiento' }), v.nota ? h('div', { class: 'note', text: v.nota }) : null, visChips(v)]),
+  rows.forEach(v => tb.appendChild(h('tr', { 'data-k': 'vw.' + v._id }, [h('td', null, [h('div', { text: (v.tipo || 'Movimiento') + (VIS_NOM[v.reino] ? ' · vis ' + VIS_NOM[v.reino] : '') }), v.nota ? h('div', { class: 'note', text: v.nota }) : null, visChips(v)]),
     h('td', { class: 'num', text: signed(visNet(v)) || '0' }), canWrite() ? h('td', { class: 'act' }, h('button', { type: 'button', class: 'lnk', onclick: () => openVisEditor(v._id) }, 'Editar')) : null])));
   t.appendChild(tb);
   return h('div', { class: 'tw' }, t);
@@ -330,6 +331,7 @@ function openVisEditor(id, anio, est) {
   if (rv) rv.sheets.forEach(s => s.blocks.forEach(b => { if (b.t === 'visledger') b.rows.forEach(r => { if (r.tp) types.push(r.tp); }); }));
   Object.values(S.vis).forEach(v => { if (v.tipo) types.push(v.tipo); });
   const dl = datalist('dl-vis', types);
+  const aviso = h('p', { class: 'note', text: VIS_AVISO[d.reino] || '' });
   const net = h('div', { class: 'rep-total' });
   const upd = () => { net.textContent = 'Neto: ' + (signed(visNet(d)) || '0') + ' peones'; };
   const grid = h('div', { class: 'art-inputs' });
@@ -337,6 +339,7 @@ function openVisEditor(id, anio, est) {
   upd();
   const body = [seasonPicker(d), field('Tipo de movimiento', inp(d.tipo, v => { d.tipo = v; }, { list: dl, placeholder: 'Recolección, Aegis, reparto…' })),
     field('Nota', inp(d.nota, v => { d.nota = v; }, { placeholder: 'Opcional' })),
+    field('Origen de la vis', sel(VIS_REINOS, d.reino || '', v => { d.reino = v; aviso.textContent = VIS_AVISO[v] || ''; }), 'Si no viene de un aura mágica puede estar manchada. Marca igual el origen en lo que gastes, para que la reserva contaminada cuadre.'), aviso,
     h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Peones por Arte (en negativo si salen)' }), grid, net])];
   const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
   const actions = [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')];
@@ -347,6 +350,7 @@ function openVisEditor(id, anio, est) {
     ARTS.forEach(a => { const n = numv(d.v[a]); if (n) v[a] = n; });
     if (!Object.keys(v).length) { toast('Indica los peones de al menos un Arte.'); return; }
     const out = stamp({ anio: Number(d.anio), est: Number(d.est), tipo: String(d.tipo || '').trim() || 'Movimiento', nota: String(d.nota || '').trim(), v: v }, !ex);
+    if (VIS_NOM[d.reino]) out.reino = d.reino;
     if (ex && ex.creado) out.creado = ex.creado;
     const ref = ex ? S.db.doc('vis/' + id) : S.db.collection('vis').doc();
     save.disabled = true;

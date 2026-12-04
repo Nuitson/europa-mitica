@@ -1,7 +1,8 @@
 /* Referencia de auras (Reglas básicas, «Reinos», pp. 268-275): qué nivel de aura tiene cada tipo de lugar, por reino, y la tabla
    de interacción de reinos entera. Cada lugar tipo tiene un botón «Usar» que lo pone en la escena del máster (se le pasa onUse). */
 import { h } from '../base.js';
-import { AURA_TIPOS, AURA_X, realmMod } from './rules.js';
+import { AURA_TIPOS, AURA_X, numv, realmMod } from './rules.js';
+import { S } from './state.js';
 
 const LUGARES = {
   divina: [
@@ -47,4 +48,22 @@ function auraReferencia(onUse) {
   box.appendChild(h('p', { class: 'fh', text: 'Los medios se redondean hacia arriba. En un aura de otro reino se tira un dado de pifia más por punto de aura (el reino Divino no se resiente de otras auras). Ejemplo: aura divina 3 y magia hermética = ' + realmMod('divina', 3, 'magica') + '.' }));
   return box;
 }
-export { auraReferencia };
+
+/* Vis contaminada (pp. 275-276): la vis de un aura que no es mágica puede venir manchada por ella. Un movimiento de vis lleva su origen
+   (v.reino); lo que queda en la reserva de cada reino es lo que entró menos lo que salió con ese mismo origen. */
+const VIS_REINOS = [['', 'Mágica (limpia)'], ['feerica', 'Feérica'], ['divina', 'Divina'], ['infernal', 'Infernal']];
+const VIS_NOM = { feerica: 'feérica', divina: 'divina', infernal: 'infernal' };
+const VIS_AVISO = {
+  feerica: 'Suele ser segura para los magi, aunque a veces tiene extraños efectos secundarios; no suele distorsionar los hechizos ni dañar a quien la usa.',
+  divina: 'Pone nerviosos a la mayoría de los magi: recolectarla puede molestar a la Iglesia y emplearla es casi un sacrilegio que puede atraer un castigo divino.',
+  infernal: 'Todo magus sensato la evita: tuerce los logros hacia el mal y corrompe la personalidad. Como poco, duplica los dados de pifia al lanzar hechizos y obliga a tirar en la tabla de Resultados Extraordinarios al usarla en objetos encantados.'
+};
+const visPeones = v => Object.values(v.v || {}).reduce((s, x) => s + numv(x), 0);
+/* peones of each non-magic origin still held: { feerica, divina, infernal } (only those above zero) */
+function visContaminada() {
+  const o = {};
+  Object.values(S.vis || {}).forEach(v => { if (VIS_NOM[v.reino]) o[v.reino] = (o[v.reino] || 0) + visPeones(v); });
+  Object.keys(o).forEach(k => { if (o[k] <= 0) delete o[k]; });
+  return o;
+}
+export { auraReferencia, VIS_AVISO, VIS_NOM, VIS_REINOS, visContaminada };
