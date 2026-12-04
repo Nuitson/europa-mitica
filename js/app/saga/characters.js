@@ -8,6 +8,7 @@ import { edadTxt, abCost, abLvl, academic, artLvl, auraNow, auraTxt, botchDice, 
 import { vidaDePj } from './alianzahojas.js';
 import { pjObjetivos } from './objetivos.js';
 import { openInformidad } from './informidad.js';
+import { filasFicha, openResistencia } from './resistencia.js';
 import { openDano, openFatiga, openRecuperacion } from './combate.js';
 import { openXpEditor, viewSeasons } from './seasons.js';
 import { exportPj, importButton } from './pjfile.js';
@@ -252,8 +253,9 @@ function sheetState(pj, c, id) {
   sec.appendChild(ledger('sh-est', [
     { l: 'Confianza', v: String(numv(pj.confianza)) },
     { l: 'Informidad', n: fmt(c.inf) + ' puntos', v: String(abLvl(c.inf)) },
-    { l: 'Experiencia anotada', v: fmt(c.total), u: 'px' }]));
+    { l: 'Experiencia anotada', v: fmt(c.total), u: 'px' }].concat(filasFicha(pj, c))));
   if (id) sec.appendChild(h('button', { type: 'button', class: 'lnk', onclick: () => openInformidad(id) }, 'Exposición mística e Informidad'));
+  if (id) sec.appendChild(h('button', { type: 'button', class: 'lnk', onclick: () => openResistencia(id) }, 'Resistencia Mágica y Penetración'));
   return sec;
 }
 function sheetHurt(pj, id) {
