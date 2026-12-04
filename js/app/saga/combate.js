@@ -7,7 +7,7 @@
 import { h } from '../base.js';
 import { S } from './state.js';
 import { field, inp, openModal, pjsSorted, sel, toast } from './core.js';
-import { calc, canWrite, entriesOf, estadoFisico, HER, habLevel, numv, pjCar, saveHurt, sgn } from './rules.js';
+import { AURA_TIPOS, botchDice, calc, canWrite, entriesOf, estadoFisico, fatTrack, HER, habLevel, numv, pjCar, realmMod, saveHurt, sgn } from './rules.js';
 import { combate as combatePj, equipoDe } from './equipo.js';
 import { dadoEstres } from './envejecimiento.js';
 import { destello } from '../efectos.js';
@@ -175,16 +175,17 @@ function openCombate() {
   function desdePj(id) {
     const pj = conId(id), cb = (() => { try { return combatePj(pj, calc(pj, entriesOf(id)), equipoDe(pj)); } catch (e) { return null; } })();
     const m = cb ? cb.mano : null;
-    return { id: nuevoId(), pj: id, nombre: pj.nombre, ini: m ? m.ini : numv(pjCar(pj).Rapidez), ata: m ? m.ata : 0, def: m ? m.def : 0, dan: m ? m.dan : 0, agu: cb ? cb.soak : numv(pjCar(pj).Vitalidad), tam: tamDe(pj), hab: m ? m.hab : 0, lid: habLevel(calc(pj, entriesOf(id)), 'Liderazgo'), heridas: {}, fl: 0 };
+    return { id: nuevoId(), pj: id, nombre: pj.nombre, ini: m ? m.ini : numv(pjCar(pj).Rapidez), ata: m ? m.ata : 0, def: m ? m.def : 0, dan: m ? m.dan : 0, agu: cb ? cb.soak : numv(pjCar(pj).Vitalidad), tam: tamDe(pj), hab: m ? m.hab : 0, esc: m ? numv(m.escudo) : 0, lid: habLevel(calc(pj, entriesOf(id)), 'Liderazgo'), heridas: {}, fl: 0 };
   }
   const box = h('div', { class: 'cbt' });
   let close = null;
   const num = (c, k, ph, w) => inp(String(c[k] == null ? '' : c[k]), v => { c[k] = v === '' ? 0 : Number(v); guarda(); }, { type: 'number', inputmode: 'numeric', 'aria-label': ph, placeholder: ph, style: 'width:' + (w || 4.6) + 'em' });
-  function tira(c, defensa) {
+  function tira(c, defensa, proy) {
     const s = statsDe(c), u = unidadDe(c), m = malus(s);
     if (u) u.bonoPx = bonoGrupo(u);
     const d = estres(1);
-    const base = defensa ? s.def : s.ata;
+    // against missiles only the shield bonus counts (plus the Combat Ability): not Quickness, nor the weapon's Defense
+    const base = defensa ? (proy ? numv(s.hab) + numv(s.esc) : s.def) : s.ata;
     let bono = 0, partes = [];
     if (u && u.bonoPx && u.bono && u.bono.a === (defensa ? 'def' : 'ata')) { bono += u.bonoPx || 0; partes.push('grupo +' + (u.bonoPx || 0)); }
     return { d: d, total: d.pifia ? 0 : d.v + base + m + bono, base: base, malus: m, partes: partes };
@@ -215,19 +216,33 @@ function openCombate() {
     });
     return 'daño ' + dano + ' − Aguante ' + defAg + ' = ' + exceso + (exceso > 0 ? ' → ' + lineas.join('; ') : ' → sin herida') + (txtBase || '');
   }
+  /* the defending group breaks in equal parts (two groups attacking: halves; three: thirds…); the parts name their own vanguard */
+  function fracciona(obj, partes) {
+    const un = unidadDe(obj);
+    if (!un) return 'No es un grupo: no hay nada que romper.';
+    const n = Math.max(2, Math.min(un.m.length, Math.round(numv(partes)) || 2)), parts = Array.from({ length: n }, () => []);
+    un.m.forEach((id, i) => parts[i % n].push(id));
+    E.u = E.u.filter(z => z !== un);
+    parts.forEach((p, i) => { if (p.length > 1) E.u.push({ id: nuevoId(), nombre: un.nombre + ' ' + String.fromCharCode(65 + i), m: p, vang: p[0], lider: p[0], ent: false, bono: un.bono || { a: 'ata' } }); });
+    const pos = E.orden.indexOf(un.vang);
+    E.orden = E.orden.filter(x => x !== un.vang);
+    E.orden.splice(pos < 0 ? E.orden.length : pos, 0, ...parts.map(p => p[0]));
+    return 'Rompe el grupo ' + un.nombre + ' en ' + n + ' partes (' + parts.map(p => p.map(id => (C(id) || {}).nombre).join(' y ')).join(' / ') + '); cada parte elige su líder y su vanguardia.';
+  }
   function ataca(c, objId, op) {
     const obj = C(objId); if (!obj) return;
-    const a = tira(c, false), dfn = tira(obj, true);
+    const proy = !!(op.proy || numv(op.dist) > 0);
+    const a = tira(c, false), dfn = tira(obj, true, proy);
     let ta = a.total, td = dfn.total, ext = [];
     if (op.sobre) { const s = statsDe(c); ta += numv(s.hab); ext.push('sobresfuerzo +' + numv(s.hab)); fatiga(c, 1); }
     if (op.dist) { ta -= 3 * numv(op.dist); ext.push('alcance −' + 3 * numv(op.dist)); }
     if (op.mont) { ta += Math.min(3, numv(op.mont)); ext.push('montado +' + Math.min(3, numv(op.mont))); }
     if (op.refriega) { ta -= 3; ext.push('refriega −3'); }
     const v = ta - td;
-    let txt = c.nombre + ' → ' + obj.nombre + ': ataque ' + a.d.txt + (a.d.pifia ? ' (PIFIA, total 0)' : ' + ' + a.base + (a.malus ? ' ' + sgn(a.malus) : '')) + (ext.length ? ' ' + ext.join(', ') : '') + ' = ' + ta + ' contra defensa ' + dfn.d.txt + (dfn.d.pifia ? ' (PIFIA, total 0)' : ' + ' + dfn.base + (dfn.malus ? ' ' + sgn(dfn.malus) : '')) + ' = ' + td + '. Ventaja ' + v + '. ';
+    let txt = c.nombre + ' → ' + obj.nombre + ': ataque ' + a.d.txt + (a.d.pifia ? ' (PIFIA, total 0)' : ' + ' + a.base + (a.malus ? ' ' + sgn(a.malus) : '')) + (ext.length ? ' ' + ext.join(', ') : '') + ' = ' + ta + ' contra defensa' + (proy ? ' (solo escudo y habilidad, contra proyectiles)' : '') + ' ' + dfn.d.txt + (dfn.d.pifia ? ' (PIFIA, total 0)' : ' + ' + dfn.base + (dfn.malus ? ' ' + sgn(dfn.malus) : '')) + ' = ' + td + '. Ventaja ' + v + '. ';
     if (op.maniobra) { const m = MANIOBRAS.find(x => x[0] === op.maniobra); txt += m ? (v >= m[1] ? 'Logra «' + m[0] + '» (hacía falta ' + m[1] + ').' : 'No logra «' + m[0] + '» (hacía falta ' + m[1] + ').') : ''; }
     else if (op.presa) { if (v > 0) { obj.presa = { por: c.id, f: v + (obj.presa && obj.presa.por === c.id ? obj.presa.f : 0) }; txt += 'Presa con fuerza ' + obj.presa.f + '.'; } else txt += 'No logra apresar.'; }
-    else if (op.fraccionar) { txt += v >= 0 ? 'Rompe el grupo: se fracciona en lugar de causar daño.' : 'No consigue romper el grupo.'; }
+    else if (op.fraccionar) { txt += v >= 0 ? fracciona(obj, op.partes) : 'No consigue romper el grupo.'; }
     else if (c.presa && c.presa.por === obj.id) { if (v > 0) { c.presa.f -= v; if (c.presa.f <= 0) { c.presa = null; const w = hw(obj); w.ligera += 1; setHw(obj, w); txt += 'Se libera de la presa e inflige una Herida Leve.'; } else txt += 'Fuerza de la presa: ' + c.presa.f + '.'; } else txt += 'Sigue apresado.'; }
     else if (v > 0) {
       if (op.refriega) {
@@ -278,7 +293,7 @@ function openCombate() {
     // add combatants
     const pick = h('select', { 'aria-label': 'Añadir personaje' }, [h('option', { value: '', text: 'Añadir un personaje de la saga…' })].concat(pjsSorted(true).map(p => h('option', { value: p._id, text: p.nombre }))));
     pick.addEventListener('change', () => { if (pick.value) { E.c.push(desdePj(pick.value)); guarda(); draw(); } });
-    const add = h('button', { type: 'button', class: 'btn ghost', onclick: () => { E.c.push({ id: nuevoId(), nombre: 'Enemigo ' + E.n, ini: 0, ata: 5, def: 5, dan: 5, agu: 5, tam: 0, hab: 3, lid: 0, heridas: {}, fl: 0 }); guarda(); draw(); } }, '+ Enemigo a mano');
+    const add = h('button', { type: 'button', class: 'btn ghost', onclick: () => { E.c.push({ id: nuevoId(), nombre: 'Enemigo ' + E.n, ini: 0, ata: 5, def: 5, dan: 5, agu: 5, tam: 0, hab: 3, esc: 0, lid: 0, heridas: {}, fl: 0 }); guarda(); draw(); } }, '+ Enemigo a mano');
     box.appendChild(h('div', { class: 'fld-row' }, [pick, add, h('button', { type: 'button', class: 'btn ghost', onclick: () => { E.c = []; E.u = []; E.orden = []; E.ronda = 0; E.log = []; guarda(); draw(); } }, 'Vaciar')]));
     if (!E.c.length) { box.appendChild(h('p', { class: 'note', text: 'Añade a los combatientes. Los personajes de la saga traen las cifras de su arma en mano (Equipo); los enemigos se escriben a mano.' })); return; }
     // list
@@ -289,10 +304,10 @@ function openCombate() {
       lista.appendChild(h('div', { class: 'cbt-row' + (fuera(c) ? ' out' : '') }, [
         h('b', { text: c.nombre + (u ? ' · ' + u.nombre + (u.vang === c.id ? ' (vanguardia)' : '') : '') }),
         h('span', { class: 'fh', text: (hechas || 'sin heridas') + (nm ? ' · ' + sgn(nm) : '') + (c.presa ? ' · apresado (' + c.presa.f + ')' : '') }),
-        h('div', { class: 'fld-row' }, [num(c, 'ini', 'Ini'), num(c, 'ata', 'Atq'), num(c, 'def', 'Def'), num(c, 'dan', 'Daño'), num(c, 'agu', 'Agu'), num(c, 'tam', 'Tam'), num(c, 'hab', 'Hab. combate'), num(c, 'lid', 'Liderazgo'),
+        h('div', { class: 'fld-row' }, [num(c, 'ini', 'Ini'), num(c, 'ata', 'Atq'), num(c, 'def', 'Def'), num(c, 'dan', 'Daño'), num(c, 'agu', 'Agu'), num(c, 'tam', 'Tam'), num(c, 'hab', 'Hab. combate'), num(c, 'esc', 'Escudo'), num(c, 'lid', 'Liderazgo'),
           h('button', { type: 'button', class: 'x', 'aria-label': 'Quitar', onclick: () => { E.c = E.c.filter(x => x !== c); E.u.forEach(z => { z.m = z.m.filter(x => x !== c.id); }); E.u = E.u.filter(z => z.m.length > 1); E.orden = E.orden.filter(x => x !== c.id); guarda(); draw(); } }, '×')])]));
     });
-    box.appendChild(h('p', { class: 'fh', text: 'Ini · Atq · Def · Daño · Aguante · Tamaño · Habilidad de combate · Liderazgo' }));
+    box.appendChild(h('p', { class: 'fh', text: 'Ini · Atq · Def · Daño · Aguante · Tamaño · Habilidad de combate · Escudo (su bono de Defensa) · Liderazgo' }));
     box.appendChild(lista);
     // groups
     const gs = h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Grupos' })]);
@@ -331,13 +346,13 @@ function openCombate() {
       const c = C(actorId), u = unidadDe(c);
       const objetivos = E.c.filter(x => x.id !== c.id && !fuera(x) && !(u && u.m.includes(x.id)) && (!unidadDe(x) || unidadDe(x).vang === x.id));
       const obj = sel(objetivos.map(x => [x.id, unidadDe(x) ? unidadDe(x).nombre : x.nombre]), objetivos[0] && objetivos[0].id, () => {});
-      const o = { sobre: false, dist: 0, mont: 0, refriega: false, presa: false, maniobra: '', fraccionar: false };
+      const o = { sobre: false, dist: 0, mont: 0, refriega: false, presa: false, maniobra: '', fraccionar: false, partes: 2, proy: false };
       const ck = (k, t) => h('label', { class: 'fh' }, [h('input', { type: 'checkbox', onchange: ev => { o[k] = ev.target.checked; } }), ' ' + t]);
       const nIn = (k, t) => h('label', { class: 'fh' }, [t + ' ', inp('0', v => { o[k] = Number(v) || 0; }, { type: 'number', inputmode: 'numeric', style: 'width:4em', min: '0' })]);
       const man = sel([['', '— ataque normal —']].concat(MANIOBRAS.map(m => [m[0], m[0] + ' (Ventaja ' + m[1] + ')'])), '', v => { o.maniobra = v; });
       const atk = h('button', { type: 'button', class: 'btn' }, 'Atacar');
       atk.addEventListener('click', () => { if (!obj.value) { toast('No hay objetivo.'); return; } ataca(statsDe(c) === c ? c : C(u.vang), obj.value, o); });
-      box.appendChild(h('div', { class: 'cbt-act' }, [h('b', { text: 'Turno de ' + (u ? u.nombre : c.nombre) + ' (' + c.nombre + ')' }), h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Contra ', obj]), man, ck('sobre', 'sobresfuerzo (−1 Fatiga, + Hab. combate)'), ck('refriega', 'refriega'), ck('presa', 'apresar'), ck('fraccionar', 'romper grupo'), nIn('dist', 'incrementos de alcance'), nIn('mont', 'Montar (máx. +3)')]),
+      box.appendChild(h('div', { class: 'cbt-act' }, [h('b', { text: 'Turno de ' + (u ? u.nombre : c.nombre) + ' (' + c.nombre + ')' }), h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Contra ', obj]), man, ck('sobre', 'sobresfuerzo (−1 Fatiga, + Hab. combate)'), ck('refriega', 'refriega'), ck('presa', 'apresar'), ck('fraccionar', 'romper grupo (solo cuerpo a cuerpo)'), nIn('partes', 'en partes'), ck('proy', 'proyectil'), nIn('dist', 'incrementos de alcance'), nIn('mont', 'Montar (máx. +3)')]),
         h('div', { class: 'fld-row' }, [atk, h('button', { type: 'button', class: 'btn ghost', onclick: () => retirada(c) }, 'Retirarse')])]));
     }
     const lg = h('div', { class: 'cbt-log', 'aria-live': 'polite' }, E.log.slice(0, 14).map(t => h('p', { class: 'fh', text: t })));
@@ -402,9 +417,64 @@ function openPeligros(preselect) {
     h('p', { class: 'fh', text: 'El multiplicador por superficie solo vale para calor y corrosión. Caídas: +1 por cada medio metro (el doble sobre suelo duro, la mitad sobre blando); pon el bono en la casilla de fuente con «+N» elegido a mano.' })]));
   body.appendChild(sec('Viajes (distancias orientativas)', [h('ul', { class: 'fh' }, VIAJES.map(v => h('li', { text: v[0] + ': ' + v[1] }))),
     h('p', { class: 'fh', text: 'Viajar más deprisa cuesta un nivel de Fatiga por Agotamiento al día. Los retrasos por terreno o clima no reducen esa fatiga; las esperas en los peajes, sí. Anota qué lugares se alcanzan en un día, cuáles piden pernoctar y cuáles dos jornadas.' })]));
-  body.appendChild(sec('Reinos y auras', [h('p', { class: 'fh', text: 'El aura (de 1 a 10) modifica las acciones sobrenaturales del reino que la rige. En un aura de otro reino, un dado extra de pifia por cada punto de aura original. Una criatura «pertenece» a un reino (poder propio) o es «afín» (puede usar sus poderes sin pertenecer): un magus es afín al reino mágico. Con dos reinos sobre un lugar, prevalece el más fuerte. La tabla de interacción de reinos está en la página del máster.' })]));
+  const rAura = sel(AURA_TIPOS, 'magica', () => calcR()), rNivel = inp('3', () => calcR(), { type: 'number', inputmode: 'numeric', min: '0', max: '10', style: 'width:5em', 'aria-label': 'Nivel del aura' });
+  const rPoder = sel(AURA_TIPOS, 'magica', () => calcR()), rOut = h('p', { class: 'note', 'aria-live': 'polite' });
+  function calcR() { const x = interaccion(rAura.value, rNivel.value, rPoder.value); rOut.textContent = 'Modificador ' + sgn(x.mod) + ' a los totales y ' + x.pifia + (x.pifia === 1 ? ' dado' : ' dados') + ' de pifia extra.'; }
+  body.appendChild(sec('Reinos y auras', [h('p', { class: 'fh', text: 'El aura (de 1 a 10) modifica las acciones sobrenaturales del reino que la rige. En un aura de otro reino hay un dado extra de pifia por cada punto de aura original. Una criatura «pertenece» a un reino o es «afín» a él (puede usar sus poderes sin pertenecerle): un magus es afín al reino mágico. Con dos reinos sobre un lugar prevalece el más fuerte. A qué reinos está ligado cada personaje se marca en su ventana de Informidad.' }),
+    h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Aura ', rAura]), h('label', { class: 'fh' }, ['nivel ', rNivel]), h('label', { class: 'fh' }, ['poder del ', rPoder])]), rOut]));
+  calcR();
   body.appendChild(res);
   const close = openModal('Peligros y viajes', [body], [h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')]);
 }
 
-export { estres, gravedad, KEYS, limiteActividad, nivelHerida, openCombate, openDano, openPeligros, openRecuperacion, tiraRecup };
+/* ---------------------------------------------------------------- fatigue (Fatiga) */
+const minutos = t => { const n = parseFloat(String(t || '').replace(',', '.')); return /hora/.test(t) ? n * 60 : n; };
+/* rests the minutes: the levels come off from the most tired one, each with its time (doubled if still active; halved with a Vitality roll of 9+) */
+function descansa(pj, min, activo, mitad) {
+  const tr = fatTrack(pj);
+  let fl = Math.min(tr.length - 1, Math.max(0, Math.round(numv(pj.fatiga)))), resto = min;
+  const f = (activo ? 2 : 1) * (mitad ? 0.5 : 1);
+  while (fl > 0 && tr[fl].t && resto >= minutos(tr[fl].t) * f) { resto -= minutos(tr[fl].t) * f; fl -= 1; }
+  return { fl: fl, resto: resto };
+}
+function openFatiga(id) {
+  const pj = conId(id), can = canWrite(), tr = fatTrack(pj);
+  const out = h('p', { class: 'note', 'aria-live': 'polite' });
+  const body = [h('p', { class: 'fh', text: 'Fatiga breve (esfuerzos de un combate o una carrera): tira dado de estrés + Vitalidad − Carga contra 6; si falla pierde un nivel y, si pifia, dos. Se recupera descansando, de arriba abajo, con el tiempo de cada nivel (el doble si sigue activo; la mitad con Vitalidad 9+). La fatiga por agotamiento (un día de marcha) se pierde sin tirada y se recupera a razón de un nivel por noche.' })];
+  const nivelTxt = () => 'Nivel actual: ' + tr[Math.min(tr.length - 1, numv((S.pj[id] || pj).fatiga))].n;
+  const act = h('p', { class: 'fh', text: nivelTxt() });
+  const poner = fl => { saveHurt(id, { fatiga: fl }); act.textContent = nivelTxt(); };
+  const carga = (() => { try { return combatePj(pj, calc(pj, entriesOf(id)), equipoDe(pj)).carga; } catch (e) { return 0; } })();
+  const tira = h('button', { type: 'button', class: 'btn ghost' }, 'Tirada de Fatiga (esfuerzo breve)');
+  tira.addEventListener('click', () => {
+    const d = estres(1), vit = numv(pjCar(pj).Vitalidad), t = (d.pifia ? 0 : d.v) + vit - carga, ok = t >= 6, pierde = d.pifia ? 2 : ok ? 0 : 1;
+    out.textContent = 'Dado ' + d.txt + ' + Vitalidad ' + sgn(vit) + (carga ? ' − Carga ' + carga : '') + ' = ' + t + ' contra 6: ' + (pierde ? 'pierde ' + pierde + (pierde === 1 ? ' nivel' : ' niveles') + ' de Fatiga.' : 'aguanta.');
+    if (pierde && can) { const b = h('button', { type: 'button', class: 'btn', onclick: () => { poner(Math.min(tr.length - 1, numv((S.pj[id] || pj).fatiga) + pierde)); b.disabled = true; } }, 'Anotarlo'); out.appendChild(document.createTextNode(' ')); out.appendChild(b); }
+    destello(tira, 'dado');
+  });
+  const mins = inp('30', () => {}, { type: 'number', inputmode: 'numeric', min: '0', style: 'width:5.5em', 'aria-label': 'Minutos de descanso' });
+  const activo = h('input', { type: 'checkbox', 'aria-label': 'Sigue activo' });
+  const mit = h('input', { type: 'checkbox', 'aria-label': 'Tirada de Vitalidad superada' });
+  const vitBtn = h('button', { type: 'button', class: 'btn ghost' }, 'Tirar Vitalidad 9');
+  vitBtn.addEventListener('click', () => { const d = estres(1), t = d.v + numv(pjCar(pj).Vitalidad); mit.checked = t >= 9; out.textContent = 'Vitalidad: dado ' + d.v + ' + ' + numv(pjCar(pj).Vitalidad) + ' = ' + t + (t >= 9 ? ': se recupera en la mitad de tiempo.' : ': tiempo normal.'); destello(vitBtn, 'dado'); });
+  const desc = h('button', { type: 'button', class: 'btn' }, 'Descansar');
+  desc.addEventListener('click', () => {
+    const r = descansa(S.pj[id] || pj, numv(mins.value), activo.checked, mit.checked);
+    poner(r.fl);
+    out.textContent = r.fl === 0 ? 'Totalmente descansado.' : 'Tras ' + numv(mins.value) + ' minutos queda en «' + tr[r.fl].n + '» (el siguiente nivel pide ' + tr[r.fl].t + (activo.checked ? ', el doble por seguir activo' : '') + ').';
+  });
+  const noches = inp('1', () => {}, { type: 'number', inputmode: 'numeric', min: '1', style: 'width:5em', 'aria-label': 'Noches de descanso' });
+  const noche = h('button', { type: 'button', class: 'btn ghost' }, 'Buena noche de descanso (agotamiento)');
+  noche.addEventListener('click', () => { const fl = Math.max(0, numv((S.pj[id] || pj).fatiga) - Math.max(1, numv(noches.value))); poner(fl); out.textContent = 'Un nivel por noche: queda en «' + tr[fl].n + '».'; });
+  body.push(act, h('div', { class: 'fld-row' }, [tira]),
+    h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Descansa ', mins, ' minutos']), h('label', { class: 'fh' }, [activo, ' sigue activo']), h('label', { class: 'fh' }, [mit, ' Vitalidad 9+ superada']), vitBtn, desc]),
+    h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Noches: ', noches]), noche]), out);
+  const close = openModal('Fatiga · ' + pj.nombre, body, [h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')]);
+}
+
+/* ---------------------------------------------------------------- realms: what a character is tied to */
+const REINOS = [['', 'Ninguno'], ['magica', 'Mágico'], ['divina', 'Divino'], ['feerica', 'Feérico'], ['infernal', 'Infernal']];
+/* the aura against a power of a realm: the modifier and the extra botch dice (Interacción entre reinos) */
+const interaccion = (aura, nivel, poder) => ({ mod: realmMod(aura, nivel, poder), pifia: botchDice(aura, nivel, poder) });
+
+export { descansa, estres, gravedad, interaccion, KEYS, limiteActividad, nivelHerida, openCombate, openDano, openFatiga, openPeligros, openRecuperacion, REINOS, tiraRecup };

@@ -8,6 +8,7 @@ import { S, SEASONS } from './state.js';
 import { dbWrite, field, inp, localPut, openModal, pjsSorted, sel, stamp, toast } from './core.js';
 import { abCost, abLvl, calc, canWrite, curSeason, entriesOf, numv } from './rules.js';
 import { envDe } from './envejecimiento.js';
+import { REINOS } from './combate.js';
 
 /* Vivir en auras poderosas: lo que gana quien está siempre dentro, la mitad del tiempo o con visitas frecuentes (aura 6 a 10) */
 const TASA = { siempre: ['1/a', '1/a', '2/a', '1/e', '1/m'], mitad: [0, '1/2a', '1/a', '2/a', '1/e'], visitas: [0, 0, 0, '1/a', '2/a'] };
@@ -126,6 +127,11 @@ function openInformidad(pjId) {
     h('p', { class: 'fh', text: 'Constante: 1 punto al año. Poderoso y no hecho para él: 1 al aplicarse. Poderoso y continuo: además 1 por estación. No cuentan Parma Magica, el Aegis ni el vínculo con el familiar; un efecto que solo actúa la mitad del tiempo cuenta como constante.' }), lista]));
   body.push(resumen);
   upd();
+  // the realm the character is tied to (Auras de los Reinos): belongs to one (its own power) or is akin to several
+  const reinos = Object.assign({ pertenece: '', afin: [] }, pj.reinos || {}); reinos.afin = (reinos.afin || []).slice();
+  body.push(field('Reino al que pertenece', sel(REINOS, reinos.pertenece || '', v => { reinos.pertenece = v; if (v) reinos.afin = []; }, { disabled: !can })));
+  body.push(h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Reinos a los que es afín' }), h('div', { class: 'actions' }, REINOS.filter(r => r[0]).map(r => h('label', { class: 'fh' }, [h('input', { type: 'checkbox', checked: reinos.afin.includes(r[0]), disabled: !can, onchange: ev => { reinos.afin = ev.target.checked ? reinos.afin.concat([r[0]]) : reinos.afin.filter(x => x !== r[0]); if (ev.target.checked) reinos.pertenece = ''; } }), ' ' + r[1]]))),
+    h('p', { class: 'fh', text: 'Quien pertenece a un reino no es afín a otro. Un magus es afín al reino mágico. Las criaturas con puntuaciones de Poder son inmunes a la Informidad.' })]));
   // effects of the score
   const hs = huecos(pj, lv);
   const efTxt = h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Efectos de la puntuación ' + lv })]);
@@ -142,7 +148,7 @@ function openInformidad(pjId) {
     const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
     save.addEventListener('click', async () => {
       save.disabled = true;
-      const patch = { exposicion: { aura: { nivel: ex.aura.nivel === '' ? '' : numv(ex.aura.nivel), tiempo: ex.aura.tiempo || '' }, mismoReino: !!ex.mismoReino, efectos: efectos.filter(x => String(x.n || '').trim() || x.poderoso || x.constante) }, infNotas: notas.filter(x => x && x.nombre) };
+      const patch = { exposicion: { aura: { nivel: ex.aura.nivel === '' ? '' : numv(ex.aura.nivel), tiempo: ex.aura.tiempo || '' }, mismoReino: !!ex.mismoReino, efectos: efectos.filter(x => String(x.n || '').trim() || x.poderoso || x.constante) }, infNotas: notas.filter(x => x && x.nombre), reinos: { pertenece: reinos.pertenece || '', afin: reinos.pertenece ? [] : reinos.afin } };
       const ok = await dbWrite(() => S.db.doc('personajes/' + pjId).update(stamp(patch)), 'Exposición mística guardada');
       if (ok) { localPut('pj', pjId, Object.assign({}, S.pj[pjId], patch)); close(); } else { save.disabled = false; toast('No se pudo guardar.'); }
     });

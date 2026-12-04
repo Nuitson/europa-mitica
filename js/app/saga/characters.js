@@ -8,7 +8,7 @@ import { edadTxt, abCost, abLvl, academic, artLvl, auraNow, auraTxt, botchDice, 
 import { vidaDePj } from './alianzahojas.js';
 import { pjObjetivos } from './objetivos.js';
 import { openInformidad } from './informidad.js';
-import { openDano, openRecuperacion } from './combate.js';
+import { openDano, openFatiga, openRecuperacion } from './combate.js';
 import { openXpEditor, viewSeasons } from './seasons.js';
 import { exportPj, importButton } from './pjfile.js';
 import { imprimirHoja } from './hojapdf.js';
@@ -308,7 +308,7 @@ function sheetHurt(pj, id) {
       h('small', { text: lv.p === null ? 'no puede actuar' : lv.p ? sgn(lv.p) : 'sin malus' })]));
   });
   colF.appendChild(fl);
-  if (can && id) sec.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => openDano(id) }, 'Recibir daño'), h('button', { type: 'button', class: 'btn ghost', onclick: () => openRecuperacion(id) }, 'Recuperación')]));
+  if (can && id) sec.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => openDano(id) }, 'Recibir daño'), h('button', { type: 'button', class: 'btn ghost', onclick: () => openRecuperacion(id) }, 'Recuperación'), h('button', { type: 'button', class: 'btn ghost', onclick: () => openFatiga(id) }, 'Fatiga')]));
   if (!can) sec.appendChild(h('p', { class: 'sh-aside', text: S.db ? 'Solo quien puede editar la saga marca heridas y fatiga.' : 'Inicia sesión para marcar heridas y fatiga.' }));
   return sec;
 }
