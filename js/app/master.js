@@ -16,6 +16,7 @@ import { viewGaleria } from './saga/galeria.js';
 import { ritualesSec } from './saga/rituales.js';
 import { auraReferencia } from './saga/auras.js';
 import { masterTablas } from './saga/tablas.js';
+import { openSesionConfianza } from './saga/confianza.js';
 
 /* ================================================================== PANTALLA DEL MÁSTER
    Solo para el máster (quien es máster de la saga). El aura de la escena —reino y nivel— cambia los totales de lanzamiento
@@ -61,7 +62,8 @@ function viewMaster(tab, sub) {
   if (cur === 'formulas') { content.appendChild(masterFormulas()); return; }
   if (cur === 'tablas') { content.appendChild(masterTablas()); return; }
   content.appendChild(h('p', { class: 'doc-blurb', text: 'Elige el aura de la escena: al aplicarla cambian los totales de lanzamiento de todas las fichas. Debajo, cualquier personaje con sus rasgos de personalidad, virtudes y defectos.' }));
-  content.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', onclick: () => window.print() }, 'Imprimir la pantalla')));
+  content.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => window.print() }, 'Imprimir la pantalla'),
+    canWrite() ? h('button', { type: 'button', class: 'btn ghost', onclick: () => openSesionConfianza() }, 'Puntos de Confianza de la sesión') : null]));
   // the scene's aura on the left, the day and its sky on the right; each folds away
   content.appendChild(h('div', { class: 'm-duo' }, [foldable(masterAura(), 'aura'), foldable(masterFecha(), 'fecha')]));
   content.appendChild(masterPjs());

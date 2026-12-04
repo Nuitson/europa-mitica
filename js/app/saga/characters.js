@@ -11,6 +11,7 @@ import { openInformidad } from './informidad.js';
 import { filasFicha, openResistencia } from './resistencia.js';
 import { openDano, openFatiga, openRecuperacion } from './combate.js';
 import { criaturasSorted, openCriatura, pjCriatura } from './criaturas.js';
+import { conConfianza, openConfianza, puntosDe } from './confianza.js';
 import { openXpEditor, viewSeasons } from './seasons.js';
 import { exportPj, importButton } from './pjfile.js';
 import { imprimirHoja } from './hojapdf.js';
@@ -267,9 +268,10 @@ function ledger(cls, rows) {
 function sheetState(pj, c, id) {
   const sec = h('section', { class: 'sh-sec s-est', 'aria-label': 'Confianza, informidad y experiencia' });
   sec.appendChild(ledger('sh-est', [
-    { l: 'Confianza', v: String(numv(pj.confianza)) },
+    { l: 'Confianza', n: conConfianza(pj) ? puntosDe(pj) + (puntosDe(pj) === 1 ? ' Punto' : ' Puntos') : '', v: String(numv(pj.confianza)) },
     { l: 'Informidad', n: fmt(c.inf) + ' puntos', v: String(abLvl(c.inf)) },
     { l: 'Experiencia anotada', v: fmt(c.total), u: 'px' }].concat(filasFicha(pj, c))));
+  if (id && conConfianza(pj)) sec.appendChild(h('button', { type: 'button', class: 'lnk', onclick: () => openConfianza(id) }, 'Puntos de Confianza'));
   if (id) sec.appendChild(h('button', { type: 'button', class: 'lnk', onclick: () => openInformidad(id) }, 'Exposición mística e Informidad'));
   if (id) sec.appendChild(h('button', { type: 'button', class: 'lnk', onclick: () => openResistencia(id) }, 'Resistencia Mágica y Penetración'));
   return sec;

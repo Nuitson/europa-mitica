@@ -735,7 +735,8 @@ function viewEditor(id, override) {
   // the rest
   f.appendChild(sec('Otros', [h('div', { class: 'fgrid' }, [
     field('Informidad (puntos iniciales)', inp(d.informidad || 0, v => { d.informidad = numv(v); }, { type: 'number', min: '0', inputmode: 'numeric' })),
-    field('Confianza', inp(d.confianza != null ? d.confianza : 1, v => { d.confianza = numv(v); }, { type: 'number', min: '0', inputmode: 'numeric' }), 'Normalmente 1, con 3 puntos.'),
+    field('Puntuación de Confianza', inp(d.confianza != null ? d.confianza : 1, v => { d.confianza = numv(v); }, { type: 'number', min: '0', inputmode: 'numeric' }), 'Normalmente 1. Los grogs no tienen Confianza.'),
+    field('Puntos de Confianza', inp(d.confPts != null ? d.confPts : 3, v => { d.confPts = numv(v); }, { type: 'number', min: '0', inputmode: 'numeric' }), 'Se empieza con 3; se gastan para +3 a una tirada.'),
     field('Notas: historia, familia, equipo…', h('textarea', { rows: 6, oninput: ev => { d.notas = ev.target.value; } }, d.notas || ''), null, 'w3')])]));
   // save bar with the live budget
   const chips = scrollHint(h('div', { class: 'cc-chips', 'aria-live': 'polite' }));
