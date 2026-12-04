@@ -46,6 +46,20 @@ function panelEfectos(pj, id) {
     });
     acts.appendChild(b);
   }
+  // the situational bonuses: tick the ones that apply to this roll, and roll with them
+  const bonos = ef.it.filter(x => x.bono);
+  if (bonos.length) {
+    const marcas = bonos.map(x => ({ x: x, chk: h('input', { type: 'checkbox', 'aria-label': x.n + ' ' + sgn(x.bono) }) }));
+    const base = h('input', { type: 'number', inputmode: 'numeric', placeholder: '0', style: 'width:5.5em', 'aria-label': 'Total de la tirada sin dado' });
+    const res = h('p', { class: 'fh', 'aria-live': 'polite' });
+    const go = h('button', { type: 'button', class: 'btn ghost' }, 'Tirar con los marcados');
+    go.addEventListener('click', () => {
+      const on = marcas.filter(m => m.chk.checked), suma = on.reduce((t, m) => t + m.x.bono, 0), d = dadoEstres(), b0 = numv(base.value), tot = d.v + b0 + suma;
+      res.textContent = 'Dado ' + d.caras.join(' → ') + (d.caras.length > 1 ? ' = ' + d.v : '') + ' + ' + b0 + (on.length ? ' ' + on.map(m => m.x.n + ' ' + sgn(m.x.bono)).join(' ') : '') + ' = ' + tot + '.';
+    });
+    sec.appendChild(h('div', { class: 'ef-bonos' }, [h('p', { class: 'fh', text: 'Bonos según la situación (marca los que valgan en esta tirada):' })]
+      .concat(marcas.map(m => h('label', { class: 'chk' }, [m.chk, h('span', { text: m.x.n + ' ' + sgn(m.x.bono) })])), [h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Total sin dado ', base]), go]), res])));
+  }
   if (acts.childNodes.length) sec.appendChild(acts);
   sec.appendChild(out);
   return sec;

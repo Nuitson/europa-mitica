@@ -14,37 +14,37 @@ const sg = n => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n);
 const E = [
   [/^duro$/, { ag: 3, t: 'Aguante +3.' }],
   [/^berserker$/, { furia: { ata: 2, ag: 2, def: -2 }, cond: 'En estado berserker: Ataque +2, Aguante +2, Defensa −2; no puede retirarse ni dar cuartel. Entra con dado de estrés + Furioso, 9+ (6+ si lo busca al ser herido o herir a alguien).' }],
-  [/^constitucion-resistente$/, { resiste: true, t: 'Una penalización menos por pérdida de Fatiga y por heridas (nunca por debajo de 0).', cond: '+3 a las tiradas para resistir el dolor.' }],
-  [/^vigoroso$/, { cond: '+3 a todas las tiradas de Fatiga (no al lanzar hechizos).' }],
-  [/^obeso$/, { cond: '−1 a las tiradas para moverse rápido o con elegancia y −3 a las de Fatiga.' }],
+  [/^constitucion-resistente$/, { bono: 3, resiste: true, t: 'Una penalización menos por pérdida de Fatiga y por heridas (nunca por debajo de 0).', cond: '+3 a las tiradas para resistir el dolor.' }],
+  [/^vigoroso$/, { bono: 3, cond: '+3 a todas las tiradas de Fatiga (no al lanzar hechizos).' }],
+  [/^obeso$/, { bono: -3, cond: '−1 a las tiradas para moverse rápido o con elegancia y −3 a las de Fatiga.' }],
   [/^tullido$/, { ini: -1, ata: -1, def: -1, dan: -1, t: 'Combate −1 (Iniciativa, Ataque, Defensa y Daño).', cond: '−6 a moverse con rapidez o agilidad y −3 a Esquivar.' }],
-  [/^manco$/, { cond: '−3 o más a lo que normalmente requiere las dos manos (escalar, combatir…).' }],
-  [/^torpe$/, { cond: '−3 a las tiradas de destreza torpe y un dado extra de pifia con acciones de Destreza.' }],
+  [/^manco$/, { bono: -3, cond: '−3 o más a lo que normalmente requiere las dos manos (escalar, combatir…).' }],
+  [/^torpe$/, { bono: -3, cond: '−3 a las tiradas de destreza torpe y un dado extra de pifia con acciones de Destreza.' }],
   [/^manos-temblorosas$/, { ata: -2, def: -2, t: 'Ataque y Defensa −2 (sujetar o blandir).', cond: 'Todas las tiradas de sujetar objetos, −2; un mago tira un dado de pifia extra al lanzar si saca un 0.' }],
-  [/^curacion-rapida$/, { cond: '+3 a las tiradas para recuperarse de las heridas.' }],
-  [/^constitucion-fragil$/, { cond: '−3 a las tiradas para recuperarse de heridas y enfermedades.' }],
+  [/^curacion-rapida$/, { bono: 3, cond: '+3 a las tiradas para recuperarse de las heridas.' }],
+  [/^constitucion-fragil$/, { bono: -3, cond: '−3 a las tiradas para recuperarse de heridas y enfermedades.' }],
   [/^hechizos-rapidos$/, { iniLanz: 3, t: 'Iniciativa +3 al lanzar hechizos en combate.' }],
   [/^grande$/, { tam: 1, t: 'Tamaño +1: las heridas suben cada 6 puntos.' }],
   [/^pequeno$/, { tam: -1, t: 'Tamaño −1: las heridas suben cada 4 puntos.' }],
-  [/^enano$/, { tam: -2, t: 'Tamaño −2: las heridas suben cada 3 puntos. Además −1 en Fuerza y Vitalidad (hasta −6): ya debe estar en las Características.' }],
-  [/^sangre-de-gigantes$/, { tam: 2, t: 'Tamaño +2: las heridas suben cada 7 puntos. Además +1 en Fuerza y Vitalidad (hasta +6): ya debe estar en las Características.' }],
-  [/^vista-aguda$/, { cond: '+3 a las tiradas de vista (no a ataques con proyectiles).' }],
-  [/^oido-fino$/, { cond: '+3 a las tiradas de oído.' }],
-  [/^corto-de-vista$/, { cond: '−3 a las tiradas de vista, ataque y defensa incluidos.' }],
-  [/^duro-de-oido$/, { cond: '−3 a las tiradas de oído.' }],
-  [/^perspicaz$/, { cond: '+3 a resistir mentiras, confusión, ofuscación y subterfugio, mundanos o mágicos.' }],
-  [/^voluntad-de-hierro$/, { cond: '+3 a toda tirada de fuerza de voluntad.' }],
-  [/^mirada-penetrante$/, { cond: '+3 a las tiradas de intimidación (no afecta a hadas ni demonios).' }],
-  [/^erudito-del/, { cond: '+2 a cualquier actividad relacionada con su Conocimiento del Reino.' }],
-  [/^handicap-social$/, { cond: '−3 en las tiradas sociales apropiadas.' }],
+  [/^enano$/, { tam: -2, car: { Fuerza: -1, Vitalidad: -1 }, t: 'Tamaño −2: las heridas suben cada 3 puntos. Además −1 en Fuerza y Vitalidad (hasta −6), sumado solo en la ficha.' }],
+  [/^sangre-de-gigantes$/, { tam: 2, car: { Fuerza: 1, Vitalidad: 1 }, t: 'Tamaño +2: las heridas suben cada 7 puntos. Además +1 en Fuerza y Vitalidad (hasta +6), sumado solo en la ficha.' }],
+  [/^vista-aguda$/, { bono: 3, cond: '+3 a las tiradas de vista (no a ataques con proyectiles).' }],
+  [/^oido-fino$/, { bono: 3, cond: '+3 a las tiradas de oído.' }],
+  [/^corto-de-vista$/, { bono: -3, cond: '−3 a las tiradas de vista, ataque y defensa incluidos.' }],
+  [/^duro-de-oido$/, { bono: -3, cond: '−3 a las tiradas de oído.' }],
+  [/^perspicaz$/, { bono: 3, cond: '+3 a resistir mentiras, confusión, ofuscación y subterfugio, mundanos o mágicos.' }],
+  [/^voluntad-de-hierro$/, { bono: 3, cond: '+3 a toda tirada de fuerza de voluntad.' }],
+  [/^mirada-penetrante$/, { bono: 3, cond: '+3 a las tiradas de intimidación (no afecta a hadas ni demonios).' }],
+  [/^erudito-del/, { bono: 2, cond: '+2 a cualquier actividad relacionada con su Conocimiento del Reino.' }],
+  [/^handicap-social$/, { bono: -3, cond: '−3 en las tiradas sociales apropiadas.' }],
   [/^suerte$/, { cond: '+1 a +3 (lo decide el narrador) en las tiradas donde pese la suerte.' }],
   [/^reservas-de-fuerza$/, { acc: 'Una vez al día, en apuros: +3 a la Fuerza efectiva mientras dure la acción; después, dos tiradas de Fatiga.' }],
   [/^reflejos-rapidos$/, { acc: 'Ante una sorpresa: dado de estrés + Rapidez; con 3 o más reacciona por instinto (tú dices qué acción).', reflejos: true }],
   // magia
   [/^mudo$/, { lanzMago: -10, t: 'Un magus mudo lanza con −10 (se ignora con Magia Silenciosa).' }],
-  [/^magia-metodica$/, { cond: '+3 a los hechizos formulaicos si repite exactamente su método (gestos y voz).' }],
-  [/^magia-ciclica-positiva$/, { cond: '+3 a las Puntuaciones de Lanzamiento durante el periodo del ciclo (y al Laboratorio si cubre toda la estación).' }],
-  [/^magia-ciclica-negativa$/, { cond: '−3 a las Puntuaciones de Lanzamiento durante el periodo del ciclo (y al Laboratorio si cubre toda la estación).' }],
+  [/^magia-metodica$/, { bono: 3, cond: '+3 a los hechizos formulaicos si repite exactamente su método (gestos y voz).' }],
+  [/^magia-ciclica-positiva$/, { bono: 3, cond: '+3 a las Puntuaciones de Lanzamiento durante el periodo del ciclo (y al Laboratorio si cubre toda la estación).' }],
+  [/^magia-ciclica-negativa$/, { bono: -3, cond: '−3 a las Puntuaciones de Lanzamiento durante el periodo del ciclo (y al Laboratorio si cubre toda la estación).' }],
   [/^magia-silenciosa$/, { cond: 'Voz tenue sin penalización y sin hablar solo −5; sin beneficio por voz firme (sí por voz atronadora). Dos veces: sin ninguna penalización.' }],
   [/^magia-discreta$/, { cond: 'Sin penalización por no hacer gestos; sin beneficio por gestos normales (sí por exagerados).' }],
   [/^hechizos-lentos$/, { cond: 'Tarda dos asaltos en lanzar hechizos formulaicos; los espontáneos también salvo lanzamiento rápido (un asalto).' }],
@@ -73,7 +73,7 @@ const NUM = ['ag', 'ini', 'ata', 'def', 'dan', 'iniLanz', 'libro', 'libroCond', 
 
 /* all the effects of a sheet: { it: [{ n, clase, t, cond, acc }], ag, ini, ata, def, dan, tam, iniLanz, lanz, … } */
 function efectosDe(pj) {
-  const r = { it: [], tam: null, penDiv: 1, resiste: false, sinVejez: false, rapido: false, reflejos: false, furia: false, tieneFuria: false, lanz: 0 };
+  const r = { it: [], tam: null, car: {}, penDiv: 1, resiste: false, sinVejez: false, rapido: false, reflejos: false, furia: false, tieneFuria: false, lanz: 0 };
   NUM.forEach(k => { r[k] = 0; });
   if (!pj) return r;
   const mago = pj.tipo === 'Magus';
@@ -85,10 +85,11 @@ function efectosDe(pj) {
     if (!e) return;
     const f = e[1];
     const nombre = String(x.n || x.en || '').trim() + (x.obj ? ' (' + x.obj + ')' : '');
-    r.it.push({ n: nombre, clase: clase, t: f.t || '', cond: f.cond || '', acc: f.acc || '' });
+    r.it.push({ n: nombre, clase: clase, t: f.t || '', cond: f.cond || '', acc: f.acc || '', bono: f.bono || 0 });
     NUM.forEach(k => { if (f[k]) r[k] += f[k]; });
     if (f.lanzMago && mago) r.lanz += f.lanzMago;
-    if (f.tam != null) r.tam = f.tam;
+    if (f.tam != null) r.tam = (r.tam || 0) + f.tam;
+    if (f.car) Object.keys(f.car).forEach(k => { r.car[k] = (r.car[k] || 0) + f.car[k]; });
     if (f.penDiv) r.penDiv = Math.max(r.penDiv, f.penDiv);
     if (f.resiste) r.resiste = true;
     if (f.sinVejez) r.sinVejez = true;
@@ -102,10 +103,15 @@ function efectosDe(pj) {
   if (r.lanz < 0 && r.it.some(x => /^magia silenciosa/i.test(x.n))) r.lanz = 0; // Magia Silenciosa cancels the penalty of the mute
   return r;
 }
-/* the size: set by a Virtue or Flaw of size when there is one; otherwise what is written on the sheet */
+/* the size: what is written on the sheet plus what its Virtues and Flaws of size give (Grande +1, Enano −2…) */
 function tamEf(pj) {
-  const e = efectosDe(pj);
-  return e.tam != null ? e.tam : Number(pj && pj.tam) || 0;
+  return (Number(pj && pj.tam) || 0) + (efectosDe(pj).tam || 0);
+}
+/* Characteristics changed by Virtues and Flaws (Enano, Sangre de Gigantes): the sheet's score ± the change, never beyond ±6 */
+function carEf(pj, car) {
+  const d = efectosDe(pj).car, out = Object.assign({}, car);
+  Object.keys(d).forEach(k => { out[k] = Math.max(-6, Math.min(6, (Number(out[k]) || 0) + d[k])); });
+  return out;
 }
 /* the penalty of wounds and fatigue after Constitución Resistente: one point less (never below 0) */
 function ajustaMalus(pj, pen) {
@@ -146,4 +152,4 @@ function avanceLibro(pj, px) {
   if (e.libro < 0) v = Math.max(1, v + e.libro);
   return v;
 }
-export { avanceEnsenado, avanceLibro, ajustaMalus, efectosDe, estudioTxt, hay, tamEf };
+export { avanceEnsenado, avanceLibro, ajustaMalus, carEf, efectosDe, estudioTxt, hay, tamEf };

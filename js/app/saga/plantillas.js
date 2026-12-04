@@ -5,6 +5,7 @@ import { S } from './state.js';
 import { canWrite, curSeason, guessCat } from './rules.js';
 import { openModal, toast } from './core.js';
 import { vdEntry, vdNormalize } from '../creation/rules.js';
+import { efectosDe } from './virtudesjuego.js';
 
 let CACHE = null;
 async function cargar() {
@@ -47,6 +48,10 @@ function aBorrador(t) {
     personalidad: (t.pers || []).map(x => ({ n: x.n, v: x.v })),
     creacion: { lengua: '', tierra: '', infancia: '', edadAprendizaje: 10, infAplicada: [], nativaAuto: false }
   };
+  // the book's figures already include what Grande, Enano or Sangre de Gigantes give; the sheet adds it again, so it is taken off here
+  const ef = efectosDe(d);
+  d.tam = (t.tam || 0) - (ef.tam || 0);
+  Object.keys(ef.car).forEach(k => { d.car[k] = (Number(d.car[k]) || 0) - ef.car[k]; });
   if (t.cicatrices) d.cicatrices = t.cicatrices;
   return d;
 }

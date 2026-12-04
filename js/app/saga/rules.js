@@ -8,7 +8,7 @@ import { AFIN_POR, magiaFx, vdEffects, vdLabel, vdNest } from '../creation/rules
 import { spellCat, vdInfo } from '../info.js';
 import { castCar } from './homebrew.js';
 import { route } from '../main.js';
-import { ajustaMalus, tamEf } from './virtudesjuego.js';
+import { ajustaMalus, carEf, tamEf } from './virtudesjuego.js';
 
 /* ---------- small helpers */
 const skey = (a, e) => Number(a) * 10 + Number(e);
@@ -106,7 +106,7 @@ function castAuraTxt(pj, c) { const r = magiaAura(pj, c); return (r.escena && r.
    the animal's Virtues and Flaws for the animal's; the mind, Abilities and the rest of the sheet stay the character's own */
 function formasOf(pj) { return Array.isArray(pj && pj.formas) ? pj.formas.filter(f => f && f.id && f.n) : []; }
 function formaActiva(pj) { const id = pj && pj.formaActiva; return id ? formasOf(pj).find(f => f.id === id) || null : null; }
-function pjCar(pj, f) { const car = Object.assign({}, (pj && pj.car) || {}); if (f && f.car) Object.keys(f.car).forEach(k => { car[k] = numv(f.car[k]); }); return car; }
+function pjCar(pj, f) { const car = carEf(pj, (pj && pj.car) || {}); if (f && f.car) Object.keys(f.car).forEach(k => { car[k] = numv(f.car[k]); }); return car; }
 async function setForma(id, fid) {
   const pj = S.pj[id];
   if (!pj) return false;

@@ -185,7 +185,7 @@ function viewEditor(id, override) {
   f.appendChild(sec('Características', [
     showRules ? h('p', { class: 'fh', text: '7 puntos: +1 cuesta 1, +2 cuesta 3 y +3 cuesta 6; −1 da 1 punto, −2 da 3 y −3 da 6. Característica Notable y Mediocre suben o bajan un punto más sin coste.' }) : null,
     h('p', { class: 'fh', text: TAM_DESC + ' Pasa el ratón (o mantén pulsado) sobre una Característica para ver qué mide.' }),
-    h('label', { class: 'fld' }, [h('span', { class: 'fl', text: 'Tamaño' }), inp(d.tam != null ? d.tam : 0, v => { d.tam = parseInt(v, 10) || 0; }, { type: 'number', min: '-5', max: '5', inputmode: 'numeric', style: 'width:5em', 'aria-label': 'Tamaño' }), h('span', { class: 'fh', text: 'Normal 0; las heridas son de 5 + Tamaño.' })]),
+    h('label', { class: 'fld' }, [h('span', { class: 'fl', text: 'Tamaño' }), inp(d.tam != null ? d.tam : 0, v => { d.tam = parseInt(v, 10) || 0; }, { type: 'number', min: '-5', max: '5', inputmode: 'numeric', style: 'width:5em', 'aria-label': 'Tamaño' }), h('span', { class: 'fh', text: 'Normal 0. Se suma al que dan Grande, Pequeño, Enano o Sangre de Gigantes. Las heridas son de 5 + Tamaño.' })]),
     h('div', { class: 'fgrid chars-in' }, CHARS.map(n => {
       carIns[n] = inp(d.car[n] != null ? d.car[n] : 0, v => { d.car[n] = parseInt(v, 10) || 0; drawCarHints(); }, { type: 'number', min: '-6', max: '6', inputmode: 'numeric', 'data-car': n });
       carHints[n] = h('span', { class: 'fh car-adj' });
