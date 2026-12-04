@@ -58,7 +58,7 @@ function openTiradasPers(id) {
   }
   // reputation
   body.push(h('h3', { text: 'Reputación: ¿han oído hablar de él?' }));
-  body.push(h('p', { class: 'fh', text: 'Una persona cualquiera ha oído hablar del personaje si su dado de estrés más la Reputación iguala o supera la Dificultad de la tabla. Cuanto más pasa, más ha oído. La Reputación no dice cómo reaccionarán: eso depende de lo que hayan oído.' }));
+  body.push(h('p', { class: 'fh', text: 'Una persona cualquiera puede haber oído hablar de un personaje con Reputación si con una tirada de estrés, más la Reputación, iguala o supera el Factor de Dificultad que aparece en la tabla de esta página. Cuanto más grande sea el margen por el que supere dicho número, más habrá oído hablar del personaje. Las Reputaciones no determinan cómo reaccionarán las personas con los personajes, ya que esto depende de lo que piensen acerca de lo que hayan oído.' }));
   const nom = h('input', { type: 'text', 'aria-label': 'Reputación', list: 'dl-rep', placeholder: 'Qué reputación', style: 'width:12em' });
   const niv = h('input', { type: 'number', inputmode: 'numeric', min: '0', value: '1', 'aria-label': 'Nivel de la Reputación', style: 'width:4.5em' });
   const dl = h('datalist', { id: 'dl-rep' }, reps.map(r => h('option', { value: r.n })));
@@ -76,7 +76,7 @@ function openTiradasPers(id) {
   body.push(out);
   // changing a Reputation (ArM5, Time Passing): a Reputation is raised like an Ability, one experience point for each notable deed
   body.push(h('h3', { text: 'Cambiar una Reputación' }));
-  body.push(h('p', { class: 'fh', text: 'Una Reputación nace con puntuación 1 al hacer algo notorio con testigos que lo cuenten. Después se trata como una Habilidad: cada acción notoria que no la contradiga da un punto de experiencia (diez acciones llevan de 1 a 2). Casi ningún personaje debería tener más de dos.' }));
+  body.push(h('p', { class: 'fh', text: 'Un personaje gana una Reputación, con una puntuación de 1, haciendo algo notorio con testigos que puedan hablar sobre ello. Una vez un personaje tiene una Reputación, cualquier cosa que haga que llame la atención la fortalecerá, siempre que no la contradiga. Trata las Reputaciones como Habilidades, y otorga a los personajes un “punto de experiencia” por cada acción notable que hagan. Así, realizar diez acciones notorias hará que suba una Reputación de uno a dos. Para no complicar las cosas, casi ningún personaje debería tener más de dos Reputaciones.' }));
   const cr = h('p', { class: 'note', 'aria-live': 'polite' }), accI = h('input', { type: 'number', min: '1', inputmode: 'numeric', value: '1', 'aria-label': 'Acciones notorias', style: 'width:4.5em' });
   const rsel = sel(reps.length ? reps.map((r, i) => [String(i), r.n + ' ' + r.v]) : [['', 'Sin Reputaciones en la ficha']], '0', () => pintaC());
   const anota = h('button', { type: 'button', class: 'btn', disabled: !canWrite() || !reps.length ? true : null }, 'Anotar en el reparto de la estación');
@@ -97,7 +97,7 @@ function openTiradasPers(id) {
   const vv = h('input', { type: 'number', min: '0', inputmode: 'numeric', value: '3', 'aria-label': 'Nivel de la mala Reputación', style: 'width:4.5em' }), nn = h('input', { type: 'number', min: '0', inputmode: 'numeric', value: '1', 'aria-label': 'Nivel de la nueva Reputación', style: 'width:4.5em' }), lib = h('p', { class: 'note', 'aria-live': 'polite' });
   const pintaL = () => { lib.textContent = libraseDe(numv(vv.value), numv(nn.value)); };
   vv.addEventListener('input', pintaL); nn.addEventListener('input', pintaL); pintaL();
-  body.push(h('p', { class: 'fh', text: 'Librarse de una mala Reputación: hay que ganar otra nueva con algo realmente espectacular; después, las acciones específicas de la nueva la suben, y las que no son específicas siguen alimentando la vieja hasta que la nueva la supera. Con dos Reputaciones el narrador tira por las dos para ver qué ha oído una persona.' }),
+  body.push(h('p', { class: 'fh', text: 'Un personaje puede desear librarse de una mala Reputación. Esto no es sencillo. Primero tendrá que hacer algo que sea realmente espectacular para ganarse una nueva Reputación y conseguir una puntuación de 1 en ella. Entonces podrá realizar acciones notables, específicas de la nueva Reputación, para que ayuden a incrementarla en vez de alimentar la mala Reputación; las acciones notorias que no sean específicas seguirán incrementando la Reputación original. Una vez la nueva Reputación supere a la vieja, cualquier acción no específica otorgará experiencia a la nueva Reputación. En este momento, cuando haya ganado la suficiente experiencia, el personaje puede decidir reducir la vieja Reputación en un punto en vez de incrementar la nueva. Si el personaje tiene dos Reputaciones, el narrador tendrá que tirar por las dos para ver si una persona al azar ha oído hablar del personaje.' }),
     h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['mala Reputación ', vv]), h('label', { class: 'fh' }, ['nueva ', nn])]), lib);
   const close = openModal('Personalidad y reputación · ' + pj.nombre, body, [h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')]);
 }

@@ -103,9 +103,9 @@ function openDano(id) {
     toast(pj.nombre + ': ' + NOM[nivel] + ' anotada.');
     close();
   });
-  const body = [h('p', { class: 'fh', text: 'Total de Daño − Aguante: cada tramo de ' + Math.max(1, 5 + tamDe(pj)) + ' puntos (5 + Tamaño) sube un nivel: Leve, Media, Grave, Incapacitado, Muerto. La penalización por heridas no se aplica al Aguante.' }),
+  const body = [h('p', { class: 'fh', text: 'Tramo de ' + Math.max(1, 5 + tamDe(pj)) + ' puntos con este Tamaño. «Por cada 5 puntos + Tamaño por el que el Total de Daño supere al Total de Aguante, la gravedad de las heridas aumenta un nivel.»' }),
     field('Total de Daño', dano), field('Total de Aguante (Vitalidad + armadura)', agu), field('Tamaño', tam), out,
-    h('p', { class: 'fh', text: 'Lesiones fuera del combate (fuego, caídas…): pon el bono y pulsa para tirar el daño y el Aguante con dado de estrés (una sola pifia anula el daño).' }), field('Bono de daño de la lesión', bono), tirar];
+    h('p', { class: 'fh', text: '«Las fuentes de daño no vinculadas al combate tienen un bono que se suma a un dado de estrés para determinar el daño que hacen. Normalmente, esta tirada tendrá un único dado de pifia, y si se pifia no se sufrirá ningún daño.»' }), field('Bono de daño de la lesión', bono), tirar];
   const close = openModal('Recibir daño · ' + pj.nombre, body, [ap, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')]);
   calc2();
 }
@@ -118,7 +118,12 @@ function openRecuperacion(id) {
     body.replaceChildren();
     const pj = conId(id), hw = heridasDe(pj), bono = pj.recupBono || {};
     const tiene = KEYS.filter(k => k !== 'muerto' && hw[k]);
-    body.appendChild(h('p', { class: 'fh', text: 'Total de Recuperación = Vitalidad + Cirugía o Medicina + ayuda mágica + dado de estrés (+3 acumulado si la herida se mantuvo). Se tira una vez por herida, a intervalos: leve cada semana, media cada mes, grave cada estación; un Incapacitado, dos veces al día. Las penalizaciones por heridas no afectan a esta tirada; la Cirugía sirve para heridas de combate y la Medicina para enfermedades y venenos, y el cuidado no necesita tirada.' }));
+    ['Los jugadores deben hacer tiradas de Recuperación por cada herida que tenga su personaje. Esta tirada genera un Total de Recuperación: Vitalidad + puntuación en Cirugía o Medicina + Ayuda Mágica + Dado de Estrés',
+      'Las tiradas de Recuperación se hacen a intervalos determinados por la gravedad de las heridas, y hay dos Factores de Dificultad. Si el Total de Recuperación iguala o supera el Factor de Dificultad de Mejoría, la herida mejora un nivel, pasando por ejemplo de Media a Leve. Si supera o iguala el Factor de Dificultad de Estabilidad, el personaje permanece en el mismo nivel de heridas y gana una bonificación de +3 para las siguientes tiradas. Estas bonificaciones son acumulativas hasta que las heridas mejoran o van a peor. Si el Total de Recuperación es menor que el Factor de Dificultad de Estabilidad, la herida se infecta y empeora un nivel.',
+      'Las tiradas de Recuperación no se ven afectadas por las Penalizaciones por Heridas.',
+      'Las heridas sufridas en combate o aquellas que sean similares se tratarán con Cirugía, mientras que las enfermedades y los venenos estarán en el campo de la Medicina. Para una herida determinada solo será efectiva una de las dos Habilidades. El jugador que dedica sus cuidados médicos no necesita hacer ninguna tirada.',
+      'Para un personaje Incapacitado, la cosa pinta mal (la muerte puede llegar en cualquier momento). Cada día que el personaje tenga una Herida Incapacitado, el jugador deberá hacer dos tiradas de Recuperación (al amanecer y al anochecer). Con una tirada de 0 o menos, el personaje muere. Una tirada de 9+ mejora todas las Heridas Incapacitado a Heridas Graves, momento en el que la mejora sigue su curso normal. Cualquier otro resultado significa que las condiciones empeoran y las siguientes tiradas de Recuperación se realizarán con una penalización acumulativa de –1 hasta que las heridas mejoren o el personaje muera. Si el personaje es atendido por un cirujano o un médico, se aplicará una bonificación igual a la puntuación que tengan en esta Habilidad.'
+    ].forEach(t => body.appendChild(h('p', { class: 'fh', text: t })));
     if (hw.muerto) body.appendChild(h('p', { class: 'warn', text: pj.nombre + ' figura como muerto.' }));
     if (!tiene.length) { body.appendChild(h('p', { class: 'note', text: 'No tiene heridas que recuperar.' })); return; }
     const med = h('select', { 'aria-label': 'Quien le cuida' }, [h('option', { value: '', text: 'Sin cuidados médicos' })].concat(medicos.map(m => h('option', { value: String(Math.max(m.cir, m.med)), text: m.n + ' (Cirugía ' + m.cir + ', Medicina ' + m.med + ')' }))));
@@ -149,9 +154,9 @@ function openRecuperacion(id) {
 /* what the wounds allow in a season (Actuar cuando se está herido): null if nothing stops it */
 function limiteActividad(pj) {
   const t = estadoFisico(pj).total;
-  if (t <= -6) return { nivel: 2, txt: 'Con ' + sgn(t) + ' de penalización por heridas no puede hacer nada productivo: ni estudiar, ni laboratorio, ni trabajar.' };
-  if (t <= -3) return { nivel: 1, txt: 'Con ' + sgn(t) + ' de penalización por heridas: si dura un mes o más de la estación divide su Total de Estudio entre dos, y no puede hacer laboratorio ni trabajo profesional.' };
-  if (t <= -1) return { nivel: 0, txt: 'Con ' + sgn(t) + ' de penalización por heridas puede estudiar y trabajar en el laboratorio, pero no hacer actividades extenuantes.' };
+  if (t <= -6) return { nivel: 2, txt: 'Penalización por Heridas de –6 o Mayor: El personaje puede hablar, comer y moverse pequeñas distancias con descansos y con ayuda. Es imposible realizar ninguna actividad productiva (incluido el estudio, el trabajo de Laboratorio Hermético y el trabajo profesional).' };
+  if (t <= -3) return { nivel: 1, txt: 'Penalización por Heridas de –3 a –5: El personaje puede andar siempre que vaya despacio y descanse a menudo. Todas las distancias recorridas en los viajes largos se dividen entre dos. El personaje puede estudiar, pero divide su Total de Estudio entre dos si está en este nivel de penalización durante un mes o más de la estación. No se pueden realizar trabajos de Laboratorio Hermético ni trabajo profesional.' };
+  if (t <= -1) return { nivel: 0, txt: 'Penalización por Heridas de –1 a –2: El personaje puede estudiar y viajar con normalidad, pero no puede llevar a cabo actividades extenuantes, incluido lanzar hechizos que impliquen la pérdida de Fatiga. Tanto el trabajo de Laboratorio Hermético como el profesional se pueden llevar a cabo normalmente.' };
   return null;
 }
 
@@ -321,9 +326,10 @@ function openCombate() {
     box.appendChild(h('p', { class: 'fh', text: 'Ini · Atq · Def · Daño · Aguante · Tamaño · Habilidad de combate · Escudo (su bono de Defensa) · Liderazgo' }));
     box.appendChild(lista);
     { const dfd = E.c.filter(x => (x.defs || []).length), dfs = [...new Set(E.c.flatMap(x => x.defs || []))];
-      if (dfd.length > dfs.length) box.appendChild(h('p', { class: 'warn', text: 'Hay más personajes defendidos (' + dfd.length + ') que defensores (' + dfs.length + '): el número de defendidos no puede superar al de defensores.' })); }
+      if (dfd.length > dfs.length) box.appendChild(h('p', { class: 'warn', text: 'Hay ' + dfd.length + ' personajes defendidos y ' + dfs.length + ' defensores. «El número de personajes defendidos no puede superar al número de defensores.»' })); }
     // groups
-    const gs = h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Grupos' })]);
+    const gs = h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Grupos' }),
+      h('p', { class: 'fh', text: 'Se considera que un grupo ha sido entrenado para luchar unido si sus componentes han pasado juntos al menos una estación mejorando habilidades de combate, es decir, entrenando a la vez en un mismo sitio. El número máximo de luchadores que puede formar el grupo es igual a la puntuación de Liderazgo del líder. Los otros miembros del grupo generan un bono igual a la suma de sus habilidades de combate, limitado a la puntuación de Liderazgo del líder multiplicada por tres. Este bono puede ser aplicado al Ataque o la Defensa, pero solo a uno de los dos. El grupo puede elegir aplicarlo a uno u otro cada asalto de combate.' })]);
     E.u.forEach(u => {
       const miembros = u.m.map(C).filter(Boolean), cs = ['ata', 'def', 'dan', 'agu', 'ini'].map(k => miembros.map(x => numv(x[k])));
       const dif = Math.max(0, ...cs.map(a => Math.max(...a) - Math.min(...a)));
@@ -335,17 +341,17 @@ function openCombate() {
       const ent = h('input', { type: 'checkbox', checked: !!u.ent, onchange: ev => { u.ent = ev.target.checked; guarda(); draw(); } });
       const bonoSel = sel([['ata', 'Bono al ataque'], ['def', 'Bono a la defensa']], (u.bono && u.bono.a) || 'ata', v => { u.bono = { a: v }; guarda(); });
       gs.appendChild(h('div', { class: 'cbt-row' }, [h('b', { text: u.nombre + ' (' + u.m.length + ')' }),
-        h('span', { class: 'fh', text: dif > 5 ? 'Aviso: los totales difieren en más de 5 puntos; no cumplen la regla de grupo.' : 'Totales parejos.' }),
-        h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Vanguardia ', vang]), h('label', { class: 'fh' }, ['Líder ', lider]), h('label', { class: 'fh' }, [ent, ' entrenado (han pasado juntos una estación mejorando habilidades de combate; máx. ' + max + ' luchadores)']), bonoSel,
-          h('span', { class: 'fh', text: u.ent && !entrenable ? 'Más luchadores que su Liderazgo: se trata como no entrenado (sin bono)' : u.ent ? 'Bono de grupo +' + u.bonoPx : 'Sin bono (no entrenado)' }),
+        h('span', { class: 'fh', text: dif > 5 ? 'Aviso: los totales difieren en ' + dif + ' puntos. «Para cada Total de Combate, el mejor miembro del grupo no podrá superar por más de cinco puntos al peor miembro del grupo.»' : 'Totales parejos.' }),
+        h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Vanguardia ', vang]), h('label', { class: 'fh' }, ['Líder ', lider]), h('label', { class: 'fh' }, [ent, ' entrenado (máx. ' + max + ' luchadores)']), bonoSel,
+          h('span', { class: 'fh', text: u.ent && !entrenable ? 'Más luchadores que su Liderazgo. «Si el grupo supera ese número, se debe tratar como un grupo no entrenado, como se indica más arriba, ya que el líder se ve incapaz de coordinarlos a todos.»' : u.ent ? 'Bono de grupo +' + u.bonoPx : 'Sin bono (no entrenado)' }),
           h('button', { type: 'button', class: 'lnk', onclick: () => { E.u = E.u.filter(z => z !== u); guarda(); draw(); } }, 'Deshacer grupo')])]));
     });
     const sinGrupo = E.c.filter(c => !unidadDe(c));
     if (sinGrupo.length > 1) {
       const marcas = sinGrupo.map(c => [c, h('input', { type: 'checkbox' })]);
       const mk = h('button', { type: 'button', class: 'btn ghost' }, 'Formar grupo con los marcados');
-      mk.addEventListener('click', () => { const ids = marcas.filter(([, k]) => k.checked).map(([c]) => c.id); if (ids.length < 2) { toast('Marca al menos dos.'); return; } if (ids.length > 6) { toast('Un grupo tiene de uno a seis personajes.'); return; } const ms = ids.map(C), dif = Math.max(0, ...['ata', 'def', 'dan', 'agu', 'ini'].map(k => { const v = ms.map(x => numv(x[k])); return Math.max(...v) - Math.min(...v); }));
-        if (dif > 5) toast('Ojo: sus totales difieren en ' + dif + ' puntos; en un grupo no pueden variar más de 5 (el mejor sobre el peor). Se forma igualmente.');
+      mk.addEventListener('click', () => { const ids = marcas.filter(([, k]) => k.checked).map(([c]) => c.id); if (ids.length < 2) { toast('Marca al menos dos.'); return; } if (ids.length > 6) { toast('Los grupos «pueden contener de uno a seis personajes».'); return; } const ms = ids.map(C), dif = Math.max(0, ...['ata', 'def', 'dan', 'agu', 'ini'].map(k => { const v = ms.map(x => numv(x[k])); return Math.max(...v) - Math.min(...v); }));
+        if (dif > 5) toast('Ojo: sus totales difieren en ' + dif + ' puntos. «Para cada Total de Combate, el mejor miembro del grupo no podrá superar por más de cinco puntos al peor miembro del grupo.» Se forma igualmente.');
         E.u.push({ id: nuevoId(), nombre: 'Grupo ' + (E.u.length + 1), m: ids, vang: ids[0], lider: ids[0], ent: false, bono: { a: 'ata' } }); guarda(); draw(); });
       gs.appendChild(h('div', { class: 'fld-row' }, marcas.map(([c, k]) => h('label', { class: 'fh' }, [k, ' ' + c.nombre])).concat([mk])));
     }
@@ -368,7 +374,7 @@ function openCombate() {
       const man = sel([['', '— ataque normal —']].concat(MANIOBRAS.map(m => [m[0], m[0] + ' (Ventaja ' + m[1] + ')'])), '', v => { o.maniobra = v; });
       const atk = h('button', { type: 'button', class: 'btn' }, 'Atacar');
       atk.addEventListener('click', () => { if (!obj.value) { toast('No hay objetivo.'); return; } ataca(statsDe(c) === c ? c : C(u.vang), obj.value, o); });
-      if (amparados.length) box.appendChild(h('p', { class: 'fh', text: amparados.map(x => x.nombre + ' está defendido por ' + defensoresDe(x).filter(d => !fuera(d)).map(d => d.nombre).join(' y ') + ': hay que atacar antes a sus defensores (si uno pifia su defensa, queda expuesto ese asalto)').join('. ') + '.' }));
+      if (amparados.length) box.appendChild(h('p', { class: 'fh', text: amparados.map(x => x.nombre + ' está defendido por ' + defensoresDe(x).filter(d => !fuera(d)).map(d => d.nombre).join(' y ') + '. «El personaje defendido solo podrá ser herido si los defensores pifian o quedan incapacitados.»').join('. ') + '.' }));
       box.appendChild(h('div', { class: 'cbt-act' }, [h('b', { text: 'Turno de ' + (u ? u.nombre : c.nombre) + ' (' + c.nombre + ')' }), h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Contra ', obj]), man, ck('sobre', 'sobresfuerzo (−1 Fatiga, + Hab. combate)'), ck('refriega', 'refriega'), ck('presa', 'apresar'), ck('fraccionar', 'romper grupo (solo cuerpo a cuerpo)'), nIn('partes', 'en partes'), ck('proy', 'proyectil'), nIn('dist', 'incrementos de alcance'), nIn('mont', 'Montar (máx. +3)')]),
         h('div', { class: 'fld-row' }, [atk, h('button', { type: 'button', class: 'btn ghost', onclick: () => retirada(c) }, 'Retirarse')])]));
     }
@@ -387,7 +393,6 @@ const CALOR = [['Fuego de leña', 5], ['Agua hirviendo', 3], ['Aceite hirviendo'
 const IMPACTOS = [['Jarrón desde un segundo piso', 6], ['Se derrumba una casa de madera estando dentro', 15], ['Cae un árbol grande sobre el personaje', 18], ['Se derrumba un edificio de piedra estando dentro', 21]];
 const SUPERFICIE = [['Una parte pequeña (mano, pie)', 1], ['Un miembro entero', 2], ['La mitad del cuerpo', 3], ['Inmersión completa', 4]];
 const CARENCIAS = [['Aire', '30 segundos', 'Fatiga breve'], ['Agua', '1 día', 'Fatiga por agotamiento'], ['Comida', '3 días', 'Fatiga por agotamiento']];
-const VIAJES = [['Campesino a pie, solo viajando', '30 km al día'], ['Campesino a pie, con su jornada en el mercado y vuelta a casa', '10 km'], ['Mensajero montado, mensajes ordinarios', '50 km'], ['Mensajero montado, mensaje urgente', '80 km'], ['Mensajero con muchos caballos buenos (sin descanso)', 'hasta 160 km'], ['Ejército en marcha (proeza legendaria)', '50 km'], ['Carro', '30 km'], ['Barco', '50 km (hasta 150–200 con buen barco y viento)']];
 
 function openPeligros(preselect) {
   const body = h('div', { class: 'cbt' });
@@ -406,16 +411,16 @@ function openPeligros(preselect) {
   }
   const sec = (t, nodes) => h('div', { class: 'fld' }, [h('span', { class: 'fl', text: t })].concat(nodes));
   body.appendChild(field('Personaje afectado', quien));
-  body.appendChild(sec('Venenos (tirada de Vitalidad; una dificultad de 3 o más)', [h('div', { class: 'actions' }, VENENOS.map(v => h('button', { type: 'button', class: 'btn ghost', onclick: () => tiradaVit(v[0], v[2], v[1]) }, v[0] + ' (' + v[1] + ' → ' + NOM[v[2]].toLowerCase() + ')')))]));
-  body.appendChild(sec('Enfermedades (dificultad a elegir: 6 afecta a la mitad de la población, 12 a casi todos)', [h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Dificultad ', dif]),
+  body.appendChild(sec('Venenos (tirada de Vitalidad)', [h('p', { class: 'fh', text: 'El Factor de Dificultad para la primera tirada de Vitalidad es al menos de tres, ya que nada que sea más débil cuenta como veneno, y pueden alcanzar Factores de Dificultad de hasta quince. Los venenos pueden causar heridas letales desde el principio.' }), h('div', { class: 'actions' }, VENENOS.map(v => h('button', { type: 'button', class: 'btn ghost', onclick: () => tiradaVit(v[0], v[2], v[1]) }, v[0] + ' (' + v[1] + ' → ' + NOM[v[2]].toLowerCase() + ')')))]));
+  body.appendChild(sec('Enfermedades (tirada de Vitalidad; dificultad a elegir)', [h('p', { class: 'fh', text: 'Ya que la mayoría de la gente no tiene acceso a atenciones médicas, una enfermedad con un Factor de Dificultad de seis afectará aproximadamente a la mitad de la población, y con un Factor de Dificultad de doce afectará a casi todo el mundo.' }), h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Dificultad ', dif]),
     ...['ligera', 'media', 'grave'].map(k => h('button', { type: 'button', class: 'btn ghost', onclick: () => tiradaVit('enfermedad', k, numv(dif.value)) }, 'Si falla: ' + NOM[k].toLowerCase()))]),
-    h('ul', { class: 'fh' }, ENFERMEDADES.map(e => h('li', { text: e[0] + ' (humor: ' + e[1] + '): ' + e[2] }))), h('p', { class: 'fh', text: 'Las enfermedades no deberían causar heridas letales en el primer contagio. Se tratan con Medicina. Los espíritus de enfermedad son ataques mágicos: se evitan con Resistencia Mágica.' })]));
+    h('ul', { class: 'fh' }, ENFERMEDADES.map(e => h('li', { text: e[0] + ' (humor: ' + e[1] + '): ' + e[2] }))), h('p', { class: 'fh', text: 'Las enfermedades no deberían infligir heridas letales en su primer contagio. Algunas dolencias las producen los espíritus de la enfermedad, que suelen ser demonios menores. Ya que estas enfermedades se consideran ataques mágicos, se pueden evitar con la Resistencia Mágica; su naturaleza dependerá del espíritu responsable.' })]));
   // deprivation
   const interv = inp('1', () => {}, { type: 'number', inputmode: 'numeric', min: '1', style: 'width:5em', 'aria-label': 'Intervalos transcurridos' });
-  body.appendChild(sec('Carencias (Vitalidad contra 3, +1 por cada intervalo que pasa)', [h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Intervalos sin ello: ', interv]),
+  body.appendChild(sec('Carencias (tirada de Vitalidad)', [h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Intervalos sin ello: ', interv]),
     h('button', { type: 'button', class: 'btn ghost', onclick: () => tiradaVit('carencia', null, 3 + numv(interv.value) - 1) }, 'Tirar')]),
     h('ul', { class: 'fh' }, CARENCIAS.map(c => h('li', { text: c[0] + ': un intervalo cada ' + c[1] + ' (' + c[2] + ').' }))),
-    h('p', { class: 'fh', text: 'Cada fallo cuesta un nivel de Fatiga. Inconsciente, el siguiente fallo causa una Herida Leve que empeora un nivel con cada fallo. Las heridas se tratan con Medicina; la fatiga por agua o comida se recupera comiendo o bebiendo.' })]));
+    h('p', { class: 'fh', text: 'El Factor de Dificultad para la primera tirada es de 3, e incrementa en uno por cada intervalo de tiempo transcurrido. Cuando el personaje falla una tirada pierde un nivel de Fatiga. Cuando quede inconsciente debido a la pérdida de fatiga, el siguiente fallo le ocasionará una Herida Leve. Esta herida se agrava un nivel cada vez que se vuelva a fallar. Las heridas recibidas por las carencias se tratan con Medicina. Los niveles de Fatiga perdidos debido a la carencia de agua o comida son niveles de Fatiga por Agotamiento, y se recuperan una vez el personaje ha comido o bebido. Los niveles de Fatiga perdidos por carencia de aire son por Fatiga Breve.' })]));
   // injuries
   const fuente = sel(CALOR.map(c => [c[1], c[0] + ' (+' + c[1] + ')']).concat(IMPACTOS.map(c => [c[1], c[0] + ' (+' + c[1] + ')'])), 5, () => {});
   const sup = sel(SUPERFICIE.map(s => [s[1], s[0]]), 1, () => {});
@@ -430,14 +435,20 @@ function openPeligros(preselect) {
   });
   const caida = h('button', { type: 'button', class: 'btn ghost' }, 'Caída');
   caida.addEventListener('click', () => { fuente.value = '1'; sup.value = '1'; tirarLes.click(); });
-  body.appendChild(sec('Lesiones: calor, corrosión, impactos y caídas (dado de estrés + bono; Aguante + dado de estrés)', [h('div', { class: 'fld-row' }, [fuente, sup, tirarLes]),
-    h('p', { class: 'fh', text: 'El multiplicador por superficie solo vale para calor y corrosión. Caídas: +1 por cada medio metro (el doble sobre suelo duro, la mitad sobre blando); pon el bono en la casilla de fuente con «+N» elegido a mano.' })]));
-  body.appendChild(sec('Viajes (distancias orientativas)', [h('ul', { class: 'fh' }, VIAJES.map(v => h('li', { text: v[0] + ': ' + v[1] }))),
-    h('p', { class: 'fh', text: 'Viajar más deprisa cuesta un nivel de Fatiga por Agotamiento al día. Los retrasos por terreno o clima no reducen esa fatiga; las esperas en los peajes, sí. Anota qué lugares se alcanzan en un día, cuáles piden pernoctar y cuáles dos jornadas.' })]));
+  body.appendChild(sec('Lesiones: calor, corrosión, impactos y caídas', [h('div', { class: 'fld-row' }, [fuente, sup, tirarLes]),
+    h('p', { class: 'fh', text: 'Los modificadores al daño por calor y corrosión dependen de la superficie del personaje expuesta y de la intensidad de la fuente. Si la fuente afecta una pequeña parte, como una mano o un pie, hace su daño básico. Si afecta a todo un miembro, se dobla el bono al daño. Si la mitad del cuerpo del personaje se ve afectado, se triplica el bono al daño, mientras que una inmersión completa lo cuadriplica (ten en cuenta que el daño de los hechizos ya está modificado por la superficie expuesta). Estos multiplicadores se aplican antes de sumar el resultado del dado de estrés. Caída: +1 por cada medio metro. Se duplica el bono para superficies duras y se divide a la mitad para superficies blandas.' })]));
+  body.appendChild(sec('Viajes', [
+    'En general, el tiempo de viaje entre dos escenas importantes se juega rápidamente. Si en el camino pasan cosas de poco interés, no querrás desperdiciar el tiempo detallando cada momento de la travesía. La duración de un viaje es extremadamente variable, depende del clima, los bandidos, los recaudadores de peajes y las condiciones de la carretera, por lo que los tiempos que se dan a continuación son meramente orientativos.',
+    'Se puede estimar que los campesinos, en un día, son capaces de andar diez kilómetros, hacer negocios en el mercado y regresar a casa para dormir. Si solo tuvieran que viajar, serían razonables unos treinta kilómetros. Un mensajero montado podría hacer unos cincuenta kilómetros al día llevando mensaje ordinarios, como declaraciones de leyes, y hasta ochenta kilómetros si llevara mensajes urgentes. El límite de velocidad más importante del mensajero está impuesto por la necesidad de descanso de su montura. Con acceso a muchos y buenos caballos, se pueden alcanzar velocidades de hasta ciento sesenta kilómetros al día, pero sin posibilidad de descanso para el jinete.',
+    'Los grupos más numerosos viajan más despacio. Dirigir un ejército a un ritmo de cincuenta kilómetros al día sería una proeza legendaria, aunque se documentó en una ocasión. Los carros también ralentizan el avance y son mucho más sensibles a la calidad del camino. Recorrer treinta kilómetros al día con un carro es una buena media.',
+    'En el mar, la mayoría de los barcos navegan unos cincuenta kilómetros al día, aunque si son de buena calidad y cuentan con viento favorable, pueden triplicar o cuadruplicar esa distancia. Por supuesto, el mal tiempo puede retrasar su avance.',
+    'Intentar viajar más rápido conlleva la pérdida de un nivel de Fatiga por Agotamiento al día cada jornada que el personaje viaje. Los retrasos debidos al terreno y al clima no reducen la Fatiga perdida; mientras que aquellas demoras debidas a las esperas ocasionadas mientras los recaudadores del peaje inspeccionan el equipaje, sí.',
+    'Para la mayoría de las sagas, deberías apuntar aquellos lugares a los que se puede ir y regresar en un día (pudiendo realizar actividades en el trayecto), cuáles son los lugares en los que se tiene que pernoctar y cuáles necesitan un día entero de viaje para ir y otro para volver (en este caso, para que los personajes tengan tiempo de hacer cualquier cosa tendrán que pasar dos noches fuera).'
+  ].map(t => h('p', { class: 'fh', text: t }))));
   const rAura = sel(AURA_TIPOS, 'magica', () => calcR()), rNivel = inp('3', () => calcR(), { type: 'number', inputmode: 'numeric', min: '0', max: '10', style: 'width:5em', 'aria-label': 'Nivel del aura' });
   const rPoder = sel(AURA_TIPOS, 'magica', () => calcR()), rOut = h('p', { class: 'note', 'aria-live': 'polite' });
   function calcR() { const x = interaccion(rAura.value, rNivel.value, rPoder.value); rOut.textContent = 'Modificador ' + sgn(x.mod) + ' a los totales y ' + x.pifia + (x.pifia === 1 ? ' dado' : ' dados') + ' de pifia extra.'; }
-  body.appendChild(sec('Reinos y auras', [h('p', { class: 'fh', text: 'El aura (de 1 a 10) modifica las acciones sobrenaturales del reino que la rige. En un aura de otro reino hay un dado extra de pifia por cada punto de aura original. Una criatura «pertenece» a un reino o es «afín» a él (puede usar sus poderes sin pertenecerle): un magus es afín al reino mágico. Con dos reinos sobre un lugar prevalece el más fuerte. A qué reinos está ligado cada personaje se marca en su ventana de Informidad.' }),
+  body.appendChild(sec('Reinos y auras', [h('p', { class: 'fh', text: 'La puntuación del aura de un área dada normalmente actúa como un modificador a las actividades sobrenaturales que tienen lugar en ella. Dos reinos podrían tener influencia sobre el mismo lugar. Cuando se da este caso, solo el más fuerte prevalece a la vez. A qué reinos está ligado cada personaje se marca en su ventana de Informidad.' }),
     h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Aura ', rAura]), h('label', { class: 'fh' }, ['nivel ', rNivel]), h('label', { class: 'fh' }, ['poder del ', rPoder])]), rOut]));
   calcR();
   body.appendChild(res);
@@ -457,7 +468,7 @@ function descansa(pj, min, activo, mitad) {
 function openFatiga(id) {
   const pj = conId(id), can = canWrite(), tr = fatTrack(pj);
   const out = h('p', { class: 'note', 'aria-live': 'polite' });
-  const body = [h('p', { class: 'fh', text: 'Fatiga breve (esfuerzos de un combate o una carrera): tira dado de estrés + Vitalidad − Carga contra 6; si falla pierde un nivel y, si pifia, dos. Se recupera descansando, de arriba abajo, con el tiempo de cada nivel (el doble si sigue activo; la mitad con Vitalidad 9+). La fatiga por agotamiento (un día de marcha) se pierde sin tirada y se recupera a razón de un nivel por noche.' })];
+  const body = [h('p', { class: 'fh', text: 'Acciones extenuantes breves requieren una tirada de Fatiga: tira un dado de estrés de Vitalidad – Carga contra un Factor de Dificultad de 6. Si fallas pierdes un nivel de Fatiga Breve. Si pifias pierdes dos. Un personaje recupera sus niveles de Fatiga uno por uno, empezando por el nivel de mayor cansancio. Recuperarse de la Fatiga requiere descansar tranquilamente; si el personaje permanece activo, el tiempo de recuperación se duplica. El narrador puede decidir que los personajes fatigados puedan hacer una tirada de Vitalidad contra un Factor de Dificultad de 9 cuando se estén recuperando. Si la superan, se recuperarán en la mitad de tiempo. Los niveles de Fatiga por Agotamiento se pierden por realizar actividades agotadoras durante un largo periodo de tiempo, como caminar todo el día bajo un sol abrasador o correr para llevar un mensaje de una ciudad a otra. Estos niveles solo se recuperan después de una buena noche de descanso, a ritmo de un nivel por noche.' })];
   const nivelTxt = () => 'Nivel actual: ' + tr[Math.min(tr.length - 1, numv((S.pj[id] || pj).fatiga))].n;
   const act = h('p', { class: 'fh', text: nivelTxt() });
   const poner = fl => { saveHurt(id, { fatiga: fl }); act.textContent = nivelTxt(); };
