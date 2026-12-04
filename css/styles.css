@@ -2248,3 +2248,11 @@ td.mx-go:hover { outline: 2px solid var(--blood-ink); outline-offset: -2px; }
 .cbt .fld-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 6px; }
 .cbt .cbt-act { border: 2px solid var(--accent, #a58a3a); border-radius: 8px; padding: 10px 12px; margin-top: 12px; }
 .cbt .cbt-log p { margin: 3px 0; }
+
+/* Magia Hermética en la ficha (saga/magiaasist.js) */
+.mg-panel { margin-top: 12px; display: grid; gap: 10px; }
+.mg-panel .fld-row { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.mg-panel .sh-rub { margin: 8px 0 0; }
+.mg-res { margin-top: 8px; }
+.mg-don table { margin-top: 6px; }
+.mg-don th, .mg-don td { text-align: left; vertical-align: top; padding: 4px 8px; border-bottom: 1px solid var(--rule); font-size: 14.5px; }

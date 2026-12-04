@@ -71,6 +71,16 @@ async function escribe(id, a, e, px, ps) {
   return ok;
 }
 
+/* the points of a botch or a Twilight (Magia Hermética): into the current season's Informidad row, as the sheet does for the year's exposure */
+async function anotaInformidad(id, px, nota) {
+  const cs = curSeason(), a = cs[0], e = cs[1], docId = id + '--' + a + '-' + e, ex = S.av[docId], row = { r: 'Informidad', px: px, auto: 'inf-magia' };
+  const doc = ex ? stamp(Object.assign({}, ex, { reparto: (ex.reparto || []).concat([row]) }), false)
+    : stamp({ pj: id, anio: a, est: e, tipo: 'Informidad', actividad: 'Exposición mística', reparto: [row], nota: nota || '' }, true);
+  const ok = await dbWrite(() => S.db.doc('avance/' + docId).set(doc), px + (px === 1 ? ' punto' : ' puntos') + ' de Informidad anotados');
+  if (ok) localPut('av', docId, doc);
+  return ok;
+}
+
 /* what the score does (Reglas básicas): slots for the Flaws and the Virtue the character gets */
 function huecos(pj, lv) {
   if (esMago(pj)) return [];
@@ -158,4 +168,4 @@ function openInformidad(pjId) {
   const close = openModal('Informidad · ' + pj.nombre, body, actions);
 }
 
-export { efectosDe, huecos, openInformidad, propuestasInf, puntosDe, tasaAura };
+export { anotaInformidad, efectosDe, huecos, openInformidad, propuestasInf, puntosDe, tasaAura };

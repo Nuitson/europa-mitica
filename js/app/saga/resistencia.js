@@ -4,11 +4,12 @@
    - Penetración de una criatura: Poder − 5 × puntos de Poder gastados + bono. De un personaje: tirada de efecto − dificultad + bono.
      Un magus: Total de Lanzamiento − nivel del hechizo + bono (el aura ya está en el Lanzamiento: no se aplica dos veces).
    Se guarda en la ficha: pj.fe (Puntos de Fe), pj.reliquia, pj.poder = { reino, puntos }, pj.penBono. */
-import { AURA_TIPOS, auraNow, auraTxt, calc, canWrite, entriesOf, habLevel, numv, realmMod, sgn } from './rules.js';
+import { AURA_TIPOS, artLvl, auraNow, auraTxt, calc, canWrite, entriesOf, habLevel, manaArt, numv, realmMod, sgn } from './rules.js';
 import { h, fmt } from '../base.js';
 import { S } from './state.js';
 import { efectosDe } from './virtudesjuego.js';
 import { dbWrite, field, inp, localPut, openModal, sel, stamp, toast } from './core.js';
+import { AFINES, CONEXION, bonoForma, bonoPenetracion, multiplicador } from './magiaregla.js';
 
 const REINO_NOM = { magica: 'mágico', divina: 'divino', feerica: 'feérico', infernal: 'infernal' };
 
@@ -61,6 +62,8 @@ function openResistencia(pjId) {
     const rs = resistencias(tmp(), c, aura, d.protege);
     if (!rs.length) tabla.appendChild(h('p', { class: 'note', text: 'Sin Parma Mágica, Fe Verdadera ni Puntuación de Poder: no tiene Resistencia Mágica.' }));
     rs.forEach(r => tabla.appendChild(h('div', { class: 'rep-row' }, [h('b', { text: r.n }), h('span', { class: 'fh', text: r.base + (r.mod ? ' ' + sgn(r.mod) + ' (aura)' : '') + ' = ' }), h('b', { text: String(r.total) }), h('small', { class: 'fh', text: r.nota })])));
+    const fb = ['Animal', 'Aquam', 'Auram', 'Corpus', 'Herbam', 'Ignem', 'Imaginem', 'Mentem', 'Terram', 'Vim'].map(a => [a, artLvl(c.arts[a]) + manaArt(c, a)]).filter(x => x[1] > 0).map(x => x[0] + ' +' + bonoForma(x[1]));
+    if (fb.length) tabla.appendChild(h('p', { class: 'fh', text: 'Bono por Forma (un quinto de la puntuación, no se acumulan) contra el daño y los venenos de cada Forma, y Vim contra el Crepúsculo: ' + fb.join(', ') + '.' }));
     tabla.appendChild(h('p', { class: 'fh', text: 'Penetración: bono de Penetración ' + sgn(penBase(tmp(), c)) + ' (Habilidad ' + habLevel(c, 'Penetración') + (d.penBono ? ', otras fuentes ' + sgn(d.penBono) : '') + ').' }));
   };
   const auraTipo = sel(AURA_TIPOS, aura.tipo, v => { aura.tipo = v; dibuja(); });
@@ -81,6 +84,18 @@ function openResistencia(pjId) {
   const a = inp('', () => calcP(), { type: 'number', inputmode: 'numeric', style: 'width:6em' }), b = inp('', () => calcP(), { type: 'number', inputmode: 'numeric', style: 'width:6em' }), r = inp('', () => calcP(), { type: 'number', inputmode: 'numeric', style: 'width:6em', placeholder: '0' });
   const la = h('label', { class: 'fh' }), lb = h('label', { class: 'fh' });
   const res = h('p', { class: 'note', 'aria-live': 'polite' });
+  // Arcane Connections and sympathetic magic multiply the Penetration Ability; a mastered spell with the Penetración special ability adds to it
+  const pn = { con: 0, af: new Set(), hz: '' };
+  const hzDom = (pj.hechizos || []).map((s, i) => [i, s]).filter(([, s]) => numv(s.maestria) > 0);
+  const domDe = () => { const s = pn.hz === '' ? null : (pj.hechizos || [])[Number(pn.hz)]; return s && Array.isArray(s.domEsp) && s.domEsp.includes('penetracion') ? Math.max(0, Math.round(numv(s.maestria))) : 0; };
+  const mult = () => multiplicador(pn.con, [...pn.af]);
+  const conSel = sel(CONEXION.map((x, i) => [i, x.n + (x.b ? ' (+' + x.b + ')' : '')]), 0, v => { pn.con = Number(v); conNota.textContent = CONEXION[pn.con].ej; calcP(); }, { 'aria-label': 'Conexión Arcana' });
+  const conNota = h('small', { class: 'fh' });
+  const afBox = h('details', { class: 'vdr' }, [h('summary', { text: 'Magia afín (cada una suma al multiplicador)' })].concat(AFINES.map(a => h('label', { class: 'chk' }, [h('input', { type: 'checkbox', onchange: ev => { if (ev.target.checked) pn.af.add(a.k); else pn.af.delete(a.k); calcP(); } }), h('span', { text: a.n + ' (+' + a.b + ')' })]))));
+  const hzSel = sel([['', 'Ninguno']].concat(hzDom.map(([i, s]) => [i, (s.n || 'Sin nombre') + ' (' + s.maestria + ')'])), '', v => { pn.hz = v; calcP(); }, { 'aria-label': 'Hechizo dominado' });
+  const multBox = h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Multiplicador de la Habilidad de Penetración (solo hechizos)' }),
+    h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Conexión Arcana del objetivo ', conSel]), h('label', { class: 'fh' }, ['Hechizo dominado ', hzSel])]), conNota, afBox,
+    h('p', { class: 'fh', text: 'Solo cuenta una Conexión Arcana a la vez; las afines se acumulan (ninguna da más de +2). Con una Conexión Arcana y el multiplicador, la Penetración sube mucho: una conexión imperecedera es ×5.' })]);
   function pinta() {
     const m = modo.value;
     la.replaceChildren(m === 'hechizo' ? 'Total de Lanzamiento (con aura) ' : m === 'poder' ? 'Puntuación de Poder ' : 'Tirada de efecto ', a);
@@ -88,12 +103,14 @@ function openResistencia(pjId) {
     calcP();
   }
   function calcP() {
-    const m = modo.value, bono = penBase(tmp(), c), obj = numv(r.value);
+    const m = modo.value, obj = numv(r.value), mu = m === 'hechizo' ? mult() : 1, dom = m === 'hechizo' ? domDe() : 0;
+    const bono = m === 'hechizo' ? bonoPenetracion(habLevel(c, 'Penetración'), dom, mu, numv(d.penBono)) : penBase(tmp(), c);
+    multBox.hidden = m !== 'hechizo';
     const div = m === 'hechizo' ? efectosDe(pj).penDiv : 1;
     const pen = m === 'hechizo' ? Math.floor((numv(a.value) - numv(b.value) + bono) / div) : m === 'poder' ? numv(a.value) - 5 * numv(b.value) + bono : numv(a.value) - numv(b.value) + bono;
-    res.textContent = !a.value && !b.value ? '' : 'Penetración ' + fmt(pen) + (obj ? ' contra Resistencia ' + obj + ': ' + (pen > obj ? 'atraviesa (sobran ' + fmt(pen - obj) + ').' : 'no atraviesa.') : '.') + (m === 'hechizo' ? ' El aura ya está en el Lanzamiento: no se resta otra vez.' + (div > 1 ? ' Magia Débil: la Penetración se divide entre ' + div + '.' : '') : '');
+    res.textContent = !a.value && !b.value ? '' : 'Penetración ' + fmt(pen) + (obj ? ' contra Resistencia ' + obj + ': ' + (pen > obj ? 'atraviesa (sobran ' + fmt(pen - obj) + ').' : 'no atraviesa.') : '.') + (m === 'hechizo' ? ' Bono de Penetración ' + sgn(bono) + (mu > 1 || dom ? ' ((Penetración ' + habLevel(c, 'Penetración') + (dom ? ' + ' + dom + ' del hechizo dominado' : '') + ') × ' + mu + (numv(d.penBono) ? ' ' + sgn(numv(d.penBono)) + ' de otras fuentes' : '') + ')' : '') + '. El aura ya está en el Lanzamiento: no se resta otra vez.' + (div > 1 ? ' Magia Débil: la Penetración se divide entre ' + div + '.' : '') : '');
   }
-  body.push(h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Calculadora de Penetración' }), h('div', { class: 'fld-row' }, [modo, la, lb, h('label', { class: 'fh' }, ['contra Resistencia ', r])]), res]));
+  body.push(h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Calculadora de Penetración' }), h('div', { class: 'fld-row' }, [modo, la, lb, h('label', { class: 'fh' }, ['contra Resistencia ', r])]), multBox, res]));
   pinta();
   const actions = [];
   if (can) {

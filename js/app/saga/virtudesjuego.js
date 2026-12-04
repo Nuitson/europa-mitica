@@ -57,6 +57,10 @@ const E = [
   // edad
   [/^resistente-a-la-edad$/, { sinVejez: true, t: 'Los puntos de envejecimiento no bajan sus Características: solo suman Decrepitud.' }],
   [/^envejecimiento-rapido$/, { rapido: true, t: 'Envejece al doble: su edad efectiva sube dos años por año y tira dos veces al año.' }],
+  // El Don (Magia Hermética): cómo lo notan los demás (el asistente «Magia Hermética» de la ficha tiene la tabla de primeras impresiones)
+  [/^(el-)?don$|^the-gift$/, { cond: 'Quien lo nota desconfía y envidia: −3 a las tiradas y totales de relación social (también al enseñar o entrenar) y a negociar para cambiar su reacción. Los animales se asustan; un caballo lo tira. La Parma Magica lo anula entre magi.' }],
+  [/^(el-)?don-silencioso$|^gentle-gift$/, { t: 'No afecta a las personas como El Don.' }],
+  [/^(el-)?don-estridente$|^blatant-gift$/, { cond: 'Quien lo nota se vuelve hostil: −6 a las tiradas y totales de relación social y a negociar para cambiar su reacción; los animales lo ven como una amenaza.' }],
   // estudio
   [/^lector-perceptivo$/, { libro: 3, t: 'Estudiando con libros, los trata como de 3 niveles más de Calidad.' }],
   [/^bono-de-estudio$/, { cond: '+2 a la tirada al estudiar vis, o +2 a la Calidad de los textos que estudie (con el entorno que pide su puntuación del Arte).', visDado: 2, libroCond: 2 }],

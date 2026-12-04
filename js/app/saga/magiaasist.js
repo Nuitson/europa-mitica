@@ -1,0 +1,334 @@
+/* Magia Hermética en la mesa (libro básico, cap. VII): los asistentes de la ficha de un magus.
+   - «Magia Hermética» (openMagia): Crepúsculo de los Magi, Certamen, Concentración, Lanzamiento Rápido y Apuntar, el Don y consulta
+     (Bono por Forma, Límites de la Magia, vis, Improntas, Misterios, pifias, habilidades de los hechizos dominados).
+   - tiraLanzamiento: la tirada de un hechizo de la ficha con su coste de Fatiga, las pifias y la Informidad que dan.
+   Las reglas y las tablas están en magiaregla.js; aquí solo la pantalla y las tiradas. */
+import { h, fmt } from '../base.js';
+import { ARTS_F, ARTS_T } from '../base.js';
+import { S } from './state.js';
+import { dbWrite, inp, localPut, openModal, pjsSorted, sel, stamp, toast } from './core.js';
+import { abLvl, artLvl, auraNow, calc, canWrite, castAura, entriesOf, estadoFisico, habLevel, magiaAura, manaArt, numv, pjCar, saveHurt, sgn, spellTotal } from './rules.js';
+import { estres } from './combate.js';
+import { dadoEstres } from './envejecimiento.js';
+import { anotaInformidad } from './informidad.js';
+import { efectosDe } from './virtudesjuego.js';
+import * as M from './magiaregla.js';
+
+const simple = () => { const r = new Uint32Array(1); crypto.getRandomValues(r); return r[0] % 10 + 1; };
+const caras = d => d.caras.join(' → ') + (d.caras.length > 1 ? ' = ' + d.v : '');
+const ceros = d => (d.pifia ? (d.dados || []).filter(n => n === 0).length : 0);
+const nota = t => h('p', { class: 'fh', text: t });
+const salida = () => h('p', { class: 'note', 'aria-live': 'polite' });
+/* un dado de estrés con pifia y n dados de pifia (0 o menos: no puede pifiar) */
+function estresN(n) { const d = estres(Math.max(1, n)); if (n < 1 && d.pifia) { d.pifia = false; d.txt += ' (sin dados de pifia)'; } return d; }
+/* una casilla numérica con su rótulo */
+function num(label, val, on, attrs) {
+  const i = inp(val == null ? '' : String(val), v => on(v), Object.assign({ type: 'number', inputmode: 'numeric', style: 'width:5.5em', 'aria-label': label }, attrs || {}));
+  return { el: h('label', { class: 'fh' }, [label + ' ', i]), i: i };
+}
+const arteDe = (c, a) => artLvl(c.arts[a]) + manaArt(c, a);
+const cars = pj => pjCar(pj);
+const botchAura = (pj, c) => numv(magiaAura(pj, c).botch);
+
+/* =================================================================== la tirada de un hechizo de la ficha */
+/* x: el hechizo; punt: su puntuación de lanzamiento con todo (aura, voz, gestos, vis…); ritual: Magia Ritual; calma: sin presión; vis: peones gastados */
+function tiraLanzamiento(o) {
+  const { pj, id, c, x, punt } = o, nivel = numv(x.nivel), dom = Math.max(0, Math.round(numv(x.maestria)));
+  const bot = 1 + botchAura(pj, c) + (o.vis || 0) - dom;
+  let d, plano = false;
+  if (o.ritual) d = estresN(bot);
+  else if (o.calma && !dom) { d = { v: simple(), caras: [0], pifia: false, dados: [] }; d.caras = [d.v]; plano = true; }
+  else if (o.calma) d = Object.assign(dadoEstres(), { pifia: false, dados: [] });
+  else d = estresN(bot);
+  const total = d.pifia ? 0 : punt + d.v;
+  const margen = total - nivel, fx = o.ritual ? M.fatigaRitual(margen) : M.fatigaFormulaica(margen);
+  const z = ceros(d), pen = total - nivel;
+  const est = estadoFisico(pj), quedan = est.tr.length - 1 - est.fl, herida = M.heridaPorFatiga(quedan, fx.fat);
+  const txt = (d.pifia ? 'Dado de estrés: ' + d.txt + '; el total se queda en 0' : (plano ? 'Dado simple ' + d.v : 'Dado de estrés ' + (d.v === 0 ? d.txt : caras(d))) + ' + ' + punt + ' = ' + total) + ' contra nivel ' + nivel + ' (margen ' + sgn(margen) + '). '
+    + (fx.ok ? 'El hechizo tiene éxito' : 'El hechizo no tiene éxito') + (fx.fat ? ' y pierde ' + fx.fat + (fx.fat === 1 ? ' nivel' : ' niveles') + ' de Fatiga' + (o.ritual ? ' (por agotamiento, se recuperan tras una buena noche de sueño)' : '') : ' y no pierde Fatiga') + '.'
+    + (herida ? ' Como le quedan ' + Math.max(0, quedan) + ', además: ' + M.HERIDA_NOM[herida] + '.' : '')
+    + (fx.ok && pen > 0 ? ' Penetración: ' + pen + ' + su bono de Penetración (' + (habLevel(c, 'Penetración') + numv(pj.penBono)) + ').' : fx.ok ? ' Penetración: 0 o menos con la tirada sola: no atraviesa ninguna Resistencia Mágica, ni de 0.' : '');
+  const box = h('div', { class: 'mg-res' }, [h('p', { class: 'note', text: txt })]);
+  const acts = h('div', { class: 'actions' });
+  if (canWrite() && id && (fx.fat || herida)) {
+    const b = h('button', { type: 'button', class: 'btn ghost' }, 'Marcar la Fatiga' + (herida ? ' y la herida' : ''));
+    b.addEventListener('click', () => {
+      const e = estadoFisico(S.pj[id] || pj), patch = { fatiga: Math.min(e.tr.length - 1, e.fl + fx.fat) };
+      if (herida) { const hw = Object.assign({}, (S.pj[id] || pj).heridas || {}); hw[herida] = Math.max(0, Math.round(numv(hw[herida]))) + 1; patch.heridas = hw; }
+      saveHurt(id, patch); b.disabled = true; toast('Fatiga marcada: ' + e.tr[patch.fatiga].n.toLowerCase() + (herida ? ' y ' + M.HERIDA_NOM[herida] : '') + '.');
+    });
+    acts.appendChild(b);
+  }
+  if (d.pifia) {
+    box.appendChild(h('p', { class: 'note warn', text: 'Pifia: ' + z + (z === 1 ? ' cero' : ' ceros') + ' en los dados de pifia (' + (d.dados || []).join(', ') + '). Cada cero, 1 Punto de Informidad; ' + (z >= 2 ? 'con 2 o más puede entrar en el Crepúsculo de los Magi. ' : '')
+      + 'Sugerencia: ' + M.PIFIAS[Math.floor(Math.random() * M.PIFIAS.length)] }));
+    if (canWrite() && id && z > 0) {
+      const b = h('button', { type: 'button', class: 'btn ghost' }, 'Anotar ' + z + (z === 1 ? ' punto' : ' puntos') + ' de Informidad');
+      b.addEventListener('click', async () => { b.disabled = true; if (!(await anotaInformidad(id, z, 'Pifia de «' + (x.n || 'un hechizo') + '»'))) b.disabled = false; });
+      acts.appendChild(b);
+    }
+    if (z >= 2) acts.appendChild(h('button', { type: 'button', class: 'btn', onclick: () => openMagia(id, 'crep', { pts: z }) }, 'Resolver el Crepúsculo'));
+  }
+  if (acts.childNodes.length) box.appendChild(acts);
+  return box;
+}
+
+/* =================================================================== el hub */
+function openMagia(pjId, panel, op) {
+  const pj = S.pj[pjId];
+  if (!pj) return;
+  const ctx = { id: pjId, pj: pj, c: calc(pj, entriesOf(pjId)), can: canWrite(), op: op || {} };
+  const PANELES = [['crep', 'Crepúsculo', pCrep], ['cert', 'Certamen', pCert], ['conc', 'Concentración', pConc], ['rap', 'Lanzamiento rápido y apuntar', pRapido], ['don', 'El Don', pDon], ['ref', 'Consulta', pRef]];
+  const area = h('div', { class: 'mg-panel' });
+  const tabs = h('div', { class: 'cg-tools', role: 'group', 'aria-label': 'Asistente de Magia Hermética' });
+  function show(k) {
+    tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k ? 'true' : 'false'));
+    area.replaceChildren((PANELES.find(p => p[0] === k) || PANELES[0])[2](ctx));
+  }
+  PANELES.forEach(p => tabs.appendChild(h('button', { type: 'button', class: 'seg', 'data-k': p[0], onclick: () => show(p[0]) }, p[1])));
+  const pie = h('p', { class: 'fh', text: 'Resumen propio de «Ars Magica» 5.ª edición, cap. VII «Magia Hermética» (Atlas Games; edición española de Holocubierta), licencia CC BY-SA 4.0.' });
+  const close = openModal('Magia Hermética · ' + pj.nombre, [tabs, area, pie], [h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')]);
+  show(PANELES.some(p => p[0] === panel) ? panel : 'crep');
+}
+
+/* =================================================================== Crepúsculo de los Magi */
+function pCrep(ctx) {
+  const { pj, c, id } = ctx, car = cars(pj), op = ctx.op || {};
+  const st = { inf: abLvl(c.inf), pts: op.pts || 2, aura: numv(auraNow().nivel), sab: habLevel(c, 'Sabiduría Enigmática'), vit: numv(car.Vitalidad), conc: habLevel(c, 'Concentración'), vim: M.bonoForma(arteDe(c, 'Vim')), int: numv(car.Inteligencia), entra: false, res: null };
+  const root = h('div', { class: 'mg-crep' }), tiradas = h('div'), efectos = h('div');
+  root.appendChild(nota('Cuando un magus gana 2 o más Puntos de Informidad de golpe (una pifia con varios ceros, un efecto místico enorme…), tira para evitar el Crepúsculo. Los puntos de la pifia se suman a su Informidad antes de la tirada.'));
+  const campos = [['Puntuación de Informidad', 'inf'], ['Puntos ganados ahora', 'pts'], ['Aura local', 'aura'], ['Sabiduría Enigmática', 'sab'], ['Vitalidad', 'vit'], ['Concentración', 'conc'], ['Bono de Vim', 'vim'], ['Inteligencia', 'int']];
+  root.appendChild(h('div', { class: 'fld-row' }, campos.map(([l, k]) => num(l, st[k], v => { st[k] = numv(v); }).el)));
+  const b1 = h('button', { type: 'button', class: 'btn' }, 'Tirar para evitarlo'), b2 = h('button', { type: 'button', class: 'btn ghost' }, 'No resistir: entra en Crepúsculo'), b3 = h('button', { type: 'button', class: 'btn' }, 'Comprender el Crepúsculo');
+  b3.hidden = true;
+  const o1 = salida(), o2 = salida();
+  b1.addEventListener('click', () => {
+    const mia = estres(1), d2 = dadoEstres();
+    const mio = mia.pifia ? 0 : mia.v + st.vit + st.conc + st.vim, df = st.inf + st.pts + st.sab + st.aura + d2.v;
+    const ok = !mia.pifia && mio >= df;
+    o1.textContent = 'Evitarlo: dado ' + mia.txt + ' + Vitalidad ' + sgn(st.vit) + ' + Concentración ' + st.conc + ' + Vim ' + sgn(st.vim) + ' = ' + mio + ' contra Informidad ' + st.inf + ' + ' + st.pts + ' ganados + Sabiduría Enigmática ' + st.sab + ' + aura ' + st.aura + ' + dado ' + d2.caras.join(' → ') + ' = ' + df + '. '
+      + (ok ? 'Lo consigue: pasa 2 minutos (un Diámetro) dominando su magia, sin más consecuencias.' : mia.pifia ? 'Pifia: entra en el Crepúsculo y será incapaz de comprender la experiencia.' : 'Falla: entra en el Crepúsculo de los Magi.');
+    st.entra = !ok; st.noComp = mia.pifia; b3.hidden = ok; efectos.replaceChildren(); o2.textContent = '';
+  });
+  b2.addEventListener('click', () => { o1.textContent = 'Decide no resistirse: entra en el Crepúsculo sin tirar (por ejemplo, en pleno combate, para comprenderlo y salir cuanto antes).'; st.entra = true; st.noComp = false; b3.hidden = false; efectos.replaceChildren(); o2.textContent = ''; });
+  b3.addEventListener('click', () => {
+    const nd = 1 + st.pts, mia = estres(nd), riv = estres(nd);
+    const mio = mia.pifia ? 0 : mia.v + st.int + st.sab, rival = riv.pifia ? 0 : riv.v + st.inf;
+    const comprende = !st.noComp && mio >= rival, z = ceros(mia), sobra = Math.max(0, mio - st.sab - rival);
+    const t = M.crepTiempo(st.inf, comprende, sobra, z), extra = simple(), pts = st.pts + extra;
+    st.res = { comprende: comprende, pts: pts, extra: extra };
+    o2.textContent = 'Comprensión: dado ' + mia.txt + ' + Inteligencia ' + sgn(st.int) + ' + Sabiduría Enigmática ' + st.sab + ' = ' + mio + ' contra Informidad ' + st.inf + ' + dado ' + riv.txt + ' = ' + rival + (riv.pifia ? ' (pifia del Crepúsculo: solo tiene que superar 0)' : '') + '. '
+      + (comprende ? 'Lo comprende' + (sobra ? ' y supera al Crepúsculo en ' + sobra + ' tras restar su Sabiduría Enigmática' : '') : 'No lo comprende' + (z ? ' (' + z + (z === 1 ? ' cero de pifia' : ' ceros de pifia') + ': el tiempo sube ' + (z === 1 ? 'un escalón' : z + ' escalones') + ')' : '')) + '. Pasa ' + t.txt + ' en Crepúsculo. '
+      + 'Marca de un dado simple: ' + extra + ' Puntos de Informidad más (' + pts + ' en total en este suceso).';
+    efectos.replaceChildren(h('p', { class: 'fl', text: comprende ? 'Efectos buenos (los elige el narrador, además de la cicatriz)' : 'Efectos malos (los elige el narrador, además de la cicatriz)' }),
+      h('ul', { class: 'ef-list' }, M.crepEfectos(comprende, pts).map(e => h('li', { class: e.no ? 'fh' : '' }, [h('b', { text: e.n + ': ' }), e.t]))));
+    if (ctx.can && id) {
+      const solo = op.ya ? extra : pts, b = h('button', { type: 'button', class: 'btn ghost' }, 'Anotar ' + solo + (solo === 1 ? ' punto' : ' puntos') + ' de Informidad' + (op.ya ? ' (los de la pifia ya están)' : ''));
+      b.addEventListener('click', async () => { b.disabled = true; if (!(await anotaInformidad(id, solo, 'Crepúsculo: ' + (comprende ? 'lo comprende' : 'no lo comprende')))) b.disabled = false; });
+      efectos.appendChild(h('div', { class: 'actions' }, b));
+    }
+    efectos.appendChild(nota('Mientras está en Crepúsculo, su cuerpo (si sigue en el mundo) es inmune a la magia, al daño, al envejecimiento y al hambre, pero no puede hacer magia. Al salir, el tiempo del Crepúsculo transcurre aparte del mundo real.'));
+  });
+  root.append(h('div', { class: 'actions' }, [b1, b2]), o1, h('div', { class: 'actions' }, b3), o2, efectos, tiradas);
+  root.appendChild(h('details', { class: 'vdr' }, [h('summary', { text: 'Tiempo base en Crepúsculo según la Informidad' }), h('ol', null, M.CREP_TIEMPO.map((t, i) => h('li', { text: 'Informidad ' + (i + 1) + (i === 9 ? ' o más' : '') + ': ' + t })))]));
+  return root;
+}
+
+/* =================================================================== Certamen */
+function pCert(ctx) {
+  const { pj, c } = ctx, root = h('div', { class: 'mg-cert' });
+  const otros = pjsSorted(false).filter(p => p._id !== ctx.id);
+  const lado = { a: { n: pj.nombre, pj: pj, c: c }, b: { n: '', pj: null, c: null } };
+  const E = { tec: 'Rego', forma: 'Terram', ini: null, fat: { a: 0, b: 0 }, fin: false, orden: null };
+  const log = h('ul', { class: 'ef-list', 'aria-live': 'polite' }), res = salida();
+  const S2 = k => lado[k].s;
+  function stats(k) {
+    const L = lado[k], s = L.s = L.s || {};
+    if (L.pj) {
+      const ca = cars(L.pj), cc = L.c;
+      Object.assign(s, { tec: arteDe(cc, E.tec), forma: arteDe(cc, E.forma), rap: numv(ca.Rapidez), prec: habLevel(cc, 'Precisión'), pre: numv(ca.Presencia), per: numv(ca['Percepción']), int: numv(ca.Inteligencia),
+        pen: habLevel(cc, 'Penetración'), vit: numv(ca.Vitalidad), parma: habLevel(cc, 'Parma Magica') });
+    } else { s.tec = s.tec || 0; s.forma = s.forma || 0; ['rap', 'prec', 'pre', 'per', 'int', 'pen', 'vit', 'parma'].forEach(x => { s[x] = s[x] || 0; }); }
+    return s;
+  }
+  const campos = { a: h('div', { class: 'fld-row' }), b: h('div', { class: 'fld-row' }) };
+  const L = [['tec', 'Técnica'], ['forma', 'Forma'], ['rap', 'Rapidez'], ['prec', 'Precisión'], ['pre', 'Presencia'], ['per', 'Percepción'], ['int', 'Inteligencia'], ['pen', 'Penetración'], ['vit', 'Vitalidad'], ['parma', 'Parma Magica']];
+  const pinta = k => {
+    const s = stats(k), tre = lado[k].tre;
+    campos[k].replaceChildren(...L.map(([x, l]) => num(l, s[x], v => { s[x] = numv(v); }).el),
+      h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: tre ? true : null, onchange: ev => { lado[k].tre = ev.target.checked; } }), h('span', { text: 'Casa Tremere (dobla la más baja de Técnica y Forma)' })]));
+  };
+  const valor = (k, esTec) => { const s = S2(k), t = s.tec, f = s.forma; let v = esTec ? t : f; if (lado[k].tre && v === Math.min(t, f)) v *= 2; return v; };
+  const ladoSel = h('div', { class: 'fld-row' });
+  const elige = sel([['', 'Escribir a mano']].concat(otros.map(p => [p._id, p.nombre])), '', v => {
+    const p = v ? S.pj[v] : null; lado.b = { n: p ? p.nombre : 'Rival', pj: p, c: p ? calc(p, entriesOf(v)) : null, s: null }; pinta('b'); }, { 'aria-label': 'Rival del Certamen' });
+  const tecSel = sel(ARTS_T, E.tec, v => { E.tec = v; pinta('a'); pinta('b'); }, { 'aria-label': 'Técnica' }), formaSel = sel(ARTS_F, E.forma, v => { E.forma = v; pinta('a'); pinta('b'); }, { 'aria-label': 'Forma' });
+  lado.b = { n: 'Rival', pj: null, c: null };
+  root.append(nota('Dos magi se enfrentan con una Técnica y una Forma: el que reta elige la Técnica y el retado la Forma, y cada uno puede vetar la primera propuesta del otro. Cada asalto se ataca con una de las Artes y se defiende con la otra. Solo causa agotamiento, nunca heridas.'),
+    h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Técnica ', tecSel]), h('label', { class: 'fh' }, ['Forma ', formaSel]), h('label', { class: 'fh' }, ['Rival ', elige])]),
+    h('p', { class: 'fl', text: pj.nombre }), campos.a, h('p', { class: 'fl', text: 'Rival' }), campos.b);
+  pinta('a'); pinta('b');
+  const ataca = { a: 'tec', b: 'tec' }, vis = { a: [0, 0], b: [0, 0] };
+  const ctl = k => h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, [(k === 'a' ? pj.nombre : 'Rival') + ' ataca con ', sel([['tec', 'la Técnica (defiende con la Forma)'], ['forma', 'la Forma (defiende con la Técnica)']], 'tec', v => { ataca[k] = v; })]),
+    num('peones al ataque', 0, v => { vis[k][0] = numv(v); }).el, num('peones a la defensa', 0, v => { vis[k][1] = numv(v); }).el]);
+  root.append(ctl('a'), ctl('b'));
+  const tot = (k, esAtaque) => {
+    const s = S2(k), usaTec = esAtaque ? ataca[k] === 'tec' : ataca[k] !== 'tec', arte = valor(k, usaTec), mal = M.malusFat(E.fat[k]) || 0;
+    const d = estres(1), v = vis[k][esAtaque ? 0 : 1];
+    return { t: d.pifia ? 0 : arte + (esAtaque ? s.pre : s.per) + d.v + 2 * v + mal, d: d };
+  };
+  const nom = k => (k === 'a' ? pj.nombre : lado.b.n || 'Rival');
+  const linea = t => log.appendChild(h('li', { text: t }));
+  const bIni = h('button', { type: 'button', class: 'btn ghost' }, 'Tirar la iniciativa'), bAsalto = h('button', { type: 'button', class: 'btn' }, 'Un asalto'), bFin = h('button', { type: 'button', class: 'btn ghost' }, 'Empezar de nuevo');
+  bIni.addEventListener('click', () => {
+    const r = { a: estres(1), b: estres(1) };
+    const t = { a: r.a.pifia ? 0 : S2('a').rap + S2('a').prec + r.a.v, b: r.b.pifia ? 0 : S2('b').rap + S2('b').prec + r.b.v };
+    E.orden = t.a >= t.b ? ['a', 'b'] : ['b', 'a'];
+    linea('Iniciativa: ' + nom('a') + ' ' + t.a + ', ' + nom('b') + ' ' + t.b + '. Actúa primero ' + nom(E.orden[0]) + '.');
+  });
+  bAsalto.addEventListener('click', () => {
+    if (E.fin) return;
+    if (!E.orden) bIni.click();
+    linea('— Asalto —');
+    for (const k of E.orden) {
+      const o = k === 'a' ? 'b' : 'a', at = tot(k, true), de = tot(o, false), adv = at.t > de.t ? at.t - de.t : 0;
+      let s = nom(k) + ' ataca ' + at.t + (at.d.pifia ? ' (pifia)' : '') + ' y ' + nom(o) + ' se defiende ' + de.t + (de.d.pifia ? ' (pifia)' : '') + ': ';
+      if (!adv) s += 'sin efecto.';
+      else {
+        const deb = S2(k).int + S2(k).pen + adv, rs = S2(o).vit + S2(o).parma, perd = M.certFatiga(deb - rs);
+        s += 'ventaja ' + adv + ', Debilitación ' + deb + ' − Resistencia ' + rs + ' = ' + (deb - rs) + ': ' + (perd ? nom(o) + ' pierde ' + perd + (perd === 1 ? ' nivel' : ' niveles') + ' de Fatiga.' : 'no pierde Fatiga.');
+        E.fat[o] += perd;
+      }
+      linea(s);
+      vis[k] = [0, 0];
+      if (E.fat[o] >= 5) { linea(nom(o) + ' cae inconsciente: gana ' + nom(k) + ', que puede lanzarle un único hechizo gratuito de esa Técnica y Forma que burla su Parma Magica (no su Resistencia por la Forma).'); E.fin = true; break; }
+    }
+    res.textContent = nom('a') + ': Fatiga perdida ' + E.fat.a + (M.malusFat(E.fat.a) ? ' (malus ' + sgn(M.malusFat(E.fat.a)) + ' a ataque y defensa)' : '') + ' · ' + nom('b') + ': ' + E.fat.b + (M.malusFat(E.fat.b) ? ' (malus ' + sgn(M.malusFat(E.fat.b)) + ')' : '') + '.';
+  });
+  bFin.addEventListener('click', () => { E.fat = { a: 0, b: 0 }; E.fin = false; E.orden = null; log.replaceChildren(); res.textContent = ''; });
+  root.append(h('div', { class: 'actions' }, [bIni, bAsalto, bFin]), res, log,
+    nota('Otras formas de ganar: la rendición (el que se rinde conserva su Parma Magica y su Resistencia contra el hechizo final) o que el rival pierda la Concentración ante las distracciones del entorno (entonces no hay hechizo gratuito). La vis suma +2 por peón al ataque o a la defensa de un asalto, de un Arte igual al elegido y hasta la puntuación en él. Antes se pacta lo que perderá el que pierda, y el Certamen no vale contra el Código ni contra un Tribunal.'));
+  return root;
+}
+
+/* =================================================================== Concentración */
+function pConc(ctx) {
+  const { pj, c } = ctx, car = cars(pj), root = h('div', { class: 'mg-conc' });
+  const her = Math.abs(estadoFisico(pj).her);
+  const st = { k: 'andando', mant: false, otros: 1, estres: false }, df = h('p', { class: 'note' }), out = salida();
+  const calcDf = () => { const v = M.dfConcentracion(st.k, { mantiene: st.mant, heridas: her, otros: st.otros }); df.textContent = 'Factor de Dificultad ' + v + (st.k === 'herido' ? ' (3 × ' + her + ' de penalización por heridas)' : '') + '. Tirada: Vitalidad ' + sgn(numv(car.Vitalidad)) + ' + Concentración ' + habLevel(c, 'Concentración') + ' + dado de estrés.'; return v; };
+  const selS = sel(M.CONC.map(x => [x.k, x.n + (x.df != null ? ' (' + x.df + ')' : '')]), st.k, v => { st.k = v; calcDf(); }, { 'aria-label': 'Situación' });
+  const mant = h('input', { type: 'checkbox', onchange: ev => { st.mant = ev.target.checked; calcDf(); } }), est = h('input', { type: 'checkbox', onchange: ev => { st.estres = ev.target.checked; } });
+  root.append(nota('Se tira cuando algo distrae al magus mientras lanza o mantiene un hechizo. Si falla, el hechizo no tiene éxito. Con varias distracciones a la vez, usa la más alta. Si no está distraído, mantiene un hechizo 15 minutos por punto de Concentración; las situaciones que se alargan se tiran cada 2 minutos.'),
+    h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Situación ', selS]), h('label', { class: 'fh' }, ['otros hechizos que mantiene ', inp('1', v => { st.otros = Math.max(1, numv(v)); calcDf(); }, { type: 'number', inputmode: 'numeric', min: '1', style: 'width:4.5em' })])]),
+    h('label', { class: 'chk' }, [mant, h('span', { text: 'Está manteniendo el hechizo, no lanzándolo (−3 a las situaciones del momento)' })]),
+    h('label', { class: 'chk' }, [est, h('span', { text: 'El hechizo se lanzó con dado de estrés (si falla, tira por si pifia, con un dado de pifia extra)' })]), df);
+  const b = h('button', { type: 'button', class: 'btn' }, 'Tirar la Concentración');
+  b.addEventListener('click', () => {
+    const v = calcDf(), d = estres(1), cc = habLevel(c, 'Concentración'), t = d.pifia ? 0 : d.v + numv(car.Vitalidad) + cc, ok = t >= v;
+    let s = 'Dado ' + d.txt + ' + Vitalidad ' + sgn(numv(car.Vitalidad)) + ' + Concentración ' + cc + ' = ' + t + ' contra ' + v + ': ' + (ok ? 'mantiene la concentración.' : 'pierde la concentración y el hechizo no tiene éxito.');
+    if (!ok && st.estres) { const n = 2 + botchAura(pj, c), dd = Array.from({ length: n }, () => simple() % 10); s += ' Por si pifia (' + n + ' dados de pifia): ' + dd.join(', ') + (dd.includes(0) ? ': pifia, y gana ' + dd.filter(x => x === 0).length + ' Puntos de Informidad.' : ': no pifia.'); }
+    out.textContent = s;
+  });
+  root.append(h('div', { class: 'actions' }, b), out);
+  calcDf();
+  return root;
+}
+
+/* =================================================================== Lanzamiento rápido y apuntar */
+function pRapido(ctx) {
+  const { pj, c } = ctx, car = cars(pj), root = h('div', { class: 'mg-rap' });
+  root.appendChild(h('h4', { class: 'sh-rub', text: 'Lanzamiento Rápido' }));
+  root.appendChild(nota('Un hechizo espontáneo, o uno dominado con esa habilidad, lanzado en un instante como respuesta a algo inesperado. Siempre con voz firme y gestos vehementes, sin otras opciones; −10 a la puntuación de lanzamiento y 2 dados de pifia más. Primero se tira la velocidad; si falla, aún puede lanzarlo (tarde) o anularlo sin riesgo.'));
+  const v = { df: 0, n: 1, tec: 'Rego', forma: 'Corpus', modo: 'conf' }, o1 = salida(), o2 = salida();
+  const mal = () => estadoFisico(pj).total;
+  root.appendChild(h('div', { class: 'fld-row' }, [num('Factor de Dificultad (Iniciativa del rival)', 0, x => { v.df = numv(x); }).el, num('hechizo rápido nº', 1, x => { v.n = Math.max(1, numv(x)); }).el]));
+  const b1 = h('button', { type: 'button', class: 'btn ghost' }, 'Tirar la velocidad de lanzamiento');
+  b1.addEventListener('click', () => {
+    const d = estres(1), rap = numv(car.Rapidez), pr = habLevel(c, 'Precisión'), pen = M.penRapido(v.n), t = d.pifia ? 0 : d.v + rap + pr + pen;
+    o1.textContent = 'Velocidad: dado ' + d.txt + ' + Rapidez ' + sgn(rap) + ' + Precisión ' + pr + (pen ? ' ' + sgn(pen) + ' (hechizo ' + v.n + ' del asalto)' : '') + ' = ' + t + (v.df ? ' contra ' + v.df + ': ' + (t >= v.df ? 'a tiempo.' : 'tarde: no puede lanzar más hechizos este asalto; puede anular el hechizo sin riesgo.') : '. Compárala con el Factor del narrador (en combate, la Iniciativa del rival).');
+  });
+  root.append(b1, o1);
+  root.appendChild(h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Técnica ', sel(ARTS_T, v.tec, x => { v.tec = x; })]), h('label', { class: 'fh' }, ['Forma ', sel(ARTS_F, v.forma, x => { v.forma = x; })]),
+    h('label', { class: 'fh' }, ['Clase ', sel([['conf', 'Espontáneo con Fatiga'], ['sin', 'Espontáneo sin Fatiga'], ['dom', 'Hechizo dominado (formulaico)']], 'conf', x => { v.modo = x; })]), num('Habilidad del hechizo dominado', 0, x => { v.dom = numv(x); }).el]));
+  const b2 = h('button', { type: 'button', class: 'btn' }, 'Lanzar el hechizo rápido');
+  b2.addEventListener('click', () => {
+    const dom = Math.max(0, v.dom || 0), punt0 = spellTotal(pj, c, { tec: v.tec, forma: v.forma, maestria: v.modo === 'dom' ? dom : 0 }, castAura(pj, c), false);
+    if (punt0 == null) { o2.textContent = 'Elige una Técnica y una Forma.'; return; }
+    const punt = punt0 - 10, bot = 1 + 2 + botchAura(pj, c) - (v.modo === 'dom' ? dom : 0), d = v.modo === 'sin' ? { v: 0, caras: [0], pifia: false, txt: 'sin dado' } : estresN(bot);
+    const t = d.pifia ? 0 : v.modo === 'dom' ? punt + d.v : M.espontaneo(punt, d.v, v.modo === 'conf');
+    o2.textContent = 'Puntuación ' + punt0 + ' − 10 = ' + punt + (v.modo === 'sin' ? ', entre 5' : v.modo === 'conf' ? ' + dado ' + d.txt + ', entre 2' : ' + dado ' + d.txt) + ' = total de lanzamiento ' + t + (d.pifia ? ' (pifia: ' + ceros(d) + ' Puntos de Informidad)' : '') + '. '
+      + (v.modo === 'conf' ? 'Pierde 1 nivel de Fatiga al terminar. ' : '') + 'Como defensa: con la mitad del nivel del hechizo atacante (' + Math.ceil(t / 2) + ' basta para frenar ataques de nivel ' + t * 2 + ') se protege; un total que iguale o supere el nivel del hechizo atacante lo neutraliza.';
+  });
+  root.append(h('div', { class: 'actions' }, b2), o2);
+  const fm = { mag: 3 }, o3 = salida(), b3 = h('button', { type: 'button', class: 'btn ghost' }, 'Averiguar la Forma del efecto');
+  root.append(nota('Para defenderse con un lanzamiento rápido hay que conocer la Forma del hechizo. Si el lanzador es un magus que habla y gesticula, se sabe sola; con gestos sutiles o en otras circunstancias, Percepción + Atención contra 15 − magnitud.'),
+    h('div', { class: 'fld-row' }, [num('magnitud del efecto', 3, x => { fm.mag = numv(x); }).el, b3]), o3);
+  b3.addEventListener('click', () => { const d = estres(1), a = habLevel(c, 'Atención'), t = d.pifia ? 0 : d.v + numv(car['Percepción']) + a, df = 15 - fm.mag; o3.textContent = 'Dado ' + d.txt + ' + Percepción ' + sgn(numv(car['Percepción'])) + ' + Atención ' + a + ' = ' + t + ' contra ' + df + ': ' + (t >= df ? 'reconoce la Forma.' : 'no la reconoce.'); });
+  // apuntar
+  root.appendChild(h('h4', { class: 'sh-rub', text: 'Apuntar' }));
+  root.appendChild(nota('Un hechizo lanzado sobre otra cosa para afectar a alguien de forma indirecta (una roca sobre su cabeza, un foso bajo sus pies) ignora su Resistencia Mágica, pero hay que acertar. Se trata como un Total de Ataque. El objetivo directo Individuo no da bono; cada escalón de objetivo por encima del Individuo, +6.'));
+  const ap = { esc: 0, n: 0, estres: true }, o4 = salida(), b4 = h('button', { type: 'button', class: 'btn' }, 'Tirar para apuntar');
+  root.appendChild(h('div', { class: 'fld-row' }, [num('escalones por encima del Individuo', 0, x => { ap.esc = numv(x); }).el, num('objetivos de un Lanzamiento Múltiple', 0, x => { ap.n = numv(x); }).el,
+    h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: true, onchange: ev => { ap.estres = ev.target.checked; } }), h('span', { text: 'Bajo presión (dado de estrés)' })])]));
+  b4.addEventListener('click', () => {
+    const d = ap.estres ? estres(1) : { v: simple(), caras: [0], pifia: false, txt: '' }, pr = habLevel(c, 'Precisión'), bono = M.bonoApuntar(ap.esc), t = d.pifia ? 0 : d.v + numv(car['Percepción']) + pr + bono - Math.max(0, ap.n);
+    o4.textContent = 'Dado ' + (ap.estres ? d.txt : d.v) + ' + Percepción ' + sgn(numv(car['Percepción'])) + ' + Precisión ' + pr + (bono ? ' + ' + bono + ' (escalones)' : '') + (ap.n ? ' − ' + ap.n + ' (objetivos)' : '') + ' = ' + t + '. Compáralo con la Defensa del objetivo como un ataque.';
+  });
+  root.append(h('div', { class: 'actions' }, b4), o4);
+  return root;
+}
+
+/* =================================================================== El Don */
+function pDon(ctx) {
+  const { pj } = ctx, nombres = efectosDe(pj).it.map(x => String(x.n || '').toLowerCase());
+  const st = { t: nombres.some(n => /estridente/.test(n)) ? 'estridente' : nombres.some(n => /silencioso/.test(n)) ? 'silencioso' : 'normal' };
+  const root = h('div', { class: 'mg-don' }), area = h('div');
+  const pinta = () => {
+    const D = M.DON[st.t];
+    area.replaceChildren(
+      h('p', { class: 'note', text: D.n + ': ' + (D.pen ? sgn(D.pen) + ' a las tiradas y totales de relación social con quien lo nota (incluido el entrenamiento, sea maestro o alumno); si negocia para cambiar su reacción, ' + sgn(D.pen) + ' a cualquier tirada. Quien negocia en su nombre no lleva la penalización, pero sí la desconfianza.' : 'no afecta a las personas.') }),
+      h('table', { class: 'tabla' }, [h('thead', null, h('tr', null, [h('th', { text: 'Dónde llegan' }), h('th', { text: D.n })])), h('tbody', null, M.IMPRESIONES.map(r => h('tr', null, [h('td', { text: r.l }), h('td', { text: r.d[st.t] })])))]));
+  };
+  root.append(h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Don del personaje ', sel(Object.keys(M.DON).map(k => [k, M.DON[k].n]), st.t, v => { st.t = v; pinta(); })])]), area,
+    nota('Es como si tuviera fama de deshonesto y traidor: solo actúa si llama la atención (vestir sin ostentación, ir entre el grupo, no hablar con nadie lo reduce; El Don Estridente casi nunca pasa inadvertido). La gente no se acostumbra al Don, pero sí a la persona: los habitantes de la alianza reaccionan a su comportamiento real, aunque desconfían de los magi de fuera, y quien ha tratado con muchos con Don lo reconoce y se contiene. La Parma Magica lo anula entre magi. Los animales se asustan y se ponen hostiles: ningún caballo lo monta sin ayuda mágica y ningún perro lo reconoce como amigo.'));
+  pinta();
+  return root;
+}
+
+/* =================================================================== Consulta */
+function pRef(ctx) {
+  const { pj, c, id } = ctx, root = h('div', { class: 'mg-ref' });
+  const det = (t, ...cuerpo) => h('details', { class: 'vdr' }, [h('summary', { text: t })].concat(cuerpo));
+  const bf = [].concat(ARTS_F).map(a => [a, arteDe(c, a)]).filter(x => x[1] > 0);
+  root.append(det('Bono por Forma: aguante y tiradas contra lo de cada Forma',
+    nota('Un quinto de la puntuación en la Forma, redondeando hacia arriba. No se acumulan: si valen dos Formas, la mejor.'),
+    bf.length ? h('ul', null, bf.map(([a, p]) => h('li', { text: a + ' ' + p + ': +' + M.bonoForma(p) + ' a ' + M.FORMA_BONO[a] + '.' }))) : nota('Sin puntuación en ninguna Forma.')));
+  root.append(det('Los Límites de la Magia Hermética', h('ul', null, M.LIMITES.map(l => h('li', null, [h('b', { text: l.n + ': ' }), l.t])))));
+  root.append(det('Vis en bruto', nota(M.VIS_TXT)));
+  const imp = { impronta: pj.impronta || '', sigil: pj.sigil || '' };
+  const dIm = h('details', { class: 'vdr' }, [h('summary', { text: 'Impronta y voto sigil' }),
+    nota('Todo magus tiene una impronta: algo que sus hechizos y objetos tienen en común (olor a azahar, un escalofrío, chispas en el pelo, todo en blanco…). Nunca da bonos ni problemas y permite a un investigador saber quién lanzó un hechizo. El voto sigil es un objeto pequeño que lo identifica en el Tribunal.'),
+    h('label', { class: 'fld' }, [h('span', { class: 'fl', text: 'Impronta' }), inp(imp.impronta, v => { imp.impronta = v; }, { disabled: !ctx.can })]),
+    h('label', { class: 'fld' }, [h('span', { class: 'fl', text: 'Voto sigil' }), inp(imp.sigil, v => { imp.sigil = v; }, { disabled: !ctx.can })])]);
+  if (ctx.can && id) {
+    const b = h('button', { type: 'button', class: 'btn ghost' }, 'Guardar');
+    b.addEventListener('click', async () => {
+      b.disabled = true;
+      const patch = { impronta: imp.impronta.trim(), sigil: imp.sigil.trim() };
+      const ok = await dbWrite(() => S.db.doc('personajes/' + id).update(stamp(patch)), 'Impronta guardada');
+      if (ok) localPut('pj', id, Object.assign({}, S.pj[id], patch)); else toast('No se pudo guardar.');
+      b.disabled = false;
+    });
+    dIm.appendChild(b);
+  }
+  root.append(dIm);
+  root.append(det('Pifias de hechizo: sugerencias', nota('Una pifia deja el total de lanzamiento en 0 y el narrador decide qué pasa; cuanto más poderoso el hechizo y más ceros, peor. Cada cero de los dados de pifia, salvo el primero, es 1 Punto de Informidad.'), h('ul', null, M.PIFIAS.map(t => h('li', { text: t })))));
+  root.append(det('Habilidad del hechizo dominado',
+    nota('Se suma a la puntuación de lanzamiento y se resta a los dados de pifia (puede quedar ninguno). Siempre se lanza con dado de estrés; con calma no hay dados de pifia. Por cada nivel, una habilidad especial de ese hechizo:'),
+    h('ul', null, M.ESPECIALES.map(e => h('li', null, [h('b', { text: e.n + ': ' }), e.t]))), nota('Se marcan en la ficha, al editar el hechizo. Un libro sobre un hechizo dominado lo estudia quien tiene el mismo hechizo (mismas Artes, nivel, alcance, duración, objetivo y efecto), y puede escoger otras habilidades que las del autor.')));
+  root.append(det('Misterios de las Casas (nivel exterior)', h('ul', null, M.MISTERIOS.map(l => h('li', null, [h('b', { text: l.n + ': ' }), l.t])))));
+  return root;
+}
+
+export { openMagia, tiraLanzamiento };

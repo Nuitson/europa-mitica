@@ -5,6 +5,7 @@ import { ABIL_CATS, ABIL_STD, CASAS, CAT_OF, CHARS, S, TIPOS, tkey } from '../sa
 import { CHAR_DESC, TAM_DESC } from '../saga/state.js';
 import { allSeen, cell, confirmButton, datalist, dbWrite, field, inp, localPut, monogram, sagaCrumbs, sel, shrinkImage, stamp, statusNote, toast } from '../saga/core.js';
 import { borrarPj } from '../saga/pjfile.js';
+import { ESPECIALES } from '../saga/magiaregla.js';
 import { abCost, abLvl, afXp, artCost, artLvl, calc, canWrite, clone, curSeason, entriesOf, guessCat, isRitual, newId, numv, sgn } from '../saga/rules.js';
 import { spellCap, pideNota, sobGranted, vdBloqueo, abilityCap, accessOf, ageOf, catOf, CLASE, CLASE_TXT, casaVariantes, creationCheck, DRAFT_KEY, ensureGift, ensureHouse, FX_OBJ, G_HOW, G_RESTR, G_TXT, GENERO, grpOf, isMagic, objOptionsHtml, PRESETS, SLOT_TXT, vdEvolve, vdGen, valorOf, vdEffects, vdEffTxt, REINO_POW, vdReinoFijo, vdSobHab, vdEntry, vdFind, vdFx, vdGrantOf, vdGrantSync, vdIndex, vdLabel, vdNest, vdNormalize, vdNota, vdOptionsHtml, vdRef, vdSlots, vdTarget } from './rules.js';
 import { hechCat, spellCat, spellDiseno } from '../info.js';
@@ -697,6 +698,16 @@ function viewEditor(id, override) {
         h('button', { type: 'button', class: 'x', 'aria-label': 'Quitar ' + (x.n || 'hechizo'), onclick: () => { d.hechizos.splice(i, 1); drawSp(); } }, '×')]));
       spBox.appendChild(h('div', { class: 'sp-dz' }, [h('label', null, [h('span', { text: 'Base' }), bIn]), h('label', null, [h('span', { text: 'Complejidad' }), cIn]), dzOut]));
       drawDz();
+      // the special abilities of a mastered spell: one for each level of the Ability (Magia Hermética)
+      const espN = k => (Array.isArray(x.domEsp) ? x.domEsp : []).filter(y => y === k).length;
+      const espSet = (k, veces) => { x.domEsp = (Array.isArray(x.domEsp) ? x.domEsp : []).filter(y => y !== k).concat(Array.from({ length: veces }, () => k)); espCnt.textContent = cuentaEsp(); };
+      const cuentaEsp = () => { const n = (Array.isArray(x.domEsp) ? x.domEsp.length : 0), m = Math.max(0, Math.round(numv(x.maestria))); return n + ' de ' + m + (n > m ? ' (más de las que da la Maestría)' : ''); };
+      const espCnt = h('small', { class: 'fh', text: cuentaEsp() });
+      const espBox = h('div', { class: 'actions' }, ESPECIALES.map(e => {
+        const mk = (n, rot) => { const c1 = h('input', { type: 'checkbox', checked: espN(e.k) >= n ? true : null, 'aria-label': rot }); c1.addEventListener('change', () => espSet(e.k, c1.checked ? n : n - 1)); return h('label', { class: 'chk', title: e.t }, [c1, h('span', { text: rot })]); };
+        return e.dos ? h('span', null, [mk(1, e.n), mk(2, e.n + ' (2.ª vez)')]) : mk(1, e.n);
+      }));
+      spBox.appendChild(h('details', { class: 'sp-desc', open: Array.isArray(x.domEsp) && x.domEsp.length ? true : null }, [h('summary', { text: 'Habilidades especiales del hechizo dominado' }), h('p', { class: 'fh', text: 'Una por cada nivel de la Maestría: ' }), espBox, espCnt]));
       const catE = spellCat(x);
       const ta = h('textarea', { rows: '3', 'aria-label': 'Descripción de ' + (x.n || 'el hechizo'), placeholder: catE ? 'Se muestra la del manual; escribe aquí solo si en vuestra saga funciona distinto.' : 'Qué hace el hechizo: hace falta si es inventado o de un libro que no está en el catálogo.' });
       ta.value = x.desc || '';
@@ -783,7 +794,7 @@ function viewEditor(id, override) {
     // abilities without px or specialty are not stored when the sheet lists them anyway (standard ones, or learnt in a season)
     out.hab = out.hab.filter(x => String(x.n || '').trim()).map(x => ({ n: String(x.n).trim(), cat: x.cat || guessCat(x.n), esp: String(x.esp || '').trim(), base: numv(x.base) }))
       .filter(x => x.base > 0 || x.esp || x.cat !== guessCat(x.n) || !(CAT_OF[tkey(x.n)] || now.hab.some(y => y.implicit && tkey(y.n) === tkey(x.n))));
-    out.hechizos = out.hechizos.filter(x => String(x.n || '').trim()).map(x => { const m = Math.max(0, Math.round(numv(x.maestria))); const o = Object.assign({}, x); if (m) o.maestria = m; else delete o.maestria; if (String(o.desc || '').trim()) o.desc = String(o.desc).trim(); else delete o.desc; return o; });
+    out.hechizos = out.hechizos.filter(x => String(x.n || '').trim()).map(x => { const m = Math.max(0, Math.round(numv(x.maestria))); const o = Object.assign({}, x); if (m) o.maestria = m; else delete o.maestria; if (Array.isArray(o.domEsp) && o.domEsp.length && m) o.domEsp = o.domEsp.slice(); else delete o.domEsp; if (String(o.desc || '').trim()) o.desc = String(o.desc).trim(); else delete o.desc; return o; });
     out.virtudes = cleanVd(out.virtudes);
     out.defectos = cleanVd(out.defectos);
     out.personalidad = (out.personalidad || []).filter(t => String(t.n || '').trim()).map(t => ({ n: String(t.n).trim(), v: numv(t.v) }));

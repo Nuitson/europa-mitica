@@ -10,6 +10,8 @@ import { vidaDePj } from './alianzahojas.js';
 import { pjObjetivos } from './objetivos.js';
 import { openInformidad } from './informidad.js';
 import { filasFicha, openResistencia } from './resistencia.js';
+import { openMagia, tiraLanzamiento } from './magiaasist.js';
+import { ESPECIALES, vozGestosEsp } from './magiaregla.js';
 import { openDano, openFatiga, openRecuperacion } from './combate.js';
 import { criaturasSorted, openCriatura, pjCriatura } from './criaturas.js';
 import { conConfianza, openConfianza, puntosDe } from './confianza.js';
@@ -182,7 +184,7 @@ function viewPj(id, tab) {
             dz.base == null ? '—' : (dz.comp ? sgn(dz.comp) : '0') + (dz.compTxt ? ' (' + dz.compTxt + ')' : ''),
             dz.mags != null ? String(dz.mags) : '—',
             nv + (dz.nivel != null && nv && Number(nv) !== dz.nivel ? ' (la suma da ' + dz.nivel + ')' : !nv && dz.nivel != null ? String(dz.nivel) : ''),
-            tot == null ? '' : String(tot + cast.extra(i)), [s.nota || '', slow].filter(Boolean).join(' · ')];
+            tot == null ? '' : String(tot + cast.extra(i)), [s.nota || '', slow, espTxt(s)].filter(Boolean).join(' · ')];
           if (anyM) r.splice(10, 0, m ? String(m) : '');
           return r;
         });
@@ -283,6 +285,7 @@ function sheetState(pj, c, id) {
   if (id && conConfianza(pj)) sec.appendChild(h('button', { type: 'button', class: 'lnk', onclick: () => openConfianza(id) }, 'Puntos de Confianza'));
   if (id) sec.appendChild(h('button', { type: 'button', class: 'lnk', onclick: () => openInformidad(id) }, 'Exposición mística e Informidad'));
   if (id) sec.appendChild(h('button', { type: 'button', class: 'lnk', onclick: () => openResistencia(id) }, 'Resistencia Mágica y Penetración'));
+  if (id && (/^(Magus|Maga)$/.test(pj.tipo || '') || Object.keys(c.arts || {}).some(a => c.arts[a] > 0))) sec.appendChild(h('button', { type: 'button', class: 'lnk', onclick: () => openMagia(id) }, 'Magia Hermética: Crepúsculo, Certamen, Concentración…'));
   return sec;
 }
 function sheetHurt(pj, id) {
@@ -372,8 +375,8 @@ const ESP = { fat: true, tirada: '', cer: false, oscuro: false, voz: 0, gestos: 
 /* voice and gestures (ArM5, Casting Spells) and vis to boost the total (+2 a pawn, of the spell's Technique or Form,
    taken from the magus's own stock: pj.vis {Arte: peones}). For spontaneous spells they are added after dividing, as the
    saga's sheets (TruBros) do. */
-const VOZ = [[1, 'Voz firme (+1)'], [0, 'Voz normal'], [-5, 'Voz baja (−5)'], [-10, 'Sin voz (−10)']];
-const GESTOS = [[1, 'Gestos exagerados (+1)'], [0, 'Gestos normales'], [-2, 'Gestos sutiles (−2)'], [-5, 'Sin gestos (−5)']];
+const VOZ = [[1, 'Voz atronadora (+1)'], [0, 'Voz firme'], [-5, 'Voz tenue (−5)'], [-10, 'Sin voz (−10)']];
+const GESTOS = [[1, 'Gestos vigorosos (+1)'], [0, 'Gestos vehementes'], [-2, 'Gestos sutiles (−2)'], [-5, 'Sin gestos (−5)']];
 const visOf = pj => { const o = {}; Object.entries((pj && pj.vis) || {}).forEach(([a, n]) => { const v = Math.max(0, Math.round(numv(n))); if (ARTS.includes(a) && v) o[a] = v; }); return o; };
 /* the magus's own vis, by Art: edited by hand (what they gather, buy or receive) */
 function openVisPj(id) {
@@ -395,6 +398,7 @@ function openVisPj(id) {
     else go.disabled = false;
   });
 }
+const espTxt = s => (Array.isArray(s.domEsp) && s.domEsp.length ? 'Dominado: ' + s.domEsp.map(k => { const e = ESPECIALES.find(y => y.k === k); return e ? e.n.replace(/^Lanzamiento /, '').toLowerCase() : k; }).join(', ') : '');
 const decs = v => Number.isInteger(v) ? String(v) : (Math.round(v * 10) / 10).toFixed(1).replace('.', ',').replace(/,0$/, '');
 /* the casting controls are shared by the Arts tabula and the Hechizos tab. The vis chosen belongs to one character:
    it starts empty on another one */
@@ -455,7 +459,8 @@ function spellCasting(id, pj, c, hz, aura, cer, onChange) {
     const need = x && isRitual(x) ? magnitude(x) : 0;
     return { x: x, por: por, n: n, max: max, need: need, bonus: 2 * Math.max(0, n - need), pasado: por.filter(y => y.q > y.max) };
   }
-  const extra = i => ESP.voz + ESP.gestos + (String(i) === ESP.hz ? cuenta().bonus : 0);
+  const vg = i => { const s = vozGestosEsp(ESP.voz, ESP.gestos, (hz[i] || {}).domEsp); return s.voz + s.gestos; };
+  const extra = i => vg(i) + (String(i) === ESP.hz ? cuenta().bonus : 0);
   const hzSel = h('select', { 'aria-label': 'Hechizo en el que se gasta la vis' }, [h('option', { value: '', text: 'Elige el hechizo' })]
     .concat(hz.map((x, i) => h('option', { value: String(i), text: x.n || 'Sin nombre', selected: String(i) === ESP.hz ? true : null }))));
   const campos = h('span', { class: 'sp-cast-vis' });
@@ -500,7 +505,17 @@ function spellCasting(id, pj, c, hz, aura, cer, onChange) {
   });
   fill();
   draw();
-  const node = h('div', { class: 'sp-cast' }, [h('div', { class: 'sh-esp sh-cast fx' }, [...vozGestos(cambia), hzSel, campos, gasta]), res, visReserva(id, pj)]);
+  // the roll of the chosen spell: stress die, botch dice, Fatigue and Informidad (magiaasist.js)
+  const calma = h('input', { type: 'checkbox', 'aria-label': 'Con calma, sin presión' }), lanza = h('button', { type: 'button', class: 'btn' }, 'Lanzar el hechizo'), lanzado = h('div');
+  lanza.addEventListener('click', () => {
+    const x = elegido();
+    if (!x) { lanzado.replaceChildren(h('p', { class: 'note', text: 'Elige primero el hechizo.' })); return; }
+    const tot = spellTotal(pj, c, x, aura, cer);
+    if (tot == null) { lanzado.replaceChildren(h('p', { class: 'note', text: 'El hechizo no tiene Técnica y Forma.' })); return; }
+    lanzado.replaceChildren(tiraLanzamiento({ pj: pj, id: id, c: c, x: x, punt: tot + extra(Number(ESP.hz)), ritual: isRitual(x), calma: calma.checked, vis: cuenta().n }));
+  });
+  const node = h('div', { class: 'sp-cast' }, [h('div', { class: 'sh-esp sh-cast fx' }, [...vozGestos(cambia), hzSel, campos, gasta]), res,
+    h('div', { class: 'sh-esp fx' }, [lanza, h('label', { class: 'chk' }, [calma, h('span', { text: 'Con calma (sin presión: dado simple, sin pifia)' })])]), lanzado, visReserva(id, pj)]);
   return { node: node, extra: extra };
 }
 function sheetArts(pj, c, id) {
