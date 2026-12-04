@@ -2,20 +2,19 @@
    jugadores, que se pone a pantalla completa (botón, tecla F o doble clic). Solo para el máster.
    - A la derecha, siempre, los retratos de los personajes de los jugadores de la partida (galeria.pres.pjs; sin elegir, los
      que tienen jugador en su ficha).
-   - En el resto, lo que está visible en la galería (galeria.js): la imagen, el nombre o las dos cosas, según los botones
-     «Imagen» y «Nombre» (teclas I y N), que están aquí y en la pestaña de la galería. Con solo la imagen no sale lo que no
-     tiene foto, para no descubrir quién es; con los dos apagados, nada.
+   - En el resto, lo que el máster activa con los botones «Imagen» y «Nombre» de cada cosa, dentro de la partida o en la
+     lista de la galería (galeria.js: pi, pn): su imagen, su nombre o las dos cosas. Si solo hay nombres, salen grandes en
+     el centro; lo que no tiene foto no sale con solo «Imagen».
    - Lo nuevo entra con un fundido; los nombres, despacio, saliendo de un desenfoque y abriéndose desde el centro, con dos
      rayas que crecen a los lados.
    - Se pone al día al momento cuando el máster cambia algo en otra ventana de este navegador, y cada pocos segundos si
      está en otro ordenador. Mientras está abierta, la pantalla no se apaga (si el navegador lo permite). */
 import { h } from '../base.js';
 import { S } from './state.js';
-import { canWrite } from './rules.js';
-import { fotosDe, galeria, guardaPres, jugadoresPres, presBotones } from './galeria.js';
+import { fotosDe, galeria, jugadoresPres } from './galeria.js';
 
 const RAPIDO = 4000;   // how often it reads the saga while open (the changes from this browser arrive at once)
-const P = { root: null, esc: null, lado: null, barra: null, togs: null, full: null, aviso: null, celdas: new Map(), lados: new Map(), firmaLado: '', reloj: null, quieto: null, lock: null, ro: null };
+const P = { root: null, esc: null, lado: null, barra: null, full: null, aviso: null, celdas: new Map(), lados: new Map(), firmaLado: '', reloj: null, quieto: null, lock: null, ro: null };
 const fuera = () => location.hash !== '#presentacion';
 const sagaN = () => (window.EM_WEB && window.EM_WEB.saga && window.EM_WEB.saga.nombre) || 'Europa Mítica';
 const inicial = n => String(n || '?').trim().slice(0, 1).toUpperCase();
@@ -42,12 +41,9 @@ function pinta() {
     P.root.classList.add('sin-lado');
     return;
   }
-  const g = galeria(), p = g.pres;
-  // the buttons of the bar (once it is known that this is the master), as they are now
-  if (!P.togs.firstChild && canWrite()) P.togs.appendChild(presBotones());
-  P.togs.querySelectorAll('.seg').forEach((b, i) => b.setAttribute('aria-pressed', String(i ? p.nom : p.img)));
-  pintaLado(p);
-  pintaEscena(g, p);
+  const g = galeria();
+  pintaLado(g.pres);
+  pintaEscena(g);
 }
 
 // the players' characters, on the right
@@ -71,16 +67,17 @@ function pintaLado(p) {
   coloca(P.lado, els);
 }
 
-// what is visible in the gallery: one figure each, with its picture and its name as the buttons say
-function pintaEscena(g, p) {
-  const L = (p.img || p.nom ? g.items.filter(x => x.ver !== false) : [])
-    .map(x => ({ id: x.id, n: x.n || '', sub: x.sub || '', src: p.img ? fotosDe(x)[0] || null : null }))
-    .filter(x => p.nom || x.src);
-  P.esc.classList.toggle('solo-nom', p.nom && !p.img);
+// what the master puts on the screen: one figure each, with its picture and its name as its buttons say
+function pintaEscena(g) {
+  const L = g.items.filter(x => x.pi || x.pn)
+    .map(x => ({ id: x.id, n: x.n || '', sub: x.sub || '', src: x.pi ? fotosDe(x)[0] || null : null, nom: !!x.pn }))
+    .filter(x => x.nom || x.src);
+  P.esc.classList.toggle('solo-nom', L.length > 0 && L.every(x => !x.src));
   const nuevos = new Map();
   const els = L.map(x => {
     let c = P.celdas.get(x.id);
     if (!c) c = { el: h('figure', { class: 'pr-it' }), src: null, img: null, nom: null, txt: null };
+    c.el.classList.toggle('solo', !x.src);   // a name without its picture, among pictures
     // the picture
     if (x.src !== c.src) {
       if (c.img) c.img.remove();
@@ -89,7 +86,7 @@ function pintaEscena(g, p) {
       c.src = x.src;
     }
     // the name, which comes in slowly
-    const txt = p.nom ? x.n + '|' + x.sub : null;
+    const txt = x.nom ? x.n + '|' + x.sub : null;
     if (txt !== c.txt) {
       if (c.nom) c.nom.remove();
       c.nom = txt ? h('figcaption', { class: 'pr-nom entra' }, [h('span', { class: 'pr-n', text: x.n }), x.sub ? h('span', { class: 'pr-sub', text: x.sub }) : null]) : null;
@@ -139,9 +136,10 @@ function encaja() {
   P.esc.style.setProperty('--filas', Math.ceil(n / cols));
   let fs = Math.round(Math.max(16, Math.min(52, r.width / cols / 15, r.height / Math.ceil(n / cols) / 9)));
   P.esc.style.setProperty('--fs', fs + 'px');
-  // a name never takes more than about a third of its place
+  // a name never takes more than about a third of its place (all of it, a name without its picture)
   const caps = [...P.esc.querySelectorAll('.pr-nom')];
-  for (let k = 0; k < 10 && fs > 13 && caps.some(c => c.offsetHeight > c.parentNode.clientHeight * 0.36); k++) { fs = Math.floor(fs * 0.9); P.esc.style.setProperty('--fs', fs + 'px'); }
+  const grande = c => c.offsetHeight > c.parentNode.clientHeight * (c.parentNode.classList.contains('solo') ? 0.9 : 0.36) || c.scrollWidth > c.parentNode.clientWidth + 1;
+  for (let k = 0; k < 10 && fs > 13 && caps.some(grande); k++) { fs = Math.floor(fs * 0.9); P.esc.style.setProperty('--fs', fs + 'px'); }
   // each picture as tall as its place leaves under the name, so that the name goes right below it
   P.esc.querySelectorAll('.pr-it').forEach(f => {
     const cap = f.querySelector('.pr-nom');
@@ -156,11 +154,10 @@ function crear() {
   const aviso = h('p', { class: 'pres-aviso', hidden: true });
   const full = h('button', { type: 'button', class: 'seg', title: 'Tecla F o doble clic', onclick: () => pantallaCompleta() }, 'Pantalla completa');
   const cerrar = h('button', { type: 'button', class: 'seg', onclick: () => { window.close(); setTimeout(() => { if (!window.closed) location.hash = '#master--galeria'; }, 250); } }, 'Cerrar');
-  const togs = h('span', { class: 'pres-togs' });
-  const barra = h('div', { class: 'pres-barra', role: 'toolbar', 'aria-label': 'Presentación' }, [togs, full, cerrar]);
+  const barra = h('div', { class: 'pres-barra', role: 'toolbar', 'aria-label': 'Presentación' }, [full, cerrar]);
   const root = h('div', { class: 'pres', role: 'region', 'aria-label': 'Presentación de la galería' }, [h('div', { class: 'pres-main' }, [esc, aviso]), h('aside', { class: 'pres-der' }, lado), barra]);
   document.body.appendChild(root);
-  Object.assign(P, { root: root, esc: esc, lado: lado, barra: barra, togs: togs, full: full, aviso: aviso });
+  Object.assign(P, { root: root, esc: esc, lado: lado, barra: barra, full: full, aviso: aviso });
   // the bar and the pointer go away when the mouse is still
   const despierta = () => { root.classList.remove('quieto'); clearTimeout(P.quieto); P.quieto = setTimeout(() => { if (!barra.matches(':hover, :focus-within')) root.classList.add('quieto'); }, 2600); };
   ['pointermove', 'pointerdown', 'keydown'].forEach(t => root.addEventListener(t, despierta));
@@ -180,7 +177,6 @@ function teclas(e) {
   if (fuera() || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || '')) return;
   const k = e.key.toLowerCase();
   if (k === 'f') { e.preventDefault(); pantallaCompleta(); }
-  else if ((k === 'i' || k === 'n') && S.owner === true && canWrite()) { e.preventDefault(); const p = galeria().pres, c = k === 'i' ? 'img' : 'nom'; guardaPres({ [c]: !p[c] }); }
 }
 function pantallaCompleta() {
   const d = document;
@@ -208,7 +204,7 @@ function salir() {
   document.removeEventListener('visibilitychange', despiertaPantalla);
   window.removeEventListener('hashchange', salir);
   P.root.remove();
-  Object.assign(P, { root: null, esc: null, lado: null, barra: null, togs: null, full: null, aviso: null, celdas: new Map(), lados: new Map(), firmaLado: '', reloj: null, quieto: null, lock: null, ro: null });
+  Object.assign(P, { root: null, esc: null, lado: null, barra: null, full: null, aviso: null, celdas: new Map(), lados: new Map(), firmaLado: '', reloj: null, quieto: null, lock: null, ro: null });
   document.body.classList.remove('pres-on');
 }
 

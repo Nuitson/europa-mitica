@@ -5,13 +5,15 @@
    - Lo que el máster muestra de una partida sale a los jugadores en la ventana flotante de la galería (saga/galeria.js), y
      ahí pueden apuntar notas sobre cada personaje o lugar (pnotas/{id}: par, ref, texto, autor, nombre), que el máster lee
      dentro de la partida. Cada nota solo la cambia quien la escribió (o un máster).
+   - Cada personaje, lugar, imagen o mapa tiene sus botones «Imagen» y «Nombre» para el modo presentación
+     (saga/presentacion.js): lo que se activa sale en esa pantalla, sin pasar por la ventana flotante de los jugadores.
    - Al terminarla, pasa al cronograma de la crónica (cronica/{id}) con su resumen y la imagen que se elija. */
 import { h } from '../base.js';
 import { zoomImg } from '../blocks.js';
 import { S } from './state.js';
 import { confirmButton, dbWrite, field, localDel, localPut, openModal, seasonPicker, stamp, toast } from './core.js';
 import { curSeason, newId, sname } from './rules.js';
-import { fotoSrc, galeria, guarda, nuevoId, subirFotos } from './galeria.js';
+import { botonesPantalla, fotoSrc, galeria, guarda, nuevoId, presAcciones, subirFotos } from './galeria.js';
 
 const ESTADOS = [['preparacion', 'En preparación'], ['curso', 'En curso'], ['terminada', 'Terminada']];
 const ESTADO_TXT = Object.fromEntries(ESTADOS);
@@ -55,13 +57,19 @@ function fotoUsada(fid) {
 }
 const borraFotos = fotos => fotos.forEach(f => { if (!fotoUsada(f.id)) dbWrite(() => S.db.doc(f.id).delete(), null); });
 
-/* ---------- what the players see: the gallery's copy of a part (par, ref), kept in step with it */
+/* ---------- what the players see: the gallery's copy of a part (par, ref), kept in step with it. It is there while the
+   players see it in their window (ver) or while it is on the screen of the presentation (pi, pn: saga/galeria.js) */
 const enGaleria = (pid, e) => galeria().items.find(x => x.par === pid && x.ref === e.id);
-async function mostrar(pid, e, on) {
-  const g = galeria();
-  if (on) g.items.push({ id: nuevoId(), n: e.n, sub: e.sub, fotos: e.fotos, ver: true, par: pid, ref: e.id });
-  else g.items = g.items.filter(x => !(x.par === pid && x.ref === e.id));
-  return guarda(g, on ? e.n + ': lo ven los jugadores' : e.n + ' fuera de la galería');
+// todo: out of the gallery whatever it is showing (the part goes away)
+async function mostrar(pid, e, on, todo) {
+  const g = galeria(), es = x => x.par === pid && x.ref === e.id;
+  g.items = g.items.map(x => (es(x) ? Object.assign({}, x) : x));
+  const x = g.items.find(es);
+  if (on && x) x.ver = true;
+  else if (on) g.items.push({ id: nuevoId(), n: e.n, sub: e.sub, fotos: e.fotos, ver: true, par: pid, ref: e.id });
+  else if (x && !todo && (x.pi || x.pn)) x.ver = false;   // it stays on the screen of the presentation
+  else g.items = g.items.filter(y => !es(y));
+  return guarda(g, on ? e.n + ': lo ven los jugadores' : todo ? null : e.n + ' fuera de la ventana de los jugadores');
 }
 function sincroniza(pid, p) {
   const g = galeria();
@@ -176,6 +184,8 @@ function viewPartida(content, id) {
     h('div', { class: 'actions' }, acts.filter(Boolean))]));
   // who else may see it (its author decides): the saga's other masters
   if (can && autor) content.appendChild(permisos(id, p));
+  // the screen of the presentation: each part goes on it with its «Imagen» and «Nombre»
+  if (can) content.appendChild(h('section', { class: 'pres-sec par-pres' }, [h('p', { class: 'fh', text: 'Con «Imagen» y «Nombre» de cada personaje, lugar, imagen o mapa decides qué sale en la pantalla del modo presentación: la imagen, el nombre o las dos cosas.' }), presAcciones()]));
   // the parts
   SECC.forEach(([k, titulo, una]) => content.appendChild(seccion(id, p, k, titulo, una, can)));
   // the summary (it goes to the chronicle) and the master's notes (only for whoever sees the game)
@@ -212,7 +222,7 @@ function seccion(id, p, k, titulo, una, can) {
   const sec = h('section', { class: 'par-parte', 'aria-labelledby': 'par-' + k }, [h('h3', { id: 'par-' + k, text: titulo + (L.length ? ' · ' + L.length : '') })]);
   const ul = h('ul', { class: 'par-ents' });
   L.forEach((e, i) => {
-    const gal = enGaleria(id, e), notas = notasDe(id, e.id);
+    const enGal = enGaleria(id, e), gal = !!enGal && enGal.ver !== false, notas = notasDe(id, e.id);
     const fotos = h('div', { class: 'par-fotos' }, e.fotos.length ? e.fotos.map((f, j) => {
       const src = fotoSrc(f.id);
       return h('span', { class: 'gal-f' }, [src ? zoomImg(h('img', { src: src, alt: e.n + (e.fotos.length > 1 ? ', foto ' + (j + 1) : ''), loading: 'lazy' }), src) : h('span', { class: 'gal-sin', text: '…' }),
@@ -229,13 +239,15 @@ function seccion(id, p, k, titulo, una, can) {
     dIn.addEventListener('change', () => { e.d = dIn.value.trim(); guardaPar(id, p, 'Guardado'); });
     const mas = h('input', { type: 'file', accept: 'image/*', multiple: true, 'aria-label': 'Añadir fotos a ' + e.n });
     mas.addEventListener('change', async () => { const n = await subirFotos([...(mas.files || [])], e); mas.value = ''; if (n) guardaPar(id, p, n + (n === 1 ? ' foto añadida' : ' fotos añadidas')); });
-    ul.appendChild(h('li', { class: 'par-ent' + (gal ? ' visible' : '') }, [fotos, h('div', { class: 'gal-b' }, [nIn, sIn, dIn,
+    const pantalla = !!enGal && !!(enGal.pi || enGal.pn);
+    ul.appendChild(h('li', { class: 'par-ent' + (gal ? ' visible' : '') + (pantalla ? ' en-pantalla' : '') }, [fotos, h('div', { class: 'gal-b' }, [nIn, sIn, dIn,
+      can ? botonesPantalla(enGal, { par: id, ref: e.id, n: e.n, sub: e.sub, fotos: e.fotos }) : null,
       can ? h('div', { class: 'gal-ctl' }, [
         h('button', { type: 'button', class: gal ? 'btn ghost' : 'btn', onclick: ev => { ev.currentTarget.disabled = true; mostrar(id, e, !gal); } }, gal ? 'Quitar de la galería' : 'Mostrar a los jugadores'),
         h('label', { class: 'lnk gal-mas' }, [document.createTextNode('Añadir fotos'), mas]),
         confirmButton('Quitar', 'Pulsa otra vez para quitarlo', async () => {
           p[k].splice(i, 1);
-          if (gal) await mostrar(id, e, false);
+          if (enGal) await mostrar(id, e, false, true);
           if (await guardaPar(id, p, e.n + ' quitado')) borraFotos(e.fotos);
         })]) : null,
       notas.length ? h('details', { class: 'pn-box' }, [h('summary', { text: 'Notas de los jugadores · ' + notas.length }), h('ul', { class: 'pn-list' }, notas.map(x => notaLi(x, can)))]) : null])]));
