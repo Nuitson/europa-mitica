@@ -18,7 +18,6 @@ import { danoDe } from './hechizoregla.js';
 import { ESPECIALES, vozGestosEsp } from './magiaregla.js';
 import { openDano, openFatiga, openRecuperacion } from './combate.js';
 import { criaturasSorted, openCriatura, pjCriatura } from './criaturas.js';
-import { openBestiario } from './bestiarioasist.js';
 import { conConfianza, openConfianza, puntosDe } from './confianza.js';
 import { openTiradasPers } from './tiradas.js';
 import { openXpEditor, viewSeasons } from './seasons.js';
@@ -49,8 +48,7 @@ function viewCharacters() {
   page.appendChild(sagaCrumbs([['Personajes', null]]));
   page.appendChild(h('h1', { class: 'doc-title', text: 'Personajes' }));
   page.appendChild(h('p', { class: 'doc-blurb' }, ['Las fichas vivas de la saga. Cada estación se reparte la experiencia y los niveles se recalculan solos. Los personajes que lleva el máster están en ', h('a', { href: '#pnj', text: 'PNJ' }), '.']));
-  if (canWrite()) page.appendChild(h('div', { class: 'actions' }, [h('a', { class: 'btn', href: '#pj-nuevo', text: 'Nuevo personaje' }), h('button', { type: 'button', class: 'btn ghost', onclick: () => openCriatura(null) }, 'Nueva criatura'), h('button', { type: 'button', class: 'btn ghost', onclick: () => openBestiario() }, 'Bestiario del libro'), ...importButton()]));
-  else page.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => openBestiario() }, 'Bestiario del libro')]));
+  if (canWrite()) page.appendChild(h('div', { class: 'actions' }, [h('a', { class: 'btn', href: '#pj-nuevo', text: 'Nuevo personaje' }), h('button', { type: 'button', class: 'btn ghost', onclick: () => openCriatura(null) }, 'Nueva criatura'), ...importButton()]));
   const content = h('div', { class: 'content', style: 'margin-top:22px' });
   const note = statusNote();
   if (note) content.appendChild(note);

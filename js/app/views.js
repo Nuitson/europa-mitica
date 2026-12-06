@@ -1,6 +1,6 @@
 /* Las páginas de los documentos y la de inicio. */
 import { artOf, artVar, DATA, DOCS, esc, h, ICON, IMG, scrollHint } from './base.js';
-import { PATH } from './tree.js';
+import { abreBestiario, PATH } from './tree.js';
 import { highlight, search } from './search.js';
 import { renderBlocks } from './blocks.js';
 import { glanceNode, homeSaga } from './saga/home.js';
@@ -80,6 +80,16 @@ function docCard(d, path) {
   return a;
 }
 
+/* the book's Bestiary: a card like a document's, that opens its window (tree.js) */
+function bestiarioCard() {
+  const a = h('a', { class: 'dcard', href: '#bestiario', role: 'button' }, h('div', { class: 'in' }, [
+    h('div', { class: 'dt1', text: 'Bestiario del libro' }),
+    h('div', { class: 'db', text: 'Las criaturas y bestias del capítulo XIII, listas para añadir a la saga; Cualidades de los animales, armas naturales, crear bestias, cambiar el Tamaño y guía para crear criaturas.' }),
+    h('div', { class: 'dm', text: '7 paneles' })]));
+  a.addEventListener('click', ev => { ev.preventDefault(); abreBestiario(); });
+  return a;
+}
+
 /* the cards of one folder of the tree (its documents and those of its subfolders) */
 function folderSection(top) {
   const s = h('section', { class: 'folder-sec' });
@@ -145,8 +155,12 @@ function viewHome(q) {
   }
   folders.appendChild(h('div', { class: 'home-intro' }, [
     h('h2', { text: 'Ayudas de juego' }),
-    h('p', { text: 'Material de consulta compartido por todas las sagas: guías para diseñar hechizos, maleficios y ritos feéricos, el compendio de virtudes y defectos, la pantalla del jugador y las tablas de artesanía.' })]));
-  DATA.tree.filter(n => !n.saga).forEach(top => folders.appendChild(folderSection(top)));
+    h('p', { text: 'Material de consulta compartido por todas las sagas: guías para diseñar hechizos, maleficios y ritos feéricos, el compendio de virtudes y defectos, la pantalla del jugador, las tablas de artesanía y el Bestiario del libro.' })]));
+  DATA.tree.filter(n => !n.saga).forEach(top => {
+    const sec = folderSection(top), grid = sec.querySelector('.docs');
+    if (top.f === 'Ayudas de juego') (grid || sec).appendChild(bestiarioCard());
+    folders.appendChild(sec);
+  });
   function run() {
     const v = input.value.trim();
     results.innerHTML = '';

@@ -30,6 +30,16 @@ function foldLi(key, label, list, open0) {
 }
 const folderLabel = (name, icon) => h('div', { class: 't-folder', html: (icon || ICON.folder) + '<span>' + esc(name) + '</span>' });
 
+/* the book's Bestiary (saga/bestiarioasist.js) is one of the game aids, but a window rather than a spreadsheet: its entry in the side
+   panel and its card on the start page (views.js) open it; #bestiario, as a link, opens it over the start page (main.js) */
+const abreBestiario = () => import('./saga/bestiarioasist.js').then(m => m.openBestiario());
+const PATA = '<svg viewBox="0 0 16 16" fill="currentColor"><ellipse cx="3.6" cy="7" rx="1.4" ry="1.9"/><ellipse cx="6.4" cy="4.3" rx="1.4" ry="1.9"/><ellipse cx="9.6" cy="4.3" rx="1.4" ry="1.9"/><ellipse cx="12.4" cy="7" rx="1.4" ry="1.9"/><path d="M8 7.8c2 0 3.9 2.3 3.9 4 0 1.3-.9 1.9-2 1.9-.8 0-1.2-.4-1.9-.4s-1.1.4-1.9.4c-1.1 0-2-.6-2-1.9 0-1.7 1.9-4 3.9-4z"/></svg>';
+function bestiarioLi() {
+  const a = h('a', { class: 't-doc', href: '#bestiario', role: 'button', html: PATA + '<span>Bestiario del libro</span>' });
+  a.addEventListener('click', ev => { ev.preventDefault(); abreBestiario(); });
+  return h('li', null, a);
+}
+
 /* the shared aids (game aids…); the saga's own folder goes in its sections (saga/home.js) */
 function renderTree() {
   const root = document.getElementById('tree');
@@ -40,8 +50,9 @@ function renderTree() {
         const d = DOCS[n.d];
         u.appendChild(h('li', null, h('a', { class: 't-doc', href: '#' + d.id, 'data-doc': d.id, html: ICON.sheet + '<span>' + esc(d.title) + '</span>' })));
       } else {
-        const key = trail.concat(n.f).join('/');
-        u.appendChild(foldLi('t:' + key, folderLabel(n.f), ul(n.children || [], trail.concat(n.f))));
+        const key = trail.concat(n.f).join('/'), dentro = ul(n.children || [], trail.concat(n.f));
+        if (!trail.length && n.f === 'Ayudas de juego') dentro.appendChild(bestiarioLi());
+        u.appendChild(foldLi('t:' + key, folderLabel(n.f), dentro));
       }
     });
     return u;
@@ -49,4 +60,4 @@ function renderTree() {
   root.appendChild(ul(DATA.tree.filter(n => !n.saga), []));
 }
 
-export { foldLi, folderLabel, PATH, renderTree };
+export { abreBestiario, foldLi, folderLabel, PATH, renderTree };

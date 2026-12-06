@@ -1,7 +1,7 @@
 /* Punto de entrada: rutas y arranque. js/gate.js lo importa cuando los datos están listos. */
 import { DOCS, h, load, store } from './base.js';
 import { currentRaw } from './saga/rules.js';
-import { renderTree } from './tree.js';
+import { abreBestiario, renderTree } from './tree.js';
 import { focusPending, pendingFocus, viewDoc, viewHome, viewSaga } from './views.js';
 import { sagaInit } from './saga/core.js';
 import { renderSagaSide } from './saga/home.js';
@@ -37,6 +37,7 @@ function route(keep) {
     focusPending();
     return;
   }
+  if (!doc && raw === 'bestiario') { viewHome(''); abreBestiario(); return; }
   if (!doc) {
     const q = sideQuery;
     const input = viewHome(q);
