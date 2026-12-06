@@ -3,9 +3,10 @@ import { artOf, artVar, DATA, DOCS, h, IMG, inertOthers, R, signed } from '../ba
 import { resetIndex } from '../search.js';
 import { page } from '../views.js';
 import { S, SEASONS, SUBS, TIPOS, tkey } from './state.js';
-import { currentRaw, numv } from './rules.js';
+import { auraNow, currentRaw, numv } from './rules.js';
 import { glanceNode, homeSaga, renderSagaSide } from './home.js';
 import { route } from '../main.js';
+import { ponAura } from '../efectos.js';
 
 let modalOpen = false, pendingRerender = false;
 
@@ -64,6 +65,8 @@ function hasLive(blocks) {
   return (blocks || []).some(b => b.live || b.t === 'dynvis' || b.t === 'dyntes' || b.t === 'pjlink' || (R.tableRows && R.tableRows.is(b)) || (b.t === 'cols' && b.items.some(c => hasLive(c))));
 }
 function applySagaChange() {
+  // the light effects follow the aura where the saga is (once its state has come; without a connection, the saga's own)
+  if (S.seen.estado || !S.db) ponAura(auraNow());
   renderSagaSide();
   if (modalOpen) { pendingRerender = true; return; }
   const raw = currentRaw();
