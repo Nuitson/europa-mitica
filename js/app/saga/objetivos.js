@@ -257,7 +257,7 @@ function listaPropuestas(pjId, o, a, e) {
     canWrite() ? h('button', { type: 'button', class: 'btn ghost', onclick: () => usa(pjId, o, op, a, e) }, 'Usar esta') : null])));
 }
 
-/* the «Objetivos» tab of a character */
+/* the «Objetivos» of a character, in its Avance tab (characters.js, pjAvance) */
 function pjObjetivos(content, pjId) {
   const pj = S.pj[pjId], [a, e] = curSeason(), lista = objetivosDe(pj);
   content.appendChild(h('p', { class: 'sh-aside', text: 'Lo que el personaje quiere conseguir. Para el primero sin cumplir, la web propone qué hacer esta estación, con los PX de cada actividad.' }));
@@ -267,13 +267,13 @@ function pjObjetivos(content, pjId) {
   let activo = true;
   lista.forEach(o => {
     const pr = progreso(pjId, o), hecho = o.hecho || pr.hecho;
-    const card = h('section', { class: 'obj-card' + (hecho ? ' done' : '') }, [h('h3', { class: 'sh-h', text: tituloDe(o) }), h('p', { class: 'fh', text: [...new Set([o.proyecto ? (o.tipo === 'hechizo' ? 'Proyecto: inventar un hechizo' : 'Proyecto: ' + tipoTxt(o.tipo).toLowerCase()) : tipoTxt(o.tipo), pr.txt, o.nota].filter(Boolean))].join(' · ') })]);
+    const card = h('section', { class: 'obj-card' + (hecho ? ' done' : '') }, [h('h4', { class: 'sh-h', text: tituloDe(o) }), h('p', { class: 'fh', text: [...new Set([o.proyecto ? (o.tipo === 'hechizo' ? 'Proyecto: inventar un hechizo' : 'Proyecto: ' + tipoTxt(o.tipo).toLowerCase()) : tipoTxt(o.tipo), pr.txt, o.nota].filter(Boolean))].join(' · ') })]);
     const dz = disenoTxt(o);
     if (dz) card.appendChild(h('p', { class: 'fh', text: dz }));
     if (canWrite()) card.appendChild(h('div', { class: 'actions' }, [
       h('button', { type: 'button', class: 'btn ghost', onclick: () => openObjetivo(pjId, o.id) }, 'Editar'),
       h('button', { type: 'button', class: 'btn ghost', onclick: () => guarda(pjId, lista.map(x => (x.id === o.id ? Object.assign({}, x, { hecho: !x.hecho }) : x)), o.hecho ? 'Objetivo reabierto' : 'Objetivo cumplido') }, o.hecho ? 'Reabrir' : 'Marcar cumplido')]));
-    if (!hecho && activo) { activo = false; card.appendChild(h('h4', { class: 'sh-h', text: 'Propuesta para ' + sname(a, e) })); card.appendChild(listaPropuestas(pjId, o, a, e)); }
+    if (!hecho && activo) { activo = false; card.appendChild(h('h5', { class: 'sh-h obj-prop', text: 'Propuesta para ' + sname(a, e) })); card.appendChild(listaPropuestas(pjId, o, a, e)); }
     content.appendChild(card);
   });
 }

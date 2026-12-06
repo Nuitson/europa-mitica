@@ -1,6 +1,6 @@
 /* Los proyectos de los magos: lo que se diseña en los generadores (un hechizo en generador.js, un objeto encantado en objetos.js)
    se guarda como un objetivo del mago (pj.objetivos, objetivos.js) que lleva el diseño entero: «Inventar un hechizo» (campo
-   hechizo) o «Crear un objeto encantado» (campo objeto), con proyecto: true. Así sale en su pestaña Objetivos y en la propuesta
+   hechizo) o «Crear un objeto encantado» (campo objeto), con proyecto: true. Así sale en sus Objetivos (pestaña Avance) y en la propuesta
    de cada estación, y el hechizo se elige como proyecto en «Laboratorio: inventar un hechizo» (labwork.js), que lo va acumulando
    estación a estación con el id del objetivo. */
 import { ABBR, ARTS_F, ARTS_T, artOf } from '../base.js';
@@ -44,7 +44,7 @@ async function anadirProyecto(pjId, tipo, x) {
   else Object.assign(o, { nota: String(x.resumen || '').trim(), objeto: x });
   const lista = ((pj.objetivos || []).filter(y => y && y.tipo)).concat([o]);
   const quien = pj.nombre || 'el mago';
-  const ok = await dbWrite(() => S.db.doc('personajes/' + pjId).update(stamp({ objetivos: lista })), '«' + o.nombre + '» añadido a los proyectos de ' + quien + ' (pestaña Objetivos)');
+  const ok = await dbWrite(() => S.db.doc('personajes/' + pjId).update(stamp({ objetivos: lista })), '«' + o.nombre + '» añadido a los proyectos de ' + quien + ' (pestaña Avance, en Objetivos)');
   if (!ok) return null;
   localPut('pj', pjId, Object.assign({}, S.pj[pjId], { objetivos: lista }));
   return o;
