@@ -2238,6 +2238,14 @@ td.mx-go:hover { outline: 2px solid var(--blood-ink); outline-offset: -2px; }
 
 /* efectos de luz */
 .fx-btn { margin-left: auto; background: none; border: 0; color: inherit; font-size: 1.2rem; cursor: pointer; padding: 4px 10px; }
+/* on a computer the top bar is hidden: the same switch, fixed at the top right (efectos.js) */
+.fx-fijo { display: none; }
+@media (min-width: 901px) {
+  .fx-btn.fx-fijo { display: inline-flex; align-items: center; justify-content: center; position: fixed; top: 14px; right: 14px; z-index: 30; width: 38px; height: 36px; margin: 0; padding: 0; border: 1px solid var(--rule-2); background: var(--card); border-radius: 6px; box-shadow: var(--shadow); color: var(--gold); font-size: 1.15rem; line-height: 1; }
+  .fx-btn.fx-fijo:hover { color: var(--blood-ink); border-color: var(--blood-ink); }
+}
+body.gate-on > .fx-fijo, body.pres-on .fx-fijo { display: none !important; }
+@media print { .fx-fijo { display: none !important; } }
 .aura-glow { position: relative; border-radius: 10px; box-shadow: 0 0 calc(var(--aura, 0) * 5px) calc(var(--aura, 0) * 1px) color-mix(in srgb, #d6b05c calc(var(--aura, 0) * 4%), transparent); animation: aura-pulso 5s ease-in-out infinite; }
 @keyframes aura-pulso { 50% { box-shadow: 0 0 calc(var(--aura, 0) * 9px) calc(var(--aura, 0) * 2px) color-mix(in srgb, #d6b05c calc(var(--aura, 0) * 5%), transparent); } }
 @media (prefers-reduced-motion: reduce) { .aura-glow { animation: none; } }

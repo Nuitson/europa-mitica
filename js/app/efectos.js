@@ -16,10 +16,12 @@ function medida() {
   cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
+/* as dense and as big on a computer screen as on a phone: one mote for every 18 000 px² (up to 140), motes a little larger on a
+   big screen, and fog patches in proportion to the screen (on a phone they are as they were: 220 to 420 px) */
 function crea() {
-  const n = Math.round(Math.min(60, Math.max(18, W * H / 30000)));
-  motas = Array.from({ length: n }, () => ({ x: rnd(0, W), y: rnd(0, H), r: rnd(0.8, 2.4), vx: rnd(-0.12, 0.12), vy: rnd(-0.28, -0.06), f: rnd(0, 6.3), v: rnd(0.4, 1.4) }));
-  nieblas = Array.from({ length: 5 }, (_, i) => ({ x: rnd(0, W), y: rnd(H * 0.2, H), r: rnd(220, 420), vx: rnd(0.08, 0.22) * (i % 2 ? 1 : -1), a: rnd(0.035, 0.07) }));
+  const n = Math.round(Math.min(140, Math.max(18, W * H / 18000))), s = Math.min(1.5, Math.max(1, Math.min(W, H) / 700)), lado = Math.max(W, H);
+  motas = Array.from({ length: n }, () => ({ x: rnd(0, W), y: rnd(0, H), r: rnd(0.8, 2.4) * s, vx: rnd(-0.12, 0.12), vy: rnd(-0.28, -0.06), f: rnd(0, 6.3), v: rnd(0.4, 1.4) }));
+  nieblas = Array.from({ length: 6 }, (_, i) => ({ x: rnd(0, W), y: rnd(H * 0.2, H), r: Math.max(220, rnd(0.26, 0.5) * lado), vx: rnd(0.08, 0.22) * (i % 2 ? 1 : -1), a: rnd(0.035, 0.07) }));
 }
 function pinta(t) {
   raf = requestAnimationFrame(pinta);
@@ -63,14 +65,23 @@ function destello(donde, tipo) {
   for (let i = 0; i < 36; i++) { const an = rnd(0, 6.283), v = rnd(1, 4.5); destellos.push({ x: x, y: y, vx: Math.cos(an) * v, vy: Math.sin(an) * v - 1.5, r: rnd(1, 2.8), vida: 38 + Math.round(rnd(0, 22)), max: 60, c: c }); }
 }
 
+/* the switch: in the phone's top bar and, on a computer (where that bar is hidden), fixed at the top right; both say the same */
+const botones = [];
+function pon() {
+  botones.forEach(b => { b.textContent = activo() ? '✦' : '✧'; b.title = activo() ? 'Efectos de luz: activados (pulsa para apagarlos)' : 'Efectos de luz: apagados (pulsa para encenderlos)'; b.setAttribute('aria-label', b.title); b.setAttribute('aria-pressed', activo() ? 'true' : 'false'); });
+}
+function nuevoBoton(id, cls) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.id = id; b.className = cls;
+  b.addEventListener('click', () => { store(KEY, activo() ? '0' : '1'); if (activo()) arranca(); else para(); pon(); });
+  botones.push(b);
+  return b;
+}
 function ponBoton() {
   const bar = document.querySelector('.topbar');
-  if (!bar || document.getElementById('fx-btn')) return;
-  const b = document.createElement('button');
-  b.type = 'button'; b.id = 'fx-btn'; b.className = 'fx-btn';
-  const pon = () => { b.textContent = activo() ? '✦' : '✧'; b.title = activo() ? 'Efectos de luz: activados (pulsa para apagarlos)' : 'Efectos de luz: apagados (pulsa para encenderlos)'; b.setAttribute('aria-label', b.title); b.setAttribute('aria-pressed', activo() ? 'true' : 'false'); };
-  b.addEventListener('click', () => { store(KEY, activo() ? '0' : '1'); if (activo()) arranca(); else para(); pon(); });
-  pon(); bar.appendChild(b);
+  if (bar && !document.getElementById('fx-btn')) bar.appendChild(nuevoBoton('fx-btn', 'fx-btn'));
+  if (!document.getElementById('fx-btn-fijo')) document.body.appendChild(nuevoBoton('fx-btn-fijo', 'fx-btn fx-fijo'));
+  pon();
 }
 
 function iniciaEfectos() { ponBoton(); if (activo()) arranca(); }
