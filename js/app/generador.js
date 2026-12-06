@@ -7,7 +7,8 @@
      magnitud hasta el nivel 5, 5 a partir de ahí). Se puede rellenar «paso a paso» o en un «formulario» con todo a la vista.
      No tiene maestría: un hechizo nuevo la empieza en 0.
    o: { tec, forma, totales(t, f) → { form, esp, espSin } | null, quien (nombre del personaje), alAnadir(x) → true si se guardó,
-        textoAnadir, master, pjId (el mago que sale elegido para «Añadir a los proyectos del mago») }
+        textoAnadir, master, pjId (el mago que sale elegido para «Añadir a los proyectos del mago»), sinProyectos (sin ese botón:
+        desde un objetivo, donde el diseño vuelve al objetivo) }
    «Añadir a los proyectos del mago» (si hay una saga abierta con magos y se puede escribir) guarda el diseño como proyecto del
    mago elegido: un objetivo «Inventar un hechizo» con el hechizo entero (saga/proyectos.js). */
 import { destello } from './efectos.js';
@@ -231,7 +232,7 @@ function openGenerador(o) {
   const anadir = h('button', { type: 'button', class: 'btn' }, o.textoAnadir || 'Añadir el hechizo');
   const copia = h('button', { type: 'button', class: 'btn ghost' }, 'Copiar');
   // the magus's projects: a magus to choose (the one whose sheet opened the generator, if he is one) and the button
-  const magos = magosProyecto();
+  const magos = o.sinProyectos ? [] : magosProyecto();
   const magoS = magos.length ? h('select', { 'aria-label': 'Mago del proyecto', title: 'El mago a cuyos proyectos se añade' }, magos.map(([id, n]) => h('option', { value: id, text: n, selected: id === o.pjId ? true : null }))) : null;
   const proy = magos.length ? h('button', { type: 'button', class: 'btn ghost' }, 'Añadir a los proyectos del mago') : null;
   const proyBox = magos.length ? h('span', { class: 'gn-proy' }, [magoS, proy]) : null;

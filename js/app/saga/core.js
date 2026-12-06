@@ -131,7 +131,8 @@ function openModal(title, body, actions, guard) {
   card.appendChild(h('div', { class: 'modal-b fx' }, body));
   card.appendChild(h('div', { class: 'modal-f' }, actions));
   box.appendChild(card);
-  const onkey = e => { if (e.key === 'Escape') ask(); };
+  // with one window over another (the spell generator over an objective), Escape closes only the one on top
+  const onkey = e => { if (e.key === 'Escape' && [...document.querySelectorAll('.modal')].pop() === box) ask(); };
   let release = () => {};
   function ask() {
     const msg = guard ? guard() : '';

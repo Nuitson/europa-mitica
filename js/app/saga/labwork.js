@@ -33,7 +33,12 @@ function labPanel(pjId, pj, base, origId, pre) {
     if (prev.tipo === 'traducir') w.textos = (prev.textos || []).map(x => x.id || x);
     if (prev.tipo === 'inventar') { w.proyecto = prev.proyecto || ''; w.hechizo = Object.assign(BLANK(), prev.hechizo || {}); }
     if (prev.tipo === 'descifrar') w.texto = prev.texto || '';
-  } else if (pre && pre.proyecto) w.proyecto = pre.proyecto;
+  } else if (pre) {
+    // what an objective's proposal brings (objetivos.js, usa): its project, the spell to invent and the library text to learn it from
+    if (pre.proyecto) w.proyecto = pre.proyecto;
+    if (pre.hechizo) w.hechizo = Object.assign(BLANK(), pre.hechizo);
+    if (Array.isArray(pre.textos)) w.textos = pre.textos.slice();
+  }
   // the library as it was before this season
   const lib = txList(origId), byId = new Map(lib.map(t => [t._id, t]));
   const cif = cifrasDe(pjId, origId);

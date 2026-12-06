@@ -17,7 +17,9 @@ import { abCost, abLvl, artCost, artLvl, calc, canWrite, curSeason, entriesOf, l
 import { hechizoTxt } from './proyectos.js';
 import { openXpEditor } from './seasons.js';
 import { destello } from '../efectos.js';
-import { first, txList } from './library.js';
+import { first, txLabel, txList } from './library.js';
+import { hechCat } from '../info.js';
+import { openGenerador } from '../generador.js';
 import { limiteActividad } from './combate.js';
 import { vdSobHab } from '../creation/rules.js';
 
@@ -30,6 +32,19 @@ const objetivosDe = pj => ((pj && pj.objetivos) || []).filter(o => o && o.tipo);
 const costo = (nombre, lv) => (artOf(nombre) ? artCost(lv) : abCost(lv));
 const nivelDe = (nombre, xp) => (artOf(nombre) ? artLvl(xp) : abLvl(xp));
 const rasgoDe = o => (o.tipo === 'arte' ? artOf(o.arte) || o.arte : o.tipo === 'hab' ? o.nombre : '');
+
+/* the spell of an objective as the laboratory and the sheet keep it (labwork.js): the one chosen in the objective (from the
+   catalogue, from a lab text of the library or designed with the generator) or, for one written by hand, the catalogue's by name */
+const deCatalogo = e => ({ n: e.n, tec: artOf(e.tec) || e.tec || '', forma: artOf(e.forma) || e.forma || '', nivel: String(e.nivel) === 'Gen' ? 0 : numv(e.nivel), alc: e.alc || '', dur: e.dur || '', obj: e.obj || '', cat: e.id, ritual: !!e.rit });
+const deTexto = t => { const x = { n: t.n, tec: artOf(t.tec) || t.tec || '', forma: artOf(t.forma) || t.forma || '', nivel: numv(t.nivel) }; ['alc', 'dur', 'obj'].forEach(k => { if (t[k]) x[k] = t[k]; }); return x; };
+function disenoDe(o) {
+  if (o.hechizo) return o.hechizo;
+  const e = String(o.nombre || '').trim() ? (hechCat().byKey.get(tkey(o.nombre)) || [])[0] : null;
+  if (!e) return null;
+  const x = deCatalogo(e);
+  if (numv(o.nivel)) x.nivel = numv(o.nivel);
+  return x;
+}
 
 /* what an objective needs: { txt, hecho, falta (px) } */
 function progreso(pjId, o) {
@@ -130,12 +145,14 @@ function opciones(pjId, o, a, e) {
     add({ tipo: 'Aventura', actividad: 'Una aventura donde use ' + r, reparto: [{ r: r, px: tope(5) }], px: tope(5), porque: '5 a 10 px según la aventura, repartibles entre varias Habilidades, con un máximo de 5 en una sola. Una estación entera.' });
     add({ tipo: 'Exposición', actividad: 'Exposición a ' + r, reparto: [{ r: r, px: tope(2) }], px: tope(2), porque: '2 px, repartibles entre dos rasgos que use a diario; solo si ese año no estudia de otra fuente.' });
   } else if (o.tipo === 'hechizo') {
-    const nom = String(o.nombre || '').trim().toLowerCase(), txt = nom ? txList().filter(t => String(t.n || '').toLowerCase() === nom && !(t.agotado || []).some(n => first(n) === first(pj.nombre))) : [];
-    if (o.via !== 'inventar' && txt.length) txt.forEach(t => add({ tipo: 'Laboratorio: aprender de textos', actividad: 'Aprender «' + t.n + '» de la biblioteca', px: 100, porque: 'Hay un texto en la biblioteca (' + (t.autor || 'sin autor') + ', nivel ' + t.nivel + ').' }));
+    // «Usar esta» opens the season with the spell already there: the library text ticked, or the spell to invent written in
+    const x = disenoDe(o), nom = String(o.nombre || (x && x.n) || '').trim().toLowerCase();
+    const txt = txList().filter(t => (o.texto ? t._id === o.texto : !!nom && String(t.n || '').toLowerCase() === nom) && !(t.agotado || []).some(n => first(n) === first(pj.nombre)));
+    if (o.via !== 'inventar' && txt.length) txt.forEach(t => add({ tipo: 'Laboratorio: aprender de textos', actividad: 'Aprender «' + t.n + '» de la biblioteca', px: 100, textos: [t._id], porque: 'Hay un texto en la biblioteca (' + (t.autor || 'sin autor') + ', nivel ' + t.nivel + '); la estación se abre con él marcado.' }));
     else if (o.via !== 'inventar') add({ tipo: 'Laboratorio: aprender de textos', actividad: 'Aprender «' + (o.nombre || 'el hechizo') + '»', px: 60, porque: 'No hay texto con ese nombre en la biblioteca: hay que conseguirlo o inventarlo.', ok: false });
     if (o.via !== 'aprender') {
-      // a project designed with the generator: its Lab Total, the points a season adds and what it carries from the seasons before
-      const x = o.hechizo, niv = numv(o.nivel) || (x ? numv(x.nivel) : 0);
+      // its Lab Total, the points a season adds and what it carries from the seasons before (the seasons keep the objective's id)
+      const niv = numv(o.nivel) || (x ? numv(x.nivel) : 0);
       let porque = 'Su total de laboratorio con la Técnica y la Forma debe llegar al nivel' + (o.nivel ? ' ' + o.nivel : ' del hechizo') + '; si no, se acumula por estaciones.', ok = true;
       if (x && artOf(x.tec) && artOf(x.forma) && niv) {
         const LT = labTotal(pj, c, x.tec, x.forma, { inventar: true, pjId: pjId, act: ['Hechizos'] }).total, pts = LT - niv;
@@ -144,7 +161,9 @@ function opciones(pjId, o, a, e) {
         porque = 'Proyecto: ' + hechizoTxt(x) + '. Total de Laboratorio ' + LT + (pts > 0 ? ': suma ' + pts + ' puntos por estación' + (lleva ? ' y lleva ' + lleva + ' de ' + niv : '') + (est <= 1 ? '; lo termina en una estación.' : '; le quedan unas ' + est + ' estaciones.') : ': no supera el nivel ' + niv + ', así que todavía no puede inventarlo.');
         ok = pts > 0;
       }
-      add({ tipo: 'Laboratorio: inventar un hechizo', actividad: 'Inventar «' + (o.nombre || 'el hechizo') + '»', px: 80, porque: porque, ok: ok, proyecto: x ? o.id : null });
+      if (!x || !artOf(x.tec) || !artOf(x.forma)) porque += ' En la estación saldrá ya escrito; falta elegir su Técnica y su Forma (o elegirlo del catálogo en el objetivo).';
+      add({ tipo: 'Laboratorio: inventar un hechizo', actividad: 'Inventar «' + (o.nombre || (x && x.n) || 'el hechizo') + '»', px: 80, porque: porque, ok: ok, proyecto: o.id,
+        hechizo: Object.assign({ nivel: niv }, x || {}, { n: (x && x.n) || o.nombre || '', nivel: niv || (x ? numv(x.nivel) : 0) }) });
     }
   } else if (o.tipo === 'objeto' || o.tipo === 'familiar') {
     add({ tipo: 'Laboratorio', actividad: (o.tipo === 'familiar' ? 'Trabajar en el familiar ' : 'Trabajar en el objeto ') + (o.nombre ? '«' + o.nombre + '»' : ''), px: 80,
@@ -194,7 +213,8 @@ function usa(pjId, o, op, a, e) {
     destello(null, 'dado');
     toast(t.texto);
   }
-  openXpEditor(pjId, a, e, { tipo: op.tipo, actividad: op.actividad, reparto: rep, nota: nota, vis: op.vis || null, proyecto: op.proyecto || null });
+  // the season's lab panel (labwork.js) opens with the objective's spell: the text to learn it from, or the spell to invent
+  openXpEditor(pjId, a, e, { tipo: op.tipo, actividad: op.actividad, reparto: rep, nota: nota, vis: op.vis || null, proyecto: op.proyecto || null, hechizo: op.hechizo || null, textos: op.textos || null });
 }
 
 async function guarda(pjId, lista, msg) {
@@ -214,8 +234,33 @@ function openObjetivo(pjId, id) {
     box.replaceChildren();
     if (d.tipo === 'arte') box.appendChild(h('div', { class: 'fld-row' }, [field('Arte', sel([['', '—']].concat(ARTS), d.arte, v => { d.arte = v; })), field('Nivel que quiere alcanzar', inp(d.meta, v => { d.meta = v; }, { type: 'number', min: '1', inputmode: 'numeric' }))]));
     else if (d.tipo === 'hab') box.appendChild(h('div', { class: 'fld-row' }, [field('Habilidad', inp(d.nombre, v => { d.nombre = v; }, { list: dl, autocomplete: 'off', placeholder: 'Teoría Mágica, Latín…' })), field('Nivel que quiere alcanzar', inp(d.meta, v => { d.meta = v; }, { type: 'number', min: '1', inputmode: 'numeric' }))]));
-    else if (d.tipo === 'hechizo') box.appendChild(h('div', { class: 'fx' }, [h('div', { class: 'fld-row' }, [field('Hechizo', inp(d.nombre, v => { d.nombre = v; }, { placeholder: 'Nombre del hechizo' })), field('Nivel', inp(d.nivel, v => { d.nivel = v; }, { type: 'number', min: '1', inputmode: 'numeric' }))]),
-      field('Cómo', sel([['aprender', 'Aprenderlo de un texto'], ['inventar', 'Inventarlo'], ['', 'Las dos']], d.via, v => { d.via = v; }))]));
+    else if (d.tipo === 'hechizo') {
+      // the spell, chosen (from the catalogue by its name, or a lab text of the library) or created with the generator: its
+      // whole design stays in the objective, and the season's laboratory opens with it (labwork.js)
+      const cat = hechCat(), dlH = cat.list.length ? datalist('dl-obj-hech', cat.list.map(x => x.n)) : null;
+      const nameI = inp(d.nombre, v => { d.nombre = v; }, { list: dlH, placeholder: dlH ? 'Nombre (o elígelo del catálogo)' : 'Nombre del hechizo', autocomplete: 'off' });
+      nameI.addEventListener('change', () => {
+        const x = (cat.byKey.get(tkey(nameI.value)) || [])[0];
+        if (x) { d.hechizo = deCatalogo(x); d.nombre = x.n; d.texto = ''; if (d.hechizo.nivel) d.nivel = d.hechizo.nivel; draw(); }
+        else if (d.hechizo && tkey(d.hechizo.n) !== tkey(nameI.value)) { d.hechizo = null; d.texto = ''; draw(); }
+      });
+      const L = txList().filter(t => String(t.n || '').trim());
+      const texS = L.length ? sel([['', '— Ninguno —']].concat(L.map(t => [t._id, txLabel(t)])), d.texto || '', v => {
+        d.texto = v;
+        const t = L.find(y => y._id === v);
+        if (t) { d.hechizo = deTexto(t); d.nombre = t.n; d.nivel = numv(t.nivel) || d.nivel; if (d.via === 'inventar') d.via = 'aprender'; }
+        draw();
+      }) : null;
+      const gen = h('button', { type: 'button', class: 'btn ghost', onclick: () => openGenerador({ master: S.owner === true, quien: pj.nombre, sinProyectos: true, textoAnadir: 'Usar en el objetivo',
+        alAnadir: x => { d.hechizo = x; d.nombre = x.n; d.nivel = numv(x.nivel) || d.nivel; d.texto = ''; if (d.via === 'aprender') d.via = 'inventar'; draw(); return true; } }) }, 'Crear el hechizo con el generador');
+      const dz = d.hechizo ? h('p', { class: 'fh' }, ['Hechizo: ' + (d.hechizo.n || d.nombre) + ' · ' + hechizoTxt(d.hechizo) + ' ', h('button', { type: 'button', class: 'lnk', onclick: () => { d.hechizo = null; d.texto = ''; draw(); } }, 'Quitar')])
+        : h('p', { class: 'fh', text: 'Elígelo del catálogo (escribe su nombre y elígelo de la lista), de un texto de la biblioteca o créalo con el generador: al usar la propuesta en una estación, el laboratorio se abre con él.' });
+      box.appendChild(h('div', { class: 'fx' }, [
+        h('div', { class: 'fld-row' }, [field('Hechizo', nameI), field('Nivel', inp(d.nivel, v => { d.nivel = v; }, { type: 'number', min: '1', inputmode: 'numeric' }))]),
+        field('Cómo', sel([['aprender', 'Aprenderlo de un texto'], ['inventar', 'Inventarlo'], ['', 'Las dos']], d.via, v => { d.via = v; draw(); })),
+        texS && d.via !== 'inventar' ? field('Texto de la biblioteca', texS) : null,
+        dz, h('div', { class: 'actions' }, [gen])]));
+    }
     else if (d.tipo === 'vis') box.appendChild(h('div', { class: 'fld-row' }, [field('Arte', sel([['', '—']].concat(ARTS), d.arte, v => { d.arte = v; })), field('Peones', inp(d.meta, v => { d.meta = v; }, { type: 'number', min: '1', inputmode: 'numeric' }))]));
     else box.appendChild(field(d.tipo === 'otro' ? 'Qué quiere conseguir' : 'Nombre', inp(d.nombre, v => { d.nombre = v; }, { placeholder: d.tipo === 'familiar' ? 'El familiar' : d.tipo === 'objeto' ? 'El objeto' : d.tipo === 'libro' ? 'Arte o Habilidad del libro (Vim, Teoría Mágica…)' : '' })));
     if (d.tipo !== 'arte' && d.tipo !== 'hab') box.appendChild(field('Dificultad (puntos de avance)', inp(d.dif, v => { d.dif = v; }, { type: 'number', min: '0', inputmode: 'numeric', placeholder: '20' }), 'Si la lleva un PNJ, la web le suma avance cada estación hasta llegar aquí.'));
@@ -228,9 +273,12 @@ function openObjetivo(pjId, id) {
   const close = openModal(ex ? 'Objetivo' : 'Nuevo objetivo', [field('Tipo', sel(TIPOS, d.tipo, v => { d.tipo = v; draw(); })), box], actions);
   save.addEventListener('click', async () => {
     if ((d.tipo === 'arte' && !d.arte) || (d.tipo === 'hab' && !String(d.nombre).trim())) { toast('Indica qué quiere subir.'); return; }
+    if (d.tipo === 'hechizo' && !String(d.nombre || '').trim() && !d.hechizo) { toast('Escribe o elige el hechizo.'); return; }
     const o = { id: d.id, tipo: d.tipo, nombre: String(d.nombre || '').trim(), arte: d.arte || '', meta: numv(d.meta) || 0, nivel: numv(d.nivel) || 0, via: d.via || '', nota: String(d.nota || '').trim(), hecho: !!d.hecho, dif: numv(d.dif) || 0, avance: numv(d.avance) || 0, hist: d.hist || [] };
+    // a spell keeps the design chosen or created here (and the library text, if it was chosen from one)
+    if (d.tipo === 'hechizo') { if (d.hechizo) o.hechizo = Object.assign({}, d.hechizo, { n: o.nombre || d.hechizo.n }); if (d.texto) o.texto = d.texto; }
     // a project keeps its design while it stays of the same kind
-    if (ex && ex.proyecto && ex.tipo === d.tipo) { o.proyecto = true; if (ex.hechizo) o.hechizo = ex.hechizo; if (ex.objeto) o.objeto = ex.objeto; }
+    if (ex && ex.proyecto && ex.tipo === d.tipo) { o.proyecto = true; if (ex.objeto) o.objeto = ex.objeto; if (d.tipo !== 'hechizo' && ex.hechizo) o.hechizo = ex.hechizo; }
     save.disabled = true;
     const ok = await guarda(pjId, ex ? lista.map(x => (x.id === id ? o : x)) : lista.concat([o]), 'Objetivo guardado');
     save.disabled = false;
@@ -251,7 +299,8 @@ function listaPropuestas(pjId, o, a, e) {
   const ops = opciones(pjId, o, a, e);
   if (!ops.length) return h('p', { class: 'fh', text: 'No hay actividad que proponer para este objetivo.' });
   return h('ol', { class: 'obj-ops' }, ops.slice(0, 6).map((op, i) => h('li', { class: i === 0 && op.ok ? 'best' : '' }, [
-    h('b', { text: op.tipo + ': ' }), op.actividad, h('span', { class: 'obj-px', text: op.dado ? ' ≈ ' + fmt(op.px) + ' px' : op.px && op.px < 90 ? ' · ' + fmt(op.px) + ' px' : '' }),
+    // px only for what gives experience (the ones with a share): on the lab, writing… it is just the order of the list
+    h('b', { text: op.tipo + ': ' }), op.actividad, h('span', { class: 'obj-px', text: op.dado ? ' ≈ ' + fmt(op.px) + ' px' : op.reparto.length && op.px ? ' · ' + fmt(op.px) + ' px' : '' }),
     i === 0 && op.ok ? h('span', { class: 'obj-rec', text: 'Recomendada' }) : null,
     h('div', { class: 'fh', text: op.porque }),
     canWrite() ? h('button', { type: 'button', class: 'btn ghost', onclick: () => usa(pjId, o, op, a, e) }, 'Usar esta') : null])));
@@ -286,7 +335,7 @@ function panelMaestro(a, e) {
     if (!o) return;
     const op = opciones(p._id, o, a, e).find(x => x.ok);
     filas.push(h('div', { class: 'obj-row' }, [pjLink(p._id), h('span', { class: 'fh', text: tituloDe(o) }),
-      op ? h('span', null, [h('b', { text: op.tipo }), ' · ' + op.actividad + (op.px && !op.dado && op.px < 90 ? ' · ' + fmt(op.px) + ' px' : '')]) : h('span', { class: 'fh', text: 'Sin propuesta' }),
+      op ? h('span', null, [h('b', { text: op.tipo }), ' · ' + op.actividad + (op.reparto.length && op.px && !op.dado ? ' · ' + fmt(op.px) + ' px' : '')]) : h('span', { class: 'fh', text: 'Sin propuesta' }),
       op && canWrite() ? h('button', { type: 'button', class: 'btn ghost', onclick: () => usa(p._id, o, op, a, e) }, 'Usar') : null]));
   });
   if (!filas.length) return null;
