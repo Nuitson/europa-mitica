@@ -1,11 +1,11 @@
-/* Efectos visuales, todos opcionales y sin librerías. El fondo sigue el aura del lugar donde está la saga: la de la escena que pone
-   el máster o, si no ha puesto ninguna, la de la alianza (auraNow, en saga/rules.js; saga/core.js se la pasa a ponAura cada vez que
-   cambia el estado de la saga). El reino decide qué se ve y el nivel, cuánto: con aura 1 casi no se nota, con 5 se ve bien y de 6 en
-   adelante asoma también por encima de la página; sin aura (un lugar mundano, o sin saga) no hay fondo.
-     Infernal: humo violeta que sube, se retuerce y se deshace.
-     Mágica: velos y motas de luz que nacen grises y poco a poco van a sus colores más puros.
+/* Efectos visuales, todos opcionales y sin librerías. Siguen el aura del lugar donde está la saga: la de la escena que pone el máster
+   o, si no ha puesto ninguna, la de la alianza (auraNow, en saga/rules.js; saga/core.js se la pasa a ponAura cada vez que cambia el
+   estado de la saga). El reino decide qué se ve y el nivel, cuánto: con aura 1 casi no se nota y con 10 se nota mucho; sin aura (un
+   lugar mundano, o sin saga) no hay nada.
+     Infernal: humo violeta que sube, se retuerce y se deshace (de 6 en adelante, también por los bordes de la página).
+     Mágica: nada flotando: la ficha gana contraste poco a poco y sus colores van a su estado más puro.
      Feérica: colores mucho más vivos: manchas de color que cambian de tono y luces que revolotean, titilan y cambian de color.
-     Divina: destellos de luz, rayos que bajan de lo alto con polvo dorado y reflejos que se mecen o cruzan la pantalla.
+     Divina: luz blanca que crece desde las esquinas hacia el centro, más intensa y más lejos cuanto más fuerte es el aura.
    Al cambiar el aura, un reino se desvanece mientras aparece el otro. Además, chispas al tirar un dado o lanzar un hechizo (por encima
    de todo, también de una ventana abierta) y el resplandor del aura sobre la cabecera de la alianza (CSS, en styles.css). Se apagan
    con el botón ✦ (se recuerda en el navegador) y empiezan apagados si el sistema pide menos movimiento. */
@@ -17,7 +17,6 @@ const activo = () => { let v = null; try { v = localStorage.getItem(KEY); } catc
 
 const TAU = Math.PI * 2;
 const rnd = (a, b) => a + Math.random() * (b - a);
-const elige = l => l[Math.floor(Math.random() * l.length)];
 const signo = () => (Math.random() < 0.5 ? 1 : -1);
 const lim = x => (x < 0 ? 0 : x > 1 ? 1 : x);
 const curva = (a, b, x) => { const u = lim((x - a) / (b - a)); return u * u * (3 - 2 * u); };
@@ -31,9 +30,9 @@ let aura = null;
 /* how much shows: nothing without aura; aura 1 → 0.16, 3 → 0.38, 5 → 0.57, 7 → 0.75, 10 → 1 */
 const fuerza = a => (a && a.nivel > 0 ? Math.pow(Math.min(10, a.nivel) / 10, 0.8) : 0);
 
-/* ---------- three canvases: a soft one at half the screen's pixels behind the page (smoke, veils, rays: the browser enlarges it, and
-   blurred is what they are), a sharp one behind the page (motes, glints) and one over everything that lets clicks through (a strong
-   aura over the page, and the sparks of a die) */
+/* ---------- three canvases (for the Infernal and the Faerie, and the sparks): a soft one at half the screen's pixels behind the page
+   (smoke, washes of color: the browser enlarges it, and blurred is what they are), a sharp one behind the page (lights) and one over
+   everything that lets clicks through (a strong aura over the page, and the sparks of a die) */
 const ESC = 0.5;
 let suave = null, fino = null, frente = null, cs = null, cf = null, ct = null;
 let raf = 0, ult = 0, W = 0, H = 0, L = 0, A = 1, tam = 1, DPR = 1, oscuro = false, mira = 0, escuchando = false;
@@ -68,8 +67,6 @@ function cuida(l, meta, nace, dt, nuevo) {
   if (nuevo) { while (l.length < meta) l.push(nace(true)); return; }
   for (let n = (meta - l.length) * 0.03 * dt; n > 0; n -= 1) if (n >= 1 || Math.random() < n) l.push(nace(false));
 }
-/* n births on average this frame (for what is born at random, like glints) */
-function nacen(l, n, nace) { for (; n > 0; n -= 1) if (n >= 1 || Math.random() < n) l.push(nace()); }
 
 /* ---------- pictures drawn once and stamped many times (far cheaper than a gradient per thing and frame) */
 const SPR = {};
@@ -110,21 +107,6 @@ function halo(hh, ss, ll) {
   g.addColorStop(0, oscuro ? 'hsla(' + h + ',' + s + '%,' + Math.min(96, l + 26) + '%,1)' : col + '1)');
   g.addColorStop(0.12, col + '0.9)'); g.addColorStop(0.25, col + '0.32)'); g.addColorStop(0.55, col + '0.08)'); g.addColorStop(1, col + '0)');
   x.fillStyle = g; x.fillRect(0, 0, 48, 48);
-  return (SPR[k] = c);
-}
-/* a shaft of light: narrow above, wider below, soft at the sides and fading downward */
-function haz(rgb) {
-  const k = 'haz' + rgb;
-  if (SPR[k]) return SPR[k];
-  const [r, g, b] = rgb.split(',').map(Number), w = 128, h = 256, c = lienzoDe(w, h), x = c.getContext('2d'), img = x.createImageData(w, h);
-  for (let j = 0; j < h; j++) {
-    const v = j / (h - 1), hw = (0.11 + 0.31 * v) * w, fin = Math.pow(1 - v, 1.3) * curva(0, 0.06, v);
-    for (let i = 0; i < w; i++) {
-      const u = Math.abs(i + 0.5 - w / 2), o = (j * w + i) * 4;
-      img.data[o] = r; img.data[o + 1] = g; img.data[o + 2] = b; img.data[o + 3] = Math.round(255 * fin * (1 - curva(hw * 0.35, hw, u)));
-    }
-  }
-  x.putImageData(img, 0, 0);
   return (SPR[k] = c);
 }
 /* stamps a picture turned, at a canvas whose scale is b */
@@ -174,43 +156,6 @@ function infernal(e, dt, t, nuevo) {
   mueve(ct, 1, e.borde, 0.55 * fa);
 }
 
-/* ---------- Mágica: veils and motes of light that are born grey and a little off their hue and, little by little, go to the purest
-   state of their color (when the aura comes in, everything starts young, grey, and clears) */
-const PUROS = [0, 28, 50, 125, 180, 215, 250, 285, 320];
-function magica(e, dt, t, nuevo) {
-  const k = e.k, ko = e.obj, fk = lim((ko - 0.5) * 2), fa = lim((k - 0.5) * 2);
-  cuida(lista(e, 'velos'), Math.round(3 + 5 * ko), pre => {
-    const vida = rnd(1500, 3000);
-    return { x: rnd(0, W), y: rnd(0.1, 1) * H, r: rnd(0.22, 0.45) * L, vx: rnd(0.05, 0.16) * signo(), vy: rnd(-0.03, 0.03), h: elige(PUROS), desvio: rnd(-40, 40), vida: vida, edad: pre ? rnd(0, 0.3) * vida : 0 };
-  }, dt, nuevo);
-  cs.globalCompositeOperation = 'source-over';
-  e.velos.forEach(v => {
-    v.edad += dt; v.x += v.vx * dt; v.y += v.vy * dt;
-    const f = v.edad / v.vida, p = curva(0.04, 0.8, f), al = (0.03 + 0.14 * k) * vive(f, 0.1, 0.15);
-    if (al < 0.003) return;
-    const c = 'hsla(' + Math.round(v.h + v.desvio * (1 - p)) + ',' + Math.round(100 * p) + '%,' + Math.round(oscuro ? 58 - 6 * p : 60 - 12 * p) + '%,', g = cs.createRadialGradient(v.x, v.y, 0, v.x, v.y, v.r);
-    g.addColorStop(0, c + al.toFixed(3) + ')'); g.addColorStop(1, c + '0)');
-    cs.fillStyle = g; cs.fillRect(v.x - v.r, v.y - v.r, 2 * v.r, 2 * v.r);
-  });
-  const mota = pre => {
-    const vida = rnd(700, 1500);
-    return { x: rnd(0, W), y: rnd(0, H), r: rnd(0.8, 2.4) * tam, vx: rnd(-0.12, 0.12), vy: rnd(-0.3, -0.07), fase: rnd(0, TAU), v: rnd(0.4, 1.4), h: elige(PUROS), desvio: rnd(-40, 40), vida: vida, edad: pre ? rnd(0, 0.3) * vida : 0 };
-  };
-  cuida(lista(e, 'motas'), Math.round((14 + 90 * ko) * A), mota, dt, nuevo);
-  cuida(lista(e, 'motasF'), Math.round(fk * 14 * Math.sqrt(A)), mota, dt, nuevo);
-  motasPuras(cf, e.motas, k, 1, dt, t);
-  motasPuras(ct, e.motasF, k, 0.7 * fa, dt, t);
-}
-function motasPuras(c, l, k, m, dt, t) {
-  c.globalCompositeOperation = oscuro ? 'lighter' : 'source-over';
-  l.forEach(o => {
-    o.edad += dt; o.x += o.vx * dt; o.y += o.vy * dt; if (o.y < -8) o.edad = o.vida;
-    const f = o.edad / o.vida, p = curva(0.04, 0.75, f), al = m * (0.25 + 0.6 * k) * (0.6 + 0.4 * Math.sin(t / 900 * o.v + o.fase)) * vive(f, 0.1, 0.12);
-    if (al > 0.004) luz(c, halo(o.h + o.desvio * (1 - p), 100 * p, oscuro ? 70 - 10 * p : 56 - 8 * p), o.x, o.y, o.r * 6, al);
-  });
-  c.globalAlpha = 1;
-}
-
 /* ---------- Feérica: colors far more vivid: washes of color that change hue, and lights that flit about, twinkle and change color */
 function feerica(e, dt, t, nuevo) {
   const k = e.k, ko = e.obj, fk = lim((ko - 0.5) * 2), fa = lim((k - 0.5) * 2);
@@ -251,115 +196,57 @@ function lucesVivas(c, l, k, m, dt, t) {
   c.globalAlpha = 1;
 }
 
-/* ---------- Divina: glints of light here and there (oftener and larger the stronger the aura), shafts of light that come down from on
-   high with gold dust in them, and reflections: patches of light that sway as if off water and, now and then, a gleam that crosses the
-   screen (from aura 6, glints and gleams over the page too) */
-function divina(e, dt, t, nuevo) {
-  const k = e.k, ko = e.obj, fk = lim((ko - 0.5) * 2), fa = lim((k - 0.5) * 2), c = oscuro ? '255,236,188' : '206,160,58', modo = oscuro ? 'lighter' : 'source-over';
-  cs.globalCompositeOperation = modo;
-  const img = haz(c);
-  cuida(lista(e, 'rayos'), Math.round(2 + 4 * ko), pre => {
-    const vida = rnd(1400, 2800);
-    return { x: rnd(-0.1, 0.95) * W, w: rnd(0.05, 0.11) * W + 30, inc: 0.22 + rnd(-0.06, 0.06), largo: rnd(0.75, 1.15) * H, fase: rnd(0, TAU), v: rnd(0.6, 1.4), vida: vida, edad: pre ? rnd(0, 0.9) * vida : 0 };
-  }, dt, nuevo);
-  e.rayos.forEach(r => {
-    r.edad += dt;
-    const al = (0.1 + 0.36 * k) * (0.6 + 0.4 * Math.sin(t * 0.0005 * r.v + r.fase)) * vive(r.edad / r.vida, 0.2, 0.2);
-    if (al < 0.005) return;
-    const x0 = r.x + Math.sin(t * 0.00012 * r.v + r.fase) * 25, an = -Math.atan(r.inc), co = Math.cos(an) * ESC, si = Math.sin(an) * ESC, ancho = r.w / 0.22;
-    cs.globalAlpha = Math.min(1, al); cs.setTransform(co, si, -si, co, x0 * ESC, -30 * ESC); cs.drawImage(img, -ancho / 2, 0, ancho, r.largo);
-  });
-  cs.globalAlpha = 1; cs.setTransform(ESC, 0, 0, ESC, 0, 0);
-  // reflections that sway as if off water
-  cuida(lista(e, 'refl'), Math.round(2 + 5 * ko), pre => {
-    const vida = rnd(900, 1800);
-    return { x: rnd(0, W), y: rnd(0, H), rx: rnd(60, 160) * tam, ry: rnd(0.35, 0.7), fase: rnd(0, TAU), v: rnd(0.5, 1.5), vida: vida, edad: pre ? rnd(0, 0.9) * vida : 0 };
-  }, dt, nuevo);
-  e.refl.forEach(o => {
-    o.edad += dt;
-    const al = (0.025 + 0.08 * k) * (0.5 + 0.5 * Math.sin(t * 0.0012 * o.v + o.fase * 2)) * vive(o.edad / o.vida, 0.2, 0.2);
-    if (al < 0.003) return;
-    const x = o.x + Math.sin(t * 0.00021 * o.v + o.fase) * 90, y = o.y + Math.cos(t * 0.00017 * o.v + o.fase * 1.3) * 50, an = Math.sin(t * 0.0003 * o.v + o.fase) * 0.6;
-    const co = Math.cos(an) * ESC, si = Math.sin(an) * ESC, g = cs.createRadialGradient(0, 0, 0, 0, 0, o.rx);
-    cs.setTransform(co, si, -si * o.ry, co * o.ry, x * ESC, y * ESC);
-    g.addColorStop(0, 'rgba(' + c + ',' + al.toFixed(3) + ')'); g.addColorStop(0.5, 'rgba(' + c + ',' + (al * 0.5).toFixed(3) + ')'); g.addColorStop(1, 'rgba(' + c + ',0)');
-    cs.fillStyle = g; cs.fillRect(-o.rx, -o.rx, 2 * o.rx, 2 * o.rx);
-  });
-  cs.setTransform(ESC, 0, 0, ESC, 0, 0);
-  // a gleam that crosses the screen now and then (oftener, the stronger the aura)
-  if (e.prox == null) e.prox = t + rnd(2500, 7000);
-  if (!e.barre && t >= e.prox) e.barre = { ini: t, dur: rnd(2200, 3200), an: rnd(-0.8, -0.45) };
-  if (e.barre) {
-    const f = (t - e.barre.ini) / e.barre.dur;
-    if (f >= 1) { e.barre = null; e.prox = t + (rnd(12, 24) - 9 * ko) * 1000; }
-    else {
-      const al = (0.05 + 0.12 * k) * Math.sin(Math.PI * f);
-      barrido(cs, ESC, e.barre.an, f, al, c);
-      if (fa > 0) barrido(ct, 1, e.barre.an, f, al * fa * 0.5, c);
-    }
-  }
-  // gold dust in the light
-  cuida(lista(e, 'polvo'), Math.round((6 + 40 * ko) * A), pre => {
-    const vida = rnd(800, 1600);
-    return { x: rnd(0, W), y: rnd(0, H), r: rnd(0.6, 1.6) * tam, vx: rnd(-0.05, 0.08), vy: rnd(0.03, 0.12), fase: rnd(0, TAU), v: rnd(0.6, 1.6), vida: vida, edad: pre ? rnd(0, 0.9) * vida : 0 };
-  }, dt, nuevo);
-  cf.globalCompositeOperation = modo;
-  const oro = halo(44, oscuro ? 80 : 70, oscuro ? 70 : 46);
-  e.polvo.forEach(o => {
-    o.edad += dt; o.x += o.vx * dt; o.y += o.vy * dt; if (o.y > H + 6) o.edad = o.vida;
-    const al = (0.15 + 0.45 * k) * (0.5 + 0.5 * Math.sin(t * 0.002 * o.v + o.fase)) * vive(o.edad / o.vida, 0.15, 0.15);
-    if (al > 0.004) luz(cf, oro, o.x, o.y, o.r * 5, al);
-  });
-  cf.globalAlpha = 1;
-  // glints: with aura 1 one every few seconds, small and faint; with aura 10 several a second
-  const brillo = () => ({ x: rnd(0, W), y: rnd(0, H), r: rnd(5, 13) * tam * (0.7 + 0.8 * ko), rot: rnd(-0.4, 0.4), a: rnd(0.6, 1), edad: 0, vida: rnd(40, 80) });
-  nacen(lista(e, 'brillos'), (0.002 + 0.06 * Math.pow(ko, 1.5)) * A * dt, brillo);
-  nacen(lista(e, 'brillosF'), fk * 0.02 * Math.sqrt(A) * dt, brillo);
-  brillos(cf, e.brillos, k, 1, dt);
-  brillos(ct, e.brillosF, k, fa, dt);
+const LIENZO = { infernal: infernal, feerica: feerica };
+
+/* ---------- Mágica: nothing floating about: the sheet itself gains contrast and its colors go to their purest state, little by little
+   (about 20 s; 3 to go back), the more the stronger the aura. A filter on the page's column (#main): nothing fixed hangs from it, so
+   nothing moves, and the index and the windows stay as they are. Not when printing */
+let kMagica = 0;
+function filtroMagico(m, k, seg) {
+  m.style.transition = seg ? 'filter ' + seg + 's ease-in-out' : 'none';
+  m.style.filter = k > 0 ? 'contrast(' + (1 + 0.22 * k).toFixed(3) + ') saturate(' + (1 + 0.35 * k).toFixed(3) + ')' : '';
 }
-/* a band of light across the screen, at an angle, at point f (0 to 1) of its way */
-function barrido(c, b, an, f, al, col) {
-  const co = Math.cos(an) * b, si = Math.sin(an) * b, w = 0.16 * L, x = (f * 2 - 1) * (L * 0.8 + w);
-  c.globalCompositeOperation = oscuro ? 'lighter' : 'source-over';
-  c.setTransform(co, si, -si, co, b * W / 2, b * H / 2);
-  const g = c.createLinearGradient(x - w, 0, x + w, 0);
-  g.addColorStop(0, 'rgba(' + col + ',0)'); g.addColorStop(0.5, 'rgba(' + col + ',' + al.toFixed(3) + ')'); g.addColorStop(1, 'rgba(' + col + ',0)');
-  c.fillStyle = g; c.fillRect(x - w, -L, 2 * w, 2 * L);
-  c.setTransform(b, 0, 0, b, 0, 0);
-}
-function brillos(c, l, k, m, dt) {
-  c.globalCompositeOperation = oscuro ? 'lighter' : 'source-over';
-  for (let i = l.length - 1; i >= 0; i--) {
-    const o = l[i];
-    o.edad += dt;
-    if (o.edad >= o.vida) { l.splice(i, 1); continue; }
-    const f = o.edad / o.vida, s = Math.pow(Math.sin(Math.PI * f), 1.5), al = m * o.a * (0.2 + 0.75 * k) * s;
-    if (al > 0.01) estrella(c, o.x, o.y, o.r * (0.4 + 0.6 * s), o.rot + f * 0.4, al);
-  }
-}
-/* a glint: four long points and four short ones, a bright core and a soft halo */
-function estrella(c, x, y, r, rot, al) {
-  const col = oscuro ? '255,246,220' : '190,138,32', nucleo = oscuro ? '255,255,250' : '255,247,222';
-  c.save(); c.translate(x, y); c.rotate(rot);
-  const g = c.createRadialGradient(0, 0, 0, 0, 0, r * 0.9);
-  g.addColorStop(0, 'rgba(' + col + ',' + (al * 0.35).toFixed(3) + ')'); g.addColorStop(1, 'rgba(' + col + ',0)');
-  c.fillStyle = g; c.beginPath(); c.arc(0, 0, r * 0.9, 0, TAU); c.fill();
-  c.fillStyle = 'rgba(' + col + ',' + al.toFixed(3) + ')';
-  puntas(c, r, r * 0.11); c.rotate(Math.PI / 4); puntas(c, r * 0.45, r * 0.08);
-  c.fillStyle = 'rgba(' + nucleo + ',' + al.toFixed(3) + ')'; c.beginPath(); c.arc(0, 0, r * 0.13, 0, TAU); c.fill();
-  c.restore();
-}
-function puntas(c, l, w) {
-  c.beginPath();
-  c.moveTo(0, -l); c.lineTo(w, 0); c.lineTo(0, l); c.lineTo(-w, 0); c.closePath();
-  c.moveTo(-l, 0); c.lineTo(0, -w); c.lineTo(l, 0); c.lineTo(0, w); c.closePath();
-  c.fill();
+function contraste(k) {
+  const m = document.getElementById('main');
+  if (!m || k === kMagica) return;
+  filtroMagico(m, k, k > kMagica ? 20 : 3);
+  kMagica = k;
 }
 
-const REINOS = { infernal: infernal, magica: magica, feerica: feerica, divina: divina };
+/* ---------- Divina: white light that grows from the four corners toward the middle, brighter and reaching further the stronger the
+   aura, breathing slowly (it comes in and draws back). Two layers: one behind the page, which on a dark page lights its background
+   (the text stays as it is), and one over the page (not over the buttons, panels and windows that float above it), which on a light
+   page is what shows: what is near the corners whitens, as under a strong light. Plain elements that the browser composites: nothing
+   is drawn per frame */
+const ESQ = [['0 0', 'left:0;top:0'], ['100% 0', 'right:0;top:0'], ['0 100%', 'left:0;bottom:0'], ['100% 100%', 'right:0;bottom:0']];
+const BLANCO = '#fff,rgba(255,255,255,.62) 15%,rgba(255,255,255,.36) 30%,rgba(255,255,255,.15) 50%,rgba(255,255,255,.05) 70%,rgba(255,255,255,0)';
+let esquinas = [], kDivina = 0, quitaLuz = 0;
+function luzDivina(k) {
+  clearTimeout(quitaLuz);
+  kDivina = k;
+  if (!esquinas.length) {
+    if (k <= 0) return;
+    [-1, 26].forEach(z => ESQ.forEach(([o, sitio], i) => {   // 26: over the page and its top bar (25), under the floating buttons (30)
+      const d = document.createElement('div');
+      d.className = 'fx-lienzo fx-luz'; d.setAttribute('aria-hidden', 'true'); d.dataset.capa = z < 0 ? 'fondo' : 'frente';
+      d.style.cssText = 'position:fixed;' + sitio + ';z-index:' + z + ';pointer-events:none;opacity:0;width:0;height:0;transform-origin:' + o +
+        ';background:radial-gradient(circle farthest-side at ' + o + ',' + BLANCO + ');transition:opacity 3s ease,width 3s ease,height 3s ease';
+      document.body.appendChild(d);
+      if (d.animate) d.animate([{ transform: 'scale(.88)' }, { transform: 'scale(1.12)' }], { duration: 7000 + i * 1100, delay: -i * 1900, direction: 'alternate', iterations: Infinity, easing: 'ease-in-out' });
+      esquinas.push(d);
+    }));
+    void document.body.offsetWidth;   // the first values grow from nothing
+  }
+  const r = (30 + 55 * k).toFixed(1) + 'vmax';
+  esquinas.forEach(d => {
+    const a = k <= 0 ? 0 : d.dataset.capa === 'fondo' ? 0.06 + 0.34 * k : oscuro ? 0.02 + 0.12 * k : 0.04 + 0.76 * k;
+    if (k > 0) d.style.width = d.style.height = r;
+    d.style.opacity = a.toFixed(3);
+  });
+  if (k <= 0) quitaLuz = setTimeout(() => { esquinas.forEach(d => d.remove()); esquinas = []; }, 3200);
+}
 
-/* ---------- the loop: each realm on screen comes in or goes out little by little (e.k toward e.obj); with nothing to draw it stops */
+/* ---------- the loop: each realm on the canvases comes in or goes out little by little (e.k toward e.obj); with nothing to draw it stops */
 function pinta(t) {
   raf = 0;
   if (!suave) return;
@@ -367,7 +254,7 @@ function pinta(t) {
   ult = t;
   if ((mira -= dt) <= 0) { tema(); mira = 120; }
   limpia(cs, suave, ESC); limpia(cf, fino, DPR); limpia(ct, frente, 1);
-  escenas.forEach(e => { e.k += (e.obj - e.k) * Math.min(1, 0.012 * dt); REINOS[e.tipo](e, dt, t, e.nuevo); e.nuevo = false; });
+  escenas.forEach(e => { e.k += (e.obj - e.k) * Math.min(1, 0.012 * dt); LIENZO[e.tipo](e, dt, t, e.nuevo); e.nuevo = false; });
   escenas = escenas.filter(e => e.obj > 0 || e.k > 0.004);
   ct.globalCompositeOperation = 'source-over';
   chispas = chispas.filter(p => p.vida > 0);
@@ -384,8 +271,11 @@ function despierta() { if (suave && !raf && !document.hidden) { ult = 0; raf = r
 function ajusta() {
   if (!suave) return;
   const k = fuerza(aura), tipo = aura ? aura.tipo : null;
+  tema();
   escenas.forEach(e => { e.obj = e.tipo === tipo ? k : 0; });
-  if (k > 0 && !escenas.some(e => e.tipo === tipo)) escenas.push({ tipo: tipo, k: 0, obj: k, nuevo: true });
+  if (k > 0 && LIENZO[tipo] && !escenas.some(e => e.tipo === tipo)) escenas.push({ tipo: tipo, k: 0, obj: k, nuevo: true });
+  contraste(tipo === 'magica' ? k : 0);
+  luzDivina(tipo === 'divina' ? k : 0);
   despierta();
 }
 function arranca() {
@@ -400,6 +290,13 @@ function arranca() {
     escuchando = true;
     window.addEventListener('resize', () => { if (suave) medida(); });
     document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else despierta(); });
+    // the theme changes: the light over the page is fainter on a dark one
+    const otroTema = () => { tema(); if (kDivina > 0) luzDivina(kDivina); };
+    new MutationObserver(otroTema).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    if (window.matchMedia) { const mq = window.matchMedia('(prefers-color-scheme: dark)'); if (mq.addEventListener) mq.addEventListener('change', otroTema); }
+    // printing: the sheet as it is, without the Magic aura's contrast
+    window.addEventListener('beforeprint', () => { const m = document.getElementById('main'); if (m && kMagica > 0) filtroMagico(m, 0, 0); });
+    window.addEventListener('afterprint', () => { const m = document.getElementById('main'); if (m && kMagica > 0) filtroMagico(m, kMagica, 0); });
   }
   ajusta();
 }
@@ -409,11 +306,12 @@ function para() {
   [suave, fino, frente].forEach(c => { if (c) c.remove(); });
   suave = fino = frente = cs = cf = ct = null;
   escenas = []; chispas = [];
+  contraste(0); luzDivina(0);
 }
 
-/* the aura where the saga is now ({tipo, nivel}, as auraNow gives it); null or level 0: no background */
+/* the aura where the saga is now ({tipo, nivel}, as auraNow gives it); null or level 0: nothing */
 function ponAura(a) {
-  const n = a && REINOS[a.tipo] && isFinite(Number(a.nivel)) ? { tipo: a.tipo, nivel: Math.max(0, Math.min(10, Number(a.nivel))) } : null;
+  const n = a && ADJ[a.tipo] && isFinite(Number(a.nivel)) ? { tipo: a.tipo, nivel: Math.max(0, Math.min(10, Number(a.nivel))) } : null;
   if (aura && n ? aura.tipo === n.tipo && aura.nivel === n.nivel : !aura && !n) return;
   aura = n;
   pon(); ajusta();
@@ -433,7 +331,7 @@ function destello(donde, tipo) {
 /* the switch: in the phone's top bar and, on a computer (where that bar is hidden), fixed at the top right; both say the same */
 const botones = [];
 function pon() {
-  const que = aura && aura.nivel > 0 ? 'Efectos de luz del aura ' + ADJ[aura.tipo] + ' ' + aura.nivel : 'Efectos de luz (sin aura no hay fondo: solo las chispas de dados y hechizos)';
+  const que = aura && aura.nivel > 0 ? 'Efectos de luz del aura ' + ADJ[aura.tipo] + ' ' + aura.nivel : 'Efectos de luz (sin aura no hay efecto: solo las chispas de dados y hechizos)';
   botones.forEach(b => {
     b.textContent = activo() ? '✦' : '✧';
     b.title = que + (activo() ? ': activados (pulsa para apagarlos)' : ': apagados (pulsa para encenderlos)');
