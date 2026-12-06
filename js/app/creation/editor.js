@@ -33,16 +33,19 @@ function draftHasContent(d) {
   return !!(String(d.nombre || '').trim() || (d.hab || []).length || (d.defectos || []).some(x => String(x.n || '').trim()) || (d.virtudes || []).some(x => String(x.n || '').trim() && vdFx(x, 'virtud') !== 'don') || (d.hechizos || []).length || String(d.concepto || '').trim());
 }
 const cleanVd = l => (l || []).filter(x => x && String(x.n || '').trim()).map(x => { const o = Object.assign({}, x); delete o._otra; o.n = String(o.n).trim(); if (!String(o.obj || '').trim()) delete o.obj; if (!String(o.obj2 || '').trim()) delete o.obj2; if (!(o.sinOtorgar || []).length) delete o.sinOtorgar; if (!String(o.detalle || '').trim()) delete o.detalle; else o.detalle = String(o.detalle).trim(); if (!o.por) { delete o.por; delete o.og; } return o; });
-function viewEditor(id, override) {
+/* opts.pnj: a new non-player character, from the PNJ section (it starts blank, saved as pnj and unpublished) */
+function viewEditor(id, override, opts) {
   const orig = id ? S.pj[id] : null;
+  const esPnj = orig ? !!orig.pnj : !!(opts && opts.pnj), seccion = esPnj ? ['PNJ', '#pnj'] : ['Personajes', '#personajes'], nuevoTxt = esPnj ? 'Nuevo PNJ' : 'Nuevo personaje';
   page.innerHTML = '';
-  page.appendChild(sagaCrumbs(orig ? [['Personajes', '#personajes'], [orig.nombre, '#pj--' + id], ['Editar', null]] : [['Personajes', '#personajes'], ['Nuevo personaje', null]]));
+  page.appendChild(sagaCrumbs(orig ? [seccion, [orig.nombre, '#pj--' + id], ['Editar', null]] : [seccion, [nuevoTxt, null]]));
   if (id && !orig) { page.appendChild(h('h1', { class: 'doc-title', text: S.status === 'ready' || allSeen() ? 'Personaje no encontrado' : 'Cargando…' })); const n = statusNote(); if (n) page.appendChild(n); return; }
-  if (!canWrite()) { page.appendChild(h('h1', { class: 'doc-title', text: orig ? orig.nombre : 'Nuevo personaje' })); page.appendChild(statusNote() || h('p', { class: 'note', text: 'No tienes permiso para guardar cambios.' })); return; }
+  if (!canWrite()) { page.appendChild(h('h1', { class: 'doc-title', text: orig ? orig.nombre : nuevoTxt })); page.appendChild(statusNote() || h('p', { class: 'note', text: 'No tienes permiso para guardar cambios.' })); return; }
   let restored = false;
-  let d = override ? clone(override) : (!orig ? tomaPlantilla() : null);
-  if (!d && !orig) { d = loadDraft(); restored = !!(d && draftHasContent(d)); if (!restored) d = null; }
+  let d = override ? clone(override) : (!orig && !esPnj ? tomaPlantilla() : null);
+  if (!d && !orig && !esPnj) { d = loadDraft(); restored = !!(d && draftHasContent(d)); if (!restored) d = null; }
   if (!d) d = orig ? clone(orig) : blankPj();
+  if (esPnj) d.pnj = true;
   ['virtudes', 'defectos', 'hab', 'hechizos', 'personalidad'].forEach(k => { d[k] = Array.isArray(d[k]) ? d[k].filter(x => x && typeof x === 'object') : []; });
   d.virtudes = d.virtudes.map(vdNormalize);
   // El Don is always free, and its row is locked for magi: one saved without a value gets it here
@@ -65,7 +68,7 @@ function viewEditor(id, override) {
   ARTS.forEach(a => { artExtra[a] = now.arts[a] - afXp(numv(d.artes[a]), now.fx.af.art.has(a)); });
   EDITOR = { d: d, isNew: !orig };
   const [ca] = curSeason();
-  page.appendChild(h('h1', { class: 'doc-title', text: orig ? 'Editar ' + orig.nombre : 'Nuevo personaje' }));
+  page.appendChild(h('h1', { class: 'doc-title', text: orig ? 'Editar ' + orig.nombre : nuevoTxt }));
   page.appendChild(h('p', { class: 'doc-blurb', text: entries.length ? 'Los PX de este formulario son los iniciales, anteriores a las ' + entries.length + ' estaciones registradas; lo que se gane después se reparte en Estaciones. La columna «Actual» ya incluye esas estaciones.'
     : 'Rellena la ficha con las reglas de creación de Ars Magica: la página va comprobando los puntos mientras escribes. Lo que se gane después se reparte en cada estación.' }));
   if (restored) page.appendChild(h('p', { class: 'note draft-note' }, ['Se ha recuperado el personaje que dejaste a medias. ',
@@ -766,7 +769,7 @@ function viewEditor(id, override) {
   // save bar with the live budget
   const chips = scrollHint(h('div', { class: 'cc-chips', 'aria-live': 'polite' }));
   const save = h('button', { type: 'button', class: 'btn', id: 'pj-save' }, orig ? 'Guardar cambios' : 'Crear personaje');
-  const bar = h('div', { class: 'form-bar' }, [showRules ? chips : null, save, h('a', { class: 'btn ghost', href: orig ? '#pj--' + id : '#personajes', text: 'Cancelar' })]);
+  const bar = h('div', { class: 'form-bar' }, [showRules ? chips : null, save, h('a', { class: 'btn ghost', href: orig ? '#pj--' + id : seccion[1], text: 'Cancelar' })]);
   if (orig) bar.appendChild(confirmButton('Borrar personaje', entries.length ? 'Pulsa otra vez: se borra con sus ' + entries.length + ' estaciones' : 'Pulsa otra vez para borrar', async () => {
     if (await borrarPj(id)) location.hash = '#personajes';
   }));
@@ -776,7 +779,7 @@ function viewEditor(id, override) {
   function refresh() { clearTimeout(rt); rt = setTimeout(doRefresh, 90); }
   function doRefresh() {
     if (!f.isConnected) return;
-    if (!orig) { try { const o = clone(d); delete o._retUrl; store(DRAFT_KEY, JSON.stringify(o)); } catch (e) { /* storage unavailable */ } }
+    if (!orig && !esPnj) { try { const o = clone(d); delete o._retUrl; store(DRAFT_KEY, JSON.stringify(o)); } catch (e) { /* storage unavailable */ } }
     if (!showRules) return;
     const r = creationCheck(d);
     drawPanel(panel, r);
@@ -825,6 +828,8 @@ function viewEditor(id, override) {
     (out.virtudes || []).forEach(x => { if (x && !x.valor && vdFx(x, 'virtud') === 'don') x.valor = 'Gratuita'; });
     // a player's new character starts unpublished: only they and the master see it until they publish it (api/lib.php, leer)
     if (!orig && S.owner !== true) out.publicado = false;
+    // a new PNJ is the master's: only they see it until they publish it from its sheet
+    if (!orig && esPnj) out.publicado = false;
     // a ritual a player adds (from the window, the catalogue or by hand) waits for the master's approval (saga/rituales.js);
     // the ones the sheet already had, approved, stay as they were
     if (S.owner !== true) {
@@ -836,16 +841,16 @@ function viewEditor(id, override) {
       });
     }
     save.disabled = true;
-    const ok = await dbWrite(() => S.db.doc('personajes/' + pid).set(stamp(out, !orig)), orig ? 'Ficha guardada' : out.publicado === false ? 'Personaje creado: solo lo veis tú y el máster hasta que lo publiques' : 'Personaje creado');
+    const ok = await dbWrite(() => S.db.doc('personajes/' + pid).set(stamp(out, !orig)), orig ? 'Ficha guardada' : esPnj ? 'PNJ creado: solo lo ves tú hasta que lo publiques' : out.publicado === false ? 'Personaje creado: solo lo veis tú y el máster hasta que lo publiques' : 'Personaje creado');
     save.disabled = false;
     if (ok) {
-      if (!orig) store(DRAFT_KEY, null);
+      if (!orig && !esPnj) store(DRAFT_KEY, null);
       localPut('pj', pid, out);
       location.hash = '#pj--' + pid;
     }
   });
   page.appendChild(f);
-  document.title = (orig ? 'Editar ' + orig.nombre : 'Nuevo personaje') + ' — Europa Mítica';
+  document.title = (orig ? 'Editar ' + orig.nombre : nuevoTxt) + ' — Europa Mítica';
 }
 function drawPanel(panel, r) {
   panel.innerHTML = '';

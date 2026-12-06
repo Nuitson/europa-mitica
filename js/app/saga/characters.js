@@ -8,7 +8,7 @@ import { allSeen, dbWrite, field, inp, localPut, monogram, openModal, pjsSorted,
 import { edadTxt, abCost, abLvl, academic, artLvl, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, curSeason, entriesOf, estadoFisico, formaActiva, formaBlock, formaButtons, formasOf, HER, isRitual, magnitude, labBonos, labDe, malusOf, manaArt, manaHab, numv, pjCar, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, realmMod, refocusCer, sagaAura, saveHurt, sgn, sname, spellTotal, vdCards } from './rules.js';
 import { vidaDePj } from './alianzahojas.js';
 import { envDe } from './envejecimiento.js';
-import { pjObjetivos } from './objetivos.js';
+import { objetivoTxt, pjObjetivos } from './objetivos.js';
 import { openInformidad } from './informidad.js';
 import { filasFicha, openResistencia } from './resistencia.js';
 import { openMagia, tiraLanzamiento } from './magiaasist.js';
@@ -49,13 +49,14 @@ function viewCharacters() {
   page.innerHTML = '';
   page.appendChild(sagaCrumbs([['Personajes', null]]));
   page.appendChild(h('h1', { class: 'doc-title', text: 'Personajes' }));
-  page.appendChild(h('p', { class: 'doc-blurb', text: 'Las fichas vivas de la saga. Cada estación se reparte la experiencia y los niveles se recalculan solos.' }));
+  page.appendChild(h('p', { class: 'doc-blurb' }, ['Las fichas vivas de la saga. Cada estación se reparte la experiencia y los niveles se recalculan solos. Los personajes que lleva el máster están en ', h('a', { href: '#pnj', text: 'PNJ' }), '.']));
   if (canWrite()) page.appendChild(h('div', { class: 'actions' }, [h('a', { class: 'btn', href: '#pj-nuevo', text: 'Nuevo personaje' }), h('button', { type: 'button', class: 'btn ghost', onclick: () => openPlantillas() }, 'Empezar desde una plantilla'), h('button', { type: 'button', class: 'btn ghost', onclick: () => openCriatura(null) }, 'Nueva criatura'), h('button', { type: 'button', class: 'btn ghost', onclick: () => openBestiario() }, 'Bestiario del libro'), ...importButton()]));
   else page.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => openBestiario() }, 'Bestiario del libro')]));
   const content = h('div', { class: 'content', style: 'margin-top:22px' });
   const note = statusNote();
   if (note) content.appendChild(note);
-  const all = pjsSorted(true);
+  // the non-player characters have their own section (viewPnjs)
+  const all = pjsSorted(true).filter(p => !p.pnj);
   if (!all.length && (S.status === 'ready' || allSeen())) content.appendChild(h('div', { class: 'empty' }, [h('p', { text: 'Todavía no hay personajes en la saga.' }), canWrite() ? h('a', { class: 'btn', href: '#pj-nuevo', text: 'Crear el primero' }) : null]));
   const [ca] = curSeason();
   TIPOS.forEach(t => {
@@ -88,6 +89,40 @@ function viewCharacters() {
   document.title = 'Personajes — Europa Mítica';
 }
 
+/* ---------- PNJ: the characters the master runs (pj.pnj), created here and kept out of «Personajes». With an objective they
+   advance by themselves when the season changes (saga/agencia.js). A new one starts unpublished: only the master sees it */
+function viewPnjs() {
+  page.innerHTML = '';
+  page.appendChild(sagaCrumbs([['PNJ', null]]));
+  page.appendChild(h('h1', { class: 'doc-title', text: 'PNJ' }));
+  page.appendChild(h('p', { class: 'doc-blurb', text: 'Los personajes no jugadores, que lleva el máster. Se crean aquí y, si tienen un objetivo (en su pestaña Avance), al pasar de estación la web propone su avance. Nacen sin publicar: solo los ve el máster hasta que los publique en su ficha.' }));
+  const master = S.owner === true && canWrite();
+  if (master) page.appendChild(h('div', { class: 'actions' }, [h('a', { class: 'btn', href: '#pnj-nuevo', text: 'Nuevo PNJ' })]));
+  const content = h('div', { class: 'content', style: 'margin-top:22px' });
+  const note = statusNote();
+  if (note) content.appendChild(note);
+  const all = pjsSorted(true).filter(p => p.pnj);
+  if (!all.length && (S.status === 'ready' || allSeen())) content.appendChild(h('div', { class: 'empty' }, [h('p', { text: 'Todavía no hay PNJ en la saga.' }), master ? h('a', { class: 'btn', href: '#pnj-nuevo', text: 'Crear el primero' }) : null]));
+  const [ca] = curSeason();
+  TIPOS.forEach(t => {
+    const list = all.filter(p => (TIPOS.includes(p.tipo) ? p.tipo : 'Otro') === t);
+    if (!list.length) return;
+    content.appendChild(h('h3', { text: TIPOS_PL[t] }));
+    const grid = h('div', { class: 'docs saga-cards' });
+    list.forEach(p => {
+      const ob = objetivoTxt(p);
+      grid.appendChild(h('a', { class: 'dcard pj-card' + (p.activo === false ? ' inactive' : ''), href: '#pj--' + p._id }, [monogram(p, 'mono big'), h('div', { class: 'in' }, [
+        h('div', { class: 'dp', text: [p.tipo, p.casa].filter(Boolean).join(' · ') }),
+        h('div', { class: 'dt1', text: p.nombre }),
+        p.sub || p.nacimiento ? h('div', { class: 'db', text: [p.sub, edadTxt(ca, p.nacimiento)].filter(Boolean).join(' · ') }) : null,
+        h('div', { class: 'dm', text: [ob ? 'Objetivo: ' + ob : 'Sin objetivo', p.activo === false ? 'fuera de juego' : '', p.publicado === false ? 'sin publicar' : ''].filter(Boolean).join(' · ') })])]));
+    });
+    content.appendChild(grid);
+  });
+  page.appendChild(content);
+  document.title = 'PNJ — Europa Mítica';
+}
+
 function viewPj(id, tab) {
   const pj = S.pj[id];
   page.innerHTML = '';
@@ -100,7 +135,7 @@ function viewPj(id, tab) {
   const entries = entriesOf(id);
   const c = calc(pj, entries);
   const [ca, ce] = curSeason();
-  page.appendChild(sagaCrumbs([['Personajes', '#personajes'], [pj.nombre, null]]));
+  page.appendChild(sagaCrumbs(pj.pnj ? [['PNJ', '#pnj'], [pj.nombre, null]] : [['Personajes', '#personajes'], [pj.nombre, null]]));
   const head = h('header', { class: 'pj-head' });
   const ret = monogram(pj, 'pj-portrait');
   if (ret.tagName === 'IMG') zoomImg(ret, ret.src);   // pressed, the portrait opens big
@@ -140,7 +175,7 @@ function viewPj(id, tab) {
       if (await dbWrite(() => S.db.doc('personajes/' + id).update(datos), pj.nombre + ' ya está publicado: lo ve toda la saga')) localPut('pj', id, Object.assign({}, S.pj[id] || pj, datos));
       else pub.disabled = false;
     } }, 'Publicar en la saga') : null;
-    hi.appendChild(h('div', { class: 'note pub-note' }, [h('span', { text: 'Sin publicar: de momento solo lo veis ' + (S.owner === true ? 'quien lo creó y tú, como máster' : 'tú y el máster') + '. Cuando esté listo, publícalo para que lo vea toda la saga.' }), pub]));
+    hi.appendChild(h('div', { class: 'note pub-note' }, [h('span', { text: pj.pnj ? 'PNJ sin publicar: de momento solo lo ve el máster. Publícalo si quieres que lo vea toda la saga.' : 'Sin publicar: de momento solo lo veis ' + (S.owner === true ? 'quien lo creó y tú, como máster' : 'tú y el máster') + '. Cuando esté listo, publícalo para que lo vea toda la saga.' }), pub]));
   }
   head.appendChild(hi);
   page.appendChild(head);
@@ -912,7 +947,7 @@ function pjAvance(content, id, entries, c) {
 function sagaIndex(push) {
   Object.keys(S.pj).forEach(id => {
     const p = S.pj[id];
-    push({ dyn: true, href: '#pj--' + id, group: 'Saga en curso · Personajes', sub: 'Ficha', t: [p.nombre, p.sub, p.tipo, p.casa, p.jugador, p.concepto].filter(Boolean).join(' · ') });
+    push({ dyn: true, href: '#pj--' + id, group: p.pnj ? 'Saga en curso · PNJ' : 'Saga en curso · Personajes', sub: 'Ficha', t: [p.nombre, p.sub, p.tipo, p.casa, p.jugador, p.concepto].filter(Boolean).join(' · ') });
     (p.hechizos || []).forEach(s => push({ dyn: true, href: '#pj--' + id + '--hechizos', group: 'Saga en curso · Personajes', sub: p.nombre + ' · Hechizos', t: [s.n, s.tec, s.forma, s.nivel ? 'nivel ' + s.nivel : ''].filter(Boolean).join(' · ') }));
   });
   Object.keys(S.av).forEach(k => {
@@ -936,6 +971,8 @@ function sagaRoute(raw) {
   if (raw === 'hb' || raw.startsWith('hb--')) { const p = raw.split('--'); viewHb(p[1], p[2]); return true; }
   if (raw.startsWith('hbal--')) { const p = raw.split('--'); viewCov(p[1], p[2]); return true; }
   if (raw === 'pj-nuevo') { viewEditor(null); return true; }
+  if (raw === 'pnj') { viewPnjs(); return true; }
+  if (raw === 'pnj-nuevo') { viewEditor(null, null, { pnj: true }); return true; }
   if (raw.startsWith('pj--')) { const p = raw.split('--'); if (p[2] === 'editar' && S.pj[p[1]] && S.pj[p[1]].tipo === 'Criatura') { viewPj(p[1]); openCriatura(p[1]); } else if (p[2] === 'editar') viewEditor(p[1]); else viewPj(p[1], p[2]); return true; }
   return false;
 }

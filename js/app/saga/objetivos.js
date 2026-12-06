@@ -311,7 +311,7 @@ function pjObjetivos(content, pjId) {
   const pj = S.pj[pjId], [a, e] = curSeason(), lista = objetivosDe(pj);
   content.appendChild(h('p', { class: 'sh-aside', text: 'Lo que el personaje quiere conseguir. Para el primero sin cumplir, la web propone qué hacer esta estación, con los PX de cada actividad.' }));
   if (canWrite()) content.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn', onclick: () => openObjetivo(pjId) }, 'Añadir un objetivo'),
-    S.owner === true ? h('label', { class: 'fh' }, [h('input', { type: 'checkbox', checked: !!pj.pnj, onchange: async ev => { const v = ev.target.checked; if (await dbWrite(() => S.db.doc('personajes/' + pjId).update(stamp({ pnj: v })), v ? 'Lo lleva el máster: avanza solo' : 'Ya no avanza solo')) localPut('pj', pjId, Object.assign({}, S.pj[pjId], { pnj: v })); } }), ' Lo lleva el máster (PNJ): al pasar de estación la web propone su avance']) : null]));
+    S.owner === true ? h('label', { class: 'fh' }, [h('input', { type: 'checkbox', checked: !!pj.pnj, onchange: async ev => { const v = ev.target.checked; if (await dbWrite(() => S.db.doc('personajes/' + pjId).update(stamp({ pnj: v })), v ? 'Ahora es un PNJ: está en la sección PNJ y avanza solo' : 'Ya no es un PNJ: vuelve a Personajes')) { localPut('pj', pjId, Object.assign({}, S.pj[pjId], { pnj: v })); ev.target.blur(); } } }), ' Es un PNJ (lo lleva el máster): va a la sección PNJ y, al pasar de estación, la web propone su avance']) : null]));
   if (!lista.length) { content.appendChild(h('p', { class: 'note', text: 'Todavía no tiene objetivos.' })); return; }
   let activo = true;
   lista.forEach(o => {
@@ -342,4 +342,10 @@ function panelMaestro(a, e) {
   return h('section', { class: 'obj-panel' }, [h('h3', { text: 'Objetivos y propuestas' }), ...filas]);
 }
 
-export { esSobre, tiraVis, guarda, objetivosDe, opciones, panelMaestro, pjObjetivos, progreso };
+/* the first objective still open, as its title (for the PNJ cards); '' when there is none */
+function objetivoTxt(p) {
+  const o = objetivosDe(p).find(x => !x.hecho && !progreso(p._id, x).hecho);
+  return o ? tituloDe(o) : '';
+}
+
+export { esSobre, tiraVis, guarda, objetivoTxt, objetivosDe, opciones, panelMaestro, pjObjetivos, progreso };

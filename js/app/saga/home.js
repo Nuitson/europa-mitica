@@ -20,6 +20,7 @@ const SVG = {
   hb: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 2.5h7.5L13 5v8.5H3z"/><path d="M5.5 7h5M5.5 9.5h5M5.5 12h3"/></svg>',
   arm: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 13 11.5 4.5M10 3l3 3M4.5 9.5l2 2M2.5 13.5l1-1"/></svg>',
   cro: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 2.5h8v11H4z"/><path d="M6 5.5h4M6 8h4M6 10.5h2.5"/></svg>',
+  pnj: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4.6 8.2V6.9a3.4 3.4 0 0 1 6.8 0v1.3"/><path d="M4.6 8.2c0 1.6 1.5 2.7 3.4 2.7s3.4-1.1 3.4-2.7"/><path d="M6.3 7.6h.01M9.7 7.6h.01" stroke-width="2" stroke-linecap="round"/><path d="M2.8 14.5c.6-2 2.7-3.3 5.2-3.3s4.6 1.3 5.2 3.3"/></svg>',
   trib: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 6 8 2.5 13.5 6M3.5 6v6M6.5 6v6M9.5 6v6M12.5 6v6M2 13.5h12"/></svg>'
 };
 // the characters by kind, as the side panel groups them (an «Otro» goes with the companions)
@@ -52,8 +53,8 @@ function renderSagaSide() {
   box.appendChild(h('a', { class: 't-folder', href: '#saga', html: SVG.saga + '<span>Saga en curso</span>' }));
   const u = h('ul');
   u.appendChild(h('li', null, docLink('#estaciones', SVG.est, 'Estaciones', /^estaciones/.test(raw), sname(a, e))));
-  // the characters, in three groups that fold, like the folder itself
-  const pjs = pjsSorted(false);
+  // the characters, in three groups that fold, like the folder itself; the master's (PNJ) go in their own section below
+  const todos = pjsSorted(false), pjs = todos.filter(p => !p.pnj), pnjs = todos.filter(p => p.pnj);
   const groups = h('ul');
   PJ_GRUPOS.forEach(([k, name, tipos]) => {
     const L = pjs.filter(p => k === 'comp' ? !['Magus', 'Aprendiz', 'Grog'].includes(p.tipo) : tipos.includes(p.tipo));
@@ -64,6 +65,11 @@ function renderSagaSide() {
     groups.appendChild(foldLi('pj-' + k, groupLabel('', name + (L.length ? ' · ' + L.length : '')), sub));
   });
   u.appendChild(foldLi('pjs', docLink('#personajes', SVG.pj, 'Personajes', raw === 'personajes' || raw === 'pj-nuevo'), groups));
+  if (pnjs.length || S.owner === true) {
+    const subP = h('ul', null, pnjs.map(p => h('li', null, h('a', { class: 't-doc t-pj', href: '#pj--' + p._id, 'aria-current': raw === 'pj--' + p._id || raw.startsWith('pj--' + p._id + '--') ? 'page' : null, text: p.nombre }))));
+    if (!subP.children.length) subP.appendChild(h('li', { class: 't-none', text: 'Ninguno' }));
+    u.appendChild(foldLi('pnjs', docLink('#pnj', SVG.pnj, 'PNJ', raw === 'pnj' || raw === 'pnj-nuevo', pnjs.length ? String(pnjs.length) : ''), subP));
+  }
   // the homebrew material switched on (and, for the master, the way to it); its spells must be here for the catalogue
   const hb = hbActive();
   if (hb.length || S.owner === true) {
@@ -112,7 +118,7 @@ function homeSaga() {
   s.appendChild(h('div', { class: 'folder-h' }, [h('h2', { text: 'Saga en curso' }), h('span', { class: 'path', text: 'Personajes y estaciones · crece cada estación' })]));
   const note = statusNote();
   if (S.status === 'off' || S.status === 'revoked') { s.appendChild(note); return s; }
-  const pjs = pjsSorted(false);
+  const pjs = pjsSorted(false).filter(p => !p.pnj);   // the master's characters (PNJ) have their own section
   const done = pjs.filter(p => S.av[p._id + '--' + a + '-' + e]).length;
   const grid = h('div', { class: 'docs saga-cards' });
   grid.appendChild(h('a', { class: 'dcard season-card', href: '#estaciones' }, h('div', { class: 'in' }, [

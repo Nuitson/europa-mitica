@@ -77,8 +77,8 @@ function applySagaChange() {
     if (hasLive(sh.blocks) && !typing()) route(true);
     return;
   }
-  if (raw === 'pj-nuevo' || /--editar$/.test(raw)) { if (!page.querySelector('form.pj-form')) route(true); return; } // never clobber a form being filled in
-  if (/^(master|hb|hbal)(--|$)/.test(raw) || /^(estaciones|personajes|armeria|cronica|alianza--|pj--|presentacion$)/.test(raw)) { if (!typing()) route(true); return; }
+  if (raw === 'pj-nuevo' || raw === 'pnj-nuevo' || /--editar$/.test(raw)) { if (!page.querySelector('form.pj-form')) route(true); return; } // never clobber a form being filled in
+  if (/^(master|hb|hbal)(--|$)/.test(raw) || /^(estaciones|personajes|pnj$|armeria|cronica|alianza--|pj--|presentacion$)/.test(raw)) { if (!typing()) route(true); return; }
   const box = document.getElementById('home-saga');
   if (box) box.replaceWith(homeSaga());
   document.querySelectorAll('.glance').forEach(el => { if (el._g) el.replaceWith(glanceNode(el._g)); });
