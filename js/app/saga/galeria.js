@@ -82,6 +82,7 @@ function enPantalla(base, k, on) {
     if (!x) {
       if (!on || !base.par) return false;
       x = { id: nuevoId(), n: base.n, sub: base.sub, fotos: base.fotos || [], ver: false, par: base.par, ref: base.ref };
+      if (base.pj) x.pj = base.pj;   // a PNJ with a sheet: its portrait goes first
       g.items.push(x);
     }
     x[k] = on;
@@ -98,7 +99,7 @@ const vaciaPantalla = () => enCola(g => {
 // the two buttons of one thing (x: its item in the gallery, if it is there; base: as for enPantalla). Without a photo there
 // is no picture to show
 function botonesPantalla(x, base) {
-  const fotos = (x && fotosDe(x).length) || (base.fotos || []).length;
+  const fotos = (x && fotosDe(x).length) || fotosDe(base).length;
   const tog = (k, t, title) => h('button', { type: 'button', class: 'seg', 'aria-pressed': String(!!(x && x[k])), disabled: k === 'pi' && !fotos && !(x && x.pi) ? true : null,
     title: k === 'pi' && !fotos ? 'No tiene fotos' : title, onclick: async ev => {
       const b = ev.currentTarget, on = b.getAttribute('aria-pressed') !== 'true';

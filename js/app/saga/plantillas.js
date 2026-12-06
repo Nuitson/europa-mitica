@@ -58,7 +58,7 @@ function aBorrador(t) {
 }
 
 /* opts.destino: the editor that takes it (#pj-nuevo, or #pnj-nuevo for a non-player character); opts.sustituye: something is written
-   in the form already, and the template takes its place */
+   in the form already, and the template takes its place; opts.alElegir: called with the template chosen, before the editor opens */
 async function openPlantillas(opts) {
   if (!canWrite()) return;
   opts = opts || {};
@@ -78,6 +78,7 @@ async function openPlantillas(opts) {
     const d = aBorrador(t);
     try { sessionStorage.setItem('em-plantilla', JSON.stringify(d)); } catch (e) { toast('No se pudo preparar la plantilla.'); return; }
     close();
+    if (opts.alElegir) opts.alElegir(t);
     location.hash === destino ? window.dispatchEvent(new HashChangeEvent('hashchange')) : (location.hash = destino);
   }
 }

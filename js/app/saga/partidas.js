@@ -7,6 +7,9 @@
      dentro de la partida. Cada nota solo la cambia quien la escribió (o un máster).
    - Cada personaje, lugar, imagen o mapa tiene sus botones «Imagen» y «Nombre» para el modo presentación
      (saga/presentacion.js): lo que se activa sale en esa pantalla, sin pasar por la ventana flotante de los jugadores.
+   - Un personaje no jugador puede tener ficha (pj: personajes/{id}): «Crear un PNJ» y «Elegir una plantilla» abren el editor
+     de PNJ, que al guardarlo lo pone en la partida y vuelve a ella (creation/editor.js); también se añade uno que ya tiene
+     la saga. Su retrato va primero entre sus fotos.
    - Al terminarla, pasa al cronograma de la crónica (cronica/{id}) con su resumen y la imagen que se elija. */
 import { h } from '../base.js';
 import { zoomImg } from '../blocks.js';
@@ -29,10 +32,12 @@ function partidaDe(x) {
   x = x || {};
   const o = { n: txt(x.n) || 'Sin título', desc: txt(x.desc), estado: ESTADO_TXT[x.estado] ? x.estado : 'preparacion', autor: txt(x.autor), autorN: txt(x.autorN),
     ver: Array.isArray(x.ver) ? x.ver.map(String) : [], resumen: txt(x.resumen), notas: txt(x.notas), cro: txt(x.cro), creado: x.creado || 0, actualizado: x.actualizado || 0 };
-  SECC.forEach(([k]) => { o[k] = (Array.isArray(x[k]) ? x[k] : []).filter(e => e && e.id).map(e => ({ id: e.id, n: txt(e.n) || 'Sin nombre', sub: txt(e.sub), d: txt(e.d),
-    fotos: (e.fotos || []).filter(f => f && f.id).map(f => ({ id: f.id })) })); });
+  SECC.forEach(([k]) => { o[k] = (Array.isArray(x[k]) ? x[k] : []).filter(e => e && e.id).map(e => Object.assign({ id: e.id, n: txt(e.n) || 'Sin nombre', sub: txt(e.sub), d: txt(e.d),
+    fotos: (e.fotos || []).filter(f => f && f.id).map(f => ({ id: f.id })) }, k === 'pnj' && txt(e.pj) ? { pj: txt(e.pj) } : {})); });
   return o;
 }
+// a non-player character with a sheet: its portrait, if it has one
+const retratoDe = e => { const pj = e.pj && S.pj[e.pj]; return pj && pj.retrato && pj.retrato.id ? W().blobUrl(pj.retrato.id) : null; };
 const ORD = { curso: 0, preparacion: 1, terminada: 2 };
 const lista = () => Object.entries(S.par || {}).map(([id, x]) => Object.assign({ _id: id }, partidaDe(x)))
   .sort((a, b) => ORD[a.estado] - ORD[b.estado] || (b.actualizado || 0) - (a.actualizado || 0));
@@ -66,7 +71,7 @@ async function mostrar(pid, e, on, todo) {
   g.items = g.items.map(x => (es(x) ? Object.assign({}, x) : x));
   const x = g.items.find(es);
   if (on && x) x.ver = true;
-  else if (on) g.items.push({ id: nuevoId(), n: e.n, sub: e.sub, fotos: e.fotos, ver: true, par: pid, ref: e.id });
+  else if (on) g.items.push(Object.assign({ id: nuevoId(), n: e.n, sub: e.sub, fotos: e.fotos, ver: true, par: pid, ref: e.id }, e.pj ? { pj: e.pj } : {}));
   else if (x && !todo && (x.pi || x.pn)) x.ver = false;   // it stays on the screen of the presentation
   else g.items = g.items.filter(y => !es(y));
   return guarda(g, on ? e.n + ': lo ven los jugadores' : todo ? null : e.n + ' fuera de la ventana de los jugadores');
@@ -79,9 +84,28 @@ function sincroniza(pid, p) {
     const e = SECC.map(([k]) => (p[k] || []).find(y => y && y.id === x.ref)).find(Boolean);
     if (!e) return;
     const fotos = (e.fotos || []).filter(f => f && f.id).map(f => ({ id: f.id }));
-    if (x.n !== e.n || (x.sub || '') !== (e.sub || '') || JSON.stringify(x.fotos || []) !== JSON.stringify(fotos)) { x.n = e.n; x.sub = e.sub; x.fotos = fotos; cambia = true; }
+    if (x.n !== e.n || (x.sub || '') !== (e.sub || '') || JSON.stringify(x.fotos || []) !== JSON.stringify(fotos) || (x.pj || '') !== (e.pj || '')) {
+      x.n = e.n; x.sub = e.sub; x.fotos = fotos; if (e.pj) x.pj = e.pj; else delete x.pj; cambia = true;
+    }
   });
   if (cambia) guarda(g, null);
+}
+
+/* ---------- a PNJ made for a game: «Crear un PNJ» and «Elegir una plantilla» leave the game in this tab and open the PNJ
+   editor (#pnj-nuevo), which puts the new sheet in the game when it is saved (creation/editor.js). It lasts a few hours */
+const PNJ_PAR = 'em-pnj-partida';
+function pnjParaPartida(pid) { try { sessionStorage.setItem(PNJ_PAR, JSON.stringify({ id: pid, t: Date.now() })); } catch (e) { /* then a PNJ of the saga, without the game */ } }
+function olvidaPnjPartida() { try { sessionStorage.removeItem(PNJ_PAR); } catch (e) { /* nothing kept */ } }
+function partidaDelPnj() {
+  try { const o = JSON.parse(sessionStorage.getItem(PNJ_PAR) || 'null'); return o && o.id && S.par && S.par[o.id] && Date.now() - o.t < 6 * 3600e3 ? o.id : null; } catch (e) { return null; }
+}
+/* the PNJ just created (personajes/{pjId}) into the game's «Personajes no jugadores» */
+async function pnjEnPartida(pid, pjId, pj) {
+  olvidaPnjPartida();
+  if (!S.par || !S.par[pid]) return false;
+  const p = partidaDe(S.par[pid]);
+  if (!p.pnj.some(e => e.pj === pjId)) p.pnj.push({ id: nuevoId(), n: txt(pj.nombre) || 'Sin nombre', sub: txt(pj.concepto) || txt(pj.tipo), d: '', fotos: [], pj: pjId });
+  return guardaPar(pid, p, (txt(pj.nombre) || 'El PNJ') + ' en la partida «' + p.n + '»');
 }
 
 /* ---------- the players' notes on a part shown in the gallery (pnotas/{id}) */
@@ -223,14 +247,18 @@ function seccion(id, p, k, titulo, una, can) {
   const ul = h('ul', { class: 'par-ents' });
   L.forEach((e, i) => {
     const enGal = enGaleria(id, e), gal = !!enGal && enGal.ver !== false, notas = notasDe(id, e.id);
-    const fotos = h('div', { class: 'par-fotos' }, e.fotos.length ? e.fotos.map((f, j) => {
+    const propias = e.fotos.map((f, j) => {
       const src = fotoSrc(f.id);
       return h('span', { class: 'gal-f' }, [src ? zoomImg(h('img', { src: src, alt: e.n + (e.fotos.length > 1 ? ', foto ' + (j + 1) : ''), loading: 'lazy' }), src) : h('span', { class: 'gal-sin', text: '…' }),
         can ? h('button', { type: 'button', class: 'gal-fx', 'aria-label': 'Quitar la foto ' + (j + 1) + ' de ' + e.n, onclick: async () => {
           e.fotos = e.fotos.filter(y => y !== f);
           if (await guardaPar(id, p, 'Foto quitada')) borraFotos([f]);
         } }, '×') : null]);
-    }) : [h('span', { class: 'gal-sin', text: 'Sin fotos' })]);
+    });
+    // the portrait of its sheet goes first (it is changed in the sheet)
+    const ret = retratoDe(e);
+    if (ret) propias.unshift(h('span', { class: 'gal-f' }, zoomImg(h('img', { src: ret, alt: 'Retrato de ' + e.n, loading: 'lazy' }), ret)));
+    const fotos = h('div', { class: 'par-fotos' }, propias.length ? propias : [h('span', { class: 'gal-sin', text: 'Sin fotos' })]);
     const nIn = h('input', { type: 'text', value: e.n, maxlength: '100', 'aria-label': 'Nombre', class: 'gal-n', disabled: can ? null : true });
     const sIn = h('input', { type: 'text', value: e.sub, maxlength: '140', 'aria-label': 'Quién es o qué es', placeholder: k === 'pnj' ? 'Quién es' : 'Qué es', class: 'gal-sub', disabled: can ? null : true });
     const dIn = h('textarea', { rows: 2, maxlength: '4000', 'aria-label': 'Notas de ' + e.n, placeholder: 'Para el máster: lo que sabe, lo que quiere, lo que esconde…', disabled: can ? null : true }, e.d);
@@ -241,7 +269,8 @@ function seccion(id, p, k, titulo, una, can) {
     mas.addEventListener('change', async () => { const n = await subirFotos([...(mas.files || [])], e); mas.value = ''; if (n) guardaPar(id, p, n + (n === 1 ? ' foto añadida' : ' fotos añadidas')); });
     const pantalla = !!enGal && !!(enGal.pi || enGal.pn);
     ul.appendChild(h('li', { class: 'par-ent' + (gal ? ' visible' : '') + (pantalla ? ' en-pantalla' : '') }, [fotos, h('div', { class: 'gal-b' }, [nIn, sIn, dIn,
-      can ? botonesPantalla(enGal, { par: id, ref: e.id, n: e.n, sub: e.sub, fotos: e.fotos }) : null,
+      e.pj ? (S.pj[e.pj] ? h('a', { class: 'lnk par-ficha', href: '#pj--' + e.pj, text: 'Ver su ficha' }) : h('small', { class: 'fh', text: 'Su ficha ya no está en la saga.' })) : null,
+      can ? botonesPantalla(enGal, { par: id, ref: e.id, n: e.n, sub: e.sub, fotos: e.fotos, pj: e.pj }) : null,
       can ? h('div', { class: 'gal-ctl' }, [
         h('button', { type: 'button', class: gal ? 'btn ghost' : 'btn', onclick: ev => { ev.currentTarget.disabled = true; mostrar(id, e, !gal); } }, gal ? 'Quitar de la galería' : 'Mostrar a los jugadores'),
         h('label', { class: 'lnk gal-mas' }, [document.createTextNode('Añadir fotos'), mas]),
@@ -253,6 +282,28 @@ function seccion(id, p, k, titulo, una, can) {
       notas.length ? h('details', { class: 'pn-box' }, [h('summary', { text: 'Notas de los jugadores · ' + notas.length }), h('ul', { class: 'pn-list' }, notas.map(x => notaLi(x, can)))]) : null])]));
   });
   if (L.length) sec.appendChild(ul);
+  // a non-player character with a sheet: a new one (blank, or one of the book's characters) or one the saga already has
+  if (can && k === 'pnj') {
+    const ya = new Set(L.map(e => e.pj).filter(Boolean));
+    const otros = Object.keys(S.pj || {}).filter(pj => S.pj[pj] && (S.pj[pj].pnj || S.pj[pj].tipo === 'Criatura') && !ya.has(pj))
+      .sort((a, b) => String(S.pj[a].nombre || '').localeCompare(String(S.pj[b].nombre || ''), 'es'));
+    const fila = [h('button', { type: 'button', class: 'btn', onclick: () => { pnjParaPartida(id); location.hash = '#pnj-nuevo'; } }, 'Crear un PNJ'),
+      h('button', { type: 'button', class: 'btn ghost', onclick: () => import('./plantillas.js').then(m => m.openPlantillas({ destino: '#pnj-nuevo', alElegir: () => pnjParaPartida(id) })) }, 'Elegir una plantilla')];
+    if (otros.length) {
+      const pSel = h('select', { 'aria-label': 'Un PNJ de la saga' }, [h('option', { value: '', text: 'Un PNJ de la saga…' })]
+        .concat(otros.map(pj => h('option', { value: pj, text: (S.pj[pj].nombre || 'Sin nombre') + (S.pj[pj].tipo ? ' · ' + S.pj[pj].tipo : '') }))));
+      const pAdd = h('button', { type: 'button', class: 'btn ghost', onclick: async () => {
+        const pj = S.pj[pSel.value];
+        if (!pj) { pSel.focus(); return; }
+        pAdd.disabled = true;
+        p.pnj.push({ id: nuevoId(), n: txt(pj.nombre) || 'Sin nombre', sub: txt(pj.concepto) || txt(pj.tipo), d: '', fotos: [], pj: pSel.value });
+        if (!(await guardaPar(id, p, (txt(pj.nombre) || 'El PNJ') + ' en la partida'))) pAdd.disabled = false;
+      } }, 'Añadirlo');
+      fila.push(pSel, pAdd);
+    }
+    sec.appendChild(h('div', { class: 'gal-row par-pnj' }, fila));
+    sec.appendChild(h('p', { class: 'fh', text: 'Con ficha: «Crear un PNJ» abre el editor de PNJ en blanco y «Elegir una plantilla», con un personaje del libro ya hecho; al guardarlo vuelve aquí.' + (otros.length ? ' También puedes traer uno que ya tiene la saga.' : '') + ' Abajo, uno sin ficha, solo con su nombre y sus fotos.' }));
+  }
   if (can) {
     const n = h('input', { type: 'text', maxlength: '100', 'aria-label': 'Nombre del nuevo ' + una, placeholder: k === 'pnj' ? 'Nombre: el barón de Jaca…' : k === 'lugares' ? 'Nombre: la posada del Puente…' : 'Nombre' });
     const s = h('input', { type: 'text', maxlength: '140', 'aria-label': 'Quién o qué es', placeholder: k === 'pnj' ? 'Quién es (opcional)' : 'Qué es (opcional)' });
@@ -305,4 +356,4 @@ function openTerminar(id) {
   });
 }
 
-export { fotoUsada, notasDe, openNotas, viewPartida, viewPartidas };
+export { fotoUsada, notasDe, olvidaPnjPartida, openNotas, partidaDelPnj, pnjEnPartida, viewPartida, viewPartidas };

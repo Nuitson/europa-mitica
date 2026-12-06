@@ -1513,6 +1513,8 @@ button.eq-cell:hover { border-color: var(--gold); }
 .par-ent textarea { width: 100%; }
 .par-fotos { display: flex; flex-wrap: wrap; gap: 6px; }
 .par-add input[type=file] { flex: 1 1 200px; }
+.par-ficha { justify-self: start; }
+.par-pnj + .fh { margin: 0 0 4px; }
 .par-txt { margin: 0 0 20px; }
 .par-txt textarea { width: 100%; }
 .par-prev img { max-width: 100%; max-height: 220px; border-radius: 8px; border: 1px solid var(--rule); }

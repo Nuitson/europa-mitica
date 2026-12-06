@@ -78,6 +78,14 @@ function viewEditor(id, override, opts) {
     h('span', { class: 'fh', text: 'Grogs, compañeros y un magus de cada Casa, del libro básico.' })]));
   const f = h('form', { class: 'pj-form fx', id: 'pj-form', novalidate: true });
   f.addEventListener('submit', ev => ev.preventDefault());
+  // a PNJ asked for from a game goes into it when it is saved (saga/partidas.js)
+  if (!orig && esPnj) import('../saga/partidas.js').then(m => {
+    const par = m.partidaDelPnj();
+    if (!par || !f.isConnected) return;
+    const nota = h('p', { class: 'note' }, ['Al guardarlo, entra en «Personajes no jugadores» de la partida «' + (S.par[par].n || 'Sin título') + '». ',
+      h('button', { type: 'button', class: 'lnk', onclick: () => { m.olvidaPnjPartida(); nota.remove(); } }, 'No añadirlo a la partida')]);
+    f.before(nota);
+  });
   const meta = {};
   const sec = (t, kids, key) => { const m = key ? h('span', { class: 'sec-meta', id: 'sm-' + key }) : null; if (m) meta[key] = m; return h('section', { class: 'fs', id: key ? 'fs-' + key : null }, [h('h3', null, [document.createTextNode(t), m])].concat(kids)); };
   // datos
@@ -849,6 +857,11 @@ function viewEditor(id, override, opts) {
     if (ok) {
       if (!orig && !esPnj) store(DRAFT_KEY, null);
       localPut('pj', pid, out);
+      // a PNJ asked for from a game goes into it, and the master goes back to the game (saga/partidas.js)
+      if (!orig && esPnj) {
+        const m = await import('../saga/partidas.js'), par = m.partidaDelPnj();
+        if (par && await m.pnjEnPartida(par, pid, out)) { location.hash = '#master--galeria--' + par; return; }
+      }
       location.hash = '#pj--' + pid;
     }
   });
