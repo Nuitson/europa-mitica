@@ -7,11 +7,12 @@
 import { ARTS_F, fmt, h } from '../base.js';
 import { CHARS, S } from './state.js';
 import { dbWrite, field, inp, localPut, openModal, sel, stamp, toast } from './core.js';
-import { auraNow, auraTxt, canWrite, newId, numv, saveHurt, sgn } from './rules.js';
+import { auraNow, auraTxt, canWrite, newId, numv, realmMod, saveHurt, sgn } from './rules.js';
 import { resistencias } from './resistencia.js';
 import { destello } from '../efectos.js';
 import { confianzaDe, FEROCIDAD } from './bestiarioregla.js';
 import { recuperacionM, tiempoTxt } from './criaturaregla.js';
+import { recuperacionF } from './criaturareglaf.js';
 
 const REINOS = [['', 'Mundana (sin Poder)'], ['magica', 'Mágica'], ['divina', 'Divina'], ['feerica', 'Feérica'], ['infernal', 'Infernal']];
 const REINO_NOM = { magica: 'Mágico', divina: 'Divino', feerica: 'Feérico', infernal: 'Infernal' };
@@ -40,6 +41,12 @@ const recupera = (poder, horas, completa) => Math.floor(numv(poder) * numv(horas
    Aura − Poder / 5), en la mitad de tiempo con Recuperación Mejorada, y con Poder Temporal solo en una estación, en un aura Mágica
    de al menos su Poder entre 5. Devuelve las horas para recuperarla toda (0: no la recupera descansando aquí) y la explicación. */
 function recuperacionDe(c, poder, aura) {
+  /* «Reinos de Poder: Feérico»: un día; Recuperación Rápida, 6 horas; Lenta, un punto al día; La recuperación requiere vitalidad, cada 8 horas
+     tantos puntos como el aura de la escena con la Tabla de Interacción de Reinos (1 como poco) */
+  if (c.crea && c.crea.reino === 'feerica') {
+    const r = recuperacionF(c.crea.vf, poder, aura && aura.tipo ? realmMod(aura.tipo, aura.nivel, 'feerica') : 0);
+    return { horas: r.horas, txt: 'Reinos de Poder: Feérico. ' + r.txt };
+  }
   const cr = c.crea && c.crea.reino === 'magica' ? c.crea : null;
   if (!cr) return null;
   const cual = cr.cual || [], magica = aura.tipo === 'magica' ? numv(aura.nivel) : 0;
@@ -94,7 +101,7 @@ function pjCriatura(content, pj, id, ayuda) {
       const horas = inp('1', () => {}, { type: 'number', inputmode: 'numeric', min: '0', style: 'width:5em', 'aria-label': 'Horas de descanso' });
       const ponla = n => { saveHurt(id, { reserva: Math.max(0, Math.min(poder, n)) }); dibujaReserva(); };
       res_.push(h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Pasan ', horas, ' horas']),
-        h('button', { type: 'button', class: 'btn ghost', onclick: () => { const g = recupera(poder, horas.value, completa); ponla(reservaDe(S.pj[id] || pj) + g); toast(completa ? 'Recupera ' + g + (g === 1 ? ' punto' : ' puntos') + ' de Poder.' : 'Aquí no recupera Poder descansando (Poder Temporal).'); } }, 'Descansar'),
+        h('button', { type: 'button', class: 'btn ghost', onclick: () => { const g = completa ? recupera(poder, horas.value, completa) : 0; ponla(reservaDe(S.pj[id] || pj) + g); toast(completa ? 'Recupera ' + g + (g === 1 ? ' punto' : ' puntos') + ' de Poder.' : 'Aquí no recupera Poder descansando (Poder Temporal).'); } }, 'Descansar'),
         h('button', { type: 'button', class: 'btn ghost', onclick: () => { const r0 = reservaDe(S.pj[id] || pj), g = completa ? recupera(poder, 24, completa) : 0; ponla(r0 + g); toast(r0 + g >= poder ? 'Reserva de Poder al máximo (un día entero).' : completa ? 'En un día recupera ' + g + (g === 1 ? ' punto' : ' puntos') + ' de Poder.' : 'Aquí no recupera Poder descansando (Poder Temporal).'); } }, 'Pasa un día')]));
       res_.push(h('p', { class: 'fh', text: rec ? rec.txt : 'La mayoría de las veces, la Reserva de Poder se recupera (hasta alcanzar la Puntuación de Poder) en el transcurso de un día. A menos que se indique lo contrario, la Reserva se va recuperando a un ritmo constante, de forma que una criatura que tenga una Puntuación de Poder de 25 ganará un punto cuando pase algo menos de una hora. Si la reserva de la criatura se recupera de distinta forma, se indicará en su descripción.' }));
     }
@@ -158,8 +165,9 @@ function openCriatura(id, base) {
   // step by step with the rules of its realm (Reinos de Poder); the result replaces what is written, and the creation stays with the creature
   const conReglas = reino => import('./criaturaasist.js').then(m => m.openCreacion(reino, c.crea && c.crea.reino === reino ? c.crea : null, { nombre: d.nombre, concepto: d.concepto },
     res => { close(); openCriatura(id, Object.assign({}, res, { c: Object.assign({}, c, res.c) })); }));
-  body.push(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => conReglas('magica') }, c.crea && c.crea.reino === 'magica' ? 'Rehacer con las reglas del Reino Mágico' : 'Crear con las reglas del Reino Mágico'),
-    h('span', { class: 'fh', text: 'Paso a paso, como en «Reinos de Poder: La Magia»: Poder según su papel, Cualidades e Inferioridades, poderes con su coste, Iniciativa y Penetración, y los toques finales.' })]));
+  const conReino = (reino, nom) => h('button', { type: 'button', class: 'btn ghost', onclick: () => conReglas(reino) }, (c.crea && c.crea.reino === reino ? 'Rehacer' : 'Crear') + ' con las reglas del ' + nom);
+  body.push(h('div', { class: 'actions' }, [conReino('magica', 'Reino Mágico'), conReino('feerica', 'Reino Feérico'),
+    h('span', { class: 'fh', text: 'Paso a paso, como en «Reinos de Poder»: su Poder, sus Cualidades o Virtudes y Defectos, sus poderes con su coste, Iniciativa y Penetración, y los toques finales.' })]));
   body.push(field('Nombre', inp(d.nombre, v => { d.nombre = v; }, { placeholder: 'Lobo mágico, Lord Marsyne…' })));
   body.push(field('En una frase', inp(d.concepto, v => { d.concepto = v; }, { placeholder: 'Qué es y qué papel juega' })));
   body.push(h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Reino ', sel(REINOS, c.reino || '', v => { c.reino = v; })]), h('label', { class: 'fh' }, ['Poder ', num(() => c.poder, v => { c.poder = v; }, 'Poder')]),

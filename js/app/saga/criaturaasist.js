@@ -1,7 +1,9 @@
-/* Crear una criatura paso a paso con las reglas de su reino. Reino Mágico: «Reinos de Poder: La Magia», cap. IV «Creación de
-   Personajes Mágicos», en cinco pasos (Concepto, Estación y Habilidades, Poder y Cualidades, Poderes, Toques finales) con una
-   comprobación de lo que no cuadra. Las reglas están en criaturaregla.js y los textos del libro en criaturadatos.js. Al terminar,
-   lo creado pasa a la ficha de la criatura (criaturas.js), que guarda la creación (criatura.crea) para poder rehacerla. */
+/* Crear una criatura paso a paso con las reglas de su reino, en cinco pasos y con una comprobación de lo que no cuadra. Esta ventana es
+   la de todos los reinos (pestañas, controles, comprobación); cada reino pone sus pasos:
+   - Reino Mágico (aquí): «Reinos de Poder: La Magia», cap. IV «Creación de Personajes Mágicos» (Concepto, Estación y Habilidades, Poder
+     y Cualidades, Poderes, Toques finales); reglas en criaturaregla.js y textos del libro en criaturadatos.js.
+   - Reino Feérico: «Reinos de Poder: Feérico», cap. III, en criaturaasistf.js (reglas en criaturareglaf.js, textos en criaturadatosf.js).
+   Al terminar, lo creado pasa a la ficha de la criatura (criaturas.js), que guarda la creación (criatura.crea) para poder rehacerla. */
 import { ARTS_F, h } from '../base.js';
 import { CHARS } from './state.js';
 import { field, inp, openModal, sel, toast } from './core.js';
@@ -10,6 +12,8 @@ import { ARMAS_NOMBRES, ataqueNatural, EJEMPLOS_TAMANO } from './bestiarioregla.
 import { heridasTxt } from './criaturas.js';
 import * as R from './criaturaregla.js';
 import { CUALIDADES_M, ESTATUS_M, PODERES_HAB_M, TIPOS_M } from './criaturadatos.js';
+import { LISTAS_F, nuevaF } from './criaturareglaf.js';
+import { reinoF } from './criaturaasistf.js';
 
 const ABR = { Inteligencia: 'Int', Percepción: 'Per', Presencia: 'Pre', Comunicación: 'Com', Fuerza: 'Fue', Vitalidad: 'Vit', Destreza: 'Des', Rapidez: 'Rap' };
 const nota = t => h('p', { class: 'fh', text: t });
@@ -24,21 +28,25 @@ const mini = (cab, filas, titulo) => h('div', { class: 'tw' }, h('table', { clas
 const tablaTam = (tabla, mas) => mini(['Tamaño actual', 'Tamaño', 'Fuerza', 'Rapidez'], tabla.map(([t, d]) => [t, (mas ? '+' : '−') + d, (mas ? '+' : '−') + 2 * d, (mas ? '−' : '+') + d]), mas ? 'Gigantesco' : 'Minúsculo');
 const dato = v => (v == null ? 'n/a' : sgn(v));
 
-/* reino: 'magica'; cr0: la creación guardada de la criatura (para rehacerla) o nada; pista: { nombre, concepto } de la ficha a medias;
-   alTerminar(base): recibe la criatura hecha, en la forma de las plantillas ({ origen, nombre, concepto, tam, car, c }) */
+/* lo que empieza una creación de cada reino: la creación vacía y sus listas */
+const INICIO = { magica: { nueva: R.nuevaM, listas: ['vd', 'hab', 'cual', 'poderes', 'rasgos', 'armas'] }, feerica: { nueva: nuevaF, listas: LISTAS_F } };
+
+/* reino: 'magica' o 'feerica'; cr0: la creación guardada de la criatura (para rehacerla) o nada; pista: { nombre, concepto } de la ficha a
+   medias; alTerminar(base): recibe la criatura hecha, en la forma de las plantillas ({ origen, nombre, concepto, tam, car, c }) */
 function openCreacion(reino, cr0, pista, alTerminar) {
-  if (reino !== 'magica') { toast('La creación con las reglas de ese reino todavía no está.'); return; }
-  const cr = Object.assign(R.nuevaM(), cr0 ? copia(cr0) : {}, cr0 ? {} : { nombre: limpio((pista || {}).nombre), concepto: limpio((pista || {}).concepto) });
+  const ini = INICIO[reino];
+  if (!ini) { toast('La creación con las reglas de ese reino todavía no está.'); return; }
+  const cr = Object.assign(ini.nueva(), cr0 ? copia(cr0) : {}, cr0 ? {} : { nombre: limpio((pista || {}).nombre), concepto: limpio((pista || {}).concepto) });
   ['car'].forEach(k => { if (!cr[k] || typeof cr[k] !== 'object') cr[k] = {}; });
-  ['vd', 'hab', 'cual', 'poderes', 'rasgos', 'armas'].forEach(k => { if (!Array.isArray(cr[k])) cr[k] = []; });
-  let K = R.calculaM(cr, CHARS), cambiado = false, vivos = [], armado = false, actual = 'concepto';
+  ini.listas.forEach(k => { if (!Array.isArray(cr[k])) cr[k] = []; });
+  /* def: los pasos y las reglas del reino ({ calcula, paneles, resumen, aFicha, titulo, fuente }) */
+  let def = null, PAN = [], K = null, cambiado = false, vivos = [], armado = false, actual = 'concepto';
   const comprobacion = h('div', { class: 'note', 'aria-live': 'polite' });
   const pasar = h('button', { type: 'button', class: 'btn' }, 'Pasar a la ficha');
   function refresca() {
-    K = R.calculaM(cr, CHARS);
+    K = def.calcula(cr);
     vivos.forEach(f => f());
-    const res = 'Poder ' + K.poder + (cr.forma ? ' (' + cr.forma + ')' : '') + ' · Cualidades: ' + K.gasto + ' de ' + K.puntos + ' puntos · Experiencia: ' + K.xpGasto + ' de ' + K.xp + ' · Maestría: ' + K.maeGasto + ' de ' + K.maeTotal;
-    comprobacion.replaceChildren(h('p', null, [h('b', { text: res })]), K.avisos.length ? h('ul', { class: 'ef-list' }, K.avisos.map(a => h('li', { text: a }))) : h('p', { text: 'Todo cuadra con las reglas del libro.' }));
+    comprobacion.replaceChildren(h('p', null, [h('b', { text: def.resumen(K) })]), K.avisos.length ? h('ul', { class: 'ef-list' }, K.avisos.map(a => h('li', { text: a }))) : h('p', { text: 'Todo cuadra con las reglas del libro.' }));
     if (armado) { armado = false; pasar.textContent = 'Pasar a la ficha'; }
   }
   /* un texto o unos nodos que se rehacen cada vez que cambia algo */
@@ -68,7 +76,6 @@ function openCreacion(reino, cr0, pista, alTerminar) {
     dib();
     return [cuerpo, h('button', { type: 'button', class: 'lnk', onclick: () => { arr.push(Object.assign({}, vacio)); cambiado = true; dib(); refresca(); } }, '+ Añadir')];
   };
-  const PAN = [['concepto', 'Concepto', pConcepto], ['estacion', 'Estación y Habilidades', pEstacion], ['poder', 'Poder y Cualidades', pPoder], ['poderes', 'Poderes', pPoderes], ['final', 'Toques finales', pFinal]];
   const sig = k => { const p = PAN.find(x => x[0] === k); return h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => show(k) }, 'Siguiente: ' + p[1])]); };
   const zona = h('div', { class: 'mg-panel' }), tabs = h('div', { class: 'cg-tools', role: 'group', 'aria-label': 'Pasos de la creación' });
   function show(k) {
@@ -78,8 +85,17 @@ function openCreacion(reino, cr0, pista, alTerminar) {
     zona.replaceChildren((PAN.find(p => p[0] === k) || PAN[0])[2]());
     refresca();
   }
-  PAN.forEach((p, i) => tabs.appendChild(h('button', { type: 'button', class: 'seg', 'data-k': p[0], onclick: () => show(p[0]) }, (i + 1) + '. ' + p[1])));
   const abr = k => (k === 'Inteligencia' && !cr.intel ? 'Ast' : ABR[k]);
+  /* lo que necesitan los pasos de otro reino */
+  const ctx = { cr: cr, K: () => K, vivo: vivo, marca: marca, numero: numero, texto: texto, area: area, lab: lab, bloque: bloque, lista: lista, casilla: casilla, filas: filas,
+    sig: sig, show: show, refresca: refresca, sucio: () => { cambiado = true; }, registra: f => { vivos.push(f); f(); } };
+  def = reino === 'feerica' ? reinoF(ctx) : {
+    calcula: c => R.calculaM(c, CHARS), aFicha: aFicha, fuente: FUENTE_M, titulo: rehacer => (rehacer ? 'Rehacer criatura mágica' : 'Crear criatura mágica'),
+    resumen: K => 'Poder ' + K.poder + (cr.forma ? ' (' + cr.forma + ')' : '') + ' · Cualidades: ' + K.gasto + ' de ' + K.puntos + ' puntos · Experiencia: ' + K.xpGasto + ' de ' + K.xp + ' · Maestría: ' + K.maeGasto + ' de ' + K.maeTotal,
+    paneles: [['concepto', 'Concepto', pConcepto], ['estacion', 'Estación y Habilidades', pEstacion], ['poder', 'Poder y Cualidades', pPoder], ['poderes', 'Poderes', pPoderes], ['final', 'Toques finales', pFinal]] };
+  PAN = def.paneles;
+  K = def.calcula(cr);
+  PAN.forEach((p, i) => tabs.appendChild(h('button', { type: 'button', class: 'seg', 'data-k': p[0], onclick: () => show(p[0]) }, (i + 1) + '. ' + p[1])));
 
   /* ---------------------------------------------------------------- 1. Concepto */
   function pConcepto() {
@@ -268,13 +284,13 @@ function openCreacion(reino, cr0, pista, alTerminar) {
   }
 
   pasar.addEventListener('click', () => {
-    K = R.calculaM(cr, CHARS);
+    K = def.calcula(cr);
     if (!limpio(cr.nombre)) { toast('Ponle un nombre (en Concepto).'); show('concepto'); return; }
     if (K.avisos.length && !armado) { armado = true; pasar.textContent = 'Pasar aunque no cuadre (' + K.avisos.length + (K.avisos.length === 1 ? ' aviso)' : ' avisos)'); toast('Hay cosas que no cuadran con las reglas: míralas en la comprobación.'); return; }
-    cambiado = false; close(); alTerminar(aFicha());
+    cambiado = false; close(); alTerminar(def.aFicha());
   });
-  const pie = h('p', { class: 'fh', text: FUENTE_M });
-  const close = openModal(cr0 ? 'Rehacer criatura mágica' : 'Crear criatura mágica', [tabs, zona, comprobacion, pie], [pasar, h('button', { type: 'button', class: 'btn ghost', onclick: () => close.ask() }, 'Cancelar')],
+  const pie = h('p', { class: 'fh', text: def.fuente });
+  const close = openModal(def.titulo(!!cr0), [tabs, zona, comprobacion, pie], [pasar, h('button', { type: 'button', class: 'btn ghost', onclick: () => close.ask() }, 'Cancelar')],
     () => (cambiado ? 'La creación está a medias: si cierras, se pierde.' : ''));
   const card = [...document.querySelectorAll('.modal-card')].pop(); if (card) card.classList.add('env-card');
   show('concepto');
