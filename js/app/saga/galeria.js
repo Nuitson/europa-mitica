@@ -1,7 +1,8 @@
 /* La galería de la sesión: el máster pone en ella los personajes (y lugares) que salen en la sesión de juego, cada uno con
    su nombre y sus fotos, y decide cuáles ven los jugadores. Se guarda en saga/estado → galeria; las fotos, como los
    retratos (retratos/{id}).
-   - El máster la lleva en su pantalla, pestaña «Galería de la sesión», que puede abrir en otra ventana del navegador.
+   - El máster la lleva en su pantalla, en la pestaña «Sesión» (con el aura y la fecha de la escena), que puede abrir en
+     otra ventana del navegador.
    - Todos la ven en una ventana flotante sobre la página: se mueve arrastrando su cabecera, cambia de tamaño desde la
      esquina y se oculta en una pestañita; cuando el máster cambia algo, la pestañita avisa. El sitio y el tamaño los
      recuerda cada navegador. Los cambios llegan con la sincronización de la saga (cada pocos segundos).

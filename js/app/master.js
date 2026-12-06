@@ -23,22 +23,29 @@ import { openSesionConfianza } from './saga/confianza.js';
    de todas las fichas según la tabla de interacción de reinos de ArM5 (cap. 12, «Realms»): para la magia hermética,
    aura mágica ×1, feérica ×½ (redondeando hacia arriba), divina ×−3 e infernal ×−1, y en un aura de otro reino un dado de
    pifia más por cada punto de aura. El laboratorio sigue usando el aura de la alianza. Un desplegable muestra los rasgos
-   de personalidad, virtudes y defectos de cualquier personaje, y sus hechizos con el aura elegida. */
+   de personalidad, virtudes y defectos de cualquier personaje, y sus hechizos con el aura elegida.
+   La pestaña «Sesión» lo junta todo en una página: el aura y la fecha de la escena, la galería de la sesión con sus
+   partidas (saga/galeria.js, saga/partidas.js) y los personajes. */
 const MST = { tipo: null, nivel: null, lugar: null, redraw: null };
 
-const M_TABS = [['escena', 'Escena'], ['galeria', 'Galería de la sesión'], ['tribunales', 'Tribunales'], ['formulas', 'Fórmulas'], ['tablas', 'Tablas'], ['libros', 'Libros', 'dev']];
+const M_TABS = [['escena', 'Sesión'], ['tribunales', 'Tribunales'], ['formulas', 'Fórmulas'], ['tablas', 'Tablas'], ['libros', 'Libros', 'dev']];
 /* «dev»: only for the developers of the web (accounts with the administrator level) */
 const isDev = () => !!(window.EM_WEB && window.EM_WEB.user && window.EM_WEB.user.admin);
 const mTabs = () => M_TABS.filter(t => t[2] !== 'dev' || isDev());
+// until when the «Sesión» page keeps going to its gallery (coming back from a game); scrolling or a key stops it
+let IR_GAL = 0;
+['wheel', 'touchstart', 'keydown'].forEach(t => window.addEventListener(t, () => { IR_GAL = 0; }, { passive: true }));
 
-/* sub: what comes after the tab in the address (#master--galeria--{partida}) */
+/* sub: what comes after the tab in the address. The scene and the session's gallery are one tab («Sesión», #master):
+   #master--galeria is that page at its gallery, and #master--galeria--{partida} one of its games */
 function viewMaster(tab, sub) {
   page.innerHTML = '';
   MST.redraw = null; MST.drawAura = null;
   page.appendChild(sagaCrumbs([['Pantalla del máster', null]]));
   page.appendChild(h('h1', { class: 'doc-title', text: 'Pantalla del máster' }));
   document.title = 'Pantalla del máster — Europa Mítica';
-  const cur = mTabs().some(t => t[0] === tab) ? tab : 'escena';
+  const gal = tab === 'galeria';
+  const cur = gal ? 'escena' : mTabs().some(t => t[0] === tab) ? tab : 'escena';
   if (S.owner === true) {
     const tabs = h('div', { class: 'tabs', role: 'navigation', 'aria-label': 'Pestañas de la pantalla del máster' },
       mTabs().map(([k, t]) => h('a', { class: 'tab', href: k === 'escena' ? '#master' : '#master--' + k, 'aria-current': k === cur ? 'page' : null,
@@ -56,17 +63,33 @@ function viewMaster(tab, sub) {
   // the rituals the players picked, waiting for approval (saga/rituales.js)
   const rit = ritualesSec();
   if (rit) content.appendChild(rit);
-  if (cur === 'galeria') { viewGaleria(content, sub); return; }
+  if (gal && sub) { viewGaleria(content, sub); return; }   // one game (saga/partidas.js)
   if (cur === 'libros') { content.appendChild(masterLibros()); return; }
   if (cur === 'tribunales') { content.appendChild(masterTribunales()); return; }
   if (cur === 'formulas') { content.appendChild(masterFormulas()); return; }
   if (cur === 'tablas') { content.appendChild(masterTablas()); return; }
-  content.appendChild(h('p', { class: 'doc-blurb', text: 'Elige el aura de la escena: al aplicarla cambian los totales de lanzamiento de todas las fichas. Debajo, cualquier personaje con sus rasgos de personalidad, virtudes y defectos.' }));
+  content.appendChild(h('p', { class: 'doc-blurb', text: 'La sesión de juego en una página: arriba, el aura de la escena (al aplicarla cambian los totales de lanzamiento de todas las fichas) y la fecha con su cielo; luego, la galería de la sesión, con las partidas y lo que ven los jugadores; y debajo, cualquier personaje con sus rasgos de personalidad, virtudes y defectos.' }));
   content.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => window.print() }, 'Imprimir la pantalla'),
     canWrite() ? h('button', { type: 'button', class: 'btn ghost', onclick: () => openSesionConfianza() }, 'Puntos de Confianza de la sesión') : null]));
   // the scene's aura on the left, the day and its sky on the right; each folds away
   content.appendChild(h('div', { class: 'm-duo' }, [foldable(masterAura(), 'aura'), foldable(masterFecha(), 'fecha')]));
+  // the session's gallery: what the players see, the presentation and the games (saga/galeria.js)
+  const galSec = h('section', { class: 'm-sec m-gal', 'aria-labelledby': 'm-gal-h' }, [h('h2', { class: 'm-h', id: 'm-gal-h', text: 'Galería de la sesión' })]);
+  viewGaleria(galSec);
+  content.appendChild(foldable(galSec, 'galeria'));
   content.appendChild(masterPjs());
+  // coming back from a game (#master--galeria): the page opens at the gallery, and stays there while the saga's data
+  // arrive and draw it again (a few seconds), unless the master scrolls first. The address becomes #master
+  if (gal) {
+    history.replaceState(null, '', '#master');
+    IR_GAL = Date.now() + 3000;
+    if (galSec.classList.contains('folded')) galSec.querySelector('.m-fold-btn').click();
+  }
+  if (IR_GAL > Date.now()) {
+    const ir = () => { const s = document.querySelector('.m-gal'); if (s && IR_GAL > Date.now()) s.scrollIntoView({ block: 'start' }); };
+    queueMicrotask(ir);   // after the router's own scroll to the top
+    requestAnimationFrame(() => requestAnimationFrame(ir));   // after it puts back where a page drawn again was
+  }
 }
 
 /* ---------- OPCIONES: lo que se ajusta de la saga y casi nunca cambia (solo el máster): sus miembros, la invitación y las copias de
