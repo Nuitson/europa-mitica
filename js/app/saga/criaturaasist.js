@@ -3,6 +3,8 @@
    - Reino Mágico (aquí): «Reinos de Poder: La Magia», cap. IV «Creación de Personajes Mágicos» (Concepto, Estación y Habilidades, Poder
      y Cualidades, Poderes, Toques finales); reglas en criaturaregla.js y textos del libro en criaturadatos.js.
    - Reino Feérico: «Reinos de Poder: Feérico», cap. III, en criaturaasistf.js (reglas en criaturareglaf.js, textos en criaturadatosf.js).
+   - Reino Infernal: «Realms of Power: The Infernal», caps. IV (demonios y fantasmas infernales) y VIII (bestias corruptas), en
+     criaturaasisti.js (reglas y textos en criaturareglai.js).
    Al terminar, lo creado pasa a la ficha de la criatura (criaturas.js), que guarda la creación (criatura.crea) para poder rehacerla. */
 import { ARTS_F, h } from '../base.js';
 import { CHARS } from './state.js';
@@ -14,6 +16,8 @@ import * as R from './criaturaregla.js';
 import { CUALIDADES_M, ESTATUS_M, PODERES_HAB_M, TIPOS_M } from './criaturadatos.js';
 import { LISTAS_F, nuevaF } from './criaturareglaf.js';
 import { reinoF } from './criaturaasistf.js';
+import { LISTAS_I, nuevaI } from './criaturareglai.js';
+import { reinoI } from './criaturaasisti.js';
 
 const ABR = { Inteligencia: 'Int', Percepción: 'Per', Presencia: 'Pre', Comunicación: 'Com', Fuerza: 'Fue', Vitalidad: 'Vit', Destreza: 'Des', Rapidez: 'Rap' };
 const nota = t => h('p', { class: 'fh', text: t });
@@ -29,10 +33,11 @@ const tablaTam = (tabla, mas) => mini(['Tamaño actual', 'Tamaño', 'Fuerza', 'R
 const dato = v => (v == null ? 'n/a' : sgn(v));
 
 /* lo que empieza una creación de cada reino: la creación vacía y sus listas */
-const INICIO = { magica: { nueva: R.nuevaM, listas: ['vd', 'hab', 'cual', 'poderes', 'rasgos', 'armas'] }, feerica: { nueva: nuevaF, listas: LISTAS_F } };
+const INICIO = { magica: { nueva: R.nuevaM, listas: ['vd', 'hab', 'cual', 'poderes', 'rasgos', 'armas'] }, feerica: { nueva: nuevaF, listas: LISTAS_F }, infernal: { nueva: nuevaI, listas: LISTAS_I } };
 
-/* reino: 'magica' o 'feerica'; cr0: la creación guardada de la criatura (para rehacerla) o nada; pista: { nombre, concepto } de la ficha a
-   medias; alTerminar(base): recibe la criatura hecha, en la forma de las plantillas ({ origen, nombre, concepto, tam, car, c }) */
+/* reino: 'magica', 'feerica' o 'infernal'; cr0: la creación guardada de la criatura (para rehacerla) o nada; pista: lo que ya tiene la ficha
+   ({ nombre, concepto, car, tam, habilidades, ataques, cualidades, rasgos, apariencia, aguante, fatiga, ferocidad, y reglas: si ya la hizo una de estas
+   creaciones }); alTerminar(base): recibe la criatura hecha, en la forma de las plantillas ({ origen, nombre, concepto, tam, car, c }) */
 function openCreacion(reino, cr0, pista, alTerminar) {
   const ini = INICIO[reino];
   if (!ini) { toast('La creación con las reglas de ese reino todavía no está.'); return; }
@@ -82,14 +87,15 @@ function openCreacion(reino, cr0, pista, alTerminar) {
     actual = k;
     tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k ? 'true' : 'false'));
     vivos = [];
+    K = def.calcula(cr); // el paso se dibuja con lo que hay ahora (un cambio de clase puede dejar un K de otro tipo de criatura)
     zona.replaceChildren((PAN.find(p => p[0] === k) || PAN[0])[2]());
     refresca();
   }
   const abr = k => (k === 'Inteligencia' && !cr.intel ? 'Ast' : ABR[k]);
   /* lo que necesitan los pasos de otro reino */
-  const ctx = { cr: cr, K: () => K, vivo: vivo, marca: marca, numero: numero, texto: texto, area: area, lab: lab, bloque: bloque, lista: lista, casilla: casilla, filas: filas,
+  const ctx = { cr: cr, pista: pista || {}, K: () => K, vivo: vivo, marca: marca, numero: numero, texto: texto, area: area, lab: lab, bloque: bloque, lista: lista, casilla: casilla, filas: filas,
     sig: sig, show: show, refresca: refresca, sucio: () => { cambiado = true; }, registra: f => { vivos.push(f); f(); } };
-  def = reino === 'feerica' ? reinoF(ctx) : {
+  def = reino === 'feerica' ? reinoF(ctx) : reino === 'infernal' ? reinoI(ctx) : {
     calcula: c => R.calculaM(c, CHARS), aFicha: aFicha, fuente: FUENTE_M, titulo: rehacer => (rehacer ? 'Rehacer criatura mágica' : 'Crear criatura mágica'),
     resumen: K => 'Poder ' + K.poder + (cr.forma ? ' (' + cr.forma + ')' : '') + ' · Cualidades: ' + K.gasto + ' de ' + K.puntos + ' puntos · Experiencia: ' + K.xpGasto + ' de ' + K.xp + ' · Maestría: ' + K.maeGasto + ' de ' + K.maeTotal,
     paneles: [['concepto', 'Concepto', pConcepto], ['estacion', 'Estación y Habilidades', pEstacion], ['poder', 'Poder y Cualidades', pPoder], ['poderes', 'Poderes', pPoderes], ['final', 'Toques finales', pFinal]] };

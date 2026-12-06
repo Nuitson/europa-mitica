@@ -13,6 +13,7 @@ import { destello } from '../efectos.js';
 import { confianzaDe, FEROCIDAD } from './bestiarioregla.js';
 import { recuperacionM, tiempoTxt } from './criaturaregla.js';
 import { recuperacionF } from './criaturareglaf.js';
+import { recuperacionI } from './criaturareglai.js';
 
 const REINOS = [['', 'Mundana (sin Poder)'], ['magica', 'Mágica'], ['divina', 'Divina'], ['feerica', 'Feérica'], ['infernal', 'Infernal']];
 const REINO_NOM = { magica: 'Mágico', divina: 'Divino', feerica: 'Feérico', infernal: 'Infernal' };
@@ -39,8 +40,10 @@ const reservaDe = pj => { const p = numv((pj.criatura || {}).poder); return pj.r
 const recupera = (poder, horas, completa) => Math.floor(numv(poder) * numv(horas) / (numv(completa) || 24) + 1e-9);
 /* «Reinos de Poder: La Magia»: una criatura hecha con sus reglas recupera toda la Reserva antes en un aura Mágica (Total parcial =
    Aura − Poder / 5), en la mitad de tiempo con Recuperación Mejorada, y con Poder Temporal solo en una estación, en un aura Mágica
-   de al menos su Poder entre 5. Devuelve las horas para recuperarla toda (0: no la recupera descansando aquí) y la explicación. */
+   de al menos su Poder entre 5. Devuelve las horas para recuperarla toda (0: no la recupera descansando aquí, y por qué) y la explicación. */
 function recuperacionDe(c, poder, aura) {
+  /* «Realms of Power: The Infernal»: toda criatura infernal, en un día; en un aura Infernal, en 24 − 2 × aura horas; en una Divina, nada */
+  if (c.reino === 'infernal') { const r = recuperacionI(poder, aura); return { horas: r.horas, porque: r.porque, txt: 'Reinos de Poder: Infernal. ' + r.txt }; }
   /* «Reinos de Poder: Feérico»: un día; Recuperación Rápida, 6 horas; Lenta, un punto al día; La recuperación requiere vitalidad, cada 8 horas
      tantos puntos como el aura de la escena con la Tabla de Interacción de Reinos (1 como poco) */
   if (c.crea && c.crea.reino === 'feerica') {
@@ -52,7 +55,7 @@ function recuperacionDe(c, poder, aura) {
   const cual = cr.cual || [], magica = aura.tipo === 'magica' ? numv(aura.nivel) : 0;
   if (cr.tipo === 'inanime' || cual.some(x => x.k === 'Poder Temporal')) {
     const basta = magica >= Math.ceil(poder / 5);
-    return { horas: basta ? 91 * 24 : 0, txt: 'Poder Temporal: no recupera la Reserva cada día, solo descansando en un aura Mágica de al menos ' + Math.ceil(poder / 5) + ' (' + (basta ? 'como la de ahora' : 'no lo es la de ahora') + '), y tarda una estación entera. Con vis la recupera al momento: 5 Puntos de Poder por peón de la Forma de su Poder, 2 por peón de otra.' };
+    return { horas: basta ? 91 * 24 : 0, porque: 'Poder Temporal', txt: 'Poder Temporal: no recupera la Reserva cada día, solo descansando en un aura Mágica de al menos ' + Math.ceil(poder / 5) + ' (' + (basta ? 'como la de ahora' : 'no lo es la de ahora') + '), y tarda una estación entera. Con vis la recupera al momento: 5 Puntos de Poder por peón de la Forma de su Poder, 2 por peón de otra.' };
   }
   const r = recuperacionM(poder, magica, cual.filter(x => x.k === 'Recuperación Mejorada').length);
   return { horas: r.min / 60, txt: 'Reinos de Poder: La Magia. ' + (magica ? 'En el aura Mágica ' + magica + ' de ahora (Total parcial ' + r.sub + ')' : 'Fuera de un aura Mágica') + ' recupera toda la Reserva en ' + tiempoTxt(r.min) + (poder > 0 ? ', un punto cada ' + tiempoTxt(r.porPunto) : '') + '. Total parcial = Aura Mágica − Poder / 5: 0 = 24 horas, 1 = 12, 2 = 6, 3 = 3, 4 = 90 minutos… 9 = 2 minutos.' };
@@ -91,7 +94,7 @@ function pjCriatura(content, pj, id, ayuda) {
     res ? h('span', { class: 'fh', text: ' · Resistencia Mágica ' + res.total + (res.mod ? ' (' + poder + ' ' + sgn(res.mod) + ' por el aura ' + auraTxt(aura.tipo, aura.nivel).toLowerCase() + ')' : '') }) : null]));
   if (c.cualidades) cab.push(h('p', { class: 'fh' }, [h('b', { text: 'Cualidades, Virtudes y Defectos: ' }), c.cualidades]));
   // reserve of power
-  const rec = recuperacionDe(c, poder, aura), completa = rec ? rec.horas : 24;
+  const rec = recuperacionDe(c, poder, aura), completa = rec ? rec.horas : 24, noRecupera = 'Aquí no recupera Poder descansando' + (rec && rec.porque ? ' (' + rec.porque + ')' : '') + '.';
   const reservaTxt = h('b', { text: '' }), dibujaReserva = () => { const r = reservaDe(S.pj[id] || pj); reservaTxt.textContent = r + ' de ' + poder; };
   const res_ = [];
   if (poder > 0) {
@@ -101,8 +104,8 @@ function pjCriatura(content, pj, id, ayuda) {
       const horas = inp('1', () => {}, { type: 'number', inputmode: 'numeric', min: '0', style: 'width:5em', 'aria-label': 'Horas de descanso' });
       const ponla = n => { saveHurt(id, { reserva: Math.max(0, Math.min(poder, n)) }); dibujaReserva(); };
       res_.push(h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Pasan ', horas, ' horas']),
-        h('button', { type: 'button', class: 'btn ghost', onclick: () => { const g = completa ? recupera(poder, horas.value, completa) : 0; ponla(reservaDe(S.pj[id] || pj) + g); toast(completa ? 'Recupera ' + g + (g === 1 ? ' punto' : ' puntos') + ' de Poder.' : 'Aquí no recupera Poder descansando (Poder Temporal).'); } }, 'Descansar'),
-        h('button', { type: 'button', class: 'btn ghost', onclick: () => { const r0 = reservaDe(S.pj[id] || pj), g = completa ? recupera(poder, 24, completa) : 0; ponla(r0 + g); toast(r0 + g >= poder ? 'Reserva de Poder al máximo (un día entero).' : completa ? 'En un día recupera ' + g + (g === 1 ? ' punto' : ' puntos') + ' de Poder.' : 'Aquí no recupera Poder descansando (Poder Temporal).'); } }, 'Pasa un día')]));
+        h('button', { type: 'button', class: 'btn ghost', onclick: () => { const g = completa ? recupera(poder, horas.value, completa) : 0; ponla(reservaDe(S.pj[id] || pj) + g); toast(completa ? 'Recupera ' + g + (g === 1 ? ' punto' : ' puntos') + ' de Poder.' : noRecupera); } }, 'Descansar'),
+        h('button', { type: 'button', class: 'btn ghost', onclick: () => { const r0 = reservaDe(S.pj[id] || pj), g = completa ? recupera(poder, 24, completa) : 0; ponla(r0 + g); toast(r0 + g >= poder ? 'Reserva de Poder al máximo (un día entero).' : completa ? 'En un día recupera ' + g + (g === 1 ? ' punto' : ' puntos') + ' de Poder.' : noRecupera); } }, 'Pasa un día')]));
       res_.push(h('p', { class: 'fh', text: rec ? rec.txt : 'La mayoría de las veces, la Reserva de Poder se recupera (hasta alcanzar la Puntuación de Poder) en el transcurso de un día. A menos que se indique lo contrario, la Reserva se va recuperando a un ritmo constante, de forma que una criatura que tenga una Puntuación de Poder de 25 ganará un punto cuando pase algo menos de una hora. Si la reserva de la criatura se recupera de distinta forma, se indicará en su descripción.' }));
     }
   }
@@ -163,10 +166,11 @@ function openCriatura(id, base) {
       h('span', { class: 'fh', text: base ? (base.origen === 'reglas' ? 'Hecha paso a paso con las reglas de su reino. Repásala antes de crearla.' : 'Plantilla: «' + base.nombre + '» del Bestiario del libro. Cámbiala a tu gusto antes de crearla.') : 'Una criatura o una bestia del Bestiario del libro.' })]));
   }
   // step by step with the rules of its realm (Reinos de Poder); the result replaces what is written, and the creation stays with the creature
-  const conReglas = reino => import('./criaturaasist.js').then(m => m.openCreacion(reino, c.crea && c.crea.reino === reino ? c.crea : null, { nombre: d.nombre, concepto: d.concepto },
+  const conReglas = reino => import('./criaturaasist.js').then(m => m.openCreacion(reino, c.crea && c.crea.reino === reino ? c.crea : null, { nombre: d.nombre, concepto: d.concepto, car: car, tam: d.tam, habilidades: c.habilidades, ataques: c.ataques,
+    reglas: !!c.crea, cualidades: c.cualidades, rasgos: c.rasgos, apariencia: c.apariencia, aguante: c.aguante, fatiga: c.fatiga, ferocidad: c.ferocidad },
     res => { close(); openCriatura(id, Object.assign({}, res, { c: Object.assign({}, c, res.c) })); }));
   const conReino = (reino, nom) => h('button', { type: 'button', class: 'btn ghost', onclick: () => conReglas(reino) }, (c.crea && c.crea.reino === reino ? 'Rehacer' : 'Crear') + ' con las reglas del ' + nom);
-  body.push(h('div', { class: 'actions' }, [conReino('magica', 'Reino Mágico'), conReino('feerica', 'Reino Feérico'),
+  body.push(h('div', { class: 'actions' }, [conReino('magica', 'Reino Mágico'), conReino('feerica', 'Reino Feérico'), conReino('infernal', 'Reino Infernal'),
     h('span', { class: 'fh', text: 'Paso a paso, como en «Reinos de Poder»: su Poder, sus Cualidades o Virtudes y Defectos, sus poderes con su coste, Iniciativa y Penetración, y los toques finales.' })]));
   body.push(field('Nombre', inp(d.nombre, v => { d.nombre = v; }, { placeholder: 'Lobo mágico, Lord Marsyne…' })));
   body.push(field('En una frase', inp(d.concepto, v => { d.concepto = v; }, { placeholder: 'Qué es y qué papel juega' })));
