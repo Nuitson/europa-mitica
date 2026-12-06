@@ -11,11 +11,12 @@
 import { h } from '../base.js';
 import { destello } from '../efectos.js';
 import { CHARS, S } from './state.js';
-import { dbWrite, field, inp, localDel, localPut, openModal, pjLink, pjsSorted, stamp, toast } from './core.js';
+import { dbWrite, field, inp, localDel, localPut, openModal, pjLink, pjsSorted, sel, stamp, toast } from './core.js';
 import { abLvl, abCost, calc, canWrite, entriesOf, numv, traitLevel } from './rules.js';
 import { vidaDePj } from './alianzahojas.js';
 import { efectosDe } from './virtudesjuego.js';
 import { crcoDeCrisis, decrepitudTxt, informidadCrCo } from './pasoregla.js';
+import { bonoLongevidad } from './labregla.js';
 
 /* Texto literal de «Ars Magica» 5.ª edición, cap. X «El Paso del Tiempo» (Envejecimiento y Crisis) */
 const TXT_ENV = ['Los personajes comienzan a envejecer en el primer Invierno después de haber cumplido 35 años. Cada año, el personaje debe tirar en la tabla de Envejecimiento.',
@@ -255,4 +256,39 @@ function openEnvejecimiento(anio) {
   if (card) card.classList.add('env-card');
 }
 
-export { dadoEstres, debeTirar, decrepitud, edadEn, envDe, openEnvejecimiento, pendientes, resultado, reparte, tira };
+/* the longevity ritual of any character, from its sheet (Avance): what it takes from the aging rolls, written or worked out from the
+   Creo Corpus Lab Total of whoever makes it (one for every 5 points; for a mundane, every 10: labregla.js). A magus can also work it
+   out with his own laboratory (Asistentes de laboratorio → Longevidad). It lasts until the next crisis, which spends it (aplica) */
+function openRitual(id) {
+  const pj = S.pj[id];
+  if (!pj || !canWrite()) return;
+  const rit = envDe(pj).rit, out = h('p', { class: 'fh', 'aria-live': 'polite' });
+  let para = pj.tipo === 'Magus' ? 'sobrenatural' : 'mundano';
+  const mod = inp(rit ? String(numv(rit.mod)) : '', () => { out.textContent = ''; }, { type: 'number', inputmode: 'numeric', min: '0', style: 'width:6em' });
+  const calcula = () => {
+    const t = String(tot.value).trim();
+    if (t === '') { out.textContent = ''; return; }
+    mod.value = String(bonoLongevidad(numv(t), para === 'mundano'));
+    out.textContent = 'Total ' + numv(t) + ' ÷ ' + (para === 'mundano' ? 10 : 5) + ', redondeando hacia arriba: resta ' + mod.value + '.' + (numv(t) < 30 ? ' Para hacérselo a otro, quien lo hace necesita un Total de Creo Corpus de 30 por lo menos.' : '');
+  };
+  const tot = inp('', calcula, { type: 'number', inputmode: 'numeric', min: '0', 'aria-label': 'Total de Laboratorio de Creo Corpus de quien lo hace', style: 'width:6em' });
+  const paraSel = sel([['sobrenatural', 'un magus o un personaje con Habilidades sobrenaturales: uno por cada 5'], ['mundano', 'un mundano: uno por cada 10']], para, v => { para = v; calcula(); }, { 'aria-label': 'Quién lo recibe' });
+  const body = [
+    h('p', { class: 'fh', text: 'Mientras dura, resta a la tirada de envejecimiento de cada invierno (y con él se tira aunque tenga menos de 35 años: hasta entonces solo le hace parecer más joven). Cuando llega una crisis por la edad, el ritual se agota y hay que volver a hacerlo.' }),
+    field('Lo que resta a las tiradas de envejecimiento', mod),
+    h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'O calcúlalo' }), h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Total de Laboratorio de Creo Corpus de quien lo hace ', tot]), h('label', { class: 'fh' }, ['para ', paraSel])]), out])];
+  if (pj.tipo === 'Magus') body.push(h('p', { class: 'fh' }, ['Si se lo hace él mismo, también puedes calcularlo con su laboratorio: ',
+    h('button', { type: 'button', class: 'lnk', onclick: () => { close(); import('./labasist.js').then(m => m.openLabAsist(id, 'long')); } }, 'Asistentes de laboratorio → Longevidad'), '.']));
+  const guardar = h('button', { type: 'button', class: 'btn' }, 'Guardar');
+  guardar.addEventListener('click', async () => {
+    const v = String(mod.value).trim();
+    if (v === '' || !(numv(v) > 0)) { toast('Pon lo que resta (1 o más), o quita el ritual.'); return; }
+    guardar.disabled = true;
+    if (await guardaPj(id, { env: Object.assign({}, envDe(S.pj[id]), { rit: { mod: numv(v) } }) }, 'Ritual de Longevidad: −' + numv(v) + ' al envejecer')) close(); else guardar.disabled = false;
+  });
+  const quitar = rit ? h('button', { type: 'button', class: 'btn ghost' }, 'Quitar el ritual') : null;
+  if (quitar) quitar.addEventListener('click', async () => { quitar.disabled = true; if (await guardaPj(id, { env: Object.assign({}, envDe(S.pj[id]), { rit: null }) }, 'Ritual de Longevidad quitado')) close(); else quitar.disabled = false; });
+  const close = openModal('Ritual de longevidad · ' + (pj.nombre || 'personaje'), body, [guardar, quitar, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')].filter(Boolean));
+}
+
+export { dadoEstres, debeTirar, decrepitud, edadEn, envDe, openEnvejecimiento, openRitual, pendientes, resultado, reparte, tira };

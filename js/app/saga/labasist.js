@@ -208,7 +208,8 @@ function pLong(ctx) {
     const T = totalDe(ctx, 'Creo', 'Corpus', ['Longevidad']), tot = T.total + st.extra + st.dado + st.bonus, mundano = st.para === 'mundano';
     const b = L.bonoLongevidad(tot, mundano), vis = L.costeLongevidad(st.edad, st.extra);
     out.textContent = 'Total de Laboratorio de Creo Corpus: ' + labTxt(T) + (st.extra ? ' + ' + st.extra + ' (vis extra)' : '') + (st.dado ? ' + ' + st.dado + ' (experimentación)' : '') + (st.bonus ? ' ' + sgn(st.bonus) : '') + ' = ' + tot + '. '
-      + (st.para !== 'propio' && tot < 30 ? 'Para hacerlo para otro hace falta un Total de Creo Corpus de 30 y no llega. ' : '') + 'Resta ' + b + ' a las tiradas de envejecimiento (' + (mundano ? 'uno por cada 10 puntos, por ser un mundano' : 'uno por cada 5 puntos') + ') hasta la próxima crisis por la edad. Vis: ' + vis + (vis === 1 ? ' peón' : ' peones') + ' (' + Math.ceil(st.edad / 5) + ' por los ' + st.edad + ' años' + (st.extra ? ' y ' + st.extra + ' de más' : '') + ').';
+      + (st.para !== 'propio' && tot < 30 ? 'Para hacerlo para otro hace falta un Total de Creo Corpus de 30 y no llega. ' : '') + 'Resta ' + b + ' a las tiradas de envejecimiento (' + (mundano ? 'uno por cada 10 puntos, por ser un mundano' : 'uno por cada 5 puntos') + ') hasta la próxima crisis por la edad. Vis: ' + vis + (vis === 1 ? ' peón' : ' peones') + ' (' + Math.ceil(st.edad / 5) + ' por los ' + st.edad + ' años' + (st.extra ? ' y ' + st.extra + ' de más' : '') + ').'
+      + (st.para !== 'propio' ? ' Para apuntárselo a quien lo recibe, en su ficha: pestaña Avance → «Poner un ritual de longevidad».' : '');
     apunta.disabled = !ctx.can || st.para !== 'propio';
     apunta._b = b;
   }
