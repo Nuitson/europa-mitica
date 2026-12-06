@@ -3,9 +3,10 @@
      reparte summae y tractatus entre los Artes y las Habilidades: más los que el máster destaca y los que más faltan a los magos de
      la saga. Respeta los límites de nivel y calidad de «Alianzas» (libros.js, libroProblemas) y el coste de cada libro (libroPts).
      Los títulos y los autores son de la Europa medieval. Se ve la lista antes de guardar y se desmarca lo que no guste.
-   - Laboratorio: para un magus (se inclina a sus Artes más altas) o genérico (para una actividad o un Arte que se elige): reparte
-     las Virtudes y Defectos del libro (data/laboratorio.json) dentro del sitio que dan el Tamaño y el Perfeccionamiento, con sus
-     Especializaciones elegidas, y abre el editor del laboratorio para repasarlo antes de guardarlo (laboratory.js, labCalc). */
+   - Laboratorio: para un magus (piensa en la actividad a la que se dedica y en sus Artes más altas) o genérico (para una actividad
+     o un Arte que se elige): elige las Virtudes y Defectos del libro (data/laboratorio.json) que más le valen dentro del sitio que
+     dan el Tamaño y el Perfeccionamiento, con sus Especializaciones, y abre el editor del laboratorio para repasarlo antes de
+     guardarlo (laboratory.js, labCalc). Cómo valora cada cosa: más abajo, en «laboratorio». */
 import { ARTS, ARTS_F, ARTS_T, ABBR, artOf, h } from '../base.js';
 import { S } from './state.js';
 import { dbWrite, field, inp, localPut, openModal, sel, stamp, toast } from './core.js';
@@ -149,82 +150,138 @@ function openGenerarLibros() {
   const close = openModal('Generar libros', body, [guarda, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')]);
 }
 
-/* ================================================================== laboratorio */
+/* ================================================================== laboratorio
+   Cómo decide, pensando en quien lo va a usar (Alianzas, «Laboratorios»):
+   - Cada Virtud y Defecto vale por lo que cambia (VALOR_CAR): la Calidad General suma en todos los Totales de Laboratorio; una
+     Especialización, solo en los de su Arte o actividad, y vale según lo que la use (el peso de su foco: la actividad a la que se
+     dedica el magus y sus Técnicas y Formas más altas, o lo que se elige); la Salubridad cuenta al envejecer (en un magus, la mitad
+     va a sus Condiciones de Vida) y la Seguridad al experimentar; la Informidad es mala y el Mantenimiento lo paga la alianza.
+   - Cada candidata se prueba en el laboratorio con el cálculo de verdad (labCalc): cuenta cuánto lo mejora de hecho (una
+     Especialización por encima del límite no cuenta). El Mantenimiento que paga la alianza tiene un tope según la dotación
+     (modesto 1, medio 3, rico 5), porque en Finanzas cada punto cuesta más que el anterior.
+   - Defectos: los que menos daño le hacen (o los que, además, le dan una Especialización que le sirve); los gratuitos, solo si le
+     suman. Virtudes de pago: la que más lo mejora por punto, una y otra vez mientras quepa. Gratuitas: hasta tres, las que más suman.
+   - Especializaciones y variantes (Distintivo, Calefacción e Iluminación Mágica, Restricción, Vacío): las que más le sirven. Entre
+     iguales decide el azar, así que dos laboratorios generados no tienen por qué ser iguales. */
 const ACTIVIDADES = ['Hechizos', 'Objetos', 'Textos', 'Extracción de vis', 'Enseñanza', 'Experimentación', 'Familiar', 'Rituales de longevidad'];
-// the ones that are only «whatever adjustment is appropriate»: they have no figures of their own to choose
-const LIBRES = ['Encantamiento', 'Objeto Mágico', 'Lugar de Leyenda', 'Maldito'];
+// the ones that are only «whatever adjustment is appropriate»: they have no figures of their own to choose; and the ones whose worth
+// is a real being's (the Intelligence and Magic Theory of a helper or of the familiar): added by hand in the editor, with its figures
+const LIBRES = ['Encantamiento', 'Objeto Mágico', 'Lugar de Leyenda', 'Maldito', 'Ayudante', 'Familiar'];
 const NOMBRES_LAB = ['El sótano', 'La torre', 'El claustro', 'La cripta', 'El taller del ala norte', 'La buhardilla', 'El invernadero', 'La bodega'];
-const DOTACION = { modesto: { tam: 0, perf: 0, defectos: 1 }, medio: { tam: 1, perf: 1, defectos: 0 }, rico: { tam: 2, perf: 2, defectos: 0 } };
+// mantMax: the Upkeep the covenant pays for it, at most (in Finanzas each point costs more than the last: 10 a year at 0, 60 at 3, 150 at 5)
+const DOTACION = { modesto: { tam: 0, perf: 0, defectos: 1, mantMax: 1 }, medio: { tam: 1, perf: 1, defectos: 0, mantMax: 3 }, rico: { tam: 2, perf: 2, defectos: 0, mantMax: 5 } };
+const VALOR_CAR = { 'Calidad General': 3, 'Salubridad': 1, 'Seguridad': 0.8, 'Estética': 0.3, 'Mantenimiento': -0.6, 'Informidad': -3 };
 
-/* o: { tam, perf, defectos, foco: [Arte o actividad], nombre } → un laboratorio (como los que guarda laboratory.js) */
+/* o: { tam, perf, defectos, foco: [[Arte o actividad, peso]] (o solo los nombres, peso 2), nombre, para } → un laboratorio
+   (como los que guarda laboratory.js) */
 function generaLab(D, o) {
-  const pref = new Set(o.foco);
+  const peso = new Map();
+  (o.foco || []).forEach(f => { const [e, w] = Array.isArray(f) ? f : [f, 2]; if (e) peso.set(e, Math.max(peso.get(e) || 0, w)); });
+  // with nothing in mind, a Specialization is worth a little in anything (someone will use it)
+  const BASE = peso.size ? 0 : 0.6;
+  const pesoDe = e => peso.get(e) || BASE;
   const lab = { n: o.nombre, tam: o.tam, perf: o.perf, vd: [], ajuste: {}, espAjuste: {}, descartes: [], rasgos: '', foco: '', desc: '' };
   const todas = D.actividades.concat(D.tecnicas, D.formas);
-  const elige = (g, x, dd) => {
-    const ops = opciones(g, x, dd, lab, D);
-    const buenas = ops.filter(e => pref.has(e));
-    return buenas.length ? pick(buenas) : pick(ops.length ? ops : todas);
-  };
+  const jit = () => Math.random() * 0.25;   // only breaks ties
+  const expande = L => [].concat(...L.map(e => e === 'Técnica' ? D.tecnicas : [e]));
+  const mejor = L => { const max = Math.max(...L.map(pesoDe)); const top = L.filter(e => pesoDe(e) === max); return pick(top.length ? top : L); };
+  // a Distinctive feature: the one whose Specializations it will use most
+  const sumaTop = (L, n) => L.map(pesoDe).sort((a, b) => b - a).slice(0, n).reduce((s, w) => s + w, 0);
+  const mejorDist = n => D.distintivos.map(z => [z, sumaTop([...new Set(expande(z.de))], n) + jit()]).sort((a, b) => b[1] - a[1])[0][0];
+  // what a Virtue or Flaw is worth here (with its variant, if it has one): its characteristics and its Specializations on their best choice
+  function valor(v, x) {
+    const ef = efectivo(v, x || { n: v.n }, D);
+    let s = Object.entries(ef.mods || {}).reduce((t, [k, n]) => t + (VALOR_CAR[k] || 0) * numv(n), 0);
+    if (v.n === 'Restricción' && x) s = x.alt ? 2 * VALOR_CAR['Mantenimiento'] : -VALOR_CAR['Calidad General'];
+    if (v.n === 'Vacío' && x) s += x.alt === 'Salubridad' ? -VALOR_CAR['Salubridad'] : VALOR_CAR['Mantenimiento'];
+    (ef.esp || []).forEach(g => {
+      const n = numv(g.v) || 1;
+      const ops = /^Distintivo/.test(v.n) || g.libre === 'Distintivo' ? [...new Set(expande(mejorDist(g.libre ? n : 1).de))] : opciones(g, x || { n: v.n }, v, lab, D);
+      if (ops.length) s += g.libre ? sumaTop(ops, n) : n * Math.max(...ops.map(pesoDe));
+    });
+    return s;
+  }
+  const elige = (g, x, dd, used) => { const ops = opciones(g, x, dd, lab, D).filter(e => !used.has(e)); return mejor(ops.length ? ops : todas.filter(e => !used.has(e))); };
   const completa = (x, dd) => {
-    if (/^Distintivo/.test(dd.n)) {
-      const bien = D.distintivos.filter(z => z.de.some(e => pref.has(e) || (e === 'Técnica' && D.tecnicas.some(t => pref.has(t)))));
-      x.dist = (bien.length ? pick(bien) : pick(D.distintivos)).n;
-    }
+    if (/^Distintivo/.test(dd.n)) x.dist = mejorDist((((dd.esp || [])[0] || {}).v) || 1).n;
     x.sel = [];
-    // the ones that ask for a figure or a choice: the Ability of a helper, the Intelligence of a guard, a restriction, an empty room…
+    // the ones that ask for a figure (the Intelligence of a servant or of a guardian creature): a modest one, to be set in the editor
     (dd.var || []).map(t => /^\+\((.+)\) (Calidad General|Seguridad)$/.exec(t)).filter(Boolean).forEach((m, i) => {
-      const v = m[2] === 'Seguridad' ? rnd(1, 4) : rnd(2, 5);
+      const v = m[2] === 'Seguridad' ? 1 : 2;
       if (i) { x.vals = x.vals || []; x.vals[i] = v; } else x.val = v;
     });
-    if (dd.n === 'Restricción') x.alt = Math.random() < .5;
-    if (dd.n === 'Vacío') x.alt = pick(['Mantenimiento', 'Salubridad']);
+    // the variant that harms least (+2 Upkeep rather than −1 General Quality; +1 Upkeep rather than −1 Health) or serves most
+    if (dd.n === 'Restricción') x.alt = true;
+    if (dd.n === 'Vacío') x.alt = 'Mantenimiento';
     if (dd.n === 'Estudio') x.val = rnd(1, 3);
-    if (dd.n === 'Calefacción Mágica') x.alt = pick(['Calefacción de Calidad', 'Calefacción Excesiva']);
-    if (dd.n === 'Iluminación Mágica') x.alt = pick(['Iluminación de Calidad', 'Iluminación Excesiva']);
+    const comoMejor = (a, b) => (valor(dd, { n: dd.n, alt: a }) + jit() >= valor(dd, { n: dd.n, alt: b }) ? a : b);
+    if (dd.n === 'Calefacción Mágica') x.alt = comoMejor('Calefacción de Calidad', 'Calefacción Excesiva');
+    if (dd.n === 'Iluminación Mágica') x.alt = comoMejor('Iluminación de Calidad', 'Iluminación Excesiva');
     const used = new Set();
     (efectivo(dd, x, D).esp || []).forEach(g => {
       if (!g.libre && g.de && g.de.length === 1) return;
       const n = g.libre ? g.v : 1;
-      for (let k = 0; k < n; k++) { let e = elige(g, x, dd), t = 0; while (used.has(e) && t++ < 6) e = elige(g, x, dd); used.add(e); x.sel.push(e); }
+      for (let k = 0; k < n; k++) { const e = elige(g, x, dd, used); used.add(e); x.sel.push(e); }
     });
   };
-  const puntaje = v => {
-    let s = Math.random() * 2;
-    (v.esp || []).forEach(g => { if (g.de && g.de.some(e => pref.has(e))) s += 3 * g.v; else if (g.libre) s += 1; });
-    return s;
-  };
   const sinVar = v => !LIBRES.includes(v.n);
-  const prueba = (v) => {
-    if (!v.multi && lab.vd.some(y => y.n === v.n)) return false;
-    const x = { n: v.n };
-    completa(x, v);
-    lab.vd.push(x);
-    const c = labCalc(lab, D);
-    if (c.avisos.length || c.puntos.neto > c.puntos.limite) { lab.vd.pop(); return false; }
-    return true;
+  // the laboratory as a whole, with the real calculation (laboratory.js, labCalc): its characteristics and the Specializations that
+  // count (the ones over the limit do not), each on what it is worth to whoever uses it
+  const puntua = c => Object.keys(VALOR_CAR).reduce((s, k) => s + VALOR_CAR[k] * numv(c.car[k]), 0) + Object.entries(c.esp || {}).reduce((s, [e, n]) => s + pesoDe(e) * numv(n), 0);
+  const mantMax = o.mantMax != null ? o.mantMax : Infinity;
+  const cabe = c => !c.avisos.length && c.puntos.neto <= c.puntos.limite && numv(c.car['Mantenimiento']) <= mantMax;
+  // of a list, the one that improves the laboratory most (per point, for the paid Virtues): { x, g } with its choices made, or null
+  const mejorDe = (L, porPunto) => {
+    const s0 = puntua(labCalc(lab, D));
+    let best = null;
+    L.forEach(v => {
+      if (!v.multi && lab.vd.some(y => y.n === v.n)) return;
+      const x = { n: v.n };
+      completa(x, v);
+      lab.vd.push(x);
+      const c = labCalc(lab, D);
+      lab.vd.pop();
+      if (!cabe(c)) return;
+      const g = (puntua(c) - s0) / (porPunto ? PTS[v.valor] : 1) + jit();
+      if (!best || g > best.g) best = { x: x, g: g };
+    });
+    return best;
   };
-  // the defects first (they make room), then the paid virtues, then some free ones
-  const defs = D.vd.filter(v => v.clase === 'Defecto' && v.valor === 'Menor' && sinVar(v) && !['Pequeño Foco', 'Al Raso', 'Diminuto'].includes(v.n)).sort(() => Math.random() - .5);
-  for (let i = 0; i < o.defectos && i < defs.length; i++) prueba(defs[i]);
-  // and, in a modest laboratory, a free Flaw now and then (an empty room, a restriction…)
-  if (o.defectos) D.vd.filter(v => v.clase === 'Defecto' && !PTS[v.valor] && sinVar(v)).sort(() => Math.random() - .5).slice(0, rnd(0, 2)).forEach(v => prueba(v));
-  const pagas = D.vd.filter(v => v.clase === 'Virtud' && PTS[v.valor] && sinVar(v)).sort((a, b) => puntaje(b) - puntaje(a));
-  pagas.forEach(v => prueba(v));
-  const libres = D.vd.filter(v => v.clase === 'Virtud' && !PTS[v.valor] && sinVar(v) && !/^Distintivo/.test(v.n)).sort(() => Math.random() - .5);
-  libres.slice(0, rnd(1, 3)).forEach(v => prueba(v));
+  // the Flaws first (they make room): the ones that harm least; in a modest laboratory, also a free one, but only if it adds
+  const defs = D.vd.filter(v => v.clase === 'Defecto' && v.valor === 'Menor' && sinVar(v) && !['Pequeño Foco', 'Al Raso', 'Diminuto'].includes(v.n));
+  for (let i = 0; i < o.defectos; i++) { const b = mejorDe(defs, false); if (!b) break; lab.vd.push(b.x); }
+  if (o.defectos) for (let i = 0; i < 2; i++) { const b = mejorDe(D.vd.filter(v => v.clase === 'Defecto' && !PTS[v.valor] && sinVar(v)), false); if (!b || b.g <= 0.5) break; lab.vd.push(b.x); }
+  // then the paid Virtues, the one that improves it most per point, again and again while one fits and improves it (a second
+  // Distinctive or more specimens count too); then up to three free ones, the ones that improve it most
+  const pagas = D.vd.filter(v => v.clase === 'Virtud' && PTS[v.valor] && sinVar(v));
+  for (let i = 0; i < 20; i++) { const b = mejorDe(pagas, true); if (!b || b.g <= 0.3) break; lab.vd.push(b.x); }
+  const gratis = D.vd.filter(v => v.clase === 'Virtud' && !PTS[v.valor] && sinVar(v) && !/^Distintivo/.test(v.n));
+  for (let i = 0; i < 3; i++) { const b = mejorDe(gratis, false); if (!b || b.g <= 0.5) break; lab.vd.push(b.x); }
   const c = labCalc(lab, D);
-  lab.desc = 'Generado para ' + (o.para || 'la alianza') + '. Virtudes y Defectos: ' + lab.vd.map(x => x.n + (x.sel && x.sel.length ? ' (' + x.sel.join(', ') + ')' : '')).join('; ') + '.';
+  lab.desc = 'Generado para ' + (o.para || 'la alianza') + (o.focoTxt ? ', pensando en ' + o.focoTxt : '') + '. Virtudes y Defectos: ' + lab.vd.map(x => x.n + (x.sel && x.sel.length ? ' (' + x.sel.join(', ') + ')' : '')).join('; ') + '.';
   lab.calc = { car: c.car, esp: c.esp, puntos: c.puntos };
   return lab;
 }
 
-/* un magus: sus dos Técnicas y Formas más altas, y una actividad por lo que le falta */
+/* what a magus does in the laboratory: his seasons there (inventing → Hechizos; learning, deciphering, translating → Textos) and,
+   counting double, what his open objectives ask for (a spell, an item, a familiar…); Hechizos if there is nothing yet */
+const ACT_LAB = { inventar: [['Hechizos', 1]], aprender: [['Textos', 1], ['Hechizos', 0.5]], descifrar: [['Textos', 1]], traducir: [['Textos', 1]] };
+const ACT_OBJ = { hechizo: 'Hechizos', objeto: 'Objetos', familiar: 'Familiar', investigar: 'Experimentación', vis: 'Extracción de vis', aprendiz: 'Enseñanza' };
+function actividadDe(pjId, pj) {
+  const n = {};
+  const suma = (a, k) => { if (a) n[a] = (n[a] || 0) + k; };
+  entriesOf(pjId).forEach(e => { if (e.lab) (ACT_LAB[e.lab.tipo] || []).forEach(([a, k]) => suma(a, k)); });
+  ((pj && pj.objetivos) || []).filter(o => o && o.tipo && !o.hecho).forEach(o => suma(ACT_OBJ[o.tipo], 2));
+  return Object.keys(n).sort((a, b) => n[b] - n[a])[0] || 'Hechizos';
+}
+
+/* a magus: [[Arte o actividad, peso]]: his activity, his best Technique and Form, and the second ones (less) */
 function focoDe(pjId) {
   const m = magos().find(x => x.id === pjId);
   if (!m) return [];
-  const top = L => L.map(a => [a, artLvl(m.c.arts[a])]).sort((a, b) => b[1] - a[1]).slice(0, 2).map(x => x[0]);
-  return top(ARTS_T).concat(top(ARTS_F), [pick(['Hechizos', 'Hechizos', 'Objetos', 'Textos'])]);
+  const top = L => L.map(a => [a, artLvl(m.c.arts[a] || 0)]).sort((a, b) => b[1] - a[1]).slice(0, 2).map(x => x[0]);
+  const [t1, t2] = top(ARTS_T), [f1, f2] = top(ARTS_F);
+  return [[actividadDe(pjId, m.pj), 2.5], [t1, 2.2], [f1, 2.2], [t2, 1.6], [f2, 1.6]];
 }
 
 function openGenerarLab(pjId) {
@@ -235,20 +292,22 @@ function openGenerarLab(pjId) {
   const st = { para: pj ? 'mago' : 'generico', nivel: 'medio', act: '', arte: '' };
   const resume = h('p', { class: 'fh' });
   const sPara = sel(pj ? [['mago', 'Para ' + (pj.nombre || 'este magus') + ' (según sus Artes)'], ['generico', 'Genérico (queda libre en la alianza)']] : [['generico', 'Genérico (queda libre en la alianza)']], st.para, v => { st.para = v; upd(); });
-  const sNiv = sel([['modesto', 'Modesto: Tamaño 0, Perfeccionamiento 0, algún Defecto'], ['medio', 'Medio: Tamaño 1, Perfeccionamiento 1'], ['rico', 'Rico: Tamaño 2, Perfeccionamiento 2']], st.nivel, v => { st.nivel = v; upd(); });
+  const sNiv = sel([['modesto', 'Modesto: Tamaño 0, Perfeccionamiento 0, un Defecto, Mantenimiento hasta 1'], ['medio', 'Medio: Tamaño 1, Perfeccionamiento 1, Mantenimiento hasta 3'], ['rico', 'Rico: Tamaño 2, Perfeccionamiento 2, Mantenimiento hasta 5']], st.nivel, v => { st.nivel = v; upd(); });
   const sAct = sel([['', 'Equilibrada']].concat(ACTIVIDADES.map(a => [a, a])), '', v => { st.act = v; });
   const sArte = sel([['', 'Ninguno']].concat(ARTS.map(a => [a, a])), '', v => { st.arte = v; });
-  const upd = () => { resume.textContent = st.para === 'mago' ? 'Se inclina a las Técnicas y Formas más altas de ' + (pj && pj.nombre) + ' (lo que elijas abajo se suma).' : 'Sin un magus en mente: se inclina a lo que elijas abajo, o es equilibrado.'; };
+  const fm = pj ? focoDe(pjId) : [];
+  const upd = () => { resume.textContent = st.para === 'mago' && fm.length ? 'Piensa en lo que más usará ' + (pj.nombre || 'el magus') + ': ' + fm[0][0].toLowerCase() + ' (de sus estaciones y objetivos), ' + fm[1][0] + ' y ' + fm[2][0] + ', y algo menos ' + fm[3][0] + ' y ' + fm[4][0] + '. Lo que elijas abajo pesa tanto como lo primero.' : 'Sin un magus en mente: se inclina a lo que elijas abajo, o es equilibrado.'; };
   upd();
   const go = h('button', { type: 'button', class: 'btn' }, 'Generar y revisar');
-  const body = [h('p', { class: 'fh', text: 'Elige las Virtudes y Defectos del libro que caben en el sitio que dan el Tamaño y el Perfeccionamiento, con sus Especializaciones, y abre el editor para repasarlo antes de guardarlo.' }),
+  const body = [h('p', { class: 'fh', text: 'Elige las Virtudes y Defectos del libro que más le valen a quien lo use (la Calidad General suma en todo; una Especialización, en lo suyo), dentro del sitio que dan el Tamaño y el Perfeccionamiento y del Mantenimiento que admite la dotación, y abre el editor para repasarlo antes de guardarlo. Los ayudantes y el familiar se añaden a mano en el editor, con sus cifras.' }),
     field('Para', sPara), field('Dotación', sNiv), resume, field('Actividad que favorece', sAct), field('Arte que favorece', sArte)];
   const close = openModal('Generar un laboratorio', body, [go, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
   go.addEventListener('click', () => {
     const dot = DOTACION[st.nivel];
-    const foco = (st.para === 'mago' ? focoDe(pjId) : []).concat(st.act ? [st.act] : [], st.arte ? [st.arte] : []);
+    const foco = (st.para === 'mago' ? fm : []).concat(st.act ? [[st.act, 2.5]] : [], st.arte ? [[st.arte, 2.5]] : []);
     const nombre = st.para === 'mago' ? 'Laboratorio de ' + (pj.nombre || 'magus') : pick(NOMBRES_LAB) + ' de la alianza';
-    const lab = generaLab(D, { tam: dot.tam, perf: dot.perf, defectos: dot.defectos, foco: foco, nombre: nombre, para: st.para === 'mago' ? pj.nombre : 'la alianza' });
+    const focoTxt = [...new Set(foco.map(f => f[0]))].join(', ');
+    const lab = generaLab(D, { tam: dot.tam, perf: dot.perf, defectos: dot.defectos, mantMax: dot.mantMax, foco: foco, focoTxt: focoTxt, nombre: nombre, para: st.para === 'mago' ? pj.nombre : 'la alianza' });
     close();
     openLabEditor(null, st.para === 'mago' ? pjId : '', lab);
   });
