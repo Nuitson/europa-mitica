@@ -12,7 +12,7 @@ import { hechCat, spellCat, spellDiseno } from '../info.js';
 import { openVdTab } from './vdtab.js';
 import { openSpellTab } from './sptab.js';
 import { openGenerador } from '../generador.js';
-import { tomaPlantilla } from '../saga/plantillas.js';
+import { openPlantillas, tomaPlantilla } from '../saga/plantillas.js';
 
 /* ---------- editor */
 let EDITOR = null; // {d, isNew} of the form on screen
@@ -42,7 +42,7 @@ function viewEditor(id, override, opts) {
   if (id && !orig) { page.appendChild(h('h1', { class: 'doc-title', text: S.status === 'ready' || allSeen() ? 'Personaje no encontrado' : 'Cargando…' })); const n = statusNote(); if (n) page.appendChild(n); return; }
   if (!canWrite()) { page.appendChild(h('h1', { class: 'doc-title', text: orig ? orig.nombre : nuevoTxt })); page.appendChild(statusNote() || h('p', { class: 'note', text: 'No tienes permiso para guardar cambios.' })); return; }
   let restored = false;
-  let d = override ? clone(override) : (!orig && !esPnj ? tomaPlantilla() : null);
+  let d = override ? clone(override) : (!orig ? tomaPlantilla() : null);
   if (!d && !orig && !esPnj) { d = loadDraft(); restored = !!(d && draftHasContent(d)); if (!restored) d = null; }
   if (!d) d = orig ? clone(orig) : blankPj();
   if (esPnj) d.pnj = true;
@@ -73,6 +73,9 @@ function viewEditor(id, override, opts) {
     : 'Rellena la ficha con las reglas de creación de Ars Magica: la página va comprobando los puntos mientras escribes. Lo que se gane después se reparte en cada estación.' }));
   if (restored) page.appendChild(h('p', { class: 'note draft-note' }, ['Se ha recuperado el personaje que dejaste a medias. ',
     h('button', { type: 'button', class: 'lnk', onclick: () => { store(DRAFT_KEY, null); viewEditor(null, blankPj()); } }, 'Empezar de cero')]));
+  // a new one can start from one of the book's characters (saga/plantillas.js); what is written already gives way to it
+  if (!orig) page.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => openPlantillas({ destino: esPnj ? '#pnj-nuevo' : '#pj-nuevo', sustituye: draftHasContent(EDITOR.d) }) }, 'Empezar desde una plantilla'),
+    h('span', { class: 'fh', text: 'Grogs, compañeros y un magus de cada Casa, del libro básico.' })]));
   const f = h('form', { class: 'pj-form fx', id: 'pj-form', novalidate: true });
   f.addEventListener('submit', ev => ev.preventDefault());
   const meta = {};

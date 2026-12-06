@@ -55,6 +55,20 @@ function openBestiario(panel) {
   show(PAN.some(p => p[0] === panel) ? panel : 'cri');
 }
 
+/* «Empezar desde una plantilla» of a new creature (criaturas.js): the book's creatures, by realm, and its beasts; the chosen one goes to
+   elegido(e). sustituye: something is written in the new creature already */
+function plantillaCriatura(elegido, sustituye) {
+  const body = [nota('Criaturas y bestias del libro básico (cap. XIII). Elige una y se abre la criatura nueva con todo rellenado: cámbiala a tu gusto antes de crearla.')];
+  if (sustituye) body.push(h('p', { class: 'warn', text: 'Lo que ya has escrito en la criatura nueva se sustituye por la plantilla.' }));
+  const boton = (e, titulo) => h('button', { type: 'button', class: 'btn ghost', title: titulo, onclick: () => { close(); elegido(e); } }, e.nombre);
+  REINOS_LIB.forEach(([k, titulo]) => {
+    const l = CRIATURAS.filter(e => e.reino === k);
+    if (l.length) body.push(h('h4', { text: titulo }), h('div', { class: 'actions' }, l.map(e => boton(e, REINO_NOM[k] + ' ' + e.c.poder + (e.c.forma ? ' (' + e.c.forma + ')' : '')))));
+  });
+  body.push(h('h4', { text: 'Bestias' }), h('div', { class: 'actions' }, ANIMALES.map(e => boton(e, e.lat + ' · Tamaño ' + sgn(e.tam)))));
+  const close = openModal('Empezar desde una plantilla', body, [h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
+}
+
 /* ficha completa de una entrada, plegable */
 function detalle(e) {
   const c = e.c, animal = !!c.animal, partes = [];
@@ -224,4 +238,4 @@ function pGuia() {
   return root;
 }
 
-export { openBestiario };
+export { openBestiario, plantillaCriatura };

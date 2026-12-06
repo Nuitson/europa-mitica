@@ -121,15 +121,23 @@ function pjCriatura(content, pj, id, ayuda) {
 }
 
 /* ---------------------------------------------------------------- the editor */
-function openCriatura(id) {
+/* id: the creature to edit (null: a new one); base: for a new one, a creature or beast of the book to start from (bestiariodatos.js) */
+function openCriatura(id, base) {
   const orig = id ? S.pj[id] : null;
   if (id && !orig) return;
-  const c = datosDe(orig || {}), car = Object.assign({}, (orig && orig.car) || {});
-  const d = { nombre: orig ? orig.nombre : '', concepto: orig ? orig.concepto || '' : '', tam: orig ? numv(orig.tam) : 0, c: c, car: car };
+  const src = orig || (base ? JSON.parse(JSON.stringify({ nombre: base.nombre, concepto: base.concepto || '', tam: base.tam, car: base.car, criatura: base.c })) : null);
+  const c = datosDe(src || {}), car = Object.assign({}, (src && src.car) || {});
+  const d = { nombre: src ? src.nombre : '', concepto: src ? src.concepto || '' : '', tam: src ? numv(src.tam) : 0, c: c, car: car };
   const num = (get, set, ph, w) => inp(String(get() == null || get() === '' ? '' : get()), v => set(v === '' ? '' : Number(v)), { type: 'number', inputmode: 'numeric', placeholder: ph, 'aria-label': ph, style: 'width:' + (w || 5) + 'em' });
   const txt = (get, set, ph, w) => inp(get() || '', v => set(v), { placeholder: ph, 'aria-label': ph, style: w ? 'width:' + w + 'em' : null });
   const area = (k, ph) => h('textarea', { rows: 2, placeholder: ph, oninput: ev => { c[k] = ev.target.value; } }, c[k] || '');
   const body = [];
+  // a new one can start from the book's Bestiary; what is written already gives way to it
+  if (!id) {
+    const escrito = () => !!(String(d.nombre || '').trim() || String(d.concepto || '').trim() || c.ataques.length || c.habilidades.length || c.poderes.length);
+    body.push(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => import('./bestiarioasist.js').then(m => m.plantillaCriatura(e => { close(); openCriatura(null, e); }, escrito())) }, 'Empezar desde una plantilla'),
+      h('span', { class: 'fh', text: base ? 'Plantilla: «' + base.nombre + '» del Bestiario del libro. Cámbiala a tu gusto antes de crearla.' : 'Una criatura o una bestia del Bestiario del libro.' })]));
+  }
   body.push(field('Nombre', inp(d.nombre, v => { d.nombre = v; }, { placeholder: 'Lobo mágico, Lord Marsyne…' })));
   body.push(field('En una frase', inp(d.concepto, v => { d.concepto = v; }, { placeholder: 'Qué es y qué papel juega' })));
   body.push(h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Reino ', sel(REINOS, c.reino || '', v => { c.reino = v; })]), h('label', { class: 'fh' }, ['Poder ', num(() => c.poder, v => { c.poder = v; }, 'Poder')]),

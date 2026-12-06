@@ -1,5 +1,6 @@
 /* Plantillas de personajes (Reglas básicas, cap. «Personajes»: grogs, compañeros y magi de las doce Casas).
-   «Empezar desde una plantilla» abre el editor con la plantilla ya rellena; luego se personaliza como cualquier ficha. */
+   «Empezar desde una plantilla», dentro del personaje nuevo (y del PNJ nuevo), vuelve a abrir el editor con la plantilla ya rellena;
+   luego se personaliza como cualquier ficha. Las criaturas tienen las suyas, del Bestiario (saga/bestiarioasist.js). */
 import { h } from '../base.js';
 import { S } from './state.js';
 import { canWrite, curSeason, guessCat } from './rules.js';
@@ -56,11 +57,16 @@ function aBorrador(t) {
   return d;
 }
 
-async function openPlantillas() {
+/* opts.destino: the editor that takes it (#pj-nuevo, or #pnj-nuevo for a non-player character); opts.sustituye: something is written
+   in the form already, and the template takes its place */
+async function openPlantillas(opts) {
   if (!canWrite()) return;
+  opts = opts || {};
+  const destino = opts.destino || '#pj-nuevo';
   let lista;
   try { lista = await cargar(); } catch (e) { toast('No se pudieron cargar las plantillas.'); return; }
   const body = [h('p', { class: 'fh', text: 'Personajes ya hechos del libro básico. Elige uno y se abre el editor con todo rellenado: ponle nombre y cámbialo a tu gusto (la página comprueba los puntos).' })];
+  if (opts.sustituye) body.push(h('p', { class: 'warn', text: 'Lo que ya has rellenado en este personaje nuevo se sustituye por la plantilla.' }));
   GRUPOS.forEach(([g, tit]) => {
     const ts = lista.filter(t => t.grupo === g);
     if (!ts.length) return;
@@ -72,7 +78,7 @@ async function openPlantillas() {
     const d = aBorrador(t);
     try { sessionStorage.setItem('em-plantilla', JSON.stringify(d)); } catch (e) { toast('No se pudo preparar la plantilla.'); return; }
     close();
-    location.hash === '#pj-nuevo' ? window.dispatchEvent(new HashChangeEvent('hashchange')) : (location.hash = '#pj-nuevo');
+    location.hash === destino ? window.dispatchEvent(new HashChangeEvent('hashchange')) : (location.hash = destino);
   }
 }
 /* the draft left by «elegir», read once by the editor */

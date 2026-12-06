@@ -1,5 +1,4 @@
 /* Personajes y sus fichas; búsqueda y rutas de la saga. */
-import { openPlantillas } from './plantillas.js';
 import { ABBR, artOf, ARTS, ARTS_F, ARTS_T, artVar, DOCS, esc, fmt, h, load, R, scrollHint, signed, store } from '../base.js';
 import { page } from '../views.js';
 import { zoomImg } from '../blocks.js';
@@ -50,7 +49,7 @@ function viewCharacters() {
   page.appendChild(sagaCrumbs([['Personajes', null]]));
   page.appendChild(h('h1', { class: 'doc-title', text: 'Personajes' }));
   page.appendChild(h('p', { class: 'doc-blurb' }, ['Las fichas vivas de la saga. Cada estación se reparte la experiencia y los niveles se recalculan solos. Los personajes que lleva el máster están en ', h('a', { href: '#pnj', text: 'PNJ' }), '.']));
-  if (canWrite()) page.appendChild(h('div', { class: 'actions' }, [h('a', { class: 'btn', href: '#pj-nuevo', text: 'Nuevo personaje' }), h('button', { type: 'button', class: 'btn ghost', onclick: () => openPlantillas() }, 'Empezar desde una plantilla'), h('button', { type: 'button', class: 'btn ghost', onclick: () => openCriatura(null) }, 'Nueva criatura'), h('button', { type: 'button', class: 'btn ghost', onclick: () => openBestiario() }, 'Bestiario del libro'), ...importButton()]));
+  if (canWrite()) page.appendChild(h('div', { class: 'actions' }, [h('a', { class: 'btn', href: '#pj-nuevo', text: 'Nuevo personaje' }), h('button', { type: 'button', class: 'btn ghost', onclick: () => openCriatura(null) }, 'Nueva criatura'), h('button', { type: 'button', class: 'btn ghost', onclick: () => openBestiario() }, 'Bestiario del libro'), ...importButton()]));
   else page.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => openBestiario() }, 'Bestiario del libro')]));
   const content = h('div', { class: 'content', style: 'margin-top:22px' });
   const note = statusNote();
