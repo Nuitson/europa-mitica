@@ -759,7 +759,7 @@ function masterWeb() {
 /* what the saga holds, by class of document (the first part of its path in the database) */
 const CLASES = { personajes: ['personaje', 'personajes'], avance: ['reparto de estación', 'repartos de estación'], vis: ['movimiento de vis', 'movimientos de vis'], tesoreria: ['movimiento de tesorería', 'movimientos de tesorería'],
   retratos: ['retrato e imagen', 'retratos e imágenes'], virtudes: ['virtud o defecto propio', 'virtudes y defectos propios'], textos: ['texto de la biblioteca', 'textos de la biblioteca'], libros: ['libro', 'libros'], armeria: ['objeto de la armería', 'objetos de la armería'],
-  cronica: ['entrada de la crónica', 'entradas de la crónica'], alianzas: ['alianza', 'alianzas'], laboratorios: ['laboratorio', 'laboratorios'], partidas: ['partida de la galería', 'partidas de la galería'], pnotas: ['nota de jugador', 'notas de jugadores'],
+  cronica: ['entrada de la crónica', 'entradas de la crónica'], alianzas: ['alianza', 'alianzas'], laboratorios: ['laboratorio', 'laboratorios'], partidas: ['partida de la galería', 'partidas de la galería'], pnotas: ['nota de jugador', 'notas de jugadores'], plantillas: ['plantilla', 'plantillas'],
   saga: ['estado de la saga (estación, aura, ficha de la alianza, homebrew y galería)', 'estado de la saga']};
 async function eliminarSaga(W, s) {
   let r;

@@ -14,7 +14,7 @@ const MAX_SAGAS = 5;
 const DIAS_SESION = 120;
 const MAX_DOC = 2500000;        // un retrato reducido cabe de sobra
 const MAX_AVATAR = 200000;      // caracteres del avatar (la web lo reduce a 256 px)
-const RUTA_OK = '#^(personajes|avance|vis|tesoreria|retratos|virtudes|textos|libros|armeria|cronica|alianzas|laboratorios|partidas|pnotas)/[A-Za-z0-9_.\-]{1,120}$|^saga/estado$#';
+const RUTA_OK = '#^(personajes|avance|vis|tesoreria|retratos|virtudes|textos|libros|armeria|cronica|alianzas|laboratorios|partidas|pnotas|plantillas)/[A-Za-z0-9_.\-]{1,120}$|^saga/estado$#';
 const JSON_OUT = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRESERVE_ZERO_FRACTION;
 
 /* ============================================================== utilidades */
@@ -711,6 +711,8 @@ function escribir(array $saga, array $u, $ops, string $rol = 'master'): array {
                     if ($que === 'delete') throw new Fallo('permiso', 'Solo quien preparó la partida puede borrarla.');
                     $op->datos->ver = partidaVer($fila['datos']);   // a quién se enseña lo decide su autor
                 }
+            } elseif (str_starts_with($ruta, 'plantillas/') && $rol !== 'master') {
+                throw new Fallo('permiso', 'Solo los másteres suben plantillas.');
             } elseif (str_starts_with($ruta, 'pnotas/') && $rol !== 'master') {
                 $autor = consulta('SELECT autor FROM docs WHERE saga = ? AND ruta = ?', [$saga['id'], $ruta])->fetchColumn();
                 if ($autor !== false && $autor !== $u['id']) throw new Fallo('permiso', 'Solo puedes cambiar tus notas.');

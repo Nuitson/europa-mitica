@@ -2271,3 +2271,9 @@ body.gate-on > .fx-fijo, body.pres-on .fx-fijo { display: none !important; }
 .mg-res { margin-top: 8px; }
 .mg-don table { margin-top: 6px; }
 .mg-don th, .mg-don td { text-align: left; vertical-align: top; padding: 4px 8px; border-bottom: 1px solid var(--rule); font-size: 14.5px; }
+
+/* saga templates (saga/plantillas.js) */
+.pla-propia { display: inline-flex; gap: 0; }
+.pla-propia .pla-x { padding-inline: 8px; margin-left: -1px; }
+.pla-anadir { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line, rgba(127,127,127,.25)); }
+.pla-anadir select { max-width: 100%; }
