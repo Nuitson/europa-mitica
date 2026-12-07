@@ -41,6 +41,15 @@ export const costeHab = l => { const x = Math.max(0, Math.trunc(n(l))); return 5
    llevaban el nivel (v), que vale lo que cuesta */
 export const pxHab = x => (x && x.px != null && x.px !== '' ? Math.max(0, Math.trunc(n(x.px))) : costeHab(x && x.v));
 export const nivelHab = px => { let l = 0; while (costeHab(l + 1) <= px) l++; return l; };
+/* las Habilidades de una creación por sus px, con la Afinidad (×1,5 los px) y la Maña (+2) de sus Virtudes si se saben (fx: { af(nombre),
+   mana(nombre) }, efectosHab de criaturaelige.js): el nivel de cada fila (nivelDe), los px gastados y las que tienen nivel, como van en la
+   ficha. Lo usan los reinos Mágico, Infernal y Divino. */
+export function habilidadesPx(hab, fx) {
+  const nivelDe = x => { const px = pxHab(x); return nivelHab(fx && fx.af(x.n) ? Math.ceil(px * 1.5) : px) + (fx ? fx.mana(x.n) : 0); };
+  const conPx = (hab || []).filter(x => x && String(x.n || '').trim() && pxHab(x) > 0);
+  return { nivelDe: nivelDe, xpGasto: conPx.reduce((s, x) => s + pxHab(x), 0),
+    habilidades: conPx.map(x => ({ n: String(x.n).trim(), v: nivelDe(x), esp: String(x.esp || '').trim() })).filter(x => x.v > 0) };
+}
 
 /* ---------------------------------------------------------------- Poder Mágico */
 export const PAPELES = [['grog', 'Grog'], ['companero', 'Compañero'], ['magus', 'Magus']];
@@ -186,8 +195,8 @@ export function nuevaM() {
 }
 export function calculaM(cr, CH, fx) {
   const av = [], cual = (cr.cual || []).filter(x => x && CUAL_M[x.k]), c = k => cuenta(cual, k), grog = cr.papel === 'grog', intel = !!cr.intel;
-  // el nivel de una Habilidad: el de sus px (×1,5 con Afinidad) más su Maña
-  const nivelDe = x => { const px = pxHab(x); return nivelHab(fx && fx.af(x.n) ? Math.ceil(px * 1.5) : px) + (fx ? fx.mana(x.n) : 0); };
+  // las Habilidades: el nivel de cada una, el de sus px (×1,5 con Afinidad) más su Maña
+  const H = habilidadesPx(cr.hab, fx), nivelDe = H.nivelDe;
   const vdNom = (cr.vd || []).map(x => String(x.n || '').trim()).filter(Boolean);
   const tiene = re => vdNom.some(v => re.test(v));
   // Características: 7 puntos (más los que den las Virtudes), entre −3 y +3
@@ -251,10 +260,9 @@ export function calculaM(cr, CH, fx) {
   if (maeXP && maeXP > Math.max(0, general)) av.push('La experiencia en Concentración, Precisión o Penetración sale de los puntos de Poderes Mejorados.');
   // experiencia y Habilidades
   const xp = xpEstacion(cr.estacion) + 50 * (c('Habilidades Mejoradas') - c('Habilidades Mermadas')) + 5 * maeXP;
-  const conPx = (cr.hab || []).filter(x => String(x.n || '').trim() && pxHab(x) > 0);
-  const xpGasto = conPx.reduce((s, x) => s + pxHab(x), 0);
+  const xpGasto = H.xpGasto;
   if (xpGasto > xp) av.push('Las Habilidades cuestan ' + xpGasto + ' puntos de experiencia y tiene ' + xp + '.');
-  const habilidades = conPx.map(x => ({ n: String(x.n).trim(), v: nivelDe(x), esp: String(x.esp || '').trim() })).filter(x => x.v > 0);
+  const habilidades = H.habilidades;
   if (c('Meditación Mágica') && !habilidades.some(x => /^meditaci[oó]n m[aá]gica/i.test(x.n))) habilidades.push({ n: 'Meditación Mágica', v: 1, esp: '' });
   cual.filter(x => x.k === 'Resistencia a (Forma)' && String(x.o || '').trim()).forEach(x => { const nn = 'Resistencia a ' + String(x.o).trim(); if (!habilidades.some(y => y.n === nn)) habilidades.push({ n: nn, v: 1, esp: '' }); });
   // toques finales

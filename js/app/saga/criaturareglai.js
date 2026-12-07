@@ -6,7 +6,7 @@
      los de su orden, y su debilidad.
    - cap. VIII «Bestias corruptas»: un animal con el Defecto Bestia Corrupta, equilibrado con las Virtudes de su lista.
    La recuperación de la Reserva vale para toda criatura infernal (cap. IV, «Demonios, auras y regiones»). Los pasos, en criaturaasisti.js. */
-import { fatigaM, magnitud, puntosCar, visM } from './criaturaregla.js';
+import { fatigaM, habilidadesPx, magnitud, puntosCar, visM } from './criaturaregla.js';
 
 const n = v => (isFinite(Number(v)) && v !== '' && v != null ? Number(v) : 0);
 const sg = v => (n(v) < 0 ? '−' + Math.abs(n(v)) : '+' + n(v));
@@ -39,7 +39,7 @@ export const ORDENES_I = [
     t: 'Los inventores de todas las artes malvadas: encarnan los vicios más atroces llevados al extremo (el odio, la crueldad, la lujuria que consume el alma, la histeria que acaba en disturbios), cada uno el suyo. Su forma natural es materia sin forma con la forma sustancial de su pecado, que vuelve locos a quienes la ven (por eso su Coagulación es distinta); pueden revestirse de forma humana.' },
   { k: 'vengadores', n: 'Vengadores del Mal', max: 25, f: ['c', 'pc', 'i', 'mi'], rasgos: [['Misericordioso', -3], ['Implacable', 5], ['Desapasionado', 4]], vd: [], pod: ['castigar'],
     t: 'Se llaman Ángeles del Castigo y dicen castigar a los pecadores, en este mundo y en el otro, por encargo de Dios; lo hacen sin placer, con determinación sombría. Parecen ángeles inmensos de forma humana perfecta y grandes alas, pero hechos de cadenas de fuego sólido, y adoptan nombres de ángel (Kushiel, Shofiel, Makatiel…). Cada uno castiga un mal o de una manera; quien sufre su castigo en vida puede creer saldada su penitencia y no buscar la redención.' },
-  { k: 'embaucadores', n: 'Embaucadores', max: 25, f: ['pc', 'pc', 'i', 'mi'], rasgos: [['Convincente', 3], ['Taimado', 2]], vd: [['Maña con Engañar', 'vm']], pod: ['ilusion', 'imitar'],
+  { k: 'embaucadores', n: 'Embaucadores', max: 25, f: ['pc', 'pc', 'i', 'mi'], rasgos: [['Convincente', 3], ['Taimado', 2]], vd: [['Maña con Embaucar', 'vm']], pod: ['ilusion', 'imitar'],
     t: 'Engañan de maneras concretas: imitan los milagros de Dios, dan visiones falsas y sirven de familiares a conjuradores y brujas (algunos rabinos los creen ángeles que reparten los sueños). Su forma natural es un desgarrón de oscuridad lleno de ojos, dientes y órganos que palpitan, pero se tejen mantos de ilusión para parecer cualquier cosa. Usan mucho el poder Visiones.' },
   { k: 'aereas', n: 'Potestades Aéreas', max: 25, f: ['pc', 'pc', 'i', 'mi'], rasgos: [['Indomable', 5]], vd: [], pod: ['elementos', 'indocilidad'],
     t: 'Enormes figuras humanas hechas o rodeadas de materia elemental: truenos y rayos, aire corrompido y pestes, tempestades en el mar, terremotos, aludes, ventiscas e incendios. Cada una manda sobre una calamidad natural (el demonio de los corrimientos de tierras, el del fuego del monte, el del granizo…). Cuesta mucho controlarlas y destruyen sin mirar a quién.' },
@@ -178,16 +178,19 @@ export function rasgosDe(t) {
 }
 const tipoVD = t => (/^v/.test(t) ? 'V' : /^g/.test(t) ? 'G' : 'D');
 
-export function calculaI(cr, CH) {
+/* cr: lo elegido (ver nuevaI); CH: las ocho Características; fx: lo que sus Virtudes y las de su orden hacen a las Habilidades, si se sabe
+   (efectosHab de criaturaelige.js). Devuelve todo lo que sale de ello y los avisos. */
+export function calculaI(cr, CH, fx) {
   const av = [];
   const clase = CLASES_I.some(x => x[0] === cr.clase) ? cr.clase : 'demonio';
   const car0 = {};
   CH.forEach(k => { car0[k] = Math.trunc(n((cr.car || {})[k])); });
-  const habilidades = (cr.hab || []).filter(x => limpio(x.n)).map(x => ({ n: limpio(x.n), v: Math.max(0, Math.trunc(n(x.v))), esp: limpio(x.esp) }));
+  // Habilidades: por sus px (las creaciones de antes, por su nivel), sin máximo (el libro no da experiencia a los demonios)
+  const H = habilidadesPx(cr.hab, fx), habilidades = H.habilidades;
   const pen = habilidades.find(x => /^penetraci/i.test(x.n)), penetracion = pen ? pen.v : 0;
   const vd = (cr.vd || []).filter(x => limpio(x.n)).map(x => ({ n: limpio(x.n), t: x.t || 'vm' }));
   const rasgos = (cr.rasgos || []).filter(r => limpio(r.n)).map(r => ({ n: limpio(r.n), v: Math.trunc(n(r.v)) }));
-  if (clase === 'bestia') return calculaBestia(cr, CH, av, car0, habilidades, penetracion, rasgos);
+  if (clase === 'bestia') return Object.assign(calculaBestia(cr, CH, av, car0, habilidades, penetracion, rasgos), { xpGasto: H.xpGasto });
   const fantasma = clase === 'fantasma';
   const orden = ordenDe(cr.orden), rango = RANGOS_I.find(r => r[0] === (cr.rango || '')) || RANGOS_I[0];
   // Poder Infernal: el de su orden (hasta el máximo de la orden) más el de su rango
@@ -255,7 +258,7 @@ export function calculaI(cr, CH) {
   const aguante = fantasma ? 0 : n(car.Vitalidad) + Math.trunc(n(cr.aguanteExtra));
   return { clase: clase, fantasma: fantasma, orden: orden, rango: rango, base: base, poder: poder, reps: reps, jerarquia: jerarquia, car: car, tam: tam, minimo: minimo,
     ptsFis: ptsFis, presFis: presFis, ptsMen: ptsMen, presMen: presMen, rasgos: todos, obsesion: obsesion, confianza: confianza, lista: lista, debil: deb,
-    poderes: poderes, habilidades: habilidades, penetracion: penetracion, aguante: aguante, fatiga: fantasma ? 'n/a' : fatigaM(0), vis: fantasma ? 0 : visM(poder),
+    poderes: poderes, habilidades: habilidades, xpGasto: H.xpGasto, penetracion: penetracion, aguante: aguante, fatiga: fantasma ? 'n/a' : fatigaM(0), vis: fantasma ? 0 : visM(poder),
     rec: recuperacionI(poder, null), avisos: av };
 }
 

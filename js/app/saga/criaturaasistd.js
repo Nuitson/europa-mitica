@@ -9,7 +9,7 @@ import { sgn } from './rules.js';
 import { ARMAS_NOMBRES, ataqueNatural } from './bestiarioregla.js';
 import { heridasTxt } from './criaturas.js';
 import { visM } from './criaturaregla.js';
-import { AYUDA_VD, bloqueVD, comoPj, conNombres, cuadroReglas, puntosLista } from './criaturaelige.js';
+import { AYUDA_HAB, AYUDA_VD, bloqueHab, bloqueVD, comoPj, conNombres, cuadroReglas, efectosHab, puntosLista } from './criaturaelige.js';
 import * as D from './criaturareglad.js';
 
 const ABR = { Fuerza: 'Fue', Vitalidad: 'Vit', Destreza: 'Des', Rapidez: 'Rap' };
@@ -31,7 +31,7 @@ const ARMAS_D = ['Puño'].concat(ARMAS_NOMBRES);
 
 export function reinoD(ctx) {
   const { cr, vivo, marca, numero, texto, area, lab, bloque, lista, casilla, filas, sig } = ctx;
-  const calcula = c => D.calculaD(conNombres(c), CHARS);
+  const calcula = c => D.calculaD(conNombres(c), CHARS, efectosHab(c));
   const pista = (t, l) => h('details', null, [h('summary', null, t)].concat(parrafos(l)));
   const poderesDe = keys => keys.map(k => D.PODERES_D[k].n).join(', ');
   const ARC = D.coroDe('arcangeles');
@@ -120,11 +120,12 @@ export function reinoD(ctx) {
     }).filter(Boolean);
   };
   function pFinal() {
-    const [hCuerpo, hMas] = filas(cr.hab, { n: '', v: 1, esp: '' }, [['n', 'Conocimiento del Dominio, Teología, Atención…', 't', 16], ['v', 'Nivel', 'n', 4.5], ['esp', 'especialidad', 't', 12]]);
     const armas = h('div', { class: 'fld-row', style: 'flex-wrap:wrap' }, ARMAS_D.map(a => h('label', { class: 'fh' }, [h('input', { type: 'checkbox', checked: cr.armas.includes(a), onchange: ev => { cr.armas = cr.armas.filter(x => x !== a); if (ev.target.checked) cr.armas.push(a); marca(); } }), ' ' + a])));
     const K0 = calcula(cr);
     return h('div', null, [
-      bloque('Habilidades', [hCuerpo, hMas, nota('El libro no da puntos de experiencia a los ángeles: tienen las Habilidades que pidan su oficio y su papel (en los del libro, de 1 a 15; casi todos, Conocimiento del Dominio y Teología). Pelea da sus ataques sin armas; Penetración se suma a la de todos sus poderes. Su Clarividencia para hallar regiones ya va con su Poder.')]),
+      bloque('Habilidades', [nota('El libro no da puntos de experiencia a los ángeles: tienen las Habilidades que pidan su oficio y su papel (en los del libro, de 1 a 15; casi todos, Conocimiento del Dominio, que en la rejilla es «Con. divino», y Teología). Pelea da sus ataques sin armas; Penetración se suma a la de todos sus poderes. Su Clarividencia para hallar regiones ya va con su Poder. ' + AYUDA_HAB),
+        ...bloqueHab({ lista: cr.hab, cambio: marca, pj: () => comoPj(cr), fx: () => efectosHab(cr), libre: true }),
+        vivo(K => 'Experiencia en Habilidades: ' + K.xpGasto + ' puntos (el libro no da un máximo).')]),
       bloque('Combate con su Manto', [nota('Sin armas, con Pelea (las que lleve van en el Equipo de la ficha):'), armas,
         lab('Aguante de más (Duro…)', numero(() => cr.aguanteExtra, v => { cr.aguanteExtra = v; }, 'Aguante de más', 4)),
         lab('Niveles de Fatiga (si no son los corrientes)', texto(() => cr.fatiga, v => { cr.fatiga = v; }, 'OK, 0, −1, −3, −5, Inconsciente', 22)),

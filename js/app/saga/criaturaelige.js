@@ -6,7 +6,7 @@
      falta para el siguiente salen solos (con Afinidad, los PX cuentan ×1,5; con Maña, +2 al nivel). Debajo, las especialidades y
      una casilla para añadir una habilidad propia (un idioma, una tierra, una Resistencia…).
    Lo usan los pasos de la creación de criaturas: las Virtudes y Defectos, los cuatro reinos (criaturaasist.js y criaturaasistf, i y d);
-   las Habilidades, el Mágico. Cada Virtud o Defecto guarda también su tipo para las reglas del reino (t: vm, vM, dm, dM o g, como
+   las Habilidades, el Mágico, el Infernal y el Divino (los seres feéricos tienen Simulaciones). Cada Virtud o Defecto guarda también su tipo para las reglas del reino (t: vm, vM, dm, dM o g, como
    VD_TIPOS en criaturaregla.js; los feéricos, pm o pM los de Personalidad); cada Habilidad, sus PX (px; las de antes, su nivel v). */
 import { h } from '../base.js';
 import { ABIL_CATS, ABIL_STD, CAT_OF, tkey } from './state.js';
@@ -51,7 +51,7 @@ export function comoPj(cr) {
   const vd = (cr.vd || []).filter(x => x && limpio(x.n));
   return { tipo: cr.papel === 'grog' ? 'Grog' : 'Compañero', virtudes: vd.filter(x => claseVD(x) === 'virtud'), defectos: vd.filter(x => claseVD(x) === 'defecto'), hab: cr.hab || [] };
 }
-/* la Afinidad (×1,5 los PX) y la Maña (+2) de sus Virtudes, por el nombre de la Habilidad (para calculaM de criaturaregla.js) */
+/* la Afinidad (×1,5 los PX) y la Maña (+2) de sus Virtudes, por el nombre de la Habilidad (para habilidadesPx de criaturaregla.js) */
 export function efectosHab(cr) {
   const F = vdEffects(comoPj(cr));
   return { af: n => F.af.hab.has(tkey(n)), mana: n => F.mana.hab[tkey(n)] || 0 };
@@ -234,8 +234,11 @@ export function bloqueVD(o) {
 }
 
 /* ---------------------------------------------------------------- Habilidades */
-/* o: { lista (las Habilidades de la creación), cambio(), pj() (comoPj), fx() (efectosHab) }. Devuelve la rejilla, la casilla para
-   añadir una habilidad propia y las especialidades. */
+/* cómo se usa la rejilla, para la nota de los reinos sin experiencia fija (demonios y ángeles) */
+export const AYUDA_HAB = 'Van en la misma rejilla que los personajes: se escriben los PX de cada una y salen solos el nivel y lo que falta para el siguiente (nivel 5, 75 PX; nivel 10, 275; nivel 15, 600), con la Afinidad (×1,5) y la Maña (+2) de sus Virtudes. Debajo, las especialidades y una casilla para añadir una habilidad propia.';
+/* o: { lista (las Habilidades de la creación), cambio(), pj() (comoPj), fx() (efectosHab), libre (sin pedir una Virtud para las que no
+   son Generales: es regla de «Reinos de Poder: La Magia», no de los demonios ni de los ángeles) }. Devuelve la rejilla, la casilla
+   para añadir una habilidad propia y las especialidades. */
 export function bloqueHab(o) {
   const arr = o.lista;
   const rejilla = h('div', { class: 'hab-grid', lang: 'es' });
@@ -298,7 +301,7 @@ export function bloqueHab(o) {
     return fila;
   }
   function dibuja(focoK) {
-    const F = o.fx(), ax = accessOf(o.pj());
+    const F = o.fx(), ax = o.libre ? null : accessOf(o.pj());
     rejilla.replaceChildren();
     listaHab().forEach((l, cat) => {
       if (!l.length) return;

@@ -8,7 +8,7 @@ import { field, sel, toast } from './core.js';
 import { sgn } from './rules.js';
 import { ARMAS_NOMBRES, ataqueNatural, EJEMPLOS_TAMANO } from './bestiarioregla.js';
 import { heridasTxt } from './criaturas.js';
-import { AYUDA_VD, bloqueVD, comoPj, conNombres, cuadroReglas, puntosLista } from './criaturaelige.js';
+import { AYUDA_HAB, AYUDA_VD, bloqueHab, bloqueVD, comoPj, conNombres, cuadroReglas, efectosHab, puntosLista } from './criaturaelige.js';
 import * as I from './criaturareglai.js';
 
 const ABR = { Inteligencia: 'Int', Percepción: 'Per', Presencia: 'Pre', Comunicación: 'Com', Fuerza: 'Fue', Vitalidad: 'Vit', Destreza: 'Des', Rapidez: 'Rap' };
@@ -28,7 +28,10 @@ const VALOR_N = d => (d.d === 'G' ? 'gratuito' : (d.d === 'V' ? 'Virtud' : 'Defe
 export function reinoI(ctx) {
   const { cr, vivo, marca, numero, texto, area, lab, bloque, lista, casilla, filas, sig, refresca, sucio, registra, show } = ctx;
   if (!cr.debil || typeof cr.debil !== 'object') cr.debil = { k: '', o: '' };
-  const calcula = c => I.calculaI(conNombres(c), CHARS);
+  /* para sus Habilidades, las Virtudes y Defectos de su orden cuentan como los suyos (Maña con Embaucar); una bestia corrupta, ninguno */
+  const conOrden = c => Object.assign({}, c, { vd: c.clase === 'bestia' ? [] : I.ordenDe(c.orden).vd.map(([nombre, t]) => ({ n: nombre, t: t })).concat(c.vd || []) });
+  const fxHab = c => efectosHab(conOrden(c));
+  const calcula = c => I.calculaI(conNombres(c), CHARS, fxHab(c));
   const bestia = () => cr.clase === 'bestia', fantasma = () => cr.clase === 'fantasma';
   const abr = k => (k === 'Inteligencia' && bestia() ? 'Ast' : ABR[k]);
   const pista = (t, l) => h('details', null, [h('summary', null, t)].concat(parrafos(l)));
@@ -237,15 +240,16 @@ export function reinoI(ctx) {
     return cr.armas.map(a => ataqueNatural({ rap: K.car.Rapidez, des: K.car.Destreza, fue: K.car.Fuerza }, pelea ? pelea.v : 0, !!(pelea && pelea.esp && pelea.esp.toLowerCase() === a.toLowerCase()), a)).filter(Boolean);
   };
   function pFinal() {
-    const [hCuerpo, hMas] = filas(cr.hab, { n: '', v: 1, esp: '' }, [['n', bestia() ? 'Atletismo, Atención, Pelea…' : 'Engañar, Pelea, Conocimiento Infernal…', 't', 16], ['v', 'Nivel', 'n', 4.5], ['esp', 'especialidad', 't', 12]]);
     const armas = h('div', { class: 'fld-row', style: 'flex-wrap:wrap' }, ARMAS_NOMBRES.map(a => h('label', { class: 'fh' }, [h('input', { type: 'checkbox', checked: cr.armas.includes(a), onchange: ev => { cr.armas = cr.armas.filter(x => x !== a); if (ev.target.checked) cr.armas.push(a); marca(); } }), ' ' + a])));
     const fan = fantasma();
     const rec = [['Ninguna u otro reino', '24 horas']];
     for (let a = 1; a <= 10; a++) rec.push(['Infernal ' + a, (24 - 2 * a) + ' horas']);
     rec.push(['Divina', 'no recupera nada']);
     return h('div', null, [
-      bloque('Habilidades', [hCuerpo, hMas, nota(bestia() ? 'Las del animal (Atletismo, Atención, Pelea, Cazar…). Pelea da los ataques de sus armas naturales; Penetración se suma a la de sus Poderes Infernales Mayores.'
-        : 'El libro no da puntos de experiencia a los demonios: tienen las Habilidades que pidan su papel y su historia (en los del libro, de 1 a 15). Pelea da los ataques de sus armas naturales; Penetración se suma a la de todos sus poderes.')]),
+      bloque('Habilidades', [nota((bestia() ? 'Las del animal (Atletismo, Atención, Pelea, Cazar…). Pelea da los ataques de sus armas naturales; Penetración se suma a la de sus Poderes Infernales Mayores.'
+        : 'El libro no da puntos de experiencia a los demonios: tienen las Habilidades que pidan su papel y su historia (en los del libro, de 1 a 15). Pelea da los ataques de sus armas naturales; Penetración se suma a la de todos sus poderes.') + ' ' + AYUDA_HAB + (bestia() ? '' : ' Las Virtudes de su orden también cuentan.')),
+        ...bloqueHab({ lista: cr.hab, cambio: marca, pj: () => comoPj(conOrden(cr)), fx: () => fxHab(cr), libre: true }),
+        vivo(K => 'Experiencia en Habilidades: ' + K.xpGasto + ' puntos' + (bestia() ? '.' : ' (el libro no da un máximo).'))]),
       fan ? nota('Sin cuerpo: no tiene combate físico, Aguante, Fatiga ni heridas, y no deja cadáver ni vis.')
         : bloque('Combate', [nota('Armas naturales (con Pelea; las armas que lleve van en el Equipo de la ficha):'), armas,
           lab('Aguante de más (piel dura, un cuerpo de fuego…)', numero(() => cr.aguanteExtra, v => { cr.aguanteExtra = v; }, 'Aguante de más', 4)),

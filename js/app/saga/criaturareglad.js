@@ -4,7 +4,7 @@
    (+1 por cada 10 o fracción) y las físicas del Manto se compran con los 7 puntos del libro básico (más en los ángeles muy poderosos).
    El libro no da reglas para crear otros seres divinos (como Lupersus): esos, con la ficha normal o una plantilla. Los pasos, en
    criaturaasistd.js. */
-import { fatigaM, puntosCar, visM } from './criaturaregla.js';
+import { fatigaM, habilidadesPx, puntosCar, visM } from './criaturaregla.js';
 
 const n = v => (isFinite(Number(v)) && v !== '' && v != null ? Number(v) : 0);
 const sg = v => (n(v) < 0 ? '−' + Math.abs(n(v)) : '+' + n(v));
@@ -102,7 +102,9 @@ export function nuevaD() {
 }
 const tipoVD = t => (/^v/.test(t) ? 'V' : /^g/.test(t) ? 'G' : 'D');
 
-export function calculaD(cr, CH) {
+/* cr: lo elegido (ver nuevaD); CH: las ocho Características; fx: lo que sus Virtudes hacen a las Habilidades, si se sabe (efectosHab de
+   criaturaelige.js). Devuelve todo lo que sale de ello y los avisos. */
+export function calculaD(cr, CH, fx) {
   const av = [];
   const coro = coroDe(cr.coro), arc = coro.k === 'arcangeles' || !!cr.arcangel;
   // Poder Divino: al menos el mínimo de su coro (50 si es arcángel)
@@ -131,8 +133,8 @@ export function calculaD(cr, CH) {
   // Confianza (no todos la tienen; en los ángeles del libro, de 1 a 7, con más puntos que el triple)
   const conf = Math.max(0, Math.trunc(n(cr.conf))), confPts = Math.max(0, Math.trunc(n(cr.confPts))) || 3 * conf;
   const confianza = conf ? conf + ' (' + confPts + ')' : '';
-  // Habilidades y Penetración
-  const habilidades = (cr.hab || []).filter(x => limpio(x.n)).map(x => ({ n: limpio(x.n), v: Math.max(0, Math.trunc(n(x.v))), esp: limpio(x.esp) }));
+  // Habilidades (por sus px, sin máximo: el libro no da experiencia a los ángeles) y Penetración
+  const H = habilidadesPx(cr.hab, fx), habilidades = H.habilidades;
   const pen = habilidades.find(x => /^penetraci/i.test(x.n)), penetracion = pen ? pen.v : 0;
   // poderes: los de todos los ángeles, los de su coro, los de Arcángel y los suyos
   const poderes = [];
@@ -151,6 +153,6 @@ export function calculaD(cr, CH) {
   const aguante = n(car.Vitalidad) + Math.trunc(n(cr.aguanteExtra));
   const vis = limpio(cr.visN) === '' ? visM(poder) : Math.max(0, Math.trunc(n(cr.visN)));
   return { coro: coro, arc: arc, poder: poder, minimo: minimo, car: car, tam: tam, mental: mental, ptsFis: ptsFis, presFis: presFis, rasgos: fijos.concat(propios),
-    reps: reps, lista: lista, confianza: confianza, poderes: poderes, habilidades: habilidades, penetracion: penetracion, clarividencia: Math.floor(poder / 5),
+    reps: reps, lista: lista, confianza: confianza, poderes: poderes, habilidades: habilidades, xpGasto: H.xpGasto, penetracion: penetracion, clarividencia: Math.floor(poder / 5),
     aguante: aguante, fatiga: limpio(cr.fatiga) || fatigaM(0), vis: vis, avisos: av };
 }
