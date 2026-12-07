@@ -5,8 +5,9 @@
    - Habilidades: todas las del libro básico por categorías y las propias de la criatura. Solo se escriben los PX: el nivel y lo que
      falta para el siguiente salen solos (con Afinidad, los PX cuentan ×1,5; con Maña, +2 al nivel). Debajo, las especialidades y
      una casilla para añadir una habilidad propia (un idioma, una tierra, una Resistencia…).
-   Lo usan los pasos de la creación de criaturas (criaturaasist.js). Cada Virtud o Defecto guarda también su tipo para las reglas del
-   reino (t: vm, vM, dm, dM o g, como VD_TIPOS en criaturaregla.js); cada Habilidad, sus PX (px; las creaciones de antes, su nivel v). */
+   Lo usan los pasos de la creación de criaturas: las Virtudes y Defectos, los cuatro reinos (criaturaasist.js y criaturaasistf, i y d);
+   las Habilidades, el Mágico. Cada Virtud o Defecto guarda también su tipo para las reglas del reino (t: vm, vM, dm, dM o g, como
+   VD_TIPOS en criaturaregla.js; los feéricos, pm o pM los de Personalidad); cada Habilidad, sus PX (px; las de antes, su nivel v). */
 import { h } from '../base.js';
 import { ABIL_CATS, ABIL_STD, CAT_OF, tkey } from './state.js';
 import { datalist, inp, sel, toast } from './core.js';
@@ -24,17 +25,27 @@ export const claseVD = x => (x.clase === 'virtud' || x.clase === 'defecto' ? x.c
 /* el tipo para las reglas del reino según sea virtud o defecto y su valor */
 export const tipoVD = (clase, valor) => (valor === 'Mayor' ? (clase === 'defecto' ? 'dM' : 'vM') : valor === 'Menor' ? (clase === 'defecto' ? 'dm' : 'vm') : 'g');
 const valorDeTipo = t => (/M$/.test(t || '') ? 'Mayor' : t === 'g' ? 'Gratuita' : 'Menor');
+/* el tipo de una fila, si el reino no pide otro (los seres feéricos apartan los Defectos de Personalidad) */
+export const tipoFila = x => tipoVD(claseVD(x), x.valor);
 /* una fila de antes ({ n, t }) con lo de las de ahora: virtud o defecto, valor y, si está en el compendio, su entrada */
-function alDia(x) {
+function alDia(x, tipoDe) {
   // una gratuita de antes no decía si era virtud o defecto: lo es si solo está en el compendio como defecto (Sin manos en un animal)
   if (!x.clase) x.clase = x.t === 'g' && limpio(x.n) && !vdEntry(x, 'virtud') && vdEntry(x, 'defecto') ? 'defecto' : claseVD(x);
   if (!x.valor) x.valor = valorDeTipo(x.t);
   if (limpio(x.n) && !x.en && !x._otra) { const e = vdEntry(x, x.clase); if (e) { x.en = e.en; if (!x.cat) x.cat = e.cat; if (x.nota == null) x.nota = vdNota(e); } }
-  x.t = tipoVD(x.clase, x.valor);
+  // un Defecto de Personalidad de un ser feérico de antes (t: pm o pM) que no está en el compendio sigue siéndolo
+  if (!x.cat && /^p/.test(x.t || '')) x.cat = 'Personalidad';
+  x.t = tipoDe(x);
   return x;
 }
+/* cómo usar el bloque, para la nota que va encima */
+export const AYUDA_VD = '«Elegir virtudes y defectos» abre el compendio con buscador y filtros, como al crear un personaje: marca la casilla de cada una para añadirla. Aquí abajo eliges a qué se aplican (Afinidad, Maña, Característica Notable…), cambias el valor o escribes una nota; la que no esté en el compendio se añade con «+ Añadir virtud» o «+ Añadir defecto» y se escribe a mano.';
 /* como se escribe en la ficha, con lo elegido: «Afinidad con Atletismo», «Vulnerable a Ignem» */
 export const nombreVD = x => (x && limpio(x.n) ? vdLabel(x) : '');
+/* la creación con cada Virtud o Defecto ya nombrado así, para las reglas de un reino que solo miran el nombre (criaturareglaf, i y d) */
+export const conNombres = cr => Object.assign({}, cr, { vd: (cr.vd || []).map(x => Object.assign({}, x, { n: nombreVD(x) })) });
+/* los puntos de una lista de Virtudes y Defectos de las reglas de un reino ({ n, d: V, D o G, v }) */
+export const puntosLista = l => ({ pv: (l || []).filter(x => x.d === 'V').reduce((s, x) => s + x.v, 0), pd: (l || []).filter(x => x.d === 'D').reduce((s, x) => s + x.v, 0) });
 /* la criatura como un personaje, para las reglas de personajes que sirven aquí (lo que hacen sus Virtudes, qué Habilidades puede comprar) */
 export function comoPj(cr) {
   const vd = (cr.vd || []).filter(x => x && limpio(x.n));
@@ -75,29 +86,33 @@ export function cuadroReglas(tarjetas, mia, comun) {
 }
 
 /* o: { lista (las Virtudes y Defectos de la creación), cambio() (cada vez que cambia algo), pj() (comoPj), balance() → { pv, pd, cap }
-   (con lo que cuente el reino, como el Estatus Social), conEstatus (si el balance lo incluye), reglas() → el cuadro de reglas }.
+   (con lo que cuente el reino, como el Estatus Social; con st y msg, el estado y el texto del contador si el reino no equilibra como un
+   personaje), con (lo que cuenta además, para el resumen: « con el Estatus Social»), reglas() → el cuadro de reglas, y si el reino
+   lo pide: tipo(x) → el tipo de cada fila (si no, tipoFila) y bloqueo(e) → por qué no puede tener una del compendio }.
    Devuelve el botón y las filas. */
 export function bloqueVD(o) {
-  const arr = o.lista;
-  arr.forEach(alDia);
+  const arr = o.lista, tipoDe = o.tipo || tipoFila;
+  arr.forEach(x => alDia(x, tipoDe));
+  // cada cambio pone al día el tipo de las filas para las reglas del reino
+  const cambio = () => { arr.forEach(x => { x.t = tipoDe(x); }); o.cambio(); };
   const caja = h('div', { class: 'vd-cr' });
   const mismo = (x, e) => claseVD(x) === e.clase && !!limpio(x.n) && !x._otra && (vdEntry(x, e.clase) || {}).dk === e.dk;
   const cuenta = clase => { const k = arr.filter(x => limpio(x.n) && claseVD(x) === clase).length; return clase === 'virtud' ? (k === 1 ? '1 virtud' : k + ' virtudes') : (k === 1 ? '1 defecto' : k + ' defectos'); };
   const pestana = {
-    pjId: null, quien: 'esta criatura', donde: 'en su fila de la creación', efecto: efectoVD,
+    pjId: null, quien: 'esta criatura', donde: 'en su fila de la creación', efecto: efectoVD, bloqueo: o.bloqueo,
     chosen: e => arr.some(x => mismo(x, e)),
     locked: () => false,
     toggle(e, on) {
       if (on) {
         if (pestana.chosen(e)) return;
         if (arr.some(x => claseVD(x) === e.clase && tkey(x.n) === tkey(e.n))) { toast(e.n + ' ya está elegida con otro valor.'); return; }
-        arr.push({ n: e.n, en: e.en, cat: e.cat, valor: e.valor, clase: e.clase, nota: vdNota(e), t: tipoVD(e.clase, e.valor) });
+        arr.push({ n: e.n, en: e.en, cat: e.cat, valor: e.valor, clase: e.clase, nota: vdNota(e) });
       } else for (let i = arr.length - 1; i >= 0; i--) if (mismo(arr[i], e)) arr.splice(i, 1);
       dibuja();
-      o.cambio();
+      cambio();
     },
     balance: () => o.balance(),
-    summary: () => { const b = o.balance(); return cuenta('virtud') + ' · ' + cuenta('defecto') + ' · ' + b.pv + ' puntos de virtudes y ' + b.pd + ' de defectos' + (o.conEstatus ? ' con el Estatus Social' : ''); }
+    summary: () => { const b = o.balance(); return cuenta('virtud') + ' · ' + cuenta('defecto') + ' · ' + b.pv + ' puntos de virtudes y ' + b.pd + ' de defectos' + (o.con || ''); }
   };
   /* una fila como las del editor de personajes; foco: lo que se acaba de tocar, para volver a ello */
   function fila(x, foco) {
@@ -109,7 +124,7 @@ export function bloqueVD(o) {
     const tipo = canon ? canon.cat : (x.cat || '');
     const fxk = named ? vdFx(x, clase) : '', kind = FX_OBJ[fxk];
     const huecos = kind || !named ? [] : vdSlots(x, clase);
-    const rehaz = el => { dibuja({ x: x, el: el }); o.cambio(); };
+    const rehaz = el => { dibuja({ x: x, el: el }); cambio(); };
     const pts = h('span', { class: 'vd-pts', title: 'Puntos' });
     const drawPts = () => { pts.textContent = x.valor === 'Mayor' ? '3' : x.valor === 'Menor' ? '1' : x.valor ? '0' : '·'; };
     drawPts();
@@ -137,10 +152,9 @@ export function bloqueVD(o) {
       else if (!v) { x.n = ''; delete x.en; }
       else { const ne = idx.list[Number(v)]; Object.assign(x, { n: ne.n, en: ne.en, cat: ne.cat, valor: ne.valor || 'Menor' }); if (!x.nota) x.nota = vdNota(ne); }
       if (!x.valor) x.valor = 'Menor';
-      x.t = tipoVD(clase, x.valor);
       rehaz(v === '__otra' ? 'otra' : 'nombre');
     });
-    const otra = inp(manual ? x.n : '', v => { x.n = v; delete x.en; o.cambio(); }, { 'aria-label': 'Nombre escrito a mano', placeholder: 'Escribe el nombre', class: 'vd-other', autocomplete: 'off' });
+    const otra = inp(manual ? x.n : '', v => { x.n = v; delete x.en; cambio(); }, { 'aria-label': 'Nombre escrito a mano', placeholder: 'Escribe el nombre', class: 'vd-other', autocomplete: 'off' });
     otra.hidden = !manual;
     // un nombre escrito a mano que está en el compendio pasa a ser esa entrada
     otra.addEventListener('change', () => { const e2 = limpio(x.n) ? vdEntry({ n: x.n, valor: x.valor }, clase) : null; if (e2) { delete x._otra; Object.assign(x, { n: e2.n, en: e2.en, cat: e2.cat }); if (!x.nota) x.nota = vdNota(e2); rehaz('nombre'); } });
@@ -151,20 +165,20 @@ export function bloqueVD(o) {
       s.innerHTML = objOptionsHtml(kind, o.pj());
       if (limpio(x.obj) && ![...s.options].some(op => op.value === x.obj)) s.appendChild(h('option', { value: x.obj }, x.obj));
       s.value = limpio(x.obj) ? x.obj : '';
-      s.addEventListener('change', () => { x.obj = s.value; s.classList.toggle('need', !s.value); o.cambio(); });
+      s.addEventListener('change', () => { x.obj = s.value; s.classList.toggle('need', !s.value); cambio(); });
       objCell = h('label', { class: 'cell vd-o', 'data-l': 'Se aplica a' }, s);
     } else if (huecos.length) {
       const ctl = huecos.map((s, j) => {
         const key = j ? 'obj2' : 'obj', cur = limpio(x[key]), lbl = 'Elige ' + (SLOT_TXT[s.k] || s.w.toLowerCase());
         if (s.k === 'txt') {
-          const ti = inp(cur, v => { x[key] = v.trim(); ti.classList.toggle('need', !v.trim()); o.cambio(); }, { 'aria-label': lbl, title: lbl, placeholder: s.w, autocomplete: 'off', class: cur ? null : 'need' });
+          const ti = inp(cur, v => { x[key] = v.trim(); ti.classList.toggle('need', !v.trim()); cambio(); }, { 'aria-label': lbl, title: lbl, placeholder: s.w, autocomplete: 'off', class: cur ? null : 'need' });
           return ti;
         }
         const sl = h('select', { 'aria-label': lbl, title: lbl, class: cur ? null : 'need' });
         sl.innerHTML = objOptionsHtml(s.k, o.pj());
         if (cur && ![...sl.options].some(op => op.value === cur)) sl.appendChild(h('option', { value: cur }, cur));
         sl.value = cur;
-        sl.addEventListener('change', () => { x[key] = sl.value; sl.classList.toggle('need', !sl.value); o.cambio(); });
+        sl.addEventListener('change', () => { x[key] = sl.value; sl.classList.toggle('need', !sl.value); cambio(); });
         return sl;
       });
       objCell = h('div', { class: 'cell vd-o' + (ctl.length > 1 ? ' two' : ''), 'data-l': 'Se aplica a' }, ctl);
@@ -176,16 +190,14 @@ export function bloqueVD(o) {
       if (altC && altC !== canon) {
         Object.assign(x, { n: altC.n, en: altC.en, cat: altC.cat, valor: v });
         if (!x.nota || x.nota === auto) x.nota = vdNota(altC);
-        x.t = tipoVD(clase, v);
         rehaz('valor');
         return;
       }
       x.valor = v;
-      x.t = tipoVD(clase, v);
       drawPts();
-      o.cambio();
+      cambio();
     }, { 'aria-label': 'Valor' });
-    const notaIn = inp(x.nota, v => { x.nota = v; o.cambio(); }, { 'aria-label': 'Nota', placeholder: 'Nota o página' });
+    const notaIn = inp(x.nota, v => { x.nota = v; cambio(); }, { 'aria-label': 'Nota', placeholder: 'Nota o página' });
     const full = canon ? (canon.resumen || canon.desc || '') : '';
     const desc = full.length > 220 ? full.slice(0, 218) + '…' : full;
     const eff = named ? efectoVD(x, clase) : '';
@@ -196,7 +208,7 @@ export function bloqueVD(o) {
       h('label', { class: 'cell vd-v', 'data-l': 'Valor' }, valSel),
       h('label', { class: 'cell vd-nota', 'data-l': 'Nota' }, notaIn),
       pts,
-      h('button', { type: 'button', class: 'x', 'aria-label': 'Quitar ' + (vdLabel(x) || 'fila'), onclick: () => { const i = arr.indexOf(x); if (i >= 0) arr.splice(i, 1); dibuja(); o.cambio(); } }, '×'),
+      h('button', { type: 'button', class: 'x', 'aria-label': 'Quitar ' + (vdLabel(x) || 'fila'), onclick: () => { const i = arr.indexOf(x); if (i >= 0) arr.splice(i, 1); dibuja(); cambio(); } }, '×'),
       desc || eff ? h('p', { class: 'vd-desc', title: full.length > 220 ? full : null }, [desc ? document.createTextNode(desc + (eff ? ' ' : '')) : null, eff ? h('b', { text: eff }) : null]) : null]);
     if (foco) setTimeout(() => { const t = foco.el === 'otra' ? otra : foco.el === 'valor' ? valSel : nameSel; if (t && t.isConnected) t.focus(); }, 0);
     return row;
@@ -208,10 +220,10 @@ export function bloqueVD(o) {
       if (mias.length) lista.appendChild(h('div', { class: 'lrow vd head', 'aria-hidden': 'true' }, ['Tipo', clase === 'virtud' ? 'Virtud' : 'Defecto', 'Se aplica a', 'Valor', 'Nota', 'Pts.', ''].map(s => h('span', { text: s }))));
       mias.forEach(x => lista.appendChild(fila(x, foco && foco.x === x ? foco : null)));
       lista.appendChild(h('button', { type: 'button', class: 'lnk', onclick: () => {
-        const x = { n: '', clase: clase, valor: 'Menor', t: tipoVD(clase, 'Menor'), cat: '', nota: '' };
+        const x = { n: '', clase: clase, valor: 'Menor', cat: '', nota: '' };
         arr.push(x);
         dibuja({ x: x, el: 'nombre' });
-        o.cambio();
+        cambio();
       } }, clase === 'virtud' ? '+ Añadir virtud' : '+ Añadir defecto'));
       return lista;
     }));

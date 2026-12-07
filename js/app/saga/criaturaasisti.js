@@ -1,13 +1,14 @@
 /* La creación paso a paso de una criatura infernal con las reglas de «Realms of Power: The Infernal»: un demonio o un fantasma infernal
    (cap. IV) o una bestia corrupta (cap. VIII), en cinco pasos: Concepto, Características, Rasgos y Virtudes, Poderes y Toques finales.
-   La ventana, la comprobación y los controles los pone criaturaasist.js (ctx); las reglas y sus textos están en criaturareglai.js. */
+   La ventana, la comprobación y los controles los pone criaturaasist.js (ctx); las reglas y sus textos están en criaturareglai.js, y el
+   selector de Virtudes y Defectos del compendio (demonios y fantasmas), en criaturaelige.js. */
 import { ARTS, ARTS_F, h } from '../base.js';
 import { CHARS } from './state.js';
 import { field, sel, toast } from './core.js';
 import { sgn } from './rules.js';
 import { ARMAS_NOMBRES, ataqueNatural, EJEMPLOS_TAMANO } from './bestiarioregla.js';
 import { heridasTxt } from './criaturas.js';
-import { VD_TIPOS } from './criaturaregla.js';
+import { AYUDA_VD, bloqueVD, comoPj, conNombres, cuadroReglas, puntosLista } from './criaturaelige.js';
 import * as I from './criaturareglai.js';
 
 const ABR = { Inteligencia: 'Int', Percepción: 'Per', Presencia: 'Pre', Comunicación: 'Com', Fuerza: 'Fue', Vitalidad: 'Vit', Destreza: 'Des', Rapidez: 'Rap' };
@@ -27,7 +28,7 @@ const VALOR_N = d => (d.d === 'G' ? 'gratuito' : (d.d === 'V' ? 'Virtud' : 'Defe
 export function reinoI(ctx) {
   const { cr, vivo, marca, numero, texto, area, lab, bloque, lista, casilla, filas, sig, refresca, sucio, registra, show } = ctx;
   if (!cr.debil || typeof cr.debil !== 'object') cr.debil = { k: '', o: '' };
-  const calcula = c => I.calculaI(c, CHARS);
+  const calcula = c => I.calculaI(conNombres(c), CHARS);
   const bestia = () => cr.clase === 'bestia', fantasma = () => cr.clase === 'fantasma';
   const abr = k => (k === 'Inteligencia' && bestia() ? 'Ast' : ABR[k]);
   const pista = (t, l) => h('details', null, [h('summary', null, t)].concat(parrafos(l)));
@@ -120,7 +121,6 @@ export function reinoI(ctx) {
   /* ---------------------------------------------------------------- 3. Rasgos y Virtudes */
   function pRasgos() {
     const [rCuerpo, rMas] = filas(cr.rasgos, { n: '', v: 3 }, [['n', bestia() ? 'Hambriento, Vigilante…' : 'Avaricioso, Envidioso…', 't', 14], ['v', 'Valor', 'n', 4]]);
-    const [vdCuerpo, vdMas] = filas(cr.vd, { n: '', t: 'vm' }, [['n', bestia() ? 'Vigoroso, Oído Fino…' : 'Mirada penetrante, Duro…', 't', 16], ['t', 'Qué es', 's', 0, VD_TIPOS.map(x => [x[0], x[1] + (x[2] ? ' (' + x[2] + ')' : '')])]]);
     if (bestia()) {
       const elegidas = h('div');
       const dibElegidas = () => {
@@ -162,10 +162,21 @@ export function reinoI(ctx) {
         vivo(K => (K.confianza ? 'Confianza ' + K.confianza + ' (tres Puntos por cada punto de Puntuación).' : 'Sin Confianza.') + ' La Confianza es su libre albedrío: dejar a un lado sus impulsos y obrar con razón. No todos la tienen (sin ella no pueden ir contra sus pasiones); en los demonios del libro va de 1 (3) a 3 (9).')]),
       bloque('Reputaciones infernales', [repCuerpo, repMas,
         vivo(K => 'Jerarquía ' + K.jerarquia + ': su Reputación infernal más alta, contando la equivalente a su rango' + (K.rango[3] ? ' (' + K.rango[1].toLowerCase() + ', ' + K.rango[3] + ')' : '') + '; cuenta al invocarlo. Su Reputación puede no corresponder a su poder: mienten, y las Reputaciones cambian a otro ritmo que el poder.')]),
-      bloque('Virtudes y Defectos', [nota(orden.vd.length ? 'De su orden: ' + orden.vd.map(x => x[0]).join(', ') + '.' : 'Su orden no le da ninguno.'), vdCuerpo, vdMas,
-        nota('Los del libro básico que le vayan (Inmunidad Mayor, Mirada penetrante, Duro…), sin equilibrar. Lo que hagan se apunta en su sitio.')]),
+      bloque('Virtudes y Defectos', [nota(orden.vd.length ? 'De su orden: ' + orden.vd.map(x => x[0]).join(', ') + '.' : 'Su orden no le da ninguno.'), nota(AYUDA_VD),
+        ...bloqueVD({ lista: cr.vd, cambio: marca, pj: () => comoPj(cr), balance: balanceVD, con: orden.vd.length ? ' con las de su orden' : '', reglas: reglasVD }),
+        nota('Los del compendio que le vayan (Inmunidad Mayor, Mirada penetrante, Duro…), sin equilibrar. Lo que hagan se apunta en su sitio.')]),
       sig('poderes')]);
   }
+
+  /* el contador de la pestaña de Virtudes y Defectos: los puntos de todas, con las de su orden, sin equilibrar */
+  const balanceVD = () => Object.assign(puntosLista(ctx.K().lista), { cap: null, st: 'ok',
+    msg: 'No tienen que equilibrarse: ' + (fantasma() ? 'los fantasmas infernales' : 'los demonios') + ' no son personajes de jugador.' });
+  /* las reglas de la pestaña: las de «Realms of Power: The Infernal», cap. IV */
+  const reglasVD = () => cuadroReglas([
+    ['demonio', 'Demonios', ['Los de su orden, que ya cuentan.', 'Los del compendio que le vayan (Inmunidad Mayor, Mirada penetrante, Duro…), sin equilibrar.']],
+    ['fantasma', 'Fantasmas infernales', ['Los de su orden, que ya cuentan.', 'Los del compendio que le vayan, sin equilibrar.', 'No tiene cuerpo: ni Características físicas, Tamaño, Aguante, Fatiga ni heridas.']]],
+    fantasma() ? 'fantasma' : 'demonio',
+    'Estas reglas son para el narrador: el libro no está pensado para llevar demonios como personajes de jugador, así que no equilibran sus Virtudes y Defectos. Lo que hagan se apunta en su sitio.');
 
   /* ---------------------------------------------------------------- 4. Poderes (y la debilidad) */
   function pPoderes() {

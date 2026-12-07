@@ -152,7 +152,12 @@ export function calculaF(cr, CH, VD) {
   if (pj && pd > 10) av.push('Tiene ' + pd + ' puntos de Defectos: no se pasa de 10.');
   const persM = otras.filter(x => x.t === 'pM').length, persm = otras.filter(x => x.t === 'pm').length;
   if (persm > 3 || persM > 1) av.push('Un ser feérico puede tener hasta tres Defectos de Personalidad Menores y uno Mayor.');
-  otras.forEach(x => { if (/^(el )?don\b|^gift|mag(o|us) herm/i.test(limpio(x.n))) av.push(limpio(x.n) + ': un ser feérico no puede tener El Don ni Virtudes o Defectos de la magia Hermética.'); });
+  // las del compendio traen su tipo (cat): Hermética, Estatus Social…
+  otras.forEach(x => {
+    const nom = limpio(x.n);
+    if (x.cat === 'Hermética' || /^(el )?don\b|^gift|mag(o|us) herm/i.test(nom)) av.push(nom + ': un ser feérico no puede tener El Don ni Virtudes o Defectos de la magia Hermética.');
+    else if (x.cat === 'Estatus Social' && x.clase === 'virtud') av.push(nom + ': un ser feérico no tiene Virtudes de Estatus Social humano (las sustituye su Interacción social; si parece parte de la sociedad humana, Infiltrador).');
+  });
   if (!tabues.length) av.push('Le falta un tabú: Protección Tradicional (Defecto Menor) o Protección Suprema (Defecto Mayor).');
   tabues.forEach(x => { if (!limpio(x.tipo) && !limpio(x.o)) av.push(x.k + ': falta decir contra qué protege (hierro, nombres, hierbas…).'); });
   vf.forEach(x => { if (!REPETIBLES_F.includes(x.k) && c(x.k) > 1 && vf.indexOf(x) === vf.findIndex(y => y.k === x.k)) av.push(x.k + ' no se puede coger más de una vez.'); if (OPCION_F[x.k] && !limpio(x.o)) av.push(x.k + ': falta decir ' + OPCION_F[x.k] + '.'); });

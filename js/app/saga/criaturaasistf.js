@@ -1,6 +1,7 @@
 /* La creación paso a paso de un ser feérico, con las reglas de «Reinos de Poder: Feérico», cap. III «Personajes feéricos»: Concepto y forma,
    Poder y Virtudes, Simulaciones, Poderes y Toques finales. La ventana, la comprobación y los controles los pone criaturaasist.js (ctx);
-   las reglas están en criaturareglaf.js y los textos del libro en criaturadatosf.js. */
+   las reglas están en criaturareglaf.js, los textos del libro en criaturadatosf.js y el selector de Virtudes y Defectos del compendio
+   (los «del libro básico» y los demás), en criaturaelige.js. */
 import { ARTS_F, h } from '../base.js';
 import { CHARS } from './state.js';
 import { field, sel, toast } from './core.js';
@@ -8,6 +9,8 @@ import { sgn } from './rules.js';
 import { ARMAS_NOMBRES, ataqueNatural, EJEMPLOS_TAMANO } from './bestiarioregla.js';
 import { heridasTxt } from './criaturas.js';
 import { costeHab } from './criaturaregla.js';
+import { AYUDA_VD, bloqueVD, comoPj, conNombres, cuadroReglas, tipoFila } from './criaturaelige.js';
+import { vdFx } from '../creation/rules.js';
 import * as F from './criaturareglaf.js';
 import { PODERES_F, TABUES_F, TEXTOS_F, VD_F } from './criaturadatosf.js';
 
@@ -26,10 +29,16 @@ const texto1 = k => (VD[k] ? VD[k].t : '');
 const VALOR_TXT = d => (d.v === 'G' ? 'gratuita' : (d.d === 'D' ? 'Defecto ' : 'Virtud ') + ({ M: 'Mayor', m: 'Menor', Mm: 'Mayor o Menor' })[d.v]);
 const VALOR_N = { V: 'Virtud', D: 'Defecto', G: 'gratuita' };
 const FUENTE_F = 'Reglas y textos de «Reinos de Poder: Feérico», cap. III «Personajes feéricos» («Realms of Power: Faerie», Atlas Games; edición española de Holocubierta), licencia CC BY-SA 4.0.';
+/* los Defectos de Personalidad cuentan aparte (hasta tres Menores y uno Mayor): pm y pM */
+const tipoF = x => { const t = tipoFila(x); return t[0] === 'd' && x.cat === 'Personalidad' ? 'p' + t[1] : t; };
+/* lo que un ser feérico no puede tener del compendio (cap. III, «Virtudes y Defectos inapropiados») */
+const bloqueoF = e => (vdFx(e, e.clase) === 'don' ? 'Un ser feérico no puede tener El Don.'
+  : e.cat === 'Hermética' ? 'Un ser feérico no puede tener Virtudes ni Defectos de la magia Hermética.'
+    : e.cat === 'Estatus Social' && e.clase === 'virtud' ? 'Un ser feérico no tiene Virtudes de Estatus Social humano: las sustituye su Interacción social (si parece parte de la sociedad humana, Infiltrador).' : '');
 
 export function reinoF(ctx) {
   const { cr, vivo, marca, numero, texto, area, lab, bloque, lista, casilla, filas, sig, refresca, sucio, registra } = ctx;
-  const calcula = c => F.calculaF(c, CHARS, VD_F);
+  const calcula = c => F.calculaF(conNombres(c), CHARS, VD_F);
   const abr = k => (k === 'Inteligencia' && !cr.intel ? 'Ast' : ABR[k]);
   const pista = (t, l) => h('details', null, [h('summary', null, t)].concat(parrafos(l)));
 
@@ -68,7 +77,6 @@ export function reinoF(ctx) {
     const soc = F.SOCIAL_F.find(x => x[0] === cr.social) || F.SOCIAL_F[0];
     const [tCuerpo, tMas] = filas(cr.tabues, { k: 'Protección Tradicional', tipo: '', o: '' }, [['k', 'Tabú', 's', 0, Object.keys(F.TABU_VALOR).map(k => [k, k + ' (Defecto ' + (F.TABU_VALOR[k] === 3 ? 'Mayor' : 'Menor') + ')'])],
       ['tipo', 'Contra qué', 's', 0, [['', 'Contra qué…']].concat(TABUES_F.map(t => [t[0], t[0]]))], ['o', 'detalle (el ajo, su nombre verdadero…)', 't', 16]]);
-    const [vdCuerpo, vdMas] = filas(cr.vd, { n: '', t: 'vm' }, [['n', 'Duro, Vigoroso, Orgulloso…', 't', 16], ['t', 'Qué es', 's', 0, F.VD_TIPOS_F.map(x => [x[0], x[1] + (x[2] ? ' (' + x[2] + ')' : '')])]]);
     const elegidas = h('div');
     const dibElegidas = () => {
       const l = cr.vf.map((x, i) => {
@@ -107,7 +115,9 @@ export function reinoF(ctx) {
           ...TABUES_F.map(t => pista(t[0], t[1]))])]),
       bloque('Virtudes y Defectos feéricos elegidos', [elegidas]),
       ...F.GRUPOS_F.map(grupo),
-      bloque('Otras Virtudes y Defectos (del libro básico)', [vdCuerpo, vdMas, nota('Los seres feéricos no tienen El Don ni Virtudes o Defectos de la magia Hermética, ni Virtudes de Estatus Social o de educación humana; las Divinas e Infernales, solo de acuerdo con la compañía. Defectos de Personalidad: hasta tres Menores y uno Mayor.'),
+      bloque('Otras Virtudes y Defectos (del compendio)', [nota(AYUDA_VD),
+        ...bloqueVD({ lista: cr.vd, cambio: marca, pj: () => Object.assign(comoPj(cr), { hab: cr.sim || [] }), balance: balanceVD, con: ' con las demás de la creación (forma, cognición, tabúes…)', reglas: reglasVD, tipo: tipoF, bloqueo: bloqueoF }),
+        nota('Los seres feéricos no tienen El Don ni Virtudes o Defectos de la magia Hermética, ni Virtudes de Estatus Social o de educación humana; las Divinas e Infernales, solo de acuerdo con la compañía. Defectos de Personalidad: hasta tres Menores y uno Mayor.'),
         pista('Virtudes y Defectos inapropiados', TEXTOS_F.inapropiadas)]),
       gratisCaja,
       vivo(K => {
@@ -116,6 +126,30 @@ export function reinoF(ctx) {
       }),
       sig('simulaciones')]);
   }
+
+  /* el contador de la pestaña de Virtudes y Defectos, con todas las de la creación: un compañero equilibra como un personaje (hasta 10
+     puntos); un magus, tras su Virtud gratuita, paga dos puntos de Virtud con cada punto de Defecto (hasta 20 y 10); un personaje no
+     jugador no las equilibra */
+  function balanceVD() {
+    const K = ctx.K(), b = { pv: K.pv, pd: K.pd, cap: cr.papel === 'pnj' ? null : 10 };
+    if (cr.papel === 'pnj') return Object.assign(b, { st: 'ok', msg: 'Un personaje no jugador no tiene que equilibrarlas.' });
+    if (cr.papel !== 'magus') return b;
+    const v = K.pv - K.libre, pide = 2 * K.pd, sin = K.libre ? ' sin la gratuita' : '';
+    let st = 'ok', msg = 'Equilibrado: dos puntos de virtud por cada punto de defecto.';
+    if (K.pd > 10) { st = 'over'; msg = 'Te pasas: los defectos pasan del máximo de 10.'; }
+    else if (v > 20) { st = 'over'; msg = 'Te pasas: hasta 20 puntos de virtudes además de la gratuita.'; }
+    else if (v > pide) { st = 'over'; msg = 'Faltan defectos: las virtudes valen ' + v + ' puntos' + sin + ' y los defectos pagan ' + pide + ' (dos por punto).'; }
+    else if (v < pide) { st = 'under'; msg = 'Sobran defectos: pagan ' + pide + ' puntos de virtudes (dos por punto) y las virtudes valen ' + v + sin + '.'; }
+    if (!K.libre) { msg += ' Falta elegir la Virtud gratuita (debajo de las filas).'; if (st === 'ok') st = 'under'; }
+    return Object.assign(b, { st: st, msg: msg });
+  }
+  /* las reglas de la pestaña: las de «Reinos de Poder: Feérico», cap. III, para cada papel */
+  const reglasVD = () => cuadroReglas([
+    ['pnj', 'Personaje no jugador', ['No tiene que equilibrar sus Virtudes y Defectos.', 'Puede tener más Simulaciones que un personaje recién creado.']],
+    ['companero', 'Compañero', ['Hasta 10 puntos de Virtudes, equilibradas con los mismos puntos de Defectos.']],
+    ['magus', 'Magus', ['Una Virtud gratis (se elige debajo de las filas).', 'Luego hasta 20 puntos de Virtudes, pagadas con Defectos: dos puntos de Virtud por cada punto de Defecto.', 'Hasta 10 puntos de Defectos.']]],
+    cr.papel,
+    'Cuentan todas las de la creación: la forma, la cognición, la interacción social, los tabúes, el ritmo de las Simulaciones, las del Tamaño y las feéricas de la lista, que se eligen en su sitio. Hasta tres Defectos de Personalidad Menores y uno Mayor. Sin El Don, Virtudes o Defectos de la magia Hermética ni poderes sobrenaturales de los reinos Divino, Infernal o Mágico; sin Virtudes de Estatus Social humano (las sustituye la Interacción social) ni las de una educación o crianza humana; las ligadas a lo Divino o lo Infernal, solo tras hablarlo con la compañía.');
 
   /* ---------------------------------------------------------------- 3. Simulaciones */
   function pSimulaciones() {

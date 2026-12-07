@@ -1,13 +1,15 @@
 /* La creación paso a paso de un ángel con las reglas de «Realms of Power: The Divine» (cap. II, «Heaven's Host»), en cinco pasos: Coro y
    Poder, Características, Rasgos y Virtudes, Poderes y Toques finales. La ventana, la comprobación y los controles los pone
-   criaturaasist.js (ctx); las reglas y sus textos están en criaturareglad.js. */
+   criaturaasist.js (ctx); las reglas y sus textos están en criaturareglad.js, y el selector de Virtudes y Defectos del compendio, en
+   criaturaelige.js. */
 import { ARTS, ARTS_F, h } from '../base.js';
 import { CHARS } from './state.js';
 import { field } from './core.js';
 import { sgn } from './rules.js';
 import { ARMAS_NOMBRES, ataqueNatural } from './bestiarioregla.js';
 import { heridasTxt } from './criaturas.js';
-import { VD_TIPOS, visM } from './criaturaregla.js';
+import { visM } from './criaturaregla.js';
+import { AYUDA_VD, bloqueVD, comoPj, conNombres, cuadroReglas, puntosLista } from './criaturaelige.js';
 import * as D from './criaturareglad.js';
 
 const ABR = { Fuerza: 'Fue', Vitalidad: 'Vit', Destreza: 'Des', Rapidez: 'Rap' };
@@ -29,7 +31,7 @@ const ARMAS_D = ['Puño'].concat(ARMAS_NOMBRES);
 
 export function reinoD(ctx) {
   const { cr, vivo, marca, numero, texto, area, lab, bloque, lista, casilla, filas, sig } = ctx;
-  const calcula = c => D.calculaD(c, CHARS);
+  const calcula = c => D.calculaD(conNombres(c), CHARS);
   const pista = (t, l) => h('details', null, [h('summary', null, t)].concat(parrafos(l)));
   const poderesDe = keys => keys.map(k => D.PODERES_D[k].n).join(', ');
   const ARC = D.coroDe('arcangeles');
@@ -72,7 +74,6 @@ export function reinoD(ctx) {
   function pRasgos() {
     const [rCuerpo, rMas] = filas(cr.rasgos, { n: '', v: 3 }, [['n', 'Justo, Paciente, Implacable…', 't', 14], ['v', 'Valor', 'n', 4]]);
     const [repCuerpo, repMas] = filas(cr.reps, { n: '', v: 1, t: '' }, [['n', 'Consejero, Heraldo…', 't', 14], ['v', 'Valor', 'n', 4], ['t', 'Dónde (local, entre los teólogos…)', 't', 16]]);
-    const [vdCuerpo, vdMas] = filas(cr.vd, { n: '', t: 'vm' }, [['n', 'Alentador, Mirada penetrante, Duro…', 't', 16], ['t', 'Qué es', 's', 0, VD_TIPOS.map(x => [x[0], x[1] + (x[2] ? ' (' + x[2] + ')' : '')])]]);
     return h('div', null, [
       bloque('Rasgos de Personalidad', [vivo(K => 'Los de todo ángel y los de su coro' + (K.arc && K.coro.k !== 'arcangeles' ? ' y de los Arcángeles' : '') + ': ' + K.rasgos.filter(r => r.fijo).map(r => r.n + ' ' + sgn(r.v)).join(', ') + '.'), rCuerpo, rMas,
         nota('Los suyos, los que pidan su oficio y su papel. Un ángel es perfectamente bueno: no tiene Rasgos pecaminosos a favor (alguno en contra, sí).')]),
@@ -80,9 +81,19 @@ export function reinoD(ctx) {
         lab('Puntos (0: el triple)', numero(() => cr.confPts, v => { cr.confPts = v; }, 'Puntos de Confianza', 4, { min: '0' }))]),
         vivo(K => (K.confianza ? 'Confianza ' + K.confianza + '.' : 'Sin Confianza.') + ' El libro no da una regla: los ángeles de ejemplo tienen de 1 a 7, a menudo con más Puntos que el triple (2 (5), 3 (12), 7 (50)…).')]),
       bloque('Reputaciones', [repCuerpo, repMas]),
-      bloque('Virtudes y Defectos', [vdCuerpo, vdMas, nota('Los del libro básico que le vayan (Alentador, Mirada penetrante, Constitución resistente, Vigoroso, Duro…), sin equilibrar. Lo que hagan se apunta en su sitio (Duro, en el Aguante de más).')]),
+      bloque('Virtudes y Defectos', [nota(AYUDA_VD),
+        ...bloqueVD({ lista: cr.vd, cambio: marca, pj: () => comoPj(cr), balance: balanceVD, reglas: reglasVD }),
+        nota('Los del compendio que le vayan (Alentador, Mirada penetrante, Constitución resistente, Vigoroso, Duro…), sin equilibrar. Lo que hagan se apunta en su sitio (Duro, en el Aguante de más).')]),
       sig('poderes')]);
   }
+
+  /* el contador de la pestaña de Virtudes y Defectos: los puntos, sin equilibrar */
+  const balanceVD = () => Object.assign(puntosLista(ctx.K().lista), { cap: null, st: 'ok', msg: 'No tienen que equilibrarse: los ángeles no son personajes de jugador.' });
+  /* las reglas de la pestaña: las de «Realms of Power: The Divine», cap. II */
+  const reglasVD = () => cuadroReglas([
+    ['angel', 'Ángeles', ['Los del compendio que le vayan (Alentador, Mirada penetrante, Constitución resistente, Vigoroso, Duro…), sin equilibrar.', 'Lo que hagan se apunta en su sitio (Duro, en el Aguante de más).', 'Sin el Manto no tiene Características físicas: solo actúa en el mundo con sus poderes.']]],
+    'angel',
+    'Estas reglas son para el narrador: los ángeles no están pensados como personajes de jugador, así que no equilibran sus Virtudes y Defectos.');
 
   /* ---------------------------------------------------------------- 4. Poderes */
   function pPoderes() {

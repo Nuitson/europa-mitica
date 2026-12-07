@@ -22,7 +22,7 @@ import { LISTAS_I, nuevaI } from './criaturareglai.js';
 import { reinoI } from './criaturaasisti.js';
 import { LISTAS_D, nuevaD } from './criaturareglad.js';
 import { reinoD } from './criaturaasistd.js';
-import { bloqueHab, bloqueVD, comoPj, cuadroReglas, efectosHab, nombreVD } from './criaturaelige.js';
+import { AYUDA_VD, bloqueHab, bloqueVD, comoPj, cuadroReglas, efectosHab, nombreVD } from './criaturaelige.js';
 
 const ABR = { Inteligencia: 'Int', Percepción: 'Per', Presencia: 'Pre', Comunicación: 'Com', Fuerza: 'Fue', Vitalidad: 'Vit', Destreza: 'Des', Rapidez: 'Rap' };
 const nota = t => h('p', { class: 'fh', text: t });
@@ -129,8 +129,8 @@ function openCreacion(reino, cr0, pista, alTerminar) {
         nota('El de su forma verdadera si no fuera mágico (0 es un humano adulto). Suma dos veces el Tamaño a la Fuerza y lo resta de la Rapidez; Gigantesco y Minúsculo lo cambian después. Ejemplos: ' + EJEMPLOS_TAMANO.map(x => x[0] + ' ' + String(x[1]).toLowerCase()).join(', ') + '.'),
         cr.tipo === 'inanime' ? mini(['Poder', 'Tamaño mínimo'], R.TABLA_INANIME.map(x => [x[0], typeof x[1] === 'number' ? sgn(x[1]) : x[1]]), 'Inánime Mágico: Tamaño mínimo según su Poder') : null]),
       bloque('Virtudes y Defectos (las de su forma verdadera; el Estatus Social ya cuenta)', [
-        nota('«Elegir virtudes y defectos» abre el compendio con buscador y filtros, como al crear un personaje: marca la casilla de cada una para añadirla. Aquí abajo eliges a qué se aplican (Afinidad, Maña, Característica Notable…), cambias el valor o escribes una nota; la que no esté en el compendio se añade con «+ Añadir virtud» o «+ Añadir defecto» y se escribe a mano.'),
-        ...bloqueVD({ lista: cr.vd, cambio: marca, pj: () => comoPj(cr), balance: () => ({ pv: K.pv, pd: K.pd, cap: cr.papel === 'grog' ? 3 : 10 }), conEstatus: true, reglas: reglasVD }),
+        nota(AYUDA_VD),
+        ...bloqueVD({ lista: cr.vd, cambio: marca, pj: () => comoPj(cr), balance: () => ({ pv: K.pv, pd: K.pd, cap: cr.papel === 'grog' ? 3 : 10 }), con: ' con el Estatus Social', reglas: reglasVD }),
         vivo(K => 'Virtudes: ' + K.pv + ' puntos · Defectos: ' + K.pd + ' puntos, con el Estatus Social. Tienen que valer lo mismo, hasta 10 puntos de Defectos (un grog, 3). La Afinidad y la Maña ya cuentan en las Habilidades; lo demás que hagan (Duro, Característica Excepcional…) se apunta en su sitio.')]),
       sig('estacion')]);
   }

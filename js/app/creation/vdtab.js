@@ -82,7 +82,8 @@ const canEdit = e => !!e.propia && !!S.db && (!!S.owner || (!!e.autor && e.autor
 /* o: { pjId, chosen(e) → bool, locked(e) → bool, toggle(e, on), summary() → text } — the editor keeps the character.
    The creation of creatures (saga/criaturaelige.js) also gives: reglas (its own box of rules, in place of the characters'),
    quien (who gets them: «esta criatura»), donde (where the rest is chosen: «en su fila de la creación») and efecto(x, clase)
-   (what it does to a creature, in place of what it does to a character's sheet) */
+   (what it does to a creature, in place of what it does to a character's sheet); its balance() may bring st and msg, its own
+   state and text for the counter (a faerie magus pays two points of virtue with each point of flaw; demons do not balance) */
 /* the rules for choosing virtues and flaws (ArM5, cap. 4), for the three kinds of character; the kind being made is
    marked and open. The sheet checks the same rules (creation/rules.js, creationCheck). */
 const VD_REGLAS = [
@@ -126,7 +127,8 @@ function openVdTab(o) {
     const cap = b.cap == null ? null : b.cap;
     const diff = b.pd - b.pv;
     let st, msg;
-    if (cap != null && b.pd > cap) { st = 'over'; msg = 'Te pasas: los defectos pasan del máximo de ' + cap + '.'; }
+    if (b.msg) { st = b.st || 'ok'; msg = b.msg; }
+    else if (cap != null && b.pd > cap) { st = 'over'; msg = 'Te pasas: los defectos pasan del máximo de ' + cap + '.'; }
     else if (diff < 0) { st = 'over'; msg = (-diff === 1 ? 'Falta 1 punto' : 'Faltan ' + (-diff) + ' puntos') + ' de defectos para pagar las virtudes.'; }
     else if (diff === 0) { st = 'ok'; msg = 'Equilibrado'; }
     else { st = 'under'; msg = (diff === 1 ? 'Sobra 1 punto' : 'Sobran ' + diff + ' puntos') + ' de defectos sin gastar.'; }
