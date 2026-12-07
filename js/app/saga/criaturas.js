@@ -170,7 +170,7 @@ function openCriatura(id, base) {
     reglas: !!c.crea, cualidades: c.cualidades, rasgos: c.rasgos, apariencia: c.apariencia, aguante: c.aguante, fatiga: c.fatiga, ferocidad: c.ferocidad },
     res => { close(); openCriatura(id, Object.assign({}, res, { c: Object.assign({}, c, res.c) })); }));
   const conReino = (reino, nom) => h('button', { type: 'button', class: 'btn ghost', onclick: () => conReglas(reino) }, (c.crea && c.crea.reino === reino ? 'Rehacer' : 'Crear') + ' con las reglas del ' + nom);
-  body.push(h('div', { class: 'actions' }, [conReino('magica', 'Reino Mágico'), conReino('feerica', 'Reino Feérico'), conReino('infernal', 'Reino Infernal'),
+  body.push(h('div', { class: 'actions' }, [conReino('magica', 'Reino Mágico'), conReino('feerica', 'Reino Feérico'), conReino('infernal', 'Reino Infernal'), conReino('divina', 'Reino Divino'),
     h('span', { class: 'fh', text: 'Paso a paso, como en «Reinos de Poder»: su Poder, sus Cualidades o Virtudes y Defectos, sus poderes con su coste, Iniciativa y Penetración, y los toques finales.' })]));
   body.push(field('Nombre', inp(d.nombre, v => { d.nombre = v; }, { placeholder: 'Lobo mágico, Lord Marsyne…' })));
   body.push(field('En una frase', inp(d.concepto, v => { d.concepto = v; }, { placeholder: 'Qué es y qué papel juega' })));

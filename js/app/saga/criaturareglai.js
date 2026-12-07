@@ -207,7 +207,7 @@ export function calculaI(cr, CH) {
   const ptsMen = puntosCar(men), presMen = PUNTOS_MENTALES + Math.trunc(n(cr.extraMen));
   if (!fantasma) {
     if (ptsFis > presFis) av.push('Las Características físicas gastan ' + ptsFis + ' puntos y tiene ' + presFis + ' (su Poder Infernal' + (presFis !== poder ? ' y los de más' : '') + ').');
-    else if (ptsFis < presFis) av.push('Le quedan ' + (presFis - ptsFis) + ' puntos de Características físicas por gastar (tiene tantos como su Poder Infernal' + (presFis !== poder ? ' y los de más' : '') + ').');
+    else if (ptsFis < presFis) av.push((presFis - ptsFis === 1 ? 'Le queda 1 punto' : 'Le quedan ' + (presFis - ptsFis) + ' puntos') + ' de Características físicas por gastar (tiene tantos como su Poder Infernal' + (presFis !== poder ? ' y los de más' : '') + ').');
     FISICAS.forEach(k => { if (fis[k] < minimo) av.push(k + ' ' + sg(fis[k]) + ': ninguna Característica física baja de (Poder / 5) − 10 = ' + sg(minimo) + '.'); });
   }
   if (ptsMen > presMen) av.push('Las Características mentales gastan ' + ptsMen + ' puntos y tiene hasta ' + presMen + '.');

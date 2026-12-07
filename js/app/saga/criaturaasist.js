@@ -5,6 +5,8 @@
    - Reino Feérico: «Reinos de Poder: Feérico», cap. III, en criaturaasistf.js (reglas en criaturareglaf.js, textos en criaturadatosf.js).
    - Reino Infernal: «Realms of Power: The Infernal», caps. IV (demonios y fantasmas infernales) y VIII (bestias corruptas), en
      criaturaasisti.js (reglas y textos en criaturareglai.js).
+   - Reino Divino: «Realms of Power: The Divine», cap. II (los ángeles y sus coros), en criaturaasistd.js (reglas y textos en
+     criaturareglad.js).
    Al terminar, lo creado pasa a la ficha de la criatura (criaturas.js), que guarda la creación (criatura.crea) para poder rehacerla. */
 import { ARTS_F, h } from '../base.js';
 import { CHARS } from './state.js';
@@ -18,6 +20,8 @@ import { LISTAS_F, nuevaF } from './criaturareglaf.js';
 import { reinoF } from './criaturaasistf.js';
 import { LISTAS_I, nuevaI } from './criaturareglai.js';
 import { reinoI } from './criaturaasisti.js';
+import { LISTAS_D, nuevaD } from './criaturareglad.js';
+import { reinoD } from './criaturaasistd.js';
 
 const ABR = { Inteligencia: 'Int', Percepción: 'Per', Presencia: 'Pre', Comunicación: 'Com', Fuerza: 'Fue', Vitalidad: 'Vit', Destreza: 'Des', Rapidez: 'Rap' };
 const nota = t => h('p', { class: 'fh', text: t });
@@ -33,9 +37,10 @@ const tablaTam = (tabla, mas) => mini(['Tamaño actual', 'Tamaño', 'Fuerza', 'R
 const dato = v => (v == null ? 'n/a' : sgn(v));
 
 /* lo que empieza una creación de cada reino: la creación vacía y sus listas */
-const INICIO = { magica: { nueva: R.nuevaM, listas: ['vd', 'hab', 'cual', 'poderes', 'rasgos', 'armas'] }, feerica: { nueva: nuevaF, listas: LISTAS_F }, infernal: { nueva: nuevaI, listas: LISTAS_I } };
+const INICIO = { magica: { nueva: R.nuevaM, listas: ['vd', 'hab', 'cual', 'poderes', 'rasgos', 'armas'] }, feerica: { nueva: nuevaF, listas: LISTAS_F }, infernal: { nueva: nuevaI, listas: LISTAS_I },
+  divina: { nueva: nuevaD, listas: LISTAS_D } };
 
-/* reino: 'magica', 'feerica' o 'infernal'; cr0: la creación guardada de la criatura (para rehacerla) o nada; pista: lo que ya tiene la ficha
+/* reino: 'magica', 'feerica', 'infernal' o 'divina'; cr0: la creación guardada de la criatura (para rehacerla) o nada; pista: lo que ya tiene la ficha
    ({ nombre, concepto, car, tam, habilidades, ataques, cualidades, rasgos, apariencia, aguante, fatiga, ferocidad, y reglas: si ya la hizo una de estas
    creaciones }); alTerminar(base): recibe la criatura hecha, en la forma de las plantillas ({ origen, nombre, concepto, tam, car, c }) */
 function openCreacion(reino, cr0, pista, alTerminar) {
@@ -95,7 +100,7 @@ function openCreacion(reino, cr0, pista, alTerminar) {
   /* lo que necesitan los pasos de otro reino */
   const ctx = { cr: cr, pista: pista || {}, K: () => K, vivo: vivo, marca: marca, numero: numero, texto: texto, area: area, lab: lab, bloque: bloque, lista: lista, casilla: casilla, filas: filas,
     sig: sig, show: show, refresca: refresca, sucio: () => { cambiado = true; }, registra: f => { vivos.push(f); f(); } };
-  def = reino === 'feerica' ? reinoF(ctx) : reino === 'infernal' ? reinoI(ctx) : {
+  def = reino === 'feerica' ? reinoF(ctx) : reino === 'infernal' ? reinoI(ctx) : reino === 'divina' ? reinoD(ctx) : {
     calcula: c => R.calculaM(c, CHARS), aFicha: aFicha, fuente: FUENTE_M, titulo: rehacer => (rehacer ? 'Rehacer criatura mágica' : 'Crear criatura mágica'),
     resumen: K => 'Poder ' + K.poder + (cr.forma ? ' (' + cr.forma + ')' : '') + ' · Cualidades: ' + K.gasto + ' de ' + K.puntos + ' puntos · Experiencia: ' + K.xpGasto + ' de ' + K.xp + ' · Maestría: ' + K.maeGasto + ' de ' + K.maeTotal,
     paneles: [['concepto', 'Concepto', pConcepto], ['estacion', 'Estación y Habilidades', pEstacion], ['poder', 'Poder y Cualidades', pPoder], ['poderes', 'Poderes', pPoderes], ['final', 'Toques finales', pFinal]] };
