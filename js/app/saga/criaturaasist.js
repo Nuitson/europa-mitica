@@ -22,6 +22,7 @@ import { LISTAS_I, nuevaI } from './criaturareglai.js';
 import { reinoI } from './criaturaasisti.js';
 import { LISTAS_D, nuevaD } from './criaturareglad.js';
 import { reinoD } from './criaturaasistd.js';
+import { bloqueHab, bloqueVD, comoPj, cuadroReglas, efectosHab, nombreVD } from './criaturaelige.js';
 
 const ABR = { Inteligencia: 'Int', Percepción: 'Per', Presencia: 'Pre', Comunicación: 'Com', Fuerza: 'Fue', Vitalidad: 'Vit', Destreza: 'Des', Rapidez: 'Rap' };
 const nota = t => h('p', { class: 'fh', text: t });
@@ -101,7 +102,7 @@ function openCreacion(reino, cr0, pista, alTerminar) {
   const ctx = { cr: cr, pista: pista || {}, K: () => K, vivo: vivo, marca: marca, numero: numero, texto: texto, area: area, lab: lab, bloque: bloque, lista: lista, casilla: casilla, filas: filas,
     sig: sig, show: show, refresca: refresca, sucio: () => { cambiado = true; }, registra: f => { vivos.push(f); f(); } };
   def = reino === 'feerica' ? reinoF(ctx) : reino === 'infernal' ? reinoI(ctx) : reino === 'divina' ? reinoD(ctx) : {
-    calcula: c => R.calculaM(c, CHARS), aFicha: aFicha, fuente: FUENTE_M, titulo: rehacer => (rehacer ? 'Rehacer criatura mágica' : 'Crear criatura mágica'),
+    calcula: c => R.calculaM(c, CHARS, efectosHab(c)), aFicha: aFicha, fuente: FUENTE_M, titulo: rehacer => (rehacer ? 'Rehacer criatura mágica' : 'Crear criatura mágica'),
     resumen: K => 'Poder ' + K.poder + (cr.forma ? ' (' + cr.forma + ')' : '') + ' · Cualidades: ' + K.gasto + ' de ' + K.puntos + ' puntos · Experiencia: ' + K.xpGasto + ' de ' + K.xp + ' · Maestría: ' + K.maeGasto + ' de ' + K.maeTotal,
     paneles: [['concepto', 'Concepto', pConcepto], ['estacion', 'Estación y Habilidades', pEstacion], ['poder', 'Poder y Cualidades', pPoder], ['poderes', 'Poderes', pPoderes], ['final', 'Toques finales', pFinal]] };
   PAN = def.paneles;
@@ -111,7 +112,6 @@ function openCreacion(reino, cr0, pista, alTerminar) {
   /* ---------------------------------------------------------------- 1. Concepto */
   function pConcepto() {
     const tipo = TIPOS_M.find(t => t[0] === cr.tipo) || TIPOS_M[0], est = ESTATUS_M.find(e => e[0] === cr.estatus) || ESTATUS_M[2];
-    const [vdCuerpo, vdMas] = filas(cr.vd, { n: '', t: 'vm' }, [['n', 'Vigoroso, Duro, Ferocidad…', 't', 16], ['t', 'Qué es', 's', 0, R.VD_TIPOS.map(x => [x[0], x[1] + (x[2] ? ' (' + x[2] + ')' : '')])]]);
     return h('div', null, [
       field('Nombre', texto(() => cr.nombre, v => { cr.nombre = v; }, 'Aeolus, el caballo mágico')),
       field('En una frase', texto(() => cr.concepto, v => { cr.concepto = v; }, 'Qué es y qué papel juega')),
@@ -128,20 +128,31 @@ function openCreacion(reino, cr0, pista, alTerminar) {
       bloque('Tamaño natural', [numero(() => cr.tam, v => { cr.tam = v; }, 'Tamaño natural', 4.5),
         nota('El de su forma verdadera si no fuera mágico (0 es un humano adulto). Suma dos veces el Tamaño a la Fuerza y lo resta de la Rapidez; Gigantesco y Minúsculo lo cambian después. Ejemplos: ' + EJEMPLOS_TAMANO.map(x => x[0] + ' ' + String(x[1]).toLowerCase()).join(', ') + '.'),
         cr.tipo === 'inanime' ? mini(['Poder', 'Tamaño mínimo'], R.TABLA_INANIME.map(x => [x[0], typeof x[1] === 'number' ? sgn(x[1]) : x[1]]), 'Inánime Mágico: Tamaño mínimo según su Poder') : null]),
-      bloque('Virtudes y Defectos (las de su forma verdadera; el Estatus Social ya cuenta)', [vdCuerpo, vdMas,
-        vivo(K => 'Virtudes: ' + K.pv + ' puntos · Defectos: ' + K.pd + ' puntos. Tienen que valer lo mismo, hasta 10 puntos de Defectos (un grog, 3). Lo que hagan (Duro, Característica Excepcional…) se apunta en su sitio.')]),
+      bloque('Virtudes y Defectos (las de su forma verdadera; el Estatus Social ya cuenta)', [
+        nota('«Elegir virtudes y defectos» abre el compendio con buscador y filtros, como al crear un personaje: marca la casilla de cada una para añadirla. Aquí abajo eliges a qué se aplican (Afinidad, Maña, Característica Notable…), cambias el valor o escribes una nota; la que no esté en el compendio se añade con «+ Añadir virtud» o «+ Añadir defecto» y se escribe a mano.'),
+        ...bloqueVD({ lista: cr.vd, cambio: marca, pj: () => comoPj(cr), balance: () => ({ pv: K.pv, pd: K.pd, cap: cr.papel === 'grog' ? 3 : 10 }), conEstatus: true, reglas: reglasVD }),
+        vivo(K => 'Virtudes: ' + K.pv + ' puntos · Defectos: ' + K.pd + ' puntos, con el Estatus Social. Tienen que valer lo mismo, hasta 10 puntos de Defectos (un grog, 3). La Afinidad y la Maña ya cuentan en las Habilidades; lo demás que hagan (Duro, Característica Excepcional…) se apunta en su sitio.')]),
       sig('estacion')]);
   }
 
+  /* las reglas de la pestaña de Virtudes y Defectos: las de «Reinos de Poder: La Magia» (cap. IV, Concepto) y las del libro básico */
+  const reglasVD = () => cuadroReglas([
+    ['companero', 'Compañeros y magos', ['Defectos hasta 10 puntos (mayor = 3, menor = 1); las Virtudes cuestan lo mismo y tienen que valer lo mismo que los Defectos.', 'Pueden llevar Virtudes y Defectos Mayores.']],
+    ['grog', 'Grogs', ['Defectos hasta 3 puntos, y solo Menores: Virtudes y Defectos, todos Menores (tampoco Maestro ni Monstruo Mágico como Estatus Social).']]],
+    cr.papel === 'grog' ? 'grog' : 'companero',
+    'El Estatus Social (de Maestro Mágico a Monstruo Mágico) ya cuenta, y el tipo de ser mágico es una Virtud Especial sin coste. Si su concepto pide alguna Virtud o Defecto, va antes que las demás. Son las de su forma verdadera, lo más básico de ella: lo mágico son Cualidades e Inferioridades (en «Poder y Cualidades»). Un animal mágico tiene sin coste lo mismo que Sin Manos y Mudo, y sus Defectos de Personalidad pueden ser Rasgos; muchos cogen Indiferente al Don. Ferocidad solo la pueden coger los grogs, los que no son inteligentes y los que tienen Poca Determinación.');
+
   /* ---------------------------------------------------------------- 2. Estación y Habilidades */
   function pEstacion() {
-    const [cuerpo, mas] = filas(cr.hab, { n: '', v: 1, esp: '' }, [['n', 'Atletismo', 't', 14], ['v', 'Nivel', 'n', 4.5], ['esp', 'especialidad', 't', 12]], x => vivo(() => (limpio(x.n) ? R.costeHab(x.v) + ' px' : ''), 'span'));
     return h('div', null, [
       bloque('Estación', [lista(R.ESTACIONES.map(e => [e[0], e[1] + ' (' + e[2] + ' puntos de experiencia)']), () => cr.estacion, v => { cr.estacion = v; }, 'Estación'),
         nota('La Estación sustituye a la edad. Primavera: poco desarrollado, como un niño de unos cinco años. Verano: joven, como alguien de unos veinte. Otoño: maduro, unos 35, centrado en dos o tres áreas. Invierno: antiguo (no menos de 50), sabio, poderoso y distante.')]),
-      bloque('Habilidades', [cuerpo, mas, vivo(K => 'Experiencia gastada: ' + K.xpGasto + ' de ' + K.xp + ' (' + R.xpEstacion(cr.estacion) + ' de la Estación' +
-        (K.xp !== R.xpEstacion(cr.estacion) ? ', ' + sgn(K.xp - R.xpEstacion(cr.estacion)) + ' por Habilidades Mejoradas o Mermadas y la maestría' : '') + ').')]),
-      nota('Coste: 5 puntos el nivel 1, 15 el 2, 30 el 3, 50 el 4… Para Habilidades que no sean Generales necesita una Virtud o un Defecto apropiado; si su concepto incluye Habilidades innatas (como muchos animales), gasta primero en ellas.'),
+      bloque('Habilidades', [
+        nota('Escribe los PX de cada Habilidad, como al crear un personaje: el nivel y lo que falta para el siguiente salen solos (nivel L = 5·L·(L+1)/2 PX: 1 = 5, 2 = 15, 3 = 30, 4 = 50, 5 = 75). Con Afinidad los PX cuentan ×1,5 y la Maña suma +2 al nivel.'),
+        vivo(K => 'Experiencia gastada: ' + K.xpGasto + ' de ' + K.xp + ' (' + R.xpEstacion(cr.estacion) + ' de la Estación' +
+          (K.xp !== R.xpEstacion(cr.estacion) ? ', ' + sgn(K.xp - R.xpEstacion(cr.estacion)) + ' por Habilidades Mejoradas o Mermadas y la maestría' : '') + ').'),
+        ...bloqueHab({ lista: cr.hab, cambio: marca, pj: () => comoPj(cr), fx: () => efectosHab(cr) })]),
+      nota('Para Habilidades que no sean Generales necesita una Virtud o un Defecto apropiado (las que lo piden lo dicen junto a su categoría); si su concepto incluye Habilidades innatas (como muchos animales), gasta primero en ellas.'),
       nota('Pelea da los ataques de sus armas naturales (con especialidad en un arma, +1 con ella). Penetración se suma a la Penetración de todos sus poderes. Meditación Mágica y Resistencia a una Forma, si tiene esas Cualidades, se añaden solas a nivel 1.'),
       sig('poder')]);
   }
@@ -269,13 +280,13 @@ function openCreacion(reino, cr0, pista, alTerminar) {
 
   /* ---------------------------------------------------------------- lo creado, en forma de ficha */
   function aFicha() {
-    K = R.calculaM(cr, CHARS);
+    K = R.calculaM(cr, CHARS, efectosHab(cr));
     const tipoN = (TIPOS_M.find(t => t[0] === cr.tipo) || TIPOS_M[0])[1], estN = (ESTATUS_M.find(e => e[0] === cr.estatus) || ESTATUS_M[2])[1];
     const agrupa = l => { const m = new Map(); l.forEach(t => m.set(t, (m.get(t) || 0) + 1)); return [...m].map(([t, k]) => t + (k > 1 ? ' ×' + k : '')); };
     const esCual = k => R.VALOR_G[R.CUAL_M[k].g] > 0;
     const cualis = agrupa(K.cual.filter(x => esCual(x.k)).map(R.cualTxt)).concat(K.inherentes.filter(esCual).map(k => k + ' (de su tipo)'));
     const infs = agrupa(K.cual.filter(x => !esCual(x.k)).map(R.cualTxt)).concat(K.inherentes.filter(k => !esCual(k)).map(k => k + ' (de su tipo)'));
-    const partes = [[tipoN, estN].concat(cr.vd.map(x => limpio(x.n)).filter(Boolean)).join(', ') + '.'];
+    const partes = [[tipoN, estN].concat(cr.vd.map(nombreVD).filter(Boolean)).join(', ') + '.'];
     if (cualis.length) partes.push('Cualidades Mágicas: ' + cualis.join(', ') + '.');
     if (infs.length) partes.push('Inferioridades Mágicas: ' + infs.join(', ') + '.');
     const forma = cr.forma || '';
@@ -303,7 +314,8 @@ function openCreacion(reino, cr0, pista, alTerminar) {
   const pie = h('p', { class: 'fh', text: def.fuente });
   const close = openModal(def.titulo(!!cr0), [tabs, zona, comprobacion, pie], [pasar, h('button', { type: 'button', class: 'btn ghost', onclick: () => close.ask() }, 'Cancelar')],
     () => (cambiado ? 'La creación está a medias: si cierras, se pierde.' : ''));
-  const card = [...document.querySelectorAll('.modal-card')].pop(); if (card) card.classList.add('env-card');
+  // tan ancha como el editor de personajes, para las filas de Virtudes y Defectos y la rejilla de Habilidades
+  const card = [...document.querySelectorAll('.modal-card')].pop(); if (card) { card.classList.add('env-card'); card.style.width = 'min(1180px, 100%)'; card.style.maxWidth = 'none'; }
   show('concepto');
 }
 

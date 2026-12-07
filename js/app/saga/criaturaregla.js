@@ -37,6 +37,10 @@ export const TABLA_INANIME = [[0, -21], [1, -18], [2, -15], [3, -12], [4, -9], [
 export const ESTACIONES = [['primavera', 'Primavera', 120], ['verano', 'Verano', 360], ['otono', 'Otoño', 720], ['invierno', 'Invierno', 1200]];
 export const xpEstacion = e => (ESTACIONES.find(x => x[0] === e) || ESTACIONES[0])[2];
 export const costeHab = l => { const x = Math.max(0, Math.trunc(n(l))); return 5 * x * (x + 1) / 2; };
+/* una Habilidad de la creación lleva sus puntos de experiencia (px), como en la creación de personajes; las creaciones de antes
+   llevaban el nivel (v), que vale lo que cuesta */
+export const pxHab = x => (x && x.px != null && x.px !== '' ? Math.max(0, Math.trunc(n(x.px))) : costeHab(x && x.v));
+export const nivelHab = px => { let l = 0; while (costeHab(l + 1) <= px) l++; return l; };
 
 /* ---------------------------------------------------------------- Poder Mágico */
 export const PAPELES = [['grog', 'Grog'], ['companero', 'Compañero'], ['magus', 'Magus']];
@@ -172,14 +176,18 @@ export function modsArma(cual) {
 }
 
 /* ---------------------------------------------------------------- la creación entera
-   cr: lo que se ha elegido (ver nuevaM); CH: las ocho Características. Devuelve todo lo que sale de ello y los avisos de lo que no cuadra. */
+   cr: lo que se ha elegido (ver nuevaM); CH: las ocho Características; fx: lo que sus Virtudes hacen a las Habilidades, si se sabe
+   ({ af(nombre) → si tiene Afinidad (los px cuentan ×1,5), mana(nombre) → lo que suma su Maña }). Devuelve todo lo que sale de ello
+   y los avisos de lo que no cuadra. */
 export function nuevaM() {
   return { reino: 'magica', v: 1, nombre: '', concepto: '', tipo: 'animal', intel: false, papel: 'companero', nivel: 'medio', estatus: 'habitante', car: {}, extraCar: 0, tam: 0,
     vd: [], estacion: 'primavera', hab: [], forma: 'Animal', cual: [], poderes: [], maeXP: 0, rasgos: [{ n: '', v: 3, es: true }], armas: [], aguanteExtra: 0,
     feroz: '', visDonde: '', apariencia: '' };
 }
-export function calculaM(cr, CH) {
+export function calculaM(cr, CH, fx) {
   const av = [], cual = (cr.cual || []).filter(x => x && CUAL_M[x.k]), c = k => cuenta(cual, k), grog = cr.papel === 'grog', intel = !!cr.intel;
+  // el nivel de una Habilidad: el de sus px (×1,5 con Afinidad) más su Maña
+  const nivelDe = x => { const px = pxHab(x); return nivelHab(fx && fx.af(x.n) ? Math.ceil(px * 1.5) : px) + (fx ? fx.mana(x.n) : 0); };
   const vdNom = (cr.vd || []).map(x => String(x.n || '').trim()).filter(Boolean);
   const tiene = re => vdNom.some(v => re.test(v));
   // Características: 7 puntos (más los que den las Virtudes), entre −3 y +3
@@ -220,7 +228,7 @@ export function calculaM(cr, CH) {
   // poderes: niveles y maestría
   const nivelesDe = { focalizado: 25 * c('Poder Focalizado'), mayor: 50 * c('Poder Mayor'), menor: 25 * c('Poder Menor'), ritual: 25 * c('Poder Ritual'), personal: 25 * c('Poder Personal') };
   const habPen = (cr.hab || []).find(x => /^penetraci/i.test(String(x.n || '').trim()));
-  const penetracion = habPen ? Math.trunc(n(habPen.v)) : 0;
+  const penetracion = habPen && pxHab(habPen) > 0 ? nivelDe(habPen) : 0;
   const usados = { focalizado: 0, mayor: 0, menor: 0, ritual: 0, personal: 0 }, gastoMae = { focalizado: 0, mm: 0, ritual: 0, personal: 0 };
   const poderes = (cr.poderes || []).map(p => {
     const r = poderM(p, poder, car.Rapidez, penetracion);
@@ -243,9 +251,10 @@ export function calculaM(cr, CH) {
   if (maeXP && maeXP > Math.max(0, general)) av.push('La experiencia en Concentración, Precisión o Penetración sale de los puntos de Poderes Mejorados.');
   // experiencia y Habilidades
   const xp = xpEstacion(cr.estacion) + 50 * (c('Habilidades Mejoradas') - c('Habilidades Mermadas')) + 5 * maeXP;
-  const xpGasto = (cr.hab || []).filter(x => String(x.n || '').trim()).reduce((s, x) => s + costeHab(x.v), 0);
+  const conPx = (cr.hab || []).filter(x => String(x.n || '').trim() && pxHab(x) > 0);
+  const xpGasto = conPx.reduce((s, x) => s + pxHab(x), 0);
   if (xpGasto > xp) av.push('Las Habilidades cuestan ' + xpGasto + ' puntos de experiencia y tiene ' + xp + '.');
-  const habilidades = (cr.hab || []).filter(x => String(x.n || '').trim()).map(x => ({ n: String(x.n).trim(), v: Math.max(0, Math.trunc(n(x.v))), esp: String(x.esp || '').trim() }));
+  const habilidades = conPx.map(x => ({ n: String(x.n).trim(), v: nivelDe(x), esp: String(x.esp || '').trim() })).filter(x => x.v > 0);
   if (c('Meditación Mágica') && !habilidades.some(x => /^meditaci[oó]n m[aá]gica/i.test(x.n))) habilidades.push({ n: 'Meditación Mágica', v: 1, esp: '' });
   cual.filter(x => x.k === 'Resistencia a (Forma)' && String(x.o || '').trim()).forEach(x => { const nn = 'Resistencia a ' + String(x.o).trim(); if (!habilidades.some(y => y.n === nn)) habilidades.push({ n: nn, v: 1, esp: '' }); });
   // toques finales

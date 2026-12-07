@@ -79,7 +79,10 @@ function whereTxt(s) {
 // who may change or delete one of the saga's own: whoever made it, or a máster
 const canEdit = e => !!e.propia && !!S.db && (!!S.owner || (!!e.autor && e.autor === S.uid));
 
-/* o: { pjId, chosen(e) → bool, locked(e) → bool, toggle(e, on), summary() → text } — the editor keeps the character */
+/* o: { pjId, chosen(e) → bool, locked(e) → bool, toggle(e, on), summary() → text } — the editor keeps the character.
+   The creation of creatures (saga/criaturaelige.js) also gives: reglas (its own box of rules, in place of the characters'),
+   quien (who gets them: «esta criatura»), donde (where the rest is chosen: «en su fila de la creación») and efecto(x, clase)
+   (what it does to a creature, in place of what it does to a character's sheet) */
 /* the rules for choosing virtues and flaws (ArM5, cap. 4), for the three kinds of character; the kind being made is
    marked and open. The sheet checks the same rules (creation/rules.js, creationCheck). */
 const VD_REGLAS = [
@@ -152,7 +155,7 @@ function openVdTab(o) {
       drawSum();
     });
     const x = { n: e.n, en: e.en, valor: e.valor };
-    const fx = vdFx(x, e.clase), eff = vdEffTxt(x, e.clase, fx);
+    const fx = vdFx(x, e.clase), eff = o.efecto ? o.efecto(x, e.clase) : vdEffTxt(x, e.clase, fx), donde = o.donde || 'en la ficha';
     const desc = String(e.desc || '').trim(), sh = short(String(e.resumen || '').trim() || desc); // the summary, and the book's text when it is opened
     let dEl;
     if (!desc) dEl = h('p', { class: 'vdt-d none', text: e.propia ? 'Sin descripción.' : 'Sin descripción en el compendio.' });
@@ -178,9 +181,9 @@ function openVdTab(o) {
         e.cat ? h('span', { text: e.cat }) : null, e.propia ? h('span', { class: 'own', text: 'Propia de la saga' }) : h('span', { text: [bookOf(e), e.pag].filter(Boolean).join(' · ') })]),
       etqChips(e.tags),
       dEl,
-      eff ? h('p', { class: 'vdt-fx', text: 'En la ficha: ' + eff + (FX_OBJ[fx] ? ' A qué se aplica lo eliges en la ficha.' : '') }) : null,
+      eff ? h('p', { class: 'vdt-fx', text: 'En la ficha: ' + eff + (FX_OBJ[fx] ? ' A qué se aplica lo eliges ' + donde + '.' : '') }) : null,
       // «(Reino) estigmático», «Vulnerable a (Forma)»…: what is left to choose once it is on the sheet
-      !FX_OBJ[fx] && vdSlots(x, e.clase).length ? h('p', { class: 'vdt-fx', text: 'Al añadirlo, en la ficha eliges ' + vdSlots(x, e.clase).map(s => SLOT_TXT[s.k] || '«' + s.w.toLowerCase() + '»').join(' y ') + '.' }) : null,
+      !FX_OBJ[fx] && vdSlots(x, e.clase).length ? h('p', { class: 'vdt-fx', text: 'Al añadirlo, ' + donde + ' eliges ' + vdSlots(x, e.clase).map(s => SLOT_TXT[s.k] || '«' + s.w.toLowerCase() + '»').join(' y ') + '.' }) : null,
       lock ? h('p', { class: 'vdt-lock', text: 'Obligatoria y gratuita para los magos: no se puede quitar.' }) : null,
       blq ? h('p', { class: 'vdt-lock vdt-blq', text: 'No se puede elegir: ' + blq }) : null]));
     return li;
@@ -333,7 +336,7 @@ function openVdTab(o) {
   const fbar = h('div', { class: 'vdt-f' }, [bal, q, fClase, fTipo, fValor, fEtq, fLibro, h('label', { class: 'chk', for: 'vdt-solo' }, [fSolo, h('span', { text: 'Solo las elegidas' })]), clear,
     h('div', { class: 'vdt-cnt' }, [count, pagTop])]);
   const help = h('p', { class: 'fh vdt-help', text: 'Marca la casilla para elegir una virtud o un defecto, y desmárcala para quitarlo. Pulsa la descripción para leerla entera. De entrada se ve el Libro básico, y las propias de la saga si las hay: añade otros libros en «Libros». Si falta alguna, créala con «Crear virtud o defecto»: solo existirá en esta saga.' });
-  const rules = vdRules(o.clase ? o.clase() : 'otro');
+  const rules = o.reglas || vdRules(o.clase ? o.clase() : 'otro');
   const formBox = h('section', { class: 'vdt-new', 'aria-labelledby': 'vdt-new-h' });
   formBox.hidden = true;
   const newBtn = h('button', { type: 'button', class: 'btn ghost', onclick: () => openForm(null) }, 'Crear virtud o defecto');
@@ -345,7 +348,7 @@ function openVdTab(o) {
     const names = Object.entries(S.pj || {}).filter(([id, p]) => id !== o.pjId && p && (Array.isArray(p[k]) ? p[k] : [])
       .some(x => x && String(x.n || '').trim() && (vdEntry(x, e.clase) || {}).propia === e.propia)).map(([, p]) => p.nombre || 'un personaje sin nombre');
     names.sort((a, b) => a.localeCompare(b, 'es'));
-    if (o.chosen(e)) names.unshift('este personaje');
+    if (o.chosen(e)) names.unshift(o.quien || 'este personaje');
     return names;
   }
   function openForm(e, nombre) {
@@ -367,7 +370,7 @@ function openVdTab(o) {
       vSel.innerHTML = '';
       VALS[x.clase].forEach(v => vSel.appendChild(h('option', { value: v }, VAL_TXT[v])));
       vSel.value = x.valor;
-      addTxt.textContent = 'Añadir' + lo() + ' a este personaje';
+      addTxt.textContent = 'Añadir' + lo() + ' a ' + (o.quien || 'este personaje');
     }
     vSel.addEventListener('change', () => { x.valor = vSel.value; });
     const cSel = sel([['virtud', 'Virtud'], ['defecto', 'Defecto']], x.clase, v => { x.clase = v; fillVals(); }, { disabled: fixed ? true : null });
