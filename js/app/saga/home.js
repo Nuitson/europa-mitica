@@ -9,6 +9,7 @@ import { auraNow, auraTxt, canWrite, currentRaw, curSeason, entriesOf, numv, ske
 import { openTesEditor, openVisEditor, tesMiniTable } from './seasons.js';
 import { VIS_AVISO, VIS_NOM, visContaminada } from './auras.js';
 import { galeriaFlotante } from './galeria.js';
+import { criaturasSorted } from './criaturas.js';
 
 /* ---------- side panel, home and live figures on the Excel pages */
 const SVG = {
@@ -64,6 +65,11 @@ function renderSagaSide() {
     if (!sub.children.length) sub.appendChild(h('li', { class: 't-none', text: 'Ninguno' }));
     groups.appendChild(foldLi('pj-' + k, groupLabel('', name + (L.length ? ' · ' + L.length : '')), sub));
   });
+  // the creatures (pj.tipo 'Criatura'), in their own group, as on the Personajes page
+  const crias = criaturasSorted().filter(p => p.activo !== false);
+  const subC = h('ul', null, crias.map(p => h('li', null, h('a', { class: 't-doc t-pj', href: '#pj--' + p._id, 'aria-current': raw === 'pj--' + p._id || raw.startsWith('pj--' + p._id + '--') ? 'page' : null, text: p.nombre }))));
+  if (!subC.children.length) subC.appendChild(h('li', { class: 't-none', text: 'Ninguna' }));
+  groups.appendChild(foldLi('pj-cria', groupLabel('', 'Criaturas' + (crias.length ? ' · ' + crias.length : '')), subC));
   u.appendChild(foldLi('pjs', docLink('#personajes', SVG.pj, 'Personajes', raw === 'personajes' || raw === 'pj-nuevo'), groups));
   if (pnjs.length || S.owner === true) {
     const subP = h('ul', null, pnjs.map(p => h('li', null, h('a', { class: 't-doc t-pj', href: '#pj--' + p._id, 'aria-current': raw === 'pj--' + p._id || raw.startsWith('pj--' + p._id + '--') ? 'page' : null, text: p.nombre }))));
