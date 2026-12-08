@@ -19,6 +19,7 @@ import { ESPECIALES, vozGestosEsp } from './magiaregla.js';
 import { openDano, openFatiga, openRecuperacion } from './combate.js';
 import { criaturasSorted, openCriatura, pjCriatura } from './criaturas.js';
 import { openNuevo } from './nuevo.js';
+import { viewCreacion } from './criaturaasist.js';
 import { conConfianza, openConfianza, puntosDe } from './confianza.js';
 import { openTiradasPers } from './tiradas.js';
 import { openXpEditor, viewSeasons } from './seasons.js';
@@ -973,9 +974,11 @@ function sagaRoute(raw) {
   if (raw === 'hb' || raw.startsWith('hb--')) { const p = raw.split('--'); viewHb(p[1], p[2]); return true; }
   if (raw.startsWith('hbal--')) { const p = raw.split('--'); viewCov(p[1], p[2]); return true; }
   if (raw === 'pj-nuevo') { viewEditor(null); return true; }
+  // a creature's creation page, with the rules of its realm or of the Bestiary (saga/criaturaasist.js)
+  if (/^pn?j-nuevo--/.test(raw)) { viewCreacion(raw.split('--')[1], { pnj: raw.startsWith('pnj') }); return true; }
   if (raw === 'pnj') { viewPnjs(); return true; }
   if (raw === 'pnj-nuevo') { viewEditor(null, null, { pnj: true }); return true; }
-  if (raw.startsWith('pj--')) { const p = raw.split('--'); if (p[2] === 'editar' && S.pj[p[1]] && S.pj[p[1]].tipo === 'Criatura') { viewPj(p[1]); openCriatura(p[1]); } else if (p[2] === 'editar') viewEditor(p[1]); else viewPj(p[1], p[2]); return true; }
+  if (raw.startsWith('pj--')) { const p = raw.split('--'); if (p[2] === 'reglas') viewCreacion(p[3], { id: p[1] }); else if (p[2] === 'editar' && S.pj[p[1]] && S.pj[p[1]].tipo === 'Criatura') { viewPj(p[1]); openCriatura(p[1]); } else if (p[2] === 'editar') viewEditor(p[1]); else viewPj(p[1], p[2]); return true; }
   return false;
 }
 

@@ -8,7 +8,7 @@ import { field, sel, toast } from './core.js';
 import { sgn } from './rules.js';
 import { ARMAS_NOMBRES, ataqueNatural, EJEMPLOS_TAMANO } from './bestiarioregla.js';
 import { heridasTxt } from './criaturas.js';
-import { AYUDA_HAB, AYUDA_VD, bloqueHab, bloqueVD, comoPj, conNombres, cuadroReglas, efectosHab, puntosLista } from './criaturaelige.js';
+import { AYUDA_HAB, AYUDA_VD, bloqueHab, bloqueVD, comoPj, conNombres, cuadroReglas, efectosHab, puntosLista, lineaDato, lineaPuntos, lineaVD } from './criaturaelige.js';
 import * as I from './criaturareglai.js';
 
 const ABR = { Inteligencia: 'Int', Percepción: 'Per', Presencia: 'Pre', Comunicación: 'Com', Fuerza: 'Fue', Vitalidad: 'Vit', Destreza: 'Des', Rapidez: 'Rap' };
@@ -297,6 +297,15 @@ export function reinoI(ctx) {
   }
 
   return { calcula: calcula, aFicha: aFicha, fuente: FUENTE_I, titulo: rehacer => (rehacer ? 'Rehacer criatura infernal' : 'Crear criatura infernal'),
+    lineas: K => (K.clase === 'bestia' ? [lineaDato('concepto', 'Poder Infernal', 'Poder', String(K.poder), 'Bestia Corrupta da 5; cada Poder Infernal Mayor, 5, y cada Menor, 2'),
+      lineaVD({ pv: K.pv, pd: K.pd, cap: null }, 'rasgos'),
+      lineaPuntos('poderes', 'Poderes infernales', 'Pod.', K.poderes.length, K.mayores + K.menores, 'poderes'),
+      lineaDato('final', 'Experiencia', 'PX', (K.xpGasto || 0) + ' px', 'sin máximo: las del animal', String(K.xpGasto || 0))]
+      : [lineaDato('concepto', 'Poder Infernal', 'Poder', K.poder + ' · Jerarquía ' + K.jerarquia, 'el de su orden más el de su rango', String(K.poder)),
+        K.fantasma ? lineaDato('car', 'Características físicas', 'Fís.', 'ninguna', 'un fantasma no tiene cuerpo', '—') : lineaPuntos('car', 'Características físicas', 'Fís.', K.ptsFis, K.presFis, 'puntos'),
+        lineaPuntos('car', 'Características mentales', 'Ment.', K.ptsMen, K.presMen, 'puntos'),
+        lineaVD(balanceVD(), 'rasgos'),
+        lineaDato('final', 'Experiencia', 'PX', (K.xpGasto || 0) + ' px', 'el libro no da un máximo', String(K.xpGasto || 0))]),
     resumen: K => (K.clase === 'bestia' ? 'Poder Infernal ' + K.poder + (cr.forma ? ' (' + cr.forma + ')' : '') + ' · Virtudes ' + K.pv + ', Defectos ' + K.pd + ' · Poderes: ' + K.poderes.length + ' de ' + (K.mayores + K.menores)
       : 'Poder Infernal ' + K.poder + (cr.forma ? ' (' + cr.forma + ')' : '') + ' · Jerarquía ' + K.jerarquia + (K.fantasma ? ' · Fantasma, sin cuerpo' : ' · Físicas: ' + K.ptsFis + ' de ' + K.presFis) + ' · Mentales: ' + K.ptsMen + ' de ' + K.presMen),
     paneles: [['concepto', 'Concepto', pConcepto], ['car', 'Características', pCar], ['rasgos', 'Rasgos y Virtudes', pRasgos], ['poderes', 'Poderes', pPoderes], ['final', 'Toques finales', pFinal]] };

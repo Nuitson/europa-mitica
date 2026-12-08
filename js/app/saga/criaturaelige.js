@@ -44,6 +44,24 @@ export const AYUDA_VD = '«Elegir virtudes y defectos» abre el compendio con bu
 export const nombreVD = x => (x && limpio(x.n) ? vdLabel(x) : '');
 /* la creación con cada Virtud o Defecto ya nombrado así, para las reglas de un reino que solo miran el nombre (criaturareglaf, i y d) */
 export const conNombres = cr => Object.assign({}, cr, { vd: (cr.vd || []).map(x => Object.assign({}, x, { n: nombreVD(x) })) });
+/* las líneas de cálculo de la página de creación (criaturaasist.js), como las de la hoja de un personaje: { k (el paso), l (qué es), txt,
+   st ('ok', 'under', 'over' o 'warn'), s y short (la pastilla de la barra de abajo), m (lo que dice debajo; si no, según st), meta (lo que
+   dice junto al título de su sección; si no, txt) } */
+export const lineaPuntos = (k, l, s, gasto, pres, unidad) => ({ k: k, l: l, s: s, short: gasto + '/' + pres, txt: gasto + ' de ' + pres + ' ' + unidad,
+  st: gasto > pres ? 'over' : gasto < pres ? 'under' : 'ok' });
+export const lineaDato = (k, l, s, txt, m, short) => ({ k: k, l: l, s: s, short: short == null ? txt : short, txt: txt, st: 'ok', m: m || ' ', meta: l + ' ' + txt });
+/* la de Virtudes y Defectos, con el mismo criterio que el contador de su pestaña (vdtab.js): b es lo que da su balance() */
+export function lineaVD(b, k) {
+  const cap = b.cap == null ? null : b.cap, dif = b.pd - b.pv;
+  let st, m;
+  if (b.msg) { st = b.st || 'ok'; m = b.msg; }
+  else if (cap != null && b.pd > cap) { st = 'over'; m = 'te pasas: los defectos pasan del máximo de ' + cap; }
+  else if (dif < 0) { st = 'over'; m = (-dif === 1 ? 'falta 1 punto' : 'faltan ' + (-dif) + ' puntos') + ' de defectos para pagar las virtudes'; }
+  else if (dif === 0) { st = 'ok'; m = 'equilibrado'; }
+  else { st = 'under'; m = (dif === 1 ? 'sobra 1 punto' : 'sobran ' + dif + ' puntos') + ' de defectos'; }
+  return { k: k, l: 'Virtudes y defectos', s: 'V/D', short: b.pv + '/' + b.pd + (cap != null ? ' (máx. ' + cap + ')' : ''),
+    txt: 'Virtudes ' + b.pv + ' · Defectos ' + b.pd + (cap != null ? ' de ' + cap : ''), meta: 'Virtudes ' + b.pv + ' · Defectos ' + b.pd + (cap != null ? ' de ' + cap : ''), st: st, m: m };
+}
 /* los puntos de una lista de Virtudes y Defectos de las reglas de un reino ({ n, d: V, D o G, v }) */
 export const puntosLista = l => ({ pv: (l || []).filter(x => x.d === 'V').reduce((s, x) => s + x.v, 0), pd: (l || []).filter(x => x.d === 'D').reduce((s, x) => s + x.v, 0) });
 /* la criatura como un personaje, para las reglas de personajes que sirven aquí (lo que hacen sus Virtudes, qué Habilidades puede comprar) */

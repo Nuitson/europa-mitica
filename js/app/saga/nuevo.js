@@ -1,8 +1,8 @@
 /* «Nuevo personaje» y «Nuevo PNJ»: una ventana pregunta el papel (mago, compañero o grog) y qué ser es (humano, animal, ser feérico,
    mágico, infernal o divino), y lleva a su página de creación:
    - humano: el editor de personajes (creation/editor.js), con el tipo ya puesto;
-   - animal: la ficha de criatura (criaturas.js), como animal;
-   - los demás: la creación paso a paso con las reglas de su reino (criaturaasist.js), que al terminar pasa a la ficha de criatura.
+   - animal y los demás: la página de creación de criaturas (criaturaasist.js), con la misma estructura que la de un personaje y las
+     reglas del Bestiario o de su reino.
    Los dos botones (Personajes y PNJ) usan esta misma ventana. Los jugadores solo pueden crear humanos, salvo los seres que el máster
    les deje en Opciones (saga/estado → seres); el máster puede crearlos todos. */
 import { h } from '../base.js';
@@ -14,7 +14,7 @@ const PAPELES = [['magus', 'Mago'], ['companero', 'Compañero'], ['grog', 'Grog'
 const TIPO = { magus: 'Magus', companero: 'Compañero', grog: 'Grog' };
 const SERES = [
   ['humano', 'Humano', 'La ficha de personaje, con las reglas de creación del libro básico: la página comprueba los puntos mientras escribes.'],
-  ['animal', 'Animal', 'Una bestia mundana: la ficha de criatura, que puede empezar desde una de las bestias del libro.'],
+  ['animal', 'Animal', 'Una bestia mundana con las reglas del Bestiario: sus Características, Cualidades y armas naturales, con el combate calculado.'],
   ['feerica', 'Ser feérico', 'Paso a paso con las reglas de «Reinos de Poder: Feérico»: su Poder, Virtudes y Defectos, Simulaciones y Poderes.'],
   ['magica', 'Ser mágico', 'Paso a paso con las reglas de «Reinos de Poder: La Magia»: su Poder, Cualidades e Inferioridades, Habilidades y Poderes.'],
   ['infernal', 'Ser infernal', 'Paso a paso con las reglas de «Realms of Power: The Infernal»: demonios, fantasmas infernales y bestias corruptas.'],
@@ -83,10 +83,8 @@ function crear(pnj, papel, ser) {
     location.hash === destino ? window.dispatchEvent(new HashChangeEvent('hashchange')) : (location.hash = destino);
     return;
   }
-  const opts = { pnj: pnj, papel: papel, ser: ser };
-  if (ser === 'animal') { import('./criaturas.js').then(m => m.openCriatura(null, null, opts)); return; }
-  Promise.all([import('./criaturaasist.js'), import('./criaturas.js')]).then(([A, C]) =>
-    A.openCreacion(ser, null, { papel: papel, pnj: pnj, alPlantilla: e => C.openCriatura(null, e, opts) }, res => C.openCriatura(null, res, opts)));
+  // un animal o un ser de otro reino: su página de creación, con las reglas del Bestiario o de su reino (criaturaasist.js)
+  import('./criaturaasist.js').then(m => m.irACreacion(ser, { pnj: pnj, papel: papel }));
 }
 
 /* Opciones (the master): which beings the players may create besides humans */
@@ -109,4 +107,4 @@ function seresSec() {
   return sec;
 }
 
-export { grupoDe, openNuevo, seresSec, tomaEleccion };
+export { grupoDe, openNuevo, puedeSer, seresSec, tomaEleccion };

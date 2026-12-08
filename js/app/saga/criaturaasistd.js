@@ -9,7 +9,7 @@ import { sgn } from './rules.js';
 import { ARMAS_NOMBRES, ataqueNatural } from './bestiarioregla.js';
 import { heridasTxt } from './criaturas.js';
 import { visM } from './criaturaregla.js';
-import { AYUDA_HAB, AYUDA_VD, bloqueHab, bloqueVD, comoPj, conNombres, cuadroReglas, efectosHab, puntosLista } from './criaturaelige.js';
+import { AYUDA_HAB, AYUDA_VD, bloqueHab, bloqueVD, comoPj, conNombres, cuadroReglas, efectosHab, puntosLista, lineaDato, lineaPuntos, lineaVD } from './criaturaelige.js';
 import * as D from './criaturareglad.js';
 
 const ABR = { Fuerza: 'Fue', Vitalidad: 'Vit', Destreza: 'Des', Rapidez: 'Rap' };
@@ -161,6 +161,12 @@ export function reinoD(ctx) {
   }
 
   return { calcula: calcula, aFicha: aFicha, fuente: FUENTE_D, titulo: rehacer => (rehacer ? 'Rehacer ángel' : 'Crear ángel'),
+    lineas: K => [Object.assign(lineaDato('concepto', 'Poder Divino', 'Poder', K.poder + ' (mínimo ' + K.minimo + ')', K.poder < K.minimo ? 'por debajo del mínimo de su coro' : 'el de su coro, o más', String(K.poder)),
+      { st: K.poder < K.minimo ? 'over' : 'ok' }),
+      lineaPuntos('car', 'Características físicas', 'Fís.', K.ptsFis, K.presFis, 'puntos'),
+      lineaDato('car', 'Características mentales', 'Ment.', sgn(K.mental), 'salen de su Poder Divino'),
+      lineaVD(balanceVD(), 'rasgos'),
+      lineaDato('final', 'Experiencia', 'PX', (K.xpGasto || 0) + ' px', 'el libro no da un máximo', String(K.xpGasto || 0))],
     resumen: K => 'Poder Divino ' + K.poder + (cr.forma ? ' (' + cr.forma + ')' : '') + ' · ' + mayus(K.coro.uno) + (K.arc && K.coro.k !== 'arcangeles' ? ' y arcángel' : '') + ' · Físicas: ' + K.ptsFis + ' de ' + K.presFis + ' · Mentales ' + sgn(K.mental),
     paneles: [['concepto', 'Coro y Poder', pConcepto], ['car', 'Características', pCar], ['rasgos', 'Rasgos y Virtudes', pRasgos], ['poderes', 'Poderes', pPoderes], ['final', 'Toques finales', pFinal]] };
 }

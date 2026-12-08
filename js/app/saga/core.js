@@ -80,7 +80,8 @@ function applySagaChange() {
     if (hasLive(sh.blocks) && !typing()) route(true);
     return;
   }
-  if (raw === 'pj-nuevo' || raw === 'pnj-nuevo' || /--editar$/.test(raw)) { if (!page.querySelector('form.pj-form')) route(true); return; } // never clobber a form being filled in
+  // never clobber a form being filled in (a character's, or a creature's creation page: saga/criaturaasist.js)
+  if (/^pn?j-nuevo(--|$)/.test(raw) || /--(editar|reglas--\w+)$/.test(raw)) { if (!page.querySelector('form.pj-form')) route(true); return; }
   if (/^(master|hb|hbal)(--|$)/.test(raw) || /^(estaciones|personajes|pnj$|armeria|cronica|alianza--|pj--|presentacion$)/.test(raw)) { if (!typing()) route(true); return; }
   const box = document.getElementById('home-saga');
   if (box) box.replaceWith(homeSaga());

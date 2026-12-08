@@ -9,7 +9,7 @@ import { sgn } from './rules.js';
 import { ARMAS_NOMBRES, ataqueNatural, EJEMPLOS_TAMANO } from './bestiarioregla.js';
 import { heridasTxt } from './criaturas.js';
 import { costeHab } from './criaturaregla.js';
-import { AYUDA_VD, bloqueVD, comoPj, conNombres, cuadroReglas, tipoFila } from './criaturaelige.js';
+import { AYUDA_VD, bloqueVD, comoPj, conNombres, cuadroReglas, tipoFila, lineaDato, lineaPuntos, lineaVD } from './criaturaelige.js';
 import { vdFx } from '../creation/rules.js';
 import * as F from './criaturareglaf.js';
 import { PODERES_F, TABUES_F, TEXTOS_F, VD_F } from './criaturadatosf.js';
@@ -280,6 +280,12 @@ export function reinoF(ctx) {
   }
 
   return { calcula: calcula, aFicha: aFicha, fuente: FUENTE_F, titulo: rehacer => (rehacer ? 'Rehacer ser feérico' : 'Crear ser feérico'),
+    lineas: K => [lineaPuntos('concepto', 'Características', 'Car.', K.ptsCar, K.presCar, 'puntos'),
+      lineaDato('virtudes', 'Poder Feérico', 'Poder', String(K.poder), '5 más lo que den sus Virtudes'),
+      lineaVD(balanceVD(), 'virtudes'),
+      cr.papel === 'pnj' && K.simGasto > K.ptsSim ? lineaDato('simulaciones', 'Simulaciones', 'Sim.', K.simGasto + ' de ' + K.ptsSim + ' puntos', 'un personaje no jugador puede tener más', K.simGasto + '/' + K.ptsSim)
+        : lineaPuntos('simulaciones', 'Simulaciones', 'Sim.', K.simGasto, K.ptsSim, 'puntos'),
+      lineaPuntos('poderes', 'Puntos Intrincados', 'Intr.', K.intGasto, K.intTotal, 'puntos')],
     resumen: K => 'Poder Feérico ' + K.poder + (cr.forma ? ' (' + cr.forma + ')' : '') + ' · Virtudes ' + K.pv + ', Defectos ' + K.pd + ' · Simulaciones: ' + K.simGasto + ' de ' + K.ptsSim + ' · Puntos Intrincados: ' + K.intGasto + ' de ' + K.intTotal,
     paneles: [['concepto', 'Concepto y forma', pConcepto], ['virtudes', 'Poder y Virtudes', pVirtudes], ['simulaciones', 'Simulaciones', pSimulaciones], ['poderes', 'Poderes', pPoderes], ['final', 'Toques finales', pFinal]] };
 }

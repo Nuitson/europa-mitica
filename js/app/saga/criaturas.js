@@ -3,7 +3,8 @@
    reino y Puntuación de Poder (que da la Resistencia Mágica), Reserva de Poder, Características (con Astucia si es un animal),
    Tamaño, ataques, Aguante, Habilidades, Poderes (coste, iniciativa y Forma; su Penetración sale del Poder), vis y apariencia.
    Se sirve de lo que ya hay: las heridas y la fatiga de la ficha, la Resistencia (resistencia.js) y el asistente de combate.
-   Una criatura nueva puede hacerse paso a paso con las reglas de su reino (criaturaasist.js), que quedan en criatura.crea. */
+   Una criatura nueva puede hacerse en su página de creación con las reglas de su reino o del Bestiario (criaturaasist.js),
+   que quedan en criatura.crea para rehacerla. */
 import { ARTS_F, fmt, h } from '../base.js';
 import { CHARS, S } from './state.js';
 import { dbWrite, field, inp, localPut, openModal, sel, stamp, toast } from './core.js';
@@ -159,7 +160,7 @@ function openCriatura(id, base, opts) {
   const c = datosDe(src || {}), car = Object.assign({}, (src && src.car) || {});
   if (opts.ser === 'animal' && !base) c.animal = true;
   if (opts.papel) c.papel = opts.papel;
-  const reinos = opts.ser === 'animal' ? [] : opts.ser ? [opts.ser] : ['magica', 'feerica', 'infernal', 'divina'];
+  const reinos = opts.ser ? [opts.ser] : c.crea && c.crea.reino === 'animal' || (c.animal && !c.reino) ? ['animal'] : ['magica', 'feerica', 'infernal', 'divina'];
   const d = { nombre: src ? src.nombre : '', concepto: src ? src.concepto || '' : '', tam: src ? numv(src.tam) : 0, c: c, car: car };
   const num = (get, set, ph, w) => inp(String(get() == null || get() === '' ? '' : get()), v => set(v === '' ? '' : Number(v)), { type: 'number', inputmode: 'numeric', placeholder: ph, 'aria-label': ph, style: 'width:' + (w || 5) + 'em' });
   const txt = (get, set, ph, w) => inp(get() || '', v => set(v), { placeholder: ph, 'aria-label': ph, style: w ? 'width:' + w + 'em' : null });
@@ -172,13 +173,15 @@ function openCriatura(id, base, opts) {
       h('span', { class: 'fh', text: base ? (base.origen === 'reglas' ? 'Hecha paso a paso con las reglas de su reino. Repásala antes de crearla.' : 'Plantilla: «' + base.nombre + '» del Bestiario del libro. Cámbiala a tu gusto antes de crearla.') : opts.ser === 'animal' ? 'Una de las bestias del Bestiario del libro.' : opts.ser ? 'Una de las criaturas de su reino del Bestiario del libro.' : 'Una criatura o una bestia del Bestiario del libro.' })]));
   }
   // step by step with the rules of its realm (Reinos de Poder); the result replaces what is written, and the creation stays with the creature
-  const conReglas = reino => import('./criaturaasist.js').then(m => m.openCreacion(reino, c.crea && c.crea.reino === reino ? c.crea : null, { nombre: d.nombre, concepto: d.concepto, car: car, tam: d.tam, habilidades: c.habilidades, ataques: c.ataques,
-    reglas: !!c.crea, cualidades: c.cualidades, rasgos: c.rasgos, apariencia: c.apariencia, aguante: c.aguante, fatiga: c.fatiga, ferocidad: c.ferocidad },
-    res => { close(); openCriatura(id, Object.assign({}, res, { c: Object.assign({}, c, res.c) }), opts); }));
+  // the creation page with the rules of its realm or of the Bestiary (criaturaasist.js): for this one (what it makes is saved into its
+  // sheet), or for a new one, with what is written here
+  const conReglas = reino => import('./criaturaasist.js').then(m => { close(); m.irACreacion(reino, { id: id, pnj: opts.pnj, papel: c.papel || opts.papel,
+    pista: id ? null : m.pistaDe({ nombre: d.nombre, concepto: d.concepto, car: car, tam: d.tam, criatura: c }) }); });
   const conReino = (reino, nom) => h('button', { type: 'button', class: 'btn ghost', onclick: () => conReglas(reino) }, (c.crea && c.crea.reino === reino ? 'Rehacer' : 'Crear') + ' con las reglas del ' + nom);
-  const REINO_N = { magica: 'Reino Mágico', feerica: 'Reino Feérico', infernal: 'Reino Infernal', divina: 'Reino Divino' };
+  const REINO_N = { magica: 'Reino Mágico', feerica: 'Reino Feérico', infernal: 'Reino Infernal', divina: 'Reino Divino', animal: 'Bestiario' };
   if (reinos.length) body.push(h('div', { class: 'actions' }, reinos.map(k => conReino(k, REINO_N[k])).concat([
-    h('span', { class: 'fh', text: 'Paso a paso, como en «Reinos de Poder»: su Poder, sus Cualidades o Virtudes y Defectos, sus poderes con su coste, Iniciativa y Penetración, y los toques finales.' })])));
+    h('span', { class: 'fh', text: reinos[0] === 'animal' ? 'En la página de creación, como la de un personaje: sus Características, Cualidades y armas naturales, con el combate calculado y la comprobación de las reglas del Bestiario.'
+      : 'En la página de creación, como la de un personaje: su Poder, sus Cualidades o Virtudes y Defectos, sus poderes con su coste, Iniciativa y Penetración, y los toques finales, con los puntos comprobados.' })])));
   body.push(field('Nombre', inp(d.nombre, v => { d.nombre = v; }, { placeholder: 'Lobo mágico, Lord Marsyne…' })));
   body.push(field('En una frase', inp(d.concepto, v => { d.concepto = v; }, { placeholder: 'Qué es y qué papel juega' })));
   body.push(h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Reino ', sel(REINOS, c.reino || '', v => { c.reino = v; })]), h('label', { class: 'fh' }, ['Poder ', num(() => c.poder, v => { c.poder = v; }, 'Poder')]),
@@ -213,22 +216,33 @@ function openCriatura(id, base, opts) {
   body.push(field('Apariencia', area('apariencia', 'Cómo se muestra y qué quiere')));
   const save = h('button', { type: 'button', class: 'btn' }, id ? 'Guardar' : 'Crear criatura');
   save.addEventListener('click', async () => {
-    const nombre = String(d.nombre || '').trim();
-    if (!nombre) { toast('Ponle un nombre.'); return; }
+    if (!String(d.nombre || '').trim()) { toast('Ponle un nombre.'); return; }
     save.disabled = true;
-    const poder = numv(c.poder);
-    const crit = { reino: c.reino || '', poder: poder, forma: c.forma || '', animal: !!c.animal, edad: String(c.edad || ''), confianza: c.confianza === '' || c.confianza == null ? '' : String(c.confianza).trim(), ferocidad: String(c.ferocidad || '').trim(), aguante: numv(c.aguante), fatiga: String(c.fatiga || ''), carga: String(c.carga || ''),
-      ataques: c.ataques.filter(a => String(a.n || '').trim()), habilidades: c.habilidades.filter(a => String(a.n || '').trim()), poderes: c.poderes.filter(a => String(a.n || '').trim()),
-      cualidades: String(c.cualidades || '').trim(), rasgos: String(c.rasgos || '').trim(), reputaciones: String(c.reputaciones || '').trim(), equipo: String(c.equipo || '').trim(), vis: String(c.vis || '').trim(), apariencia: String(c.apariencia || '').trim(), penBono: numv(c.penBono) };
-    if (c.crea) crit.crea = c.crea;
-    if (c.papel) crit.papel = c.papel;
-    const doc = Object.assign({}, orig || (opts.pnj ? { activo: true, publicado: false, pnj: true } : { activo: true, publicado: S.owner === true }), { nombre: nombre, tipo: 'Criatura', concepto: String(d.concepto || '').trim(), car: d.car, tam: numv(d.tam), criatura: crit, poder: crit.reino && poder > 0 ? { reino: crit.reino, puntos: poder } : null, penBono: crit.penBono });
-    const pid = id || newId(nombre);
-    const ok = await dbWrite(() => S.db.doc('personajes/' + pid).set(stamp(doc, !orig)), id ? 'Criatura guardada' : 'Criatura creada');
-    if (ok) { localPut('pj', pid, doc); close(); if (!id) location.hash = '#pj--' + pid; } else save.disabled = false;
+    const pid = await guardaCriatura(id, d, c, opts);
+    if (pid) { close(); if (!id) location.hash = '#pj--' + pid; } else save.disabled = false;
   });
   const close = openModal(id ? 'Editar criatura' : opts.pnj ? 'Nuevo PNJ: ' + (opts.ser === 'animal' ? 'animal' : 'criatura') : opts.ser === 'animal' ? 'Nuevo animal' : 'Nueva criatura', body, [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
   const card = document.querySelector('.modal-card'); if (card) card.classList.add('env-card');
 }
 
-export { criaturasSorted, datosDe, esCriatura, heridasTxt, openCriatura, pjCriatura, recupera, reservaDe };
+
+/* the creature as it is saved, and saving it: d { nombre, concepto, tam, car }, c its data (as datosDe gives it), opts for a new one
+   { pnj }. Also the creation pages with the rules of each realm (criaturaasist.js). Gives the id, or null if it could not be saved */
+async function guardaCriatura(id, d, c, opts) {
+  opts = opts || {};
+  const orig = id ? S.pj[id] : null, nombre = String(d.nombre || '').trim();
+  const poder = numv(c.poder);
+  const crit = { reino: c.reino || '', poder: poder, forma: c.forma || '', animal: !!c.animal, edad: String(c.edad || ''), confianza: c.confianza === '' || c.confianza == null ? '' : String(c.confianza).trim(), ferocidad: String(c.ferocidad || '').trim(), aguante: numv(c.aguante), fatiga: String(c.fatiga || ''), carga: String(c.carga || ''),
+    ataques: c.ataques.filter(a => String(a.n || '').trim()), habilidades: c.habilidades.filter(a => String(a.n || '').trim()), poderes: c.poderes.filter(a => String(a.n || '').trim()),
+    cualidades: String(c.cualidades || '').trim(), rasgos: String(c.rasgos || '').trim(), reputaciones: String(c.reputaciones || '').trim(), equipo: String(c.equipo || '').trim(), vis: String(c.vis || '').trim(), apariencia: String(c.apariencia || '').trim(), penBono: numv(c.penBono) };
+  if (c.crea) crit.crea = c.crea;
+  if (c.papel) crit.papel = c.papel;
+  const doc = Object.assign({}, orig || (opts.pnj ? { activo: true, publicado: false, pnj: true } : { activo: true, publicado: S.owner === true }), { nombre: nombre, tipo: 'Criatura', concepto: String(d.concepto || '').trim(), car: d.car, tam: numv(d.tam), criatura: crit, poder: crit.reino && poder > 0 ? { reino: crit.reino, puntos: poder } : null, penBono: crit.penBono });
+  const pid = id || newId(nombre);
+  const ok = await dbWrite(() => S.db.doc('personajes/' + pid).set(stamp(doc, !orig)), id ? 'Criatura guardada' : opts.pnj ? 'PNJ creado: solo lo ves tú hasta que lo publiques' : 'Criatura creada');
+  if (!ok) return null;
+  localPut('pj', pid, doc);
+  return pid;
+}
+
+export { criaturasSorted, datosDe, esCriatura, guardaCriatura, heridasTxt, openCriatura, pjCriatura, recupera, reservaDe };

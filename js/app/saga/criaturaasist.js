@@ -1,5 +1,7 @@
-/* Crear una criatura paso a paso con las reglas de su reino, en cinco pasos y con una comprobación de lo que no cuadra. Esta ventana es
-   la de todos los reinos (pestañas, controles, comprobación); cada reino pone sus pasos:
+/* La página de creación de una criatura con las reglas de su reino (o del Bestiario, un animal), con la estructura de la hoja de un
+   personaje (creation/editor.js): una sección por paso, cada una con su contador; «Reglas de creación», con los presupuestos y lo que no
+   cuadra; y la barra de abajo con los presupuestos y «Crear criatura». Esta página es la de todos los reinos; cada uno pone sus pasos y
+   sus cálculos (lineas):
    - Reino Mágico (aquí): «Reinos de Poder: La Magia», cap. IV «Creación de Personajes Mágicos» (Concepto, Estación y Habilidades, Poder
      y Cualidades, Poderes, Toques finales); reglas en criaturaregla.js y textos del libro en criaturadatos.js.
    - Reino Feérico: «Reinos de Poder: Feérico», cap. III, en criaturaasistf.js (reglas en criaturareglaf.js, textos en criaturadatosf.js).
@@ -7,13 +9,17 @@
      criaturaasisti.js (reglas y textos en criaturareglai.js).
    - Reino Divino: «Realms of Power: The Divine», cap. II (los ángeles y sus coros), en criaturaasistd.js (reglas y textos en
      criaturareglad.js).
-   Al terminar, lo creado pasa a la ficha de la criatura (criaturas.js), que guarda la creación (criatura.crea) para poder rehacerla. */
-import { ARTS_F, h } from '../base.js';
-import { CHARS } from './state.js';
-import { field, inp, openModal, sel, toast } from './core.js';
-import { sgn } from './rules.js';
+   - Animal: el Bestiario del libro básico (cap. XIII), en criaturaasista.js (reglas en bestiarioregla.js).
+   Rutas: #pj-nuevo--{reino} y #pnj-nuevo--{reino} (nueva, desde «Nuevo personaje» / «Nuevo PNJ», saga/nuevo.js) y #pj--{id}--reglas--{reino}
+   (rehacer la de esa ficha). Se guarda como ficha de criatura (criaturas.js), con la creación (criatura.crea) para poder rehacerla. */
+import { ARTS_F, h, load, scrollHint, store } from '../base.js';
+import { page } from '../views.js';
+import { CHARS, S } from './state.js';
+import { allSeen, field, inp, sagaCrumbs, sel, statusNote, toast } from './core.js';
+import { canWrite, sgn } from './rules.js';
+import { DRAFT_KEY } from '../creation/rules.js';
 import { ARMAS_NOMBRES, ataqueNatural, EJEMPLOS_TAMANO } from './bestiarioregla.js';
-import { heridasTxt } from './criaturas.js';
+import { datosDe, guardaCriatura, heridasTxt, openCriatura } from './criaturas.js';
 import * as R from './criaturaregla.js';
 import { CUALIDADES_M, ESTATUS_M, PODERES_HAB_M, TIPOS_M } from './criaturadatos.js';
 import { LISTAS_F, nuevaF, PAPELES_F } from './criaturareglaf.js';
@@ -22,7 +28,9 @@ import { LISTAS_I, nuevaI } from './criaturareglai.js';
 import { reinoI } from './criaturaasisti.js';
 import { LISTAS_D, nuevaD } from './criaturareglad.js';
 import { reinoD } from './criaturaasistd.js';
-import { AYUDA_VD, bloqueHab, bloqueVD, comoPj, cuadroReglas, efectosHab, nombreVD } from './criaturaelige.js';
+import { nuevaA, reinoA } from './criaturaasista.js';
+import { puedeSer } from './nuevo.js';
+import { AYUDA_VD, bloqueHab, bloqueVD, comoPj, cuadroReglas, efectosHab, lineaDato, lineaPuntos, lineaVD, nombreVD } from './criaturaelige.js';
 
 const ABR = { Inteligencia: 'Int', Percepción: 'Per', Presencia: 'Pre', Comunicación: 'Com', Fuerza: 'Fue', Vitalidad: 'Vit', Destreza: 'Des', Rapidez: 'Rap' };
 const nota = t => h('p', { class: 'fh', text: t });
@@ -39,36 +47,87 @@ const dato = v => (v == null ? 'n/a' : sgn(v));
 
 /* lo que empieza una creación de cada reino: la creación vacía y sus listas */
 const INICIO = { magica: { nueva: R.nuevaM, listas: ['vd', 'hab', 'cual', 'poderes', 'rasgos', 'armas'] }, feerica: { nueva: nuevaF, listas: LISTAS_F }, infernal: { nueva: nuevaI, listas: LISTAS_I },
-  divina: { nueva: nuevaD, listas: LISTAS_D } };
+  divina: { nueva: nuevaD, listas: LISTAS_D }, animal: { nueva: nuevaA, listas: ['cual', 'armas', 'otras', 'hab', 'rasgos', 'vd'] } };
+const NOMBRE = { magica: 'Criatura mágica', feerica: 'Ser feérico', infernal: 'Criatura infernal', divina: 'Ángel', animal: 'Animal' };
+const ORDEN_ST = { ok: 0, under: 1, warn: 2, over: 3 };
+const MARCA = { ok: 'justo', under: 'sin gastar del todo', over: 'te pasas', warn: 'revisa' };
 
-/* reino: 'magica', 'feerica', 'infernal' o 'divina'; cr0: la creación guardada de la criatura (para rehacerla) o nada; pista: lo que ya tiene la ficha
-   ({ nombre, concepto, car, tam, habilidades, ataques, cualidades, rasgos, apariencia, aguante, fatiga, ferocidad, y reglas: si ya la hizo una de estas
-   creaciones }; y, desde «Nuevo personaje» (nuevo.js), papel, pnj y alPlantilla(e): lo que hace al elegir una plantilla del Bestiario);
-   alTerminar(base): recibe la criatura hecha, en la forma de las plantillas ({ origen, nombre, concepto, tam, car, c }) */
-function openCreacion(reino, cr0, pista, alTerminar) {
-  const ini = INICIO[reino];
-  if (!ini) { toast('La creación con las reglas de ese reino todavía no está.'); return; }
-  const cr = Object.assign(ini.nueva(), cr0 ? copia(cr0) : {}, cr0 ? {} : { nombre: limpio((pista || {}).nombre), concepto: limpio((pista || {}).concepto) });
+/* lo que la página de una nueva recibe al abrirse (saga/nuevo.js y la ficha de criatura): su papel y lo que ya tenía la ficha */
+let PREP = null;
+/* reino: 'magica', 'feerica', 'infernal', 'divina' o 'animal'; o: { id (rehacer la de esa ficha), pnj, papel ('magus', 'companero' o 'grog'),
+   pista (lo que ya tiene la ficha nueva: ver pistaDe) } */
+function irACreacion(reino, o) {
+  o = o || {};
+  PREP = { reino: reino, pnj: !!o.pnj, papel: o.papel || '', pista: o.pista || null };
+  const destino = o.id ? '#pj--' + o.id + '--reglas--' + reino : (o.pnj ? '#pnj-nuevo--' : '#pj-nuevo--') + reino;
+  location.hash === destino ? window.dispatchEvent(new HashChangeEvent('hashchange')) : (location.hash = destino);
+}
+/* lo que tiene una ficha de criatura, para la creación (la bestia corrupta se trae las estadísticas del animal) */
+function pistaDe(pj) {
+  const c = datosDe(pj || {});
+  return { nombre: pj.nombre, concepto: pj.concepto, car: Object.assign({}, pj.car || {}), tam: pj.tam, habilidades: c.habilidades, ataques: c.ataques, reglas: !!c.crea,
+    cualidades: c.cualidades, rasgos: c.rasgos, apariencia: c.apariencia, aguante: c.aguante, fatiga: c.fatiga, ferocidad: c.ferocidad };
+}
+const leeBorrador = k => { try { const o = JSON.parse(load(k) || 'null'); return o && o.cr && typeof o.cr === 'object' ? o : null; } catch (e) { return null; } };
+
+/* la página: reino, y o { pnj (desde PNJ), id (rehacer la creación de esa ficha) } */
+function viewCreacion(reino, o) {
+  o = o || {};
+  const ini = INICIO[reino], id = o.id || null, orig = id ? S.pj[id] : null;
+  const prep = PREP && PREP.reino === reino ? PREP : null;
+  PREP = null;
+  const esPnj = orig ? !!orig.pnj : !!o.pnj, seccion = esPnj ? ['PNJ', '#pnj'] : ['Personajes', '#personajes'], nuevoTxt = esPnj ? 'Nuevo PNJ' : 'Nuevo personaje';
+  page.innerHTML = '';
+  page.appendChild(sagaCrumbs(orig ? [seccion, [orig.nombre, '#pj--' + id], ['Rehacer con las reglas', null]] : [seccion, [nuevoTxt, null]]));
+  const titulo0 = (orig ? 'Rehacer: ' : '') + (NOMBRE[reino] || 'Criatura');
+  if (!ini) { page.appendChild(h('h1', { class: 'doc-title', text: 'Esa creación no existe' })); return; }
+  if (id && !orig) { page.appendChild(h('h1', { class: 'doc-title', text: S.status === 'ready' || allSeen() ? 'Criatura no encontrada' : 'Cargando…' })); const n = statusNote(); if (n) page.appendChild(n); return; }
+  if (!canWrite()) { page.appendChild(h('h1', { class: 'doc-title', text: titulo0 })); page.appendChild(statusNote() || h('p', { class: 'note', text: 'No tienes permiso para guardar cambios.' })); return; }
+  // los jugadores solo crean los seres que el máster les deja (Opciones → «Qué pueden crear los jugadores»)
+  if (!orig && !puedeSer(reino)) { page.appendChild(h('h1', { class: 'doc-title', text: titulo0 })); page.appendChild(h('p', { class: 'note', text: 'El máster no ha habilitado este tipo de ser para los jugadores. Puedes crear un humano con «Nuevo personaje».' })); return; }
+  const c0 = orig ? datosDe(orig) : null;
+  const cr0 = c0 && c0.crea && c0.crea.reino === reino ? c0.crea : null;
+  const pista = orig ? pistaDe(orig) : Object.assign({}, (prep && prep.pista) || {});
+  const papel = (prep && prep.papel) || (c0 && c0.papel) || '';
+  if (papel) pista.papel = papel;
+  pista.pnj = esPnj;
+  // una nueva que se dejó a medias vuelve (como en la hoja de un personaje), salvo que ahora se haya elegido otro papel
+  const clave = DRAFT_KEY + '-criatura-' + reino, conBorrador = !orig && !esPnj;
+  let borr = conBorrador && !(prep && prep.pista) ? leeBorrador(clave) : null;
+  if (borr && papel && borr.papel !== papel) borr = null;
+  const cr = Object.assign(ini.nueva(), cr0 ? copia(cr0) : borr ? copia(borr.cr) : {}, cr0 || borr ? {} : { nombre: limpio(pista.nombre), concepto: limpio(pista.concepto) });
   // el papel elegido en «Nuevo personaje», en los reinos cuyas reglas dependen de él (un PNJ feérico no equilibra sus Virtudes y Defectos;
   // el Feérico no tiene grogs: va como compañero)
-  if (!cr0 && pista && pista.papel) {
+  if (!cr0 && !borr && pista.papel) {
     const P = reino === 'magica' ? R.PAPELES : reino === 'feerica' ? PAPELES_F : null;
     const p = reino === 'feerica' ? (pista.pnj ? 'pnj' : pista.papel === 'grog' ? 'companero' : pista.papel) : pista.papel;
     if (P && P.some(x => x[0] === p)) cr.papel = p;
   }
   ['car'].forEach(k => { if (!cr[k] || typeof cr[k] !== 'object') cr[k] = {}; });
   ini.listas.forEach(k => { if (!Array.isArray(cr[k])) cr[k] = []; });
-  /* def: los pasos y las reglas del reino ({ calcula, paneles, resumen, aFicha, titulo, fuente }) */
-  let def = null, PAN = [], K = null, cambiado = false, vivos = [], armado = false, actual = 'concepto';
-  const comprobacion = h('div', { class: 'note', 'aria-live': 'polite' });
-  const pasar = h('button', { type: 'button', class: 'btn' }, 'Pasar a la ficha');
+  /* def: los pasos, las reglas y los cálculos del reino ({ calcula, paneles, resumen, lineas, aFicha, titulo, fuente }) */
+  let def = null, PAN = [], K = null, cambiado = false, vivos = [];
+  const secs = {}, panelReglas = h('div', { 'aria-live': 'polite' }), chips = scrollHint(h('div', { class: 'cc-chips', 'aria-live': 'polite' }));
+  const ir = k => { const s = document.getElementById('fs-' + k); if (s) s.scrollIntoView({ block: 'start' }); };
+  /* los cálculos de cada paso: [{ k (el paso), l, txt, st ('ok', 'under', 'over' o 'warn'), s y short (la pastilla de abajo), m }] */
+  const lineasDe = K => (def.lineas ? def.lineas(K) : [{ k: PAN[0][0], l: 'Resumen', s: '', short: def.resumen(K), txt: def.resumen(K), st: 'ok', m: ' ' }]);
   function refresca() {
     K = def.calcula(cr);
     vivos.forEach(f => f());
-    comprobacion.replaceChildren(h('p', null, [h('b', { text: def.resumen(K) })]), K.avisos.length ? h('ul', { class: 'ef-list' }, K.avisos.map(a => h('li', { text: a }))) : h('p', { text: 'Todo cuadra con las reglas del libro.' }));
-    if (armado) { armado = false; pasar.textContent = 'Pasar a la ficha'; }
+    const L = lineasDe(K), avisos = K.avisos || [];
+    panelReglas.replaceChildren(h('div', { class: 'cc-lines' }, L.map(l => h('div', { class: 'cc-line st-' + l.st }, [h('span', { class: 'l', text: l.l }), h('span', { class: 'v', text: l.txt }),
+      h('span', { class: 'm', text: l.m || MARCA[l.st] || '' })]))),
+      avisos.length ? h('ul', { class: 'cc-issues' }, avisos.map(a => h('li', { class: 'warn', text: a }))) : h('p', { class: 'cc-ok', text: 'Todo cuadra con las reglas de creación de ' + (reino === 'animal' ? 'los animales.' : 'su reino.') }),
+      h('p', { class: 'fh', text: def.fuente }));
+    chips.replaceChildren(...L.filter(l => l.s).map(l => h('button', { type: 'button', class: 'cc-chip st-' + l.st, title: l.l + ': ' + l.txt, onclick: () => ir(l.k) }, [h('b', { text: l.s }), ' ' + l.short])),
+      ...(avisos.length ? [h('button', { type: 'button', class: 'cc-chip st-warn', onclick: () => ir('cr') }, avisos.length + (avisos.length === 1 ? ' aviso' : ' avisos'))] : []));
+    PAN.forEach(([k]) => {
+      const l = L.filter(x => x.k === k), peor = l.reduce((m, x) => (ORDEN_ST[x.st] > ORDEN_ST[m] ? x.st : m), 'ok');
+      secs[k].meta.textContent = l.map(x => x.meta || (l.length > 1 ? x.l.replace(/^Características (\w)/, (a, b) => b.toUpperCase()) + ' ' + x.txt : x.txt)).join(' · ');
+      secs[k].meta.className = 'sec-meta' + (l.length ? ' st-' + peor : '');
+    });
+    if (conBorrador && cambiado) { try { store(clave, JSON.stringify({ cr: cr, papel: papel })); } catch (e) { /* sin almacenamiento */ } }
   }
-  /* un texto o unos nodos que se rehacen cada vez que cambia algo */
   const vivo = (fn, tag) => {
     const el = h(tag || 'p', { class: 'fh' });
     const f = () => { const r = fn(K); if (r instanceof Node || Array.isArray(r)) el.replaceChildren(...[].concat(r).filter(Boolean)); else el.textContent = r == null ? '' : String(r); };
@@ -81,8 +140,8 @@ function openCreacion(reino, cr0, pista, alTerminar) {
   const area = (get, set, ph) => h('textarea', { rows: 2, placeholder: ph, 'aria-label': ph, oninput: ev => { set(ev.target.value); cambiado = true; } }, get() || '');
   const lab = (t, ctl) => h('label', { class: 'fh' }, [t + ' ', ctl]);
   const bloque = (t, kids) => h('div', { class: 'fld' }, [h('span', { class: 'fl', text: t })].concat(kids.filter(Boolean)));
-  const lista = (opts, get, set, label, rehace) => sel(opts, get(), v => { set(v); cambiado = true; if (rehace) show(actual); else refresca(); }, { 'aria-label': label });
-  const casilla = (t, get, set, rehace) => h('label', { class: 'fh' }, [h('input', { type: 'checkbox', checked: !!get(), onchange: ev => { set(ev.target.checked); cambiado = true; if (rehace) show(actual); else refresca(); } }), ' ' + t]);
+  const lista = (opts, get, set, label, rehace) => sel(opts, get(), v => { set(v); cambiado = true; if (rehace) show(); else refresca(); }, { 'aria-label': label });
+  const casilla = (t, get, set, rehace) => h('label', { class: 'fh' }, [h('input', { type: 'checkbox', checked: !!get(), onchange: ev => { set(ev.target.checked); cambiado = true; if (rehace) show(); else refresca(); } }), ' ' + t]);
   /* filas que se pueden añadir y quitar; cols: [clave, etiqueta, tipo ('t' texto, 'n' número, 's' lista, 'c' casilla), ancho, opciones] */
   const filas = (arr, vacio, cols, extra) => {
     const cuerpo = h('div');
@@ -95,27 +154,28 @@ function openCreacion(reino, cr0, pista, alTerminar) {
     dib();
     return [cuerpo, h('button', { type: 'button', class: 'lnk', onclick: () => { arr.push(Object.assign({}, vacio)); cambiado = true; dib(); refresca(); } }, '+ Añadir')];
   };
-  const sig = k => { const p = PAN.find(x => x[0] === k); return h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => show(k) }, 'Siguiente: ' + p[1])]); };
-  const zona = h('div', { class: 'mg-panel' }), tabs = h('div', { class: 'cg-tools', role: 'group', 'aria-label': 'Pasos de la creación' });
+  // en la página se ven todos los pasos a la vez: no hace falta «Siguiente»
+  const sig = () => null;
+  /* vuelve a dibujar todos los pasos (lo que cambia la forma de la criatura, como su tipo o su clase); k: a qué paso ir */
   function show(k) {
-    actual = k;
-    tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k ? 'true' : 'false'));
     vivos = [];
-    K = def.calcula(cr); // el paso se dibuja con lo que hay ahora (un cambio de clase puede dejar un K de otro tipo de criatura)
-    zona.replaceChildren((PAN.find(p => p[0] === k) || PAN[0])[2]());
+    K = def.calcula(cr); // los pasos se dibujan con lo que hay ahora (un cambio de clase puede dejar un K de otro tipo de criatura)
+    PAN.forEach(([kk, , fn]) => secs[kk].body.replaceChildren(fn()));
     refresca();
+    if (k) ir(k);
   }
   const abr = k => (k === 'Inteligencia' && !cr.intel ? 'Ast' : ABR[k]);
   /* lo que necesitan los pasos de otro reino */
   const ctx = { cr: cr, pista: pista || {}, K: () => K, vivo: vivo, marca: marca, numero: numero, texto: texto, area: area, lab: lab, bloque: bloque, lista: lista, casilla: casilla, filas: filas,
     sig: sig, show: show, refresca: refresca, sucio: () => { cambiado = true; }, registra: f => { vivos.push(f); f(); } };
-  def = reino === 'feerica' ? reinoF(ctx) : reino === 'infernal' ? reinoI(ctx) : reino === 'divina' ? reinoD(ctx) : {
+  if (reino === 'animal') def = reinoA(ctx);
+  else def = reino === 'feerica' ? reinoF(ctx) : reino === 'infernal' ? reinoI(ctx) : reino === 'divina' ? reinoD(ctx) : {
     calcula: c => R.calculaM(c, CHARS, efectosHab(c)), aFicha: aFicha, fuente: FUENTE_M, titulo: rehacer => (rehacer ? 'Rehacer criatura mágica' : 'Crear criatura mágica'),
     resumen: K => 'Poder ' + K.poder + (cr.forma ? ' (' + cr.forma + ')' : '') + ' · Cualidades: ' + K.gasto + ' de ' + K.puntos + ' puntos · Experiencia: ' + K.xpGasto + ' de ' + K.xp + ' · Maestría: ' + K.maeGasto + ' de ' + K.maeTotal,
+    lineas: lineasM,
     paneles: [['concepto', 'Concepto', pConcepto], ['estacion', 'Estación y Habilidades', pEstacion], ['poder', 'Poder y Cualidades', pPoder], ['poderes', 'Poderes', pPoderes], ['final', 'Toques finales', pFinal]] };
   PAN = def.paneles;
   K = def.calcula(cr);
-  PAN.forEach((p, i) => tabs.appendChild(h('button', { type: 'button', class: 'seg', 'data-k': p[0], onclick: () => show(p[0]) }, (i + 1) + '. ' + p[1])));
 
   /* ---------------------------------------------------------------- 1. Concepto */
   function pConcepto() {
@@ -286,6 +346,16 @@ function openCreacion(reino, cr0, pista, alTerminar) {
       nota('Reputaciones y equipo, en la ficha de la criatura.')]);
   }
 
+  /* ---------------------------------------------------------------- los cálculos de cada paso */
+  function lineasM(K) {
+    return [lineaPuntos('concepto', 'Características', 'Car.', K.ptsCar, K.presCar, 'puntos'),
+      lineaVD({ pv: K.pv, pd: K.pd, cap: cr.papel === 'grog' ? 3 : 10 }, 'concepto'),
+      lineaPuntos('estacion', 'Experiencia', 'PX', K.xpGasto, K.xp, 'px'),
+      lineaDato('poder', 'Poder Mágico', 'Poder', String(K.poder), 'por su papel y el nivel de la saga' + (cr.tipo === 'animal' && cr.tam ? ', menos su Tamaño natural' : '')),
+      lineaPuntos('poder', 'Cualidades', 'Cual.', K.gasto, K.puntos, 'puntos'),
+      lineaPuntos('poderes', 'Maestría', 'Maest.', K.maeGasto, K.maeTotal, 'puntos')];
+  }
+
   /* ---------------------------------------------------------------- lo creado, en forma de ficha */
   function aFicha() {
     K = R.calculaM(cr, CHARS, efectosHab(cr));
@@ -313,22 +383,42 @@ function openCreacion(reino, cr0, pista, alTerminar) {
         apariencia: limpio(cr.apariencia), penBono: K.penetracion, crea: copia(cr) } };
   }
 
-  pasar.addEventListener('click', () => {
-    K = def.calcula(cr);
-    if (!limpio(cr.nombre)) { toast('Ponle un nombre (en Concepto).'); show('concepto'); return; }
-    if (K.avisos.length && !armado) { armado = true; pasar.textContent = 'Pasar aunque no cuadre (' + K.avisos.length + (K.avisos.length === 1 ? ' aviso)' : ' avisos)'); toast('Hay cosas que no cuadran con las reglas: míralas en la comprobación.'); return; }
-    cambiado = false; close(); alTerminar(def.aFicha());
+  /* ---------------------------------------------------------------- la página */
+  const titulo = def.titulo(!!orig);
+  page.appendChild(h('h1', { class: 'doc-title', text: (esPnj && !orig ? 'PNJ: ' : '') + titulo }));
+  page.appendChild(h('p', { class: 'doc-blurb', text: 'Rellena la ficha con las reglas de creación de ' + (reino === 'animal' ? 'los animales del Bestiario' : 'su reino') + ', como la de un personaje: cada sección dice cómo van sus puntos, «Reglas de creación» reúne los presupuestos y lo que no cuadra, y la barra de abajo los resume mientras escribes.' }));
+  if (borr) page.appendChild(h('p', { class: 'note draft-note' }, ['Se ha recuperado la criatura que dejaste a medias. ',
+    h('button', { type: 'button', class: 'lnk', onclick: () => { store(clave, null); PREP = { reino: reino, pnj: esPnj, papel: papel, pista: null }; viewCreacion(reino, o); } }, 'Empezar de cero')]));
+  // una nueva puede empezar desde una criatura de su reino (o una bestia) del Bestiario: se abre su ficha ya rellena
+  if (!orig) page.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost',
+    onclick: () => import('./bestiarioasist.js').then(m => m.plantillaCriatura(e => openCriatura(null, e, { pnj: esPnj, papel: papel, ser: reino }), false, reino)) }, 'Empezar desde una plantilla'),
+    h('span', { class: 'fh', text: reino === 'animal' ? 'Una de las bestias del Bestiario del libro, con su ficha ya rellena.' : 'Una de las criaturas de su reino del Bestiario del libro, con su ficha ya rellena.' })]));
+  const form = h('form', { class: 'pj-form fx', novalidate: true });
+  form.addEventListener('submit', ev => ev.preventDefault());
+  PAN.forEach(([k, t], i) => {
+    const meta = h('span', { class: 'sec-meta' }), body = h('div');
+    secs[k] = { meta: meta, body: body };
+    form.appendChild(h('section', { class: 'fs', id: 'fs-' + k }, [h('h3', null, [document.createTextNode(t), meta]), body]));
+    if (i === 0) form.appendChild(h('section', { class: 'fs', id: 'fs-cr' }, [h('h3', { text: 'Reglas de creación' }), panelReglas]));
   });
-  const pie = h('p', { class: 'fh', text: def.fuente });
-  // una nueva puede empezar desde una criatura de su reino del Bestiario: se deja este paso a paso y se abre su ficha ya rellena
-  const plantilla = pista && pista.alPlantilla ? h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost',
-    onclick: () => import('./bestiarioasist.js').then(m => m.plantillaCriatura(e => { cambiado = false; close(); pista.alPlantilla(e); }, cambiado, reino)) }, 'Empezar desde una plantilla'),
-    h('span', { class: 'fh', text: 'Una de las criaturas de su reino del Bestiario del libro, con su ficha ya rellena (sin este paso a paso).' })]) : null;
-  const close = openModal(def.titulo(!!cr0), [plantilla, tabs, zona, comprobacion, pie].filter(Boolean), [pasar, h('button', { type: 'button', class: 'btn ghost', onclick: () => close.ask() }, 'Cancelar')],
-    () => (cambiado ? 'La creación está a medias: si cierras, se pierde.' : ''));
-  // tan ancha como el editor de personajes, para las filas de Virtudes y Defectos y la rejilla de Habilidades
-  const card = [...document.querySelectorAll('.modal-card')].pop(); if (card) { card.classList.add('env-card'); card.style.width = 'min(1180px, 100%)'; card.style.maxWidth = 'none'; }
-  show('concepto');
+  const save = h('button', { type: 'button', class: 'btn' }, orig ? 'Guardar en la ficha' : esPnj ? 'Crear PNJ' : 'Crear criatura');
+  form.appendChild(h('div', { class: 'form-bar' }, [chips, save, h('a', { class: 'btn ghost', href: orig ? '#pj--' + id : seccion[1], text: 'Cancelar' })]));
+  save.addEventListener('click', async () => {
+    if (!limpio(cr.nombre)) { toast('Ponle un nombre.'); ir(PAN[0][0]); return; }
+    const res = def.aFicha();
+    // lo que la creación no hace (el equipo, las reputaciones de la ficha…) se queda como estaba
+    const c = Object.assign(orig ? datosDe(orig) : datosDe({}), res.c);
+    if (papel) c.papel = papel;
+    save.disabled = true;
+    const pid = await guardaCriatura(id, { nombre: res.nombre, concepto: res.concepto, tam: res.tam, car: res.car }, c, { pnj: esPnj });
+    save.disabled = false;
+    if (!pid) return;
+    if (conBorrador) store(clave, null);
+    location.hash = '#pj--' + pid;
+  });
+  page.appendChild(form);
+  document.title = titulo + ' — Europa Mítica';
+  show();
 }
 
-export { openCreacion };
+export { irACreacion, pistaDe, viewCreacion };
