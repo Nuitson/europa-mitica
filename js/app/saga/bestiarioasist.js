@@ -57,15 +57,16 @@ function openBestiario(panel) {
 
 /* «Empezar desde una plantilla» of a new creature (criaturas.js): the book's creatures, by realm, and its beasts; the chosen one goes to
    elegido(e). sustituye: something is written in the new creature already */
-function plantillaCriatura(elegido, sustituye) {
-  const body = [nota('Criaturas y bestias del libro básico (cap. XIII). Elige una y se abre la criatura nueva con todo rellenado: cámbiala a tu gusto antes de crearla.')];
+/* filtro: 'animal' (solo las bestias) o un reino (solo sus criaturas); sin él, todas */
+function plantillaCriatura(elegido, sustituye, filtro) {
+  const body = [nota((filtro === 'animal' ? 'Bestias' : filtro ? REINOS_LIB.find(r => r[0] === filtro)[1] : 'Criaturas y bestias') + ' del libro básico (cap. XIII). Elige una y se abre la criatura nueva con todo rellenado: cámbiala a tu gusto antes de crearla.')];
   if (sustituye) body.push(h('p', { class: 'warn', text: 'Lo que ya has escrito en la criatura nueva se sustituye por la plantilla.' }));
   const boton = (e, titulo) => h('button', { type: 'button', class: 'btn ghost', title: titulo, onclick: () => { close(); elegido(e); } }, e.nombre);
-  REINOS_LIB.forEach(([k, titulo]) => {
+  REINOS_LIB.filter(([k]) => !filtro || filtro === k).forEach(([k, titulo]) => {
     const l = CRIATURAS.filter(e => e.reino === k);
     if (l.length) body.push(h('h4', { text: titulo }), h('div', { class: 'actions' }, l.map(e => boton(e, REINO_NOM[k] + ' ' + e.c.poder + (e.c.forma ? ' (' + e.c.forma + ')' : '')))));
   });
-  body.push(h('h4', { text: 'Bestias' }), h('div', { class: 'actions' }, ANIMALES.map(e => boton(e, e.lat + ' · Tamaño ' + sgn(e.tam)))));
+  if (!filtro || filtro === 'animal') body.push(h('h4', { text: 'Bestias' }), h('div', { class: 'actions' }, ANIMALES.map(e => boton(e, e.lat + ' · Tamaño ' + sgn(e.tam)))));
   const close = openModal('Empezar desde una plantilla', body, [h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
 }
 

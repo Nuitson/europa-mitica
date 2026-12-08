@@ -131,12 +131,14 @@ async function openPlantillas(opts) {
   let lista;
   try { lista = await cargar(); } catch (e) { toast('No se pudieron cargar las plantillas.'); return; }
   const master = S.owner === true;
-  const body = [h('p', { class: 'fh', text: 'Personajes ya hechos: los del libro básico y los que ha subido el máster. Elige uno y se abre el editor con todo rellenado: ponle nombre y cámbialo a tu gusto (la página comprueba los puntos).' })];
+  // opts.grupo ('grog', 'companero' o 'magus'): only those of the kind chosen in «Nuevo personaje»
+  const grupos = opts.grupo ? GRUPOS.filter(g => g[0] === opts.grupo) : GRUPOS;
+  const body = [h('p', { class: 'fh', text: 'Personajes ya hechos: los del libro básico y los que ha subido el máster' + (opts.grupo ? ' (solo ' + { grog: 'grogs', companero: 'compañeros', magus: 'magi' }[opts.grupo] + ', como el personaje que estás creando)' : '') + '. Elige uno y se abre el editor con todo rellenado: ponle nombre y cámbialo a tu gusto (la página comprueba los puntos).' })];
   if (opts.sustituye) body.push(h('p', { class: 'warn', text: 'Lo que ya has rellenado en este personaje nuevo se sustituye por la plantilla.' }));
-  const propias = deSaga();
+  const todas = deSaga(), propias = todas.filter(t => grupos.some(g => g[0] === t.grupo));
   if (propias.length || master) {
     body.push(h('h4', { text: 'Plantillas de la saga' }));
-    GRUPOS.forEach(([g, tit]) => {
+    grupos.forEach(([g, tit]) => {
       const ts = propias.filter(t => t.grupo === g);
       if (!ts.length) return;
       body.push(h('p', { class: 'fl', text: tit.replace(/ \(.*\)$/, '') }));
@@ -144,11 +146,11 @@ async function openPlantillas(opts) {
         h('button', { type: 'button', class: 'btn ghost', title: t.nombre || t.n, onclick: () => elegir(t) }, t.n),
         master ? h('button', { type: 'button', class: 'btn ghost pla-x', title: 'Quitar la plantilla «' + t.n + '» de la saga', 'aria-label': 'Quitar la plantilla ' + t.n, onclick: () => quitar(t) }, '×') : null]))));
     });
-    if (!propias.length) body.push(h('p', { class: 'fh', text: 'Todavía no hay plantillas propias en la saga.' }));
+    if (!propias.length) body.push(h('p', { class: 'fh', text: opts.grupo ? 'La saga todavía no tiene plantillas propias de este tipo.' : 'Todavía no hay plantillas propias en la saga.' }));
     if (master) body.push(anadir());
   }
   body.push(h('h4', { text: 'Del libro básico' }));
-  GRUPOS.forEach(([g, tit]) => {
+  grupos.forEach(([g, tit]) => {
     const ts = lista.filter(t => t.grupo === g);
     if (!ts.length) return;
     body.push(h('p', { class: 'fl', text: tit }));
@@ -184,7 +186,7 @@ async function openPlantillas(opts) {
       h('div', { class: 'actions' }, [
         h('button', { type: 'button', class: 'btn ghost', onclick: () => file.click() }, 'Subir archivo .json'), file,
         h('button', { type: 'button', class: 'btn ghost', onclick: () => descargar('plantilla-ejemplo.json', { formato: FORMATO, plantillas: [lista.find(t => t.grupo === 'grog') || lista[0]] }) }, 'Descargar ejemplo'),
-        propias.length ? h('button', { type: 'button', class: 'btn ghost', onclick: () => descargar('plantillas-de-la-saga.json', { formato: FORMATO, plantillas: propias.map(t => { const c = Object.assign({}, t); ['_id', 'actualizado', 'por', 'creado'].forEach(k => { delete c[k]; }); return c; }) }) }, 'Descargar las de la saga') : null]),
+        todas.length ? h('button', { type: 'button', class: 'btn ghost', onclick: () => descargar('plantillas-de-la-saga.json', { formato: FORMATO, plantillas: todas.map(t => { const c = Object.assign({}, t); ['_id', 'actualizado', 'por', 'creado'].forEach(k => { delete c[k]; }); return c; }) }) }, 'Descargar las de la saga') : null]),
       h('p', { class: 'fh', text: 'El archivo puede ser un personaje exportado («Exportar personaje» en su ficha) o una lista de plantillas como la del ejemplo, escrita a mano. Varias plantillas van en el mismo archivo, separadas por comas dentro de «plantillas».' })]);
   }
   function reabrir() { close(); openPlantillas(opts); }

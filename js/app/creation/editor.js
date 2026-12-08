@@ -13,14 +13,15 @@ import { openVdTab } from './vdtab.js';
 import { openSpellTab } from './sptab.js';
 import { openGenerador } from '../generador.js';
 import { openPlantillas, tomaPlantilla } from '../saga/plantillas.js';
+import { grupoDe, openNuevo, tomaEleccion } from '../saga/nuevo.js';
 
 /* ---------- editor */
 let EDITOR = null; // {d, isNew} of the form on screen
-function blankPj() {
+function blankPj(tipo) {
   const car = {}; CHARS.forEach(n => { car[n] = 0; });
   const artes = {}; ARTS.forEach(a => { artes[a] = 0; });
   const [ca] = curSeason();
-  const d = { nombre: '', sub: '', tipo: 'Magus', casa: '', jugador: '', nacimiento: ca - 25, activo: true, concepto: '', car: car, virtudes: [], defectos: [], hab: [], artes: artes,
+  const d = { nombre: '', sub: '', tipo: tipo || 'Magus', casa: '', jugador: '', nacimiento: ca - 25, activo: true, concepto: '', car: car, virtudes: [], defectos: [], hab: [], artes: artes,
     informidad: 0, confianza: 1, hechizos: [], notas: '', personalidad: [{ n: '', v: 0 }, { n: '', v: 0 }, { n: '', v: 0 }],
     creacion: { lengua: '', tierra: '', infancia: '', edadAprendizaje: 10, infAplicada: [], nativaAuto: false } };
   ensureGift(d);
@@ -33,7 +34,8 @@ function draftHasContent(d) {
   return !!(String(d.nombre || '').trim() || (d.hab || []).length || (d.defectos || []).some(x => String(x.n || '').trim()) || (d.virtudes || []).some(x => String(x.n || '').trim() && vdFx(x, 'virtud') !== 'don') || (d.hechizos || []).length || String(d.concepto || '').trim());
 }
 const cleanVd = l => (l || []).filter(x => x && String(x.n || '').trim()).map(x => { const o = Object.assign({}, x); delete o._otra; o.n = String(o.n).trim(); if (!String(o.obj || '').trim()) delete o.obj; if (!String(o.obj2 || '').trim()) delete o.obj2; if (!(o.sinOtorgar || []).length) delete o.sinOtorgar; if (!String(o.detalle || '').trim()) delete o.detalle; else o.detalle = String(o.detalle).trim(); if (!o.por) { delete o.por; delete o.og; } return o; });
-/* opts.pnj: a new non-player character, from the PNJ section (it starts blank, saved as pnj and unpublished) */
+/* opts.pnj: a new non-player character, from the PNJ section (it starts blank, saved as pnj and unpublished). A new one comes from the
+   window of «Nuevo personaje» / «Nuevo PNJ» (saga/nuevo.js) with its type; reached without it (a link), that window opens first */
 function viewEditor(id, override, opts) {
   const orig = id ? S.pj[id] : null;
   const esPnj = orig ? !!orig.pnj : !!(opts && opts.pnj), seccion = esPnj ? ['PNJ', '#pnj'] : ['Personajes', '#personajes'], nuevoTxt = esPnj ? 'Nuevo PNJ' : 'Nuevo personaje';
@@ -42,9 +44,12 @@ function viewEditor(id, override, opts) {
   if (id && !orig) { page.appendChild(h('h1', { class: 'doc-title', text: S.status === 'ready' || allSeen() ? 'Personaje no encontrado' : 'Cargando…' })); const n = statusNote(); if (n) page.appendChild(n); return; }
   if (!canWrite()) { page.appendChild(h('h1', { class: 'doc-title', text: orig ? orig.nombre : nuevoTxt })); page.appendChild(statusNote() || h('p', { class: 'note', text: 'No tienes permiso para guardar cambios.' })); return; }
   let restored = false;
+  const elec = !orig && !override ? tomaEleccion(esPnj) : null;
   let d = override ? clone(override) : (!orig ? tomaPlantilla() : null);
-  if (!d && !orig && !esPnj) { d = loadDraft(); restored = !!(d && draftHasContent(d)); if (!restored) d = null; }
-  if (!d) d = orig ? clone(orig) : blankPj();
+  const dePlantilla = !!d && !override;
+  // the one left half done comes back, unless another kind was chosen (a grog, when the draft is a magus)
+  if (!d && !orig && !esPnj) { d = loadDraft(); restored = !!(d && draftHasContent(d)) && !(elec && grupoDe(d.tipo) !== elec.papel); if (!restored) d = null; }
+  if (!d) d = orig ? clone(orig) : blankPj(elec && elec.tipo);
   if (esPnj) d.pnj = true;
   ['virtudes', 'defectos', 'hab', 'hechizos', 'personalidad'].forEach(k => { d[k] = Array.isArray(d[k]) ? d[k].filter(x => x && typeof x === 'object') : []; });
   d.virtudes = d.virtudes.map(vdNormalize);
@@ -74,8 +79,11 @@ function viewEditor(id, override, opts) {
   if (restored) page.appendChild(h('p', { class: 'note draft-note' }, ['Se ha recuperado el personaje que dejaste a medias. ',
     h('button', { type: 'button', class: 'lnk', onclick: () => { store(DRAFT_KEY, null); viewEditor(null, blankPj()); } }, 'Empezar de cero')]));
   // a new one can start from one of the book's characters (saga/plantillas.js); what is written already gives way to it
-  if (!orig) page.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => openPlantillas({ destino: esPnj ? '#pnj-nuevo' : '#pj-nuevo', sustituye: draftHasContent(EDITOR.d) }) }, 'Empezar desde una plantilla'),
-    h('span', { class: 'fh', text: 'Grogs, compañeros y un magus de cada Casa, del libro básico.' })]));
+  // only those of its kind: the group of the type chosen (or changed afterwards in Tipo)
+  if (!orig) page.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => openPlantillas({ destino: esPnj ? '#pnj-nuevo' : '#pj-nuevo', sustituye: draftHasContent(EDITOR.d), grupo: grupoDe(EDITOR.d.tipo) }) }, 'Empezar desde una plantilla'),
+    h('span', { class: 'fh', text: 'Las del libro básico y las de la saga del mismo tipo: grogs, compañeros o un magus de cada Casa.' })]));
+  // reached by a link, without choosing what to create: the window of the two buttons opens over the page («Cancelar» goes back)
+  if (!orig && !override && !elec && !dePlantilla && !restored) queueMicrotask(() => openNuevo({ pnj: esPnj, alCancelar: () => (history.length > 1 ? history.back() : (location.hash = seccion[1])) }));
   const f = h('form', { class: 'pj-form fx', id: 'pj-form', novalidate: true });
   f.addEventListener('submit', ev => ev.preventDefault());
   // a PNJ asked for from a game goes into it when it is saved (saga/partidas.js)

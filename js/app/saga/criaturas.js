@@ -148,12 +148,18 @@ function pjCriatura(content, pj, id, ayuda) {
 }
 
 /* ---------------------------------------------------------------- the editor */
-/* id: the creature to edit (null: a new one); base: for a new one, a creature or beast of the book to start from (bestiariodatos.js) */
-function openCriatura(id, base) {
+/* id: the creature to edit (null: a new one); base: for a new one, a creature or beast of the book to start from (bestiariodatos.js);
+   opts, for a new one from «Nuevo personaje» / «Nuevo PNJ» (nuevo.js): { pnj, papel ('magus', 'companero' o 'grog'), ser ('animal' o el
+   reino) }: a PNJ is born unpublished, the templates are only those of that kind and only the rules of its realm are offered */
+function openCriatura(id, base, opts) {
   const orig = id ? S.pj[id] : null;
   if (id && !orig) return;
+  opts = (!id && opts) || {};
   const src = base ? JSON.parse(JSON.stringify({ nombre: base.nombre, concepto: base.concepto || '', tam: base.tam, car: base.car, criatura: base.c })) : orig;
   const c = datosDe(src || {}), car = Object.assign({}, (src && src.car) || {});
+  if (opts.ser === 'animal' && !base) c.animal = true;
+  if (opts.papel) c.papel = opts.papel;
+  const reinos = opts.ser === 'animal' ? [] : opts.ser ? [opts.ser] : ['magica', 'feerica', 'infernal', 'divina'];
   const d = { nombre: src ? src.nombre : '', concepto: src ? src.concepto || '' : '', tam: src ? numv(src.tam) : 0, c: c, car: car };
   const num = (get, set, ph, w) => inp(String(get() == null || get() === '' ? '' : get()), v => set(v === '' ? '' : Number(v)), { type: 'number', inputmode: 'numeric', placeholder: ph, 'aria-label': ph, style: 'width:' + (w || 5) + 'em' });
   const txt = (get, set, ph, w) => inp(get() || '', v => set(v), { placeholder: ph, 'aria-label': ph, style: w ? 'width:' + w + 'em' : null });
@@ -162,16 +168,17 @@ function openCriatura(id, base) {
   // a new one can start from the book's Bestiary; what is written already gives way to it
   if (!id) {
     const escrito = () => !!(String(d.nombre || '').trim() || String(d.concepto || '').trim() || c.ataques.length || c.habilidades.length || c.poderes.length);
-    body.push(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => import('./bestiarioasist.js').then(m => m.plantillaCriatura(e => { close(); openCriatura(null, e); }, escrito())) }, 'Empezar desde una plantilla'),
-      h('span', { class: 'fh', text: base ? (base.origen === 'reglas' ? 'Hecha paso a paso con las reglas de su reino. Repásala antes de crearla.' : 'Plantilla: «' + base.nombre + '» del Bestiario del libro. Cámbiala a tu gusto antes de crearla.') : 'Una criatura o una bestia del Bestiario del libro.' })]));
+    body.push(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => import('./bestiarioasist.js').then(m => m.plantillaCriatura(e => { close(); openCriatura(null, e, opts); }, escrito(), opts.ser)) }, 'Empezar desde una plantilla'),
+      h('span', { class: 'fh', text: base ? (base.origen === 'reglas' ? 'Hecha paso a paso con las reglas de su reino. Repásala antes de crearla.' : 'Plantilla: «' + base.nombre + '» del Bestiario del libro. Cámbiala a tu gusto antes de crearla.') : opts.ser === 'animal' ? 'Una de las bestias del Bestiario del libro.' : opts.ser ? 'Una de las criaturas de su reino del Bestiario del libro.' : 'Una criatura o una bestia del Bestiario del libro.' })]));
   }
   // step by step with the rules of its realm (Reinos de Poder); the result replaces what is written, and the creation stays with the creature
   const conReglas = reino => import('./criaturaasist.js').then(m => m.openCreacion(reino, c.crea && c.crea.reino === reino ? c.crea : null, { nombre: d.nombre, concepto: d.concepto, car: car, tam: d.tam, habilidades: c.habilidades, ataques: c.ataques,
     reglas: !!c.crea, cualidades: c.cualidades, rasgos: c.rasgos, apariencia: c.apariencia, aguante: c.aguante, fatiga: c.fatiga, ferocidad: c.ferocidad },
-    res => { close(); openCriatura(id, Object.assign({}, res, { c: Object.assign({}, c, res.c) })); }));
+    res => { close(); openCriatura(id, Object.assign({}, res, { c: Object.assign({}, c, res.c) }), opts); }));
   const conReino = (reino, nom) => h('button', { type: 'button', class: 'btn ghost', onclick: () => conReglas(reino) }, (c.crea && c.crea.reino === reino ? 'Rehacer' : 'Crear') + ' con las reglas del ' + nom);
-  body.push(h('div', { class: 'actions' }, [conReino('magica', 'Reino Mágico'), conReino('feerica', 'Reino Feérico'), conReino('infernal', 'Reino Infernal'), conReino('divina', 'Reino Divino'),
-    h('span', { class: 'fh', text: 'Paso a paso, como en «Reinos de Poder»: su Poder, sus Cualidades o Virtudes y Defectos, sus poderes con su coste, Iniciativa y Penetración, y los toques finales.' })]));
+  const REINO_N = { magica: 'Reino Mágico', feerica: 'Reino Feérico', infernal: 'Reino Infernal', divina: 'Reino Divino' };
+  if (reinos.length) body.push(h('div', { class: 'actions' }, reinos.map(k => conReino(k, REINO_N[k])).concat([
+    h('span', { class: 'fh', text: 'Paso a paso, como en «Reinos de Poder»: su Poder, sus Cualidades o Virtudes y Defectos, sus poderes con su coste, Iniciativa y Penetración, y los toques finales.' })])));
   body.push(field('Nombre', inp(d.nombre, v => { d.nombre = v; }, { placeholder: 'Lobo mágico, Lord Marsyne…' })));
   body.push(field('En una frase', inp(d.concepto, v => { d.concepto = v; }, { placeholder: 'Qué es y qué papel juega' })));
   body.push(h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Reino ', sel(REINOS, c.reino || '', v => { c.reino = v; })]), h('label', { class: 'fh' }, ['Poder ', num(() => c.poder, v => { c.poder = v; }, 'Poder')]),
@@ -214,12 +221,13 @@ function openCriatura(id, base) {
       ataques: c.ataques.filter(a => String(a.n || '').trim()), habilidades: c.habilidades.filter(a => String(a.n || '').trim()), poderes: c.poderes.filter(a => String(a.n || '').trim()),
       cualidades: String(c.cualidades || '').trim(), rasgos: String(c.rasgos || '').trim(), reputaciones: String(c.reputaciones || '').trim(), equipo: String(c.equipo || '').trim(), vis: String(c.vis || '').trim(), apariencia: String(c.apariencia || '').trim(), penBono: numv(c.penBono) };
     if (c.crea) crit.crea = c.crea;
-    const doc = Object.assign({}, orig || { activo: true, publicado: S.owner === true }, { nombre: nombre, tipo: 'Criatura', concepto: String(d.concepto || '').trim(), car: d.car, tam: numv(d.tam), criatura: crit, poder: crit.reino && poder > 0 ? { reino: crit.reino, puntos: poder } : null, penBono: crit.penBono });
+    if (c.papel) crit.papel = c.papel;
+    const doc = Object.assign({}, orig || (opts.pnj ? { activo: true, publicado: false, pnj: true } : { activo: true, publicado: S.owner === true }), { nombre: nombre, tipo: 'Criatura', concepto: String(d.concepto || '').trim(), car: d.car, tam: numv(d.tam), criatura: crit, poder: crit.reino && poder > 0 ? { reino: crit.reino, puntos: poder } : null, penBono: crit.penBono });
     const pid = id || newId(nombre);
     const ok = await dbWrite(() => S.db.doc('personajes/' + pid).set(stamp(doc, !orig)), id ? 'Criatura guardada' : 'Criatura creada');
     if (ok) { localPut('pj', pid, doc); close(); if (!id) location.hash = '#pj--' + pid; } else save.disabled = false;
   });
-  const close = openModal(id ? 'Editar criatura' : 'Nueva criatura', body, [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
+  const close = openModal(id ? 'Editar criatura' : opts.pnj ? 'Nuevo PNJ: ' + (opts.ser === 'animal' ? 'animal' : 'criatura') : opts.ser === 'animal' ? 'Nuevo animal' : 'Nueva criatura', body, [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
   const card = document.querySelector('.modal-card'); if (card) card.classList.add('env-card');
 }
 

@@ -12,6 +12,7 @@ import { masterTribunales } from './saga/covenant.js';
 import { borrarPj } from './saga/pjfile.js';
 import { cargarAstro, cielo, coordsDe, coordsTxt, cuando, fechaError, hora, lugarDe, MESES, sucesos } from './astro.js';
 import { contabilidadSec } from './saga/alianzahojas.js';
+import { seresSec } from './saga/nuevo.js';
 import { viewGaleria } from './saga/galeria.js';
 import { ritualesSec } from './saga/rituales.js';
 import { auraReferencia } from './saga/auras.js';
@@ -115,7 +116,7 @@ function viewOpciones(tab) {
     content.appendChild(h('p', { class: 'note', text: window.EM_WEB.offline ? 'Sin conexión: las opciones de la saga necesitan el servidor.' : S.owner == null && S.db ? 'Comprobando quién eres…' : 'Las opciones de la saga son solo del máster.' }));
     return;
   }
-  if (cur === 'saga') content.appendChild(masterWeb());
+  if (cur === 'saga') { content.appendChild(seresSec()); content.appendChild(masterWeb()); }   // seresSec: which beings the players may create
   else if (cur === 'contabilidad') content.appendChild(contabilidadSec());
   else { content.appendChild(masterHomebrew()); content.appendChild(masterHbContent()); }
 }

@@ -16,7 +16,7 @@ import { ARMAS_NOMBRES, ataqueNatural, EJEMPLOS_TAMANO } from './bestiarioregla.
 import { heridasTxt } from './criaturas.js';
 import * as R from './criaturaregla.js';
 import { CUALIDADES_M, ESTATUS_M, PODERES_HAB_M, TIPOS_M } from './criaturadatos.js';
-import { LISTAS_F, nuevaF } from './criaturareglaf.js';
+import { LISTAS_F, nuevaF, PAPELES_F } from './criaturareglaf.js';
 import { reinoF } from './criaturaasistf.js';
 import { LISTAS_I, nuevaI } from './criaturareglai.js';
 import { reinoI } from './criaturaasisti.js';
@@ -43,11 +43,19 @@ const INICIO = { magica: { nueva: R.nuevaM, listas: ['vd', 'hab', 'cual', 'poder
 
 /* reino: 'magica', 'feerica', 'infernal' o 'divina'; cr0: la creación guardada de la criatura (para rehacerla) o nada; pista: lo que ya tiene la ficha
    ({ nombre, concepto, car, tam, habilidades, ataques, cualidades, rasgos, apariencia, aguante, fatiga, ferocidad, y reglas: si ya la hizo una de estas
-   creaciones }); alTerminar(base): recibe la criatura hecha, en la forma de las plantillas ({ origen, nombre, concepto, tam, car, c }) */
+   creaciones }; y, desde «Nuevo personaje» (nuevo.js), papel, pnj y alPlantilla(e): lo que hace al elegir una plantilla del Bestiario);
+   alTerminar(base): recibe la criatura hecha, en la forma de las plantillas ({ origen, nombre, concepto, tam, car, c }) */
 function openCreacion(reino, cr0, pista, alTerminar) {
   const ini = INICIO[reino];
   if (!ini) { toast('La creación con las reglas de ese reino todavía no está.'); return; }
   const cr = Object.assign(ini.nueva(), cr0 ? copia(cr0) : {}, cr0 ? {} : { nombre: limpio((pista || {}).nombre), concepto: limpio((pista || {}).concepto) });
+  // el papel elegido en «Nuevo personaje», en los reinos cuyas reglas dependen de él (un PNJ feérico no equilibra sus Virtudes y Defectos;
+  // el Feérico no tiene grogs: va como compañero)
+  if (!cr0 && pista && pista.papel) {
+    const P = reino === 'magica' ? R.PAPELES : reino === 'feerica' ? PAPELES_F : null;
+    const p = reino === 'feerica' ? (pista.pnj ? 'pnj' : pista.papel === 'grog' ? 'companero' : pista.papel) : pista.papel;
+    if (P && P.some(x => x[0] === p)) cr.papel = p;
+  }
   ['car'].forEach(k => { if (!cr[k] || typeof cr[k] !== 'object') cr[k] = {}; });
   ini.listas.forEach(k => { if (!Array.isArray(cr[k])) cr[k] = []; });
   /* def: los pasos y las reglas del reino ({ calcula, paneles, resumen, aFicha, titulo, fuente }) */
@@ -312,7 +320,11 @@ function openCreacion(reino, cr0, pista, alTerminar) {
     cambiado = false; close(); alTerminar(def.aFicha());
   });
   const pie = h('p', { class: 'fh', text: def.fuente });
-  const close = openModal(def.titulo(!!cr0), [tabs, zona, comprobacion, pie], [pasar, h('button', { type: 'button', class: 'btn ghost', onclick: () => close.ask() }, 'Cancelar')],
+  // una nueva puede empezar desde una criatura de su reino del Bestiario: se deja este paso a paso y se abre su ficha ya rellena
+  const plantilla = pista && pista.alPlantilla ? h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost',
+    onclick: () => import('./bestiarioasist.js').then(m => m.plantillaCriatura(e => { cambiado = false; close(); pista.alPlantilla(e); }, cambiado, reino)) }, 'Empezar desde una plantilla'),
+    h('span', { class: 'fh', text: 'Una de las criaturas de su reino del Bestiario del libro, con su ficha ya rellena (sin este paso a paso).' })]) : null;
+  const close = openModal(def.titulo(!!cr0), [plantilla, tabs, zona, comprobacion, pie].filter(Boolean), [pasar, h('button', { type: 'button', class: 'btn ghost', onclick: () => close.ask() }, 'Cancelar')],
     () => (cambiado ? 'La creación está a medias: si cierras, se pierde.' : ''));
   // tan ancha como el editor de personajes, para las filas de Virtudes y Defectos y la rejilla de Habilidades
   const card = [...document.querySelectorAll('.modal-card')].pop(); if (card) { card.classList.add('env-card'); card.style.width = 'min(1180px, 100%)'; card.style.maxWidth = 'none'; }

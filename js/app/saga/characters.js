@@ -18,6 +18,7 @@ import { danoDe } from './hechizoregla.js';
 import { ESPECIALES, vozGestosEsp } from './magiaregla.js';
 import { openDano, openFatiga, openRecuperacion } from './combate.js';
 import { criaturasSorted, openCriatura, pjCriatura } from './criaturas.js';
+import { openNuevo } from './nuevo.js';
 import { conConfianza, openConfianza, puntosDe } from './confianza.js';
 import { openTiradasPers } from './tiradas.js';
 import { openXpEditor, viewSeasons } from './seasons.js';
@@ -48,13 +49,14 @@ function viewCharacters() {
   page.appendChild(sagaCrumbs([['Personajes', null]]));
   page.appendChild(h('h1', { class: 'doc-title', text: 'Personajes' }));
   page.appendChild(h('p', { class: 'doc-blurb' }, ['Las fichas vivas de la saga. Cada estación se reparte la experiencia y los niveles se recalculan solos. Los personajes que lleva el máster están en ', h('a', { href: '#pnj', text: 'PNJ' }), '.']));
-  if (canWrite()) page.appendChild(h('div', { class: 'actions' }, [h('a', { class: 'btn', href: '#pj-nuevo', text: 'Nuevo personaje' }), h('button', { type: 'button', class: 'btn ghost', onclick: () => openCriatura(null) }, 'Nueva criatura'), ...importButton()]));
+  // «Nuevo personaje» asks what to create: a magus, a companion or a grog, and a human or another being (saga/nuevo.js); the PNJ button is the same
+  if (canWrite()) page.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn', onclick: () => openNuevo() }, 'Nuevo personaje'), ...importButton()]));
   const content = h('div', { class: 'content', style: 'margin-top:22px' });
   const note = statusNote();
   if (note) content.appendChild(note);
   // the non-player characters have their own section (viewPnjs)
-  const all = pjsSorted(true).filter(p => !p.pnj);
-  if (!all.length && (S.status === 'ready' || allSeen())) content.appendChild(h('div', { class: 'empty' }, [h('p', { text: 'Todavía no hay personajes en la saga.' }), canWrite() ? h('a', { class: 'btn', href: '#pj-nuevo', text: 'Crear el primero' }) : null]));
+  const all = pjsSorted(true).filter(p => !p.pnj), crias = criaturasSorted().filter(p => !p.pnj);
+  if (!all.length && !crias.length && (S.status === 'ready' || allSeen())) content.appendChild(h('div', { class: 'empty' }, [h('p', { text: 'Todavía no hay personajes en la saga.' }), canWrite() ? h('button', { type: 'button', class: 'btn', onclick: () => openNuevo() }, 'Crear el primero') : null]));
   const [ca] = curSeason();
   TIPOS.forEach(t => {
     const list = all.filter(p => (TIPOS.includes(p.tipo) ? p.tipo : 'Otro') === t);
@@ -71,19 +73,19 @@ function viewCharacters() {
     });
     content.appendChild(grid);
   });
-  const crias = criaturasSorted();
-  if (crias.length) {
-    content.appendChild(h('h3', { text: 'Criaturas' }));
-    const grid = h('div', { class: 'docs saga-cards' });
-    crias.forEach(p => grid.appendChild(h('a', { class: 'dcard pj-card' + (p.activo === false ? ' inactive' : ''), href: '#pj--' + p._id }, [monogram(p, 'mono big'), h('div', { class: 'in' }, [
-      h('div', { class: 'dp', text: p.criatura && p.criatura.reino ? 'Poder ' + p.criatura.poder + ' · reino ' + p.criatura.reino : 'Criatura mundana' }),
-      h('div', { class: 'dt1', text: p.nombre }),
-      p.concepto ? h('div', { class: 'db', text: p.concepto }) : null,
-      h('div', { class: 'dm', text: (p.activo === false ? 'fuera de juego' : '') + (p.publicado === false ? (p.activo === false ? ' · ' : '') + 'sin publicar' : '') })])])));
-    content.appendChild(grid);
-  }
+  if (crias.length) content.append(...gridCriaturas(crias));
   page.appendChild(content);
   document.title = 'Personajes — Europa Mítica';
+}
+/* the creatures' cards, under «Criaturas» (in Personajes, and the PNJ ones in PNJ) */
+function gridCriaturas(crias) {
+  const grid = h('div', { class: 'docs saga-cards' });
+  crias.forEach(p => grid.appendChild(h('a', { class: 'dcard pj-card' + (p.activo === false ? ' inactive' : ''), href: '#pj--' + p._id }, [monogram(p, 'mono big'), h('div', { class: 'in' }, [
+    h('div', { class: 'dp', text: p.criatura && p.criatura.reino ? 'Poder ' + p.criatura.poder + ' · reino ' + p.criatura.reino : 'Criatura mundana' }),
+    h('div', { class: 'dt1', text: p.nombre }),
+    p.concepto ? h('div', { class: 'db', text: p.concepto }) : null,
+    h('div', { class: 'dm', text: (p.activo === false ? 'fuera de juego' : '') + (p.publicado === false ? (p.activo === false ? ' · ' : '') + 'sin publicar' : '') })])])));
+  return [h('h3', { text: 'Criaturas' }), grid];
 }
 
 /* ---------- PNJ: the characters the master runs (pj.pnj), created here and kept out of «Personajes». With an objective they
@@ -94,12 +96,12 @@ function viewPnjs() {
   page.appendChild(h('h1', { class: 'doc-title', text: 'PNJ' }));
   page.appendChild(h('p', { class: 'doc-blurb', text: 'Los personajes no jugadores, que lleva el máster. Se crean aquí y, si tienen un objetivo (en su pestaña Avance), al pasar de estación la web propone su avance. Nacen sin publicar: solo los ve el máster hasta que los publique en su ficha.' }));
   const master = S.owner === true && canWrite();
-  if (master) page.appendChild(h('div', { class: 'actions' }, [h('a', { class: 'btn', href: '#pnj-nuevo', text: 'Nuevo PNJ' })]));
+  if (master) page.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn', onclick: () => openNuevo({ pnj: true }) }, 'Nuevo PNJ')]));
   const content = h('div', { class: 'content', style: 'margin-top:22px' });
   const note = statusNote();
   if (note) content.appendChild(note);
-  const all = pjsSorted(true).filter(p => p.pnj);
-  if (!all.length && (S.status === 'ready' || allSeen())) content.appendChild(h('div', { class: 'empty' }, [h('p', { text: 'Todavía no hay PNJ en la saga.' }), master ? h('a', { class: 'btn', href: '#pnj-nuevo', text: 'Crear el primero' }) : null]));
+  const all = pjsSorted(true).filter(p => p.pnj), crias = criaturasSorted().filter(p => p.pnj);
+  if (!all.length && !crias.length && (S.status === 'ready' || allSeen())) content.appendChild(h('div', { class: 'empty' }, [h('p', { text: 'Todavía no hay PNJ en la saga.' }), master ? h('button', { type: 'button', class: 'btn', onclick: () => openNuevo({ pnj: true }) }, 'Crear el primero') : null]));
   const [ca] = curSeason();
   TIPOS.forEach(t => {
     const list = all.filter(p => (TIPOS.includes(p.tipo) ? p.tipo : 'Otro') === t);
@@ -116,6 +118,7 @@ function viewPnjs() {
     });
     content.appendChild(grid);
   });
+  if (crias.length) content.append(...gridCriaturas(crias));
   page.appendChild(content);
   document.title = 'PNJ — Europa Mítica';
 }
