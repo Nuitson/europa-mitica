@@ -8,7 +8,7 @@ import { field, sel, toast } from './core.js';
 import { sgn } from './rules.js';
 import { ARMAS_NOMBRES, ataqueNatural, EJEMPLOS_TAMANO } from './bestiarioregla.js';
 import { heridasTxt } from './criaturas.js';
-import { AYUDA_HAB, AYUDA_VD, bloqueHab, bloqueVD, comoPj, conNombres, cuadroReglas, efectosHab, puntosLista, lineaDato, lineaPuntos, lineaVD } from './criaturaelige.js';
+import { AYUDA_HAB, AYUDA_HZ, AYUDA_VD, bloqueHab, bloqueVD, botonesPoderHz, comoPj, conNombres, cuadroReglas, efectosHab, puntosLista, lineaDato, lineaPuntos, lineaVD, textoHz } from './criaturaelige.js';
 import * as I from './criaturareglai.js';
 
 const ABR = { Inteligencia: 'Int', Percepción: 'Per', Presencia: 'Pre', Comunicación: 'Com', Fuerza: 'Fue', Vitalidad: 'Vit', Destreza: 'Des', Rapidez: 'Rap' };
@@ -203,11 +203,17 @@ export function reinoI(ctx) {
         nota('Quien tenga Conocimiento Infernal y haya estudiado algo sobre este demonio puede saber su debilidad con Inteligencia + Conocimiento Infernal contra 9 + Poder / 5 (−3 si es de una familia, que comparten debilidad).'),
         pista('Las debilidades de todos los demonios', I.DEBIL_TODOS)]),
       bloque('Otros poderes', [pCuerpo, pMas,
+        botonesPoderHz({ lista: cr.poderes, cambia: () => { sucio(); show(); }, aMano: () => { cr.poderes.push({ n: '', coste: 1, ini: 0, forma: '', desc: '' }); sucio(); show(); },
+          // como Imitar la obra de los magos: 1 punto por magnitud
+          aPoder: hz => ({ n: hz.n, nivel: hz.nivel === '' ? 0 : hz.nivel, coste: Math.ceil(Math.max(0, Number(hz.nivel) || 0) / 5), ini: I.PODERES_I.imitar.ini, forma: hz.forma, desc: hz.dis + '. ' + textoHz(hz) }) }),
+        nota(AYUDA_HZ + ' Un poder hecho así empieza costando 1 punto por magnitud, con Iniciativa ' + sgn(I.PODERES_I.imitar.ini) + ', como Imitar la obra de los magos: cámbialo si el narrador decide otra cosa.'),
         nota('El libro no da una fórmula para el coste y la Iniciativa de los poderes propios de cada demonio: los pone el narrador. Como referencia, los que imitan hechizos cuestan 1 punto por magnitud (Imitar la obra de los magos, Dominio de los elementos), y los demonios del libro tienen poderes de 0 a 10 puntos. Penetración = Poder − 5 × coste + Penetración.')]),
       sig('final')]);
   }
   function pPoderesBestia() {
     const caja = h('div');
+    // un poder nuevo: Mayor mientras queden Virtudes de Poder Infernal Mayor sin poder
+    const nuevoB = () => { const K = ctx.K(); return { n: '', tipo: K.mayores > K.poderes.filter(p => p.tipo === 'mayor').length ? 'mayor' : 'menor', nivel: 5, coste: 0, forma: '', desc: '' }; };
     const dib = () => {
       caja.replaceChildren(...cr.bpod.map((p, i) => h('div', { class: 'cr-card' }, [
         h('div', { class: 'rep-row' }, [texto(() => p.n, v => { p.n = v; }, 'Nombre del poder', 14),
@@ -228,7 +234,10 @@ export function reinoI(ctx) {
     return h('div', null, [
       vivo(K => [h('b', { text: 'Poder Infernal ' + K.poder }), ' = 5 (Bestia Corrupta) + 5 por cada Poder Infernal Mayor (' + K.mayores + ') + 2 por cada Menor (' + K.menores + '). Un poder por cada una de esas Virtudes: los Mayores hasta nivel ' + (K.poder + 10) + ' y los Menores hasta ' + K.poder + '.']),
       caja,
-      h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => { const K = ctx.K(); cr.bpod.push({ n: '', tipo: K.mayores > K.poderes.filter(p => p.tipo === 'mayor').length ? 'mayor' : 'menor', nivel: 5, coste: 0, forma: '', desc: '' }); sucio(); dib(); refresca(); } }, 'Añadir un poder')]),
+      h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => { cr.bpod.push(Object.assign(nuevoB(), { nivel: 5 })); sucio(); dib(); refresca(); } }, 'Añadir un poder')]),
+      botonesPoderHz({ lista: cr.bpod, cambia: () => { sucio(); dib(); refresca(); }, aMano: () => { cr.bpod.push(Object.assign(nuevoB(), { nivel: 5 })); sucio(); dib(); refresca(); },
+        cap: () => ctx.K().poder + 10, aPoder: hz => Object.assign(nuevoB(), { n: hz.n, nivel: hz.nivel === '' ? 5 : hz.nivel, forma: hz.forma, desc: hz.dis + '. ' + textoHz(hz) }) }),
+      nota(AYUDA_HZ + ' Los Mayores llegan hasta nivel Poder Infernal + 10, y los Menores hasta su Poder Infernal.'),
       nota('Mayor: para poderes que tienen que superar una Resistencia Mágica; suele costar su magnitud y tener Iniciativa Rapidez + magnitud. Menor: constante o activado, sin Penetración; cuesta de 0 a 2 y tiene Iniciativa igual a su magnitud; si es constante o pide concentración, ajusta su nivel. El nivel sale de las guías de los maleficios (cap. X; en Ayudas de juego, «Guías de maleficios»).'),
       sig('final')]);
   }

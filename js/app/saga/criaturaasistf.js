@@ -9,7 +9,7 @@ import { sgn } from './rules.js';
 import { ARMAS_NOMBRES, ataqueNatural, EJEMPLOS_TAMANO } from './bestiarioregla.js';
 import { heridasTxt } from './criaturas.js';
 import { costeHab } from './criaturaregla.js';
-import { AYUDA_VD, bloqueVD, comoPj, conNombres, cuadroReglas, tipoFila, lineaDato, lineaPuntos, lineaVD } from './criaturaelige.js';
+import { AYUDA_HZ, AYUDA_VD, bloqueVD, botonesPoderHz, comoPj, conNombres, cuadroReglas, tipoFila, lineaDato, lineaPuntos, lineaVD, textoHz } from './criaturaelige.js';
 import { vdFx } from '../creation/rules.js';
 import * as F from './criaturareglaf.js';
 import { PODERES_F, TABUES_F, TEXTOS_F, VD_F } from './criaturadatosf.js';
@@ -194,6 +194,11 @@ export function reinoF(ctx) {
       if (!cr.poderes.length) caja.appendChild(nota('Todavía ningún poder.'));
     };
     dib();
+    const aMano = () => { cr.poderes.push({ n: '', tipo: F.TIPOS_PODER_F_ORDEN.find(t => ctx.K().nivelesDe[t]) || 'mayor', nivel: 10, cons: false, mIni: 0, mCoste: 0, mFoc: 0, forma: '', dis: '', desc: '' }); sucio(); dib(); refresca(); };
+    /* un hechizo como poder: un efecto ritual es un Poder Ritual; uno de Alcance Personal, Personal si tiene esa Virtud; los demás, Mayor o Menor
+       (o Focus en Poder, si es el único que tiene) */
+    const aPoder = hz => { const K = ctx.K(); return { n: hz.n, tipo: hz.rit ? 'ritual' : hz.alc === 'Personal' && K.nivelesDe.personal ? 'personal' : ['mayor', 'menor', 'focus'].find(t => K.nivelesDe[t]) || 'mayor',
+      nivel: hz.nivel === '' ? 0 : hz.nivel, cons: false, mIni: 0, mCoste: 0, mFoc: 0, forma: hz.forma, dis: hz.dis, desc: textoHz(hz) }; };
     const SEC = [['ritual', 'Poderes Rituales'], ['mayor', 'Poderes Mayores y Menores (diseñados como Mayores)'], ['focus', 'Focus en Poder'], ['personal', 'Poderes Personales']];
     const catalogo = h('details', { class: 'cr-card' }, [h('summary', null, [h('b', { text: 'Catálogo de poderes feéricos (del libro)' })]),
       ...SEC.map(([s, tit]) => h('details', null, [h('summary', null, [h('b', { text: tit })]), s === 'mayor' ? nota(TEXTOS_F.mayoresmenores) : s === 'focus' ? nota(TEXTOS_F.focus) : s === 'personal' ? nota(TEXTOS_F.personales) : null,
@@ -208,7 +213,10 @@ export function reinoF(ctx) {
         return l.join(' · ') + '. Cada 5 niveles sobrantes dan 1 Punto Intrincado. Puntos Intrincados: ' + K.intTotal + (de.length ? ' (' + de.join(', ') + ')' : '') + '; gastados ' + K.intGasto + '.';
       }),
       caja,
-      h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => { cr.poderes.push({ n: '', tipo: F.TIPOS_PODER_F_ORDEN.find(t => ctx.K().nivelesDe[t]) || 'mayor', nivel: 10, cons: false, mIni: 0, mCoste: 0, mFoc: 0, forma: '', dis: '', desc: '' }); sucio(); dib(); refresca(); } }, 'Añadir un poder')]),
+      h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: aMano }, 'Añadir un poder')]),
+      botonesPoderHz({ lista: cr.poderes, aPoder: aPoder, aMano: aMano, cambia: () => { sucio(); dib(); refresca(); },
+        niveles: () => { const K = ctx.K(); return { gasto: F.TIPOS_PODER_F_ORDEN.reduce((s, t) => s + (K.usados[t] || 0), 0), pres: F.TIPOS_PODER_F_ORDEN.reduce((s, t) => s + (K.nivelesDe[t] || 0), 0) }; } }),
+      nota(AYUDA_HZ),
       catalogo,
       mini(['Virtud', 'Niveles', 'Valor', 'Efecto', 'Coste de Poder', 'Iniciativa'], F.TIPOS_PODER_F_ORDEN.map(t => { const x = F.TIPOS_PODER_F[t]; return [x.n, x.niveles, x.valor, x.efecto, x.costeTxt, x.iniTxt]; }), 'Virtudes de poder feérico'),
       nota('La mitad de la magnitud se redondea hacia arriba. Los Poderes Rituales son como poco de nivel 20; un efecto de nivel superior a 50 (o que rompa los límites Herméticos) tiene que ser Ritual. Un Poder Mayor, Menor o Personal puede ser constante: duración Solar, se activa solo al amanecer y al anochecer, y cuesta una magnitud más. Un Poder Personal tiene Alcance Personal. Penetración = Poder − 5 × coste + Simulación de Penetración.'),

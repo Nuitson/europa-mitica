@@ -30,7 +30,7 @@ import { LISTAS_D, nuevaD } from './criaturareglad.js';
 import { reinoD } from './criaturaasistd.js';
 import { nuevaA, reinoA } from './criaturaasista.js';
 import { puedeSer } from './nuevo.js';
-import { AYUDA_VD, bloqueHab, bloqueVD, comoPj, cuadroReglas, efectosHab, lineaDato, lineaPuntos, lineaVD, nombreVD } from './criaturaelige.js';
+import { AYUDA_HZ, AYUDA_VD, bloqueHab, bloqueVD, botonesPoderHz, comoPj, cuadroReglas, efectosHab, lineaDato, lineaPuntos, lineaVD, nombreVD, textoHz } from './criaturaelige.js';
 
 const ABR = { Inteligencia: 'Int', Percepción: 'Per', Presencia: 'Pre', Comunicación: 'Com', Fuerza: 'Fue', Vitalidad: 'Vit', Destreza: 'Des', Rapidez: 'Rap' };
 const nota = t => h('p', { class: 'fh', text: t });
@@ -291,6 +291,11 @@ function viewCreacion(reino, o) {
       if (!cr.poderes.length) caja.appendChild(nota('Todavía ningún poder.'));
     };
     dib();
+    const aMano = () => { cr.poderes.push({ n: '', tipo: R.TIPOS_PODER_ORDEN.find(t => K.nivelesDe[t]) || 'menor', nivel: 10, cons: false, mIni: 0, mCoste: 0, mFoc: 0, forma: '', dis: '', desc: '' }); cambiado = true; dib(); refresca(); };
+    /* un hechizo como poder: un efecto ritual es un Poder Ritual; uno de Alcance Personal, Personal si tiene esa Cualidad; los demás, Mayor o Menor
+       (o Focalizado, si es el único que tiene) */
+    const aPoder = hz => ({ n: hz.n, tipo: hz.rit ? 'ritual' : hz.alc === 'Personal' && K.nivelesDe.personal ? 'personal' : ['mayor', 'menor', 'focalizado'].find(t => K.nivelesDe[t]) || 'menor',
+      nivel: hz.nivel === '' ? 0 : hz.nivel, cons: false, mIni: 0, mCoste: 0, mFoc: 0, forma: hz.forma, dis: hz.dis, desc: textoHz(hz) });
     const habituales = h('details', { class: 'cr-card' }, [h('summary', null, [h('b', { text: 'Poderes Mágicos Habituales (del libro)' })]),
       ...PODERES_HAB_M.map(e => h('details', null, [h('summary', null, e.n + ' · ' + (e.coste == null ? 'puntos variables' : e.coste + (e.coste === 1 ? ' punto' : ' puntos')) + ', Ini Rap ' + (e.ini == null ? '− coste' : e.ini ? (e.ini > 0 ? '+ ' : '− ') + Math.abs(e.ini) : '') + ', ' + e.forma),
         nota('A: ' + e.a + ', D: ' + e.d + ', O: ' + e.o + (e.ritual ? ', Ritual' : '') + '.'), ...parrafos(e.t), e.dis ? nota(e.dis) : null,
@@ -305,7 +310,10 @@ function viewCreacion(reino, o) {
       }),
       lab('Puntos de maestría en experiencia (5 puntos de experiencia cada uno en Concentración, Precisión o Penetración)', numero(() => cr.maeXP, v => { cr.maeXP = v; }, 'Puntos de maestría en experiencia', 4, { min: '0' })),
       caja,
-      h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => { cr.poderes.push({ n: '', tipo: R.TIPOS_PODER_ORDEN.find(t => K.nivelesDe[t]) || 'menor', nivel: 10, cons: false, mIni: 0, mCoste: 0, mFoc: 0, forma: '', dis: '', desc: '' }); cambiado = true; dib(); refresca(); } }, 'Añadir un poder')]),
+      h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: aMano }, 'Añadir un poder')]),
+      botonesPoderHz({ lista: cr.poderes, aPoder: aPoder, aMano: aMano, cambia: () => { cambiado = true; dib(); refresca(); },
+        niveles: () => ({ gasto: R.TIPOS_PODER_ORDEN.reduce((s, t) => s + (K.usados[t] || 0), 0), pres: R.TIPOS_PODER_ORDEN.reduce((s, t) => s + (K.nivelesDe[t] || 0), 0) }) }),
+      nota(AYUDA_HZ),
       habituales,
       mini(['Cualidad', 'Niveles', 'Efecto', 'Coste de Poder', 'Iniciativa'], R.TIPOS_PODER_ORDEN.map(t => { const x = R.TIPOS_PODER[t]; return [x.n, x.niveles, x.efecto, x.costeTxt, x.iniTxt]; }), 'Tipos de poder'),
       nota('La mitad de la magnitud se redondea hacia abajo, como en los ejemplos del libro. Los Poderes Rituales son como poco de nivel 20, y todo efecto de nivel 50 o más tiene que ser Ritual. Un poder Menor, Mayor o Personal puede ser constante: duración Solar, se activa solo al amanecer y al anochecer, y cuesta una magnitud más. Un Poder Personal tiene que ser de Alcance Personal o constante. Cada punto de maestría sube 1 la Iniciativa o baja 1 el coste (los Menores y Mayores pueden llegar a 0; los Rituales no bajan de la mitad de la magnitud, redondeando hacia arriba; los Focalizados no bajan); en un Poder Focalizado, también sube 5 su nivel máximo. Penetración = Poder − 5 × coste + Penetración.'),

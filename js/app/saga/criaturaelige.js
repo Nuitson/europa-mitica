@@ -7,13 +7,20 @@
      una casilla para añadir una habilidad propia (un idioma, una tierra, una Resistencia…).
    Lo usan los pasos de la creación de criaturas: las Virtudes y Defectos, los cuatro reinos (criaturaasist.js y criaturaasistf, i y d);
    las Habilidades, el Mágico, el Infernal y el Divino (los seres feéricos tienen Simulaciones). Cada Virtud o Defecto guarda también su tipo para las reglas del reino (t: vm, vM, dm, dM o g, como
-   VD_TIPOS en criaturaregla.js; los feéricos, pm o pM los de Personalidad); cada Habilidad, sus PX (px; las de antes, su nivel v). */
-import { h } from '../base.js';
+   VD_TIPOS en criaturaregla.js; los feéricos, pm o pM los de Personalidad); cada Habilidad, sus PX (px; las de antes, su nivel v).
+   - Poderes: se crean como hechizos (el nivel del efecto sale de las guías de hechizos, con su Alcance, Duración y Objetivo).
+     «Diseñar un poder como un hechizo» abre el generador de hechizos (generador.js) y «Elegir hechizos del catálogo», la ventana
+     de hechizos del editor de personajes (creation/sptab.js); cada reino pasa el hechizo a un poder con sus reglas. */
+import { ABBR, h } from '../base.js';
 import { ABIL_CATS, ABIL_STD, CAT_OF, tkey } from './state.js';
 import { datalist, inp, sel, toast } from './core.js';
 import { abCost, abLvl, guessCat } from './rules.js';
 import { pxHab } from './criaturaregla.js';
 import { openVdTab } from '../creation/vdtab.js';
+import { openSpellTab } from '../creation/sptab.js';
+import { openGenerador } from '../generador.js';
+import { ALCANCES, DURACIONES, OBJETIVOS } from '../guias.js';
+import { hechCat } from '../info.js';
 import { accessOf, FX_OBJ, G_HOW, G_RESTR, G_TXT, grpOf, objOptionsHtml, SLOT_TXT, sobGranted, vdEffects, vdEntry, vdFind, vdFx, vdIndex, vdLabel, vdNota, vdOptionsHtml, vdSlots } from '../creation/rules.js';
 
 const limpio = v => String(v == null ? '' : v).trim();
@@ -358,4 +365,46 @@ export function bloqueHab(o) {
   const anadir = h('div', { class: 'hab-add' }, [nombre, catSel, h('button', { type: 'button', class: 'btn ghost', onclick: anade }, 'Añadir habilidad')]);
   dibuja();
   return [rejilla, anadir, espCaja];
+}
+
+/* ---------------------------------------------------------------- Poderes como hechizos */
+/* un hechizo como base de un poder: { n, tec, forma, nivel ('' si es de nivel general), alc, dur, obj, rit, desc, dis (su diseño:
+   «MuIm 10 (Base 3, +1 Toque, +2 Solar)»), cat (su id en el catálogo) } */
+const nivelHz = v => { const x = Number(v); return v === '' || v == null || !isFinite(x) ? '' : x; };
+const disenoHz = (tec, forma, nivel, base) => (ABBR[tec] || tec) + (ABBR[forma] || forma) + ' ' + (nivelHz(nivel) === '' ? 'general' : nivelHz(nivel)) + (base ? ' (' + base + ')' : '');
+const magDe = (l, v) => { const x = l.find(y => y[0] === v); return x ? x[1] : 0; };
+const hzDeCatalogo = e => ({ n: limpio(e.n), tec: e.tec, forma: e.forma, nivel: nivelHz(e.nivel), alc: e.alc || '', dur: e.dur || '', obj: e.obj || '', rit: !!e.rit,
+  desc: limpio(e.desc), cat: e.id, dis: disenoHz(e.tec, e.forma, e.nivel, limpio(e.base).replace(/^\(|\)$/g, '')) });
+const hzDeGenerador = x => {
+  const mags = [x.alc, x.dur, x.obj].map((v, i) => [v, magDe([ALCANCES, DURACIONES, OBJETIVOS][i], v)]).filter(m => m[1]).map(([v, m]) => '+' + m + ' ' + v);
+  if (x.comp) mags.push('+' + x.comp + ' ' + (limpio(x.nota) || 'complejidad'));
+  return { n: limpio(x.n), tec: x.tec, forma: x.forma, nivel: nivelHz(x.nivel), alc: x.alc, dur: x.dur, obj: x.obj, rit: !!x.ritual, desc: limpio(x.desc),
+    dis: disenoHz(x.tec, x.forma, x.nivel, ['Base ' + x.base].concat(mags).join(', ')) };
+};
+export const AYUDA_HZ = 'Los poderes se crean como hechizos: el nivel del efecto sale de las guías de hechizos (Técnica y Forma, efecto base, Alcance, Duración y Objetivo). «Diseñar un poder como un hechizo» lo calcula paso a paso, como el generador de hechizos; «Elegir hechizos del catálogo» trae hechizos del libro como poderes. Luego ajusta en su fila lo que pida su reino.';
+/* lo que hace el poder: su Alcance, Duración y Objetivo y la descripción del hechizo */
+export const textoHz = hz => ['A: ' + (hz.alc || '—') + ', D: ' + (hz.dur || '—') + ', O: ' + (hz.obj || '—') + (hz.rit ? ', Ritual' : '') + '.', hz.desc].filter(Boolean).join(' ');
+/* los botones de los poderes: «Diseñar un poder como un hechizo» y «Elegir hechizos del catálogo» (los marcados entran al momento como
+   poderes y, desmarcados, se quitan). o: { lista (los poderes de la creación), aPoder(hz) → el poder del reino, cambia() (después de
+   añadir o quitar: dibuja y recalcula), cap() → el nivel más alto que permite (o null), niveles() → { gasto, pres } (o null), aMano() } */
+export function botonesPoderHz(o) {
+  const anade = hz => { const p = o.aPoder(hz); if (hz.cat) p.hz = hz.cat; o.lista.push(p); o.cambia(); };
+  const disenar = () => openGenerador({ poder: true, sinProyectos: true, master: true, textoAnadir: 'Añadir el poder', alAnadir: x => { anade(hzDeGenerador(x)); return true; } });
+  const elegir = () => {
+    const C = hechCat();
+    if (!C.list.length) { toast('No se ha podido cargar el catálogo de hechizos.'); return; }
+    const cap = o.cap ? o.cap() : null, nv = () => (o.niveles ? o.niveles() : null);
+    openSpellTab({ list: C.list, poder: true, master: true, teo: 0, sinTope: cap == null, cap: () => (cap == null ? Infinity : cap),
+      ayuda: 'Cada hechizo que marques entra como un poder, con su nivel, su Forma, su diseño y lo que hace; desmárcalo para quitarlo. Luego elige su tipo y ajústalo en la página. Los de nivel general salen sin nivel: pónselo tú. Los rituales solo salen con «Mostrar rituales».',
+      chosen: e => o.lista.some(p => p.hz === e.id),
+      spent: () => (nv() ? nv().gasto : o.lista.reduce((s, p) => s + Math.max(0, Number(p.nivel) || 0), 0)), budget: nv() ? nv().pres : null,
+      toggle: (e, on) => {
+        if (on) { if (!o.lista.some(p => p.hz === e.id)) anade(hzDeCatalogo(e)); return; }
+        const i = o.lista.findIndex(p => p.hz === e.id);
+        if (i >= 0) { o.lista.splice(i, 1); o.cambia(); }
+      },
+      aMano: o.aMano });
+  };
+  return h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: disenar }, 'Diseñar un poder como un hechizo'),
+    h('button', { type: 'button', class: 'btn ghost', onclick: elegir }, 'Elegir hechizos del catálogo')]);
 }

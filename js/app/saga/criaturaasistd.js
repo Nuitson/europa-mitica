@@ -9,7 +9,7 @@ import { sgn } from './rules.js';
 import { ARMAS_NOMBRES, ataqueNatural } from './bestiarioregla.js';
 import { heridasTxt } from './criaturas.js';
 import { visM } from './criaturaregla.js';
-import { AYUDA_HAB, AYUDA_VD, bloqueHab, bloqueVD, comoPj, conNombres, cuadroReglas, efectosHab, puntosLista, lineaDato, lineaPuntos, lineaVD } from './criaturaelige.js';
+import { AYUDA_HAB, AYUDA_HZ, AYUDA_VD, bloqueHab, bloqueVD, botonesPoderHz, comoPj, conNombres, cuadroReglas, efectosHab, puntosLista, lineaDato, lineaPuntos, lineaVD, textoHz } from './criaturaelige.js';
 import * as D from './criaturareglad.js';
 
 const ABR = { Fuerza: 'Fue', Vitalidad: 'Vit', Destreza: 'Des', Rapidez: 'Rap' };
@@ -105,6 +105,10 @@ export function reinoD(ctx) {
     return h('div', null, [
       bloque('Los poderes de todos los ángeles y los de su coro' + (K0.arc && K0.coro.k !== 'arcangeles' ? ' y de los Arcángeles' : ''), fijos),
       bloque('Otros poderes', [pCuerpo, pMas,
+        botonesPoderHz({ lista: cr.poderes, cambia: () => { ctx.sucio(); ctx.show(); }, aMano: () => { cr.poderes.push({ n: '', coste: 1, ini: 0, forma: '', desc: '' }); ctx.sucio(); ctx.show(); },
+          // como la Bendición de los poderes santos: su nivel / 10
+          aPoder: hz => ({ n: hz.n, nivel: hz.nivel === '' ? 0 : hz.nivel, coste: Math.ceil(Math.max(0, Number(hz.nivel) || 0) / 10), ini: 0, forma: hz.forma, desc: hz.dis + '. ' + textoHz(hz) }) }),
+        nota(AYUDA_HZ + ' Un poder hecho así empieza costando su nivel / 10, como la Bendición de los poderes santos, con Iniciativa 0: cámbialo si el narrador decide otra cosa.'),
         nota('El libro no da una fórmula para el coste y la Iniciativa de los poderes propios de cada ángel: los pone el narrador. Como referencia, los del libro cuestan de 0 a 30 puntos, y la Bendición de los poderes santos cuesta su nivel / 10. Penetración = Poder − 5 × coste + Penetración.')]),
       vivo(K => 'Además, todo ángel puede ser en cualquier momento el conducto de un milagro, la Voluntad de Dios. Su habla por iluminación tiene Penetración ' + pen(K.penetracion) + ' (0 más su Penetración): a los magi y a quien tenga Resistencia Mágica a menudo les habla en su lengua, con el Manto.'),
       sig('final')]);

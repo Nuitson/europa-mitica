@@ -8,7 +8,8 @@
      No tiene maestría: un hechizo nuevo la empieza en 0.
    o: { tec, forma, totales(t, f) → { form, esp, espSin } | null, quien (nombre del personaje), alAnadir(x) → true si se guardó,
         textoAnadir, master, pjId (el mago que sale elegido para «Añadir a los proyectos del mago»), sinProyectos (sin ese botón:
-        desde un objetivo, donde el diseño vuelve al objetivo) }
+        desde un objetivo, donde el diseño vuelve al objetivo), poder (diseña el poder de una criatura, que se hace como un hechizo:
+        sin el total de lanzamiento ni ritual pendiente del máster; saga/criaturaelige.js) }
    «Añadir a los proyectos del mago» (si hay una saga abierta con magos y se puede escribir) guarda el diseño como proyecto del
    mago elegido: un objetivo «Inventar un hechizo» con el hechizo entero (saga/proyectos.js). */
 import { destello } from './efectos.js';
@@ -170,7 +171,8 @@ function openGenerador(o) {
     h('p', { class: 'fh', text: 'Como regla general, en el caso de que el hechizo aumentara su poder, cada requisito sumaría al menos una magnitud al nivel del hechizo.' })]);
 
   /* 4 Nombre, descripción y etiquetas */
-  const nIn = h('input', { type: 'text', maxlength: '80', placeholder: 'Nombre del hechizo', 'aria-label': 'Nombre del hechizo', autocomplete: 'off' });
+  const que = o.poder ? 'poder' : 'hechizo';
+  const nIn = h('input', { type: 'text', maxlength: '80', placeholder: 'Nombre del ' + que, 'aria-label': 'Nombre del ' + que, autocomplete: 'off' });
   const dIn = h('textarea', { rows: '4', 'aria-label': 'Descripción', placeholder: 'Qué hace, cómo se lanza, sus efectos…' });
   nIn.addEventListener('input', () => { g.n = nIn.value; drawRes(); });
   dIn.addEventListener('input', () => { g.desc = dIn.value; });
@@ -196,7 +198,8 @@ function openGenerador(o) {
   const res = h('div', { class: 'gn-res', 'aria-live': 'polite' });
   function drawRes() {
     ritIn.checked = esRitual(); ritIn.disabled = ritualForzado();
-    ritNota.textContent = ritualForzado() ? (SOLO_RITUAL.has(g.dur) ? 'Un hechizo con esta duración debe ser un ritual.' : 'Un hechizo con este objetivo debe ser un ritual.') : esRitual() ? 'Los hechizos rituales tardan más en lanzarse que los formulaicos y requieren el uso de vis. Un jugador necesita que el máster lo apruebe.' : '';
+    ritNota.textContent = ritualForzado() ? (SOLO_RITUAL.has(g.dur) ? 'Un ' + que + ' con esta duración debe ser un ritual.' : 'Un ' + que + ' con este objetivo debe ser un ritual.') : !esRitual() ? ''
+      : o.poder ? 'Un efecto ritual es un Poder Ritual: como poco de nivel 20.' : 'Los hechizos rituales tardan más en lanzarse que los formulaicos y requieren el uso de vis. Un jugador necesita que el máster lo apruebe.';
     const L = nivel(), b = nivelBruto();
     res.replaceChildren();
     if (!g.tec || !g.forma) { res.appendChild(h('p', { class: 'fh', text: 'Elige la Técnica y la Forma para empezar.' })); drawEtq(); return; }
@@ -209,7 +212,7 @@ function openGenerador(o) {
       limites({ nivel: L, alc: g.alc, dur: g.dur, obj: g.obj, ritual: esRitual() }).av.filter(t => !/^Anillo:/.test(t)).concat(!esRitual() && L > 50 ? [] : []).forEach(t => res.appendChild(h('p', { class: 'fh', role: 'status', text: '⚠ ' + t })));
       const tot = o.totales ? o.totales(g.tec, g.forma) : null;
       const lin = [['Formulaico', L], ['Espontáneo con fatiga', L * 2], ['Espontáneo sin fatiga', L * 5]];
-      res.appendChild(h('p', { class: 'fh', text: 'Total de lanzamiento (sin el dado) que hace falta: ' + lin.map(([t, v]) => t.toLowerCase() + ' ' + v).join(' · ') + '.' }));
+      if (!o.poder) res.appendChild(h('p', { class: 'fh', text: 'Total de lanzamiento (sin el dado) que hace falta: ' + lin.map(([t, v]) => t.toLowerCase() + ' ' + v).join(' · ') + '.' }));
       if (tot) {
         const ok = (v, need) => v + 1e-9 >= need;
         res.appendChild(h('p', { class: 'gn-puede' }, [h('b', { text: (o.quien || 'El personaje') + ': ' }),
@@ -260,7 +263,7 @@ function openGenerador(o) {
   const hechizo = () => {
     const L = nivel(), x = { n: g.n.trim(), tec: g.tec, forma: g.forma, nivel: L, alc: g.alc, dur: g.dur, obj: g.obj, base: g.base, comp: g.comp, nota: g.compTxt.trim() };
     if (g.desc.trim()) x.desc = g.desc.trim();
-    if (esRitual()) { x.ritual = true; if (!o.master) x.pendiente = true; }
+    if (esRitual()) { x.ritual = true; if (!o.master && !o.poder) x.pendiente = true; }
     const et = etqAct();
     if (et.length) x.etq = et;
     return x;
@@ -271,7 +274,7 @@ function openGenerador(o) {
     const r = await o.alAnadir(hechizo());
     if (r === false) { anadir.disabled = false; return; }
     destello(anadir, 'hechizo');
-    toast('Hechizo «' + g.n.trim() + '» añadido.');
+    toast((o.poder ? 'Poder' : 'Hechizo') + ' «' + g.n.trim() + '» añadido.');
     close();
   });
   if (proy) proy.addEventListener('click', async () => {
@@ -287,9 +290,9 @@ function openGenerador(o) {
     const t = x.n + ' (' + x.tec + ' ' + x.forma + ' ' + x.nivel + ')\nAlcance ' + x.alc + ' · Duración ' + x.dur + ' · Objetivo ' + x.obj + (x.nota ? '\nComplejidad: ' + x.nota : '') + (x.desc ? '\n' + x.desc : '');
     try { await navigator.clipboard.writeText(t); toast('Copiado.'); } catch (e) { toast('No se pudo copiar.'); }
   });
-  const sinGuardar = () => (g.n.trim() || g.desc.trim() || g.base != null) && !cerrando ? 'Hay un hechizo a medias: si cierras, se pierde.' : '';
+  const sinGuardar = () => (g.n.trim() || g.desc.trim() || g.base != null) && !cerrando ? 'Hay un ' + que + ' a medias: si cierras, se pierde.' : '';
   let cerrando = false;
-  const close = openModal('Diseñar un hechizo', [body], [atras, sigue, copia, proyBox, anadir].filter(Boolean), sinGuardar);
+  const close = openModal(o.poder ? 'Diseñar un poder como un hechizo' : 'Diseñar un hechizo', [body], [atras, sigue, copia, proyBox, anadir].filter(Boolean), sinGuardar);
   const card = document.querySelector('.modal-card');
   if (card) card.classList.add('gn-card');
   drawEfecto(); drawRes(); vista();

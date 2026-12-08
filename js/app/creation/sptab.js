@@ -3,7 +3,8 @@
    Inteligencia + Teoría Mágica + 3) y el contador de niveles contra el presupuesto (120 para un mago recién salido del
    aprendizaje), y por nivel. Marcar un hechizo lo añade a la ficha al momento; desmarcarlo lo quita. Los rituales no salen hasta
    pulsar «Mostrar rituales», y los que elige un jugador quedan pendientes hasta que el máster los apruebe (saga/rituales.js).
-   o: { list, cap(tec, forma), teo, chosen(e), toggle(e, on), spent(), budget (o null), aMano(), master } */
+   o: { list, cap(tec, forma), teo, chosen(e), toggle(e, on), spent(), budget (o null), aMano(), master,
+        poder (elige hechizos como poderes de una criatura: saga/criaturaelige.js), sinTope (sin «Solo los que…»), ayuda } */
 import { ABBR, ARTS_F, ARTS_T, h, norm } from '../base.js';
 import { openModal } from '../saga/core.js';
 import { ETQ, etiquetas } from '../guias.js';
@@ -19,14 +20,15 @@ function openSpellTab(o) {
   const key = e => norm([e.n, e.en].concat(e.alias || []).join(' '));
   const cache = new Map();   // the tags of each spell, worked out once
   const etq = e => { if (!cache.has(e)) cache.set(e, etiquetas(e)); return cache.get(e); };
-  const puede = e => lvOf(e) == null || lvOf(e) <= o.cap(e.tec, e.forma);
+  const puede = e => !!o.sinTope || lvOf(e) == null || lvOf(e) <= o.cap(e.tec, e.forma);
+  const solo = o.poder ? ' que caben' : ' que puede aprender';
 
   // the counter: the levels of the sheet's spells against the budget
   const bal = h('div', { class: 'vdt-bal', 'aria-live': 'polite' });
   function drawBal() {
     const n = o.spent(), b = o.budget;
     bal.textContent = '';
-    bal.appendChild(h('span', { class: 'vdt-bal-n' }, [h('small', { text: 'Niveles de hechizo' }), h('b', { text: n + (b != null ? ' / ' + b : '') })]));
+    bal.appendChild(h('span', { class: 'vdt-bal-n' }, [h('small', { text: o.poder ? 'Niveles de poder' : 'Niveles de hechizo' }), h('b', { text: n + (b != null ? ' / ' + b : '') })]));
     if (b == null) { bal.className = 'vdt-bal'; return; }
     const st2 = n > b ? 'over' : n === b ? 'ok' : 'under';
     bal.className = 'vdt-bal ' + st2;
@@ -52,14 +54,14 @@ function openSpellTab(o) {
   // the rituals: hidden until this button shows them (and the master has to approve the ones a player picks)
   const rbtn = h('button', { type: 'button', class: 'btn ghost spt-rit', 'aria-pressed': String(st.rit) }, st.rit ? 'Ocultar rituales' : 'Mostrar rituales');
   rbtn.addEventListener('click', () => { st.rit = !st.rit; rbtn.setAttribute('aria-pressed', String(st.rit)); rbtn.textContent = st.rit ? 'Ocultar rituales' : 'Mostrar rituales'; draw(); });
-  const help = h('p', { class: 'fh vdt-help', text: 'Puede aprender un hechizo de nivel hasta Técnica + Forma + Inteligencia + ' + o.teo + ' + 3, con las puntuaciones de ahora de la ficha. Los de nivel general (sin nivel fijo) salen siempre: su nivel lo eliges en la ficha. Los rituales solo salen con «Mostrar rituales»' + (o.master ? '; los que elija un jugador te llegan para aprobarlos.' : ', y el máster tiene que aprobarlos: hasta entonces quedan pendientes en la ficha.') });
-  const fbar = h('div', { class: 'vdt-f' }, [bal, q, tec, forma, nivel, etqS, h('label', { class: 'chk', for: 'spt-puede' }, [pcb, h('span', { text: 'Solo los que puede aprender' })]), rbtn, h('div', { class: 'vdt-cnt' }, [count])]);
+  const help = h('p', { class: 'fh vdt-help', text: o.ayuda || 'Puede aprender un hechizo de nivel hasta Técnica + Forma + Inteligencia + ' + o.teo + ' + 3, con las puntuaciones de ahora de la ficha. Los de nivel general (sin nivel fijo) salen siempre: su nivel lo eliges en la ficha. Los rituales solo salen con «Mostrar rituales»' + (o.master ? '; los que elija un jugador te llegan para aprobarlos.' : ', y el máster tiene que aprobarlos: hasta entonces quedan pendientes en la ficha.') });
+  const fbar = h('div', { class: 'vdt-f' }, [bal, q, tec, forma, nivel, etqS, o.sinTope ? null : h('label', { class: 'chk', for: 'spt-puede' }, [pcb, h('span', { text: 'Solo los' + solo })]), rbtn, h('div', { class: 'vdt-cnt' }, [count])]);
   const ul = h('ul', { class: 'vdt-list', tabindex: '-1' });
   const more = h('button', { type: 'button', class: 'btn ghost spt-more' });
   let hits = [], shown = 0;
 
   function card(e) {
-    const on = o.chosen(e), lv = lvOf(e), cap = o.cap(e.tec, e.forma), alto = lv != null && lv > cap;
+    const on = o.chosen(e), lv = lvOf(e), cap = o.cap(e.tec, e.forma), alto = !o.sinTope && lv != null && lv > cap;
     const li = h('li', { class: 'vdt-it' + (on ? ' on' : '') });
     const cb = h('input', { type: 'checkbox', class: 'vdt-cb', checked: on ? true : null, 'aria-label': (on ? 'Quitar ' : 'Elegir ') + e.n });
     cb.addEventListener('change', () => {
@@ -87,8 +89,8 @@ function openSpellTab(o) {
         etq(e).length ? h('span', { class: 'etq-m', title: 'Para qué sirve', text: etq(e).join(' · ') }) : null,
         h('span', { text: [e.alc, e.dur, e.obj].filter(Boolean).join(' · ') }),
         e.hb ? h('span', { text: 'Homebrew' + (e.autor ? ' de ' + e.autor : '') }) : e.pag ? h('span', { text: 'pág. ' + e.pag }) : null]),
-      alto ? h('p', { class: 'spt-alto', text: 'Por encima de lo que puede aprender ahora: su máximo en ' + (ABBR[e.tec] || e.tec) + (ABBR[e.forma] || e.forma) + ' es ' + cap + '.' }) : null,
-      e.rit && !o.master ? h('p', { class: 'spt-alto spt-ritp', text: 'Ritual: al elegirlo queda pendiente hasta que lo apruebe el máster.' }) : null,
+      alto ? h('p', { class: 'spt-alto', text: o.poder ? 'Por encima del nivel que permite su poder: hasta ' + cap + '.' : 'Por encima de lo que puede aprender ahora: su máximo en ' + (ABBR[e.tec] || e.tec) + (ABBR[e.forma] || e.forma) + ' es ' + cap + '.' }) : null,
+      e.rit && !o.master && !o.poder ? h('p', { class: 'spt-alto spt-ritp', text: 'Ritual: al elegirlo queda pendiente hasta que lo apruebe el máster.' }) : null,
       dEl]));
     return li;
   }
@@ -107,10 +109,10 @@ function openSpellTab(o) {
       && words.every(w => key(e).includes(w)));
     hits = st.rit ? base : base.filter(e => !e.rit);
     const ocultos = base.length - hits.length;
-    count.textContent = (hits.length === 1 ? '1 hechizo' : hits.length + ' hechizos' + (st.puede ? ' que puede aprender' : '')) + (ocultos ? ' · ' + ocultos + (ocultos === 1 ? ' ritual oculto' : ' rituales ocultos') : '');
+    count.textContent = (hits.length === 1 ? '1 hechizo' : hits.length + ' hechizos' + (st.puede && !o.sinTope ? solo : '')) + (ocultos ? ' · ' + ocultos + (ocultos === 1 ? ' ritual oculto' : ' rituales ocultos') : '');
     ul.innerHTML = '';
     shown = 0;
-    if (!hits.length) ul.appendChild(h('li', { class: 'note', text: st.puede ? 'Ninguno a su alcance con estos filtros: quita «Solo los que puede aprender» para verlos todos.' : 'Ningún hechizo con estos filtros.' }));
+    if (!hits.length) ul.appendChild(h('li', { class: 'note', text: st.puede && !o.sinTope ? 'Ninguno a su alcance con estos filtros: quita «Solo los' + solo + '» para verlos todos.' : 'Ningún hechizo con estos filtros.' }));
     showMore();
   }
   let tm = null;
@@ -120,7 +122,7 @@ function openSpellTab(o) {
 
   const done = h('button', { type: 'button', class: 'btn' }, 'Listo');
   const mano = h('button', { type: 'button', class: 'btn ghost' }, 'Escribir uno a mano');
-  const close = openModal('Hechizos', [fbar, help, ul, more], [mano, done]);
+  const close = openModal(o.poder ? 'Hechizos como poderes' : 'Hechizos', [fbar, help, ul, more], [o.aMano ? mano : null, done].filter(Boolean));
   done.addEventListener('click', () => close());
   mano.addEventListener('click', () => { close(); o.aMano(); });
   const box = document.body.lastElementChild;
