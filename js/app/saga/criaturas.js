@@ -189,7 +189,7 @@ function pjCriatura(content, pj, id, ayuda) {
   // combat
   const cb = [];
   if (c.ataques.length) cb.push(h('div', { class: 'tw' }, h('table', { class: 'mini' }, [h('thead', null, h('tr', null, ['Ataque', 'Ini', 'Atq', 'Def', 'Daño'].map(t => h('th', { scope: 'col', text: t })))),
-    h('tbody', null, c.ataques.map(a => h('tr', null, [h('td', { text: a.n }), ...['ini', 'ata', 'def', 'dan'].map(k => h('td', { class: 'num', text: a[k] == null || a[k] === 'n/a' ? 'n/a' : sgn(numv(a[k])) }))])))])));
+    h('tbody', null, c.ataques.map(a => h('tr', null, [h('td', { text: a.n }), ...['ini', 'ata', 'def', 'dan'].map(k => h('td', { class: 'num', text: a[k] == null || a[k] === 'n/a' ? 'n/a' : /^[-+−]?\d+$/.test(String(a[k]).trim()) ? sgn(numv(a[k])) : String(a[k]) }))])))])));
   cb.push(ledger('sh-com', [{ l: 'Aguante', v: sgn(numv(c.aguante)) }].concat(c.fatiga ? [{ l: 'Fatiga', s: c.fatiga }] : []).concat(c.carga ? [{ l: 'Carga', v: String(c.carga) }] : [])));
   cb.push(h('p', { class: 'sh-aside', text: 'Heridas con Tamaño ' + sgn(tam) + ': ' + heridasTxt(tam) }));
   main.appendChild(sec('sh-com', 's-com', 'Combate', cb));
