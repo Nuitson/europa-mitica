@@ -231,14 +231,18 @@ export function reinoI(ctx) {
         }) })));
     };
     dib();
+    // sin la Cualidad (o la Virtud) que da poderes no sale nada de los poderes, salvo los que ya tenga (para quitarlos)
+    const conPoder = z => { const f = () => { z.hidden = !(cr.bpod.length || !ctx.K() || ctx.K().mayores + ctx.K().menores > 0); }; registra(f); return z; };
     return h('div', null, [
       vivo(K => [h('b', { text: 'Poder Infernal ' + K.poder }), ' = 5 (Bestia Corrupta) + 5 por cada Poder Infernal Mayor (' + K.mayores + ') + 2 por cada Menor (' + K.menores + '). Un poder por cada una de esas Virtudes: los Mayores hasta nivel ' + (K.poder + 10) + ' y los Menores hasta ' + K.poder + '.']),
+      conPoder(h('div', null, [
       caja,
       h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => { cr.bpod.push(Object.assign(nuevoB(), { nivel: 5 })); sucio(); dib(); refresca(); } }, 'Añadir un poder')]),
       botonesPoderHz({ lista: cr.bpod, cambia: () => { sucio(); dib(); refresca(); }, aMano: () => { cr.bpod.push(Object.assign(nuevoB(), { nivel: 5 })); sucio(); dib(); refresca(); },
         cap: () => ctx.K().poder + 10, aPoder: () => nuevoB() }),
       nota(AYUDA_HZ + ' Los Mayores llegan hasta nivel Poder Infernal + 10, y los Menores hasta su Poder Infernal.'),
       nota('Mayor: para poderes que tienen que superar una Resistencia Mágica; suele costar su magnitud y tener Iniciativa Rapidez + magnitud. Menor: constante o activado, sin Penetración; cuesta de 0 a 2 y tiene Iniciativa igual a su magnitud; si es constante o pide concentración, ajusta su nivel. El nivel sale de las guías de los maleficios (cap. X; en Ayudas de juego, «Guías de maleficios»).'),
+      ])),
       sig('final')]);
   }
 

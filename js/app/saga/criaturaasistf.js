@@ -195,6 +195,8 @@ export function reinoF(ctx) {
       ...SEC.map(([s, tit]) => h('details', null, [h('summary', null, [h('b', { text: tit })]), s === 'mayor' ? nota(TEXTOS_F.mayoresmenores) : s === 'focus' ? nota(TEXTOS_F.focus) : s === 'personal' ? nota(TEXTOS_F.personales) : null,
         ...PODERES_F.filter(e => e.sec === s).map(e => h('details', null, [h('summary', null, e.n + (e.costeTxt ? ' · ' + e.costeTxt : '') + (e.cons ? ', constante' : e.ini != null ? ', Ini Rap ' + (e.ini ? (e.ini > 0 ? '+ ' : '− ') + Math.abs(e.ini) : '') : '') + (e.forma ? ', ' + e.forma : '')),
           ...parrafos(e.t), h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => { cr.poderes.push(F.poderDeCatalogo(e)); sucio(); dib(); refresca(); toast('Añadido: ' + e.n + '. Cambia su tipo si no tiene esa Virtud.'); } }, 'Añadir este poder')])]))].filter(Boolean)))]);
+    // sin la Cualidad (o la Virtud) que da poderes no sale nada de los poderes, salvo los que ya tenga (para quitarlos)
+    const conPoder = z => { const f = () => { z.hidden = !(cr.poderes.length || !ctx.K() || F.TIPOS_PODER_F_ORDEN.some(t => ctx.K().nivelesDe[t])); }; registra(f); return z; };
     return h('div', null, [
       vivo(K => {
         const l = F.TIPOS_PODER_F_ORDEN.filter(t => K.nivelesDe[t]).map(t => F.TIPOS_PODER_F[t].n + ': ' + K.nivelesDe[t] + ' niveles (usados ' + K.usados[t] + ')');
@@ -203,6 +205,7 @@ export function reinoF(ctx) {
         if (K.general) de.push(sgn(K.general) + ' de ' + (K.general > 0 ? 'Poderes Incrementados' : 'Poder Reducido'));
         return l.join(' · ') + '. Cada 5 niveles sobrantes dan 1 Punto Intrincado. Puntos Intrincados: ' + K.intTotal + (de.length ? ' (' + de.join(', ') + ')' : '') + '; gastados ' + K.intGasto + '.';
       }),
+      conPoder(h('div', null, [
       caja,
       h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: aMano }, 'Añadir un poder')]),
       botonesPoderHz({ lista: cr.poderes, aPoder: aPoder, aMano: aMano, cambia: () => { sucio(); dib(); refresca(); },
@@ -213,6 +216,7 @@ export function reinoF(ctx) {
       nota('La mitad de la magnitud se redondea hacia arriba. Los Poderes Rituales son como poco de nivel 20; un efecto de nivel superior a 50 (o que rompa los límites Herméticos) tiene que ser Ritual. Un Poder Mayor, Menor o Personal puede ser constante: duración Solar, se activa solo al amanecer y al anochecer, y cuesta una magnitud más. Un Poder Personal tiene Alcance Personal. Penetración = Poder − 5 × coste + Simulación de Penetración.'),
       h('details', null, [h('summary', null, 'Puntos Intrincados'), ...parrafos(TEXTOS_F.intrincados), nota('Poder Reducido quita 5 Puntos Intrincados: ponlos en negativo (cada uno sube 1 el coste o baja 1 la Iniciativa de un poder); el coste no puede pasar de la Puntuación de Poder.')]),
       h('details', null, [h('summary', null, 'Pasar un Poder Mayor del catálogo a Menor'), ...parrafos(TEXTOS_F.conversion)]),
+      ])),
       sig('final')]);
   }
 

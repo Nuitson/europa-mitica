@@ -30,7 +30,7 @@ import { LISTAS_D, nuevaD } from './criaturareglad.js';
 import { reinoD } from './criaturaasistd.js';
 import { nuevaA, reinoA } from './criaturaasista.js';
 import { puedeSer } from './nuevo.js';
-import { AYUDA_HZ, AYUDA_VD, bloqueHab, bloqueVD, botonesPoderHz, cabeceraPoder, comoPj, cuadroReglas, descFicha, disenoP, efectosHab, filaPoder, lineaDato, lineaPuntos, lineaVD, nombreVD } from './criaturaelige.js';
+import { AYUDA_HZ, AYUDA_VD, bloqueHab, bloqueVD, botonesPoderHz, cabeceraPoder, comoPj, cuadroReglas, descFicha, disenoP, efectosHab, eligeVdCualidad, filaPoder, lineaDato, lineaPuntos, lineaVD, nombreVD, VD_DE_CUAL } from './criaturaelige.js';
 
 const ABR = { Inteligencia: 'Int', Percepción: 'Per', Presencia: 'Pre', Comunicación: 'Com', Fuerza: 'Fue', Vitalidad: 'Vit', Destreza: 'Des', Rapidez: 'Rap' };
 const nota = t => h('p', { class: 'fh', text: t });
@@ -235,7 +235,8 @@ function viewCreacion(reino, o) {
         if (d.op === 'car') op = sel([['', 'Característica…']].concat(CHARS.map(k => [k, k])), x.o || '', v => { x.o = v; marca(); }, { 'aria-label': 'Característica de ' + x.k });
         else if (d.op === 'forma') op = sel([['', 'Forma…']].concat(ARTS_F.map(f => [f, f])), x.o || '', v => { x.o = v; marca(); }, { 'aria-label': 'Forma de ' + x.k });
         else if (d.op === 'arma') op = cr.armas.length ? sel([['', 'Arma natural…']].concat(cr.armas.map(a => [a, a])), x.o || '', v => { x.o = v; marca(); }, { 'aria-label': 'Arma natural de ' + x.k }) : texto(() => x.o, v => { x.o = v; }, 'arma (elígelas en Toques finales)', 14);
-        else if (d.op === 'txt') op = texto(() => x.o, v => { x.o = v; }, /Virtud/.test(x.k) ? 'Vigoroso, Vista Aguda…' : 'Cojo, Compulsión…', 14);
+        else if (d.op === 'txt') op = h('span', { class: 'rep-row' }, [texto(() => x.o, v => { x.o = v; }, /Virtud/.test(x.k) ? 'Vigoroso, Vista Aguda…' : 'Cojo, Compulsión…', 14),
+          VD_DE_CUAL.test(x.k) ? h('button', { type: 'button', class: 'btn ghost', onclick: () => eligeVdCualidad(x, () => { cambiado = true; dibElegidas(); refresca(); }) }, String(x.o || '').trim() ? 'Cambiar' : 'Elegir') : null].filter(Boolean));
         return h('div', { class: 'rep-row' }, [h('span', { text: x.k + ' (' + VALOR_TXT[d.g] + ')' }), op,
           h('button', { type: 'button', class: 'x', 'aria-label': 'Quitar ' + x.k, onclick: () => { cr.cual.splice(i, 1); cambiado = true; dibElegidas(); refresca(); } }, '×')].filter(Boolean));
       });
@@ -245,7 +246,12 @@ function viewCreacion(reino, o) {
     const grupo = ([g, titulo]) => h('details', { class: 'cr-card' }, [h('summary', null, [h('b', { text: titulo })]),
       ...CUALIDADES_M.filter(q => q.g === g).map(q => {
         const add = h('button', { type: 'button', class: 'btn ghost' }, 'Añadir');
-        add.addEventListener('click', () => { cr.cual.push({ k: q.n, o: '' }); cambiado = true; dibElegidas(); refresca(); });
+        add.addEventListener('click', () => {
+          const x = { k: q.n, o: '' };
+          cr.cual.push(x); cambiado = true; dibElegidas(); refresca();
+          // la que da una Virtud o un Defecto abre ya la ventana para elegirlo
+          if (VD_DE_CUAL.test(q.n)) eligeVdCualidad(x, () => { cambiado = true; dibElegidas(); refresca(); });
+        });
         vivos.push(() => { const d = R.CUAL_M[q.n]; add.disabled = (R.INHERENTES[cr.tipo] || []).includes(q.n) || (!d.rep && cr.cual.some(x => x.k === q.n)) || (cr.papel === 'grog' && (g === 'CM' || g === 'IM')); });
         return h('details', null, [h('summary', null, q.n), ...parrafos(q.t), q.n === 'Gigantesco' ? tablaTam(R.TABLA_GIGANTESCO, true) : q.n === 'Minúsculo' ? tablaTam(R.TABLA_MINUSCULO, false) : null, h('div', { class: 'actions' }, [add])].filter(Boolean));
       })]);
@@ -293,6 +299,8 @@ function viewCreacion(reino, o) {
       ...PODERES_HAB_M.map(e => h('details', null, [h('summary', null, e.n + ' · ' + (e.coste == null ? 'puntos variables' : e.coste + (e.coste === 1 ? ' punto' : ' puntos')) + ', Ini Rap ' + (e.ini == null ? '− coste' : e.ini ? (e.ini > 0 ? '+ ' : '− ') + Math.abs(e.ini) : '') + ', ' + e.forma),
         nota('A: ' + e.a + ', D: ' + e.d + ', O: ' + e.o + (e.ritual ? ', Ritual' : '') + '.'), ...parrafos(e.t), e.dis ? nota(e.dis) : null,
         h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => { cr.poderes.push(R.poderDeLibro(e)); cambiado = true; dib(); refresca(); toast('Añadido: ' + e.n + '. Elige su tipo si no tiene esa Cualidad.'); } }, 'Añadir este poder')])].filter(Boolean)))]);
+    // sin la Cualidad (o la Virtud) que da poderes no sale nada de los poderes, salvo los que ya tenga (para quitarlos)
+    const conPoder = z => { const f = () => { z.hidden = !(cr.poderes.length || !K || R.TIPOS_PODER_ORDEN.some(t => K.nivelesDe[t])); }; vivos.push(f); f(); return z; };
     return h('div', null, [
       vivo(K => {
         const l = R.TIPOS_PODER_ORDEN.filter(t => K.nivelesDe[t]).map(t => R.TIPOS_PODER[t].n + ': ' + K.nivelesDe[t] + ' niveles (usados ' + K.usados[t] + ')');
@@ -301,6 +309,7 @@ function viewCreacion(reino, o) {
         if (K.general) de.push(sgn(K.general) + ' de Poderes ' + (K.general > 0 ? 'Mejorados' : 'Mermados'));
         return l.join(' · ') + '. Cada 5 niveles sobrantes dan 1 punto de maestría (para poderes del mismo tipo). Puntos de maestría: ' + K.maeTotal + (de.length ? ' (' + de.join(', ') + ')' : '') + '; gastados ' + K.maeGasto + '.';
       }),
+      conPoder(h('div', null, [
       lab('Puntos de maestría en experiencia (5 puntos de experiencia cada uno en Concentración, Precisión o Penetración)', numero(() => cr.maeXP, v => { cr.maeXP = v; }, 'Puntos de maestría en experiencia', 4, { min: '0' })),
       caja,
       h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: aMano }, 'Añadir un poder')]),
@@ -310,6 +319,7 @@ function viewCreacion(reino, o) {
       habituales,
       mini(['Cualidad', 'Niveles', 'Efecto', 'Coste de Poder', 'Iniciativa'], R.TIPOS_PODER_ORDEN.map(t => { const x = R.TIPOS_PODER[t]; return [x.n, x.niveles, x.efecto, x.costeTxt, x.iniTxt]; }), 'Tipos de poder'),
       nota('La mitad de la magnitud se redondea hacia abajo, como en los ejemplos del libro. Los Poderes Rituales son como poco de nivel 20, y todo efecto de nivel 50 o más tiene que ser Ritual. Un poder Menor, Mayor o Personal puede ser constante: duración Solar, se activa solo al amanecer y al anochecer, y cuesta una magnitud más. Un Poder Personal tiene que ser de Alcance Personal o constante. Cada punto de maestría sube 1 la Iniciativa o baja 1 el coste (los Menores y Mayores pueden llegar a 0; los Rituales no bajan de la mitad de la magnitud, redondeando hacia arriba; los Focalizados no bajan); en un Poder Focalizado, también sube 5 su nivel máximo. Penetración = Poder − 5 × coste + Penetración.'),
+      ])),
       sig('final')]);
   }
 

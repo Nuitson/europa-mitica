@@ -73,8 +73,31 @@ export function lineaVD(b, k) {
 export const puntosLista = l => ({ pv: (l || []).filter(x => x.d === 'V').reduce((s, x) => s + x.v, 0), pd: (l || []).filter(x => x.d === 'D').reduce((s, x) => s + x.v, 0) });
 /* la criatura como un personaje, para las reglas de personajes que sirven aquí (lo que hacen sus Virtudes, qué Habilidades puede comprar) */
 export function comoPj(cr) {
-  const vd = (cr.vd || []).filter(x => x && limpio(x.n));
+  // con las que da una Cualidad o una Inferioridad de una criatura mágica («Virtud Mayor: Vigoroso»), que también hacen lo suyo
+  const vd = (cr.vd || []).filter(x => x && limpio(x.n)).concat((cr.cual || []).map(x => { const m = VD_DE_CUAL.exec((x && x.k) || '');
+    return m && limpio(x.o) ? { n: limpio(x.o), valor: m[2], clase: m[1] === 'Virtud' ? 'virtud' : 'defecto', cat: '', nota: '' } : null; }).filter(Boolean));
   return { tipo: cr.papel === 'grog' ? 'Grog' : 'Compañero', virtudes: vd.filter(x => claseVD(x) === 'virtud'), defectos: vd.filter(x => claseVD(x) === 'defecto'), hab: cr.hab || [] };
+}
+/* las Cualidades e Inferioridades de una criatura mágica que dan una Virtud o un Defecto */
+export const VD_DE_CUAL = /^(Virtud|Defecto) (Mayor|Menor)$/;
+/* la ventana de virtudes y defectos, ya filtrada, para elegir la que da una de esas Cualidades (x: { k, o }); se guarda en x.o y la
+   ventana se cierra sola; listo() después */
+export function eligeVdCualidad(x, listo) {
+  const m = VD_DE_CUAL.exec(x.k || '');
+  if (!m) return;
+  const clase = m[1] === 'Virtud' ? 'virtud' : 'defecto', valor = m[2], v = clase === 'virtud', de = v ? 'Cualidad' : 'Inferioridad';
+  openVdTab({ pjId: null, quien: 'esta criatura', donde: 'en su ' + de, efecto: efectoVD, unica: true, titulo: 'Elegir ' + (v ? 'la ' : 'el ') + x.k + ' de la ' + de,
+    filtro: { clase: clase, valor: valor },
+    reglas: h('p', { class: 'fh', text: 'La ' + de + ' «' + x.k + '» da ' + (v ? 'una ' : 'un ') + x.k + (v ? ', que suele ser General o Sobrenatural (asociada al reino de la Magia)' : '') + '. Elige ' + (v ? 'una' : 'uno') + ': la ventana se cierra sola.' }),
+    chosen: e => e.clase === clase && !!limpio(x.o) && tkey(e.n) === tkey(x.o),
+    locked: () => false,
+    toggle(e, on) {
+      if (on && e.clase !== clase) { toast('La ' + de + ' da ' + (v ? 'una virtud' : 'un defecto') + '.'); return; }
+      if (on && e.valor && e.valor !== valor) toast(e.n + ' es ' + e.valor + ' y la ' + de + ' da ' + (v ? 'una ' : 'un ') + x.k + '.');
+      x.o = on ? e.n : '';
+      listo();
+    },
+    summary: () => x.k + ': ' + (limpio(x.o) || 'todavía sin elegir') + '.' });
 }
 /* lo que hacen sus Virtudes y Defectos en los cálculos, como en la hoja de un personaje: la Afinidad (×1,5 los PX) y la Maña (+2), por el
    nombre de la Habilidad (para habilidadesPx de criaturaregla.js); Característica Notable y Mediocre (car: { Característica: ±1 }, que no

@@ -116,6 +116,11 @@ function vdRules(clase) {
 function openVdTab(o) {
   compendium();
   if (!st.libros || st.libDef) st.libros = defLibros();
+  /* o.filtro: abre ya filtrada ({ clase, valor }) y al cerrarse vuelven los filtros de antes; o.unica: se elige una sola y la
+     ventana se cierra al elegirla (la Virtud o el Defecto de una Cualidad de una criatura); sin o.balance no sale el contador */
+  const antes = o.filtro ? Object.assign({}, st) : null;
+  if (o.filtro) Object.assign(st, { q: '', clase: '', tipo: '', valor: '', etq: '', solo: false, pag: 0 }, o.filtro);
+  const vuelve = () => { if (antes) Object.assign(st, antes); return ''; };
   const ul = h('ul', { class: 'vdt-list', tabindex: '-1' });
   const count = h('p', { class: 'vdt-count', 'aria-live': 'polite' });
   const sum = h('span', { class: 'vdt-sum', 'aria-live': 'polite' });
@@ -123,6 +128,7 @@ function openVdTab(o) {
   // the counter at the top: the points of the flaws against the points of the virtues, and whether they balance
   const bal = h('div', { class: 'vdt-bal', 'aria-live': 'polite' });
   function drawBal() {
+    if (!o.balance) { bal.hidden = true; return; }
     const b = o.balance();
     const cap = b.cap == null ? null : b.cap;
     const diff = b.pd - b.pv;
@@ -150,6 +156,7 @@ function openVdTab(o) {
     cb.addEventListener('change', () => {
       o.toggle(e, cb.checked);
       const now = o.chosen(e);
+      if (o.unica && now) { vuelve(); close(); return; }
       cb.checked = now;
       li.classList.toggle('on', now);
       cb.setAttribute('aria-label', (now ? 'Quitar ' : 'Elegir ') + e.n);
@@ -449,8 +456,8 @@ function openVdTab(o) {
   }
 
   const done = h('button', { type: 'button', class: 'btn' }, 'Listo');
-  const close = openModal('Virtudes y defectos', [fbar, help, rules, formBox, ul, pagBot], [sum, newBtn, done]);
-  done.addEventListener('click', () => close());
+  const close = openModal(o.titulo || 'Virtudes y defectos', [fbar, help, rules, formBox, ul, pagBot], [sum, newBtn, done], vuelve);
+  done.addEventListener('click', () => { vuelve(); close(); });
   const box = document.body.lastElementChild;
   if (box && box.classList.contains('modal')) box.classList.add('vd-tab');
   drawSum();
