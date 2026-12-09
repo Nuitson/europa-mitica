@@ -12,7 +12,7 @@
 import { ARTS, h, norm, R } from '../base.js';
 import { S, SEASONS } from './state.js';
 import { field, inp, openModal, sel, toast } from './core.js';
-import { canWrite, curSeason, numv, sagaAura, skey, sname } from './rules.js';
+import { calc, canWrite, curSeason, entriesOf, habLevel, numv, pjCar, sagaAura, skey, sname } from './rules.js';
 import { contabilidad, lsd, openTesEditor, tesMiniTable, writeEstado } from './seasons.js';
 import { labCalc, labData } from './laboratory.js';
 import { openCalculoAura } from './aura.js';
@@ -45,6 +45,34 @@ const parteDe = (m, k) => { const v = Number((m.parte || {})[k]); return v > 0 &
 const modPts = (m, k) => Math.round(numv(m[k]) * parteDe(m, k));
 // what the wages cost against the Standard Wage: the book's level of money, over the part of the inhabitants it touches
 const factorSalario = m => { const d = DINERO.find(x => x[0] === numv(m.finanzas)); return d ? 1 + (d[2] - 1) * parteDe(m, 'finanzas') : 1; };
+/* the specialists who deal with the inhabitants for the magi (Alianzas, pp. 50 and 52): each adds Presence + their Ability
+   to the loyalty points. Taken from a character of the saga (their sheet, as it is now) or written by hand */
+const ESP = [['capitan', 'Capitán de la Turba', 'Liderazgo'], ['mayoral', 'Mayoral', 'Profesión: Mayoral'], ['chambelan', 'Chambelán', 'Profesión: Chambelán']];
+const TXT_ESP = 'Por último, unos especialistas competentes y diligentes a cargo de los habitantes de la alianza pueden incrementar la lealtad si trabajan duramente. Los magi pueden contratar hasta tres especialistas que los representen para tratar con los habitantes de la alianza y así evitar relacionarse con ellos directamente (estos especialistas se adquieren con Puntos de Construcción, tal y como se describe en la página 115 de ArM5). El capitán de la turba media entre los magi y los grogs, el mayoral entre los magi y los especialistas, y el chambelán entre los magi y los sirvientes. Una sola persona puede realizar hasta dos de estas tareas (lo normal es que asuma las responsabilidades de mayoral y chambelán); a esta persona se la suele denominar autócrata. En este caso, se suman los puntos de lealtad generados por ambos papeles.';
+// an Ability of a sheet by its name; a Profession by its trade («Profesión: Mayoral», «Profesión (mayoral)», «Mayoral»)
+function habDePj(id, nombre) {
+  const pj = S.pj && S.pj[id];
+  if (!pj) return null;
+  let c;
+  try { c = calc(pj, entriesOf(id)); } catch (e) { return null; }
+  const oficio = /^Profesión: /.test(nombre) ? norm(nombre.replace(/^Profesión: /, '')) : '';
+  const x = oficio ? c.hab.find(hb => norm(hb.n).includes(oficio)) : null;
+  return { pre: numv(pjCar(pj).Presencia), hab: habLevel(c, x ? x.n : nombre), n: pj.nombre || id, deHab: x ? x.n : nombre };
+}
+// [{k, n, quien, pre, hab, pts, cuenta}] of the roles that are filled; a person counts in two at most
+function especialistas(hb, disciplina) {
+  const e = hb.esp || {}, veces = {}, out = [];
+  ESP.forEach(([k, n, habN]) => {
+    const r = e[k] || {};
+    let o = null;
+    if (r.pj) { const x = habDePj(r.pj, disciplina ? 'Liderazgo' : habN); if (x) o = { quien: x.n, pre: x.pre, hab: x.hab, de: x.deHab, clave: 'pj:' + r.pj }; }
+    else if (String(r.n || '').trim() || String(r.pre || '').trim() !== '' || String(r.hab || '').trim() !== '') o = { quien: String(r.n || '').trim() || n, pre: numv(r.pre), hab: numv(r.hab), de: disciplina ? 'Liderazgo' : habN, clave: 'n:' + norm(r.n || k) };
+    if (!o) return;
+    veces[o.clave] = (veces[o.clave] || 0) + 1;
+    out.push(Object.assign(o, { k: k, n: n, pts: o.pre + o.hab, cuenta: veces[o.clave] <= 2 }));
+  });
+  return out;
+}
 const tablaDe = f => (/^(Verano|Otoño)$/.test(f.estacion || '') ? 'vo' : 'pv');
 const ptsDe = (f, p) => (p.pts === '' || p.pts == null || !isFinite(Number(p.pts)) ? PTS_TABLA[tablaDe(f)][(GRUPO[p.g] || GRUPO.dependientes)[2]][0] : Number(p.pts));
 const edadDe = p => { const [a] = curSeason(); const n = parseInt(p.nac, 10); return n ? a - n : null; };
@@ -73,9 +101,10 @@ function calcHab(f) {
   const familiaridad = base < 0 ? Math.min(anos * 2, -base) : 0;
   const m = hb.mods, otros = (m.otros || []).reduce((s, o) => s + (numv(o.pts) || 0), 0);
   const pension = m.pension ? Math.round(10 * parteDe(m, 'finanzas')) : 0;
-  const puntos = base + modPts(m, 'cv') + modPts(m, 'equipo') + modPts(m, 'finanzas') + pension + familiaridad + otros;
+  const esp = especialistas(hb), espPts = esp.filter(x => x.cuenta).reduce((s, x) => s + x.pts, 0);
+  const puntos = base + modPts(m, 'cv') + modPts(m, 'equipo') + modPts(m, 'finanzas') + pension + espPts + familiaridad + otros;
   return { por: por, ph: ph, poblacion: hb.personas.length - por.animales.n, hombres: hombres, mujeres: mujeres, fecundas: fecundas, sirvReq: sirvReq, transReq: transReq, grogReq: consejo.length,
-    base: base, familiaridad: familiaridad, otros: otros, pension: pension, puntos: puntos, pred: puntuacion(puntos), consejo: consejo.length };
+    base: base, familiaridad: familiaridad, otros: otros, pension: pension, esp: esp, espPts: espPts, puntos: puntos, pred: puntuacion(puntos), consejo: consejo.length };
 }
 
 /* ---------- the standard of living (Covenants, «Puntos de Habitantes»): the Living Conditions modifier, added to Aging rolls, of each group.
@@ -191,6 +220,7 @@ function normalizaHojas(f) {
   f.hab = Object.assign(vacioHab(), f.hab || {});
   f.hab.mods = Object.assign({ cv: 0, equipo: 0, finanzas: 0, pension: false, parte: {}, otros: [] }, f.hab.mods || {});
   if (!f.hab.mods.parte || typeof f.hab.mods.parte !== 'object') f.hab.mods.parte = {};
+  f.hab.esp = Object.assign({}, f.hab.esp || {});
   if (!Array.isArray(f.hab.personas)) f.hab.personas = [];
   f.aura = Object.assign(vacioAura(), f.aura || {});
   if (!Array.isArray(f.aura.hist)) f.aura.hist = [];
@@ -211,6 +241,7 @@ function limpiaHojas(f) {
     hab: { personas: f.hab.personas.filter(p => t(p.n)).map(p => fila(p, ['g', 'n', 'nac', 'gen', 'ocu', 'pts', 'cv', 'don', 'lm', 'nota'])),
       mods: { cv: numv(f.hab.mods.cv) || 0, equipo: numv(f.hab.mods.equipo) || 0, finanzas: numv(f.hab.mods.finanzas) || 0, pension: !!f.hab.mods.pension,
         parte: Object.fromEntries(['cv', 'equipo', 'finanzas'].map(k => [k, parteDe(f.hab.mods, k)]).filter(([, v]) => v !== 1)), otros: (f.hab.mods.otros || []).filter(o => t(o.n) || numv(o.pts)).map(o => ({ n: t(o.n), pts: numv(o.pts) || 0 })) },
+      esp: Object.fromEntries(ESP.map(([k]) => [k, fila(f.hab.esp[k] || {}, ['pj', 'n', 'pre', 'hab'])]).filter(([, v]) => Object.keys(v).length)),
       natalidad: t(f.hab.natalidad) },
     aura: { area: t(f.aura.area), regio: t(f.aura.regio), hist: f.aura.hist.filter(x => t(x.a)).map(x => fila(x, ['a', 'base', 'act', 'peones', 'mod', 'res', 'pifia', 'lat', 'nota'])) },
     fin: { vida: { magi: n(f.fin.vida.magi), comp: n(f.fin.vida.comp), grogs: n(f.fin.vida.grogs) }, fuentes: f.fin.fuentes.filter(x => t(x.n)).map(x => fila(x, ['n', 'tipo', 'det', 'libras'])), visf: f.fin.visf.filter(x => t(x.n) || t(x.arte)).map(x => fila(x, ['n', 'arte', 'peones', 'est'])), labs: f.fin.labs.filter(x => t(x.n) || x.id).map(x => fila(x, ['n', 'id', 'pts', 'uso'])),
@@ -388,7 +419,9 @@ function viewHabitantes(content, f, can, editar) {
   const leal = [['Lealtad Base', String(c.base), 'media del Don de los ' + c.consejo + ' del concilio'], ['Condiciones de vida', String(modPts(hb.mods, 'cv')), parteTxt('cv')],
     ['Equipo', String(modPts(hb.mods, 'equipo')), [nombre(EQUIPO, hb.mods.equipo), parteTxt('equipo')].filter(Boolean).join(', ')],
     ['Dinero', String(modPts(hb.mods, 'finanzas')), [nombre(DINERO, hb.mods.finanzas), parteTxt('finanzas')].filter(Boolean).join(', ')]]
-    .concat(c.pension ? [['Pensión a los retirados', String(c.pension), 'la mitad del Salario hasta su fallecimiento']] : []).concat([['Familiaridad', String(c.familiaridad), '2 por año desde la fundación, hasta compensar la Lealtad Base']])
+    .concat(c.pension ? [['Pensión a los retirados', String(c.pension), 'la mitad del Salario hasta su fallecimiento']] : [])
+    .concat(c.esp.map(x => [x.n, x.cuenta ? String(x.pts) : '—', x.quien + ': Presencia ' + x.pre + ' + ' + x.de + ' ' + x.hab + (x.cuenta ? '' : ' (no cuenta: una persona lleva dos tareas como mucho)')]))
+    .concat([['Familiaridad', String(c.familiaridad), '2 por año desde la fundación, hasta compensar la Lealtad Base']])
     .concat((hb.mods.otros || []).map(o => [o.n || 'Otro', String(numv(o.pts)), ''])).concat([['Puntos de lealtad', String(c.puntos), ''], ['Lealtad Predominante', (c.pred > 0 ? '+' : '') + c.pred, '']]);
   content.appendChild(R.cols({ items: [[{ t: 'h3', x: 'Composición' }, { t: 'grid', head: ['Grupo', 'Personas', 'Puntos'], body: comp, cls: 'narrow' }],
     [{ t: 'h3', x: 'Lealtad' }, { t: 'grid', head: ['Concepto', 'Puntos', ''], body: leal, cls: 'narrow' }]] }));
@@ -571,6 +604,21 @@ function editHabitantes(f, guarda) {
   const m = hb.mods;
   if (!Array.isArray(m.otros)) m.otros = [];
   if (!m.parte || typeof m.parte !== 'object') m.parte = {};
+  if (!hb.esp || typeof hb.esp !== 'object') hb.esp = {};
+  const espBox = h('div');
+  const pjs = Object.keys(S.pj || {}).filter(id => S.pj[id] && S.pj[id].nombre && S.pj[id].activo !== false).sort((a, b) => String(S.pj[a].nombre).localeCompare(String(S.pj[b].nombre), 'es'));
+  const drawEsp = () => {
+    const repe = (m.otros || []).some(o => /capit[aá]n|mayoral|chambel[aá]n|aut[oó]crata|especialista/i.test(String(o.n || '')));
+    espBox.replaceChildren(...ESP.map(([k, n, habN]) => {
+      const r = hb.esp[k] || (hb.esp[k] = {});
+      const x = r.pj ? habDePj(r.pj, habN) : null;
+      return h('div', { class: 'fld-row tri' }, [
+        field(n, sel([['', '— Nadie o a mano —']].concat(pjs.map(id => [id, S.pj[id].nombre])), r.pj || '', v => { r.pj = v; drawEsp(); }, {}), x ? x.n + ': Presencia ' + x.pre + ' + ' + x.deHab + ' ' + x.hab + ' = ' + (x.pre + x.hab) : 'De un personaje de la saga, o a mano'),
+        r.pj ? null : field('Nombre', inp(r.n, v => { r.n = v; }, { placeholder: n })),
+        r.pj ? null : h('div', { class: 'fld-row' }, [field('Presencia', inp(r.pre, v => { r.pre = v; }, { type: 'number', inputmode: 'numeric', class: 'fa-n' })), field(habN, inp(r.hab, v => { r.hab = v; }, { type: 'number', inputmode: 'numeric', class: 'fa-n' }))])]);
+    }).concat(repe ? [h('p', { class: 'note warn', text: 'En «Otros modificadores» hay una fila que parece de un especialista: quítala si lo pones aquí, o contará dos veces.' })] : []));
+  };
+  drawEsp();
   const body = [
     h('p', { class: 'fh', text: 'Elige el grupo y edita su gente. Los puntos vacíos salen de la tabla de puntos de habitante (según la estación de la alianza). En el concilio, el Don da la Lealtad Base; «Mod. lealtad» la cambia para uno (un muerto, un Boina Roja…).' }),
     field('Grupo', gSel), grupoBox,
@@ -581,7 +629,8 @@ function editHabitantes(f, guarda) {
     h('div', { class: 'fld-row tri' }, [['cv', 'Condiciones de vida'], ['equipo', 'Equipo'], ['finanzas', 'Dinero']].map(([k, n]) => field(n + ': afecta a', sel(PARTES, String(parteDe(m, k)).replace(/^(0\.\d{4})\d*$/, '$1'), v => { m.parte[k] = Number(v); })))),
     h('p', { class: 'fh', text: TXT_PARTE }),
     h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: m.pension ? true : null, onchange: ev => { m.pension = ev.target.checked; } }), h('span', { text: 'La alianza paga una pensión a los retirados (la mitad del Salario hasta su fallecimiento; es acumulativo con otros bonos producidos por altos salarios): +10' })]),
-    h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Otros modificadores (especialistas, sucesos…)' }), tabla(m.otros, [['n', 'Concepto'], ['pts', 'Puntos', { cls: 'fa-n', n: true }]], () => ({ n: '', pts: '' }), 'Añadir un modificador')]),
+    h('h3', { text: 'Especialistas' }), h('p', { class: 'fh', text: TXT_ESP }), espBox,
+    h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Otros modificadores (sucesos…)' }), tabla(m.otros, [['n', 'Concepto'], ['pts', 'Puntos', { cls: 'fa-n', n: true }]], () => ({ n: '', pts: '' }), 'Añadir un modificador')]),
     field('Natalidad', inp(hb.natalidad, v => { hb.natalidad = v; }, { placeholder: '0,26 al año por mujer de 15 a 40' }))];
   modal('Habitantes', body, () => guarda(f, 'Habitantes guardados'));
 }
