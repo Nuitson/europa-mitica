@@ -102,6 +102,12 @@ function partesPoder(p) {
   const mD = /\b([A-Z][a-z][A-Z][a-z] (?:\d+|general)(?: \([^)]*\))?)[.:]\s*/.exec(t);
   if (mD) { o.dis = mD[1]; t = t.replace(mD[0], ''); }
   ['dis', 'alc', 'dur', 'obj'].forEach(k => { if (String(p[k] || '').trim()) o[k] = String(p[k]).trim(); });
+  // «Coste: 1 punto por cada 10 de Poder (o fracción).» and «Constante.» at the start go with the figures, not in what it does
+  t = t.trim();
+  const mC = /^Coste: (.+?)\.(?:\s+|$)/.exec(t);
+  if (mC) { o.coste = mC[1]; t = t.slice(mC[0].length); }
+  const K = /(?:^|\s)Constante\.(?=\s|$)/g;
+  if (K.test(t)) { o.tipo = o.tipo ? o.tipo + (/constante/i.test(o.tipo) ? '' : ', constante') : 'Constante'; t = t.replace(K, ' ').replace(/\s{2,}/g, ' '); }
   o.resto = t.trim();
   o.que = p.que != null && String(p.que).trim() ? String(p.que).trim() : o.resto;
   return o;
@@ -147,7 +153,7 @@ function pjCriatura(content, pj, id, ayuda) {
   if (res) filas.push({ l: 'Resistencia Mágica', n: res.mod ? poder + ' ' + sgn(res.mod) + ' por el aura ' + auraTxt(aura.tipo, aura.nivel).toLowerCase() : '', v: String(res.total) });
   if (poder > 0) filas.push({ l: 'Reserva de Poder', v: reservaTxt });
   filas.push({ l: 'Tamaño', v: sgn(tam) });
-  if (c.edad) filas.push({ l: 'Edad', v: String(c.edad) });
+  if (c.edad && !/^n\/?a$/i.test(String(c.edad).trim())) filas.push({ l: 'Edad', v: String(c.edad) });
   if (c.confianza !== '' && c.confianza != null) filas.push({ l: 'Confianza', v: String(c.confianza) });
   rail.appendChild(h('section', { class: 'sh-sec s-est', 'aria-label': 'Poder, Resistencia Mágica y Reserva' }, [ledger('sh-est', filas)].concat(res_, confianzaBloque(pj, id, c, can))));
   if (ayuda && ayuda.hurt && S.pj[id]) rail.appendChild(ayuda.hurt(S.pj[id], id));
@@ -184,7 +190,7 @@ function pjCriatura(content, pj, id, ayuda) {
         saveHurt(id, { reserva: r - coste }); dibujaReserva(); destello(usa, 'hechizo');
         toast(p.n + ': gasta ' + coste + ' (le quedan ' + (r - coste) + '). Penetración ' + fmt(pen) + '.');
       });
-      const datos = [P.tipo, coste + (coste === 1 ? ' punto' : ' puntos'), 'Ini ' + sgn(numv(p.ini)), p.forma, poder > 0 ? 'Penetración ' + fmt(pen) : ''].filter(Boolean).join(' · ');
+      const datos = [P.tipo, P.coste ? 'Coste: ' + P.coste : coste + (coste === 1 ? ' punto' : ' puntos'), 'Ini ' + sgn(numv(p.ini)), p.forma, poder > 0 ? 'Penetración ' + fmt(pen) : ''].filter(Boolean).join(' · ');
       const ado = [P.alc ? 'Alcance ' + P.alc : '', P.dur ? 'Duración ' + P.dur : '', P.obj ? 'Objetivo ' + P.obj : '', P.dis].filter(Boolean).join(' · ');
       const corto = resumenDe(P.que), entero = P.resto || P.que;
       lista.appendChild(h('li', { class: 'cr-pod' }, [
