@@ -98,13 +98,19 @@ function calcHab(f) {
   const base = mods.length ? Math.floor(mods.reduce((s, x) => s + x, 0) / mods.length) : 0;
   const [a] = curSeason();
   const anos = Math.max(0, a - (parseInt(f.fundada, 10) || a));
-  const familiaridad = base < 0 ? Math.min(anos * 2, -base) : 0;
+  /* Familiarity («Familiaridad», p. 55): 2 points a year of the covenant, up to its negative Base Loyalty. The ones who come later
+     («Llegada» in the census) are not used to the magi's Gift: each has had the years since they came, and the covenant has the
+     mean of its inhabitants (if they double, it halves). Whoever has no arrival has been there since the foundation, or since birth */
+  const tope = base < 0 ? -base : 0, gente = hb.personas.filter(p => p.g !== 'consejo' && p.g !== 'animales');
+  const llegados = gente.filter(p => numv(p.llegada) > (parseInt(f.fundada, 10) || 0));
+  const famDe = p => (numv(p.llegada) > (parseInt(f.fundada, 10) || 0) ? Math.min(Math.max(0, a - numv(p.llegada)) * 2, tope) : Math.min(anos * 2, tope));
+  const familiaridad = !tope ? 0 : llegados.length && gente.length ? Math.round(gente.reduce((s, p) => s + famDe(p), 0) / gente.length) : Math.min(anos * 2, tope);
   const m = hb.mods, otros = (m.otros || []).reduce((s, o) => s + (numv(o.pts) || 0), 0);
   const pension = m.pension ? Math.round(10 * parteDe(m, 'finanzas')) : 0;
   const esp = especialistas(hb), espPts = esp.filter(x => x.cuenta).reduce((s, x) => s + x.pts, 0);
   const puntos = base + modPts(m, 'cv') + modPts(m, 'equipo') + modPts(m, 'finanzas') + pension + espPts + familiaridad + otros;
   return { por: por, ph: ph, poblacion: hb.personas.length - por.animales.n, hombres: hombres, mujeres: mujeres, fecundas: fecundas, sirvReq: sirvReq, transReq: transReq, grogReq: consejo.length,
-    base: base, familiaridad: familiaridad, otros: otros, pension: pension, esp: esp, espPts: espPts, puntos: puntos, pred: puntuacion(puntos), consejo: consejo.length };
+    base: base, familiaridad: familiaridad, llegados: llegados.length, gente: gente.length, otros: otros, pension: pension, esp: esp, espPts: espPts, puntos: puntos, pred: puntuacion(puntos), consejo: consejo.length };
 }
 
 /* ---------- the standard of living (Covenants, «Puntos de Habitantes»): the Living Conditions modifier, added to Aging rolls, of each group.
@@ -238,7 +244,7 @@ function limpiaHojas(f) {
   const n = v => (t(v) === '' ? '' : isFinite(Number(String(v).replace(',', '.'))) ? Number(String(v).replace(',', '.')) : t(v));
   const fila = (o, ks) => { const r = {}; ks.forEach(k => { const v = o[k]; if (v != null && t(v) !== '') r[k] = typeof v === 'number' ? v : t(v); }); return r; };
   return {
-    hab: { personas: f.hab.personas.filter(p => t(p.n)).map(p => fila(p, ['g', 'n', 'nac', 'gen', 'ocu', 'pts', 'cv', 'don', 'lm', 'nota'])),
+    hab: { personas: f.hab.personas.filter(p => t(p.n)).map(p => fila(p, ['g', 'n', 'nac', 'llegada', 'gen', 'ocu', 'pts', 'cv', 'don', 'lm', 'nota'])),
       mods: { cv: numv(f.hab.mods.cv) || 0, equipo: numv(f.hab.mods.equipo) || 0, finanzas: numv(f.hab.mods.finanzas) || 0, pension: !!f.hab.mods.pension,
         parte: Object.fromEntries(['cv', 'equipo', 'finanzas'].map(k => [k, parteDe(f.hab.mods, k)]).filter(([, v]) => v !== 1)), otros: (f.hab.mods.otros || []).filter(o => t(o.n) || numv(o.pts)).map(o => ({ n: t(o.n), pts: numv(o.pts) || 0 })) },
       esp: Object.fromEntries(ESP.map(([k]) => [k, fila(f.hab.esp[k] || {}, ['pj', 'n', 'pre', 'hab'])]).filter(([, v]) => Object.keys(v).length)),
@@ -421,7 +427,7 @@ function viewHabitantes(content, f, can, editar) {
     ['Dinero', String(modPts(hb.mods, 'finanzas')), [nombre(DINERO, hb.mods.finanzas), parteTxt('finanzas')].filter(Boolean).join(', ')]]
     .concat(c.pension ? [['Pensión a los retirados', String(c.pension), 'la mitad del Salario hasta su fallecimiento']] : [])
     .concat(c.esp.map(x => [x.n, x.cuenta ? String(x.pts) : '—', x.quien + ': Presencia ' + x.pre + ' + ' + x.de + ' ' + x.hab + (x.cuenta ? '' : ' (no cuenta: una persona lleva dos tareas como mucho)')]))
-    .concat([['Familiaridad', String(c.familiaridad), '2 por año desde la fundación, hasta compensar la Lealtad Base']])
+    .concat([['Familiaridad', String(c.familiaridad), '2 por año desde la fundación, hasta compensar la Lealtad Base' + (c.llegados ? '; la media de los ' + c.gente + ' habitantes, de los que ' + c.llegados + (c.llegados === 1 ? ' llegó' : ' llegaron') + ' más tarde y ' + (c.llegados === 1 ? 'lleva' : 'llevan') + ' menos años con los magi' : '')]])
     .concat((hb.mods.otros || []).map(o => [o.n || 'Otro', String(numv(o.pts)), ''])).concat([['Puntos de lealtad', String(c.puntos), ''], ['Lealtad Predominante', (c.pred > 0 ? '+' : '') + c.pred, '']]);
   content.appendChild(R.cols({ items: [[{ t: 'h3', x: 'Composición' }, { t: 'grid', head: ['Grupo', 'Personas', 'Puntos'], body: comp, cls: 'narrow' }],
     [{ t: 'h3', x: 'Lealtad' }, { t: 'grid', head: ['Concepto', 'Puntos', ''], body: leal, cls: 'narrow' }]] }));
@@ -432,8 +438,9 @@ function viewHabitantes(content, f, can, editar) {
   GRUPOS.forEach(([g, n]) => {
     const L = hb.personas.filter(p => p.g === g);
     if (!L.length) return;
-    const head = ['Nombre', 'Nacimiento', 'Edad', 'Género', g === 'consejo' ? 'Don' : 'Ocupación', 'Puntos', 'Notas'];
-    const body = L.map(p => [p.n, String(p.nac || ''), edadDe(p) != null ? String(edadDe(p)) : '', p.gen || '', g === 'consejo' ? ((DONES.find(d => d[0] === (p.don || '')) || DONES[0])[1] + (p.ocu ? ' · ' + p.ocu : '')) : p.ocu || '', String(ptsDe(f, p)), p.nota || '']);
+    const lleg = L.some(p => numv(p.llegada));
+    const head = ['Nombre', 'Nacimiento', 'Edad'].concat(lleg ? ['Llegada'] : []).concat(['Género', g === 'consejo' ? 'Don' : 'Ocupación', 'Puntos', 'Notas']);
+    const body = L.map(p => [p.n, String(p.nac || ''), edadDe(p) != null ? String(edadDe(p)) : ''].concat(lleg ? [String(p.llegada || '')] : []).concat([p.gen || '', g === 'consejo' ? ((DONES.find(d => d[0] === (p.don || '')) || DONES[0])[1] + (p.ocu ? ' · ' + p.ocu : '')) : p.ocu || '', String(ptsDe(f, p)), p.nota || '']));
     content.appendChild(h('details', { class: 'hj-g', open: L.length <= 25 ? true : null }, [h('summary', { text: n + ' · ' + L.length + (L.length === 1 ? ' persona' : ' personas') + ' · ' + c.por[g].pts + (c.por[g].pts === 1 ? ' punto' : ' puntos') }), grid(head, body)]));
   });
 }
@@ -592,6 +599,7 @@ function editHabitantes(f, guarda) {
     hb.personas.splice(0, hb.personas.length, ...otros, ...L);
     const cols = [['n', 'Nombre'], ['nac', 'Nacimiento', { cls: 'fa-n', n: true }], ['gen', 'Género', { o: GEN, cls: 'fa-n' }],
       st.g === 'consejo' ? ['don', 'Don', { o: DONES.map(d => [d[0], d[1]]) }] : ['ocu', 'Ocupación'], ['pts', 'Puntos', { cls: 'fa-n', n: true, ph: 'tabla' }], ['nota', 'Notas']];
+    if (st.g !== 'consejo' && st.g !== 'animales') cols.splice(2, 0, ['llegada', 'Llegada', { cls: 'fa-n', n: true, ph: 'fundación' }]);
     if (st.g === 'consejo') cols.splice(4, 0, ['ocu', 'Cargos'], ['lm', 'Mod. lealtad', { cls: 'fa-n', n: true, ph: 'Don' }]);
     const sub = tabla(L, cols, () => ({ g: st.g }), 'Añadir a ' + GRUPO[st.g][1].toLowerCase());
     // what is added or removed in this group goes to the census
@@ -727,11 +735,11 @@ function viewResumen(content, f, vt) {
     const a = RES_ANIO, out = [];
     // Habitantes
     const hab = calcHab(f), sg = n => (n > 0 ? '+' : '') + n;
-    const nacen = f.hab.personas.filter(p => numv(p.nac) === a).map(p => p.n);
+    const nacen = f.hab.personas.filter(p => numv(p.nac) === a || numv(p.llegada) === a).map(p => p.n + (numv(p.llegada) === a ? ' (llega)' : ''));
     const cambios = (f.vtHist || []).filter(x => numv(x.a) === a);
     out.push(h('h3', { text: 'Habitantes' }));
     out.push(R.stats({ items: [{ l: 'Habitantes', v: String(hab.poblacion), s: 'ahora' }, { l: 'Lealtad Predominante', v: hab.consejo ? sg(hab.pred) : '—', s: hab.consejo ? hab.puntos + ' puntos de lealtad, ahora' : 'sin concilio' }] }));
-    out.push(h('p', { class: 'fh', text: 'Llegadas / Nacimientos: ' + (nacen.length ? nacen.join(', ') : 'nadie nacido en ' + a + ' en el censo') + '. La web guarda la lealtad y el censo como están ahora, no su historia: las partidas y las muertes se apuntan en la crónica.' }));
+    out.push(h('p', { class: 'fh', text: 'Llegadas / Nacimientos: ' + (nacen.length ? nacen.join(', ') : 'nadie nacido ni llegado en ' + a + ' en el censo') + '. La web guarda la lealtad y el censo como están ahora, no su historia: las partidas y las muertes se apuntan en la crónica.' }));
     if (cambios.length) out.push(h('p', { class: 'fh', text: 'Ventajas y Trabas: ' + cambios.map(x => (x.q === 'pierde' ? 'pierde ' : 'gana ') + x.n + ' (' + SEASONS[(numv(x.e) || 1) - 1].toLowerCase() + ')').join(' · ') + '.' }));
     // Riqueza
     const M = movimientos(f), antes = M.filter(m => numv(m.anio) < a), del = M.filter(m => numv(m.anio) === a);
