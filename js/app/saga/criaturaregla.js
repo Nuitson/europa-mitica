@@ -14,6 +14,10 @@ export const PUNTOS_CAR = 7;
 /* coste de una Característica como en la creación detallada: +1 cuesta 1, +2 cuesta 3, +3 cuesta 6; las negativas dan esos puntos */
 export const costeCar = v => { const x = Math.trunc(n(v)), a = Math.abs(x); return Math.sign(x) * a * (a + 1) / 2; };
 export const puntosCar = car => Object.keys(car || {}).reduce((s, k) => s + costeCar(car[k]), 0);
+/* con Característica Notable o Mediocre (adj: { Característica: ±1 }), el coste es el de la puntuación sin ellas, como en la hoja de un personaje */
+export const puntosCarFx = (car, adj) => Object.keys(car || {}).reduce((s, k) => s + costeCar(n(car[k]) - ((adj || {})[k] || 0)), 0);
+/* las Características que pasan de ±3 sin contar Notable ni Mediocre */
+export const fueraDeRango = (car, adj) => Object.keys(car || {}).filter(k => Math.abs(n(car[k]) - ((adj || {})[k] || 0)) > 3);
 /* el Tamaño se suma dos veces a la Fuerza y se resta a la Rapidez */
 export const carConTamano = (car, tam) => Object.assign({}, car, { Fuerza: n(car.Fuerza) + 2 * n(tam), Rapidez: n(car.Rapidez) - n(tam) });
 
@@ -172,7 +176,7 @@ export function poderDeLibro(e) {
   if (cons) nivel -= 5;
   const mc = dis.match(/-(\d+) al coste/), mi = dis.match(/\+(\d+) Iniciativa/);
   return { n: e.n, tipo: tipo, nivel: nivel, cons: cons, mIni: mi ? Number(mi[1]) : 0, mCoste: mc ? Number(mc[1]) : 0, mFoc: 0, forma: '',
-    desc: 'A: ' + e.a + ', D: ' + e.d + ', O: ' + e.o + (e.ritual ? ', Ritual' : '') + '. ' + e.t, dis: dis };
+    alc: e.a || '', dur: e.d || '', obj: e.o || '', desc: e.t, dis: dis };
 }
 
 /* bonificadores de las Cualidades que mejoran o empeoran un arma natural: { arma: { ini, ata, def, dan } } */
@@ -202,9 +206,9 @@ export function calculaM(cr, CH, fx) {
   // Características: 7 puntos (más los que den las Virtudes), entre −3 y +3
   const base = {};
   CH.forEach(k => { base[k] = Math.trunc(n((cr.car || {})[k])); });
-  const ptsCar = puntosCar(base), presCar = PUNTOS_CAR + Math.trunc(n(cr.extraCar));
+  const adj = (fx && fx.car) || {}, ptsCar = puntosCarFx(base, adj), presCar = PUNTOS_CAR + Math.trunc(n(cr.extraCar)) + ((fx && fx.carPts) || 0);
   if (ptsCar !== presCar) av.push('Las Características gastan ' + ptsCar + ' puntos y tienen que ser ' + presCar + '.');
-  CH.forEach(k => { if (Math.abs(base[k]) > 3) av.push(k + ' ' + sg(base[k]) + ': al empezar ninguna Característica pasa de +3 ni baja de −3 (salvo por una Virtud o un Defecto).'); });
+  fueraDeRango(base, adj).forEach(k => { av.push(k + ' ' + sg(base[k]) + ': al empezar ninguna Característica pasa de +3 ni baja de −3 (salvo por una Virtud o un Defecto).'); });
   // Virtudes y Defectos, con el Estatus Social
   const est = ESTATUS_VALOR[cr.estatus] || ESTATUS_VALOR.habitante;
   let pv = est[0] === 'v' ? est[1] : 0, pd = est[0] === 'd' ? est[1] : 0, mayores = est[1] === 3;

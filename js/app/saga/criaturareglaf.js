@@ -2,7 +2,7 @@
    (5 y lo que den las Virtudes), forma física, Tamaño de los humanoides, cognición, interacción social, tabúes, Virtudes y Defectos
    (equilibrados según el papel), Simulaciones en lugar de Habilidades, poderes (Focus, Mayor, Menor, Personal y Ritual) con sus
    Puntos Intrincados, y la recuperación del Poder. Los textos del libro están en criaturadatosf.js y la ventana en criaturaasistf.js. */
-import { costeHab, fatigaM, magnitud, PUNTOS_CAR, puntosCar, VD_TIPOS, visM } from './criaturaregla.js';
+import { fatigaM, fueraDeRango, habilidadesPx, magnitud, PUNTOS_CAR, puntosCarFx, VD_TIPOS, visM } from './criaturaregla.js';
 
 const n = v => (isFinite(Number(v)) && v !== '' && v != null ? Number(v) : 0);
 const sg = v => (n(v) < 0 ? '−' + Math.abs(n(v)) : '+' + n(v));
@@ -114,7 +114,7 @@ const cuenta = (l, k) => l.filter(x => x.k === k).length;
 export const valorVF = (d, x) => (!d ? 0 : d.v === 'G' ? 0 : d.v === 'M' ? 3 : d.v === 'm' ? 1 : x.M ? 3 : 1);
 
 /* cr: lo elegido (ver nuevaF); CH: las ocho Características; VD: la lista del libro (VD_F). Devuelve todo lo que sale de ello y los avisos. */
-export function calculaF(cr, CH, VD) {
+export function calculaF(cr, CH, VD, fx) {
   const av = [], dic = {};
   (VD || []).forEach(d => { dic[d.n] = d; });
   const vf = (cr.vf || []).filter(x => x && dic[x.k]), c = k => cuenta(vf, k), papel = cr.papel || 'companero', pj = papel !== 'pnj';
@@ -171,17 +171,17 @@ export function calculaF(cr, CH, VD) {
   // Características: 7 puntos los humanoides (y las formas híbridas); las bestias, las del animal
   const base = {};
   CH.forEach(k => { base[k] = Math.trunc(n((cr.car || {})[k])); });
-  const ptsCar = puntosCar(base), presCar = PUNTOS_CAR + Math.trunc(n(cr.extraCar));
+  const adj = (fx && fx.car) || {}, ptsCar = puntosCarFx(base, adj), presCar = PUNTOS_CAR + Math.trunc(n(cr.extraCar)) + ((fx && fx.carPts) || 0);
   if (humano) {
     if (ptsCar !== presCar) av.push('Las Características gastan ' + ptsCar + ' puntos y tienen que ser ' + presCar + '.');
-    CH.forEach(k => { if (Math.abs(base[k]) > 3) av.push(k + ' ' + sg(base[k]) + ': al empezar ninguna Característica pasa de +3 ni baja de −3 (salvo por una Virtud o un Defecto).'); });
+    fueraDeRango(base, adj).forEach(k => { av.push(k + ' ' + sg(base[k]) + ': al empezar ninguna Característica pasa de +3 ni baja de −3 (salvo por una Virtud o un Defecto).'); });
   }
   const car = humano ? carTamanoF(base, tam) : Object.assign({}, base);
   // Simulaciones
   const ptsSim = puntosSimulacion(ritmo[3], cr.edad, c('Recién Nacido'));
   if (c('Recién Nacido') && ritmo[3] * (Math.trunc(n(cr.edad)) - 5) + 120 - 50 * c('Recién Nacido') < 0) av.push('Recién Nacido: no puede quitarle más puntos de Simulación de los que tiene.');
-  const habilidades = (cr.sim || []).filter(x => limpio(x.n)).map(x => ({ n: limpio(x.n), v: Math.max(0, Math.trunc(n(x.v))), esp: limpio(x.esp) }));
-  const simGasto = habilidades.reduce((s, x) => s + costeHab(x.v), 0);
+  // las Simulaciones por sus PX, en la misma rejilla que las Habilidades de un personaje (las creaciones de antes, por su nivel)
+  const HS = habilidadesPx(cr.sim, fx), habilidades = HS.habilidades, simGasto = HS.xpGasto;
   if (simGasto > ptsSim) av.push('Las Simulaciones cuestan ' + simGasto + ' puntos y tiene ' + ptsSim + '.');
   const pen = habilidades.find(x => /^penetraci/i.test(x.n)), penetracion = pen ? pen.v : 0;
   // poderes: niveles de cada Virtud y Puntos Intrincados

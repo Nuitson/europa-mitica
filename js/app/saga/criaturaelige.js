@@ -11,16 +11,16 @@
    - Poderes: se crean como hechizos (el nivel del efecto sale de las guías de hechizos, con su Alcance, Duración y Objetivo).
      «Diseñar un poder como un hechizo» abre el generador de hechizos (generador.js) y «Elegir hechizos del catálogo», la ventana
      de hechizos del editor de personajes (creation/sptab.js); cada reino pasa el hechizo a un poder con sus reglas. */
-import { ABBR, h } from '../base.js';
+import { ABBR, ARTS_F, ARTS_T, h } from '../base.js';
 import { ABIL_CATS, ABIL_STD, CAT_OF, tkey } from './state.js';
-import { datalist, inp, sel, toast } from './core.js';
+import { cell, datalist, inp, sel, toast } from './core.js';
 import { abCost, abLvl, guessCat } from './rules.js';
 import { pxHab } from './criaturaregla.js';
 import { openVdTab } from '../creation/vdtab.js';
 import { openSpellTab } from '../creation/sptab.js';
 import { openGenerador } from '../generador.js';
 import { ALCANCES, DURACIONES, OBJETIVOS } from '../guias.js';
-import { hechCat } from '../info.js';
+import { hechCat, spellDiseno } from '../info.js';
 import { accessOf, FX_OBJ, G_HOW, G_RESTR, G_TXT, grpOf, objOptionsHtml, SLOT_TXT, sobGranted, vdEffects, vdEntry, vdFind, vdFx, vdIndex, vdLabel, vdNota, vdOptionsHtml, vdSlots } from '../creation/rules.js';
 
 const limpio = v => String(v == null ? '' : v).trim();
@@ -76,19 +76,23 @@ export function comoPj(cr) {
   const vd = (cr.vd || []).filter(x => x && limpio(x.n));
   return { tipo: cr.papel === 'grog' ? 'Grog' : 'Compañero', virtudes: vd.filter(x => claseVD(x) === 'virtud'), defectos: vd.filter(x => claseVD(x) === 'defecto'), hab: cr.hab || [] };
 }
-/* la Afinidad (×1,5 los PX) y la Maña (+2) de sus Virtudes, por el nombre de la Habilidad (para habilidadesPx de criaturaregla.js) */
+/* lo que hacen sus Virtudes y Defectos en los cálculos, como en la hoja de un personaje: la Afinidad (×1,5 los PX) y la Maña (+2), por el
+   nombre de la Habilidad (para habilidadesPx de criaturaregla.js); Característica Notable y Mediocre (car: { Característica: ±1 }, que no
+   cuesta puntos) y los puntos de más o de menos de Mejores Características y de su Defecto (carPts: ±3 cada una) */
 export function efectosHab(cr) {
-  const F = vdEffects(comoPj(cr));
-  return { af: n => F.af.hab.has(tkey(n)), mana: n => F.mana.hab[tkey(n)] || 0 };
+  const pj = comoPj(cr), F = vdEffects(pj);
+  const cuantas = (l, clase, f) => l.filter(x => vdFx(x, clase) === f).length;
+  return { af: n => F.af.hab.has(tkey(n)), mana: n => F.mana.hab[tkey(n)] || 0, car: F.car,
+    carPts: 3 * cuantas(pj.virtudes, 'virtud', 'carMas') - 3 * cuantas(pj.defectos, 'defecto', 'carMenos') };
 }
 /* lo que hace en una criatura una Virtud o un Defecto que la página conoce (el resto se apunta en su sitio) */
 const EFECTO = {
   afHab: 'los PX de la Habilidad elegida cuentan ×1,5.',
   manaHab: 'suma +2 a la Habilidad elegida.',
-  carMas: 'da 3 puntos más para Características (súmalos en «Puntos de más por Virtudes»).',
-  carMenos: 'quita 3 puntos de Características.',
-  carGrande: 'sube un punto la Característica elegida, que ya debe estar en +3.',
-  carPobre: 'baja un punto la Característica elegida, que ya debe estar en −3.'
+  carMas: 'da 3 puntos más para Características: se suman solos.',
+  carMenos: 'quita 3 puntos de Características: se restan solos.',
+  carGrande: 'sube un punto la Característica elegida, que ya debe estar en +3, sin gastar puntos: escribe la puntuación final.',
+  carPobre: 'baja un punto la Característica elegida, que ya debe estar en −3, sin dar puntos: escribe la puntuación final.'
 };
 export function efectoVD(x, clase) {
   const f = vdFx(x, clase);
@@ -260,7 +264,7 @@ export function bloqueVD(o) {
 
 /* ---------------------------------------------------------------- Habilidades */
 /* cómo se usa la rejilla, para la nota de los reinos sin experiencia fija (demonios y ángeles) */
-export const AYUDA_HAB = 'Van en la misma rejilla que los personajes: se escriben los PX de cada una y salen solos el nivel y lo que falta para el siguiente (nivel 5, 75 PX; nivel 10, 275; nivel 15, 600), con la Afinidad (×1,5) y la Maña (+2) de sus Virtudes. Debajo, las especialidades y una casilla para añadir una habilidad propia.';
+export const AYUDA_HAB = 'Van en la misma rejilla que los personajes: se escriben los PX de cada una y salen solos el nivel y lo que falta para el siguiente (nivel 5, 75 PX; nivel 10, 275; nivel 15, 600), con la Afinidad (×1,5) y la Maña (+2) de sus Virtudes. Salen todas: las que piden una Virtud que no tiene llevan «necesita virtud» y no se pueden coger hasta que la elija. Debajo, las especialidades y una casilla para añadir una habilidad propia.';
 /* o: { lista (las Habilidades de la creación), cambio(), pj() (comoPj), fx() (efectosHab), libre (sin pedir una Virtud para las que no
    son Generales: es regla de «Reinos de Poder: La Magia», no de los demonios ni de los ángeles) }. Devuelve la rejilla, la casilla
    para añadir una habilidad propia y las especialidades. */
@@ -270,12 +274,11 @@ export function bloqueHab(o) {
   const espCaja = h('div', { class: 'hab-esp' });
   const filaDe = n => arr.find(x => tkey(x.n) === tkey(n));
   const pxDe = n => { const r = filaDe(n); return r ? pxHab(r) : 0; };
-  /* las de la pantalla, por categorías: las del libro básico siempre (las Sobrenaturales, solo las que da una Virtud o que ya tienen
-     PX) y después las propias de la criatura */
+  /* las de la pantalla, por categorías: todas las del libro básico (también las Sobrenaturales, que piden su Virtud) y después las
+     propias de la criatura */
   function listaHab() {
     const grupos = new Map(ABIL_CATS.map(c => [c, []])), vistas = new Set(), sob = sobGranted(o.pj());
     Object.keys(ABIL_STD).forEach(c => ABIL_STD[c].forEach(n => {
-      if (c === 'Sobrenaturales' && !sob.has(n) && !pxDe(n)) return;
       vistas.add(tkey(n)); grupos.get(c).push({ n: n, std: true });
     }));
     sob.names.forEach(n => { if (!vistas.has(tkey(n)) && !ABIL_STD.Sobrenaturales.some(s => sob.has(s) && tkey(s) === tkey(n))) { vistas.add(tkey(n)); grupos.get('Sobrenaturales').push({ n: n, std: false, cat: 'Sobrenaturales' }); } });
@@ -289,7 +292,8 @@ export function bloqueHab(o) {
     propias.sort((a, b) => a.n.localeCompare(b.n, 'es')).forEach(a => grupos.get(a.cat).push(a));
     return grupos;
   }
-  function celda(a, F, cat) {
+  /* motivo: por qué no se puede coger con sus Virtudes ('' si se puede): la casilla queda cerrada, salvo que ya tenga PX (para quitárselos) */
+  function celda(a, F, cat, motivo) {
     const k = tkey(a.n), af = F.af(a.n), b = F.mana(a.n);
     const lv = h('output', { class: 'hg-lv', 'aria-label': 'Nivel de ' + a.n });
     const fa = h('output', { class: 'hg-fa', 'aria-label': 'PX que faltan para el siguiente nivel de ' + a.n });
@@ -315,7 +319,8 @@ export function bloqueHab(o) {
     });
     px.addEventListener('change', dibujaEsp);
     upd();
-    const marcas = [af ? h('small', { class: 'vtag', text: '×1,5', title: 'Afinidad: los px de ' + a.n + ' cuentan ×1,5' }) : null, b ? h('small', { class: 'vtag', text: '+' + b, title: 'Maña con ' + a.n + ': +' + b + ' al nivel' }) : null];
+    if (motivo) { fila.title = motivo; fila.style.opacity = '.6'; if (!pxDe(a.n)) px.disabled = true; }
+    const marcas = [motivo && cat === 'Sobrenaturales' ? h('small', { class: 'vtag warn', text: 'necesita su virtud', title: motivo }) : null, af ? h('small', { class: 'vtag', text: '×1,5', title: 'Afinidad: los px de ' + a.n + ' cuentan ×1,5' }) : null, b ? h('small', { class: 'vtag', text: '+' + b, title: 'Maña con ' + a.n + ': +' + b + ' al nivel' }) : null];
     const quitar = a.std ? null : h('button', { type: 'button', class: 'hg-x', title: 'Quitar', 'aria-label': 'Quitar ' + a.n, onclick: () => {
       for (let i = arr.length - 1; i >= 0; i--) if (tkey(arr[i].n) === k) arr.splice(i, 1);
       dibuja();
@@ -326,7 +331,7 @@ export function bloqueHab(o) {
     return fila;
   }
   function dibuja(focoK) {
-    const F = o.fx(), ax = o.libre ? null : accessOf(o.pj());
+    const F = o.fx(), ax = o.libre ? null : accessOf(o.pj()), sob = sobGranted(o.pj());
     rejilla.replaceChildren();
     listaHab().forEach((l, cat) => {
       if (!l.length) return;
@@ -335,7 +340,8 @@ export function bloqueHab(o) {
       const aviso = ax && !ax.custos && G_RESTR.includes(g) && !ax.acc.has(g) ? 'necesita virtud' : '';
       rejilla.appendChild(h('div', { class: 'hg-h' }, [h('span', { class: 'hg-t', text: cat }), h('i', { text: 'Nivel' }), h('i', { text: 'Faltan' }), h('i', { text: 'PX' }),
         aviso ? h('small', { class: 'vtag warn hg-warn', text: aviso, title: 'Para comprar Habilidades ' + G_TXT[g] + ' necesita una Virtud o un Defecto que las permita: ' + G_HOW[g] + '.' }) : null]));
-      l.forEach(a => rejilla.appendChild(celda(a, F, cat)));
+      const motivo = a => (cat === 'Sobrenaturales' && !sob.has(a.n) ? 'Habilidad Sobrenatural: necesita la Virtud que la da (elígela en Virtudes y Defectos).' : aviso ? 'Para comprar Habilidades ' + G_TXT[g] + ' necesita una Virtud o un Defecto que las permita: ' + G_HOW[g] + '.' : '');
+      l.forEach(a => rejilla.appendChild(celda(a, F, cat, motivo(a))));
     });
     dibujaEsp();
     if (focoK) { const t = rejilla.querySelector('.hg-row[data-k="' + focoK + '"] .hg-px'); if (t) setTimeout(() => t.focus(), 0); }
@@ -372,23 +378,72 @@ export function bloqueHab(o) {
    «MuIm 10 (Base 3, +1 Toque, +2 Solar)»), cat (su id en el catálogo) } */
 const nivelHz = v => { const x = Number(v); return v === '' || v == null || !isFinite(x) ? '' : x; };
 const disenoHz = (tec, forma, nivel, base) => (ABBR[tec] || tec) + (ABBR[forma] || forma) + ' ' + (nivelHz(nivel) === '' ? 'general' : nivelHz(nivel)) + (base ? ' (' + base + ')' : '');
-const magDe = (l, v) => { const x = l.find(y => y[0] === v); return x ? x[1] : 0; };
 const hzDeCatalogo = e => ({ n: limpio(e.n), tec: e.tec, forma: e.forma, nivel: nivelHz(e.nivel), alc: e.alc || '', dur: e.dur || '', obj: e.obj || '', rit: !!e.rit,
-  desc: limpio(e.desc), cat: e.id, dis: disenoHz(e.tec, e.forma, e.nivel, limpio(e.base).replace(/^\(|\)$/g, '')) });
-const hzDeGenerador = x => {
-  const mags = [x.alc, x.dur, x.obj].map((v, i) => [v, magDe([ALCANCES, DURACIONES, OBJETIVOS][i], v)]).filter(m => m[1]).map(([v, m]) => '+' + m + ' ' + v);
-  if (x.comp) mags.push('+' + x.comp + ' ' + (limpio(x.nota) || 'complejidad'));
-  return { n: limpio(x.n), tec: x.tec, forma: x.forma, nivel: nivelHz(x.nivel), alc: x.alc, dur: x.dur, obj: x.obj, rit: !!x.ritual, desc: limpio(x.desc),
-    dis: disenoHz(x.tec, x.forma, x.nivel, ['Base ' + x.base].concat(mags).join(', ')) };
-};
+  desc: limpio(e.desc), cat: e.id });
+const hzDeGenerador = x => ({ n: limpio(x.n), tec: x.tec, forma: x.forma, nivel: nivelHz(x.nivel), alc: x.alc, dur: x.dur, obj: x.obj, rit: !!x.ritual, desc: limpio(x.desc),
+  base: x.base, comp: x.comp || null, compTxt: limpio(x.nota) });
+/* lo de hechizo de un poder (como un hechizo de la hoja de un personaje); el reino añade lo suyo (aPoder) */
+const camposHz = hz => Object.assign({ n: hz.n, tec: hz.tec, forma: hz.forma, nivel: hz.nivel === '' ? 0 : hz.nivel, alc: hz.alc, dur: hz.dur, obj: hz.obj, desc: hz.desc },
+  hz.base != null ? { base: hz.base, comp: hz.comp, compTxt: hz.compTxt } : {}, hz.cat ? { hz: hz.cat } : {});
+/* cómo sale su nivel (info.js, spellDiseno): Base + las magnitudes de Alcance, Duración, Objetivo y complejidad; con el catálogo, su base */
+const disenoDe = p => spellDiseno({ n: p.n, tec: p.tec, forma: p.forma, alc: p.alc, dur: p.dur, obj: p.obj, base: p.base, comp: p.comp, cat: p.hz || '-' });
+/* su diseño en una línea, «MuIm 10 (Base 3, +1 Toque, +2 Sol)»; los del libro que no lo tienen por partes, el que traen (p.dis) */
+export function disenoP(p) {
+  if (!p.tec || !p.forma) return limpio(p.dis);
+  const d = disenoDe(p), partes = d.base == null ? [] : ['Base ' + d.base].concat([[p.alc, d.a], [p.dur, d.d], [p.obj, d.o]].filter(m => m[1]).map(m => '+' + m[1] + ' ' + m[0]),
+    d.comp ? ['+' + d.comp + ' ' + (limpio(p.compTxt) || d.compTxt || 'complejidad')] : []);
+  return disenoHz(p.tec, p.forma, p.nivel, partes.join(', '));
+}
+/* su Alcance, Duración y Objetivo en una línea, para la ficha */
+export const adoP = p => [p.alc && 'A: ' + p.alc, p.dur && 'D: ' + p.dur, p.obj && 'O: ' + p.obj].filter(Boolean).join(', ');
+/* lo que hace en la ficha de la criatura: el diseño, el Alcance, la Duración y el Objetivo, y la descripción */
+export const descFicha = p => [disenoP(p), adoP(p), limpio(p.desc)].filter(Boolean).map(x => (/[.!?]$/.test(x) ? x : x + '.')).join(' ');
+/* un número para una casilla de la fila de un poder */
+export const numeroP = (get, set, label, cambia) => inp(String(get() == null || get() === '' ? 0 : get()), v => { set(v === '' ? 0 : Number(v)); cambia(); }, { type: 'number', inputmode: 'numeric', 'aria-label': label });
+/* la cabecera y la fila de un poder, como las de los hechizos de la hoja de un personaje (creation/editor.js): Poder, Técnica, Forma,
+   Nivel, lo del reino (o.chico), Alcance, Duración, Objetivo, lo del reino (o.ancho) y quitar; debajo, la Base y la complejidad con el
+   nivel que sale de ellas, lo que pida el reino (o.extra), su cálculo (o.calc) y lo que hace.
+   o: { cambia() (recalcula), quita(), chico: [etiqueta, control], ancho: [etiqueta, control], extra: [elementos], calc: elemento } */
+export const cabeceraPoder = (chico, ancho) => h('div', { class: 'lrow sp head', 'aria-hidden': 'true' }, ['Poder', 'Técnica', 'Forma', 'Nivel', chico || '', 'Alcance', 'Duración', 'Objetivo', ancho || '', ''].map(x => h('span', { text: x })));
+export function filaPoder(p, o) {
+  if (!document.getElementById('dl-alc')) { datalist('dl-alc', ALCANCES.map(x => x[0])); datalist('dl-dur', DURACIONES.map(x => x[0])); datalist('dl-obj', OBJETIVOS.map(x => x[0])); }
+  const nom = () => limpio(p.n) || 'el poder';
+  const dzOut = h('span', { class: 'sp-dz-t', 'aria-live': 'polite' });
+  const nivelIn = numeroP(() => p.nivel, v => { p.nivel = v; }, 'Nivel de ' + nom(), () => { dz(); o.cambia(); });
+  function dz() {
+    const d = disenoDe(p);
+    dzOut.replaceChildren();
+    if (d.base == null) { dzOut.textContent = p.tec && p.forma ? 'Escribe la base de su guía para ver de dónde sale el nivel.' : 'Elige su Técnica y su Forma, y escribe la base de su guía.'; return; }
+    const falta = [[d.a, 'alcance'], [d.d, 'duración'], [d.o, 'objetivo']].filter(([v]) => v == null).map(([, x]) => x);
+    if (falta.length) { dzOut.textContent = 'Base ' + d.base + '; no sé las magnitudes de su ' + falta.join(', ') + '.'; return; }
+    const pz = [[p.alc, d.a], [p.dur, d.d], [p.obj, d.o]].map(([x, v]) => (x || '—') + ' +' + v).concat(d.comp ? ['complejidad +' + d.comp] : []);
+    dzOut.append('Base ' + d.base + ' + ' + d.mags + (d.mags === 1 ? ' magnitud' : ' magnitudes') + ' (' + pz.join(', ') + ') = nivel ' + d.nivel + '.');
+    if (Number(p.nivel) !== d.nivel) dzOut.append(h('button', { type: 'button', class: 'lnk', onclick: () => { p.nivel = d.nivel; nivelIn.value = String(d.nivel); dz(); o.cambia(); } }, 'Poner nivel ' + d.nivel));
+  }
+  const arte = (k, l, arts) => sel([['', '—']].concat(arts.map(a => [a, a])), p[k] || '', v => { p[k] = v; dz(); o.cambia(); }, { 'aria-label': l + ' de ' + nom() });
+  const rdo = (k, l, dl) => inp(p[k] || '', v => { p[k] = v; dz(); o.cambia(); }, { 'aria-label': l + ' de ' + nom(), list: dl });
+  const fila = h('div', { class: 'lrow sp' }, [
+    cell('Poder', inp(p.n || '', v => { p.n = v; o.cambia(); }, { 'aria-label': 'Nombre del poder', placeholder: 'Nombre del poder' })),
+    cell('Técnica', arte('tec', 'Técnica', ARTS_T)), cell('Forma', arte('forma', 'Forma', ARTS_F)), cell('Nivel', nivelIn),
+    o.chico ? cell(o.chico[0], o.chico[1]) : h('span'),
+    cell('Alcance', rdo('alc', 'Alcance', 'dl-alc')), cell('Duración', rdo('dur', 'Duración', 'dl-dur')), cell('Objetivo', rdo('obj', 'Objetivo', 'dl-obj')),
+    o.ancho ? cell(o.ancho[0], o.ancho[1]) : h('span'),
+    h('button', { type: 'button', class: 'x', 'aria-label': 'Quitar ' + nom(), onclick: o.quita }, '×')]);
+  const d0 = disenoDe(Object.assign({}, p, { base: null, comp: null }));
+  const num = (k, l, ph) => inp(p[k] == null ? '' : p[k], v => { p[k] = v === '' ? null : Number(v); dz(); o.cambia(); }, { type: 'number', inputmode: 'numeric', class: 'sp-dz-n', 'aria-label': l + ' de ' + nom(), placeholder: ph });
+  const ta = h('textarea', { rows: 2, placeholder: 'Qué hace', 'aria-label': 'Qué hace ' + nom(), oninput: ev => { p.desc = ev.target.value; o.cambia(); } }, p.desc || '');
+  dz();
+  return h('div', { class: 'pod-fila' }, [fila,
+    h('div', { class: 'sp-dz' }, [h('label', null, [h('span', { text: 'Base' }), num('base', 'Base', d0.base != null ? String(d0.base) : '')]),
+      h('label', null, [h('span', { text: 'Complejidad' }), num('comp', 'Magnitudes de complejidad', d0.base != null ? String(d0.comp) : '0')]), dzOut]),
+    ...(o.extra || []), o.calc || null, !p.tec && limpio(p.dis) ? h('p', { class: 'fh', text: 'Diseño del libro: ' + limpio(p.dis) }) : null, ta].filter(Boolean));
+}
 export const AYUDA_HZ = 'Los poderes se crean como hechizos: el nivel del efecto sale de las guías de hechizos (Técnica y Forma, efecto base, Alcance, Duración y Objetivo). «Diseñar un poder como un hechizo» lo calcula paso a paso, como el generador de hechizos; «Elegir hechizos del catálogo» trae hechizos del libro como poderes. Luego ajusta en su fila lo que pida su reino.';
-/* lo que hace el poder: su Alcance, Duración y Objetivo y la descripción del hechizo */
-export const textoHz = hz => ['A: ' + (hz.alc || '—') + ', D: ' + (hz.dur || '—') + ', O: ' + (hz.obj || '—') + (hz.rit ? ', Ritual' : '') + '.', hz.desc].filter(Boolean).join(' ');
 /* los botones de los poderes: «Diseñar un poder como un hechizo» y «Elegir hechizos del catálogo» (los marcados entran al momento como
    poderes y, desmarcados, se quitan). o: { lista (los poderes de la creación), aPoder(hz) → el poder del reino, cambia() (después de
    añadir o quitar: dibuja y recalcula), cap() → el nivel más alto que permite (o null), niveles() → { gasto, pres } (o null), aMano() } */
 export function botonesPoderHz(o) {
-  const anade = hz => { const p = o.aPoder(hz); if (hz.cat) p.hz = hz.cat; o.lista.push(p); o.cambia(); };
+  const anade = hz => { o.lista.push(Object.assign(o.aPoder(hz), camposHz(hz))); o.cambia(); };
   const disenar = () => openGenerador({ poder: true, sinProyectos: true, master: true, textoAnadir: 'Añadir el poder', alAnadir: x => { anade(hzDeGenerador(x)); return true; } });
   const elegir = () => {
     const C = hechCat();

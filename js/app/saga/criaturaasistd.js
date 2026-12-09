@@ -9,7 +9,7 @@ import { sgn } from './rules.js';
 import { ARMAS_NOMBRES, ataqueNatural } from './bestiarioregla.js';
 import { heridasTxt } from './criaturas.js';
 import { visM } from './criaturaregla.js';
-import { AYUDA_HAB, AYUDA_HZ, AYUDA_VD, bloqueHab, bloqueVD, botonesPoderHz, comoPj, conNombres, cuadroReglas, efectosHab, puntosLista, lineaDato, lineaPuntos, lineaVD, textoHz } from './criaturaelige.js';
+import { AYUDA_HAB, AYUDA_HZ, AYUDA_VD, bloqueHab, bloqueVD, botonesPoderHz, cabeceraPoder, comoPj, conNombres, cuadroReglas, descFicha, efectosHab, filaPoder, numeroP, puntosLista, lineaDato, lineaPuntos, lineaVD } from './criaturaelige.js';
 import * as D from './criaturareglad.js';
 
 const ABR = { Fuerza: 'Fue', Vitalidad: 'Vit', Destreza: 'Des', Rapidez: 'Rap' };
@@ -63,7 +63,7 @@ export function reinoD(ctx) {
       bloque('Características mentales', [vivo(K => 'Inteligencia, Percepción, Presencia y Comunicación ' + sgn(K.mental) + ': salen de su Poder Divino (+1 con un Poder de 1 a 10, +2 de 11 a 20… +9 con 90). Los ángeles son intelecto puro.')]),
       bloque('Características físicas de su Manto (7 puntos, como en la creación detallada: +1 cuesta 1, +2 cuesta 3, +3 cuesta 6; las negativas dan esos puntos)', [
         h('div', { class: 'fld-row' }, D.FISICAS.map(k => lab(ABR[k], numero(() => cr.car[k] || 0, v => { cr.car[k] = v; }, k, 4)))),
-        lab('Puntos de más (los ángeles muy poderosos tienen más de 7; por encima de +3, +4 cuesta 10 y +5, 15)', numero(() => cr.extraFis, v => { cr.extraFis = v; }, 'Puntos de más para las físicas', 4, { min: '0' })),
+        lab('Puntos de más (los de Mejores Características se suman solos; los ángeles muy poderosos tienen más de 7; por encima de +3, +4 cuesta 10 y +5, 15)', numero(() => cr.extraFis, v => { cr.extraFis = v; }, 'Puntos de más para las físicas', 4, { min: '0' })),
         vivo(K => 'Gastados ' + K.ptsFis + ' de ' + K.presFis + '. Sin el Manto no tiene Características físicas: solo actúa en el mundo con sus poderes.')]),
       bloque('Tamaño de su Manto', [numero(() => cr.tam, v => { cr.tam = v; }, 'Tamaño del Manto', 4.5),
         nota('0 es un humano adulto. Su Manto puede parecer cualquier cosa (en los del libro, de 0 a +2).')]),
@@ -99,15 +99,20 @@ export function reinoD(ctx) {
   function pPoderes() {
     const K0 = calcula(cr);
     const fijos = K0.poderes.filter(p => p.fijo).map(p => h('details', { class: 'cr-card' }, [h('summary', null, [h('b', { text: p.n }), ' · ' + (p.costeTxt || puntos(p.coste)) + ', Ini ' + sgn(p.ini) + (p.forma ? ', ' + p.forma : '') + ' · Penetración ' + pen(p.pen)]), ...parrafos(p.desc)]));
-    const [pCuerpo, pMas] = filas(cr.poderes, { n: '', coste: 1, ini: 0, forma: '', desc: '' }, [['n', 'Nombre del poder', 't', 14], ['coste', 'Coste', 'n', 4.5], ['ini', 'Ini', 'n', 4.5],
-      ['forma', 'Forma', 's', 0, [['', 'Forma…']].concat(ARTS_F.map(f => [f, f]))], ['desc', 'Qué hace', 't', 24]],
-      x => vivo(K => (limpio(x.n) ? 'Penetración ' + pen(K.poder - 5 * Math.max(0, Math.trunc(nv(x.coste))) + K.penetracion) : ''), 'span'));
+    const nuevoP = () => ({ n: '', coste: 1, ini: 0, tec: '', forma: '', nivel: 0, alc: '', dur: '', obj: '', desc: '' });
+    const pCuerpo = h('div');
+    const dibP = () => pCuerpo.replaceChildren(...(cr.poderes.length ? [cabeceraPoder('Coste', 'Iniciativa')] : []), ...cr.poderes.map((x, i) => filaPoder(x, {
+      cambia: marca, quita: () => { cr.poderes.splice(i, 1); ctx.sucio(); dibP(); ctx.refresca(); },
+      chico: ['Coste', numeroP(() => x.coste, v => { x.coste = v; }, 'Coste', marca)], ancho: ['Iniciativa', numeroP(() => x.ini, v => { x.ini = v; }, 'Iniciativa', marca)],
+      calc: vivo(K => (limpio(x.n) ? 'Penetración ' + pen(K.poder - 5 * Math.max(0, Math.trunc(nv(x.coste))) + K.penetracion) + '.' : '')) })));
+    dibP();
+    const pMas = h('button', { type: 'button', class: 'lnk', onclick: () => { cr.poderes.push(nuevoP()); ctx.sucio(); dibP(); ctx.refresca(); } }, '+ Añadir un poder');
     return h('div', null, [
       bloque('Los poderes de todos los ángeles y los de su coro' + (K0.arc && K0.coro.k !== 'arcangeles' ? ' y de los Arcángeles' : ''), fijos),
       bloque('Otros poderes', [pCuerpo, pMas,
-        botonesPoderHz({ lista: cr.poderes, cambia: () => { ctx.sucio(); ctx.show(); }, aMano: () => { cr.poderes.push({ n: '', coste: 1, ini: 0, forma: '', desc: '' }); ctx.sucio(); ctx.show(); },
+        botonesPoderHz({ lista: cr.poderes, cambia: () => { ctx.sucio(); dibP(); ctx.refresca(); }, aMano: () => { cr.poderes.push(nuevoP()); ctx.sucio(); dibP(); ctx.refresca(); },
           // como la Bendición de los poderes santos: su nivel / 10
-          aPoder: hz => ({ n: hz.n, nivel: hz.nivel === '' ? 0 : hz.nivel, coste: Math.ceil(Math.max(0, Number(hz.nivel) || 0) / 10), ini: 0, forma: hz.forma, desc: hz.dis + '. ' + textoHz(hz) }) }),
+          aPoder: hz => ({ coste: Math.ceil(Math.max(0, Number(hz.nivel) || 0) / 10), ini: 0 }) }),
         nota(AYUDA_HZ + ' Un poder hecho así empieza costando su nivel / 10, como la Bendición de los poderes santos, con Iniciativa 0: cámbialo si el narrador decide otra cosa.'),
         nota('El libro no da una fórmula para el coste y la Iniciativa de los poderes propios de cada ángel: los pone el narrador. Como referencia, los del libro cuestan de 0 a 30 puntos, y la Bendición de los poderes santos cuesta su nivel / 10. Penetración = Poder − 5 × coste + Penetración.')]),
       vivo(K => 'Además, todo ángel puede ser en cualquier momento el conducto de un milagro, la Voluntad de Dios. Su habla por iluminación tiene Penetración ' + pen(K.penetracion) + ' (0 más su Penetración): a los magi y a quien tenga Resistencia Mágica a menudo les habla en su lengua, con el Manto.'),
@@ -155,7 +160,7 @@ export function reinoD(ctx) {
     if (limpio(cr.nombreVerdadero)) partes.push('Nombre verdadero: ' + limpio(cr.nombreVerdadero) + ' (Conexión Arcana indefinida; +5 al multiplicador de Penetración).');
     partes.push('Reinos de Poder: Divino. Recupera toda la Reserva en un día.');
     const poderes = K.poderes.filter(p => limpio(p.n)).map(p => ({ n: p.n, coste: p.coste, ini: p.ini, forma: p.forma || forma,
-      desc: [p.costeTxt ? 'Coste: ' + p.costeTxt + '.' : '', p.desc].filter(Boolean).join(' ') }));
+      desc: [p.costeTxt ? 'Coste: ' + p.costeTxt + '.' : '', descFicha(p)].filter(Boolean).join(' ') }));
     return { origen: 'reglas', nombre: limpio(cr.nombre), concepto: limpio(cr.concepto), tam: K.tam, car: K.car,
       c: { reino: 'divina', poder: K.poder, forma: forma, animal: false, confianza: K.confianza, ferocidad: '', aguante: K.aguante, fatiga: K.fatiga,
         ataques: ataquesDe(K), habilidades: K.habilidades, poderes: poderes, cualidades: partes.join(' '),

@@ -6,7 +6,7 @@
      los de su orden, y su debilidad.
    - cap. VIII «Bestias corruptas»: un animal con el Defecto Bestia Corrupta, equilibrado con las Virtudes de su lista.
    La recuperación de la Reserva vale para toda criatura infernal (cap. IV, «Demonios, auras y regiones»). Los pasos, en criaturaasisti.js. */
-import { fatigaM, habilidadesPx, magnitud, puntosCar, visM } from './criaturaregla.js';
+import { fatigaM, habilidadesPx, magnitud, puntosCarFx, visM } from './criaturaregla.js';
 
 const n = v => (isFinite(Number(v)) && v !== '' && v != null ? Number(v) : 0);
 const sg = v => (n(v) < 0 ? '−' + Math.abs(n(v)) : '+' + n(v));
@@ -206,8 +206,10 @@ export function calculaI(cr, CH, fx) {
   const car = Object.assign({}, car0), fis = {}, men = {};
   FISICAS.forEach(k => { if (fantasma) car[k] = 0; fis[k] = car[k]; });
   MENTALES.forEach(k => { men[k] = car[k]; });
-  const minimo = minFisica(poder), ptsFis = puntosCar(fis), presFis = poder + Math.trunc(n(cr.extraFis));
-  const ptsMen = puntosCar(men), presMen = PUNTOS_MENTALES + Math.trunc(n(cr.extraMen));
+  // Característica Notable o Mediocre no cuesta puntos; Mejores Características (o su Defecto) suma o resta 3 a las mentales, las de 7 puntos
+  const adj = (fx && fx.car) || {};
+  const minimo = minFisica(poder), ptsFis = puntosCarFx(fis, adj), presFis = poder + Math.trunc(n(cr.extraFis));
+  const ptsMen = puntosCarFx(men, adj), presMen = PUNTOS_MENTALES + Math.trunc(n(cr.extraMen)) + ((fx && fx.carPts) || 0);
   if (!fantasma) {
     if (ptsFis > presFis) av.push('Las Características físicas gastan ' + ptsFis + ' puntos y tiene ' + presFis + ' (su Poder Infernal' + (presFis !== poder ? ' y los de más' : '') + ').');
     else if (ptsFis < presFis) av.push((presFis - ptsFis === 1 ? 'Le queda 1 punto' : 'Le quedan ' + (presFis - ptsFis) + ' puntos') + ' de Características físicas por gastar (tiene tantos como su Poder Infernal' + (presFis !== poder ? ' y los de más' : '') + ').');
@@ -251,7 +253,7 @@ export function calculaI(cr, CH, fx) {
     if (!limpio(p.n)) return;
     const coste = Math.max(0, Math.trunc(n(p.coste)));
     if (coste > poder) av.push(limpio(p.n) + ': cuesta ' + coste + ' y su Reserva no pasa de su Poder Infernal (' + poder + ').');
-    poderes.push({ n: limpio(p.n), coste: coste, ini: Math.trunc(n(p.ini)), forma: p.forma || '', desc: limpio(p.desc), nivel: Math.trunc(n(p.nivel)), fijo: false });
+    poderes.push(Object.assign({}, p, { n: limpio(p.n), coste: coste, ini: Math.trunc(n(p.ini)), forma: p.forma || '', desc: limpio(p.desc), nivel: Math.trunc(n(p.nivel)), fijo: false }));
   });
   poderes.forEach(p => { p.pen = poder - 5 * p.coste + penetracion; });
   // combate, vis
@@ -297,7 +299,7 @@ function calculaBestia(cr, CH, av, car0, habilidades, penetracion, rasgos) {
     if (tipo === 'menor' && nivel > poder) av.push(nom + ': un Poder Infernal Menor no pasa de nivel Poder (' + poder + ').');
     if (tipo === 'menor' && n(p.coste) > 2) av.push(nom + ': un Poder Infernal Menor cuesta de 0 a 2 puntos.');
     if (coste > poder) av.push(nom + ': cuesta ' + coste + ' y su Reserva no pasa de su Poder Infernal (' + poder + ').');
-    poderes.push({ n: limpio(p.n), tipo: tipo, nivel: nivel, mag: mag, coste: coste, ini: ini, forma: p.forma || '', desc: limpio(p.desc), pen: tipo === 'mayor' ? poder - 5 * coste + penetracion : null, cons: !!p.cons });
+    poderes.push(Object.assign({}, p, { n: limpio(p.n), tipo: tipo, nivel: nivel, mag: mag, coste: coste, ini: ini, forma: p.forma || '', desc: limpio(p.desc), pen: tipo === 'mayor' ? poder - 5 * coste + penetracion : null, cons: !!p.cons }));
   });
   if (tiene.mayor !== mayores) av.push('Tiene ' + mayores + ' Poder' + (mayores === 1 ? '' : 'es') + ' Infernal' + (mayores === 1 ? '' : 'es') + ' Mayor' + (mayores === 1 ? '' : 'es') + ' y ' + tiene.mayor + ' poder' + (tiene.mayor === 1 ? '' : 'es') + ' de ese tipo: uno por Virtud.');
   if (tiene.menor !== menores) av.push('Tiene ' + menores + ' Poder' + (menores === 1 ? '' : 'es') + ' Infernal' + (menores === 1 ? '' : 'es') + ' Menor' + (menores === 1 ? '' : 'es') + ' y ' + tiene.menor + ' poder' + (tiene.menor === 1 ? '' : 'es') + ' de ese tipo: uno por Virtud.');

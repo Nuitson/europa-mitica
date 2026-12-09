@@ -30,7 +30,7 @@ import { LISTAS_D, nuevaD } from './criaturareglad.js';
 import { reinoD } from './criaturaasistd.js';
 import { nuevaA, reinoA } from './criaturaasista.js';
 import { puedeSer } from './nuevo.js';
-import { AYUDA_HZ, AYUDA_VD, bloqueHab, bloqueVD, botonesPoderHz, comoPj, cuadroReglas, efectosHab, lineaDato, lineaPuntos, lineaVD, nombreVD, textoHz } from './criaturaelige.js';
+import { AYUDA_HZ, AYUDA_VD, bloqueHab, bloqueVD, botonesPoderHz, cabeceraPoder, comoPj, cuadroReglas, descFicha, disenoP, efectosHab, filaPoder, lineaDato, lineaPuntos, lineaVD, nombreVD } from './criaturaelige.js';
 
 const ABR = { Inteligencia: 'Int', Percepción: 'Per', Presencia: 'Pre', Comunicación: 'Com', Fuerza: 'Fue', Vitalidad: 'Vit', Destreza: 'Des', Rapidez: 'Rap' };
 const nota = t => h('p', { class: 'fh', text: t });
@@ -191,7 +191,7 @@ function viewCreacion(reino, o) {
       bloque('Estatus Social', [lista(ESTATUS_M.map(e => [e[0], e[1] + ' (' + e[2] + ')']), () => cr.estatus, v => { cr.estatus = v; }, 'Estatus Social', true), ...parrafos(est[3])]),
       bloque('Características (7 puntos como en la creación detallada: +1 cuesta 1, +2 cuesta 3, +3 cuesta 6; las negativas dan esos puntos; entre −3 y +3)', [
         h('div', { class: 'fld-row' }, CHARS.map(k => lab(abr(k), numero(() => cr.car[k] || 0, v => { cr.car[k] = v; }, k, 4, { min: '-5', max: '5' })))),
-        lab('Puntos de más por Virtudes (Características Mejoradas: +3)', numero(() => cr.extraCar, v => { cr.extraCar = v; }, 'Puntos de más por Virtudes', 4, { min: '0' })),
+        lab('Otros puntos de más (los de Mejores Características se suman solos)', numero(() => cr.extraCar, v => { cr.extraCar = v; }, 'Puntos de más por Virtudes', 4, { min: '0' })),
         vivo(K => 'Gastados ' + K.ptsCar + ' de ' + K.presCar + '. Con el Tamaño y las Cualidades: ' + CHARS.map(k => abr(k) + ' ' + sgn(K.car[k])).join(', ') + ' (Tamaño ' + sgn(K.tam) + ').')]),
       bloque('Tamaño natural', [numero(() => cr.tam, v => { cr.tam = v; }, 'Tamaño natural', 4.5),
         nota('El de su forma verdadera si no fuera mágico (0 es un humano adulto). Suma dos veces el Tamaño a la Fuerza y lo resta de la Rapidez; Gigantesco y Minúsculo lo cambian después. Ejemplos: ' + EJEMPLOS_TAMANO.map(x => x[0] + ' ' + String(x[1]).toLowerCase()).join(', ') + '.'),
@@ -268,34 +268,27 @@ function viewCreacion(reino, o) {
   function pPoderes() {
     const caja = h('div');
     const dib = () => {
-      caja.replaceChildren(...cr.poderes.map((p, i) => {
+      caja.replaceChildren(...(cr.poderes.length ? [cabeceraPoder('Const.', 'Tipo')] : [nota('Todavía ningún poder.')]), ...cr.poderes.map((p, i) => {
         const t = R.TIPOS_PODER[p.tipo] ? p.tipo : 'menor';
-        return h('div', { class: 'cr-card' }, [
-          h('div', { class: 'rep-row' }, [texto(() => p.n, v => { p.n = v; }, 'Nombre del poder', 14),
-            sel(R.TIPOS_PODER_ORDEN.map(x => [x, R.TIPOS_PODER[x].n]), t, v => { p.tipo = v; cambiado = true; dib(); refresca(); }, { 'aria-label': 'Tipo de poder' }),
-            lab('Nivel', numero(() => p.nivel, v => { p.nivel = v; }, 'Nivel del efecto', 4.5)),
-            ['menor', 'mayor', 'personal'].includes(t) ? h('label', { class: 'fh' }, [h('input', { type: 'checkbox', checked: !!p.cons, onchange: ev => { p.cons = ev.target.checked; marca(); } }), ' constante (+1 magnitud)']) : null,
-            sel([['', 'Forma…']].concat(ARTS_F.map(f => [f, f])), p.forma || '', v => { p.forma = v; marca(); }, { 'aria-label': 'Forma del poder' }),
-            h('button', { type: 'button', class: 'x', 'aria-label': 'Quitar el poder', onclick: () => { cr.poderes.splice(i, 1); cambiado = true; dib(); refresca(); } }, '×')].filter(Boolean)),
-          h('div', { class: 'rep-row' }, [lab('Maestría: +Iniciativa', numero(() => p.mIni, v => { p.mIni = v; }, 'Puntos de maestría en Iniciativa', 4)),
-            t === 'focalizado' ? lab('+5 al nivel máximo', numero(() => p.mFoc, v => { p.mFoc = v; }, 'Puntos de maestría en nivel máximo', 4)) : lab('−coste', numero(() => p.mCoste, v => { p.mCoste = v; }, 'Puntos de maestría en coste', 4))]),
-          vivo(K => {
+        return filaPoder(p, { cambia: marca, quita: () => { cr.poderes.splice(i, 1); cambiado = true; dib(); refresca(); },
+          chico: ['Const.', ['menor', 'mayor', 'personal'].includes(t) ? h('input', { type: 'checkbox', checked: !!p.cons, title: 'Constante: duración Solar, se activa solo al amanecer y al anochecer (+1 magnitud)', 'aria-label': 'Constante (+1 magnitud)', onchange: ev => { p.cons = ev.target.checked; marca(); } }) : h('span', { text: '—' })],
+          ancho: ['Tipo', sel(R.TIPOS_PODER_ORDEN.map(x => [x, R.TIPOS_PODER[x].n]), t, v => { p.tipo = v; cambiado = true; dib(); refresca(); }, { 'aria-label': 'Tipo de poder' })],
+          extra: [h('div', { class: 'rep-row' }, [lab('Maestría: +Iniciativa', numero(() => p.mIni, v => { p.mIni = v; }, 'Puntos de maestría en Iniciativa', 4)),
+            t === 'focalizado' ? lab('+5 al nivel máximo', numero(() => p.mFoc, v => { p.mFoc = v; }, 'Puntos de maestría en nivel máximo', 4)) : lab('−coste', numero(() => p.mCoste, v => { p.mCoste = v; }, 'Puntos de maestría en coste', 4))])],
+          calc: vivo(K => {
             const r = K.poderes[i];
             if (!r) return '';
             return 'Nivel ' + r.niveles + ' (magnitud ' + r.mag + ') · ' + (r.tipo === 'focalizado' ? 'coste: la magnitud del efecto (hasta ' + r.coste + '), nivel máximo ' + r.maximo
               : 'coste ' + r.coste + (r.coste !== r.base ? ' (' + r.base + ' sin maestría' + (r.tipo === 'ritual' && r.coste === r.minimo ? '; un Ritual no baja de ' + r.minimo : '') + ')' : '')) + ' · Iniciativa ' + sgn(r.ini) + ' · Penetración ' + (r.pen < 0 ? '−' + Math.abs(r.pen) : r.pen) + (r.tipo === 'ritual' ? ' · al usarlo resta ' + r.coste + ' de la Puntuación de Poder (o de los Puntos de Confianza)' : '') + '.';
-          }),
-          texto(() => p.dis, v => { p.dis = v; }, 'Diseño Hermético: MuAn 15 (base 5, +2 Solar)', 26),
-          area(() => p.desc, v => { p.desc = v; }, 'Qué hace: Alcance, Duración, Objetivo y efecto')]);
+          }) });
       }));
-      if (!cr.poderes.length) caja.appendChild(nota('Todavía ningún poder.'));
     };
     dib();
-    const aMano = () => { cr.poderes.push({ n: '', tipo: R.TIPOS_PODER_ORDEN.find(t => K.nivelesDe[t]) || 'menor', nivel: 10, cons: false, mIni: 0, mCoste: 0, mFoc: 0, forma: '', dis: '', desc: '' }); cambiado = true; dib(); refresca(); };
+    const aMano = () => { cr.poderes.push({ n: '', tipo: R.TIPOS_PODER_ORDEN.find(t => K.nivelesDe[t]) || 'menor', nivel: 10, cons: false, mIni: 0, mCoste: 0, mFoc: 0, tec: '', forma: '', alc: '', dur: '', obj: '', desc: '' }); cambiado = true; dib(); refresca(); };
     /* un hechizo como poder: un efecto ritual es un Poder Ritual; uno de Alcance Personal, Personal si tiene esa Cualidad; los demás, Mayor o Menor
        (o Focalizado, si es el único que tiene) */
-    const aPoder = hz => ({ n: hz.n, tipo: hz.rit ? 'ritual' : hz.alc === 'Personal' && K.nivelesDe.personal ? 'personal' : ['mayor', 'menor', 'focalizado'].find(t => K.nivelesDe[t]) || 'menor',
-      nivel: hz.nivel === '' ? 0 : hz.nivel, cons: false, mIni: 0, mCoste: 0, mFoc: 0, forma: hz.forma, dis: hz.dis, desc: textoHz(hz) });
+    const aPoder = hz => ({ tipo: hz.rit ? 'ritual' : hz.alc === 'Personal' && K.nivelesDe.personal ? 'personal' : ['mayor', 'menor', 'focalizado'].find(t => K.nivelesDe[t]) || 'menor',
+      cons: false, mIni: 0, mCoste: 0, mFoc: 0 });
     const habituales = h('details', { class: 'cr-card' }, [h('summary', null, [h('b', { text: 'Poderes Mágicos Habituales (del libro)' })]),
       ...PODERES_HAB_M.map(e => h('details', null, [h('summary', null, e.n + ' · ' + (e.coste == null ? 'puntos variables' : e.coste + (e.coste === 1 ? ' punto' : ' puntos')) + ', Ini Rap ' + (e.ini == null ? '− coste' : e.ini ? (e.ini > 0 ? '+ ' : '− ') + Math.abs(e.ini) : '') + ', ' + e.forma),
         nota('A: ' + e.a + ', D: ' + e.d + ', O: ' + e.o + (e.ritual ? ', Ritual' : '') + '.'), ...parrafos(e.t), e.dis ? nota(e.dis) : null,
@@ -377,10 +370,10 @@ function viewCreacion(reino, o) {
     if (infs.length) partes.push('Inferioridades Mágicas: ' + infs.join(', ') + '.');
     const forma = cr.forma || '';
     const poderes = K.poderes.filter(p => limpio(p.n)).map(p => {
-      const T = R.TIPOS_PODER[p.tipo], dis = limpio(p.dis);
+      const T = R.TIPOS_PODER[p.tipo], dis = disenoP(p);
       const diseno = /Poder (Focalizado|Menor|Mayor|Ritual|Personal)/.test(dis) ? dis : (dis || 'Efecto de nivel ' + p.niveles) + ': ' + T.n + (p.cons ? ', constante' : '');
       return { n: limpio(p.n), coste: p.coste, ini: p.ini, forma: p.forma || forma,
-        desc: [limpio(p.desc), diseno + '.', p.tipo === 'focalizado' ? 'Cuesta la magnitud del efecto (hasta ' + p.coste + '); nivel máximo ' + p.maximo + '.' : '', p.tipo === 'ritual' ? 'Al usarlo resta su coste de la Puntuación de Poder (o de los Puntos de Confianza).' : ''].filter(Boolean).join(' ') };
+        desc: [descFicha(Object.assign({}, p, { tec: '', dis: '' })), diseno + '.', p.tipo === 'focalizado' ? 'Cuesta la magnitud del efecto (hasta ' + p.coste + '); nivel máximo ' + p.maximo + '.' : '', p.tipo === 'ritual' ? 'Al usarlo resta su coste de la Puntuación de Poder (o de los Puntos de Confianza).' : ''].filter(Boolean).join(' ') };
     });
     const est = R.ESTACIONES.find(e => e[0] === cr.estacion) || R.ESTACIONES[0];
     return { origen: 'reglas', nombre: limpio(cr.nombre), concepto: limpio(cr.concepto), tam: K.tam, car: K.car,

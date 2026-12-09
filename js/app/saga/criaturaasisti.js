@@ -8,7 +8,7 @@ import { field, sel, toast } from './core.js';
 import { sgn } from './rules.js';
 import { ARMAS_NOMBRES, ataqueNatural, EJEMPLOS_TAMANO } from './bestiarioregla.js';
 import { heridasTxt } from './criaturas.js';
-import { AYUDA_HAB, AYUDA_HZ, AYUDA_VD, bloqueHab, bloqueVD, botonesPoderHz, comoPj, conNombres, cuadroReglas, efectosHab, puntosLista, lineaDato, lineaPuntos, lineaVD, textoHz } from './criaturaelige.js';
+import { AYUDA_HAB, AYUDA_HZ, AYUDA_VD, bloqueHab, bloqueVD, botonesPoderHz, cabeceraPoder, comoPj, conNombres, cuadroReglas, descFicha, efectosHab, filaPoder, numeroP, puntosLista, lineaDato, lineaPuntos, lineaVD } from './criaturaelige.js';
 import * as I from './criaturareglai.js';
 
 const ABR = { Inteligencia: 'Int', Percepción: 'Per', Presencia: 'Pre', Comunicación: 'Com', Fuerza: 'Fue', Vitalidad: 'Vit', Destreza: 'Des', Rapidez: 'Rap' };
@@ -109,13 +109,13 @@ export function reinoI(ctx) {
       fan ? nota('Un fantasma infernal no tiene Coagulación ni cuerpo: no tiene Características físicas, Tamaño, Aguante, Fatiga ni heridas.')
         : bloque('Características físicas (tantos puntos como su Poder Infernal)', [
           h('div', { class: 'fld-row' }, I.FISICAS.map(k => lab(ABR[k], numero(() => cr.car[k] || 0, v => { cr.car[k] = v; }, k, 4, { min: '-15', max: '20' })))),
-          lab('Puntos de más (Características mejoradas: +3 cada una)', numero(() => cr.extraFis, v => { cr.extraFis = v; }, 'Puntos de más para las físicas', 4, { min: '0' })),
+          lab('Puntos de más', numero(() => cr.extraFis, v => { cr.extraFis = v; }, 'Puntos de más para las físicas', 4, { min: '0' })),
           vivo(K => 'Gastados ' + K.ptsFis + ' de ' + K.presFis + '. Ninguna baja de (Poder / 5) − 10 = ' + sgn(K.minimo) + '; no hay máximo.'),
           nota('Los demonios están atados a su intelecto y suelen tener las físicas más altas que las mentales, tanto más cuanto más poderosos. Cuestan como en el libro básico (+1 = 1, +2 = 3, +3 = 6) y por encima de +3 con la tabla de avance de las Artes; las negativas dan esos mismos puntos. No hace falta ninguna Virtud ni Defecto para pasar de ±5.'),
           mini(['Puntuación', 'Puntos'], [['±1, ±2, ±3', '1, 3, 6']].concat(I.TABLA_CAR_I.map(([v, p]) => ['±' + v, p])), 'Coste de una Característica')]),
       bloque('Características mentales (hasta 7 puntos)', [
         h('div', { class: 'fld-row' }, I.MENTALES.map(k => lab(ABR[k], numero(() => cr.car[k] || 0, v => { cr.car[k] = v; }, k, 4, { min: '-5', max: '5' })))),
-        lab('Puntos de más (los demonios muy poderosos tienen más de 7; Características mejoradas: +3)', numero(() => cr.extraMen, v => { cr.extraMen = v; }, 'Puntos de más para las mentales', 4, { min: '0' })),
+        lab('Puntos de más (los demonios muy poderosos tienen más de 7; los de Mejores Características se suman solos)', numero(() => cr.extraMen, v => { cr.extraMen = v; }, 'Puntos de más para las mentales', 4, { min: '0' })),
         vivo(K => 'Gastados ' + K.ptsMen + ' de hasta ' + K.presMen + ', como en el libro básico (entre −3 y +3).')]),
       fan ? null : tamano('El de su cuerpo, que no va con su poder sino con su papel al corromper o atormentar (0 es un humano adulto); no cambia sus Características.'),
       sig('rasgos')].filter(Boolean));
@@ -192,9 +192,14 @@ export function reinoI(ctx) {
     if (orden.k === 'embaucadores') opciones.push(h('div', { class: 'fld-row', style: 'flex-wrap:wrap' }, I.IMITAR_I.map(x => h('label', { class: 'fh' }, [h('input', { type: 'checkbox', checked: cr.imitar.includes(x[0]), onchange: ev => { cr.imitar = cr.imitar.filter(y => y !== x[0]); if (ev.target.checked) cr.imitar.push(x[0]); sucio(); show('poderes'); } }), ' ' + x[1] + ' (' + x[0] + ')']))));
     if (orden.k === 'aereas') opciones.push(lab('Forma de su Dominio de los elementos', lista([['', 'Elige…']].concat(I.ELEMENTOS_I.map(f => [f, f])), () => cr.elemento, v => { cr.elemento = v; }, 'Forma del Dominio de los elementos', true)));
     const deb = I.debilidadDe(cr.debil.k);
-    const [pCuerpo, pMas] = filas(cr.poderes, { n: '', coste: 1, ini: 0, forma: '', desc: '' }, [['n', 'Nombre del poder', 't', 14], ['coste', 'Coste', 'n', 4.5], ['ini', 'Ini', 'n', 4.5],
-      ['forma', 'Forma', 's', 0, [['', 'Forma…']].concat(ARTS_F.map(f => [f, f]))], ['desc', 'Qué hace', 't', 24]],
-      x => vivo(K => (limpio(x.n) ? 'Penetración ' + pen(K.poder - 5 * Math.max(0, Math.trunc(nv(x.coste))) + K.penetracion) : ''), 'span'));
+    const nuevoP = () => ({ n: '', coste: 1, ini: 0, tec: '', forma: '', nivel: 0, alc: '', dur: '', obj: '', desc: '' });
+    const pCuerpo = h('div');
+    const dibP = () => pCuerpo.replaceChildren(...(cr.poderes.length ? [cabeceraPoder('Coste', 'Iniciativa')] : []), ...cr.poderes.map((x, i) => filaPoder(x, {
+      cambia: marca, quita: () => { cr.poderes.splice(i, 1); sucio(); dibP(); refresca(); },
+      chico: ['Coste', numeroP(() => x.coste, v => { x.coste = v; }, 'Coste', marca)], ancho: ['Iniciativa', numeroP(() => x.ini, v => { x.ini = v; }, 'Iniciativa', marca)],
+      calc: vivo(K => (limpio(x.n) ? 'Penetración ' + pen(K.poder - 5 * Math.max(0, Math.trunc(nv(x.coste))) + K.penetracion) + '.' : '')) })));
+    dibP();
+    const pMas = h('button', { type: 'button', class: 'lnk', onclick: () => { cr.poderes.push(nuevoP()); sucio(); dibP(); refresca(); } }, '+ Añadir un poder');
     return h('div', null, [
       bloque('Los poderes de todos los demonios y los de su orden' + (fan ? ' (sin los que piden cuerpo)' : ''), [...fijos, ...opciones,
         fan ? nota('Un fantasma infernal no tiene Coagulación ni los poderes de su orden que necesitan un cuerpo.') : null]),
@@ -203,9 +208,9 @@ export function reinoI(ctx) {
         nota('Quien tenga Conocimiento Infernal y haya estudiado algo sobre este demonio puede saber su debilidad con Inteligencia + Conocimiento Infernal contra 9 + Poder / 5 (−3 si es de una familia, que comparten debilidad).'),
         pista('Las debilidades de todos los demonios', I.DEBIL_TODOS)]),
       bloque('Otros poderes', [pCuerpo, pMas,
-        botonesPoderHz({ lista: cr.poderes, cambia: () => { sucio(); show(); }, aMano: () => { cr.poderes.push({ n: '', coste: 1, ini: 0, forma: '', desc: '' }); sucio(); show(); },
+        botonesPoderHz({ lista: cr.poderes, cambia: () => { sucio(); dibP(); refresca(); }, aMano: () => { cr.poderes.push(nuevoP()); sucio(); dibP(); refresca(); },
           // como Imitar la obra de los magos: 1 punto por magnitud
-          aPoder: hz => ({ n: hz.n, nivel: hz.nivel === '' ? 0 : hz.nivel, coste: Math.ceil(Math.max(0, Number(hz.nivel) || 0) / 5), ini: I.PODERES_I.imitar.ini, forma: hz.forma, desc: hz.dis + '. ' + textoHz(hz) }) }),
+          aPoder: hz => ({ coste: Math.ceil(Math.max(0, Number(hz.nivel) || 0) / 5), ini: I.PODERES_I.imitar.ini }) }),
         nota(AYUDA_HZ + ' Un poder hecho así empieza costando 1 punto por magnitud, con Iniciativa ' + sgn(I.PODERES_I.imitar.ini) + ', como Imitar la obra de los magos: cámbialo si el narrador decide otra cosa.'),
         nota('El libro no da una fórmula para el coste y la Iniciativa de los poderes propios de cada demonio: los pone el narrador. Como referencia, los que imitan hechizos cuestan 1 punto por magnitud (Imitar la obra de los magos, Dominio de los elementos), y los demonios del libro tienen poderes de 0 a 10 puntos. Penetración = Poder − 5 × coste + Penetración.')]),
       sig('final')]);
@@ -213,22 +218,17 @@ export function reinoI(ctx) {
   function pPoderesBestia() {
     const caja = h('div');
     // un poder nuevo: Mayor mientras queden Virtudes de Poder Infernal Mayor sin poder
-    const nuevoB = () => { const K = ctx.K(); return { n: '', tipo: K.mayores > K.poderes.filter(p => p.tipo === 'mayor').length ? 'mayor' : 'menor', nivel: 5, coste: 0, forma: '', desc: '' }; };
+    const nuevoB = () => { const K = ctx.K(); return { n: '', tipo: K.mayores > K.poderes.filter(p => p.tipo === 'mayor').length ? 'mayor' : 'menor', nivel: 5, coste: 0, tec: '', forma: '', alc: '', dur: '', obj: '', desc: '' }; };
     const dib = () => {
-      caja.replaceChildren(...cr.bpod.map((p, i) => h('div', { class: 'cr-card' }, [
-        h('div', { class: 'rep-row' }, [texto(() => p.n, v => { p.n = v; }, 'Nombre del poder', 14),
-          sel([['mayor', 'Poder Infernal Mayor'], ['menor', 'Poder Infernal Menor']], p.tipo === 'menor' ? 'menor' : 'mayor', v => { p.tipo = v; sucio(); dib(); refresca(); }, { 'aria-label': 'Tipo de poder' }),
-          lab('Nivel', numero(() => p.nivel, v => { p.nivel = v; }, 'Nivel del efecto', 4.5)),
-          p.tipo === 'menor' ? lab('Coste', numero(() => p.coste, v => { p.coste = v; }, 'Coste (0 a 2)', 4, { min: '0', max: '2' })) : null,
-          sel([['', 'Forma…']].concat(ARTS_F.map(f => [f, f])), p.forma || '', v => { p.forma = v; marca(); }, { 'aria-label': 'Forma del poder' }),
-          h('button', { type: 'button', class: 'x', 'aria-label': 'Quitar el poder', onclick: () => { cr.bpod.splice(i, 1); sucio(); dib(); refresca(); } }, '×')].filter(Boolean)),
-        vivo(K => {
+      caja.replaceChildren(...(cr.bpod.length ? [cabeceraPoder('Coste', 'Tipo')] : [nota('Todavía ningún poder.')]), ...cr.bpod.map((p, i) => filaPoder(p, {
+        cambia: marca, quita: () => { cr.bpod.splice(i, 1); sucio(); dib(); refresca(); },
+        chico: ['Coste', p.tipo === 'menor' ? numeroP(() => p.coste, v => { p.coste = v; }, 'Coste (0 a 2)', marca) : h('span', { text: 'magnitud' })],
+        ancho: ['Tipo', sel([['mayor', 'Poder Infernal Mayor'], ['menor', 'Poder Infernal Menor']], p.tipo === 'menor' ? 'menor' : 'mayor', v => { p.tipo = v; sucio(); dib(); refresca(); }, { 'aria-label': 'Tipo de poder' })],
+        calc: vivo(K => {
           const r = K.poderes[i];
           if (!r) return '';
           return 'Nivel ' + r.nivel + ' (magnitud ' + r.mag + ') · coste ' + r.coste + ' · Iniciativa ' + sgn(r.ini) + (r.tipo === 'mayor' ? ' (Rapidez + magnitud) · Penetración ' + pen(r.pen) : ' (su magnitud) · sin Penetración') + '.';
-        }),
-        area(() => p.desc, v => { p.desc = v; }, 'Qué hace (Método y Poder del maleficio; Alcance, Duración, Objetivo)')])));
-      if (!cr.bpod.length) caja.appendChild(nota('Todavía ningún poder.'));
+        }) })));
     };
     dib();
     return h('div', null, [
@@ -236,7 +236,7 @@ export function reinoI(ctx) {
       caja,
       h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => { cr.bpod.push(Object.assign(nuevoB(), { nivel: 5 })); sucio(); dib(); refresca(); } }, 'Añadir un poder')]),
       botonesPoderHz({ lista: cr.bpod, cambia: () => { sucio(); dib(); refresca(); }, aMano: () => { cr.bpod.push(Object.assign(nuevoB(), { nivel: 5 })); sucio(); dib(); refresca(); },
-        cap: () => ctx.K().poder + 10, aPoder: hz => Object.assign(nuevoB(), { n: hz.n, nivel: hz.nivel === '' ? 5 : hz.nivel, forma: hz.forma, desc: hz.dis + '. ' + textoHz(hz) }) }),
+        cap: () => ctx.K().poder + 10, aPoder: () => nuevoB() }),
       nota(AYUDA_HZ + ' Los Mayores llegan hasta nivel Poder Infernal + 10, y los Menores hasta su Poder Infernal.'),
       nota('Mayor: para poderes que tienen que superar una Resistencia Mágica; suele costar su magnitud y tener Iniciativa Rapidez + magnitud. Menor: constante o activado, sin Penetración; cuesta de 0 a 2 y tiene Iniciativa igual a su magnitud; si es constante o pide concentración, ajusta su nivel. El nivel sale de las guías de los maleficios (cap. X; en Ayudas de juego, «Guías de maleficios»).'),
       sig('final')]);
@@ -283,7 +283,7 @@ export function reinoI(ctx) {
       if (limpio(cr.delAnimal)) partes.push('Del animal: ' + limpio(cr.delAnimal).replace(/\.$/, '') + '.');
       partes.push('Presencia −6, pero cuenta como +6 para asustar o intimidar. No reacciona mal ante El Don.');
       poderes = K.poderes.filter(p => limpio(p.n)).map(p => ({ n: p.n, coste: p.coste, ini: p.ini, forma: p.forma || forma,
-        desc: [p.desc, (p.tipo === 'mayor' ? 'Poder Infernal Mayor' : 'Poder Infernal Menor, sin Penetración') + ', nivel ' + p.nivel + '.'].filter(Boolean).join(' ') }));
+        desc: [descFicha(p), (p.tipo === 'mayor' ? 'Poder Infernal Mayor' : 'Poder Infernal Menor, sin Penetración') + ', nivel ' + p.nivel + '.'].filter(Boolean).join(' ') }));
     } else {
       partes.push((K.fantasma ? 'Fantasma infernal' : 'Demonio') + ' de la orden de los ' + K.orden.n + (K.rango[0] ? ', ' + K.rango[1].toLowerCase() + ' de su orden' : '') + '. Jerarquía ' + K.jerarquia + '.');
       if (K.lista.length) partes.push('Virtudes y Defectos: ' + K.lista.map(x => x.n).join(', ') + '.');
@@ -292,7 +292,7 @@ export function reinoI(ctx) {
       if (K.fantasma) partes.push('Sin cuerpo: no tiene Características físicas, Tamaño, Aguante, Fatiga ni heridas.');
       if (limpio(cr.nombreVerdadero)) partes.push('Nombre verdadero: ' + limpio(cr.nombreVerdadero) + '.');
       poderes = K.poderes.filter(p => limpio(p.n)).map(p => ({ n: p.n, coste: p.coste, ini: p.ini == null ? 0 : p.ini, forma: p.forma || forma,
-        desc: [(p.costeTxt ? 'Coste: ' + p.costeTxt + '.' : ''), p.ini == null ? 'Constante.' : '', p.desc].filter(Boolean).join(' ') }));
+        desc: [(p.costeTxt ? 'Coste: ' + p.costeTxt + '.' : ''), p.ini == null ? 'Constante.' : '', descFicha(p)].filter(Boolean).join(' ') }));
     }
     partes.push('Reinos de Poder: Infernal. ' + K.rec.txt);
     const c = { reino: 'infernal', poder: K.poder, forma: forma, animal: K.clase === 'bestia', edad: '', confianza: K.confianza, ferocidad: K.ferocidad || '',

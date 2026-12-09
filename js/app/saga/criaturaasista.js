@@ -9,7 +9,8 @@ import { field } from './core.js';
 import { sgn } from './rules.js';
 import { heridasTxt } from './criaturas.js';
 import * as G from './bestiarioregla.js';
-import { AYUDA_VD, bloqueVD, comoPj, lineaDato, lineaVD } from './criaturaelige.js';
+import { AYUDA_HAB, AYUDA_VD, bloqueHab, bloqueVD, comoPj, efectosHab, lineaDato, lineaVD } from './criaturaelige.js';
+import { habilidadesPx } from './criaturaregla.js';
 
 const ABR = { Inteligencia: 'Ast', Percepción: 'Per', Presencia: 'Pre', Comunicación: 'Com', Fuerza: 'Fue', Vitalidad: 'Vit', Destreza: 'Des', Rapidez: 'Rap' };
 const nota = t => h('p', { class: 'fh', text: t });
@@ -44,8 +45,10 @@ export function calculaA(cr) {
   CHARS.forEach(k => { base[k] = Math.trunc(nv((cr.car || {})[k])); });
   base.Fuerza += 2 * dTam; base.Rapidez -= dTam;
   // Pelea: la suya, o la de una fila de Habilidades con ese nombre
+  // (las Habilidades van por PX, como las de un personaje; las de antes, por su nivel)
+  const H = habilidadesPx(cr.hab, efectosHab(cr));
   const filaPelea = (cr.hab || []).find(x => limpio(x.n).toLowerCase() === 'pelea');
-  const pelea = Math.max(Math.trunc(nv(cr.pelea)), filaPelea ? Math.trunc(nv(filaPelea.v)) : 0);
+  const pelea = Math.max(Math.trunc(nv(cr.pelea)), filaPelea ? H.nivelDe(filaPelea) : 0);
   const B = G.construyeBestia({ car: base, cualidades: veces, armas: cr.armas || [], pelea: pelea, duro: cr.duro, fatiga: cr.fatiga });
   const car = B.car;
   // las demás armas naturales (coz, pico, cornamenta…): como las del libro, sobre la Rapidez, la Destreza + Pelea y la Fuerza
@@ -56,7 +59,7 @@ export function calculaA(cr) {
   // Habilidades: las de sus Cualidades y las suyas; si coinciden, la más alta (como dice el libro)
   const habilidades = B.habilidades.map(x => Object.assign({}, x));
   (cr.hab || []).forEach(x => {
-    const n = limpio(x.n), v = Math.trunc(nv(x.v));
+    const n = limpio(x.n), v = n ? H.nivelDe(x) : 0;
     if (!n || n.toLowerCase() === 'pelea') return;
     const o = habilidades.find(y => y.n.toLowerCase() === n.toLowerCase());
     if (o) { if (v > o.v) { o.v = v; if (limpio(x.esp)) o.esp = limpio(x.esp); } } else if (v > 0) habilidades.push({ n: n, v: v, esp: limpio(x.esp) });
@@ -155,12 +158,11 @@ export function reinoA(ctx) {
 
   /* ---------------------------------------------------------------- 5. Habilidades y toques finales */
   function pFinal() {
-    const [hCuerpo, hMas] = filas(cr.hab, { n: '', v: 0, esp: '' }, [['n', 'Atletismo, Sigilo, Cazar…', 't', 14], ['v', 'Nivel', 'n', 4], ['esp', 'especialidad', 't', 12]]);
     const [rCuerpo, rMas] = filas(cr.rasgos, { n: '', v: 2 }, [['n', 'Leal, Feroz, Asustadizo…', 't', 14], ['v', 'Valor', 'n', 4]]);
     return h('div', null, [
       bloque('Habilidades', [vivo(K => (K.habilidades.length ? [h('b', { text: 'Tiene: ' }), K.habilidades.map(x => x.n + ' ' + x.v + (x.esp ? ' (' + x.esp + ')' : '')).join(', ') + '.'] : 'Todavía sin Habilidades.')),
-        nota('Las de sus Cualidades salen solas. Añade las de su especie con su nivel (los animales del libro no las compran con experiencia); si una ya la da una Cualidad, cuenta la más alta.'),
-        hCuerpo, hMas]),
+        nota('Las de sus Cualidades salen solas. Añade las de su especie con sus PX (los animales del libro no las compran con experiencia: pon los PX de su nivel); si una ya la da una Cualidad, cuenta la más alta. ' + AYUDA_HAB),
+        ...bloqueHab({ lista: cr.hab, cambio: ctx.marca, pj: () => comoPj(cr), fx: () => efectosHab(cr), libre: true })]),
       bloque('Ferocidad', [ctx.casilla('Tiene la Virtud Ferocidad (menor, solo animales)', () => cr.feroz, v => { cr.feroz = v; if (v && !nv(cr.conf)) { cr.conf = 1; cr.confPts = 3; } }, true),
         cr.feroz ? texto(() => cr.ferozCuando, v => { cr.ferozCuando = v; }, 'Cuándo: al defender su madriguera, acorralado…', 24) : null,
         cr.feroz ? h('div', { class: 'fld-row' }, [lab('Puntuación de Confianza', numero(() => cr.conf, v => { cr.conf = v; }, 'Puntuación de Confianza', 4, { min: '0' })),

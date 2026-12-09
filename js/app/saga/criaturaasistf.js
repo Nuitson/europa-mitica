@@ -8,8 +8,7 @@ import { field, sel, toast } from './core.js';
 import { sgn } from './rules.js';
 import { ARMAS_NOMBRES, ataqueNatural, EJEMPLOS_TAMANO } from './bestiarioregla.js';
 import { heridasTxt } from './criaturas.js';
-import { costeHab } from './criaturaregla.js';
-import { AYUDA_HZ, AYUDA_VD, bloqueVD, botonesPoderHz, comoPj, conNombres, cuadroReglas, tipoFila, lineaDato, lineaPuntos, lineaVD, textoHz } from './criaturaelige.js';
+import { AYUDA_HAB, AYUDA_HZ, AYUDA_VD, bloqueHab, bloqueVD, botonesPoderHz, cabeceraPoder, comoPj, conNombres, cuadroReglas, descFicha, efectosHab, disenoP, filaPoder, tipoFila, lineaDato, lineaPuntos, lineaVD } from './criaturaelige.js';
 import { vdFx } from '../creation/rules.js';
 import * as F from './criaturareglaf.js';
 import { PODERES_F, TABUES_F, TEXTOS_F, VD_F } from './criaturadatosf.js';
@@ -38,7 +37,7 @@ const bloqueoF = e => (vdFx(e, e.clase) === 'don' ? 'Un ser feérico no puede te
 
 export function reinoF(ctx) {
   const { cr, vivo, marca, numero, texto, area, lab, bloque, lista, casilla, filas, sig, refresca, sucio, registra } = ctx;
-  const calcula = c => F.calculaF(conNombres(c), CHARS, VD_F);
+  const calcula = c => F.calculaF(conNombres(c), CHARS, VD_F, efectosHab(c));
   const abr = k => (k === 'Inteligencia' && !cr.intel ? 'Ast' : ABR[k]);
   const pista = (t, l) => h('details', null, [h('summary', null, t)].concat(parrafos(l)));
 
@@ -63,7 +62,7 @@ export function reinoF(ctx) {
         ...parrafos(texto1(cog[1])), pista('Qué es la cognición', TEXTOS_F.cognicion)]),
       bloque(humano ? 'Características (7 puntos, como en el libro básico: +1 cuesta 1, +2 cuesta 3, +3 cuesta 6; las negativas dan esos puntos; entre −3 y +3)' : 'Características (las del animal)', [
         h('div', { class: 'fld-row' }, CHARS.map(k => lab(abr(k), numero(() => cr.car[k] || 0, v => { cr.car[k] = v; }, k, 4, { min: '-9', max: '9' })))),
-        humano ? lab('Puntos de más por Virtudes (Características Mejoradas: +3)', numero(() => cr.extraCar, v => { cr.extraCar = v; }, 'Puntos de más por Virtudes', 4, { min: '0' })) : null,
+        humano ? lab('Otros puntos de más (los de Mejores Características se suman solos)', numero(() => cr.extraCar, v => { cr.extraCar = v; }, 'Puntos de más por Virtudes', 4, { min: '0' })) : null,
         vivo(K => (K.humano ? 'Gastados ' + K.ptsCar + ' de ' + K.presCar + '. ' : '') + 'Con el Tamaño: ' + CHARS.map(k => abr(k) + ' ' + sgn(K.car[k])).join(', ') + ' (Tamaño ' + sgn(K.tam) + ').')]),
       bloque('Tamaño', [numero(() => cr.tam, v => { cr.tam = v; }, 'Tamaño', 4.5),
         humano ? nota('Un humanoide elige su Tamaño y coge lo que pide (las Virtudes y Defectos cuentan en el equilibrio); desde ±2 suma dos veces el Tamaño a la Fuerza y lo resta de la Rapidez. Fuera de +2 a −3 cuesta encajarlos en una saga.') : nota('El del animal (ya cuenta en sus Características). Ejemplos: ' + EJEMPLOS_TAMANO.map(x => x[0] + ' ' + String(x[1]).toLowerCase()).join(', ') + '.'),
@@ -153,7 +152,6 @@ export function reinoF(ctx) {
 
   /* ---------------------------------------------------------------- 3. Simulaciones */
   function pSimulaciones() {
-    const [cuerpo, mas] = filas(cr.sim, { n: '', v: 1, esp: '' }, [['n', 'Atención, Encanto, Lenguaje Feérico…', 't', 16], ['v', 'Nivel', 'n', 4.5], ['esp', 'especialidad', 't', 12]], x => vivo(() => (limpio(x.n) ? costeHab(x.v) + ' px' : ''), 'span'));
     const rit = F.RITMOS_F.find(x => x[0] === cr.ritmo) || F.RITMOS_F[0];
     return h('div', null, [
       nota('Los seres feéricos no tienen Habilidades sino Simulaciones: imitan con su glamour lo que hacen los humanos. Se compran como la experiencia de las Habilidades (5 puntos el nivel 1, 15 el 2, 30 el 3, 50 el 4…) y no necesitan Virtudes; si su forma tiene Habilidades propias, se compran primero.'),
@@ -161,7 +159,7 @@ export function reinoF(ctx) {
         ...parrafos(texto1(rit[0]))]),
       lab('Edad media de los magi de la saga', numero(() => cr.edad, v => { cr.edad = v; }, 'Edad media de los magi', 4.5, { min: '5' })),
       vivo(K => [h('b', { text: 'Puntos de Simulación: ' + K.ptsSim }), ' = ' + K.mult + ' × (' + Math.trunc(nv(cr.edad)) + ' − 5) + 120' + (K.vf.some(x => x.k === 'Recién Nacido') ? ' − 50 por cada Recién Nacido' : '') + '; gastados ' + K.simGasto + '. Con magi de 21 años y el multiplicador 15, 360.']),
-      bloque('Simulaciones', [cuerpo, mas]),
+      bloque('Simulaciones', [nota(AYUDA_HAB), ...bloqueHab({ lista: cr.sim, cambio: marca, pj: () => Object.assign(comoPj(cr), { hab: cr.sim }), fx: () => efectosHab(cr), libre: true })]),
       nota('Pelea da los ataques de sus armas naturales. La Simulación de Penetración se suma a la Penetración de todos sus poderes. Atención con Visión Feérica, Lenguaje Feérico si tiene esa Virtud, Encanto, Engañar, Sigilo… Las de un personaje no jugador no tienen tope.'),
       sig('poderes')]);
   }
@@ -170,35 +168,28 @@ export function reinoF(ctx) {
   function pPoderes() {
     const caja = h('div');
     const dib = () => {
-      caja.replaceChildren(...cr.poderes.map((p, i) => {
+      caja.replaceChildren(...(cr.poderes.length ? [cabeceraPoder('Const.', 'Tipo')] : [nota('Todavía ningún poder.')]), ...cr.poderes.map((p, i) => {
         const t = F.TIPOS_PODER_F[p.tipo] ? p.tipo : 'mayor';
-        return h('div', { class: 'cr-card' }, [
-          h('div', { class: 'rep-row' }, [texto(() => p.n, v => { p.n = v; }, 'Nombre del poder', 14),
-            sel(F.TIPOS_PODER_F_ORDEN.map(x => [x, F.TIPOS_PODER_F[x].n]), t, v => { p.tipo = v; sucio(); dib(); refresca(); }, { 'aria-label': 'Tipo de poder' }),
-            lab('Nivel', numero(() => p.nivel, v => { p.nivel = v; }, 'Nivel del efecto', 4.5)),
-            ['mayor', 'menor', 'personal'].includes(t) ? h('label', { class: 'fh' }, [h('input', { type: 'checkbox', checked: !!p.cons, onchange: ev => { p.cons = ev.target.checked; marca(); } }), ' constante (+1 magnitud)']) : null,
-            sel([['', 'Forma…']].concat(ARTS_F.map(f => [f, f])), p.forma || '', v => { p.forma = v; marca(); }, { 'aria-label': 'Forma del poder' }),
-            h('button', { type: 'button', class: 'x', 'aria-label': 'Quitar el poder', onclick: () => { cr.poderes.splice(i, 1); sucio(); dib(); refresca(); } }, '×')].filter(Boolean)),
-          h('div', { class: 'rep-row' }, [lab('Puntos Intrincados: +Iniciativa', numero(() => p.mIni, v => { p.mIni = v; }, 'Puntos Intrincados en Iniciativa', 4)),
-            t === 'focus' ? lab('+5 al nivel máximo', numero(() => p.mFoc, v => { p.mFoc = v; }, 'Puntos Intrincados en nivel máximo', 4)) : lab('−coste', numero(() => p.mCoste, v => { p.mCoste = v; }, 'Puntos Intrincados en coste', 4))]),
-          vivo(K => {
+        return filaPoder(p, { cambia: marca, quita: () => { cr.poderes.splice(i, 1); sucio(); dib(); refresca(); },
+          chico: ['Const.', ['mayor', 'menor', 'personal'].includes(t) ? h('input', { type: 'checkbox', checked: !!p.cons, title: 'Constante: duración Solar, se activa solo al amanecer y al anochecer (+1 magnitud)', 'aria-label': 'Constante (+1 magnitud)', onchange: ev => { p.cons = ev.target.checked; marca(); } }) : h('span', { text: '—' })],
+          ancho: ['Tipo', sel(F.TIPOS_PODER_F_ORDEN.map(x => [x, F.TIPOS_PODER_F[x].n]), t, v => { p.tipo = v; sucio(); dib(); refresca(); }, { 'aria-label': 'Tipo de poder' })],
+          extra: [h('div', { class: 'rep-row' }, [lab('Puntos Intrincados: +Iniciativa', numero(() => p.mIni, v => { p.mIni = v; }, 'Puntos Intrincados en Iniciativa', 4)),
+            t === 'focus' ? lab('+5 al nivel máximo', numero(() => p.mFoc, v => { p.mFoc = v; }, 'Puntos Intrincados en nivel máximo', 4)) : lab('−coste', numero(() => p.mCoste, v => { p.mCoste = v; }, 'Puntos Intrincados en coste', 4))])],
+          calc: vivo(K => {
             const r = K.poderes[i];
             if (!r) return '';
             return 'Nivel ' + r.niveles + ' (magnitud ' + r.mag + ') · ' + (r.tipo === 'focus' ? 'coste: la magnitud del efecto (hasta ' + r.coste + '), nivel máximo ' + r.maximo
               : 'coste ' + r.coste + (r.coste !== r.base ? ' (' + r.base + ' sin Puntos Intrincados)' : '')) + ' · Iniciativa ' + sgn(r.ini) + ' · Penetración ' + (r.pen < 0 ? '−' + Math.abs(r.pen) : r.pen) +
               (r.tipo === 'ritual' ? ' · al usarlo resta ' + r.coste + ' de la Puntuación de Poder (vuelve muy despacio)' : '') + '.';
-          }),
-          texto(() => p.dis, v => { p.dis = v; }, 'Diseño: Coste 20 niveles (Base 10 +2 Voz)', 26),
-          area(() => p.desc, v => { p.desc = v; }, 'Qué hace: Alcance, Duración, Objetivo y efecto')]);
+          }) });
       }));
-      if (!cr.poderes.length) caja.appendChild(nota('Todavía ningún poder.'));
     };
     dib();
-    const aMano = () => { cr.poderes.push({ n: '', tipo: F.TIPOS_PODER_F_ORDEN.find(t => ctx.K().nivelesDe[t]) || 'mayor', nivel: 10, cons: false, mIni: 0, mCoste: 0, mFoc: 0, forma: '', dis: '', desc: '' }); sucio(); dib(); refresca(); };
+    const aMano = () => { cr.poderes.push({ n: '', tipo: F.TIPOS_PODER_F_ORDEN.find(t => ctx.K().nivelesDe[t]) || 'mayor', nivel: 10, cons: false, mIni: 0, mCoste: 0, mFoc: 0, tec: '', forma: '', alc: '', dur: '', obj: '', desc: '' }); sucio(); dib(); refresca(); };
     /* un hechizo como poder: un efecto ritual es un Poder Ritual; uno de Alcance Personal, Personal si tiene esa Virtud; los demás, Mayor o Menor
        (o Focus en Poder, si es el único que tiene) */
-    const aPoder = hz => { const K = ctx.K(); return { n: hz.n, tipo: hz.rit ? 'ritual' : hz.alc === 'Personal' && K.nivelesDe.personal ? 'personal' : ['mayor', 'menor', 'focus'].find(t => K.nivelesDe[t]) || 'mayor',
-      nivel: hz.nivel === '' ? 0 : hz.nivel, cons: false, mIni: 0, mCoste: 0, mFoc: 0, forma: hz.forma, dis: hz.dis, desc: textoHz(hz) }; };
+    const aPoder = hz => { const K = ctx.K(); return { tipo: hz.rit ? 'ritual' : hz.alc === 'Personal' && K.nivelesDe.personal ? 'personal' : ['mayor', 'menor', 'focus'].find(t => K.nivelesDe[t]) || 'mayor',
+      cons: false, mIni: 0, mCoste: 0, mFoc: 0 }; };
     const SEC = [['ritual', 'Poderes Rituales'], ['mayor', 'Poderes Mayores y Menores (diseñados como Mayores)'], ['focus', 'Focus en Poder'], ['personal', 'Poderes Personales']];
     const catalogo = h('details', { class: 'cr-card' }, [h('summary', null, [h('b', { text: 'Catálogo de poderes feéricos (del libro)' })]),
       ...SEC.map(([s, tit]) => h('details', null, [h('summary', null, [h('b', { text: tit })]), s === 'mayor' ? nota(TEXTOS_F.mayoresmenores) : s === 'focus' ? nota(TEXTOS_F.focus) : s === 'personal' ? nota(TEXTOS_F.personales) : null,
@@ -274,9 +265,9 @@ export function reinoF(ctx) {
     if (K.lugar != null) partes.push('Poder ' + K.lugar + ' en su Tiempo o Lugar de Poder.');
     partes.push(K.rec.txt);
     const poderes = K.poderes.filter(p => limpio(p.n)).map(p => {
-      const T = F.TIPOS_PODER_F[p.tipo], dis = limpio(p.dis);
+      const T = F.TIPOS_PODER_F[p.tipo], dis = disenoP(p);
       return { n: limpio(p.n), coste: p.coste, ini: p.ini, forma: p.forma || forma,
-        desc: [limpio(p.desc), (dis ? dis + '. ' : '') + T.n + ' de nivel ' + p.niveles + (p.cons ? ', constante' : '') + '.', p.tipo === 'focus' ? 'Cuesta la magnitud del efecto (hasta ' + p.coste + '); nivel máximo ' + p.maximo + '.' : '', p.tipo === 'ritual' ? 'Al usarlo resta su coste de la Puntuación de Poder.' : ''].filter(Boolean).join(' ') };
+        desc: [descFicha(Object.assign({}, p, { tec: '', dis: '' })), (dis ? dis + '. ' : '') + T.n + ' de nivel ' + p.niveles + (p.cons ? ', constante' : '') + '.', p.tipo === 'focus' ? 'Cuesta la magnitud del efecto (hasta ' + p.coste + '); nivel máximo ' + p.maximo + '.' : '', p.tipo === 'ritual' ? 'Al usarlo resta su coste de la Puntuación de Poder.' : ''].filter(Boolean).join(' ') };
     });
     const repConf = K.vf.some(x => x.k === 'Reputación como Confianza') && Math.trunc(nv(cr.repMax)) > 0;
     return { origen: 'reglas', nombre: limpio(cr.nombre), concepto: limpio(cr.concepto), tam: K.tam, car: K.car,

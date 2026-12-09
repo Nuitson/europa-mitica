@@ -4,7 +4,7 @@
    (+1 por cada 10 o fracción) y las físicas del Manto se compran con los 7 puntos del libro básico (más en los ángeles muy poderosos).
    El libro no da reglas para crear otros seres divinos (como Lupersus): esos, con la ficha normal o una plantilla. Los pasos, en
    criaturaasistd.js. */
-import { fatigaM, habilidadesPx, puntosCar, visM } from './criaturaregla.js';
+import { fatigaM, habilidadesPx, puntosCarFx, visM } from './criaturaregla.js';
 
 const n = v => (isFinite(Number(v)) && v !== '' && v != null ? Number(v) : 0);
 const sg = v => (n(v) < 0 ? '−' + Math.abs(n(v)) : '+' + n(v));
@@ -118,10 +118,11 @@ export function calculaD(cr, CH, fx) {
   const mental = Math.ceil(poder / 10);
   MENTALES.forEach(k => { car[k] = mental; });
   FISICAS.forEach(k => { fis[k] = car[k]; });
-  const ptsFis = puntosCar(fis), presFis = PUNTOS_FISICOS + Math.trunc(n(cr.extraFis));
+  // Característica Notable o Mediocre no cuesta puntos; Mejores Características (o su Defecto) suma o resta 3 a las físicas, las de 7 puntos
+  const adj = (fx && fx.car) || {}, ptsFis = puntosCarFx(fis, adj), presFis = PUNTOS_FISICOS + Math.trunc(n(cr.extraFis)) + ((fx && fx.carPts) || 0);
   if (ptsFis > presFis) av.push('Las Características físicas de su Manto gastan ' + ptsFis + ' puntos y tiene ' + presFis + '.');
   else if (ptsFis < presFis) av.push((presFis - ptsFis === 1 ? 'Le queda 1 punto' : 'Le quedan ' + (presFis - ptsFis) + ' puntos') + ' de Características físicas por gastar.');
-  if (!n(cr.extraFis)) FISICAS.forEach(k => { if (Math.abs(fis[k]) > 3) av.push(k + ' ' + sg(fis[k]) + ': con los 7 puntos del libro básico van de −3 a +3; un ángel muy poderoso tiene más puntos (ponlos en «Puntos de más»).'); });
+  if (!n(cr.extraFis)) FISICAS.forEach(k => { if (Math.abs(fis[k] - (adj[k] || 0)) > 3) av.push(k + ' ' + sg(fis[k]) + ': con los 7 puntos del libro básico van de −3 a +3; un ángel muy poderoso tiene más puntos (ponlos en «Puntos de más»).'); });
   const tam = Math.trunc(n(cr.tam));
   // Rasgos: Amor a Dios +5, los del coro y los del oficio de Arcángel, y los suyos, sin nada pecaminoso
   const propios = (cr.rasgos || []).filter(r => limpio(r.n)).map(r => ({ n: limpio(r.n), v: Math.trunc(n(r.v)) }));
@@ -146,7 +147,7 @@ export function calculaD(cr, CH, fx) {
     if (!limpio(p.n)) return;
     const coste = Math.max(0, Math.trunc(n(p.coste)));
     if (coste > poder) av.push(limpio(p.n) + ': cuesta ' + coste + ' y su Reserva no pasa de su Poder Divino (' + poder + ').');
-    poderes.push({ n: limpio(p.n), coste: coste, costeTxt: '', ini: Math.trunc(n(p.ini)), forma: p.forma || '', desc: limpio(p.desc), fijo: false });
+    poderes.push(Object.assign({}, p, { n: limpio(p.n), coste: coste, costeTxt: '', ini: Math.trunc(n(p.ini)), forma: p.forma || '', desc: limpio(p.desc), fijo: false }));
   });
   poderes.forEach(p => { p.pen = (p.total ? poder : poder - 5 * p.coste) + penetracion; });
   // combate en el Manto, vis, Clarividencia
