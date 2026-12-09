@@ -16,7 +16,7 @@ import { calc, canWrite, curSeason, entriesOf, habLevel, numv, pjCar, sagaAura, 
 import { contabilidad, lsd, openTesEditor, tesMiniTable, writeEstado } from './seasons.js';
 import { labCalc, labData } from './laboratory.js';
 import { openCalculoAura } from './aura.js';
-import { calcSucesos, editSucesos, filasSucesos, limpiaSucesos, productividad, vistaPuntuacion, vistaSucesos } from './lealtad.js';
+import { calcDisciplina, TXT_DISCIPLINA, calcSucesos, editSucesos, filasSucesos, limpiaSucesos, productividad, vistaPuntuacion, vistaSucesos } from './lealtad.js';
 
 /* ---------- the inhabitants */
 // [key, name, kind for the points table]
@@ -112,6 +112,7 @@ function calcHab(f) {
   const suc = calcSucesos(hb);
   const puntos = base + modPts(m, 'cv') + modPts(m, 'equipo') + modPts(m, 'finanzas') + pension + espPts + familiaridad + otros + suc.total;
   return { por: por, ph: ph, poblacion: hb.personas.length - por.animales.n, hombres: hombres, mujeres: mujeres, fecundas: fecundas, sirvReq: sirvReq, transReq: transReq, grogReq: consejo.length,
+    disc: hb.disc && hb.disc.on ? (d => Object.assign(d, { pred: puntuacion(d.puntos) }))(calcDisciplina(hb, especialistas(hb, true))) : null,
     base: base, familiaridad: familiaridad, llegados: llegados.length, gente: gente.length, otros: otros, pension: pension, esp: esp, espPts: espPts, puntos: puntos, pred: puntuacion(puntos), consejo: consejo.length };
 }
 
@@ -230,6 +231,8 @@ function normalizaHojas(f) {
   if (!f.hab.mods.parte || typeof f.hab.mods.parte !== 'object') f.hab.mods.parte = {};
   f.hab.esp = Object.assign({}, f.hab.esp || {});
   ['sucesos', 'reps'].forEach(k => { if (!Array.isArray(f.hab[k])) f.hab[k] = []; });
+  f.hab.disc = f.hab.disc && typeof f.hab.disc === 'object' ? Object.assign({ on: false, otros: [] }, f.hab.disc) : { on: false, otros: [] };
+  if (!Array.isArray(f.hab.disc.otros)) f.hab.disc.otros = [];
   if (!Array.isArray(f.hab.personas)) f.hab.personas = [];
   f.aura = Object.assign(vacioAura(), f.aura || {});
   if (!Array.isArray(f.aura.hist)) f.aura.hist = [];
@@ -435,6 +438,9 @@ function viewHabitantes(content, f, can, editar) {
   content.appendChild(R.cols({ items: [[{ t: 'h3', x: 'Composición' }, { t: 'grid', head: ['Grupo', 'Personas', 'Puntos'], body: comp, cls: 'narrow' }],
     [{ t: 'h3', x: 'Lealtad' }, { t: 'grid', head: ['Concepto', 'Puntos', ''], body: leal, cls: 'narrow' }]] }));
   if (c.consejo) content.appendChild(vistaPuntuacion(c.pred));
+  if (c.disc) content.appendChild(h('details', { class: 'hj-g', open: true }, [h('summary', { text: 'Disciplina Predominante · ' + (c.disc.pred > 0 ? '+' : '') + c.disc.pred }),
+    grid(['Concepto', 'Puntos', ''], c.disc.filas.map(r => [r[0], String(r[1]), r[2]]).concat([['Puntos de disciplina', String(c.disc.puntos), ''], ['Disciplina Predominante', (c.disc.pred > 0 ? '+' : '') + c.disc.pred, 'modifica las tiradas de las obligaciones de los habitantes (la Atención de los grogs de guardia…)']]), 'narrow'),
+    h('p', { class: 'fh', text: TXT_DISCIPLINA })]));
   const vs = vistaSucesos(hb); if (vs) content.appendChild(vs);
   const tb = tablaDe(f), T = PTS_TABLA[tb];
   content.appendChild(h('p', { class: 'fh', text: 'Puntos de habitante de una alianza de ' + (tb === 'vo' ? 'Verano u Otoño' : 'Primavera o Invierno') + ': magus ' + T.magus[0] + ', compañero ' + T.comp[0] + ', especialista o artesano ' + T.esp[0]
@@ -620,6 +626,8 @@ function editHabitantes(f, guarda) {
   if (!Array.isArray(m.otros)) m.otros = [];
   if (!m.parte || typeof m.parte !== 'object') m.parte = {};
   if (!hb.esp || typeof hb.esp !== 'object') hb.esp = {};
+  if (!hb.disc || typeof hb.disc !== 'object') hb.disc = { on: false, otros: [] };
+  if (!Array.isArray(hb.disc.otros)) hb.disc.otros = [];
   const espBox = h('div');
   const pjs = Object.keys(S.pj || {}).filter(id => S.pj[id] && S.pj[id].nombre && S.pj[id].activo !== false).sort((a, b) => String(S.pj[a].nombre).localeCompare(String(S.pj[b].nombre), 'es'));
   const drawEsp = () => {
@@ -646,6 +654,9 @@ function editHabitantes(f, guarda) {
     h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: m.pension ? true : null, onchange: ev => { m.pension = ev.target.checked; } }), h('span', { text: 'La alianza paga una pensión a los retirados (la mitad del Salario hasta su fallecimiento; es acumulativo con otros bonos producidos por altos salarios): +10' })]),
     h('h3', { text: 'Especialistas' }), h('p', { class: 'fh', text: TXT_ESP }), espBox,
     h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Otros modificadores (sucesos…)' }), tabla(m.otros, [['n', 'Concepto'], ['pts', 'Puntos', { cls: 'fa-n', n: true }]], () => ({ n: '', pts: '' }), 'Añadir un modificador')]),
+    h('h3', { text: 'Disciplina Predominante' }),
+    h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: hb.disc.on ? true : null, onchange: ev => { hb.disc.on = ev.target.checked; } }), h('span', { text: 'Llevar la Disciplina Predominante aparte de la Lealtad (los especialistas cuentan con su Liderazgo y cada suceso dice lo que hace en ella)' })]),
+    h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Otros modificadores de la disciplina' }), tabla(hb.disc.otros, [['n', 'Concepto'], ['pts', 'Puntos', { cls: 'fa-n', n: true }]], () => ({ n: '', pts: '' }), 'Añadir un modificador')]),
     field('Natalidad', inp(hb.natalidad, v => { hb.natalidad = v; }, { placeholder: '0,26 al año por mujer de 15 a 40' }))];
   modal('Habitantes', body, () => guarda(f, 'Habitantes guardados'));
 }

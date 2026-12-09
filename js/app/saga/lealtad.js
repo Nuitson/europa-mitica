@@ -75,10 +75,12 @@ const limpiaSucesos = hb => ({
     if (numv(x.rep) && (c[0] === 'castigo' || (c[0] === 'herida' && o.nivel === 5))) o.rep = numv(x.rep);
     if (String(x.n || '').trim()) o.n = String(x.n).trim();
     if (String(x.pts == null ? '' : x.pts).trim() !== '') o.pts = numv(x.pts);
+    if (numv(x.dis)) o.dis = numv(x.dis);
     return o;
   }),
   reps: (hb.reps || []).filter(r => r && String(r.n || '').trim()).map(r => ({ n: String(r.n).trim(), v: numv(r.v), buena: r.buena !== false })),
-  fiestas: parseInt(hb.fiestas, 10) || ''
+  fiestas: parseInt(hb.fiestas, 10) || '',
+  disc: hb.disc && hb.disc.on ? { on: true, otros: (hb.disc.otros || []).filter(o => String(o.n || '').trim() || numv(o.pts)).map(o => ({ n: String(o.n || '').trim(), pts: numv(o.pts) })) } : null
 });
 
 /* the window: the events, the Reputations and the feasts */
@@ -87,11 +89,13 @@ function editSucesos(f, guarda) {
   ['sucesos', 'reps'].forEach(k => { if (!Array.isArray(hb[k])) hb[k] = []; });
   const [ca, ce] = curSeason();
   const lista = h('div'), repBox = h('div'), nuevo = h('div');
-  const st = { cat: 'actitud', nivel: '0', a: ca, e: ce, magia: false, nodel: false, rep: '', n: '', pts: '' };
+  const st = { cat: 'actitud', nivel: '0', a: ca, e: ce, magia: false, nodel: false, rep: '', n: '', pts: '', dis: '' };
+  const conDis = !!(hb.disc && hb.disc.on);
   const total = h('p', { class: 'fh', role: 'status' });
   function drawLista() {
     lista.replaceChildren(hb.sucesos.length ? h('div', { class: 'fa-rows hj-rows' }, hb.sucesos.map((x, i) => h('div', { class: 'fa-row' }, [
       h('span', { class: 'fa-m', text: cuando(x) }), h('span', { text: sucesoTxt(x) + (x.n ? ' · ' + x.n : '') }), h('span', { class: 'fa-n', text: (ptsSuceso(x) > 0 ? '+' : '') + ptsSuceso(x) }),
+      conDis ? inp(x.dis, v => { x.dis = v; }, { type: 'number', class: 'fa-n', 'aria-label': 'Puntos de disciplina de ' + sucesoTxt(x), placeholder: 'disc.' }) : null,
       h('button', { type: 'button', class: 'lnk hj-q', onclick: () => { hb.sucesos.splice(i, 1); drawLista(); } }, 'Quitar')]))) : h('p', { class: 'note', text: 'No hay sucesos apuntados.' }));
     const c = calcSucesos(hb);
     total.textContent = 'Sucesos: ' + c.sucesos + ' · Reputaciones: ' + c.reps + ' · Fiestas: ' + c.fiestas + ' puntos de lealtad.';
@@ -110,9 +114,10 @@ function editSucesos(f, guarda) {
       c[0] === 'castigo' || (c[0] === 'herida' && st.nivel === '5') ? field(c[0] === 'castigo' ? 'Reputación de la víctima' : 'Reputación positiva del fallecido', inp(st.rep, v => { st.rep = v; drawNuevo(); }, { type: 'number', inputmode: 'numeric', class: 'fa-n' }),
         c[0] === 'castigo' ? 'Positiva si todos la quieren (suma a la penalización); negativa si es un insolente reconocido o cae mal (se resta)' : 'Se suma a la penalización') : null,
       h('div', { class: 'fld-row tri' }, [field('Qué pasó', inp(st.n, v => { st.n = v; }, { placeholder: 'Quién, a quién, por qué…' })),
-        field('Puntos a mano', inp(st.pts, v => { st.pts = v; drawNuevo(); }, { type: 'number', inputmode: 'numeric', class: 'fa-n', placeholder: String(prev) }), 'Vacío: los de la tabla')]),
+        field('Puntos a mano', inp(st.pts, v => { st.pts = v; drawNuevo(); }, { type: 'number', inputmode: 'numeric', class: 'fa-n', placeholder: String(prev) }), 'Vacío: los de la tabla'),
+        conDis ? field('Puntos de disciplina', inp(st.dis, v => { st.dis = v; }, { type: 'number', inputmode: 'numeric', class: 'fa-n', placeholder: '0' }), 'Lo que hace en la Disciplina Predominante') : null]),
       h('p', { class: 'fh', text: c[4] }),
-      h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => { hb.sucesos.push(Object.assign({}, st)); st.n = ''; st.pts = ''; st.rep = ''; drawLista(); drawNuevo(); } }, 'Añadir el suceso (' + (prev > 0 ? '+' : '') + prev + ')')]));
+      h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => { hb.sucesos.push(Object.assign({}, st)); st.n = ''; st.pts = ''; st.rep = ''; st.dis = ''; drawLista(); drawNuevo(); } }, 'Añadir el suceso (' + (prev > 0 ? '+' : '') + prev + ')')]));
   }
   function drawReps() {
     repBox.replaceChildren(h('div', { class: 'fa-rows hj-rows' }, hb.reps.map((r, i) => h('div', { class: 'fa-row' }, [
@@ -136,7 +141,7 @@ function vistaSucesos(hb) {
   const L = (hb.sucesos || []).slice().sort((x, y) => (numv(x.a) * 10 + numv(x.e)) - (numv(y.a) * 10 + numv(y.e)));
   if (!L.length) return null;
   return h('details', { class: 'hj-g' }, [h('summary', { text: 'Sucesos de la lealtad · ' + L.length }),
-    R.grid({ head: ['Estación', 'Suceso', 'Qué pasó', 'Puntos'], body: L.map(x => [cuando(x), sucesoTxt(x), x.n || '', (ptsSuceso(x) > 0 ? '+' : '') + ptsSuceso(x)]) })]);
+    R.grid({ head: ['Estación', 'Suceso', 'Qué pasó', 'Puntos'].concat(hb.disc && hb.disc.on ? ['Disciplina'] : []), body: L.map(x => [cuando(x), sucesoTxt(x), x.n || '', (ptsSuceso(x) > 0 ? '+' : '') + ptsSuceso(x)].concat(hb.disc && hb.disc.on ? [numv(x.dis) ? sg(numv(x.dis)) : ''] : [])) })]);
 }
 
 /* what a score of Prevailing Loyalty means («Ejemplos de puntuaciones de Lealtad Predominante», p. 51), the crises of a low one
@@ -164,4 +169,17 @@ function vistaPuntuacion(pred) {
 const productividad = pred => (pred <= -6 ? 'Con la Lealtad Predominante en ' + sg(pred) + ', la productividad de la alianza (aquellos que tienen que ver con los ahorros e ingresos que dependen de los habitantes de la alianza) se reduce a la mitad debido a la deserciones y rebeliones del vulgo. La web no lo resta sola: cambia esas fuentes y esos ahorros a mano.'
   : pred >= 6 ? 'Con la Lealtad Predominante en ' + sg(pred) + ', la productividad de la alianza se ve incrementada ya que sus habitantes desempeñan las tareas con entusiasmo. El libro no dice cuánto: lo decide el narrador.' : '');
 
-export { calcSucesos, editSucesos, filasSucesos, limpiaSucesos, productividad, ptsSuceso, vistaPuntuacion, vistaSucesos };
+/* Prevailing Discipline («Lealtad Frente a Disciplina», p. 56), kept apart when the master wants it: what each event does to it, the
+   specialists with their Leadership and other modifiers; its score as the loyalty's */
+const TXT_DISCIPLINA = 'Algunas alianzas imponen estrictos sistemas disciplinarios para no preocuparse por la lealtad. Aunque las ejecuciones rigurosas de los castigos pueden conllevar la pérdida de puntos de lealtad, también conllevan un aumento de la disciplina en términos generales, ya que los habitantes de la alianza procurarán evitar cualquier tipo de castigo en el futuro. Por el contrario, los concilios demasiado indulgentes que colmen de dinero y bebida a sus habitantes, aunque les haga sentir más leales, mermarán su predisposición a llevar a cabo sus órdenes. Si lo ves necesario, la Disciplina Predominante se puede registrar de la misma forma que la Lealtad Predominante. Cada acción que normalmente afecte a los puntos de lealtad se tendrá que evaluar de acuerdo a los efectos que tenga tanto en la Lealtad como en la Disciplina, y aplicarse en cada caso. Para mantener la Disciplina Predominante los especialistas tienen que mantener el orden entre los habitantes de la alianza utilizando su Liderazgo, no su Habilidad de Profesión. Si la Disciplina Predominante se contabiliza por separado de la Lealtad Predominante, puede modificar las tiradas relacionadas con las obligaciones de los habitantes de la alianza. Por ejemplo, la Disciplina Predominante puede modificar la Atención de los grogs que están vigilando. Sin embargo, llevar los puntos de disciplina por separado de los puntos de lealtad es más complicado, por lo que solo debería realizarse cuando lealtad y disciplina difieran completamente.';
+// esp: the specialists counted with Leadership ([{n, quien, pts, cuenta}])
+function calcDisciplina(hb, esp) {
+  const d = hb.disc || {};
+  const filas = esp.map(x => [x.n, x.cuenta ? x.pts : 0, x.quien + ': Presencia ' + x.pre + ' + Liderazgo ' + x.hab + (x.cuenta ? '' : ' (no cuenta: una persona lleva dos tareas como mucho)')]);
+  const suc = (hb.sucesos || []).filter(x => numv(x.dis));
+  if (suc.length) filas.push(['Sucesos', suc.reduce((s, x) => s + numv(x.dis), 0), suc.length + (suc.length === 1 ? ' suceso' : ' sucesos')]);
+  (d.otros || []).filter(o => String(o.n || '').trim() || numv(o.pts)).forEach(o => filas.push([o.n || 'Otro', numv(o.pts), '']));
+  return { filas: filas, puntos: filas.reduce((s, r) => s + r[1], 0) };
+}
+
+export { calcDisciplina, TXT_DISCIPLINA, calcSucesos, editSucesos, filasSucesos, limpiaSucesos, productividad, ptsSuceso, vistaPuntuacion, vistaSucesos };
