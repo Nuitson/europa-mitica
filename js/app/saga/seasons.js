@@ -128,14 +128,25 @@ function viewSeasons(slug) {
   page.appendChild(content);
   document.title = sname(a, e) + ' — Europa Mítica';
 }
-async function writeEstado(patch, msg) {
+/* ops (optional): other documents written in the same request, all or none: [[path, data]] (data null deletes it) */
+async function writeEstado(patch, msg, ops) {
   // the saga's state has not arrived yet: writing now would rebuild it from defaults and lose the scene aura
   if (!S.seen.estado) { toast('Espera a que lleguen los datos de la saga y vuelve a intentarlo.'); return false; }
   if (S.owner !== true) { toast('Solo el máster puede cambiar la estación y el aura de la saga.'); return false; }
   const doc = Object.assign({ aura: sagaAura() }, S.estado || {}, patch);
   if (!doc.anio || !doc.est) { const [ca, ce] = curSeason(); doc.anio = doc.anio || ca; doc.est = doc.est || ce; }
-  const ok = await dbWrite(() => S.db.doc('saga/estado').set(stamp(doc)), msg);
-  if (ok) { S.estado = doc; sagaChanged(); }
+  const ok = await dbWrite(() => {
+    if (!ops || !ops.length) return S.db.doc('saga/estado').set(stamp(doc));
+    const b = S.db.batch();
+    ops.forEach(([p, d]) => { if (d) b.set(p, stamp(d)); else b.delete(p); });
+    b.set('saga/estado', stamp(doc));
+    return b.commit();
+  }, msg);
+  if (ok) {
+    S.estado = doc;
+    (ops || []).forEach(([p, d]) => { const [col, id] = p.split('/'), key = col === 'secretos' ? 'sec' : null; if (key) { S[key] = Object.assign({}, S[key]); if (d) S[key][id] = d; else delete S[key][id]; } });
+    sagaChanged();
+  }
   return ok;
 }
 async function setCurrent(a, e) { if (await writeEstado({ anio: a, est: e }, 'Estación actual: ' + sname(a, e))) location.hash = '#estaciones'; }

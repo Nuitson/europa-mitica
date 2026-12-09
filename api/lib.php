@@ -14,7 +14,7 @@ const MAX_SAGAS = 5;
 const DIAS_SESION = 120;
 const MAX_DOC = 2500000;        // un retrato reducido cabe de sobra
 const MAX_AVATAR = 200000;      // caracteres del avatar (la web lo reduce a 256 px)
-const RUTA_OK = '#^(personajes|avance|vis|tesoreria|retratos|virtudes|textos|libros|armeria|cronica|alianzas|laboratorios|partidas|pnotas|plantillas)/[A-Za-z0-9_.\-]{1,120}$|^saga/estado$#';
+const RUTA_OK = '#^(personajes|avance|vis|tesoreria|retratos|virtudes|textos|libros|armeria|cronica|alianzas|laboratorios|partidas|pnotas|plantillas|secretos)/[A-Za-z0-9_.\-]{1,120}$|^saga/estado$#';
 const JSON_OUT = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRESERVE_ZERO_FRACTION;
 
 /* ============================================================== utilidades */
@@ -666,13 +666,28 @@ function partidasOcultas(string $saga, string $rol, string $uid): array {
     return $o;
 }
 
+/* los secretos del máster (secretos/{id}, como la Traba Desconocida de la alianza): solo los ven los másteres y el jugador
+   al que van (para: su usuario). {ruta: true} de los que esta cuenta no ve */
+function secretoPara(?string $json): string {
+    $d = json_decode((string) $json);
+    return isset($d->para) && is_string($d->para) ? $d->para : '';
+}
+function secretosOcultos(string $saga, string $rol, string $uid): array {
+    if ($rol === 'master') return [];
+    $usuario = (string) ((usuarioPorId($uid) ?? [])['usuario'] ?? '');
+    $o = [];
+    foreach (consulta("SELECT ruta, datos FROM docs WHERE saga = ? AND ruta LIKE 'secretos/%'", [$saga]) as $f)
+        if ($usuario === '' || secretoPara($f['datos']) !== $usuario) $o[$f['ruta']] = true;
+    return $o;
+}
+
 function leer(array $saga, array $p, string $rol = 'master', string $uid = ''): Crudo {
     $rev = $saga['rev'];
     if (!empty($p['rev']) && (string) $p['rev'] === $rev) return new Crudo(json_encode(['rev' => $rev, 'igual' => true]));
     $t = ahora();
     $desde = (int) ($p['desde'] ?? 0);
     $ocultos = ocultosPara($saga['id'], $rol, $uid);
-    $ocultas = partidasOcultas($saga['id'], $rol, $uid);
+    $ocultas = partidasOcultas($saga['id'], $rol, $uid) + secretosOcultos($saga['id'], $rol, $uid);
     $trozos = [];
     $rutas = null;
     if ($desde) {
@@ -688,7 +703,7 @@ function leer(array $saga, array $p, string $rol = 'master', string $uid = ''): 
 
 /* ops: [{op: set|update|delete, ruta, datos}], todas o ninguna. Una partida solo la cambian su autor y los másteres con
    permiso, y solo su autor la borra o cambia a quién deja verla; una nota de los jugadores (pnotas/) solo la cambia quien
-   la escribió o un máster */
+   la escribió o un máster; un secreto (secretos/) lo guardan los másteres, y el jugador al que va solo puede rellenarlo */
 function escribir(array $saga, array $u, $ops, string $rol = 'master'): array {
     if (!is_array($ops) || !$ops) throw new Fallo('peticion', 'No hay nada que guardar.');
     if (count($ops) > 300) throw new Fallo('peticion', 'Demasiados cambios a la vez.');
@@ -713,6 +728,13 @@ function escribir(array $saga, array $u, $ops, string $rol = 'master'): array {
                 }
             } elseif (str_starts_with($ruta, 'plantillas/') && $rol !== 'master') {
                 throw new Fallo('permiso', 'Solo los másteres suben plantillas.');
+            } elseif (str_starts_with($ruta, 'secretos/') && $rol !== 'master') {
+                // the player it is for may fill it in (the Unknown Hook is chosen by its player), but not hand it to anyone else nor delete it
+                $actual = consulta('SELECT datos FROM docs WHERE saga = ? AND ruta = ?', [$saga['id'], $ruta])->fetchColumn();
+                $suyo = $actual !== false && secretoPara($actual) === (string) $u['usuario'] && (string) $u['usuario'] !== '';
+                if (!$suyo || $que === 'delete') throw new Fallo('permiso', 'Solo los másteres guardan secretos.');
+                if ($que === 'set') $op->datos->para = (string) $u['usuario'];
+                elseif (isset($op->datos->para)) unset($op->datos->para);
             } elseif (str_starts_with($ruta, 'pnotas/') && $rol !== 'master') {
                 $autor = consulta('SELECT autor FROM docs WHERE saga = ? AND ruta = ?', [$saga['id'], $ruta])->fetchColumn();
                 if ($autor !== false && $autor !== $u['id']) throw new Fallo('permiso', 'Solo puedes cambiar tus notas.');
