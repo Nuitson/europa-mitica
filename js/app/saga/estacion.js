@@ -1,5 +1,6 @@
 /* Pasar de estación: lo que queda pendiente y los movimientos que la web propone sola.
    - Vis: las fuentes de la hoja de Finanzas (fin.visf) dan sus peones en la estación en que se recogen.
+   - Vis: al entrar en el invierno, el pago anual de los servicios a la alianza («El palo y la zanahoria», pestaña Gobierno).
    - Tesorería: al entrar en Primavera se cierra el año anterior con las cuentas de la hoja de Finanzas (ingresos, gastos y ahorro);
      en la contabilidad sencilla es un solo movimiento, y en la detallada uno por ingreso y por gasto, con su categoría.
    Cada movimiento propuesto lleva una marca (auto) para no repetirlo si se vuelve a pasar por esa estación. */
@@ -8,6 +9,7 @@ import { S, SEASONS } from './state.js';
 import { dbWrite, localPut, openModal, pjLink, pjsSorted, stamp, toast } from './core.js';
 import { canWrite, numv, snext, sname } from './rules.js';
 import { finDeAlianza } from './alianza.js';
+import { propuestaPago } from './gobierno.js';
 import { contabilidad, writeEstado } from './seasons.js';
 import { pendientes } from './envejecimiento.js';
 import { propuestasPnj } from './agencia.js';
@@ -30,6 +32,8 @@ function propuestas(na, ne) {
     out.push({ col: 'vis', key: key, txt: (x.n || 'Fuente de vis') + ': ' + p + (p === 1 ? ' peón' : ' peones') + ' de ' + a,
       doc: { anio: na, est: ne, tipo: 'Recolección', nota: x.n || '', v: { [a]: p }, auto: key } });
   });
+  // «El palo y la zanahoria»: the yearly vis payment, the day after the Winter Solstice
+  if (ne === 4) { const pp = propuestaPago(fd.f, na); if (pp && !hay('vis', pp.key)) out.push({ col: 'vis', key: pp.key, txt: pp.txt, doc: pp.doc }); }
   if (ne === 1 && contabilidad() !== 'ninguna') {
     const y = na - 1, fin = fd.fin, base = 'bal-' + y;
     const yaHecho = Object.values(S.tes).some(x => String(x.auto || '').startsWith(base + '-') || x.auto === base);

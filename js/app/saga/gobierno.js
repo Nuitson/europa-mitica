@@ -4,6 +4,8 @@
    - la forma de gobierno, el líder y su título, los oficiales con sus cargos y privilegios, y las reglas del concilio: el quorum de
      las reuniones ordinarias y extraordinarias, cómo se vota, cuántos votos tiene cada uno, los desempates, el método de resolución
      y los temas que se resuelven de otra forma (los «Ejemplos para las Votaciones» del libro).
+   - los servicios a la alianza y el pago anual de vis de «El palo y la zanahoria», que la página de la estación propone al
+     entrar en el invierno.
    Va en saga/estado → ficha → gob; lo cambia el máster y lo ven todos (la pestaña «Gobierno» de la ficha de la alianza). */
 import { h, norm, R } from '../base.js';
 import { S, SEASONS } from './state.js';
@@ -87,10 +89,10 @@ const EJEMPLO = () => ({ forma: 'democracia', titulo: 'disceptator', posesion: '
   temas: [{ n: 'Asunto Primordial', resol: 'miembros' }, { n: 'Asunto Relevante', resol: 'votos' }, { n: 'Asunto Ordinario', resol: 'minimo', minimo: 2, sinQuorum: true }] });
 
 /* ---------- normalise and clean */
-const vacioGob = () => ({ miembros: [], forma: '', titulo: '', lider: '', oficiales: [], quorum: { n: '', lider: false, oficiales: '' }, extra: { n: '', notas: '' }, votacion: 'mano', posesion: 'uno', votos: {}, desempate: 'calidad', resol: 'votos', minimo: '', tipos: 'mismo', temas: [], notas: '' });
+const vacioGob = () => ({ miembros: [], forma: '', titulo: '', lider: '', oficiales: [], quorum: { n: '', lider: false, oficiales: '' }, extra: { n: '', notas: '' }, votacion: 'mano', posesion: 'uno', votos: {}, desempate: 'calidad', resol: 'votos', minimo: '', tipos: 'mismo', temas: [], notas: '', palo: false, servicios: [] });
 function normalizaGob(f) {
   f.gob = Object.assign(vacioGob(), f.gob && typeof f.gob === 'object' ? f.gob : {});
-  ['miembros', 'oficiales', 'temas'].forEach(k => { if (!Array.isArray(f.gob[k])) f.gob[k] = []; });
+  ['miembros', 'oficiales', 'temas', 'servicios'].forEach(k => { if (!Array.isArray(f.gob[k])) f.gob[k] = []; });
   f.gob.quorum = Object.assign({ n: '', lider: false, oficiales: '' }, f.gob.quorum || {});
   f.gob.extra = Object.assign({ n: '', notas: '' }, f.gob.extra || {});
   if (!f.gob.votos || typeof f.gob.votos !== 'object') f.gob.votos = {};
@@ -120,7 +122,9 @@ function limpiaGob(f) {
     desempate: DESEMPATE.some(x => x[0] === g.desempate) ? g.desempate : 'calidad', resol: RES[g.resol] ? g.resol : 'votos', minimo: numv(g.minimo) > 0 ? numv(g.minimo) : '',
     tipos: ['mismo', 'tema', 'pedir'].includes(g.tipos) ? g.tipos : 'mismo',
     temas: (g.temas || []).filter(x => t(x.n)).map(x => Object.assign({ n: t(x.n), resol: RES[x.resol] ? x.resol : 'votos' }, x.resol === 'minimo' && numv(x.minimo) > 0 ? { minimo: numv(x.minimo) } : {}, x.sinQuorum ? { sinQuorum: true } : {})),
-    notas: t(g.notas)
+    notas: t(g.notas),
+    palo: !!g.palo,
+    servicios: (g.servicios || []).filter(s => t(s.m) && numv(s.a)).map(s => Object.assign({ m: t(s.m), a: numv(s.a), e: Math.min(4, Math.max(1, numv(s.e) || 1)), tipo: s.tipo === 'adicional' ? 'adicional' : 'estandar' }, RIESGOS.some(x => x[0] === s.riesgo) ? { riesgo: s.riesgo } : {}, t(s.n) ? { n: t(s.n) } : {}))
   };
 }
 
@@ -246,6 +250,97 @@ function viewGobierno(content, f, can, vt, guarda) {
   if (g.tipos !== 'mismo' && g.temas.length) content.appendChild(R.grid({ head: ['Tema', 'Método de resolución', 'Sin quorum'], body: g.temas.map(x => [x.n, resolTxt(x.resol, x.minimo), x.sinQuorum ? 'Se puede decidir' : 'No']) }));
   content.appendChild(textoLibro('La Reunión del Concilio (texto del libro)', TXT_REUNION.concat([TXT_VOTO]).concat(RESOL.map(x => x[2]))));
   viewMiembros(content, f, can, guarda);
+  viewServicios(content, f, can, guarda);
+}
+
+
+/* ---------- «El palo y la zanahoria» (p. 48): the Standard Service to the covenant and the yearly vis payment, the day after the
+   Winter Solstice: half the covenant's vis stocks, in equal parts, one to each magus who did a Standard Service in the last eight
+   seasons, and one more for an Additional Service that year */
+const TXT_PALO = ['No hace falta que las alianzas tengan que elegir entre el palo (obligaciones) y la zanahoria (recompensas) para motivar a sus magi a mejorar la alianza y asegurar así su buen funcionamiento. El siguiente ejemplo es una regla que muestra un punto intermedio entre estos dos extremos.',
+  'Los magi pueden tener derecho a vis a cambio de prestar servicios a la alianza. Un pago estándar de vis se puede determinar dividiendo en partes iguales la mitad de las reservas de vis de la alianza (o su equivalente monetario) y entregarlo a cada magus el día siguiente al Solsticio de Invierno. Un Servicio Estándar a la alianza puede consistir en un trabajo de una estación con bajo riesgo personal; un mes de trabajo de riesgo moderado; o un día de trabajo de alto riesgo. Lo que se considera o no arriesgado se determina mediante una votación del concilio. Los magi que hayan realizado un Servicio Estándar a la alianza en las últimas ocho estaciones tienen derecho a un pago anual el día siguiente del Solsticio de Invierno. Un magus puede conseguir hasta un pago adicional al año por la realización de un Servicio Adicional que sea equivalente a un Servicio Estándar. Los magi que no han cumplido con su Servicio Estándar no reciben la paga y no pueden ser elegidos para llevar a cabo ningún Servicio Adicional hasta que no han realizado todos los Servicios Estándar que deben.'];
+const TXT_OBLIGACIONES = 'Las alianzas deben ser cuidadosas con las obligaciones que imponen a sus miembros, ya que cuando los magi recitan el Juramento Hermético dicen: “No privaré ni intentaré privar de su poder mágico a ningún miembro de la Orden”, y exigirle a un magus dos o más estaciones de trabajo cada año podría ser visto como un intento de privarle de su poder mágico, ya que se le está negando su tiempo de estudio. Sin embargo, hay numerosos casos en diversos Tribunales que respaldan que cuando un magus recita el Juramento de la Alianza, es plenamente consciente de lo que está haciendo y, además, siempre le queda la opción de no unirse a dicha alianza. En varios Tribunales es legal que la carta estatutaria pueda exigir de sus miembros lo que le venga en gana, aunque, eso sí, no pueden cambiarse dichas demandas sin el consentimiento de los afectados, es decir, las alianzas no pueden modificar las obligaciones de ningún magus en contra de su voluntad sin cometer un delito mayor.';
+const RIESGOS = [['bajo', 'Una estación de trabajo con bajo riesgo personal'], ['moderado', 'Un mes de trabajo de riesgo moderado'], ['alto', 'Un día de trabajo de alto riesgo']];
+const TIPOS_SERV = [['estandar', 'Servicio Estándar'], ['adicional', 'Servicio Adicional']];
+const conPaga = m => activo(m) && (m.estado === 'pleno' || m.estado === 'prueba');
+// for the payment of the winter of year a: [{m, std, add, pagos, por}] of the magi that are paid in equal parts
+function cobran(g, a) {
+  const p = a * 4 + 3, S8 = (g.servicios || []).filter(s => ord(s) != null);
+  return (g.miembros || []).filter(conPaga).map(m => {
+    const mios = S8.filter(s => s.m === m.id);
+    const std = mios.filter(s => s.tipo !== 'adicional' && ord(s) >= p - 8 && ord(s) <= p - 1);
+    const add = mios.filter(s => s.tipo === 'adicional' && ord(s) >= p - 4 && ord(s) <= p - 1);
+    const sinVis = censurado(m) && (m.censura.sin || []).includes('vis');
+    const pagos = sinVis || !std.length ? 0 : 1 + (add.length ? 1 : 0);
+    const ult = mios.filter(s => s.tipo !== 'adicional').sort((x, y) => ord(y) - ord(x))[0];
+    return { m: m, std: std.length, add: add.length, pagos: pagos, ult: ult || null,
+      por: sinVis ? 'censurado: se le niega el pago de vis' : !std.length ? 'no ha hecho su Servicio Estándar en las últimas ocho estaciones' + (add.length ? ' (el Adicional no cuenta hasta que lo haga)' : '') : add.length ? 'Servicio Estándar y uno Adicional' : 'Servicio Estándar' };
+  });
+}
+// the covenant's vis stocks: the vis movements kept in the web, by Art
+function reservas() {
+  const o = {};
+  Object.values(S.vis || {}).forEach(v => Object.entries((v && v.v) || {}).forEach(([art, n]) => { o[art] = (o[art] || 0) + numv(n); }));
+  return o;
+}
+function pagoAnual(f, a) {
+  const g = f.gob;
+  if (!g || !g.palo) return null;
+  const L = cobran(g, a), N = L.length, res = reservas();
+  if (!N) return null;
+  const unidad = {};
+  Object.entries(res).forEach(([art, n]) => { const u = Math.floor(n / 2 / N); if (u > 0) unidad[art] = u; });
+  const total = L.reduce((s, x) => s + x.pagos, 0), v = {};
+  Object.entries(unidad).forEach(([art, u]) => { v[art] = -u * total; });
+  return { L: L, N: N, unidad: unidad, total: total, v: v };
+}
+const unidadTxt = u => (Object.keys(u).length ? Object.entries(u).map(([a, n]) => n + ' ' + a).join(', ') : 'nada (no hay reservas bastantes)');
+// the proposal of the season pages when entering Winter: { key, txt, doc } or null
+function propuestaPago(f, a) {
+  const P = pagoAnual(f, a);
+  if (!P || !P.total || !Object.keys(P.v).length) return null;
+  const quien = P.L.filter(x => x.pagos).map(x => x.m.n + (x.pagos > 1 ? ' (2 pagos)' : '')).join(', ');
+  return { key: 'palo-' + a, txt: 'Pago anual por los servicios a la alianza: ' + quien + '; cada pago, ' + unidadTxt(P.unidad),
+    doc: { anio: a, est: 4, tipo: 'Pago de vis', nota: 'El palo y la zanahoria: ' + quien, v: P.v, auto: 'palo-' + a } };
+}
+function viewServicios(content, f, can, guarda) {
+  const g = f.gob;
+  content.appendChild(h('h3', { text: 'Servicios a la alianza' }));
+  if (can) content.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => editServicios(f, guarda) }, 'Editar los servicios')]));
+  if (!g.palo) content.appendChild(h('p', { class: 'note', text: 'La alianza no usa la regla del palo y la zanahoria' + (can ? ': se activa en «Editar los servicios».' : '.') }));
+  else {
+    const [ca, ce] = curSeason(), a = ce === 4 ? ca + 1 : ca, P = pagoAnual(f, a);
+    if (P) {
+      content.appendChild(h('p', { class: 'fh', text: 'Próximo pago, el día siguiente al Solsticio de Invierno de ' + a + ': la mitad de las reservas de vis de la web, a partes iguales entre ' + P.N + (P.N === 1 ? ' magus' : ' magi') + '; cada pago, ' + unidadTxt(P.unidad) + '. Al pasar al invierno, la web propone el movimiento de vis.' }));
+      content.appendChild(R.grid({ head: ['Miembro', 'Último Servicio Estándar', 'Pagos', ''], body: P.L.map(x => [x.m.n, x.ult ? cuandoTxt(x.ult) : '—', String(x.pagos), x.por]) }));
+    }
+  }
+  const L = (g.servicios || []).slice().sort((x, y) => (ord(y) || 0) - (ord(x) || 0));
+  if (L.length) content.appendChild(h('details', { class: 'hj-g' }, [h('summary', { text: 'Servicios apuntados · ' + L.length }),
+    R.grid({ head: ['Estación', 'Miembro', 'Servicio', 'Riesgo', 'Qué'], body: L.map(s => [cuandoTxt(s), nombreM(g, s.m), (TIPOS_SERV.find(x => x[0] === s.tipo) || TIPOS_SERV[0])[1], (RIESGOS.find(x => x[0] === s.riesgo) || ['', ''])[1], s.n || '']) })]));
+  content.appendChild(textoLibro('El palo y la zanahoria (texto del libro)', TXT_PALO.concat([TXT_OBLIGACIONES])));
+}
+function editServicios(f, guarda) {
+  const g = f.gob, box = h('div');
+  if (!Array.isArray(g.servicios)) g.servicios = [];
+  const act = () => g.miembros.filter(conPaga);
+  function draw() {
+    box.replaceChildren(h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: g.palo ? true : null, onchange: ev => { g.palo = ev.target.checked; } }), h('span', { text: 'La alianza usa la regla del palo y la zanahoria: un pago anual de vis a los magi que cumplen con su Servicio Estándar' })]),
+      h('div', { class: 'fa-rows hj-rows' }, g.servicios.map((s, i) => h('div', { class: 'fa-row' }, [
+        sel([['', '—']].concat(act().map(m => [m.id, m.n])), s.m || '', v => { s.m = v; }, { 'aria-label': 'Miembro que presta el servicio', class: 'fa-m' }),
+        sel(SEASONS.map((x, j) => [String(j + 1), x]), String(s.e || 1), v => { s.e = Number(v); }, { 'aria-label': 'Estación del servicio', class: 'fa-m' }),
+        inp(s.a, v => { s.a = v; }, { type: 'number', class: 'fa-n', 'aria-label': 'Año del servicio' }),
+        sel(TIPOS_SERV, s.tipo || 'estandar', v => { s.tipo = v; }, { 'aria-label': 'Tipo de servicio', class: 'fa-m' }),
+        sel([['', 'Riesgo…']].concat(RIESGOS), s.riesgo || '', v => { s.riesgo = v; }, { 'aria-label': 'Riesgo del servicio', class: 'fa-m' }),
+        inp(s.n, v => { s.n = v; }, { placeholder: 'Qué hizo', 'aria-label': 'Qué hizo' }),
+        h('button', { type: 'button', class: 'lnk hj-q', onclick: () => { g.servicios.splice(i, 1); draw(); } }, 'Quitar')])).concat([
+        h('button', { type: 'button', class: 'btn ghost', onclick: () => { const [a, e] = curSeason(); g.servicios.push({ m: '', a: a, e: e, tipo: 'estandar', riesgo: '', n: '' }); draw(); } }, 'Apuntar un servicio')])),
+      h('p', { class: 'fh', text: 'Un Servicio Estándar a la alianza puede consistir en un trabajo de una estación con bajo riesgo personal; un mes de trabajo de riesgo moderado; o un día de trabajo de alto riesgo. Lo que se considera o no arriesgado se determina mediante una votación del concilio.' }));
+  }
+  draw();
+  const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
+  const close = openModal('Servicios a la alianza', [box], [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
+  save.addEventListener('click', async () => { save.disabled = true; const ok = await guarda(f, 'Servicios guardados'); save.disabled = false; if (ok) close(); });
 }
 
 /* ---------- the government's window */
@@ -309,4 +404,4 @@ function editGobierno(f, guarda) {
 }
 
 
-export { activo, limpiaGob, nombreM, normalizaGob, puedeVotar, RES, RESOL, resolTxt, viewGobierno };
+export { activo, propuestaPago, limpiaGob, nombreM, normalizaGob, puedeVotar, RES, RESOL, resolTxt, viewGobierno };
