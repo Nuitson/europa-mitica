@@ -636,6 +636,7 @@ function viewTesoreria(content, f) {
   content.appendChild(R.stats({ items: [{ l: 'Saldo actual', v: libras(saldo), s: unidad('libras de plata') || 'de plata' }, { l: 'Movimientos', v: String(L.length), s: webN ? webN + ' de la web' : '' }] }));
   const [ca, ce] = curSeason();
   content.appendChild(h('div', { class: 'actions' }, [canWrite() ? h('button', { type: 'button', class: 'btn ghost', onclick: () => openTesEditor(null, ca, ce) }, 'Añadir movimiento de tesorería') : null,
+    canWrite() ? h('button', { type: 'button', class: 'btn ghost', onclick: () => import('./seasons.js').then(m => m.openVisPlata(ca, ce)) }, 'Vender o comprar vis por plata') : null,
     h('button', { type: 'button', class: 'btn ghost', onclick: () => import('./precios.js').then(m => m.openPrecios()) }, 'Lista de precios')]));
   const pc = plataCreada(ca);
   if (pc.plata) content.appendChild(h('p', { class: 'note' + (pc.plata > pc.tope ? ' warn' : ''), title: PLATA_TXT, text: 'Plata creada con magia en ' + ca + ': ' + num(pc.plata) + ' libras, de ' + pc.tope + ' que permiten los Tribunales (2 por magus, ' + pc.magi + (pc.magi === 1 ? ' magus' : ' magi') + ').' + (pc.plata > pc.tope ? ' Se pasa: puede llamar la atención de los Boinas Rojas y los Quaesitores («Alianzas», pág. 78).' : '') }));

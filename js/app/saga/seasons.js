@@ -12,7 +12,7 @@ import { openPasar } from './estacion.js';
 import { panelMaestro } from './objetivos.js';
 import { limiteActividad } from './combate.js';
 import { VIS_AVISO, VIS_NOM, VIS_REINOS } from './auras.js';
-import { PLATA_TXT } from './finanzaslibro.js';
+import { PLATA_TXT, VIS_TXT } from './finanzaslibro.js';
 
 /* ---------- ESTACIONES */
 function viewSeasons(slug) {
@@ -376,6 +376,37 @@ function openVisEditor(id, anio, est) {
     if (ok) { localPut('vis', ref.id, out); close(); }
   });
 }
+/* vis sold or bought for silver («Alianzas», pág. 93, «El precio de la Vis»): the movement of vis and the one of the treasury at
+   once; about ten pounds a pawn is the book's rule of thumb */
+function openVisPlata(anio, est) {
+  const d = { anio: anio, est: est, que: 'venta', arte: ARTS[0], peones: '', precio: 10, con: '' };
+  const tot = h('p', { class: 'note' });
+  const upd = () => { const n = Math.max(0, numv(d.peones)), lb = Math.round(n * numv(d.precio) * 100) / 100; tot.textContent = (d.que === 'venta' ? 'Salen ' : 'Entran ') + n + (n === 1 ? ' peón' : ' peones') + ' de ' + d.arte + ' y ' + (d.que === 'venta' ? 'entran ' : 'salen ') + lb + (lb === 1 ? ' libra' : ' libras') + ' de plata.'; };
+  const body = [seasonPicker(d),
+    h('div', { class: 'fld-row tri' }, [field('Es una', sel([['venta', 'Venta de vis'], ['compra', 'Compra de vis']], d.que, v => { d.que = v; upd(); })),
+      field('Arte', sel(ARTS.map(a => [a, a]), d.arte, v => { d.arte = v; upd(); })),
+      field('Peones', inp(d.peones, v => { d.peones = v; upd(); }, { type: 'number', min: '1', step: '1', inputmode: 'numeric' }))]),
+    h('div', { class: 'fld-row tri' }, [field('Libras por peón', inp(d.precio, v => { d.precio = v; upd(); }, { type: 'number', min: '0', step: 'any', inputmode: 'decimal' }), 'Unas 10 es la regla general; de un par a cien o más'),
+      field('Con quién', inp(d.con, v => { d.con = v; }, { placeholder: 'Un Mercere, la alianza vecina…' }), null, 'w2')]),
+    tot, h('details', {}, [h('summary', { text: 'El precio de la Vis («Alianzas», pág. 93)' })].concat(VIS_TXT.map(t => h('p', { class: 'fh', text: t }))))];
+  upd();
+  const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
+  const close = openModal('Vender o comprar vis por plata', body, [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
+  save.addEventListener('click', async () => {
+    const n = Math.round(numv(d.peones)), lb = Math.round(n * numv(d.precio) * 100) / 100;
+    if (!(n > 0)) { toast('Indica cuántos peones.'); return; }
+    const venta = d.que === 'venta', con = String(d.con || '').trim();
+    const txt = (venta ? 'Venta' : 'Compra') + ' de ' + n + (n === 1 ? ' peón' : ' peones') + ' de vis de ' + d.arte + (con ? (venta ? ' a ' : ' de ') + con : '');
+    const vis = stamp({ anio: Number(d.anio), est: Number(d.est), tipo: venta ? 'Venta por plata' : 'Compra por plata', nota: txt + ', por ' + lb + ' libras', v: { [d.arte]: venta ? -n : n } }, true);
+    const tes = stamp({ anio: Number(d.anio), est: Number(d.est), concepto: txt, libras: venta ? lb : -lb }, true);
+    if (contabilidad() === 'compleja') tes.cat = venta ? 'Ingresos' : 'Gastos varios';
+    const rv = S.db.collection('vis').doc(), rt = S.db.collection('tesoreria').doc();
+    save.disabled = true;
+    const ok = await dbWrite(() => { const b = S.db.batch(); b.set('vis/' + rv.id, vis); b.set('tesoreria/' + rt.id, tes); return b.commit(); }, txt + ': apuntado en la vis y en la tesorería');
+    save.disabled = false;
+    if (ok) { localPut('vis', rv.id, vis); localPut('tes', rt.id, tes); close(); }
+  });
+}
 // the categories of a detailed account: the book's yearly expenses, the income and the rest
 const TES_CATS = ['Ingresos', 'Armas y armaduras', 'Consumibles', 'Edificios', 'Laboratorios', 'Materiales de escritura', 'Provisiones', 'Salarios', 'Diezmos e impuestos', 'Viajes', 'Libros', 'Gastos varios'];
 /* the silver created by magic in a year («Alianzas», págs. 78 y 84): the Tribunals allow 2 pounds a magus; {plata, tope, magi} */
@@ -425,4 +456,4 @@ function openTesEditor(id, anio, est, pre) {
   });
 }
 
-export { contabilidad, lsd, openTesEditor, plataCreada, openVisEditor, openXpEditor, TES_CATS, tesMiniTable, viewSeasons, writeEstado };
+export { contabilidad, lsd, openTesEditor, openVisPlata, plataCreada, openVisEditor, openXpEditor, TES_CATS, tesMiniTable, viewSeasons, writeEstado };
