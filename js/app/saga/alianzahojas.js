@@ -18,7 +18,7 @@ import { labCalc, labData } from './laboratory.js';
 import { openCalculoAura } from './aura.js';
 import { limpiaGob, normalizaGob, viewGobierno } from './gobierno.js';
 import { viewConcilio } from './concilio.js';
-import { ENUMERUS_TXT, FUENTES_INTRO, FUENTES_LIBRO, MEJORAS_MAGICAS_TXT, MEJORAS_TXT, modPorDado, MOD_INGRESOS } from './finanzaslibro.js';
+import { ENUMERUS_TXT, FUENTES_INTRO, FUENTES_LIBRO, INFLACION_TXT, MEJORAS_MAGICAS_TXT, MEJORAS_TXT, modPorDado, MOD_INGRESOS } from './finanzaslibro.js';
 import { calcDisciplina, TXT_DISCIPLINA, calcSucesos, editSucesos, filasSucesos, limpiaSucesos, productividad, vistaPuntuacion, vistaSucesos } from './lealtad.js';
 
 /* ---------- the inhabitants */
@@ -230,7 +230,7 @@ function calcFin(f, hc, vt) {
     armas: ['Armas y armaduras', '1 libra por cada 320 puntos de armas y armaduras', parmas, parmas / 320],
     consumibles: ['Consumibles', '2 libras por cada 10 puntos de habitantes', ph, ph * 0.2],
     edificios: ['Edificios', '1 libra por cada 10 puntos de habitantes' + (fortif ? ', más ' + fortif + ' por las Ventajas de Fortificaciones' : ''), ph, ph * 0.1 + fortif],
-    inflacion: ['Inflación', 'Empieza en 0; sube 1 libra por cada 100 de gastos al año', '', numv(fin.inflacion) || 0],
+    inflacion: ['Inflación', fin.sinInfl ? 'La alianza no sufre inflación' : 'Empieza en 0; sube 1 libra por cada 100 de gastos al año', '', fin.sinInfl ? 0 : numv(fin.inflacion) || 0],
     laboratorios: ['Laboratorios', '1 libra por cada 10 puntos de laboratorios', plab, plab / 10],
     escritura: ['Materiales de escritura', '1 libra por magus, escriba, encuadernador e iluminador', escritura, escritura],
     provisiones: ['Provisiones', '5 libras por cada 10 puntos de habitantes', ph, ph * 0.5],
@@ -306,7 +306,7 @@ function limpiaHojas(f) {
     aura: { area: t(f.aura.area), regio: t(f.aura.regio), hist: f.aura.hist.filter(x => t(x.a)).map(x => fila(x, ['a', 'base', 'act', 'peones', 'mod', 'res', 'pifia', 'lat', 'nota'])) },
     fin: { vida: { magi: n(f.fin.vida.magi), comp: n(f.fin.vida.comp), grogs: n(f.fin.vida.grogs) }, fuentes: f.fin.fuentes.filter(x => t(x.n)).map(x => fila(x, ['n', 'tipo', 'clase', 'det', 'libras', 'anioA', 'anioK', 'anioM'])), visf: f.fin.visf.filter(x => t(x.n) || t(x.arte)).map(x => fila(x, ['n', 'arte', 'peones', 'est'])), labs: f.fin.labs.filter(x => t(x.n) || x.id).map(x => fila(x, ['n', 'id', 'pts', 'uso'])),
       armas: Object.fromEntries(ARMAS.map(([k]) => [k, [0, 1, 2].map(i => numv((f.fin.armas[k] || [])[i]) || 0)])), inflacion: numv(f.fin.inflacion) || 0,
-      escritura: n(f.fin.escritura), enumerus: n(f.fin.enumerus), soldados: numv(f.fin.soldados) || 0, fortif: n(f.fin.fortif), desastre: numv(f.fin.desastre) || '', modAnio: numv(f.fin.modAnio) || '',
+      escritura: n(f.fin.escritura), enumerus: n(f.fin.enumerus), sinInfl: !!f.fin.sinInfl, inflAnio: numv(f.fin.inflAnio) || '', inflGastos: numv(f.fin.inflGastos) || '', soldados: numv(f.fin.soldados) || 0, fortif: n(f.fin.fortif), desastre: numv(f.fin.desastre) || '', modAnio: numv(f.fin.modAnio) || '',
       modHist: (Array.isArray(f.fin.modHist) ? f.fin.modHist : []).filter(x => x && numv(x.a)).slice(-200).map(x => fila(x, ['a', 'n', 'k', 'mult', 'solo', 'antes', 'despues'])),
       varios: f.fin.varios.filter(x => t(x.n) || numv(x.libras)).map(x => fila(x, ['n', 'libras'])), ahorro: f.fin.ahorro.filter(x => t(x.n) || numv(x.v)).map(x => fila(x, ['n', 'tipo', 'v', 'cat'])) },
     tes: { hist: f.tes.hist.filter(x => t(x.n) || numv(x.libras)).map(x => fila(x, ['n', 'libras', 'a'])) },
@@ -585,6 +585,12 @@ function viewFinanzas(content, f, vt, guarda) {
   else content.appendChild(h('p', { class: 'note', text: 'Sin fuentes de vis. Si las apuntas aquí, al pasar a la estación en que se recogen la web añade sola el movimiento de vis.' }));
   ed('gastos', 'Gastos anuales');
   content.appendChild(grid(['Gasto', 'Regla', 'Puntos', 'Libras'], c.gastos.map(g => [g[0], g[1], g[2] === '' ? '' : num(g[2]), libras(g[3])]).concat([['Total', '', '', libras(c.bruto)]]), 'total'));
+  const inf = propuestaInflacion(f, c);
+  content.appendChild(h('p', { class: 'fh' }, [h('b', { text: 'Inflación («Alianzas», pág. 88): ' }), document.createTextNode(inf.txt)].concat(inf.sube != null && guarda && S.owner === true ? [document.createTextNode(' '), h('button', { type: 'button', class: 'btn ghost', onclick: async () => {
+    const fin = f.fin, [ca] = curSeason();
+    fin.inflacion = r2((numv(fin.inflacion) || 0) + inf.sube); fin.inflAnio = ca; fin.inflGastos = r2(inf.gastos);
+    await guarda(f, inf.sube ? 'Inflación de ' + ca + ': sube ' + inf.sube + (inf.sube === 1 ? ' libra' : ' libras') + ', queda en ' + num(fin.inflacion) : 'Inflación de ' + ca + ': no sube');
+  } }, inf.sube ? 'Subirla ' + inf.sube + (inf.sube === 1 ? ' libra' : ' libras') : 'Apuntar que este año no sube')] : [])));
   ed('ahorro', 'Ahorro de costes');
   if (c.ahorro.length) content.appendChild(grid(['Concepto', 'Regla', 'Ahorro'], c.ahorro.map(a => [a[0], a[1], '−' + libras(a[2])]).concat([['Total', '', '−' + libras(c.ahorrado)]]), 'total'));
   else content.appendChild(h('p', { class: 'note', text: 'Sin ahorro: los jornaleros y los artesanos del censo, y los objetos y rituales mágicos, lo dan.' }));
@@ -770,6 +776,8 @@ function editFinanzas(f, guarda, vt, parte) {
     tabla(fin.visf, [['n', 'Fuente'], ['arte', 'Arte', { o: [['', '—']].concat(ARTS) }], ['peones', 'Peones al año', { cls: 'fa-n', n: true }], ['est', 'Se recoge en', { o: SEASONS.map((s, i) => [String(i + 1), s]) }]], () => ({ n: '', arte: '', peones: '', est: '3' }), 'Añadir una fuente de vis'),
   ];
   P.gastos = [
+    h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: fin.sinInfl ? true : null, onchange: ev => { fin.sinInfl = ev.target.checked; } }), h('span', { text: 'La alianza no sufre inflación (por ejemplo, porque compra y vende por toda Europa, como Semita Errabunda)' })]),
+    h('details', {}, [h('summary', { text: 'Inflación («Alianzas», pág. 88)' })].concat(INFLACION_TXT.map(t => h('p', { class: 'fh', text: t })))),
     h('div', { class: 'fld-row tri' }, [field('Inflación (libras)', inp(fin.inflacion, v => { fin.inflacion = v; }, { type: 'number', step: 'any' })),
       field('Materiales de escritura', inp(fin.escritura, v => { fin.escritura = v; }, { type: 'number', placeholder: String(c.escrAuto) }), 'Magi y especialistas de libros (vacío: los magi con Don)'),
       field('Paga de los soldados (libras)', inp(fin.soldados, v => { fin.soldados = v; }, { type: 'number', step: 'any' }), '1 por cada penique diario por soldado')]),
@@ -792,6 +800,20 @@ function editFinanzas(f, guarda, vt, parte) {
   const T = { vida: 'Nivel de vida', fuentes: 'Fuentes de ingresos', visf: 'Fuentes de vis', gastos: 'Gastos', ahorro: 'Ahorro de costes', labs: 'Laboratorios', armas: 'Armas y armaduras' };
   const body = P[parte] || [];
   modal(T[parte] || 'Finanzas', body, () => guarda(f, T[parte] + ': guardado'));
+}
+/* the inflation of the year («Alianzas», pág. 88): 0 the first year of the covenant; then it goes up a pound for every hundred
+   pounds of annual expenses, and not in a year when the expenses went down. {txt, sube (null: nothing to do), gastos} */
+function propuestaInflacion(f, c) {
+  const fin = f.fin, [ca] = curSeason(), fund = parseInt(f.fundada, 10) || ca;
+  const actual = numv(fin.inflacion) || 0, gastos = c.bruto - (fin.sinInfl ? 0 : actual);
+  if (fin.sinInfl) return { txt: 'la alianza no sufre inflación (se cambia en «Editar» de los gastos).', sube: null, gastos: gastos };
+  if (ca <= fund) return { txt: 'el primer año de la alianza (' + fund + ') es 0.', sube: null, gastos: gastos };
+  if (numv(fin.inflAnio) === ca) return { txt: 'la de ' + ca + ' ya está puesta: ' + num(actual) + (actual === 1 ? ' libra.' : ' libras.'), sube: null, gastos: gastos };
+  const antes = numv(fin.inflGastos);
+  if (antes && gastos < antes) return { txt: 'este año los gastos han bajado (' + num(gastos) + ' libras, antes ' + num(antes) + '): no sube. Ahora es ' + num(actual) + '.', sube: 0, gastos: gastos };
+  const sube = Math.round(gastos / 100);
+  if (!sube) return { txt: 'con ' + num(gastos) + ' libras de gastos al año (menos de 50), este año no sube: es ' + num(actual) + '.', sube: 0, gastos: gastos };
+  return { txt: 'con ' + num(gastos) + ' libras de gastos al año, la propuesta para ' + ca + ' es subirla ' + sube + (sube === 1 ? ' libra' : ' libras') + ' (de ' + num(actual) + ' a ' + num(actual + sube) + '). En un año favorable puede no subir; en uno malo, varias libras más: el máster la cambia en «Editar».', sube: sube, gastos: gastos };
 }
 /* the sources of income of the book («Alianzas», págs. 80–86), with their pros, cons, magical options and examples; the ones the
    covenant has come open */
