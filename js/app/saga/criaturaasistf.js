@@ -8,7 +8,7 @@ import { field, sel, toast } from './core.js';
 import { sgn } from './rules.js';
 import { ARMAS_NOMBRES, ataqueNatural, EJEMPLOS_TAMANO } from './bestiarioregla.js';
 import { heridasTxt } from './criaturas.js';
-import { AYUDA_HAB, AYUDA_HZ, AYUDA_VD, bloqueHab, bloqueVD, botonesPoderHz, cabeceraPoder, comoPj, conNombres, cuadroReglas, descFicha, efectosHab, disenoP, filaPoder, tipoFila, lineaDato, lineaPuntos, lineaVD } from './criaturaelige.js';
+import { AYUDA_HAB, AYUDA_HZ, AYUDA_VD, bloqueHab, bloqueVD, botonesPoderHz, cabeceraPoder, comoPj, conNombres, cuadroReglas, descFicha, efectosHab, fichaPoder, disenoP, filaPoder, tipoFila, lineaDato, lineaPuntos, lineaVD } from './criaturaelige.js';
 import { vdFx } from '../creation/rules.js';
 import * as F from './criaturareglaf.js';
 import { PODERES_F, TABUES_F, TEXTOS_F, VD_F } from './criaturadatosf.js';
@@ -270,7 +270,7 @@ export function reinoF(ctx) {
     partes.push(K.rec.txt);
     const poderes = K.poderes.filter(p => limpio(p.n)).map(p => {
       const T = F.TIPOS_PODER_F[p.tipo], dis = disenoP(p);
-      return { n: limpio(p.n), coste: p.coste, ini: p.ini, forma: p.forma || forma,
+      return { n: limpio(p.n), coste: p.coste, ini: p.ini, forma: p.forma || forma, ...fichaPoder(p, T.n + (p.cons ? ', constante' : '')),
         desc: [descFicha(Object.assign({}, p, { tec: '', dis: '' })), (dis ? dis + '. ' : '') + T.n + ' de nivel ' + p.niveles + (p.cons ? ', constante' : '') + '.', p.tipo === 'focus' ? 'Cuesta la magnitud del efecto (hasta ' + p.coste + '); nivel máximo ' + p.maximo + '.' : '', p.tipo === 'ritual' ? 'Al usarlo resta su coste de la Puntuación de Poder.' : ''].filter(Boolean).join(' ') };
     });
     const repConf = K.vf.some(x => x.k === 'Reputación como Confianza') && Math.trunc(nv(cr.repMax)) > 0;

@@ -420,6 +420,9 @@ export function disenoP(p) {
 /* su Alcance, Duración y Objetivo en una línea, para la ficha */
 export const adoP = p => [p.alc && 'A: ' + p.alc, p.dur && 'D: ' + p.dur, p.obj && 'O: ' + p.obj].filter(Boolean).join(', ');
 /* lo que hace en la ficha de la criatura: el diseño, el Alcance, la Duración y el Objetivo, y la descripción */
+/* lo que guarda la ficha de cada poder además de su texto entero (desc), para enseñarlo resumido (criaturas.js): el diseño, el Alcance,
+   la Duración y el Objetivo, lo que hace y su tipo */
+export const fichaPoder = (p, tipo) => ({ dis: disenoP(p), alc: limpio(p.alc), dur: limpio(p.dur), obj: limpio(p.obj), que: limpio(p.desc), tipo: limpio(tipo) });
 export const descFicha = p => [disenoP(p), adoP(p), limpio(p.desc)].filter(Boolean).map(x => (/[.!?]$/.test(x) ? x : x + '.')).join(' ');
 /* un número para una casilla de la fila de un poder */
 export const numeroP = (get, set, label, cambia) => inp(String(get() == null || get() === '' ? 0 : get()), v => { set(v === '' ? 0 : Number(v)); cambia(); }, { type: 'number', inputmode: 'numeric', 'aria-label': label });

@@ -30,7 +30,7 @@ import { LISTAS_D, nuevaD } from './criaturareglad.js';
 import { reinoD } from './criaturaasistd.js';
 import { nuevaA, reinoA } from './criaturaasista.js';
 import { puedeSer } from './nuevo.js';
-import { AYUDA_HZ, AYUDA_VD, bloqueHab, bloqueVD, botonesPoderHz, cabeceraPoder, comoPj, cuadroReglas, descFicha, disenoP, efectosHab, eligeVdCualidad, filaPoder, lineaDato, lineaPuntos, lineaVD, nombreVD, VD_DE_CUAL } from './criaturaelige.js';
+import { AYUDA_HZ, AYUDA_VD, bloqueHab, bloqueVD, botonesPoderHz, cabeceraPoder, comoPj, cuadroReglas, descFicha, disenoP, efectosHab, eligeVdCualidad, filaPoder, fichaPoder, lineaDato, lineaPuntos, lineaVD, nombreVD, VD_DE_CUAL } from './criaturaelige.js';
 
 const ABR = { Inteligencia: 'Int', Percepción: 'Per', Presencia: 'Pre', Comunicación: 'Com', Fuerza: 'Fue', Vitalidad: 'Vit', Destreza: 'Des', Rapidez: 'Rap' };
 const nota = t => h('p', { class: 'fh', text: t });
@@ -382,7 +382,7 @@ function viewCreacion(reino, o) {
     const poderes = K.poderes.filter(p => limpio(p.n)).map(p => {
       const T = R.TIPOS_PODER[p.tipo], dis = disenoP(p);
       const diseno = /Poder (Focalizado|Menor|Mayor|Ritual|Personal)/.test(dis) ? dis : (dis || 'Efecto de nivel ' + p.niveles) + ': ' + T.n + (p.cons ? ', constante' : '');
-      return { n: limpio(p.n), coste: p.coste, ini: p.ini, forma: p.forma || forma,
+      return { n: limpio(p.n), coste: p.coste, ini: p.ini, forma: p.forma || forma, ...fichaPoder(p, T.n + (p.cons ? ', constante' : '')),
         desc: [descFicha(Object.assign({}, p, { tec: '', dis: '' })), diseno + '.', p.tipo === 'focalizado' ? 'Cuesta la magnitud del efecto (hasta ' + p.coste + '); nivel máximo ' + p.maximo + '.' : '', p.tipo === 'ritual' ? 'Al usarlo resta su coste de la Puntuación de Poder (o de los Puntos de Confianza).' : ''].filter(Boolean).join(' ') };
     });
     const est = R.ESTACIONES.find(e => e[0] === cr.estacion) || R.ESTACIONES[0];

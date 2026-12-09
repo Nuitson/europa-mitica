@@ -9,7 +9,7 @@ import { sgn } from './rules.js';
 import { ARMAS_NOMBRES, ataqueNatural } from './bestiarioregla.js';
 import { heridasTxt } from './criaturas.js';
 import { visM } from './criaturaregla.js';
-import { AYUDA_HAB, AYUDA_HZ, AYUDA_VD, bloqueHab, bloqueVD, botonesPoderHz, cabeceraPoder, comoPj, conNombres, cuadroReglas, descFicha, efectosHab, filaPoder, numeroP, puntosLista, lineaDato, lineaPuntos, lineaVD } from './criaturaelige.js';
+import { AYUDA_HAB, AYUDA_HZ, AYUDA_VD, bloqueHab, bloqueVD, botonesPoderHz, cabeceraPoder, comoPj, conNombres, cuadroReglas, descFicha, efectosHab, fichaPoder, filaPoder, numeroP, puntosLista, lineaDato, lineaPuntos, lineaVD } from './criaturaelige.js';
 import * as D from './criaturareglad.js';
 
 const ABR = { Fuerza: 'Fue', Vitalidad: 'Vit', Destreza: 'Des', Rapidez: 'Rap' };
@@ -159,7 +159,7 @@ export function reinoD(ctx) {
     partes.push('Como todos los ángeles, puede ser el conducto de un milagro; sin el Manto solo le afectan Mentem y Vim, y no tiene heridas ni Fatiga; es inmune a la magia que le haría obrar contra sus Rasgos, y la magia no le invoca ni le obliga; si su Poder Divino baja de 0, queda destruido para siempre. Percibe por su intelecto (ve en la oscuridad y a través de las ilusiones), sabe el tipo y el nivel de las auras, que no le afectan, y tiene Clarividencia ' + K.clarividencia + ' para hallar regiones de otros reinos. Sin el Manto habla por iluminación, con Penetración ' + pen(K.penetracion) + '.');
     if (limpio(cr.nombreVerdadero)) partes.push('Nombre verdadero: ' + limpio(cr.nombreVerdadero) + ' (Conexión Arcana indefinida; +5 al multiplicador de Penetración).');
     partes.push('Reinos de Poder: Divino. Recupera toda la Reserva en un día.');
-    const poderes = K.poderes.filter(p => limpio(p.n)).map(p => ({ n: p.n, coste: p.coste, ini: p.ini, forma: p.forma || forma,
+    const poderes = K.poderes.filter(p => limpio(p.n)).map(p => ({ n: p.n, coste: p.coste, ini: p.ini, forma: p.forma || forma, ...fichaPoder(p, ''),
       desc: [p.costeTxt ? 'Coste: ' + p.costeTxt + '.' : '', descFicha(p)].filter(Boolean).join(' ') }));
     return { origen: 'reglas', nombre: limpio(cr.nombre), concepto: limpio(cr.concepto), tam: K.tam, car: K.car,
       c: { reino: 'divina', poder: K.poder, forma: forma, animal: false, confianza: K.confianza, ferocidad: '', aguante: K.aguante, fatiga: K.fatiga,

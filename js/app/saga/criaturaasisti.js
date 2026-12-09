@@ -8,7 +8,7 @@ import { field, sel, toast } from './core.js';
 import { sgn } from './rules.js';
 import { ARMAS_NOMBRES, ataqueNatural, EJEMPLOS_TAMANO } from './bestiarioregla.js';
 import { heridasTxt } from './criaturas.js';
-import { AYUDA_HAB, AYUDA_HZ, AYUDA_VD, bloqueHab, bloqueVD, botonesPoderHz, cabeceraPoder, comoPj, conNombres, cuadroReglas, descFicha, efectosHab, filaPoder, numeroP, puntosLista, lineaDato, lineaPuntos, lineaVD } from './criaturaelige.js';
+import { AYUDA_HAB, AYUDA_HZ, AYUDA_VD, bloqueHab, bloqueVD, botonesPoderHz, cabeceraPoder, comoPj, conNombres, cuadroReglas, descFicha, efectosHab, fichaPoder, filaPoder, numeroP, puntosLista, lineaDato, lineaPuntos, lineaVD } from './criaturaelige.js';
 import * as I from './criaturareglai.js';
 
 const ABR = { Inteligencia: 'Int', Percepción: 'Per', Presencia: 'Pre', Comunicación: 'Com', Fuerza: 'Fue', Vitalidad: 'Vit', Destreza: 'Des', Rapidez: 'Rap' };
@@ -286,7 +286,7 @@ export function reinoI(ctx) {
       partes.push('Bestia corrupta' + (limpio(cr.especie) ? ' (' + limpio(cr.especie) + ')' : '') + '. Virtudes y Defectos de la corrupción: ' + K.lista.map(x => x.n + (x.d === 'G' ? '' : ' (' + VALOR_N(x) + ')')).join(', ') + '.');
       if (limpio(cr.delAnimal)) partes.push('Del animal: ' + limpio(cr.delAnimal).replace(/\.$/, '') + '.');
       partes.push('Presencia −6, pero cuenta como +6 para asustar o intimidar. No reacciona mal ante El Don.');
-      poderes = K.poderes.filter(p => limpio(p.n)).map(p => ({ n: p.n, coste: p.coste, ini: p.ini, forma: p.forma || forma,
+      poderes = K.poderes.filter(p => limpio(p.n)).map(p => ({ n: p.n, coste: p.coste, ini: p.ini, forma: p.forma || forma, ...fichaPoder(p, (p.tipo === 'mayor' ? 'Poder Infernal Mayor' : 'Poder Infernal Menor') + ', nivel ' + p.nivel),
         desc: [descFicha(p), (p.tipo === 'mayor' ? 'Poder Infernal Mayor' : 'Poder Infernal Menor, sin Penetración') + ', nivel ' + p.nivel + '.'].filter(Boolean).join(' ') }));
     } else {
       partes.push((K.fantasma ? 'Fantasma infernal' : 'Demonio') + ' de la orden de los ' + K.orden.n + (K.rango[0] ? ', ' + K.rango[1].toLowerCase() + ' de su orden' : '') + '. Jerarquía ' + K.jerarquia + '.');
@@ -295,7 +295,7 @@ export function reinoI(ctx) {
       partes.push('Como todos los demonios, le dañan las reliquias y los objetos de culto (Vulnerabilidad), pierde su cuerpo el Sábado Santo y no gasta Poder hasta el Domingo de Pascua; la magia Hermética no ve su Poder Infernal ni atraviesa sus engaños, y es inmune a la magia que le haría obrar contra sus Rasgos.');
       if (K.fantasma) partes.push('Sin cuerpo: no tiene Características físicas, Tamaño, Aguante, Fatiga ni heridas.');
       if (limpio(cr.nombreVerdadero)) partes.push('Nombre verdadero: ' + limpio(cr.nombreVerdadero) + '.');
-      poderes = K.poderes.filter(p => limpio(p.n)).map(p => ({ n: p.n, coste: p.coste, ini: p.ini == null ? 0 : p.ini, forma: p.forma || forma,
+      poderes = K.poderes.filter(p => limpio(p.n)).map(p => ({ n: p.n, coste: p.coste, ini: p.ini == null ? 0 : p.ini, forma: p.forma || forma, ...fichaPoder(p, p.ini == null ? 'Constante' : ''),
         desc: [(p.costeTxt ? 'Coste: ' + p.costeTxt + '.' : ''), p.ini == null ? 'Constante.' : '', descFicha(p)].filter(Boolean).join(' ') }));
     }
     partes.push('Reinos de Poder: Infernal. ' + K.rec.txt);

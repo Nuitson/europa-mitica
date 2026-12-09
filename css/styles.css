@@ -2277,3 +2277,18 @@ body.gate-on > .fx-fijo, body.pres-on .fx-fijo { display: none !important; }
 .pla-propia .pla-x { padding-inline: 8px; margin-left: -1px; }
 .pla-anadir { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line, rgba(127,127,127,.25)); }
 .pla-anadir select { max-width: 100%; }
+/* a creature's sheet (saga/criaturas.js), laid out like a character's: combat, powers and description in the main column */
+.s-com { order: 4; }
+.s-pod { order: 5; }
+.s-desc { order: 8; }
+.sheet-cr .cr-cual { margin: 0; font: 400 16.5px/1.45 var(--f-body); }
+.cr-pods { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule-2); }
+.cr-pod { display: flex; flex-direction: column; gap: 3px; padding: 10px 0 9px; border-bottom: 1px solid var(--rule); }
+.cr-pod-h { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+.cr-pod-h b { font: 600 18px/1.3 var(--f-body); color: var(--ink); }
+.content .cr-pod p { margin: 0; }
+.cr-pod-d { font: italic 400 15px/1.35 var(--f-body); color: var(--ink-3); }
+.cr-pod-r { font: 400 16.5px/1.45 var(--f-body); color: var(--ink); }
+.cr-pod details > summary { cursor: pointer; font: italic 400 15.5px/1.3 var(--f-body); color: var(--blood-ink); }
+.cr-pod details[open] > summary { margin-bottom: 4px; }
+.content .cr-pod details p { font: 400 16px/1.5 var(--f-body); margin: 0 0 6px; }
