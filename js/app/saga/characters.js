@@ -17,7 +17,7 @@ import { openReinos } from './reinosasist.js';
 import { danoDe } from './hechizoregla.js';
 import { ESPECIALES, vozGestosEsp } from './magiaregla.js';
 import { openDano, openFatiga, openRecuperacion } from './combate.js';
-import { criaturasSorted, openCriatura, pjCriatura } from './criaturas.js';
+import { criaturasSorted, openCriatura, pjCriatura, pjCriaturaPoderes, poderDe } from './criaturas.js';
 import { openNuevo } from './nuevo.js';
 import { viewCreacion } from './criaturaasist.js';
 import { conConfianza, openConfianza, puntosDe } from './confianza.js';
@@ -82,7 +82,7 @@ function viewCharacters() {
 function gridCriaturas(crias) {
   const grid = h('div', { class: 'docs saga-cards' });
   crias.forEach(p => grid.appendChild(h('a', { class: 'dcard pj-card' + (p.activo === false ? ' inactive' : ''), href: '#pj--' + p._id }, [monogram(p, 'mono big'), h('div', { class: 'in' }, [
-    h('div', { class: 'dp', text: p.criatura && p.criatura.reino ? 'Poder ' + p.criatura.poder + ' · reino ' + p.criatura.reino : 'Criatura mundana' }),
+    h('div', { class: 'dp', text: p.criatura && p.criatura.reino ? 'Poder ' + poderDe(p) + ' · reino ' + p.criatura.reino : 'Criatura mundana' }),
     h('div', { class: 'dt1', text: p.nombre }),
     p.concepto ? h('div', { class: 'db', text: p.concepto }) : null,
     h('div', { class: 'dm', text: (p.activo === false ? 'fuera de juego' : '') + (p.publicado === false ? (p.activo === false ? ' · ' : '') + 'sin publicar' : '') })])])));
@@ -184,10 +184,12 @@ function viewPj(id, tab) {
   // the objectives are in Avance (an old link to their tab lands there, on them)
   const aObjetivos = tab === 'objetivos';
   if (aObjetivos) tab = 'avance';
-  const TABS = [['ficha', 'Ficha'], ['avance', 'Avance'], ['hechizos', 'Hechizos'], ['laboratorio', 'Laboratorio'], ['virtudes', 'Virtudes y defectos'], ['equipo', 'Equipo'], ['notas', 'Notas']]
+  const TABS = [['ficha', 'Ficha'], ['poderes', 'Poderes'], ['avance', 'Avance'], ['hechizos', 'Hechizos'], ['laboratorio', 'Laboratorio'], ['virtudes', 'Virtudes y defectos'], ['equipo', 'Equipo'], ['notas', 'Notas']]
     .filter(t => t[0] !== 'hechizos' || (pj.hechizos || []).length || /^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '') || tab === 'hechizos')
     .filter(t => t[0] !== 'laboratorio' || /^(Magus|Maga)$/.test(pj.tipo || '') || labDe(id) || tab === 'laboratorio')
-    .filter(t => pj.tipo !== 'Criatura' || t[0] === 'ficha' || t[0] === 'notas');
+    // a creature: its sheet, its powers (with the Might it loses), its equipment and notes
+    .filter(t => t[0] !== 'poderes' || pj.tipo === 'Criatura')
+    .filter(t => pj.tipo !== 'Criatura' || ['ficha', 'poderes', 'equipo', 'notas'].includes(t[0]));
   const cur = TABS.some(t => t[0] === tab) ? tab : 'ficha';
   const tabs = h('div', { class: 'tabs', role: 'navigation', 'aria-label': 'Pestañas de ' + pj.nombre }, TABS.map(([k, t]) => h('a', { class: 'tab', href: '#pj--' + id + '--' + k, 'aria-current': k === cur ? 'page' : null, text: t + (k === 'avance' && entries.length ? ' · ' + entries.length : k === 'hechizos' && (pj.hechizos || []).length ? ' · ' + pj.hechizos.length : '') })));
   page.appendChild(h('div', { class: 'tabs-wrap' }, tabs));
@@ -195,6 +197,7 @@ function viewPj(id, tab) {
   const content = h('div', { class: 'content' });
   const note = statusNote(); if (note) content.appendChild(note);
   if (cur === 'ficha' && pj.tipo === 'Criatura') pjCriatura(content, pj, id, { hurt: sheetHurt });
+  else if (cur === 'poderes') pjCriaturaPoderes(content, pj, id);
   else if (cur === 'ficha') pjFicha(content, pj, c, id);
   else if (cur === 'avance') { pjAvance(content, id, entries, c); if (aObjetivos) setTimeout(() => { const o = document.getElementById('objetivos'); if (o) o.scrollIntoView({ block: 'start' }); }, 0); }
   else if (cur === 'laboratorio') pjLab(content, id, pj);
@@ -266,7 +269,12 @@ function viewPj(id, tab) {
     }
   } else if (cur === 'equipo') {
     // what they carry: weapons, shield, armour, clothing, backpack and purse (saga/equipo.js)
-    viewEquipo(content, pj, id, { editVis: () => openVisPj(id) });
+    // a creature: its own Abilities (by level, in its sheet) count for the weapons it carries; what its sheet says it carries, above
+    if (pj.tipo === 'Criatura') {
+      const k = pj.criatura || {};
+      if (String(k.equipo || '').trim()) content.appendChild(h('p', { class: 'note', text: 'De su ficha: ' + String(k.equipo).trim() }));
+      viewEquipo(content, Object.assign({}, pj, { hab: (k.habilidades || []).filter(x => x && x.n).map(x => ({ n: x.n, esp: x.esp || '', base: abCost(numv(x.v)) })) }), id, { editVis: () => openVisPj(id) });
+    } else viewEquipo(content, pj, id, { editVis: () => openVisPj(id) });
   } else {
     if (pj.notas) String(pj.notas).split(/\n+/).forEach(p => content.appendChild(h('p', { text: p })));
     else content.appendChild(h('p', { class: 'note', text: 'Sin notas.' }));

@@ -36,7 +36,11 @@ function heridasTxt(tam) {
   const t = (a, b) => (b == null ? a + '+' : a === b ? String(a) : a + '–' + b);
   return '−1 (' + t(1, r) + '), −3 (' + t(r + 1, 2 * r) + '), −5 (' + t(2 * r + 1, 3 * r) + '), Incapacitado (' + t(3 * r + 1, 4 * r) + '), Muerto (' + t(4 * r + 1) + ')';
 }
-const reservaDe = pj => { const p = numv((pj.criatura || {}).poder); return pj.reserva == null || pj.reserva === '' ? p : Math.max(0, Math.min(p, numv(pj.reserva))); };
+/* the Might points a spell that harms Might has taken (Perdo Vim): kept apart from the sheet's score, so they can be given back */
+const perdidoDe = pj => Math.max(0, Math.trunc(numv(pj && pj.poderPerdido)));
+/* the Might score it has now: the sheet's, less what it has lost (Magic Resistance, Penetration and the Reserve follow it) */
+const poderDe = pj => Math.max(0, numv(((pj && pj.criatura) || {}).poder) - perdidoDe(pj));
+const reservaDe = pj => { const p = poderDe(pj); return pj.reserva == null || pj.reserva === '' ? p : Math.max(0, Math.min(p, numv(pj.reserva))); };
 /* Power regained over time: the whole Power in a day, at a steady pace (Power 25: one point in a little under an hour) */
 const recupera = (poder, horas, completa) => Math.floor(numv(poder) * numv(horas) / (numv(completa) || 24) + 1e-9);
 /* «Reinos de Poder: La Magia»: una criatura hecha con sus reglas recupera toda la Reserva antes en un aura Mágica (Total parcial =
@@ -121,7 +125,7 @@ function resumenDe(t, max) {
   return s;
 }
 function pjCriatura(content, pj, id, ayuda) {
-  const c = datosDe(pj), poder = numv(c.poder), can = canWrite();
+  const c = datosDe(pj), total = numv(c.poder), poder = poderDe(pj), perdido = perdidoDe(pj), can = canWrite();
   const sec = (k, cls, t, nodes) => h('section', { class: 'sh-sec ' + cls, 'aria-labelledby': k }, [shH(k, t)].concat(nodes.filter(Boolean)));
   const aura = auraNow(), rs = resistencias(Object.assign({}, pj, { poder: poder > 0 ? { reino: c.reino || 'magica', puntos: poder } : null }), { hab: [], arts: {} }, aura);
   const res = rs.find(r => r.k === 'poder');
@@ -148,14 +152,15 @@ function pjCriatura(content, pj, id, ayuda) {
     }
   }
   const filas = [];
-  if (c.reino) filas.push({ l: 'Poder ' + REINO_NOM[c.reino], n: c.forma || '', v: String(poder) });
+  if (c.reino) filas.push({ l: 'Poder ' + REINO_NOM[c.reino], n: [c.forma, perdido ? 'de ' + total + ', ha perdido ' + perdido : ''].filter(Boolean).join(' · '), v: String(poder), neg: perdido > 0 });
   else filas.push({ l: 'Criatura mundana', s: 'sin Poder' });
   if (res) filas.push({ l: 'Resistencia Mágica', n: res.mod ? poder + ' ' + sgn(res.mod) + ' por el aura ' + auraTxt(aura.tipo, aura.nivel).toLowerCase() : '', v: String(res.total) });
   if (poder > 0) filas.push({ l: 'Reserva de Poder', v: reservaTxt });
   filas.push({ l: 'Tamaño', v: sgn(tam) });
   if (c.edad && !/^n\/?a$/i.test(String(c.edad).trim())) filas.push({ l: 'Edad', v: String(c.edad) });
   if (c.confianza !== '' && c.confianza != null) filas.push({ l: 'Confianza', v: String(c.confianza) });
-  rail.appendChild(h('section', { class: 'sh-sec s-est', 'aria-label': 'Poder, Resistencia Mágica y Reserva' }, [ledger('sh-est', filas)].concat(res_, confianzaBloque(pj, id, c, can))));
+  rail.appendChild(h('section', { class: 'sh-sec s-est', 'aria-label': 'Poder, Resistencia Mágica y Reserva' }, [ledger('sh-est', filas)].concat(res_, confianzaBloque(pj, id, c, can),
+    c.poderes.length && id ? [h('a', { class: 'vd-more', href: '#pj--' + id + '--poderes', text: (c.poderes.length === 1 ? 'Su poder' : 'Sus ' + c.poderes.length + ' poderes') + ', en la pestaña Poderes' })] : [])));
   if (ayuda && ayuda.hurt && S.pj[id]) rail.appendChild(ayuda.hurt(S.pj[id], id));
   // personality: «Leal +2, Feroz* +1» as a ledger (a text that does not read so, as it is)
   const rasgos = String(c.rasgos || '').trim();
@@ -170,6 +175,14 @@ function pjCriatura(content, pj, id, ayuda) {
     const partes = String(c.cualidades).split(/(?<=\.)\s+(?=[A-ZÁÉÍÓÚÑ][^:.]{1,40}: )/).map(x => /^([A-ZÁÉÍÓÚÑ][^:.]{1,40}): ([\s\S]*)$/.exec(x) || [null, '', x]);
     rail.appendChild(sec('sh-cual', 's-vd', 'Cualidades, Virtudes y Defectos', partes.map(m => h('p', { class: 'cr-cual' }, [m[1] ? h('b', { text: m[1] + ': ' }) : null, m[2]].filter(Boolean)))));
   }
+  // abilities, by category like a character's
+  if (c.habilidades.length) {
+    const grupos = {};
+    c.habilidades.forEach(x => { const g = CAT_OF[tkey(x.n)] || 'Otras'; (grupos[g] = grupos[g] || []).push(x); });
+    const orden = ABIL_CATS.filter(g => grupos[g]).concat(Object.keys(grupos).filter(g => !ABIL_CATS.includes(g)));
+    main.appendChild(sec('sh-hab', 's-hab', 'Habilidades', [h('div', { class: 'abil' }, orden.map(g => h('section', null, [h('h4', { text: g })].concat(grupos[g].slice().sort((a, b) => String(a.n).localeCompare(String(b.n), 'es'))
+      .map(x => h('div', null, [h('span', null, [x.n, x.esp ? h('em', { text: ' (' + x.esp + ')' }) : null].filter(Boolean)), h('span', { class: 'ab-r' }, h('b', { text: String(numv(x.v)) }))]))))))]));
+  }
   // combat
   const cb = [];
   if (c.ataques.length) cb.push(h('div', { class: 'tw' }, h('table', { class: 'mini' }, [h('thead', null, h('tr', null, ['Ataque', 'Ini', 'Atq', 'Def', 'Daño'].map(t => h('th', { scope: 'col', text: t })))),
@@ -177,9 +190,41 @@ function pjCriatura(content, pj, id, ayuda) {
   cb.push(ledger('sh-com', [{ l: 'Aguante', v: sgn(numv(c.aguante)) }].concat(c.fatiga ? [{ l: 'Fatiga', s: c.fatiga }] : []).concat(c.carga ? [{ l: 'Carga', v: String(c.carga) }] : [])));
   cb.push(h('p', { class: 'sh-aside', text: 'Heridas con Tamaño ' + sgn(tam) + ': ' + heridasTxt(tam) }));
   main.appendChild(sec('sh-com', 's-com', 'Combate', cb));
-  // powers: the essentials (type, cost, Initiative, Form, Penetration, Range, Duration and Target, and a line of what it does)
-  // and «Leer completo» with the whole text
-  if (c.poderes.length) {
+  const extra = [['Reputaciones', c.reputaciones], ['Equipo', c.equipo], ['Vis', c.vis], ['Apariencia', c.apariencia]].filter(x => String(x[1] || '').trim());
+  if (extra.length) main.appendChild(sec('sh-desc', 's-desc', 'Descripción', extra.map(([t, v]) => h('p', null, [h('b', { text: t + ': ' }), v]))));
+  content.appendChild(h('div', { class: 'sheet sheet-cr' }, h('div', { class: 'sheet-in' }, [rail, main])));
+  if (!total && !c.ataques.length && !c.poderes.length) content.appendChild(h('p', { class: 'note', text: 'Ficha sin datos: pulsa «Editar criatura» para rellenarla.' }));
+}
+
+/* the Powers tab: the Might score with the points it has lost (a spell that harms Might, Perdo Vim: «Restar puntos» takes them,
+   kept apart in pj.poderPerdido so they can be given back), the Reserve, and each power summed up with «Leer completo» */
+function pjCriaturaPoderes(content, pj0, id) {
+  const caja = h('div', { class: 'sheet sheet-cr' });
+  content.appendChild(caja);
+  const dib = () => {
+    const pj = S.pj[id] || pj0, c = datosDe(pj), total = numv(c.poder), poder = poderDe(pj), perdido = perdidoDe(pj), can = canWrite();
+    const rail = h('div', { class: 'sheet-rail' }), main = h('div', { class: 'sheet-main' });
+    if (total > 0) {
+      const nodos = [ledger('sh-est', [{ l: 'Puntuación de Poder', n: perdido ? 'de ' + total + ', ha perdido ' + perdido : c.forma || '', v: String(poder), neg: perdido > 0 },
+        { l: 'Reserva de Poder', v: reservaDe(pj) + ' de ' + poder }])];
+      if (can) {
+        const n = inp('', () => {}, { type: 'number', inputmode: 'numeric', min: '1', style: 'width:6em', 'aria-label': 'Puntos de Poder que pierde' });
+        const restar = () => {
+          const k = Math.trunc(numv(n.value));
+          if (k <= 0) { toast('Escribe cuántos puntos de Poder pierde.'); n.focus(); return; }
+          const nuevo = Math.min(total, perdido + k);
+          saveHurt(id, { poderPerdido: nuevo });
+          toast('Pierde ' + (nuevo - perdido) + (nuevo - perdido === 1 ? ' punto' : ' puntos') + ' de Poder: le ' + (total - nuevo === 1 ? 'queda 1' : 'quedan ' + (total - nuevo)) + '.');
+          dib();
+        };
+        n.addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); restar(); } });
+        nodos.push(h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Puntos ', n]), h('button', { type: 'button', class: 'btn', onclick: restar }, 'Restar puntos'),
+          perdido ? h('button', { type: 'button', class: 'btn ghost', onclick: () => { saveHurt(id, { poderPerdido: 0 }); toast('Recupera ' + (perdido === 1 ? 'el punto' : 'los ' + perdido + ' puntos') + ' de Poder.'); dib(); } }, perdido === 1 ? 'Devolver el punto' : 'Devolver los ' + perdido) : null].filter(Boolean)));
+      }
+      nodos.push(h('p', { class: 'sh-aside', text: 'Para los hechizos que dañan el Poder (Perdo Vim): los puntos se restan de su Puntuación de Poder, y con ella bajan la Resistencia Mágica, la Penetración de sus poderes y el máximo de la Reserva.' }));
+      rail.appendChild(h('section', { class: 'sh-sec s-est', 'aria-labelledby': 'cr-pt' }, [shH('cr-pt', c.reino ? 'Poder ' + REINO_NOM[c.reino] : 'Poder')].concat(nodos)));
+    }
+    if (c.poderes.length) {
     const lista = h('ul', { class: 'cr-pods' });
     c.poderes.forEach(p => {
       const coste = numv(p.coste), pen = poder - 5 * coste + numv(c.penBono), P = partesPoder(p);
@@ -187,7 +232,7 @@ function pjCriatura(content, pj, id, ayuda) {
       usa.addEventListener('click', () => {
         const r = reservaDe(S.pj[id] || pj);
         if (coste > r) { toast('Le faltan puntos: la Reserva tiene ' + r + ' y el poder cuesta ' + coste + '.'); return; }
-        saveHurt(id, { reserva: r - coste }); dibujaReserva(); destello(usa, 'hechizo');
+        saveHurt(id, { reserva: r - coste }); destello(usa, 'hechizo'); setTimeout(dib, 350);
         toast(p.n + ': gasta ' + coste + ' (le quedan ' + (r - coste) + '). Penetración ' + fmt(pen) + '.');
       });
       const datos = [P.tipo, P.coste ? 'Coste: ' + P.coste : coste + (coste === 1 ? ' punto' : ' puntos'), 'Ini ' + sgn(numv(p.ini)), p.forma, poder > 0 ? 'Penetración ' + fmt(pen) : ''].filter(Boolean).join(' · ');
@@ -200,20 +245,12 @@ function pjCriatura(content, pj, id, ayuda) {
         corto ? h('p', { class: 'cr-pod-r', text: corto }) : null,
         entero && entero !== corto ? h('details', null, [h('summary', null, 'Leer completo'), ...entero.split(/\n+/).map(x => h('p', { text: x }))]) : null].filter(Boolean)));
     });
-    main.appendChild(sec('sh-pod', 's-pod', 'Poderes', [lista, h('p', { class: 'sh-aside', text: 'Penetración: Puntuación de Poder − 5 × coste del poder + Bono de Penetración' + (numv(c.penBono) ? ' (' + sgn(numv(c.penBono)) + ')' : '') + '.' })]));
-  }
-  // abilities, by category like a character's
-  if (c.habilidades.length) {
-    const grupos = {};
-    c.habilidades.forEach(x => { const g = CAT_OF[tkey(x.n)] || 'Otras'; (grupos[g] = grupos[g] || []).push(x); });
-    const orden = ABIL_CATS.filter(g => grupos[g]).concat(Object.keys(grupos).filter(g => !ABIL_CATS.includes(g)));
-    main.appendChild(sec('sh-hab', 's-hab', 'Habilidades', [h('div', { class: 'abil' }, orden.map(g => h('section', null, [h('h4', { text: g })].concat(grupos[g].slice().sort((a, b) => String(a.n).localeCompare(String(b.n), 'es'))
-      .map(x => h('div', null, [h('span', null, [x.n, x.esp ? h('em', { text: ' (' + x.esp + ')' }) : null].filter(Boolean)), h('span', { class: 'ab-r' }, h('b', { text: String(numv(x.v)) }))]))))))]));
-  }
-  const extra = [['Reputaciones', c.reputaciones], ['Equipo', c.equipo], ['Vis', c.vis], ['Apariencia', c.apariencia]].filter(x => String(x[1] || '').trim());
-  if (extra.length) main.appendChild(sec('sh-desc', 's-desc', 'Descripción', extra.map(([t, v]) => h('p', null, [h('b', { text: t + ': ' }), v]))));
-  content.appendChild(h('div', { class: 'sheet sheet-cr' }, h('div', { class: 'sheet-in' }, [rail, main])));
-  if (!poder && !c.ataques.length && !c.poderes.length) content.appendChild(h('p', { class: 'note', text: 'Ficha sin datos: pulsa «Editar criatura» para rellenarla.' }));
+      main.appendChild(h('section', { class: 'sh-sec s-pod', 'aria-labelledby': 'sh-pod' }, [shH('sh-pod', 'Poderes'), lista,
+        h('p', { class: 'sh-aside', text: 'Penetración: Puntuación de Poder − 5 × coste del poder + Bono de Penetración' + (numv(c.penBono) ? ' (' + sgn(numv(c.penBono)) + ')' : '') + '.' })]));
+    } else main.appendChild(h('p', { class: 'note', text: 'Sin poderes.' }));
+    caja.replaceChildren(h('div', { class: 'sheet-in' }, [rail, main]));
+  };
+  dib();
 }
 
 /* ---------------------------------------------------------------- the editor */
@@ -313,4 +350,4 @@ async function guardaCriatura(id, d, c, opts) {
   return pid;
 }
 
-export { criaturasSorted, datosDe, esCriatura, guardaCriatura, heridasTxt, openCriatura, pjCriatura, recupera, reservaDe };
+export { criaturasSorted, datosDe, esCriatura, guardaCriatura, heridasTxt, openCriatura, pjCriatura, pjCriaturaPoderes, poderDe, recupera, reservaDe };

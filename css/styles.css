@@ -2281,6 +2281,9 @@ body.gate-on > .fx-fijo, body.pres-on .fx-fijo { display: none !important; }
 .s-com { order: 4; }
 .s-pod { order: 5; }
 .s-desc { order: 8; }
+/* a creature: the Abilities before combat */
+.sheet-cr .s-hab { order: 5; }
+.sheet-cr .s-com { order: 6; }
 .sheet-cr .cr-cual { margin: 0; font: 400 16.5px/1.45 var(--f-body); }
 .cr-pods { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule-2); }
 .cr-pod { display: flex; flex-direction: column; gap: 3px; padding: 10px 0 9px; border-bottom: 1px solid var(--rule); }
