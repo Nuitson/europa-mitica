@@ -139,4 +139,29 @@ function vistaSucesos(hb) {
     R.grid({ head: ['Estación', 'Suceso', 'Qué pasó', 'Puntos'], body: L.map(x => [cuando(x), sucesoTxt(x), x.n || '', (ptsSuceso(x) > 0 ? '+' : '') + ptsSuceso(x)]) })]);
 }
 
-export { calcSucesos, editSucesos, filasSucesos, limpiaSucesos, ptsSuceso, vistaSucesos };
+/* what a score of Prevailing Loyalty means («Ejemplos de puntuaciones de Lealtad Predominante», p. 51), the crises of a low one
+   («Relatos relacionados con la Lealtad Predominante», p. 55) and its effect on the covenant's productivity (−6 and +6) */
+const NIVEL_TXT = {
+  '-6': 'Los habitantes de la alianza son sumamente infelices, y el único motivo por el que siguen allí es por temor a ser represaliados. Se encuentran al borde de la rebelión, y si tienen la ocasión, relatarán a la nobleza y al clero el trato sufrido a manos de los magi. Si se da el caso, lo más seguro es que mencionen el uso de magia negra por su parte. El siervo o grog medio es una persona hosca y poco comunicativa que obedece a los magi solo bajo amenaza de violencia física. La productividad de la alianza (aquellos que tienen que ver con los ahorros e ingresos que dependen de los habitantes de la alianza; ver Sección 5: Riqueza y Pobreza) se reduce a la mitad debido a la deserciones y rebeliones del vulgo.',
+  '-4': 'Aunque, en general, los habitantes de la alianza no están contentos trabajando para los magi, es una forma estable de empleo y con ella pueden satisfacer sus necesidades inmediatas, de forma que permanecen en la alianza por su propia conveniencia. No creen que sus amos les ayuden si se meten en líos y no se hacen ilusiones con respecto a su posición en la alianza.',
+  '-2': 'Los habitantes de la alianza no están precisamente satisfechos con su suerte, aunque en la mayoría de las circunstancias no traicionarán a sus amos, a menos que les den unos buenos motivos para ello. El saber que la caída de la alianza conllevará la pérdida de su casa y sustento suele ser suficiente como para mantenerlos a raya. A este nivel, se siguen mostrando recelosos con respecto a los magi.',
+  '0': 'Los habitantes de la alianza están relativamente satisfechos. Han acabado acostumbrándose al Don de sus amos, lo suficiente como para ignorar su rechazo social, al menos en lo fundamental, y los tratan como harían con los miembros de la aristocracia.',
+  '2': 'Los habitantes de la alianza son extraordinariamente leales a sus amos. No desvelan sus secretos a los extraños y rechazan casi todos los sobornos para así evitar traicionarlos.',
+  '4': 'Los habitantes de la alianza tratan a los magi como si fueran amigos leales, o los reverencian como buenos gobernantes; la mayoría de ellos les dispensa el mismo trato que a sus familiares más allegados. No traicionarán a la alianza, a menos que les sometan a una gran presión.',
+  '6': 'Los habitantes de la alianza llevan el servicio hacia sus amos hasta el extremo; no sería la primera vez que uno de los grogs da la vida por uno de ellos. La productividad de la alianza se ve incrementada ya que sus habitantes desempeñan las tareas con entusiasmo. A este nivel de Lealtad Predominante, los magi de la alianza son vistos como dioses, y es probable que haya una gran cantidad de supersticiones y rituales asociados con el día a día en la alianza.'
+};
+const TXT_CRISIS = 'Una alianza con una puntuación de Lealtad Predominante de -3 o menos es propensa a pasar por crisis periódicas de lealtad, lo que creará relatos que obliguen a los personajes a arreglar sus relaciones. La mayoría de estas crisis serán menores: quizás un siervo descontento se confiese a un sacerdote con respecto a sus amos o eleve su queja al señor mundano de la localidad. La alianza podría perder habitantes cada año por su deserción, o vivir constantemente con malas cosechas y una baja productividad. De vez en cuando acontecerá una crisis de mayor gravedad, lo que acarreará un relato que los magi tendrán que abordar de inmediato; puede que el obispo decida investigar los rumores que ha escuchado, o que el señor del lugar decida liberar sus tierras de los brujos, por ejemplo. Por lo tanto, una Lealtad Predominante baja funciona como si fuera una Traba, y se puede resolver como tal, mediante relatos y eventos que sumen puntos de lealtad.';
+// the book's example for a score: itself, or the nearest one towards 0 (the book gives the even ones, from −6 to +6)
+const ejemploDe = p => { const c = Math.max(-6, Math.min(6, p)); return c % 2 ? c - Math.sign(c) : c; };
+const sg = n => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n);
+function vistaPuntuacion(pred) {
+  const e = ejemploDe(pred);
+  const kids = [h('p', { class: 'fh' }, [h('strong', { text: 'Lealtad Predominante ' + sg(pred) + (e !== pred ? ' (el ejemplo del libro más cercano es el de ' + sg(e) + ')' : '') + '. ' }), document.createTextNode(NIVEL_TXT[String(e)])])];
+  if (pred <= -3) kids.push(h('p', { class: 'note warn', text: TXT_CRISIS }));
+  return h('div', { class: 'leal-txt' }, kids);
+}
+// for the Finances sheet: what a −6 or a +6 does to the incomes that come from the inhabitants
+const productividad = pred => (pred <= -6 ? 'Con la Lealtad Predominante en ' + sg(pred) + ', la productividad de la alianza (aquellos que tienen que ver con los ahorros e ingresos que dependen de los habitantes de la alianza) se reduce a la mitad debido a la deserciones y rebeliones del vulgo. La web no lo resta sola: cambia esas fuentes y esos ahorros a mano.'
+  : pred >= 6 ? 'Con la Lealtad Predominante en ' + sg(pred) + ', la productividad de la alianza se ve incrementada ya que sus habitantes desempeñan las tareas con entusiasmo. El libro no dice cuánto: lo decide el narrador.' : '');
+
+export { calcSucesos, editSucesos, filasSucesos, limpiaSucesos, productividad, ptsSuceso, vistaPuntuacion, vistaSucesos };

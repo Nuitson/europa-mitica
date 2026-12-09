@@ -16,7 +16,7 @@ import { calc, canWrite, curSeason, entriesOf, habLevel, numv, pjCar, sagaAura, 
 import { contabilidad, lsd, openTesEditor, tesMiniTable, writeEstado } from './seasons.js';
 import { labCalc, labData } from './laboratory.js';
 import { openCalculoAura } from './aura.js';
-import { calcSucesos, editSucesos, filasSucesos, limpiaSucesos, vistaSucesos } from './lealtad.js';
+import { calcSucesos, editSucesos, filasSucesos, limpiaSucesos, productividad, vistaPuntuacion, vistaSucesos } from './lealtad.js';
 
 /* ---------- the inhabitants */
 // [key, name, kind for the points table]
@@ -434,6 +434,7 @@ function viewHabitantes(content, f, can, editar) {
     .concat((hb.mods.otros || []).map(o => [o.n || 'Otro', String(numv(o.pts)), ''])).concat(filasSucesos(hb)).concat([['Puntos de lealtad', String(c.puntos), ''], ['Lealtad Predominante', (c.pred > 0 ? '+' : '') + c.pred, '']]);
   content.appendChild(R.cols({ items: [[{ t: 'h3', x: 'Composición' }, { t: 'grid', head: ['Grupo', 'Personas', 'Puntos'], body: comp, cls: 'narrow' }],
     [{ t: 'h3', x: 'Lealtad' }, { t: 'grid', head: ['Concepto', 'Puntos', ''], body: leal, cls: 'narrow' }]] }));
+  if (c.consejo) content.appendChild(vistaPuntuacion(c.pred));
   const vs = vistaSucesos(hb); if (vs) content.appendChild(vs);
   const tb = tablaDe(f), T = PTS_TABLA[tb];
   content.appendChild(h('p', { class: 'fh', text: 'Puntos de habitante de una alianza de ' + (tb === 'vo' ? 'Verano u Otoño' : 'Primavera o Invierno') + ': magus ' + T.magus[0] + ', compañero ' + T.comp[0] + ', especialista o artesano ' + T.esp[0]
@@ -498,6 +499,8 @@ function viewFinanzas(content, f, vt, guarda) {
   content.appendChild(grid(['Grupo', 'Condiciones de Vida', 'Origen'], VIDA.map(([k, n]) => [n, (nv[k].mod > 0 ? '+' : '') + nv[k].mod, nv[k].manual ? 'Puesto aquí (la tabla da ' + (nv[k].auto > 0 ? '+' : '') + nv[k].auto + ')' : 'La tabla de Puntos de Habitantes'])));
   content.appendChild(h('p', { class: 'fh', text: 'Se suma a las tiradas de Envejecimiento. En la ficha de cada personaje sale el de su grupo (y, en un magus, la mitad de la Salubridad de su laboratorio).' }));
   ed('fuentes', 'Fuentes de ingresos');
+  const hc = calcHab(f), prod = hc.consejo ? productividad(hc.pred) : '';
+  if (prod) content.appendChild(h('p', { class: 'note warn', text: prod }));
   // the Natural Disaster: the master applies it when it happens (an Unknown one is only shown to the master)
   const des = desastreDe(vt || []);
   if (des && (!des.desc || S.owner === true)) {
