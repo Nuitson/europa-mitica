@@ -54,6 +54,7 @@ function viewArmeria() {
   document.title = 'Armería — Europa Mítica';
   page.appendChild(h('p', { class: 'doc-blurb', text: 'Las armas, armaduras y el equipo de la alianza, y quién los lleva.' }));
   page.appendChild(h('div', { class: 'actions' }, [canWrite() ? h('button', { type: 'button', class: 'btn', onclick: () => openArmEditor(null) }, 'Añadir a la armería') : null,
+    canWrite() ? h('button', { type: 'button', class: 'btn ghost', title: 'Los objetos encantados de «Alianzas» que hacen el trabajo de un habitante: se abren en el generador de objetos, que los guarda aquí', onclick: () => import('../objetos.js').then(m => m.openEjemplos({})) }, 'Objetos encantados de «Alianzas»') : null,
     S.owner === true ? h('button', { type: 'button', class: 'btn ghost', onclick: () => openCombate() }, 'Asistente de combate') : null,
     h('button', { type: 'button', class: 'btn ghost', onclick: () => openPeligros() }, 'Peligros y viajes')]));
   const content = h('div', { class: 'content', style: 'margin-top:18px' });
