@@ -292,7 +292,7 @@ function limpiaHojas(f) {
   const n = v => (t(v) === '' ? '' : isFinite(Number(String(v).replace(',', '.'))) ? Number(String(v).replace(',', '.')) : t(v));
   const fila = (o, ks) => { const r = {}; ks.forEach(k => { const v = o[k]; if (v != null && t(v) !== '') r[k] = typeof v === 'number' ? v : t(v); }); return r; };
   return {
-    hab: { personas: f.hab.personas.filter(p => t(p.n)).map(p => fila(p, ['g', 'n', 'nac', 'llegada', 'gen', 'ocu', 'pts', 'cv', 'don', 'lm', 'nota'])),
+    hab: { personas: f.hab.personas.filter(p => t(p.n)).map(p => fila(p, ['g', 'n', 'nac', 'llegada', 'gen', 'ocu', 'obj', 'pts', 'cv', 'don', 'lm', 'nota'])),
       mods: { cv: numv(f.hab.mods.cv) || 0, equipo: numv(f.hab.mods.equipo) || 0, finanzas: numv(f.hab.mods.finanzas) || 0, pension: !!f.hab.mods.pension,
         parte: Object.fromEntries(['cv', 'equipo', 'finanzas'].map(k => [k, parteDe(f.hab.mods, k)]).filter(([, v]) => v !== 1)), otros: (f.hab.mods.otros || []).filter(o => t(o.n) || numv(o.pts)).map(o => ({ n: t(o.n), pts: numv(o.pts) || 0 })) },
       esp: Object.fromEntries(ESP.map(([k]) => [k, fila(f.hab.esp[k] || {}, ['pj', 'n', 'pre', 'hab'])]).filter(([, v]) => Object.keys(v).length)),
@@ -489,12 +489,13 @@ function viewHabitantes(content, f, can, editar) {
   content.appendChild(h('p', { class: 'fh', text: 'Puntos de habitante de una alianza de ' + (tb === 'vo' ? 'Verano u Otoño' : 'Primavera o Invierno') + ': magus ' + T.magus[0] + ', compañero ' + T.comp[0] + ', especialista o artesano ' + T.esp[0]
     + ', otro habitante ' + T.otro[0] + ', caballo 1; los que se mantienen solos y los trabajadores de las fuentes de ingresos no cuentan. Una cifra escrita en el censo manda sobre la tabla.' + (hb.natalidad ? ' Natalidad: ' + hb.natalidad + '.' : '') }));
   content.appendChild(h('h3', { text: 'Censo' }));
+  if (hb.personas.some(p => p.obj)) content.appendChild(h('p', { class: 'fh', text: TXT_OBJ }));
   GRUPOS.forEach(([g, n]) => {
     const L = hb.personas.filter(p => p.g === g);
     if (!L.length) return;
     const lleg = L.some(p => numv(p.llegada));
     const head = ['Nombre', 'Nacimiento', 'Edad'].concat(lleg ? ['Llegada'] : []).concat(['Género', g === 'consejo' ? 'Don' : 'Ocupación', 'Puntos', 'Notas']);
-    const body = L.map(p => [p.n, String(p.nac || ''), edadDe(p) != null ? String(edadDe(p)) : ''].concat(lleg ? [String(p.llegada || '')] : []).concat([p.gen || '', g === 'consejo' ? ((DONES.find(d => d[0] === (p.don || '')) || DONES[0])[1] + (p.ocu ? ' · ' + p.ocu : '')) : p.ocu || '', String(ptsDe(f, p)), p.nota || '']));
+    const body = L.map(p => [p.n, String(p.nac || ''), edadDe(p) != null ? String(edadDe(p)) : ''].concat(lleg ? [String(p.llegada || '')] : []).concat([p.gen || '', g === 'consejo' ? ((DONES.find(d => d[0] === (p.don || '')) || DONES[0])[1] + (p.ocu ? ' · ' + p.ocu : '')) : [p.ocu || '', p.obj ? 'lo hace un objeto encantado: ' + p.obj : ''].filter(Boolean).join(' · '), String(ptsDe(f, p)), p.nota || '']));
     content.appendChild(h('details', { class: 'hj-g', open: L.length <= 25 ? true : null }, [h('summary', { text: n + ' · ' + L.length + (L.length === 1 ? ' persona' : ' personas') + ' · ' + c.por[g].pts + (c.por[g].pts === 1 ? ' punto' : ' puntos') }), grid(head, body)]));
   });
 }
@@ -644,6 +645,13 @@ function modal(titulo, body, guardar) {
   return close;
 }
 const GEN = [['', '—'], 'Hombre', 'Mujer'];
+const TXT_OBJ = 'Una tarea con «lo hace un objeto encantado» la hace un objeto de la armería en lugar de un habitante (como los de «Alianzas», págs. 71–75). Es solo una nota: los puntos de habitante, la lealtad y las cuentas no cambian; si ya no hace falta esa persona, quítala del censo.';
+// [value, label] of the armería's enchanted items, and the ones the rows already name
+function objetosArmeria(L) {
+  const ns = Object.keys(S.arm || {}).map(id => S.arm[id]).filter(a => a && a.n && (a.tipo === 'Objeto mágico' || numv(a.nivel) > 0)).map(a => String(a.n));
+  (L || []).forEach(p => { if (p.obj && !ns.includes(p.obj)) ns.push(p.obj); });
+  return [['', '—']].concat([...new Set(ns)].sort((a, b) => a.localeCompare(b, 'es')).map(n => [n, n]));
+}
 function editHabitantes(f, guarda) {
   const hb = f.hab;
   const st = { g: 'consejo' };
@@ -657,6 +665,9 @@ function editHabitantes(f, guarda) {
       st.g === 'consejo' ? ['don', 'Don', { o: DONES.map(d => [d[0], d[1]]) }] : ['ocu', 'Ocupación'], ['pts', 'Puntos', { cls: 'fa-n', n: true, ph: 'tabla' }], ['nota', 'Notas']];
     if (st.g !== 'consejo' && st.g !== 'animales') cols.splice(2, 0, ['llegada', 'Llegada', { cls: 'fa-n', n: true, ph: 'fundación' }]);
     if (st.g === 'consejo') cols.splice(4, 0, ['ocu', 'Cargos'], ['lm', 'Mod. lealtad', { cls: 'fa-n', n: true, ph: 'Don' }]);
+    // «Alianzas», págs. 71–75: the task of the row may be done by an enchanted item of the armería (only noted: the points stay)
+    const objs = objetosArmeria(L);
+    if (st.g !== 'consejo' && st.g !== 'animales' && objs.length > 1) cols.splice(cols.findIndex(c => c[0] === 'ocu') + 1, 0, ['obj', 'Lo hace un objeto', { o: objs }]);
     const sub = tabla(L, cols, () => ({ g: st.g }), 'Añadir a ' + GRUPO[st.g][1].toLowerCase());
     // what is added or removed in this group goes to the census
     const sync = () => { const otros2 = hb.personas.filter(p => p.g !== st.g); hb.personas.splice(0, hb.personas.length, ...otros2, ...L); };
@@ -694,7 +705,7 @@ function editHabitantes(f, guarda) {
   };
   drawEsp();
   const body = [
-    h('p', { class: 'fh', text: 'Elige el grupo y edita su gente. Los puntos vacíos salen de la tabla de puntos de habitante (según la estación de la alianza). En el concilio, el Don da la Lealtad Base; «Mod. lealtad» la cambia para uno (un muerto, un Boina Roja…).' }),
+    h('p', { class: 'fh', text: 'Elige el grupo y edita su gente. Los puntos vacíos salen de la tabla de puntos de habitante (según la estación de la alianza). En el concilio, el Don da la Lealtad Base; «Mod. lealtad» la cambia para uno (un muerto, un Boina Roja…).' + (objetosArmeria().length > 1 ? ' «Lo hace un objeto» apunta que esa tarea la hace un objeto encantado de la armería: es solo una nota, las cuentas no cambian.' : '') }),
     field('Grupo', gSel), grupoBox,
     h('h3', { text: 'Lealtad' }),
     h('div', { class: 'fld-row tri' }, [field('Condiciones de vida', sel(CV.map(x => [String(x[0]), x[1]]), String(numv(m.cv)), v => { m.cv = Number(v); })),
