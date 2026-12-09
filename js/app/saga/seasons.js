@@ -4,7 +4,7 @@ import { estudioTxt } from './virtudesjuego.js';
 import { page } from '../views.js';
 import { ABIL_STD, ACT_TIPOS, S, SEASONS, tkey } from './state.js';
 import { allSeen, confirmButton, datalist, dbWrite, field, inp, localDel, localPut, monogram, openModal, pjLink, pjsSorted, repChips, sagaChanged, sagaCrumbs, seasonPicker, sel, stamp, statusNote, sumRep, toast } from './core.js';
-import { abLvl, artLvl, calc, canWrite, clone, curSeason, entriesOf, numv, sagaAura, skey, sname, snext, sprev, tiempoTxt, traitLevel } from './rules.js';
+import { abLvl, artLvl, calc, canWrite, clone, curSeason, entriesOf, numv, sagaAura, skey, sname, snext, sprev, tiempoTxt, traitLevel, calendarioAlianza } from './rules.js';
 import { applyLocal, LAB_KIND, labOps, labPanel } from './labwork.js';
 import { labSummary } from './library.js';
 import { openEnvejecimiento, pendientes } from './envejecimiento.js';
@@ -38,6 +38,9 @@ function viewSeasons(slug) {
   if (master) meta.appendChild(h('button', { type: 'button', class: 'lnk', onclick: () => { const H = S.estado && S.estado.ficha && S.estado.ficha.aura && S.estado.ficha.aura.hist; if (H && H.length) location.hash = '#alianza--propia--aura'; else editAura(); } }, 'Cambiar aura'));
   page.appendChild(meta);
   if (tiempoTxt()) page.appendChild(h('p', { class: 'note', text: tiempoTxt() }));
+  // what the covenant's year brings in this season (the calendar of its sheet)
+  { const ev = calendarioAlianza()[e - 1];
+    if (ev.length) page.appendChild(h('div', { class: 'note' }, [h('b', { text: 'En la alianza, ' + SEASONS[e - 1].toLowerCase() + ': ' }), document.createTextNode(ev.join(' · ') + '. '), h('a', { href: '#alianza--propia', text: 'Calendario de la alianza' })])); }
   if (canWrite()) {
     const actions = h('div', { class: 'actions' });
     if (isCur) {

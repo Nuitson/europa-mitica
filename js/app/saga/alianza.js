@@ -9,7 +9,7 @@ import { page } from '../views.js';
 import { coordsDe, coordsTxt } from '../astro.js';
 import { S, SEASONS } from './state.js';
 import { confirmButton, datalist, dbWrite, field, inp, localPut, openModal, sagaChanged, sagaCrumbs, sel, stamp, statusNote, toast } from './core.js';
-import { canWrite, curSeason, ID_TIEMPO, numv, sagaAura, sname, tiempoAlianza } from './rules.js';
+import { calendarioAlianza, canWrite, curSeason, ID_TIEMPO, numv, sagaAura, sname, TXT_CALENDARIO, tiempoAlianza } from './rules.js';
 import { writeEstado } from './seasons.js';
 import { fichaArchivo, sagaCov, sagaTrib, TRIBUNALES, tribName, tribTitle } from './covenant.js';
 import { calcFin, calcHab, generar, HOJAS, movimientos, nivelVida, hojasDesdeArchivo, limpiaHojas, normalizaHojas, viewHoja } from './alianzahojas.js';
@@ -97,7 +97,7 @@ const REGLAS = [
 /* ---------- the sheet: saga/estado → ficha (v: 2) */
 /* enJuego: the year the covenant's first change in play happened (from then on its Boons and Hooks need not balance); vtHist: those
    changes, [{a: year, e: season 1-4, q: 'gana'|'pierde', n: name, tipo, valor, nota}] */
-const vacia = () => ({ v: 2, lugar: '', coords: '', mapa: '', fundada: '', estacion: '', aegis: '', notas: '', poder: '', presupuesto: '', vt: [], reputaciones: [], tierras: [], pc: [], enJuego: '', vtHist: [], tiempo: null });
+const vacia = () => ({ v: 2, lugar: '', coords: '', mapa: '', fundada: '', estacion: '', aegis: '', notas: '', poder: '', presupuesto: '', vt: [], reputaciones: [], tierras: [], pc: [], enJuego: '', vtHist: [], tiempo: null, cal: { aegis: '', concilio: [], otros: [] } });
 const TXT_EN_JUEGO = 'Lo que sucede en el juego puede hacer que la alianza consiga Ventajas o Trabas. Si se gana una Ventaja, la alianza tiene que ganar una Traba como respuesta a su cambio de fortuna. Si por el contrario pierden una Ventaja, los personajes deberían tener las suficientes oportunidades en sus relatos para volver a conseguirla (por lo tanto, acaba convirtiéndose en una Traba). Las Trabas se pueden ganar y perder como parte del desarrollo normal de la saga, aunque es verdad que no todas las Trabas se pueden perder; por lo general, la resolución de una Traba lleva asociados varios relatos.';
 const ent = p => (p && p.id && DAT && DAT.byId.get(p.id)) || null;
 const tipoDe = p => p.tipo || (ent(p) || {}).tipo || 'Ventaja';
@@ -198,6 +198,8 @@ function deVieja(o) {
 function normaliza(f) {
   const out = Object.assign(vacia(), f);
   ['vt', 'reputaciones', 'tierras', 'pc', 'vtHist'].forEach(x => { if (!Array.isArray(out[x])) out[x] = []; });
+  out.cal = Object.assign({ aegis: '', concilio: [], otros: [] }, out.cal || {});
+  ['concilio', 'otros'].forEach(x => { if (!Array.isArray(out.cal[x])) out.cal[x] = []; });
   out.vt = out.vt.map(p => (esOculta(p) ? OCULTA() : p));
   return normalizaHojas(out);
 }
@@ -269,6 +271,8 @@ function limpia(f) {
       return o;
     }).filter(o => o && (o.id || o.n || o.oculta)),
     enJuego: parseInt(f.enJuego, 10) || '',
+    cal: { aegis: Math.min(4, Math.max(0, parseInt((f.cal || {}).aegis, 10) || 0)) || '', concilio: [...new Set(((f.cal || {}).concilio || []).map(x => parseInt(x, 10)).filter(x => x >= 1 && x <= 4))].sort(),
+      otros: ((f.cal || {}).otros || []).filter(x => x && t(x.n)).map(x => ({ n: t(x.n), est: Math.min(4, Math.max(1, parseInt(x.est, 10) || 1)) })) },
     tiempo: f.tiempo && (f.tiempo.tipo === 'expansion' || f.tiempo.tipo === 'contraccion') ? Object.assign({ tipo: f.tiempo.tipo }, t(f.tiempo.cuanto) ? { cuanto: t(f.tiempo.cuanto) } : {}) : null,
     vtHist: f.vtHist.filter(x => x && t(x.n)).map(x => Object.assign({ a: parseInt(x.a, 10) || '', e: Math.min(4, Math.max(1, parseInt(x.e, 10) || 1)), q: x.q === 'pierde' ? 'pierde' : 'gana', n: t(x.n), tipo: x.tipo === 'Traba' ? 'Traba' : 'Ventaja', valor: x.valor === 'Mayor' ? 'Mayor' : 'Menor' }, t(x.nota) ? { nota: t(x.nota) } : {})),
     reputaciones: f.reputaciones.map(r => r.map(t)).filter(r => r[0]),
@@ -500,6 +504,15 @@ function viewFicha(tab) {
   if (rc.length) content.appendChild(R.cols({ items: rc }));
   if (f.tierras.length) { content.appendChild(R.h3({ x: 'Tierras y posesiones' })); content.appendChild(R.grid({ head: ['Tierra', 'Área / dimensiones / pisos', 'Habitantes', 'Notas'], body: f.tierras })); }
   String(f.notas || '').split(/\n{2,}/).filter(p => p.trim()).forEach(p => content.appendChild(h('p', { text: p.trim() })));
+  // the covenant's year
+  content.appendChild(h('h2', { class: 'sheet-h hoja-h', text: 'Calendario de la alianza' }));
+  { const L = calendarioAlianza(), [, ce] = curSeason();
+    content.appendChild(h('div', { class: 'cal-alz' }, SEASONS.map((n, i) => h('div', { class: 'hoja-res' + (i + 1 === ce ? ' on' : '') }, [h('span', { class: 'lab', text: n + (i + 1 === ce ? ' (ahora)' : '') }),
+      h('ul', null, L[i].length ? L[i].map(t => h('li', { text: t })) : [h('li', { class: 'fh', text: 'Nada apuntado' })])]))));
+    content.appendChild(h('p', { class: 'fh', text: TXT_CALENDARIO }));
+    if (can) content.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', onclick: () => openCalendario() }, 'Editar el calendario')));
+    else content.appendChild(h('p', { class: 'fh', text: 'Las fuentes de vis salen de la hoja de Finanzas; lo demás lo apunta el máster.' })); }
+
   // the other sheets, in a line each
   content.appendChild(h('h2', { class: 'sheet-h hoja-h', text: 'Aura, habitantes y cuentas' }));
   const vtE = f.vt.map(vtDe);
@@ -813,6 +826,31 @@ async function openVT() {
   if (box && box.classList.contains('modal')) box.classList.add('vd-tab');
   drawBal();
   draw();
+}
+
+/* ---------- «Editar el calendario»: the season of the Aegis, the council's meetings and the master's own events (the ageing rolls and
+   the vis sources come by themselves) */
+function openCalendario() {
+  if (S.owner !== true) return;
+  const f = fichaDe(), c = f.cal;
+  const EST = SEASONS.map((n, i) => [String(i + 1), n]);
+  const otros = c.otros.map(x => [x.n, String(x.est)]);
+  const conc = h('div', { class: 'fld-row' }, SEASONS.map((n, i) => h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: c.concilio.includes(i + 1) ? true : null,
+    onchange: ev => { c.concilio = c.concilio.filter(x => x !== i + 1).concat(ev.target.checked ? [i + 1] : []); } }), h('span', { text: n })])));
+  const body = [h('p', { class: 'fh', text: TXT_CALENDARIO }),
+    field('Lanzamiento anual del Aegis de la Alianza', sel([['', '— Sin apuntar —']].concat(EST), c.aegis ? String(c.aegis) : '', v => { c.aegis = v ? Number(v) : ''; })),
+    h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Reuniones del concilio' }), conc]),
+    h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Otros sucesos del año' }), filas(otros, [['Suceso', 'Feria de San Juan, visita del Boina Roja…'], ['Estación (1 primavera … 4 invierno)', '1', 'fa-n', { type: 'number', min: '1', max: '4' }]], 'Añadir un suceso')]),
+    h('p', { class: 'fh', text: 'Las tiradas de Envejecimiento (en invierno) y la recolección de las fuentes de vis (con la estación que tienen en Finanzas) salen solas.' })];
+  const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
+  const close = openModal('Calendario de la alianza', body, [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
+  save.addEventListener('click', async () => {
+    c.otros = otros.filter(r => String(r[0] || '').trim()).map(r => ({ n: String(r[0]).trim(), est: Math.min(4, Math.max(1, parseInt(r[1], 10) || 1)) }));
+    save.disabled = true;
+    const ok = await guarda(f, null, 'Calendario de la alianza guardado');
+    save.disabled = false;
+    if (ok) close();
+  });
 }
 
 /* ---------- «Cambio en juego» («Alianzas», p. 7): what happens in play gives or takes Boons and Hooks; a Boon gained brings a Hook

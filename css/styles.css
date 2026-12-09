@@ -2151,6 +2151,13 @@ img.zoom:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .hoja-res b { display: block; font: 400 24px/1.25 var(--f-head); }
 .hoja-res:hover b { color: var(--blood-ink); }
 @media (max-width: 760px) { .hoja-3 { grid-template-columns: 1fr; } }
+/* the covenant's calendar: a column per season, the current one marked (saga/alianza.js) */
+.cal-alz { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.cal-alz ul { margin: 4px 0 0; padding-left: 18px; }
+.cal-alz li { margin: 2px 0; }
+.cal-alz .on { border-top: 2px solid var(--blood-ink); }
+.cal-alz .on .lab { color: var(--blood-ink); }
+@media (max-width: 760px) { .cal-alz { grid-template-columns: 1fr 1fr; } }
 .hoja-head .lab, .hoja-res .lab, .hoja-dl .lab { font: 500 11px/1.4 var(--f-ui); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
 
 /* guides: one card per effect, a line per level (blocks.js R.levels, guias.js) */
