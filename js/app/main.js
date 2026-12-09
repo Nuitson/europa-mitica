@@ -37,7 +37,7 @@ function route(keep) {
     focusPending();
     return;
   }
-  if (!doc && raw === 'bestiario') { viewHome(''); abreBestiario(); return; }
+  if (!doc && parts[0] === 'bestiario') { abreBestiario(parts[1]).then(() => window.scrollTo(0, keep ? y : 0)); return; }
   if (!doc) {
     const q = sideQuery;
     const input = viewHome(q);

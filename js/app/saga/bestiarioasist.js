@@ -1,8 +1,10 @@
-/* Bestiario del libro básico (cap. XIII): criaturas y bestias listas para añadir a la saga, Cualidades de los animales, armas naturales,
-   creador de bestias, cambio de Tamaño y guía para crear criaturas; y las fichas de «Reinos de Poder: La Magia», «Reinos de Poder: Feérico»
-   y «Realms of Power: The Divine» (paneles La Magia, Feérico y Divino). Cada ficha se añade a la saga o como PNJ. Las reglas están en
+/* Bestiario: la página del Bestiario (#bestiario), con una pestaña por reino (mágico, mundano, feérico, divino e infernal) con las criaturas
+   del libro básico (cap. XIII) y las fichas de «Reinos de Poder: La Magia», «Reinos de Poder: Feérico» y «Realms of Power: The Divine»
+   (las que no tienen Poder, en el reino mundano, con las bestias), y las herramientas: Cualidades de los animales, armas naturales,
+   creador de bestias, cambio de Tamaño y guía para crear criaturas. Cada ficha se añade a la saga o como PNJ. Las reglas están en
    bestiarioregla.js y los datos en bestiariodatos.js, bestiariomagia.js, bestiariofeerico.js y bestiariodivino.js. */
 import { h } from '../base.js';
+import { page } from '../views.js';
 import { CHARS, S } from './state.js';
 import { dbWrite, inp, localPut, openModal, sel, stamp, toast } from './core.js';
 import { canWrite, newId, numv, sgn } from './rules.js';
@@ -59,16 +61,29 @@ async function añade(e, opts) {
   return false;
 }
 
-function openBestiario(panel) {
-  const PAN = [['cri', 'Criaturas', pCriaturas], ['bes', 'Bestias', pBestias], ['mag', 'La Magia', pLibro(MAGIA, MAGIA_LIBRO, MAGIA_SECS)], ['fee', 'Feérico', pLibro(FEERICO, FEERICO_LIBRO, FEERICO_SECS)], ['div', 'Divino', pLibro(DIVINO, DIVINO_LIBRO, DIVINO_SECS)], ['cua', 'Cualidades', pCualidades], ['arm', 'Armas naturales', pArmas], ['crear', 'Crear bestia', pCrear], ['tam', 'Tamaño', pTamano], ['guia', 'Crear criaturas', pGuia]];
-  const area = h('div', { class: 'mg-panel' }), tabs = h('div', { class: 'cg-tools', role: 'group', 'aria-label': 'Bestiario' });
-  let close;
-  const ctx = { ir: k => show(k), can: canWrite(), master: S.owner === true && canWrite(), cerrar: () => close() };
-  const show = k => { tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k ? 'true' : 'false')); area.replaceChildren((PAN.find(p => p[0] === k) || PAN[0])[2](ctx)); };
-  PAN.forEach(p => tabs.appendChild(h('button', { type: 'button', class: 'seg', 'data-k': p[0], onclick: () => show(p[0]) }, p[1])));
-  const pie = h('p', { class: 'fh', text: 'Texto de «Ars Magica» 5.ª edición, cap. XIII «Bestiario» (Atlas Games; edición española de Holocubierta), de ' + MAGIA_LIBRO + ', de ' + FEERICO_LIBRO + ' y de ' + DIVINO_LIBRO + '.' });
-  close = openModal('Bestiario', [tabs, area, pie], [h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')]);
-  show(PAN.some(p => p[0] === panel) ? panel : 'cri');
+/* the Bestiary is a page (#bestiario, #bestiario--<tab>; main.js): a tab per realm with its sheets, from the core book and from «Reinos de
+   Poder» (the ones with no Might are in «El reino mundano», with the animals), and below them the tools of chapter XIII */
+const REINOS_PAG = [['magico', 'El reino mágico', 'magica'], ['mundano', 'El reino mundano', null], ['feerico', 'El reino feérico', 'feerica'], ['divino', 'El reino divino', 'divina'], ['infernal', 'El reino infernal', 'infernal']];
+const UTILES = [['cua', 'Cualidades', pCualidades], ['arm', 'Armas naturales', pArmas], ['crear', 'Crear bestia', pCrear], ['tam', 'Tamaño', pTamano], ['guia', 'Crear criaturas', pGuia]];
+function viewBestiario(k) {
+  page.innerHTML = '';
+  document.title = 'Bestiario — Europa Mítica';
+  const PAN = REINOS_PAG.map(([id, t, reino]) => [id, t, reino ? ctx => pReino(reino, ctx) : pMundano]).concat(UTILES);
+  const area = h('div', { class: 'mg-panel', style: 'margin-top:14px' });
+  const grupo = (l, label) => h('div', { class: 'cg-tools', role: 'group', 'aria-label': label }, l.map(p => h('button', { type: 'button', class: 'seg', 'data-k': p[0], onclick: () => show(p[0]) }, p[1])));
+  const reinos = grupo(PAN.slice(0, REINOS_PAG.length), 'Reinos'), utiles = grupo(UTILES, 'Herramientas del Bestiario');
+  const ctx = { ir: k => show(k), can: canWrite(), master: S.owner === true && canWrite(), cerrar: () => {} };
+  const show = (k, inicio) => {
+    [reinos, utiles].forEach(g => g.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k ? 'true' : 'false')));
+    area.replaceChildren((PAN.find(p => p[0] === k) || PAN[0])[2](ctx));
+    if (!inicio) history.replaceState(null, '', '#bestiario--' + k);
+  };
+  page.append(h('h1', { class: 'doc-title', text: 'Bestiario' }),
+    h('p', { class: 'doc-blurb', text: 'Las criaturas del libro básico (cap. XIII) y de «Reinos de Poder», por reinos. Las que no tienen Poder están en «El reino mundano», con los animales. Cada ficha se añade a la saga como Criatura o, si eres el máster, como PNJ.' }),
+    h('details', { class: 'cr-card' }, [h('summary', null, h('b', { text: 'Introducción del capítulo XIII' })), ...notas(G.LIBRO.intro)]),
+    reinos, h('p', { class: 'fh', text: 'Herramientas para crear y cambiar criaturas:' }), utiles, area,
+    h('p', { class: 'fh', text: 'Texto de «Ars Magica» 5.ª edición, cap. XIII «Bestiario» (Atlas Games; edición española de Holocubierta), de ' + MAGIA_LIBRO + ', de ' + FEERICO_LIBRO + ' y de ' + DIVINO_LIBRO + '.' }));
+  show(PAN.some(p => p[0] === k) ? k : 'magico', true);
 }
 
 /* «Empezar desde una plantilla» of a new creature (criaturas.js): the book's creatures, by realm, and its beasts; the chosen one goes to
@@ -129,42 +144,43 @@ function tarjeta(e, ctx, resumen) {
   return h('details', { class: 'cr-card' }, [h('summary', null, [h('b', { text: e.nombre }), h('span', { class: 'fh', text: ' · ' + resumen })]), detalle(e), h('div', { class: 'actions' }, [boton, botonPnj(() => e, ctx)])]);
 }
 
-/* =================================================================== Criaturas del libro */
-function pCriaturas(ctx) {
-  const root = h('div');
-  root.append(...notas(G.LIBRO.intro), nota('Cada criatura se puede añadir a la saga como ficha de Criatura (y editarla después) o como PNJ: sale en la página de PNJ, sin publicar (solo la ve el máster hasta que la publique).'));
-  REINOS_LIB.forEach(([k, titulo]) => {
-    root.append(h('p', { class: 'fl', text: titulo }), ...notas(REINO_TXT[k] || []));
-    CRIATURAS.filter(e => e.reino === k).forEach(e => root.append(tarjeta(e, ctx, REINO_NOM[k] + ' ' + e.c.poder + ' (' + e.c.forma + ')')));
+/* =================================================================== the realms */
+const LIBROS = [['«Reinos de Poder: La Magia»', MAGIA, MAGIA_SECS], ['«Reinos de Poder: Feérico»', FEERICO, FEERICO_SECS], ['«Realms of Power: The Divine»', DIVINO, DIVINO_SECS]];
+const conPoder = e => numv(e.c.poder) > 0;
+/* a book's sheets, by its sections */
+function deLibro(root, ctx, titulo, l, SECS, resumen) {
+  if (!l.length) return;
+  root.append(h('h2', { text: titulo }));
+  SECS.forEach(([k, t, txt]) => {
+    const s = l.filter(e => e.sec === k);
+    if (s.length) root.append(h('p', { class: 'fl', text: t }), nota(txt), ...s.map(e => tarjeta(e, ctx, resumen(e))));
   });
-  if (!ctx.can) root.append(nota('Para añadir criaturas hace falta poder escribir en la saga.'));
+}
+function finPanel(root, ctx) {
+  if (!ctx.can) root.append(nota('Para añadir fichas hace falta poder escribir en la saga.'));
   else if (!ctx.master) root.append(nota('Solo el máster de la saga puede añadirlas como PNJ.'));
   return root;
 }
-
-/* =================================================================== «Reinos de Poder»: La Magia y Feérico */
-const pLibro = (LISTA, LIBRO, SECS) => ctx => {
+/* a realm: its creatures with Might, from the core book and from «Reinos de Poder» */
+function pReino(reino, ctx) {
+  const root = h('div'), lib = REINOS_LIB.find(r => r[0] === reino), cri = CRIATURAS.filter(e => e.reino === reino && conPoder(e));
+  if (cri.length) {
+    root.append(h('h2', { text: 'Libro básico' }), h('p', { class: 'fl', text: lib ? lib[1] : '' }), ...notas(REINO_TXT[reino] || []));
+    cri.forEach(e => root.append(tarjeta(e, ctx, REINO_NOM[reino] + ' ' + e.c.poder + ' (' + e.c.forma + ')')));
+  }
+  LIBROS.forEach(([t, L, SECS]) => deLibro(root, ctx, t, L.filter(e => e.reino === reino && conPoder(e)), SECS, e => poderTxt(e) + ' · p. ' + e.pag));
+  root.append(nota('Cada ficha se puede añadir a la saga como ficha de Criatura (y editarla después) o como PNJ: sale en la página de PNJ, sin publicar (solo la ve el máster hasta que la publique). La descripción de las de «Reinos de Poder» sigue en la página del libro que se indica.'));
+  return finPanel(root, ctx);
+}
+/* the mundane realm: the core book's beasts and every sheet with no Might */
+function pMundano(ctx) {
   const root = h('div');
-  root.append(nota('Las fichas de ' + LIBRO + ', por secciones del libro. Cada una se puede añadir a la saga como ficha de Criatura o como PNJ (en la página de PNJ, sin publicar); su descripción sigue en la página del libro que se indica.'));
-  SECS.forEach(([k, titulo, txt]) => {
-    const l = LISTA.filter(e => e.sec === k);
-    if (!l.length) return;
-    root.append(h('p', { class: 'fl', text: titulo }), nota(txt));
-    l.forEach(e => root.append(tarjeta(e, ctx, poderTxt(e) + ' · p. ' + e.pag)));
-  });
-  if (!ctx.can) root.append(nota('Para añadirlas hace falta poder escribir en la saga.'));
-  else if (!ctx.master) root.append(nota('Solo el máster de la saga puede añadirlas como PNJ.'));
-  return root;
-};
-
-/* =================================================================== Bestias */
-function pBestias(ctx) {
-  const root = h('div');
-  root.append(h('p', { class: 'fl', text: 'Animales Mundanos' }), ...notas(G.LIBRO.animales), h('p', { class: 'fl', text: 'Estadísticas de los Animales' }), ...notas(G.LIBRO.estadisticas));
+  root.append(h('h2', { text: 'Animales Mundanos' }), ...notas(G.LIBRO.animales), h('p', { class: 'fl', text: 'Estadísticas de los Animales' }), ...notas(G.LIBRO.estadisticas));
   ANIMALES.forEach(e => root.append(tarjeta(e, ctx, e.lat + ' · Tamaño ' + sgn(e.tam) + ' · ' + (e.c.ataques[0] ? e.c.ataques[0].n + ' Ataq ' + dato(e.c.ataques[0].ata) + ' Daño ' + dato(e.c.ataques[0].dan) : 'sin ataque'))));
-  if (!ctx.can) root.append(nota('Para añadir bestias hace falta poder escribir en la saga.'));
-  else if (!ctx.master) root.append(nota('Solo el máster de la saga puede añadirlas como PNJ.'));
-  return root;
+  const cri = CRIATURAS.filter(e => !conPoder(e));
+  if (cri.length) root.append(h('h2', { text: 'Libro básico' }), ...cri.map(e => tarjeta(e, ctx, 'Sin Poder')));
+  LIBROS.forEach(([t, L, SECS]) => deLibro(root, ctx, t, L.filter(e => !conPoder(e)), SECS, e => 'Sin Poder · p. ' + e.pag));
+  return finPanel(root, ctx);
 }
 
 /* =================================================================== Cualidades */
@@ -299,4 +315,4 @@ function pGuia() {
   return root;
 }
 
-export { openBestiario, plantillaCriatura };
+export { plantillaCriatura, viewBestiario };

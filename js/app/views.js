@@ -1,6 +1,6 @@
 /* Las páginas de los documentos y la de inicio. */
 import { artOf, artVar, DATA, DOCS, esc, h, ICON, IMG, scrollHint } from './base.js';
-import { abreBestiario, PATH } from './tree.js';
+import { PATH } from './tree.js';
 import { highlight, search } from './search.js';
 import { renderBlocks } from './blocks.js';
 import { glanceNode, homeSaga } from './saga/home.js';
@@ -82,12 +82,10 @@ function docCard(d, path) {
 
 /* the book's Bestiary: a card like a document's, that opens its window (tree.js) */
 function bestiarioCard() {
-  const a = h('a', { class: 'dcard', href: '#bestiario', role: 'button' }, h('div', { class: 'in' }, [
+  return h('a', { class: 'dcard', href: '#bestiario' }, h('div', { class: 'in' }, [
     h('div', { class: 'dt1', text: 'Bestiario del libro' }),
-    h('div', { class: 'db', text: 'Las criaturas y bestias del capítulo XIII, listas para añadir a la saga; Cualidades de los animales, armas naturales, crear bestias, cambiar el Tamaño y guía para crear criaturas.' }),
-    h('div', { class: 'dm', text: '7 paneles' })]));
-  a.addEventListener('click', ev => { ev.preventDefault(); abreBestiario(); });
-  return a;
+    h('div', { class: 'db', text: 'Las criaturas del libro básico y de «Reinos de Poder», por reinos (mágico, mundano, feérico, divino e infernal), listas para añadir a la saga; Cualidades de los animales, armas naturales, crear bestias, cambiar el Tamaño y guía para crear criaturas.' }),
+    h('div', { class: 'dm', text: 'Una pestaña por reino' })]));
 }
 
 /* the cards of one folder of the tree (its documents and those of its subfolders) */
