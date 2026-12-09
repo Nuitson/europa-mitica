@@ -25,7 +25,7 @@ function propuestas(na, ne) {
   if (!fd) return out;
   const hay = (col, key) => Object.values(col === 'vis' ? S.vis : S.tes).some(x => x.auto === key);
   fd.f.fin.visf.forEach((x, i) => {
-    const p = visDeEstacion(x, ne), a = ARTS.find(y => y === x.arte);
+    const p = visDeEstacion(x, ne, fd.f.fin), a = ARTS.find(y => y === x.arte);
     if (!p || !a) return;
     const key = 'visf-' + i + '-' + na + '-' + ne;
     if (hay('vis', key)) return;

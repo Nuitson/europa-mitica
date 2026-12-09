@@ -370,11 +370,18 @@ function tiempoTxt() {
     + TXT_TIEMPO[t.tipo] + ' Las fuentes de vis dentro de la regio suelen recuperarse según el tiempo mundano.';
 }
 /* the vis sources of Finanzas (fin.visf): est is the season they are collected in (1-4), 0 every season, and Autumn when empty.
-   visAnual: the pawns of a year; visDeEstacion: the ones of season ne (every season: the year's pawns shared out, the odd ones first) */
+   visAnual: the pawns of a year, the ones written or, when empty, the productivity table of «Alianzas» (pág. 98) for how productive
+   the source is (x.prod) and how much vis the saga has (fin.visNivel, moderate when not set); visDeEstacion: the ones of season ne
+   (every season: the year's pawns shared out, the odd ones first) */
+const VIS_NIVELES = [['poca', 'Poca vis'], ['moderada', 'Vis moderada'], ['mucha', 'Mucha vis']];
+const VIS_PRODS = [['poco', 'Poco productiva'], ['moderada', 'Moderadamente productiva'], ['muy', 'Muy productiva']];
+const VIS_PROD = { poca: { poco: 1, moderada: 2, muy: 4 }, moderada: { poco: 2, moderada: 4, muy: 8 }, mucha: { poco: 4, moderada: 8, muy: 16 } };
+function visNivel(fin) { return VIS_PROD[fin && fin.visNivel] ? fin.visNivel : 'moderada'; }
 function visEst(x) { const e = String(x && x.est != null ? x.est : '').trim(); return e === '0' ? 0 : Math.round(numv(e)) || 3; }
-function visAnual(x) { return Math.max(0, numv(x && x.peones) || 0); }
-function visDeEstacion(x, ne) {
-  const e = visEst(x), p = visAnual(x);
+function visDeTabla(x, fin) { return x && String(x.peones == null ? '' : x.peones).trim() === '' && VIS_PROD.moderada[x.prod] ? VIS_PROD[visNivel(fin)][x.prod] : null; }
+function visAnual(x, fin) { const t = visDeTabla(x, fin); return t != null ? t : Math.max(0, numv(x && x.peones) || 0); }
+function visDeEstacion(x, ne, fin) {
+  const e = visEst(x), p = visAnual(x, fin);
   if (e === 0) return Math.floor(p / 4) + ((ne - 1) < p % 4 ? 1 : 0);
   return e === ne ? p : 0;
 }
@@ -388,9 +395,9 @@ function calendarioAlianza() {
   en(4, 'Tiradas de Envejecimiento (solsticio de invierno)');
   if (c.aegis) en(c.aegis, 'Lanzamiento anual del Aegis de la Alianza' + (String(f.aegis || '').trim() ? ' (' + String(f.aegis).trim() + ')' : ''));
   (Array.isArray(c.concilio) ? c.concilio : []).forEach(e => en(e, 'Reunión del concilio'));
-  ((f.fin || {}).visf || []).forEach(x => [1, 2, 3, 4].forEach(e => { const p = visDeEstacion(x, e); if (visEst(x) === e || visEst(x) === 0) en(e, 'Recolección de vis: ' + (x.n || 'fuente') + (x.arte ? ' (' + p + (p === 1 ? ' peón' : ' peones') + ' de ' + x.arte + ')' : '')); }));
+  ((f.fin || {}).visf || []).forEach(x => [1, 2, 3, 4].forEach(e => { const p = visDeEstacion(x, e, f.fin); if (visEst(x) === e || visEst(x) === 0) en(e, 'Recolección de vis: ' + (x.n || 'fuente') + (x.arte ? ' (' + p + (p === 1 ? ' peón' : ' peones') + ' de ' + x.arte + ')' : '')); }));
   (Array.isArray(c.otros) ? c.otros : []).forEach(x => en(x && x.est, x && String(x.n || '').trim()));
   return L;
 }
 const TXT_CALENDARIO = 'Sitúa en un calendario todos los eventos que se producen al año. Por ejemplo, podrías anotar las tiradas de Envejecimiento durante el solsticio de invierno, el lanzamiento anual del ritual Aegis de la Alianza, las reuniones del concilio y la recolección de las diferentes fuentes de vis de la alianza.';
-export { visAnual, visDeEstacion, visEst, visEstTxt, calendarioAlianza, TXT_CALENDARIO, ID_TIEMPO, tiempoAlianza, tiempoTxt, fatTrack, habLevel, labBonos, labDe, labTotal, labTxt, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, edadTxt, abCost, abLvl, academic, afXp, artCost, artLvl, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, clone, currentRaw, curSeason, entriesOf, estadoFisico, estadoTxt, formaActiva, formaBlock, formaButtons, formasOf, guessCat, HER, isRitual, magnitude, malusOf, manaArt, manaHab, newId, numv, pjCar, REALM_POW, realmMod, refocusCer, sagaAura, saveHurt, sgn, skey, sname, snext, spellTotal, sprev, traitLevel, vdCards, vdTreeCards, TXT_RESERVA, esReserva };
+export { VIS_NIVELES, VIS_PROD, VIS_PRODS, visAnual, visDeEstacion, visDeTabla, visEst, visEstTxt, visNivel, calendarioAlianza, TXT_CALENDARIO, ID_TIEMPO, tiempoAlianza, tiempoTxt, fatTrack, habLevel, labBonos, labDe, labTotal, labTxt, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, edadTxt, abCost, abLvl, academic, afXp, artCost, artLvl, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, clone, currentRaw, curSeason, entriesOf, estadoFisico, estadoTxt, formaActiva, formaBlock, formaButtons, formasOf, guessCat, HER, isRitual, magnitude, malusOf, manaArt, manaHab, newId, numv, pjCar, REALM_POW, realmMod, refocusCer, sagaAura, saveHurt, sgn, skey, sname, snext, spellTotal, sprev, traitLevel, vdCards, vdTreeCards, TXT_RESERVA, esReserva };
