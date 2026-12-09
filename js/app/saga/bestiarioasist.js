@@ -20,7 +20,8 @@ const salida = () => h('p', { class: 'note', 'aria-live': 'polite' });
 const ABR = { Inteligencia: 'Ast', Percepción: 'Per', Presencia: 'Pre', Comunicación: 'Com', Fuerza: 'Fue', Vitalidad: 'Vit', Destreza: 'Des', Rapidez: 'Rap' };
 const REINO_NOM = { magica: 'Poder Mágico', divina: 'Poder Divino', feerica: 'Poder Feérico', infernal: 'Poder Infernal' };
 const num = (label, val, on, attrs) => h('label', { class: 'fh' }, [label + ' ', inp(val == null ? '' : String(val), on, Object.assign({ type: 'number', inputmode: 'numeric', style: 'width:5.5em', 'aria-label': label }, attrs || {}))]);
-const dato = v => (v == null || v === 'n/a' ? 'n/a' : sgn(numv(v)));
+const dato = v => (v == null || v === 'n/a' ? 'n/a' : /^[-+−]?\d+$/.test(String(v).trim()) ? sgn(numv(v)) : String(v));
+const costeTxt = c => { const t = String(c == null ? '' : c).trim(), n = numv(t); return n || !t || t === '0' ? n + (n === 1 ? ' punto' : ' puntos') : /variable/i.test(t) ? 'coste variable' : t + ' puntos'; };
 /* «Poder Mágico 22 (Animal)», or none (the animals touched by Warping) */
 const poderTxt = e => e.c.poder ? 'Poder Mágico ' + e.c.poder + (e.c.forma ? ' (' + e.c.forma + ')' : '') : 'Sin Poder Mágico';
 const carTxt = (car, animal) => CHARS.map(k => (k === 'Inteligencia' && animal ? 'Ast' : ABR[k]) + ' ' + sgn(numv((car || {})[k]))).join(', ');
@@ -86,7 +87,7 @@ function detalle(e) {
   else partes.push(h('p', null, [h('b', { text: 'Aguante ' + sgn(numv(c.aguante)) }), '.']));
   partes.push(h('p', { class: 'fh', text: 'Fatiga: ' + (c.fatiga || '—') + '. Heridas con Tamaño ' + sgn(numv(e.tam)) + ': ' + heridasTxt(e.tam) + '.' }));
   if (c.habilidades && c.habilidades.length) partes.push(h('p', null, [h('b', { text: 'Habilidades: ' }), c.habilidades.map(x => x.n + ' ' + x.v + (x.esp ? ' (' + x.esp + ')' : '')).join(', ') + '.']));
-  (c.poderes || []).forEach(p => partes.push(h('p', null, [h('b', { text: p.n }), ', ' + p.coste + (Number(p.coste) === 1 ? ' punto' : ' puntos') + (p.tipo ? ', ' + p.tipo : '') + ', Ini ' + dato(p.ini) + (p.forma ? ', ' + p.forma : '') +
+  (c.poderes || []).forEach(p => partes.push(h('p', null, [h('b', { text: p.n }), ', ' + costeTxt(p.coste) + (p.tipo ? ', ' + p.tipo : '') + ', Ini ' + dato(p.ini) + (p.forma ? ', ' + p.forma : '') +
     (p.alc ? ' (A: ' + p.alc + ', D: ' + p.dur + ', O: ' + p.obj + ')' : '') + ': ' + p.desc + (p.dis ? ' ' + p.dis + '.' : '')])));
   [['Cualidades, Virtudes y Defectos', c.cualidades], ['Ferocidad', c.ferocidad || ''], ['Rasgos de personalidad', c.rasgos], ['Reputaciones', c.reputaciones], ['Equipo', c.equipo], ['Vis', c.vis], ['Apariencia', c.apariencia]]
     .filter(x => String(x[1] || '').trim()).forEach(x => partes.push(h('p', null, [h('b', { text: x[0] + ': ' }), x[1]])));

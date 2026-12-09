@@ -116,6 +116,9 @@ function partesPoder(p) {
   o.que = p.que != null && String(p.que).trim() ? String(p.que).trim() : o.resto;
   return o;
 }
+/* a power's cost and Initiative, as the book gives them when they are not a number («1-5», «variable», «Ini –2 – el coste de Poder») */
+const costeTxt = p => { const t = String(p.coste == null ? '' : p.coste).trim(), n = numv(t); return n || !t || t === '0' ? n + (n === 1 ? ' punto' : ' puntos') : /variable/i.test(t) ? 'Coste variable' : t + ' puntos'; };
+const iniTxt = p => { const t = String(p.ini == null ? '' : p.ini).trim(); return !t || /^[-+−]?\d+$/.test(t) ? sgn(numv(t)) : /^n\/?a$/i.test(t) ? 'n/a' : t; };
 /* the first sentence of a text, cut at a word if it is too long */
 function resumenDe(t, max) {
   max = max || 170;
@@ -235,7 +238,7 @@ function pjCriaturaPoderes(content, pj0, id) {
         saveHurt(id, { reserva: r - coste }); destello(usa, 'hechizo'); setTimeout(dib, 350);
         toast(p.n + ': gasta ' + coste + ' (le quedan ' + (r - coste) + '). Penetración ' + fmt(pen) + '.');
       });
-      const datos = [P.tipo, P.coste ? 'Coste: ' + P.coste : !coste && String(p.coste || '').trim() && String(p.coste).trim() !== '0' ? String(p.coste).trim() + ' puntos' : coste + (coste === 1 ? ' punto' : ' puntos'), 'Ini ' + (/^n\/?a$/i.test(String(p.ini == null ? '' : p.ini).trim()) ? 'n/a' : sgn(numv(p.ini))), p.forma, poder > 0 ? 'Penetración ' + fmt(pen) : ''].filter(Boolean).join(' · ');
+      const datos = [P.tipo, P.coste ? 'Coste: ' + P.coste : costeTxt(p), 'Ini ' + iniTxt(p), p.forma, poder > 0 ? 'Penetración ' + fmt(pen) : ''].filter(Boolean).join(' · ');
       const ado = [P.alc ? 'Alcance ' + P.alc : '', P.dur ? 'Duración ' + P.dur : '', P.obj ? 'Objetivo ' + P.obj : '', P.dis].filter(Boolean).join(' · ');
       const corto = resumenDe(P.que), entero = P.resto || P.que;
       lista.appendChild(h('li', { class: 'cr-pod' }, [
