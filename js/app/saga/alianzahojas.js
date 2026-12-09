@@ -18,6 +18,7 @@ import { labCalc, labData } from './laboratory.js';
 import { openCalculoAura } from './aura.js';
 import { limpiaGob, normalizaGob, viewGobierno } from './gobierno.js';
 import { viewConcilio } from './concilio.js';
+import { MEJORAS_MAGICAS_TXT, MEJORAS_TXT, modPorDado, MOD_INGRESOS } from './finanzaslibro.js';
 import { calcDisciplina, TXT_DISCIPLINA, calcSucesos, editSucesos, filasSucesos, limpiaSucesos, productividad, vistaPuntuacion, vistaSucesos } from './lealtad.js';
 
 /* ---------- the inhabitants */
@@ -200,6 +201,9 @@ const DESASTRE = {
 const desastreDe = vt => vt.find(e => DESASTRE[e.id]) || null;
 // the main source of income: the one generated with that name, or the first one
 const fuentePrincipal = f => f.fin.fuentes.find(x => /fuente principal/i.test(String(x.n || ''))) || f.fin.fuentes[0] || null;
+// a source's pounds this year: with the Income Modifier that lasts only this year («Alianzas», pág. 79)
+const modDelAnio = x => (numv(x.anioA) && numv(x.anioA) === curSeason()[0] && numv(x.anioM) > 0 ? MOD_INGRESOS.find(m => m[0] === x.anioK) || [x.anioK, x.anioK, numv(x.anioM)] : null);
+const librasFuente = x => (numv(x.libras) || 0) * (modDelAnio(x) ? numv(x.anioM) : 1);
 const vacioFin = () => ({ vida: { magi: '', comp: '', grogs: '' }, fuentes: [], visf: [], labs: [], armas: {}, inflacion: 0, escritura: '', soldados: 0, fortif: '', varios: [], ahorro: [] });
 const r2 = x => Math.round(x * 100) / 100;
 function labPts(l) {
@@ -211,7 +215,7 @@ function labPts(l) {
 const labsFin = fin => fin.labs.concat(Object.keys(S.lab || {}).filter(id => !fin.labs.some(l => l.id === id)).map(id => ({ id: id, n: S.lab[id].n || id, uso: 1 })));
 function calcFin(f, hc, vt) {
   const fin = f.fin;
-  const ingresos = fin.fuentes.reduce((s, x) => s + (numv(x.libras) || 0), 0);
+  const ingresos = fin.fuentes.reduce((s, x) => s + librasFuente(x), 0);
   const plab = labsFin(fin).reduce((s, l) => s + labPts(l).pts * (numv(l.uso) || 1), 0);
   const parmas = ARMAS.reduce((s, [k, , c]) => s + c.reduce((t, v, i) => t + (v ? v * (numv((fin.armas[k] || [])[i]) || 0) : 0), 0), 0);
   const ph = hc.ph;
@@ -298,9 +302,10 @@ function limpiaHojas(f) {
       esp: Object.fromEntries(ESP.map(([k]) => [k, fila(f.hab.esp[k] || {}, ['pj', 'n', 'pre', 'hab'])]).filter(([, v]) => Object.keys(v).length)),
       natalidad: t(f.hab.natalidad), ...limpiaSucesos(f.hab) },
     aura: { area: t(f.aura.area), regio: t(f.aura.regio), hist: f.aura.hist.filter(x => t(x.a)).map(x => fila(x, ['a', 'base', 'act', 'peones', 'mod', 'res', 'pifia', 'lat', 'nota'])) },
-    fin: { vida: { magi: n(f.fin.vida.magi), comp: n(f.fin.vida.comp), grogs: n(f.fin.vida.grogs) }, fuentes: f.fin.fuentes.filter(x => t(x.n)).map(x => fila(x, ['n', 'tipo', 'det', 'libras'])), visf: f.fin.visf.filter(x => t(x.n) || t(x.arte)).map(x => fila(x, ['n', 'arte', 'peones', 'est'])), labs: f.fin.labs.filter(x => t(x.n) || x.id).map(x => fila(x, ['n', 'id', 'pts', 'uso'])),
+    fin: { vida: { magi: n(f.fin.vida.magi), comp: n(f.fin.vida.comp), grogs: n(f.fin.vida.grogs) }, fuentes: f.fin.fuentes.filter(x => t(x.n)).map(x => fila(x, ['n', 'tipo', 'clase', 'det', 'libras', 'anioA', 'anioK', 'anioM'])), visf: f.fin.visf.filter(x => t(x.n) || t(x.arte)).map(x => fila(x, ['n', 'arte', 'peones', 'est'])), labs: f.fin.labs.filter(x => t(x.n) || x.id).map(x => fila(x, ['n', 'id', 'pts', 'uso'])),
       armas: Object.fromEntries(ARMAS.map(([k]) => [k, [0, 1, 2].map(i => numv((f.fin.armas[k] || [])[i]) || 0)])), inflacion: numv(f.fin.inflacion) || 0,
-      escritura: n(f.fin.escritura), soldados: numv(f.fin.soldados) || 0, fortif: n(f.fin.fortif), desastre: numv(f.fin.desastre) || '',
+      escritura: n(f.fin.escritura), soldados: numv(f.fin.soldados) || 0, fortif: n(f.fin.fortif), desastre: numv(f.fin.desastre) || '', modAnio: numv(f.fin.modAnio) || '',
+      modHist: (Array.isArray(f.fin.modHist) ? f.fin.modHist : []).filter(x => x && numv(x.a)).slice(-200).map(x => fila(x, ['a', 'n', 'k', 'mult', 'solo', 'antes', 'despues'])),
       varios: f.fin.varios.filter(x => t(x.n) || numv(x.libras)).map(x => fila(x, ['n', 'libras'])), ahorro: f.fin.ahorro.filter(x => t(x.n) || numv(x.v)).map(x => fila(x, ['n', 'tipo', 'v', 'cat'])) },
     tes: { hist: f.tes.hist.filter(x => t(x.n) || numv(x.libras)).map(x => fila(x, ['n', 'libras', 'a'])) },
     gob: limpiaGob(f)
@@ -564,7 +569,13 @@ function viewFinanzas(content, f, vt, guarda) {
     } }, 'Aplicar el Desastre Natural ahora'));
     content.appendChild(h('p', { class: 'note' }, kids));
   }
-  if (f.fin.fuentes.length) content.appendChild(grid(['Fuente', 'Tipo', 'Detalle', 'Beneficio anual (libras)'], f.fin.fuentes.map(x => [x.n, x.tipo || '', x.det || '', libras(numv(x.libras))]).concat([['Total', '', '', libras(c.ingresos)]]), 'total'));
+  if (f.fin.fuentes.length) content.appendChild(grid(['Fuente', 'Tipo', 'Detalle', 'Beneficio anual (libras)'], f.fin.fuentes.map(x => { const md = modDelAnio(x); return [x.n, x.tipo || '', [x.det || '', md ? 'Este año: ' + md[1] + ' ×' + num(numv(x.anioM)) + ' (de ' + libras(numv(x.libras)) + ')' : ''].filter(Boolean).join(' · '), libras(librasFuente(x))]; }).concat([['Total', '', '', libras(c.ingresos)]]), 'total'));
+  if (f.fin.fuentes.length) {
+    const [ca] = curSeason(), hecho = numv(f.fin.modAnio) === ca;
+    const ult = (f.fin.modHist || []).filter(x => numv(x.a) === ca);
+    content.appendChild(h('p', { class: 'fh', text: 'Modificadores a los Ingresos («Alianzas», pág. 79): ' + (hecho ? 'los de ' + ca + ' ya están puestos' + (ult.length ? ' (' + ult.map(x => x.n + ': ' + x.k + (x.solo ? ', solo este año' : '')).join('; ') + ')' : ': Statu Quo en todas') + '.' : 'cada año, el narrador elige o tira el de cada fuente; aún no se han puesto los de ' + ca + '.') }));
+    if (guarda && S.owner === true) content.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', onclick: () => openModIngresos(f, guarda) }, (hecho ? 'Cambiar los ' : 'Poner los ') + 'Modificadores a los Ingresos de ' + ca)));
+  }
   else content.appendChild(h('p', { class: 'note', text: 'Sin fuentes de ingresos. Al crear la alianza tiene una Normal (unas 100 libras al año), que cambian Riquezas, Pobreza y Fuente de Ingresos Extra.' }));
   ed('visf', 'Fuentes de vis');
   if (f.fin.visf.length) content.appendChild(grid(['Fuente', 'Arte', 'Peones al año', 'Se recoge en'], f.fin.visf.map(x => [x.n, x.arte || '', String(numv(x.peones) || 0), SEASONS[(numv(x.est) || 3) - 1] || 'Otoño']).concat([['Total', '', String(f.fin.visf.reduce((s, x) => s + (numv(x.peones) || 0), 0)), '']]), 'total'));
@@ -774,6 +785,55 @@ function editFinanzas(f, guarda, vt, parte) {
   const T = { vida: 'Nivel de vida', fuentes: 'Fuentes de ingresos', visf: 'Fuentes de vis', gastos: 'Gastos', ahorro: 'Ahorro de costes', labs: 'Laboratorios', armas: 'Armas y armaduras' };
   const body = P[parte] || [];
   modal(T[parte] || 'Finanzas', body, () => guarda(f, T[parte] + ': guardado'));
+}
+/* «Modificadores a los Ingresos» («Alianzas», pág. 79): the effect of the year on each source, chosen or rolled with a stress die;
+   it changes the source for good (its base income), or only this year */
+function openModIngresos(f, guarda) {
+  const [ca] = curSeason(), fin = f.fin;
+  if (!Array.isArray(fin.modHist)) fin.modHist = [];
+  const prev = fin.modHist.filter(x => numv(x.a) === ca);
+  // already set this year: they come back as they were, and a permanent one starts again from what the source gave before it
+  const filas = fin.fuentes.map(x => {
+    const y = prev.find(z => z.n === x.n);
+    return { x: x, base: y && !y.solo ? numv(y.antes) : numv(x.libras) || 0, k: y ? (MOD_INGRESOS.find(m => m[1] === y.k) || MOD_INGRESOS[3])[0] : 'statu', solo: y ? !!y.solo : false, tirada: '' };
+  });
+  const box = h('div');
+  const draw = () => box.replaceChildren(...filas.map(r => {
+    const m = MOD_INGRESOS.find(z => z[0] === r.k) || MOD_INGRESOS[3];
+    const base = r.base;
+    return h('div', { class: 'fld-row tri' }, [
+      field(r.x.n + ' (' + libras(base) + ' libras)', sel(MOD_INGRESOS.map(z => [z[0], z[1] + ' ×' + num(z[2]) + ' (dado: ' + z[3] + ')']), r.k, v => { r.k = v; r.tirada = ''; draw(); }, {}),
+        r.tirada || (m[2] !== 1 ? 'Quedaría en ' + libras(r2(base * m[2])) + ' libras' + (r.solo ? ' este año' : '') : 'Sin cambio')),
+      h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: async () => {
+        const { estres } = await import('./combate.js');
+        const d = estres(1), z = modPorDado(d.v, d.pifia);
+        r.k = z[0]; r.tirada = 'Tirada: ' + d.txt + ' → ' + z[1]; draw();
+      } }, 'Tirar el dado de estrés')]),
+      h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: r.solo ? true : null, onchange: ev => { r.solo = ev.target.checked; draw(); } }), h('span', { text: 'Solo este año (una cosecha abundante, una plaga de langostas…)' })])]);
+  }));
+  draw();
+  const body = [
+    ...MEJORAS_TXT.map(t => h('p', { class: 'fh', text: t })),
+    grid(['Efecto', 'Multiplicador a los Ingresos', 'Resultado del Dado de Estrés'], MOD_INGRESOS.map(m => [m[1], '×' + num(m[2]), m[3]]), 'narrow'),
+    prev.length ? h('p', { class: 'note', text: 'Los de ' + ca + ' ya se pusieron: salen como quedaron, y al guardar se aplican otra vez sobre lo que daba cada fuente antes de ellos.' }) : null,
+    box,
+    h('details', {}, [h('summary', { text: 'Mejoras Mágicas («Alianzas», págs. 78–79)' })].concat(MEJORAS_MAGICAS_TXT.map(t => h('p', { class: 'fh', text: t }))))];
+  modal('Modificadores a los Ingresos de ' + ca, body, () => {
+    fin.modHist = fin.modHist.filter(x => numv(x.a) !== ca);
+    const hecho = [];
+    filas.forEach(r => {
+      const m = MOD_INGRESOS.find(z => z[0] === r.k) || MOD_INGRESOS[3], x = r.x, antes = r.base;
+      x.libras = antes;
+      if (numv(x.anioA) === ca) { delete x.anioA; delete x.anioK; delete x.anioM; }
+      if (m[2] === 1) return;
+      if (r.solo) { x.anioA = ca; x.anioK = m[0]; x.anioM = m[2]; }
+      else x.libras = r2(antes * m[2]);
+      fin.modHist.push({ a: ca, n: x.n, k: m[1], mult: m[2], solo: r.solo ? 1 : '', antes: antes, despues: r.solo ? antes : x.libras });
+      hecho.push(x.n + ': ' + m[1]);
+    });
+    fin.modAnio = ca;
+    return guarda(f, 'Modificadores a los Ingresos de ' + ca + ': ' + (hecho.length ? hecho.join(', ') : 'Statu Quo en todas'));
+  });
 }
 // «Generar desde la creación»: what to fill, and the saga's aura if it changes
 function openGenerar(f, vt, guarda) {
