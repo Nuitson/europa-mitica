@@ -18,7 +18,7 @@ import { labCalc, labData } from './laboratory.js';
 import { openCalculoAura } from './aura.js';
 import { limpiaGob, normalizaGob, viewGobierno } from './gobierno.js';
 import { viewConcilio } from './concilio.js';
-import { MEJORAS_MAGICAS_TXT, MEJORAS_TXT, modPorDado, MOD_INGRESOS } from './finanzaslibro.js';
+import { FUENTES_INTRO, FUENTES_LIBRO, MEJORAS_MAGICAS_TXT, MEJORAS_TXT, modPorDado, MOD_INGRESOS } from './finanzaslibro.js';
 import { calcDisciplina, TXT_DISCIPLINA, calcSucesos, editSucesos, filasSucesos, limpiaSucesos, productividad, vistaPuntuacion, vistaSucesos } from './lealtad.js';
 
 /* ---------- the inhabitants */
@@ -569,7 +569,7 @@ function viewFinanzas(content, f, vt, guarda) {
     } }, 'Aplicar el Desastre Natural ahora'));
     content.appendChild(h('p', { class: 'note' }, kids));
   }
-  if (f.fin.fuentes.length) content.appendChild(grid(['Fuente', 'Tipo', 'Detalle', 'Beneficio anual (libras)'], f.fin.fuentes.map(x => { const md = modDelAnio(x); return [x.n, x.tipo || '', [x.det || '', md ? 'Este año: ' + md[1] + ' ×' + num(numv(x.anioM)) + ' (de ' + libras(numv(x.libras)) + ')' : ''].filter(Boolean).join(' · '), libras(librasFuente(x))]; }).concat([['Total', '', '', libras(c.ingresos)]]), 'total'));
+  if (f.fin.fuentes.length) content.appendChild(grid(['Fuente', 'Tipo', 'Detalle', 'Beneficio anual (libras)'], f.fin.fuentes.map(x => { const md = modDelAnio(x); return [x.n, [x.tipo || '', (FUENTES_LIBRO.find(z => z.k === x.clase) || {}).n || ''].filter(Boolean).join(' · '), [x.det || '', md ? 'Este año: ' + md[1] + ' ×' + num(numv(x.anioM)) + ' (de ' + libras(numv(x.libras)) + ')' : ''].filter(Boolean).join(' · '), libras(librasFuente(x))]; }).concat([['Total', '', '', libras(c.ingresos)]]), 'total'));
   if (f.fin.fuentes.length) {
     const [ca] = curSeason(), hecho = numv(f.fin.modAnio) === ca;
     const ult = (f.fin.modHist || []).filter(x => numv(x.a) === ca);
@@ -577,6 +577,7 @@ function viewFinanzas(content, f, vt, guarda) {
     if (guarda && S.owner === true) content.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', onclick: () => openModIngresos(f, guarda) }, (hecho ? 'Cambiar los ' : 'Poner los ') + 'Modificadores a los Ingresos de ' + ca)));
   }
   else content.appendChild(h('p', { class: 'note', text: 'Sin fuentes de ingresos. Al crear la alianza tiene una Normal (unas 100 libras al año), que cambian Riquezas, Pobreza y Fuente de Ingresos Extra.' }));
+  content.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', onclick: () => openFuentesLibro(f.fin.fuentes.map(x => x.clase).filter(Boolean)) }, 'Las fuentes de ingresos del libro')));
   ed('visf', 'Fuentes de vis');
   if (f.fin.visf.length) content.appendChild(grid(['Fuente', 'Arte', 'Peones al año', 'Se recoge en'], f.fin.visf.map(x => [x.n, x.arte || '', String(numv(x.peones) || 0), SEASONS[(numv(x.est) || 3) - 1] || 'Otoño']).concat([['Total', '', String(f.fin.visf.reduce((s, x) => s + (numv(x.peones) || 0), 0)), '']]), 'total'));
   else content.appendChild(h('p', { class: 'note', text: 'Sin fuentes de vis. Si las apuntas aquí, al pasar a la estación en que se recogen la web añade sola el movimiento de vis.' }));
@@ -758,7 +759,9 @@ function editFinanzas(f, guarda, vt, parte) {
     h('div', { class: 'fld-row tri' }, VIDA.map(([k, n]) => field(n, inp(fin.vida[k], v => { fin.vida[k] = v; }, { type: 'number', step: '1', inputmode: 'numeric', placeholder: String(nivelVida(f)[k].auto) }))))];
   P.fuentes = [
     h('p', { class: 'fh', text: 'Categorías del libro: Exigua 40 libras, Normal 100, Abundante 250, Legendaria 1000 (±15 por magus alrededor de 6).' }),
-    tabla(fin.fuentes, [['n', 'Fuente'], ['tipo', 'Tipo', { cls: 'fa-m', ph: 'Normal, Minería…' }], ['det', 'Detalle'], ['libras', 'Libras', { cls: 'fa-n', n: true }]], () => ({ n: '', tipo: 'Normal', libras: 100 }), 'Añadir una fuente'),
+    tabla(fin.fuentes, [['n', 'Fuente'], ['tipo', 'Categoría', { o: [['', '—']].concat(FUENTES.map(x => [x[0], x[0] + ' (' + x[1] + ')'])).concat(fin.fuentes.filter(x => x.tipo && !FUENTES.some(y => y[0] === x.tipo)).map(x => [x.tipo, x.tipo])) }],
+      ['clase', 'Clase', { o: [['', '—']].concat(FUENTES_LIBRO.map(x => [x.k, x.n])) }], ['det', 'Detalle'], ['libras', 'Libras', { cls: 'fa-n', n: true }]], () => ({ n: '', tipo: 'Normal', clase: '', libras: 100 }), 'Añadir una fuente'),
+    h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', onclick: () => openFuentesLibro(fin.fuentes.map(x => x.clase).filter(Boolean)) }, 'Ver las fuentes de ingresos del libro')),
   ];
   P.visf = [
     h('p', { class: 'fh', text: 'Cada fuente da sus peones de un Arte al año, en la estación que elijas. Al pasar a esa estación, la web propone el movimiento de vis.' }),
@@ -785,6 +788,18 @@ function editFinanzas(f, guarda, vt, parte) {
   const T = { vida: 'Nivel de vida', fuentes: 'Fuentes de ingresos', visf: 'Fuentes de vis', gastos: 'Gastos', ahorro: 'Ahorro de costes', labs: 'Laboratorios', armas: 'Armas y armaduras' };
   const body = P[parte] || [];
   modal(T[parte] || 'Finanzas', body, () => guarda(f, T[parte] + ': guardado'));
+}
+/* the sources of income of the book («Alianzas», págs. 80–86), with their pros, cons, magical options and examples; the ones the
+   covenant has come open */
+function openFuentesLibro(abiertas) {
+  const body = FUENTES_INTRO.map(t => h('p', { class: 'fh', text: t })).concat(FUENTES_LIBRO.map(x => h('details', { class: 'hj-g', open: (abiertas || []).includes(x.k) ? true : null }, [
+    h('summary', { text: x.n }), h('p', { text: x.d }),
+    h('p', {}, [h('b', { text: 'Pros: ' }), document.createTextNode(x.pros)]),
+    h('p', {}, [h('b', { text: 'Contras: ' }), document.createTextNode(x.contras)]),
+    h('p', {}, [h('b', { text: 'Opciones Mágicas: ' }), document.createTextNode(x.magia)]),
+    grid(['Ejemplos', ''], FUENTES.map(([c, lb]) => [c + ' (' + lb + ' libras)', x.ej[c] || '']), 'narrow'),
+    x.nt ? h('p', { class: 'fh', text: x.nt }) : null])));
+  const close = openModal('Fuentes de ingresos («Alianzas», págs. 80–86)', body, [h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')]);
 }
 /* «Modificadores a los Ingresos» («Alianzas», pág. 79): the effect of the year on each source, chosen or rolled with a stress die;
    it changes the source for good (its base income), or only this year */
