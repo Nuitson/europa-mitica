@@ -2151,6 +2151,13 @@ img.zoom:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .hoja-res b { display: block; font: 400 24px/1.25 var(--f-head); }
 .hoja-res:hover b { color: var(--blood-ink); }
 @media (max-width: 760px) { .hoja-3 { grid-template-columns: 1fr; } }
+/* the covenant's calendar: a column per season, the current one marked (saga/alianza.js) */
+.cal-alz { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.cal-alz ul { margin: 4px 0 0; padding-left: 18px; }
+.cal-alz li { margin: 2px 0; }
+.cal-alz .on { border-top: 2px solid var(--blood-ink); }
+.cal-alz .on .lab { color: var(--blood-ink); }
+@media (max-width: 760px) { .cal-alz { grid-template-columns: 1fr 1fr; } }
 .hoja-head .lab, .hoja-res .lab, .hoja-dl .lab { font: 500 11px/1.4 var(--f-ui); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
 
 /* guides: one card per effect, a line per level (blocks.js R.levels, guias.js) */
@@ -2295,3 +2302,14 @@ body.gate-on > .fx-fijo, body.pres-on .fx-fijo { display: none !important; }
 .cr-pod details > summary { cursor: pointer; font: italic 400 15.5px/1.3 var(--f-body); color: var(--blood-ink); }
 .cr-pod details[open] > summary { margin-bottom: 4px; }
 .content .cr-pod details p { font: 400 16px/1.5 var(--f-body); margin: 0 0 6px; }
+
+/* the covenant's government (saga/gobierno.js): one box per member in its window */
+.gob-m { border: 1px solid var(--line, #0002); border-radius: 6px; padding: .5rem .75rem .25rem; margin: 0 0 .75rem; }
+.gob-m legend { font-weight: 600; padding: 0 .3rem; }
+.gob-sub { border-left: 3px solid var(--line, #0002); padding-left: .6rem; margin: .25rem 0 .4rem; }
+/* the council's meetings (saga/concilio.js) */
+.conc-prop { border-top: 1px solid var(--line, #0002); padding: .5rem 0 .25rem; }
+.conc-prop h4 { margin: .2rem 0; }
+.conc-voto { align-items: center; gap: .4rem; }
+.conc-ok { font-weight: 600; color: var(--ok, #2e7d32); }
+.conc-no { font-weight: 600; color: var(--bad, #b3261e); }

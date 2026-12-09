@@ -1,6 +1,7 @@
 /* Magia Hermética en la mesa (libro básico, cap. VII): los asistentes de la ficha de un magus.
    - «Magia Hermética» (openMagia): Crepúsculo de los Magi, Certamen, Concentración, Lanzamiento Rápido y Apuntar, el Don y consulta
      (Bono por Forma, Límites de la Magia, vis, Improntas, Misterios, pifias, habilidades de los hechizos dominados).
+   - «Manufactura con Rego» (pManu): la tirada de Precisión de la magia de manufactura de «Alianzas» (sección 4), con su texto y su tabla.
    - tiraLanzamiento: la tirada de un hechizo de la ficha con su coste de Fatiga, las pifias y la Informidad que dan.
    Las reglas y las tablas están en magiaregla.js; aquí solo la pantalla y las tiradas. */
 import { h, fmt } from '../base.js';
@@ -79,7 +80,7 @@ function openMagia(pjId, panel, op) {
   const pj = S.pj[pjId];
   if (!pj) return;
   const ctx = { id: pjId, pj: pj, c: calc(pj, entriesOf(pjId)), can: canWrite(), op: op || {} };
-  const PANELES = [['crep', 'Crepúsculo', pCrep], ['cert', 'Certamen', pCert], ['conc', 'Concentración', pConc], ['rap', 'Lanzamiento rápido y apuntar', pRapido], ['don', 'El Don', pDon], ['ref', 'Consulta', pRef]];
+  const PANELES = [['crep', 'Crepúsculo', pCrep], ['cert', 'Certamen', pCert], ['conc', 'Concentración', pConc], ['rap', 'Lanzamiento rápido y apuntar', pRapido], ['don', 'El Don', pDon], ['manu', 'Manufactura con Rego', pManu], ['ref', 'Consulta', pRef]];
   const area = h('div', { class: 'mg-panel' });
   const tabs = h('div', { class: 'cg-tools', role: 'group', 'aria-label': 'Asistente de Magia Hermética' });
   function show(k) {
@@ -293,6 +294,38 @@ function pDon(ctx) {
   };
   root.append(h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Don del personaje ', sel(Object.keys(M.DON).map(k => [k, M.DON[k].n]), st.t, v => { st.t = v; pinta(); })])]), area,
     nota('Es como si tuviera fama de deshonesto y traidor: solo actúa si llama la atención (vestir sin ostentación, ir entre el grupo, no hablar con nadie lo reduce; El Don Estridente casi nunca pasa inadvertido). La gente no se acostumbra al Don, pero sí a la persona: los habitantes de la alianza reaccionan a su comportamiento real, aunque desconfían de los magi de fuera, y quien ha tratado con muchos con Don lo reconoce y se contiene. La Parma Magica lo anula entre magi. Los animales se asustan y se ponen hostiles: ningún caballo lo monta sin ayuda mágica y ningún perro lo reconoce como amigo.'));
+  pinta();
+  return root;
+}
+
+/* =================================================================== Manufactura con Rego («Alianzas», pág. 67) */
+function pManu(ctx) {
+  const { pj, c } = ctx, car = cars(pj), root = h('div', { class: 'mg-manu' });
+  const st = { cx: 'Sencillo', df: 3, tiempo: 'dia', inter: 0, car: 'Percepción' }, dfOut = h('p', { class: 'note', 'aria-live': 'polite' }), out = salida();
+  const dfIn = num('Factor de Dificultad mundano', 3, v => { st.df = numv(v); pinta(); }, { min: '0' });
+  const pinta = () => {
+    const df = M.dfManufactura(st.df, st.tiempo, st.inter), t = M.MANU_TIEMPO.find(x => x[0] === st.tiempo);
+    dfOut.textContent = 'Factor de Dificultad de la tirada de Precisión: ' + df + ' (' + Math.max(0, Math.round(st.df)) + ' mundano + 3 por ser con Rego' + (t[2] ? ' + ' + t[2] + ' por el tiempo (' + t[1].toLowerCase() + ')' : '') + (st.inter > 0 ? ' + ' + Math.round(st.inter) + ' por las sustancias intermedias' : '') + '). Tirada: ' + st.car + ' ' + sgn(numv(car[st.car])) + ' + Precisión ' + habLevel(c, 'Precisión') + ' + dado de estrés.';
+    return df;
+  };
+  const cx = sel(M.MANU_TABLA.map(r => [r[0], r[0] + ' (' + r[1] + ')']), st.cx, v => { st.cx = v; st.df = parseInt(M.MANU_TABLA.find(r => r[0] === v)[1], 10); dfIn.i.value = String(st.df); pinta(); }, { 'aria-label': 'Complejidad de la manufactura' });
+  root.append(nota('La magia de Rego hace lo que un artesano mundano reordenando los materiales que ya hay; la tirada de Precisión controla el cambio. Elige la complejidad del trabajo (o escribe su Factor mundano), lo que tardaría el artesano y si usa muchas sustancias intermedias.'),
+    h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Complejidad ', cx]), dfIn.el]),
+    h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Tiempo del trabajo mundano ', sel(M.MANU_TIEMPO.map(x => [x[0], x[1] + (x[2] ? ' (+' + x[2] + ')' : '')]), st.tiempo, v => { st.tiempo = v; pinta(); }, { 'aria-label': 'Tiempo del trabajo mundano' })]),
+      num('Sustancias intermedias (+3 o más)', 0, v => { st.inter = numv(v); pinta(); }, { min: '0', step: '1' }).el,
+      h('label', { class: 'fh' }, ['Característica ', sel(['Percepción', 'Destreza', 'Comunicación'], st.car, v => { st.car = v; pinta(); }, { 'aria-label': 'Característica de la tirada' })])]),
+    nota('Los hechizos de manufactura del libro tiran Percepción + Precisión; los objetos encantados, la Característica de quien los usa (Destreza para el cincel o la Abluere Magica, Comunicación para el Cocinero Encantado).'), dfOut);
+  const b = h('button', { type: 'button', class: 'btn' }, 'Tirar la Precisión');
+  b.addEventListener('click', () => {
+    const df = pinta(), d = estres(1), pr = habLevel(c, 'Precisión'), cv = numv(car[st.car]), t = d.pifia ? 0 : d.v + cv + pr;
+    out.textContent = 'Dado ' + d.txt + ' + ' + st.car + ' ' + sgn(cv) + ' + Precisión ' + pr + ' = ' + t + ' contra ' + df + ': '
+      + (d.pifia ? 'pifia. «Una pifia consigue que la falla pase desapercibida (es decir, el objeto parece normal), hasta que se haga patente en el momento menos oportuno.»'
+        : t >= df ? 'lo consigue: el trabajo queda como lo haría el artesano.' : 'falla. «Un fallo hace que el hechizo produzca una porquería en lugar de algo útil.»');
+  });
+  root.append(h('div', { class: 'actions' }, b), out);
+  root.append(h('details', { class: 'vdr' }, [h('summary', { text: 'Magia de Rego para las manufacturas («Alianzas», pág. 67)' })].concat(M.MANU_TXT.map(t => h('p', { text: t })),
+    [h('table', { class: 'tabla' }, [h('thead', null, h('tr', null, ['Complejidad de la Manufactura', 'Factor de Dificultad Mundano', 'Factor de Dificultad Mínimo para la Manufactura con Rego'].map(x => h('th', { text: x })))),
+      h('tbody', null, M.MANU_TABLA.map(r => h('tr', null, r.map(x => h('td', { text: x })))))])])));
   pinta();
   return root;
 }

@@ -7,7 +7,7 @@
    version fetches all its files again (cache: 'reload'). When a new version replaces an older one, the open tabs
    reload once, so they stop running the old files.
    Keep FILES in step with the repository: a new module, image or data file goes here too. */
-const CACHE = 'europa-mitica-v161';
+const CACHE = 'europa-mitica-v195';
 const FILES = [
   './',
   'index.html',
@@ -17,6 +17,7 @@ const FILES = [
   'js/cuenta.js',
   'js/app/astro.js',
   'js/app/base.js',
+  'js/app/guiasalianzas.js',
   'js/app/blocks.js',
   'js/app/creation/editor.js',
   'js/app/creation/rules.js',
@@ -28,6 +29,13 @@ const FILES = [
   'js/app/master.js',
   'js/app/saga/alianza.js',
   'js/app/saga/alianzahojas.js',
+  'js/app/saga/finanzaslibro.js',
+  'js/app/saga/precios.js',
+  'js/app/saga/visfuentes.js',
+  'js/app/saga/visreglas.js',
+  'js/app/saga/lealtad.js',
+  'js/app/saga/gobierno.js',
+  'js/app/saga/concilio.js',
   'js/app/saga/characters.js',
   'js/app/saga/core.js',
   'js/app/tribunales.js',
@@ -37,6 +45,7 @@ const FILES = [
   'js/app/guias.js',
   'js/app/generador.js',
   'js/app/objetos.js',
+  'js/app/objetosalianzas.js',
   'js/app/formamaterial.js',
   'js/app/saga/generadores.js',
   'js/app/saga/envejecimiento.js',

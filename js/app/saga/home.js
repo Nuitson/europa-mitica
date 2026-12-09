@@ -5,7 +5,7 @@ import { covenantsOf, fichaArchivo, TRIBUNALES, tribHidden } from './covenant.js
 import { S, SEASONS } from './state.js';
 import { monogram, pjsSorted, sagaChanged, statusNote } from './core.js';
 import { hbActive, hbSync, hbTitle } from './homebrew.js';
-import { auraNow, auraTxt, canWrite, currentRaw, curSeason, entriesOf, numv, skey, sname } from './rules.js';
+import { auraNow, auraTxt, canWrite, currentRaw, curSeason, entriesOf, esReserva, numv, skey, sname } from './rules.js';
 import { openTesEditor, openVisEditor, tesMiniTable } from './seasons.js';
 import { VIS_AVISO, VIS_NOM, visContaminada } from './auras.js';
 import { galeriaFlotante } from './galeria.js';
@@ -59,7 +59,7 @@ function renderSagaSide() {
   const groups = h('ul');
   PJ_GRUPOS.forEach(([k, name, tipos]) => {
     const L = pjs.filter(p => k === 'comp' ? !['Magus', 'Aprendiz', 'Grog'].includes(p.tipo) : tipos.includes(p.tipo));
-    const sub = h('ul', null, L.map(p => h('li', null, h('a', { class: 't-doc t-pj', href: '#pj--' + p._id, 'aria-current': raw === 'pj--' + p._id || raw.startsWith('pj--' + p._id + '--') ? 'page' : null, text: p.nombre }))));
+    const sub = h('ul', null, L.map(p => h('li', null, h('a', { class: 't-doc t-pj', href: '#pj--' + p._id, 'aria-current': raw === 'pj--' + p._id || raw.startsWith('pj--' + p._id + '--') ? 'page' : null, title: esReserva(p) ? 'Grog de reserva: lo puede llevar cualquier jugador' : null, text: p.nombre + (esReserva(p) ? ' · reserva' : '') }))));
     // the characters' own spreadsheets in the saga's archive (Astrid's…) go with the magi
     if (k === 'magi') sd.pj.forEach(d => sub.appendChild(h('li', null, sheetLink(d, raw))));
     if (!sub.children.length) sub.appendChild(h('li', { class: 't-none', text: 'Ninguno' }));
@@ -189,7 +189,7 @@ R.dynvis = b => {
   else if (b.x) box.appendChild(h('p', { class: 'note', text: b.x }));
   const con = visContaminada();
   Object.keys(con).forEach(k => box.appendChild(h('p', { class: 'note vis-con' }, [h('b', { text: 'Vis ' + VIS_NOM[k] + ' en la reserva: ' + con[k] + (con[k] === 1 ? ' peón. ' : ' peones. ') }), VIS_AVISO[k]])));
-  if (canWrite()) { const [ca, ce] = curSeason(); box.appendChild(h('button', { type: 'button', class: 'btn ghost', onclick: () => openVisEditor(null, ca, ce) }, 'Añadir movimiento de vis')); }
+  if (canWrite()) { const [ca, ce] = curSeason(); box.appendChild(h('button', { type: 'button', class: 'btn ghost', onclick: () => openVisEditor(null, ca, ce) }, 'Añadir movimiento de vis')); box.appendChild(h('button', { type: 'button', class: 'btn ghost', onclick: () => import('./seasons.js').then(m => m.openVisPlata(ca, ce)) }, 'Vender o comprar vis por plata')); }
   return box.children.length ? box : null;
 };
 R.dyntes = () => {

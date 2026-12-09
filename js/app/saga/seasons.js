@@ -4,7 +4,7 @@ import { estudioTxt } from './virtudesjuego.js';
 import { page } from '../views.js';
 import { ABIL_STD, ACT_TIPOS, S, SEASONS, tkey } from './state.js';
 import { allSeen, confirmButton, datalist, dbWrite, field, inp, localDel, localPut, monogram, openModal, pjLink, pjsSorted, repChips, sagaChanged, sagaCrumbs, seasonPicker, sel, stamp, statusNote, sumRep, toast } from './core.js';
-import { abLvl, artLvl, calc, canWrite, clone, curSeason, entriesOf, numv, sagaAura, skey, sname, snext, sprev, traitLevel } from './rules.js';
+import { abLvl, artLvl, calc, canWrite, clone, curSeason, entriesOf, numv, sagaAura, skey, sname, snext, sprev, tiempoTxt, traitLevel, calendarioAlianza } from './rules.js';
 import { applyLocal, LAB_KIND, labOps, labPanel } from './labwork.js';
 import { labSummary } from './library.js';
 import { openEnvejecimiento, pendientes } from './envejecimiento.js';
@@ -12,6 +12,7 @@ import { openPasar } from './estacion.js';
 import { panelMaestro } from './objetivos.js';
 import { limiteActividad } from './combate.js';
 import { VIS_AVISO, VIS_NOM, VIS_REINOS } from './auras.js';
+import { PLATA_TXT, VIS_TXT } from './finanzaslibro.js';
 
 /* ---------- ESTACIONES */
 function viewSeasons(slug) {
@@ -37,6 +38,10 @@ function viewSeasons(slug) {
   const master = canWrite() && S.owner === true;
   if (master) meta.appendChild(h('button', { type: 'button', class: 'lnk', onclick: () => { const H = S.estado && S.estado.ficha && S.estado.ficha.aura && S.estado.ficha.aura.hist; if (H && H.length) location.hash = '#alianza--propia--aura'; else editAura(); } }, 'Cambiar aura'));
   page.appendChild(meta);
+  if (tiempoTxt()) page.appendChild(h('p', { class: 'note', text: tiempoTxt() }));
+  // what the covenant's year brings in this season (the calendar of its sheet)
+  { const ev = calendarioAlianza()[e - 1];
+    if (ev.length) page.appendChild(h('div', { class: 'note' }, [h('b', { text: 'En la alianza, ' + SEASONS[e - 1].toLowerCase() + ': ' }), document.createTextNode(ev.join(' · ') + '. '), h('a', { href: '#alianza--propia', text: 'Calendario de la alianza' })])); }
   if (canWrite()) {
     const actions = h('div', { class: 'actions' });
     if (isCur) {
@@ -128,14 +133,25 @@ function viewSeasons(slug) {
   page.appendChild(content);
   document.title = sname(a, e) + ' — Europa Mítica';
 }
-async function writeEstado(patch, msg) {
+/* ops (optional): other documents written in the same request, all or none: [[path, data]] (data null deletes it) */
+async function writeEstado(patch, msg, ops) {
   // the saga's state has not arrived yet: writing now would rebuild it from defaults and lose the scene aura
   if (!S.seen.estado) { toast('Espera a que lleguen los datos de la saga y vuelve a intentarlo.'); return false; }
   if (S.owner !== true) { toast('Solo el máster puede cambiar la estación y el aura de la saga.'); return false; }
   const doc = Object.assign({ aura: sagaAura() }, S.estado || {}, patch);
   if (!doc.anio || !doc.est) { const [ca, ce] = curSeason(); doc.anio = doc.anio || ca; doc.est = doc.est || ce; }
-  const ok = await dbWrite(() => S.db.doc('saga/estado').set(stamp(doc)), msg);
-  if (ok) { S.estado = doc; sagaChanged(); }
+  const ok = await dbWrite(() => {
+    if (!ops || !ops.length) return S.db.doc('saga/estado').set(stamp(doc));
+    const b = S.db.batch();
+    ops.forEach(([p, d]) => { if (d) b.set(p, stamp(d)); else b.delete(p); });
+    b.set('saga/estado', stamp(doc));
+    return b.commit();
+  }, msg);
+  if (ok) {
+    S.estado = doc;
+    (ops || []).forEach(([p, d]) => { const [col, id] = p.split('/'), key = col === 'secretos' ? 'sec' : null; if (key) { S[key] = Object.assign({}, S[key]); if (d) S[key][id] = d; else delete S[key][id]; } });
+    sagaChanged();
+  }
   return ok;
 }
 async function setCurrent(a, e) { if (await writeEstado({ anio: a, est: e }, 'Estación actual: ' + sname(a, e))) location.hash = '#estaciones'; }
@@ -360,11 +376,50 @@ function openVisEditor(id, anio, est) {
     if (ok) { localPut('vis', ref.id, out); close(); }
   });
 }
+/* vis sold or bought for silver («Alianzas», pág. 93, «El precio de la Vis»): the movement of vis and the one of the treasury at
+   once; about ten pounds a pawn is the book's rule of thumb */
+function openVisPlata(anio, est) {
+  const d = { anio: anio, est: est, que: 'venta', arte: ARTS[0], peones: '', precio: 10, con: '' };
+  const tot = h('p', { class: 'note' });
+  const upd = () => { const n = Math.max(0, numv(d.peones)), lb = Math.round(n * numv(d.precio) * 100) / 100; tot.textContent = (d.que === 'venta' ? 'Salen ' : 'Entran ') + n + (n === 1 ? ' peón' : ' peones') + ' de ' + d.arte + ' y ' + (d.que === 'venta' ? 'entran ' : 'salen ') + lb + (lb === 1 ? ' libra' : ' libras') + ' de plata.'; };
+  const body = [seasonPicker(d),
+    h('div', { class: 'fld-row tri' }, [field('Es una', sel([['venta', 'Venta de vis'], ['compra', 'Compra de vis']], d.que, v => { d.que = v; upd(); })),
+      field('Arte', sel(ARTS.map(a => [a, a]), d.arte, v => { d.arte = v; upd(); })),
+      field('Peones', inp(d.peones, v => { d.peones = v; upd(); }, { type: 'number', min: '1', step: '1', inputmode: 'numeric' }))]),
+    h('div', { class: 'fld-row tri' }, [field('Libras por peón', inp(d.precio, v => { d.precio = v; upd(); }, { type: 'number', min: '0', step: 'any', inputmode: 'decimal' }), 'Unas 10 es la regla general; de un par a cien o más'),
+      field('Con quién', inp(d.con, v => { d.con = v; }, { placeholder: 'Un Mercere, la alianza vecina…' }), null, 'w2')]),
+    tot, h('details', {}, [h('summary', { text: 'El precio de la Vis («Alianzas», pág. 93)' })].concat(VIS_TXT.map(t => h('p', { class: 'fh', text: t }))))];
+  upd();
+  const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
+  const close = openModal('Vender o comprar vis por plata', body, [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
+  save.addEventListener('click', async () => {
+    const n = Math.round(numv(d.peones)), lb = Math.round(n * numv(d.precio) * 100) / 100;
+    if (!(n > 0)) { toast('Indica cuántos peones.'); return; }
+    const venta = d.que === 'venta', con = String(d.con || '').trim();
+    const txt = (venta ? 'Venta' : 'Compra') + ' de ' + n + (n === 1 ? ' peón' : ' peones') + ' de vis de ' + d.arte + (con ? (venta ? ' a ' : ' de ') + con : '');
+    const vis = stamp({ anio: Number(d.anio), est: Number(d.est), tipo: venta ? 'Venta por plata' : 'Compra por plata', nota: txt + ', por ' + lb + ' libras', v: { [d.arte]: venta ? -n : n } }, true);
+    const tes = stamp({ anio: Number(d.anio), est: Number(d.est), concepto: txt, libras: venta ? lb : -lb }, true);
+    if (contabilidad() === 'compleja') tes.cat = venta ? 'Ingresos' : 'Gastos varios';
+    const rv = S.db.collection('vis').doc(), rt = S.db.collection('tesoreria').doc();
+    save.disabled = true;
+    const ok = await dbWrite(() => { const b = S.db.batch(); b.set('vis/' + rv.id, vis); b.set('tesoreria/' + rt.id, tes); return b.commit(); }, txt + ': apuntado en la vis y en la tesorería');
+    save.disabled = false;
+    if (ok) { localPut('vis', rv.id, vis); localPut('tes', rt.id, tes); close(); }
+  });
+}
 // the categories of a detailed account: the book's yearly expenses, the income and the rest
 const TES_CATS = ['Ingresos', 'Armas y armaduras', 'Consumibles', 'Edificios', 'Laboratorios', 'Materiales de escritura', 'Provisiones', 'Salarios', 'Diezmos e impuestos', 'Viajes', 'Libros', 'Gastos varios'];
-function openTesEditor(id, anio, est) {
+/* the silver created by magic in a year («Alianzas», págs. 78 y 84): the Tribunals allow 2 pounds a magus; {plata, tope, magi} */
+function plataCreada(anio, sin) {
+  const per = (S.estado && S.estado.ficha && S.estado.ficha.hab && Array.isArray(S.estado.ficha.hab.personas)) ? S.estado.ficha.hab.personas : [];
+  const enCenso = per.filter(p => p && p.g === 'consejo' && !/muert/i.test(p.nota || '')).length;
+  const magi = enCenso || Object.keys(S.pj || {}).filter(id => S.pj[id] && /^(Magus|Maga)$/.test(S.pj[id].tipo || '') && S.pj[id].activo !== false && !S.pj[id].pnj).length;
+  const plata = Object.keys(S.tes || {}).filter(id => id !== sin && S.tes[id] && S.tes[id].plata && Number(S.tes[id].anio) === Number(anio)).reduce((s, id) => s + Math.max(0, numv(S.tes[id].libras)), 0);
+  return { plata: Math.round(plata * 100) / 100, tope: 2 * magi, magi: magi };
+}
+function openTesEditor(id, anio, est, pre) {
   const ex = id ? S.tes[id] : null;
-  const d = ex ? clone(ex) : { anio: anio, est: est, concepto: '', libras: '' };
+  const d = ex ? clone(ex) : Object.assign({ anio: anio, est: est, concepto: '', libras: '' }, pre || {});
   const body = [seasonPicker(d), field('Movimiento', inp(d.concepto, v => { d.concepto = v; }, { placeholder: 'Balance de la estación, compra de libros…' }))];
   const compleja = contabilidad() === 'compleja';
   if (compleja) {
@@ -377,6 +432,7 @@ function openTesEditor(id, anio, est) {
       field('Peniques', inp(d._d, x => { d._d = x; }, { type: 'number', min: '0', max: '11', inputmode: 'numeric' }))]));
     body.push(field('Categoría', inp(d.cat || '', x => { d.cat = x; }, { list: datalist('dl-tes-cat', TES_CATS), autocomplete: 'off', placeholder: 'Provisiones, Libros…' }), '1 libra = 20 chelines = 240 peniques.'));
   } else body.push(field('Libras de plata', inp(d.libras, v => { d.libras = v; }, { type: 'number', step: '0.01', inputmode: 'decimal' }), 'En negativo si es un gasto.'));
+  body.push(h('label', { class: 'chk', title: PLATA_TXT }, [h('input', { type: 'checkbox', checked: d.plata ? true : null, onchange: ev => { d.plata = ev.target.checked; } }), h('span', { text: 'Es plata creada con magia (los Tribunales la limitan a 2 libras por magus al año)' })]));
   const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
   const actions = [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')];
   if (ex) actions.push(confirmButton('Borrar', 'Pulsa otra vez para borrar', async () => { if (await dbWrite(() => S.db.doc('tesoreria/' + id).delete(), 'Movimiento borrado')) { localDel('tes', id); close(); } }));
@@ -387,13 +443,17 @@ function openTesEditor(id, anio, est) {
     const out = stamp({ anio: Number(d.anio), est: Number(d.est), concepto: String(d.concepto || '').trim() || 'Movimiento', libras: lb }, !ex);
     const cat = String(compleja ? d.cat || '' : (ex && ex.cat) || '').trim();
     if (cat) out.cat = cat;
+    if (d.plata && lb > 0) out.plata = true;
     if (ex && ex.creado) out.creado = ex.creado;
     const ref = ex ? S.db.doc('tesoreria/' + id) : S.db.collection('tesoreria').doc();
     save.disabled = true;
     const ok = await dbWrite(() => ref.set(out), 'Movimiento de tesorería guardado');
     save.disabled = false;
-    if (ok) { localPut('tes', ref.id, out); close(); }
+    if (ok) {
+      localPut('tes', ref.id, out); close();
+      if (out.plata) { const pc = plataCreada(out.anio); if (pc.plata > pc.tope) toast('Cuidado: en ' + out.anio + ' la alianza ha creado ' + pc.plata + ' libras de plata con magia, y los Tribunales permiten ' + pc.tope + ' (2 por magus). Los Quaesitores no andarán muy lejos.'); }
+    }
   });
 }
 
-export { contabilidad, lsd, openTesEditor, openVisEditor, openXpEditor, TES_CATS, tesMiniTable, viewSeasons, writeEstado };
+export { contabilidad, lsd, openTesEditor, openVisPlata, plataCreada, openVisEditor, openXpEditor, TES_CATS, tesMiniTable, viewSeasons, writeEstado };

@@ -1,5 +1,6 @@
 /* El generador de objetos mágicos (Ars Magica, libro básico, «Laboratorio», «Encantamientos», págs. 153–158; las tablas están en
-   formamaterial.js). Diseña un objeto encantado y calcula cuánto cuesta hacerlo:
+   formamaterial.js). Diseña un objeto encantado y calcula cuánto cuesta hacerlo. Puede empezar desde uno de los objetos de «Alianzas»
+   (objetosalianzas.js) y guardarse en la armería de la alianza:
    - Tipo. Objeto imbuido: se prepara en una estación con peones de vis Vim = puntos del material × multiplicador del tamaño (no se
      puede si pasa de Teoría Mágica × 2); admite varios efectos, con tantos peones de efectos como se usaron al prepararlo. Un
      talismán cabe la Técnica más alta + la Forma más alta del mago, se puede preparar poco a poco y da +5 al encantarlo.
@@ -19,11 +20,14 @@
    o: { pjId (el mago que sale elegido), tec, forma }. Sin saga o sin magos, el Total de Laboratorio y la Teoría Mágica se escriben. */
 import { destello } from './efectos.js';
 import { ABBR, ARTS_F, ARTS_T, h, load, norm, store } from './base.js';
-import { openModal, toast } from './saga/core.js';
+import { dbWrite, localPut, openModal, stamp, toast } from './saga/core.js';
 import { ALCANCES, DURACIONES, guiaDe, nivelDe, OBJETIVOS, SOLO_RITUAL } from './guias.js';
 import { baseTxt, fichasDeEfectos } from './generador.js';
 import { anadirProyecto, contextoMago, magosProyecto } from './saga/proyectos.js';
 import { FORMA_MATERIAL, FRECUENCIAS, FUENTE, MATERIALES, TAMANOS, TEMPORALES } from './formamaterial.js';
+import { EJEMPLOS_ALIANZAS } from './objetosalianzas.js';
+import { S } from './saga/state.js';
+import { canWrite } from './saga/rules.js';
 
 const TIPOS = [['imbuido', 'Objeto imbuido', 'Se prepara con vis Vim y admite varios efectos. Puede llevar varias estaciones.'],
   ['menor', 'Encantamiento menor', 'Un solo efecto, sin prepararlo, en una estación: el Total de Laboratorio tiene que doblar el nivel.'],
@@ -35,14 +39,24 @@ const sg = n => (n < 0 ? '−' : '+') + Math.abs(n);
 const plural = (n, a, b) => n + ' ' + (n === 1 ? a : b);
 const sinRitual = lista => lista.filter(x => !SOLO_RITUAL.has(x[0]));
 
+/* the examples of «Alianzas»: pick one and the generator opens with it filled in (o: what openObjeto got) */
+function openEjemplos(o) {
+  o = o || {};
+  const body = [h('p', { class: 'fh', text: 'Los objetos encantados de «Alianzas» (sección 4, «Alternativas Mágicas a los Habitantes de la Alianza»), que hacen el trabajo de un habitante. Elige uno y se abre el generador con su diseño: el libro no dice de qué material ni de qué tamaño son, así que vienen propuestos y se pueden cambiar.' })];
+  body.push(h('div', { class: 'ob-ejs' }, EJEMPLOS_ALIANZAS.map(e => h('button', { type: 'button', class: 'btn ghost', title: e.desc[0] || '', onclick: () => { close(); openObjeto(Object.assign({}, o, { ejemplo: e.id })); } },
+    e.n + ' · ' + e.arte + ' ' + e.nivel))));
+  const close = openModal('Objetos encantados de «Alianzas»', body, [h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
+}
 function openObjeto(o) {
   o = o || {};
+  const ej = o.ejemplo ? EJEMPLOS_ALIANZAS.find(e => e.id === o.ejemplo) : null;
   const magos = magosProyecto();
   const g = { tipo: 'imbuido', objeto: '', mat: 1, tam: 1, talisman: false, abierto: false, usados: 0, previos: 0,
     tec: o.tec || '', forma: o.forma || '', base: null, guia: '', alc: 'Toque', dur: 'Momentáneo', obj: 'Individuo', comp: 0, compTxt: '',
     usos: 0, pen: 0, conc: false, restr: false, amb: false, vinc: false, temporal: 0, activacion: '',
     fym: new Set(), similar: '', simMan: 0, otros: 0, ltMan: '', mtMan: '', n: '', desc: '',
     mago: magos.some(m => m[0] === o.pjId) ? o.pjId : (magos[0] ? magos[0][0] : '') };
+  if (ej) Object.assign(g, { objeto: ej.n, n: ej.n, desc: ej.desc.concat(ej.notas).join('\n\n'), comp: 0, compTxt: '', usos: 0, pen: 0, conc: false, amb: false }, ej.g);
   let ctx = g.mago ? contextoMago(g.mago) : null;
   let modo = load('obj:modo') === 'formulario' ? 'formulario' : 'pasos', paso = 0;
 
@@ -149,7 +163,12 @@ function openObjeto(o) {
     h('div', { class: 'gn-fila' }, [h('label', { class: 'chk', for: 'ob-tal' }, [talIn, h('span', { text: 'Es su talismán (+5 al encantarlo; cabe su Técnica más alta + su Forma más alta)' })])]),
     h('div', { class: 'gn-fila' }, [h('label', { class: 'chk', for: 'ob-ab' }, [abIn, h('span', { text: 'Ya está preparado (se le añade otro efecto)' })])]),
     h('div', { class: 'gn-fila' }, [h('label', null, [h('span', { class: 'fl', text: 'Peones que ya ocupan sus efectos' }), usIn]), h('label', null, [h('span', { class: 'fl', text: 'Efectos con la misma Técnica o Forma' }), prIn])])]);
-  const sTipo = h('section', { class: 'gn-s' }, [h('h3', { text: 'Tipo y objeto' }), tipoBox,
+  objIn.value = g.objeto;
+  const ejBtn = h('button', { type: 'button', class: 'btn ghost', onclick: () => { if (sinGuardar() && !confirm('Lo que llevas de este objeto se pierde. ¿Empezar desde un ejemplo?')) return; cerrando = true; close(); openEjemplos({ pjId: o.pjId }); } }, 'Empezar desde un ejemplo de «Alianzas»');
+  const ejNota = ej ? h('div', { class: 'note ob-ej' }, [h('p', null, [h('b', { text: ej.n + ' · ' + ej.arte + ' ' + ej.nivel }), ' («Alianzas», pág. ' + ej.pag + ')']),
+    h('p', { class: 'fh', text: ej.pen + ' · ' + ej.adc }), h('p', { class: 'fh', text: ej.diseno }),
+    h('p', { class: 'fh', text: 'El libro no dice el material ni el tamaño: los de abajo son una propuesta.' + (ej.id === 'conservador-viandas' ? ' El libro pone «D: Concentración», pero su diseño suma +2 Solar, y así sale el nivel 19.' : '') })]) : null;
+  const sTipo = h('section', { class: 'gn-s' }, [h('h3', { text: 'Tipo y objeto' }), h('div', { class: 'actions' }, [ejBtn]), ejNota, tipoBox,
     h('label', null, [h('span', { class: 'fl', text: 'El objeto' }), objIn]),
     h('div', { class: 'gn-fila' }, [h('label', null, [h('span', { class: 'fl', text: 'Material' }), matS]), h('label', { class: 'gn-ancho' }, [h('span', { class: 'fl', text: 'Tamaño' }), tamS])]),
     capTxt, soloImb]);
@@ -197,6 +216,8 @@ function openObjeto(o) {
   baseIn.addEventListener('input', () => { const v = parseInt(baseIn.value, 10); g.base = v > 0 ? v : null; g.guia = ''; efBox.querySelectorAll('.on').forEach(x => x.classList.remove('on')); drawRes(); });
   const cambiaArte = () => { g.tec = tecS.value; g.forma = formaS.value; g.base = null; g.guia = ''; g.similar = ''; baseIn.value = ''; drawEfecto(); drawLab(); drawRes(); };
   tecS.addEventListener('change', cambiaArte); formaS.addEventListener('change', cambiaArte);
+  if (g.base != null && !g.guia) baseIn.value = String(g.base);
+  compIn.value = String(g.comp); compT.value = g.compTxt;
 
   /* ---------------------------------------------------------------- 3 Modificaciones */
   const usosS = h('select', { 'aria-label': 'Usos al día' }, FRECUENCIAS.map(([n, v], i) => h('option', { value: String(i), text: n + (v ? ' (+' + v + ')' : ''), selected: i === g.usos ? true : null })));
@@ -210,6 +231,7 @@ function openObjeto(o) {
   tempS.addEventListener('change', () => { g.temporal = num(tempS.value); drawRes(); });
   const actIn = h('input', { type: 'text', maxlength: '120', placeholder: 'Una palabra de mando, apuntar con la varita, ponérselo…', 'aria-label': 'Cómo se activa' });
   actIn.addEventListener('input', () => { g.activacion = actIn.value; });
+  penIn.value = String(g.pen); cConc.i.checked = g.conc; cAmb.i.checked = g.amb; cRestr.i.checked = g.restr; actIn.value = g.activacion;
   const constante = h('button', { type: 'button', class: 'btn ghost' }, 'Hacerlo constante');
   constante.addEventListener('click', () => {
     g.dur = 'Sol'; rD.s.value = 'Sol'; g.usos = 1; usosS.value = '1'; g.amb = true; cAmb.i.checked = true; drawRes();
@@ -281,6 +303,7 @@ function openObjeto(o) {
   /* ---------------------------------------------------------------- 5 Nombre y descripción */
   const nIn = h('input', { type: 'text', maxlength: '80', placeholder: 'Nombre del efecto (como un hechizo)', 'aria-label': 'Nombre del efecto', autocomplete: 'off' });
   const dIn = h('textarea', { rows: '4', 'aria-label': 'Descripción', placeholder: 'Qué hace el objeto, cómo es, quién puede usarlo…' });
+  nIn.value = g.n; dIn.value = g.desc;
   nIn.addEventListener('input', () => { g.n = nIn.value; });
   dIn.addEventListener('input', () => { g.desc = dIn.value; });
   const sNombre = h('section', { class: 'gn-s' }, [h('h3', { text: 'Nombre y descripción' }),
@@ -352,6 +375,8 @@ function openObjeto(o) {
   const sigue = h('button', { type: 'button', class: 'btn' }, 'Siguiente');
   const copia = h('button', { type: 'button', class: 'btn ghost' }, 'Copiar');
   const proy = magos.length ? h('button', { type: 'button', class: 'btn' }, 'Añadir a los proyectos del mago') : null;
+  // the finished item, straight to the covenant's armoury (a saga open and who can write in it)
+  const arm = S.db && canWrite() ? h('button', { type: 'button', class: 'btn ghost', title: 'Lo guarda en la armería de la alianza como objeto mágico, con el nivel de su efecto' }, 'Añadir a la armería') : null;
   const valido = () => !!(g.objeto.trim() && g.tec && g.forma && g.base != null);
   const pasoOk = i => (i === 0 ? !!g.objeto.trim() : i === 1 ? !!(g.tec && g.forma && g.base != null) : true);
   function ok() {
@@ -361,6 +386,7 @@ function openObjeto(o) {
     copia.hidden = modo === 'pasos' && paso < secs.length - 1;
     copia.disabled = !valido();
     if (proy) { proy.hidden = copia.hidden; proy.disabled = !valido() || !g.mago; proy.title = g.mago ? '' : 'Elige el mago en el paso «Laboratorio»'; }
+    if (arm) { arm.hidden = copia.hidden; arm.disabled = !valido(); }
   }
   function vista() {
     modoS.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === modo)));
@@ -380,6 +406,17 @@ function openObjeto(o) {
     cerrando = true;
     close();
   });
+  if (arm) arm.addEventListener('click', async () => {
+    if (!valido()) return;
+    const x = diseno(), e = x.efecto;
+    const nota = [(e.n && e.n !== x.n ? e.n + ': ' : '') + e.tec + ' ' + e.forma + ' ' + e.nivel + ' · Alcance ' + e.alc + ' · Duración ' + e.dur + ' · Objetivo ' + e.obj + (e.mods.length ? ' · ' + e.mods.join(', ') : '') + '.',
+      ej ? '«Alianzas», pág. ' + ej.pag + '.' : '', (x.desc || '').split('\n')[0]].filter(Boolean).join(' ');
+    const out = { n: x.n, tipo: 'Objeto mágico', cant: 1, donde: 'En la armería', nota: nota.slice(0, 1500), nivel: e.nivel || 0 };
+    const ref = S.db.collection('armeria').doc();
+    arm.disabled = true;
+    const ok2 = await dbWrite(() => ref.set(stamp(out, true)), '«' + x.n + '» guardado en la armería');
+    if (ok2) { localPut('arm', ref.id, out); destello(arm, 'hechizo'); } else arm.disabled = false;
+  });
   copia.addEventListener('click', async () => {
     const x = diseno(), e = x.efecto;
     const t = [x.n + ' · ' + TIPOS.find(y => y[0] === x.tipo)[1] + (x.material ? ' (' + x.material.toLowerCase() + ', ' + x.tamano.toLowerCase() + ')' : ''),
@@ -389,10 +426,10 @@ function openObjeto(o) {
   });
   let cerrando = false;
   const sinGuardar = () => (g.objeto.trim() || g.n.trim() || g.desc.trim() || g.base != null) && !cerrando ? 'Hay un objeto a medias: si cierras, se pierde.' : '';
-  const close = openModal('Diseñar un objeto mágico', [body], [atras, sigue, copia, proy].filter(Boolean), sinGuardar);
+  const close = openModal('Diseñar un objeto mágico', [body], [atras, sigue, copia, arm, proy].filter(Boolean), sinGuardar);
   const card = document.querySelector('.modal-card');
   if (card) card.classList.add('gn-card');
   vistaTipo(); drawEfecto(); drawLab(); drawRes(); vista();
 }
 
-export { openObjeto };
+export { openEjemplos, openObjeto };

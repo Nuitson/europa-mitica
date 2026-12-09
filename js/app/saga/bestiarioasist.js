@@ -90,7 +90,7 @@ function viewBestiario(k) {
    elegido(e). sustituye: something is written in the new creature already */
 /* filtro: 'animal' (solo las bestias) o un reino (solo sus criaturas); sin él, todas */
 function plantillaCriatura(elegido, sustituye, filtro) {
-  const body = [nota((filtro === 'animal' ? 'Bestias' : filtro ? REINOS_LIB.find(r => r[0] === filtro)[1] : 'Criaturas y bestias') + ' del libro básico (cap. XIII). Elige una y se abre la criatura nueva con todo rellenado: cámbiala a tu gusto antes de crearla.')];
+  const body = [nota((filtro === 'animal' ? 'Bestias' : filtro ? REINOS_LIB.find(r => r[0] === filtro)[1] : 'Criaturas y bestias') + ' del libro básico (cap. XIII)' + (!filtro || filtro === 'magica' ? ', y los habitantes de la alianza con Poder Mágico de «Alianzas» (sección 4)' : '') + '. Elige una y se abre la criatura nueva con todo rellenado: cámbiala a tu gusto antes de crearla.')];
   if (sustituye) body.push(h('p', { class: 'warn', text: 'Lo que ya has escrito en la criatura nueva se sustituye por la plantilla.' }));
   const boton = (e, titulo) => h('button', { type: 'button', class: 'btn ghost', title: titulo, onclick: () => { close(); elegido(e); } }, e.nombre);
   REINOS_LIB.filter(([k]) => !filtro || filtro === k).forEach(([k, titulo]) => {
@@ -114,7 +114,7 @@ function detalle(e) {
   if (c.habilidades && c.habilidades.length) partes.push(h('p', null, [h('b', { text: 'Habilidades: ' }), c.habilidades.map(x => x.n + ' ' + x.v + (x.esp ? ' (' + x.esp + ')' : '')).join(', ') + '.']));
   (c.poderes || []).forEach(p => partes.push(h('p', null, [h('b', { text: p.n }), ', ' + costeTxt(p.coste) + (p.tipo ? ', ' + p.tipo : '') + ', Ini ' + dato(p.ini) + (p.forma ? ', ' + p.forma : '') +
     (p.alc ? ' (A: ' + p.alc + ', D: ' + p.dur + ', O: ' + p.obj + ')' : '') + (p.desc ? ': ' + p.desc : '') + (p.dis ? (p.desc ? ' ' : '. ') + p.dis + '.' : p.desc ? '' : '.')])));
-  [['Cualidades, Virtudes y Defectos', c.cualidades], ['Ferocidad', c.ferocidad || ''], ['Rasgos de personalidad', c.rasgos], ['Reputaciones', c.reputaciones], ['Equipo', c.equipo], ['Vis', c.vis], ['Apariencia', c.apariencia], ['Notas', c.notas || '']]
+  [['Cualidades, Virtudes y Defectos', c.cualidades], ['Ferocidad', c.ferocidad || ''], ['Rasgos de personalidad', c.rasgos], ['Reputaciones', c.reputaciones], ['Equipo', c.equipo], ['Vis', c.vis], ['Poderes del Vínculo', c.vinculo], ['Apariencia', c.apariencia], [e.libro ? 'Notas para su Personalización' : 'Notas', c.notas || '']]
     .filter(x => String(x[1] || '').trim()).forEach(x => partes.push(h('p', null, [h('b', { text: x[0] + ': ' }), x[1]])));
   if (e.pag) partes.push(nota(LIBRO_DE(e) + ', página ' + e.pag + ': allí sigue su descripción.'));
   return h('div', { class: 'cr-det' }, partes);
@@ -164,10 +164,13 @@ function finPanel(root, ctx) {
 /* a realm: its creatures with Might, from the core book and from «Reinos de Poder» */
 function pReino(reino, ctx) {
   const root = h('div'), lib = REINOS_LIB.find(r => r[0] === reino), cri = CRIATURAS.filter(e => e.reino === reino && conPoder(e));
-  if (cri.length) {
+  const res = e => REINO_NOM[reino] + ' ' + e.c.poder + ' (' + e.c.forma + ')' + (e.libro ? ' · «' + e.libro + '»' : '');
+  if (cri.some(e => !e.libro)) {
     root.append(h('h2', { text: 'Libro básico' }), h('p', { class: 'fl', text: lib ? lib[1] : '' }), ...notas(REINO_TXT[reino] || []));
-    cri.forEach(e => root.append(tarjeta(e, ctx, REINO_NOM[reino] + ' ' + e.c.poder + ' (' + e.c.forma + ')')));
+    cri.filter(e => !e.libro).forEach(e => root.append(tarjeta(e, ctx, res(e))));
   }
+  /* the ones of other books in bestiariodatos.js (the covenant's inhabitants of «Alianzas»), under their book */
+  [...new Set(cri.filter(e => e.libro).map(e => e.libro))].forEach(l => root.append(h('h2', { text: '«' + l + '»' }), ...cri.filter(e => e.libro === l).map(e => tarjeta(e, ctx, res(e)))));
   LIBROS.forEach(([t, L, SECS]) => deLibro(root, ctx, t, L.filter(e => e.reino === reino && conPoder(e)), SECS, e => poderTxt(e) + ' · p. ' + e.pag));
   root.append(nota('Cada ficha se puede añadir a la saga como ficha de Criatura (y editarla después) o como PNJ: sale en la página de PNJ, sin publicar (solo la ve el máster hasta que la publique). La descripción de las de «Reinos de Poder» sigue en la página del libro que se indica.'));
   return finPanel(root, ctx);

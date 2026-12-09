@@ -23,10 +23,16 @@ const ARMAS = [
   ['Lanza larga', 'Arma grande', 3, 3, 1, 7, '', 0, 2, 'Barato'], ['Mandoble', 'Arma grande', 2, 5, 2, 9, '', 1, 2, 'Caro'],
   ['Martillo de guerra', 'Arma grande', 0, 6, 0, 12, '', 2, 3, 'Estándar'], ['Mayal', 'Arma grande', 1, 3, 1, 8, '', 0, 2, 'Barato'],
   ['Arco corto', 'Arco', -1, 3, 0, 6, 15, -1, 2, 'Estándar'], ['Arco largo', 'Arco', -2, 4, 0, 8, 30, 2, 2, 'Caro'],
+  // «Alianzas», recuadro «Ballestas» (p. 24), as the Spanish book gives them; they are shot with Arco
+  ['Ballesta histórica', 'Arco', 5, 5, 0, 7, 25, 1, 2, 'Caro'], ['Ballesta anacrónica', 'Arco', 5, 5, 0, 10, 35, 1, 2, 'Solo para un puñado de magi Verditius'],
   ['Cuchillo arrojadizo', 'Arrojadiza', 0, 1, 0, 2, 5, -2, 0, 'Barato'], ['Hacha arrojadiza', 'Arrojadiza', 0, 2, 0, 6, 5, 0, 1, 'Estándar'],
   ['Honda', 'Arrojadiza', -3, 1, 0, 4, 20, -3, 0, 'Barato'], ['Jabalina', 'Arrojadiza', 0, 2, 0, 5, 10, 0, 1, 'Estándar'],
   ['Piedra', 'Arrojadiza', 0, 1, 0, 2, 5, -1, 1, 'Barato']];
 const HABS = ['Pelea', 'Un arma', 'Arma grande', 'Arco', 'Arrojadiza'];
+// what the book says of a weapon of the tables, shown when it is chosen
+const BALLESTA = 'El tiempo empleado en cargar una ballesta es igual, en minutos, a 5 menos la Fuerza del soldado que la arma. Un ballestero que utilice un sistema de poleas o un armatoste reduce el tiempo de carga a (4– Fuerza) minutos. Ningún personaje puede disparar más de un virote por asalto de combate. Un minuto se divide en diez asaltos de combate.';
+const NOTA_ARMA = { 'Ballesta histórica': BALLESTA + ' («Alianzas», p. 24)',
+  'Ballesta anacrónica': BALLESTA + ' Esta arma solo está disponible para un puñado de magi Verditius. Tiene los listones metálicos y una manivela con bovina. («Alianzas», p. 24)' };
 // [name, Defence, minimum Strength, load, cost]
 const ESCUDOS = [['Escudo', 2, -1, 2, 'Barato'], ['Escudo cometa', 3, 0, 2, 'Estándar'], ['Rodela', 1, -2, 1, 'Estándar']];
 // [name, partial: Protection, load; full: Protection, load (null: there is none); cost]
@@ -138,6 +144,7 @@ function openArma(id, eq, i) {
   const nIn = tInp(w.n, 'Nombre propio', { placeholder: 'La espada de su padre…' });
   const dIn = h('textarea', { rows: 2, maxlength: '400', 'aria-label': 'Descripción', placeholder: 'Calidad, adornos, historia, encantamientos…' }, w.d || '');
   const coste = h('span', { class: 'eq-coste', text: w.coste ? 'Coste: ' + w.coste : '' });
+  const notaT = h('p', { class: 'fh', text: NOTA_ARMA[w.t] || '' });
   const aSel = arsenalSel('arma', w.ars, x => {
     nIn.value = x.n; if (!dIn.value.trim() && x.nota) dIn.value = x.nota;
     const r = deTabla(ARMAS, x.n);
@@ -148,6 +155,7 @@ function openArma(id, eq, i) {
     if (!r) return;
     hSel.value = r[1]; I.ini.value = r[2]; I.ata.value = r[3]; I.def.value = r[4]; I.dan.value = r[5]; I.alc.value = r[6]; I.fue.value = r[7] == null ? '' : r[7]; I.peso.value = r[8];
     coste.textContent = 'Coste: ' + r[9];
+    notaT.textContent = NOTA_ARMA[r[0]] || '';
   });
   const go = h('button', { type: 'button', class: 'btn' }, 'Guardar');
   const del = i == null ? null : h('button', { type: 'button', class: 'btn ghost' }, 'Quitar');
@@ -155,7 +163,7 @@ function openArma(id, eq, i) {
     aSel ? field('Del arsenal de la alianza', aSel, 'Sus valores salen de la tabla si el nombre es de una (espada larga, lanza…); si no, ponlos a mano.') : null,
     h('div', { class: 'fld-row' }, [field('Arma', tSel), field('Nombre propio', nIn)]),
     h('div', { class: 'eq-stats-in' }, [field('Habilidad', hSel), field('Iniciativa', I.ini), field('Ataque', I.ata), field('Defensa', I.def), field('Daño', I.dan),
-      field('Alcance', I.alc), field('Fuerza', I.fue), field('Carga', I.peso)]), coste,
+      field('Alcance', I.alc), field('Fuerza', I.fue), field('Carga', I.peso)]), coste, notaT,
     field('Descripción', dIn)], [go, del, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')].filter(Boolean));
   go.addEventListener('click', async () => {
     const r = ARMAS.find(x => x[0] === tSel.value);

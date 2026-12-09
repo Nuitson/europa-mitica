@@ -12,7 +12,7 @@ import { h } from '../base.js';
 import { destello } from '../efectos.js';
 import { CHARS, S } from './state.js';
 import { dbWrite, field, inp, localDel, localPut, openModal, pjLink, pjsSorted, sel, stamp, toast } from './core.js';
-import { abLvl, abCost, calc, canWrite, entriesOf, numv, traitLevel } from './rules.js';
+import { abLvl, abCost, calc, canWrite, entriesOf, numv, tiempoTxt, traitLevel } from './rules.js';
 import { vidaDePj } from './alianzahojas.js';
 import { efectosDe } from './virtudesjuego.js';
 import { crcoDeCrisis, decrepitudTxt, informidadCrCo } from './pasoregla.js';
@@ -202,6 +202,7 @@ function openEnvejecimiento(anio) {
     const L = lista();
     body.appendChild(h('p', { class: 'fh', text: 'Invierno de ' + anio + '.' }));
     TXT_ENV.forEach(t => body.appendChild(h('p', { class: 'fh', text: t })));
+    if (tiempoTxt()) body.appendChild(h('p', { class: 'note', text: tiempoTxt() + ' En algunas regiones la diferencia temporal pasa desapercibida hasta que el visitante abandona sus fronteras, momento en el que la edad se desdibuja de sus rostros o los viste de arrugas. En otras, envejecen al ritmo de la regio.' }));
     if (!L.length) { body.appendChild(h('p', { class: 'note', text: 'Nadie tira este invierno (hace falta la fecha de nacimiento en la ficha).' })); return; }
     L.forEach(p => body.appendChild(fila(p)));
   }

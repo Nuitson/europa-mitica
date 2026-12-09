@@ -250,6 +250,9 @@ function ceremonyToggle(c, onChange) {
 }
 function numv(v) { const n = typeof v === 'number' ? v : toNum(v); return isFinite(n) ? n : 0; }
 function clone(o) { return JSON.parse(JSON.stringify(o)); }
+/* «Alianzas», pág. 58 (Estilos de Juego y Habitantes de la Alianza): a grog «de reserva» (pj.reserva) is the covenant's, for any player */
+const TXT_RESERVA = 'Aunque la Quinta Edición de Ars Magica describe los Personajes de Reserva como un estilo de juego distinto, si utilizas a los habitantes de la alianza como Personajes Alternativos, acabarán mezclándose los dos estilos. Un grog diseñado por un jugador como un personaje adicional puede acabar siendo un personaje de reserva para otros jugadores si su dueño está jugando con su magus o compañero. Alternativamente, un grog diseñado como personaje de reserva puede terminar siendo jugado con más frecuencia por un jugador en particular, y acabar adoptándolo finalmente como suyo. En sagas muy largas, lo más seguro es que los personajes pasen de un estilo a otro varias veces.';
+const esReserva = pj => !!pj && pj.tipo === 'Grog' && !!pj.reserva;
 function canWrite() { return !!S.db && S.canWrite !== false; }
 function slugify(s) { return tkey(s).slice(0, 40); }
 function newId(prefix) { return (slugify(prefix) || 'pj') + '-' + Math.random().toString(36).slice(2, 7); }
@@ -350,4 +353,51 @@ function traitLevel(c, name) {
   return hb ? { lv: abLvl(hb.xp), xp: hb.xp } : { lv: 0, xp: 0, nuevo: true };
 }
 
-export { fatTrack, habLevel, labBonos, labDe, labTotal, labTxt, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, edadTxt, abCost, abLvl, academic, afXp, artCost, artLvl, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, clone, currentRaw, curSeason, entriesOf, estadoFisico, estadoTxt, formaActiva, formaBlock, formaButtons, formasOf, guessCat, HER, isRitual, magnitude, malusOf, manaArt, manaHab, newId, numv, pjCar, REALM_POW, realmMod, refocusCer, sagaAura, saveHurt, sgn, skey, sname, snext, spellTotal, sprev, traitLevel, vdCards, vdTreeCards };
+/* the covenant's own flow of time (Boon Expansión o Contracción Temporal, «Alianzas», p. 11): {tipo: 'expansion' | 'contraccion', cuanto}
+   from its sheet, or null; and what the book says of it, to show where time is counted (seasons, ageing) */
+const ID_TIEMPO = 'expansion-o-contraccion-temporal-v3';
+function tiempoAlianza() {
+  const f = S.estado && S.estado.ficha, t = f && f.tiempo;
+  return t && (t.tipo === 'expansion' || t.tipo === 'contraccion') && (f.vt || []).some(p => p && p.id === ID_TIEMPO) ? t : null;
+}
+const TXT_TIEMPO = {
+  expansion: 'La expansión del tiempo alarga la vida de los magi desde el punto de vista de los extranjeros, pero en comparación con los que viven a un ritmo normal de tiempo, se desarrollan más lentamente.',
+  contraccion: 'La contracción temporal permite que los habitantes estudien más rápido y puedan desarrollar la alianza a más velocidad que el resto de la Europa Mítica, aunque para los extranjeros envejecen rápidamente.' };
+function tiempoTxt() {
+  const t = tiempoAlianza();
+  if (!t) return '';
+  return 'La alianza está donde el tiempo no transcurre a la misma velocidad que en el resto de la Europa Mítica (' + (t.tipo === 'expansion' ? 'expansión' : 'contracción') + (String(t.cuanto || '').trim() ? ': ' + String(t.cuanto).trim() : '') + '). '
+    + TXT_TIEMPO[t.tipo] + ' Las fuentes de vis dentro de la regio suelen recuperarse según el tiempo mundano.';
+}
+/* the vis sources of Finanzas (fin.visf): est is the season they are collected in (1-4), 0 every season, and Autumn when empty.
+   visAnual: the pawns of a year, the ones written or, when empty, the productivity table of «Alianzas» (pág. 98) for how productive
+   the source is (x.prod) and how much vis the saga has (fin.visNivel, moderate when not set); visDeEstacion: the ones of season ne
+   (every season: the year's pawns shared out, the odd ones first) */
+const VIS_NIVELES = [['poca', 'Poca vis'], ['moderada', 'Vis moderada'], ['mucha', 'Mucha vis']];
+const VIS_PRODS = [['poco', 'Poco productiva'], ['moderada', 'Moderadamente productiva'], ['muy', 'Muy productiva']];
+const VIS_PROD = { poca: { poco: 1, moderada: 2, muy: 4 }, moderada: { poco: 2, moderada: 4, muy: 8 }, mucha: { poco: 4, moderada: 8, muy: 16 } };
+function visNivel(fin) { return VIS_PROD[fin && fin.visNivel] ? fin.visNivel : 'moderada'; }
+function visEst(x) { const e = String(x && x.est != null ? x.est : '').trim(); return e === '0' ? 0 : Math.round(numv(e)) || 3; }
+function visDeTabla(x, fin) { return x && String(x.peones == null ? '' : x.peones).trim() === '' && VIS_PROD.moderada[x.prod] ? VIS_PROD[visNivel(fin)][x.prod] : null; }
+function visAnual(x, fin) { const t = visDeTabla(x, fin); return t != null ? t : Math.max(0, numv(x && x.peones) || 0); }
+function visDeEstacion(x, ne, fin) {
+  const e = visEst(x), p = visAnual(x, fin);
+  if (e === 0) return Math.floor(p / 4) + ((ne - 1) < p % 4 ? 1 : 0);
+  return e === ne ? p : 0;
+}
+function visEstTxt(x) { const e = visEst(x); return e === 0 ? 'Cada estación' : SEASONS[e - 1] || 'Otoño'; }
+/* the covenant's year («Alianzas», p. 7, «Algunos consejos»): what happens in each season, [[spring], [summer], [autumn], [winter]]: the
+   ageing rolls at the winter solstice, the yearly Aegis, the council's meetings and the harvest of each vis source (its season in
+   Finanzas), and the master's own events (ficha.cal: {aegis: season 1-4, concilio: [seasons], otros: [{n, est}]}) */
+function calendarioAlianza() {
+  const f = (S.estado && S.estado.ficha) || {}, c = f.cal || {}, L = [[], [], [], []];
+  const en = (e, t) => { const i = Math.round(numv(e)); if (i >= 1 && i <= 4 && t) L[i - 1].push(t); };
+  en(4, 'Tiradas de Envejecimiento (solsticio de invierno)');
+  if (c.aegis) en(c.aegis, 'Lanzamiento anual del Aegis de la Alianza' + (String(f.aegis || '').trim() ? ' (' + String(f.aegis).trim() + ')' : ''));
+  (Array.isArray(c.concilio) ? c.concilio : []).forEach(e => en(e, 'Reunión del concilio'));
+  ((f.fin || {}).visf || []).forEach(x => [1, 2, 3, 4].forEach(e => { const p = visDeEstacion(x, e, f.fin); if (visEst(x) === e || visEst(x) === 0) en(e, 'Recolección de vis: ' + (x.n || 'fuente') + (x.arte ? ' (' + p + (p === 1 ? ' peón' : ' peones') + ' de ' + x.arte + ')' : '')); }));
+  (Array.isArray(c.otros) ? c.otros : []).forEach(x => en(x && x.est, x && String(x.n || '').trim()));
+  return L;
+}
+const TXT_CALENDARIO = 'Sitúa en un calendario todos los eventos que se producen al año. Por ejemplo, podrías anotar las tiradas de Envejecimiento durante el solsticio de invierno, el lanzamiento anual del ritual Aegis de la Alianza, las reuniones del concilio y la recolección de las diferentes fuentes de vis de la alianza.';
+export { VIS_NIVELES, VIS_PROD, VIS_PRODS, visAnual, visDeEstacion, visDeTabla, visEst, visEstTxt, visNivel, calendarioAlianza, TXT_CALENDARIO, ID_TIEMPO, tiempoAlianza, tiempoTxt, fatTrack, habLevel, labBonos, labDe, labTotal, labTxt, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, edadTxt, abCost, abLvl, academic, afXp, artCost, artLvl, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, clone, currentRaw, curSeason, entriesOf, estadoFisico, estadoTxt, formaActiva, formaBlock, formaButtons, formasOf, guessCat, HER, isRitual, magnitude, malusOf, manaArt, manaHab, newId, numv, pjCar, REALM_POW, realmMod, refocusCer, sagaAura, saveHurt, sgn, skey, sname, snext, spellTotal, sprev, traitLevel, vdCards, vdTreeCards, TXT_RESERVA, esReserva };

@@ -1,4 +1,5 @@
-/* Plantillas de personajes (Reglas básicas, cap. «Personajes»: grogs, compañeros y magi de las doce Casas).
+/* Plantillas de personajes (Reglas básicas, cap. «Personajes»: grogs, compañeros y magi de las doce Casas; y los habitantes de la
+   alianza de «Alianzas», sección 4, págs. 59–76: libro 'Alianzas' y entorno, agrupados como en el libro).
    «Empezar desde una plantilla», dentro del personaje nuevo (y del PNJ nuevo), vuelve a abrir el editor con la plantilla ya rellena;
    luego se personaliza como cualquier ficha. Las criaturas tienen las suyas, del Bestiario (saga/bestiarioasist.js).
    Plantillas de la saga (plantillas/{id}, solo las suben los másteres): un personaje de la saga guardado como plantilla, o un archivo
@@ -20,6 +21,10 @@ async function cargar() {
 }
 const TIPO = { grog: 'Grog', companero: 'Compañero', magus: 'Magus' };
 const GRUPOS = [['grog', 'Grogs'], ['companero', 'Compañeros'], ['magus', 'Magi (una plantilla por Casa)']];
+/* the sections of «Alianzas» (sección 4) where its templates are */
+const ENTORNOS = [['torre', 'Una torre aislada'], ['senorio', 'Un señorío feudal'], ['castillo', 'Un castillo grande'], ['magico', 'Un entorno mágico'],
+  ['interesantes', 'Hacer interesantes a los habitantes de la alianza'], ['tematicos', 'Habitantes de la alianza temáticos']];
+const TXT_ALIANZAS = 'Los personajes de esta sección son para utilizarlos como plantillas para grogs, como ampliación a los que vienen en las páginas 29 a 35 de ArM5. Al igual que aquellos, estos se pueden (y se deben) ajustar y personalizar para introducirlos en tu saga.';
 
 /* a template → the editor's draft; virtues/flaws are sorted by the compendium (what it doesn't know goes to the notes) */
 function aBorrador(t) {
@@ -30,6 +35,7 @@ function aBorrador(t) {
   (t.vd || []).forEach(x => {
     for (let i = 0; i < (x.veces || 1); i++) {
       const o = vdNormalize({ n: x.n });
+      if (x.tipo) o.tipo = x.tipo;
       if (x.detalle) o.detalle = x.detalle;
       if (x.valor) o.valor = x.valor;
       if (x.estrella) o.estrella = true;
@@ -39,7 +45,9 @@ function aBorrador(t) {
     }
   });
   // what the compendium doesn't name the same way (Característica Notable, Deficiencia…): sorted by its name; the editor lets the player pick the exact one
-  sinResolver.forEach(o => (/^(deficiencia|enemigo|negado|atormentado|voto|comunicaci[oó]n mediocre)/i.test(o.n) ? defectos : virtudes).push(o));
+  // (the «Alianzas» ones say what each is: estatus or virtud go with the virtues, defecto with the flaws)
+  sinResolver.forEach(o => (o.tipo === 'defecto' || (!o.tipo && /^(deficiencia|enemigo|negado|atormentado|voto|comunicaci[oó]n mediocre)/i.test(o.n)) ? defectos : virtudes).push(o));
+  virtudes.concat(defectos).forEach(o => { delete o.tipo; });
   const d = {
     nombre: '', sub: '', tipo: TIPO[t.grupo] || 'Magus', casa: t.casa || '', jugador: '', nacimiento: ca - (t.edad || 25), activo: true,
     concepto: t.nombre || t.n, car: car, tam: t.tam || 0, virtudes: virtudes, defectos: defectos,
@@ -47,7 +55,9 @@ function aBorrador(t) {
       .concat((t.rep || []).map(r => ({ n: r.n, cat: 'Reputaciones', esp: r.tipo || '', base: 5 * r.v * (r.v + 1) / 2 }))),
     artes: artes, informidad: t.informidad || 0, confianza: t.confianza != null ? t.confianza : 1,
     hechizos: (t.hechizos || []).map(s => ({ n: s.n, tec: s.tec, forma: s.forma, nivel: String(s.nivel), alc: '', dur: '', obj: '', nota: '' })),
-    notas: ['Plantilla «' + t.n + '» del libro básico.' + (t.combate ? ' Combate: ' + t.combate + '.' : ''), t.equipo ? 'Equipo: ' + t.equipo : '', t.notas || ''].filter(Boolean).join('\n'),
+    notas: ['Plantilla «' + t.n + '» ' + (t.libro ? 'de «' + t.libro + '»' : 'del libro básico') + '.' + (t.combate ? ' Combate: ' + t.combate + (/[.)]$/.test(t.combate) ? '' : '.') : ''),
+      t.decrepitud && t.decrepitud !== '0' ? 'Decrepitud: ' + t.decrepitud : '', t.equipo ? 'Equipo: ' + t.equipo : '', t.libro && t.carga ? 'Carga: ' + t.carga : '',
+      t.notas ? (t.libro ? 'Notas para su personalización: ' : '') + t.notas : ''].filter(Boolean).join('\n'),
     personalidad: (t.pers || []).map(x => ({ n: x.n, v: x.v })),
     creacion: { lengua: '', tierra: '', infancia: '', edadAprendizaje: 10, infAplicada: [], nativaAuto: false }
   };
@@ -133,7 +143,7 @@ async function openPlantillas(opts) {
   const master = S.owner === true;
   // opts.grupo ('grog', 'companero' o 'magus'): only those of the kind chosen in «Nuevo personaje»
   const grupos = opts.grupo ? GRUPOS.filter(g => g[0] === opts.grupo) : GRUPOS;
-  const body = [h('p', { class: 'fh', text: 'Personajes ya hechos: los del libro básico y los que ha subido el máster' + (opts.grupo ? ' (solo ' + { grog: 'grogs', companero: 'compañeros', magus: 'magi' }[opts.grupo] + ', como el personaje que estás creando)' : '') + '. Elige uno y se abre el editor con todo rellenado: ponle nombre y cámbialo a tu gusto (la página comprueba los puntos).' })];
+  const body = [h('p', { class: 'fh', text: 'Personajes ya hechos: los del libro básico, los habitantes de la alianza de «Alianzas» y los que ha subido el máster' + (opts.grupo ? ' (solo ' + { grog: 'grogs', companero: 'compañeros', magus: 'magi' }[opts.grupo] + ', como el personaje que estás creando)' : '') + '. Elige uno y se abre el editor con todo rellenado: ponle nombre y cámbialo a tu gusto (la página comprueba los puntos).' })];
   if (opts.sustituye) body.push(h('p', { class: 'warn', text: 'Lo que ya has rellenado en este personaje nuevo se sustituye por la plantilla.' }));
   const todas = deSaga(), propias = todas.filter(t => grupos.some(g => g[0] === t.grupo));
   if (propias.length || master) {
@@ -151,11 +161,21 @@ async function openPlantillas(opts) {
   }
   body.push(h('h4', { text: 'Del libro básico' }));
   grupos.forEach(([g, tit]) => {
-    const ts = lista.filter(t => t.grupo === g);
+    const ts = lista.filter(t => t.grupo === g && !t.libro);
     if (!ts.length) return;
     body.push(h('p', { class: 'fl', text: tit }));
     body.push(h('div', { class: 'actions' }, ts.map(t => h('button', { type: 'button', class: 'btn ghost', title: t.nombre || t.n, onclick: () => elegir(t) }, t.n))));
   });
+  const deAlianzas = lista.filter(t => t.libro === 'Alianzas' && grupos.some(g => g[0] === t.grupo));
+  if (deAlianzas.length) {
+    body.push(h('h4', { text: 'De «Alianzas» (Habitantes de la Alianza)' }), h('p', { class: 'fh', text: TXT_ALIANZAS }));
+    ENTORNOS.forEach(([k, tit]) => {
+      const ts = deAlianzas.filter(t => t.entorno === k);
+      if (!ts.length) return;
+      body.push(h('p', { class: 'fl', text: tit }));
+      body.push(h('div', { class: 'actions' }, ts.map(t => h('button', { type: 'button', class: 'btn ghost', title: t.nombre || t.n, onclick: () => elegir(t) }, t.n))));
+    });
+  }
   const close = openModal('Empezar desde una plantilla', body, [h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
   // the master's box: save a character of the saga as a template, upload a .json file, or download an example to fill in by hand
   function anadir() {
