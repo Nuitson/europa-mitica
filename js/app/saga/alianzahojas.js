@@ -33,12 +33,24 @@ const DONES = [['', 'Sin Don', 0], ['Silencioso', 'El Don Silencioso', 0], ['Est
 const donMod = d => (DONES.find(x => x[0] === d) || DONES[0])[2];
 // Living Conditions (Covenants, section 3): their modifier to the loyalty points
 const CV = [[-20, '−2 a Envejecimiento (−20)'], [-10, '−1 a Envejecimiento (−10)'], [0, 'Sin modificador (0)'], [10, '+1 a Envejecimiento (+10)'], [20, '+2 a Envejecimiento (+20)']];
+/* the circumstantial modifiers of «Modificadores circunstanciales a la Lealtad» (Alianzas, p. 51): the equipment and the money.
+   Cheap equipment gives 10 in the book, without a sign: as the rest of the table, it is a penalty (−10).
+   A modifier that touches only a part of the inhabitants counts that part (a third of the covenant, a third of it) */
+const EQUIPO = [[-10, 'Solo tienen equipo Barato (−10)'], [0, 'Equipo Estándar (0)'], [10, 'Equipo Estándar y derecho a un único objeto Caro (+10)'], [20, 'Acceso a cualquier equipo que necesiten, dentro de lo razonable (+20)']];
+const DINERO = [[-20, 'No paga salarios (−20)', 0], [-10, 'Sueldos miserables: la mitad del Salario estándar (−10)', 0.5], [0, 'El sueldo estándar: el Salario estándar (0)', 1],
+  [10, 'Sueldos generosos: el 150 % del Salario estándar (+10)', 1.5], [20, 'Sueldos opulentos: el doble del Salario estándar (+20)', 2]];
+const PARTES = [['1', 'Toda la alianza'], ['0.75', 'Tres cuartos'], ['0.6667', 'Dos tercios'], ['0.5', 'La mitad'], ['0.3333', 'Un tercio'], ['0.25', 'Un cuarto']];
+const TXT_PARTE = 'Si algunos de estos modificadores solo afectan a parte de los habitantes de la alianza, se reduce el modificador en consecuencia. Por ejemplo, si los modificadores afectan a un tercio de la alianza, reduce a un tercio el efecto que tengan sobre la Lealtad Predominante. Si las condiciones para cada uno de los grupos de habitantes son radicalmente distintas, entonces sería recomendable escoger la Traba Lealtad Dividida.';
+const parteDe = (m, k) => { const v = Number((m.parte || {})[k]); return v > 0 && v <= 1 ? v : 1; };
+const modPts = (m, k) => Math.round(numv(m[k]) * parteDe(m, k));
+// what the wages cost against the Standard Wage: the book's level of money, over the part of the inhabitants it touches
+const factorSalario = m => { const d = DINERO.find(x => x[0] === numv(m.finanzas)); return d ? 1 + (d[2] - 1) * parteDe(m, 'finanzas') : 1; };
 const tablaDe = f => (/^(Verano|Otoño)$/.test(f.estacion || '') ? 'vo' : 'pv');
 const ptsDe = (f, p) => (p.pts === '' || p.pts == null || !isFinite(Number(p.pts)) ? PTS_TABLA[tablaDe(f)][(GRUPO[p.g] || GRUPO.dependientes)[2]][0] : Number(p.pts));
 const edadDe = p => { const [a] = curSeason(); const n = parseInt(p.nac, 10); return n ? a - n : null; };
 // a score from its points, as the Abilities («Para Comprar» of the Advancement Table); negative points, a negative score
 function puntuacion(x) { const v = Math.abs(x); let s = 0; while (5 * (s + 1) * (s + 2) / 2 <= v) s++; return x < 0 ? -s : s; }
-const vacioHab = () => ({ personas: [], mods: { cv: 0, equipo: 0, finanzas: 0, otros: [] }, natalidad: '' });
+const vacioHab = () => ({ personas: [], mods: { cv: 0, equipo: 0, finanzas: 0, pension: false, parte: {}, otros: [] }, natalidad: '' });
 function calcHab(f) {
   const hb = f.hab, por = {};
   GRUPOS.forEach(([k]) => { por[k] = { n: 0, pts: 0 }; });
@@ -60,9 +72,10 @@ function calcHab(f) {
   const anos = Math.max(0, a - (parseInt(f.fundada, 10) || a));
   const familiaridad = base < 0 ? Math.min(anos * 2, -base) : 0;
   const m = hb.mods, otros = (m.otros || []).reduce((s, o) => s + (numv(o.pts) || 0), 0);
-  const puntos = base + numv(m.cv) + numv(m.equipo) + numv(m.finanzas) + familiaridad + otros;
+  const pension = m.pension ? Math.round(10 * parteDe(m, 'finanzas')) : 0;
+  const puntos = base + modPts(m, 'cv') + modPts(m, 'equipo') + modPts(m, 'finanzas') + pension + familiaridad + otros;
   return { por: por, ph: ph, poblacion: hb.personas.length - por.animales.n, hombres: hombres, mujeres: mujeres, fecundas: fecundas, sirvReq: sirvReq, transReq: transReq, grogReq: consejo.length,
-    base: base, familiaridad: familiaridad, otros: otros, puntos: puntos, pred: puntuacion(puntos), consejo: consejo.length };
+    base: base, familiaridad: familiaridad, otros: otros, pension: pension, puntos: puntos, pred: puntuacion(puntos), consejo: consejo.length };
 }
 
 /* ---------- the standard of living (Covenants, «Puntos de Habitantes»): the Living Conditions modifier, added to Aging rolls, of each group.
@@ -128,6 +141,7 @@ function calcFin(f, hc, vt) {
   const fortif = fin.fortif === '' || fin.fortif == null ? fortAuto : numv(fin.fortif);
   const escrAuto = f.hab.personas.filter(p => p.g === 'consejo' && p.don && !/muert/i.test(p.nota || '')).length;
   const escritura = fin.escritura === '' || fin.escritura == null ? escrAuto : numv(fin.escritura);
+  const fs = factorSalario(f.hab.mods);
   const g = {
     armas: ['Armas y armaduras', '1 libra por cada 320 puntos de armas y armaduras', parmas, parmas / 320],
     consumibles: ['Consumibles', '2 libras por cada 10 puntos de habitantes', ph, ph * 0.2],
@@ -136,7 +150,7 @@ function calcFin(f, hc, vt) {
     laboratorios: ['Laboratorios', '1 libra por cada 10 puntos de laboratorios', plab, plab / 10],
     escritura: ['Materiales de escritura', '1 libra por magus, escriba, encuadernador e iluminador', escritura, escritura],
     provisiones: ['Provisiones', '5 libras por cada 10 puntos de habitantes', ph, ph * 0.5],
-    salarios: ['Salarios', '2 libras por cada 10 puntos de habitantes' + (numv(fin.soldados) ? ', más ' + numv(fin.soldados) + ' por la paga de los soldados' : ''), ph, ph * 0.2 + (numv(fin.soldados) || 0)]
+    salarios: ['Salarios', '2 libras por cada 10 puntos de habitantes' + (fs !== 1 ? ', por ' + num(fs) + ' (los sueldos de la hoja de Habitantes)' : '') + (numv(fin.soldados) ? ', más ' + numv(fin.soldados) + ' por la paga de los soldados' : ''), ph, ph * 0.2 * fs + (numv(fin.soldados) || 0)]
   };
   const varios = fin.varios.filter(v => String(v.n || '').trim() || numv(v.libras)).map(v => [v.n || 'Otros', '', '', numv(v.libras) || 0]);
   const gastos = Object.values(g).concat(varios);
@@ -175,7 +189,8 @@ const vacioAura = () => ({ area: '', regio: '', hist: [] });
 
 function normalizaHojas(f) {
   f.hab = Object.assign(vacioHab(), f.hab || {});
-  f.hab.mods = Object.assign({ cv: 0, equipo: 0, finanzas: 0, otros: [] }, f.hab.mods || {});
+  f.hab.mods = Object.assign({ cv: 0, equipo: 0, finanzas: 0, pension: false, parte: {}, otros: [] }, f.hab.mods || {});
+  if (!f.hab.mods.parte || typeof f.hab.mods.parte !== 'object') f.hab.mods.parte = {};
   if (!Array.isArray(f.hab.personas)) f.hab.personas = [];
   f.aura = Object.assign(vacioAura(), f.aura || {});
   if (!Array.isArray(f.aura.hist)) f.aura.hist = [];
@@ -194,7 +209,8 @@ function limpiaHojas(f) {
   const fila = (o, ks) => { const r = {}; ks.forEach(k => { const v = o[k]; if (v != null && t(v) !== '') r[k] = typeof v === 'number' ? v : t(v); }); return r; };
   return {
     hab: { personas: f.hab.personas.filter(p => t(p.n)).map(p => fila(p, ['g', 'n', 'nac', 'gen', 'ocu', 'pts', 'cv', 'don', 'lm', 'nota'])),
-      mods: { cv: numv(f.hab.mods.cv) || 0, equipo: numv(f.hab.mods.equipo) || 0, finanzas: numv(f.hab.mods.finanzas) || 0, otros: (f.hab.mods.otros || []).filter(o => t(o.n) || numv(o.pts)).map(o => ({ n: t(o.n), pts: numv(o.pts) || 0 })) },
+      mods: { cv: numv(f.hab.mods.cv) || 0, equipo: numv(f.hab.mods.equipo) || 0, finanzas: numv(f.hab.mods.finanzas) || 0, pension: !!f.hab.mods.pension,
+        parte: Object.fromEntries(['cv', 'equipo', 'finanzas'].map(k => [k, parteDe(f.hab.mods, k)]).filter(([, v]) => v !== 1)), otros: (f.hab.mods.otros || []).filter(o => t(o.n) || numv(o.pts)).map(o => ({ n: t(o.n), pts: numv(o.pts) || 0 })) },
       natalidad: t(f.hab.natalidad) },
     aura: { area: t(f.aura.area), regio: t(f.aura.regio), hist: f.aura.hist.filter(x => t(x.a)).map(x => fila(x, ['a', 'base', 'act', 'peones', 'mod', 'res', 'pifia', 'lat', 'nota'])) },
     fin: { vida: { magi: n(f.fin.vida.magi), comp: n(f.fin.vida.comp), grogs: n(f.fin.vida.grogs) }, fuentes: f.fin.fuentes.filter(x => t(x.n)).map(x => fila(x, ['n', 'tipo', 'det', 'libras'])), visf: f.fin.visf.filter(x => t(x.n) || t(x.arte)).map(x => fila(x, ['n', 'arte', 'peones', 'est'])), labs: f.fin.labs.filter(x => t(x.n) || x.id).map(x => fila(x, ['n', 'id', 'pts', 'uso'])),
@@ -367,8 +383,12 @@ function viewHabitantes(content, f, can, editar) {
   const faltan = [c.grogReq > c.por.turba.n ? 'faltan ' + (c.grogReq - c.por.turba.n) + ' grogs (uno por magus en la turba, como al fundar la alianza)' : '', c.sirvReq > c.por.sirvientes.n ? 'faltan ' + (c.sirvReq - c.por.sirvientes.n) + ' sirvientes' : '', c.transReq > c.por.transportistas.n ? 'faltan ' + (c.transReq - c.por.transportistas.n) + ' transportistas' : ''].filter(Boolean);
   if (faltan.length) content.appendChild(h('p', { class: 'note warn', text: 'Para los puntos de habitantes que tiene, ' + faltan.join(' y ') + ' (Alianzas, sección 4).' }));
   const comp = GRUPOS.filter(([g]) => c.por[g].n).map(([g, n]) => [n, String(c.por[g].n), String(c.por[g].pts)]);
-  const leal = [['Lealtad Base', String(c.base), 'media del Don de los ' + c.consejo + ' del concilio'], ['Condiciones de vida', String(numv(hb.mods.cv)), ''], ['Equipo', String(numv(hb.mods.equipo)), ''],
-    ['Finanzas', String(numv(hb.mods.finanzas)), ''], ['Familiaridad', String(c.familiaridad), '2 por año desde la fundación, hasta compensar la Lealtad Base']]
+  const parteTxt = k => (parteDe(hb.mods, k) !== 1 ? 'sobre ' + (PARTES.find(x => Number(x[0]) === parteDe(hb.mods, k)) || ['', num(parteDe(hb.mods, k))])[1].toLowerCase() + ' de la alianza' : '');
+  const nombre = (L, v) => { const x = L.find(o => o[0] === numv(v)); return x ? x[1].replace(/ \([^)]*\)$/, '') : ''; };
+  const leal = [['Lealtad Base', String(c.base), 'media del Don de los ' + c.consejo + ' del concilio'], ['Condiciones de vida', String(modPts(hb.mods, 'cv')), parteTxt('cv')],
+    ['Equipo', String(modPts(hb.mods, 'equipo')), [nombre(EQUIPO, hb.mods.equipo), parteTxt('equipo')].filter(Boolean).join(', ')],
+    ['Dinero', String(modPts(hb.mods, 'finanzas')), [nombre(DINERO, hb.mods.finanzas), parteTxt('finanzas')].filter(Boolean).join(', ')]]
+    .concat(c.pension ? [['Pensión a los retirados', String(c.pension), 'la mitad del Salario hasta su fallecimiento']] : []).concat([['Familiaridad', String(c.familiaridad), '2 por año desde la fundación, hasta compensar la Lealtad Base']])
     .concat((hb.mods.otros || []).map(o => [o.n || 'Otro', String(numv(o.pts)), ''])).concat([['Puntos de lealtad', String(c.puntos), ''], ['Lealtad Predominante', (c.pred > 0 ? '+' : '') + c.pred, '']]);
   content.appendChild(R.cols({ items: [[{ t: 'h3', x: 'Composición' }, { t: 'grid', head: ['Grupo', 'Personas', 'Puntos'], body: comp, cls: 'narrow' }],
     [{ t: 'h3', x: 'Lealtad' }, { t: 'grid', head: ['Concepto', 'Puntos', ''], body: leal, cls: 'narrow' }]] }));
@@ -550,13 +570,17 @@ function editHabitantes(f, guarda) {
   drawGrupo();
   const m = hb.mods;
   if (!Array.isArray(m.otros)) m.otros = [];
+  if (!m.parte || typeof m.parte !== 'object') m.parte = {};
   const body = [
     h('p', { class: 'fh', text: 'Elige el grupo y edita su gente. Los puntos vacíos salen de la tabla de puntos de habitante (según la estación de la alianza). En el concilio, el Don da la Lealtad Base; «Mod. lealtad» la cambia para uno (un muerto, un Boina Roja…).' }),
     field('Grupo', gSel), grupoBox,
     h('h3', { text: 'Lealtad' }),
     h('div', { class: 'fld-row tri' }, [field('Condiciones de vida', sel(CV.map(x => [String(x[0]), x[1]]), String(numv(m.cv)), v => { m.cv = Number(v); })),
-      field('Equipo', inp(m.equipo, v => { m.equipo = v; }, { type: 'number', inputmode: 'numeric' }), 'Mejor o peor equipo para la turba'),
-      field('Finanzas', inp(m.finanzas, v => { m.finanzas = v; }, { type: 'number', inputmode: 'numeric' }), 'Salarios por encima o por debajo')]),
+      field('Equipo', sel(EQUIPO.map(x => [String(x[0]), x[1]]), String(numv(m.equipo)), v => { m.equipo = Number(v); }), 'El libro pone «Barato 10», sin signo: como el resto de la tabla, resta'),
+      field('Dinero', sel(DINERO.map(x => [String(x[0]), x[1]]), String(numv(m.finanzas)), v => { m.finanzas = Number(v); }), 'Cambia también los Salarios de la hoja de Finanzas')]),
+    h('div', { class: 'fld-row tri' }, [['cv', 'Condiciones de vida'], ['equipo', 'Equipo'], ['finanzas', 'Dinero']].map(([k, n]) => field(n + ': afecta a', sel(PARTES, String(parteDe(m, k)).replace(/^(0\.\d{4})\d*$/, '$1'), v => { m.parte[k] = Number(v); })))),
+    h('p', { class: 'fh', text: TXT_PARTE }),
+    h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: m.pension ? true : null, onchange: ev => { m.pension = ev.target.checked; } }), h('span', { text: 'La alianza paga una pensión a los retirados (la mitad del Salario hasta su fallecimiento; es acumulativo con otros bonos producidos por altos salarios): +10' })]),
     h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Otros modificadores (especialistas, sucesos…)' }), tabla(m.otros, [['n', 'Concepto'], ['pts', 'Puntos', { cls: 'fa-n', n: true }]], () => ({ n: '', pts: '' }), 'Añadir un modificador')]),
     field('Natalidad', inp(hb.natalidad, v => { hb.natalidad = v; }, { placeholder: '0,26 al año por mujer de 15 a 40' }))];
   modal('Habitantes', body, () => guarda(f, 'Habitantes guardados'));
