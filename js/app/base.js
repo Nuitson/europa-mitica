@@ -1,10 +1,12 @@
 /* Datos de la página, artes y utilidades comunes (h, esc, números, almacenamiento local). */
+import { anadeGuias } from './guiasalianzas.js';
 
 // js/gate.js loads data/*.json, joins the saga's own folder and leaves it all in window.EM_DATA before starting the page
 const DATA = window.EM_DATA.data;
 const LIBROS = window.EM_DATA.libros || { libros: {}, es: {} }; // PDFs of the books (libros/…) and the Spanish page of each entry
 const IMG = window.EM_DATA.img;
 const DOCS = {};
+anadeGuias(DATA.docs);   // las «Nuevas Guías» de «Alianzas» en las guías de hechizos
 DATA.docs.forEach(d => { DOCS[d.id] = d; });
 const ARTS_T = ['Creo', 'Intellego', 'Muto', 'Perdo', 'Rego'];
 const ARTS_F = ['Animal', 'Aquam', 'Auram', 'Corpus', 'Herbam', 'Ignem', 'Imaginem', 'Mentem', 'Terram', 'Vim'];
