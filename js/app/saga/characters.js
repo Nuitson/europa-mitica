@@ -82,7 +82,7 @@ function viewCharacters() {
 function gridCriaturas(crias) {
   const grid = h('div', { class: 'docs saga-cards' });
   crias.forEach(p => grid.appendChild(h('a', { class: 'dcard pj-card' + (p.activo === false ? ' inactive' : ''), href: '#pj--' + p._id }, [monogram(p, 'mono big'), h('div', { class: 'in' }, [
-    h('div', { class: 'dp', text: p.criatura && p.criatura.reino ? 'Poder ' + poderDe(p) + ' · reino ' + p.criatura.reino : 'Criatura mundana' }),
+    h('div', { class: 'dp', text: p.criatura && p.criatura.reino ? 'Poder ' + (REINO_POW_TXT[p.criatura.reino] || p.criatura.reino) + ' ' + poderDe(p) : 'Criatura mundana' }),
     h('div', { class: 'dt1', text: p.nombre }),
     p.concepto ? h('div', { class: 'db', text: p.concepto }) : null,
     h('div', { class: 'dm', text: (p.activo === false ? 'fuera de juego' : '') + (p.publicado === false ? (p.activo === false ? ' · ' : '') + 'sin publicar' : '') })])])));
