@@ -18,7 +18,7 @@ import { labCalc, labData } from './laboratory.js';
 import { openCalculoAura } from './aura.js';
 import { limpiaGob, normalizaGob, viewGobierno } from './gobierno.js';
 import { viewConcilio } from './concilio.js';
-import { ENUMERUS_TXT, FUENTES_INTRO, FUENTES_LIBRO, INFLACION_TXT, MEJORAS_MAGICAS_TXT, MEJORAS_TXT, modPorDado, MOD_INGRESOS } from './finanzaslibro.js';
+import { ENUMERUS_TXT, FUENTES_INTRO, FUENTES_LIBRO, IDEAS_RIQUEZA, INFLACION_TXT, MEJORAS_MAGICAS_TXT, MEJORAS_TXT, modPorDado, MOD_INGRESOS } from './finanzaslibro.js';
 import { calcDisciplina, TXT_DISCIPLINA, calcSucesos, editSucesos, filasSucesos, limpiaSucesos, productividad, vistaPuntuacion, vistaSucesos } from './lealtad.js';
 
 /* ---------- the inhabitants */
@@ -600,6 +600,8 @@ function viewFinanzas(content, f, vt, guarda) {
   content.appendChild(R.cols({ items: [[{ t: 'h3', x: 'Puntos de laboratorio' }, labs.length ? { t: 'grid', head: ['Laboratorio', 'Mantenimiento', 'Puntos', 'Uso', 'Total'], body: labs.concat([['Total', '', '', '', num(c.plab)]]), cls: 'narrow total' } : { t: 'p', x: 'Sin laboratorios.' }],
     [{ t: 'h3', x: 'Puntos de armas y armaduras' }, { t: 'grid', head: ['Equipo'].concat(CALIDAD).concat(['Puntos']), body: armas.concat([['Total', '', '', '', String(c.parmas)]]), cls: 'narrow total' }]] }));
   if (modo === 'compleja') cuentasDelAnio(content, c);
+  // the storyguide's hooks («Alianzas», pág. 81)
+  if (S.owner === true) content.appendChild(h('details', { class: 'hj-g' }, [h('summary', { text: 'Ideas para historias: Riqueza y Pobreza («Alianzas», pág. 81; solo lo ve el máster)' }), h('ul', {}, IDEAS_RIQUEZA.map(t => h('li', { text: t })))]));
 }
 /* the charts of the economy: where the pounds go, income against expenses, and the treasury over the years */
 function graficasFin(content, f, c) {
