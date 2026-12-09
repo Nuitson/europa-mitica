@@ -14,7 +14,7 @@ import { writeEstado } from './seasons.js';
 import { fichaArchivo, sagaCov, sagaTrib, TRIBUNALES, tribName, tribTitle } from './covenant.js';
 import { calcFin, calcHab, generar, HOJAS, movimientos, nivelVida, hojasDesdeArchivo, limpiaHojas, normalizaHojas, viewHoja } from './alianzahojas.js';
 import { detalleSituacion } from '../situacion.js';
-import { pcEditor, pcFila, pcProblemas, pcTotal } from './pcedit.js';
+import { FONDOS, fondoDe, pcCapacidad, pcEditor, pcFila, pcFondos, pcProblemas, pcTotal } from './pcedit.js';
 import { hbActive, hbPregen, hbPregenData } from './homebrew.js';
 
 /* ---------- the book's data, fetched the first time it is needed */
@@ -120,8 +120,17 @@ function conSecreto(f) {
   f._descPara = s ? String(s.para || '') : '';
   const i = f.vt.findIndex(esOculta);
   if (s && i >= 0 && s.vt && (s.vt.id || s.vt.n)) f.vt[i] = Object.assign({}, s.vt, { desc: true, _sec: true });
+  // the rows bought with the Unknown Hook's fund (Recursos Ilusorios or Defectuosos): the sheet has them without it, and its budget with their points
+  const fs = s && s.vt && fondoDeVT(s.vt.id);
+  if (fs && Array.isArray(s.pc) && s.pc.length) {
+    const quedan = s.pc.map(r => JSON.stringify(r.slice(0, 5)));
+    f.pc.forEach(r => { const j = quedan.indexOf(JSON.stringify(pcClave(r))); if (j >= 0 && !r[5]) { quedan.splice(j, 1); while (r.length < 5) r.push(''); r[5] = fs; } });
+    if (numv(f.presupuesto) > 0 && numv(s.extra) > 0) f.presupuesto = Math.max(0, numv(f.presupuesto) - numv(s.extra));
+  }
   return f;
 }
+// the fund a Boon or Hook gives (Recursos Secretos, Defectuosos, Ilusorios)
+const fondoDeVT = id => (FONDOS.find(x => x.id === id) || {}).k || '';
 const k = s => norm(s).replace(/[^a-z0-9]+/g, ' ').trim();
 
 // a Boon or a Hook by its name, as an old sheet writes it: «Refugiado (Siv)» is Refugiado, for Siv; «Aura +1» is Aura
@@ -229,6 +238,11 @@ function fichaDe() {
 const guardada = () => !!(S.estado && S.estado.ficha);
 // what is saved: without empty notes nor what the book already says
 const tt = v => String(v == null ? '' : v).trim();
+// a row of the distribution as it is saved, without its fund: [category, concept, points, link, data]
+function pcClave(r) { const x = pcFila(r), o = [tt(r[0]), tt(r[1]), tt(x.ligado || tt(r[4]) !== '' ? x.pts : r[2])]; if (tt(r[3]) || tt(r[4])) o.push(tt(r[3]), tt(r[4])); return o; }
+// the fund of the Unknown Hook, that only the secret says; and the rows it pays
+const fondoOculto = f => { const d = descReal(f.vt); return d ? fondoDeVT(d.id) : ''; };
+const filasOcultas = f => { const fo = fondoOculto(f); return fo ? f.pc.filter(r => String(r[5] || '') === fo) : []; };
 // one Boon or Hook as it is saved: without what the book already says
 function vtLimpio(p) {
   const e = ent(p), o = e ? { id: e.id } : { n: tt(p.n), tipo: p.tipo || 'Ventaja', valor: p.valor || 'Menor' };
@@ -243,7 +257,8 @@ function limpia(f) {
   const real = descReal(f.vt);
   let ocultas = 0;
   return {
-    v: 2, lugar: t(f.lugar), coords: t(f.coords), mapa: t(f.mapa), fundada: parseInt(f.fundada, 10) || '', estacion: f.estacion || '', aegis: t(f.aegis), notas: t(f.notas), poder: f.poder || '', presupuesto: numv(f.presupuesto) > 0 ? numv(f.presupuesto) : '',
+    v: 2, lugar: t(f.lugar), coords: t(f.coords), mapa: t(f.mapa), fundada: parseInt(f.fundada, 10) || '', estacion: f.estacion || '', aegis: t(f.aegis), notas: t(f.notas), poder: f.poder || '',
+    presupuesto: numv(f.presupuesto) > 0 ? numv(f.presupuesto) + filasOcultas(f).reduce((a, r) => a + pcFila(r).pts, 0) : '',
     vt: f.vt.map(p => {
       if (p === real || esOculta(p)) return (real && p !== real) || ocultas++ ? null : { oculta: true };
       const o = vtLimpio(p);
@@ -252,7 +267,7 @@ function limpia(f) {
     }).filter(o => o && (o.id || o.n || o.oculta)),
     reputaciones: f.reputaciones.map(r => r.map(t)).filter(r => r[0]),
     tierras: f.tierras.map(r => r.map(t)).filter(r => r[0]),
-    pc: f.pc.map(r => { const x = pcFila(r), o = [t(r[0]), t(r[1]), t(x.ligado || t(r[4]) !== '' ? x.pts : r[2])]; if (t(r[3]) || t(r[4])) o.push(t(r[3]), t(r[4])); return o; }).filter(r => r[1] || r[2] || r[3]),
+    pc: f.pc.map(r => { const o = pcClave(r), fo = t(r[5]); if (fo && fo !== fondoOculto(f)) { while (o.length < 5) o.push(''); o.push(fo); } return o; }).filter(r => r[1] || r[2] || r[3]),
     ...limpiaHojas(f)
   };
 }
@@ -260,10 +275,14 @@ function limpia(f) {
 function opsSecreto(f) {
   const real = descReal(f.vt), hay = !!real || f.vt.some(esOculta), s = secreto(), para = String(f._descPara || '');
   let d = null;
-  if (real) d = { para: para, vt: vtLimpio(real) };
+  if (real) {
+    d = { para: para, vt: vtLimpio(real) };
+    const fo = filasOcultas(f);
+    if (fo.length) { d.pc = fo.map(pcClave); d.extra = numv(f.presupuesto) > 0 ? fo.reduce((a, r) => a + pcFila(r).pts, 0) : 0; }
+  }
   else if (hay && (s || para)) d = { para: para, vt: s && s.vt && String(s.para || '') === para ? s.vt : null };  // given to another player, they choose it again
   else if (!S.seen.sec) return [];
-  const mismo = (a, b) => JSON.stringify({ para: (a || {}).para || '', vt: (a || {}).vt || null }) === JSON.stringify({ para: (b || {}).para || '', vt: (b || {}).vt || null });
+  const mismo = (a, b) => { const c = x => JSON.stringify({ para: (x || {}).para || '', vt: (x || {}).vt || null, pc: (x || {}).pc || [], extra: (x || {}).extra || 0 }); return c(a) === c(b); };
   if (!d) return s ? [['secretos/' + SEC, null]] : [];
   return s && mismo(s, d) ? [] : [['secretos/' + SEC, d]];
 }
@@ -303,11 +322,12 @@ function revisa(f) {
   }
   if (f.pc.length || f.poder) {
     const n = nivelDe(f);
-    const pp = pcProblemas(f.pc, n.n);
+    const pp = pcProblemas(f.pc, n.n, f.vt.map(p => p.id).filter(Boolean));
     pp.errores.forEach(t => errores.push(t)); pp.avisos.forEach(t => pend.push(t));
-    if (n.pasa) errores.push('Se reparten ' + n.tot + ' Puntos de Construcción y el nivel ' + n.n[0].toLowerCase() + ' llega a ' + n.n[1] + '.');
+    // the players do not see the fund of the Unknown Hook: its rows count for them as the covenant's, so the totals are the master's business
+    if (n.pasa && S.owner === true) errores.push('Se reparten ' + n.tot + ' Puntos de Construcción y el nivel ' + n.n[0].toLowerCase() + ' llega a ' + n.n[1] + '.');
     const pres = numv(f.presupuesto);
-    if (pres > 0 && n.tot > pres) errores.push('Se reparten ' + n.tot + ' Puntos de Construcción y la alianza solo tiene ' + pres + '.');
+    if (pres > 0 && n.tot > pres && S.owner === true) errores.push('Se reparten ' + n.tot + ' Puntos de Construcción y la alianza solo tiene ' + pres + '.');
     else if (pres > 0 && n.tot < pres) pend.push('Quedan ' + plural(pres - n.tot, 'Punto de Construcción', 'Puntos de Construcción') + ' sin repartir (de ' + pres + ').');
     else if (!(pres > 0) && f.pc.length) pend.push('Indica cuántos Puntos de Construcción tiene la alianza para saber si falta repartir alguno.');
   } else if (f.vt.length) pend.push('Todavía no se han repartido los Puntos de Construcción.');
@@ -444,10 +464,13 @@ function viewFicha(tab) {
     { const pres = numv(f.presupuesto) || (niv.elegido && isFinite(niv.n[1]) ? niv.n[1] : 0);
       if (pres > 0) content.appendChild(h('div', { class: 'pc-bar', role: 'img', 'aria-label': niv.tot + ' de ' + pres + ' Puntos de Construcción' }, h('i', { style: 'width:' + Math.min(100, Math.round(niv.tot / pres * 100)) + '%' + (niv.tot > pres ? ';background:var(--neg)' : '') }))); }
     content.appendChild(h('p', { class: 'fh', text: poderTxt(niv.n) + '.' }));
+    { const cap = pcCapacidad(f.vt.map(p => p.id).filter(Boolean)), gasto = pcFondos(f.pc);
+      const L = FONDOS.filter(x => cap[x.k] || gasto[x.k]).map(x => x.n + ': ' + (gasto[x.k] || 0) + ' de ' + (cap[x.k] || 0) + ' puntos (' + x.d + ')');
+      if (L.length) content.appendChild(h('p', { class: 'fh', text: 'Aparte de los de la alianza: ' + L.join(' · ') + '.' })); }
     if (niv.pasa) content.appendChild(h('p', { class: 'note warn', text: 'Se reparten ' + niv.tot + ' puntos: pasan de los ' + niv.n[1] + ' del nivel ' + niv.n[0].toLowerCase() + '.' }));
     const g = pcGrupos(f);
     if (g.size) {
-      const items = [...g.entries()].map(([cat, rows]) => [{ t: 'h3', x: cat }, { t: 'grid', head: ['Concepto', 'Puntos'], body: rows.map(r => { const x = pcFila(r); return [x.falta ? r[1] + ' (ya no existe)' : x.texto, String(x.pts)]; }).concat([['Total', String(rows.reduce((s, r) => s + pcFila(r).pts, 0))]]), cls: 'narrow total' }]);
+      const items = [...g.entries()].map(([cat, rows]) => [{ t: 'h3', x: cat }, { t: 'grid', head: ['Concepto', 'Puntos'], body: rows.map(r => { const x = pcFila(r), fo = fondoDe(x.fondo); return [(x.falta ? r[1] + ' (ya no existe)' : x.texto) + (fo ? ' · ' + fo.n + ': ' + fo.d : ''), String(x.pts)]; }).concat([['Total', String(rows.reduce((s, r) => s + pcFila(r).pts, 0))]]), cls: 'narrow total' }]);
       for (let i = 0; i < items.length; i += 3) content.appendChild(R.cols({ items: items.slice(i, i + 3) }));
     }
   }
