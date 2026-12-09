@@ -12,6 +12,7 @@ import { openPasar } from './estacion.js';
 import { panelMaestro } from './objetivos.js';
 import { limiteActividad } from './combate.js';
 import { VIS_AVISO, VIS_NOM, VIS_REINOS } from './auras.js';
+import { PLATA_TXT } from './finanzaslibro.js';
 
 /* ---------- ESTACIONES */
 function viewSeasons(slug) {
@@ -377,6 +378,14 @@ function openVisEditor(id, anio, est) {
 }
 // the categories of a detailed account: the book's yearly expenses, the income and the rest
 const TES_CATS = ['Ingresos', 'Armas y armaduras', 'Consumibles', 'Edificios', 'Laboratorios', 'Materiales de escritura', 'Provisiones', 'Salarios', 'Diezmos e impuestos', 'Viajes', 'Libros', 'Gastos varios'];
+/* the silver created by magic in a year («Alianzas», págs. 78 y 84): the Tribunals allow 2 pounds a magus; {plata, tope, magi} */
+function plataCreada(anio, sin) {
+  const per = (S.estado && S.estado.ficha && S.estado.ficha.hab && Array.isArray(S.estado.ficha.hab.personas)) ? S.estado.ficha.hab.personas : [];
+  const enCenso = per.filter(p => p && p.g === 'consejo' && !/muert/i.test(p.nota || '')).length;
+  const magi = enCenso || Object.keys(S.pj || {}).filter(id => S.pj[id] && /^(Magus|Maga)$/.test(S.pj[id].tipo || '') && S.pj[id].activo !== false && !S.pj[id].pnj).length;
+  const plata = Object.keys(S.tes || {}).filter(id => id !== sin && S.tes[id] && S.tes[id].plata && Number(S.tes[id].anio) === Number(anio)).reduce((s, id) => s + Math.max(0, numv(S.tes[id].libras)), 0);
+  return { plata: Math.round(plata * 100) / 100, tope: 2 * magi, magi: magi };
+}
 function openTesEditor(id, anio, est, pre) {
   const ex = id ? S.tes[id] : null;
   const d = ex ? clone(ex) : Object.assign({ anio: anio, est: est, concepto: '', libras: '' }, pre || {});
@@ -392,6 +401,7 @@ function openTesEditor(id, anio, est, pre) {
       field('Peniques', inp(d._d, x => { d._d = x; }, { type: 'number', min: '0', max: '11', inputmode: 'numeric' }))]));
     body.push(field('Categoría', inp(d.cat || '', x => { d.cat = x; }, { list: datalist('dl-tes-cat', TES_CATS), autocomplete: 'off', placeholder: 'Provisiones, Libros…' }), '1 libra = 20 chelines = 240 peniques.'));
   } else body.push(field('Libras de plata', inp(d.libras, v => { d.libras = v; }, { type: 'number', step: '0.01', inputmode: 'decimal' }), 'En negativo si es un gasto.'));
+  body.push(h('label', { class: 'chk', title: PLATA_TXT }, [h('input', { type: 'checkbox', checked: d.plata ? true : null, onchange: ev => { d.plata = ev.target.checked; } }), h('span', { text: 'Es plata creada con magia (los Tribunales la limitan a 2 libras por magus al año)' })]));
   const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
   const actions = [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')];
   if (ex) actions.push(confirmButton('Borrar', 'Pulsa otra vez para borrar', async () => { if (await dbWrite(() => S.db.doc('tesoreria/' + id).delete(), 'Movimiento borrado')) { localDel('tes', id); close(); } }));
@@ -402,13 +412,17 @@ function openTesEditor(id, anio, est, pre) {
     const out = stamp({ anio: Number(d.anio), est: Number(d.est), concepto: String(d.concepto || '').trim() || 'Movimiento', libras: lb }, !ex);
     const cat = String(compleja ? d.cat || '' : (ex && ex.cat) || '').trim();
     if (cat) out.cat = cat;
+    if (d.plata && lb > 0) out.plata = true;
     if (ex && ex.creado) out.creado = ex.creado;
     const ref = ex ? S.db.doc('tesoreria/' + id) : S.db.collection('tesoreria').doc();
     save.disabled = true;
     const ok = await dbWrite(() => ref.set(out), 'Movimiento de tesorería guardado');
     save.disabled = false;
-    if (ok) { localPut('tes', ref.id, out); close(); }
+    if (ok) {
+      localPut('tes', ref.id, out); close();
+      if (out.plata) { const pc = plataCreada(out.anio); if (pc.plata > pc.tope) toast('Cuidado: en ' + out.anio + ' la alianza ha creado ' + pc.plata + ' libras de plata con magia, y los Tribunales permiten ' + pc.tope + ' (2 por magus). Los Quaesitores no andarán muy lejos.'); }
+    }
   });
 }
 
-export { contabilidad, lsd, openTesEditor, openVisEditor, openXpEditor, TES_CATS, tesMiniTable, viewSeasons, writeEstado };
+export { contabilidad, lsd, openTesEditor, plataCreada, openVisEditor, openXpEditor, TES_CATS, tesMiniTable, viewSeasons, writeEstado };
