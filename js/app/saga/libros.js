@@ -19,7 +19,7 @@ function libroPts(l) {
   if (l.tipo === 'Tractatus') return c;
   return esArte(l.tema) ? n + c : 3 * n + c;
 }
-const libroLabel = l => (l.tipo === 'Tractatus' ? 'Tractatus' : 'Summa') + ' de ' + (l.tema || '?') + (l.tipo === 'Tractatus' ? '' : ', nivel ' + (l.nivel || '?')) + ', calidad ' + (l.calidad || '?');
+const libroLabel = l => (l.tipo === 'Tractatus' ? 'Tractatus' : 'Summa') + ' de ' + (l.tema || '?') + (l.tipo === 'Tractatus' ? '' : ', nivel ' + (l.nivel || '?')) + ', calidad ' + (l.calidad || '?') + (l.excepcional ? ' (Volumen Excepcional)' : '');
 const libros = () => Object.keys(S.li || {}).map(id => Object.assign({ _id: id }, S.li[id]))
   .sort((a, b) => String(a.tema || '').localeCompare(String(b.tema || ''), 'es') || String(a.n || '').localeCompare(String(b.n || ''), 'es'));
 
@@ -29,6 +29,12 @@ function libroProblemas(l) {
   const out = [], n = numv(l.nivel), c = numv(l.calidad);
   if (!String(l.tema || '').trim()) out.push('Falta el tema: un Arte o una Habilidad.');
   if (!(c > 0)) out.push('Falta la calidad.');
+  // the covenant's Exceptional Volume («Alianzas», p. 30): the best summa ever written of an Art, with its own limits
+  if (l.excepcional) {
+    if (l.tipo === 'Tractatus' || !esArte(l.tema)) out.push('El Volumen Excepcional es una summa de un Arte.');
+    else if (n + c !== 35 || c > 25 || n > 20) out.push('Volumen Excepcional: el Nivel + Calidad del libro es igual a 35, con una Calidad máxima de 25 y un Nivel máximo de 20.');
+    return out;
+  }
   if (l.tipo === 'Tractatus') { if (c > 11) out.push('La calidad de un tractatus llega a 11 como mucho.'); return out; }
   if (!(n > 0)) out.push('Falta el nivel de la summa.');
   if (esArte(l.tema)) {
@@ -46,7 +52,9 @@ function libroCampos(d, onChange) {
   const ch = () => { if (onChange) onChange(); };
   const nivel = inp(d.nivel, v => { d.nivel = v; ch(); }, { type: 'number', min: '1', inputmode: 'numeric', 'aria-label': 'Nivel' });
   const nivelF = field('Nivel', nivel);
-  const showNivel = () => { nivelF.hidden = d.tipo === 'Tractatus'; };
+  const exc = h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: d.excepcional ? true : null, onchange: ev => { if (ev.target.checked) d.excepcional = true; else delete d.excepcional; ch(); } }),
+    h('span', { text: 'Volumen Excepcional: la mejor summa nunca escrita de un Arte (Ventaja de la alianza; Nivel + Calidad 35, Calidad 25 y Nivel 20 como mucho)' })]);
+  const showNivel = () => { nivelF.hidden = d.tipo === 'Tractatus'; exc.hidden = d.tipo === 'Tractatus'; };
   const body = [
     field('Título', inp(d.n, v => { d.n = v; ch(); }, { placeholder: 'Summa sobre Vim, De Rerum Corporis…', maxlength: '120' })),
     h('div', { class: 'fld-row tri' }, [field('Tipo', sel(LIBRO_TIPOS, d.tipo, v => { d.tipo = v; showNivel(); ch(); })),
@@ -55,6 +63,7 @@ function libroCampos(d, onChange) {
       field('Autor', inp(d.autor, v => { d.autor = v; ch(); }, { placeholder: 'Quién lo escribió' })),
       field('Idioma', inp(d.idioma, v => { d.idioma = v; ch(); }, { list: datalist('dl-lib-idioma', IDIOMAS), autocomplete: 'off' }))]),
     field('Nota', inp(d.nota, v => { d.nota = v; ch(); }, { placeholder: 'De dónde viene, en qué estado está…' }))];
+  body.push(exc);
   showNivel();
   return body;
 }
@@ -65,6 +74,7 @@ function libroDoc(d) {
   const out = { n: n, tipo: d.tipo === 'Tractatus' ? 'Tractatus' : 'Summa', tema: artOf(tema) || tema, calidad: Math.round(numv(d.calidad)), autor: String(d.autor || '').trim(),
     idioma: String(d.idioma || '').trim() || 'Latín', nota: String(d.nota || '').trim() };
   if (out.tipo === 'Summa') out.nivel = Math.round(numv(d.nivel));
+  if (out.tipo === 'Summa' && d.excepcional) out.excepcional = true;
   const p = libroProblemas(out);
   return p.length ? { error: p[0] } : out;
 }

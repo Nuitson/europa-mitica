@@ -465,7 +465,8 @@ function viewFicha(tab) {
       if (pres > 0) content.appendChild(h('div', { class: 'pc-bar', role: 'img', 'aria-label': niv.tot + ' de ' + pres + ' Puntos de Construcción' }, h('i', { style: 'width:' + Math.min(100, Math.round(niv.tot / pres * 100)) + '%' + (niv.tot > pres ? ';background:var(--neg)' : '') }))); }
     content.appendChild(h('p', { class: 'fh', text: poderTxt(niv.n) + '.' }));
     { const cap = pcCapacidad(f.vt.map(p => p.id).filter(Boolean)), gasto = pcFondos(f.pc);
-      const L = FONDOS.filter(x => cap[x.k] || gasto[x.k]).map(x => x.n + ': ' + (gasto[x.k] || 0) + ' de ' + (cap[x.k] || 0) + ' puntos (' + x.d + ')');
+      const L = FONDOS.filter(x => (cap[x.k] && !(x.k === 'ventaja' && !gasto[x.k])) || gasto[x.k]).map(x => x.n + ': ' + (gasto[x.k] || 0) + ' de ' + (cap[x.k] || 0)
+        + (x.k === 'volumen' ? (cap[x.k] === 1 ? ' libro' : ' libros') : x.libre ? ' (uno por cada Ventaja)' : ' puntos') + ' (' + x.d + ')');
       if (L.length) content.appendChild(h('p', { class: 'fh', text: 'Aparte de los de la alianza: ' + L.join(' · ') + '.' })); }
     if (niv.pasa) content.appendChild(h('p', { class: 'note warn', text: 'Se reparten ' + niv.tot + ' puntos: pasan de los ' + niv.n[1] + ' del nivel ' + niv.n[0].toLowerCase() + '.' }));
     const g = pcGrupos(f);

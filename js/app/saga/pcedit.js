@@ -5,7 +5,8 @@
    Cada fila es [categoría, concepto, puntos, enlace, dato]: enlace = «libros:id», «textos:id» o «armeria:id»; dato = las libras de un
    «Dinero», «f6» (fuente de 6 peones al año) o «r20» (reserva de 20 peones) de un «Vis», o el nivel de los efectos de un objeto.
    Un sexto campo, fondo, dice con qué se paga cuando no es con los puntos de la alianza: los 250 Puntos de Construcción que da
-   cada Recursos Secretos, Recursos Defectuosos o Recursos Ilusorios («Alianzas», sección 2, Recursos). */
+   cada Recursos Secretos, Recursos Defectuosos o Recursos Ilusorios («Alianzas», sección 2, Recursos), o nada: el libro del
+   Volumen Excepcional y el profesor que es un personaje de una Ventaja no cuestan puntos. */
 import { ABBR, ARTS_F, ARTS_T, artOf, h } from '../base.js';
 import { S } from './state.js';
 import { dbWrite, field, inp, localPut, sel, stamp, toast } from './core.js';
@@ -20,7 +21,11 @@ const plural = (n, una, varias) => n + ' ' + (n === 1 ? una : varias);
 const FONDOS = [
   { k: 'secretos', id: 'recursos-secretos-v1', n: 'Recursos Secretos', d: 'recursos que los personajes jugadores no pueden gastar de inmediato' },
   { k: 'defectuosos', id: 'recursos-defectuosos-t1', n: 'Recursos Defectuosos', d: 'mejoras que probablemente no van a durar' },
-  { k: 'ilusorios', id: 'recursos-ilusorios-t1', n: 'Recursos Ilusorios', d: 'mejoras que en realidad no existen' }];
+  { k: 'ilusorios', id: 'recursos-ilusorios-t1', n: 'Recursos Ilusorios', d: 'mejoras que en realidad no existen' },
+  // free: one book for each Volumen Excepcional (p. 30); a teacher who is a character of a Boon (p. 25), one for each Boon
+  { k: 'volumen', id: 'volumen-excepcional-v3', n: 'Volumen Excepcional', d: 'no tienes que pagar Puntos de Construcción por el libro', libre: true, cats: ['Biblioteca'] },
+  { k: 'ventaja', n: 'Personaje de una Ventaja', d: 'tampoco tiene que ser pagado como profesor con Puntos de Construcción', libre: true, cats: ['Especialistas'] }];
+const TXT_VOLUMEN = 'El Nivel + Calidad del libro es igual a 35, con una Calidad máxima de 25 y un Nivel máximo de 20.';
 const FONDO_PC = 250;
 const fondoDe = k => FONDOS.find(x => x.k === k) || null;
 
@@ -29,8 +34,14 @@ const ptsTexto = nivel => Math.ceil(Math.max(0, numv(nivel)) / 5);
 const ptsObjeto = nivel => 2 * Math.ceil(Math.max(0, numv(nivel)) / 5);
 const textoLabel = t => (t.n || 'Sin nombre') + ' (' + (ABBR[artOf(t.tec)] || '?') + (ABBR[artOf(t.forma)] || '?') + ' ' + (t.nivel || '?') + ')';
 
-/* a row as the sheet shows it: { cat, texto, pts, ligado, falta, href, nivel } (nivel: of a text or of the effects of an item, to check against the power level) */
+/* a row as the sheet shows it: { cat, texto, pts, ligado, falta, href, nivel, fondo, coste } (nivel: of a text or of the effects of an
+   item, to check against the power level; coste: what a free row would cost) */
 function pcFila(r) {
+  const x = pcFila0(r), fo = fondoDe(x.fondo);
+  if (fo && fo.libre) { x.coste = x.pts; x.pts = 0; }
+  return x;
+}
+function pcFila0(r) {
   const cat = String(r[0] || '').trim() || 'Otros', ref = String(r[3] || ''), dato = String(r[4] == null ? '' : r[4]);
   const man = { cat: cat, texto: String(r[1] || ''), pts: numv(r[2]) || 0, ligado: false, falta: false, href: '', nivel: 0, fondo: String(r[5] || '') };
   if (ref) {
@@ -50,9 +61,16 @@ function pcFila(r) {
 // the covenant's own points (the power level and its budget); the funds go apart
 const pcTotal = pc => pc.reduce((s, r) => s + (pcFila(r).fondo ? 0 : pcFila(r).pts), 0);
 // what each fund spends: {secretos: 120, …}
-const pcFondos = pc => { const o = {}; pc.forEach(r => { const x = pcFila(r); if (x.fondo) o[x.fondo] = (o[x.fondo] || 0) + x.pts; }); return o; };
-// how many points each fund has: 250 for each time the sheet has its Boon or Hook (ids: the ids of the sheet's Boons and Hooks)
-const pcCapacidad = ids => { const o = {}; FONDOS.forEach(x => { const n = ids.filter(i => i === x.id).length; if (n) o[x.k] = n * FONDO_PC; }); return o; };
+// (the free ones, how many rows)
+const pcFondos = pc => { const o = {}; pc.forEach(r => { const x = pcFila(r), fo = fondoDe(x.fondo); if (fo) o[x.fondo] = (o[x.fondo] || 0) + (fo.libre ? 1 : x.pts); }); return o; };
+// how much each fund has: 250 points for each time the sheet has its Boon or Hook, a book for each Volumen Excepcional, a
+// character for each Boon (ids: the ids of the sheet's Boons and Hooks; a Boon's id ends in -v1 or -v3)
+const pcCapacidad = ids => {
+  const o = {};
+  FONDOS.forEach(x => { const n = x.id ? ids.filter(i => i === x.id).length : ids.filter(i => /-v[13]$/.test(i)).length; if (n) o[x.k] = x.libre ? n : n * FONDO_PC; });
+  return o;
+};
+const cuantos = (fo, n) => (fo.k === 'volumen' ? plural(n, 'libro', 'libros') : fo.libre ? plural(n, 'personaje', 'personajes') : n + ' puntos');
 
 /* what the rows break: errores (against the book) and avisos; pod: the power level [name, max, level limit, age]; ids: the
    ids of the sheet's Boons and Hooks (for the funds) */
@@ -62,14 +80,21 @@ function pcProblemas(pc, pod, ids) {
   Object.keys(gasto).forEach(k => {
     const x = fondoDe(k);
     if (!x) return;
-    if (!cap[k]) errores.push('Hay filas pagadas con ' + x.n + ' y la alianza no tiene esa ' + (x.id.endsWith('-v1') ? 'Ventaja' : 'Traba') + '.');
-    else if (gasto[k] > cap[k]) errores.push('Con ' + x.n + ' se reparten ' + gasto[k] + ' puntos y da ' + cap[k] + '.');
+    if (!cap[k]) errores.push('Hay filas pagadas con ' + x.n + ' y la alianza no tiene ' + (x.k === 'ventaja' ? 'ninguna Ventaja' : 'esa ' + (/-v[13]$/.test(x.id) ? 'Ventaja' : 'Traba')) + '.');
+    else if (gasto[k] > cap[k]) errores.push(x.libre ? 'Hay ' + cuantos(x, gasto[k]) + ' como ' + x.n + ' y la alianza solo tiene ' + cuantos(x, cap[k]).replace(/^1 libro$/, 'uno') + (x.k === 'ventaja' ? ' (uno por cada Ventaja)' : '') + '.' : 'Con ' + x.n + ' se reparten ' + gasto[k] + ' puntos y da ' + cap[k] + '.');
   });
-  Object.keys(cap).forEach(k => { const g = gasto[k] || 0; if (g < cap[k]) avisos.push('Quedan ' + (cap[k] - g) + ' de los ' + cap[k] + ' puntos de ' + fondoDe(k).n + ' sin repartir: elige «Se paga con» en las filas que compra.'); });
+  Object.keys(cap).forEach(k => { const x = fondoDe(k), g = gasto[k] || 0; if (!x.libre && g < cap[k]) avisos.push('Quedan ' + (cap[k] - g) + ' de los ' + cap[k] + ' puntos de ' + x.n + ' sin repartir: elige «Se paga con» en las filas que compra.'); });
+  if (cap.volumen && !gasto.volumen) avisos.push('Falta el libro del Volumen Excepcional: crea su summa en Biblioteca y elige «Se paga con: Volumen Excepcional». ' + TXT_VOLUMEN);
   pc.forEach(r => {
     const x = pcFila(r), nom = x.texto || r[1] || 'una fila';
     if (x.falta) { avisos.push('Ya no existe lo que estaba en esta fila del reparto (' + (r[1] || String(r[3])) + '): quítala o elige otro.'); return; }
-    if (x.libro) libroProblemas(x.libro).forEach(t => errores.push(x.libro.n + ': ' + t));
+    if (x.fondo === 'volumen') {
+      // the Exceptional Volume: the best summa ever written of an Art, with its own limits instead of the usual ones
+      const l = x.libro, n = l ? numv(l.nivel) : 0, c = l ? numv(l.calidad) : 0;
+      if (!l || l.tipo === 'Tractatus' || !artOf(l.tema)) errores.push('Volumen Excepcional: es una summa de un Arte; elige o crea una en esta fila.');
+      else if (n + c !== 35 || c > 25 || n > 20) errores.push(l.n + ' (Volumen Excepcional): ' + TXT_VOLUMEN + ' Tiene nivel ' + n + ' y calidad ' + c + '.');
+    } else if (x.libro) libroProblemas(x.libro).forEach(t => errores.push(x.libro.n + ': ' + t));
+    if (x.libro && x.libro.excepcional && x.fondo !== 'volumen' && cap.volumen) avisos.push(x.libro.n + ' es el Volumen Excepcional: elige «Se paga con: Volumen Excepcional» y no cuesta puntos.');
     if (lim && x.nivel > lim) errores.push(nom + ': el nivel de poder permite textos y efectos de objetos hasta nivel ' + lim + '.');
   });
   return { errores: errores, avisos: avisos };
@@ -92,7 +117,7 @@ function pcEditor(f, onChange) {
     const cats = PC_CATS.includes(cat) || !cat ? PC_CATS : PC_CATS.concat([cat]);
     const catSel = sel(cats, cat || 'Otros', v => { r[0] = v; r[1] = ''; r[2] = ''; r[3] = ''; r[4] = ''; touch(); draw(); }, { 'aria-label': 'Categoría' });   // the fund (r[5]) stays
     const quitar = h('button', { type: 'button', class: 'lnk', onclick: () => { rows.splice(i, 1); touch(); draw(); } }, 'Quitar');
-    const pts = h('span', { class: 'pc-pts', 'aria-live': 'polite', text: x.pts ? x.pts + ' puntos' : '' });
+    const pts = h('span', { class: 'pc-pts', 'aria-live': 'polite', text: x.coste != null ? 'no cuesta puntos' : x.pts ? x.pts + ' puntos' : '' });
     const row = h('div', { class: 'pc-row' }, [h('div', { class: 'pc-head' }, [catSel])]);
     const body = h('div', { class: 'pc-body' });
     row.appendChild(body);
@@ -119,9 +144,11 @@ function pcEditor(f, onChange) {
     }
     // with what it is paid: the covenant's points or one of the funds it has
     const cap = pcCapacidad((f.vt || []).map(p => p.id).filter(Boolean));
-    const fondos = FONDOS.filter(x => cap[x.k] || r[5] === x.k);
-    if (fondos.length) body.appendChild(field('Se paga con', sel([['', 'Los puntos de la alianza']].concat(fondos.map(x => [x.k, x.n + ' (' + x.d + ')'])), r[5] || '', v => { while (r.length < 6) r.push(''); r[5] = v; if (!v) r.length = 5; touch(); }, { 'aria-label': 'Con qué se paga' }),
-      'Cada ' + fondos.map(x => x.n).join(', cada ') + ' da ' + FONDO_PC + ' Puntos de Construcción aparte de los de la alianza.'));
+    const fondos = FONDOS.filter(x => (cap[x.k] && (!x.cats || x.cats.includes(cat))) || r[5] === x.k);
+    if (fondos.length) body.appendChild(field('Se paga con', sel([['', 'Los puntos de la alianza']].concat(fondos.map(x => [x.k, x.n + ' (' + x.d + ')'])), r[5] || '', v => { while (r.length < 6) r.push(''); r[5] = v; if (!v) r.length = 5; touch(); draw(); }, { 'aria-label': 'Con qué se paga' }),
+      fondos.map(x => (x.k === 'volumen' ? 'Volumen Excepcional: no tienes que pagar Puntos de Construcción por el libro. ' + TXT_VOLUMEN
+        : x.k === 'ventaja' ? 'Los personajes secundarios que cumplen varias funciones que podrían ser adquiridas con múltiples Ventajas solo necesitan cogerse una vez. […] Además, tampoco tiene que ser pagado como profesor con Puntos de Construcción. Escribe en el concepto de qué Ventaja es.'
+          : x.n + ': ' + FONDO_PC + ' Puntos de Construcción aparte de los de la alianza.')).join(' ')));
     row.firstChild.appendChild(pts);
     row.firstChild.appendChild(quitar);
     if (!x.ligado && x.pts && lig) pts.textContent = x.pts + ' puntos';
@@ -196,4 +223,4 @@ function pcEditor(f, onChange) {
   return box;
 }
 
-export { FONDOS, fondoDe, LIGADAS, pcCapacidad, pcEditor, pcFila, pcFondos, PC_CATS, pcProblemas, pcTotal };
+export { FONDOS, fondoDe, LIGADAS, TXT_VOLUMEN, pcCapacidad, pcEditor, pcFila, pcFondos, PC_CATS, pcProblemas, pcTotal };
