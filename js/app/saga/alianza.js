@@ -7,7 +7,7 @@
 import { h, LIBROS, norm, R, scrollHint } from '../base.js';
 import { page } from '../views.js';
 import { coordsDe, coordsTxt } from '../astro.js';
-import { S } from './state.js';
+import { S, SEASONS } from './state.js';
 import { confirmButton, datalist, dbWrite, field, inp, localPut, openModal, sagaChanged, sagaCrumbs, sel, stamp, statusNote, toast } from './core.js';
 import { canWrite, curSeason, numv, sagaAura, sname } from './rules.js';
 import { writeEstado } from './seasons.js';
@@ -95,7 +95,10 @@ const REGLAS = [
   'Con el juego se ganan y se pierden Ventajas y Trabas: solo se compensan al crear la alianza. Las alianzas que no son de los jugadores no tienen por qué estar compensadas.'];
 
 /* ---------- the sheet: saga/estado → ficha (v: 2) */
-const vacia = () => ({ v: 2, lugar: '', coords: '', mapa: '', fundada: '', estacion: '', aegis: '', notas: '', poder: '', presupuesto: '', vt: [], reputaciones: [], tierras: [], pc: [] });
+/* enJuego: the year the covenant's first change in play happened (from then on its Boons and Hooks need not balance); vtHist: those
+   changes, [{a: year, e: season 1-4, q: 'gana'|'pierde', n: name, tipo, valor, nota}] */
+const vacia = () => ({ v: 2, lugar: '', coords: '', mapa: '', fundada: '', estacion: '', aegis: '', notas: '', poder: '', presupuesto: '', vt: [], reputaciones: [], tierras: [], pc: [], enJuego: '', vtHist: [] });
+const TXT_EN_JUEGO = 'Lo que sucede en el juego puede hacer que la alianza consiga Ventajas o Trabas. Si se gana una Ventaja, la alianza tiene que ganar una Traba como respuesta a su cambio de fortuna. Si por el contrario pierden una Ventaja, los personajes deberían tener las suficientes oportunidades en sus relatos para volver a conseguirla (por lo tanto, acaba convirtiéndose en una Traba). Las Trabas se pueden ganar y perder como parte del desarrollo normal de la saga, aunque es verdad que no todas las Trabas se pueden perder; por lo general, la resolución de una Traba lleva asociados varios relatos.';
 const ent = p => (p && p.id && DAT && DAT.byId.get(p.id)) || null;
 const tipoDe = p => p.tipo || (ent(p) || {}).tipo || 'Ventaja';
 const valorDe = p => p.valor || (ent(p) || {}).valor || 'Menor';
@@ -194,7 +197,7 @@ function deVieja(o) {
 }
 function normaliza(f) {
   const out = Object.assign(vacia(), f);
-  ['vt', 'reputaciones', 'tierras', 'pc'].forEach(x => { if (!Array.isArray(out[x])) out[x] = []; });
+  ['vt', 'reputaciones', 'tierras', 'pc', 'vtHist'].forEach(x => { if (!Array.isArray(out[x])) out[x] = []; });
   out.vt = out.vt.map(p => (esOculta(p) ? OCULTA() : p));
   return normalizaHojas(out);
 }
@@ -265,6 +268,8 @@ function limpia(f) {
       if (p.desc && tipoDe(o) === 'Traba') o.desc = true;
       return o;
     }).filter(o => o && (o.id || o.n || o.oculta)),
+    enJuego: parseInt(f.enJuego, 10) || '',
+    vtHist: f.vtHist.filter(x => x && t(x.n)).map(x => Object.assign({ a: parseInt(x.a, 10) || '', e: Math.min(4, Math.max(1, parseInt(x.e, 10) || 1)), q: x.q === 'pierde' ? 'pierde' : 'gana', n: t(x.n), tipo: x.tipo === 'Traba' ? 'Traba' : 'Ventaja', valor: x.valor === 'Mayor' ? 'Mayor' : 'Menor' }, t(x.nota) ? { nota: t(x.nota) } : {})),
     reputaciones: f.reputaciones.map(r => r.map(t)).filter(r => r[0]),
     tierras: f.tierras.map(r => r.map(t)).filter(r => r[0]),
     pc: f.pc.map(r => { const o = pcClave(r), fo = t(r[5]); if (fo && fo !== fondoOculto(f)) { while (o.length < 5) o.push(''); o.push(fo); } return o; }).filter(r => r[1] || r[2] || r[3]),
@@ -315,7 +320,7 @@ function avisos(vt) {
 /* the review of the whole sheet: what the book does not allow (errores: a change that adds one is not saved) and what is left to do (avisos) */
 function revisa(f) {
   const errores = avisos(f.vt).slice(), pend = [];
-  if (f.vt.length) {
+  if (f.vt.length && !f.enJuego) {
     const b = balance(f.vt), d = b.t - b.v;
     if (d > 0) pend.push('Las Trabas pasan de las Ventajas en ' + plural(d, 'punto', 'puntos') + ': la alianza de los personajes tiene que estar compensada.');
     else if (d < 0) pend.push('Las Ventajas pasan de las Trabas en ' + plural(-d, 'punto', 'puntos') + ': la alianza de los personajes tiene que estar compensada.');
@@ -410,6 +415,7 @@ function viewFicha(tab) {
   }
   const acts = (can ? [h('button', { type: 'button', class: 'btn', onclick: () => openDatos() }, 'Editar la ficha'),
     h('button', { type: 'button', class: 'btn ghost', onclick: () => openVT() }, 'Ventajas y Trabas'),
+    h('button', { type: 'button', class: 'btn ghost', onclick: () => openCambio() }, 'Cambio en juego'),
     h('button', { type: 'button', class: 'btn ghost', onclick: () => openPC() }, 'Puntos de construcción'),
     h('button', { type: 'button', class: 'btn ghost', onclick: () => openPregen() }, 'Alianza pregenerada')] : [])
     .concat(!can && secreto() && secreto().para && secreto().para === yo() ? [h('button', { type: 'button', class: 'btn', onclick: () => openMiDesc() }, 'Tu Traba Desconocida')] : [])
@@ -454,7 +460,15 @@ function viewFicha(tab) {
     });
     content.appendChild(cols);
     content.appendChild(h('p', { class: 'fh', text: 'Pulsa una para leer su resumen y, debajo, el texto completo del libro.' }));
+    if (f.enJuego) content.appendChild(h('p', { class: 'fh', text: 'Desde ' + f.enJuego + ' la alianza gana y pierde Ventajas y Trabas con el juego: solo tenían que estar compensadas al crearla.' }));
     const lic = licencia(); if (lic) content.appendChild(lic);
+  }
+
+  // what play has changed
+  if (f.vtHist.length) {
+    content.appendChild(h('h3', { text: 'Cambios en juego' }));
+    const H = f.vtHist.slice().sort((x, y) => (numv(x.a) - numv(y.a)) || (numv(x.e) - numv(y.e)));
+    content.appendChild(R.grid({ head: ['Cuándo', 'Qué pasa', 'Ventaja o Traba', 'Nota'], body: H.map(x => [sname(numv(x.a), numv(x.e) || 1), x.q === 'pierde' ? 'La pierde' : 'La gana', x.n + ' (' + x.tipo + ' ' + x.valor + ')', x.nota || '']) }));
   }
 
   // Puntos de construcción
@@ -793,6 +807,62 @@ async function openVT() {
   if (box && box.classList.contains('modal')) box.classList.add('vd-tab');
   drawBal();
   draw();
+}
+
+/* ---------- «Cambio en juego» («Alianzas», p. 7): what happens in play gives or takes Boons and Hooks; a Boon gained brings a Hook
+   with it, and a Boon lost becomes a Hook while the characters try to get it back */
+async function openCambio() {
+  if (S.owner !== true) return;
+  try { await cargar(); } catch (e) { toast('No se han podido cargar las Ventajas y Trabas del libro: prueba otra vez.'); return; }
+  const f = fichaDe(), [ca, ce] = curSeason();
+  const d = { a: ca, e: ce, q: 'gv', id: '', trabaId: '', quita: '', nota: '', comoTraba: true };
+  const libroDe = tipo => DAT.vt.filter(e => e.tipo === tipo).sort((a, b) => a.n.localeCompare(b.n, 'es')).map(e => [e.id, e.n + ' (' + e.valor + ')']);
+  const opts = { Ventaja: libroDe('Ventaja'), Traba: libroDe('Traba') };
+  const box = h('div');
+  const msg = h('p', { class: 'fh', 'aria-live': 'polite' });
+  function draw() {
+    const gana = d.q[0] === 'g', tipo = d.q[1] === 'v' ? 'Ventaja' : 'Traba';
+    const kids = [];
+    if (gana) {
+      kids.push(field(tipo === 'Ventaja' ? 'Ventaja que gana' : 'Traba que gana', sel([['', '— Elige una —']].concat(opts[tipo]), d.id, v => { d.id = v; })));
+      if (tipo === 'Ventaja') kids.push(field('Traba que gana a cambio', sel([['', '— Elige una —']].concat(opts.Traba), d.trabaId, v => { d.trabaId = v; }), 'Si se gana una Ventaja, la alianza tiene que ganar una Traba como respuesta a su cambio de fortuna.'));
+    } else {
+      const L = f.vt.map((p, i) => [p, i]).filter(([p]) => tipoDe(p) === tipo && !esOculta(p) && !p.desc).map(([p, i]) => [String(i), nombreDe(p) + ' (' + valorDe(p) + ')' + (p.nota ? ' · ' + p.nota : '')]);
+      kids.push(field(tipo === 'Ventaja' ? 'Ventaja que pierde' : 'Traba que pierde', sel([['', L.length ? '— Elige una —' : 'La alianza no tiene ninguna']].concat(L), d.quita, v => { d.quita = v; })));
+      if (tipo === 'Ventaja') kids.push(h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: d.comoTraba ? true : null, onchange: ev => { d.comoTraba = ev.target.checked; } }),
+        h('span', { text: 'Apuntarla como Traba mientras no la recuperan (los personajes deberían tener oportunidades en sus relatos para volver a conseguirla)' })]));
+    }
+    box.replaceChildren(...kids);
+  }
+  const body = [h('p', { class: 'fh', text: TXT_EN_JUEGO }), h('p', { class: 'cov-src' }, libro(8)),
+    h('div', { class: 'fld-row tri' }, [field('Año', inp(d.a, v => { d.a = v; }, { type: 'number', inputmode: 'numeric' })), field('Estación', sel(SEASONS.map((n, i) => [String(i + 1), n]), String(d.e), v => { d.e = Number(v); })),
+      field('Qué pasa', sel([['gv', 'Gana una Ventaja'], ['gt', 'Gana una Traba'], ['pv', 'Pierde una Ventaja'], ['pt', 'Pierde una Traba']], d.q, v => { d.q = v; d.id = ''; d.trabaId = ''; d.quita = ''; draw(); }))]),
+    box, field('Nota', inp(d.nota, v => { d.nota = v; }, { placeholder: 'Qué ha pasado: el relato, quién…', maxlength: '300' })), msg];
+  draw();
+  const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
+  const close = openModal('Cambio en juego', body, [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
+  save.addEventListener('click', async () => {
+    const a = parseInt(d.a, 10), tipo = d.q[1] === 'v' ? 'Ventaja' : 'Traba', nota = String(d.nota || '').trim();
+    if (!(a > 0)) { msg.textContent = 'Indica el año.'; return; }
+    const hist = (p, q) => f.vtHist.push(Object.assign({ a: a, e: d.e, q: q, n: nombreDe(p), tipo: tipoDe(p), valor: valorDe(p) }, nota ? { nota: nota } : {}));
+    if (d.q[0] === 'g') {
+      if (!d.id || (tipo === 'Ventaja' && !d.trabaId)) { msg.textContent = tipo === 'Ventaja' ? 'Elige la Ventaja y la Traba que gana a cambio.' : 'Elige la Traba.'; return; }
+      [d.id].concat(tipo === 'Ventaja' ? [d.trabaId] : []).forEach(id => { const p = Object.assign({ id: id }, nota ? { nota: nota } : {}); f.vt.push(p); hist(p, 'gana'); });
+    } else {
+      const p = f.vt[Number(d.quita)];
+      if (d.quita === '' || !p) { msg.textContent = 'Elige cuál pierde.'; return; }
+      f.vt.splice(Number(d.quita), 1); hist(p, 'pierde');
+      if (tipo === 'Ventaja' && d.comoTraba) {
+        const t = { n: 'Perdida: ' + nombreDe(p), tipo: 'Traba', valor: valorDe(p), d: 'La alianza perdió ' + nombreDe(p) + ' (' + sname(a, d.e) + '). Los personajes deberían tener las suficientes oportunidades en sus relatos para volver a conseguirla.' };
+        f.vt.push(t); hist(t, 'gana');
+      }
+    }
+    if (!f.enJuego) f.enJuego = a;
+    save.disabled = true;
+    const ok = await guarda(f, null, 'Cambio en juego guardado');
+    save.disabled = false;
+    if (ok) close();
+  });
 }
 
 /* ---------- «Tu Traba Desconocida»: the player it is assigned to chooses it among the Minor Hooks that can be Unknown */
