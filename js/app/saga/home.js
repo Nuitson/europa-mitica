@@ -5,7 +5,7 @@ import { covenantsOf, fichaArchivo, TRIBUNALES, tribHidden } from './covenant.js
 import { S, SEASONS } from './state.js';
 import { monogram, pjsSorted, sagaChanged, statusNote } from './core.js';
 import { hbActive, hbSync, hbTitle } from './homebrew.js';
-import { auraNow, auraTxt, canWrite, currentRaw, curSeason, entriesOf, numv, skey, sname } from './rules.js';
+import { auraNow, auraTxt, canWrite, currentRaw, curSeason, entriesOf, esReserva, numv, skey, sname } from './rules.js';
 import { openTesEditor, openVisEditor, tesMiniTable } from './seasons.js';
 import { VIS_AVISO, VIS_NOM, visContaminada } from './auras.js';
 import { galeriaFlotante } from './galeria.js';
@@ -59,7 +59,7 @@ function renderSagaSide() {
   const groups = h('ul');
   PJ_GRUPOS.forEach(([k, name, tipos]) => {
     const L = pjs.filter(p => k === 'comp' ? !['Magus', 'Aprendiz', 'Grog'].includes(p.tipo) : tipos.includes(p.tipo));
-    const sub = h('ul', null, L.map(p => h('li', null, h('a', { class: 't-doc t-pj', href: '#pj--' + p._id, 'aria-current': raw === 'pj--' + p._id || raw.startsWith('pj--' + p._id + '--') ? 'page' : null, text: p.nombre }))));
+    const sub = h('ul', null, L.map(p => h('li', null, h('a', { class: 't-doc t-pj', href: '#pj--' + p._id, 'aria-current': raw === 'pj--' + p._id || raw.startsWith('pj--' + p._id + '--') ? 'page' : null, title: esReserva(p) ? 'Grog de reserva: lo puede llevar cualquier jugador' : null, text: p.nombre + (esReserva(p) ? ' · reserva' : '') }))));
     // the characters' own spreadsheets in the saga's archive (Astrid's…) go with the magi
     if (k === 'magi') sd.pj.forEach(d => sub.appendChild(h('li', null, sheetLink(d, raw))));
     if (!sub.children.length) sub.appendChild(h('li', { class: 't-none', text: 'Ninguno' }));
