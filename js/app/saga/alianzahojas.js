@@ -11,8 +11,8 @@
    de la saga, las Ventajas y Trabas elegidas y los Puntos de Construcción. */
 import { ARTS, h, norm, R } from '../base.js';
 import { S, SEASONS } from './state.js';
-import { field, inp, openModal, sel, toast } from './core.js';
-import { calc, canWrite, curSeason, entriesOf, habLevel, numv, pjCar, sagaAura, skey, sname } from './rules.js';
+import { dbWrite, field, inp, localPut, openModal, sel, stamp, toast } from './core.js';
+import { calc, canWrite, curSeason, entriesOf, guessCat, habLevel, newId, numv, pjCar, sagaAura, skey, sname } from './rules.js';
 import { contabilidad, lsd, openTesEditor, tesMiniTable, writeEstado } from './seasons.js';
 import { labCalc, labData } from './laboratory.js';
 import { openCalculoAura } from './aura.js';
@@ -62,6 +62,46 @@ function habDePj(id, nombre) {
   const x = oficio ? c.hab.find(hb => norm(hb.n).includes(oficio)) : null;
   return { pre: numv(pjCar(pj).Presencia), hab: habLevel(c, x ? x.n : nombre), n: pj.nombre || id, deHab: x ? x.n : nombre };
 }
+/* «Hacerle ficha»: the specialist of the census (bought with Build Points, ArM5 pág. 115) as a grog of the saga, from a
+   grog template (first the ones that already have the role's Ability), with the row's name, Presencia and Ability */
+const conHab = (t, habN) => (t.hab || []).some(x => norm(x.n).includes(norm(habN.replace(/^Profesión: /, ''))));
+async function fichaEspecialista(n, habN, r, alCrear) {
+  if (!canWrite()) { toast('Tu perfil no puede escribir en esta saga.'); return; }
+  const m = await import('./plantillas.js');
+  let lista;
+  try { lista = (await (await fetch('data/plantillas.json')).json()).filter(t => t.grupo === 'grog'); } catch (e) { toast('No se pudieron cargar las plantillas.'); return; }
+  const con = lista.filter(t => conHab(t, habN)), sin = lista.filter(t => !conHab(t, habN));
+    const boton = t => h('button', { type: 'button', class: 'btn ghost', title: t ? t.nombre || t.n : 'Un grog en blanco', onclick: () => crear(t) }, t ? t.n + (t.libro ? ' («' + t.libro + '»)' : '') : 'Sin plantilla');
+    const close = openModal('Ficha de grog: ' + n, [
+      h('p', { class: 'fh', text: 'Se crea un grog de la saga con la plantilla que elijas, con el nombre' + (r.n ? ' «' + r.n + '»' : '') + ', la Presencia y ' + habN + ' que hayas puesto en esta fila, y queda puesto como ' + n + '. Después se puede cambiar como cualquier ficha.' }),
+      con.length ? h('p', { class: 'fl', text: 'Con ' + habN.replace(/^Profesión: (.*)$/, 'Profesión ($1)') }) : null,
+      con.length ? h('div', { class: 'actions' }, con.map(boton)) : null,
+      h('p', { class: 'fl', text: 'Otras plantillas de grog' }), h('div', { class: 'actions' }, sin.map(boton).concat([boton(null)]))],
+    [h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
+    async function crear(t) {
+      const d = t ? m.aBorrador(t) : { nombre: '', tipo: 'Grog', activo: true, car: {}, virtudes: [], defectos: [], hab: [], personalidad: [], notas: '', nacimiento: curSeason()[0] - 25 };
+      d.tipo = 'Grog';
+      d.nombre = String(r.n || '').trim() || n;
+      d.concepto = n + (t ? ' (' + t.n + ')' : '');
+      d.car = Object.assign({}, d.car);
+      if (r.pre !== '' && r.pre != null && !isNaN(Number(r.pre))) d.car.Presencia = Number(r.pre);
+      const habSheet = habN.replace(/^Profesión: (.*)$/, 'Profesión ($1)');
+      if (r.hab !== '' && r.hab != null && !isNaN(Number(r.hab))) {
+        const v = Math.max(0, Number(r.hab)), px = 5 * v * (v + 1) / 2;
+        const x = d.hab.find(y => norm(y.n).includes(norm(habN.replace(/^Profesión: /, ''))));
+        if (x) x.base = px; else d.hab.push({ n: habSheet, cat: guessCat(habSheet), esp: '', base: px });
+      } else if (!d.hab.some(y => norm(y.n).includes(norm(habN.replace(/^Profesión: /, ''))))) d.hab.push({ n: habSheet, cat: guessCat(habSheet), esp: '', base: 0 });
+      d.notas = [d.notas || '', n + ' de la alianza, adquirido con Puntos de Construcción (ArM5, pág. 115; «Alianzas», sección 3).'].filter(Boolean).join('\n');
+      d.publicado = S.owner === true;
+      const pid = newId(d.nombre);
+      const ok = await dbWrite(() => S.db.doc('personajes/' + pid).set(stamp(d, true)), 'Ficha de ' + d.nombre + ' creada: guarda los habitantes para dejarlo como ' + n);
+      if (!ok) return;
+      localPut('pj', pid, d);
+      close();
+      alCrear(pid);
+    }
+}
+
 // [{k, n, quien, pre, hab, pts, cuenta}] of the roles that are filled; a person counts in two at most
 function especialistas(hb, disciplina) {
   const e = hb.esp || {}, veces = {}, out = [];
@@ -638,10 +678,18 @@ function editHabitantes(f, guarda) {
     espBox.replaceChildren(...ESP.map(([k, n, habN]) => {
       const r = hb.esp[k] || (hb.esp[k] = {});
       const x = r.pj ? habDePj(r.pj, habN) : null;
-      return h('div', { class: 'fld-row tri' }, [
+      const fila = h('div', { class: 'fld-row tri' }, [
         field(n, sel([['', '— Nadie o a mano —']].concat(pjs.map(id => [id, S.pj[id].nombre])), r.pj || '', v => { r.pj = v; drawEsp(); }, {}), x ? x.n + ': Presencia ' + x.pre + ' + ' + x.deHab + ' ' + x.hab + ' = ' + (x.pre + x.hab) : 'De un personaje de la saga, o a mano'),
         r.pj ? null : field('Nombre', inp(r.n, v => { r.n = v; }, { placeholder: n })),
         r.pj ? null : h('div', { class: 'fld-row' }, [field('Presencia', inp(r.pre, v => { r.pre = v; }, { type: 'number', inputmode: 'numeric', class: 'fa-n' })), field(habN, inp(r.hab, v => { r.hab = v; }, { type: 'number', inputmode: 'numeric', class: 'fa-n' }))])]);
+      if (r.pj || !S.db || !canWrite()) return fila;
+      return h('div', {}, [fila, h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', title: 'Crea su ficha de grog desde una plantilla y lo pone aquí', onclick: () => {
+        fichaEspecialista(n, habN, r, pid => {
+        r.pj = pid;
+        if (!pjs.includes(pid)) pjs.push(pid);
+        drawEsp();
+        });
+      } }, 'Hacerle ficha de grog')])]);
     }).concat(repe ? [h('p', { class: 'note warn', text: 'En «Otros modificadores» hay una fila que parece de un especialista: quítala si lo pones aquí, o contará dos veces.' })] : []));
   };
   drawEsp();
