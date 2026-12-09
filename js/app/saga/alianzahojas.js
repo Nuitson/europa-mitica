@@ -632,17 +632,75 @@ function openGenerar(f, vt, guarda) {
   });
 }
 
-const HOJAS = [['ficha', 'Ficha'], ['habitantes', 'Habitantes'], ['aura', 'Aura'], ['finanzas', 'Finanzas'], ['tesoreria', 'Tesorería']];
+const HOJAS = [['ficha', 'Ficha'], ['habitantes', 'Habitantes'], ['aura', 'Aura'], ['finanzas', 'Finanzas'], ['tesoreria', 'Tesorería'], ['resumen', 'Resumen anual']];
+
+/* ---------- «Resumen anual» («Alianzas», apéndice VI, «Hoja del Resumen Anual»): a year of the covenant, from what the web keeps:
+   its inhabitants, its wealth (the treasury at the start and the end of the year, and its movements), its vis, the events of the
+   chronicle and each character's activity in each season */
+let RES_ANIO = null;
+function viewResumen(content, f, vt) {
+  const [ca] = curSeason();
+  const anios = new Set([ca]);
+  [S.av, S.vis, S.cro, S.tes].forEach(col => Object.values(col || {}).forEach(x => { if (x && numv(x.anio) > 0) anios.add(numv(x.anio)); }));
+  f.tes.hist.forEach(x => { if (numv(x.a) > 0) anios.add(numv(x.a)); });
+  (f.vtHist || []).forEach(x => { if (numv(x.a) > 0) anios.add(numv(x.a)); });
+  const L = [...anios].sort((a, b) => b - a);
+  if (!RES_ANIO || !anios.has(RES_ANIO)) RES_ANIO = ca;
+  const box = h('div');
+  const pick = sel(L.map(a => [String(a), String(a) + (a === ca ? ' (el actual)' : '')]), String(RES_ANIO), v => { RES_ANIO = Number(v); draw(); }, { 'aria-label': 'Año del resumen' });
+  content.appendChild(h('div', { class: 'fld-row' }, [field('Año', pick)]));
+  content.appendChild(box);
+  function draw() {
+    const a = RES_ANIO, out = [];
+    // Habitantes
+    const hab = calcHab(f), sg = n => (n > 0 ? '+' : '') + n;
+    const nacen = f.hab.personas.filter(p => numv(p.nac) === a).map(p => p.n);
+    const cambios = (f.vtHist || []).filter(x => numv(x.a) === a);
+    out.push(h('h3', { text: 'Habitantes' }));
+    out.push(R.stats({ items: [{ l: 'Habitantes', v: String(hab.poblacion), s: 'ahora' }, { l: 'Lealtad Predominante', v: hab.consejo ? sg(hab.pred) : '—', s: hab.consejo ? hab.puntos + ' puntos de lealtad, ahora' : 'sin concilio' }] }));
+    out.push(h('p', { class: 'fh', text: 'Llegadas / Nacimientos: ' + (nacen.length ? nacen.join(', ') : 'nadie nacido en ' + a + ' en el censo') + '. La web guarda la lealtad y el censo como están ahora, no su historia: las partidas y las muertes se apuntan en la crónica.' }));
+    if (cambios.length) out.push(h('p', { class: 'fh', text: 'Ventajas y Trabas: ' + cambios.map(x => (x.q === 'pierde' ? 'pierde ' : 'gana ') + x.n + ' (' + SEASONS[(numv(x.e) || 1) - 1].toLowerCase() + ')').join(' · ') + '.' }));
+    // Riqueza
+    const M = movimientos(f), antes = M.filter(m => numv(m.anio) < a), del = M.filter(m => numv(m.anio) === a);
+    const ini = r2(antes.reduce((t, m) => t + m.libras, 0)), mov = r2(del.reduce((t, m) => t + m.libras, 0));
+    const entra = del.filter(m => m.libras > 0).reduce((t, m) => t + m.libras, 0), sale = del.filter(m => m.libras < 0).reduce((t, m) => t - m.libras, 0);
+    out.push(h('h3', { text: 'Riqueza' }));
+    out.push(R.stats({ items: [{ l: 'Tesorería (inicio de año)', v: libras(ini), s: unidad('libras') }, { l: 'Entradas', v: libras(entra), s: unidad('libras') }, { l: 'Salidas', v: libras(sale), s: unidad('libras') },
+      { l: mov < 0 ? 'Déficit' : 'Superávit', v: libras(Math.abs(mov)), s: unidad('libras') }, { l: 'Tesorería (final de año)', v: libras(ini + mov), s: unidad('libras') }] }));
+    if (del.length) out.push(grid(['Estación', 'Concepto', 'Libras'], del.slice().sort((x, y) => (numv(x.est) || 0) - (numv(y.est) || 0)).map(m => [m.est ? SEASONS[m.est - 1] : '—', m.concepto || m.cat || m.tipo || '', libras(m.libras)])));
+    if (contabilidad() !== 'ninguna' && f.fin.fuentes.length) { const c = calcFin(f, hab, vt || []); out.push(h('p', { class: 'fh', text: 'Las cuentas de la hoja de Finanzas (las de ahora, para un año): ingresos totales ' + num(c.ingresos) + ', gastos totales ' + num(c.total) + ', balance ' + num(c.balance) + ' libras.' })); }
+    // vis
+    const V = {};
+    Object.values(S.vis || {}).filter(x => x && numv(x.anio) === a).forEach(x => Object.entries(x.v || {}).forEach(([art, n]) => { const o = V[art] || (V[art] = [0, 0]); if (numv(n) > 0) o[0] += numv(n); else o[1] -= numv(n); }));
+    out.push(h('h3', { text: 'Vis' }));
+    const artes = ARTS.filter(x => V[x]).concat(Object.keys(V).filter(x => !ARTS.includes(x)));
+    out.push(artes.length ? grid(['Arte', 'Entra', 'Sale'], artes.map(x => [x, String(V[x][0]), String(V[x][1])])) : h('p', { class: 'note', text: 'Sin movimientos de vis en ' + a + '.' }));
+    // Eventos y aventuras
+    const cro = Object.values(S.cro || {}).filter(x => x && numv(x.anio) === a).sort((x, y) => numv(x.est) - numv(y.est));
+    out.push(h('h3', { text: 'Eventos y aventuras' }));
+    out.push(cro.length ? grid(['Estación', 'Notas'], cro.map(x => [SEASONS[(numv(x.est) || 1) - 1], (x.titulo ? x.titulo + (x.texto ? ': ' : '') : '') + String(x.texto || '').slice(0, 300) + (String(x.texto || '').length > 300 ? '…' : '')]))
+      : h('p', { class: 'note' }, ['Sin entradas en la ', h('a', { href: '#cronica', text: 'crónica' }), ' de ' + a + '.']));
+    // Actividades estacionales
+    const pjs = Object.keys(S.pj || {}).map(id => Object.assign({ _id: id }, S.pj[id])).filter(p => p.nombre && [1, 2, 3, 4].some(e => S.av[p._id + '--' + a + '-' + e]))
+      .sort((x, y) => String(x.nombre).localeCompare(String(y.nombre), 'es'));
+    out.push(h('h3', { text: 'Actividades estacionales' }));
+    out.push(pjs.length ? grid(['Personaje'].concat(SEASONS), pjs.map(p => [p.nombre].concat([1, 2, 3, 4].map(e => { const x = S.av[p._id + '--' + a + '-' + e]; return x ? String(x.actividad || x.tipo || '—') : ''; }))))
+      : h('p', { class: 'note', text: 'Nadie tiene estaciones apuntadas en ' + a + '.' }));
+    box.replaceChildren(...out);
+  }
+  draw();
+}
 function viewHoja(tab, content, f, can, vt, guarda) {
   const acts = [];
   if (tab === 'habitantes') { if (can) acts.push(['Editar habitantes', () => editHabitantes(f, guarda)]); }
   if (tab === 'aura') { if (can) { acts.push(['Calcular el año', () => openCalculoAura(f, guarda, sagaAura)]); acts.push(['Editar el aura', () => editAura(f, guarda)]); } }
-  if (can) acts.push(['Generar desde la creación', () => openGenerar(f, vt, guarda)]);
+  if (can && tab !== 'resumen') acts.push(['Generar desde la creación', () => openGenerar(f, vt, guarda)]);
   if (acts.length) content.appendChild(h('div', { class: 'actions' }, acts.map(([t, fn], i) => h('button', { type: 'button', class: i ? 'btn ghost' : 'btn', onclick: fn }, t))));
   if (tab === 'habitantes') viewHabitantes(content, f, can);
   else if (tab === 'aura') viewAura(content, f);
   else if (tab === 'finanzas') viewFinanzas(content, f, vt, guarda);
   else if (tab === 'tesoreria') viewTesoreria(content, f);
+  else if (tab === 'resumen') viewResumen(content, f, vt);
 }
 
 export { movimientos, nivelVida, vidaDePj, calcFin, calcHab, contabilidadSec, generar, HOJAS, hojasDesdeArchivo, limpiaHojas, normalizaHojas, viewHoja };
