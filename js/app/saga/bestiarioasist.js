@@ -59,7 +59,7 @@ function openBestiario(panel) {
    elegido(e). sustituye: something is written in the new creature already */
 /* filtro: 'animal' (solo las bestias) o un reino (solo sus criaturas); sin él, todas */
 function plantillaCriatura(elegido, sustituye, filtro) {
-  const body = [nota((filtro === 'animal' ? 'Bestias' : filtro ? REINOS_LIB.find(r => r[0] === filtro)[1] : 'Criaturas y bestias') + ' del libro básico (cap. XIII). Elige una y se abre la criatura nueva con todo rellenado: cámbiala a tu gusto antes de crearla.')];
+  const body = [nota((filtro === 'animal' ? 'Bestias' : filtro ? REINOS_LIB.find(r => r[0] === filtro)[1] : 'Criaturas y bestias') + ' del libro básico (cap. XIII)' + (!filtro || filtro === 'magica' ? ', y los habitantes de la alianza con Poder Mágico de «Alianzas» (sección 4)' : '') + '. Elige una y se abre la criatura nueva con todo rellenado: cámbiala a tu gusto antes de crearla.')];
   if (sustituye) body.push(h('p', { class: 'warn', text: 'Lo que ya has escrito en la criatura nueva se sustituye por la plantilla.' }));
   const boton = (e, titulo) => h('button', { type: 'button', class: 'btn ghost', title: titulo, onclick: () => { close(); elegido(e); } }, e.nombre);
   REINOS_LIB.filter(([k]) => !filtro || filtro === k).forEach(([k, titulo]) => {
@@ -79,7 +79,7 @@ function detalle(e) {
   partes.push(h('p', { class: 'fh', text: 'Fatiga: ' + (c.fatiga || '—') + '. Heridas con Tamaño ' + sgn(numv(e.tam)) + ': ' + heridasTxt(e.tam) + '.' }));
   if (c.habilidades && c.habilidades.length) partes.push(h('p', null, [h('b', { text: 'Habilidades: ' }), c.habilidades.map(x => x.n + ' ' + x.v + (x.esp ? ' (' + x.esp + ')' : '')).join(', ') + '.']));
   (c.poderes || []).forEach(p => partes.push(h('p', null, [h('b', { text: p.n }), ', ' + p.coste + (Number(p.coste) === 1 ? ' punto' : ' puntos') + ', Ini ' + sgn(numv(p.ini)) + (p.forma ? ', ' + p.forma : '') + ': ' + p.desc])));
-  [['Cualidades, Virtudes y Defectos', c.cualidades], ['Ferocidad', c.ferocidad || ''], ['Rasgos de personalidad', c.rasgos], ['Reputaciones', c.reputaciones], ['Equipo', c.equipo], ['Vis', c.vis], ['Apariencia', c.apariencia]]
+  [['Cualidades, Virtudes y Defectos', c.cualidades], ['Ferocidad', c.ferocidad || ''], ['Rasgos de personalidad', c.rasgos], ['Reputaciones', c.reputaciones], ['Equipo', c.equipo], ['Vis', c.vis], ['Poderes del Vínculo', c.vinculo], ['Apariencia', c.apariencia], ['Notas para su Personalización', c.notas]]
     .filter(x => String(x[1] || '').trim()).forEach(x => partes.push(h('p', null, [h('b', { text: x[0] + ': ' }), x[1]])));
   return h('div', { class: 'cr-det' }, partes);
 }
@@ -95,7 +95,7 @@ function pCriaturas(ctx) {
   root.append(...notas(G.LIBRO.intro), nota('Cada criatura se puede añadir a la saga como ficha de Criatura (y editarla después).'));
   REINOS_LIB.forEach(([k, titulo]) => {
     root.append(h('p', { class: 'fl', text: titulo }), ...notas(REINO_TXT[k] || []));
-    CRIATURAS.filter(e => e.reino === k).forEach(e => root.append(tarjeta(e, ctx, REINO_NOM[k] + ' ' + e.c.poder + ' (' + e.c.forma + ')')));
+    CRIATURAS.filter(e => e.reino === k).forEach(e => root.append(tarjeta(e, ctx, REINO_NOM[k] + ' ' + e.c.poder + ' (' + e.c.forma + ')' + (e.libro ? ' · «' + e.libro + '»' : ''))));
   });
   if (!ctx.can) root.append(nota('Para añadir criaturas hace falta poder escribir en la saga.'));
   return root;
