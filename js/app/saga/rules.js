@@ -369,6 +369,16 @@ function tiempoTxt() {
   return 'La alianza está donde el tiempo no transcurre a la misma velocidad que en el resto de la Europa Mítica (' + (t.tipo === 'expansion' ? 'expansión' : 'contracción') + (String(t.cuanto || '').trim() ? ': ' + String(t.cuanto).trim() : '') + '). '
     + TXT_TIEMPO[t.tipo] + ' Las fuentes de vis dentro de la regio suelen recuperarse según el tiempo mundano.';
 }
+/* the vis sources of Finanzas (fin.visf): est is the season they are collected in (1-4), 0 every season, and Autumn when empty.
+   visAnual: the pawns of a year; visDeEstacion: the ones of season ne (every season: the year's pawns shared out, the odd ones first) */
+function visEst(x) { const e = String(x && x.est != null ? x.est : '').trim(); return e === '0' ? 0 : Math.round(numv(e)) || 3; }
+function visAnual(x) { return Math.max(0, numv(x && x.peones) || 0); }
+function visDeEstacion(x, ne) {
+  const e = visEst(x), p = visAnual(x);
+  if (e === 0) return Math.floor(p / 4) + ((ne - 1) < p % 4 ? 1 : 0);
+  return e === ne ? p : 0;
+}
+function visEstTxt(x) { const e = visEst(x); return e === 0 ? 'Cada estación' : SEASONS[e - 1] || 'Otoño'; }
 /* the covenant's year («Alianzas», p. 7, «Algunos consejos»): what happens in each season, [[spring], [summer], [autumn], [winter]]: the
    ageing rolls at the winter solstice, the yearly Aegis, the council's meetings and the harvest of each vis source (its season in
    Finanzas), and the master's own events (ficha.cal: {aegis: season 1-4, concilio: [seasons], otros: [{n, est}]}) */
@@ -378,9 +388,9 @@ function calendarioAlianza() {
   en(4, 'Tiradas de Envejecimiento (solsticio de invierno)');
   if (c.aegis) en(c.aegis, 'Lanzamiento anual del Aegis de la Alianza' + (String(f.aegis || '').trim() ? ' (' + String(f.aegis).trim() + ')' : ''));
   (Array.isArray(c.concilio) ? c.concilio : []).forEach(e => en(e, 'Reunión del concilio'));
-  ((f.fin || {}).visf || []).forEach(x => en(numv(x.est) || 3, 'Recolección de vis: ' + (x.n || 'fuente') + (x.arte ? ' (' + (numv(x.peones) || 0) + ' peones de ' + x.arte + ')' : '')));
+  ((f.fin || {}).visf || []).forEach(x => [1, 2, 3, 4].forEach(e => { const p = visDeEstacion(x, e); if (visEst(x) === e || visEst(x) === 0) en(e, 'Recolección de vis: ' + (x.n || 'fuente') + (x.arte ? ' (' + p + (p === 1 ? ' peón' : ' peones') + ' de ' + x.arte + ')' : '')); }));
   (Array.isArray(c.otros) ? c.otros : []).forEach(x => en(x && x.est, x && String(x.n || '').trim()));
   return L;
 }
 const TXT_CALENDARIO = 'Sitúa en un calendario todos los eventos que se producen al año. Por ejemplo, podrías anotar las tiradas de Envejecimiento durante el solsticio de invierno, el lanzamiento anual del ritual Aegis de la Alianza, las reuniones del concilio y la recolección de las diferentes fuentes de vis de la alianza.';
-export { calendarioAlianza, TXT_CALENDARIO, ID_TIEMPO, tiempoAlianza, tiempoTxt, fatTrack, habLevel, labBonos, labDe, labTotal, labTxt, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, edadTxt, abCost, abLvl, academic, afXp, artCost, artLvl, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, clone, currentRaw, curSeason, entriesOf, estadoFisico, estadoTxt, formaActiva, formaBlock, formaButtons, formasOf, guessCat, HER, isRitual, magnitude, malusOf, manaArt, manaHab, newId, numv, pjCar, REALM_POW, realmMod, refocusCer, sagaAura, saveHurt, sgn, skey, sname, snext, spellTotal, sprev, traitLevel, vdCards, vdTreeCards, TXT_RESERVA, esReserva };
+export { visAnual, visDeEstacion, visEst, visEstTxt, calendarioAlianza, TXT_CALENDARIO, ID_TIEMPO, tiempoAlianza, tiempoTxt, fatTrack, habLevel, labBonos, labDe, labTotal, labTxt, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, edadTxt, abCost, abLvl, academic, afXp, artCost, artLvl, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, clone, currentRaw, curSeason, entriesOf, estadoFisico, estadoTxt, formaActiva, formaBlock, formaButtons, formasOf, guessCat, HER, isRitual, magnitude, malusOf, manaArt, manaHab, newId, numv, pjCar, REALM_POW, realmMod, refocusCer, sagaAura, saveHurt, sgn, skey, sname, snext, spellTotal, sprev, traitLevel, vdCards, vdTreeCards, TXT_RESERVA, esReserva };

@@ -1,5 +1,5 @@
 /* Pasar de estación: lo que queda pendiente y los movimientos que la web propone sola.
-   - Vis: las fuentes de la hoja de Finanzas (fin.visf) dan sus peones en la estación en que se recogen.
+   - Vis: las fuentes de la hoja de Finanzas (fin.visf) dan sus peones en la estación en que se recogen (o cada estación su parte).
    - Vis: al entrar en el invierno, el pago anual de los servicios a la alianza («El palo y la zanahoria», pestaña Gobierno).
    - Tesorería: al entrar en Primavera se cierra el año anterior con las cuentas de la hoja de Finanzas (ingresos, gastos y ahorro);
      en la contabilidad sencilla es un solo movimiento, y en la detallada uno por ingreso y por gasto, con su categoría.
@@ -7,7 +7,7 @@
 import { ARTS, h } from '../base.js';
 import { S, SEASONS } from './state.js';
 import { dbWrite, localPut, openModal, pjLink, pjsSorted, stamp, toast } from './core.js';
-import { canWrite, numv, snext, sname } from './rules.js';
+import { canWrite, snext, sname, visDeEstacion } from './rules.js';
 import { finDeAlianza } from './alianza.js';
 import { propuestaPago } from './gobierno.js';
 import { contabilidad, writeEstado } from './seasons.js';
@@ -25,8 +25,8 @@ function propuestas(na, ne) {
   if (!fd) return out;
   const hay = (col, key) => Object.values(col === 'vis' ? S.vis : S.tes).some(x => x.auto === key);
   fd.f.fin.visf.forEach((x, i) => {
-    const p = numv(x.peones) || 0, a = ARTS.find(y => y === x.arte);
-    if (!p || !a || (numv(x.est) || 3) !== ne) return;
+    const p = visDeEstacion(x, ne), a = ARTS.find(y => y === x.arte);
+    if (!p || !a) return;
     const key = 'visf-' + i + '-' + na + '-' + ne;
     if (hay('vis', key)) return;
     out.push({ col: 'vis', key: key, txt: (x.n || 'Fuente de vis') + ': ' + p + (p === 1 ? ' peón' : ' peones') + ' de ' + a,

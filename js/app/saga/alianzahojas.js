@@ -12,7 +12,7 @@
 import { ARTS, h, norm, R } from '../base.js';
 import { S, SEASONS } from './state.js';
 import { dbWrite, field, inp, localPut, openModal, sel, stamp, toast } from './core.js';
-import { calc, canWrite, curSeason, entriesOf, guessCat, habLevel, newId, numv, pjCar, sagaAura, skey, sname } from './rules.js';
+import { calc, canWrite, curSeason, entriesOf, guessCat, habLevel, newId, numv, pjCar, sagaAura, skey, sname, visAnual, visDeEstacion, visEst, visEstTxt } from './rules.js';
 import { contabilidad, lsd, openTesEditor, plataCreada, tesMiniTable, writeEstado } from './seasons.js';
 import { labCalc, labData } from './laboratory.js';
 import { openCalculoAura } from './aura.js';
@@ -592,7 +592,7 @@ function viewFinanzas(content, f, vt, guarda) {
   else content.appendChild(h('p', { class: 'note', text: 'Sin fuentes de ingresos. Al crear la alianza tiene una Normal (unas 100 libras al año), que cambian Riquezas, Pobreza y Fuente de Ingresos Extra.' }));
   content.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', onclick: () => openFuentesLibro(f.fin.fuentes.map(x => x.clase).filter(Boolean)) }, 'Las fuentes de ingresos del libro')));
   ed('visf', 'Fuentes de vis');
-  if (f.fin.visf.length) content.appendChild(grid(['Fuente', 'Arte', 'Peones al año', 'Se recoge en'], f.fin.visf.map(x => [x.n, x.arte || '', String(numv(x.peones) || 0), SEASONS[(numv(x.est) || 3) - 1] || 'Otoño']).concat([['Total', '', String(f.fin.visf.reduce((s, x) => s + (numv(x.peones) || 0), 0)), '']]), 'total'));
+  if (f.fin.visf.length) content.appendChild(grid(['Fuente', 'Arte', 'Peones al año', 'Se recoge en'], f.fin.visf.map(x => [x.n, x.arte || '', String(visAnual(x)), visEstTxt(x) + (visEst(x) === 0 ? ' (' + [1, 2, 3, 4].map(e => visDeEstacion(x, e)).join(' + ') + ')' : '')]).concat([['Total', '', String(f.fin.visf.reduce((s, x) => s + visAnual(x), 0)), '']]), 'total'));
   else content.appendChild(h('p', { class: 'note', text: 'Sin fuentes de vis. Si las apuntas aquí, al pasar a la estación en que se recogen la web añade sola el movimiento de vis.' }));
   ed('gastos', 'Gastos anuales');
   content.appendChild(grid(['Gasto', 'Regla', 'Puntos', 'Libras'], c.gastos.map(g => [g[0], g[1], g[2] === '' ? '' : num(g[2]), libras(g[3])]).concat([['Total', '', '', libras(c.bruto)]]), 'total'));
@@ -804,9 +804,10 @@ function editFinanzas(f, guarda, vt, parte) {
       ['clase', 'Clase', { o: [['', '—']].concat(FUENTES_LIBRO.map(x => [x.k, x.n])) }], ['det', 'Detalle'], ['libras', 'Libras', { cls: 'fa-n', n: true }]], () => ({ n: '', tipo: 'Normal', clase: '', libras: 100 }), 'Añadir una fuente'),
     h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', onclick: () => openFuentesLibro(fin.fuentes.map(x => x.clase).filter(Boolean)) }, 'Ver las fuentes de ingresos del libro')),
   ];
+  fin.visf.forEach(x => { x.est = String(visEst(x)); });
   P.visf = [
-    h('p', { class: 'fh', text: 'Cada fuente da sus peones de un Arte al año, en la estación que elijas. Al pasar a esa estación, la web propone el movimiento de vis.' }),
-    tabla(fin.visf, [['n', 'Fuente'], ['arte', 'Arte', { o: [['', '—']].concat(ARTS) }], ['peones', 'Peones al año', { cls: 'fa-n', n: true }], ['est', 'Se recoge en', { o: SEASONS.map((s, i) => [String(i + 1), s]) }]], () => ({ n: '', arte: '', peones: '', est: '3' }), 'Añadir una fuente de vis'),
+    h('p', { class: 'fh', text: 'Cada fuente da sus peones de un Arte al año, en la estación que elijas. Al pasar a esa estación, la web propone el movimiento de vis. Si se recoge cada estación, los peones del año se reparten entre las cuatro (los que sobran, desde la primavera).' }),
+    tabla(fin.visf, [['n', 'Fuente'], ['arte', 'Arte', { o: [['', '—']].concat(ARTS) }], ['peones', 'Peones al año', { cls: 'fa-n', n: true }], ['est', 'Se recoge en', { o: SEASONS.map((s, i) => [String(i + 1), s]).concat([['0', 'Cada estación']]) }]], () => ({ n: '', arte: '', peones: '', est: '3' }), 'Añadir una fuente de vis'),
   ];
   P.gastos = [
     h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: fin.sinInfl ? true : null, onchange: ev => { fin.sinInfl = ev.target.checked; } }), h('span', { text: 'La alianza no sufre inflación (por ejemplo, porque compra y vende por toda Europa, como Semita Errabunda)' })]),
