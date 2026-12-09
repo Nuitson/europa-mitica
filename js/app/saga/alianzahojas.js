@@ -18,7 +18,7 @@ import { labCalc, labData } from './laboratory.js';
 import { openCalculoAura } from './aura.js';
 import { limpiaGob, normalizaGob, viewGobierno } from './gobierno.js';
 import { viewConcilio } from './concilio.js';
-import { FUENTES_INTRO, FUENTES_LIBRO, MEJORAS_MAGICAS_TXT, MEJORAS_TXT, modPorDado, MOD_INGRESOS } from './finanzaslibro.js';
+import { ENUMERUS_TXT, FUENTES_INTRO, FUENTES_LIBRO, MEJORAS_MAGICAS_TXT, MEJORAS_TXT, modPorDado, MOD_INGRESOS } from './finanzaslibro.js';
 import { calcDisciplina, TXT_DISCIPLINA, calcSucesos, editSucesos, filasSucesos, limpiaSucesos, productividad, vistaPuntuacion, vistaSucesos } from './lealtad.js';
 
 /* ---------- the inhabitants */
@@ -234,6 +234,8 @@ function calcFin(f, hc, vt) {
     laboratorios: ['Laboratorios', '1 libra por cada 10 puntos de laboratorios', plab, plab / 10],
     escritura: ['Materiales de escritura', '1 libra por magus, escriba, encuadernador e iluminador', escritura, escritura],
     provisiones: ['Provisiones', '5 libras por cada 10 puntos de habitantes', ph, ph * 0.5],
+    // «La Libra de Enumerus» («Alianzas», pág. 94): every year at least a pound of miscellaneous expenses nobody can account for
+    enumerus: ['Libra de Enumerus', 'Gastos varios que nadie sabe explicar: al menos 1 libra al año', '', fin.enumerus === '' || fin.enumerus == null || !isFinite(Number(fin.enumerus)) ? 1 : Math.max(0, Number(fin.enumerus))],
     salarios: ['Salarios', '2 libras por cada 10 puntos de habitantes' + (fs !== 1 ? ', por ' + num(fs) + ' (los sueldos de la hoja de Habitantes)' : '') + (numv(fin.soldados) ? ', más ' + numv(fin.soldados) + ' por la paga de los soldados' : ''), ph, ph * 0.2 * fs + (numv(fin.soldados) || 0)]
   };
   const varios = fin.varios.filter(v => String(v.n || '').trim() || numv(v.libras)).map(v => [v.n || 'Otros', '', '', numv(v.libras) || 0]);
@@ -304,7 +306,7 @@ function limpiaHojas(f) {
     aura: { area: t(f.aura.area), regio: t(f.aura.regio), hist: f.aura.hist.filter(x => t(x.a)).map(x => fila(x, ['a', 'base', 'act', 'peones', 'mod', 'res', 'pifia', 'lat', 'nota'])) },
     fin: { vida: { magi: n(f.fin.vida.magi), comp: n(f.fin.vida.comp), grogs: n(f.fin.vida.grogs) }, fuentes: f.fin.fuentes.filter(x => t(x.n)).map(x => fila(x, ['n', 'tipo', 'clase', 'det', 'libras', 'anioA', 'anioK', 'anioM'])), visf: f.fin.visf.filter(x => t(x.n) || t(x.arte)).map(x => fila(x, ['n', 'arte', 'peones', 'est'])), labs: f.fin.labs.filter(x => t(x.n) || x.id).map(x => fila(x, ['n', 'id', 'pts', 'uso'])),
       armas: Object.fromEntries(ARMAS.map(([k]) => [k, [0, 1, 2].map(i => numv((f.fin.armas[k] || [])[i]) || 0)])), inflacion: numv(f.fin.inflacion) || 0,
-      escritura: n(f.fin.escritura), soldados: numv(f.fin.soldados) || 0, fortif: n(f.fin.fortif), desastre: numv(f.fin.desastre) || '', modAnio: numv(f.fin.modAnio) || '',
+      escritura: n(f.fin.escritura), enumerus: n(f.fin.enumerus), soldados: numv(f.fin.soldados) || 0, fortif: n(f.fin.fortif), desastre: numv(f.fin.desastre) || '', modAnio: numv(f.fin.modAnio) || '',
       modHist: (Array.isArray(f.fin.modHist) ? f.fin.modHist : []).filter(x => x && numv(x.a)).slice(-200).map(x => fila(x, ['a', 'n', 'k', 'mult', 'solo', 'antes', 'despues'])),
       varios: f.fin.varios.filter(x => t(x.n) || numv(x.libras)).map(x => fila(x, ['n', 'libras'])), ahorro: f.fin.ahorro.filter(x => t(x.n) || numv(x.v)).map(x => fila(x, ['n', 'tipo', 'v', 'cat'])) },
     tes: { hist: f.tes.hist.filter(x => t(x.n) || numv(x.libras)).map(x => fila(x, ['n', 'libras', 'a'])) },
@@ -771,6 +773,8 @@ function editFinanzas(f, guarda, vt, parte) {
     h('div', { class: 'fld-row tri' }, [field('Inflación (libras)', inp(fin.inflacion, v => { fin.inflacion = v; }, { type: 'number', step: 'any' })),
       field('Materiales de escritura', inp(fin.escritura, v => { fin.escritura = v; }, { type: 'number', placeholder: String(c.escrAuto) }), 'Magi y especialistas de libros (vacío: los magi con Don)'),
       field('Paga de los soldados (libras)', inp(fin.soldados, v => { fin.soldados = v; }, { type: 'number', step: 'any' }), '1 por cada penique diario por soldado')]),
+    field('Libra de Enumerus (libras)', inp(fin.enumerus, v => { fin.enumerus = v; }, { type: 'number', step: 'any', min: '0', placeholder: '1' }), 'Vacío: 1. Más si la alianza está maldita o tiene una gestión incompetente o fraudulenta.'),
+    h('details', {}, [h('summary', { text: 'La Libra de Enumerus («Alianzas», pág. 94)' })].concat(ENUMERUS_TXT.map(t => h('p', { class: 'fh', text: t })))),
     field('Edificios: Ventajas de Fortificaciones (libras)', inp(fin.fortif, v => { fin.fortif = v; }, { type: 'number', placeholder: String(c.fortAuto) }), 'Vacío: 2 por cada Ventaja Menor y 5 por cada Mayor de Fortificaciones elegidas'),
     h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Otros gastos (diezmos, deudas, impuestos…)' }), tabla(fin.varios, [['n', 'Concepto'], ['libras', 'Libras', { cls: 'fa-n', n: true }]], () => ({ n: '', libras: '' }), 'Añadir un gasto')]),
   ];
