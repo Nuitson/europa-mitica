@@ -235,7 +235,7 @@ function pjCriaturaPoderes(content, pj0, id) {
         saveHurt(id, { reserva: r - coste }); destello(usa, 'hechizo'); setTimeout(dib, 350);
         toast(p.n + ': gasta ' + coste + ' (le quedan ' + (r - coste) + '). Penetración ' + fmt(pen) + '.');
       });
-      const datos = [P.tipo, P.coste ? 'Coste: ' + P.coste : coste + (coste === 1 ? ' punto' : ' puntos'), 'Ini ' + (/^n\/?a$/i.test(String(p.ini == null ? '' : p.ini).trim()) ? 'n/a' : sgn(numv(p.ini))), p.forma, poder > 0 ? 'Penetración ' + fmt(pen) : ''].filter(Boolean).join(' · ');
+      const datos = [P.tipo, P.coste ? 'Coste: ' + P.coste : !coste && String(p.coste || '').trim() && String(p.coste).trim() !== '0' ? String(p.coste).trim() + ' puntos' : coste + (coste === 1 ? ' punto' : ' puntos'), 'Ini ' + (/^n\/?a$/i.test(String(p.ini == null ? '' : p.ini).trim()) ? 'n/a' : sgn(numv(p.ini))), p.forma, poder > 0 ? 'Penetración ' + fmt(pen) : ''].filter(Boolean).join(' · ');
       const ado = [P.alc ? 'Alcance ' + P.alc : '', P.dur ? 'Duración ' + P.dur : '', P.obj ? 'Objetivo ' + P.obj : '', P.dis].filter(Boolean).join(' · ');
       const corto = resumenDe(P.que), entero = P.resto || P.que;
       lista.appendChild(h('li', { class: 'cr-pod' }, [

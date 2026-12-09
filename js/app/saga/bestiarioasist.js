@@ -21,6 +21,8 @@ const ABR = { Inteligencia: 'Ast', Percepción: 'Per', Presencia: 'Pre', Comunic
 const REINO_NOM = { magica: 'Poder Mágico', divina: 'Poder Divino', feerica: 'Poder Feérico', infernal: 'Poder Infernal' };
 const num = (label, val, on, attrs) => h('label', { class: 'fh' }, [label + ' ', inp(val == null ? '' : String(val), on, Object.assign({ type: 'number', inputmode: 'numeric', style: 'width:5.5em', 'aria-label': label }, attrs || {}))]);
 const dato = v => (v == null || v === 'n/a' ? 'n/a' : sgn(numv(v)));
+/* «Poder Mágico 22 (Animal)», or none (the animals touched by Warping) */
+const poderTxt = e => e.c.poder ? 'Poder Mágico ' + e.c.poder + (e.c.forma ? ' (' + e.c.forma + ')' : '') : 'Sin Poder Mágico';
 const carTxt = (car, animal) => CHARS.map(k => (k === 'Inteligencia' && animal ? 'Ast' : ABR[k]) + ' ' + sgn(numv((car || {})[k]))).join(', ');
 const ataqueTxt = a => a.n + ': Ini ' + dato(a.ini) + ', Ataq ' + dato(a.ata) + ', Def ' + dato(a.def) + ', Daño ' + dato(a.dan);
 
@@ -71,7 +73,7 @@ function plantillaCriatura(elegido, sustituye, filtro) {
     const l = CRIATURAS.filter(e => e.reino === k);
     if (l.length) body.push(h('h4', { text: titulo }), h('div', { class: 'actions' }, l.map(e => boton(e, REINO_NOM[k] + ' ' + e.c.poder + (e.c.forma ? ' (' + e.c.forma + ')' : '')))));
   });
-  if (!filtro || filtro === 'magica') body.push(h('h4', { text: 'De «Reinos de Poder: La Magia»' }), h('div', { class: 'actions' }, MAGIA.map(e => boton(e, 'Poder Mágico ' + e.c.poder + (e.c.forma ? ' (' + e.c.forma + ')' : '') + ' · p. ' + e.pag))));
+  if (!filtro || filtro === 'magica') body.push(h('h4', { text: 'De «Reinos de Poder: La Magia»' }), h('div', { class: 'actions' }, MAGIA.map(e => boton(e, poderTxt(e) + ' · p. ' + e.pag))));
   if (!filtro || filtro === 'animal') body.push(h('h4', { text: 'Bestias' }), h('div', { class: 'actions' }, ANIMALES.map(e => boton(e, e.lat + ' · Tamaño ' + sgn(e.tam)))));
   const close = openModal('Empezar desde una plantilla', body, [h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
 }
@@ -137,7 +139,7 @@ function pMagia(ctx) {
     const l = MAGIA.filter(e => e.sec === k);
     if (!l.length) return;
     root.append(h('p', { class: 'fl', text: titulo }), nota(txt));
-    l.forEach(e => root.append(tarjeta(e, ctx, 'Poder Mágico ' + e.c.poder + (e.c.forma ? ' (' + e.c.forma + ')' : '') + ' · p. ' + e.pag)));
+    l.forEach(e => root.append(tarjeta(e, ctx, poderTxt(e) + ' · p. ' + e.pag)));
   });
   if (!ctx.can) root.append(nota('Para añadirlas hace falta poder escribir en la saga.'));
   else if (!ctx.master) root.append(nota('Solo el máster de la saga puede añadirlas como PNJ.'));
