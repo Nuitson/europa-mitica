@@ -350,4 +350,20 @@ function traitLevel(c, name) {
   return hb ? { lv: abLvl(hb.xp), xp: hb.xp } : { lv: 0, xp: 0, nuevo: true };
 }
 
-export { fatTrack, habLevel, labBonos, labDe, labTotal, labTxt, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, edadTxt, abCost, abLvl, academic, afXp, artCost, artLvl, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, clone, currentRaw, curSeason, entriesOf, estadoFisico, estadoTxt, formaActiva, formaBlock, formaButtons, formasOf, guessCat, HER, isRitual, magnitude, malusOf, manaArt, manaHab, newId, numv, pjCar, REALM_POW, realmMod, refocusCer, sagaAura, saveHurt, sgn, skey, sname, snext, spellTotal, sprev, traitLevel, vdCards, vdTreeCards };
+/* the covenant's own flow of time (Boon Expansión o Contracción Temporal, «Alianzas», p. 11): {tipo: 'expansion' | 'contraccion', cuanto}
+   from its sheet, or null; and what the book says of it, to show where time is counted (seasons, ageing) */
+const ID_TIEMPO = 'expansion-o-contraccion-temporal-v3';
+function tiempoAlianza() {
+  const f = S.estado && S.estado.ficha, t = f && f.tiempo;
+  return t && (t.tipo === 'expansion' || t.tipo === 'contraccion') && (f.vt || []).some(p => p && p.id === ID_TIEMPO) ? t : null;
+}
+const TXT_TIEMPO = {
+  expansion: 'La expansión del tiempo alarga la vida de los magi desde el punto de vista de los extranjeros, pero en comparación con los que viven a un ritmo normal de tiempo, se desarrollan más lentamente.',
+  contraccion: 'La contracción temporal permite que los habitantes estudien más rápido y puedan desarrollar la alianza a más velocidad que el resto de la Europa Mítica, aunque para los extranjeros envejecen rápidamente.' };
+function tiempoTxt() {
+  const t = tiempoAlianza();
+  if (!t) return '';
+  return 'La alianza está donde el tiempo no transcurre a la misma velocidad que en el resto de la Europa Mítica (' + (t.tipo === 'expansion' ? 'expansión' : 'contracción') + (String(t.cuanto || '').trim() ? ': ' + String(t.cuanto).trim() : '') + '). '
+    + TXT_TIEMPO[t.tipo] + ' Las fuentes de vis dentro de la regio suelen recuperarse según el tiempo mundano.';
+}
+export { ID_TIEMPO, tiempoAlianza, tiempoTxt, fatTrack, habLevel, labBonos, labDe, labTotal, labTxt, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, edadTxt, abCost, abLvl, academic, afXp, artCost, artLvl, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, clone, currentRaw, curSeason, entriesOf, estadoFisico, estadoTxt, formaActiva, formaBlock, formaButtons, formasOf, guessCat, HER, isRitual, magnitude, malusOf, manaArt, manaHab, newId, numv, pjCar, REALM_POW, realmMod, refocusCer, sagaAura, saveHurt, sgn, skey, sname, snext, spellTotal, sprev, traitLevel, vdCards, vdTreeCards };

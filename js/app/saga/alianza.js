@@ -9,7 +9,7 @@ import { page } from '../views.js';
 import { coordsDe, coordsTxt } from '../astro.js';
 import { S, SEASONS } from './state.js';
 import { confirmButton, datalist, dbWrite, field, inp, localPut, openModal, sagaChanged, sagaCrumbs, sel, stamp, statusNote, toast } from './core.js';
-import { canWrite, curSeason, numv, sagaAura, sname } from './rules.js';
+import { canWrite, curSeason, ID_TIEMPO, numv, sagaAura, sname, tiempoAlianza } from './rules.js';
 import { writeEstado } from './seasons.js';
 import { fichaArchivo, sagaCov, sagaTrib, TRIBUNALES, tribName, tribTitle } from './covenant.js';
 import { calcFin, calcHab, generar, HOJAS, movimientos, nivelVida, hojasDesdeArchivo, limpiaHojas, normalizaHojas, viewHoja } from './alianzahojas.js';
@@ -97,7 +97,7 @@ const REGLAS = [
 /* ---------- the sheet: saga/estado → ficha (v: 2) */
 /* enJuego: the year the covenant's first change in play happened (from then on its Boons and Hooks need not balance); vtHist: those
    changes, [{a: year, e: season 1-4, q: 'gana'|'pierde', n: name, tipo, valor, nota}] */
-const vacia = () => ({ v: 2, lugar: '', coords: '', mapa: '', fundada: '', estacion: '', aegis: '', notas: '', poder: '', presupuesto: '', vt: [], reputaciones: [], tierras: [], pc: [], enJuego: '', vtHist: [] });
+const vacia = () => ({ v: 2, lugar: '', coords: '', mapa: '', fundada: '', estacion: '', aegis: '', notas: '', poder: '', presupuesto: '', vt: [], reputaciones: [], tierras: [], pc: [], enJuego: '', vtHist: [], tiempo: null });
 const TXT_EN_JUEGO = 'Lo que sucede en el juego puede hacer que la alianza consiga Ventajas o Trabas. Si se gana una Ventaja, la alianza tiene que ganar una Traba como respuesta a su cambio de fortuna. Si por el contrario pierden una Ventaja, los personajes deberían tener las suficientes oportunidades en sus relatos para volver a conseguirla (por lo tanto, acaba convirtiéndose en una Traba). Las Trabas se pueden ganar y perder como parte del desarrollo normal de la saga, aunque es verdad que no todas las Trabas se pueden perder; por lo general, la resolución de una Traba lleva asociados varios relatos.';
 const ent = p => (p && p.id && DAT && DAT.byId.get(p.id)) || null;
 const tipoDe = p => p.tipo || (ent(p) || {}).tipo || 'Ventaja';
@@ -269,6 +269,7 @@ function limpia(f) {
       return o;
     }).filter(o => o && (o.id || o.n || o.oculta)),
     enJuego: parseInt(f.enJuego, 10) || '',
+    tiempo: f.tiempo && (f.tiempo.tipo === 'expansion' || f.tiempo.tipo === 'contraccion') ? Object.assign({ tipo: f.tiempo.tipo }, t(f.tiempo.cuanto) ? { cuanto: t(f.tiempo.cuanto) } : {}) : null,
     vtHist: f.vtHist.filter(x => x && t(x.n)).map(x => Object.assign({ a: parseInt(x.a, 10) || '', e: Math.min(4, Math.max(1, parseInt(x.e, 10) || 1)), q: x.q === 'pierde' ? 'pierde' : 'gana', n: t(x.n), tipo: x.tipo === 'Traba' ? 'Traba' : 'Ventaja', valor: x.valor === 'Mayor' ? 'Mayor' : 'Menor' }, t(x.nota) ? { nota: t(x.nota) } : {})),
     reputaciones: f.reputaciones.map(r => r.map(t)).filter(r => r[0]),
     tierras: f.tierras.map(r => r.map(t)).filter(r => r[0]),
@@ -435,7 +436,8 @@ function viewFicha(tab) {
   const dl = [['Año actual', sname(a, e)], ['Fundada', f.fundada ? String(f.fundada) : ''], ['Lugar', f.lugar || mapa ? [f.lugar || '', f.lugar && mapa ? ' · ' : '', mapa] : ''],
     ['Coordenadas', co ? coordsTxt(co) : ''], ['Tribunal', tribName(sagaTrib()).replace(/^(el|los) /, '')],
     ['Condiciones de vida', 'Magi ' + sg(vida.magi.mod) + ' · Compañeros ' + sg(vida.comp.mod) + ' · Grogs ' + sg(vida.grogs.mod)],
-    ['Lealtad predominante', hab.consejo ? sg(hab.pred) : ''], ['Reputaciones', f.reputaciones.map(r => (Array.isArray(r) ? r.join(' ') : String(r))).join(' · ')]].filter(x => Array.isArray(x[1]) || String(x[1]).trim());
+    ['Lealtad predominante', hab.consejo ? sg(hab.pred) : ''],
+    ['Tiempo', tiempoAlianza() ? (tiempoAlianza().tipo === 'expansion' ? 'Expansión temporal' : 'Contracción temporal') + (tiempoAlianza().cuanto ? ': ' + tiempoAlianza().cuanto : '') : ''], ['Reputaciones', f.reputaciones.map(r => (Array.isArray(r) ? r.join(' ') : String(r))).join(' · ')]].filter(x => Array.isArray(x[1]) || String(x[1]).trim());
   content.appendChild(h('div', { class: 'hoja-head aura-glow', style: '--aura:' + Math.max(0, Math.min(10, sagaAura())) }, [
     h('div', { class: 'hoja-mods' }, [big('Aura', 'Mágica ' + sagaAura()), big('Regio', f.aura.regio || '—'), big('Aegis', f.aegis || '—')]),
     h('dl', { class: 'hoja-dl' }, [].concat(...dl.map(([x, v]) => [h('dt', { class: 'lab', text: x }), Array.isArray(v) ? h('dd', null, v.filter(Boolean)) : h('dd', { text: v })])))]));
@@ -556,9 +558,13 @@ async function openDatos() {
     h('div', { class: 'fld-row' }, [field('Aegis de la Alianza', inp(f.aegis, v => { f.aegis = v; }, { placeholder: 'Nivel 40' })),
       field('Enlace de Google Maps (opcional)', inp(f.mapa, v => { f.mapa = v; }, { placeholder: 'https://maps.app.goo.gl/…', maxlength: '300', autocomplete: 'off' }),
         'El que da Google Maps al compartir el sitio. En la ficha sale «Ver en Google Maps».')]),
+    f.vt.some(p => p.id === ID_TIEMPO) ? h('div', { class: 'fld-row' }, [
+      field('El tiempo en la alianza', sel([['', '— Sin decir —'], ['expansion', 'Expansión: pasa más despacio'], ['contraccion', 'Contracción: pasa más deprisa']], (f.tiempo || {}).tipo || '', v => { f.tiempo = v ? Object.assign({}, f.tiempo, { tipo: v }) : null; })),
+      field('Cuánto', inp((f.tiempo || {}).cuanto || '', v => { if (f.tiempo) f.tiempo.cuanto = v; }, { placeholder: 'Un año dentro es la séptima parte de uno fuera…', maxlength: '120' }),
+        'Expansión o Contracción Temporal: la estación y el envejecimiento lo recuerdan.')]) : null,
     grupo('Reputaciones', 'reputaciones', [['Reputación', 'Hechiceros…'], ['Nivel', '1', 'fa-n']], 'Añadir una reputación'),
     grupo('Tierras y posesiones', 'tierras', [['Tierra', 'Valle de Ordesa…'], ['Área', '4,5 km²', 'fa-m'], ['Habitantes', '70', 'fa-n'], ['Notas', 'Notas']], 'Añadir una tierra'),
-    field('Notas', h('textarea', { rows: 5, oninput: ev => { f.notas = ev.target.value; } }, f.notas || ''), 'Su historia, sus vecinos… Una línea en blanco separa los párrafos.')];
+    field('Notas', h('textarea', { rows: 5, oninput: ev => { f.notas = ev.target.value; } }, f.notas || ''), 'Su historia, sus vecinos… Una línea en blanco separa los párrafos.')].filter(Boolean);
   const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
   const close = openModal('Ficha de ' + sagaCov().n, body, [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close.ask() }, 'Cancelar')], guardiaDe(f0, () => [f, d]));
   save.addEventListener('click', async () => {
