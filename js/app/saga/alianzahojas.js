@@ -18,7 +18,7 @@ import { labCalc, labData } from './laboratory.js';
 import { openCalculoAura } from './aura.js';
 import { limpiaGob, normalizaGob, viewGobierno } from './gobierno.js';
 import { viewConcilio } from './concilio.js';
-import { EMERGENCIA_TXT, ENUMERUS_TXT, FUENTES_INTRO, NIVEL_BAJO_TXT, FUENTES_LIBRO, IDEAS_RIQUEZA, INFLACION_TXT, PLATA_TXT, MEJORAS_MAGICAS_TXT, MEJORAS_TXT, modPorDado, MOD_INGRESOS } from './finanzaslibro.js';
+import { EMERGENCIA_TXT, ENUMERUS_TXT, FUENTES_INTRO, MAGIA_AHORRO_TXT, NIVEL_BAJO_TXT, FUENTES_LIBRO, IDEAS_RIQUEZA, INFLACION_TXT, PLATA_TXT, MEJORAS_MAGICAS_TXT, MEJORAS_TXT, modPorDado, MOD_INGRESOS } from './finanzaslibro.js';
 import { calcDisciplina, TXT_DISCIPLINA, calcSucesos, editSucesos, filasSucesos, limpiaSucesos, productividad, vistaPuntuacion, vistaSucesos } from './lealtad.js';
 
 /* ---------- the inhabitants */
@@ -138,8 +138,11 @@ function calcHab(f) {
   });
   const base1 = PTS_TABLA[tablaDe(f)].otro[0];
   const p1 = ph - por.jornaleros.pts - por.sirvientes.pts - por.transportistas.pts;
-  const sirvReq = Math.ceil(Math.max(0, p1) * 2 / 10);
-  const transReq = Math.ceil(Math.max(0, p1 + sirvReq * base1 - 2 * por.jornaleros.n) / 10);
+  // enchanted items doing the servants' or carters' work: each magnitude of their effect does for one («Alianzas», pág. 93)
+  const objMag = k => (Array.isArray(hb.objSirv) ? hb.objSirv : []).filter(o => (o.para || 'sirvientes') === k).reduce((t, o) => t + Math.max(0, Math.floor(numv(o.mag))), 0);
+  const sirvObj = objMag('sirvientes'), transObj = objMag('transportistas');
+  const sirvReq = Math.max(0, Math.ceil(Math.max(0, p1) * 2 / 10) - sirvObj);
+  const transReq = Math.max(0, Math.ceil(Math.max(0, p1 + sirvReq * base1 - 2 * por.jornaleros.n) / 10) - transObj);
   const consejo = hb.personas.filter(p => p.g === 'consejo');
   const mods = consejo.map(p => (p.lm === '' || p.lm == null || !isFinite(Number(p.lm)) ? donMod(p.don) : Number(p.lm)));
   const base = mods.length ? Math.floor(mods.reduce((s, x) => s + x, 0) / mods.length) : 0;
@@ -157,7 +160,7 @@ function calcHab(f) {
   const esp = especialistas(hb), espPts = esp.filter(x => x.cuenta).reduce((s, x) => s + x.pts, 0);
   const suc = calcSucesos(hb);
   const puntos = base + modPts(m, 'cv') + modPts(m, 'equipo') + modPts(m, 'finanzas') + pension + espPts + familiaridad + otros + suc.total;
-  return { por: por, ph: ph, poblacion: hb.personas.length - por.animales.n, hombres: hombres, mujeres: mujeres, fecundas: fecundas, sirvReq: sirvReq, transReq: transReq, grogReq: consejo.length,
+  return { por: por, ph: ph, poblacion: hb.personas.length - por.animales.n, hombres: hombres, mujeres: mujeres, fecundas: fecundas, sirvReq: sirvReq, transReq: transReq, sirvObj: sirvObj, transObj: transObj, grogReq: consejo.length,
     disc: hb.disc && hb.disc.on ? (d => Object.assign(d, { pred: puntuacion(d.puntos) }))(calcDisciplina(hb, especialistas(hb, true))) : null,
     base: base, familiaridad: familiaridad, llegados: llegados.length, gente: gente.length, otros: otros, pension: pension, esp: esp, espPts: espPts, puntos: puntos, pred: puntuacion(puntos), consejo: consejo.length };
 }
@@ -307,6 +310,7 @@ function limpiaHojas(f) {
       mods: { cv: numv(f.hab.mods.cv) || 0, equipo: numv(f.hab.mods.equipo) || 0, finanzas: numv(f.hab.mods.finanzas) || 0, pension: !!f.hab.mods.pension,
         parte: Object.fromEntries(['cv', 'equipo', 'finanzas'].map(k => [k, parteDe(f.hab.mods, k)]).filter(([, v]) => v !== 1)), otros: (f.hab.mods.otros || []).filter(o => t(o.n) || numv(o.pts)).map(o => ({ n: t(o.n), pts: numv(o.pts) || 0 })) },
       esp: Object.fromEntries(ESP.map(([k]) => [k, fila(f.hab.esp[k] || {}, ['pj', 'n', 'pre', 'hab'])]).filter(([, v]) => Object.keys(v).length)),
+      objSirv: (Array.isArray(f.hab.objSirv) ? f.hab.objSirv : []).filter(o => t(o.n) || numv(o.mag)).map(o => ({ n: t(o.n) || 'Objeto encantado', mag: Math.max(0, Math.floor(numv(o.mag))), para: o.para === 'transportistas' ? 'transportistas' : 'sirvientes' })),
       natalidad: t(f.hab.natalidad), ...limpiaSucesos(f.hab) },
     aura: { area: t(f.aura.area), regio: t(f.aura.regio), hist: f.aura.hist.filter(x => t(x.a)).map(x => fila(x, ['a', 'base', 'act', 'peones', 'mod', 'res', 'pifia', 'lat', 'nota'])) },
     fin: { vida: { magi: n(f.fin.vida.magi), comp: n(f.fin.vida.comp), grogs: n(f.fin.vida.grogs) }, fuentes: f.fin.fuentes.filter(x => t(x.n)).map(x => fila(x, ['n', 'tipo', 'clase', 'det', 'libras', 'anioA', 'anioK', 'anioM'])), visf: f.fin.visf.filter(x => t(x.n) || t(x.arte)).map(x => fila(x, ['n', 'arte', 'peones', 'est'])), labs: f.fin.labs.filter(x => t(x.n) || x.id).map(x => fila(x, ['n', 'id', 'pts', 'uso'])),
@@ -477,7 +481,7 @@ function viewHabitantes(content, f, can, editar) {
     return;
   }
   content.appendChild(R.stats({ items: [{ l: 'Población', v: String(c.poblacion) }, { l: 'Hombres', v: String(c.hombres) }, { l: 'Mujeres', v: String(c.mujeres), s: 'fecundas (15-40): ' + c.fecundas },
-    { l: 'Puntos de habitantes', v: String(c.ph) }, { l: 'Grogs de partida', v: String(c.grogReq), s: 'tiene ' + c.por.turba.n }, { l: 'Sirvientes requeridos', v: String(c.sirvReq), s: 'tiene ' + c.por.sirvientes.n }, { l: 'Transportistas requeridos', v: String(c.transReq), s: 'tiene ' + c.por.transportistas.n }] }));
+    { l: 'Puntos de habitantes', v: String(c.ph) }, { l: 'Grogs de partida', v: String(c.grogReq), s: 'tiene ' + c.por.turba.n }, { l: 'Sirvientes requeridos', v: String(c.sirvReq), s: 'tiene ' + c.por.sirvientes.n + (c.sirvObj ? '; ' + c.sirvObj + ' menos por objetos' : '') }, { l: 'Transportistas requeridos', v: String(c.transReq), s: 'tiene ' + c.por.transportistas.n + (c.transObj ? '; ' + c.transObj + ' menos por objetos' : '') }] }));
   const faltan = [c.grogReq > c.por.turba.n ? 'faltan ' + (c.grogReq - c.por.turba.n) + ' grogs (uno por magus en la turba, como al fundar la alianza)' : '', c.sirvReq > c.por.sirvientes.n ? 'faltan ' + (c.sirvReq - c.por.sirvientes.n) + ' sirvientes' : '', c.transReq > c.por.transportistas.n ? 'faltan ' + (c.transReq - c.por.transportistas.n) + ' transportistas' : ''].filter(Boolean);
   if (faltan.length) content.appendChild(h('p', { class: 'note warn', text: 'Para los puntos de habitantes que tiene, ' + faltan.join(' y ') + ' (Alianzas, sección 4).' }));
   const comp = GRUPOS.filter(([g]) => c.por[g].n).map(([g, n]) => [n, String(c.por[g].n), String(c.por[g].pts)]);
@@ -502,6 +506,7 @@ function viewHabitantes(content, f, can, editar) {
     + ', otro habitante ' + T.otro[0] + ', caballo 1; los que se mantienen solos y los trabajadores de las fuentes de ingresos no cuentan. Una cifra escrita en el censo manda sobre la tabla.' + (hb.natalidad ? ' Natalidad: ' + hb.natalidad + '.' : '') }));
   content.appendChild(h('h3', { text: 'Censo' }));
   if (hb.personas.some(p => p.obj)) content.appendChild(h('p', { class: 'fh', text: TXT_OBJ }));
+  if (Array.isArray(hb.objSirv) && hb.objSirv.length) content.appendChild(h('p', { class: 'fh', text: 'Objetos que hacen de sirvientes o transportistas («Alianzas», pág. 93; cada magnitud de su efecto vale por uno): ' + hb.objSirv.map(o => (o.n || 'Objeto') + ' (' + numv(o.mag) + (numv(o.mag) === 1 ? ' magnitud' : ' magnitudes') + ', ' + (o.para === 'transportistas' ? 'transportistas' : 'sirvientes') + ')').join('; ') + '.' }));
   if (hb.personas.some(p => nvDe(p))) content.appendChild(h('p', { class: 'note warn', text: 'Hay magi o compañeros que viven peor para ahorrar («Alianzas», pág. 87): ' + NIVEL_BAJO_TXT }));
   GRUPOS.forEach(([g, n]) => {
     const L = hb.personas.filter(p => p.g === g);
@@ -679,7 +684,7 @@ function modal(titulo, body, guardar) {
   return close;
 }
 const GEN = [['', '—'], 'Hombre', 'Mujer'];
-const TXT_OBJ = 'Una tarea con «lo hace un objeto encantado» la hace un objeto de la armería en lugar de un habitante (como los de «Alianzas», págs. 71–75). Es solo una nota: los puntos de habitante, la lealtad y las cuentas no cambian; si ya no hace falta esa persona, quítala del censo.';
+const TXT_OBJ = 'Una tarea con «lo hace un objeto encantado» la hace un objeto de la armería en lugar de un habitante (como los de «Alianzas», págs. 71–75). Es solo una nota: los puntos de habitante, la lealtad y las cuentas no cambian; si ya no hace falta esa persona, quítala del censo. Un objeto que hace de sirviente o transportista se apunta en «Objetos que hacen de sirvientes o transportistas», y baja cuántos hacen falta.';
 // [value, label] of the armería's enchanted items, and the ones the rows already name
 function objetosArmeria(L) {
   const ns = Object.keys(S.arm || {}).map(id => S.arm[id]).filter(a => a && a.n && (a.tipo === 'Objeto mágico' || numv(a.nivel) > 0)).map(a => String(a.n));
@@ -717,6 +722,15 @@ function editHabitantes(f, guarda) {
   if (!hb.esp || typeof hb.esp !== 'object') hb.esp = {};
   if (!hb.disc || typeof hb.disc !== 'object') hb.disc = { on: false, otros: [] };
   if (!Array.isArray(hb.disc.otros)) hb.disc.otros = [];
+  if (!Array.isArray(hb.objSirv)) hb.objSirv = [];
+  const objBox = h('div');
+  const drawObj = () => {
+    const arm = Object.keys(S.arm || {}).map(id => S.arm[id]).filter(a => a && a.n && (a.tipo === 'Objeto mágico' || numv(a.nivel) > 0)).sort((a, b) => String(a.n).localeCompare(String(b.n), 'es'));
+    const aSel = arm.length ? sel([['', 'Uno de la armería…']].concat(arm.map((a, i) => [String(i), a.n + (numv(a.nivel) ? ' (nivel ' + numv(a.nivel) + ')' : '')])), '', () => {}, { 'aria-label': 'Objeto de la armería' }) : null;
+    objBox.replaceChildren(tabla(hb.objSirv, [['n', 'Objeto'], ['mag', 'Magnitudes', { cls: 'fa-n', n: true, ph: 'nivel/5' }], ['para', 'Hace de', { o: [['sirvientes', 'Sirvientes'], ['transportistas', 'Transportistas']] }]], () => ({ n: '', mag: '', para: 'sirvientes' }), 'Añadir un objeto'),
+      aSel ? h('div', { class: 'actions' }, [aSel, h('button', { type: 'button', class: 'btn ghost', onclick: () => { const a = arm[Number(aSel.value)]; if (!aSel.value || !a) { toast('Elige primero el objeto.'); return; } hb.objSirv.push({ n: a.n, mag: Math.ceil(numv(a.nivel) / 5) || 1, para: 'sirvientes' }); drawObj(); } }, 'Añadirlo')]) : null);
+  };
+  drawObj();
   const espBox = h('div');
   const pjs = Object.keys(S.pj || {}).filter(id => S.pj[id] && S.pj[id].nombre && S.pj[id].activo !== false).sort((a, b) => String(S.pj[a].nombre).localeCompare(String(S.pj[b].nombre), 'es'));
   const drawEsp = () => {
@@ -749,6 +763,10 @@ function editHabitantes(f, guarda) {
     h('div', { class: 'fld-row tri' }, [['cv', 'Condiciones de vida'], ['equipo', 'Equipo'], ['finanzas', 'Dinero']].map(([k, n]) => field(n + ': afecta a', sel(PARTES, String(parteDe(m, k)).replace(/^(0\.\d{4})\d*$/, '$1'), v => { m.parte[k] = Number(v); })))),
     h('p', { class: 'fh', text: TXT_PARTE }),
     h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: m.pension ? true : null, onchange: ev => { m.pension = ev.target.checked; } }), h('span', { text: 'La alianza paga una pensión a los retirados (la mitad del Salario hasta su fallecimiento; es acumulativo con otros bonos producidos por altos salarios): +10' })]),
+    h('h3', { text: 'Objetos que hacen de sirvientes o transportistas' }),
+    h('p', { class: 'fh', text: 'Cada magnitud del efecto de un objeto encantado que hace el trabajo de los sirvientes o los transportistas vale por uno de ellos, y baja los que hacen falta (Semita Errabunda: dos escobas de nivel 10 que limpian y ordenan, cada una por 2 sirvientes). El que hace el trabajo de un artesano o un jornalero va en el ahorro de costes de Finanzas.' }),
+    objBox,
+    h('details', {}, [h('summary', { text: 'Magia («Alianzas», pág. 93)' })].concat(MAGIA_AHORRO_TXT.map(t => h('p', { class: 'fh', text: t })))),
     h('h3', { text: 'Especialistas' }), h('p', { class: 'fh', text: TXT_ESP }), espBox,
     h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Otros modificadores (sucesos…)' }), tabla(m.otros, [['n', 'Concepto'], ['pts', 'Puntos', { cls: 'fa-n', n: true }]], () => ({ n: '', pts: '' }), 'Añadir un modificador')]),
     h('h3', { text: 'Disciplina Predominante' }),
