@@ -103,7 +103,7 @@ js/app/               la aplicación, en módulos de JavaScript (ES modules):
   saga/estacion.js      «Pasar a…»: pendientes de la estación y movimientos de vis y tesorería propuestos solos
   saga/envejecimiento.js  el envejecimiento de invierno: tirada, Puntos de Envejecimiento, Decrepitud, Ritual de Longevidad (y la ventana que lo pone desde Avance)
 data/ayudas.json      las ayudas de juego compartidas (guías, virtudes y defectos, pantalla del jugador…)
-data/hechizos.json    el catálogo de hechizos (con los 8 hechizos de manufactura de «Alianzas», pág. 70: `ab: 'Cov'`, con su texto y su diseño)
+data/hechizos.json    el catálogo de hechizos (con los 8 hechizos de manufactura de «Alianzas», pág. 70, y los 2 de dinero de las págs. 83–84, La Moneda de las Dos Albricias y Hacerse con las Riquezas de la Tierra: `ab: 'Cov'`, con su texto y su diseño)
 data/alianza.json     las Ventajas, Trabas y situaciones de «Alianzas», con un resumen propio y su página del PDF
 data/imagenes.json    la lista de imágenes de las ayudas (id → archivo)
 data/homebrew/        material fanmade de blogs por tipo y autor (index.json y un archivo por grupo), de herramientas/homebrew_csv.py
