@@ -98,6 +98,15 @@ const CATS_AHORRO = [['armas', 'Armas y armaduras', 0.5], ['consumibles', 'Consu
 const TIPOS_AHORRO = [['comun', 'Artesano común (1 + Habilidad/2)'], ['raro', 'Artesano raro (Habilidad)'], ['objeto', 'Objeto mágico (1 por magnitud)'], ['ritual', 'Ritual (5 por magnitud)'], ['libras', 'Otro (libras)']];
 // the income categories (section 5)
 const FUENTES = [['Exigua', 40], ['Normal', 100], ['Abundante', 250], ['Legendaria', 1000]];
+/* Natural Disaster («Alianzas», p. 23): the Major one takes the main source of income, the Minor one halves it (the Depression modifier) */
+const DESASTRE = {
+  'desastre-natural-t3': { t: 'En los primeros cinco años de la saga, un desastre natural afecta gravemente al sistema económico (y posiblemente al paisaje) de toda la región en la que se encuentra la alianza. La alianza pierde su fuente principal de ingresos.',
+    det: 'Desastre Natural: la perderá en los primeros cinco años de la saga', hecho: 'Desastre Natural: la alianza pierde su fuente principal de ingresos', f: () => 0 },
+  'desastre-natural-t1': { t: 'En los primeros cinco años de la saga, un desastre natural altera gravemente la economía (y posiblemente el paisaje) de toda la región circundante. La fuente principal de ingresos de la alianza pierde la mitad de su valor (aplica el modificador a los ingresos de Depresión).',
+    det: 'Desastre Natural: perderá la mitad de su valor en los primeros cinco años de la saga', hecho: 'Desastre Natural: pierde la mitad de su valor (Depresión)', f: x => x / 2 } };
+const desastreDe = vt => vt.find(e => DESASTRE[e.id]) || null;
+// the main source of income: the one generated with that name, or the first one
+const fuentePrincipal = f => f.fin.fuentes.find(x => /fuente principal/i.test(String(x.n || ''))) || f.fin.fuentes[0] || null;
 const vacioFin = () => ({ vida: { magi: '', comp: '', grogs: '' }, fuentes: [], visf: [], labs: [], armas: {}, inflacion: 0, escritura: '', soldados: 0, fortif: '', varios: [], ahorro: [] });
 const r2 = x => Math.round(x * 100) / 100;
 function labPts(l) {
@@ -190,7 +199,7 @@ function limpiaHojas(f) {
     aura: { area: t(f.aura.area), regio: t(f.aura.regio), hist: f.aura.hist.filter(x => t(x.a)).map(x => fila(x, ['a', 'base', 'act', 'peones', 'mod', 'res', 'pifia', 'lat', 'nota'])) },
     fin: { vida: { magi: n(f.fin.vida.magi), comp: n(f.fin.vida.comp), grogs: n(f.fin.vida.grogs) }, fuentes: f.fin.fuentes.filter(x => t(x.n)).map(x => fila(x, ['n', 'tipo', 'det', 'libras'])), visf: f.fin.visf.filter(x => t(x.n) || t(x.arte)).map(x => fila(x, ['n', 'arte', 'peones', 'est'])), labs: f.fin.labs.filter(x => t(x.n) || x.id).map(x => fila(x, ['n', 'id', 'pts', 'uso'])),
       armas: Object.fromEntries(ARMAS.map(([k]) => [k, [0, 1, 2].map(i => numv((f.fin.armas[k] || [])[i]) || 0)])), inflacion: numv(f.fin.inflacion) || 0,
-      escritura: n(f.fin.escritura), soldados: numv(f.fin.soldados) || 0, fortif: n(f.fin.fortif),
+      escritura: n(f.fin.escritura), soldados: numv(f.fin.soldados) || 0, fortif: n(f.fin.fortif), desastre: numv(f.fin.desastre) || '',
       varios: f.fin.varios.filter(x => t(x.n) || numv(x.libras)).map(x => fila(x, ['n', 'libras'])), ahorro: f.fin.ahorro.filter(x => t(x.n) || numv(x.v)).map(x => fila(x, ['n', 'tipo', 'v', 'cat'])) },
     tes: { hist: f.tes.hist.filter(x => t(x.n) || numv(x.libras)).map(x => fila(x, ['n', 'libras', 'a'])) }
   };
@@ -315,7 +324,10 @@ function generar(f, vt, que) {
       let cat = 'Normal';
       if (ids.has('riquezas-v3')) cat = 'Legendaria'; else if (ids.has('riquezas-v1')) cat = 'Abundante';
       if (ids.has('pobreza-t1')) cat = 'Exigua';
-      if (!ids.has('pobreza-t3')) f.fin.fuentes.push({ n: 'Fuente principal de ingresos', tipo: cat, libras: FUENTES.find(x => x[0] === cat)[1] });
+      // Natural Disaster: in the first five years of the saga (it is applied in Finanzas, when it happens); an Unknown one is not told
+      const des = desastreDe(vt);
+      if (!ids.has('pobreza-t3')) f.fin.fuentes.push(Object.assign({ n: 'Fuente principal de ingresos', tipo: cat, libras: FUENTES.find(x => x[0] === cat)[1] }, des && !des.desc ? { det: DESASTRE[des.id].det } : {}));
+      if (des && !des.desc) out.push('Desastre Natural: aplícalo en Finanzas cuando ocurra');
       for (let i = 0; i < cuenta('fuente-de-ingresos-extra-v1'); i++) f.fin.fuentes.push({ n: 'Fuente de ingresos extra', tipo: 'Normal', libras: 100 });
       if (ids.has('deudas-t3') || ids.has('deudas-t1')) {
         const base = f.fin.fuentes.reduce((s, x) => s + numv(x.libras), 0);
@@ -422,6 +434,19 @@ function viewFinanzas(content, f, vt, guarda) {
   content.appendChild(grid(['Grupo', 'Condiciones de Vida', 'Origen'], VIDA.map(([k, n]) => [n, (nv[k].mod > 0 ? '+' : '') + nv[k].mod, nv[k].manual ? 'Puesto aquí (la tabla da ' + (nv[k].auto > 0 ? '+' : '') + nv[k].auto + ')' : 'La tabla de Puntos de Habitantes'])));
   content.appendChild(h('p', { class: 'fh', text: 'Se suma a las tiradas de Envejecimiento. En la ficha de cada personaje sale el de su grupo (y, en un magus, la mitad de la Salubridad de su laboratorio).' }));
   ed('fuentes', 'Fuentes de ingresos');
+  // the Natural Disaster: the master applies it when it happens (an Unknown one is only shown to the master)
+  const des = desastreDe(vt || []);
+  if (des && (!des.desc || S.owner === true)) {
+    const D = DESASTRE[des.id], fp = fuentePrincipal(f);
+    const kids = [h('b', { text: 'Desastre Natural (Traba ' + des.valor + (des.desc ? ', Desconocida' : '') + '). ' }), document.createTextNode(D.t + ' ')];
+    if (f.fin.desastre) kids.push(document.createTextNode('Ocurrió en ' + f.fin.desastre + '.'));
+    else if (guarda && S.owner === true && fp) kids.push(h('button', { type: 'button', class: 'btn ghost', onclick: async () => {
+      const [ca] = curSeason();
+      fp.libras = Math.round(D.f(numv(fp.libras)) * 100) / 100; fp.det = D.hecho; f.fin.desastre = ca;
+      await guarda(f, 'Desastre Natural aplicado: ' + (fp.n || 'la fuente principal') + (numv(fp.libras) ? ' da ahora ' + num(fp.libras) + ' libras al año' : ' ya no da ingresos'));
+    } }, 'Aplicar el Desastre Natural ahora'));
+    content.appendChild(h('p', { class: 'note' }, kids));
+  }
   if (f.fin.fuentes.length) content.appendChild(grid(['Fuente', 'Tipo', 'Detalle', 'Beneficio anual (libras)'], f.fin.fuentes.map(x => [x.n, x.tipo || '', x.det || '', libras(numv(x.libras))]).concat([['Total', '', '', libras(c.ingresos)]]), 'total'));
   else content.appendChild(h('p', { class: 'note', text: 'Sin fuentes de ingresos. Al crear la alianza tiene una Normal (unas 100 libras al año), que cambian Riquezas, Pobreza y Fuente de Ingresos Extra.' }));
   ed('visf', 'Fuentes de vis');

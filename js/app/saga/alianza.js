@@ -362,6 +362,8 @@ const licencia = () => (DAT && DAT.licencia ? h('p', { class: 'fh cov-lic' }, [d
   h('a', { href: DAT.licencia.url, target: '_blank', rel: 'noopener license', text: 'Ver la licencia' }), document.createTextNode('.')]) : null);
 const valorTxt = p => (tipoDe(p) === 'Gratuita' ? 'Gratuita' : valorDe(p)) + (p.desc && tipoDe(p) === 'Traba' ? ' · Desconocida (cuenta como Mayor)' : '');
 // «el libro: Traba Menor», when the sheet gives it another value
+// a Boon or Hook for the other sheets (alianzahojas.js): desc, whether it is the Unknown Hook (they do not give it away)
+const vtDe = p => ({ id: p.id, tipo: tipoDe(p), valor: valorDe(p), cat: (ent(p) || {}).cat, desc: !!(p.desc && tipoDe(p) === 'Traba') });
 const otroValor = p => { const e = ent(p); return e && (p.tipo || p.valor) && (tipoDe(p) !== e.tipo || valorDe(p) !== e.valor) ? 'En el libro, ' + (e.tipo === 'Gratuita' ? 'Elección Gratuita' : e.tipo + ' ' + e.valor) : ''; };
 
 /* ---------- the power level and the Build Points */
@@ -401,7 +403,7 @@ function viewFicha(tab) {
     if (doc && !guardada() && D) content.appendChild(h('p', { class: 'note cov-origen', text: 'Hecha con los datos de «' + doc.title + '», la ficha del archivo, que sigue en el índice para compararlas. Al guardar cualquier cambio queda guardada en la web.' }));
     if (doc && !D) content.appendChild(h('p', { class: 'note', text: 'Cargando los datos para hacer la ficha con «' + doc.title + '»…' }));
     content.appendChild(h('h2', { class: 'sheet-h', text: curT }));
-    const vtE = f.vt.map(p => ({ id: p.id, tipo: tipoDe(p), valor: valorDe(p), cat: (ent(p) || {}).cat }));
+    const vtE = f.vt.map(vtDe);
     viewHoja(cur, content, f, can, vtE, (ff, msg, extra) => guarda(ff, extra, msg));
     page.appendChild(content);
     return;
@@ -484,7 +486,7 @@ function viewFicha(tab) {
   String(f.notas || '').split(/\n{2,}/).filter(p => p.trim()).forEach(p => content.appendChild(h('p', { text: p.trim() })));
   // the other sheets, in a line each
   content.appendChild(h('h2', { class: 'sheet-h hoja-h', text: 'Aura, habitantes y cuentas' }));
-  const vtE = f.vt.map(p => ({ id: p.id, tipo: tipoDe(p), valor: valorDe(p), cat: (ent(p) || {}).cat }));
+  const vtE = f.vt.map(vtDe);
   const fin = calcFin(f, hab, vtE), Hh = f.aura.hist.slice().sort((x, y) => numv(x.a) - numv(y.a)), ult = Hh[Hh.length - 1];
   const saldo = (movimientos(f).slice(-1)[0] || { saldo: 0 }).saldo, r0 = x => String(Math.round(numv(x) * 100) / 100).replace('.', ',');
   const res = (href, l, v, s) => h('a', { class: 'hoja-res', href: '#alianza--propia--' + href }, [h('span', { class: 'lab', text: l }), h('b', { text: v }), h('span', { class: 'lab', text: s })]);
@@ -838,7 +840,7 @@ async function aplicaPregen(o) {
   }
   if (paq) { f.pc = paq.pc.map(r => r.slice()); f.poder = paq.poder; f.presupuesto = f.pc.reduce((s, r) => s + (numv(r[2]) || 0), 0); }
   if (o.estacion) f.estacion = o.estacion;
-  const vtE = f.vt.map(p => ({ id: p.id, tipo: tipoDe(p), valor: valorDe(p), cat: (ent(p) || {}).cat }));
+  const vtE = f.vt.map(vtDe);
   const que = { hab: true, aura: true, fin: true, tes: true };
   const hecho = generar(f, vtE, que);
   const extra = que._aura != null && que._aura !== sagaAura() ? { aura: que._aura } : null;
@@ -914,7 +916,7 @@ async function openPregen() {
 /* the year's accounts of the covenant from its saved sheet: calcFin's result and the sheet, or null while there is none */
 function finDeAlianza() {
   if (!(S.estado && S.estado.ficha)) return null;
-  const f = fichaDe(), vtE = f.vt.map(p => ({ id: p.id, tipo: tipoDe(p), valor: valorDe(p), cat: (ent(p) || {}).cat }));
+  const f = fichaDe(), vtE = f.vt.map(vtDe);
   return { f: f, fin: calcFin(f, calcHab(f), vtE) };
 }
 export { desdeArchivo, fichaDe, finDeAlianza, PREGEN_KEY, viewFicha };
