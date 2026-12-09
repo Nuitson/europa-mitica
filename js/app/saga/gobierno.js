@@ -309,4 +309,4 @@ function editGobierno(f, guarda) {
 }
 
 
-export { limpiaGob, normalizaGob, puedeVotar, viewGobierno };
+export { activo, limpiaGob, nombreM, normalizaGob, puedeVotar, RES, RESOL, resolTxt, viewGobierno };

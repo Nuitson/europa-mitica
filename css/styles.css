@@ -2289,3 +2289,9 @@ body.gate-on > .fx-fijo, body.pres-on .fx-fijo { display: none !important; }
 .gob-m { border: 1px solid var(--line, #0002); border-radius: 6px; padding: .5rem .75rem .25rem; margin: 0 0 .75rem; }
 .gob-m legend { font-weight: 600; padding: 0 .3rem; }
 .gob-sub { border-left: 3px solid var(--line, #0002); padding-left: .6rem; margin: .25rem 0 .4rem; }
+/* the council's meetings (saga/concilio.js) */
+.conc-prop { border-top: 1px solid var(--line, #0002); padding: .5rem 0 .25rem; }
+.conc-prop h4 { margin: .2rem 0; }
+.conc-voto { align-items: center; gap: .4rem; }
+.conc-ok { font-weight: 600; color: var(--ok, #2e7d32); }
+.conc-no { font-weight: 600; color: var(--bad, #b3261e); }

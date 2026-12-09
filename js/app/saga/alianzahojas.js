@@ -17,6 +17,7 @@ import { contabilidad, lsd, openTesEditor, tesMiniTable, writeEstado } from './s
 import { labCalc, labData } from './laboratory.js';
 import { openCalculoAura } from './aura.js';
 import { limpiaGob, normalizaGob, viewGobierno } from './gobierno.js';
+import { viewConcilio } from './concilio.js';
 import { calcDisciplina, TXT_DISCIPLINA, calcSucesos, editSucesos, filasSucesos, limpiaSucesos, productividad, vistaPuntuacion, vistaSucesos } from './lealtad.js';
 
 /* ---------- the inhabitants */
@@ -733,7 +734,7 @@ function openGenerar(f, vt, guarda) {
   });
 }
 
-const HOJAS = [['ficha', 'Ficha'], ['habitantes', 'Habitantes'], ['aura', 'Aura'], ['finanzas', 'Finanzas'], ['tesoreria', 'Tesorería'], ['resumen', 'Resumen anual'], ['gobierno', 'Gobierno']];
+const HOJAS = [['ficha', 'Ficha'], ['habitantes', 'Habitantes'], ['aura', 'Aura'], ['finanzas', 'Finanzas'], ['tesoreria', 'Tesorería'], ['resumen', 'Resumen anual'], ['gobierno', 'Gobierno'], ['concilio', 'Concilio']];
 
 /* ---------- «Resumen anual» («Alianzas», apéndice VI, «Hoja del Resumen Anual»): a year of the covenant, from what the web keeps:
    its inhabitants, its wealth (the treasury at the start and the end of the year, and its movements), its vis, the events of the
@@ -795,7 +796,7 @@ function viewHoja(tab, content, f, can, vt, guarda) {
   const acts = [];
   if (tab === 'habitantes') { if (can) { acts.push(['Editar habitantes', () => editHabitantes(f, guarda)]); acts.push(['Sucesos de la lealtad', () => editSucesos(f, guarda)]); } }
   if (tab === 'aura') { if (can) { acts.push(['Calcular el año', () => openCalculoAura(f, guarda, sagaAura)]); acts.push(['Editar el aura', () => editAura(f, guarda)]); } }
-  if (can && tab !== 'resumen' && tab !== 'gobierno') acts.push(['Generar desde la creación', () => openGenerar(f, vt, guarda)]);
+  if (can && tab !== 'resumen' && tab !== 'gobierno' && tab !== 'concilio') acts.push(['Generar desde la creación', () => openGenerar(f, vt, guarda)]);
   if (acts.length) content.appendChild(h('div', { class: 'actions' }, acts.map(([t, fn], i) => h('button', { type: 'button', class: i ? 'btn ghost' : 'btn', onclick: fn }, t))));
   if (tab === 'habitantes') viewHabitantes(content, f, can);
   else if (tab === 'aura') viewAura(content, f);
@@ -803,6 +804,7 @@ function viewHoja(tab, content, f, can, vt, guarda) {
   else if (tab === 'tesoreria') viewTesoreria(content, f);
   else if (tab === 'resumen') viewResumen(content, f, vt);
   else if (tab === 'gobierno') viewGobierno(content, f, can, vt, guarda);
+  else if (tab === 'concilio') viewConcilio(content, f, can);
 }
 
 export { movimientos, nivelVida, vidaDePj, calcFin, calcHab, contabilidadSec, generar, HOJAS, hojasDesdeArchivo, limpiaHojas, normalizaHojas, viewHoja };

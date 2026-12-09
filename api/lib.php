@@ -14,7 +14,7 @@ const MAX_SAGAS = 5;
 const DIAS_SESION = 120;
 const MAX_DOC = 2500000;        // un retrato reducido cabe de sobra
 const MAX_AVATAR = 200000;      // caracteres del avatar (la web lo reduce a 256 px)
-const RUTA_OK = '#^(personajes|avance|vis|tesoreria|retratos|virtudes|textos|libros|armeria|cronica|alianzas|laboratorios|partidas|pnotas|plantillas|secretos)/[A-Za-z0-9_.\-]{1,120}$|^saga/estado$#';
+const RUTA_OK = '#^(personajes|avance|vis|tesoreria|retratos|virtudes|textos|libros|armeria|cronica|alianzas|laboratorios|partidas|pnotas|plantillas|secretos|concilio|votos)/[A-Za-z0-9_.\-]{1,120}$|^saga/estado$#';
 const JSON_OUT = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRESERVE_ZERO_FRACTION;
 
 /* ============================================================== utilidades */
@@ -681,13 +681,48 @@ function secretosOcultos(string $saga, string $rol, string $uid): array {
     return $o;
 }
 
+/* los votos secretos de las reuniones del concilio (votos/, con secreto): solo los ven los másteres y quien los emitió */
+function votosOcultos(string $saga, string $rol, string $uid): array {
+    if ($rol === 'master') return [];
+    $o = [];
+    foreach (consulta("SELECT ruta, autor, datos FROM docs WHERE saga = ? AND ruta LIKE 'votos/%'", [$saga]) as $f) {
+        $d = json_decode((string) $f['datos']);
+        if ($d && !empty($d->secreto) && $f['autor'] !== $uid) $o[$f['ruta']] = true;
+    }
+    return $o;
+}
+
+/* un jugador vota en una reunión del concilio (votos/{reunión}--{propuesta}--{miembro}) solo por un miembro de la alianza que
+   puede votar (ni censurado, ni expulsado, ni Invitado Protegido) y que lleva su cuenta, o que le ha delegado su sigil en esa
+   reunión; y solo mientras la reunión y la propuesta están abiertas */
+function votoPermitido(array $saga, array $u, string $ruta): array {
+    if (!preg_match('#^votos/([A-Za-z0-9_.\-]+)--([A-Za-z0-9_.\-]+)--([A-Za-z0-9_.\-]+)$#', $ruta, $m)) throw new Fallo('ruta', 'Ese voto no es válido.');
+    [, $acta, $prop, $mid] = $m;
+    $a = json_decode((string) consulta('SELECT datos FROM docs WHERE saga = ? AND ruta = ?', [$saga['id'], 'concilio/' . $acta])->fetchColumn());
+    if (!$a || empty($a->abierta)) throw new Fallo('permiso', 'Esa reunión del concilio no está abierta.');
+    $abierta = false;
+    foreach (($a->props ?? []) as $pr) if (($pr->id ?? '') === $prop && ($pr->estado ?? 'abierta') === 'abierta') $abierta = true;
+    if (!$abierta) throw new Fallo('permiso', 'Esa propuesta ya no se vota.');
+    $e = json_decode((string) consulta("SELECT datos FROM docs WHERE saga = ? AND ruta = 'saga/estado'", [$saga['id']])->fetchColumn());
+    $ms = [];
+    foreach (($e->ficha->gob->miembros ?? []) as $x) if (isset($x->id)) $ms[(string) $x->id] = $x;
+    $vota = fn($x) => $x && empty($x->expulsado) && empty($x->censura) && in_array($x->estado ?? 'pleno', ['pleno', 'prueba'], true);
+    $yo = (string) $u['usuario'];
+    $suyo = fn($x) => $x && $yo !== '' && (string) ($x->cuenta ?? '') === $yo;
+    $x = $ms[$mid] ?? null;
+    if (!$vota($x)) throw new Fallo('permiso', 'Ese miembro no puede votar.');
+    $del = isset($a->delega->$mid) ? ($ms[(string) $a->delega->$mid] ?? null) : null;
+    if (!$suyo($x) && !$suyo($del)) throw new Fallo('permiso', 'Solo votas por los miembros que llevas o que te han delegado su sigil.');
+    return [$acta, $prop, $mid];
+}
+
 function leer(array $saga, array $p, string $rol = 'master', string $uid = ''): Crudo {
     $rev = $saga['rev'];
     if (!empty($p['rev']) && (string) $p['rev'] === $rev) return new Crudo(json_encode(['rev' => $rev, 'igual' => true]));
     $t = ahora();
     $desde = (int) ($p['desde'] ?? 0);
     $ocultos = ocultosPara($saga['id'], $rol, $uid);
-    $ocultas = partidasOcultas($saga['id'], $rol, $uid) + secretosOcultos($saga['id'], $rol, $uid);
+    $ocultas = partidasOcultas($saga['id'], $rol, $uid) + secretosOcultos($saga['id'], $rol, $uid) + votosOcultos($saga['id'], $rol, $uid);
     $trozos = [];
     $rutas = null;
     if ($desde) {
@@ -703,7 +738,8 @@ function leer(array $saga, array $p, string $rol = 'master', string $uid = ''): 
 
 /* ops: [{op: set|update|delete, ruta, datos}], todas o ninguna. Una partida solo la cambian su autor y los másteres con
    permiso, y solo su autor la borra o cambia a quién deja verla; una nota de los jugadores (pnotas/) solo la cambia quien
-   la escribió o un máster; un secreto (secretos/) lo guardan los másteres, y el jugador al que va solo puede rellenarlo */
+   la escribió o un máster; un secreto (secretos/) lo guardan los másteres, y el jugador al que va solo puede rellenarlo; las
+   reuniones del concilio (concilio/) las convocan los másteres, y un jugador vota (votos/) solo por los miembros que lleva */
 function escribir(array $saga, array $u, $ops, string $rol = 'master'): array {
     if (!is_array($ops) || !$ops) throw new Fallo('peticion', 'No hay nada que guardar.');
     if (count($ops) > 300) throw new Fallo('peticion', 'Demasiados cambios a la vez.');
@@ -735,6 +771,11 @@ function escribir(array $saga, array $u, $ops, string $rol = 'master'): array {
                 if (!$suyo || $que === 'delete') throw new Fallo('permiso', 'Solo los másteres guardan secretos.');
                 if ($que === 'set') $op->datos->para = (string) $u['usuario'];
                 elseif (isset($op->datos->para)) unset($op->datos->para);
+            } elseif (str_starts_with($ruta, 'concilio/') && $rol !== 'master') {
+                throw new Fallo('permiso', 'Solo los másteres convocan las reuniones del concilio.');
+            } elseif (str_starts_with($ruta, 'votos/') && $rol !== 'master') {
+                [$acta, $prop, $mid] = votoPermitido($saga, $u, $ruta);
+                if ($que !== 'delete') { $op->datos->acta = $acta; $op->datos->prop = $prop; $op->datos->m = $mid; $op->datos->usuario = (string) $u['usuario']; }
             } elseif (str_starts_with($ruta, 'pnotas/') && $rol !== 'master') {
                 $autor = consulta('SELECT autor FROM docs WHERE saga = ? AND ruta = ?', [$saga['id'], $ruta])->fetchColumn();
                 if ($autor !== false && $autor !== $u['id']) throw new Fallo('permiso', 'Solo puedes cambiar tus notas.');
