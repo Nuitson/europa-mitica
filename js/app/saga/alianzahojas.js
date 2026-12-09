@@ -16,6 +16,7 @@ import { calc, canWrite, curSeason, entriesOf, habLevel, numv, pjCar, sagaAura, 
 import { contabilidad, lsd, openTesEditor, tesMiniTable, writeEstado } from './seasons.js';
 import { labCalc, labData } from './laboratory.js';
 import { openCalculoAura } from './aura.js';
+import { limpiaGob, normalizaGob, viewGobierno } from './gobierno.js';
 import { calcDisciplina, TXT_DISCIPLINA, calcSucesos, editSucesos, filasSucesos, limpiaSucesos, productividad, vistaPuntuacion, vistaSucesos } from './lealtad.js';
 
 /* ---------- the inhabitants */
@@ -242,7 +243,7 @@ function normalizaHojas(f) {
   if (!f.fin.armas || typeof f.fin.armas !== 'object') f.fin.armas = {};
   f.tes = Object.assign(vacioTes(), f.tes || {});
   if (!Array.isArray(f.tes.hist)) f.tes.hist = [];
-  return f;
+  return normalizaGob(f);
 }
 // what is saved: the rows with something in them, and numbers as numbers where they are
 function limpiaHojas(f) {
@@ -260,7 +261,8 @@ function limpiaHojas(f) {
       armas: Object.fromEntries(ARMAS.map(([k]) => [k, [0, 1, 2].map(i => numv((f.fin.armas[k] || [])[i]) || 0)])), inflacion: numv(f.fin.inflacion) || 0,
       escritura: n(f.fin.escritura), soldados: numv(f.fin.soldados) || 0, fortif: n(f.fin.fortif), desastre: numv(f.fin.desastre) || '',
       varios: f.fin.varios.filter(x => t(x.n) || numv(x.libras)).map(x => fila(x, ['n', 'libras'])), ahorro: f.fin.ahorro.filter(x => t(x.n) || numv(x.v)).map(x => fila(x, ['n', 'tipo', 'v', 'cat'])) },
-    tes: { hist: f.tes.hist.filter(x => t(x.n) || numv(x.libras)).map(x => fila(x, ['n', 'libras', 'a'])) }
+    tes: { hist: f.tes.hist.filter(x => t(x.n) || numv(x.libras)).map(x => fila(x, ['n', 'libras', 'a'])) },
+    gob: limpiaGob(f)
   };
 }
 
@@ -731,7 +733,7 @@ function openGenerar(f, vt, guarda) {
   });
 }
 
-const HOJAS = [['ficha', 'Ficha'], ['habitantes', 'Habitantes'], ['aura', 'Aura'], ['finanzas', 'Finanzas'], ['tesoreria', 'Tesorería'], ['resumen', 'Resumen anual']];
+const HOJAS = [['ficha', 'Ficha'], ['habitantes', 'Habitantes'], ['aura', 'Aura'], ['finanzas', 'Finanzas'], ['tesoreria', 'Tesorería'], ['resumen', 'Resumen anual'], ['gobierno', 'Gobierno']];
 
 /* ---------- «Resumen anual» («Alianzas», apéndice VI, «Hoja del Resumen Anual»): a year of the covenant, from what the web keeps:
    its inhabitants, its wealth (the treasury at the start and the end of the year, and its movements), its vis, the events of the
@@ -793,13 +795,14 @@ function viewHoja(tab, content, f, can, vt, guarda) {
   const acts = [];
   if (tab === 'habitantes') { if (can) { acts.push(['Editar habitantes', () => editHabitantes(f, guarda)]); acts.push(['Sucesos de la lealtad', () => editSucesos(f, guarda)]); } }
   if (tab === 'aura') { if (can) { acts.push(['Calcular el año', () => openCalculoAura(f, guarda, sagaAura)]); acts.push(['Editar el aura', () => editAura(f, guarda)]); } }
-  if (can && tab !== 'resumen') acts.push(['Generar desde la creación', () => openGenerar(f, vt, guarda)]);
+  if (can && tab !== 'resumen' && tab !== 'gobierno') acts.push(['Generar desde la creación', () => openGenerar(f, vt, guarda)]);
   if (acts.length) content.appendChild(h('div', { class: 'actions' }, acts.map(([t, fn], i) => h('button', { type: 'button', class: i ? 'btn ghost' : 'btn', onclick: fn }, t))));
   if (tab === 'habitantes') viewHabitantes(content, f, can);
   else if (tab === 'aura') viewAura(content, f);
   else if (tab === 'finanzas') viewFinanzas(content, f, vt, guarda);
   else if (tab === 'tesoreria') viewTesoreria(content, f);
   else if (tab === 'resumen') viewResumen(content, f, vt);
+  else if (tab === 'gobierno') viewGobierno(content, f, can, vt, guarda);
 }
 
 export { movimientos, nivelVida, vidaDePj, calcFin, calcHab, contabilidadSec, generar, HOJAS, hojasDesdeArchivo, limpiaHojas, normalizaHojas, viewHoja };

@@ -2284,3 +2284,8 @@ body.gate-on > .fx-fijo, body.pres-on .fx-fijo { display: none !important; }
 .pla-propia .pla-x { padding-inline: 8px; margin-left: -1px; }
 .pla-anadir { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line, rgba(127,127,127,.25)); }
 .pla-anadir select { max-width: 100%; }
+
+/* the covenant's government (saga/gobierno.js): one box per member in its window */
+.gob-m { border: 1px solid var(--line, #0002); border-radius: 6px; padding: .5rem .75rem .25rem; margin: 0 0 .75rem; }
+.gob-m legend { font-weight: 600; padding: 0 .3rem; }
+.gob-sub { border-left: 3px solid var(--line, #0002); padding-left: .6rem; margin: .25rem 0 .4rem; }
