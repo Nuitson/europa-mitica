@@ -377,9 +377,9 @@ function openVisEditor(id, anio, est) {
 }
 // the categories of a detailed account: the book's yearly expenses, the income and the rest
 const TES_CATS = ['Ingresos', 'Armas y armaduras', 'Consumibles', 'Edificios', 'Laboratorios', 'Materiales de escritura', 'Provisiones', 'Salarios', 'Diezmos e impuestos', 'Viajes', 'Libros', 'Gastos varios'];
-function openTesEditor(id, anio, est) {
+function openTesEditor(id, anio, est, pre) {
   const ex = id ? S.tes[id] : null;
-  const d = ex ? clone(ex) : { anio: anio, est: est, concepto: '', libras: '' };
+  const d = ex ? clone(ex) : Object.assign({ anio: anio, est: est, concepto: '', libras: '' }, pre || {});
   const body = [seasonPicker(d), field('Movimiento', inp(d.concepto, v => { d.concepto = v; }, { placeholder: 'Balance de la estación, compra de libros…' }))];
   const compleja = contabilidad() === 'compleja';
   if (compleja) {

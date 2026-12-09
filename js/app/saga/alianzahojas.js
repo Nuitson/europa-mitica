@@ -585,6 +585,7 @@ function viewFinanzas(content, f, vt, guarda) {
   else content.appendChild(h('p', { class: 'note', text: 'Sin fuentes de vis. Si las apuntas aquí, al pasar a la estación en que se recogen la web añade sola el movimiento de vis.' }));
   ed('gastos', 'Gastos anuales');
   content.appendChild(grid(['Gasto', 'Regla', 'Puntos', 'Libras'], c.gastos.map(g => [g[0], g[1], g[2] === '' ? '' : num(g[2]), libras(g[3])]).concat([['Total', '', '', libras(c.bruto)]]), 'total'));
+  content.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', title: 'Los gastos varios: viajes, edificios, caballos, libros…', onclick: () => import('./precios.js').then(m => m.openPrecios()) }, 'Lista de precios')));
   const inf = propuestaInflacion(f, c);
   content.appendChild(h('p', { class: 'fh' }, [h('b', { text: 'Inflación («Alianzas», pág. 88): ' }), document.createTextNode(inf.txt)].concat(inf.sube != null && guarda && S.owner === true ? [document.createTextNode(' '), h('button', { type: 'button', class: 'btn ghost', onclick: async () => {
     const fin = f.fin, [ca] = curSeason();
@@ -633,7 +634,9 @@ function viewTesoreria(content, f) {
   const L = movimientos(f), saldo = (L.slice(-1)[0] || { saldo: 0 }).saldo;
   const webN = Object.keys(S.tes).length;
   content.appendChild(R.stats({ items: [{ l: 'Saldo actual', v: libras(saldo), s: unidad('libras de plata') || 'de plata' }, { l: 'Movimientos', v: String(L.length), s: webN ? webN + ' de la web' : '' }] }));
-  if (canWrite()) { const [ca, ce] = curSeason(); content.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', onclick: () => openTesEditor(null, ca, ce) }, 'Añadir movimiento de tesorería'))); }
+  const [ca, ce] = curSeason();
+  content.appendChild(h('div', { class: 'actions' }, [canWrite() ? h('button', { type: 'button', class: 'btn ghost', onclick: () => openTesEditor(null, ca, ce) }, 'Añadir movimiento de tesorería') : null,
+    h('button', { type: 'button', class: 'btn ghost', onclick: () => import('./precios.js').then(m => m.openPrecios()) }, 'Lista de precios')]));
   if (!L.length) { content.appendChild(h('p', { class: 'note', text: 'Sin movimientos todavía.' })); return; }
   if (L.length > 1) content.appendChild(R.chart({ kind: 'line', x: L.map(m => String(m.anio || '')), series: [{ n: 'Saldo acumulado', v: L.map(m => m.saldo) }], y: 'Libras', cap: 'Saldo tras cada movimiento', zero: true }));
   const hist = L.filter(m => m._h != null);
