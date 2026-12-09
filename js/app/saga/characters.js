@@ -605,7 +605,9 @@ function sheetArts(pj, c, id) {
   const seg = h('div', { class: 'cg-tools', role: 'group', 'aria-label': 'Totales que se muestran' });
   const auraIn = h('input', { type: 'number', id: 'aura-in', value: String(castAura(pj, c)), step: '1', inputmode: 'numeric', class: 'aura-in' });
   const auraBox = h('label', { class: 'sh-aura', for: 'aura-in' }, ['Aura ', auraIn]);
-  sec.appendChild(h('div', { class: 'sh-arts-h' }, [shHead('sh-artes', 'Artes'), h('div', { class: 'sh-arts-tools fx' }, [seg, auraBox])]));
+  // the matrix can be folded away; it stays as it was left, on this device (base.js, store)
+  const verMx = h('button', { type: 'button', class: 'btn ghost mx-ver', 'aria-controls': 'mx-frame' });
+  sec.appendChild(h('div', { class: 'sh-arts-h' }, [shHead('sh-artes', 'Artes'), h('div', { class: 'sh-arts-tools fx' }, [seg, auraBox, verMx])]));
   // under the buttons, for spontaneous spells: effort, the die and the ceremony
   const fatSeg = h('div', { class: 'cg-tools', role: 'group', 'aria-label': 'Esfuerzo' });
   [['Con fatiga', true], ['Sin fatiga', false]].forEach(([t, v]) => fatSeg.appendChild(h('button', { type: 'button', class: 'seg', 'data-f': v ? '1' : '0', onclick: () => { ESP.fat = v; draw(); } }, t)));
@@ -663,9 +665,17 @@ function sheetArts(pj, c, id) {
   table.appendChild(h('thead', null, h('tr', null, [h('td', { class: 'mx-corner' })].concat(ARTS_T.map(t => artTh(t, 'col', 'mx-t'))))));
   const tb = h('tbody');
   table.appendChild(tb);
-  sec.appendChild(h('div', { class: 'mx-frame' }, table));
+  const frame = h('div', { class: 'mx-frame', id: 'mx-frame' }, table);
+  sec.appendChild(frame);
   const note = h('p', { class: 'sh-aside mx-note' });
   sec.appendChild(note);
+  const ponMx = abierta => {
+    frame.hidden = !abierta; note.hidden = !abierta;
+    verMx.setAttribute('aria-expanded', String(abierta));
+    verMx.textContent = abierta ? 'Ocultar la matriz' : 'Mostrar la matriz';
+  };
+  verMx.addEventListener('click', () => { const abrir = frame.hidden; store('ficha:matriz', abrir ? null : '0'); ponMx(abrir); });
+  ponMx(load('ficha:matriz') !== '0');
   // the same, without the mouse: a Technique and a Form, and the guide up to what the table says
   const gT = h('select', { 'aria-label': 'Técnica' }, ARTS_T.map(a => h('option', { value: a, text: a }))), gF = h('select', { 'aria-label': 'Forma' }, ARTS_F.map(a => h('option', { value: a, text: a })));
   const gB = h('button', { type: 'button', class: 'btn ghost', onclick: () => { const t = gT.value, f = gF.value; const v = cellVal(t, f); guiaDeCasilla(t, f, v, mode === 'Espontáneo', pj, c, id); } }, 'Qué efectos llegan');
