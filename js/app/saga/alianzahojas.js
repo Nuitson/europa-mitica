@@ -313,7 +313,7 @@ function limpiaHojas(f) {
       objSirv: (Array.isArray(f.hab.objSirv) ? f.hab.objSirv : []).filter(o => t(o.n) || numv(o.mag)).map(o => ({ n: t(o.n) || 'Objeto encantado', mag: Math.max(0, Math.floor(numv(o.mag))), para: o.para === 'transportistas' ? 'transportistas' : 'sirvientes' })),
       natalidad: t(f.hab.natalidad), ...limpiaSucesos(f.hab) },
     aura: { area: t(f.aura.area), regio: t(f.aura.regio), hist: f.aura.hist.filter(x => t(x.a)).map(x => fila(x, ['a', 'base', 'act', 'peones', 'mod', 'res', 'pifia', 'lat', 'nota'])) },
-    fin: { vida: { magi: n(f.fin.vida.magi), comp: n(f.fin.vida.comp), grogs: n(f.fin.vida.grogs) }, fuentes: f.fin.fuentes.filter(x => t(x.n)).map(x => fila(x, ['n', 'tipo', 'clase', 'det', 'libras', 'anioA', 'anioK', 'anioM'])), visf: f.fin.visf.filter(x => t(x.n) || t(x.arte)).map(x => fila(x, ['n', 'arte', 'peones', 'est'])), labs: f.fin.labs.filter(x => t(x.n) || x.id).map(x => fila(x, ['n', 'id', 'pts', 'uso'])),
+    fin: { vida: { magi: n(f.fin.vida.magi), comp: n(f.fin.vida.comp), grogs: n(f.fin.vida.grogs) }, fuentes: f.fin.fuentes.filter(x => t(x.n)).map(x => fila(x, ['n', 'tipo', 'clase', 'det', 'libras', 'anioA', 'anioK', 'anioM'])), visf: f.fin.visf.filter(x => t(x.n) || t(x.arte)).map(x => fila(x, ['n', 'arte', 'peones', 'est', 'lib'])), labs: f.fin.labs.filter(x => t(x.n) || x.id).map(x => fila(x, ['n', 'id', 'pts', 'uso'])),
       armas: Object.fromEntries(ARMAS.map(([k]) => [k, [0, 1, 2].map(i => numv((f.fin.armas[k] || [])[i]) || 0)])), inflacion: numv(f.fin.inflacion) || 0,
       escritura: n(f.fin.escritura), enumerus: n(f.fin.enumerus), sinInfl: !!f.fin.sinInfl, emergencia: !!f.fin.emergencia, inflAnio: numv(f.fin.inflAnio) || '', inflGastos: numv(f.fin.inflGastos) || '', soldados: numv(f.fin.soldados) || 0, fortif: n(f.fin.fortif), desastre: numv(f.fin.desastre) || '', modAnio: numv(f.fin.modAnio) || '',
       modHist: (Array.isArray(f.fin.modHist) ? f.fin.modHist : []).filter(x => x && numv(x.a)).slice(-200).map(x => fila(x, ['a', 'n', 'k', 'mult', 'solo', 'antes', 'despues'])),
@@ -594,6 +594,7 @@ function viewFinanzas(content, f, vt, guarda) {
   ed('visf', 'Fuentes de vis');
   if (f.fin.visf.length) content.appendChild(grid(['Fuente', 'Arte', 'Peones al año', 'Se recoge en'], f.fin.visf.map(x => [x.n, x.arte || '', String(visAnual(x)), visEstTxt(x) + (visEst(x) === 0 ? ' (' + [1, 2, 3, 4].map(e => visDeEstacion(x, e)).join(' + ') + ')' : '')]).concat([['Total', '', String(f.fin.visf.reduce((s, x) => s + visAnual(x), 0)), '']]), 'total'));
   else content.appendChild(h('p', { class: 'note', text: 'Sin fuentes de vis. Si las apuntas aquí, al pasar a la estación en que se recogen la web añade sola el movimiento de vis.' }));
+  content.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', onclick: () => openVisLibro(f.fin.visf, guarda && canWrite() ? async filas => { f.fin.visf.push(...filas); return guarda(f, 'Fuente de vis añadida: ' + filas.map(x => x.n).join(', ')); } : null) }, 'Las fuentes de vis del libro')));
   ed('gastos', 'Gastos anuales');
   content.appendChild(grid(['Gasto', 'Regla', 'Puntos', 'Libras'], c.gastos.map(g => [g[0], g[1], g[2] === '' ? '' : num(g[2]), libras(g[3])]).concat([['Total', '', '', libras(c.bruto)]]), 'total'));
   content.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', title: 'Los gastos varios: viajes, edificios, caballos, libros…', onclick: () => import('./precios.js').then(m => m.openPrecios()) }, 'Lista de precios')));
@@ -805,9 +806,13 @@ function editFinanzas(f, guarda, vt, parte) {
     h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', onclick: () => openFuentesLibro(fin.fuentes.map(x => x.clase).filter(Boolean)) }, 'Ver las fuentes de ingresos del libro')),
   ];
   fin.visf.forEach(x => { x.est = String(visEst(x)); });
+  const visBox = h('div');
+  const drawVis = () => visBox.replaceChildren(tabla(fin.visf, [['n', 'Fuente'], ['arte', 'Arte', { o: [['', '—']].concat(ARTS) }], ['peones', 'Peones al año', { cls: 'fa-n', n: true }], ['est', 'Se recoge en', { o: SEASONS.map((s, i) => [String(i + 1), s]).concat([['0', 'Cada estación']]) }]], () => ({ n: '', arte: '', peones: '', est: '3' }), 'Añadir una fuente de vis'));
+  drawVis();
   P.visf = [
     h('p', { class: 'fh', text: 'Cada fuente da sus peones de un Arte al año, en la estación que elijas. Al pasar a esa estación, la web propone el movimiento de vis. Si se recoge cada estación, los peones del año se reparten entre las cuatro (los que sobran, desde la primavera).' }),
-    tabla(fin.visf, [['n', 'Fuente'], ['arte', 'Arte', { o: [['', '—']].concat(ARTS) }], ['peones', 'Peones al año', { cls: 'fa-n', n: true }], ['est', 'Se recoge en', { o: SEASONS.map((s, i) => [String(i + 1), s]).concat([['0', 'Cada estación']]) }]], () => ({ n: '', arte: '', peones: '', est: '3' }), 'Añadir una fuente de vis'),
+    visBox,
+    h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', onclick: () => openVisLibro(fin.visf, async filas => { fin.visf.push(...filas); drawVis(); return true; }) }, 'Añadir del libro')),
   ];
   P.gastos = [
     h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: fin.sinInfl ? true : null, onchange: ev => { fin.sinInfl = ev.target.checked; } }), h('span', { text: 'La alianza no sufre inflación (por ejemplo, porque compra y vende por toda Europa, como Semita Errabunda)' })]),
@@ -850,6 +855,28 @@ function propuestaInflacion(f, c) {
   const sube = Math.round(gastos / 100);
   if (!sube) return { txt: 'con ' + num(gastos) + ' libras de gastos al año (menos de 50), este año no sube: es ' + num(actual) + '.', sube: 0, gastos: gastos };
   return { txt: 'con ' + num(gastos) + ' libras de gastos al año, la propuesta para ' + ca + ' es subirla ' + sube + (sube === 1 ? ' libra' : ' libras') + ' (de ' + num(actual) + ' a ' + num(actual + sube) + '). En un año favorable puede no subir; en uno malo, varias libras más: el máster la cambia en «Editar».', sube: sube, gastos: gastos };
+}
+/* the 45 vis sources of «Alianzas» (cap. VI, págs. 97–112), by Art, with the book's text; «Añadir a la alianza» (when anadir is given)
+   writes the Finanzas rows: one per Art the source gives, with its season when the book says it, and its key (lib) */
+async function openVisLibro(visf, anadir) {
+  const { VIS_INTRO, VIS_FUENTES } = await import('./visfuentes.js');
+  const est = e => (e === '0' ? 'cada estación' : e ? SEASONS[Number(e) - 1].toLowerCase() : '');
+  const fuente = x => {
+    const tiene = () => (visf || []).some(y => y.lib === x.k);
+    const btn = anadir ? h('button', { type: 'button', class: 'btn ghost', disabled: tiene() ? true : null, onclick: async () => {
+      const filas = x.filas.map(r => ({ n: x.n + (x.filas.length > 1 ? ' (' + r.arte + ')' : ''), arte: r.arte, peones: '', est: r.est || '3', lib: x.k }));
+      btn.disabled = true;
+      if (!(await anadir(filas))) { btn.disabled = false; return; }
+      btn.textContent = 'Añadida a la alianza';
+      toast(x.filas.some(r => !r.est) ? 'Añadida. El libro no dice en qué estación se recoge: queda en otoño hasta que la cambies en «Editar».' : 'Añadida a las fuentes de vis de la alianza.');
+    } }, tiene() ? 'Ya está en la alianza' : 'Añadir a la alianza') : null;
+    return h('details', { class: 'hj-g' }, [h('summary', { text: x.n + (tiene() ? ' (en la alianza)' : '') }),
+      h('p', { class: 'fh', text: 'Por ' + x.autor + '. Vis ' + x.filas.map(r => r.arte + (r.est ? ', ' + est(r.est) : '')).join('; ') + (x.filas.some(r => !r.est) ? ' (el libro no dice la estación)' : '') + '.' }),
+      ...x.d.map(t => h('p', { text: t })), btn ? h('div', { class: 'actions' }, btn) : null]);
+  };
+  const body = VIS_INTRO.map(t => h('p', { class: 'fh', text: t })).concat(ARTS.filter(a => VIS_FUENTES.some(x => x.arte === a)).map(a => h('details', { class: 'hj-g', open: VIS_FUENTES.some(x => x.arte === a && (visf || []).some(y => y.lib === x.k)) ? true : null }, [
+    h('summary', { text: a }), ...VIS_FUENTES.filter(x => x.arte === a).map(fuente)])));
+  const close = openModal('Fuentes de vis («Alianzas», págs. 97–112)', body, [h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')]);
 }
 /* the sources of income of the book («Alianzas», págs. 80–86), with their pros, cons, magical options and examples; the ones the
    covenant has come open */
