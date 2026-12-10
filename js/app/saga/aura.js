@@ -156,4 +156,4 @@ function openCalculoAura(f, guarda, sagaAura) {
   });
 }
 
-export { faltan, modificador, openCalculoAura, resultado };
+export { faltan, modificador, openCalculoAura, resultado, stress };
