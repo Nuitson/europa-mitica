@@ -19,7 +19,7 @@ import { openCalculoAura } from './aura.js';
 import { limpiaGob, normalizaGob, viewGobierno } from './gobierno.js';
 import { viewConcilio } from './concilio.js';
 import { EMERGENCIA_TXT, ENUMERUS_TXT, FUENTES_INTRO, MAGIA_AHORRO_TXT, NIVEL_BAJO_TXT, FUENTES_LIBRO, IDEAS_RIQUEZA, INFLACION_TXT, PLATA_TXT, MEJORAS_MAGICAS_TXT, MEJORAS_TXT, modPorDado, MOD_INGRESOS } from './finanzaslibro.js';
-import { calcDisciplina, TXT_DISCIPLINA, calcSucesos, editSucesos, filasSucesos, limpiaSucesos, productividad, vistaPuntuacion, vistaSucesos } from './lealtad.js';
+import { calcDisciplina, TXT_DISCIPLINA, calcSucesos, editSucesos, filasSucesos, limpiaSucesos, productividad, ptsSuceso, vistaPuntuacion, vistaSucesos } from './lealtad.js';
 
 /* ---------- the inhabitants */
 // [key, name, kind for the points table]
@@ -974,6 +974,30 @@ const HOJAS = [['ficha', 'Ficha'], ['habitantes', 'Habitantes'], ['aura', 'Aura'
    its inhabitants, its wealth (the treasury at the start and the end of the year, and its movements), its vis, the events of the
    chronicle and each character's activity in each season */
 let RES_ANIO = null;
+/* what the «Resumen anual» of a year has, for its tab and for its printed sheet (hojasimp.js) */
+function resumenDe(f, a) {
+  const [ca] = curSeason(), hab = calcHab(f);
+  const nacen = f.hab.personas.filter(p => numv(p.nac) === a || numv(p.llegada) === a).map(p => p.n + (numv(p.llegada) === a ? ' (llega)' : ''));
+  const cambios = (f.vtHist || []).filter(x => numv(x.a) === a);
+  // the loyalty events of that year, and the Familiarity the covenant gains in it (2 a year up to its negative Base, without arrivals)
+  const suc = (f.hab.sucesos || []).filter(x => numv(x.a) === a).map(ptsSuceso);
+  const ganados = suc.filter(x => x > 0).reduce((t, x) => t + x, 0), perdidos = suc.filter(x => x < 0).reduce((t, x) => t - x, 0);
+  const fund = parseInt(f.fundada, 10) || 0, tope = hab.base < 0 ? -hab.base : 0, famA = y => Math.min(Math.max(0, y - fund) * 2, tope);
+  const familiaridad = hab.llegados || !fund ? null : famA(a) - famA(a - 1);
+  const fiesta = parseInt(f.hab.fiestas, 10) && a > parseInt(f.hab.fiestas, 10) ? 1 : 0;
+  const M = movimientos(f), antes = M.filter(m => numv(m.anio) < a), del = M.filter(m => numv(m.anio) === a);
+  const ini = r2(antes.reduce((t, m) => t + m.libras, 0)), mov = r2(del.reduce((t, m) => t + m.libras, 0));
+  const entra = del.filter(m => m.libras > 0).reduce((t, m) => t + m.libras, 0), sale = del.filter(m => m.libras < 0).reduce((t, m) => t - m.libras, 0);
+  const V = {};
+  Object.values(S.vis || {}).filter(x => x && numv(x.anio) === a).forEach(x => Object.entries(x.v || {}).forEach(([art, n]) => { const o = V[art] || (V[art] = [0, 0]); if (numv(n) > 0) o[0] += numv(n); else o[1] -= numv(n); }));
+  const cro = Object.values(S.cro || {}).filter(x => x && numv(x.anio) === a).sort((x, y) => numv(x.est) - numv(y.est));
+  const pjs = Object.keys(S.pj || {}).map(id => Object.assign({ _id: id }, S.pj[id])).filter(p => p.nombre && [1, 2, 3, 4].some(e => S.av[p._id + '--' + a + '-' + e]))
+    .sort((x, y) => String(x.nombre).localeCompare(String(y.nombre), 'es'));
+  const act = pjs.map(p => [p.nombre].concat([1, 2, 3, 4].map(e => { const x = S.av[p._id + '--' + a + '-' + e]; return x ? String(x.actividad || x.tipo || '—') : ''; })));
+  return { a: a, actual: a === ca, hab: hab, nacen: nacen, cambios: cambios, ganados: ganados, perdidos: perdidos, familiaridad: familiaridad, fiesta: fiesta,
+    ini: ini, mov: mov, entra: entra, sale: sale, del: del.slice().sort((x, y) => (numv(x.est) || 0) - (numv(y.est) || 0)), V: V, cro: cro, act: act,
+    mods: (f.fin.modHist || []).filter(x => numv(x.a) === a), inflacion: numv(f.fin.inflAnio) === a || a === ca ? numv(f.fin.inflacion) || 0 : null };
+}
 function viewResumen(content, f, vt) {
   const [ca] = curSeason();
   const anios = new Set([ca]);
@@ -984,43 +1008,36 @@ function viewResumen(content, f, vt) {
   if (!RES_ANIO || !anios.has(RES_ANIO)) RES_ANIO = ca;
   const box = h('div');
   const pick = sel(L.map(a => [String(a), String(a) + (a === ca ? ' (el actual)' : '')]), String(RES_ANIO), v => { RES_ANIO = Number(v); draw(); }, { 'aria-label': 'Año del resumen' });
-  content.appendChild(h('div', { class: 'fld-row' }, [field('Año', pick)]));
+  content.appendChild(h('div', { class: 'fld-row' }, [field('Año', pick), h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', title: 'La Hoja del Resumen Anual de «Alianzas» de ese año, rellena, en una pestaña nueva', onclick: () => import('./hojasimp.js').then(m => m.imprimirResumen(RES_ANIO)) }, 'Imprimir el resumen'))]));
   content.appendChild(box);
   function draw() {
-    const a = RES_ANIO, out = [];
+    const a = RES_ANIO, out = [], Rs = resumenDe(f, a);
     // Habitantes
-    const hab = calcHab(f), sg = n => (n > 0 ? '+' : '') + n;
-    const nacen = f.hab.personas.filter(p => numv(p.nac) === a || numv(p.llegada) === a).map(p => p.n + (numv(p.llegada) === a ? ' (llega)' : ''));
-    const cambios = (f.vtHist || []).filter(x => numv(x.a) === a);
+    const hab = Rs.hab, sg = n => (n > 0 ? '+' : '') + n, nacen = Rs.nacen, cambios = Rs.cambios;
     out.push(h('h3', { text: 'Habitantes' }));
     out.push(R.stats({ items: [{ l: 'Habitantes', v: String(hab.poblacion), s: 'ahora' }, { l: 'Lealtad Predominante', v: hab.consejo ? sg(hab.pred) : '—', s: hab.consejo ? hab.puntos + ' puntos de lealtad, ahora' : 'sin concilio' }] }));
     out.push(h('p', { class: 'fh', text: 'Llegadas / Nacimientos: ' + (nacen.length ? nacen.join(', ') : 'nadie nacido ni llegado en ' + a + ' en el censo') + '. La web guarda la lealtad y el censo como están ahora, no su historia: las partidas y las muertes se apuntan en la crónica.' }));
     if (cambios.length) out.push(h('p', { class: 'fh', text: 'Ventajas y Trabas: ' + cambios.map(x => (x.q === 'pierde' ? 'pierde ' : 'gana ') + x.n + ' (' + SEASONS[(numv(x.e) || 1) - 1].toLowerCase() + ')').join(' · ') + '.' }));
     // Riqueza
-    const M = movimientos(f), antes = M.filter(m => numv(m.anio) < a), del = M.filter(m => numv(m.anio) === a);
-    const ini = r2(antes.reduce((t, m) => t + m.libras, 0)), mov = r2(del.reduce((t, m) => t + m.libras, 0));
-    const entra = del.filter(m => m.libras > 0).reduce((t, m) => t + m.libras, 0), sale = del.filter(m => m.libras < 0).reduce((t, m) => t - m.libras, 0);
+    const { ini, mov, entra, sale, del } = Rs;
     out.push(h('h3', { text: 'Riqueza' }));
     out.push(R.stats({ items: [{ l: 'Tesorería (inicio de año)', v: libras(ini), s: unidad('libras') }, { l: 'Entradas', v: libras(entra), s: unidad('libras') }, { l: 'Salidas', v: libras(sale), s: unidad('libras') },
       { l: mov < 0 ? 'Déficit' : 'Superávit', v: libras(Math.abs(mov)), s: unidad('libras') }, { l: 'Tesorería (final de año)', v: libras(ini + mov), s: unidad('libras') }] }));
-    if (del.length) out.push(grid(['Estación', 'Concepto', 'Libras'], del.slice().sort((x, y) => (numv(x.est) || 0) - (numv(y.est) || 0)).map(m => [m.est ? SEASONS[m.est - 1] : '—', m.concepto || m.cat || m.tipo || '', libras(m.libras)])));
+    if (del.length) out.push(grid(['Estación', 'Concepto', 'Libras'], del.map(m => [m.est ? SEASONS[m.est - 1] : '—', m.concepto || m.cat || m.tipo || '', libras(m.libras)])));
     if (contabilidad() !== 'ninguna' && f.fin.fuentes.length) { const c = calcFin(f, hab, vt || []); out.push(h('p', { class: 'fh', text: 'Las cuentas de la hoja de Finanzas (las de ahora, para un año): ingresos totales ' + num(c.ingresos) + ', gastos totales ' + num(c.total) + ', balance ' + num(c.balance) + ' libras.' })); }
     // vis
-    const V = {};
-    Object.values(S.vis || {}).filter(x => x && numv(x.anio) === a).forEach(x => Object.entries(x.v || {}).forEach(([art, n]) => { const o = V[art] || (V[art] = [0, 0]); if (numv(n) > 0) o[0] += numv(n); else o[1] -= numv(n); }));
+    const V = Rs.V;
     out.push(h('h3', { text: 'Vis' }));
     const artes = ARTS.filter(x => V[x]).concat(Object.keys(V).filter(x => !ARTS.includes(x)));
     out.push(artes.length ? grid(['Arte', 'Entra', 'Sale'], artes.map(x => [x, String(V[x][0]), String(V[x][1])])) : h('p', { class: 'note', text: 'Sin movimientos de vis en ' + a + '.' }));
     // Eventos y aventuras
-    const cro = Object.values(S.cro || {}).filter(x => x && numv(x.anio) === a).sort((x, y) => numv(x.est) - numv(y.est));
+    const cro = Rs.cro;
     out.push(h('h3', { text: 'Eventos y aventuras' }));
     out.push(cro.length ? grid(['Estación', 'Notas'], cro.map(x => [SEASONS[(numv(x.est) || 1) - 1], (x.titulo ? x.titulo + (x.texto ? ': ' : '') : '') + String(x.texto || '').slice(0, 300) + (String(x.texto || '').length > 300 ? '…' : '')]))
       : h('p', { class: 'note' }, ['Sin entradas en la ', h('a', { href: '#cronica', text: 'crónica' }), ' de ' + a + '.']));
     // Actividades estacionales
-    const pjs = Object.keys(S.pj || {}).map(id => Object.assign({ _id: id }, S.pj[id])).filter(p => p.nombre && [1, 2, 3, 4].some(e => S.av[p._id + '--' + a + '-' + e]))
-      .sort((x, y) => String(x.nombre).localeCompare(String(y.nombre), 'es'));
     out.push(h('h3', { text: 'Actividades estacionales' }));
-    out.push(pjs.length ? grid(['Personaje'].concat(SEASONS), pjs.map(p => [p.nombre].concat([1, 2, 3, 4].map(e => { const x = S.av[p._id + '--' + a + '-' + e]; return x ? String(x.actividad || x.tipo || '—') : ''; }))))
+    out.push(Rs.act.length ? grid(['Personaje'].concat(SEASONS), Rs.act)
       : h('p', { class: 'note', text: 'Nadie tiene estaciones apuntadas en ' + a + '.' }));
     box.replaceChildren(...out);
   }
@@ -1041,4 +1058,4 @@ function viewHoja(tab, content, f, can, vt, guarda) {
   else if (tab === 'concilio') viewConcilio(content, f, can);
 }
 
-export { ARMAS, CALIDAD, DONES, GRUPOS, movimientos, nivelVida, ptsDe, vidaDePj, calcFin, calcHab, contabilidadSec, generar, HOJAS, hojasDesdeArchivo, limpiaHojas, normalizaHojas, viewHoja };
+export { ARMAS, CALIDAD, DONES, GRUPOS, movimientos, resumenDe, nivelVida, ptsDe, vidaDePj, calcFin, calcHab, contabilidadSec, generar, HOJAS, hojasDesdeArchivo, limpiaHojas, normalizaHojas, viewHoja };

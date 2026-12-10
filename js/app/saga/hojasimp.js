@@ -1,5 +1,5 @@
 /* Las hojas de registro de «Alianzas» («Ayudas para el Juego», págs. 173–183 del PDF), rellenas con lo que tiene la web y
-   abiertas en una pestaña nueva, listas para imprimir: la Ficha de la Alianza (4 hojas), la Biblioteca (3), el Laboratorio de un magus (2) y el Registro de la Vis.
+   abiertas en una pestaña nueva, listas para imprimir: la Ficha de la Alianza (4 hojas), la Biblioteca (3), el Laboratorio de un magus (2), el Registro de la Vis y el Resumen Anual.
    Cada hoja va con los apartados y las columnas de la del libro; lo que la web no guarda queda en blanco, para escribirlo a mano,
    y las tablas llevan filas vacías de sobra. La pestaña no lleva scripts (la web no los permite en línea): el botón
    «Imprimir» lo conecta este módulo. */
@@ -40,7 +40,8 @@ td.n, th.n { width: 14mm; text-align: center; }
 td.m, th.m { width: 24mm; }
 td.t, th.t { width: 34mm; }
 .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; align-items: start; }
-.cols td, .cols th { font-size: 8.5pt; height: auto; padding: .5mm 1.2mm; }
+.cols td, .cols th { font-size: 8.5pt; padding: .5mm 1.2mm; }
+.cols td { height: 5.2mm; }
 .cal { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin-bottom: 2.5mm; }
 .cal div { min-height: 21mm; padding: 1.5mm 2mm; border: .5pt solid #9b8a6f; }
 .cal b { display: block; font-variant: small-caps; color: #85200c; }
@@ -239,4 +240,32 @@ async function hojasLab(pjId) {
 }
 const imprimirLab = pjId => abrir('Laboratorio de ' + ((S.pj[pjId] || {}).nombre || 'magus'), () => hojasLab(pjId));
 
-export { abrir, esc, hoja, h2, imprimirBiblioteca, imprimirFicha, imprimirLab, imprimirVis, kv, tabla };
+/* ---------- Resumen Anual (pág. 183): the tab «Resumen anual» of that year (alianzahojas.js, resumenDe). The web keeps the loyalty as it is
+   now: the points at the start and the end of the year, and the Prevailing Loyalty Score, only for the current year */
+async function hojasResumen(a) {
+  const [{ fichaDe }, AH, { contabilidad, lsd }, { MOD_INGRESOS }] = await Promise.all([import('./alianza.js'), import('./alianzahojas.js'), import('./seasons.js'), import('./finanzaslibro.js')]);
+  const f = fichaDe(), R = AH.resumenDe(f, a), hab = R.hab;
+  const lib = x => (contabilidad() === 'compleja' ? lsd(x) : num(x) + ' libras');
+  const fin = R.actual && hab.consejo ? hab.puntos : null;
+  const ini = fin == null ? null : fin - R.ganados + R.perdidos - (R.familiaridad || 0) - R.fiesta;
+  const mods = R.mods.map(x => (x.n || 'Fuente') + ': ' + ((MOD_INGRESOS.find(m => m[0] === x.k) || [])[1] || x.k || '') + (x.mult ? ' (×' + String(x.mult).replace('.', ',') + ')' : '')).join('; ');
+  const gastos = R.del.filter(m => m.libras < 0).map(m => [(m.est ? SEASONS[m.est - 1] + ': ' : '') + (m.concepto || m.cat || m.tipo || ''), lib(-m.libras)]);
+  const cuerpo = '<div class="kvs">' + kv('Año', String(a)) + kv('Alianza', ((await import('./covenant.js')).sagaCov() || {}).n || '') + '</div>'
+    + h2('Habitantes') + '<div class="kvs">'
+    + kv('Puntos de Lealtad (Principios de Año)', ini == null ? '' : sg(ini)) + kv('Puntos de Lealtad (Finales de Año)', fin == null ? '' : sg(fin))
+    + kv('Puntuación de Lealtad Predominante', fin == null ? '' : sg(hab.pred)) + kv('Puntos de Lealtad Perdidos', R.perdidos ? String(R.perdidos) : '')
+    + kv('Puntos de Lealtad Ganados', R.ganados + R.fiesta ? String(R.ganados + R.fiesta) : '') + kv('Partidas / Muertes', '')
+    + kv('Familiaridad Ganada', R.familiaridad == null ? '' : String(R.familiaridad)) + kv('Llegadas / Nacimientos', R.nacen.join(', ')) + '</div>'
+    + (R.cambios.length ? '<p class="nota">Ventajas y Trabas: ' + esc(R.cambios.map(x => (x.q === 'pierde' ? 'pierde ' : 'gana ') + x.n + ' (' + SEASONS[(numv(x.e) || 1) - 1].toLowerCase() + ')').join(' · ')) + '.</p>' : '')
+    + h2('Riqueza') + '<div class="cols"><div><div class="kvs" style="grid-template-columns:1fr">'
+    + kv('Tesorería (inicio de Año)', lib(R.ini)) + kv('Ingresos Totales', lib(R.entra)) + kv('Mod. a los Ingresos', mods) + kv('Gastos Totales', lib(R.sale))
+    + kv('Inflación', R.inflacion == null ? '' : lib(R.inflacion)) + kv('Superávit/Déficit', (R.mov < 0 ? 'déficit de ' : 'superávit de ') + lib(Math.abs(R.mov))) + kv('Tesorería (final de Año)', lib(R.ini + R.mov)) + '</div></div><div>'
+    + tabla([['Gastos Fijos y Gastos Varios'], ['Libras', 'm']], gastos, 7).replace('</tbody>', '<tr><th>Total Gastos</th><th class="m">' + esc(lib(R.sale)) + '</th></tr></tbody>') + '</div></div>'
+    + tabla([['Estación', 'm'], ['Notas (Descripción del evento, personajes implicados...)']], R.cro.map(x => [SEASONS[(numv(x.est) || 1) - 1], (x.titulo ? x.titulo + (x.texto ? ': ' : '') : '') + String(x.texto || '').replace(/\s+/g, ' ').slice(0, 400) + (String(x.texto || '').length > 400 ? '…' : '')]), 8)
+      .replace('<table>', '<h2>Eventos y Aventuras</h2><table>')
+    + h2('Actividades Estacionales') + tabla([['Personaje']].concat(SEASONS.map(e => [e])), R.act, 8);
+  return [hoja('Resumen Anual', 'Año ' + a, cuerpo, 183)];
+}
+const imprimirResumen = a => abrir('Resumen Anual de ' + a, () => hojasResumen(numv(a) || curSeason()[0]));
+
+export { abrir, esc, hoja, h2, imprimirBiblioteca, imprimirFicha, imprimirLab, imprimirResumen, imprimirVis, kv, tabla };
