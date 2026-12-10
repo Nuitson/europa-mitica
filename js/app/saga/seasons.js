@@ -8,6 +8,7 @@ import { allSeen, confirmButton, datalist, dbWrite, field, inp, localDel, localP
 import { abLvl, artLvl, calc, canWrite, clone, curSeason, entriesOf, numv, sagaAura, skey, sname, snext, sprev, tiempoTxt, traitLevel, calendarioAlianza } from './rules.js';
 import { applyLocal, LAB_KIND, labOps, labPanel } from './labwork.js';
 import { rutGuarda, rutinaBox, rutTxt } from './rutinas.js';
+import { mejOps, mejoraBox, mejTxt } from './mejoralab.js';
 import { labSummary } from './library.js';
 import { openEnvejecimiento, pendientes } from './envejecimiento.js';
 import { openPasar } from './estacion.js';
@@ -82,6 +83,7 @@ function viewSeasons(slug) {
       if (ent) {
         info.appendChild(h('div', { class: 'xa', text: [ent.tipo, ent.actividad].filter(Boolean).join(' · ') || 'Sin descripción' }));
         if (ent.lab) info.appendChild(h('div', { class: 'xa lab-line', text: labSummary(ent) }));
+        if (mejTxt(ent)) info.appendChild(h('div', { class: 'xa lab-line', text: mejTxt(ent) }));
         if (rutTxt(ent)) info.appendChild(h('div', { class: 'xa lab-line', text: rutTxt(ent) }));
         info.appendChild(repChips(ent.reparto));
         if (ent.nota) info.appendChild(h('div', { class: 'note', text: ent.nota }));
@@ -331,14 +333,17 @@ function openXpEditor(pjId, anio, est, pre) {
     if (i >= 0) d.reparto[i] = row; else d.reparto.push(row);
     drawRows();
   });
+  // mejorar el laboratorio (mejoralab.js): lo que cambia en su laboratorio al guardar la estación
+  const mejora = mejoraBox(d, pj, pjId, existing ? origId : null, base);
   const actI = inp(d.actividad, v => { d.actividad = v; }, { placeholder: 'Estudiar la summa de Vim de la biblioteca…' });
   const body = [
     seasonPicker(d),
     avisoHeridas,
-    field('Tipo de actividad', sel([['', '—']].concat(ACT_TIPOS.map(x => x[0])), d.tipo, v => { d.tipo = v; setHint(); lab.draw(LAB_KIND[v]); drawEstudio(); rutina.draw(); })),
+    field('Tipo de actividad', sel([['', '—']].concat(ACT_TIPOS.map(x => x[0])), d.tipo, v => { d.tipo = v; setHint(); lab.draw(LAB_KIND[v]); drawEstudio(); rutina.draw(); mejora.draw(); })),
     hint,
     estudio,
     lab.box,
+    mejora.box,
     rutina.box,
     field('Actividad', actI),
     field('Meses perdidos por distracciones', sel([[0, 'Ninguno'], [1, 'Uno (un tercio menos)'], [2, 'Dos (solo un tercio)'], [3, 'Tres (nada)']], d.meses || 0, v => { d.meses = Number(v) || 0; drawRows(); })),
@@ -349,12 +354,13 @@ function openXpEditor(pjId, anio, est, pre) {
   drawEstudio();
   lab.draw(LAB_KIND[d.tipo]);
   rutina.draw();
+  mejora.draw();
   const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
   const actions = [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')];
   // deleting the season also undoes its lab work (spells on the sheet, texts in the library)
   if (existing) actions.push(confirmButton('Borrar', 'Pulsa otra vez para borrar', async () => {
     let local = [];
-    if (await dbWrite(() => { const b = S.db.batch(); b.delete('avance/' + origId); local = labOps(b, pjId, origId, null); return b.commit(); }, 'Reparto borrado')) { localDel('av', origId); applyLocal(local); close(); }
+    if (await dbWrite(() => { const b = S.db.batch(); b.delete('avance/' + origId); local = labOps(b, pjId, origId, null).concat(mejOps(b, pj, base, existing, null)); return b.commit(); }, 'Reparto borrado')) { localDel('av', origId); applyLocal(local); close(); }
   }));
   const close = openModal('Reparto de PX · ' + pj.nombre, body, actions);
   save.addEventListener('click', async () => {
@@ -386,6 +392,9 @@ function openXpEditor(pjId, anio, est, pre) {
     const lw = lab.collect(id, out.anio, out.est);
     if (lw.error) { toast(lw.error); return; }
     if (lw.lab) out.lab = lw.lab;
+    const mj = mejora.collect();
+    if (mj.error) { toast(mj.error); return; }
+    if (mj.mej) out.mej = mj.mej;
     if (!out.reparto.length && !out.actividad && !out.lab) { toast('Añade al menos un arte o habilidad con sus PX, o describe la actividad.'); return; }
     save.disabled = true;
     // moved to another season: the new entry and the removal of the old one go in one request, never half of it
@@ -401,6 +410,7 @@ function openXpEditor(pjId, anio, est, pre) {
       if (existing && id !== origId) b.delete('avance/' + origId);
       // and what its lab work changes: spells on the sheet, texts in the library (undoing what the entry did before)
       local = labOps(b, pjId, existing ? origId : null, { id: id, lab: out.lab || null, add: lw.add || [], tx: lw.tx || [] });
+      local = local.concat(mejOps(b, pj, base, existing, out));
       return b.commit();
     }, 'Reparto guardado: ' + sname(out.anio, out.est));
     save.disabled = false;

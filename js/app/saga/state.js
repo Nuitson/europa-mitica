@@ -45,6 +45,7 @@ const ACT_TIPOS = [
   ['Laboratorio: aprender de textos', 'exposición: 2 px en algo relacionado.'],
   ['Laboratorio: inventar un hechizo', 'exposición: 2 px en algo relacionado.'],
   ['Laboratorio: descifrar un texto', 'exposición: 2 px en algo relacionado.'],
+  ['Laboratorio: mejorar el laboratorio', 'exposición: 2 px en algo relacionado.'],
   ['Traducir textos de laboratorio', 'exposición: 2 px en algo relacionado.'],
   ['Escribir un libro', 'summa: Comunicación + Lenguaje puntos por estación hasta el nivel (Artes) o 5 × nivel (Habilidades); tractatus: una estación.'],
   ['Copiar un libro', 'detallada: un tractatus por estación o 6 + Profesión: Escriba puntos para una summa; rápida: el triple, con un punto menos de calidad.'],

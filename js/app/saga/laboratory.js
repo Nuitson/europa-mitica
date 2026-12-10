@@ -259,7 +259,7 @@ async function guardar(id, doc, pjId, msg) {
   if (!nuevo && S.lab[id] && S.lab[id].creado) out.creado = S.lab[id].creado;
   batch.set('laboratorios/' + id, out);
   const libres = [];
-  if (pjId) Object.keys(S.lab).forEach(k => { if (k !== id && S.lab[k].dueno === pjId) { const o = Object.assign({}, S.lab[k], { dueno: '' }); batch.set('laboratorios/' + k, o); libres.push([k, o]); } });
+  if (pjId) Object.keys(S.lab).forEach(k => { if (k !== id && S.lab[k].dueno === pjId) { const o = Object.assign({}, S.lab[k], { dueno: '', previo: pjId }); batch.set('laboratorios/' + k, o); libres.push([k, o]); } });
   const ok = await dbWrite(() => batch.commit(), msg || 'Laboratorio guardado');
   if (!ok) return null;
   libres.forEach(([k, o]) => localPut('lab', k, o));
@@ -269,7 +269,12 @@ async function guardar(id, doc, pjId, msg) {
 function asignar(labId, pjId, msg) {
   const lab = S.lab[labId];
   if (!lab) return;
-  return guardar(labId, Object.assign({}, lab, { dueno: pjId }), pjId, msg);
+  // quién lo tenía antes: si tiene Perfeccionamiento, el nuevo dueño ha de adueñarse de él («Alianzas», pág. 148; mejoralab.js)
+  const previo = lab.dueno && lab.dueno !== pjId ? lab.dueno : lab.previo || '';
+  return guardar(labId, Object.assign({}, lab, { dueno: pjId, previo: previo }), pjId, msg).then(ok => {
+    if (ok && pjId && previo && previo !== pjId && numv(lab.perf) > 0) toast('Tiene Perfeccionamiento ' + numv(lab.perf) + ' y lo usaba ' + ((S.pj[previo] || {}).nombre || 'otro magus') + ': antes de trabajar en él hay que pasar una estación «Laboratorio: mejorar el laboratorio» para adueñarse de él.');
+    return ok;
+  });
 }
 
 /* ---------- crear o editar */
@@ -455,7 +460,9 @@ function openLabChooser(pjId) {
     const btn = suyo ? h('span', { class: 'fh', text: 'Ya es el suyo' })
       : l.dueno ? confirmButton('Elegir', 'Pulsa otra vez: deja de ser de ' + de, async () => { if (await asignar(l._id, pjId, 'Laboratorio de ' + (pj.nombre || 'el magus'))) close(); })
         : h('button', { type: 'button', class: 'btn ghost', onclick: async () => { if (await asignar(l._id, pjId, 'Laboratorio de ' + (pj.nombre || 'el magus'))) close(); } }, 'Elegir');
-    return h('li', null, [h('div', null, [h('b', { text: l.n || 'Laboratorio' }), h('span', { class: 'vtag', text: l.dueno ? 'de ' + de : 'libre' }), h('div', { class: 'fh', text: resumen(l.calc) })]), btn]);
+    const prev = l.dueno || l.previo, ajeno = prev && prev !== pjId && numv(l.perf) > 0;
+    return h('li', null, [h('div', null, [h('b', { text: l.n || 'Laboratorio' }), h('span', { class: 'vtag', text: l.dueno ? 'de ' + de : 'libre' }), h('div', { class: 'fh', text: resumen(l.calc) }),
+      ajeno ? h('div', { class: 'fh', text: 'Perfeccionamiento ' + numv(l.perf) + ': quien no lo montó ha de pasar una estación para adueñarse de él («Laboratorio: mejorar el laboratorio»).' }) : null]), btn]);
   })));
   body.push(h('h3', { class: 'lab-sub', text: 'Laboratorios de ejemplo (Alianzas)' }));
   body.push(h('p', { class: 'fh', text: 'Se copian a la saga como laboratorio de ' + (pj.nombre || 'este magus') + ', con sus Virtudes, Defectos y Características tal como las da el libro; luego se pueden cambiar.' }));
