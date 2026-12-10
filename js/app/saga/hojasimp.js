@@ -1,11 +1,12 @@
 /* Las hojas de registro de «Alianzas» («Ayudas para el Juego», págs. 173–183 del PDF), rellenas con lo que tiene la web y
-   abiertas en una pestaña nueva, listas para imprimir: la Ficha de la Alianza (4 hojas).
+   abiertas en una pestaña nueva, listas para imprimir: la Ficha de la Alianza (4 hojas), la Biblioteca (3) y el Registro de la Vis.
    Cada hoja va con los apartados y las columnas de la del libro; lo que la web no guarda queda en blanco, para escribirlo a mano,
    y las tablas llevan filas vacías de sobra. La pestaña no lleva scripts (la web no los permite en línea): el botón
    «Imprimir» lo conecta este módulo. */
-import { S, SEASONS } from './state.js';
+import { ARTS } from '../base.js';
+import { CAT_OF, S, SEASONS, tkey } from './state.js';
 import { toast } from './core.js';
-import { calendarioAlianza, curSeason, numv, sagaAura, sname } from './rules.js';
+import { calendarioAlianza, curSeason, numv, sagaAura, sname, visAnual, visEstTxt } from './rules.js';
 
 /* ---------- the page */
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -162,4 +163,39 @@ const RESUMEN_AHORRO = [['Artesanos (comunes)', '1 + (Hab./2) libras por pers.']
 
 const imprimirFicha = () => abrir('Ficha de la Alianza', hojasFicha);
 
-export { abrir, esc, hoja, h2, imprimirFicha, kv, tabla };
+/* ---------- Biblioteca (págs. 177–179): the books of Arts and arcane or supernatural Abilities are the magical ones; the rest, mundane */
+const magico = tema => ARTS.includes(String(tema || '').trim()) || ['Arcanas', 'Sobrenaturales'].includes(CAT_OF[tkey(tema)]);
+const notasLibro = x => [x.tipo, x.obra ? 'Obra Maestra' : '', x.autor, x.idioma, x.nota].filter(y => String(y || '').trim()).join('; ');
+const FILAS_HOJA = 39;   // the empty rows a whole sheet of a list has
+async function hojasBiblioteca() {
+  const [{ libros }, { tefo, txList }] = await Promise.all([import('./libros.js'), import('./library.js')]);
+  const L = libros(), nv = x => (x.tipo === 'Summa' || x.tipo === 'Tableta' ? String(x.nivel || '') : '');
+  const mag = L.filter(x => magico(x.tema)), mun = L.filter(x => !magico(x.tema));
+  const tx = txList().filter(t => t && t.n).sort((a, b) => String(tefo(a)).localeCompare(String(tefo(b))) || numv(a.nivel) - numv(b.nivel));
+  const ado = t => [t.alc, t.dur, t.obj].filter(Boolean).join('/');
+  return [
+    hoja('Biblioteca', '1 de 3', tabla([['Libros Mágicos'], ['Artes/Habil.', 'm'], ['Nv.', 'n'], ['Calidad', 'n'], ['Notas (Autor, año, descripción...)']],
+      mag.map(x => [x.n, x.tema, nv(x), String(x.calidad || ''), notasLibro(x)]), FILAS_HOJA), 177),
+    hoja('Biblioteca', '2 de 3', tabla([['Textos de Laboratorio'], ['Artes', 'n'], ['Nv.', 'n'], ['A/D/O', 'm'], ['Notas (Autor, año, descripción...)']],
+      tx.map(t => [t.n, tefo(t), String(t.nivel || ''), ado(t), [t.ritual ? 'Ritual' : '', t.autor, t.idioma, (t.agotado || []).length ? 'agotado por ' + t.agotado.join(', ') : ''].filter(Boolean).join('; ')]), FILAS_HOJA), 178),
+    hoja('Biblioteca', '3 de 3', tabla([['Libros Mundanos'], ['Habilidad', 'm'], ['Nv.', 'n'], ['Calidad', 'n'], ['Notas (Autor, año, descripción...)']],
+      mun.map(x => [x.n, x.tema, nv(x), String(x.calidad || ''), notasLibro(x)]), FILAS_HOJA), 179)];
+}
+const imprimirBiblioteca = () => abrir('Biblioteca', hojasBiblioteca);
+
+/* ---------- Registro de la Vis (pág. 182): the sources of the Finances sheet and the stocks, the sum of the vis movements by Art */
+const ABR = { Creo: 'Cr', Intellego: 'In', Muto: 'Mu', Perdo: 'Pe', Rego: 'Re', Animal: 'An', Aquam: 'Aq', Auram: 'Au', Corpus: 'Co', Herbam: 'He', Ignem: 'Ig', Imaginem: 'Im', Mentem: 'Me', Terram: 'Te', Vim: 'Vi' };
+async function hojasVis() {
+  const { fichaDe } = await import('./alianza.js');
+  const f = fichaDe(), res = {};
+  Object.values(S.vis || {}).forEach(v => Object.entries((v && v.v) || {}).forEach(([art, n]) => { res[art] = (res[art] || 0) + numv(n); }));
+  const total = Object.values(res).reduce((t, n) => t + n, 0);
+  const fuentes = f.fin.visf.map(x => [x.n, x.arte || '', String(visAnual(x, f.fin)), visEstTxt(x), [x.prod ? 'productividad ' + x.prod : '', x.lib ? 'fuente de «Alianzas»' : ''].filter(Boolean).join('; ')]);
+  const otras = Object.keys(res).filter(a => !ARTS.includes(a) && res[a]);
+  return [hoja('Registro de la Vis', '', tabla([['Fuentes de Vis'], ['Arte(s)', 'm'], ['Peones', 'n'], ['Momento de Recolección', 't'], ['Notas']], fuentes, 10)
+    + h2('Reservas de Vis') + tabla([['Arte'], ['Peones', 'n'], ['Notas (Forma física, método de acumulación...)']],
+      ARTS.map(a => [a + ' (' + ABR[a] + ')', res[a] ? String(res[a]) : '', '']).concat(otras.map(a => [a, String(res[a]), ''])).concat([['Peones totales', String(total), 'Lo que suman los movimientos de vis apuntados en la web']]), 0), 182)];
+}
+const imprimirVis = () => abrir('Registro de la Vis', hojasVis);
+
+export { abrir, esc, hoja, h2, imprimirBiblioteca, imprimirFicha, imprimirVis, kv, tabla };

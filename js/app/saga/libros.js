@@ -483,6 +483,7 @@ function viewLibros() {
     h('button', { type: 'button', class: 'btn ghost', onclick: () => openPrecioLibro() }, 'Precio de un libro'),
     h('button', { type: 'button', class: 'btn ghost', onclick: () => openInvestigacion() }, 'Investigar en la biblioteca'),
     h('button', { type: 'button', class: 'btn ghost', onclick: () => openGenerarLibros() }, 'Generar libros')]));
+  page.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', title: 'Las tres hojas de la Biblioteca de «Alianzas» (libros mágicos, textos de laboratorio y libros mundanos), rellenas, en una pestaña nueva', onclick: () => import('./hojasimp.js').then(m => m.imprimirBiblioteca()) }, 'Imprimir la biblioteca')));
   const content = h('div', { class: 'content', style: 'margin-top:18px' });
   const note = statusNote(); if (note) content.appendChild(note);
   const L = libros();
