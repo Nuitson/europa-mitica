@@ -2320,6 +2320,12 @@ body.gate-on > .fx-fijo, body.pres-on .fx-fijo { display: none !important; }
 .bst-filtros .fld { min-width: 200px; }
 .bst-filtros > .fh { margin: 0 0 8px; }
 .bst-h { margin: 22px 0 2px; }
+/* Orden de Hermes (saga/orden.js): Castas, Societates y Cultos Mistéricos en columnas, una junto a otra */
+.orden-grupos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px 24px; align-items: start; margin-top: 8px; }
+.orden-g { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 6px; }
+.orden-g .m-h { margin-top: 0; }
+.orden-casas { display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
+.orden-casas .btn { justify-content: center; text-align: center; }
 .content .cr-pod details p { font: 400 16px/1.5 var(--f-body); margin: 0 0 6px; }
 
 /* the covenant's government (saga/gobierno.js): one box per member in its window */

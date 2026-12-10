@@ -20,7 +20,7 @@ function viewNoHermetica() {
   // in the order of the Tribunals of the Order
   TRIBUNALES.filter(([k]) => TRIBUNALES_NH.some(x => x[0] === k)).forEach(([k]) => {
     const x = TRIBUNALES_NH.find(y => y[0] === k)[1];
-    const botones = h('div', { class: 'cg-tools orden-casas', role: 'group', 'aria-label': tribTitulo(k) }, [h('a', { class: 'btn', href: x.href }, x.t)]);
+    const botones = h('div', { class: 'cg-tools', role: 'group', 'aria-label': tribTitulo(k) }, [h('a', { class: 'btn', href: x.href }, x.t)]);
     page.append(h('h2', { class: 'm-h', text: tribTitulo(k) }), h('p', { class: 'fh', text: 'De ' + x.libro + '.' }), botones);
     // a button for each tradition (not the places of power, which are on the Tribunal's page)
     fetch(x.datos).then(r => r.json()).then(d => (d.trad || []).filter(t => t.id !== 'lugares').forEach(t => botones.appendChild(h('a', { class: 'btn ghost', href: x.tab(t.id) }, t.n)))).catch(() => {});

@@ -23,12 +23,12 @@ function viewOrden() {
   document.title = 'Orden de Hermes — Europa Mítica';
   page.append(h('h1', { class: 'doc-title', text: 'Orden de Hermes' }),
     h('p', { class: 'doc-blurb', text: 'Las doce Casas de la Orden, agrupadas en Castas, Societates y Cultos Mistéricos. Pulsa una Casa para ir a su página.' }));
-  GRUPOS.forEach(([g, txt, casas]) => {
-    page.append(h('h2', { class: 'm-h', text: g }), h('p', { class: 'fh', text: txt }),
-      h('div', { class: 'cg-tools orden-casas', role: 'group', 'aria-label': g }, casas.map(([n, href, que]) => href
-        ? h('a', { class: 'btn', href, title: que || '' }, 'Casa ' + n)
-        : h('span', { class: 'btn ghost', 'aria-disabled': 'true', title: 'Aún no tiene página' }, 'Casa ' + n))));
-  });
+  // the three groups side by side, one column each (one under another on a narrow screen)
+  page.append(h('div', { class: 'orden-grupos' }, GRUPOS.map(([g, txt, casas]) => h('section', { class: 'orden-g' }, [
+    h('h2', { class: 'm-h', text: g }), h('p', { class: 'fh', text: txt }),
+    h('div', { class: 'orden-casas', role: 'group', 'aria-label': g }, casas.map(([n, href, que]) => href
+      ? h('a', { class: 'btn', href, title: que || '' }, 'Casa ' + n)
+      : h('span', { class: 'btn ghost', 'aria-disabled': 'true', title: 'Aún no tiene página' }, 'Casa ' + n)))]))));
   page.append(h('p', { class: 'fh', text: 'Las Casas sin enlace aún no tienen página en la web; sus magi de ejemplo están en el Bestiario, pestaña «Magos».' }));
 }
 
