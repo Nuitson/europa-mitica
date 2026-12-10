@@ -1,0 +1,35 @@
+/* Orden de Hermes: la página (#orden) de Ayudas de juego que reúne las Casas de los magi, agrupadas como en «Casas de Hermes»: las
+   Castas (Bonisagus, Guernicus, Mercere, Tremere), las Societates (Ex Miscellanea, Flambeau, Jerbiton, Tytalus) y los Cultos
+   Mistéricos (Bjornaer, Criamon, Merinita, Verditius). Cada Casa con página tiene un botón que lleva a ella; las que aún no la tienen
+   salen sin enlace. */
+import { h } from '../base.js';
+import { page } from '../views.js';
+
+/* [grupo, texto, [[Casa, enlace o null, qué hay]]] */
+const GRUPOS = [
+  ['Castas', 'Las Casas que descienden en línea directa de su Fundador y se unen por el linaje hermético («Casas de Hermes: Castas»).', [
+    ['Bonisagus', '#bonisagus', 'Investigación Original, Parma Magica, Prestigio de la Casa, Intriga…'],
+    ['Guernicus', '#guernicus', 'Quaesitores, Código de Hermes, Tribunales, Rituales de Fenicil…'],
+    ['Mercere', '#mercere', 'Boinas Rojas, cambio de vis, Mutantes, Portales Mercere…'],
+    ['Tremere', '#tremere', 'Estructura de la Casa, Certamen y sus Escuelas, ajedrez Tremere…']]],
+  ['Societates', 'Las Casas que se unen por una meta o un modo de vida común («Casas de Hermes: Societates»).', [
+    ['Ex Miscellanea', null], ['Flambeau', null], ['Jerbiton', null], ['Tytalus', null]]],
+  ['Cultos Mistéricos', 'Las Casas que se unen por sus Misterios, a los que se accede por iniciación («Casas de Hermes: Cultos Mistéricos»).', [
+    ['Bjornaer', null], ['Criamon', null], ['Merinita', '#alcances-merinita', 'Alcances Merinita'], ['Verditius', null]]],
+];
+
+function viewOrden() {
+  page.innerHTML = '';
+  document.title = 'Orden de Hermes — Europa Mítica';
+  page.append(h('h1', { class: 'doc-title', text: 'Orden de Hermes' }),
+    h('p', { class: 'doc-blurb', text: 'Las doce Casas de la Orden, agrupadas en Castas, Societates y Cultos Mistéricos. Pulsa una Casa para ir a su página.' }));
+  GRUPOS.forEach(([g, txt, casas]) => {
+    page.append(h('h2', { class: 'm-h', text: g }), h('p', { class: 'fh', text: txt }),
+      h('div', { class: 'cg-tools orden-casas', role: 'group', 'aria-label': g }, casas.map(([n, href, que]) => href
+        ? h('a', { class: 'btn', href, title: que || '' }, 'Casa ' + n)
+        : h('span', { class: 'btn ghost', 'aria-disabled': 'true', title: 'Aún no tiene página' }, 'Casa ' + n))));
+  });
+  page.append(h('p', { class: 'fh', text: 'Las Casas sin enlace aún no tienen página en la web; sus magi de ejemplo están en el Bestiario, pestaña «Magos».' }));
+}
+
+export { viewOrden };

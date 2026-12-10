@@ -42,24 +42,16 @@ const abreTradiciones = k => import('./saga/tradiciones.js').then(m => m.viewTra
 const ESTRELLA = '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.6 4.4L14 6l-3.5 2.9L11.6 14 8 11.3 4.4 14l1.1-5.1L2 6l4.4-.6z"/></svg>';
 /* the House Bonisagus rules of «Casas de Hermes: Castas» (saga/bonisagus.js): a page too, #bonisagus (#bonisagus--<topic>) */
 const abreBonisagus = k => import('./saga/bonisagus.js').then(m => m.viewBonisagus(k));
-function bonisagusLi() {
-
-  return h('li', null, h('a', { class: 't-doc', href: '#bonisagus', html: ESTRELLA + '<span>La Casa Bonisagus</span>' }));
-}
 /* the House Guernicus rules of «Casas de Hermes: Castas» (saga/guernicus.js): a page too, #guernicus (#guernicus--<topic>) */
 const abreGuernicus = k => import('./saga/guernicus.js').then(m => m.viewGuernicus(k));
-function guernicusLi() {
-  return h('li', null, h('a', { class: 't-doc', href: '#guernicus', html: ESTRELLA + '<span>La Casa Guernicus</span>' }));
-}
 /* the House Tremere rules of «Casas de Hermes: Castas» (saga/tremere.js): a page too, #tremere (#tremere--<topic>) */
 const abreTremere = k => import('./saga/tremere.js').then(m => m.viewTremere(k));
-function tremereLi() {
-  return h('li', null, h('a', { class: 't-doc', href: '#tremere', html: ESTRELLA + '<span>La Casa Tremere</span>' }));
-}
 /* the House Mercere rules of «Casas de Hermes: Castas» (saga/mercere.js): a page too, #mercere (#mercere--<topic>) */
 const abreMercere = k => import('./saga/mercere.js').then(m => m.viewMercere(k));
-function mercereLi() {
-  return h('li', null, h('a', { class: 't-doc', href: '#mercere', html: ESTRELLA + '<span>La Casa Mercere</span>' }));
+/* the Houses of the Order (saga/orden.js): one page, #orden, with a button for each House, grouped in Castas, Societates and Mystery Cults */
+const abreOrden = () => import('./saga/orden.js').then(m => m.viewOrden());
+function ordenLi() {
+  return h('li', null, h('a', { class: 't-doc', href: '#orden', html: ESTRELLA + '<span>Orden de Hermes</span>' }));
 }
 function tradicionesLi() {
   return h('li', null, h('a', { class: 't-doc', href: '#tradiciones', html: ESTRELLA + '<span>Magia de Iberia</span>' }));
@@ -75,8 +67,12 @@ function renderTree() {
         const d = DOCS[n.d];
         u.appendChild(h('li', null, h('a', { class: 't-doc', href: '#' + d.id, 'data-doc': d.id, html: ICON.sheet + '<span>' + esc(d.title) + '</span>' })));
       } else {
-        const key = trail.concat(n.f).join('/'), dentro = ul(n.children || [], trail.concat(n.f));
-        if (!trail.length && n.f === 'Ayudas de juego') { dentro.appendChild(bestiarioLi()); dentro.appendChild(tradicionesLi()); dentro.appendChild(bonisagusLi()); dentro.appendChild(guernicusLi()); dentro.appendChild(mercereLi()); dentro.appendChild(tremereLi()); }
+        const key = trail.concat(n.f).join('/');
+        // in the game aids, the guides (the documents named «Guía…») go in a subfolder of their own, which folds too
+        const aids = !trail.length && n.f === 'Ayudas de juego', esGuia = c => c.d && /^Guía/.test(DOCS[c.d].title);
+        const dentro = ul((n.children || []).filter(c => !aids || !esGuia(c)), trail.concat(n.f));
+        if (aids) dentro.insertBefore(foldLi('t:' + key + '/Guías', folderLabel('Guías'), ul(n.children.filter(esGuia), trail.concat(n.f, 'Guías'))), dentro.firstChild);
+        if (!trail.length && n.f === 'Ayudas de juego') { dentro.appendChild(bestiarioLi()); dentro.appendChild(tradicionesLi()); dentro.appendChild(ordenLi()); }
         u.appendChild(foldLi('t:' + key, folderLabel(n.f), dentro));
       }
     });
@@ -85,4 +81,4 @@ function renderTree() {
   root.appendChild(ul(DATA.tree.filter(n => !n.saga), []));
 }
 
-export { abreBestiario, abreBonisagus, abreGuernicus, abreMercere, abreTremere, abreTradiciones, foldLi, folderLabel, PATH, renderTree };
+export { abreBestiario, abreBonisagus, abreOrden, abreGuernicus, abreMercere, abreTremere, abreTradiciones, foldLi, folderLabel, PATH, renderTree };
