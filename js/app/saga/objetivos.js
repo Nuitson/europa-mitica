@@ -112,7 +112,9 @@ function opciones(pjId, o, a, e) {
     const calid = x => Math.max(0, x - pen);
     const nota = pen ? ' Habilidad Sobrenatural: se resta ' + pen + ' a la calidad de la fuente.' : '';
     // library: summae and tractatus on that subject
-    const libros = Object.keys(S.li || {}).map(id => Object.assign({ _id: id }, S.li[id])).filter(l => (artOf(l.tema) || l.tema) === r || String(l.tema || '').toLowerCase() === r.toLowerCase());
+    // a collection of realia is studied as a tractatus («Alianzas», pág. 138); pictorial works and casting tablets are not studied
+    const libros = Object.keys(S.li || {}).map(id => Object.assign({ _id: id }, S.li[id])).filter(l => l.tipo !== 'Pictóricas' && l.tipo !== 'Tableta')
+      .map(l => (l.tipo === 'Realia' ? Object.assign({}, l, { tipo: 'Tractatus', n: l.n || 'Colección de realia' }) : l)).filter(l => (artOf(l.tema) || l.tema) === r || String(l.tema || '').toLowerCase() === r.toLowerCase());
     libros.forEach(l => {
       const idi = l.idioma || 'Latín', lee = traitLevel(c, idi).lv >= 4 && traitLevel(c, 'Artes Liberales').lv >= 1;
       if (l.tipo === 'Tractatus' && l.autor && first(l.autor) === first(pj.nombre)) return;
