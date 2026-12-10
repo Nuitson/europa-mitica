@@ -96,6 +96,14 @@ function tradicionesCard() {
     h('div', { class: 'dm', text: 'Una pestaña por tradición y otra de lugares de poder' })]));
 }
 
+/* the House Bonisagus rules of «Casas de Hermes: Castas» (saga/bonisagus.js) */
+function bonisagusCard() {
+  return h('a', { class: 'dcard', href: '#bonisagus' }, h('div', { class: 'in' }, [
+    h('div', { class: 'dt1', text: 'La Casa Bonisagus' }),
+    h('div', { class: 'db', text: 'Las reglas del capítulo 1 de «Casas de Hermes: Castas»: la Investigación Original, los pliegues de la Parma Magica, el Prestigio de la Casa, los folios, la Intriga, los Hechizos Alineados a un Reino, las Parmulae y la Magia Icónica, con su texto, sus tablas y calculadoras.' }),
+    h('div', { class: 'dm', text: 'Una pestaña por tema' })]));
+}
+
 /* the cards of one folder of the tree (its documents and those of its subfolders) */
 function folderSection(top) {
   const s = h('section', { class: 'folder-sec' });
@@ -164,7 +172,7 @@ function viewHome(q) {
     h('p', { text: 'Material de consulta compartido por todas las sagas: guías para diseñar hechizos, maleficios y ritos feéricos, el compendio de virtudes y defectos, la pantalla del jugador, las tablas de artesanía y el Bestiario del libro.' })]));
   DATA.tree.filter(n => !n.saga).forEach(top => {
     const sec = folderSection(top), grid = sec.querySelector('.docs');
-    if (top.f === 'Ayudas de juego') { (grid || sec).appendChild(bestiarioCard()); (grid || sec).appendChild(tradicionesCard()); }
+    if (top.f === 'Ayudas de juego') { (grid || sec).appendChild(bestiarioCard()); (grid || sec).appendChild(tradicionesCard()); (grid || sec).appendChild(bonisagusCard()); }
     folders.appendChild(sec);
   });
   function run() {

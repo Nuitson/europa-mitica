@@ -45,6 +45,7 @@ function calc(titulo, campos, fn, nota) {
     ult = fn(v);
     out.replaceChildren(...ult.lineas);
     dado.textContent = '';
+    tirar.hidden = ult.base == null;
   }
   const tirar = h('button', { type: 'button', class: 'btn ghost', onclick: () => {
     if (!ult || ult.base == null) return;
@@ -235,4 +236,4 @@ function viewTradiciones(k) {
   }).catch(() => { area.replaceChildren(h('p', { class: 'warn', text: 'No se pudo cargar el texto de las tradiciones (data/tradiciones.json).' })); });
 }
 
-export { viewTradiciones };
+export { calc, dec, linea, sg, tablaDe, viewTradiciones };

@@ -40,6 +40,11 @@ function bestiarioLi() {
 /* the magical traditions and places of power of «El Tribunal de Iberia» (saga/tradiciones.js): a page too, #tradiciones (#tradiciones--<tradition>) */
 const abreTradiciones = k => import('./saga/tradiciones.js').then(m => m.viewTradiciones(k));
 const ESTRELLA = '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.6 4.4L14 6l-3.5 2.9L11.6 14 8 11.3 4.4 14l1.1-5.1L2 6l4.4-.6z"/></svg>';
+/* the House Bonisagus rules of «Casas de Hermes: Castas» (saga/bonisagus.js): a page too, #bonisagus (#bonisagus--<topic>) */
+const abreBonisagus = k => import('./saga/bonisagus.js').then(m => m.viewBonisagus(k));
+function bonisagusLi() {
+  return h('li', null, h('a', { class: 't-doc', href: '#bonisagus', html: ESTRELLA + '<span>La Casa Bonisagus</span>' }));
+}
 function tradicionesLi() {
   return h('li', null, h('a', { class: 't-doc', href: '#tradiciones', html: ESTRELLA + '<span>Magia de Iberia</span>' }));
 }
@@ -55,7 +60,7 @@ function renderTree() {
         u.appendChild(h('li', null, h('a', { class: 't-doc', href: '#' + d.id, 'data-doc': d.id, html: ICON.sheet + '<span>' + esc(d.title) + '</span>' })));
       } else {
         const key = trail.concat(n.f).join('/'), dentro = ul(n.children || [], trail.concat(n.f));
-        if (!trail.length && n.f === 'Ayudas de juego') { dentro.appendChild(bestiarioLi()); dentro.appendChild(tradicionesLi()); }
+        if (!trail.length && n.f === 'Ayudas de juego') { dentro.appendChild(bestiarioLi()); dentro.appendChild(tradicionesLi()); dentro.appendChild(bonisagusLi()); }
         u.appendChild(foldLi('t:' + key, folderLabel(n.f), dentro));
       }
     });
@@ -64,4 +69,4 @@ function renderTree() {
   root.appendChild(ul(DATA.tree.filter(n => !n.saga), []));
 }
 
-export { abreBestiario, abreTradiciones, foldLi, folderLabel, PATH, renderTree };
+export { abreBestiario, abreBonisagus, abreTradiciones, foldLi, folderLabel, PATH, renderTree };
