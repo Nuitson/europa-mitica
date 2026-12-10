@@ -144,22 +144,49 @@ function botonPnj(dameE, ctx, extra, listo, crea) {
   });
   return b;
 }
-function tarjeta(e, ctx, resumen) {
-  const boton = h('button', { type: 'button', class: 'btn', disabled: !ctx.can ? true : null }, 'Añadir a la saga');
-  boton.addEventListener('click', async () => { boton.disabled = true; const r = await añade(e); boton.disabled = !ctx.can; if (r) boton.textContent = 'Añadida otra vez'; });
-  return h('details', { class: 'cr-card' }, [h('summary', null, [h('b', { text: e.nombre }), h('span', { class: 'fh', text: ' · ' + resumen })]), detalle(e), h('div', { class: 'actions' }, [boton, botonPnj(() => e, ctx)])]);
+/* each sheet is a card (bst-card): its name and, below it, its Form and Might (or what it is, when it has none); then a short summary and,
+   at the foot, its book. A click opens the whole sheet in a window, with «Añadir a la saga» and «Añadir como PNJ» */
+const BASICO = new Set(CRIATURAS.concat(ANIMALES).map(e => e.id));
+const libroDe = e => (BASICO.has(e.id) ? 'Libro básico, cap. XIII' : LIBRO_DE(e).replace(/[«»]/g, '') + ', p. ' + e.pag);
+/* the first sentence of a text (at most ~220 letters) */
+function frase(t) {
+  const s = String(t || '').replace(/\s+/g, ' ').trim(), m = s.match(/^.{30,}?[.!?»](?=\s+[A-ZÁÉÍÓÚÑ¿«(—]|$)/), f = m ? m[0] : s;
+  return f.length > 230 ? f.slice(0, 220).replace(/\s+\S*$/, '') + '…' : f;
 }
+const resumenDe = e => [e.concepto, frase(e.c.apariencia) || frase(e.c.notas) || ((e.c.poderes || []).length ? 'Poderes: ' + e.c.poderes.map(p => p.n).join(', ') + '.' : frase(e.c.cualidades))]
+  .filter(Boolean).join('. ').replace(/\.\. /g, '. ');
+/* its Form and its Might, or, with no Might, the animal's Latin name and Size */
+const etiquetas = e => (conPoder(e) ? [e.c.forma || (e.c.animal ? 'Animal' : ''), 'Poder ' + POD_NOM[e.reino] + ' ' + e.c.poder]
+  : [e.lat || '', e.c.animal ? 'Animal' : '', 'Sin Poder', 'Tamaño ' + sgn(numv(e.tam))]).filter(Boolean);
+function cartaBase(nombre, etiq, resumen, pie, abre) {
+  return h('button', { type: 'button', class: 'bst-card', onclick: abre }, [h('span', { class: 'bst-n', text: nombre }),
+    h('span', { class: 'bst-fp' }, etiq.map(t => h('span', { text: t }))), resumen ? h('span', { class: 'bst-res', text: resumen }) : null, h('span', { class: 'bst-lib', text: pie })]);
+}
+/* the whole sheet in a window: ctx.cerrar closes it (when «Abrir el PNJ» goes to the new one) */
+function ventana(titulo, sub, det, botones) {
+  let close = () => {};
+  close = openModal(titulo, [h('p', { class: 'fh', text: sub }), det], botones(() => close()).concat(h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')));
+}
+function tarjeta(e, ctx) {
+  const etiq = etiquetas(e);
+  return cartaBase(e.nombre, etiq, resumenDe(e), libroDe(e), () => ventana(e.nombre, etiq.join(' · ') + ' · ' + libroDe(e), detalle(e), cierra => {
+    const boton = h('button', { type: 'button', class: 'btn', disabled: !ctx.can ? true : null }, 'Añadir a la saga');
+    boton.addEventListener('click', async () => { boton.disabled = true; const r = await añade(e); boton.disabled = !ctx.can; if (r) boton.textContent = 'Añadida otra vez'; });
+    return [boton, botonPnj(() => e, Object.assign({}, ctx, { cerrar: cierra }))];
+  }));
+}
+const rejilla = (l, f) => h('div', { class: 'bst-grid' }, l.map(f));
 
 /* =================================================================== the realms */
 const LIBROS = [['«Reinos de Poder: La Magia»', MAGIA, MAGIA_SECS], ['«Reinos de Poder: Feérico»', FEERICO, FEERICO_SECS], ['«Realms of Power: The Divine»', DIVINO, DIVINO_SECS], ['«Realms of Power: The Infernal»', INFERNAL, INFERNAL_SECS], ['«Casas de Hermes: Cultos Mistéricos»', CULTOS, CULTOS_SECS], ['«El Tribunal de Iberia: Finis Terrae»', IBERIA, IBERIA_SECS]];
 const conPoder = e => numv(e.c.poder) > 0;
 /* a book's sheets, by its sections */
-function deLibro(root, ctx, titulo, l, SECS, resumen) {
+function deLibro(root, ctx, titulo, l, SECS) {
   if (!l.length) return;
   root.append(h('h2', { text: titulo }));
   SECS.forEach(([k, t, txt]) => {
     const s = l.filter(e => e.sec === k);
-    if (s.length) root.append(h('p', { class: 'fl', text: t }), nota(txt), ...s.map(e => tarjeta(e, ctx, resumen(e))));
+    if (s.length) root.append(h('p', { class: 'fl', text: t }), nota(txt), rejilla(s, e => tarjeta(e, ctx)));
   });
 }
 function finPanel(root, ctx) {
@@ -172,9 +199,9 @@ function pReino(reino, ctx) {
   const root = h('div'), lib = REINOS_LIB.find(r => r[0] === reino), cri = CRIATURAS.filter(e => e.reino === reino && conPoder(e));
   if (cri.length) {
     root.append(h('h2', { text: 'Libro básico' }), h('p', { class: 'fl', text: lib ? lib[1] : '' }), ...notas(REINO_TXT[reino] || []));
-    cri.forEach(e => root.append(tarjeta(e, ctx, REINO_NOM[reino] + ' ' + e.c.poder + ' (' + e.c.forma + ')')));
+    root.append(rejilla(cri, e => tarjeta(e, ctx)));
   }
-  LIBROS.forEach(([t, L, SECS]) => deLibro(root, ctx, t, L.filter(e => e.reino === reino && conPoder(e)), SECS, e => poderTxt(e) + ' · p. ' + e.pag));
+  LIBROS.forEach(([t, L, SECS]) => deLibro(root, ctx, t, L.filter(e => e.reino === reino && conPoder(e)), SECS));
   root.append(nota('Cada ficha se puede añadir a la saga como ficha de Criatura (y editarla después) o como PNJ: sale en la página de PNJ, sin publicar (solo la ve el máster hasta que la publique). La descripción de las de «Reinos de Poder» sigue en la página del libro que se indica.'));
   return finPanel(root, ctx);
 }
@@ -182,10 +209,10 @@ function pReino(reino, ctx) {
 function pMundano(ctx) {
   const root = h('div');
   root.append(h('h2', { text: 'Animales Mundanos' }), ...notas(G.LIBRO.animales), h('p', { class: 'fl', text: 'Estadísticas de los Animales' }), ...notas(G.LIBRO.estadisticas));
-  ANIMALES.forEach(e => root.append(tarjeta(e, ctx, e.lat + ' · Tamaño ' + sgn(e.tam) + ' · ' + (e.c.ataques[0] ? e.c.ataques[0].n + ' Ataq ' + dato(e.c.ataques[0].ata) + ' Daño ' + dato(e.c.ataques[0].dan) : 'sin ataque'))));
+  root.append(rejilla(ANIMALES, e => tarjeta(e, ctx)));
   const cri = CRIATURAS.filter(e => !conPoder(e));
-  if (cri.length) root.append(h('h2', { text: 'Libro básico' }), ...cri.map(e => tarjeta(e, ctx, 'Sin Poder')));
-  LIBROS.forEach(([t, L, SECS]) => deLibro(root, ctx, t, L.filter(e => !conPoder(e)), SECS, e => 'Sin Poder · p. ' + e.pag));
+  if (cri.length) root.append(h('h2', { text: 'Libro básico' }), rejilla(cri, e => tarjeta(e, ctx)));
+  LIBROS.forEach(([t, L, SECS]) => deLibro(root, ctx, t, L.filter(e => !conPoder(e)), SECS));
   return finPanel(root, ctx);
 }
 
@@ -243,9 +270,12 @@ function detalleMago(m) {
   partes.push(nota(LIBRO_DE(m) + ', página ' + m.pag + '.'));
   return h('div', { class: 'cr-det' }, partes);
 }
+/* a magus's card: name, House (and «Aprendiz»), its concept and its looks, and the book */
+const etiquetasMago = m => ['Casa ' + m.casa, m.grupo === 'aprendiz' ? 'Aprendiz' : ''].filter(Boolean);
 function tarjetaMago(m, ctx) {
-  return h('details', { class: 'cr-card' }, [h('summary', null, [h('b', { text: m.nombre }), h('span', { class: 'fh', text: ' · ' + m.concepto + ' · p. ' + m.pag })]),
-    detalleMago(m), h('div', { class: 'actions' }, [botonPnj(() => m, ctx, null, undefined, añadeMago)])]);
+  const etiq = etiquetasMago(m), pie = LIBRO_DE(m).replace(/[«»]/g, '') + ', p. ' + m.pag;
+  return cartaBase(m.nombre, etiq, [m.concepto, frase(m.apariencia)].filter(Boolean).join('. '), pie,
+    () => ventana(m.nombre, etiq.join(' · ') + ' · ' + pie, detalleMago(m), cierra => [botonPnj(() => m, Object.assign({}, ctx, { cerrar: cierra }), null, undefined, añadeMago)]));
 }
 /* the magi of the books, by their sections (the Houses in «Cultos Mistéricos», the kingdoms in «El Tribunal de Iberia») */
 const LIBROS_MAGOS = [['«Casas de Hermes: Cultos Mistéricos»', MAGOS, MAGOS_SECS], ['«El Tribunal de Iberia: Finis Terrae»', IBERIA_MAGOS, IBERIA_SECS]];
@@ -256,7 +286,7 @@ function pMagos(ctx) {
     root.append(h('h2', { text: titulo }));
     SECS.forEach(([k, t, txt]) => {
       const l = L.filter(m => m.sec === k);
-      if (l.length) root.append(h('p', { class: 'fl', text: t }), nota(txt), ...l.map(m => tarjetaMago(m, ctx)));
+      if (l.length) root.append(h('p', { class: 'fl', text: t }), nota(txt), rejilla(l, m => tarjetaMago(m, ctx)));
     });
   });
   return finPanel(root, ctx);
