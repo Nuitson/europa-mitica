@@ -1,12 +1,14 @@
 /* Los libros de la alianza: summae y tractatus del juego (libros/{id}), con su título, su tema, su nivel y su calidad. Son los que
    reparte la ficha de la alianza en sus Puntos de Construcción (saga/pcedit.js) y los que luego estudian los personajes.
    Summa de un Arte: nivel + calidad; de una Habilidad: 3 × nivel + calidad; tractatus: su calidad («Alianzas», sección 3).
-   {n, tipo, tema, nivel, calidad, autor, idioma, nota} */
+   {n, tipo, tema, nivel, calidad, autor, idioma, nota}; con las reglas extendidas de la Calidad («Alianzas», págs. 118–120), ext y sus partes:
+   com, virt, bajo, esc/enc/ilu (artesanos expertos), res (1 comprados, 2 de relatos) y escl ('curso' desde el año esclA, o 'hecho') */
 import { ARTS, artOf, h } from '../base.js';
 import { page } from '../views.js';
 import { ABIL_STD, S, tkey } from './state.js';
 import { confirmButton, datalist, dbWrite, field, inp, localDel, localPut, openModal, sagaCrumbs, sel, stamp, statusNote, toast } from './core.js';
-import { canWrite, numv } from './rules.js';
+import { canWrite, curSeason, numv, sagaAura } from './rules.js';
+import { CALIDAD_INTRO, COMPONENTES, RESONANCIAS, RESUMEN_BASICAS, RESUMEN_EXTENDIDAS } from './bibliotecalibro.js';
 import { openGenerarLibros } from './generadores.js';
 
 const LIBRO_TIPOS = ['Summa', 'Tractatus'];
@@ -23,12 +25,39 @@ const libroLabel = l => (l.tipo === 'Tractatus' ? 'Tractatus' : 'Summa') + ' de 
 const libros = () => Object.keys(S.li || {}).map(id => Object.assign({ _id: id }, S.li[id]))
   .sort((a, b) => String(a.tema || '').localeCompare(String(b.tema || ''), 'es') || String(a.n || '').localeCompare(String(b.n || ''), 'es'));
 
+/* «Nuevas reglas sobre la Calidad de los libros» («Alianzas», págs. 118–120), when the book has ext: Communication of the author + 3
+   + 1 for each expert craftsman (scribe, binder, illuminator: Profession 6+) + resonances (res: 1 bought materials, 2 from stories;
+   +1 when enlightened; 3 at most) + Virtues + the bonus for a lower level (at most Communication + Virtues + craftsmen + 3); the
+   effective maximum is 35 − Level for a summa of an Art and 17 for a tractatus of an Art. {cal, partes: [[text, value]], tope} */
+function calidadExt(d) {
+  const com = numv(d.com), virt = numv(d.virt), art = ['esc', 'enc', 'ilu'].filter(k => d[k]).length;
+  const res = Math.min(3, Math.min(2, Math.max(0, Math.round(numv(d.res)))) + (d.escl === 'hecho' ? 1 : 0));
+  const bajoMax = Math.max(0, com + virt + art + 3), bajo = d.tipo === 'Tractatus' ? 0 : Math.min(Math.max(0, numv(d.bajo)), bajoMax);
+  const partes = [['Comunicación', com], ['base', 3], ['artesanos expertos', art], ['resonancias', res], ['Virtudes', virt], ['nivel más bajo', bajo]].filter(p => p[1] || p[0] === 'base');
+  let cal = partes.reduce((s, p) => s + p[1], 0), tope = null;
+  if (esArte(d.tema)) tope = d.tipo === 'Tractatus' ? 17 : 35 - numv(d.nivel);
+  if (tope != null && cal > tope) cal = tope;
+  return { cal: Math.max(0, cal), partes: partes, tope: tope, bajoMax: bajoMax };
+}
+/* enlightening a book («Alianzas», pág. 118): 12 / the aura's strength years in a magical aura; {anios, fin} (null with no aura) */
+function esclarecer(d) {
+  const a = Math.round(sagaAura());
+  if (!(a > 0)) return null;
+  const anios = Math.ceil(12 / a), ini = Math.round(numv(d.esclA));
+  return { aura: a, anios: anios, fin: ini ? ini + anios : null };
+}
 /* the problems of a book against the book's limits (summa of an Art: level up to 20, quality up to 11 + 1 for each level under 20 and never more than 22;
    of an Ability: level up to 8, quality up to 11 + 3 for each level under 8; tractatus: quality up to 11) */
 function libroProblemas(l) {
   const out = [], n = numv(l.nivel), c = numv(l.calidad);
   if (!String(l.tema || '').trim()) out.push('Falta el tema: un Arte o una Habilidad.');
   if (!(c > 0)) out.push('Falta la calidad.');
+  // the extended rules have their own limits instead of the usual ones
+  if (l.ext) {
+    if (l.tipo !== 'Tractatus' && !(n > 0)) out.push('Falta el nivel de la summa.');
+    else if (l.tipo !== 'Tractatus' && n > (esArte(l.tema) ? 20 : 8)) out.push('Una summa de ' + (esArte(l.tema) ? 'un Arte llega a nivel 20' : 'una Habilidad llega a nivel 8') + ' como mucho.');
+    return out;
+  }
   // the covenant's Exceptional Volume («Alianzas», p. 30): the best summa ever written of an Art, with its own limits
   if (l.excepcional) {
     if (l.tipo === 'Tractatus' || !esArte(l.tema)) out.push('El Volumen Excepcional es una summa de un Arte.');
@@ -54,17 +83,59 @@ function libroCampos(d, onChange) {
   const nivelF = field('Nivel', nivel);
   const exc = h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: d.excepcional ? true : null, onchange: ev => { if (ev.target.checked) d.excepcional = true; else delete d.excepcional; ch(); } }),
     h('span', { text: 'Volumen Excepcional: la mejor summa nunca escrita de un Arte (Ventaja de la alianza; Nivel + Calidad 35, Calidad 25 y Nivel 20 como mucho)' })]);
+  // the extended rules: the quality is worked out from its parts and the field shows it
+  const calidad = inp(d.calidad, v => { d.calidad = v; ch(); }, { type: 'number', min: '1', inputmode: 'numeric', 'aria-label': 'Calidad' });
+  const extBox = h('div', { class: 'lib-ext' }), extTxt = h('p', { class: 'fh', 'aria-live': 'polite' });
+  const recalc = () => {
+    if (!d.ext) { calidad.disabled = false; return; }
+    const q = calidadExt(d);
+    d.calidad = q.cal; calidad.value = String(q.cal); calidad.disabled = true;
+    extTxt.textContent = 'Calidad ' + q.cal + ' = ' + q.partes.map(p => p[0] + ' ' + p[1]).join(' + ') + (q.tope != null ? ' (como mucho ' + q.tope + (d.tipo === 'Tractatus' ? ', la de un tractatus de un Arte' : ' = 35 − Nivel, la de una summa de un Arte') + ')' : '') + '.'
+      + (d.tipo === 'Tractatus' ? '' : ' El bono por un nivel más bajo llega a ' + q.bajoMax + ' como mucho.');
+  };
+  const num = (k, lab, nota) => field(lab, inp(d[k] == null ? '' : d[k], v => { d[k] = v; recalc(); ch(); }, { type: 'number', inputmode: 'numeric', step: '1', 'aria-label': lab }), nota);
+  const chk = (k, lab) => h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: d[k] ? true : null, onchange: ev => { if (ev.target.checked) d[k] = true; else delete d[k]; recalc(); ch(); } }), h('span', { text: lab })]);
+  const esclBox = h('p', { class: 'note' });
+  const drawEscl = () => {
+    const e = esclarecer(d), [ca] = curSeason();
+    esclBox.textContent = !e ? 'Para esclarecerlo hace falta un aura Mágica: la alianza no tiene aura.' : 'Con el aura de la alianza (' + e.aura + '), tarda ' + e.anios + (e.anios === 1 ? ' año' : ' años') + ' (12 / ' + e.aura + ')'
+      + (d.escl === 'curso' && e.fin ? ': termina en ' + e.fin + (e.fin <= ca ? '; ya se puede marcar «Esclarecido».' : '.') : '.') + ' Hace falta un magus con 15 o más en el Arte del libro, o con el hechizo pertinente Dominado. Si se saca del aura se convierte en polvo y arena.';
+  };
+  const drawExt = () => {
+    extBox.hidden = !d.ext;
+    if (!d.ext) { extBox.replaceChildren(); return; }
+    extBox.replaceChildren(
+      h('div', { class: 'fld-row tri' }, [num('com', 'Comunicación del autor'), num('virt', 'Bonos por Virtudes', 'Buen Profesor, Escritor Ameno…'),
+        d.tipo === 'Tractatus' ? null : num('bajo', 'Bono por un nivel más bajo', 'Lo que el autor baja el nivel por debajo de la mitad de su Arte')]),
+      h('div', { class: 'fld-row tri' }, [chk('esc', 'Escriba experto (+1)'), chk('enc', 'Encuadernador experto (+1)'), chk('ilu', 'Iluminador experto (+1)')]),
+      h('p', { class: 'fh', text: 'Un artesano es experto si tiene 6 o más en su Profesión.' }),
+      h('div', { class: 'fld-row tri' }, [field('Materiales resonantes', sel([['0', 'Ninguno'], ['1', 'Comprados (+1)'], ['2', 'Conseguidos en relatos (+2)']], String(Math.round(numv(d.res)) || 0), v => { d.res = v; recalc(); ch(); })),
+        field('Esclarecimiento', sel([['', 'No'], ['curso', 'En un aura, esclareciéndose'], ['hecho', 'Esclarecido (+1)']], d.escl || '', v => { d.escl = v; drawEscl(); esclA.hidden = v !== 'curso'; recalc(); ch(); })),
+        esclA]),
+      esclBox, extTxt,
+      h('details', {}, [h('summary', { text: 'Resumen de las reglas sobre la Calidad («Alianzas», pág. 120)' }), h('p', {}, h('b', { text: 'Reglas Básicas' }))]
+        .concat(RESUMEN_BASICAS.map(t => h('p', { class: 'fh', text: t })), [h('p', {}, h('b', { text: 'Reglas Extendidas' }))], RESUMEN_EXTENDIDAS.map(t => h('p', { class: 'fh', text: t })))),
+      h('details', {}, [h('summary', { text: 'Resonancias y esclarecimiento («Alianzas», págs. 118–119)' })].concat(CALIDAD_INTRO.map(t => h('p', { class: 'fh', text: t })), RESONANCIAS.map(t => h('p', { class: 'fh', text: t })),
+        [h('p', {}, h('b', { text: 'Componentes de libros potencialmente resonantes' })), h('ul', {}, COMPONENTES.map(t => h('li', { text: t })))])));
+    esclA.hidden = d.escl !== 'curso';
+    drawEscl(); recalc();
+  };
+  const esclA = field('Año en que se dejó en el aura', inp(d.esclA == null ? '' : d.esclA, v => { d.esclA = v; drawEscl(); ch(); }, { type: 'number', inputmode: 'numeric', 'aria-label': 'Año en que se dejó en el aura' }));
+  const ext = h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: d.ext ? true : null, onchange: ev => { if (ev.target.checked) d.ext = true; else delete d.ext; drawExt(); recalc(); ch(); } }),
+    h('span', { text: 'Calcular la calidad con las reglas extendidas («Alianzas», págs. 118–120): autor, artesanos, resonancias y esclarecimiento' })]);
   const showNivel = () => { nivelF.hidden = d.tipo === 'Tractatus'; exc.hidden = d.tipo === 'Tractatus'; };
   const body = [
     field('Título', inp(d.n, v => { d.n = v; ch(); }, { placeholder: 'Summa sobre Vim, De Rerum Corporis…', maxlength: '120' })),
-    h('div', { class: 'fld-row tri' }, [field('Tipo', sel(LIBRO_TIPOS, d.tipo, v => { d.tipo = v; showNivel(); ch(); })),
-      field('Tema', inp(d.tema, v => { d.tema = v; ch(); }, { list: datalist('dl-lib-tema', TEMAS()), autocomplete: 'off', placeholder: 'Vim, Latín, Teoría Mágica…' })), nivelF]),
-    h('div', { class: 'fld-row tri' }, [field('Calidad', inp(d.calidad, v => { d.calidad = v; ch(); }, { type: 'number', min: '1', inputmode: 'numeric', 'aria-label': 'Calidad' })),
+    h('div', { class: 'fld-row tri' }, [field('Tipo', sel(LIBRO_TIPOS, d.tipo, v => { d.tipo = v; showNivel(); drawExt(); ch(); })),
+      field('Tema', inp(d.tema, v => { d.tema = v; recalc(); ch(); }, { list: datalist('dl-lib-tema', TEMAS()), autocomplete: 'off', placeholder: 'Vim, Latín, Teoría Mágica…' })), nivelF]),
+    h('div', { class: 'fld-row tri' }, [field('Calidad', calidad),
       field('Autor', inp(d.autor, v => { d.autor = v; ch(); }, { placeholder: 'Quién lo escribió' })),
       field('Idioma', inp(d.idioma, v => { d.idioma = v; ch(); }, { list: datalist('dl-lib-idioma', IDIOMAS), autocomplete: 'off' }))]),
+    ext, extBox,
     field('Nota', inp(d.nota, v => { d.nota = v; ch(); }, { placeholder: 'De dónde viene, en qué estado está…' }))];
+  nivel.addEventListener('input', () => recalc());
   body.push(exc);
-  showNivel();
+  showNivel(); drawExt();
   return body;
 }
 const libroVacio = () => ({ n: '', tipo: 'Summa', tema: '', nivel: '', calidad: '', autor: '', idioma: 'Latín', nota: '' });
@@ -75,6 +146,18 @@ function libroDoc(d) {
     idioma: String(d.idioma || '').trim() || 'Latín', nota: String(d.nota || '').trim() };
   if (out.tipo === 'Summa') out.nivel = Math.round(numv(d.nivel));
   if (out.tipo === 'Summa' && d.excepcional) out.excepcional = true;
+  // the extended rules keep their parts, and the quality is the one they give
+  if (d.ext) {
+    out.ext = true;
+    ['com', 'virt', 'bajo', 'res', 'esclA'].forEach(k => { const v = Math.round(numv(d[k])); if (v) out[k] = v; });
+    if (out.tipo === 'Tractatus') delete out.bajo;
+    ['esc', 'enc', 'ilu'].forEach(k => { if (d[k]) out[k] = true; });
+    if (d.escl === 'curso' || d.escl === 'hecho') out.escl = d.escl;
+    if (out.escl !== 'curso') delete out.esclA;
+    const q = calidadExt(Object.assign({}, out));
+    out.calidad = q.cal;
+    if (out.bajo > q.bajoMax) out.bajo = q.bajoMax;
+  }
   const p = libroProblemas(out);
   return p.length ? { error: p[0] } : out;
 }
@@ -138,4 +221,4 @@ function viewLibros() {
   page.appendChild(content);
 }
 
-export { crearLibro, IDIOMAS, libroCampos, libroDoc, libroLabel, libroPts, libroProblemas, libros, libroVacio, openLibroEditor, viewLibros };
+export { calidadExt, crearLibro, IDIOMAS, libroCampos, libroDoc, libroLabel, libroPts, libroProblemas, libros, libroVacio, openLibroEditor, viewLibros };
