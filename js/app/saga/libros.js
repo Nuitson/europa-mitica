@@ -6,9 +6,10 @@
 import { ARTS, ARTS_F, ARTS_T, artOf, h } from '../base.js';
 import { page } from '../views.js';
 import { ABIL_STD, S, SEASONS, tkey } from './state.js';
-import { confirmButton, datalist, dbWrite, field, inp, localDel, localPut, openModal, sagaCrumbs, seasonPicker, sel, stamp, statusNote, toast } from './core.js';
-import { canWrite, curSeason, numv, sagaAura } from './rules.js';
-import { CALIDAD_INTRO, COMPONENTES, EDICIONES_TXT, OBRAS_TXT, OPUS_INTRO, OPUS_TXT, PRECIOS_TXT, REALIA_TXT, RESONANCIAS, TABLETAS, RESUMEN_BASICAS, RESUMEN_EXTENDIDAS } from './bibliotecalibro.js';
+import { confirmButton, datalist, dbWrite, field, inp, localDel, localPut, openModal, pjsSorted, sagaCrumbs, seasonPicker, sel, stamp, statusNote, toast } from './core.js';
+import { calc, canWrite, curSeason, entriesOf, habLevel, numv, pjCar, sagaAura, sgn } from './rules.js';
+import { estres } from './combate.js';
+import { CALIDAD_INTRO, COMPONENTES, EDICIONES_TXT, OBRAS_TXT, INVESTIGACION_TXT, OPUS_INTRO, OPUS_TXT, PRECIOS_TXT, REALIA_TXT, RESONANCIAS, TABLETAS, RESUMEN_BASICAS, RESUMEN_EXTENDIDAS } from './bibliotecalibro.js';
 import { openGenerarLibros } from './generadores.js';
 
 // a collection of realia and a lot of pictorial works («Alianzas», págs. 123 y 137–138) live in the library too
@@ -409,6 +410,61 @@ function openPrecioLibro() {
   });
 }
 
+/* =================================================================== research in the library («Alianzas», págs. 134 y 138) */
+const BONOS_COLECCION = [[0, 'Sin libros sobre el tema (+0)'], [1, 'Unos cuantos libros sobre el tema (+1)'], [2, 'Como la de una alianza media de Verano (+2)'], [3, 'Como la de una alianza poderosa de Otoño (+3)'], [4, 'Especializada en el tema (+4)'], [5, 'Incomparable sobre el tema (+5)']];
+const INV_BONOS_TXT = ['+5 para colecciones incomparables sobre un tema.', '+4 para colecciones especializadas sobre un tema, pero sin llegar a ser únicas.', '+3 para colecciones como las de una alianza poderosa de Otoño que no tiene ningún interés en particular sobre el tema a tratar.', '+2 para colecciones como las de una alianza media de Verano que no tiene ningún interés en particular sobre el tema a tratar.', '+1 para una biblioteca que solo tiene unos cuantos libros sobre el tema.'];
+const REALIA_INV_TXT = 'Los realia se pueden utilizar en ciertos tipos de investigación, aunque, por lo general, la magia de Intellego hace que no sea necesario. Los realia pueden proporcionar pistas cuando un magus carece del objeto físico requerido para los hechizos de Intellego. Un magus que quiere conocer el tipo de mariposa que sirvió a la reina feérica que le robó a su aprendiz, así como dónde vive y qué es lo que come, puede buscar parecidos en una colección de realia, por ejemplo, y preguntar al custodio de la colección. Una colección adecuada de realia puede añadir hasta un +1 a las tiradas de investigación.';
+/* the books (and realia) of the library on a subject */
+const librosDelTema = tema => { const k = tkey(tema || ''); return k ? libros().filter(x => tkey(x.tema || '') === k) : []; };
+function openInvestigacion() {
+  const pjs = pjsSorted();
+  const d = { pj: (pjs[0] || {})._id || '', hab: '', tema: '', col: 0, realia: false, obj: 0, otros: 0, fd: 9, dado: 'simple', _auto: true };
+  const info = h('p', { class: 'note', 'aria-live': 'polite' }), out = h('div', { 'aria-live': 'polite' });
+  const colS = sel(BONOS_COLECCION.map(x => [x[0], x[1]]), d.col, v => { d.col = numv(v); d._auto = false; pinta(); }, { 'aria-label': 'Fondos de la biblioteca' });
+  const realiaC = h('input', { type: 'checkbox', onchange: ev => { d.realia = ev.target.checked; pinta(); } });
+  const datos = () => {
+    const pj = S.pj[d.pj], c = pj ? calc(pj, entriesOf(d.pj)) : null;
+    const intl = pj ? numv(pjCar(pj).Inteligencia) : 0, hab = c && d.hab ? (ARTS.includes(d.hab) ? 0 : habLevel(c, d.hab)) : 0;
+    return { pj, intl, hab, total: intl + hab + d.col + (d.realia ? 1 : 0) + d.obj + d.otros };
+  };
+  const pinta = () => {
+    const L = librosDelTema(d.tema), nl = L.filter(x => x.tipo !== 'Realia').length, nr = L.filter(x => x.tipo === 'Realia').length;
+    if (d._auto && d.tema) { d.col = nl ? 1 : 0; colS.value = String(d.col); d.realia = nr > 0; realiaC.checked = d.realia; }
+    const x = datos();
+    info.textContent = (d.tema ? 'La biblioteca tiene ' + nl + (nl === 1 ? ' libro' : ' libros') + (nr ? ' y ' + nr + (nr === 1 ? ' colección' : ' colecciones') + ' de realia' : '') + ' sobre ' + d.tema + '. ' : '')
+      + 'Inteligencia ' + sgn(x.intl) + ' + ' + (d.hab || 'Habilidad') + ' ' + x.hab + ' + fondos ' + sgn(d.col) + (d.realia ? ' + realia +1' : '') + (d.obj ? ' + objeto mágico ' + sgn(d.obj) : '') + (d.otros ? ' + otros ' + sgn(d.otros) : '') + ' = ' + x.total + ' + dado ' + (d.dado === 'estres' ? 'de estrés' : 'simple') + ', contra ' + d.fd + '.';
+  };
+  const habs = [].concat(...Object.values(ABIL_STD));
+  const body = [h('p', { class: 'fh', text: 'Buscar un hecho en la biblioteca: Inteligencia + Habilidad + el bono por los fondos de la biblioteca. Los fondos se proponen por los libros que tiene sobre el tema; el narrador decide.' }),
+    h('div', { class: 'fld-row tri' }, [field('Personaje', sel(pjs.map(p => [p._id, p.nombre]), d.pj, v => { d.pj = v; pinta(); }, { 'aria-label': 'Personaje' })),
+      field('Habilidad', inp(d.hab, v => { d.hab = v; pinta(); }, { list: datalist('dl-inv-hab', habs), autocomplete: 'off', placeholder: 'Medicina, Saber Popular…', 'aria-label': 'Habilidad' })),
+      field('Tema', inp(d.tema, v => { d.tema = v; d._auto = true; pinta(); }, { list: datalist('dl-lib-tema', TEMAS()), autocomplete: 'off', placeholder: 'Lo que dice el campo «Tema» de los libros', 'aria-label': 'Tema' }))]),
+    field('Fondos de la biblioteca sobre el tema', colS),
+    h('label', { class: 'chk' }, [realiaC, h('span', { text: 'Una colección adecuada de realia (+1)' })]),
+    h('div', { class: 'fld-row tri' }, [field('Objeto mágico significativo', inp(d.obj, v => { d.obj = numv(v); pinta(); }, { type: 'number', step: '1', inputmode: 'numeric' }), 'Como la lámpara de la calavera de Quirón, +3 en medicina'),
+      field('Otros modificadores', inp(d.otros, v => { d.otros = numv(v); pinta(); }, { type: 'number', step: '1', inputmode: 'numeric' })),
+      field('Factor de Dificultad', inp(d.fd, v => { d.fd = numv(v); pinta(); }, { type: 'number', step: '1', inputmode: 'numeric' }), 'Lo fija el narrador')]),
+    field('Dado', sel([['simple', 'Dado simple'], ['estres', 'Dado de estrés']], d.dado, v => { d.dado = v; pinta(); })),
+    info, out,
+    h('details', {}, [h('summary', { text: 'Investigación («Alianzas», págs. 134 y 138)' }), h('p', { class: 'fh', text: INVESTIGACION_TXT[0] })].concat(INV_BONOS_TXT.map(t => h('p', { class: 'fh', text: t })), [h('p', { class: 'fh', text: INVESTIGACION_TXT[1] }), h('p', { class: 'fh', text: REALIA_INV_TXT })]))];
+  pinta();
+  const roll = h('button', { type: 'button', class: 'btn' }, 'Tirar');
+  roll.addEventListener('click', () => {
+    const x = datos();
+    let txt;
+    if (d.dado === 'estres') {
+      const r = estres(1);
+      const tot = r.pifia ? 0 : x.total + r.v;
+      txt = 'Dado de estrés ' + r.txt + (r.pifia ? ': pifia. No encuentra nada (o encuentra algo equivocado, si el narrador lo quiere).' : ' + ' + x.total + ' = ' + tot + ' contra ' + d.fd + ': ' + (tot >= d.fd ? 'lo encuentra.' : 'no lo encuentra.'));
+    } else {
+      const v = Math.floor(Math.random() * 10) + 1, tot = x.total + v;
+      txt = 'Dado simple ' + v + ' + ' + x.total + ' = ' + tot + ' contra ' + d.fd + ': ' + (tot >= d.fd ? 'lo encuentra.' : 'no lo encuentra.');
+    }
+    out.replaceChildren(h('p', { class: 'note', text: (x.pj ? x.pj.nombre + ': ' : '') + txt }));
+  });
+  const close = openModal('Investigar en la biblioteca', body, [roll, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')]);
+}
+
 function viewLibros() {
   page.innerHTML = '';
   page.appendChild(sagaCrumbs([['Alianza', null], ['Libros', null]]));
@@ -417,6 +473,7 @@ function viewLibros() {
   page.appendChild(h('p', { class: 'doc-blurb', text: 'Las summae y los tractatus de la alianza. Los de la ficha de la alianza (Puntos de Construcción) salen de aquí, y los personajes los estudian en las estaciones.' }));
   if (canWrite()) page.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn', onclick: () => openLibroEditor(null) }, 'Añadir un libro'),
     h('button', { type: 'button', class: 'btn ghost', onclick: () => openPrecioLibro() }, 'Precio de un libro'),
+    h('button', { type: 'button', class: 'btn ghost', onclick: () => openInvestigacion() }, 'Investigar en la biblioteca'),
     h('button', { type: 'button', class: 'btn ghost', onclick: () => openGenerarLibros() }, 'Generar libros')]));
   const content = h('div', { class: 'content', style: 'margin-top:18px' });
   const note = statusNote(); if (note) content.appendChild(note);
@@ -436,4 +493,4 @@ function viewLibros() {
   page.appendChild(content);
 }
 
-export { calidadDe, calidadExt, crearLibro, openPrecioLibro, precioLibro, EDICIONES, LIBRO_TIPOS, OPUS, realiaCal, IDIOMAS, libroCampos, libroDoc, libroLabel, libroPts, libroProblemas, libros, libroVacio, openLibroEditor, viewLibros };
+export { calidadDe, calidadExt, crearLibro, openInvestigacion, openPrecioLibro, precioLibro, EDICIONES, LIBRO_TIPOS, OPUS, realiaCal, IDIOMAS, libroCampos, libroDoc, libroLabel, libroPts, libroProblemas, libros, libroVacio, openLibroEditor, viewLibros };
