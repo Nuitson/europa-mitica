@@ -19,6 +19,7 @@ import { openGenerarLab } from './generadores.js';
 import { openObjeto } from '../objetos.js';
 import { openLabAsist } from './labasist.js';
 import { sanctumSec } from './sanctum.js';
+import { LAB_DISPOSICION, LAB_ESTANDAR, LAB_INTRO, LAB_PRINCIPIOS, LAB_VIDA } from './laboratoriolibro.js';
 
 let LD = null, LD_P = null;
 /* las reglas del libro: se piden la primera vez que hacen falta; al llegar, se vuelve a pintar */
@@ -147,6 +148,7 @@ function pjLab(content, id, pj) {
       (mio ? 'Crea uno a su medida o elige uno de la alianza o de los ejemplos del libro.' : '') }));
     content.appendChild(h('p', { class: 'fh', text: 'Las reglas son las de Alianzas, sección 9 (Laboratorio).' }));
     sanctumSec(content, id, pj);
+    content.appendChild(labTextos());
     return;
   }
   const c = lab.calc || {}, car = c.car || {}, esp = c.esp || {};
@@ -184,6 +186,15 @@ function pjLab(content, id, pj) {
     h('button', { type: 'button', class: 'btn ghost', onclick: () => openLabEditor(lab._id, id) }, 'Editar el laboratorio'),
     confirmButton('Dejar el laboratorio', 'Pulsa otra vez: quedará libre en la alianza', () => asignar(lab._id, '', 'Laboratorio libre'))]));
   sanctumSec(content, id, pj);
+  content.appendChild(labTextos());
+}
+/* the book's chapter on the standard laboratory, its layout, its principles and the life in it («Alianzas», págs. 143–146) */
+function labTextos() {
+  const p = t => t.length < 40 && !/[.:]$/.test(t) ? h('p', {}, h('b', { text: t })) : h('p', { class: 'fh', text: t });
+  const sec = (t, ps) => h('details', {}, [h('summary', { text: t })].concat(ps.map(p)));
+  return h('div', { class: 'lab-libro' }, [h('h3', { text: 'El laboratorio en «Alianzas»' }),
+    sec('Introducción y el laboratorio Hermético estándar (págs. 143–144)', LAB_INTRO.concat(LAB_ESTANDAR)), sec('Disposición espacial (pág. 144)', LAB_DISPOSICION),
+    sec('Los principios del trabajo de laboratorio (págs. 144–145)', LAB_PRINCIPIOS), sec('La vida en el laboratorio (pág. 146)', LAB_VIDA)]);
 }
 
 /* ---------- guardar: un laboratorio para un magus (el que tenía queda libre) */
