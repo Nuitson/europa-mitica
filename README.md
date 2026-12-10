@@ -63,6 +63,7 @@ js/app/               la aplicación, en módulos de JavaScript (ES modules):
   objetos.js            el generador de objetos mágicos (encantar objetos según el libro básico)
   objetosalianzas.js    los objetos encantados de «Alianzas» (págs. 71–75), ejemplos del generador de objetos
   guiasalianzas.js      las «Nuevas Guías» de «Alianzas» (pág. 69), que se añaden a las guías de hechizos al cargar
+  guiascastas.js        las guías de hechizos de «Casas de Hermes: Castas» (pp. 78–81: Creo Mentem, Intellego Terram, Creo Vim, Intellego Vim y Perdo Vim), que guiasalianzas.js añade a las guías de hechizos junto a las de «Alianzas»
   formamaterial.js      las tablas del libro para encantar: material y tamaño, frecuencia, efecto temporal, bonos por forma y material
   saga/generadores.js   los generadores de la biblioteca (libros) y del laboratorio
   efectos.js            efectos de luz: siguen el aura de la escena o de la alianza (cada reino distinto, más fuerte con más nivel), chispas de dados y hechizos; botón ✦
