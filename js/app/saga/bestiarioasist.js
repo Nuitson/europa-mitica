@@ -18,6 +18,7 @@ import { INFERNAL, INFERNAL_LIBRO, INFERNAL_SECS } from './bestiarioinfernal.js'
 import { CULTOS, CULTOS_LIBRO, CULTOS_SECS, MAGOS, MAGOS_SECS } from './bestiariocultos.js';
 import { IBERIA, IBERIA_LIBRO, IBERIA_SECS, IBERIA_MAGOS } from './bestiarioiberia.js';
 import { aBorrador } from './plantillas.js';
+import { TRIBUNALES } from '../tribunales.js';
 
 const nota = t => h('p', { class: 'fh', text: t });
 const notas = l => l.map(nota);
@@ -307,7 +308,13 @@ function detalleMago(m) {
   return h('div', { class: 'cr-det' }, partes);
 }
 /* a magus's card: name, House (and «Aprendiz»), its concept and its looks, and the book */
-const etiquetasMago = m => ['Casa ' + m.casa, m.grupo === 'aprendiz' ? 'Aprendiz' : ''].filter(Boolean);
+/* the Tribunal of each magus: those of «El Tribunal de Iberia», Iberia; those of «Cultos Mistéricos», where their text puts them (Caronglo
+   in Salama, in León; Ḏū al-ʿAynayn in Barzaj; Urgen in Crintera and Handri, in the Rhine; Muscaria, in the Great Alps; Conundrum, in
+   Hibernia, where he was born and trained; Lana and Stouritus, in Thebes) */
+const TRIB_MAGO = { 'hmc-caronglo': 'iberia', 'hmc-urgen': 'rin', 'hmc-wallada': 'iberia', 'hmc-muscaria': 'alpes', 'hmc-conundrum': 'hibernia', 'hmc-handri': 'rin', 'hmc-lana': 'tebas', 'hmc-stouritus': 'tebas' };
+const tribMago = m => (m.id.startsWith('tdi-') ? 'iberia' : TRIB_MAGO[m.id] || '');
+const tribNom = k => { const t = TRIBUNALES.find(x => x[0] === k); return t ? t[1].charAt(0).toUpperCase() + t[1].slice(1) : ''; };
+const etiquetasMago = m => ['Casa ' + m.casa, tribMago(m) ? 'Tribunal: ' + tribNom(tribMago(m)) : '', m.grupo === 'aprendiz' ? 'Aprendiz' : ''].filter(Boolean);
 function tarjetaMago(m, ctx) {
   const etiq = etiquetasMago(m), pie = LIBRO_DE(m).replace(/[«»]/g, '') + ', p. ' + m.pag;
   return cartaBase(m.nombre, etiq, [m.concepto, frase(m.apariencia)].filter(Boolean).join('. '), pie,
@@ -316,15 +323,15 @@ function tarjetaMago(m, ctx) {
 /* the magi of the books, by their sections (the Houses in «Cultos Mistéricos», the kingdoms in «El Tribunal de Iberia») */
 const LIBROS_MAGOS = [['«Casas de Hermes: Cultos Mistéricos»', MAGOS, MAGOS_SECS], ['«El Tribunal de Iberia: Finis Terrae»', IBERIA_MAGOS, IBERIA_SECS]];
 function pMagos(ctx) {
+  const todos = LIBROS_MAGOS.reduce((a, [, L]) => a.concat(L), []);
   const root = h('div');
   root.append(nota('Magi Herméticos ya hechos, con sus Artes, Habilidades, Virtudes y Defectos y hechizos. «Añadir como PNJ» (solo el máster) crea un PNJ de tipo Magus (o Aprendiz) con todo eso rellenado: sale en la página de PNJ, sin publicar (solo lo ve el máster hasta que lo publique), y luego se edita como cualquier ficha.'));
-  LIBROS_MAGOS.forEach(([titulo, L, SECS]) => {
-    root.append(h('h2', { text: titulo }));
-    SECS.forEach(([k, t, txt]) => {
-      const l = L.filter(m => m.sec === k);
-      if (l.length) root.append(h('p', { class: 'fl', text: t }), nota(txt), rejilla(l, m => tarjetaMago(m, ctx)));
-    });
-  });
+  // their sections are the titles (no buttons); two drop-downs, the Tribunal and the House
+  const grupos = [];
+  LIBROS_MAGOS.forEach(([titulo, L, SECS]) => SECS.forEach(([k, t, txt]) => { const l = L.filter(m => m.sec === k); if (l.length) grupos.push({ k: titulo + k, t, sub: titulo, txt, l }); }));
+  const tribs = TRIBUNALES.filter(([k]) => todos.some(m => tribMago(m) === k)).map(([k]) => [k, tribNom(k)]);
+  const casas = [...new Set(todos.map(m => m.casa))].sort((a, b) => a.localeCompare(b, 'es')).map(c => [c, c]);
+  root.append(filtrable(grupos, [{ n: 'Tribunal', opts: tribs, f: (m, v) => tribMago(m) === v }, { n: 'Casa', todos: 'Todas', opts: casas, f: (m, v) => m.casa === v }], m => tarjetaMago(m, ctx), false));
   return finPanel(root, ctx);
 }
 
