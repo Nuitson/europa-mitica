@@ -89,6 +89,7 @@ const FILES = [
   'js/app/saga/bestiariodivino.js',
   'js/app/saga/bestiarioinfernal.js',
   'js/app/saga/bestiariocultos.js',
+  'js/app/saga/bestiariocastas.js',
   'js/app/saga/bestiarioiberia.js',
   'js/app/saga/bestiariohabitat.js',
   'js/app/saga/bestiarioasist.js',

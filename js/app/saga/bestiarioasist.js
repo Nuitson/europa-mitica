@@ -17,6 +17,7 @@ import { DIVINO, DIVINO_LIBRO, DIVINO_SECS } from './bestiariodivino.js';
 import { INFERNAL, INFERNAL_LIBRO, INFERNAL_SECS } from './bestiarioinfernal.js';
 import { CULTOS, CULTOS_LIBRO, CULTOS_SECS, MAGOS, MAGOS_SECS } from './bestiariocultos.js';
 import { IBERIA, IBERIA_LIBRO, IBERIA_SECS, IBERIA_MAGOS } from './bestiarioiberia.js';
+import { CASTAS_MAGOS, CASTAS_SECS } from './bestiariocastas.js';
 import { HABITAT, HABITATS } from './bestiariohabitat.js';
 import { aBorrador } from './plantillas.js';
 import { TRIBUNALES } from '../tribunales.js';
@@ -37,7 +38,7 @@ const costeTxt = c => { const t = String(c == null ? '' : c).trim(), n = numv(t)
 const POD_NOM = { magica: 'Mágico', feerica: 'Feérico', divina: 'Divino', infernal: 'Infernal' };
 const poderTxt = e => (e.c.poder ? 'Poder ' + POD_NOM[e.reino] + ' ' + e.c.poder + (e.c.forma ? ' (' + e.c.forma + ')' : '') : 'Sin Poder ' + POD_NOM[e.reino]);
 /* the books of «Reinos de Poder» whose sheets are in the Bestiary */
-const LIBRO_DE = e => (e.id.startsWith('rpf-') ? '«Reinos de Poder: Feérico»' : e.id.startsWith('rpd-') ? '«Realms of Power: The Divine»' : e.id.startsWith('rpi-') ? '«Realms of Power: The Infernal»' : e.id.startsWith('hmc-') ? '«Casas de Hermes: Cultos Mistéricos»' : e.id.startsWith('tdi-') ? '«El Tribunal de Iberia: Finis Terrae»' : '«Reinos de Poder: La Magia»');
+const LIBRO_DE = e => (e.id.startsWith('rpf-') ? '«Reinos de Poder: Feérico»' : e.id.startsWith('rpd-') ? '«Realms of Power: The Divine»' : e.id.startsWith('rpi-') ? '«Realms of Power: The Infernal»' : e.id.startsWith('hmc-') ? '«Casas de Hermes: Cultos Mistéricos»' : e.id.startsWith('htl-') ? '«Casas de Hermes: Castas»' : e.id.startsWith('tdi-') ? '«El Tribunal de Iberia: Finis Terrae»' : '«Reinos de Poder: La Magia»');
 const carTxt = (car, animal) => CHARS.map(k => (k === 'Inteligencia' ? (animal ? 'Ast' : 'Int') : ABR[k]) + ' ' + sgn(numv((car || {})[k]))).join(', ');
 const ataqueTxt = a => a.n + ': Ini ' + dato(a.ini) + ', Ataq ' + dato(a.ata) + ', Def ' + dato(a.def) + ', Daño ' + dato(a.dan);
 
@@ -291,7 +292,7 @@ async function añadeMago(m) {
   d.notas = ['Ficha de ' + LIBRO_DE(m) + ', página ' + m.pag + ' (Bestiario, «Magos»).',
     m.bestia ? 'Bestia interior: ' + m.bestia + (m.tamBestia ? ', Tamaño ' + m.tamBestia : '') + '.' : '', m.impronta ? 'Impronta: ' + m.impronta : '',
     m.combate ? 'Combate: ' + m.combate : '', 'Aguante ' + m.aguante + '. Niveles de fatiga: ' + m.fatiga + '.', m.equipo ? 'Equipo: ' + m.equipo : '',
-    m.objetos ? 'Objetos mágicos: ' + m.objetos : '', m.apariencia ? 'Apariencia: ' + m.apariencia : ''].filter(Boolean).join('\n');
+    m.objetos ? 'Objetos mágicos: ' + m.objetos : '', m.apariencia ? 'Apariencia: ' + m.apariencia : '', m.notas ? 'Notas: ' + m.notas : ''].filter(Boolean).join('\n');
   const pid = newId(m.nombre);
   const ok = await dbWrite(() => S.db.doc('personajes/' + pid).set(stamp(d, true)), 'PNJ creado: ' + m.nombre + ' (solo lo ves tú hasta que lo publiques)');
   if (ok) { localPut('pj', pid, d); return pid; }
@@ -313,7 +314,7 @@ function detalleMago(m) {
     ['Hechizos conocidos', (m.hzNota ? '(' + m.hzNota + ') ' : '') + m.hechizos.map(hzTxt).join(' · ') + '.']]
     .filter(x => String(x[1] || '').trim()).forEach(x => partes.push(x[0] ? P(x[0], x[1]) : nota(x[1])));
   m.hechizos.filter(s => s.desc).forEach(s => partes.push(P('Nuevo hechizo, ' + s.n, s.sec + ' ' + s.nivel + '; A: ' + s.alc + ', D: ' + s.dur + ', O: ' + s.obj + '; ' + s.desc)));
-  [['Objetos mágicos', m.objetos], ['Apariencia', m.apariencia], ['Idea para relato', m.idea]].filter(x => x[1]).forEach(x => partes.push(P(x[0], x[1])));
+  [['Objetos mágicos', m.objetos], ['Apariencia', m.apariencia], ['Notas', m.notas], ['Idea para relato', m.idea]].filter(x => x[1]).forEach(x => partes.push(P(x[0], x[1])));
   partes.push(nota(LIBRO_DE(m) + ', página ' + m.pag + '.'));
   return h('div', { class: 'cr-det' }, partes);
 }
@@ -321,7 +322,7 @@ function detalleMago(m) {
 /* the Tribunal of each magus: those of «El Tribunal de Iberia», Iberia; those of «Cultos Mistéricos», where their text puts them (Caronglo
    in Salama, in León; Ḏū al-ʿAynayn in Barzaj; Urgen in Crintera and Handri, in the Rhine; Muscaria, in the Great Alps; Conundrum, in
    Hibernia, where he was born and trained; Lana and Stouritus, in Thebes) */
-const TRIB_MAGO = { 'hmc-caronglo': 'iberia', 'hmc-urgen': 'rin', 'hmc-wallada': 'iberia', 'hmc-muscaria': 'alpes', 'hmc-conundrum': 'hibernia', 'hmc-handri': 'rin', 'hmc-lana': 'tebas', 'hmc-stouritus': 'tebas' };
+const TRIB_MAGO = { 'hmc-caronglo': 'iberia', 'hmc-urgen': 'rin', 'hmc-wallada': 'iberia', 'hmc-muscaria': 'alpes', 'hmc-conundrum': 'hibernia', 'hmc-handri': 'rin', 'hmc-lana': 'tebas', 'hmc-stouritus': 'tebas', 'htl-glaucon': 'alpes' };
 const tribMago = m => (m.id.startsWith('tdi-') ? 'iberia' : TRIB_MAGO[m.id] || '');
 const tribNom = k => { const t = TRIBUNALES.find(x => x[0] === k); return t ? t[1].charAt(0).toUpperCase() + t[1].slice(1) : ''; };
 const etiquetasMago = m => ['Casa ' + m.casa, tribMago(m) ? 'Tribunal: ' + tribNom(tribMago(m)) : '', m.grupo === 'aprendiz' ? 'Aprendiz' : ''].filter(Boolean);
@@ -331,7 +332,7 @@ function tarjetaMago(m, ctx) {
     () => ventana(m.nombre, etiq.join(' · ') + ' · ' + pie, detalleMago(m), cierra => [botonPnj(() => m, Object.assign({}, ctx, { cerrar: cierra }), null, undefined, añadeMago)]));
 }
 /* the magi of the books, by their sections (the Houses in «Cultos Mistéricos», the kingdoms in «El Tribunal de Iberia») */
-const LIBROS_MAGOS = [['«Casas de Hermes: Cultos Mistéricos»', MAGOS, MAGOS_SECS], ['«El Tribunal de Iberia: Finis Terrae»', IBERIA_MAGOS, IBERIA_SECS]];
+const LIBROS_MAGOS = [['«Casas de Hermes: Cultos Mistéricos»', MAGOS, MAGOS_SECS], ['«El Tribunal de Iberia: Finis Terrae»', IBERIA_MAGOS, IBERIA_SECS], ['«Casas de Hermes: Castas»', CASTAS_MAGOS, CASTAS_SECS]];
 function pMagos(ctx) {
   const todos = LIBROS_MAGOS.reduce((a, [, L]) => a.concat(L), []);
   const root = h('div');
