@@ -155,9 +155,15 @@ function frase(t) {
 }
 const resumenDe = e => [e.concepto, frase(e.c.apariencia) || frase(e.c.notas) || ((e.c.poderes || []).length ? 'Poderes: ' + e.c.poderes.map(p => p.n).join(', ') + '.' : frase(e.c.cualidades))]
   .filter(Boolean).join('. ').replace(/\.\. /g, '. ');
-/* its Form and its Might, or, with no Might, the animal's Latin name and Size */
+/* the mundane realm's classes: the animals (the core book's beasts and the other books' animals with no Might), the humans (the
+   character sheets and templates) and the monstrous animals (the magical ones with no Might, of «Reinos de Poder: La Magia») */
+const CLASES = [['animales', 'Animales', 'Animal', 'Las bestias del libro básico y los animales sin Poder de los demás libros.'], ['humanos', 'Humanos', 'Humano', 'Personajes y plantillas sin Poder.'],
+  ['monstruos', 'Animales monstruosos', 'Animal monstruoso', 'Animales (y un árbol) mágicos sin Poder: los que tocó el Warping.']];
+const claseDe = e => (!e.c.animal ? 'humanos' : e.reino === 'magica' ? 'monstruos' : 'animales');
+const libroK = e => (BASICO.has(e.id) ? 'basico' : LIBRO_DE(e));
+/* its Form and its Might, or, with no Might, the animal's Latin name, its class and its Size */
 const etiquetas = e => (conPoder(e) ? [e.c.forma || (e.c.animal ? 'Animal' : ''), 'Poder ' + POD_NOM[e.reino] + ' ' + e.c.poder]
-  : [e.lat || '', e.c.animal ? 'Animal' : '', 'Sin Poder', 'Tamaño ' + sgn(numv(e.tam))]).filter(Boolean);
+  : [e.lat || '', CLASES.find(c => c[0] === claseDe(e))[2], 'Sin Poder', 'Tamaño ' + sgn(numv(e.tam))]).filter(Boolean);
 function cartaBase(nombre, etiq, resumen, pie, abre) {
   return h('button', { type: 'button', class: 'bst-card', onclick: abre }, [h('span', { class: 'bst-n', text: nombre }),
     h('span', { class: 'bst-fp' }, etiq.map(t => h('span', { text: t }))), resumen ? h('span', { class: 'bst-res', text: resumen }) : null, h('span', { class: 'bst-lib', text: pie })]);
@@ -180,15 +186,6 @@ const rejilla = (l, f) => h('div', { class: 'bst-grid' }, l.map(f));
 /* =================================================================== the realms */
 const LIBROS = [['«Reinos de Poder: La Magia»', MAGIA, MAGIA_SECS], ['«Reinos de Poder: Feérico»', FEERICO, FEERICO_SECS], ['«Realms of Power: The Divine»', DIVINO, DIVINO_SECS], ['«Realms of Power: The Infernal»', INFERNAL, INFERNAL_SECS], ['«Casas de Hermes: Cultos Mistéricos»', CULTOS, CULTOS_SECS], ['«El Tribunal de Iberia: Finis Terrae»', IBERIA, IBERIA_SECS]];
 const conPoder = e => numv(e.c.poder) > 0;
-/* a book's sheets, by its sections */
-function deLibro(root, ctx, titulo, l, SECS) {
-  if (!l.length) return;
-  root.append(h('h2', { text: titulo }));
-  SECS.forEach(([k, t, txt]) => {
-    const s = l.filter(e => e.sec === k);
-    if (s.length) root.append(h('p', { class: 'fl', text: t }), nota(txt), rejilla(s, e => tarjeta(e, ctx)));
-  });
-}
 /* a list with filters: a button for each group (grupos: [{ k, t, sub, txt, l }]; «Todas» shows every group, each under its title) and
    drop-downs (selects: [{ n, opts: [[valor, texto]], f: (e, valor) => bool }]; '' is «all»). carta(e) makes each card. Without
    botones, only the drop-downs (the groups are still the titles) */
@@ -245,12 +242,13 @@ function pReino(reino, ctx) {
 }
 /* the mundane realm: the core book's beasts and every sheet with no Might */
 function pMundano(ctx) {
-  const root = h('div');
-  root.append(h('h2', { text: 'Animales Mundanos' }), ...notas(G.LIBRO.animales), h('p', { class: 'fl', text: 'Estadísticas de los Animales' }), ...notas(G.LIBRO.estadisticas));
-  root.append(rejilla(ANIMALES, e => tarjeta(e, ctx)));
-  const cri = CRIATURAS.filter(e => !conPoder(e));
-  if (cri.length) root.append(h('h2', { text: 'Libro básico' }), rejilla(cri, e => tarjeta(e, ctx)));
-  LIBROS.forEach(([t, L, SECS]) => deLibro(root, ctx, t, L.filter(e => !conPoder(e)), SECS));
+  const root = h('div'), todas = ANIMALES.concat(CRIATURAS.filter(e => !conPoder(e)), ...LIBROS.map(([, L]) => L.filter(e => !conPoder(e))));
+  root.append(h('details', { class: 'cr-card' }, [h('summary', null, h('b', { text: 'Los animales mundanos en el libro básico' })),
+    h('p', { class: 'fl', text: 'Animales Mundanos' }), ...notas(G.LIBRO.animales), h('p', { class: 'fl', text: 'Estadísticas de los Animales' }), ...notas(G.LIBRO.estadisticas)]));
+  // a button for each class and a drop-down with the books that have some
+  const libros = [['basico', 'Libro básico']].concat(LIBROS.map(([t]) => [t, t.replace(/[«»]/g, '')])).filter(([k]) => todas.some(e => libroK(e) === k));
+  root.append(filtrable(CLASES.map(([k, t, , txt]) => ({ k, t, txt, l: todas.filter(e => claseDe(e) === k) })).filter(g => g.l.length),
+    [{ n: 'Libro', todos: 'Todos los libros', opts: libros, f: (e, v) => libroK(e) === v }], e => tarjeta(e, ctx)));
   return finPanel(root, ctx);
 }
 
