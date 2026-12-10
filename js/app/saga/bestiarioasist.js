@@ -6,7 +6,7 @@
 import { h } from '../base.js';
 import { page } from '../views.js';
 import { CHARS, S } from './state.js';
-import { dbWrite, inp, localPut, openModal, sel, stamp, toast } from './core.js';
+import { dbWrite, field, inp, localPut, openModal, sel, stamp, toast } from './core.js';
 import { canWrite, newId, numv, sgn } from './rules.js';
 import { heridasTxt } from './criaturas.js';
 import * as G from './bestiarioregla.js';
@@ -189,19 +189,57 @@ function deLibro(root, ctx, titulo, l, SECS) {
     if (s.length) root.append(h('p', { class: 'fl', text: t }), nota(txt), rejilla(s, e => tarjeta(e, ctx)));
   });
 }
+/* a list with filters: a button for each group (grupos: [{ k, t, sub, txt, l }]; «Todas» shows every group, each under its title) and
+   drop-downs (selects: [{ n, opts: [[valor, texto]], f: (e, valor) => bool }]; '' is «all»). carta(e) makes each card. Without
+   botones, only the drop-downs (the groups are still the titles) */
+function filtrable(grupos, selects, carta, botones) {
+  const st = { g: '', v: selects.map(() => '') };
+  const lista = h('div'), cuenta = h('p', { class: 'fh', 'aria-live': 'polite' });
+  const pasa = e => selects.every((x, i) => !st.v[i] || x.f(e, st.v[i]));
+  const pinta = () => {
+    let n = 0;
+    const out = [];
+    grupos.filter(g => !st.g || g.k === st.g).forEach(g => {
+      const l = g.l.filter(pasa);
+      if (!l.length) return;
+      n += l.length;
+      out.push(h('h3', { class: 'bst-h', text: g.t }), g.sub || g.txt ? nota([g.sub, g.txt].filter(Boolean).join('. ')) : null, rejilla(l, carta));
+    });
+    cuenta.textContent = n === 1 ? '1 ficha' : n + ' fichas';
+    lista.replaceChildren(...(n ? out : [h('p', { class: 'note', text: 'Ninguna ficha con estos filtros.' })]));
+  };
+  const bots = botones === false ? null : h('div', { class: 'cg-tools', role: 'group', 'aria-label': 'Clasificación' },
+    [['', 'Todas']].concat(grupos.map(g => [g.k, g.t])).map(([k, t]) => h('button', { type: 'button', class: 'seg', 'data-k': k, 'aria-pressed': k === '' ? 'true' : 'false', onclick: () => {
+      st.g = k;
+      bots.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k ? 'true' : 'false'));
+      pinta();
+    } }, t)));
+  const sels = selects.map((x, i) => field(x.n, sel([['', x.todos || 'Todos']].concat(x.opts), '', v => { st.v[i] = v; pinta(); })));
+  pinta();
+  return h('div', { class: 'bst-lista' }, [bots, sels.length ? h('div', { class: 'bst-filtros' }, sels.concat(cuenta)) : cuenta, lista]);
+}
 function finPanel(root, ctx) {
   if (!ctx.can) root.append(nota('Para añadir fichas hace falta poder escribir en la saga.'));
   else if (!ctx.master) root.append(nota('Solo el máster de la saga puede añadirlas como PNJ.'));
   return root;
 }
-/* a realm: its creatures with Might, from the core book and from «Reinos de Poder» */
+/* the groups of a realm, its filter buttons: the core book's creatures, then each book's sections (those of «El Tribunal de Iberia»
+   are its kingdoms, so its sheets go in one group) */
+function gruposReino(reino) {
+  const G = [], cri = CRIATURAS.filter(e => e.reino === reino && conPoder(e));
+  if (cri.length) G.push({ k: 'basico', t: 'Libro básico', sub: 'Ars Magica, cap. XIII', l: cri });
+  LIBROS.forEach(([titulo, L, SECS], i) => {
+    const l = L.filter(e => e.reino === reino && conPoder(e));
+    if (L === IBERIA) { if (l.length) G.push({ k: 'iberia', t: 'El Tribunal de Iberia', sub: titulo, l }); return; }
+    SECS.forEach(([k, t, txt]) => { const s = l.filter(e => e.sec === k); if (s.length) G.push({ k: i + '-' + k, t, sub: titulo, txt, l: s }); });
+  });
+  return G;
+}
+/* a realm: its creatures with Might, from the core book and from the other books, with a button for each group */
 function pReino(reino, ctx) {
-  const root = h('div'), lib = REINOS_LIB.find(r => r[0] === reino), cri = CRIATURAS.filter(e => e.reino === reino && conPoder(e));
-  if (cri.length) {
-    root.append(h('h2', { text: 'Libro básico' }), h('p', { class: 'fl', text: lib ? lib[1] : '' }), ...notas(REINO_TXT[reino] || []));
-    root.append(rejilla(cri, e => tarjeta(e, ctx)));
-  }
-  LIBROS.forEach(([t, L, SECS]) => deLibro(root, ctx, t, L.filter(e => e.reino === reino && conPoder(e)), SECS));
+  const root = h('div'), lib = REINOS_LIB.find(r => r[0] === reino);
+  if ((REINO_TXT[reino] || []).length) root.append(h('details', { class: 'cr-card' }, [h('summary', null, h('b', { text: (lib ? lib[1] : 'Este reino') + ' en el libro básico' })), ...notas(REINO_TXT[reino])]));
+  root.append(filtrable(gruposReino(reino), [], e => tarjeta(e, ctx)));
   root.append(nota('Cada ficha se puede añadir a la saga como ficha de Criatura (y editarla después) o como PNJ: sale en la página de PNJ, sin publicar (solo la ve el máster hasta que la publique). La descripción de las de «Reinos de Poder» sigue en la página del libro que se indica.'));
   return finPanel(root, ctx);
 }

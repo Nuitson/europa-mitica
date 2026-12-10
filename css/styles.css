@@ -2304,4 +2304,9 @@ body.gate-on > .fx-fijo, body.pres-on .fx-fijo { display: none !important; }
 .bst-fp span { font: 500 11px/1.3 var(--f-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--blood-ink); border: 1px solid var(--rule-2); border-radius: 99px; padding: 3px 8px; }
 .bst-res { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; font-size: 15.5px; line-height: 1.4; color: var(--ink-2); }
 .bst-lib { margin-top: auto; padding-top: 2px; font: 500 11px/1.3 var(--f-ui); letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); }
+.bst-lista > .cg-tools { margin: 14px 0 4px; }
+.bst-filtros { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: flex-end; margin: 10px 0 2px; }
+.bst-filtros .fld { min-width: 200px; }
+.bst-filtros > .fh { margin: 0 0 8px; }
+.bst-h { margin: 22px 0 2px; }
 .content .cr-pod details p { font: 400 16px/1.5 var(--f-body); margin: 0 0 6px; }
