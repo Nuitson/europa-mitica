@@ -112,6 +112,14 @@ function guernicusCard() {
     h('div', { class: 'dm', text: 'Una pestaña por tema' })]));
 }
 
+/* the House Tremere rules of «Casas de Hermes: Castas» (saga/tremere.js) */
+function tremereCard() {
+  return h('a', { class: 'dcard', href: '#tremere' }, h('div', { class: 'in' }, [
+    h('div', { class: 'dt1', text: 'La Casa Tremere' }),
+    h('div', { class: 'db', text: 'Las reglas del capítulo 4 de «Casas de Hermes: Castas»: la estructura y las ayudas de la Casa por rango, progresar por la fuerza, diseñar magi Tremere, el Certamen con sus catorce Escuelas y el ajedrez Tremere; con calculadoras.' })
+  ]));
+}
+
 /* the House Mercere rules of «Casas de Hermes: Castas» (saga/mercere.js) */
 function mercereCard() {
   return h('a', { class: 'dcard', href: '#mercere' }, h('div', { class: 'in' }, [
@@ -188,7 +196,7 @@ function viewHome(q) {
     h('p', { text: 'Material de consulta compartido por todas las sagas: guías para diseñar hechizos, maleficios y ritos feéricos, el compendio de virtudes y defectos, la pantalla del jugador, las tablas de artesanía y el Bestiario del libro.' })]));
   DATA.tree.filter(n => !n.saga).forEach(top => {
     const sec = folderSection(top), grid = sec.querySelector('.docs');
-    if (top.f === 'Ayudas de juego') { (grid || sec).appendChild(bestiarioCard()); (grid || sec).appendChild(tradicionesCard()); (grid || sec).appendChild(bonisagusCard()); (grid || sec).appendChild(guernicusCard()); (grid || sec).appendChild(mercereCard()); }
+    if (top.f === 'Ayudas de juego') { (grid || sec).appendChild(bestiarioCard()); (grid || sec).appendChild(tradicionesCard()); (grid || sec).appendChild(bonisagusCard()); (grid || sec).appendChild(guernicusCard()); (grid || sec).appendChild(mercereCard()); (grid || sec).appendChild(tremereCard()); }
     folders.appendChild(sec);
   });
   function run() {

@@ -51,6 +51,11 @@ const abreGuernicus = k => import('./saga/guernicus.js').then(m => m.viewGuernic
 function guernicusLi() {
   return h('li', null, h('a', { class: 't-doc', href: '#guernicus', html: ESTRELLA + '<span>La Casa Guernicus</span>' }));
 }
+/* the House Tremere rules of «Casas de Hermes: Castas» (saga/tremere.js): a page too, #tremere (#tremere--<topic>) */
+const abreTremere = k => import('./saga/tremere.js').then(m => m.viewTremere(k));
+function tremereLi() {
+  return h('li', null, h('a', { class: 't-doc', href: '#tremere', html: ESTRELLA + '<span>La Casa Tremere</span>' }));
+}
 /* the House Mercere rules of «Casas de Hermes: Castas» (saga/mercere.js): a page too, #mercere (#mercere--<topic>) */
 const abreMercere = k => import('./saga/mercere.js').then(m => m.viewMercere(k));
 function mercereLi() {
@@ -71,7 +76,7 @@ function renderTree() {
         u.appendChild(h('li', null, h('a', { class: 't-doc', href: '#' + d.id, 'data-doc': d.id, html: ICON.sheet + '<span>' + esc(d.title) + '</span>' })));
       } else {
         const key = trail.concat(n.f).join('/'), dentro = ul(n.children || [], trail.concat(n.f));
-        if (!trail.length && n.f === 'Ayudas de juego') { dentro.appendChild(bestiarioLi()); dentro.appendChild(tradicionesLi()); dentro.appendChild(bonisagusLi()); dentro.appendChild(guernicusLi()); dentro.appendChild(mercereLi()); }
+        if (!trail.length && n.f === 'Ayudas de juego') { dentro.appendChild(bestiarioLi()); dentro.appendChild(tradicionesLi()); dentro.appendChild(bonisagusLi()); dentro.appendChild(guernicusLi()); dentro.appendChild(mercereLi()); dentro.appendChild(tremereLi()); }
         u.appendChild(foldLi('t:' + key, folderLabel(n.f), dentro));
       }
     });
@@ -80,4 +85,4 @@ function renderTree() {
   root.appendChild(ul(DATA.tree.filter(n => !n.saga), []));
 }
 
-export { abreBestiario, abreBonisagus, abreGuernicus, abreMercere, abreTradiciones, foldLi, folderLabel, PATH, renderTree };
+export { abreBestiario, abreBonisagus, abreGuernicus, abreMercere, abreTremere, abreTradiciones, foldLi, folderLabel, PATH, renderTree };
