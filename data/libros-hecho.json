@@ -1,0 +1,270 @@
+{
+"v": 1,
+"nota": "Qué tiene ya la web de cada libro, capítulo a capítulo. Estado: «si» (hecho), «parcial» (dice qué falta) o «no». Lo mira la pestaña «Libros» de la pantalla del máster. Al pasar a la web algo de un libro, actualiza aquí su línea en el mismo commit (CLAUDE.md, «Libros»).",
+"libros": [
+ {"ab": "ArM", "caps": [
+  ["I. Introducción", "si", "Reglas básicas: riesgo de pifia por dados y Factores de Dificultad (pestaña «Tablas» del máster y pie del asistente de combate).", "#master--tablas"],
+  ["II. La Orden de Hermes", "parcial", "Las doce Casas en «Orden de Hermes» y un magus por Casa entre las plantillas. Falta: el texto de la Orden y de cada Casa del libro básico.", "#orden"],
+  ["III. Personajes", "si", "El editor de personajes (tipos, Características, Puntos de Confianza) y las 23 plantillas del libro."],
+  ["IV. Virtudes y Defectos", "si", "Los 316 del libro, en el compendio, con su texto; lo que hacen en el juego, en «Efectos en juego» de la ficha.", "#virtudes-defectos"],
+  ["V. Habilidades", "si", "Guía de Habilidades (las 57 del libro): descripción, especialidades, dificultades y tirada."],
+  ["VI. Alianzas", "si", "Ficha de la alianza: Ventajas y Trabas compensadas y Puntos de Construcción."],
+  ["VII. Magia Hermética", "si", "«Magia Hermética» en la ficha del magus (fatiga, Crepúsculo, Certamen, Concentración, Penetración, Don) y Resistencia Mágica."],
+  ["VIII. Laboratorio", "si", "«Asistentes de laboratorio», generador de objetos mágicos y Guía de creación de objetos.", "#guia-creacion-objetos"],
+  ["IX. Hechizos", "si", "Guías de hechizos, generador de hechizos, catálogo (los 359 del libro) y «Asistente de hechizos».", "#guias-hechizos"],
+  ["X. El Paso del Tiempo", "si", "Estaciones, reparto de experiencia, escribir libros y enseñar, envejecimiento y Decrepitud."],
+  ["XI. Obstáculos", "si", "Asistente de combate, heridas y su recuperación, peligros y viajes."],
+  ["XII. Reinos", "si", "Referencia de auras e interacción de reinos, regiones, Fe Verdadera, generador de fuentes de vis e Informidad."],
+  ["XIII. Bestiario", "si", "El Bestiario: criaturas y bestias del libro, Cualidades, armas naturales y crear bestias.", "#bestiario--mundano"],
+  ["XIV. Europa Mítica", "no", "Falta: la ambientación de 1220 como página de consulta."],
+  ["XV. Relatos", "no", "Falta."],
+  ["XVI. Sagas", "no", "Falta el texto del capítulo (la web lleva la saga, pero no tiene sus consejos)."],
+  ["Apéndice I: Conversión de la Cuarta Edición", "no", "No se ha pasado."],
+  ["Apéndice II: Epitoma Formularum", "si", "Las 108 fórmulas del libro, en «Fórmulas» del máster.", "#master--formulas"],
+  ["Apéndice III: Índice de Hechizos", "si", "El catálogo de hechizos."],
+  ["Apéndice V: Hoja de Personaje", "si", "«Imprimir ficha» en la página de cada personaje."]
+ ]},
+ {"ab": "Cov", "caps": [
+  ["II. Ventajas y Trabas", "si", "Todas, con resumen y página, en la ficha de la alianza (compensadas), y las situaciones de «Alianza pregenerada»."],
+  ["III. Gobierno", "si", "Gobierno de la alianza: estatutos y Juramento, miembros, concilio y votaciones."],
+  ["IV. Habitantes de la Alianza", "si", "Hoja «Habitantes», Lealtad y los 18 habitantes como plantillas."],
+  ["V. Riqueza y Pobreza", "si", "Finanzas y Tesorería (ingresos, modificadores, gastos, inflación, emergencias), Libra de Enumerus, Nuevas Guías (pág. 69), objetos encantados (págs. 71–75) y hechizos de manufactura y de dinero."],
+  ["Lista de precios", "si", "La lista de la pág. 95, para apuntar en la tesorería."],
+  ["VI. Fuentes de Vis", "si", "Las 45 fuentes, por Arte, y las reglas especiales de 10 de ellas."],
+  ["VII. Biblioteca", "si", "Libros de la alianza, Calidad, ediciones, opus, tabletas, precios, investigar en la biblioteca y soportes de los libros."],
+  ["VIII. Sanctum", "si", "El sanctum del magus en la pestaña Laboratorio y los 3 hechizos del capítulo."],
+  ["Laboratorio y Sanctum Estándar", "si", "En los textos del capítulo IX."],
+  ["IX. Laboratorio", "si", "Mejorar el laboratorio, rutinas poco frecuentes, objetos y hechizos del laboratorio, textos con errores y los 4 hechizos del capítulo."],
+  ["Ayudas para el Juego y Fichas de la Alianza", "si", "Las hojas de registro (págs. 173–183) rellenas, para imprimir."]
+ ]},
+ {"ab": "TdI", "caps": [
+  ["I. Introducción", "parcial", "El calendario «En Iberia» de la pantalla del máster (fechas, fiestas, oraciones, ferias, mansión de la Luna). Falta: la página «Iberia en 1220» y las monedas (pág. 10)."],
+  ["II. Historia mítica", "no", "Falta: la página del Tribunal."],
+  ["III. Historia y cultura hermética", "no", "Falta: la página del Tribunal (historia de la Orden en la Península, praecones, Código Periférico, portales Mercere)."],
+  ["IV. El reino de Portugal", "parcial", "Sus alianzas, con ficha. Falta: el texto del reino."],
+  ["V. El reino de León", "parcial", "Sus alianzas, con ficha. Falta: el texto del reino."],
+  ["VI. El reino de Castilla", "parcial", "Sus alianzas, con ficha. Falta: el texto del reino."],
+  ["VII. El reino de Navarra", "parcial", "Sus alianzas, con ficha. Falta: el texto del reino."],
+  ["VIII. La corona de Aragón", "parcial", "Sus alianzas, con ficha. Falta: el texto del reino."],
+  ["IX. El Imperio almohade", "parcial", "Sus alianzas, con ficha. Falta: el texto del reino."],
+  ["X. Tradiciones mágicas", "si", "«Magia de Iberia», dentro de «Magia no hermética», con texto, tablas y calculadoras; sus Virtudes y Defectos (28), Habilidades (12) y fórmulas (18).", "#tradiciones"],
+  ["XI. Lugares de poder", "si", "Sancti Petri y Zalamea, en «Magia de Iberia», y las auras de Iberia en la referencia de auras.", "#tradiciones--lugares"],
+  ["Apéndice I: Biblioteca mundana", "si", "«Libros de Iberia», en la página de libros de la alianza."],
+  ["Apéndice III: El Código Periférico de Iberia en 1220", "no", "Falta."],
+  ["Apéndice IV: Alianzas y magae", "si", "Las 59 alianzas, sus magi en el Bestiario (pestaña «Magos») y los 9 hechizos de los magi.", "#bestiario--magos"],
+  ["Bestiario", "si", "Las 20 fichas del libro, en el Bestiario.", "#bestiario"]
+ ]},
+ {"ab": "HoH:TL", "caps": [
+  ["La Casa Bonisagus", "si", "Su página, en «Orden de Hermes»; Glaucon en el Bestiario y los pliegues de la Parma en Resistencia Mágica.", "#bonisagus"],
+  ["La Casa Guernicus", "si", "Su página, en «Orden de Hermes».", "#guernicus"],
+  ["La Casa Mercere", "si", "Su página, en «Orden de Hermes».", "#mercere"],
+  ["La Casa Tremere", "si", "Su página, en «Orden de Hermes», y sus criaturas en el Bestiario.", "#tremere"],
+  ["Apéndice: Cronología", "no", "Falta."],
+  ["Virtudes y Defectos", "si", "Los 41 del libro, en el compendio, con su texto.", "#virtudes-defectos"],
+  ["Hechizos y guías", "si", "Los 55 hechizos del libro en el catálogo y sus guías (págs. 78–81) en las guías de hechizos.", "#guias-hechizos"]
+ ]},
+ {"ab": "HoH:S", "caps": [
+  ["La Casa Flambeau", "no", "Falta: su página (con el texto y las reglas). Va en «Orden de Hermes».", "#orden"],
+  ["La Casa Jerbiton", "no", "Falta: su página (con el texto y las reglas). Va en «Orden de Hermes».", "#orden"],
+  ["La Casa Tytalus", "no", "Falta: su página (con el texto y las reglas). Va en «Orden de Hermes».", "#orden"],
+  ["La Casa Ex Miscellanea", "no", "Falta: su página (con el texto y las reglas). Va en «Orden de Hermes»; sus tradiciones, también en «Magia no hermética».", "#orden"],
+  ["Apéndice", "no", "Falta."],
+  ["Virtudes y Defectos", "si", "Los 28 del libro, en el compendio, con su texto.", "#virtudes-defectos"],
+  ["Fórmulas", "si", "Las 25 fórmulas de reglas del libro, en la pestaña «Fórmulas» del máster.", "#master--formulas"]
+ ]},
+ {"ab": "HoH:MC", "caps": [
+  ["I. Los Misterios", "parcial", "Las fórmulas de iniciación, en «Fórmulas». Falta: el texto y un asistente de iniciación.", "#master--formulas"],
+  ["II. La Casa Bjornaer", "parcial", "Sus magi y animales, en el Bestiario. Falta: su página (con el texto y las reglas).", "#bestiario--magos"],
+  ["III. La Casa Criamon", "parcial", "Sus magi, en el Bestiario. Falta: su página (con el texto y las reglas).", "#bestiario--magos"],
+  ["IV. La Casa Merinita", "parcial", "«Alcances Merinita» y sus magi en el Bestiario. Falta: su página (con el texto y las reglas).", "#alcances-merinita"],
+  ["V. La Casa Verditius", "parcial", "Sus magi, en el Bestiario. Falta: su página (con el texto y las reglas).", "#bestiario--magos"],
+  ["Virtudes y Defectos", "si", "Los 98 del libro, en el compendio, con su texto.", "#virtudes-defectos"]
+ ]},
+ {"ab": "RoP:M", "caps": [
+  ["II. Auras Mágicas", "parcial", "Las auras mágicas habituales, en la referencia de auras. Falta: los tipos de aura y sus efectos."],
+  ["III. El Reino Mágico", "no", "Falta."],
+  ["IV. Personajes Mágicos", "si", "Crear una criatura mágica (Poder, Cualidades e Inferioridades, poderes) y sus Virtudes y Defectos (44) en el compendio."],
+  ["V. Animales Mágicos", "si", "Sus fichas, en el Bestiario (reino mágico).", "#bestiario--magico"],
+  ["VI. Espíritus Mágicos", "si", "Sus fichas, en el Bestiario (reino mágico).", "#bestiario--magico"],
+  ["VII. Humanos Mágicos", "si", "Sus fichas, en el Bestiario (reino mágico).", "#bestiario--magico"],
+  ["VIII. Inánimes Mágicos", "si", "Sus fichas, en el Bestiario (reino mágico).", "#bestiario--magico"]
+ ]},
+ {"ab": "RoP:F", "nota": "El PDF en castellano no tiene marcadores: los capítulos son los de la edición en inglés.", "caps": [
+  ["1. La naturaleza de lo feérico", "no", "Falta."],
+  ["2. El reino feérico", "parcial", "Las auras feéricas, en la referencia de auras. Falta: el resto."],
+  ["3. Personajes feéricos", "si", "Crear un ser feérico (Poder, tabúes, Simulaciones, poderes) y sus Virtudes y Defectos en el compendio (32 de 34 con texto)."],
+  ["4. Bestiario feérico", "si", "Sus fichas, en el Bestiario (reino feérico).", "#bestiario--feerico"],
+  ["5. Toques de lo feérico", "no", "Falta."],
+  ["6. Hechicería feérica", "si", "Las Guías de hechicería feérica.", "#guias-hechiceria-feerica"],
+  ["7. Relatos feéricos", "no", "Falta."]
+ ]},
+ {"ab": "RoP:I", "nota": "Solo hay PDF en inglés, sin marcadores.", "caps": [
+  ["1. El reino infernal", "parcial", "Las auras infernales, en la referencia de auras, y la vis infernal en Finanzas. Falta: el resto."],
+  ["2. Pecado y tentación", "no", "Falta."],
+  ["3. El Diablo y el origen de los demonios", "no", "Falta."],
+  ["4. Las legiones infernales", "si", "Crear una criatura infernal: órdenes y rangos, Poder, poderes y debilidades."],
+  ["5–7. Demonios corruptores, engañadores y destructores", "si", "Sus fichas, traducidas, en el Bestiario (reino infernal).", "#bestiario--infernal"],
+  ["8. Bestias corruptas", "si", "Sus fichas y sus reglas de creación.", "#bestiario--infernal"],
+  ["9. Personajes infernales", "parcial", "Sus Virtudes y Defectos (85) están en el compendio, sin texto."],
+  ["10. Los maleficia", "si", "Las Guías de maleficios.", "#guias-maleficios"],
+  ["11. Ars Goetia", "no", "Falta."],
+  ["12. Magia negra", "no", "Falta."],
+  ["13. Tradiciones infernales", "no", "Falta."],
+  ["Fórmulas", "si", "Las 20 fórmulas de reglas del libro, en la pestaña «Fórmulas» del máster.", "#master--formulas"]
+ ]},
+ {"ab": "RoP:D", "nota": "Solo hay PDF en inglés, sin marcadores.", "caps": [
+  ["1. El reino divino", "no", "Falta."],
+  ["2. Cielo y tierra", "parcial", "Crear un ángel (coros, poderes), sus fichas en el Bestiario y las auras divinas en la referencia de auras. Falta: el resto.", "#bestiario--divino"],
+  ["3. Bendecidos por Dios", "parcial", "Sus Virtudes y Defectos (63) están en el compendio, sin texto."],
+  ["4. Cristianismo mítico", "no", "Falta."],
+  ["5. Islam mítico", "no", "Falta."],
+  ["6. Judaísmo mítico", "no", "Falta."],
+  ["Fórmulas", "si", "Las 20 fórmulas de reglas del libro, en la pestaña «Fórmulas» del máster.", "#master--formulas"]
+ ]},
+ {"ab": "HMRE", "nota": "El PDF en castellano no tiene marcadores: los capítulos son los de la edición en inglés. Sus tradiciones van en «Magia no hermética».", "caps": [
+  ["1. Introducción", "no", "Falta."],
+  ["2. Elementalistas", "no", "Falta: su página (con el texto y las reglas)."],
+  ["3. Brujas populares", "no", "Falta: su página (con el texto y las reglas)."],
+  ["4. Gruagachan", "no", "Falta: su página (con el texto y las reglas)."],
+  ["5. Magos eruditos", "no", "Falta: su página (con el texto y las reglas)."],
+  ["6. Caminantes nocturnos", "no", "Falta: su página (con el texto y las reglas)."],
+  ["7. Vitkir", "no", "Falta: su página (con el texto y las reglas)."],
+  ["Virtudes y Defectos", "parcial", "Los 108 del libro están en el compendio; solo 86 tienen su texto (columna «Descripción»).", "#virtudes-defectos"],
+  ["Fórmulas", "si", "Las 36 fórmulas de reglas del libro, en la pestaña «Fórmulas» del máster.", "#master--formulas"]
+ ]},
+ {"ab": "RM", "nota": "El PDF en castellano no tiene marcadores: los capítulos son los de la edición en inglés. Sus tradiciones van en «Magia no hermética».", "caps": [
+  ["2. Las amazonas", "no", "Falta: su página (con el texto y las reglas)."],
+  ["3. La Hermandad Augusta", "no", "Falta: su página (con el texto y las reglas)."],
+  ["4. Los muspelli", "no", "Falta: su página (con el texto y las reglas)."],
+  ["5. Los hechiceros de Socotra", "no", "Falta: su página (con el texto y las reglas)."],
+  ["Virtudes y Defectos", "parcial", "Los 33 del libro están en el compendio; solo 28 tienen su texto (columna «Descripción»).", "#virtudes-defectos"],
+  ["Fórmulas", "si", "Las 49 fórmulas de reglas del libro, en la pestaña «Fórmulas» del máster.", "#master--formulas"]
+ ]},
+ {"ab": "AnM", "caps": [
+  ["El Lenguaje de Adán", "no", "Falta: su página (con el texto y las reglas)."],
+  ["Necromancia Cananea", "no", "Falta: su página (con el texto y las reglas)."],
+  ["Magia Defixio", "no", "Falta: su página (con el texto y las reglas)."],
+  ["Magia de la Fertilidad", "no", "Falta: su página (con el texto y las reglas)."],
+  ["Magia Grigori", "no", "Falta: su página (con el texto y las reglas)."],
+  ["Herón de Alejandría", "no", "Falta: su página (con el texto y las reglas)."],
+  ["Las Hespérides", "no", "Falta: su página (con el texto y las reglas)."],
+  ["Magia Hiperbórea", "no", "Falta: su página (con el texto y las reglas)."],
+  ["Magia Rúnica", "no", "Falta: su página (con el texto y las reglas)."],
+  ["Virtudes y Defectos", "parcial", "Los 15 del libro están en el compendio; solo 14 tienen su texto (columna «Descripción»).", "#virtudes-defectos"],
+  ["Fórmulas", "si", "Las 18 fórmulas de reglas del libro, en la pestaña «Fórmulas» del máster.", "#master--formulas"]
+ ]},
+ {"ab": "App", "nota": "El PDF en castellano no tiene marcadores: los capítulos son los de la edición en inglés.", "caps": [
+  ["2. Crear personajes jóvenes", "no", "Falta."],
+  ["3. Infantia: del nacimiento a los 7 años", "no", "Falta."],
+  ["4. Pueritia: de 8 a 14 años", "no", "Falta."],
+  ["5. Adolescentia: de 15 a 21 años", "no", "Falta."],
+  ["Virtudes y Defectos", "si", "Los 29 del libro, en el compendio, con su texto.", "#virtudes-defectos"],
+  ["Fórmulas", "si", "Las 4 fórmulas de reglas del libro, en la pestaña «Fórmulas» del máster.", "#master--formulas"]
+ ]},
+ {"ab": "CH", "caps": [
+  ["I. Hechizos y Talismanes", "no", "Falta."],
+  ["II. Guías de Artes", "no", "Falta: las guías de la web son las del libro básico, «Alianzas», «Castas», «Feérico» e «Infernal»."],
+  ["III. Compendio de Fórmulas", "si", "Sus 44 fórmulas, en «Fórmulas» del máster.", "#master--formulas"],
+  ["Pantalla", "parcial", "La web tiene su «Pantalla del jugador»; no se ha comparado con la del Códice.", "#pantalla-jugador"]
+ ]},
+ {"ab": "BCoC", "caps": [
+  ["Capítulos Uno a Tres (la aventura)", "no", "Falta."],
+  ["Apéndice: Despertar la Conciencia de los Animales", "parcial", "Sus Virtudes y Defectos (5) y fórmulas (4) están en el compendio y en «Fórmulas». Falta: las reglas."]
+ ]},
+ {"ab": "TFA", "nota": "El PDF no tiene marcadores.", "caps": [
+  ["La aventura", "no", "Falta."]
+ ]},
+ {"ab": "TMRE", "nota": "Edición en inglés.", "caps": [
+  ["1–3. Los Misterios, la iniciación y el narrador", "parcial", "Las fórmulas de iniciación (22), en «Fórmulas». Falta: el texto.", "#master--formulas"],
+  ["4. Magias comunes curiosas", "no", "Falta."],
+  ["5. Alquimia hermética", "no", "Falta."],
+  ["6. Astrología hermética", "no", "Falta."],
+  ["7. Adivinación y augurios", "no", "Falta."],
+  ["8. Magia hermética de los espíritus", "no", "Falta."],
+  ["9. Teúrgia hermética", "no", "Falta."],
+  ["10. El Gran Talismán", "no", "Falta."],
+  ["11. Magia aritmética", "no", "Falta."],
+  ["12. Los misterios de los sueños", "no", "Falta."],
+  ["13. Magia mercurial", "no", "Falta."],
+  ["14. Cultos mistéricos", "no", "Falta."],
+  ["Apéndices: magi inmortales, conversión y daimones", "no", "Falta."],
+  ["Virtudes y Defectos", "parcial", "Los 46 del libro están en el compendio; solo 15 tienen su texto (columna «Descripción»).", "#virtudes-defectos"]
+ ]},
+ {"ab": "Gr", "nota": "Solo hay PDF en inglés.", "caps": [
+  ["2–5. Los grogs en la alianza, solos, en los relatos; crearlos", "no", "Falta."],
+  ["6. Nuevas Virtudes y Defectos", "parcial", "Los 55 están en el compendio, sin texto.", "#virtudes-defectos"],
+  ["7. Plantillas de grogs", "no", "Falta: van en «Empezar desde una plantilla»."],
+  ["Fórmulas", "si", "Las 16 fórmulas de reglas del libro, en la pestaña «Fórmulas» del máster.", "#master--formulas"]
+ ]},
+ {"ab": "AtD", "nota": "Solo hay PDF en inglés.", "caps": [
+  ["Alianzas del Tribunal", "si", "Sus 9 alianzas, con ficha, en la lista de alianzas del Tribunal."],
+  ["Virtudes y Defectos", "parcial", "Los 11 del libro están en el compendio; ninguno tiene su texto (columna «Descripción»).", "#virtudes-defectos"],
+  ["Fórmulas", "si", "Las 16 fórmulas de reglas del libro, en la pestaña «Fórmulas» del máster.", "#master--formulas"],
+  ["Capítulos 2–10 (cultura hermética, pueblos, criaturas, tradiciones, relatos)", "no", "Falta."]
+ ]},
+ {"ab": "GotF", "nota": "Solo hay PDF en inglés.", "caps": [
+  ["Alianzas del Tribunal", "si", "Sus 11 alianzas, con ficha, en la lista de alianzas del Tribunal."],
+  ["Virtudes y Defectos", "parcial", "Los 12 del libro están en el compendio; ninguno tiene su texto (columna «Descripción»).", "#virtudes-defectos"],
+  ["Capítulos I–XII (historia, el bosque, las regiones, relatos)", "no", "Falta."]
+ ]},
+ {"ab": "L&L", "nota": "Solo hay PDF en inglés. Sin marcadores.", "caps": [
+  ["Alianzas del Tribunal", "si", "Sus 15 alianzas, con ficha, en la lista de alianzas del Tribunal."],
+  ["Virtudes y Defectos", "parcial", "Los 4 del libro están en el compendio; ninguno tiene su texto (columna «Descripción»).", "#virtudes-defectos"],
+  ["El resto del libro", "no", "Falta."]
+ ]},
+ {"ab": "TSE", "nota": "Solo hay PDF en inglés.", "caps": [
+  ["Alianzas del Tribunal", "si", "Sus 13 alianzas, con ficha, en la lista de alianzas del Tribunal."],
+  ["Virtudes y Defectos", "parcial", "Los 8 del libro están en el compendio; ninguno tiene su texto (columna «Descripción»).", "#virtudes-defectos"],
+  ["Fórmulas", "si", "Las 7 fórmulas de reglas del libro, en la pestaña «Fórmulas» del máster.", "#master--formulas"],
+  ["Capítulos 2–12 (historia, la Orden, regiones y paisajes de los reinos)", "no", "Falta."]
+ ]},
+ {"ab": "ToH:R", "nota": "Solo hay PDF en inglés.", "caps": [
+  ["Alianzas del Tribunal", "si", "Sus 10 alianzas, con ficha, en la lista de alianzas del Tribunal."],
+  ["Capítulos 2–6 y apéndice (historia, paisaje, lugares míticos, oficios romanos)", "no", "Falta."]
+ ]},
+ {"ab": "TC&TC", "nota": "Solo hay PDF en inglés.", "caps": [
+  ["Virtudes y Defectos", "parcial", "Los 33 del libro están en el compendio; ninguno tiene su texto (columna «Descripción»).", "#virtudes-defectos"],
+  ["Fórmulas", "si", "Las 24 fórmulas de reglas del libro, en la pestaña «Fórmulas» del máster.", "#master--formulas"],
+  ["Capítulos 1–9 (la Orden de Salomón, los yinn, Arabia, Persia, Mesopotamia, la Ruta de la Seda)", "no", "Falta."]
+ ]},
+ {"ab": "A&A", "nota": "Solo hay PDF en inglés.", "caps": [
+  ["Virtudes y Defectos", "parcial", "Los 27 del libro están en el compendio; ninguno tiene su texto (columna «Descripción»).", "#virtudes-defectos"],
+  ["Fórmulas", "si", "Las 28 fórmulas de reglas del libro, en la pestaña «Fórmulas» del máster.", "#master--formulas"],
+  ["Capítulos 2–8 (artes liberales, filosofía, medicina, filosofía experimental, universidades, artistas)", "no", "Falta."]
+ ]},
+ {"ab": "C&G", "nota": "Solo hay PDF en inglés. Sin marcadores.", "caps": [
+  ["Virtudes y Defectos", "parcial", "Los 24 del libro están en el compendio; ninguno tiene su texto (columna «Descripción»).", "#virtudes-defectos"],
+  ["Fórmulas", "si", "Las 5 fórmulas de reglas del libro, en la pestaña «Fórmulas» del máster.", "#master--formulas"],
+  ["El resto del libro", "no", "Falta."]
+ ]},
+ {"ab": "TC", "nota": "Solo hay PDF en inglés.", "caps": [
+  ["Virtudes y Defectos", "parcial", "Los 8 del libro están en el compendio; ninguno tiene su texto (columna «Descripción»).", "#virtudes-defectos"],
+  ["Fórmulas", "si", "Las 9 fórmulas de reglas del libro, en la pestaña «Fórmulas» del máster.", "#master--formulas"],
+  ["Capítulos 2–8 (la congregación, la diócesis, la vida religiosa, templarios, franciscanos)", "no", "Falta."]
+ ]},
+ {"ab": "LoM", "nota": "Solo hay PDF en inglés.", "caps": [
+  ["Virtudes y Defectos", "parcial", "Los 4 del libro están en el compendio; ninguno tiene su texto (columna «Descripción»).", "#virtudes-defectos"],
+  ["Fórmulas", "si", "Las 22 fórmulas de reglas del libro, en la pestaña «Fórmulas» del máster.", "#master--formulas"],
+  ["Capítulos 1–9 (gobierno, política, títulos, feudos, campesinos, combate en masa)", "no", "Falta."]
+ ]},
+ {"ab": "LoH", "nota": "Solo hay PDF en inglés.", "caps": [
+  ["Virtudes y Defectos", "parcial", "Los 4 del libro están en el compendio; ninguno tiene su texto (columna «Descripción»).", "#virtudes-defectos"],
+  ["Fórmulas", "si", "Las 5 fórmulas de reglas del libro, en la pestaña «Fórmulas» del máster.", "#master--formulas"],
+  ["Capítulos 2–6 (los cinco legados)", "no", "Falta."]
+ ]},
+ {"ab": "MoH", "nota": "Solo hay PDF en inglés.", "caps": [
+  ["Virtudes y Defectos", "parcial", "Los 6 del libro están en el compendio; ninguno tiene su texto (columna «Descripción»).", "#virtudes-defectos"],
+  ["Los quince magi", "no", "Falta: irían en el Bestiario, pestaña «Magos»."]
+ ]},
+ {"ab": "Ant", "nota": "Solo hay PDF en inglés.", "caps": [
+  ["Virtudes y Defectos", "parcial", "Los 1 del libro están en el compendio; ninguno tiene su texto (columna «Descripción»).", "#virtudes-defectos"],
+  ["Fórmulas", "si", "Las 1 fórmulas de reglas del libro, en la pestaña «Fórmulas» del máster.", "#master--formulas"],
+  ["Los antagonistas", "no", "Falta."]
+ ]},
+ {"ab": "ToME", "nota": "Solo hay PDF en inglés.", "caps": [
+  ["Virtudes y Defectos", "parcial", "Los 1 del libro están en el compendio; ninguno tiene su texto (columna «Descripción»).", "#virtudes-defectos"],
+  ["Fórmulas", "si", "Las 3 fórmulas de reglas del libro, en la pestaña «Fórmulas» del máster.", "#master--formulas"],
+  ["Las nueve aventuras", "no", "Falta."]
+ ]}
+]
+}

@@ -65,7 +65,7 @@ function viewMaster(tab, sub) {
   const rit = ritualesSec();
   if (rit) content.appendChild(rit);
   if (gal && sub) { viewGaleria(content, sub); return; }   // one game (saga/partidas.js)
-  if (cur === 'libros') { content.appendChild(masterLibros()); return; }
+  if (cur === 'libros') { content.appendChild(masterHecho()); content.appendChild(masterLibros()); return; }
   if (cur === 'tribunales') { content.appendChild(masterTribunales()); return; }
   if (cur === 'formulas') { content.appendChild(masterFormulas()); return; }
   if (cur === 'tablas') { content.appendChild(masterTablas()); return; }
@@ -312,6 +312,44 @@ function masterHomebrew() {
   });
   sec.appendChild(list);
   if (!canWrite()) sec.appendChild(h('p', { class: 'note', text: 'Sin permiso para guardar: no se pueden cambiar.' }));
+  return sec;
+}
+
+/* ---------- books: what the web already has of each book, chapter by chapter (data/libros-hecho.json). It is kept by hand: whoever
+   brings something of a book to the web updates its line in the same commit (CLAUDE.md, «Libros»), so both developers' Claude
+   sessions know what is done before starting. Each chapter: [name, 'si' | 'parcial' | 'no', what there is or what is missing, link?] */
+let HECHO = null;
+const cargarHecho = () => HECHO || (HECHO = fetch('data/libros-hecho.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .catch(e => { HECHO = null; throw e; }));
+const MARCA = { si: ['✓', 'Hecho'], parcial: ['◐', 'A medias'], no: ['☐', 'Falta'] };
+function masterHecho() {
+  const sec = h('section', { class: 'm-sec', 'aria-labelledby': 'm-he-h' });
+  sec.appendChild(h('h2', { class: 'm-h', id: 'm-he-h' }, ['Qué está hecho de cada libro', h('span', { class: 'vtag', text: 'Solo desarrolladores' })]));
+  sec.appendChild(h('p', { class: 'doc-blurb', text: 'Cada libro, capítulo a capítulo: ✓ ya está en la web, ◐ está a medias (dice qué falta) y ☐ falta. Antes de pasar algo de un libro, mira aquí qué hay; al terminar, se marca en data/libros-hecho.json en el mismo commit.' }));
+  const sum = h('div', { class: 'lib-sum' }), box = h('div', { class: 'he-list' }, h('p', { class: 'note', text: 'Cargando la lista…' }));
+  sec.appendChild(sum); sec.appendChild(box);
+  cargarHecho().then(D => {
+    box.innerHTML = '';
+    const all = D.libros.flatMap(b => b.caps), cnt = (caps, e) => caps.filter(c => c[1] === e).length;
+    [['Libros', D.libros.length], ['Hecho', cnt(all, 'si')], ['A medias', cnt(all, 'parcial')], ['Falta', cnt(all, 'no')]]
+      .forEach(([l, v]) => sum.appendChild(h('div', null, [h('span', { class: 'l', text: l }), h('b', { text: String(v) })])));
+    const pdf = (href, t) => h('a', { class: 'ref-a' + (t === 'ES' ? ' ref-es' : ''), href: href, target: '_blank', rel: 'noopener', title: 'Abrir el PDF en ' + (t === 'ES' ? 'castellano' : 'inglés'), text: t });
+    D.libros.forEach(b => {
+      const bk = LIBROS.libros[b.ab] || {}, si = cnt(b.caps, 'si'), pa = cnt(b.caps, 'parcial'), no = cnt(b.caps, 'no'), n = b.caps.length;
+      // the bar counts a half-done chapter as half
+      const bar = h('span', { class: 'lib-bar', role: 'img', 'aria-label': si + ' hechos, ' + pa + ' a medias y ' + no + ' por hacer, de ' + n }, [
+        h('span', { class: 'lib-bar-t' }, h('i', { style: 'width:' + Math.round(100 * (si + pa / 2) / n) + '%' })),
+        h('span', { class: 'lib-bar-n', text: '✓ ' + si + ' · ◐ ' + pa + ' · ☐ ' + no })]);
+      const caps = h('ul', { class: 'he-caps' }, b.caps.map(([t, e, que, href]) => h('li', null, [
+        h('span', { class: 'he-m ' + e, title: MARCA[e][1], 'aria-label': MARCA[e][1] + ':', text: MARCA[e][0] }),
+        h('b', { text: t }),
+        h('span', null, [que, href ? ' ' : null, href ? h('a', { class: 'lnk', href: href, text: 'Ver' }) : null])])));
+      box.appendChild(h('details', { class: 'he-libro' }, [
+        h('summary', null, [h('b', { text: bk.nombre || b.ab }), h('small', { text: b.ab }), bar]),
+        h('span', { class: 'lib-pdf' }, [bk.en ? pdf(bk.en, 'EN') : null, bk.es ? pdf(bk.es, 'ES') : null]),
+        b.nota ? h('p', { class: 'fh', text: b.nota }) : null, caps]));
+    });
+  }).catch(() => { box.innerHTML = ''; box.appendChild(h('p', { class: 'note', text: 'No se ha podido leer data/libros-hecho.json.' })); });
   return sec;
 }
 
