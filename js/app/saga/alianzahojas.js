@@ -565,7 +565,7 @@ function viewFinanzas(content, f, vt, guarda) {
   ed('vida', 'Nivel de vida');
   const nv = nivelVida(f);
   content.appendChild(grid(['Grupo', 'Condiciones de Vida', 'Origen'], VIDA.map(([k, n]) => [n, (nv[k].mod > 0 ? '+' : '') + nv[k].mod, nv[k].manual ? 'Puesto aquí (la tabla da ' + (nv[k].auto > 0 ? '+' : '') + nv[k].auto + ')' : 'La tabla de Puntos de Habitantes'])));
-  content.appendChild(h('p', { class: 'fh', text: 'Se suma a las tiradas de Envejecimiento. En la ficha de cada personaje sale el de su grupo (y, en un magus, la mitad de la Salubridad de su laboratorio).' }));
+  content.appendChild(h('p', { class: 'fh', text: 'Se resta de las tiradas de Envejecimiento. En la ficha de cada personaje sale el de su grupo (y, en un magus, la mitad de la Salubridad de su laboratorio).' }));
   ed('fuentes', 'Fuentes de ingresos');
   const hc = calcHab(f), prod = hc.consejo ? productividad(hc.pred) : '';
   if (prod) content.appendChild(h('p', { class: 'note warn', text: prod }));
