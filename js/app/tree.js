@@ -53,8 +53,10 @@ const abreOrden = () => import('./saga/orden.js').then(m => m.viewOrden());
 function ordenLi() {
   return h('li', null, h('a', { class: 't-doc', href: '#orden', html: ESTRELLA + '<span>Orden de Hermes</span>' }));
 }
-function tradicionesLi() {
-  return h('li', null, h('a', { class: 't-doc', href: '#tradiciones', html: ESTRELLA + '<span>Magia de Iberia</span>' }));
+/* the non-Hermetic traditions of the books, by Tribunal (saga/nohermetica.js): a page, #nohermetica, that leads to each Tribunal's (Magia de Iberia…) */
+const abreNoHermetica = () => import('./saga/nohermetica.js').then(m => m.viewNoHermetica());
+function noHermeticaLi() {
+  return h('li', null, h('a', { class: 't-doc', href: '#nohermetica', html: ESTRELLA + '<span>Magia no hermética</span>' }));
 }
 
 /* the shared aids (game aids…); the saga's own folder goes in its sections (saga/home.js) */
@@ -72,7 +74,7 @@ function renderTree() {
         const aids = !trail.length && n.f === 'Ayudas de juego', esGuia = c => c.d && /^Guía/.test(DOCS[c.d].title);
         const dentro = ul((n.children || []).filter(c => !aids || !esGuia(c)), trail.concat(n.f));
         if (aids) dentro.insertBefore(foldLi('t:' + key + '/Guías', folderLabel('Guías'), ul(n.children.filter(esGuia), trail.concat(n.f, 'Guías'))), dentro.firstChild);
-        if (!trail.length && n.f === 'Ayudas de juego') { dentro.appendChild(bestiarioLi()); dentro.appendChild(tradicionesLi()); dentro.appendChild(ordenLi()); }
+        if (!trail.length && n.f === 'Ayudas de juego') { dentro.appendChild(bestiarioLi()); dentro.appendChild(noHermeticaLi()); dentro.appendChild(ordenLi()); }
         u.appendChild(foldLi('t:' + key, folderLabel(n.f), dentro));
       }
     });
@@ -81,4 +83,4 @@ function renderTree() {
   root.appendChild(ul(DATA.tree.filter(n => !n.saga), []));
 }
 
-export { abreBestiario, abreBonisagus, abreOrden, abreGuernicus, abreMercere, abreTremere, abreTradiciones, foldLi, folderLabel, PATH, renderTree };
+export { abreBestiario, abreBonisagus, abreNoHermetica, abreOrden, abreGuernicus, abreMercere, abreTremere, abreTradiciones, foldLi, folderLabel, PATH, renderTree };
