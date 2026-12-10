@@ -8,7 +8,7 @@ import { page } from '../views.js';
 import { ABIL_STD, S, tkey } from './state.js';
 import { confirmButton, datalist, dbWrite, field, inp, localDel, localPut, openModal, sagaCrumbs, sel, stamp, statusNote, toast } from './core.js';
 import { canWrite, curSeason, numv, sagaAura } from './rules.js';
-import { CALIDAD_INTRO, COMPONENTES, EDICIONES_TXT, RESONANCIAS, RESUMEN_BASICAS, RESUMEN_EXTENDIDAS } from './bibliotecalibro.js';
+import { CALIDAD_INTRO, COMPONENTES, EDICIONES_TXT, OPUS_INTRO, OPUS_TXT, RESONANCIAS, RESUMEN_BASICAS, RESUMEN_EXTENDIDAS } from './bibliotecalibro.js';
 import { openGenerarLibros } from './generadores.js';
 
 const LIBRO_TIPOS = ['Summa', 'Tractatus'];
@@ -17,7 +17,8 @@ const TEMAS = () => ARTS.concat([].concat(...Object.values(ABIL_STD)));
 const esArte = tema => !!artOf(tema);
 /* the Build Points a book costs */
 function libroPts(l) {
-  const n = Math.max(0, numv(l.nivel)), c = Math.max(0, numv(l.calidad));
+  // a commentary's +1 to the Quality does not change its cost («Alianzas», pág. 122)
+  const n = Math.max(0, numv(l.nivel)), c = Math.max(0, numv(l.calidad) - (l.opus === 'comentario' && l.tipo === 'Tractatus' ? 1 : 0));
   if (l.tipo === 'Tractatus') return c;
   return esArte(l.tema) ? n + c : 3 * n + c;
 }
@@ -32,7 +33,8 @@ const libros = () => Object.keys(S.li || {}).map(id => Object.assign({ _id: id }
 function calidadExt(d) {
   // some editions lose craftsmen or resonances: a juvenile copy is not illuminated nor bound, an unbound book has no binder, and
   // the cheap ones (del montón, juveniles, unbound) carry no resonant materials
-  const sinArt = { juvenil: ['enc', 'ilu'], sinenc: ['enc'] }[d.ed] || [], sinRes = ['monton', 'juvenil', 'sinenc'].includes(d.ed);
+  // florilegia and glossed books are resonant already: no resonant materials nor enlightening for them
+  const sinArt = { juvenil: ['enc', 'ilu'], sinenc: ['enc'] }[d.ed] || [], sinRes = ['monton', 'juvenil', 'sinenc'].includes(d.ed) || d.opus === 'florilegium' || !!d.glosa;
   const com = numv(d.com), virt = numv(d.virt), art = ['esc', 'enc', 'ilu'].filter(k => d[k] && !sinArt.includes(k)).length;
   const res = sinRes ? 0 : Math.min(3, Math.min(2, Math.max(0, Math.round(numv(d.res)))) + (d.escl === 'hecho' ? 1 : 0));
   const bajoMax = Math.max(0, com + virt + art + 3), bajo = d.tipo === 'Tractatus' ? 0 : Math.min(Math.max(0, numv(d.bajo)), bajoMax);
@@ -45,12 +47,26 @@ const EDICIONES = [['', 'Normal', 0], ['lujo', 'Edición de lujo (menos lo que s
   ['monton', 'Del montón (sin materiales resonantes)', 0, 'monton'], ['ejemplar', 'Ejemplar (−3)', -3, 'ejemplar'], ['blanda', 'Tapa blanda (−1)', -1, 'blanda'], ['holografo', 'Hológrafo', 0, 'holografo'],
   ['gigante', 'Códice gigante', 0, 'gigante'], ['congregacional', 'Congregacional', 0, 'gigante'], ['juvenil', 'Copia juvenil (−3)', -3, 'juvenil'], ['palimpsesto', 'Palimpsesto (−3)', -3, 'palimpsesto'],
   ['sinenc', 'Sin encuadernar (sin resonancias)', 0, 'sinenc']];
+/* the other kinds of opus («Alianzas», págs. 122–123), by type: [key, label, key of its text] */
+const OPUS = { Summa: [['', 'Summa'], ['inspeximus', 'Inspeximus (anotada por su autor)', 'inspeximus'], ['cartilla', 'Cartilla (para estudiantes con pocos conocimientos)', 'cartilla']],
+  Tractatus: [['', 'Tractatus'], ['comentario', 'Comentario (+1)', 'comentario'], ['correspondencia', 'Correspondencias encuadernadas', 'correspondencia'], ['florilegium', 'Florilegium (+1 o +2)', 'florilegium']] };
+const opusDe = d => (OPUS[d.tipo] || []).find(x => x[0] && x[0] === d.opus) || null;
+/* what the opus adds to the Quality: [[text, value]] */
+function opusMods(d) {
+  const o = opusDe(d), out = [];
+  if (o && o[0] === 'comentario') out.push(['comentario', 1]);
+  if (o && o[0] === 'florilegium') out.push(['florilegium', Math.round(numv(d.flor)) === 2 ? 2 : 1]);
+  if (d.glosa) out.push(['glosado', 1]);
+  return out;
+}
 /* the Quality of a book: the text's (cal0, or the one of the extended rules) with the edition's modifier, and the extended rules'
    effective maximum. {cal, base, mods: [[text, value]], q (the extended rules' parts, or null)} */
 function calidadDe(d) {
-  const q = d.ext ? calidadExt(d) : null;
-  const base = q ? q.cal : Math.round(numv(d.cal0 != null && d.cal0 !== '' ? d.cal0 : d.calidad));
-  const mods = [], e = EDICIONES.find(x => x[0] === (d.ed || ''));
+  // bound correspondence is a tractatus of the two correspondents' Communication
+  const corr = (opusDe(d) || [])[0] === 'correspondencia';
+  const q = d.ext && !corr ? calidadExt(d) : null;
+  const base = corr ? Math.round(numv(d.com1) + numv(d.com2)) : q ? q.cal : Math.round(numv(d.cal0 != null && d.cal0 !== '' ? d.cal0 : d.calidad));
+  const mods = opusMods(d), e = EDICIONES.find(x => x[0] === (d.ed || ''));
   if (e && e[2]) mods.push([e[1].replace(/ \(.*\)$/, ''), e[2]]);
   if (d.ed === 'lujo' && numv(d.lujo) > 0) mods.push(['edición de lujo', -Math.round(numv(d.lujo))]);
   let cal = base + mods.reduce((s, m) => s + m[1], 0);
@@ -67,7 +83,7 @@ function esclarecer(d) {
 /* the problems of a book against the book's limits (summa of an Art: level up to 20, quality up to 11 + 1 for each level under 20 and never more than 22;
    of an Ability: level up to 8, quality up to 11 + 3 for each level under 8; tractatus: quality up to 11) */
 function libroProblemas(l) {
-  const out = [], n = numv(l.nivel), c = numv(l.calidad);
+  const out = [], n = numv(l.nivel), c = numv(l.calidad) - opusMods(l).reduce((s, m) => s + m[1], 0);
   if (!String(l.tema || '').trim()) out.push('Falta el tema: un Arte o una Habilidad.');
   if (!(c > 0)) out.push('Falta la calidad.');
   // the extended rules have their own limits instead of the usual ones
@@ -121,6 +137,34 @@ function libroCampos(d, onChange) {
     lujoF.hidden = d.ed !== 'lujo';
     edTxt.replaceChildren(...(e && e[3] ? [h('details', {}, [h('summary', { text: e[1].replace(/ \(.*\)$/, '') + ' («Alianzas», págs. 119–121)' })].concat(EDICIONES_TXT[e[3]].map(t => h('p', { class: 'fh', text: t }))))] : []));
   };
+  // the kind of opus, with its fields and the book's text
+  const opusSel = h('div'), opusBox = h('div');
+  const numO = (k, lab, nota) => field(lab, inp(d[k] == null ? '' : d[k], v => { d[k] = v; drawInsp(); recalc(); ch(); }, { type: 'number', inputmode: 'numeric', step: '1', 'aria-label': lab }), nota);
+  const inspTxt = h('p', { class: 'note' });
+  const drawInsp = () => {
+    if (d.opus !== 'inspeximus') { inspTxt.textContent = ''; return; }
+    const a = numv(d.artA), b = numv(d.artB), sube = Math.floor(Math.max(0, b - a) / 3);
+    inspTxt.replaceChildren(document.createTextNode(a && b ? 'El Nivel sube un tercio de ' + (b - a) + ': +' + sube + (sube ? ' (de ' + (numv(d.nivel) || 0) + ' a ' + ((numv(d.nivel) || 0) + sube) + '). ' : '. ') : 'Pon el Arte del autor al escribirla y ahora. '),
+      a && b && sube ? h('button', { type: 'button', class: 'lnk', onclick: () => { d.nivel = (numv(d.nivel) || 0) + sube; nivel.value = String(d.nivel); d.artA = d.artB; drawOpus(); recalc(); ch(); } }, 'Subir el nivel') : '');
+  };
+  const drawOpus = () => {
+    const L = OPUS[d.tipo] || [];
+    if (!L.some(x => x[0] === (d.opus || ''))) delete d.opus;
+    opusSel.replaceChildren(L.length ? field('Tipo de opus', sel(L.map(x => [x[0], x[1]]), d.opus || '', v => { if (v) d.opus = v; else delete d.opus; drawOpus(); recalc(); ch(); })) : '');
+    const o = opusDe(d), k = o && o[0];
+    calidad.closest('.fld').hidden = k === 'correspondencia';
+    opusBox.replaceChildren(...[
+      k === 'correspondencia' ? h('div', { class: 'fld-row tri' }, [numO('com1', 'Comunicación de un corresponsal'), numO('com2', 'Comunicación del otro')]) : null,
+      k === 'florilegium' ? field('Bono del florilegium', sel([['1', '+1: el editor tiene 6 en la Habilidad o 20 en el Arte, y el doble de tractatus a mano'], ['2', '+2: es una autoridad (10 o 35) y tiene cinco veces más tractatus']], String(Math.round(numv(d.flor)) === 2 ? 2 : 1), v => { d.flor = v; recalc(); ch(); })) : null,
+      k === 'inspeximus' ? h('div', { class: 'fld-row tri' }, [numO('artA', 'Arte del autor al escribirla'), numO('artB', 'Arte del autor ahora')]) : null,
+      k === 'inspeximus' ? inspTxt : null,
+      o && o[2] ? h('details', {}, [h('summary', { text: o[1].replace(/ \(.*\)$/, '') + ' («Alianzas», págs. 122–123)' })].concat(OPUS_TXT[o[2]].map(t => h('p', { class: 'fh', text: t })))) : null,
+      h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: d.glosa ? true : null, onchange: ev => { if (ev.target.checked) d.glosa = true; else delete d.glosa; recalc(); ch(); } }),
+        h('span', { text: 'Glosado (+1): lo glosó un lector con al menos la mitad del nivel del libro y más Comunicación que el autor' })]),
+      h('details', {}, [h('summary', { text: 'Tipos de opus: glosados, folios, panfletos («Alianzas», págs. 121–123)' })].concat(OPUS_INTRO.concat(OPUS_TXT.glosado, OPUS_TXT.folios, OPUS_TXT.panfletos).map(t => h('p', { class: 'fh', text: t }))))
+    ].filter(Boolean));
+    drawInsp();
+  };
   const edRow = h('div', { class: 'fld-row tri' }, [field('Edición', sel(EDICIONES.map(x => [x[0], x[1]]), d.ed || '', v => { if (v) d.ed = v; else delete d.ed; drawEd(); recalc(); ch(); })), lujoF]);
   const num = (k, lab, nota) => field(lab, inp(d[k] == null ? '' : d[k], v => { d[k] = v; recalc(); ch(); }, { type: 'number', inputmode: 'numeric', step: '1', 'aria-label': lab }), nota);
   const chk = (k, lab) => h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: d[k] ? true : null, onchange: ev => { if (ev.target.checked) d[k] = true; else delete d[k]; recalc(); ch(); } }), h('span', { text: lab })]);
@@ -155,16 +199,16 @@ function libroCampos(d, onChange) {
   const showNivel = () => { nivelF.hidden = d.tipo === 'Tractatus'; exc.hidden = d.tipo === 'Tractatus'; };
   const body = [
     field('Título', inp(d.n, v => { d.n = v; ch(); }, { placeholder: 'Summa sobre Vim, De Rerum Corporis…', maxlength: '120' })),
-    h('div', { class: 'fld-row tri' }, [field('Tipo', sel(LIBRO_TIPOS, d.tipo, v => { d.tipo = v; showNivel(); drawExt(); ch(); })),
+    h('div', { class: 'fld-row tri' }, [field('Tipo', sel(LIBRO_TIPOS, d.tipo, v => { d.tipo = v; showNivel(); drawOpus(); drawExt(); recalc(); ch(); })),
       field('Tema', inp(d.tema, v => { d.tema = v; recalc(); ch(); }, { list: datalist('dl-lib-tema', TEMAS()), autocomplete: 'off', placeholder: 'Vim, Latín, Teoría Mágica…' })), nivelF]),
     h('div', { class: 'fld-row tri' }, [field('Calidad', calidad),
       field('Autor', inp(d.autor, v => { d.autor = v; ch(); }, { placeholder: 'Quién lo escribió' })),
       field('Idioma', inp(d.idioma, v => { d.idioma = v; ch(); }, { list: datalist('dl-lib-idioma', IDIOMAS), autocomplete: 'off' }))]),
-    calTxt, edRow, edTxt, ext, extBox,
+    opusSel, opusBox, calTxt, edRow, edTxt, ext, extBox,
     field('Nota', inp(d.nota, v => { d.nota = v; ch(); }, { placeholder: 'De dónde viene, en qué estado está…' }))];
   nivel.addEventListener('input', () => recalc());
   body.push(exc);
-  showNivel(); drawEd(); drawExt(); recalc();
+  showNivel(); drawOpus(); drawEd(); drawExt(); recalc();
   return body;
 }
 const libroVacio = () => ({ n: '', tipo: 'Summa', tema: '', nivel: '', calidad: '', autor: '', idioma: 'Latín', nota: '' });
@@ -187,6 +231,12 @@ function libroDoc(d) {
     if (out.bajo > q.bajoMax) out.bajo = q.bajoMax;
   }
   if (EDICIONES.some(x => x[0] && x[0] === d.ed)) out.ed = d.ed;
+  const o = opusDe(Object.assign({}, d, { tipo: out.tipo }));
+  if (o) out.opus = o[0];
+  if (out.opus === 'correspondencia') { out.com1 = Math.round(numv(d.com1)); out.com2 = Math.round(numv(d.com2)); }
+  if (out.opus === 'florilegium') out.flor = Math.round(numv(d.flor)) === 2 ? 2 : 1;
+  if (out.opus === 'inspeximus') ['artA', 'artB'].forEach(k => { const v = Math.round(numv(d[k])); if (v) out[k] = v; });
+  if (d.glosa) out.glosa = true;
   if (out.ed === 'lujo' && Math.round(numv(d.lujo)) > 0) out.lujo = Math.round(numv(d.lujo));
   // calidad is the effective Quality (the one studied and paid for); cal0 the text's, when they differ
   const r = calidadDe(Object.assign({}, out, { cal0: out.calidad }));
@@ -255,4 +305,4 @@ function viewLibros() {
   page.appendChild(content);
 }
 
-export { calidadDe, calidadExt, crearLibro, EDICIONES, IDIOMAS, libroCampos, libroDoc, libroLabel, libroPts, libroProblemas, libros, libroVacio, openLibroEditor, viewLibros };
+export { calidadDe, calidadExt, crearLibro, EDICIONES, OPUS, IDIOMAS, libroCampos, libroDoc, libroLabel, libroPts, libroProblemas, libros, libroVacio, openLibroEditor, viewLibros };
