@@ -79,9 +79,10 @@ async function crearLibro(d) {
   return ref.id;
 }
 
-function openLibroEditor(id) {
+/* the window of a book: id for one of the library, or a new one (pre: what it starts with; onSaved: after saving it) */
+function openLibroEditor(id, pre, onSaved) {
   const ex = id ? S.li[id] : null;
-  const d = Object.assign(libroVacio(), ex || {});
+  const d = Object.assign(libroVacio(), ex || pre || {});
   const info = h('p', { class: 'fh lib-pts', 'aria-live': 'polite' });
   const upd = () => { const p = libroProblemas(d); info.textContent = libroPts(d) + ' Puntos de Construcción' + (p.length ? ' · ' + p[0] : ''); info.classList.toggle('bad', !!p.length); };
   const body = libroCampos(d, upd).concat([info]);
@@ -98,7 +99,7 @@ function openLibroEditor(id) {
     save.disabled = true;
     const ok = await dbWrite(() => ref.set(stamp(out, !ex)), 'Libro guardado');
     save.disabled = false;
-    if (ok) { localPut('li', ref.id, out); close(); }
+    if (ok) { localPut('li', ref.id, out); close(); if (onSaved) onSaved(ref.id); }
   });
 }
 
@@ -109,7 +110,8 @@ function viewLibros() {
   document.title = 'Libros — Europa Mítica';
   page.appendChild(h('p', { class: 'doc-blurb', text: 'Las summae y los tractatus de la alianza. Los de la ficha de la alianza (Puntos de Construcción) salen de aquí, y los personajes los estudian en las estaciones.' }));
   if (canWrite()) page.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn', onclick: () => openLibroEditor(null) }, 'Añadir un libro'),
-    h('button', { type: 'button', class: 'btn ghost', onclick: () => openGenerarLibros() }, 'Generar libros')]));
+    h('button', { type: 'button', class: 'btn ghost', onclick: () => openGenerarLibros() }, 'Generar libros'),
+    h('button', { type: 'button', class: 'btn ghost', title: 'Los autores de Iberia y sus obras, de «El Tribunal de Iberia»', onclick: () => import('./bibliotecaiberia.js').then(m => m.openLibrosIberia()) }, 'Libros de Iberia')]));
   const content = h('div', { class: 'content', style: 'margin-top:18px' });
   const note = statusNote(); if (note) content.appendChild(note);
   const L = libros();

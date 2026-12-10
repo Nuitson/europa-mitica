@@ -40,6 +40,7 @@ js/app/               la aplicación, en módulos de JavaScript (ES modules):
   saga/alianza.js       la ficha de la alianza de la saga: datos, Ventajas y Trabas compensadas y Puntos de Construcción
   saga/pcedit.js       el reparto de los Puntos de Construcción: cada fila elige (o crea) un libro, un texto de laboratorio o un objeto encantado, o pone vis o dinero
   saga/libros.js       los libros de la alianza (summae y tractatus): su página, su editor y los puntos que cuesta cada uno
+  saga/bibliotecaiberia.js  «Libros de Iberia» en la página de libros: los autores y obras de la «Biblioteca mundana» de «El Tribunal de Iberia» (data/biblioteca-iberia.json, que hace herramientas/biblioteca_iberia.py), con sus summae y tractatus para añadirlos a la biblioteca
   saga/alianzahojas.js  sus hojas Habitantes, Aura, Finanzas y Tesorería, con las reglas de «Alianzas», y «Generar desde la creación»
   saga/cronica.js       la crónica: cronograma, entradas con imagen y el importador de resúmenes
   saga/documentos.js    leer el texto y las imágenes de un .doc, .docx, .odt, .rtf, .html, .txt o .md en el navegador
