@@ -1,5 +1,7 @@
 /* Referencia de auras (Reglas básicas, «Reinos», pp. 268-275): qué nivel de aura tiene cada tipo de lugar, por reino, y la tabla
-   de interacción de reinos entera. Cada lugar tipo tiene un botón «Usar» que lo pone en la escena del máster (se le pasa onUse). */
+   de interacción de reinos entera; y las auras de Iberia: las de las alianzas de «El Tribunal de Iberia» (la línea «Aura» de su
+   ficha en data/alianzas.json) y las de sus lugares de poder. Cada lugar tiene un botón «Usar» que lo pone en la escena del
+   máster (se le pasa onUse). */
 import { h } from '../base.js';
 import { AURA_TIPOS, AURA_X, numv, realmMod } from './rules.js';
 import { S } from './state.js';
@@ -26,6 +28,41 @@ const NOTAS = {
   feerica: 'Las auras Feéricas pueden surgir por la presencia de hadas o por el uso de poderes feéricos, igual que para las auras Mágicas e Infernales. Las auras Feéricas también aparecen cuando se cuentan historias sobre un lugar. La fuerza del aura depende de la fama y del número de historias, pero también de lo que ya hay en el lugar. Por ejemplo, muchas personas en la Europa Mítica occidental cuentan historias maravillosas acerca de Constantinopla, pero como la ciudad está llena de gente y de iglesias, las historias no han creado un aura Feérica allí. Por otro lado, las historias acerca de seres extraños que viven en las entrañas de los bosques suelen crear auras, ya que nadie vive en el bosque para rebatirlo. La combinación de estos efectos hace que las auras Feéricas aparezcan en lugares remotos y salvajes, incluso aunque las hadas dependan, en cierto modo, de los hombres.'
 };
 
+/* the auras of Iberia: the covenants of «El Tribunal de Iberia» (the «Aura» line of their sheet: «Mágica, poder 4 (cueva principal);
+   Mágica, poder 2 (garganta)») and its places of power (cap. XI, pp. 311-314) */
+const REINO = { 'mágica': 'magica', 'divina': 'divina', 'feérica': 'feerica', 'infernal': 'infernal' };
+const LUGARES_IBERIA = [['El templo púnico de Sancti Petri (su regio)', 'Mágica, poder 3', 'Lugar de poder, p. 311'], ['El túmulo de Zalamea', 'Mágica, poder 6', 'Lugar de poder, p. 313']];
+let ALIANZAS_P = null;
+const alianzas = () => ALIANZAS_P || (ALIANZAS_P = fetch('data/alianzas.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(d => d.alianzas || []).catch(e => { ALIANZAS_P = null; throw e; }));
+/* each aura of a place's line: {tipo, n, lugar, txt} (a range or «variable (entre 1 y 4)» gives its first number), or {txt} when it has none */
+function aurasDe(nombre, linea) {
+  const out = [];
+  String(linea || '').split(/;\s*/).forEach(parte => {
+    const m = parte.match(/^(Mágica|Divina|Feérica|Infernal),? poder (?:de |variable \(entre )?(\d+)/i);
+    if (!m) { if (parte.trim()) out.push({ txt: parte.trim() }); return; }
+    const det = (parte.match(/\(([^()]*)\)\s*$/) || [])[1] || '';
+    const sitio = det && !/poder|aura|ver |antes|originalmente|entre/.test(det) ? ' (' + det + ')' : '';
+    out.push({ tipo: REINO[m[1].toLowerCase()], n: Number(m[2]), lugar: nombre + sitio, txt: parte.trim() });
+    const regio = det.match(/regio el aura llega a (\d+)/);
+    if (regio) out.push({ tipo: REINO[m[1].toLowerCase()], n: Number(regio[1]), lugar: nombre + ' (interior de la regio)', txt: m[1] + ', poder ' + regio[1] + ' (interior de la regio)' });
+  });
+  return out;
+}
+function aurasIberia(onUse) {
+  const box = h('details', { class: 'aura-ref' }, [h('summary', { text: 'Auras de Iberia: alianzas y lugares de poder de «El Tribunal de Iberia»' })]);
+  const lista = h('ul', { class: 'aura-ul' }, h('li', { class: 'note', text: 'Cargando…' }));
+  box.append(h('p', { class: 'fh', text: 'El aura de cada alianza del libro (la de su ficha) y la de los lugares de poder del capítulo XI. Cuando el libro da un intervalo, «Usar» pone el nivel más bajo: cámbialo en la escena si hace falta.' }), lista);
+  const li = (nombre, linea, extra) => aurasDe(nombre, linea).map(a => h('li', null, [a.n != null ? h('b', { text: String(a.n) + ' ' }) : null,
+    nombre + ': ' + a.txt + (extra ? ' · ' + extra : '') + ' ', onUse && a.tipo ? h('button', { type: 'button', class: 'lnk', onclick: () => onUse(a.tipo, a.n, a.lugar) }, 'Usar') : null]));
+  alianzas().then(L => {
+    const ib = L.filter(a => a.trib === 'iberia');
+    lista.replaceChildren(...[].concat(...ib.map(a => li(a.n, (Object.fromEntries(a.ficha || []).Aura) || '', (a.estado ? 'en ruinas · ' : '') + 'p. ' + a.p))),
+      ...[].concat(...LUGARES_IBERIA.map(([n, a, x]) => li(n, a, x))));
+  }).catch(() => { lista.replaceChildren(h('li', { class: 'warn', text: 'No se pudieron cargar las alianzas de Iberia (data/alianzas.json).' })); });
+  return box;
+}
+
 /* onUse(tipo, nivel, lugar) */
 function auraReferencia(onUse) {
   const box = h('details', { class: 'aura-ref' }, [h('summary', { text: 'Referencia: auras habituales y tabla de reinos' })]);
@@ -46,6 +83,7 @@ function auraReferencia(onUse) {
   }))));
   box.appendChild(h('div', { class: 'tw' }, h('table', { class: 'mini' }, [h('thead', null, cab), h('tbody', null, filas)])));
   box.appendChild(h('p', { class: 'fh', text: 'Las auras también afectan al número de dados de pifia por el intento de una acción sobrenatural en un reino extraño. Por cada punto del nivel del aura tiras un dado extra de pifia. Usa la puntuación del nivel original del aura, no el nivel obtenido tras multiplicarlo por un factor de la tabla de Interacción de Reinos. El reino Divino no se ve obstaculizado por auras de otros tipos. Ejemplo: aura divina 3 y magia hermética = ' + realmMod('divina', 3, 'magica') + '.' }));
+  box.appendChild(aurasIberia(onUse));
   return box;
 }
 

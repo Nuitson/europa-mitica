@@ -55,11 +55,11 @@ const ACT_TIPOS = [
 ];
 const ABIL_CATS = ['Generales', 'Marciales', 'Académicas', 'Arcanas', 'Sobrenaturales', 'Idiomas vivos', 'Lenguas muertas', 'Conocimientos de área', 'Conocimientos de Organización', 'Profesiones', 'Reputaciones', 'Otras'];
 const ABIL_STD = {
-  'Generales': ['Atención', 'Atletismo', 'Cazar', 'Cirugía', 'Concentración', 'Don de gentes', 'Embaucar', 'Encanto', 'Enseñanza', 'Etiqueta', 'Intriga', 'Liderazgo', 'Manejo de animales', 'Montar', 'Música', 'Nadar', 'Pelea', 'Prestidigitación', 'Regatear', 'Sigilo', 'Socializar', 'Supervivencia'],
+  'Generales': ['Ajedrez', 'Atención', 'Atletismo', 'Cazar', 'Cirugía', 'Concentración', 'Don de gentes', 'Embaucar', 'Encanto', 'Enseñanza', 'Etiqueta', 'Intriga', 'Liderazgo', 'Manejo de animales', 'Montar', 'Música', 'Nadar', 'Pelea', 'Prestidigitación', 'Regatear', 'Sigilo', 'Socializar', 'Supervivencia'],
   'Marciales': ['Un arma', 'Arma grande', 'Arco', 'Arrojadiza'],
-  'Académicas': ['Artes Liberales', 'Filosofía', 'Ley civil y canónica', 'Ley común', 'Medicina', 'Teología'],
+  'Académicas': ['Artes Liberales', 'Filosofía', 'Ley civil y canónica', 'Ley común', 'Medicina', 'Teología', 'Derecho Islámico', 'Derecho Rabínico', 'Teología Islámica', 'Teología Hebrea', 'Conocimiento de los Distaurnanja', 'Conocimiento de los Riadiines'],
   'Arcanas': ['Con. divino', 'Con. feérico', 'Con. infernal', 'Con. mágico', 'Derecho Hermético', 'Parma Mágica', 'Penetración', 'Precisión', 'Sab. Enigmática', 'Teoría Mágica'],
-  'Sobrenaturales': ['Augurios', 'Segunda vista', 'Sentir lo santo y lo profano', 'Zahorí', 'Cambiaformas', 'Conexión con la Naturaleza', 'Empatía Animal', 'Fascinación', 'Música Encantada', 'Sensibilidad a la Magia'],
+  'Sobrenaturales': ['Augurios', 'Segunda vista', 'Sentir lo santo y lo profano', 'Zahorí', 'Cambiaformas', 'Conexión con la Naturaleza', 'Empatía Animal', 'Fascinación', 'Música Encantada', 'Sensibilidad a la Magia', 'Abjuración', 'Ataduras de Protección', 'Siḥr', 'Tempestiario', 'Ṭillasm'],
   'Lenguas muertas': ['Latin', 'Griego', 'Hebreo'],
   'Conocimientos de Organización': ['Orden de Hermes', 'Iglesia']
 };

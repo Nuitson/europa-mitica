@@ -5,6 +5,9 @@
    alineaciones y conjunciones, los destacados) y, para Arazas, la salida y la puesta del Sol, las horas planetarias y el
    ascendente de cada hora (sucesos).
    Todo se calcula desde las coordenadas de la alianza (lugarDe), o desde Arazas si no las tiene.
+   Y lo de El Tribunal de Iberia (data/iberia.json, iberiaDia): el año en la era hispánica, la Hiŷra y el calendario hebreo,
+   las fiestas cristianas, musulmanas y judías, las cinco oraciones (desde la salida y la puesta del Sol), las ferias y la
+   mansión de la Luna del día, con los conjuros astrales que se preparan en ella.
    astro.json (1,3 MB) se pide solo al abrir la pantalla del máster; el service worker lo guarda entonces. */
 
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
@@ -270,4 +273,162 @@ function sucesos(A, y, m, d, c, lugar) {
   return { hoy: hoy, cerca: cerca, proximos: proximos, horas: horas, asc: asc, tabla: P.tabla };
 }
 
-export { cargarAstro, cielo, coordsDe, coordsTxt, cuando, fechaError, hora, lugarDe, MESES, sucesos };
+/* ---------- Iberia (El Tribunal de Iberia: data/iberia.json): los años de las tres eras, las fiestas de las tres religiones,
+   las cinco oraciones, las ferias y la mansión de la Luna del día */
+let IBERIA = null;
+function cargarIberia() {
+  if (!IBERIA) IBERIA = fetch('data/iberia.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(e => { IBERIA = null; throw e; });
+  return IBERIA;
+}
+// the Islamic calendar, arithmetic (tabular): the real months began on seeing the new moon, a day or two apart
+const islJd = (y, m, d) => 1948439 + (y - 1) * 354 + Math.floor((3 + 11 * y) / 30) + 29 * (m - 1) + Math.floor(m / 2) + d;
+function islamDe(jd) {
+  const y = Math.floor((30 * (jd - 1948440) + 10646) / 10631), m = Math.min(12, Math.floor((11 * (jd - islJd(y, 1, 1)) + 330) / 325));
+  return { y: y, m: m, d: jd - islJd(y, m, 1) + 1 };
+}
+// the Hebrew calendar (the fixed one of Hillel II): the new year (1 of tishrí) of each year and the length of its months
+function hebElapsed(y) {
+  const me = Math.floor((235 * y - 234) / 19), parts = 12084 + 13753 * me, day = 29 * me + Math.floor(parts / 25920);
+  return (3 * (day + 1)) % 7 < 3 ? day + 1 : day;
+}
+function hebNuevo(y) {
+  const n0 = hebElapsed(y - 1), n1 = hebElapsed(y), n2 = hebElapsed(y + 1);
+  return 347998 + n1 + (n2 - n1 === 356 ? 2 : n1 - n0 === 382 ? 1 : 0);
+}
+function hebreoDe(jd, I) {
+  let y = fechaDe(jd).y + 3760;
+  while (hebNuevo(y + 1) <= jd) y++;
+  while (hebNuevo(y) > jd) y--;
+  const L = hebNuevo(y + 1) - hebNuevo(y), bis = (7 * y + 1) % 19 < 7, M = I.calendario.mesesHebreo;
+  const largo = [30, L % 10 === 5 ? 30 : 29, L % 10 === 3 ? 29 : 30, 29, 30].concat(bis ? [30, 29] : [29], [30, 29, 30, 29, 30, 29]);
+  const nombres = bis ? M.slice(0, 5).concat(['adar I'], M.slice(6)) : M.slice(0, 6).concat(M.slice(7));
+  let r = jd - hebNuevo(y), i = 0;
+  while (r >= largo[i]) { r -= largo[i]; i++; }
+  return { y: y, mes: nombres[i], i: i, d: r + 1, bis: bis };
+}
+// Easter: Julian computus until 1582, Gregorian after
+function pascua(y) {
+  let mo, da;
+  if (y <= 1582) {
+    const a = y % 4, b = y % 7, c = y % 19, d = (19 * c + 15) % 30, e = (2 * a + 4 * b - d + 34) % 7;
+    mo = Math.floor((d + e + 114) / 31); da = ((d + e + 114) % 31) + 1;
+  } else {
+    const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
+    const hh = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - hh - k) % 7, m = Math.floor((a + 11 * hh + 22 * l) / 451);
+    mo = Math.floor((hh + l - 7 * m + 114) / 31); da = ((hh + l - 7 * m + 114) % 31) + 1;
+  }
+  return jdn(y, mo, da);
+}
+const DOMINGO = 6;   // jd % 7
+const domingoAntes = jd => jd - ((jd % 7) - DOMINGO + 7) % 7;   // that day if it is a Sunday
+// the Christian feasts of the book (p. 19) of the liturgical year that ends in year y and of the next: [jd, name]
+function fiestasCristianas(y) {
+  const out = [];
+  [y - 1, y, y + 1].forEach(a => {
+    const E = pascua(a), ep = jdn(a, 1, 6), finNav = ep + 7 - ((ep % 7) - DOMINGO + 7) % 7;
+    const adv = domingoAntes(jdn(a, 12, 24)) - 21;
+    out.push([jdn(a, 1, 6), 'Aparición del Señor'], [finNav, 'Primer domingo tras la Aparición del Señor: acaba la Navidad'],
+      [E - 49, 'Domingo de carnaval: días de juegos, máscaras y locura hasta la Cuaresma'], [E - 42, 'In Carnes Tollendas: empieza la Cuaresma (ayuno)'],
+      [E, 'Pascua de Resurrección'], [E + 39, 'Ascensión'], [E + 49, 'Pentecostés'], [jdn(a, 6, 23), 'Víspera de san Juan: el rito de fuego'], [jdn(a, 6, 24), 'San Juan: empieza el verano'],
+      [jdn(a, 8, 15), 'Asunción: la fertilidad de las cosechas'], [jdn(a, 9, 21), 'San Mateo: recaudación de las rentas'], [jdn(a, 9, 29), 'San Miguel: recaudación de las rentas'],
+      [adv, 'Adviento: empieza el invierno'], [jdn(a, 12, 25), 'Navidad']);
+  });
+  return out.sort((p, q) => p[0] - q[0]);
+}
+// the time of the Christian year a day falls in, and whether its Sunday is «De Cotidiano»
+function tiempoCristiano(jd) {
+  const y = fechaDe(jd).y, E = pascua(y);
+  const adv = domingoAntes(jdn(y, 12, 24)) - 21, ep = jdn(y, 1, 6), finNav = ep + 7 - ((ep % 7) - DOMINGO + 7) % 7;
+  let t = '';
+  if (jd >= adv && jd < jdn(y, 12, 25)) t = 'Adviento';
+  else if (jd >= jdn(y, 12, 25) || jd <= finNav) t = 'Navidad';
+  else if (jd >= E - 49 && jd < E - 42) t = 'Carnaval';
+  else if (jd >= E - 42 && jd < E) t = 'Cuaresma' + (jd >= E - 7 ? ' (Semana Santa)' : '');
+  else if (jd >= E && jd <= E + 49) t = 'Tiempo de Pascua';
+  const cotidiano = jd % 7 === DOMINGO && !/^(Adviento|Cuaresma|Tiempo de Pascua)/.test(t) && !(jd === jdn(y, 12, 25));
+  return { t: t, cotidiano: cotidiano };
+}
+// the Moon's longitude at a moment, from its sign ingresses (linear inside each sign: a degree or two of error)
+function lunaLon(A, t) {
+  const L = A.luna, i = antes(L.t, t);
+  if (i < 0 || i + 1 >= L.t.length) return null;
+  return 30 * ((L.s + i) % 12) + 30 * (t - L.t[i]) / (L.t[i + 1] - L.t[i]);
+}
+const mansionEn = (A, t) => { const g = lunaLon(A, t); return g == null ? null : Math.floor(g / (360 / 28)) % 28; };
+function mansionDia(A, jd, off) {
+  const t0 = (jd - J0) * 1440 - off, t1 = t0 + 1440, k = mansionEn(A, t0 + 720);
+  if (k == null) return null;
+  let a = t0, ka = mansionEn(A, t0);
+  const cambios = [{ t: null, k: ka }];
+  while (ka != null && a < t1 && cambios.length < 3) {
+    const kb = mansionEn(A, t1);
+    if (kb == null || kb === ka) break;
+    let lo = a, hi = t1;
+    while (hi - lo > 1) { const mid = Math.floor((lo + hi) / 2); if (mansionEn(A, mid) === ka) lo = mid; else hi = mid; }
+    ka = mansionEn(A, hi); cambios.push({ t: hi + off, k: ka }); a = hi;
+  }
+  return { k: k, tramos: cambios.filter(x => x.k != null) };
+}
+/* the lines of the day, for the master's screen: [[label, text]] and a note with the sources */
+function iberiaDia(A, I, c, su, lugar) {
+  const C = I.calendario, jd = c.jd, f = fechaDe(jd), off = lugar ? lugar.off : 0, items = [];
+  const is = islamDe(jd), hb = hebreoDe(jd, I);
+  items.push(['Años', 'Era hispánica ' + (f.y + 38) + ' (la de los reinos cristianos; la corona de Aragón cuenta ' + f.y + ', desde el nacimiento de Cristo) · Hiŷra: ' + is.d + ' de ' + C.mesesIslam[is.m - 1] + ' del ' + is.y +
+    ' · calendario hebreo (desde la creación del mundo): ' + hb.d + ' de ' + hb.mes + ' del ' + hb.y]);
+  // the feasts of that day and the time of the year
+  const hoy = [], tc = tiempoCristiano(jd);
+  fiestasCristianas(f.y).forEach(x => { if (x[0] === jd) hoy.push(x[1]); });
+  if (is.m === 9) hoy.push('ramadān: mes del ayuno de los musulmanes (no comen, beben ni tienen relaciones durante el día)');
+  if (is.m === 1 && is.d === 1) hoy.push('1 de muḥarram: año nuevo musulmán');
+  if (is.m === 10 && is.d === 1) hoy.push('ʿĪd al-Fiṭr, la fiesta de la ruptura del ayuno');
+  if (is.m === 12 && is.d === 10) hoy.push('ʿĪd al-aḍḥà, la fiesta del sacrificio');
+  if (hb.i === 0 && hb.d === 1) hoy.push('Rosh ha-shaná, el año nuevo hebreo');
+  if (hb.i === 0 && hb.d >= 2 && hb.d <= 9) hoy.push('yamim noraím, los días de arrepentimiento');
+  if (hb.i === 0 && hb.d === 10) hoy.push('Yom Kippur, el día de la expiación: ayuno riguroso y nada de trabajo');
+  const tiempo = [tc.t, tc.cotidiano ? 'domingo De Cotidiano' : ''].filter(Boolean).join('; ');
+  items.push(['Fiestas', (hoy.length ? hoy.join(' · ') : 'Ninguna de las del libro') + (tiempo ? '. Tiempo: ' + tiempo : '') + '.']);
+  // the next ones (the Christian ones, and the great dates of the other two faiths), in the next 60 days
+  const prox = fiestasCristianas(f.y).filter(x => x[0] > jd && x[0] <= jd + 60).map(x => [x[0], x[1].split(':')[0]]);
+  for (let d = jd + 1; d <= jd + 60; d++) {
+    const i2 = islamDe(d), h2 = hebreoDe(d, I);
+    if (i2.m === 9 && i2.d === 1) prox.push([d, 'empieza el ramadān']);
+    if (i2.m === 10 && i2.d === 1) prox.push([d, 'ʿĪd al-Fiṭr']);
+    if (i2.m === 12 && i2.d === 10) prox.push([d, 'ʿĪd al-aḍḥà']);
+    if (i2.m === 1 && i2.d === 1) prox.push([d, 'año nuevo musulmán']);
+    if (h2.i === 0 && h2.d === 1) prox.push([d, 'Rosh ha-shaná']);
+    if (h2.i === 0 && h2.d === 10) prox.push([d, 'Yom Kippur']);
+  }
+  prox.sort((p, q) => p[0] - q[0]);
+  if (prox.length) items.push(['Próximas', prox.slice(0, 5).map(x => { const g = fechaDe(x[0]); return x[1] + ' (' + g.d + ' de ' + MESES[g.m - 1] + ')'; }).join(' · ')]);
+  // the five prayers, from the sunrise and the sunset of the place
+  if (su && su.horas) {
+    const H = su.horas, sale = minutos(H.sale), pone = minutos(H.pone), hd = Number(H.hd);
+    if (sale != null && pone != null) {
+      const t = [sale, (sale + pone) / 2, sale + 9 * hd, pone, pone + 90];
+      const cu = ['antes de las ' + H.sale, 'hacia las ' + h24(t[1]), 'hacia las ' + h24(t[2]), 'tras las ' + H.pone, 'hacia las ' + h24(t[4])];
+      items.push(['Oraciones', C.oraciones.map((o, i) => o[0] + ' ' + cu[i]).join(' · ') +
+        ' (desde la salida y la puesta del Sol en ' + (lugar ? lugar.n : 'Arazas') + ').']);
+    }
+  }
+  // the Christian fairs, in summer (their main activity)
+  if (f.m >= 6 && f.m <= 9) {
+    const fe = C.ferias.filter(x => f.y >= x[2] && (x[3] == null || f.y <= x[3]) && (x[4] == null || x[4] === f.m));
+    if (fe.length) items.push(['Ferias', 'En verano, las ferias cristianas: ' + fe.map(x => x[0] + ', ' + x[1]).join('; ') + '.']);
+  }
+  // the Moon's mansion (the astral sorcery of Córdoba)
+  const ma = A ? mansionDia(A, jd, off) : null;
+  if (ma) {
+    // the day by stretches: «Arrexhe (la 28.ª, en Piscis) hasta las 09:22; desde entonces, Alnath (la 1.ª, en Aries)»
+    const M = I.mansiones, T = ma.tramos, nom = k => M[k][0] + ' (la ' + (k + 1) + '.ª, en ' + M[k][1] + ')';
+    const txt = T.length === 1 ? nom(T[0].k) + ' todo el día' : T.map((x, i) => (i ? 'desde las ' + h24(x.t) + ', ' : '') + nom(x.k) + (i + 1 < T.length ? ' hasta las ' + h24(T[i + 1].t) : '')).join('; ');
+    // the astral spells of each one (El Tribunal de Iberia, p. 286): «Conjuros de al-Qurṭubī en Arrexhe: …. En Alnath: …»
+    const conj = T.map((x, i) => {
+      const n = M[x.k][0], L = I.conjuros.filter(q => q[3].includes(n)).map(q => q[0] + ' (' + q[1] + ' ' + q[2] + ')');
+      return (i ? 'En ' : 'Conjuros de al-Qurṭubī en ') + n + ': ' + (L.length ? L.join('; ') : 'ninguno') + '.';
+    });
+    items.push(['Mansión de la Luna', txt + '. ' + conj.join(' ')]);
+  }
+  return { items: items, nota: 'Del libro El Tribunal de Iberia (era hispánica y calendarios, pp. 12 y 19; oraciones, p. 13; ferias, p. 59; mansiones de la Luna, pp. 281-286). La Hiŷra va con el calendario tabular: el real empezaba cada mes al ver la luna nueva, así que puede variar un día o dos. Las oraciones son aproximadas, desde la salida y la puesta del Sol; la mansión, desde la Luna en los signos.' };
+}
+
+export { cargarAstro, cargarIberia, cielo, coordsDe, coordsTxt, cuando, fechaError, hora, iberiaDia, lugarDe, MESES, sucesos };

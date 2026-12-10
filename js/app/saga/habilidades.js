@@ -1,4 +1,4 @@
-/* Las Habilidades del libro (Reglas básicas, «Habilidades», pp. 102-110): la guía de cada una (descripción, tipo, especialidades sugeridas,
+/* Las Habilidades del libro (Reglas básicas, «Habilidades», pp. 102-110, y las nuevas de El Tribunal de Iberia, pp. 310-311): la guía de cada una (descripción, tipo, especialidades sugeridas,
    Característica con que se usa, dificultades de las sobrenaturales, tabla de fluidez de los idiomas) y las reglas de uso:
    - una Habilidad con asterisco no se puede usar sin puntuación; sin asterisco se usa con 0 y 3 dados extra de pifia; con 1 px, con 0 y sin dados extra;
    - con especialidad, +1 a la puntuación en lo que cubre.
@@ -60,6 +60,9 @@ function abre(name, ctx) {
   body.push(h('p', { class: 'fh', text: (e ? e.tipo + (ast ? ' · lleva asterisco (no se puede usar sin puntuación)' : '') : 'Habilidad que el libro no describe: es de la saga o de otra fuente.') + (e && e.web !== e.n && tkey(e.web) !== tkey(e.n) ? ' · en el libro: «' + e.n + '»' : '') }));
   if (e) body.push(h('p', { text: e.desc }));
   if (e && e.esp.length) body.push(h('p', { class: 'fh' }, [h('b', { text: 'Especialidades sugeridas: ' }), e.esp.join(', ') + '. Con especialidad, la puntuación cuenta +1 en esa actividad.']));
+  // the accelerated Abilities of Iberia: they advance like an Art (the sheet still counts them like an Ability)
+  if (e && e.acel && DATOS && DATOS.aceleradas) body.push(h('details', { class: 'ef-bonos' }, [h('summary', { text: 'Habilidad acelerada: avanza como un Arte' }), h('p', { class: 'fh', text: DATOS.aceleradas }), h('p', { class: 'fh', text: 'En la ficha de la web su nivel se cuenta todavía con la tabla de las Habilidades: con la de las Artes, cada nivel cuesta tantos px como el nivel (1, 2, 3…), en lugar de 5 × el nivel.' })]));
+  if (e && e.lib) body.push(h('p', { class: 'fh', text: 'Del libro ' + e.lib + '.' }));
   if (e && e.car) body.push(h('p', { class: 'fh', text: 'Se tira con ' + e.car + '.' }));
   const uso = usoSinNivel(name, cat, xp);
   body.push(h('p', { class: 'ef-bonos' }, [h('b', { text: c ? 'Su nivel: ' + lv + (esp ? ' (especialidad: ' + esp + ')' : '') + '. ' : '' }), c && lv < 1 ? uso.txt : '']));
@@ -126,7 +129,7 @@ function openGuiaHabilidades(ctx) {
       lista.replaceChildren();
       DATOS.hab.filter(x => (!tipo || x.tipo === tipo) && (!q || tkey(x.n + ' ' + x.web + ' ' + x.desc).includes(tkey(q)))).forEach(x => {
         const hb = ctx && ctx.c ? ctx.c.hab.find(y => tkey(y.n) === tkey(x.web)) : null;
-        lista.appendChild(h('button', { type: 'button', class: 'lnk', style: 'display:block', onclick: () => abre(x.web, ctx || {}) }, x.n + (x.ast ? '*' : '') + ' · ' + x.tipo + (hb ? ' · nivel ' + abLvl(hb.xp) : '')));
+        lista.appendChild(h('button', { type: 'button', class: 'lnk', style: 'display:block', onclick: () => abre(x.web, ctx || {}) }, x.n + (x.ast ? '*' : '') + ' · ' + x.tipo + (x.acel ? ' (acelerada)' : '') + (x.lib ? ' · Iberia' : '') + (hb ? ' · nivel ' + abLvl(hb.xp) : '')));
       });
       if (!lista.childNodes.length) lista.appendChild(h('p', { class: 'fh', text: 'Ninguna coincide.' }));
     };

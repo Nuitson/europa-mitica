@@ -10,7 +10,7 @@ import { spellInfo } from './info.js';
 import { GENERO_TXT } from './creation/rules.js';
 import { masterTribunales } from './saga/covenant.js';
 import { borrarPj } from './saga/pjfile.js';
-import { cargarAstro, cielo, coordsDe, coordsTxt, cuando, fechaError, hora, lugarDe, MESES, sucesos } from './astro.js';
+import { cargarAstro, cargarIberia, cielo, coordsDe, coordsTxt, cuando, fechaError, hora, iberiaDia, lugarDe, MESES, sucesos } from './astro.js';
 import { contabilidadSec } from './saga/alianzahojas.js';
 import { seresSec } from './saga/nuevo.js';
 import { viewGaleria } from './saga/galeria.js';
@@ -218,6 +218,14 @@ function astroView(c, y, m, d, A, lugar, sinLeer) {
     : h('p', { class: 'note', text: 'Ese día no cambia nada: ni signos ni fases.' }));
   // the events of the sheet: that day, a few days around, and what comes next (js/app/astro.js, sucesos)
   const su = A ? sucesos(A, y, m, d, c, P) : null;
+  // El Tribunal de Iberia: the years of the three eras, the feasts, the five prayers, the fairs and the Moon's mansion (astro.js, iberiaDia)
+  const ib = box.appendChild(h('div', { class: 'm-iberia', style: 'display: contents' }));
+  cargarIberia().then(I => {
+    const r = iberiaDia(A, I, c, su, P);
+    ib.appendChild(h('h3', { class: 'm-sub', text: 'En Iberia' }));
+    ib.appendChild(R.kv({ cls: 'compact', items: r.items }));
+    ib.appendChild(h('p', { class: 'note', text: r.nota }));
+  }).catch(() => {});
   if (su) {
     const lista = L => h('ul', { class: 'm-suc' }, L.map(e => h('li', null, [h('b', { text: e.tipo + (e.cuando ? ' · ' + e.cuando : '') }), h('span', { text: e.txt })])));
     box.appendChild(h('h3', { class: 'm-sub', text: 'Sucesos en el cielo' }));

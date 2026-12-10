@@ -88,6 +88,14 @@ function bestiarioCard() {
     h('div', { class: 'dm', text: 'Una pestaña por reino' })]));
 }
 
+/* the magical traditions and places of power of «El Tribunal de Iberia» (saga/tradiciones.js) */
+function tradicionesCard() {
+  return h('a', { class: 'dcard', href: '#tradiciones' }, h('div', { class: 'in' }, [
+    h('div', { class: 'dt1', text: 'Magia de Iberia' }),
+    h('div', { class: 'db', text: 'Las tradiciones mágicas no herméticas de «El Tribunal de Iberia»: los distaurnanja, los hechiceros astrales de Córdoba, los riadiines, los tiryāqi, los saḥirs y los yinn, y los tempestiarios, con su texto, sus tablas y calculadoras de sus tiradas; y sus lugares de poder, Sancti Petri y Zalamea.' }),
+    h('div', { class: 'dm', text: 'Una pestaña por tradición y otra de lugares de poder' })]));
+}
+
 /* the cards of one folder of the tree (its documents and those of its subfolders) */
 function folderSection(top) {
   const s = h('section', { class: 'folder-sec' });
@@ -156,7 +164,7 @@ function viewHome(q) {
     h('p', { text: 'Material de consulta compartido por todas las sagas: guías para diseñar hechizos, maleficios y ritos feéricos, el compendio de virtudes y defectos, la pantalla del jugador, las tablas de artesanía y el Bestiario del libro.' })]));
   DATA.tree.filter(n => !n.saga).forEach(top => {
     const sec = folderSection(top), grid = sec.querySelector('.docs');
-    if (top.f === 'Ayudas de juego') (grid || sec).appendChild(bestiarioCard());
+    if (top.f === 'Ayudas de juego') { (grid || sec).appendChild(bestiarioCard()); (grid || sec).appendChild(tradicionesCard()); }
     folders.appendChild(sec);
   });
   function run() {

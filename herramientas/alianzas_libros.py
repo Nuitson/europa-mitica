@@ -86,8 +86,8 @@ def pdftotext(ruta, *args, pg=None):
     return open(txt, encoding='utf8', errors='replace').read()
 
 
-def paginas(ruta):
-    return pdftotext(ruta).split('\f')
+def paginas(ruta, *args):
+    return pdftotext(ruta, *args).split('\f')
 
 
 # ---------------------------------------------------------------- el índice, con niveles
@@ -700,6 +700,362 @@ def ficha_iberia(caja):
     return out
 
 
+# ---------------------------------------------------------------- Iberia: el texto, comprobado con el de -raw
+# En muchas páginas de Iberia el modo normal de pdftotext mezcla las dos columnas: corta párrafos, los parte en líneas sueltas
+# o intercala las líneas de una columna con las de la otra. El modo -raw da el texto en su orden (columna a columna), pero
+# sin párrafos: se rehacen (parrafos_raw) y cada párrafo de la web se busca en ese texto: si es un trozo de un párrafo, va
+# el párrafo entero (y los demás trozos sobran); si no está (líneas intercaladas), van los párrafos de -raw donde empieza y
+# acaba. Después, lo que el libro pone en otro sitio (ARREGLOS_IBERIA) y los títulos a los que el PDF les quita letras.
+LETRAS = {'al l el eunuco': 'Ṭalāl el eunuco', 'qa («sequía»)': 'qaḥṭ («sequía»)', 'la malignidad de Ta lab': 'la malignidad de Taʿlab',
+          '¿dónde está Abya un?': '¿dónde está ʾAbyaḍun?', 'el anz ayyal': 'el ʿanzʾ ayyal', 'los caballos de Faf al-Lu': 'los caballos de Fafḥṣ al-Luŷŷ',
+          'La escuela f de Almería': 'La escuela ṣūfī de Almería', 'bilad al-S d n': 'bilād al-Sūdān', 'nasn s': 'nasnās',
+          'D r Mal a': 'Dār Malīḥaʾ', 'Al-Q hira': 'Al-Qāhira', ': ezirat Tennyn': ': Ŷezirat Tennyn'}
+NOTA_PIE = re.compile(r'^(?:\d{1,2}|[IVXL]{1,5}) (?:Fragmento|Ibidem|Ibídem|Poema|Traducción|Cita|Extracto)\b')
+EMPIEZA = re.compile(r'^[A-ZÁÉÍÓÚÑÜ¿¡«“"(\[ʿʾĂŶḤṢṬḌẒŠḎ0-9…]')
+
+
+def versalita(t):
+    """las mayúsculas con punto en medio de palabra son la versalita del PDF («MalīḤaʾ», «al-PraliḤī»)"""
+    return re.sub(r'(?<=[a-zāīūēôñ])([ḤṬṢḌẒ])', lambda m: m.group(1).lower(), t)
+
+
+def titulo_iberia(t):
+    for a, b in LETRAS.items(): t = t.replace(a, b)
+    t = versalita(t)
+    t = re.sub(r'(?<=[a-záéíóúñ»!?])(?:X{1,3}(?:IX|IV|VI{0,3}|I{1,3})?|IX|IV|VI{0,3}|I{1,3})$', '', t)   # una llamada de nota pegada («traductoresX»)
+    return '' if re.match(r'^[IVXL]+(?: [IVXL]+)*$', t) else t   # solo llamadas de nota («XXII XXIII»)
+
+
+def parrafos_raw(ruta):
+    """el texto de -raw en párrafos: [('h' | 'p', texto)]"""
+    pags = paginas(ruta, '-raw')
+    n = len(pags)
+    cuenta = collections.Counter(l for t in pags for l in set(x.strip() for x in t.split('\n')) if l and len(l) < 45)
+    cab = {l for l, k in cuenta.items() if k > n * 0.25 and l not in ('Historia', 'Ubicación y descripción', 'Sociedad y costumbres')} | {'SECCIÓN', 'CAPÍTULO'}
+    ls = []
+    for pg, t in enumerate(pags, 1):
+        if pg in PORTADAS['TdI'] or pg > TDI_FIN + 1: continue
+        for l in (x.strip() for x in t.split('\n')):
+            if not l or l in cab or l.isdigit() or len(l) <= 2 or not re.search(r'[A-Za-zÀ-ÿ]', l): continue
+            for a, b in ARREGLOS['TdI']: l = l.replace(a, b)
+            ls.append(l)
+    out, cur, ult = [], None, ''
+    for i, l in enumerate(ls):
+        if cur is None:
+            cur, ult = l, l; continue
+        ancho = max(len(x) for x in ls[max(0, i - 4):i + 5])
+        nueva = l in ('Historia', 'Ubicación y descripción', 'Sociedad y costumbres') or CORTE.match(l) or NOTA_PIE.match(l) or re.match(r'^[A-Z][\w ()]+:', l) \
+            or cur in ('Historia', 'Ubicación y descripción', 'Sociedad y costumbres')
+        if not nueva and cur == 'Ideas para relatos:':
+            out.append(cur + ' ' + l); cur = None; continue
+        if not nueva and NOTA_PIE.match(cur) and TERMINA.search(ult): nueva = True
+        elif not nueva and cur == ult and l[:1].islower() and len(ult) <= 0.6 * ancho and EMPIEZA.match(ult) and not TERMINA.search(ult) \
+                and not ult.endswith((',', ';', '-')) and not ABIERTA.search(ult): nueva = True
+        elif not nueva and EMPIEZA.match(l):
+            if TERMINA.search(ult) and len(ult) <= 0.9 * ancho: nueva = True
+            elif len(ult) <= 0.75 * ancho and not ult.endswith((',', ';', '-')) and not ABIERTA.search(ult) and len(cur) <= 70: nueva = True
+        if nueva:
+            out.append(cur); cur, ult = l, l
+        else:
+            if cur.endswith('-') and cur[-2:-1].isalpha() and l[:1].islower(): cur = cur[:-1] + l
+            elif cur.endswith('-') and cur[-2:-1].isalpha(): cur += l
+            else: cur += ' ' + l
+            ult = l
+    if cur: out.append(cur)
+    return items(out)
+
+
+PROPIOS_IB = ('Historia', 'Ubicación y descripción', 'Sociedad y costumbres', 'Hechizos conocidos')
+
+
+def clave(t):
+    return re.sub(r'[\W_]+', '', t.lower())
+
+
+def corta_raw(its, textos):
+    """un párrafo de -raw que acaba justo al final de la línea se queda pegado al siguiente: se corta donde el modo normal
+    tiene un párrafo entero (tras un punto y con mayúscula)"""
+    import bisect
+    ks = [clave(x) for x in its]
+    ini, k = [], 0
+    for x in ks: ini.append(k); k += len(x)
+    K = ''.join(ks)
+    cortes = collections.defaultdict(set)
+    for tx in textos.values():
+        for b in tx['desc'] + [b for m in tx['magos'] for b in m['t']]:
+            for x in b[1]:
+                kx = clave(x)
+                pos = K.find(kx) if len(kx) >= 25 else -1
+                if pos < 0: continue
+                a = bisect.bisect_right(ini, pos) - 1
+                if a != bisect.bisect_right(ini, pos + len(kx) - 1) - 1: continue
+                cortes[a].update({pos - ini[a], pos - ini[a] + len(kx)})
+    out = []
+    for a, t in enumerate(its):
+        cs = sorted(c for c in cortes.get(a, ()) if 0 < c < len(ks[a]))
+        if not cs: out.append(t); continue
+        letras = [i for i, ch in enumerate(t.lower()) if re.match(r'[^\W_]', ch)]
+        if len(letras) != len(ks[a]): out.append(t); continue
+        desde = 0
+        for c in cs:
+            i = letras[c]
+            while i > desde and not t[i - 1].isspace(): i -= 1
+            antes, despues = t[desde:i].strip(), t[i:].strip()
+            if antes and despues and TERMINA.search(antes):
+                out.append(antes); desde = i
+        out.append(t[desde:].strip())
+    return out
+
+
+# las alianzas cuyo texto se rehace con el de -raw (comprobadas una a una: en el resto, -raw también mezcla los recuadros)
+REPARA_RAW = {'tdi-harra', 'tdi-azm-alfil', 'tdi-mons-niger'}
+
+
+def repara_iberia(ruta, res, textos):
+    import bisect
+    its = corta_raw([x for t, x in parrafos_raw(ruta) if t == 'p'], textos)
+    ks = [clave(x) for x in its]
+    ini, k = [], 0
+    for x in ks: ini.append(k); k += len(x)
+    K = ''.join(ks)
+    donde = lambda pos: bisect.bisect_right(ini, pos) - 1
+    usado = set()
+    cambios = collections.Counter()
+
+    def arregla(bloques):
+        for b in bloques:
+            nuevos = []
+            for x in b[1]:
+                kx = clave(x)
+                if len(kx) < 25:
+                    pos = K.find(kx) if len(kx) >= 8 and x not in PROPIOS_IB else -1
+                    if pos >= 0 and donde(pos) in usado: cambios['sobran'] += 1; continue
+                    nuevos.append(x); continue
+                pos = K.find(kx)
+                if pos >= 0:
+                    a, z = donde(pos), donde(pos + len(kx) - 1)
+                    if a == z and len(kx) < len(ks[a]) - 3:   # un trozo de un párrafo: el párrafo entero, una vez
+                        if a not in usado: nuevos.append(its[a]); usado.add(a); cambios['trozos'] += 1
+                        else: cambios['sobran'] += 1
+                    elif all(j in usado for j in range(a, z + 1)):
+                        cambios['sobran'] += 1
+                    else:
+                        nuevos.append(x); usado.update(range(a, z + 1))
+                    continue
+                a = K.find(kx[:40]); z = K.find(kx[-40:])
+                if a < 0: nuevos.append(x); cambios['sin arreglo'] += 1; continue
+                a = donde(a); z = donde(z) if z >= 0 else a
+                if not 0 <= z - a <= 4: z = a
+                for j in range(a, z + 1):
+                    if j not in usado: nuevos.append(its[j]); usado.add(j)
+                cambios['mezclados'] += 1
+            b[1][:] = nuevos
+        # un título que el modo normal dejó como párrafo («Ubicación y descripción»): otra vez título
+        for n in range(len(bloques) - 1, -1, -1):
+            ps = bloques[n][1]
+            k = next((i for i, x in enumerate(ps) if x in PROPIOS_IB), None)
+            if k is not None:
+                bloques.insert(n + 1, [ps[k], ps[k + 1:]]); del ps[k:]
+        # un «título» que es el principio de una frase («Cuando Gerardo y Guillermo de Tytalus llegaron al monte»): al párrafo
+        for n in range(len(bloques) - 1, 0, -1):
+            t, ps = bloques[n]
+            if t and ps and K.find(clave(t) + clave(ps[0])[:30]) >= 0 and len(clave(t)) > 12:
+                ps[0] = t + ' ' + ps[0]
+                bloques[n - 1][1].extend(ps); del bloques[n]; cambios['títulos que eran frases'] += 1
+        for n in range(len(bloques) - 1, 0, -1):
+            t, ps = bloques[n]
+            if t and ps and len(t) > 25 and ps[0].startswith(t + ' '):
+                bloques[n - 1][1].extend(ps); del bloques[n]; cambios['títulos que eran frases'] += 1
+        bloques[:] = [b for b in bloques if b[1] or (b[0] and not b[0].startswith('Ideas'))]
+
+    for id_, tx in textos.items():
+        if id_ not in REPARA_RAW: continue
+        arregla(tx['desc'])
+        for m in tx['magos']: arregla(m['t'])
+    arreglos_iberia(res, textos)
+    for id_, tx in textos.items():
+        for b in tx['desc'] + [b for m in tx['magos'] for b in m['t']]:
+            b[0] = titulo_iberia(b[0])
+            b[1][:] = [versalita(x) for x in b[1]]
+        for m in tx['magos']: m['f'] = versalita(m['f'])
+    for a in res:
+        a['n'] = versalita(a['n'])
+        for m in a['magos']: m['n'] = versalita(m['n'])
+        a['ficha'] = [[e, versalita(v)] for e, v in a['ficha']]
+    print('  Iberia, con -raw: %s' % ', '.join('%s %d' % kv for kv in cambios.items()))
+
+
+# lo que el libro pone en otro sitio: (alianza, de dónde, título) -> (alianza, dónde): «desc» al principio o al final
+# (tras el apartado «Historia» si se dice); las regiones van delante de la alianza que el libro pone detrás de ellas
+MUEVE_IBERIA = [
+    ('tdi-mons-vindius', 'desc', 'El Bierzo', 'tdi-mare-iacum', 'inicio'),
+    ('tdi-mare-iacum', 'magos', 'León', 'tdi-septima-gemina', 'inicio'),
+    ('tdi-posada-de-occelum-durii-casa-mercer', 'desc', 'La Transierra', 'tdi-salama', 'inicio'),
+    ('tdi-durato', 'magos', 'La Transierra', 'tdi-nebula', 'inicio'),
+    ('tdi-nebula', 'desc', 'Toledo', 'tdi-laminium', 'inicio'),
+    ('tdi-andelos', 'desc', 'Tudela', 'tdi-barda', 'inicio'),
+    ('tdi-praesidium-abditus', 'desc', 'El condado de Gerona', 'tdi-arabot', 'inicio'),
+    ('tdi-arabot', 'magos', 'La ciudad de Barcelona', 'tdi-aedes-saturni-casa-mercer-de-yubal', 'inicio'),
+    ('tdi-arabot', 'magos', 'Barcelona, potencia marítima', 'tdi-aedes-saturni-casa-mercer-de-yubal', 'inicio'),
+    ('tdi-arabot', 'magos', 'El condado de Barcelona', 'tdi-aedes-saturni-casa-mercer-de-yubal', 'inicio'),
+    ('tdi-zaloquia', 'desc', 'El marquesado de Lérida', 'tdi-victrix', 'inicio'),
+    ('tdi-chazair', 'magos', 'Sevilla', 'tdi-alif', 'inicio'),
+    ('tdi-chazair', 'magos', 'Algunos apuntes sobre Sevilla', 'tdi-alif', 'inicio'),
+    ('tdi-ribat-yibal-al-rahma', 'desc', 'Córdoba', 'tdi-jusjasun', 'inicio'),
+    ('tdi-al-zahra', 'desc', 'Granada', 'tdi-dar-maliha', 'inicio'),
+    ('tdi-bayt-al-hikma', 'desc', 'Valencia', 'tdi-fafhs-al-luyy', 'inicio'),
+    ('tdi-fafhs-al-luyy', 'desc', 'Historia#2', 'tdi-barzaj', 'Historia'),
+    ('tdi-fafhs-al-luyy', 'desc', 'Murcia', 'tdi-barzaj', 'inicio'),
+    ('tdi-barzaj', 'magos', 'El archipiélago balear', 'tdi-ajabeba', 'inicio'),
+    ('tdi-ajabeba', 'magos', 'África', 'tdi-al-minzar', 'inicio'),
+    ('tdi-ajabeba', 'magos', 'Al-Q hira', 'tdi-al-minzar', 'final'),
+    ('tdi-ajabeba', 'magos', 'Los piratas andalusíes', 'tdi-ajabeba', 'final'),
+    ('tdi-ajabeba', 'magos', 'La sangre de Mercurio', 'tdi-ajabeba', 'final'),
+    ('tdi-ajabeba', 'magos', 'Las espadas del Cid: Colada y Tizón', 'tdi-ajabeba', 'final'),
+    ('tdi-dar-maliha', 'magos', 'Los Ulemas', 'tdi-dar-maliha', 'final'),
+    ('tdi-serra-da-lousa', 'magos', 'La magia de los rusticani', 'tdi-serra-da-lousa', 'final'),
+    ('tdi-laminium', 'magos', 'Los jóvenes de Laminium', 'tdi-laminium', 'final'),
+]
+# párrafos que el modo normal pone en otro sitio (los de Harra, en Aẓm Alfíl), por su principio: (de dónde, principio, lo que
+# sobra delante, a qué alianza, a dónde: «tras:» y el final del párrafo al que siguen, o el apartado, al final; «» es la entrada)
+PARRAFOS_IBERIA = [
+    ('tdi-azm-alfil', 'Ibn Jalaf Ex Miscellanea praefectus praetorio', 'Ibn Jalaf Ex Miscellanea ', 'tdi-harra', 'tras:Este hecho impuso que el'),
+    ('tdi-azm-alfil', 'praefectus praetorio (o ḥárisun', '', 'tdi-harra', 'tras:Este hecho impuso que el'),
+    ('tdi-azm-alfil', 'Como andalusíes, los magi de Harra', '', 'tdi-harra', 'Historia'),
+    ('tdi-azm-alfil', 'En 1220, existe un proyecto de rehabilitación de Harra', '', 'tdi-harra', 'Historia'),
+    ('tdi-azm-alfil', 'Las ruinas de Harra se sitúan', '', 'tdi-harra', 'Ubicación y descripción'),
+    ('tdi-azm-alfil', 'Las ruinas de Aẓm Alfíl (del árabe', '', 'tdi-azm-alfil', ''),
+    ('tdi-azm-alfil', 'Tras la conquista, Cuenca se repobló', '', 'tdi-azm-alfil', 'Historia'),
+    ('tdi-azm-alfil', 'Harra fue destruida.', '', None, ''),
+    ('tdi-mons-niger', 'Sociedad y costumbres sobrenatural de la zona', '', None, ''),
+    ('tdi-mons-niger', 'Cuando Gerardo y Guillermo de Tytalus llegaron', '', 'tdi-mons-niger', 'Sociedad y costumbres'),
+    ('tdi-mons-niger', 'La «partida» entre Gerardo y Guillermo', '', 'tdi-mons-niger', 'Sociedad y costumbres'),
+    ('tdi-mons-niger', 'Habida cuenta de la estructura de Mons Niger', '', 'tdi-mons-niger', 'Sociedad y costumbres'),
+    ('tdi-mons-niger', 'Por eso, entre otras cosas, se mantienen en Primavera', '', 'tdi-mons-niger', 'Sociedad y costumbres'),
+    ('tdi-izaro', 'A principios del siglo x, Izaro se convirtió', '', 'tdi-izaro', 'Historia'),
+    ('tdi-izaro', 'Vitalis tuvo que demostrar su lealtad', '', 'tdi-izaro', 'Historia'),
+]
+# las líneas de la ficha de una criatura que el modo normal deja sueltas (el resto, la historia, se queda)
+FICHA_CRIATURA = re.compile(r'^(?:La ficha de|Poder (?:Mágico|Infernal):|Orden:|Características:|Vit [+-]|Des [+-]|Rap [+-]|Tamaño:|Estación:|Puntuación de|'
+                            r'Virtudes y Defectos:|Cualidades e Inferioridades|Rasgos de Personalidad:|Combate:|Garras|Aguante:|Niveles de Fatiga:|'
+                            r'Penalizaciones|Incapacitad[oa] \(|Habilidades:|Poderes:|Vis:|Debilidad:|Apariencia:|Equipo:|Sabiduría de|Inmunidad|'
+                            r'[A-ZÁÉÍÓÚ][\w ]+, (?:varía|\d+(?: o \d+)?) puntos?, |A: |[A-ZÁÉÍÓÚ][\w ]+ \d+ \(|[A-ZÁÉÍÓÚ]\w+(?:, [A-ZÁÉÍÓÚ]\w+){2,};|[A-Z][a-z](?:\([A-Z][a-z]\))?[A-Z][a-z] \d+ \(Base)')
+UNIR_IBERIA = ('la presencia del yinnī en las laderas del monte',)
+# los magi de Ajabeba que el modo normal deja como apartados: (título, nombre, cargo)
+MAGI_AJABEBA = [('Maestro carpintero Muṣawwir al-Verditī', 'Muṣawwir', 'Maestro carpintero'),
+                ('Oficial carpintero Alfonso Téllez de Verditius', 'Alfonso Téllez', 'Oficial carpintero'),
+                ('Maestra orfebre Țarūb al-Verditiyya', 'Țarūb', 'Maestra orfebre'),
+                ('Maestra curtidora Rāʾiq al-Verditiyya', 'Rāʾiq', 'Maestra curtidora'),
+                ('Oficial curtidor Asur González de Verditius', 'Asur González', 'Oficial curtidor')]
+# las fichas de criaturas y personajes que el libro pone en el texto: están enteras en el Bestiario
+BESTIARIO_IBERIA = {'Hashim, el yinn de Mons Niger': 'El reino mágico', 'Las serenas del Cantábrico': 'El reino mágico',
+                    'La cuélebre del Naverón': 'El reino mágico', 'Soldado típico de Salionca': 'El reino mundano',
+                    'El nasn s': 'El reino infernal', 'Los gigantes pataricos': 'El reino mágico', 'El ñuberu': 'El reino mágico'}
+
+
+def arreglos_iberia(res, textos):
+    porid = {a['id']: a for a in res}
+
+    def saca(id_, de, titulo, aviso=True):
+        n = int(titulo.split('#')[1]) if '#' in titulo else 1
+        titulo = titulo.split('#')[0]
+        listas = [textos[id_]['desc']] if de == 'desc' else [m['t'] for m in textos[id_]['magos']]
+        vistos = 0
+        for bl in listas:
+            for i, b in enumerate(bl):
+                if b[0] == titulo:
+                    vistos += 1
+                    if vistos == n: return bl.pop(i)
+        if aviso: print('  ! Iberia: no encuentro «%s» en %s' % (titulo, id_))
+
+    def pon(id_, donde, b):
+        d = textos[id_]['desc']
+        if donde == 'inicio': d.insert(0, b)
+        elif donde == 'final': d.append(b)
+        else:
+            k = next((i for i, x in enumerate(d) if x[0] == donde), None)
+            if k is None: d.append(b)
+            else: d[k][1].extend(b[1])
+
+    for de_id, de, titulo, a_id, donde in MUEVE_IBERIA:
+        b = saca(de_id, de, titulo)
+        if b: pon(a_id, donde, b)
+    for de_id, principio, sobra, a_id, donde in PARRAFOS_IBERIA:
+        x = next((x for b in textos[de_id]['desc'] for x in b[1] if x.startswith(principio)), None)
+        if not x: continue   # ya está en su sitio
+        for b in textos[de_id]['desc']:
+            if x in b[1]: b[1].remove(x)
+        x = x[len(sobra):]
+        if a_id is None: continue   # sobra: su texto ya está en otro párrafo
+        d = textos[a_id]['desc']
+        if donde.startswith('tras:'):
+            destino = next(((b, i) for b in d for i, y in enumerate(b[1]) if y.endswith(donde[5:])), None)
+            if destino: destino[0][1][destino[1]] += ' ' + x
+            else: print('  ! Iberia: no encuentro dónde poner «%s»' % principio)
+            continue
+        b = next((b for b in d if b[0] == donde), None)
+        if b is None:
+            b = [donde, []]
+            if donde: d.insert(next((i for i, y in enumerate(d) if CORTE.match(y[0]) or y[0] in BESTIARIO_IBERIA), len(d)), b)
+            else: d.insert(0, b)
+        if donde: b[1].append(x)
+        else: b[1].insert(min(1, len(b[1])), x)   # la entrada, tras la cita del principio
+    # un párrafo que el modo normal no unió porque el corte de columna cae antes de una mayúscula («del monte / Oscuro»)
+    for tx in textos.values():
+        for bl in [tx['desc']] + [m['t'] for m in tx['magos']]:
+            for b in bl:
+                ps = b[1]
+                for i in range(len(ps) - 2, -1, -1):
+                    if ps[i].endswith(UNIR_IBERIA): ps[i:i + 2] = [ps[i] + ' ' + ps[i + 1]]
+    # Aẓm Alfíl: sus apartados en el orden del libro
+    d = textos['tdi-azm-alfil']['desc']
+    orden = {'': 0, 'Historia': 1, 'Ubicación y descripción': 2}
+    d.sort(key=lambda b: orden.get(b[0], 3))
+    # la ficha de Ojarra, en su magus; la de los hechizos de Layla, en la suya
+    tx = textos['tdi-al-qussas']
+    f1, f2 = saca('tdi-al-qussas', 'desc', 'Ojarra «Handia» de Merinita'), saca('tdi-al-qussas', 'desc', 'Hechizos conocidos')
+    oj = next((i for i, m in enumerate(porid['tdi-al-qussas']['magos']) if m['n'].startswith('Ojarra')), None)
+    if f1 and oj is not None:
+        texto = ' '.join(f1[1]) + (' Hechizos conocidos: ' + ' '.join(f2[1]) if f2 else '')
+        tx['magos'][oj]['f'] = re.sub(r'\s+(?=(?:' + CAMPOS + r'):)', '\n', re.sub(r'\s+', ' ', texto)).strip()
+        porid['tdi-al-qussas']['magos'][oj]['f'] = 1
+    la = textos['tdi-ajabeba']['magos']
+    hz = saca('tdi-ajabeba', 'magos', 'Hechizos conocidos')
+    if hz and la and la[0]['f']: la[0]['f'] += '\nHechizos conocidos: ' + ' '.join(hz[1])
+    # los magi de Ajabeba, de apartados a magi
+    for titulo, n, cargo in MAGI_AJABEBA:
+        b = saca('tdi-ajabeba', 'desc', titulo, False) or saca('tdi-ajabeba', 'magos', titulo)
+        if not b: continue
+        textos['tdi-ajabeba']['magos'].append({'t': [['', b[1]]], 'f': ''})
+        porid['tdi-ajabeba']['magos'].append({'n': n, 'casa': 'Verditius', 'cargo': cargo, 'f': 0})
+    # las fichas de criaturas: fuera lo que ya está en el Bestiario (la ficha), con un aviso; lo demás (la historia de la
+    # criatura o de la alianza, que el recuadro corta) se queda
+    best = open(os.path.join(RAIZ, 'js', 'app', 'saga', 'bestiarioiberia.js'), encoding='utf-8').read().replace('\\n', ' ')
+    KB = clave(best)
+
+    def en_bestiario(x):
+        k = clave(x)
+        w = [k[i:i + 30] for i in range(0, max(1, len(k) - 29), 30)]
+        return sum(1 for v in w if v in KB) >= 0.6 * len(w)
+
+    for id_, tx in textos.items():
+        for bl in [tx['desc']] + [m['t'] for m in tx['magos']]:
+            for b in bl:
+                reino = BESTIARIO_IBERIA.get(b[0])
+                if not reino or not b[1] or not re.match(r'^(Poder (Mágico|Infernal)|Orden|Características|La ficha de)', b[1][0]): continue
+                b[1][:] = ['Su ficha está entera en el Bestiario (Ayudas de juego), en la pestaña «%s», con «Añadir como PNJ».' % reino] + \
+                    [x for x in b[1] if not en_bestiario(x) and not FICHA_CRIATURA.match(x)]
+    # sin apartados vacíos; la cuenta de magi de la ficha, al día
+    for a in res:
+        tx = textos[a['id']]
+        tx['desc'][:] = [b for b in tx['desc'] if b[1]]
+        for m in tx['magos']: m['t'][:] = [b for b in m['t'] if b[1]]
+        casas = collections.Counter(m.get('casa') for m in a['magos'] if m.get('casa'))
+        if a['magos']:
+            v = '%d (%s)' % (len(a['magos']), ', '.join('%s %d' % (c, k) if k > 1 else c for c, k in casas.most_common())) if casas else str(len(a['magos']))
+            a['ficha'] = [x for x in a['ficha'] if x[0] != 'Magi'] + [['Magi', v]]
+
+
 # ---------------------------------------------------------------- todo
 def libro(ab):
     trib, ruta, idi, titulo, fich = LIBROS[ab]
@@ -782,6 +1138,7 @@ def libro(ab):
                     'magos': [{k: v for k, v in (('n', m['n']), ('casa', m['casa']), ('cargo', m['cargo']), ('p', m['p']), ('f', 1 if m['ficha'] else 0)) if v not in ('', None)}
                               for m in magos]})
         textos[id_] = {'desc': desc, 'magos': [{'t': m['texto'], 'f': m['ficha']} for m in magos]}
+    if ab == 'TdI': repara_iberia(ruta, res, textos)
     return res, textos
 
 
