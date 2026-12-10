@@ -1,0 +1,1501 @@
+{
+ "fuente": "«Casas de Hermes: Castas» (Holocubierta Ediciones, 2016; © Trident, Inc. d/b/a Atlas Games), con licencia CC BY-SA 4.0",
+ "sec": [
+  {
+   "id": "consejo",
+   "n": "El Consejo de Magvillus",
+   "pags": "47-50",
+   "bloques": [
+    {
+     "h": "Población"
+    },
+    {
+     "p": "Hay noventa y ocho magi Guernicus en la Orden y cerca de trece aprendices. De media, los Tribunales tienen ocho magi Guernicus y en todo momento hay un aprendiz Guernicus que está siendo formado. De este número, tal vez sean noventa los Quaesitores que gozan de buena reputación (ver más abajo)."
+    },
+    {
+     "p": "De media, un Tribunal tiene tres Quaesitores que no son Guernicus. Por tanto, un Tribunal normal dispondrá de once a doce Quaesitores que compartan las tareas de investigación, arbitraje, etc. Por supuesto, ningún Tribunal está en la media, y el Consejo de Magvillus asignará nuevos Quaesitores a los Tribunales en función de sus necesidades. Por lo tanto, el número exacto para cada Tribunal podrá ser determinado de forma individual para cada saga."
+    },
+    {
+     "h": "El Consejo de Magvillus"
+    },
+    {
+     "p": "La Casa Guernicus está regida por el consenso del Consejo de Magvillus, que está formado por dos cámaras: la baja y la alta. La cámara alta la constituyen seis magi Guernicus, más el Primus. La cámara baja la constituyen los Quaesitores de las otras Casas y el Quaesitor Presidente de cada Tribunal regional. Un miembro de la cámara alta suele ser el Quaesitor Presidente del Tribunal de Roma: el Primus solo preside el Gran Tribunal. Así, la cámara baja cuenta con veinticuatro magi. Cabe destacar que, aunque puede que algunos Quaesitores Presidentes no sean magi Guernicus, los embajadores específicos de las Casas tendrán que seguir siendo nombrados por la cámara alta del Consejo."
+    },
+    {
+     "p": "La cámara alta reside en Magvillus, junto con el Primus. Los miembros de la cámara baja no habitan en la domus magna, pero cuentan con objetos imbuidos capaces de transportarlos, junto con sus compañeros, a la casa de acogida que está fuera de la fortaleza de Magvillus. Estos objetos poseen capacidades que permiten tanto avisar a los miembros de las reuniones como autodestruirse: ambos pueden ser activados remotamente por el Primus Guernicus. Estos objetos se utilizan como invitaciones del ritual del Aegis de la Alianza."
+    },
+    {
+     "p": "Por tanto, el pleno del Consejo está constituido por treinta y un magi, incluyendo el Primus. La cámara alta solo gobierna sobre los asuntos internos de la Casa Guernicus. Para los demás asuntos, se requiere el pleno del Consejo. Una asistencia de veintiuno se considera quórum. El Primus preside la reunión y establece el orden del día. Si el Primus no está disponible, el miembro más anciano de la cámara alta preside el encuentro. Cualquier miembro puede proponer un tema de discusión y las decisiones se toman por mayoría simple. A partir de este punto es el Primus el que tiene la responsabilidad de llevar a cabo la voluntad del consejo. Solo los miembros de la cámara alta pueden invitar a otros para que formen parte de la misma. El nombramiento de los miembros de la cámara alta es de por vida. Los nuevos Primi son elegidos por el Consejo en pleno y, aunque no haya sucedido nunca, también pueden ser destituidos por el pleno."
+    },
+    {
+     "c": "Asignar destinos"
+    },
+    {
+     "p": "Los magi Guernicus recién nombrados tras el Desafío son asignados a un Tribunal en función de las necesidades del mismo. Para ello, el Primus escribe a las posibles alianzas en nombre del nuevo Quaesitor, solicitando su membresía. Aunque las alianzas tienen derecho a negarse, son muy pocas las que lo hacen sin tener un buen motivo. Si bien el resto de Quaesitores consideran aceptable que los nuevos Quaesitores acepten la asignación de su destino, si quieren, también pueden buscar alianzas por sí mismos."
+    },
+    {
+     "p": "Tener un Quaesitor en una alianza es un dudoso privilegio. En los conflictos con mundanos y otros magi, un Quaesitor raras veces tolerará acciones que se salgan de la ley. Sin embargo, llevarán a cabo con especial interés aquellas investigaciones sobre cualquier actividad ilegal que vaya en contra de su propia alianza. Es común que se ubique a los Quaesitores jóvenes en alianzas de primavera, sobre todo en regiones donde las alianzas más antiguas son conocidas por su hostilidad."
+    }
+   ]
+  },
+  {
+   "id": "codigo",
+   "n": "El Código de Hermes",
+   "pags": "50-60",
+   "bloques": [
+    {
+     "p": "La sección que sigue se refiere a una interpretación del Código generalmente aceptada. Estas interpretaciones básicas se generaron a partir de las sentencias del Primer Tribunal. Los Conservadores aceptan que puede haber sentencias de Tribunales posteriores que contribuyan a aclararlas o ampliarlas, aunque su deseo es que su esencia permanezca inalterada."
+    },
+    {
+     "p": "Los Progresistas ven estas interpretaciones como susceptibles de ser revisadas en profundidad con el consentimiento de todos, tanto general como individualmente. Los Progresistas más radicales creen que se debería revisar el propio Juramento y volver a escribir un nuevo Código."
+    },
+    {
+     "h": "Orígenes"
+    },
+    {
+     "p": "Cuando Guernicus estaba decidiendo qué sistema jurídico debía adoptar la Orden, la mayoría pensó en el derecho Romano. Sin embargo, Guernicus desestimó la propuesta. Los magi habían vivido como bárbaros sin ley durante trescientos años; lo mejor que se podía esperar era una ley bárbara. Por ello, Guernicus cogió las leyes tribales Germanas y Nórdicas y las refundió para adaptarlas a la Orden."
+    },
+    {
+     "h": "Pérdida de inmunidad"
+    },
+    {
+     "p": "La forma clave para defenderse contra el Derecho Hermético es declarar que la víctima había perdido su inmunidad."
+    },
+    {
+     "p": "Normalmente un magus está bajo la protección de la ley. En otras palabras, es inmune a todo tipo de agresiones. Sin embargo, en determinadas circunstancias puede abandonar la protección del Código Hermético, ya sea parcial o totalmente."
+    },
+    {
+     "p": "La Guerra de Magi es un ejemplo de esto. Un combatiente en una Guerra de Magi no está legalmente protegido contra los ataques del otro combatiente (o combatientes). Esta falta de protección legal se denomina pérdida de inmunidad. Un magus también pierde su inmunidad en el momento de cometer un delito, cuando se está preparando para ello o poco después de haberlo perpetrado. Mediante este acto delictivo, pierde su protección judicial. Mientras un magus se encuentre desamparado por la protección de la ley, cualquiera puede actuar en su contra, aunque sus respuestas deberían ir en proporción al delito cometido. Como sucede con la mayoría de los aspectos del Derecho Hermético, la pérdida de inmunidad va en función del grado de la infracción. En algunos casos, la respuesta podría considerarse justificada, mientras que en otros no."
+    },
+    {
+     "p": "Así, un magus puede afirmar que su agresión a otro magus es legal, puesto que la víctima no gozaba de inmunidad en ese momento. El Tribunal tendrá que sopesar cualquier caso de pérdida de inmunidad a la luz de los hechos de ambas partes."
+    },
+    {
+     "caja": "La legislación en tu saga",
+     "p": [
+      "Por legibilidad y concisión, el siguiente apartado describe en su mayoría cómo les gustaría a los Quaesitores Conservadores que los Tribunales interpretaran el Código. El que los magi de un Tribunal acepten a grandes rasgos estas interpretaciones, o por el contrario no lo respeten en lo más mínimo, es una cuestión que está por determinar. Lo legal o anárquica que sea la Orden queda completamente a discreción de cada grupo de juego. En algunos casos, la Orden apenas existirá como una auténtica organización, sus Tribunales serán un caos donde las decisiones estarán tomadas por los grupos más poderosos, incluso en materia penal. En otros, la ley no se mostrará ni a favor ni en contra, y los brujos recibirán la misma protección legal que los Archimagi. Habrá otros en los que solo funcionen el Juramento y los juicios personales, mientras que se podrían dar aquellos en los que las leyes estén escritas oficialmente, con magi defendiendo casos con todo lujo de detalles técnicos y redactados como lo habrían hecho los abogados modernos. Lo fuerte que son los Conservadores y Progresistas también se ha dejado sin determinar. Cada grupo tiene que definirlo por sí mismo. En algunas sagas, los Progresistas serán un grupo marginal, considerados como descarriados, pero tan aislados que resultarán inofensivos. En otras, ya habrán puesto en marcha sus propuestas en muchos Tribunales, presionando al Gran Tribunal. Lo uniforme que sea la Orden en su organización también queda abierto. Dentro de una misma saga, los distintos Tribunales pueden atravesar toda la gama del espectro."
+     ]
+    },
+    {
+     "h": "El Juramento Hermético"
+    },
+    {
+     "p": "Los siguientes apartados muestran comentarios sobre el Juramento Hermético, explicando su interpretación desde el punto de vista Conservador. Aunque se derivan de las resoluciones del Primer Tribunal, en aras de la claridad y legibilidad, las resoluciones en sí no se han transcrito; en vez de ello, se presenta una síntesis abreviada de las mismas."
+    },
+    {
+     "p": "En cualquier caso, en la mayoría de las sagas, las resoluciones no serán estatutos cuidadosamente redactados."
+    },
+    {
+     "p": "Más bien serán informes sin procesar de todo un caso, por lo que será necesario un mayor o menor criterio para que pueda aplicarse a otro distinto. Puede haber cualquier número de libros que registren estas decisiones, pero ninguno de ellos estará acreditado para ser un libro de derecho. El Quaesitor Presidente tiene la autoridad sobre el Código, arbitrando las decisiones del Primer y el Gran Tribunal en los casos que se le presenten. Sin embargo, la mayoría de estas resoluciones son bastante evidentes y el consenso al respecto es extremadamente unívoco, especialmente con las del Primer Tribunal."
+    },
+    {
+     "p": "Como guía general, lo que importa es el espíritu del Código, y es lo que se presenta a continuación."
+    },
+    {
+     "h": "Delitos mayores y menores"
+    },
+    {
+     "p": "Las violaciones claras y directas del Código se consideran delitos mayores. Estas son:"
+    },
+    {
+     "l": [
+      "Privar del poder mágico",
+      "Matar a un magus",
+      "Desacatar las decisiones de un Tribunal *",
+      "Abusar del derecho a voto",
+      "Poner en peligro a la Orden",
+      "Relacionarse con mundanos",
+      "Tratar con demonios",
+      "Molestar a las hadas",
+      "Espiar a los miembros de la Orden",
+      "Incumplir los deberes de un parens",
+      "No respetar los derechos Bonisagi (solo no Bonisagi)",
+      "No compartir el conocimiento (solo Bonisagi)",
+      "Atacar a un aliado de la Orden",
+      "Ayudar a un enemigo de la Orden"
+     ]
+    },
+    {
+     "n": "* Sobre aquellas que afecten directamente al magus."
+    },
+    {
+     "p": "A continuación se habla de forma detallada de cada uno de estos posibles delitos. Si la causa es un delito mayor, la acusación puede pedir una Marcha de Magi; de lo contrario, no. Los Tribunales siempre tienen libertad para fijar la sanción que consideren oportuna, pero solo será posible convocar una Marcha de Magi a partir de delitos mayores. Todos los demás delitos se consideran menores. El magus todavía puede ser objeto de una Marcha de Magi si se niega a acatar la resolución que el Tribunal haya dictaminado en su contra, ya que esto sí se considera un delito mayor. Por lo tanto, un magus que no acepte su castigo, se enfrentará a una Marcha de Magi."
+    },
+    {
+     "c": "Privar del Poder Mágico"
+    },
+    {
+     "p": "“No privaré ni intentaré privar de su poder mágico a ningún miembro de la Orden”."
+    },
+    {
+     "p": "Cualquier acto que perjudique la capacidad que tienen los magi para utilizar, practicar o estudiar magia es ilegal. La violación más grave implica la destrucción o mutilación del Don de otro."
+    },
+    {
+     "p": "Cualquier lesión física que restrinja la capacidad de locución, de gesticulación o la movilidad general es considerada como grave. Las propiedades mágicas de un magus también se consideran parte de su poder mágico. La vis y sus fuentes, los lugares mágicos, los objetos imbuidos, los familiares y los aprendices, los libros y los instrumentos de laboratorio… todos ellos están protegidos por este precepto."
+    },
+    {
+     "p": "Además de todo esto, los recursos mundanos de una alianza, incluyendo su personal, también están protegidos hasta cierto punto, ya que son necesarios para el estudio. Sin embargo, las agresiones contra los bienes mundanos son normalmente tratadas como delitos menores (ver más abajo)."
+    },
+    {
+     "c": "Asesinato"
+    },
+    {
+     "p": "“No asesinaré ni intentaré asesinar a ningún miembro de la Orden, salvo a través de la declaración formal de una Guerra de Magi ejecutada con justicia”."
+    },
+    {
+     "p": "Aunque se trata de un precepto muy claro, hay situaciones que pueden darle a los magi una defensa válida cuando se encuentran ante esta acusación."
+    },
+    {
+     "caja": "Amici",
+     "p": [
+      "La mayoría de los magi no tiene ningún contacto con su familia mundana, y muchos solo conservan débiles vínculos sentimentales con sus parentes y hermanos de linaje. Como respuesta, los magi suelen desarrollar sólidas amistades con otros magi, por lo general sodales de alianza. Aquellos magi que son especialmente íntimos realizan un juramento de amistad, pasando a llamarse entre ellos amicus (amigo). En la sociedad Hermética esto conlleva la obligación moral (que no legal) de apoyar al otro. Este vínculo suele ser más confiable que los lazos del linaje o de la Casa. Si se ve en la necesidad de vengar a un amicus, el magus no está obligado a infringir la ley ni tiene que hacer ningún tipo de demostración que arroje su vida por la borda, si bien el deber de venganza no expira nunca: la deuda puede saldarse transcurridas varias décadas. Antes de declarar una Guerra de Magi, un magus sensato tiene que considerar quiénes son los amici del magus y cuán cercanos están a sus parentes, filii o compañeros mistéricos. En algunos Tribunales se han dado prolongadas contiendas por no tener en cuenta estos aspectos."
+     ]
+    },
+    {
+     "p": "Si el otro magus estaba realizando o preparando un acto que amenazaba seriamente la vida, magia o alianza de otro, uno se puede acoger a la pérdida de inmunidad. Para ello, el acusado tiene que convencer al Tribunal. Si hay alguna justificación, pero no es lo suficientemente válida como para declarar una sentencia absolutoria, lo normal es que el Quaesitor Presidente dictamine su castigo en función a dicha diferencia."
+    },
+    {
+     "p": "Un magus que asesina a otro (salvo en el caso de una Guerra o Marcha de Magi), siempre tiene que comparecer ante un Tribunal para someterse a su juicio. En algunos casos no será más que una formalidad, pero así se garantiza que todo el Tribunal esté plenamente informado e involucrado en estos procesos."
+    },
+    {
+     "p": "Por una de las primeras resoluciones del Primer Tribunal, el estar dentro del sanctum de otro implica la pérdida automática de inmunidad con respecto al dueño del sanctum. En este caso, el propietario del sanctum puede llevar a cabo, amparado por la ley, cualquier agresión letal y, por lo general, cualquier tipo de agresión como respuesta por parte del intruso es considerada ilegal."
+    },
+    {
+     "p": "Los hechizos menores o los pequeños ataques físicos hacia el intruso no pueden justificar una respuesta letal por parte de este. No obstante, lanzar magia humillante sobre otros magi o agredirlos físicamente es claramente una provocación, por lo que tiende a mitigar el castigo ante posibles respuestas."
+    },
+    {
+     "p": "En el caso de que un intercambio de agresiones se convierta en algo letal, el Tribunal lo juzgará atendiendo a los detalles."
+    },
+    {
+     "p": "884 d.C., Tribunal Romano Gravis de la Casa Flambeau fue acusado de asesinar a Talus de la Casa Merinita. Gravis se acogió a la pérdida de inmunidad, alegando que Talus le había lanzado un hechizo. Talus, que era famoso por sus bromas pesadas, había lanzado un hechizo para que la voz de Gravis sonara como la de una niña pequeña, para gran regocijo de todos los presentes. Gravis respondió con una Bola de Fuego Infernal, que calcinó a Talus. Como claramente el hechizo de Talus no suponía una amenaza para la vida o la magia de Gravis, el Tribunal lo declaró culpable, pero debido a que se trataba de una provocación clara, se abstuvo de llamar sobre él una Marcha de Magi. Gravis fue castigado con la muerte de su familiar."
+    },
+    {
+     "p": "891 d.C., Tribunal Romano Dominicus de la Casa Jerbiton fue acusado del asesinato de Gravis de la Casa Flambeau. Dominicus se acogió a la pérdida de inmunidad. Gravis le había lanzado una Bola de Fuego Infernal después de una “acalorada” discusión del consejo. Los testigos declararon que Gravis atacó primero, respondiendo solo a provocaciones verbales. Aunque consiguió penetrar su Parma, Dominicus apenas resultó herido y respondió con El Último Latido, matando a Gravis al instante. Un miembro de la alianza de Dominicus declaró que el mismo Dominicus, amicus de Talus, había ingerido una poderosa poción esa mañana. Esta poción hacía que su carne fuera inmune al fuego, y después tramó el enfrentamiento. Dominicus no negó nada de esto, pero seguía afirmando que Gravis había intentado matarlo, renunciando pues a su inmunidad. El Quaesitor Presidente declaró que la intención de Dominicus no eximía la acción de Gravis, por lo que fue absuelto. Sin embargo, después fue declarado culpable por haber violado los estatutos de la alianza, y Dominicus fue exiliado del Tribunal."
+    },
+    {
+     "c": "Guerra de Magi"
+    },
+    {
+     "p": "“Por la presente entiendo que una Guerra de Magi es un conflicto abierto entre dos magi que pueden matarse entre ellos sin romper este juramento, por lo que si fuera muerto en una Guerra de Magi, ningún castigo deberá recaer sobre aquel que me haya matado”."
+    },
+    {
+     "p": "Mediante pago, un Boina Roja puede asegurar que la declaración de guerra se entrega en el momento oportuno, informando después al remitente de que la entrega se ha realizado con éxito. Este Boina Roja también actúa como testigo legal de la declaración. Así se consigue que los magi hostiles no se enfrenten antes de tiempo y se asegura que no haya discusiones sobre la legalidad de la declaración. Este procedimiento no se considera una interpretación fundamental del Código, por lo que puede que en algunos Tribunales existan protocolos más elaborados."
+    },
+    {
+     "p": "La interpretación principal es que el destinatario de la declaración tiene un mes lunar para prepararse, y luego la guerra continúa durante otro mes lunar. Durante una Guerra de Magi, ambas partes pueden atentar contra la vida y propiedades del otro sin temor a ser procesados. Sin embargo, todavía se les puede responsabilizar de cualquier daño colateral; legalmente, un magus no puede atacar las propiedades que el oponente comparta en una alianza, tales como edificios, libros y fuentes de vis."
+    },
+    {
+     "p": "Si un combatiente pone en peligro las posesiones o las vidas de otros magi, pierde su inmunidad con respecto a esos magi. Muchos sodales de alianza se darán bastante prisa a la hora de aprovechar semejante oportunidad."
+    },
+    {
+     "p": "Los combatientes pueden entrar con total libertad en el sanctum de su oponente y destruir lo que guarda. Cualquier posesión compartida almacenada allí durante una Guerra de Magi se considera perdida. Sin embargo, la destrucción de todo el edificio dará buenos argumentos para reclamar la pérdida de inmunidad."
+    },
+    {
+     "p": "La inmunidad jurídica total de los cargos por el asesinato prohíbe cualquier tipo de represalia. También prohíbe que otros magi persigan al que salga con vida por haber cometido un asesinato. Ya que esta inmunidad está garantizada en todas las Guerras de Magi, los magi no pueden ser procesados por declarar una Guerra de Magi."
+    },
+    {
+     "p": "Sin embargo, hubo un caso extremo en el que esto llegó a cuestionarse. El Tribunal del Rin acusó al magus Hernis de poner en peligro a la Orden por el uso excesivo e injustificado de la Guerra de Magi. Mediante el uso calculado de la Guerra de Magi, quería conseguir la dominación política del Tribunal mediante el miedo. El Quaesitor Presidente declaró que si las acciones de Hernis habían puesto en peligro a la Orden, no podría estar bajo la inmunidad de la Guerra de Magi. Efectivamente, el Tribunal encontró culpable a Hernis por ponerla en peligro."
+    },
+    {
+     "p": "Hernis se negó a cooperar con el Tribunal, por lo que no les dejó ninguna otra alternativa. Un grupo de poderosos magi abatió a Hernis; dos de ellos fueron asesinados en el proceso. Este caso sigue siendo tratado como algo excepcional."
+    },
+    {
+     "p": "898 d.C., Tribunal normando Dominicus de la Casa Jerbiton fue acusado de buscar venganza después de que un amicus suyo fuera asesinado en una Guerra de Magi, al declarar otra Guerra de Magi al que salió victorioso de aquella. Dominicus declaró que los cargos no eran válidos, ya que al estar buscando venganza con su propia Guerra de Magi, el Código le protegía de tales cargos. El Quaesitor Presidente subrayó que el Fundador Flambeau propuso esta disposición del Código con el propósito expreso de buscar venganza; por lo tanto, la defensa era sólida. Una vez dicho esto, el Tribunal lo absolvió."
+    },
+    {
+     "c": "Acatar las decisiones de un Tribunal"
+    },
+    {
+     "p": "“Acataré las decisiones tomadas por una votación justa en el Tribunal”."
+    },
+    {
+     "p": "Los magi están obligados a acatar las resoluciones de los Tribunales. Las sentencias de los Tribunales regionales solo tienen aplicación para sus residentes y visitantes. Es decir, las resoluciones de un Tribunal pueden aplicarse sobre un no residente en el caso de que este se encuentre en la jurisdicción territorial de dicho Tribunal. Las decisiones del Primer y el Gran Tribunal son aplicables en cualquier Tribunal. Además, un Tribunal regional nunca puede contradecir las resoluciones tomadas por el Primer y el Gran Tribunal."
+    },
+    {
+     "p": "Los Conservadores sostienen que incluso las resoluciones del Gran Tribunal no pueden entrar en conflicto directo con el Juramento Hermético o las sentencias del Primer Tribunal. Por ejemplo, el Gran Tribunal no puede prohibir las Guerras de Magi, restringir o ampliar los derechos de voto, ni exigir vis o requerir servicios que repercutan en el estudio de la magia (a menos que sean parte de un castigo)."
+    },
+    {
+     "p": "Sin embargo, los Tribunales regionales o el Gran Tribunal pueden crear otras disposiciones, como restringir la producción mágica de plata o regular el número de sancta oficiales que puede tener un magus. Por lo general, el Gran Tribunal no pretende definir todos los aspectos de la vida Hermética. Los Tribunales locales tienen un gran control sobre los detalles importantes, como los derechos de propiedad y herencia."
+    },
+    {
+     "p": "También tienen bastantes libertades a la hora de interpretar las sentencias del Gran Tribunal. El Quaesitor Presidente solo ejercerá su derecho a veto (ver más abajo) si el Tribunal entra en conflicto de forma clara e inequívoca con cualquier interpretación razonable de las cláusulas del Juramento, del Primer Tribunal o del Gran Tribunal. Debido a estas resoluciones locales existen grandes diferencias entre Tribunales."
+    },
+    {
+     "p": "Los Tribunales regionales pueden revisar o revocar sus propias resoluciones según deseen. Sin embargo, la mayoría son esencialmente Conservadores, por lo que necesitan buenas razones para crear nuevas resoluciones que contradigan claramente las decisiones anteriores. Los Tribunales que regularmente dictan sentencias contradictorias son objeto de burla por parte de los Tribunales vecinos y amonestados por su Quaesitor Presidente. Sin embargo, es de esperar que se produzcan cambios ocasionales en las resoluciones locales."
+    },
+    {
+     "p": "Todas las decisiones deberían estar relacionadas en cierto modo con alguna cláusula del Juramento; en esencia, toda decisión debería ser simplemente una aclaración, ampliación o adorno del Juramento. El Código Periférico está constituido por todas las resoluciones tomadas en los Tribunales (ver página 61)."
+    },
+    {
+     "caja": "Vagabundos",
+     "p": [
+      "Aparte de la presión social y las amenazas de Guerras de Magi, el único poder que respalda la autoridad de un Primus es la potestad de expulsar a los miembros de sus Casas. Por una resolución del Primer Tribunal, los magi tienen la obligación legal de pertenecer a una Casa. Por lo tanto, la vagancia de Casa puede conducir a una Marcha de Magi. Para evitar que los Primi se conviertan en tiranos, legalmente está permitido cambiar de Casa, aunque no está garantizado. La mayoría de los magi están muy orgullosos de sus Casas y solo se les pasará por la cabeza el abandonarlas ante las circunstancias más extremas. Individualmente, las Casas tienen diferentes expectativas acerca de lo exigente que debe ser un Primus. El Primus no se tendrá que enfrentar a una deserción en masa a menos que dichas expectativas se vean claramente superadas. Los magi a los que se echa o los que renuncian a la afiliación de su Casa, tienen un año para conseguir afiliarse a otra. Después de este periodo pueden ser acusados de vagancia. Esto es un delito menor, y el Quaesitor Presidente le exigirá que encuentre otra Casa antes del siguiente Tribunal. El incumplimiento de una sentencia de un Tribunal es un delito mayor y puede derivar en una Marcha de Magi. Los magi pueden ingresar en una nueva Casa a través de un patrocinador. Aunque los miembros de las Castas no pueden ofrecer dicho patrocinio, los demás sí. El Primus tiene reservado el derecho de admisión, aunque lo normal es que con encontrar un patrocinador sea suficiente para ganarse el ingreso. Si ninguna otra Casa les acepta, lo normal es que acaben en la Ex Miscellanea. En muchos Tribunales, simplemente dan por hecho que los vagabundos se unen a la Casa Ex Miscellanea si no consiguen encontrar alguna otra más decente en el periodo de un año. Los magi también pueden ser acusados de vagancia cuando no poseen un Tribunal de residencia o viven en un Tribunal sin cumplir con los requisitos de residencia. Cualquiera puede presentar un caso de vagancia ante el Tribunal."
+     ]
+    },
+    {
+     "c": "Derecho a Voto"
+    },
+    {
+     "p": "“Tendré un voto en el Tribunal y lo utilizaré con prudencia. Respetaré como iguales los votos de todos los demás en el Tribunal”."
+    },
+    {
+     "p": "Al principio solo había un Tribunal en la Orden, el ahora llamado Primer Tribunal. A medida que la Orden se expandió, quedó claro que hacían falta Tribunales regionales. En el año 773 aparecieron los Tribunales regionales, con un Gran Tribunal para garantizar la unidad general de la Orden. El término Tribunal, tal y como se utiliza en el Juramento, ahora se emplea tanto para referirse al Gran Tribunal como para cada uno de los Tribunales de residencia de los magi. Cada Tribunal regional tiene que ser reconocido oficialmente por el Gran Tribunal antes de ser considerado válido. Cada magus solo puede tener un Tribunal de residencia. El primer Tribunal de residencia de un magus es aquel en el que llevó a cabo su ceremonia de iniciación. Los magi pueden cambiar su residencia presentándose ante el Quaesitor Presidente de la región en la siguiente celebración del Tribunal. El Quaesitor Presidente tiene que asegurarse de que el magus vive allí realmente para aceptar su cambio de residencia. La mayoría de los Tribunales imponen algunos requisitos formales de residencia, que suelen ir destinados a regular la población Hermética; lo normal es que sea obligatorio formar parte de una alianza que esté censada en el Tribunal. Si no se forma parte de una alianza, el requisito clave para la mayoría de los Tribunales es el poder ser encontrado por los Mercere de la región. Si se tiene que hacer público un proceso contra el magus (ver más abajo), el Mercere debe ser capaz de entregar la notificación a tiempo para la reunión del Tribunal. Esta es una de las razones más importantes para conseguir que la residencia sea oficial. Los magi que andan entre Tribunales también tienen que poseer una residencia oficial. Es su responsabilidad mantener el contacto suficiente con los Mercere para asegurar su información sobre los cargos que puedan imputárseles. Las fronteras de los Tribunales son a menudo imprecisas. Por ejemplo, los magi de una alianza cerca de la frontera entre Inglaterra y Escocia podrían declararse tanto de Stonehenge como de Loch Leglean. La mayoría de los Quaesitores apoya esta laxitud y se opone a los intentos por definir las fronteras con exactitud."
+    },
+    {
+     "p": "Si un Tribunal tiene requisitos de residencia, un magus puede cometer un delito al ignorarlos; corresponde al Quaesitor Presidente decidir sobre el asunto. Los magi tienen siete años para cumplir con los requisitos o, de lo contrario, deberán unirse a otro Tribunal. Si no lo hacen, se les puede acusar de vagancia (ver más arriba)."
+    },
+    {
+     "p": "Esta cláusula garantiza el derecho a voto de todos los magi, conforme a su voluntad, en todos los asuntos llevados ante sus Tribunales de residencia y ante el Gran Tribunal. En ello está implícito el derecho a acudir, aunque el Praeco puede expulsar a aquellos que tengan un mal comportamiento. Teóricamente, todos los magi tienen derecho a asistir al Gran Tribunal, pero en la práctica prefieren delegar su voto mediante representación libre (ver el recuadro “Delegación del voto”). El viaje a Durenmar suele ser largo, y hay pocos magi que están interesados en acudir simplemente como observadores de las votaciones. Aunque los magi pueden pagar a un Boina Roja para que actúe como su representante directo, suele ser bastante caro. Si bien la sala del Tribunal de Durenmar solo tiene aforo para ciento veinte personas, en la práctica siempre hay sitio suficiente."
+    },
+    {
+     "p": "Esta cláusula también exige que los magi utilicen su voto con prudencia. Los Conservadores lo interpretan como el deber de votar estrictamente de acuerdo a una sentencia judicial honesta. Votar para condenar o absolver a un magus en contra de una sentencia obvia y perfectamente declarada es un delito mayor. Además, cualquiera que sea descubierto aceptando un soborno o negociando cualquier cosa por su voto, puede ser imputado. Sin embargo, el rigor con el que se aplica esta resolución varía notablemente."
+    },
+    {
+     "p": "La corrupción puede alcanzar incluso a los Tribunales más estrictos desde el punto de vista legal, pues al final los aliados tienden a votar por los suyos, y los enemigos acaban por votar en contra de aquellos. Hay que tener también en cuenta la fuerza de la acusación y la defensa. Si un magus es incapaz de sacar adelante una defensa remotamente razonable, incluso sus aliados más allegados se verán incapaces de votar para absolverlo. Por otro lado, si la defensa puede argumentar en cierto modo su alegato, votar para su absolución no supondrá ningún problema."
+    },
+    {
+     "p": "Los magi pueden abstenerse si lo desean, y pueden negociar su voto siempre y cuando no lo hagan en casos penales."
+    },
+    {
+     "caja": "Delegación del voto",
+     "p": [
+      "El derecho a voto de los magi se conserva incluso sin que tengan que estar presentes. Un magus puede ceder su sigil a otro que se comprometa a actuar como su representante y que vaya a asistir a una votación. Para que sea legal, el apoderado tiene que emitir su voto conforme a la voluntad del propietario. Esto se hace principalmente de dos formas.",
+      "La primera es mediante la representación dirigida. El dueño del sigil redacta una serie de instrucciones para la votación. A la mayoría de los magi les parece aburrido e incluso un poco humillante ejercer así de apoderados. Por lo general, se suele pagar a los Boinas Rojas para que actúen como apoderados dirigidos.",
+      "La segunda es mediante la representación libre. El dueño del sigil declara, según su voluntad, que su voto sea emitido junto con el del apoderado. A los magi les suele agradar actuar como representantes libres. Alternativamente, la representación puede ser una mezcla entre la representación dirigida y libre. Muchos magi aceptan actuar como representantes teniendo una o dos directrices y pudiendo votar libremente en las demás.",
+      "Después del Tribunal, el apoderado está obligado a informar al propietario del sigil de cómo lo utilizó. Si actuó como representante dirigido, el uso tiene que coincidir con las instrucciones dadas (no seguirlas se considera un delito mayor). Hay que tener en cuenta que si actuó como representante libre, el propietario podrá renegar de ellas si no está de acuerdo con alguna de las decisiones tomadas por el apoderado. Esto despoja al propietario de las responsabilidades legales del voto, pero es muy ofensivo para el apoderado.",
+      "La práctica que tienen los Tremere de quedarse con los sigils de sus filii funciona como una representación libre. Por lo tanto, atendiendo al Derecho Hermético, la decisión tomada por un magus Tremere para que su parens (o quien sea) actúe como su representante, es totalmente legal. En principio, los magi Tremere pueden exigir que su sigil les sea devuelto en cualquier momento. Sin embargo, ser miembro de la Casa Tremere no es un derecho hermético, por lo que los líderes de la Casa pueden expulsar a cualquiera de sus miembros por cualquier razón. Por lo tanto, aquellos magi Tremere que exigen que les sea devuelto su sigil, acaban abandonando la Casa.",
+      "Por supuesto, un magus solo puede delegar su voto para que sea utilizado en el Tribunal en el que reside o en el Gran Tribunal. Esto se aplica igualmente a los magi Tremere.",
+      "773 d.C., Durenmar Tremere el Fundador fue acusado de no respetar los votos de los demás al exigir el control de los sigils de sus filii. En su defensa, los filii de Tremere declararon que, por respeto hacia su parens, habían elegido que este actuara como su representante, y que estaban en su derecho de hacerlo. Aunque el Tribunal falló a favor de Tremere, reiteró que los magi Tremere seguían teniendo el derecho de reclamar sus sigils en cualquier momento. Tremere agregó que los miembros de su Casa respetaban a sus parentes, por lo que ningún miembro que fuera digno de serlo tendría la necesidad de reclamar su sigil antes de que fuera la voluntad de su parens."
+     ]
+    },
+    {
+     "caja": "La corrupción del Rin",
+     "p": [
+      "En los albores de la historia de la Orden, los magi del Tribunal del Rin comenzaron a pervertir la intención de la delegación del voto para conseguir muchos votos. Mediante acuerdo, un magus anciano podía delegar su derecho a voto a otro siempre que no fuera a estar presente en el Tribunal y le permitiera al apoderado transferir esos derechos como quisiera. Cuando el magus anciano pasaba al Crepúsculo Final o desaparecía de alguna otra forma, ni se informaba ni se reconocía su muerte. De esta forma, los votos adicionales comenzaron a acumularse entre las filas de los magi más antiguos del Rin.",
+      "Cuando esta práctica llegó a los oídos de los Quaesitores de la región, los magi ancianos del Rin ya habían tomado una ventaja significativa. También se habían asegurado el apoyo de los magi más jóvenes, ofreciéndoles uno o varios de estos votos. Inicialmente, los Quaesitores presentaron cargos de vagancia contra los sigils fantasma (como los llamaron). Los sigils fantasma no podían ni defender su caso ni designar legalmente a un defensor. Su incapacidad para defender el caso fue una clara evidencia para la acusación. Sin embargo, el Tribunal del Rin votó absolverlos de todas formas. Los principales acusadores se enfrentaron a una considerable hostilidad y varios de ellos fueron expulsados del Tribunal bajo amenazas de Guerras de Magi.",
+      "El Consejo de Magvillus juzgó que a esas alturas no era posible terminar con dicha práctica a nivel regional: era necesario el Gran Tribunal. En aquel momento, el Rin todavía se consideraba el corazón de la Orden. Si los Quaesitores forzaban la convocatoria del Gran Tribunal se podían enfrentar a una posible derrota, que podía concluir con la legalización de dicha práctica en toda la Orden.",
+      "El Consejo de Magvillus decidió contener el problema. En la actualidad, los Quaesitores Presidentes están muy alerta. Si un Quaesitor Presidente sospecha que un sigil puede pertenecer a un magus fallecido, acude a interrogar al representante. Si el Quaesitor Presidente no queda satisfecho en la entrevista, declara al magus ausente como no residente. Si el magus en cuestión está vivo, tendrá que probarlo acudiendo personalmente en el siguiente encuentro para demostrarlo.",
+      "Teóricamente, puede darse el caso de que un magus que lleve sin asistir a un Tribunal durante mucho tiempo, y en previsión de esto haya designado a un representante en su nombre, sea declarado no residente por el Quaesitor Presidente. En tal situación, el magus tendrá un poderoso argumento para reclamar que el Quaesitor Presidente ha cometido un delito mayor al privarle de su derecho a voto. Los Quaesitores son muy conscientes de ello, y tienen mucho cuidado a la hora de declarar como no residentes a los magi.",
+      "Muchos Quaesitores creen que con el tiempo el Tribunal del Rin entrará en razón; ya no cuenta con el respeto que antaño tuvo en el resto de la Orden. Sin embargo, el Consejo de Magvillus está esperando a que un número considerable de magi del Rin se oponga públicamente a la práctica corrupta de la votación. Si la mayoría de los magi del Rin están satisfechos con el statu quo, el Consejo de Magvillus lo dejará estar. Sin embargo, si el Consejo intuyera que son una mayoría los que desean librarse de la corrupción, los Quaesitores actuarán con rapidez. Por lo tanto, la perpetuación de la corrupción del Rin depende de la aceptación por su parte de la mayoría de los magi de ese Tribunal."
+     ]
+    },
+    {
+     "c": "Comprometer la Seguridad"
+    },
+    {
+     "p": "“No pondré en peligro a la Orden a causa de mis actos”. Esta es la cláusula más importante. Cualquier acto que ponga en riesgo la paz y la seguridad de los demás magi puede ser utilizado para justificar una acusación. Por lo general, esta cláusula está considerada como la más importante, por lo que en casos extremos se puede utilizar para replicar de forma justificada otras cláusulas. Sin embargo, lo normal es que esta decisión se lleve a cabo en el Tribunal, donde el Quaesitor Presidente podrá vetar cualquier abuso de este principio. Para su defensa, los acusados pueden alegar que el peligro fue algo trivial o que solo les afectó de forma personal. Por su lado, los acusadores tienen que demostrar que se puso en peligro a otros magi, no solo a los acusados. Para el acusado, sirven de atenuantes tanto la intencionalidad, como si hubo o no negligencia, así como su nivel de imprudencia. Si es declarado culpable, el castigo tendrá en cuenta tanto la culpabilidad del acusado como el grado de peligrosidad de sus actos."
+    },
+    {
+     "c": "Relaciones Mundanas"
+    },
+    {
+     "p": "“Tampoco me inmiscuiré en los asuntos mundanos para así traer la ruina a mis sodales”."
+    },
+    {
+     "p": "La mayoría de los Fundadores quiso evitar los conflictos mundanos. Por lo tanto, los magi tienen prohibido participar de forma significativa en la política mundana, tanto de la nobleza como de la Iglesia."
+    },
+    {
+     "p": "En particular, los magi deben evitar apoyar una facción de mundanos en contra de otra. Sería probable que con apoyos de este tipo el otro bando se animase a buscar ayudas similares, y si dichas solicitudes de ayuda se denegaran, podrían dar lugar a hostilidades, haciendo que los magi se vieran obligados a defenderse y por tanto a participar en una guerra mundana. La magia Hermética no es el único tipo de magia de la Europa Mítica, por lo que incluso la ayuda mejor disimulada puede ser descubierta."
+    },
+    {
+     "p": "Independientemente de la capacidad de la Orden para defenderse, la mayoría de los magi prefiere dedicarse tranquilamente a sus Artes, y no gobernar reinos o verse involucrados en guerras sin fin. La Orden quiere mantener una estricta neutralidad con respecto a la política mundana, y todo acto que socave esto podrá ser considerado un delito."
+    },
+    {
+     "p": "No obstante, pueden estallar conflictos entre un magus y un noble o clérigo en particular. Mientras que el magus no se alíe con los rivales de su enemigo, no estará violando esta cláusula. Sin embargo, aún podrá ser acusado de poner en peligro a la Orden si sus acciones provocan que la cólera de los mundanos recaiga sobre otros magi."
+    },
+    {
+     "p": "Se discute mucho sobre esta cláusula, tanto dentro de la Orden como en la Casa Guernicus. En algunos Tribunales es prácticamente ignorada, y es en este punto donde se produce gran parte del desacuerdo que hay entre Conservadores y Progresistas. Los Progresistas sostienen que la cláusula es de hecho inaplicable y que debería reformularse para adaptarse a los tiempos que corren. Según ellos, se debe establecer una nueva cláusula que castigue los abusos y legalice las actividades lícitas y beneficiosas, dos extremos que en la actualidad son ignorados. Por supuesto, los Conservadores no están de acuerdo."
+    },
+    {
+     "c": "Tratar con Demonios"
+    },
+    {
+     "p": "“No negociaré con demonios, no sea que ponga en peligro mi alma, así como las almas de mis sodales”."
+    },
+    {
+     "p": "Esta cláusula es la que más estrictamente se respeta de todos los delitos mayores. Los magi tienen absolutamente prohibido tratar a sabiendas con agentes infernales."
+    },
+    {
+     "p": "Lo infernal está considerado como la mayor amenaza para la seguridad de la Orden. Incluso los acuerdos aparentemente más benignos acabarán casi con total seguridad en una Marcha de Magi. La única defensa posible es el no saber que la criatura era en realidad un demonio. Incluso el acuerdo con un demonio que evite el contacto mutuo es castigado con una Marcha de Magi. Si un magus se encuentra con un demonio y es conocedor de su naturaleza, no debería estar de acuerdo con él en nada. En general y llegado a ese punto, su única opción legal es defenderse del mismo o huir."
+    },
+    {
+     "p": "Perseguir demonios con la intención de matarlos suele ser legal, a menos que como consecuencia los demonios centren su atención en la Orden. Esto podría acabar con cargos por comprometer la seguridad de la Orden."
+    },
+    {
+     "p": "Los demonios inteligentes y ladinos pueden llegar a atacar a unos magi para poner en aprietos a otros, que son sus verdaderos enemigos. En tales casos, los magi que comenzaron el conflicto pueden ser castigados de acuerdo al daño sufrido por los terceros."
+    },
+    {
+     "p": "Los demonios que ya han intentado corromper a los magi o que los han atacado se consideran enemigos de la Orden. Si un magus puede demostrar esto, tendrá una defensa válida contra las acusaciones de haber comprometido la seguridad de la Orden."
+    },
+    {
+     "p": "Muchos magi son de la opinión de que todos los demonios son un peligro para la Orden, puesto que los demonios son los enemigos de la humanidad y los magi forman parte de ella. Sin embargo, hay otros que consideran que si la Orden declarase como enemigos a todos los demonios, podría suponer una provocación para el Infierno, que podría empezar a dirigir sus esfuerzos contra ella. En algunos Tribunales los cazadores de demonios son considerados como valerosos héroes defensores de la tierra, pero en otros son vistos como aventureros insensatos que solo causan problemas."
+    },
+    {
+     "p": "1151 d.C., Tribunal del Rin Como consecuencia de sus actividades, Rudophus de Durenmar, atrajo la atención de un poderoso demonio. A pesar de que intentó durante más de una década acabar con él, no lo consiguió. El demonio empezó a atacar de forma metódica a los Boinas Rojas del Tribunal. Los Mercere más ancianos presentaron una demanda contra Rudophus por poner en peligro a la Orden. El Tribunal condenó a Rudophus y le obligó a proporcionar a la Casa Mercere algunos medios mágicos para que pudieran protegerse de los ataques del demonio."
+    },
+    {
+     "c": "Molestar a las Hadas"
+    },
+    {
+     "p": "“No perturbaré a las hadas, no sea que su venganza afecte a mis sodales”."
+    },
+    {
+     "p": "La acusación tiene que demostrar que un magus o alianza ha puesto en peligro a otros magi por su interacción con las hadas. Un ataque a una tercera persona es una evidencia de esto. Sin uno de estos ataques, la acusación tendría que demostrar que era probable que se produjera."
+    },
+    {
+     "p": "El término “molestar” sugiere que el conflicto tiene que ser provocado por el acusado de forma premeditada. Si el magus implicado actuó de forma razonable y en defensa de su vida y posesiones, tendrá una defensa válida."
+    },
+    {
+     "p": "1172 d.C., Tribunal normando Guardinia de Merinita acusó a Berenguer de Tytalus de molestar a las hadas. En su defensa, Berenguer alegó que las hadas habían secuestrado a su aprendiz y, por lo tanto, estaba en su derecho de adoptar medidas para recuperarlo. El Tribunal apoyó la defensa de Berenguer, pero recibió una amonestación del Praeco por lo implacable que había sido en el rescate."
+    },
+    {
+     "c": "Espionaje"
+    },
+    {
+     "p": "“No utilizaré la magia para espiar a los miembros de la Orden de Hermes, ni para indagar en sus asuntos”."
+    },
+    {
+     "p": "Verditius hizo hincapié en esta cláusula para proteger los secretos mágicos de su tradición. Por tanto, y dentro de este precepto, intentar descubrir secretos mágicos mediante magia es el delito más grave. Sin embargo, utilizar cualquier tipo de magia (no solo hechizos de Intellego) para espiar o para contribuir al espionaje de los asuntos legítimos de un magus también se considera un delito. Como siempre, el castigo va en función del daño causado o que se intentaba causar."
+    },
+    {
+     "p": "La cuestión está en los “asuntos legítimos”. Muchas alianzas tienen hechizos y objetos diseñados específicamente para revelar los intentos de espionaje. Esta magia está reconocida como lícita. Hipotéticamente, dicha magia podría revelar actividades legítimas. Como por ejemplo, el uso de un hechizo de espionaje por parte de un visitante para comunicarse inocentemente con su alianza. Sin embargo, utilizar dicha magia en la alianza de otro y luego quejarse si esta es detectada será visto como algo mezquino y un abuso de la hospitalidad, y es poco probable que reciba ningún apoyo."
+    },
+    {
+     "p": "Es improbable que los magi consigan ganar aquellos casos en los que hayan sido descubiertos en alianzas ajenas estando invisibles o transformados. En general, dentro del recinto de su alianza, los magi tienen la libertad de protegerse de cualquier forma que sea razonable. Los hechizos como Revelar el Ojo Invisible, Visión de la Verdadera Forma, y aquellos que detectan la invisibilidad, son considerados como razonables. Sin embargo, el propósito principal de esta magia debe ser la de revelar el espionaje mágico. Los que visiten una alianza seguirán conservando su derecho a la intimidad, y ningún efecto puede comprometerla, ni de forma significativa, ni de forma deliberada. Estos principios pueden aplicarse fuera del recinto de las alianzas, pero con menos certeza acerca de su legalidad Hermética."
+    },
+    {
+     "p": "Cuando se utilizan hechizos de espionaje en la sociedad mundana, los magi más cautelosos suelen lanzarlos sin penetración (ver el recuadro “Lanzamiento Exánime”, página 77). De esta forma, aunque un magus sea cogido de forma accidental dentro del objetivo, se respetará su privacidad. Sin embargo, esto no es del todo seguro. Los Boinas Rojas no tienen Resistencia Mágica y disfrutan de la plena protección del Código. De hecho, la privacidad de los Boinas Rojas es algo particularmente delicado, ya que suelen conocer bastantes secretos de otros magi. Si un Boina Roja fuera afectado por un hechizo de espionaje, el Tribunal siempre presupondrá que hubo intencionalidad, por lo que el lanzador tendrá que convencerlos de lo contrario. Aun habiendo sido sin querer, si se desvelan algunos secretos, habrá sanción por los daños. Si no hubo intención, o no fue revelado ningún secreto, el caso será trivial."
+    },
+    {
+     "caja": "Derechos de sangre",
+     "p": [
+      "Hace siete años, una joven maga dio a luz a un niño con El Don. A medida que el niño crecía, la maga estudiaba diligentemente sus Artes, preparándose para el aprendizaje del pequeño. A los seis años, el niño hablaba latín como si fuera su lengua materna y ya conocía las letras. En la alianza todos sabían que la maga tenía prevista su iniciación en la estación estival. Sin embargo, una semana antes del equinoccio de primavera, un magus visitó la alianza y mediante una oferta formal, reclamó al niño para su iniciación Hermética. La maga se negó a darle a su hijo y lo escondió en el sanctum. El magus acusó a la maga de haberle privado de su propiedad mágica. La acusación era sencilla y sólida. La maga aún no había empezado la iniciación Hermética de su hijo, por lo que el muchacho aún no había sido reclamado. Aunque el caso de la defensa contara con una gran carga sentimental, ¿sobre qué base jurídica se sustentaban sus argumentos? La interpretación normal de la ley impugna de forma clara que los niños con El Don no declarados pueden ser reclamados. La defensa podría apelar directamente y de forma emotiva al sentido de la justicia del Tribunal. Podría argumentar que la reclamación de la maga hacia el muchacho era inherente a su maternidad, y que dicha cuestión aún no había sido tratada por ninguna resolución anterior referida a los aprendices. De esta forma, la sentencia absolutoria no podría entrar en conflicto con ninguna resolución de mayor rango. Su demora en la iniciación del niño era simplemente una cuestión de edad. Tenía toda la intención de tomar adecuadamente al niño como aprendiz y de que el Tribunal reconociera sus derechos de sangre mediante una nueva resolución (una que la defendiera). El Quaesitor Presidente tendría que estar de acuerdo con que la sentencia absolutoria quedara en manos del Tribunal; la decisión quedaría enteramente a discreción de los magi del Tribunal. Esta situación podría plantear un interesante dilema moral para los personajes jugadores (si es que son dados a dilemas morales). La maga podría pertenecer a una alianza que les fuera hostil y el aspirante a maestro podría ser miembro de una alianza amiga. En este escenario, los personajes jugadores podrían contar con los votos decisivos."
+     ]
+    },
+    {
+     "c": "Aprendices"
+    },
+    {
+     "p": "“Enseñaré a aprendices que jurarán este Código, y si alguno de ellos se volviera en contra de la Orden y de mis sodales, seré el primero en abatirle y llevarle ante la justicia. Ninguno de mis aprendices podrá ser llamado magus hasta que no haya jurado este Código primero”."
+    },
+    {
+     "p": "Para reclamar oficialmente un aprendiz, los magi tienen que iniciarlos en la magia Hermética. En ese momento comienza el aprendizaje del niño y tiene derecho a una estación de formación al año. Ver ArM5 para más detalles."
+    },
+    {
+     "p": "En la mayoría de los Tribunales, tener a un niño con El Don como un mero ayudante de laboratorio se considera un delito menor. Con el fin de proteger el futuro de la Orden, cualquier niño con El Don que no ha sido reclamado, puede ser tomado por el primer magus que haga un ofrecimiento de manera formal y ante testigos de enseñarle las Artes Herméticas. El nuevo maestro está legalmente obligado a llevarse al niño a su sanctum en un tiempo razonable y empezar con la iniciación Hermética tan pronto como le sea posible. Se puede realizar algo parecido si un maestro descuida la formación de su aprendiz. En este caso, en lugar de iniciar al aprendiz, se le dedicará cuanto antes una estación para su formación."
+    },
+    {
+     "p": "Los aprendices instruidos desde niños pasan quince años o más siendo propiedad de sus maestros hasta que superan su Desafío y se unen a la Orden en una ceremonia oficial. Este no es el caso de los hechiceros que tratan de unirse a la Orden siendo adultos. Una persona con El Don que ya ha desarrollado un poder mágico significativo no puede iniciarse en la magia Hermética de la forma habitual. De todas formas, y aunque se pudieran desarrollar rituales de iniciación que les permitiera a estos hechiceros ser Herméticos, no serían adecuados para el aprendizaje y se les tendría que ofrecer la membresía directamente. Los hechiceros no Herméticos no tienen que superar ningún Desafío para ser reconocidos como magi, solamente tienen que pronunciar el Juramento (después de haber sido invitados). Tienen un año para encontrar un patrocinador y lograr ser miembros de una Casa, evitando así los posibles cargos de vagancia (ver más arriba). Sin embargo, algunos Tribunales asumirán directamente su pertenencia a la Casa Ex Miscellanea."
+    },
+    {
+     "p": "Una vez pronunciado el Juramento Hermético, es legal que el hechicero aprenda la Parma: lo normal es que se la enseñe su patrocinador. Este patrocinador se convierte entonces en su parens Hermético, con todas las responsabilidades y beneficios que lleva asociado (es decir, sus derechos de herencia)."
+    },
+    {
+     "p": "Como no hace falta cumplir con ningún requisito para ser miembro de la Casa Ex Miscellanea, estos magi suelen ingresar en ella; la Casa Ex Miscellanea acepta de buena gana hechiceros que no pueden aprender magia Hermética."
+    },
+    {
+     "c": "Deberes del Parens"
+    },
+    {
+     "p": "“[…] y si alguno de ellos se volviera en contra de la Orden y de mis sodales, seré el primero en abatirle y llevarle ante la justicia”."
+    },
+    {
+     "p": "El Juramento exige que el parens sea el primero en atacar al magus expulsado. Si el parens ha muerto o ha sufrido su Crepúsculo Final, su heredero adquiere sus obligaciones. Normalmente es el filius más antiguo del parens. Si no hay ningún filius, los deberes pasan al magus que sea su pariente más cercano. En última instancia, si ya no queda ningún pariente, el Primus de la Casa será el responsable."
+    },
+    {
+     "p": "En realidad, el trazado exacto de la línea de sucesión es competencia de los Tribunales regionales. Muchos permiten que las alianzas reciban la herencia. Sin embargo, no suele ser normal que los herederos acaben con el expulsado, sino que sea otro magus el que acabe con él. Esto es motivo más que suficiente como para que los herederos puedan ser procesados, pues el que ha acabado con el expulsado puede culparlos de no haber cumplido con su deber legítimo (que es matarlo) y resolver el caso mediante la adquisición de los derechos de herencia. En 1220, esta convención está tan establecida que normalmente nadie se molesta con formalidad legal alguna. El heredero también hereda cualquier deuda que tenga el expulsado. Por lo que si el Quaesitor Presidente decide compensar los daños ocasionados por el expulsado a la víctima, el heredero tendrá pagar la deuda contraída."
+    },
+    {
+     "c": "Derechos y Deberes Bonisagi"
+    },
+    {
+     "p": "“Aumentaré el conocimiento de la Orden y compartiré con sus miembros todo aquello que encuentre en mi búsqueda de la sabiduría y el poder”."
+    },
+    {
+     "p": "Jurado por los miembros de la Casa Bonisagus, esta cláusula exige que los miembros de la Casa pongan a disposición de todos los descubrimientos que hayan concluido. Esto también es aplicable a todos los Textos de Laboratorio y libros en general. El magus está obligado a facilitar estos textos a todos los que los soliciten. Los Textos de Laboratorio no tienen por qué estar completamente traducidos, pudiendo estar cifrados con las abreviaturas del magus. Los magi que quieran copiar estos textos no tienen permitido llevárselos y tendrán que utilizar sus propios materiales. Las alianzas pueden cobrar al magus por la comida y el alojamiento mientras está copiando."
+    },
+    {
+     "p": "Para evitar estas solicitudes, los magi Bonisagi pueden enviar una copia a la biblioteca de Durenmar. Una vez está en la biblioteca, los Bonisagi pueden remitir a ella cualquier tipo de petición."
+    },
+    {
+     "p": "“Concederé a Bonisagus el derecho de tomar a mi aprendiz si lo encontrara necesario para sus estudios”. Esta cláusula la juran todos los magi que no pertenecen a la Casa Bonisagus. Se hace extensible como derecho a todos los miembros de la Casa Bonisagus, permitiendo a los magi Bonisagi conseguir los mejores aprendices."
+    },
+    {
+     "p": "Aunque sea legal, el Bonisagus que abuse de este derecho tendrá una mala reputación. Como la Guerra de Magi garantiza inmunidad total, los antiguos e indignados maestros bien podrían declarársela a dichos magi."
+    },
+    {
+     "p": "1172 d.C., Tribunal romano En los siete años desde el último Tribunal, Helvennia de Bonisagus, ejerció su derecho a reclamar el aprendiz de otro nada menos que ocho veces. Todos murieron en el periodo de un año. Argumentó que la naturaleza de su trabajo era inherentemente peligrosa, y que la pérdida de los aprendices, aunque lamentable, escapaba a su control. Aunque el Tribunal tenía pensado fallar a favor de los siete magi que declararon en su contra, el Quaesitor Presidente insistió en la legalidad de las acciones de Helvennia y fue absuelta. Aunque el Praeco escribió al Primus de la Casa Bonisagus con la petición del Tribunal de censurar a Helvennia, fue rechazada. Helvennia reclamó otro aprendiz al año siguiente. En la noche de la siguiente luna nueva, le fueron entregadas siete declaraciones de Guerra de Magi. A pesar de los intentos de mediación, ninguno de los siete accedió a retirar su declaración. Helvennia huyó para esconderse, pero fue encontrada y asesinada con la ayuda de su nuevo aprendiz."
+    },
+    {
+     "c": "Expulsión"
+    },
+    {
+     "p": "“Pido que si rompiera este juramento, sea expulsado de la Orden. Si soy expulsado de la Orden, pido a mis sodales que me den caza y acaben conmigo, para que así mi vida no continúe en la degradación y la infamia”."
+    },
+    {
+     "p": "Si se toma al pie de la letra, todas las condenas deberían acabar en una Marcha de Magi. En la realidad, el Quaesitor Presidente normalmente ofrece al magus un castigo más leve, aunque si finalmente rechaza dicha oferta, el magus acabará siendo expulsado."
+    },
+    {
+     "c": "Enemigos y Aliados"
+    },
+    {
+     "p": "“Los enemigos de la Orden son mis enemigos. Los amigos de la Orden son mis amigos. Los aliados de la Orden son mis aliados. Trabajemos como uno y crezcamos con salud y con fuerza”."
+    },
+    {
+     "p": "Los magi que ayuden o mantengan relaciones amigables con los enemigos de la Orden, podrán ser procesados. Del mismo modo podrán ser procesados los magi que ataquen a los amigos o aliados de la Orden. Sin embargo, la Orden tiene pocos enemigos oficialmente declarados, siendo la mayoría de ellos demonios o diabolistas. Solo los Tribunales pueden declarar como enemigos a individuos o grupos; los requisitos para pasar a ser amigo son algo más abiertos."
+    },
+    {
+     "p": "Aunque se puedan llevar a cabo acciones judiciales contra los que ataquen a los amigos y aliados de una alianza en particular, sería un caso difícil de llevar. Son pocas las acusaciones realizadas en virtud de esta cláusula."
+    }
+   ]
+  },
+  {
+   "id": "periferico",
+   "n": "El Código Periférico",
+   "pags": "61-62",
+   "bloques": [
+    {
+     "p": "El Juramento Hermético se aclara, adorna y amplía mediante las resoluciones de los Tribunales. En su conjunto, estas decisiones se conocen como el Código Periférico. En los Tribunales se dan dos tipos de resoluciones: casos y propuestas. Las resoluciones de los casos son el resultado de las condenas o absoluciones en los casos penales. Las resoluciones de las propuestas son simplemente sugerencias presentadas a debate donde el Tribunal decide si está, o no, de acuerdo con ellas."
+    },
+    {
+     "c": "Resoluciones de los Casos"
+    },
+    {
+     "p": "La acusación y la defensa suelen recurrir a resoluciones anteriores. Si un Tribunal ya votó a favor de condenar a un magus, en circunstancias similares se tiende a condenarlo una vez más. Para ello, la acusación trata de poner de relieve las similitudes, y la defensa hace lo mismo con las diferencias. Si la defensa puede encontrar un caso similar que acabó en absolución, también puede servirse del mismo. La mayoría de los Tribunales locales consideran sus propias resoluciones como si fueran de mayor rango que las de los demás Tribunales locales. De hecho, podría ser un grave error esgrimir un precepto de un Tribunal rival, ya que los magi provincianos podrían estar menos inclinados a votar de la misma forma."
+    },
+    {
+     "p": "Incluso aunque no haya una resolución o decisión previa del Código que pueda aplicarse, se puede llevar a cabo una acusación. El Tribunal escuchará las evidencias y discutirá si la acción debe ser declara ilegal o no. Si tiene éxito, este tipo de resolución alentará el enjuiciamiento por motivos similares."
+    },
+    {
+     "p": "Dado que los casos suelen depender tanto de la intención como de la sensatez, las resoluciones para los casos anteriores suelen ser de dudosa relevancia. Sin embargo, hay casos que se han establecido como principios legales ampliamente aceptados; muchos de ellos son llevados al Gran Tribunal."
+    },
+    {
+     "caja": "La legalidad del certamen",
+     "p": [
+      "En los primeros días de la Orden aún era fuerte la cultura de la desconfianza y la violencia. Muchos no toleraban que un magus menos poderoso pudiera desafiarlos. Solían rechazar la igualdad de la justicia de los Tribunales, declarando Guerras de Magi a sus oponentes. Estas batallas a veces derivaban en cruentas disputas entre grupos. Para Guernicus esto era de esperar, había nacido a partir de la falla sobre la que Flambeau tanto había insistido. Algunos filii de Guernicus especularon con la idea de que la situación se corregiera por sí sola; tras estos episodios sangrientos, los magi llegarían a comprender que las Guerras de Magi corrían el riesgo de convertirse en una espiral de asesinatos. Dicho riesgo disminuiría con el aumento de las relaciones sociales en las generaciones venideras.",
+      "Sin embargo, otros estaban consternados con la situación y buscaron una solución inmediata. Tremere y Bonisagus presentaron su ritual del certamen como una solución. Este duelo de magia permitía a los magi resolver sus disputas poniendo a prueba su poder mágico; a Guernicus esto le preocupaba. Aunque no puso objeciones para que el ritual tuviera algunas funcionalidades, insistió en que se limitaran sus posibilidades, para así evitar que los procedimientos de los Tribunales pasaran a ser algo irrelevante. Sin embargo, al no haber restricción alguna en las Guerras de Magi, Tremere y otros argumentaron que cualquier restricción sobre el certamen mermaría su utilidad.",
+      "Se discutió sobre la amenaza que suponían para la Orden los ciclos de Guerras de Magi; era necesaria una respuesta contundente. Un certamen sin restricciones fue la única respuesta dada. A pesar de la oposición de Guernicus, la resolución fue aprobada. Por primera y última vez en la historia de la Orden, Guernicus impuso su veto, pero los Primi lo anularon. Tras esta derrota, Guernicus se retiró a Magvillus y no volvió a aventurarse a salir de nuevo.",
+      "Durante un tiempo, la decisión parecía haber sido la correcta. Sin embargo, la historia demostró que se trataba de una pieza clave para el intento de dominación de Tremere. Esto concluyó con la Ruptura, en 848. El consejo de Primi que se reunió después, se retractó de su oposición al veto de Guernicus, y el certamen dejó de ser legalmente vinculante durante veinte años. En el Gran Tribunal de 868, tras muchas negociaciones con la Casa Guernicus, la resolución del certamen fue enmendada y reincorporada. El certamen no se podría utilizar para contravenir las decisiones de un Tribunal, ni podría hacer que un magus rompiera el Código o pasara por alto una violación del Código.",
+      "Si un magus creyera haber sido desafiado a certamen en lo concerniente a un tema protegido por el Código, podría rechazarlo. Técnicamente, esto supondría una derrota en la disputa, pero atendiendo a la ilegalidad del reto, este no podría ejecutarse. Si el rival creyera que el reto es legal, podría publicar un caso por no respetar el resultado del certamen. Si el Tribunal decretara que le desafío fue legal, el Quaesitor Presidente impondría el resultado, añadiendo los daños, multas y castigos que fueran necesarios.",
+      "Por ejemplo, si la propiedad de la fuente de vis de un magus es irrebatible según las normas de propiedad de un Tribunal, ningún oponente puede exigir legalmente mediante certamen que le sean cedidas. Sin embargo, si la propiedad está razonablemente en entredicho, los demandantes rivales pueden desafiarse a certamen para resolverlo. La duda razonable hace que los casos pasen de ser robos delictivos, a ser disputas no penales. Cuando un magus tiene que decidir si contravenir o aceptar un desafío, tiene que tener en cuenta si su Tribunal lo juzgará como algo delictivo o no.",
+      "Si el reto se acepta por ambas partes, no hay apelación posible ante Tribunal alguno."
+     ]
+    },
+    {
+     "c": "Resoluciones de las Propuestas"
+    },
+    {
+     "p": "Un magus solo puede proponer que el Tribunal apruebe una nueva resolución. Los Conservadores insisten en que todas las resoluciones tienen que basarse en alguna de las partes del Juramento. Es decir, los Tribunales solo deben aclarar, ampliar y adornar el Código, no crear desde cero disposiciones completamente nuevas."
+    },
+    {
+     "p": "Las propuestas deben hacerse públicas como mucho dos años antes del Tribunal. Esto requiere que el magus escriba cartas a todas las alianzas del Tribunal y se asegure de que son entregadas. Hecho esto, el Tribunal discutirá si adopta o no dicha propuesta."
+    },
+    {
+     "p": "Si un Tribunal falla a favor de una propuesta, las demás acusaciones o propuestas que vayan en la misma línea siguen ese curso. De esta manera, las decisiones más populares de los Tribunales locales serán adoptadas generalmente en los demás Tribunales. Tales decisiones populares suelen llevarse ante el Gran Tribunal para su aprobación."
+    },
+    {
+     "p": "Las sentencias del Primer y el Gran Tribunal se toman como acreditadas por todos los Tribunales. Por ejemplo, el Primer Tribunal dictó sentencias sobre los sancta, los aprendices, el poder de los Quaesitores y el certamen. Estas decisiones y su interpretación son una norma en toda la Orden."
+    },
+    {
+     "h": "Los Pormenores"
+    },
+    {
+     "p": "No sería ni práctico ni deseable detallar todo el Código Periférico. Los narradores tienen la libertad de crear cualquier resolución de un Tribunal si así lo desean. Sin embargo, a menos que los Progresistas dominen dichas resoluciones, no deberían corregir el Juramento o atentar gravemente contra ninguno de los derechos fundamentales de los miembros de la Orden."
+    },
+    {
+     "p": "En general, estas resoluciones cubren aspectos que favorecen la paz y la estabilidad de la Orden. Por ejemplo, los ataques físicos o mágicos que no amenacen la vida o magia de un magus, la violación de un contrato, el perjurio en los Tribunales, el intento de engaño a Quaesitores que estén llevando a cabo una investigación o la no cooperación con las investigaciones Quaesitoriales. Muchas de estas decisiones dependen de la cláusula del compromiso de la seguridad de la Orden."
+    },
+    {
+     "p": "Si otro libro de Ars Magica dictamina que una acción determinada es un delito menor, se da por supuesto que hay una resolución a tal efecto."
+    }
+   ]
+  },
+  {
+   "id": "procedimiento",
+   "n": "Procedimiento en un Tribunal",
+   "pags": "62-67",
+   "bloques": [
+    {
+     "p": "Tarde o temprano, los magi de los personajes jugadores tendrán que llevar la acusación o la defensa de un caso. El proceso Hermético legal básico se detalla a continuación. Aunque las bases son las mismas para toda la Orden, si entramos en detalles la cosa varía mucho entre Tribunales. Los poderes del Praeco y del Quaesitor Presidente fueron definidos por las decisiones del Primer Tribunal, por lo que para los Conservadores son inalterables."
+    },
+    {
+     "h": "Preparar un caso"
+    },
+    {
+     "c": "Determinar las Partes de Acusación y Defensa"
+    },
+    {
+     "p": "Cada caso debe contar con una parte de acusación y defensa. En los casos donde haya una víctima viva, servirá como parte de la acusación. Si la víctima ha sido asesinada, el caso podrá ser presentado por cualquier persona, aunque es preferible que exista algún tipo de relación. Si a falta de tres meses del Tribunal se ha presentado como voluntario más de un magus, la parte será determinada según un orden de prioridad. En orden descendente son: parens, filius, amicus, sodales de alianza, y por último, cualquier otro magus. Los candidatos al mismo nivel relacional tienen prioridad en función de su antigüedad."
+    },
+    {
+     "p": "Si el caso trata sobre un crimen en contra de la Orden misma, cualquiera puede ofrecerse como voluntario para ejercer de parte acusadora. Este puesto suele estar disputado en tales casos, decidiéndose según la posición o el certamen."
+    },
+    {
+     "p": "Aunque los Quaesitores prefieren permanecer neutrales, si nadie se ofrece a ser la parte acusadora de un delito mayor, lo será un Quaesitor. Si no hay voluntarios para acusar un delito menor, no habrá caso alguno. Cabe señalar que la víctima está en su derecho de no querer iniciar un caso (ya sea mayor o menor)."
+    },
+    {
+     "p": "El acusado comienza automáticamente siendo la parte defensora."
+    },
+    {
+     "c": "Acuerdos"
+    },
+    {
+     "p": "Llevar un caso ante un Tribunal lleva mucho tiempo, suele ser costoso y está lleno de peligros. En muchos Tribunales esto se agrava por el desarrollo de las sentencias sobre el procedimiento. El tiempo de los Tribunales es muy valioso; a menos que sean casos muy graves, a los magi no les gusta que se les moleste. Si es posible, las partes deben llegar a un acuerdo en privado, donde podrán verse sometidos a una gran presión para solucionarlo. Los magi más ancianos suelen intervenir para iniciar una negociación. Si un Archimagus o un Quaesitor anciano se ofrecen para facilitar un acuerdo, lo más prudente será que los personajes jugadores lo acepten."
+    },
+    {
+     "caja": "Tiranía legitimada",
+     "p": [
+      "Un acusado puede amenazar con declarar una Guerra de Magi a la parte acusadora si no abandona el caso. Esto es totalmente legal. Dependiendo del estilo de la saga, esto puede o no ser problemático. No obstante, hay formas de controlarlo. La parte acusadora siempre puede transferir un caso antes de que se publique. La nueva parte debería ser lo suficientemente poderosa como para ignorar las amenazas. Además, la parte acusadora se convierte entonces en protector de su cliente. Si se le declara una Guerra de Magi al cliente, la parte acusadora puede amenazar al agresor con una Guerra de Magi. Si no se puede convencer al agresor para que retire su declaración, se le ofrece al cliente un lugar donde esconderse mientras dure la guerra. Si a pesar del escondite, el cliente es asesinado, la parte acusadora tiene la obligación moral de matar al agresor, sin importar el tiempo que le lleve. Si el agresor original opta por esconderse, las declaraciones de guerra se realizarán mensualmente hasta que una de las partes muera. En los casos en los que se dan estas amenazas, la tasa de la transferencia de esta correspondencia suele ser muy costosa. Si el caso del cliente es sólido y nadie más le ayuda, será un Guernicus el que ejerza de abogado. Si el abogado Guernicus se ve amenazado o tiene que emitir una declaración de guerra en contra, lo normal es que varios Hoplitas intervengan de forma voluntaria para ayudarlo. En muchos Tribunales, amenazar a un abogado Guernicus o a su cliente es un verdadero suicidio, y no le entrará en la cabeza a ningún magi con dos dedos de frente."
+     ]
+    },
+    {
+     "c": "Determinar el Tribunal"
+    },
+    {
+     "p": "El seguimiento de los casos se realiza normalmente donde se llevaron a cabo las actividades que dieron paso a las acusaciones. Si se produjeron en una región fronteriza y el acusado reside en uno de los lados, el caso se sigue en ese lado. Si se produjeron en un lugar fronterizo, pero solo la parte acusadora reside en alguno de los lados, el caso tiene que ser llevado al Tribunal de la parte acusadora. En el resto de situaciones, el caso es sobrellevado en el Tribunal del acusado."
+    },
+    {
+     "p": "Un magus está obligado a declarar su nombre y Tribunal de residencia a cualquier magus Hermético que se lo pida. Si se niega a facilitar su nombre y Tribunal, se puede solicitar que un Quaesitor investigue su identidad. Si una de las partes tiene que viajar con testigos a otro Tribunal, dicha parte tiene que correr con los gastos. Sin embargo, si gana, puede pedir que la otra parte cubra los gastos."
+    },
+    {
+     "c": "Publicar un Caso"
+    },
+    {
+     "p": "La parte acusadora tiene que hacer un esfuerzo razonable para informar a la parte demandada, al Quaesitor Presidente y al Praeco, sobre los cargos presentados, incluyendo una lista detallada de las alegaciones."
+    },
+    {
+     "p": "Esto tiene que hacerse como mucho tres meses antes del Tribunal. Para hacer estas notificaciones se suele contratar a los Boinas Rojas, que además atestiguarán que han sido entregadas a tiempo o que se ha hecho todo lo posible por entregarlas. A esto se le llama publicar un caso."
+    },
+    {
+     "p": "Los delitos que sucedan, o que sean descubiertos, en los tres meses previos a un Tribunal, solo pueden publicarse si el acusado acude al mismo. Dichos casos son vistos al final, para que la defensa tenga tiempo de prepararse y, si lo desea, pueda buscar un abogado (ver más adelante). Si el Tribunal está muy ocupado y no tiene hueco en su agenda, lo normal es que se dejen para el siguiente Tribunal, aunque si existen muchas presiones al respecto, los casos de este tipo se pueden resolver extrajudicialmente."
+    },
+    {
+     "p": "Si un caso está debidamente publicado y el acusado no se presenta, un Guernicus hará de abogado actuando como la parte defensora. Aunque el abogado haga todo lo posible, obviamente estará en desventaja."
+    },
+    {
+     "c": "Traspasar un Caso"
+    },
+    {
+     "p": "Tanto la parte acusadora como la defensora pueden traspasar su caso a otro abogado, que pasa a ser el responsable del mismo. Los abogados experimentados pueden marcar una gran diferencia en el resultado. Las acusaciones exitosas pueden conllevar multas sustanciales, un tercio de las cuales son recaudadas por la parte acusadora. Los damnificados, con el fin de atraer a los mejores abogados, pueden hacer más apetecible esta cantidad ofreciendo sus propios recursos. Los abogados defensores normalmente establecen un honorario fijo para sus servicios, pagado por adelantado."
+    },
+    {
+     "p": "La tarea más difícil de una parte (acusadora o defensora) es ponerse en contacto con sus respectivos testigos y recoger sus testimonios. Este testimonio tiene que ser cotejado, tanto en cuanto a su exactitud como a su consistencia. Si un error en algo de lo que se recuerda presenta alguna inconsistencia, puede dar al traste con el caso. Tanto la parte como el testigo tienen responsabilidades legales con respecto a este testimonio."
+    },
+    {
+     "h": "Presentar un caso"
+    },
+    {
+     "c": "Audiencia Privada"
+    },
+    {
+     "p": "En el Tribunal, la parte defensora y acusadora tienen que hacerle un buen resumen al Quaesitor Presidente en privado. En este punto, ambas partes pueden discutir sobre los hechos que presentan cada una. Si quiere, el Quaesitor puede posponer el caso hasta el siguiente Tribunal para poder realizar una investigación completa a la luz de los hechos que se le han expuesto. Si la verdad del asunto se puede resolver rápidamente, el Quaesitor se pronunciará sobre los hechos contenciosos en esta audiencia inicial."
+    },
+    {
+     "p": "Pronunciarse sobre los hechos de un caso es exactamente lo mismo que el dictamen de la sentencia. A diferencia de los juicios modernos, los juicios Herméticos no se entienden como lugares donde probar los hechos, sino como lugares donde probar el fondo del asunto. De hecho, está prohibido que en un mismo juicio haya testimonios que contradigan un mismo hecho. Por lo tanto, la audiencia privada debe minimizar estas contradicciones. Los Quaesitores tienen hechizos que han sido perfeccionados a través de los siglos para descubrir la verdad, por lo que cometer perjurio a sabiendas suele ser una táctica poco sensata."
+    },
+    {
+     "p": "En esta audiencia inicial, el Quaesitor Presidente da su opinión sobre el fondo del asunto. Si la acusación es débil, puede aconsejar para que no se siga adelante, aunque en última instancia esto siempre queda en manos de la parte acusadora. Si la defensa es débil, puede ofrecer una resolución inmediata. Si ambas partes están de acuerdo, el caso queda resuelto en este punto."
+    },
+    {
+     "p": "A los acusados sin una defensa sólida se les recomienda que acepten la oferta, pues también así le ahorran tiempo al Tribunal. El Quaesitor Presidente no puede llevar a cabo un procedimiento sumarísimo a menos que tanto la defensa como la parte de la acusación estén de acuerdo. Esto es así incluso para los delitos menores."
+    },
+    {
+     "caja": "Testimonio",
+     "p": [
+      "Los magi están obligados a testificar personalmente en cualquier caso que se presente en su Tribunal de residencia. Para los casos presentados en Tribunales extranjeros, los magi tienen la opción de dar su testimonio por escrito, que pasará a ser leído en el Tribunal por una de las partes. Esto se conoce como el testimonio del testimonio (ver más abajo).",
+      "Todos los testimonios tienen que estar escritos al detalle y se tienen que reproducir con exactitud. Cualquier error o contradicción puede facilitar que la oposición pueda presentar cargos de perjurio o conseguir que todo el testimonio sea retirado. No obstante, todos estos problemas deberían haber quedado resueltos en la audiencia privada. Si el Quaesitor Presidente sospecha que alguna de las partes ha permanecido en silencio durante la audiencia privada para poder realizar acusaciones de perjurio, podrá vetarlas. Por otro lado, si el Quaesitor Presidente juzga el error como irrelevante, también podrá vetar las acusaciones. En cualquiera de estos dos casos, la parte puede modificar el testimonio sin ser sancionada.",
+      "Si se presentan cargos por perjurio, será necesaria una investigación Quaesitorial y un juicio por perjurio. Realizar falsas declaraciones de perjurio incurre en el mismo grado de castigo que el perjurio en sí mismo.",
+      "Se puede solicitar que un Quaesitor respalde un testimonio. Con el consentimiento del testigo, el Quaesitor utilizará su magia para verificar la verdad; lo normal es que este respaldo gane los casos de perjurio. Este no es el procedimiento habitual, y solo se hará por petición expresa de una de las partes.",
+      "Ningún magus puede ser obligado a someterse a hechizos que detecten la verdad. Sin embargo, para ganar el caso, basta con respaldar a una de las partes. Si ninguna de las dos accede a someterse a la investigación Quaesitorial, el Tribunal votará según su criterio. Si acceden ambas partes, y las dos son verificadas, se sospechará inmediatamente de relaciones infernales. En este caso, se suspenden todos los casos relacionados y, tras el Tribunal, comenzará inmediatamente una investigación completa.",
+      "Aunque el testimonio del testimonio pueda ser juzgado como un relato fidedigno del testimonio original, este no puede ser verificado por ningún Quaesitor en el Tribunal.",
+      "Si los testimonios indirectos contradicen otros testimonios indirectos, solo se puede llegar a la verdad mediante una investigación Quaesitorial. Como para ello tienen que ser investigados los testigos ausentes, lo normal es que el caso se posponga hasta el siguiente Tribunal. En estas circunstancias, hay grandes presiones para llegar a un acuerdo privado."
+     ]
+    },
+    {
+     "c": "Audiencia Pública"
+    },
+    {
+     "p": "La mayoría de las veces no se llega a este punto, pues los casos ya habrán sido resueltos extrajudicialmente o durante la audiencia privada. El Tribunal solo debe dar audiencia a aquellos casos que sean realmente graves o muy polémicos."
+    },
+    {
+     "p": "El caso comienza con la acusación, que presenta formalmente los cargos y llama acto seguido a los testigos para que presten sus testimonios."
+    },
+    {
+     "p": "En primer lugar se llama a los magi para que cada uno dé su testimonio. Aquí se pueden ofrecer los testimonios de los testigos que no están presentes. Tras los magi, se convoca a los aprendices. En el caso excepcional de que se haya citado a criaturas sobrenaturales en calidad de testigo, darán su testimonio tras los aprendices. Por último, se llama a los testigos mundanos. Si hay más de un testigo para un mismo suceso, tendrán que ponerse de acuerdo sobre su testimonio y será expuesto por la persona de mayor edad."
+    },
+    {
+     "p": "Después de que el caso ha sido presentado por la acusación, la defensa da su réplica, llamando a sus testigos en el mismo orden."
+    },
+    {
+     "p": "Si en la audiencia pública los testimonios de ambas partes son contradictorios, se tienen dos opciones. Una de las partes puede detener el juicio e iniciar inmediatamente un caso de perjurio, el cual debe concluirse antes de que el caso original pueda continuar. Alternativamente, una de las partes puede exigir que se retiren los testimonios de la otra parte, bajo la amenaza de perjurio."
+    },
+    {
+     "p": "Una vez la defensa ha finalizado, la acusación puede ofrecer nuevos testimonios siempre que la defensa haya tocado algún punto no tratado previamente. Si es así, la defensa puede responder de la misma forma. Esto puede repetirse hasta que no aparezcan nuevos puntos que abordar."
+    },
+    {
+     "p": "Llegado a este punto, los miembros del Tribunal pueden formular sus preguntas, tanto a la defensa como a la acusación, y pueden solicitar que el Quaesitor Presidente realice cualquier aclaración sobre el Código. La importancia de los precedentes, tanto del Tribunal local como de los demás, puede ser discutida. No obstante, si el fondo legal del asunto está claro para el Quaesitor Presidente, se pronunciará al respecto."
+    },
+    {
+     "p": "Una vez no hay más preguntas ni debates, el Praeco resume el caso según su punto de vista, y el Tribunal vota. Se decide con una mayoría simple, y los empates los resuelve el Praeco."
+    },
+    {
+     "caja": "Ejemplo de contraacusación",
+     "p": [
+      "Dos magi están en litigio sobre la propiedad de una fuente de vis. Ambos han recolectado vis de ella. Cada uno acusa al otro de privación del poder mágico. El Praeco decide qué caso se expone primero. El Tribunal ve todas las pruebas y absuelve al demandado. Ahora, el otro magus se convierte en el acusado. Como el Tribunal ya ha visto las pruebas y ha debatido sobre ellas, pasa a votar. Puesto que absolvieron al primer magus, el segundo tendrá que ser condenado, a menos que el Tribunal sea veleidoso."
+     ]
+    },
+    {
+     "h": "Absolución"
+    },
+    {
+     "p": "Si el caso finaliza con una sentencia absolutoria, la parte acusadora se hace responsable de los costos de la defensa. Esto incluye el coste del abogado, de las investigaciones privadas, de las estaciones perdidas y de los gastos del viaje de los testigos."
+    },
+    {
+     "p": "Si los defensores creen que los que les han acusado son en realidad los culpables con respecto a ese mismo hecho, comenzará un nuevo caso inmediatamente, donde la parte defensora pasa a ser la parte acusadora, y viceversa. En estos casos no se suelen presentar más pruebas, por lo que el Tribunal pasa inmediatamente a realizar su votación."
+    },
+    {
+     "h": "Condena"
+    },
+    {
+     "p": "Si los acusados por un delito mayor son hallados culpables, la acusación puede exigir una Marcha de Magi. Los magi condenados pueden apelar a la misericordia, tras lo que se produce un debate general sobre dicha proposición. Cuando el Praeco cree que se ha discutido lo suficiente, pide una votación. En estos casos, se decide con una mayoría simple, y en caso de empate, la decisión falla en contra de la proposición."
+    },
+    {
+     "p": "Suponiendo que el Tribunal no reclame una Marcha de Magi, el Quaesitor Presidente ofrecerá un castigo menor en su lugar. Antes de su dictado, el magus convicto puede prestar declaración. Las muestras de contrición suelen ser bien recibidas. Otros, sin embargo, prefieren callar dignamente y aceptar cualquiera que sea la sentencia."
+    },
+    {
+     "h": "Sanciones"
+    },
+    {
+     "p": "La justicia Hermética trata de compensar y vengar a la víctima. La sanción depende de la pérdida o daños de cualquier tipo que haya sufrido la víctima. Esto incluye la exposición a peligros y los intentos de causar daños o perjuicios. Si una víctima no puede demostrar esto, las sanciones tienden a ser mínimas, por lo que la condena supondrá una victoria pírrica."
+    },
+    {
+     "p": "Las sanciones Herméticas se dividen en tres grupos: daños y perjuicios, multas y castigos."
+    },
+    {
+     "c": "Daños y Perjuicios"
+    },
+    {
+     "p": "Los daños y perjuicios se pagan directamente al damnificado (o a sus herederos). Esto incluye cualquier gasto que haya sido necesario para llevar el caso. En el caso de una Marcha de Magi, el Quaesitor Presidente generalmente entrega al damnificado una cuarta parte de los bienes del expulsado. Si hay más de un afectado, el Quaesitor Presidente divide los bienes entre ellos."
+    },
+    {
+     "c": "Multas"
+    },
+    {
+     "p": "Las multas se pagan para indemnizar tanto al Tribunal como a la acusación por el tiempo y esfuerzo dedicados a la investigación del caso; una tercera parte son para la acusación, y las dos terceras partes restantes para las arcas del Tribunal. De las arcas del Tribunal se encarga el Praeco, y de su contabilidad, el Mercere de mayor rango. En el caso de una Marcha de Magi, la acusación recibe una cuarta parte de los bienes del expulsado (por lo que si el damnificado es además la parte acusadora, recibe la mitad de sus bienes en total). Según resolvió el Gran Tribunal, las arcas del Tribunal no pueden sacar beneficios por convocar una Marcha de Magi. La mitad que falta de las propiedades va a parar al heredero."
+    },
+    {
+     "c": "Castigos"
+    },
+    {
+     "p": "Los castigos son puramente retributivos. Obviamente, en el caso de una Marcha de Magi, son redundantes."
+    },
+    {
+     "h": "Determinar las sanciones"
+    },
+    {
+     "p": "De lo primero que el Quaesitor Presidente se tiene que ocupar es de que la víctima perciba una indemnización proporcional al daño recibido. Además, si el delito lo merece, se dictamina un castigo como retribución. Para determinar los daños y perjuicios, multas y castigos, el Quaesitor consulta los precedentes y los ajusta según las circunstancias. Las multas y los daños y perjuicios se pagan en vis o con objetos encantados."
+    },
+    {
+     "p": "Cuando el Quaesitor Presidente anuncia la sanción, el magus convicto tiene tres opciones: acatarla, proponer una negociación en términos distintos o negarla rotundamente. Si no se alcanza acuerdo alguno, se aplica la sanción por defecto: la Marcha de Magi."
+    },
+    {
+     "p": "Si el magus rechaza una sanción menor tres veces, el Quaesitor declarará sobre él una Marcha de Magi."
+    },
+    {
+     "p": "El magus condenado puede solicitar la negociación de su sanción. Estas negociaciones se llevan a cabo entre el convicto, el portavoz de la acusación y el Quaesitor Presidente. Los magi convictos pueden ofrecer mayores indemnizaciones con la esperanza de reducir los castigos. Para aceptar cualquier acuerdo, tanto el Quaesitor Presidente como el portavoz de la acusación tienen que estar conformes. Al final, el Quaesitor tiene que asegurarse de que el magus convicto pueda pagar la indemnización asignada y las multas, o pueda realizar cualquier otro servicio. A la justicia Hermética no le interesa establecer sanciones inalcanzables."
+    },
+    {
+     "p": "Lo normal es que los daños y perjuicios, las multas o los servicios, estén completamente saldados o se realicen antes del siguiente Tribunal. Los castigos tales como la pérdida de un familiar también tienen que aplicarse antes de esa fecha. Sin embargo, los aprendices tienen que ser entregados de inmediato tras el fallo del Tribunal. El incumplimiento de las sanciones está tipificado como un delito mayor y puede acabar con la ejecución de Marchas de Magi por parte de los Tribunales."
+    },
+    {
+     "p": "Si a pesar de los intentos por cumplir con su sanción, el magus se ve impedido por circunstancias imprevistas, el Quaesitor Presidente puede conceder prórrogas en el siguiente Tribunal. Sin embargo, la multa podrá verse incrementada."
+    },
+    {
+     "p": "Las conspiraciones para impedir que un magus pague sus multas y daños y perjuicios no son raras. Sin embargo, están tipificadas como delitos mayores ya que ponen en peligro la vida del magus."
+    },
+    {
+     "p": "Un magus puede apelar al consejo de Magvillus si considera que es imposible pagar la sanción. Llegados a este punto, el consejo de Magvillus revisará cuidadosamente las posibilidades de pago del magus convicto y, en caso de que lo considere oportuno, modificará los términos del acuerdo determinando una nueva sanción. Sin embargo, son muy pocas las sanciones que se apelan a Magvillus."
+    },
+    {
+     "h": "Marchas de Magi"
+    },
+    {
+     "p": "Cuando un magus es expulsado de la Orden, pierde todas las protecciones legales: es un proscrito que cualquier magus puede matar con impunidad. Aunque el parens de un magus expulsado tenga la obligación de encontrarlo y matarlo, lo normal es que no haya escasez de voluntarios."
+    },
+    {
+     "p": "El renegado suele ser perseguido por múltiples magi experimentados. El término Marcha de Magi surgió para referirse a esta cacería."
+    },
+    {
+     "p": "Tradicionalmente, el recinto de un Tribunal se considera sagrado: la violencia de cualquier tipo está estrictamente prohibida. Algunos Tribunales lanzan el ritual del Aegis sobre sus recintos con la única participación de los Quaesitores, el Praeco y los Hoplitas. A los oponentes en certamen se les entregan invitaciones y los duelos se llevan a cabo en círculos destinados a ello. Aunque se sabe del uso de la violencia dentro de los recintos de los Tribunales, casi siempre se castiga con dureza."
+    },
+    {
+     "p": "Normalmente, aquellos magi que el Tribunal ha votado para que sean expulsados tienen hasta el final del Tribunal antes de poder ser legalmente atacados. Hasta que no se ratifique el Tribunal y se declare cerrado, el magus no está oficialmente expulsado. Esto ayuda a asegurar la inviolabilidad del recinto del Tribunal. Sin embargo, si el magus convicto lleva a cabo cualquier tipo de agresión, los magi reunidos podrán responder como mejor les parezca."
+    },
+    {
+     "p": "Los magi que son claramente peligrosos para la Orden, como los diabolistas, son asesinados inmediatamente con el respaldo del Tribunal. Las pocas veces que se expulsa a un magus de un Tribunal, se crea una situación tensa. Muchos Tribunales les piden a los expulsados que abandonen el recinto del Tribunal inmediatamente. En la mayoría de los Tribunales este proceso se ve como una oportunidad para el expulsado. Sin embargo, si el magus fuera muy peligroso, poderosos Hoplitas podrían seguirlo para asesinarlo nada más abandonar el recinto del Tribunal. Aunque técnicamente es ilegal, no habría cargo alguno contra ellos, a menos que el Tribunal fuera declarado no válido."
+    },
+    {
+     "p": "Algunos Tribunales cuentan con estancias especialmente construidas para albergar a los acusados mientras el Tribunal vota sobre los delitos mayores. Si son declaradas Marchas de Magi, permanecen allí hasta que el Tribunal es declarado válido y se clausura. Después, el expulsado es asesinado."
+    },
+    {
+     "h": "Castigos"
+    },
+    {
+     "p": "Los castigos se establecen jerárquicamente de acuerdo con la gravedad de la condena. En orden de severidad creciente, son:"
+    },
+    {
+     "c": "Servicio durante una o más estaciones"
+    },
+    {
+     "p": "Se suelen realizar para beneficio de los magi Mercere o Guernicus en pos de sus obligaciones para con el Tribunal. Las tareas se asignan de acuerdo a las habilidades del magus condenado. Si una tarea requiere de vis, se le proporcionará. El Quaesitor Presidente suele dividir las estaciones favoreciendo a los magi Mercere."
+    },
+    {
+     "p": "Servir a los Mercere suele implicar la realización de Rituales de Longevidad y objetos imbuidos. Les corresponderá a los Mercere de mayor edad el determinar los pormenores. En el pasado, algunos magi tuvieron que trabajar como Boinas Rojas. Servir a los Guernicus a menudo implica copiar los archivos del Tribunal. A veces, se les pide a los magi condenados que investiguen por sí mismos posibles agujeros legales. La participación de un magus en la defensa de la ley Hermética suele verse como una excelente oportunidad para restituir la integridad del magus."
+    },
+    {
+     "c": "Imbuir Objetos"
+    },
+    {
+     "p": "Se le ordena al magus que imbuya objetos con efectos en particular para después entregarlos a determinados miembros de la Casa Mercere o Guernicus. Los detalles de los efectos imbuidos son negociados entre el magus convicto y el Quaesitor Presidente o el Mercere de mayor posición."
+    },
+    {
+     "c": "La pérdida de un Aprendiz"
+    },
+    {
+     "p": "El magus condenado tiene que renunciar a su aprendiz de inmediato. En teoría, el aprendiz puede ser reclamado por cualquiera. En la práctica, la parte acusadora es la primera en poder reclamarlo. Si esta no lo quiere, el Quaesitor pedirá voluntarios. Lo ideal sería que el Quaesitor Presidente pudiera ceder al aprendiz a un magus de la misma Casa que la de su antiguo maestro (sobre todo si ya ha sido iniciado en un misterio). Si varios candidatos que son adecuados se presentan como voluntarios, el certamen decidirá el resultado."
+    },
+    {
+     "p": "Si el aprendiz no está presente en el Tribunal, el nuevo maestro tendrá esa estación para hacerse con él."
+    },
+    {
+     "c": "Destierro del Tribunal"
+    },
+    {
+     "p": "Aunque los límites geográficos de los Tribunales sean poco precisos, el magus desterrado debería evitar aquellos lugares generalmente aceptados como parte de ese Tribunal en particular. Si un magus tiene fuentes personales de vis en estos sitios, tendrá que contratar a otros para recolectarlas. El magus tiene la obligación de encontrar otro Tribunal de residencia."
+    },
+    {
+     "c": "La pérdida del Familiar"
+    },
+    {
+     "p": "Para muchos magi la relación más estrecha que jamás tengan será aquella forjada con sus familiares. La separación de un familiar es análoga a la separación de una mujer o de un hijo. El impacto emocional de este castigo no debe ser subestimado."
+    },
+    {
+     "p": "Los lazos que conectan al magus con el familiar deben ser cortados. Esta experiencia es extremadamente dolorosa y deja una cicatriz emocional en ambas partes. Los Quaesitores tienen un hechizo ritual que consigue cercenarlos y, siempre que sea necesario, el Quaesitor Presidente tiene el desagradable deber de realizarlo (eso sí, la vis tiene que ser proporcionada por el magus condenado)."
+    },
+    {
+     "p": "De forma alternativa, el proceso se puede lograr durante una estación de trabajo de laboratorio. Para verificarlo, el magus tiene que someterse a una investigación mágica en el siguiente Tribunal."
+    },
+    {
+     "p": "Una vez han sido cortados los lazos, tanto el magus como el antiguo familiar encontrarán demasiado difícil el soportar la presencia del otro. Lo normal es que el familiar huya a la naturaleza y evite cualquier contacto futuro con los magi. Lo normal es que estos familiares no puedan volver a ser vinculados."
+    },
+    {
+     "c": "La muerte del Familiar"
+    },
+    {
+     "p": "Se debe matar al familiar del magus condenado. El horror de ver la ejecución de tu familiar no puede expresarse adecuadamente con palabras. Algunos magi prefieren aceptar una Marcha de Magi antes que someterse a este castigo, lo que es considerado como una honorable opción, prefiriendo probar suerte como renegados antes que entregar dócilmente a su familiar para que sea aniquilado."
+    }
+   ]
+  },
+  {
+   "id": "quaesitor",
+   "n": "Deberes y poderes del Quaesitor",
+   "pags": "67-71",
+   "bloques": [
+    {
+     "p": "Los Quaesitores cuentan con un estatus privilegiado dentro de la sociedad Hermética, aunque también acarrea responsabilidades. Cada Quaesitor es prácticamente autónomo en la forma en la que él o ella sirven a la Orden. Sin embargo, faltar a los deberes Quaesitoriales es algo que llama la atención y puede llevar a la pérdida del estatus Quaesitorial en casos de reincidencia."
+    },
+    {
+     "p": "Lo peor que puede hacer un Quaesitor es abusar de su posición. Este es uno de los pocos delitos que el Consejo de Magvillus castiga con el destierro de la Casa Guernicus."
+    },
+    {
+     "h": "Acreditación Quaesitorial"
+    },
+    {
+     "p": "Cada Quaesitor debe portar una carta, firmada por el Primus de la Casa Guernicus, que declare que es un Quaesitor acreditado (Quaesitor cum auctoritate). Para que sea válida, la carta debe tener menos de siete años. Un Quaesitor no tiene ninguna autoridad sin este documento y no puede exigir cooperación alguna durante sus investigaciones ni presidir un Tribunal."
+    },
+    {
+     "h": "Obligación inquisitiva"
+    },
+    {
+     "p": "Un Quaesitor acreditado tiene el deber de investigar las denuncias graves que se le hayan presentado formalmente. Le corresponde al Quaesitor juzgar cuáles son las denuncias graves. Antes de emprender una investigación detallada, siempre podrá solicitar pruebas más convincentes al demandante."
+    },
+    {
+     "p": "También tiene derecho a dedicarse a sus estudios o atender las responsabilidades para con su alianza, al menos durante tres estaciones al año. Este derecho puede acumularse, por lo que puede que un Quaesitor no se encuentre disponible para investigar las denuncias si se encuentra inmerso en un trabajo de laboratorio prolongado. Aunque este no esté disponible, le puede ceder la investigación a otro o simplemente autorizar al demandante para que lo investigue él."
+    },
+    {
+     "h": "Cooperación"
+    },
+    {
+     "p": "Por resolución del Gran Tribunal, un Quaesitor acreditado puede exigir la cooperación de los magi en una investigación oficial. Si se lo piden, un magus tiene que colaborar en las investigaciones oficiales, sin que por ello tenga que renunciar a sus derechos legales. Por tanto, el magus tiene que responder a las preguntas, dentro de lo razonable, relacionadas con la investigación. Los magi no están nunca obligados a revelar secretos mágicos que sean lícitos, pero ante cualquier otra cuestión, tienen que responder con honestidad y sin rodeos. No cooperar en una investigación se considera un delito menor. Los magi también tienen que permitir que sus sirvientes sean interrogados. Del mismo modo, si se les ha ordenado eludir las preguntas o incluso mentir, se puede inculpar a los magi responsables de tales actos."
+    },
+    {
+     "h": "Libertad inquisitiva"
+    },
+    {
+     "p": "Las investigaciones arcanas suelen llevarse a cabo con magia de Intellego. Sin embargo, y por lo general, el Código protege a los magi frente a estas intrusiones. En lugar de conceder a los Quaesitores una libertad total o de prohibir por completo el método fundamental de las investigaciones, el Primer y el Gran Tribunal facilitaron a Guernicus y a sus filii un conjunto de directrices para saber cuándo poder emplear estos métodos. Estas libertades también se extienden sobre los agentes de un Quaesitor."
+    },
+    {
+     "p": "La prohibición de espiar fue establecida para proteger los secretos mágicos de los magi (que estén dentro de la legalidad), no para encubrir sus delitos. Cualquier acto realizado en el momento de cometer un crimen, o durante su preparación, no está amparado por la protección del Código (ver arriba). Por lo tanto, los magi serán libres de utilizar la magia para investigar las actividades delictivas."
+    },
+    {
+     "p": "Incluso descubriendo algún delito, los Quaesitores pueden ser acusados de espionaje al indagar de forma accidental sobre actividades inocentes mientras están investigando. Para proteger a los Quaesitores de esto, los investigadores gozan de una libertad limitada siempre y cuando lleven a cabo una investigación justificada y sean razonables en el ámbito de su investigación mágica. Aun así, la magia de Intellego Mentem nunca puede utilizarse sobre los magi o sus sirvientes sin su permiso."
+    },
+    {
+     "caja": "Intromisiones en el sanctum",
+     "p": [
+      "Si lo cree necesario, un Quaesitor puede entrar en el sanctum de un magus para investigar. Allí, tanto el Quaesitor como cualquiera de sus ayudantes pierden su inmunidad. En teoría, el dueño del sanctum puede atacarlos con impunidad. Sin embargo, tan pronto como el Quaesitor lo abandona, su inmunidad vuelve. La libertad derivada de la investigación Quaesitorial lo protege de los cargos relacionados con esta intromisión. Para evitar una confrontación, el Quaesitor o su ayudante suelen entrar en el sanctum cuando el dueño está ocupado en otra parte. Algunos sancta, particularmente aquellos que tienen algo que ocultar, tienen magia letal que los custodia. Sin embargo, en el raro caso de que un Quaesitor muera investigando un sanctum, la investigación será reasumida y llevada a cabo con total dedicación."
+     ]
+    },
+    {
+     "p": "Inevitablemente, todo Quaesitor recopila de forma involuntaria información sobre actividades inocentes. El Quaesitor puede ser acusado por ello, pero solo por daños y perjuicios. El afectado tiene que demostrar que la investigación compromete la confidencialidad de sus secretos mágicos. Un ejemplo puede ser cualquier elemento de la magia de los misterios que le haya sido revelado al Quaesitor. Por lo general, el espionaje accidental no revela nada mágico que sea significativo para el afectado, por lo que no puede haber pleito alguno. Lo normal es que cualquier indemnización se pague de las arcas del Tribunal."
+    },
+    {
+     "p": "Si un magus cree que un Quaesitor ha llevado a cabo una transgresión menor o que su alegato carece de fundamento como para justificar una intrusión generalizada sobre sus asuntos, tiene que convencer al Tribunal de esto. La probabilidad de éxito en estos casos varía de un Tribunal a otro. Aunque el acusador pierda el caso, servirá para avergonzar al Quaesitor imputado, así como a la Casa Guernicus. Como consecuencia, un Quaesitor puede elegir declinar cualquier investigación en la que esté involucrado un magus o una alianza con la que esté en conflicto."
+    },
+    {
+     "p": "Esta libertad limitada teóricamente se extiende a cualquier magus que esté investigando honestamente un delito Hermético. Sin embargo, los que no son Quaesitores no cuentan con el tradicional respeto que respalda a los que tienen este título, por lo que deberían ser más cautos. Si se descubre un crimen Hermético grave, incluso alguien que no sea Quaesitor puede estar a salvo de prácticamente cualquier tipo de acusación; la clave reside en tener éxito en la indagación."
+    },
+    {
+     "h": "Compensación"
+    },
+    {
+     "p": "La vis gastada en el desarrollo de una investigación se le devuelve al Quaesitor de las arcas del Tribunal (si hay liquidez). Si las arcas están bajo mínimos, el Quaesitor no puede ser totalmente compensado. Si es así, es probable que las multas del siguiente Tribunal sean especialmente duras, ya que esta suele ser su única fuente de ingresos."
+    },
+    {
+     "p": "El narrador debería decidir sobre las tarifas estacionales de los Tribunales. Si la investigación prueba que la denuncia carece de fundamento, el demandante tendrá que pagar al Quaesitor esa tarifa estacional y la vis gastada durante la investigación. Si no fuera así, seguirá siendo el Tribunal quien tendrá que pagar al Quaesitor de sus propios fondos."
+    },
+    {
+     "p": "Para esta tarifa se podría fijar una cifra de unos tres peones por estación, aunque podrá variar entre sagas y Tribunales."
+    },
+    {
+     "p": "Si un Quaesitor realiza las funciones de fiscal del caso además de investigar, también recibirá un tercio de la multa. Sin embargo, suelen ser otros los que llevan a cabo la fiscalía."
+    },
+    {
+     "p": "890 d.C., Tribunal de Tebas Morwena Ex Miscellanea presentó cargos contra Darius de Guernicus por abuso de los privilegios Quaesitoriales. Morwena reclamaba que Darius había utilizado su posición como Quaesitor para llevar a cabo una venganza contra ella durante más de treinta años. Morwena citó hasta veintiuna investigaciones distintas sobre sus actividades, llevadas a cabo por Darius desde que ella llegó al Tribunal. De todas ellas, solo cuatro fueron llevadas ante el Tribunal, y de estas, solo una de ellas fue condenada, y lo fue como un delito menor. Siete de las investigaciones que inicialmente se centraron en ella, acabaron implicando a otros magi. Darius justificó sus sospechas, escudándose en las prácticas oscuras por las que la herencia mágica de Morwena era famosa. El Tribunal absolvió a Darius, pero en menos de un año fue llamado a Magvillus y trasladado al Tribunal del Rin."
+    },
+    {
+     "h": "Declarar una Marcha de Magi"
+    },
+    {
+     "p": "En las circunstancias más extremas, un Quaesitor puede declarar una Marcha de Magi al margen de los Tribunales. Esto se hace cuando un magus representa tal amenaza para la Orden que requiere de una acción inmediata. El ejemplo típico es el descubrimiento de que un magus es un diabolista. Como los magi que cooperan con los Tribunales rara vez son expulsados, en la práctica, la mayoría de las Marchas se convocan de esta forma."
+    },
+    {
+     "p": "Lo normal es que estas decisiones se ratifiquen tras los hechos en la próxima reunión del Tribunal, donde el Quaesitor tendrá que justificar las acciones llevadas a cabo. Es de esperar que las evidencias que presente sean convincentes, aunque si el Tribunal no queda satisfecho, lo más probable es que las consecuencias sean nefastas. Sin embargo, jamás se ha condenado a un Quaesitor por declarar una Marcha de Magi sin causa justificada."
+    },
+    {
+     "p": "Por decreto del Gran Tribunal, ningún Quaesitor puede sacar beneficio material alguno por declarar una Marcha de Magi. Toda propiedad que pueda llegar a adquirir será entregada a las arcas del Tribunal."
+    },
+    {
+     "h": "Consultas y arbitrajes"
+    },
+    {
+     "p": "Se puede pedir que un Quaesitor ayude a redactar y/o atestiguar los acuerdos formales entre alianzas o individuos. Esto puede realizarse mediante correspondencia, en la alianza del Quaesitor o haciendo acto de presencia (en cuyo caso, el Quaesitor tendrá que viajar)."
+    },
+    {
+     "caja": "Perdonadme",
+     "p": [
+      "Alguien desconocido planea una serie de incidentes con el fin de convencer al personaje jugador Quaesitor de que su enemigo es un diabolista. A menos que el Quaesitor vaya con tiento, podrá declarar una Marcha de Magi por error. Aunque el Quaesitor pueda descubrir el engaño, los Hoplitas ya habrán empezado a perseguir a la desafortunada víctima; ¿podrá ponerse en contacto con ellos a tiempo? Si no es así, ¿qué castigo recibirá en el Tribunal? El Quaesitor puede mitigar su error desenmascarando a los conspiradores y procesándolos, aunque con su reputación hecha pedazos le será complicado."
+     ]
+    },
+    {
+     "p": "También se les puede pedir que arbitren una disputa, siempre que el rango del Quaesitor sea acorde al poder de las partes en conflicto. Si ambas partes están de acuerdo con el arbitraje, el Quaesitor organiza un encuentro en su alianza de residencia. En ese momento, ambas partes se sientan en torno a una mesa y exponen su caso al Quaesitor, que hará todo lo posible para llegar a un acuerdo que las dos partes puedan aceptar. Este acuerdo tendrá en cuenta el peso de la legitimidad de sus posturas, así como su poder relativo, tanto político como mágico. Aunque esto pueda parecerle injusto al lector moderno, lo cierto es que estos factores podrían llegar a influir en las votaciones si el caso acabara en el Tribunal. Por ello, hacer caso omiso de estas realidades durante el arbitraje podría socavar el proceso."
+    },
+    {
+     "p": "El objetivo del arbitraje y su principal preocupación es la de lograr una paz duradera. El arbitraje termina con un acuerdo formal elaborado y testificado por el Quaesitor. Las tres partes guardarán una copia de este acuerdo, y el Quaesitor enviará otra al Quaesitor Presidente. Una vez aprobado, el incumplimiento de este acuerdo será considerado un delito por decreto del Gran Tribunal. Independientemente del origen de la disputa, la parte que lo quebrante se enfrentará a una pena muy dura en el Tribunal."
+    },
+    {
+     "p": "Aunque el Quaesitor no esté obligado a proporcionar estos servicios, es una práctica habitual. La tarifa a cobrar depende exclusivamente del criterio del Quaesitor. A menudo, la reputación de un Quaesitor se crea o se pierde según cómo se comporte en estos asuntos."
+    },
+    {
+     "h": "Obligaciones en los Tribunales"
+    },
+    {
+     "p": "Los Quaesitores desempeñan una serie de funciones en los Tribunales. Aunque la más importante es la del Quaesitor Presidente, hay algunas más. El Quaesitor Presidente tiene dos consejeros, a los que consulta en todas las decisiones importantes. También se les puede solicitar a los Quaesitores que respalden un testimonio, para así dar fe de su veracidad. Estas funciones se tratan en profundidad a continuación."
+    },
+    {
+     "c": "El Quaesitor Presidente"
+    },
+    {
+     "p": "Después del cierre de la sesión del Tribunal, los Quaesitores locales se reúnen para designar mediante una votación quién será el siguiente Quaesitor Presidente. Ostentar el cargo de Quaesitor Presidente permite, además, tomar asiento en la cámara baja del Consejo de Magvillus. Para Quaesitores ambiciosos, esto puede ser un camino para el ascenso."
+    },
+    {
+     "p": "Cabe señalar que, de media, un Tribunal solo tiene de once a doce Quaesitores. La mitad de ellos será demasiado joven para el cargo, por lo que tal vez solo sean cinco los candidatos plausibles, y de estos quizás solo quieran el puesto dos o tres. No obstante, está mal visto el buscarlo con mucho interés. Los candidatos a Quaesitor Presidente tienen que ser persuadidos por sus pares para presentar su candidatura o para tratar de conservar el cargo. Para muchos Quaesitores esta reticencia es real, pues se trata de una posición con una gran presión y responsabilidad."
+    },
+    {
+     "p": "En cualquier caso, mantener el cargo durante más de tres periodos de Tribunal es visto como algo insalubre; a menos que no haya otros candidatos plausibles, serán muy pocos los que sean elegidos por cuarta vez. Al menos tienen que presentarse dos candidatos, incluso aunque uno de ellos sea un rival simbólico. Por lo tanto, habrá una considerable rotación en el cargo entre la mitad de los Quaesitores de mayor rango."
+    },
+    {
+     "p": "El Quaesitor Presidente tiene dos consejeros. Si el Quaesitor Presidente es un magus Guernicus, uno de los consejeros no debe serlo. Toda decisión tomada por el Quaesitor Presidente se lleva a cabo previa consulta a los consejeros. No es de extrañar que se le ofrezca el puesto de consejero a un joven Quaesitor para que consiga experiencia. Aunque la palabra del Quaesitor Presidente sea la definitiva, es extremadamente raro que la opinión aunada de los dos consejeros sea ignorada."
+    },
+    {
+     "p": "El Quaesitor Presidente tiene la última palabra sobre todas las cuestiones legales planteadas en el Tribunal. Si está convencido, y sus consejeros están de acuerdo, de que una decisión (de una propuesta o caso) entra claramente en conflicto directo con el Código o con cualquier otra sentencia de un Tribunal superior, puede vetarla. También puede vetar la sentencia de un proceso si de verdad cree que se está cometiendo un error judicial, aunque en estos casos, algunos Quaesitores Presidentes simplemente reparten amonestaciones (ver el recuadro para más información)."
+    },
+    {
+     "caja": "El veto",
+     "p": [
+      "De los tres poderes de gobierno de la Orden, los Quaesitores son los que tienen menos capacidades para poder defender su posición de forma independiente. Como grupo, los Primi tienen su posición de autoridad bastante asegurada. A pesar de que varíe mucho entre las Casas, lo normal es que un magus tienda a seguir a su Primus, aunque no esté personalmente de acuerdo con su política (en mayor o menor medida). La autoridad de los Tribunales locales es inherentemente sólida, ya que casi todos están interesados en su mantenimiento. Sin embargo, la autoridad del Quaesitor depende de que la mayoría de los magi o Primi apoyen dicha autoridad.",
+      "El papel de Quaesitor suele conllevar la enemistad de magi poderosos. Dicho papel bien puede requerir la toma de decisiones que choquen con la mayoría (al menos en un Tribunal local). Por lo tanto, para mantener su poder, los Quaesitores tienen que conservar su autoridad moral. Es fundamental que los magi y los Primi valoren los servicios realizados por los Quaesitores. Tendrían que temer una Orden sin Quaesitores; no deberían confiar en nadie mejor para proteger la ley. Aunque puedan no estar de acuerdo con la observancia de las tradiciones, deberían respetar tanto a la persona como al oficio del Quaesitor que las cumple.",
+      "El veto solo se debe utilizar cuando un caso entra claramente en conflicto con el Código o con una sentencia pronunciada por un Tribunal superior. Lo que se entiende por un conflicto claro y sin ambigüedades tiene que ser evidente para todo magus razonable. Este es un juicio sencillo, y requiere una tirada de Int + Derecho Hermético de 6+ para poder ser determinado. Los detalles exactos de esta contradicción los tiene que determinar cada grupo (utiliza la sección sobre el Código dada anteriormente como base para estas argumentaciones). Aunque un grupo pueda considerar que una sentencia va en contra del Código, si no existe consenso absoluto sobre el asunto, lo más seguro es que no se tenga que utilizar el veto.",
+      "Abusar del derecho de veto es contraproducente. En la práctica, el veto no tiene por qué ser utilizado. Está ahí para impedir que la ley de la calle tome el control; los magi se darán cuenta de lo inútil que es llevar a cabo una acción claramente ilegal (aunque sea popular), y se darán por vencidos. Como el Quaesitor Presidente habrá dado a conocer su opinión en la audiencia privada, tales casos no tendrían por qué seguir adelante. Si un caso polémico consigue una audiencia pública, el Quaesitor Presidente dejará su postura muy clara antes de que comience la votación. Forzar a un Quaesitor Presidente a utilizar su veto denota que la autoridad Quaesitorial ha fracasado en el Tribunal. Sin embargo, la ley está respaldada por la Orden en general. Al menos teóricamente, un Tribunal al margen de la ley puede ser metido en vereda por el resto de la Orden.",
+      "Cualquier uso de veto será revisado a fondo por el Consejo de Magvillus. Si no está de acuerdo con el veto, el Primus Guernicus lo revocará. Si hay algún indicio de que el Quaesitor Presidente abusa de su veto, lo más probable es que las consecuencias sean terribles: el consejo querrá hacer público el caso de su descarriado Quaesitor.",
+      "Suponiendo que el Consejo de Magvillus apoye el veto, todavía se puede apelar al Gran Tribunal. Si el asunto está relacionado con una sentencia del Gran Tribunal, este tiene la total libertad de invalidar el veto; esto genera una nueva sentencia del Gran Tribunal sobre ese asunto.",
+      "En el caso de las sentencias del Primer Tribunal, un consejo Conservador puede pedir a sus aliados que condenen el caso en otros Tribunales previos al Gran Tribunal. Con esto se aseguran de que la opinión pública sigue estando en su contra. Una derrota sólida en el Gran Tribunal servirá para avergonzar al Tribunal rebelde y desalentar nuevos desafíos. Sin embargo, si el caso tiene un gran apoyo popular dentro de la Orden, el consejo movilizará a sus aliados para intentar cambiar la opinión de la gran mayoría, y el Primus Guernicus presionará a los otros Primi para conseguir su apoyo.",
+      "Finalmente, si tanto los Primi como el populacho quieren contradecir una sentencia del Primer Tribunal (o incluso del propio Juramento), los Quaesitores no pueden impedirlo. En caso de que la derrota parezca probable, el Consejo de Magvillus tiene que decidir qué acción servirá mejor a la Orden; puede que mantenerse en contra por principios lo sea. A los Conservadores les quedará la esperanza de que la Orden entre en razón en el futuro, considerando entonces la sentencia como ilegal.",
+      "Sin embargo, bajo un Consejo de Magvillus Progresista, el Primus Guernicus nunca utilizará su veto, a menos que tenga sus razones, más allá de las tradiciones, para oponerse a una sentencia."
+     ]
+    },
+    {
+     "p": "El Tribunal puede apelar cualquier veto al Gran Tribunal y llevar dicha apelación como uno de sus tres asuntos. La resolución de los casos obliga a las partes a transcribir todos los testimonios para que el Gran Tribunal pueda considerarlos. Las partes pueden optar por defender sus argumentaciones legales personalmente o por escrito. Sin embargo, el Quaesitor Presidente está obligado a explicar su objeción en persona."
+    },
+    {
+     "p": "Al cierre del Tribunal, el Quaesitor Presidente llama a los magi que han sido echados de la sala por el Praeco. Después, pide una votación para validar el Tribunal, que se consigue con una mayoría de dos tercios. Si el Tribunal se ha desarrollado de forma poco apropiada, es decir, si el Praeco ha mostrado su apoyo de forma descarada, ha manipulado el orden del día o ha silenciado magi injustamente, puede ser declarado no válido. Si se invalida un Tribunal, todas sus sentencias quedan anuladas."
+    },
+    {
+     "p": "En la mayoría de las sagas esto no sucederá nunca. En particular, invalidar todo un Tribunal es síntoma de que el Tribunal se encuentra al borde de la anarquía."
+    },
+    {
+     "p": "El Quaesitor Presidente también establece todos los castigos por violar la ley que no acaban en una Marcha de Magi (para más detalles ver arriba)."
+    },
+    {
+     "p": "En el Gran Tribunal, el Primus Guernicus actúa como Quaesitor Presidente. Sin embargo, para que pueda ejercer su veto, todos los Primi tienen que estar de acuerdo. De este modo, la Orden evita el abuso de poder. El requisito de que todos los Primi tengan que estar de acuerdo asegura que la Casa Guernicus no pueda llegar al poder mediante la aplicación impropia del veto."
+    },
+    {
+     "c": "Respaldar Testimonios"
+    },
+    {
+     "p": "Las pruebas en la justicia Hermética suelen darse en forma de testimonios. Si el magus que va a testificar lo solicita, un Quaesitor puede utilizar su magia para verificar la veracidad del testimonio. Para testificar así, el magus tiene que disipar su Parma y cualquier otro hechizo o efecto producido por un objeto. En ese momento, el Quaesitor comprueba que no hay efectos mágicos que puedan manipular su magia."
+    },
+    {
+     "p": "Para proteger al magus al bajar su Parma, esto se realiza normalmente en cámaras privadas. En cualquier caso, sería el colmo de la estupidez realizar un ataque mágico en un Tribunal donde están los Quaesitores más ancianos de la región."
+    },
+    {
+     "p": "En la historia de la Orden, son muchos los magi que han intentado engañar a un Quaesitor para que respalde un falso testimonio. El intento de aplicar efectos de Vim y Mentem, ya sea sobre sí mismos o sobre los Quaesitores, ha tenido diferentes resultados. Cuando se han descubierto estas estratagemas, los miembros de la Casa Guernicus y sus aliados en la Casa Bonisagus han diseñado la magia capaz de mostrar estos engaños. El arte en este campo está bien desarrollado, y a menos que un magus haya dedicado la mayor parte de su vida a la magia de ofuscación, tendrá escasas posibilidades de éxito en 1220."
+    },
+    {
+     "p": "Sin embargo, como salvaguarda, el Quaesitor que respalda el testimonio tiene que ser mayor o al menos de la misma edad que el testigo. Un Quaesitor joven se considera indigno para respaldar el testimonio de un magus de más edad, por lo que se remite el testimonio a un Quaesitor más anciano. Una vez el Quaesitor queda convencido de que el magus no está utilizando magia que pueda manipular la suya, el Quaesitor lanza un hechizo como Escuchar la verdad, y pasa a discutir a fondo el testimonio para asegurarse de que no hay nada engañoso al respecto."
+    },
+    {
+     "p": "En casos de perjurio, normalmente estará presente más de un Quaesitor durante el testimonio, comprobando que no se está utilizando magia para ocultar la verdad del mismo. A los magi ancianos se les puede pedir que se sometan al ritual de La verdad juramentada, que se entiende como infalible (ver más abajo)."
+    },
+    {
+     "p": "Con la ayuda de los poderes infernales se puede burlar cualquier tipo de magia, por lo que este proceso no es del todo seguro. En los casos en los que no se conozca relación infernal alguna, este respaldo se considera válido para asegurar la verdad. Si se encuentran incongruencias en un testimonio respaldado, se sospechará inmediatamente de la implicación de poderes infernales, por lo que se llevará a cabo una investigación de los Quaesitores de mayor rango y los testigos serán sospechosos hasta que se resuelva el asunto."
+    }
+   ]
+  },
+  {
+   "id": "guernicus",
+   "n": "Los magi Guernicus",
+   "pags": "72-76",
+   "bloques": [
+    {
+     "p": "Ante todo, un Guernicus es un magus. Su vida está guiada por sus intereses mágicos. Ser un Quaesitor o servir a la Orden de cualquier otra forma es una ocupación a tiempo parcial. Además de su preocupación por la educación moral de sus pupilos, Guernicus les alentó para que encontraran su propio camino mágico. Hizo grandes esfuerzos por fomentar sus aptitudes naturales, que las veía como regalos de Dios, y por tanto como grandes tesoros."
+    },
+    {
+     "h": "Aprendices"
+    },
+    {
+     "p": "Los aprendices Guernicus reciben una estricta instrucción moral y ética durante su estudio, por lo que son muchos los magi que comienzan con una buena puntuación en Philosophiae, especializados en filosofía moral."
+    },
+    {
+     "p": "Los maestros Guernicus también realizan pruebas deductivas y de investigación. La magia no es su única herramienta, y a menudo una inspección básica revelará indicios que incluso la magia ritual más poderosa podría pasar por alto. Una puntuación en Don de Gentes le dará al Quaesitor la oportunidad de detectar signos de culpabilidad en otros magi. Atención (buscar) le permitirá examinar una escena y descubrir pistas; y con Intriga (maquinaciones) podrá reconstruir conspiraciones. Los Quaesitores más respetados en la historia de la Orden concluyeron sus investigaciones sin lanzar un solo hechizo."
+    },
+    {
+     "p": "Los aprendices Guernicus suelen pasar poco tiempo como ayudantes de laboratorio. La instrucción de los aprendices en las capacidades Quaesitoriales es algo que se ve como un deber colectivo, por lo que son enviados para que acompañen a otros Quaesitores en sus investigaciones y arbitrajes. Como el maestro ya está dedicando una estación al año a la instrucción mágica del aprendiz, puede reducir su obligación con respecto a las investigaciones que lleven mucho tiempo si así lo desea. Por lo tanto, la mayor parte de la formación de campo del aprendiz puede ser llevada a cabo por otros magi aparte del maestro. Así, cuando el aprendiz se enfrente a su Desafío, debería conocer a los demás Quaesitores del Tribunal, y estos deberían conocerle a él. El Desafío Guernicus consiste en un examen escrito sobre el Código de Hermes y pruebas prácticas de investigación, juicio y templanza. Estas pruebas prácticas pueden consistir en una investigación simulada, en el juicio de un Tribunal o en ambas cosas. El aprendiz interpreta el papel de un Quaesitor en busca de justicia. Estas pruebas suelen llevar implícitas otras de carácter moral: dándoles, de forma sutil, la oportunidad de hacer trampas en sus exámenes. La decisión que tome con respecto a esta oportunidad, será lo que por norma general decida el Desafío. Si hace trampas, se le comunicará que suspendió otra prueba no relacionada. De esta forma, el aprendiz creerá que su deshonestidad no ha sido advertida. Si un aprendiz falla a la honradez por tres veces, se le permitirá ingresar en la Casa Guernicus, pero no como Quaesitor."
+    },
+    {
+     "caja": "La totalidad de la ley",
+     "p": [
+      "Tanto a partir de sus declaraciones como de su política, es evidente concluir que los Guernicus solo apoyarán la Orden en la medida en que permita a los magi vivir y estudiar en paz. Según Guernicus, la Orden debería dejar a su aire a los magi que quieran dedicarse a lo suyo, se ocupen de sus cosas y no causen problemas a los demás. Este principio se aplica rigurosamente dentro de la Casa Guernicus. El Primus y el consejo siempre emitirán sus solicitudes a los miembros de la Casa, nunca les ordenarán que hagan algo. Que el Primus o el consejo ordenen a los magi es una idea completamente abominable para los principios de la Casa. Si un miembro no quiere servir a la Orden como Quaesitor, no tiene por qué hacerlo. El título de Quaesitor es un privilegio de la Casa, no un derecho. Si uno de ellos no sirve a la paz Hermética o a la voluntad del consejo, se le retirará el título, pero no recaerá sobre él ningún otro castigo. Si lo desea, tendrá la libertad de vivir y estudiar magia sin ser molestado. Solo se expulsará a aquellos miembros que hayan deshonrado a la Casa por el abuso de los privilegios Quaesitoriales."
+     ]
+    },
+    {
+     "h": "Jugar con un Magus Guernicus"
+    },
+    {
+     "p": "Existe una gran diversidad dentro de la Casa, y de ellos, no todos se adaptan a las tareas de investigación. Sin embargo, es de esperar que si se les pide, hagan todo lo que puedan al respecto. Si un magus es un investigador especialmente mediocre, puede renunciar a estas actividades, aunque, a menos que sirva a la Orden de alguna otra forma, se le negará el estatus Quaesitorial."
+    },
+    {
+     "p": "La Casa anima los magi Guernicus a participar en la política de los Tribunales, pero solo para promover la paz y la prosperidad de la Orden. Una puntuación en Intriga les permite poder ver a través de las manipulaciones y prever todas las consecuencias. Es poco probable que un magus con una puntuación alta en Intriga se deje engañar para que apoye políticas que puedan entrar en conflicto con sus objetivos a largo plazo."
+    },
+    {
+     "p": "Se supone que un magus Guernicus apoya a la política según sus convicciones, no solo según sus intereses. Un magus Guernicus que parezca estar demasiado apegado a una facción en particular dentro de un Tribunal puede ser discretamente amonestado por los miembros más ancianos, ya que dicha actitud socava su imparcialidad."
+    },
+    {
+     "p": "Cuando se les pide ayuda para negociar acuerdos extrajudiciales, su capacidad para juzgar el poder y la posición de los grupos es importante. Como mediador tiene que encontrar la forma de que ambas partes lleguen a un acuerdo y alcancen un compromiso aceptable. La competencia de Intriga les ayudará a encontrar o crear ese punto medio, si es que es posible."
+    },
+    {
+     "p": "En las sagas donde los Quaesitores traten de hacer cumplir la integridad de los juicios Herméticos, pueden emplear esta capacidad para detectar votaciones corruptas."
+    },
+    {
+     "p": "Muchos de los roles que figuran a continuación pueden ser escogidos por miembros de otras Casas. Antes ya se habló de Quaesitores no Guernicus, aunque también hay Hoplitas, abogados o investigadores mágicos. La búsqueda de justicia no es algo que los Guernicus quieran hacer solos."
+    },
+    {
+     "c": "Quaesitores"
+    },
+    {
+     "p": "El poder de los Quaesitores emana casi totalmente del respeto que le profesan a ese oficio los demás magi. Los poderes que tienen derivan de las sentencias de los Tribunales, aunque incluso las resoluciones del Primer Tribunal se podrían revertir si lo deseara tanto el Gran Tribunal como los Primi. Sin embargo, es poco probable que esto ocurra. Guernicus creía firmemente que la Orden solo podría resistir mediante el incesante esfuerzo de sus descendientes; y no solo lo creen los magi Guernicus, sino también la mayoría de los demás magi. Guernicus desarrolló este credo y esta obligación moral, y ahora lo sustentan sus descendientes, manteniéndose a sí mismos en los más altos estándares de conducta e integridad. En una saga razonablemente legal, es raro que haya un Quaesitor corrupto. Puede que un Quaesitor no guste, o incluso sea odiado, pero pocos tendrán una dudosa reputación o serán corruptos."
+    },
+    {
+     "p": "Por supuesto, cada saga variará mucho en este y en todos los demás aspectos. En un Tribunal muy politizado, los Quaesitores solo podrían ejercer su autoridad prestando su apoyo a grupos importantes, haciendo interpretaciones legales propicias y dictando sanciones leves o severas. Claro está, esto sería la antítesis del deseo de Guernicus, pero también el cumplimiento de su profecía."
+    },
+    {
+     "p": "1186 d.C., Tribunal de Tebas Un consorcio de magi liderados por el Archimagus Stregos presentó cargos contra Fulmen de Guernicus. Durante el transcurso de una investigación, Fulmen descubrió ciertos secretos del culto mistérico de su objetivo. Posteriormente, este magus fue expulsado por otras razones. Fulmen difundió innecesariamente aquellos conocimientos a sus Hoplitas. El Archimagus Stregos sostenía que estos secretos habían sido obtenidos, en primer lugar, mediante la violación del derecho a la privacidad, aunque posteriormente hubiera sido encontrado culpable de un delito mayor. Fulmen no negó la acusación y pidió disculpas a Stregos por sus errores. El Quaesitor Presidente lo castigó con la pérdida de su familiar. Desconsolado y avergonzado, Fulmen renunció a su membresía de la Casa Guernicus, ahorrándole al Primus el tener que expulsarle. Fulmen se unió a la Casa Jerbiton y se ganó una buena reputación como abogado y asesor jurídico."
+    },
+    {
+     "c": "Hoplitas"
+    },
+    {
+     "p": "De vez en cuando, un magus Guernicus se da cuenta de que su magia y temperamento encajan mejor con la magia de combate que con el trabajo de investigación. Esta predisposición está bien vista en la Casa, ya que evoca el apasionado espíritu de Guernicus. Es posible que los Quaesitores se vean amenazados durante una investigación, en tales casos, podrán recurrir a sus aliados para añadir fuerza mágica a la investigación. Si un magus se forja una reputación asumiendo esta responsabilidad, se le conocerá generalmente como un Hoplita."
+    },
+    {
+     "p": "Algunos magi Guernicus son diestros tanto en la investigación como en el combate. Estos Quaesitores Hoplitas suelen ser enviados a los Tribunales más anárquicos, donde sus brutales investigaciones son adecuadas."
+    },
+    {
+     "c": "Abogados"
+    },
+    {
+     "p": "Algunos magi Guernicus creen que pueden servir mejor a la Orden actuando como defensores de la ley. Estos magi toman los casos donde las partes de acusación o defensa se sienten amenazadas, o no pueden llevarlos a cabo por alguna otra razón. Sus honorarios suelen ser asequibles, incluso para magi pobres."
+    },
+    {
+     "p": "También trabajan para resolver disputas extrajudiciales, y aunque representen a una de las partes, tienen la capacidad de negociar acuerdos entre los implicados, que de otra forma se mostrarían extremadamente hostiles. Los abogados Guernicus ideales trabajan para lograr la paz y la seguridad de la Orden, mediando entre los débiles y los fuertes para asegurar que se hace justicia."
+    },
+    {
+     "c": "Investigadores mágicos especializados"
+    },
+    {
+     "p": "Los magi Guernicus con una cierta aptitud suelen ser convocados para ofrecer un breve servicio de apoyo en una investigación principal. Estos servicios no deberían interrumpir sus estudios. La mayoría tiene hechizos para desplazarse mágicamente y objetos con los que los Quaesitores puedan ponerse en contacto con ellos cuando sea necesario. En particular, los especialistas suelen ser muy demandados en los Tribunales para respaldar testimonios."
+    },
+    {
+     "p": "Los especialistas más experimentados llevan a cabo investigaciones que fuerzan los límites de la Teoría Hermética. Uno de los sueños de estos magi es superar el Límite del Tiempo. A menudo circulan rumores de que los Quaesitores tienen un hechizo capaz de indagar en el pasado. Si los investigadores lo han conseguido, no han dicho nada al respecto."
+    },
+    {
+     "c": "Terrae–Magi"
+    },
+    {
+     "p": "Aunque Guernicus nunca inculcó sus intereses mágicos a sus aprendices, algunos de sus pupilos retomaron el especial conocimiento de su maestro en Terram. Aunque la Casa Guernicus no era un Culto Arcano, estos pupilos fundaron un culto dedicado a preservar la magia de tierra de Guernicus. Si bien el culto acepta magi de cualquier Casa, el líder siempre es un magus Guernicus. Este líder siempre encuentra la manera de tener un asiento dentro de la cámara alta de Magvillus."
+    },
+    {
+     "p": "Estos magi son extremadamente temibles en combates mágicos y suelen seguir la carrera de Hoplita."
+    },
+    {
+     "p": "Entre los miembros de este culto, muchos poseen la capacidad adivinatoria de geomancia, lo que les hace ser temidos como investigadores incluso por los más astutos. Muchos aprenden a invocar y negociar con elementales de tierra. Sin embargo, describir detalladamente este tipo de magia escapa a las pretensiones de este libro."
+    },
+    {
+     "h": "Política y avance de los Guernicus"
+    },
+    {
+     "p": "A los miembros de la cámara baja se les anima a invitar a los Quaesitores de otras regiones, junto con sus aprendices, para que les acompañen a las reuniones. Estos magi, y sus aprendices, pueden observarlo todo libremente. Lo normal es que después se celebre una fiesta, donde tendrán la oportunidad de relacionarse. Como hay menos de ciento cincuenta Quaesitores en la Orden, prácticamente todos se conocen bastante bien."
+    },
+    {
+     "p": "Los Quaesitores ascienden impresionando a sus iguales y al Tribunal en general. Normalmente, es suficiente con conseguir con éxito una serie de investigaciones, arbitrajes o defensas. Básicamente, el Quaesitor tiene que conseguir una reputación positiva, tanto entre sus pares como en su Tribunal regional. Cuando ha logrado ser conocido y respetado, se le puede ofrecer un cargo como asesor del Quaesitor Presidente. Una vez se es asesor, se puede aspirar al puesto de Quaesitor Presidente. A lo largo de su carrera, un Quaesitor competente podrá aspirar al menos una vez al cargo de Quaesitor Presidente."
+    },
+    {
+     "p": "Para llegar a las esferas internas del Consejo de Magvillus, el magus tiene que lograr algo que sea digno de mención; como por ejemplo, abrirse paso a través de una profunda crisis dentro de su Tribunal regional mediante astutas negociaciones, o desenmascarar una importante conspiración diabólica. Lograr estas complicadas y notorias tareas es el camino para que el magus Guernicus consiga llamar la atención de la cámara alta. Aunque es más probable que estas actividades destacadas acaben en manos del Quaesitor Presidente, muchos jóvenes magi Guernicus han logrado impresionar al consejo antes de alcanzar este cargo. Un éxito notable y temprano en la carrera de un magus, puede conducirle hasta lo más alto."
+    },
+    {
+     "p": "Después de llamar la atención de la cámara alta, se puede requerir que el magus dirija investigaciones o arbitrajes entre Tribunales o a nivel de las Casas. Esto le permite al magus extender su reputación más allá de las fronteras de su Tribunal regional. Un Quaesitor con una reputación positiva a nivel global dentro de la Orden será un posible candidato a la cámara alta y también tendrá opciones para el cargo de Primus."
+    },
+    {
+     "p": "A lo más alto que puede aspirar un Quaesitor no Guernicus, es al puesto de embajador de la Casa en la cámara baja. Lo normal es que un embajador de la Casa esté en contacto directo con su propio Primus. En ocasiones, los embajadores llegan a convertirse en Primus de su Casa. En estos casos, tienen que renunciar a su estatus de Quaesitor para tomar asiento en la cámara baja del Consejo de Magvillus."
+    },
+    {
+     "p": "El avance en la Casa Guernicus está motivado por el éxito. Bajo la Primacía de Bilera, las opiniones políticas de un Quaesitor en cuanto al debate entre los Conservadores y Progresistas no deberían suponer ventaja o inconveniente alguno. Siempre que un Quaesitor cumpla con la ley tal y como es, el hecho de que presione para promover el cambio o las tradiciones (o para volver a lo tradicional) no debería afectar a su carrera. Que este supuesto sea en realidad así, dependerá de la actitud de los Quaesitores locales más ancianos."
+    },
+    {
+     "p": "La política de enviar a los magi recién admitidos a Tribunales lejanos, impide el desarrollo del nepotismo y las excentricidades locales, por lo que la mitad de las veces los magi Guernicus no residen en el Tribunal de sus parentes. Como la mayoría de los magi Guernicus ha cambiado de Tribunal al menos una vez, casi todos consideran esta amplitud de miras como un factor importante en la educación del Quaesitor. Si un filius permanece en su Tribunal natal, lo normal es que los parentes se muestren excesivamente críticos para evitar cualquier indicio de nepotismo. Por ello, la mayoría de los nuevos Quaesitores buscan activamente su lugar en Tribunales extranjeros. Además, el Consejo de Magvillus suele pedir a los magi Guernicus con experiencia que se trasladen a Tribunales conflictivos."
+    },
+    {
+     "p": "Todo esto tiende a hacer que los Guernicus tengan una actitud cosmopolita y, aunque lo normal es que respeten las tradiciones locales, tienden a no estar comprometidos personalmente con ellas."
+    },
+    {
+     "p": "Esta frecuente política migratoria hace que la cultura dentro de la Casa Guernicus sea bastante uniforme, aunque como cabría esperar para cualquier grupo formado por una cierta cantidad de individuos, también habrá particularidades locales. Sin embargo, la dinámica de grupo de los Quaesitores locales cambiará con relativa rapidez, ya que sus miembros estarán entrando y saliendo constantemente."
+    },
+    {
+     "h": "Relatos para Quaesitores"
+    },
+    {
+     "p": "Un personaje jugador Quaesitor puede darle las claves ideales al narrador para sus relatos ocasionales sobre investigaciones. Aunque si lo hace con demasiada frecuencia, es posible que acabe saturándolo. A menos que el narrador quiera que la defensa de la paz Hermética sea un tema central en la saga, estos relatos no deberían ser los predominantes."
+    },
+    {
+     "p": "Las investigaciones deberían diseñarse para implicar a todos los jugadores. Normalmente, el Quaesitor irá acompañado por uno o más sodales de la alianza (los magi de otros personajes jugadores), a los que se les habrá dado cartas de autorización. Los compañeros y grogs pueden ser de utilidad investigando entre los mundanos. Si puede ser, el relato solo concluirá con éxito si tanto los magi como los mundanos logran descubrir sus respectivas pistas, reconstruyendo los hechos conjuntamente."
+    },
+    {
+     "p": "Los relatos tienen que diseñarse teniendo en cuenta las capacidades de los personajes jugadores. Si todo el relato puede resolverse con el uso de La confesión del penitente, nadie podrá conocer el hechizo o tendrá que haber una buena razón para que no pueda utilizarse. Lo ideal es que el relato dé pie a la utilización de aquellas habilidades ganadas con esfuerzo. Si un magus ha conseguido un hechizo, el relato debería contar con el momento y lugar adecuados para poder utilizarlo con buenos resultados. Esta estrategia puede ser difícil de llevar a la práctica. Sin embargo, las restricciones sobre el espionaje, incluso bajo la inmunidad de investigación, deberían proporcionar las suficientes oportunidades como para lograrlo."
+    },
+    {
+     "p": "En la investigación mágica Quaesitorial suelen estar implicados efectos de alto nivel y grandes cantidades de vis. Probablemente, los Quaesitores jóvenes no cuenten con esos hechizos ni tengan la vis para lanzarlos, por lo que la investigación debería poder resolverse sin tener que utilizar magia que el personaje no posea. Ceder una investigación a un Quaesitor de más edad es humillante y debería ser el último recurso. Sin embargo, si el personaje jugador hace la mayor parte del trabajo y solo necesita que un Quaesitor de mayor rango lance un hechizo para confirmar positivamente los hechos, será algo aceptable."
+    },
+    {
+     "p": "A medida que el Quaesitor del personaje jugador mejore en sus habilidades, las investigaciones tienen que ser más sutiles. Como se explicó anteriormente, los juicios Herméticos rara vez tratan acerca de quién es el culpable, sino que versan sobre atenuantes, justificaciones o la falta de ellas. Por tanto, los intentos de engaño en los Tribunales irán dirigidos a la atenuación y la justificación. Un Quaesitor que detecte estos intentos antes del juicio puede salvar al Tribunal de cometer una injusticia."
+    },
+    {
+     "p": "Los Quaesitores de más rango también intentarán resolver conflictos prolongados entre alianzas. La cantidad de delitos cometidos por ambas partes podría amenazar con sobrecargar al Tribunal, que desatendidos, podrían desembocar en delitos más graves. Donde sea posible, un Quaesitor experimentado intentará evitar que la situación empeore hasta producir conflictos abiertos."
+    },
+    {
+     "p": "Por si acaso hace falta decirlo, los relatos relacionados con el Derecho Hermético y con los Quaesitores tienen que ser entretenidos y desafiantes. La forma en que incluyas la ley en una saga debería reflejar las aficiones y manías del grupo."
+    },
+    {
+     "h": "Aliados"
+    },
+    {
+     "p": "Los Quaesitores no son los únicos miembros de la Orden que creen en la importancia de hacer cumplir la ley. Los magi que aquí se presentan pueden ayudar a los Quaesitores de muchas formas. Una de las más habituales es mediante la dirección de investigaciones llevadas a cabo por ellos mismos. Si tienen buenas relaciones con un Quaesitor, este les puede entregar una carta de autorización, que les concederá libertad inquisitiva y con la que podrán exigir cooperación. Sin embargo, los que no son Quaesitores tienen que tener más cuidado con estas libertades."
+    },
+    {
+     "p": "Puede ser que un suceso se produzca tan rápidamente que sea imposible hacerse con una carta de autorización. En estos casos, la autorización puede conseguirse de forma retroactiva, aunque lo normal es que solo sea así cuando las investigaciones han tenido éxito."
+    },
+    {
+     "c": "Hoplitas"
+    },
+    {
+     "p": "A los magi que acompañan y protegen a los Quaesitores se les suelen proporcionar cartas de autorización para que además puedan participar en la investigación. Los poderosos magi que desempeñan este papel son conocidos como Hoplitas."
+    },
+    {
+     "p": "Muchos miembros de las Casas Flambeau, Tytalus y Tremere valoran especialmente este papel, ya que a menudo suelen ser los primeros en dar caza a los magi expulsados. Aunque esto redunda sobre todo en la reputación del Hoplita, también pueden ser recompensados materialmente."
+    },
+    {
+     "c": "Boinas Rojas"
+    },
+    {
+     "p": "Siendo otra Casa dedicada al bienestar de la Orden, los magi Mercere suelen estar dispuestos a investigar los posibles delitos Herméticos. Al no tener El Don y al viajar tanto, los Boinas Rojas se convierten en los agentes ideales para investigar en la sociedad mundana. Al viajar por todo el Tribunal, suelen ser los primeros en encontrar evidencias de interferencias con los mundanos. De hecho, a menudo son los primeros en sufrir la ira de los mundanos como consecuencia de dichas actividades."
+    },
+    {
+     "p": "A menos que posean objetos imbuidos con efectos de Intellego, los Boinas Rojas están en desventaja cuando investigan a los magi de forma más directa. Sin duda, también son los menos capaces de defenderse a sí mismos en caso de necesidad. Por ello, es poco frecuente, aunque no inaudito, que un Boina Roja dirija la investigación de un magus. Generalmente recopilarán información en la sociedad mundana para pasársela a un Quaesitor."
+    },
+    {
+     "c": "Custos"
+    },
+    {
+     "p": "Muchos Quaesitores emplean custos que conocen mundo para que actúen como sus ojos y oídos entre las sociedades mundanas, como complemento de los aplicados Boinas Rojas. Muchos de ellos son comerciantes que ejercen su oficio para el Tribunal."
+    },
+    {
+     "p": "Los que suministran equipo especializado y materiales necesarios para los magi Herméticos, son reclutados a menudo por los Quaesitores para que vigilen a sus clientes. Esto se lleva a cabo en el más riguroso de los secretos, y los comerciantes reciben órdenes estrictas de no levantar sospecha alguna. Se tienen que limitar a recoger chismorreos de la turba y a tomar nota de las cosas que ven. Si se le pregunta directamente, el mercader dirá que está bajo la protección de su señor Quaesitorial, el cual se limitará a señalar las ventajas que conlleva que los mercaderes que sirven a la Orden estén bajo el cuidado Quaesitorial."
+    },
+    {
+     "p": "Aunque es raro, de vez en cuando se infiltra a un agente mundano en una alianza para que actúe como espía. Si se sabe que la alianza investiga a sus reclutas, se altera la memoria del sujeto para frustrar las detecciones estándares con Intellego Mentem. Este uso de la magia está bajo la inmunidad de investigación."
+    }
+   ]
+  },
+  {
+   "id": "magia",
+   "n": "Magia Quaesitorial",
+   "pags": "76-78",
+   "bloques": [
+    {
+     "p": "Desde el comienzo de la Orden, siempre ha habido magi que han intentado utilizar su magia para encubrir sus delitos. A partir de Guernicus, los Quaesitores han investigado hechizos para desbaratar dichos intentos, a menudo con la ayuda de los magi Bonisagi. A los magi investidos con el título de Quaesitor se les enseñan los frutos de estas investigaciones."
+    },
+    {
+     "p": "Los Quaesitores más ancianos suelen mostrarse solícitos a la hora de enseñar de forma ocasional sobre magia de investigación a los Quaesitores más jóvenes, si bien no disponen de demasiado tiempo para ello. Es habitual prestar Textos de Laboratorio a los jóvenes Quaesitores para que los estudien. Estos textos están registrados como parte de los secretos mágicos de la Casa Guernicus, el Gran Tribunal ha declarado que es un delito menor leerlos para todo aquel que no sea un Quaesitor (ver recuadro “Leyes del Sanctum”). Aun siendo así, los Quaesitores en posesión de estos textos toman todas las precauciones posibles para garantizar su seguridad."
+    },
+    {
+     "caja": "Leyes del sanctum",
+     "p": [
+      "Además de proteger a los sancta de las intrusiones, hay sentencias adicionales del Gran Tribunal que se añadieron a las leyes del sanctum. Los magi pueden proteger sus textos de miradas no deseadas inscribiendo en ellos la marca de sanctum. Esto protege al texto incluso fuera del sanctum. Cualquier magus que lea un texto con dicha marca estará cometiendo un delito menor. Por una sentencia del Gran Tribunal, los libros y los estuches de pergaminos se pueden marcar con el símbolo de las Casas. Esto los clasifica como secretos de la Casa. Cualquier otro magus que los lea cometerá un delito menor."
+     ]
+    },
+    {
+     "h": "Sentidos Aguzados"
+    },
+    {
+     "p": "La formación intensiva Quaesitorial, y sus técnicas, les ofrecen la oportunidad de detectar aquellas imperfecciones que revelan los engaños de Vim o Imaginem. Esto se materializa a través de una nueva Habilidad del Hechizo Dominado que puede aplicarse a todos los hechizos de sentidos mágicos. Solo aquellos que han recibido formación Quaesitorial pueden adquirir esta Habilidad."
+    },
+    {
+     "p": "La nueva Habilidad del Hechizo Dominado solo se puede aplicar a los hechizos que mejoren los sentidos. Con esta Habilidad se puede detectar cualquier rastro mágico que haya sido alterado, ocultado o incluso destruido. El narrador tiene que hacer una tirada oculta en nombre del jugador:"
+    },
+    {
+     "f": "Percepción + Penetración + dado de estrés"
+    },
+    {
+     "p": "El Factor de Dificultad para detectar el uso de magia engañosa es de 6 + la magnitud del Poder de la criatura responsable del efecto, o 6 + la magnitud del hechizo Hermético."
+    },
+    {
+     "p": "Si el Quaesitor tiene éxito, se da cuenta de que algo no encaja. Por ejemplo, si utiliza un hechizo que mejora la Vista, el aura de un rastro alterado se verá algo turbia, captará ondas leves alrededor de los rastros ocultos o una mancha donde antes hubo un rastro que haya sido destruido. A partir de ahí podrá investigar más a fondo con otros hechizos."
+    },
+    {
+     "p": "Esta Habilidad se puede escoger dos veces. Si se elige por segunda vez, el magus puede sumar su puntuación en la Habilidad del Hechizo Dominado a su tirada de Percepción."
+    },
+    {
+     "h": "Residuos mágicos e Improntas"
+    },
+    {
+     "p": "Una herramienta de investigación es el examen de los hechizos activos y de los rastros residuales de los hechizos (es decir, el residuo del hechizo) para identificar al lanzador. Cuanto mayor es la magnitud del hechizo activo, más fácil es de detectar y examinar."
+    },
+    {
+     "p": "Una vez que un hechizo expira, siempre queda un residuo del mismo; estos restos también llevan magnitudes asociadas, las cuales se atenúan con el tiempo. Como regla general, los residuos mágicos se degradan de la siguiente manera: tan pronto como la magia termina, la magnitud se divide a la mitad; después pierde una magnitud cada vez que vuelve a pasar la duración del hechizo; los hechizos Momentáneos pierden una magnitud cada asalto."
+    },
+    {
+     "p": "Después de llegar a cero, las magnitudes residuales asociadas a las Duraciones Momentánea, Concentración y Diámetro se pierden a un ritmo de una al mes; todas las demás tienen un ritmo anual. En ese momento, la fuerza del residuo pasa a medirse en magnitudes negativas. Por lo general, los residuos de un hechizo pueden detectarse hasta que alcanzan una magnitud de –10, momento en el que desaparecen por completo."
+    },
+    {
+     "p": "El método normal de investigación cosiste en identificar cuál ha sido el objetivo de la magia ilegal. Si hay un cadáver, normalmente es el primer candidato. A continuación se lanza el hechizo Devanar la madeja deshecha en el lugar de la sospecha. Con esto se reactivan los residuos del hechizo hasta renovarlos (alcanzando magnitudes positivas). En ese momento, el investigador puede hacer indagaciones sobre cualquier residuo que aparezca."
+    },
+    {
+     "p": "Además de otorgar una peculiaridad única al funcionamiento de los hechizos, la impronta del magus le da una seña de identidad a sus residuos. Cuando se investiga con el hechizo apropiado de Intellego Vim, esta firma se pone de manifiesto. Para los hechizos de Vista, la impronta se muestra como un patrón único; para los de Tacto, se revela con una forma, textura y temperatura única, etc. Para poder reconocer una impronta encontrada anteriormente, el Quaesitor tiene que hacer una tirada de Percepción + Atención contra el Factor de Dificultad que dictamine el narrador. No obstante, se puede utilizar el hechizo de Creo Mentem, Recuerdo indeleble (ver más abajo), para comparar cualquier recuerdo con una impronta que esté presente en ese momento y asegurarse así de que son iguales."
+    },
+    {
+     "h": "Enmascarar la Magia"
+    },
+    {
+     "p": "Por desgracia, resulta bastante sencillo frustrar la identificación de las improntas mediante la utilización del hechizo Enmascarar la magia. Si la magia expira bajo la influencia de Enmascarar la magia, el residuo resultante muestra una impronta falsa. En estos casos, ninguna técnica Hermética conocida puede adivinar la verdadera impronta."
+    },
+    {
+     "p": "Sin embargo, cada una de las invenciones de Enmascarar la magia transforma la impronta en una alternativa invariable; es decir, cada hechizo de Enmascarar la magia produce una impronta falsa que siempre es la misma. Lo normal es que esta impronta falsa sea algo completamente nuevo. Aunque pueda parecerse superficialmente a la impronta de un magus real, cualquier examen detallado lo desmentirá."
+    },
+    {
+     "p": "No obstante, un magus puede intentar imitar la impronta de otro con un hechizo de Enmascarar la magia. Mientras está diseñando el hechizo, el magus puede establecer un Factor de Dificultad de acuerdo con la siguiente fórmula:"
+    },
+    {
+     "f": "Inteligencia + Precisión + dado de estrés"
+    },
+    {
+     "p": "El inventor tiene que haber estudiado cuidadosamente la impronta que quiere copiar. Trabajar solo de memoria otorga una penalización de –3. Utilizar un efecto de Creo Mentem para ayudar a recordarla no otorga penalización alguna. Y si el inventor tiene un ejemplar de la impronta a mano, gana un bono de +3."
+    },
+    {
+     "caja": "Lanzamiento exánime",
+     "p": [
+      "Cuando un magus lanza un hechizo que tiene como objetivo un área grande, corre el riesgo de afectar de forma delictiva a otros magi. Con el fin de reducir este riesgo, un magus puede hacer que un hechizo nunca tenga más de Penetración “0”. En esencia, el magus lanza el hechizo sin hacer más esfuerzo que el mínimo requerido para evitar la fatiga, y elige no utilizar su Habilidad de Penetración. Como la mayoría de los magi tienen al menos una Resistencia Mágica de “0”, puede asegurar que su hechizo no les afectará… siempre que no pifie. Sin embargo, los Boinas Rojas, compañeros y grogs pueden seguir siendo afectados, y esto sigue conllevando cargos. El lanzamiento exánime reduce el riesgo, no lo elimina. Los magi tienen que ser muy cuidadosos con cualquier efecto que pueda causar daños o perjuicios a otros magi. El lanzamiento exánime no requiere de ninguna habilidad especial o de esfuerzo alguno."
+     ]
+    },
+    {
+     "p": "Una vez calculado, el Factor de Dificultad se incrusta al hechizo; no hay que volver a calcularlo con cada lanzamiento. Si la impronta copiada se observa de memoria, es poco probable que el que la inspeccione se dé cuenta de que la impronta tiene errores. Sin embargo, si el que la inspecciona utiliza Recuerdo indeleble, el Factor de Dificultad anterior se compara con el siguiente, generado por el inspector:"
+    },
+    {
+     "f": "Percepción + Atención + dado de estrés"
+    },
+    {
+     "p": "Esta prueba se realiza junto con cualquier otra que se haga utilizando los Sentidos aguzados, que también puede aplicarse para detectar las improntas suplantadas de esta forma."
+    },
+    {
+     "p": "El uso de Enmascarar la magia puede ser reconocido por la presencia de algún residuo de Muto Vim que lo acompañe, o por la Habilidad de Sentidos aguzados. Lamentablemente, el residuo de Enmascarar la magia también muestra la falsa impronta. Así, en los delitos bien planificados, la detección de los residuos mágicos puede desvelar los hechizos que fueron usados, pero no la impronta de los lanzadores."
+    },
+    {
+     "p": "Los escenarios que no se descubren a tiempo para utilizar hechizos rastreadores de magia, obligan al investigador a utilizar otras técnicas para llegar a la verdad."
+    }
+   ]
+  },
+  {
+   "id": "fenicil",
+   "n": "Rituales de Fenicil",
+   "pags": "80-83",
+   "bloques": [
+    {
+     "p": "La naturaleza de estos rituales sigue siendo en su mayor parte Mercuriana o premercuriana. Aunque aparezcan tanto la Técnica como la Forma, estas Artes Herméticas no están involucradas en el lanzamiento ni en el aprendizaje de estos rituales. La Forma solo es relevante para los propósitos de la Resistencia Mágica. El Factor de Dificultad se utiliza para su lanzamiento, para el cálculo de la Penetración y para la determinación del coste de vis. El Factor de Dificultad no tiene nada que ver con ninguna guía Hermética y está solo vagamente relacionado con el poder del efecto. Los personajes con el Defecto Magus Rudimentario no pueden aprender estos rituales."
+    },
+    {
+     "p": "Cada ritual se aprende como un hechizo Hermético a partir de un maestro y, aunque no se necesite Total de Laboratorio alguno, cada ritual requiere toda una estación para ser aprendido. Como los hechizos Herméticos, los rituales tienen una Habilidad asociada que puede desarrollarse: esta Habilidad es fundamental para lanzarlos. Al igual que con los rituales Herméticos, la Habilidad para dominarlos puede conseguirse y desarrollarse con práctica. El magus tiene que practicar partes del ritual, familiarizarse con los detalles y contemplar los matices. Este proceso no requiere de vis ni implica riesgo alguno. También existen libros sobre estas Habilidades en la biblioteca de Fenicil, ubicada en Magvillus."
+    },
+    {
+     "p": "Es prácticamente imposible que un solo individuo pueda lanzar los rituales más poderosos: para poder generar sus efectos se requiere un nutrido grupo de magi. Antes de empezar, el grupo tiene que lanzar hechizos de Comunión Entre Magi con una magnitud combinada igual al Factor de Dificultad del ritual."
+    },
+    {
+     "p": "El Total de Lanzamiento para estos rituales es:"
+    },
+    {
+     "f": "Vit + (suma de las puntuaciones de las Habilidades) + Aura + tirada de dado"
+    },
+    {
+     "p": "Esta tirada la hace el director del ritual. Si no se alcanza el Factor de Dificultad, no surte efecto. Sin embargo, el método lento y sistemático de lanzamiento es bastante seguro."
+    },
+    {
+     "caja": "Ejemplo de un ritual mayor",
+     "p": [
+      "Durante la Guerra del Cisma, la cámara alta convocó a treinta magi ancianos Guernicus para llevar a cabo el ritual de La maldición de Toth. La cámara alta también se unió, elevando el número de participantes a treinta y siete. La suma de las habilidades del Hechizo Dominado era de 130 (para una Habilidad media de aproximadamente 3,5). La Vitalidad del Primus era de +2, y el aura mágica de Magvillus de +4. La tirada de dado fue de 3. Así, el Total de Lanzamiento del ritual fue:",
+      "2 + 130 + 4 + 3 = 139",
+      "Su Factor de Dificultad era de 78, por lo que la Penetración del efecto fue de 61. La conclusión del ritual (el sacrificio) se llevó a cabo medio Diámetro después del amanecer, por lo que al menos algunos Diedne fueron cogidos sin Parma. En cualquier caso, todos, salvo los más grandes especialistas en Vim de la Casa Diedne, deberían haber resultado afectados (si es que el ritual llegó a funcionar). El ritual consumió treinta y nueve peones de vis, y materiales por valor de treinta y nueve libras de plata."
+     ]
+    },
+    {
+     "p": "A menos que el lanzamiento se produzca en situaciones de estrés o sea alterado, no hay dado de pifia."
+    },
+    {
+     "p": "Además de requerir la participación de muchos magi, estos rituales son increíblemente lentos de lanzar y requieren un ingente consumo de vis. Cada ritual requiere un número de peones de vis igual a su Factor de Dificultad. La mitad de esa vis puede ser sustituida por materiales exóticos de gran valor meticulosamente preparados. Estos materiales cuestan una libra de peso en plata por cada peón que sustituyen, y tienen que ser preparados en el laboratorio durante una estación. La Virtud Magia Mercuriana sirve para reducir a la mitad los costes de los materiales y de la vis, pero todos los participantes tienen que tenerla (lo que es raro para los magi Guernicus)."
+    },
+    {
+     "p": "La ventaja de estos rituales es que pueden generar efectos que de otra forma serían difíciles o imposibles de conseguir utilizando magia Hermética; si no fuera así, serían Herméticos."
+    },
+    {
+     "h": "Rituales mayores"
+    },
+    {
+     "p": "Estos rituales tardan en completarse una estación. En cuestiones de tiempo se tratan como si se realizara una actividad de laboratorio."
+    },
+    {
+     "p": "Como se puede imaginar, estos rituales no se lanzan por lanzar, de hecho, algunos no se han lanzado nunca. Solo los magi Guernicus más experimentados llegan a aprenderlos y a conocer sus detalles. Si el Primus los convocara, los participantes tendrían que acudir a Magvillus a toda prisa. En Magvillus, las cámaras rituales especiales están preparadas para ser utilizadas de inmediato."
+    },
+    {
+     "p": "Cabe señalar que no hay pruebas de que estos rituales funcionen en absoluto."
+    },
+    {
+     "rit": {
+      "n": "La Maldición de Toth",
+      "ta": "PeVi",
+      "a": "Conexión Arcana",
+      "d": "Anual",
+      "o": "Especial",
+      "p": [
+       "Este hechizo maldice con infortunios a otro grupo mágico. El acto final de la ceremonia implica el sacrificio de sangre de un miembro del grupo al que se quiera maldecir. Si tiene éxito, cada miembro del grupo objetivo tiene que tirar por su Resistencia Mágica. Si el hechizo penetra, la víctima tiene que hacer todas sus tiradas mágicas con un dado de estrés y duplica cualesquiera dados de pifia. Además, gana el Defecto Propenso al crepúsculo (o su equivalente para aquellos no Herméticos) durante su duración."
+      ],
+      "fd": 78,
+      "tipo": "mayor"
+     }
+    },
+    {
+     "rit": {
+      "n": "La Maldición de Marte",
+      "ta": "ReMe",
+      "a": "Conexión Arcana",
+      "d": "Anual",
+      "o": "Especial",
+      "p": [
+       "Este hechizo condena a una nación a sufrir luchas internas. El acto final de la ceremonia implica el sacrificio de sangre de un noble de la nación a la que se quiera maldecir. Si tiene éxito, cada noble en la nación objetivo tiene que tirar por su Resistencia Mágica. Si el hechizo penetra, la víctima se ve inclinada a instigar o apoyar una guerra civil. Si el noble afectado es el lugarteniente de un ejército, estará más inclinado a actuar con poca visión de futuro, de forma egoísta y de una manera tácticamente inapropiada."
+      ],
+      "fd": 78,
+      "tipo": "mayor"
+     }
+    },
+    {
+     "rit": {
+      "n": "El Juicio de Ramnusia",
+      "ta": "ReVi",
+      "a": "Conexión Arcana",
+      "d": "Momentánea",
+      "o": "Individuo",
+      "p": [
+       "Este hechizo convoca a la mismísima Némesis para que imparta justicia sobre un criminal. Si la convocatoria no es justa, Némesis castigará a aquellos que la invocaron. Por lo que mejor se conoce a Némesis es por su odio a la desmesura. Procurará reestablecer el orden y el equilibrio castigando el exceso de soberbia y de fortuna inmerecida. Será despiadada con los injustos y los violentos. Como este ritual ni siquiera se ha intentado ejecutar, lo que sucederá exactamente está abierto a debate. Teniendo en cuenta que los otros rituales mayores tienen como objetivo grupos grandes, es de esperar que este sea muy efectivo.",
+       "Se cree que Némesis es una entidad del Reino Mágico. Si se manifestara físicamente en la Europa Mítica, igualaría o superaría en poder al más poderoso de los seres mágicos o feéricos que la habitan. Incluso el magus Hermético más poderoso correría serio peligro. Sin embargo, lo más probable es que acabe trayendo la ruina a su objetivo mediante la manipulación de las hebras del destino.",
+       "Si se realiza este ritual, más vale que sus participantes estén totalmente seguros de que su juicio coincide con el de Némesis."
+      ],
+      "fd": 78,
+      "tipo": "mayor",
+      "nota": "N. del T. Otro nombre de Némesis."
+     }
+    },
+    {
+     "h": "Rituales menores"
+    },
+    {
+     "p": "A diferencia de los rituales mayores, estos pueden tener usos ocasionales, si bien los costos siguen siendo prohibitivos. Se sabe que realmente surten efecto. Como antes, estos rituales solo se les enseñan a los magi Guernicus."
+    },
+    {
+     "p": "Todos estos rituales tardan en ejecutarse cinco minutos por cada punto de su Factor de Dificultad. Los que siguen son solo una selección, por lo que a discreción del narrador puede haber más."
+    },
+    {
+     "rit": {
+      "n": "La Sabiduría de Atenea",
+      "ta": "CrMe",
+      "a": "Personal",
+      "d": "Solar",
+      "o": "Individuo",
+      "p": [
+       "Le otorga al director del ritual un bono de +5 a todas las tiradas de Don de Gentes, Intriga y Atención. Este efecto se asemeja a poseer una percepción mítica. A discreción del narrador, cualquier personaje bajo el efecto de este hechizo puede ser capaz de hallar las pistas más sutiles. Como el efecto solo actúa sobre el beneficiario, no puede ser resistido mágicamente por los demás."
+      ],
+      "fd": 12,
+      "tipo": "menor"
+     }
+    },
+    {
+     "rit": {
+      "n": "La Visión de la Alétheia",
+      "ta": "InVi",
+      "a": "Personal",
+      "d": "Solar",
+      "o": "Vista",
+      "p": [
+       "Le otorga al director del ritual la capacidad equivalente a Clarividencia con una puntuación de 5 mientras dure el hechizo. Si el beneficiario ya tiene la habilidad de Clarividencia, gana un bono de +5 a todas las tiradas de Clarividencia durante la duración del hechizo. Este efecto funciona exactamente igual que Clarividencia, y en particular con respecto a la Resistencia Mágica."
+      ],
+      "fd": 12,
+      "tipo": "menor",
+      "nota": "N. del T. Palabra griega que hace referencia a aquellas condiciones que no están veladas y que por tanto son evidentes."
+     }
+    },
+    {
+     "rit": {
+      "n": "Velar Todas Las Miradas",
+      "ta": "ReMe(An)",
+      "a": "Toque",
+      "d": "Lunar",
+      "o": "Especial",
+      "p": [
+       "Hace que los participantes del ritual pasen desapercibidos. Cualquier beneficiario es ignorado por aquellos que le miren, a menos que los amenace directamente. Incluso aunque se fijen en él, se tiende a olvidar el encuentro, en especial los detalles del sujeto. Las personas afectadas pueden maniobrar de forma inconsciente para no tropezar con el sujeto: saben que está ahí, pero su presencia no merece atención alguna. En la práctica, el sujeto es mentalmente invisible para aquellos que le rodean. Hay que señalar que la Penetración del efecto se aplica durante toda la duración del efecto."
+      ],
+      "fd": 18,
+      "tipo": "menor"
+     }
+    },
+    {
+     "rit": {
+      "n": "La Verdad Juramentada",
+      "ta": "PeCo",
+      "a": "Voz",
+      "d": "Especial",
+      "o": "Individuo",
+      "p": [
+       "Este ritual solo puede ser lanzado sobre un objetivo voluntario. Al final del ritual, los participantes tienen que formar un círculo alrededor del objetivo. El director del ritual le pide que jure decir la verdad en el próximo juicio. El ritual termina cuando el objetivo se muestre de acuerdo (es de suponer que lo hará). Romper este juramento trae nefastas consecuencias (la muerte o algo peor). Este efecto se puede disipar como si fuera un hechizo de nivel 60, aunque tratar de disiparlo conlleva la ruptura del juramento. Como no es un hechizo Hermético, la mayoría de los magi no estarán lo suficientemente familiarizados con él como para diseñar el efecto mágico específico que lo contrarreste. Como el efecto está latente hasta su activación, no otorga Informidad."
+      ],
+      "fd": 18,
+      "tipo": "menor"
+     }
+    },
+    {
+     "rit": {
+      "n": "La Voluntad de la Alétheia",
+      "ta": "PeCo",
+      "a": "Voz",
+      "d": "Especial",
+      "o": "Individuo",
+      "p": [
+       "Este hechizo solo puede ser lanzado sobre un objetivo voluntario. Estando cerca la conclusión del ritual, los participantes tienen que darse las manos para formar un círculo alrededor del sujeto. El director del ritual le pide entonces que jure no realizar una acción específica.",
+       "El ritual termina cuando el objetivo se muestre de acuerdo (es de suponer que lo hará). Romper este juramento trae nefastas consecuencias (la muerte o algo peor). Incluso el pensar en romper el juramento provoca náuseas.",
+       "Este efecto dura indefinidamente y se trata como un hechizo de nivel 80 ante sus intentos de disipación, los cuales conllevan la ruptura del juramento.",
+       "Como no es un hechizo Hermético, la mayoría de los magi no estarán lo suficientemente familiarizados con él como para diseñar el efecto mágico específico que lo contrarreste. Como el efecto está latente hasta su activación, no otorga Informidad.",
+       "Este ritual se utiliza ocasionalmente como castigo en los Tribunales. Sin embargo, está considerado como muy severo, por lo que solo se utilizará en casos extremos."
+      ],
+      "fd": 24,
+      "tipo": "menor"
+     }
+    }
+   ],
+   "rituales": [
+    {
+     "n": "La Maldición de Toth",
+     "fd": 78,
+     "tipo": "mayor"
+    },
+    {
+     "n": "La Maldición de Marte",
+     "fd": 78,
+     "tipo": "mayor"
+    },
+    {
+     "n": "El Juicio de Ramnusia",
+     "fd": 78,
+     "tipo": "mayor"
+    },
+    {
+     "n": "La Sabiduría de Atenea",
+     "fd": 12,
+     "tipo": "menor"
+    },
+    {
+     "n": "La Visión de la Alétheia",
+     "fd": 12,
+     "tipo": "menor"
+    },
+    {
+     "n": "Velar Todas Las Miradas",
+     "fd": 18,
+     "tipo": "menor"
+    },
+    {
+     "n": "La Verdad Juramentada",
+     "fd": 18,
+     "tipo": "menor"
+    },
+    {
+     "n": "La Voluntad de la Alétheia",
+     "fd": 24,
+     "tipo": "menor"
+    }
+   ]
+  }
+ ]
+}

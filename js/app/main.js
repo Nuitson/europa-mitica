@@ -1,7 +1,7 @@
 /* Punto de entrada: rutas y arranque. js/gate.js lo importa cuando los datos están listos. */
 import { DOCS, h, load, store } from './base.js';
 import { currentRaw } from './saga/rules.js';
-import { abreBestiario, abreBonisagus, abreTradiciones, renderTree } from './tree.js';
+import { abreBestiario, abreBonisagus, abreGuernicus, abreTradiciones, renderTree } from './tree.js';
 import { focusPending, pendingFocus, viewDoc, viewHome, viewSaga } from './views.js';
 import { sagaInit } from './saga/core.js';
 import { renderSagaSide } from './saga/home.js';
@@ -39,6 +39,7 @@ function route(keep) {
   }
   if (!doc && parts[0] === 'bestiario') { abreBestiario(parts[1]).then(() => window.scrollTo(0, keep ? y : 0)); return; }
   if (!doc && parts[0] === 'bonisagus') { abreBonisagus(parts[1]).then(() => window.scrollTo(0, keep ? y : 0)); return; }
+  if (!doc && parts[0] === 'guernicus') { abreGuernicus(parts[1]).then(() => window.scrollTo(0, keep ? y : 0)); return; }
   if (!doc && parts[0] === 'tradiciones') { abreTradiciones(parts[1]).then(() => window.scrollTo(0, keep ? y : 0)); return; }
   if (!doc) {
     const q = sideQuery;

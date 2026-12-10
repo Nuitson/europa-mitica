@@ -43,7 +43,13 @@ const ESTRELLA = '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.6
 /* the House Bonisagus rules of «Casas de Hermes: Castas» (saga/bonisagus.js): a page too, #bonisagus (#bonisagus--<topic>) */
 const abreBonisagus = k => import('./saga/bonisagus.js').then(m => m.viewBonisagus(k));
 function bonisagusLi() {
+
   return h('li', null, h('a', { class: 't-doc', href: '#bonisagus', html: ESTRELLA + '<span>La Casa Bonisagus</span>' }));
+}
+/* the House Guernicus rules of «Casas de Hermes: Castas» (saga/guernicus.js): a page too, #guernicus (#guernicus--<topic>) */
+const abreGuernicus = k => import('./saga/guernicus.js').then(m => m.viewGuernicus(k));
+function guernicusLi() {
+  return h('li', null, h('a', { class: 't-doc', href: '#guernicus', html: ESTRELLA + '<span>La Casa Guernicus</span>' }));
 }
 function tradicionesLi() {
   return h('li', null, h('a', { class: 't-doc', href: '#tradiciones', html: ESTRELLA + '<span>Magia de Iberia</span>' }));
@@ -60,7 +66,7 @@ function renderTree() {
         u.appendChild(h('li', null, h('a', { class: 't-doc', href: '#' + d.id, 'data-doc': d.id, html: ICON.sheet + '<span>' + esc(d.title) + '</span>' })));
       } else {
         const key = trail.concat(n.f).join('/'), dentro = ul(n.children || [], trail.concat(n.f));
-        if (!trail.length && n.f === 'Ayudas de juego') { dentro.appendChild(bestiarioLi()); dentro.appendChild(tradicionesLi()); dentro.appendChild(bonisagusLi()); }
+        if (!trail.length && n.f === 'Ayudas de juego') { dentro.appendChild(bestiarioLi()); dentro.appendChild(tradicionesLi()); dentro.appendChild(bonisagusLi()); dentro.appendChild(guernicusLi()); }
         u.appendChild(foldLi('t:' + key, folderLabel(n.f), dentro));
       }
     });
@@ -69,4 +75,4 @@ function renderTree() {
   root.appendChild(ul(DATA.tree.filter(n => !n.saga), []));
 }
 
-export { abreBestiario, abreBonisagus, abreTradiciones, foldLi, folderLabel, PATH, renderTree };
+export { abreBestiario, abreBonisagus, abreGuernicus, abreTradiciones, foldLi, folderLabel, PATH, renderTree };
