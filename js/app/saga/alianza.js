@@ -16,6 +16,7 @@ import { calcFin, calcHab, generar, HOJAS, movimientos, nivelVida, hojasDesdeArc
 import { detalleSituacion } from '../situacion.js';
 import { FONDOS, fondoDe, pcCapacidad, pcEditor, pcFila, pcFondos, pcProblemas, pcTotal } from './pcedit.js';
 import { hbActive, hbPregen, hbPregenData } from './homebrew.js';
+import { imprimirFicha } from './hojasimp.js';
 
 /* ---------- the book's data, fetched the first time it is needed */
 let DAT = null, DAT_P = null;
@@ -424,7 +425,8 @@ function viewFicha(tab) {
     h('button', { type: 'button', class: 'btn ghost', onclick: () => openPC() }, 'Puntos de construcción'),
     h('button', { type: 'button', class: 'btn ghost', onclick: () => openPregen() }, 'Alianza pregenerada')] : [])
     .concat(!can && secreto() && secreto().para && secreto().para === yo() ? [h('button', { type: 'button', class: 'btn', onclick: () => openMiDesc() }, 'Tu Traba Desconocida')] : [])
-    .concat(doc ? [h('a', { class: 'btn ghost', href: '#' + doc.id, text: doc.title + ' (archivo)' })] : []);
+    .concat(doc ? [h('a', { class: 'btn ghost', href: '#' + doc.id, text: doc.title + ' (archivo)' })] : [])
+    .concat([h('button', { type: 'button', class: 'btn ghost', title: 'Las cuatro hojas de la Ficha de la Alianza de «Alianzas», rellenas, en una pestaña nueva', onclick: () => imprimirFicha() }, 'Imprimir la ficha')]);
   const content = h('div', { class: 'content' });
   const note = statusNote(); if (note) content.appendChild(note);
   if (doc && !guardada()) content.appendChild(h('p', { class: 'note cov-origen', text: D
@@ -1033,4 +1035,15 @@ function finDeAlianza() {
   const f = fichaDe(), vtE = f.vt.map(vtDe);
   return { f: f, fin: calcFin(f, calcHab(f), vtE) };
 }
-export { desdeArchivo, fichaDe, finDeAlianza, PREGEN_KEY, viewFicha };
+/* what the printable covenant sheet needs (hojasimp.js): the sheet, its Boons and Hooks by name (the Unknown Hook, as the page
+   shows it) and the Build Points by category */
+async function fichaImprimir() {
+  try { await cargar(); } catch (e) { /* without the book's data: the names the sheet keeps */ }
+  const f = fichaDe();
+  const vt = f.vt.map(p => (esOculta(p) ? { n: 'Traba Desconocida', tipo: 'Traba Desconocida (cuenta como Mayor)', nota: '' }
+    : { n: nombreDe(p), tipo: tipoDe(p) === 'Gratuita' ? 'Elección gratuita' : tipoDe(p) + ' ' + valorTxt(p).toLowerCase(), nota: String(p.nota || '') }));
+  const pc = [...pcGrupos(f)].map(([cat, rows]) => ({ cat: cat, pts: rows.reduce((t, r) => t + pcFila(r).pts, 0), L: rows.map(r => pcFila(r).texto).filter(Boolean) }));
+  return { f: f, niv: nivelDe(f), vt: vt, vtE: f.vt.map(vtDe), pc: pc };
+}
+
+export { desdeArchivo, fichaDe, fichaImprimir, finDeAlianza, PREGEN_KEY, viewFicha };

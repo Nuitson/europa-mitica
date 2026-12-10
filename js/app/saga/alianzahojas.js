@@ -1040,4 +1040,4 @@ function viewHoja(tab, content, f, can, vt, guarda) {
   else if (tab === 'concilio') viewConcilio(content, f, can);
 }
 
-export { movimientos, nivelVida, vidaDePj, calcFin, calcHab, contabilidadSec, generar, HOJAS, hojasDesdeArchivo, limpiaHojas, normalizaHojas, viewHoja };
+export { ARMAS, CALIDAD, DONES, GRUPOS, movimientos, nivelVida, ptsDe, vidaDePj, calcFin, calcHab, contabilidadSec, generar, HOJAS, hojasDesdeArchivo, limpiaHojas, normalizaHojas, viewHoja };

@@ -404,4 +404,4 @@ function editGobierno(f, guarda) {
 }
 
 
-export { activo, propuestaPago, limpiaGob, nombreM, normalizaGob, puedeVotar, RES, RESOL, resolTxt, viewGobierno };
+export { activo, FORMA, propuestaPago, limpiaGob, nombreM, normalizaGob, puedeVotar, RES, RESOL, resolTxt, viewGobierno };

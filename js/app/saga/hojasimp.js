@@ -1,0 +1,165 @@
+/* Las hojas de registro de «Alianzas» («Ayudas para el Juego», págs. 173–183 del PDF), rellenas con lo que tiene la web y
+   abiertas en una pestaña nueva, listas para imprimir: la Ficha de la Alianza (4 hojas).
+   Cada hoja va con los apartados y las columnas de la del libro; lo que la web no guarda queda en blanco, para escribirlo a mano,
+   y las tablas llevan filas vacías de sobra. La pestaña no lleva scripts (la web no los permite en línea): el botón
+   «Imprimir» lo conecta este módulo. */
+import { S, SEASONS } from './state.js';
+import { toast } from './core.js';
+import { calendarioAlianza, curSeason, numv, sagaAura, sname } from './rules.js';
+
+/* ---------- the page */
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const sg = n => (numv(n) > 0 ? '+' : numv(n) < 0 ? '−' : '') + Math.abs(numv(n));
+const num = x => { const v = Math.round(numv(x) * 100) / 100; return (v < 0 ? '−' : '') + String(Math.abs(v)).replace('.', ','); };
+const CSS = `@page { size: A4; margin: 10mm 11mm; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #e6dfd0; font: 11pt/1.3 "EB Garamond", Garamond, Georgia, serif; color: #1a120d; }
+.barra { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding: 10px 16px; background: #2b211b; color: #f3ead8; font: 14px/1.3 system-ui, sans-serif; }
+.barra button { font: inherit; padding: 7px 16px; border: 0; border-radius: 6px; background: #85200c; color: #fff; cursor: pointer; }
+.hoja { display: flex; flex-direction: column; width: 210mm; min-height: 297mm; margin: 14px auto; padding: 10mm 11mm; background: #fff; box-shadow: 0 1px 8px rgba(0,0,0,.3); }
+@media print { body { background: #fff; } .barra { display: none; } .hoja { width: auto; min-height: 0; margin: 0; padding: 0; box-shadow: none; break-after: page; } .hoja:last-child { break-after: auto; } }
+.cab { display: flex; justify-content: space-between; align-items: baseline; gap: 10mm; margin-bottom: 3mm; border-bottom: 1.5pt solid #85200c; }
+.cab h1 { margin: 0; font: 400 22pt/1.15 "Quintessential", "EB Garamond", Georgia, serif; color: #85200c; }
+.cab span { font-style: italic; color: #5e4f42; white-space: nowrap; }
+.pie { margin-top: auto; padding-top: 3mm; font-size: 7.5pt; color: #5e4f42; text-align: center; }
+h2 { margin: 3.5mm 0 1.2mm; font: 600 12pt/1.2 "EB Garamond", Georgia, serif; font-variant: small-caps; letter-spacing: .04em; color: #85200c; }
+.kvs { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 8mm; }
+.kvs.tres { grid-template-columns: 1fr 1fr 1fr; }
+.kv { display: flex; gap: 2mm; align-items: baseline; min-height: 6.2mm; border-bottom: .5pt solid #9b8a6f; }
+.kv.ancho { grid-column: 1 / -1; }
+.kv > span { font-variant: small-caps; color: #3f3128; white-space: nowrap; }
+.kv > b { flex: 1; font-weight: 500; }
+table { width: 100%; margin: 0 0 2.5mm; border-collapse: collapse; }
+th, td { padding: .7mm 1.5mm; border: .5pt solid #9b8a6f; font-size: 9.5pt; text-align: left; vertical-align: top; }
+th { background: #efe7d6; font-weight: 600; font-variant: small-caps; }
+th:first-child { color: #85200c; font-size: 10.5pt; }
+tr { break-inside: avoid; }
+td { height: 6.2mm; }
+td.n, th.n { width: 14mm; text-align: center; }
+td.m, th.m { width: 24mm; }
+td.t, th.t { width: 34mm; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; align-items: start; }
+.cols td, .cols th { font-size: 8.5pt; height: auto; padding: .5mm 1.2mm; }
+.cal { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin-bottom: 2.5mm; }
+.cal div { min-height: 21mm; padding: 1.5mm 2mm; border: .5pt solid #9b8a6f; }
+.cal b { display: block; font-variant: small-caps; color: #85200c; }
+.cal ul { margin: .5mm 0 0; padding-left: 4mm; font-size: 9.5pt; }
+.nota { margin: 0 0 2mm; font-size: 8.5pt; font-style: italic; color: #5e4f42; }`;
+const FUENTES = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+  + '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Quintessential&display=swap">';
+const sagaN = () => ((window.EM_WEB && window.EM_WEB.saga) || {}).nombre || '';
+
+// a label and its value, on a line to write on
+const kv = (l, v, cls) => '<div class="kv' + (cls ? ' ' + cls : '') + '"><span>' + esc(l) + ':</span><b>' + esc(v) + '</b></div>';
+/* a table as the book's: the first heading is the section's name; cols: [[name, class]]; rows: [cells] (text); at least «min» rows,
+   the rest empty to write on */
+function tabla(cols, rows, min) {
+  const n = Math.max(rows.length, min || 0), cl = i => (cols[i][1] ? ' class="' + cols[i][1] + '"' : '');
+  let s = '<table><thead><tr>' + cols.map((c, i) => '<th' + cl(i) + '>' + esc(c[0]) + '</th>').join('') + '</tr></thead><tbody>';
+  for (let i = 0; i < n; i++) s += '<tr>' + cols.map((c, j) => '<td' + cl(j) + '>' + esc(rows[i] ? rows[i][j] : '') + '</td>').join('') + '</tr>';
+  return s + '</tbody></table>';
+}
+const h2 = t => '<h2>' + esc(t) + '</h2>';
+// one sheet: its title, «1 de 4», what goes in it (html) and the book's page
+const hoja = (tit, de, cuerpo, pag) => '<section class="hoja"><div class="cab"><h1>' + esc(tit) + '</h1>' + (de ? '<span>' + esc(de) + '</span>' : '') + '</div>'
+  + cuerpo + '<div class="pie">' + esc(['Hoja de «Alianzas» (Ayudas para el Juego, pág. ' + pag + ')', sagaN() ? 'Saga ' + sagaN() : '', 'Europa Mítica, ' + new Date().toLocaleDateString('es-ES')].filter(Boolean).join(' · ')) + '</div></section>';
+
+/* the tab: opened with the click (later, the browser would block it), and written when the sheets are ready */
+function abrir(titulo, hacer) {
+  const win = window.open('', '_blank');
+  if (!win) { toast('El navegador no ha dejado abrir la pestaña: permite las ventanas emergentes de esta web.'); return; }
+  try { win.document.title = titulo; win.document.body.textContent = 'Preparando ' + titulo + '…'; } catch (e) { /* not ours */ }
+  Promise.resolve().then(hacer).then(hojas => {
+    if (win.closed) return;
+    const d = win.document;
+    d.open();
+    d.write('<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>' + esc(titulo) + '</title>' + FUENTES + '<style>' + CSS + '</style></head><body>'
+      + '<div class="barra"><button type="button" id="imp">Imprimir</button><span>' + esc(titulo) + ': ' + hojas.length + (hojas.length === 1 ? ' hoja' : ' hojas') + ' en A4. Lo que la web no guarda queda en blanco para escribirlo a mano.</span></div>'
+      + hojas.join('') + '</body></html>');
+    d.close();
+    d.getElementById('imp').addEventListener('click', () => win.print());
+  }).catch(e => {
+    if (!win.closed) win.close();
+    toast('No se han podido preparar las hojas: ' + (e && e.message || e));
+  });
+}
+
+/* ---------- Ficha de la Alianza (págs. 173–176) */
+// the categories of the Build Points in the sheet, and the names they have in the web's distribution
+const PC_CATS = [['Biblioteca', /^(biblioteca|libros)/], ['Textos de Laboratorio', /^textos/], ['Vis', /^(vis|fuentes de vis|reservas de vis)/], ['Objetos Encantados', /^objetos/],
+  ['Especialistas', /^especialistas/], ['Laboratorios', /^laboratorios?/], ['Dinero', /^(dinero|riqueza|tesor)/]];
+const minus = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const ARM_MAG = 'Objeto mágico', ARM_ARMAS = ['Arma', 'Armadura', 'Escudo', 'Munición'];
+const armeria = tipos => Object.keys(S.arm || {}).map(id => S.arm[id]).filter(x => x && x.n && tipos.includes(x.tipo || 'Otro')).sort((a, b) => String(a.n).localeCompare(String(b.n), 'es'));
+
+async function hojasFicha() {
+  const [{ fichaImprimir }, AH, G] = await Promise.all([import('./alianza.js'), import('./alianzahojas.js'), import('./gobierno.js')]);
+  const { f, niv, vt, vtE, pc } = await fichaImprimir();
+  const { sagaCov, sagaTrib, tribName } = await import('./covenant.js');
+  const c = sagaCov(), [ca, ce] = curSeason(), hab = AH.calcHab(f), vida = AH.nivelVida(f), fin = AH.calcFin(f, hab, vtE);
+  const m = f.hab.mods;
+  // 1 of 4: the covenant, its Reputations, its Build Points and its Boons and Hooks
+  const pcDe = re => pc.filter(x => re.test(minus(x.cat)));
+  const usados = new Set();
+  const pcRows = PC_CATS.map(([n, re]) => { const L = pcDe(re); L.forEach(x => usados.add(x)); return [n, L.length ? String(L.reduce((t, x) => t + x.pts, 0)) : '', '', L.map(x => x.L.join(', ')).join('; ')]; })
+    .concat(pc.filter(x => !usados.has(x)).map(x => [x.cat, String(x.pts), '', x.L.join(', ')]));
+  const p1 = '<div class="kvs">' + kv('Nombre de la alianza', c.n) + kv('Tipo de Aura (nivel)', 'Mágica (' + sagaAura() + ')')
+    + kv('Narrador', '') + kv('Niveles de la Regio', f.aura.regio || '')
+    + kv('Saga', sagaN()) + kv('Modificador de las Condiciones de Vida de los Magi', sg(vida.magi.mod))
+    + kv('Tipo de Saga', '') + kv('Mundanos', 'compañeros ' + sg(vida.comp.mod) + ', grogs ' + sg(vida.grogs.mod))
+    + kv('Año de Fundación (año actual)', (f.fundada || '') + ' (' + sname(ca, ce) + ')') + kv('Aegis de la Alianza', f.aegis || '')
+    + kv('Estación', f.estacion || '') + kv('Tribunal', tribName(sagaTrib()).replace(/^(el|los) /, '')) + '</div>'
+    + h2('Reputaciones') + tabla([['Reputaciones'], ['Valor', 'n'], ['Notas']], f.reputaciones.map(r => (Array.isArray(r) ? [r[0], r[1], r.slice(2).join(' · ')] : [String(r), '', ''])), 4)
+    + h2('Puntos de Construcción: ' + niv.tot + ' en total (nivel de poder ' + niv.n[0].toLowerCase() + ')')
+    + tabla([['Puntos de Construcción'], ['Iniciales', 'n'], ['Actuales', 'n'], ['Notas']], pcRows, 7)
+    + h2('Ventajas y Trabas') + tabla([['Nombre'], ['Tipo', 't'], ['Notas']], vt.map(x => [x.n, x.tipo, x.nota]), 12);
+  // 2 of 4: the government and the inhabitants with their loyalty
+  const gente = gs => f.hab.personas.filter(p => gs.includes(p.g));
+  const grupoN = g => (AH.GRUPOS.find(x => x[0] === g) || ['', ''])[1];
+  const notas = p => [p.nac ? 'nacido en ' + p.nac : '', p.llegada ? 'llega en ' + p.llegada : '', p.ocu, p.obj, p.nota].filter(x => String(x || '').trim()).join('; ');
+  const forma = G.FORMA[f.gob.forma];
+  const p2 = '<div class="kvs">' + kv('Forma de Gobierno', forma ? forma[1] : '') + kv('Condiciones de Vida', sg(m.cv))
+    + kv('Puntos de Lealtad Base (debido a los Magi)', sg(hab.base)) + kv('Equipo', sg(m.equipo))
+    + kv('Puntos de Lealtad Actuales', sg(hab.puntos)) + kv('Dinero', sg(m.finanzas) + (m.pension ? ' (y pensión, ' + sg(hab.pension) + ')' : ''))
+    + kv('Puntuación de Lealtad Predominante', hab.consejo ? sg(hab.pred) : '') + kv('Especialistas', hab.esp.length ? sg(hab.espPts) + ' (' + hab.esp.map(x => x.n + ': ' + x.quien).join(', ') + ')' : '') + '</div>'
+    + '<p class="nota">Modificadores Circunstanciales a la Lealtad por las Condiciones de Vida, el Equipo, el Dinero y los Especialistas. Familiaridad: ' + sg(hab.familiaridad) + '.</p>'
+    + tabla([['Magi'], ['Lealtad', 'n'], ['Puntos', 'n'], ['Tipo de don', 'm'], ['Notas (Año de nacimiento, títulos, responsabilidades...)']],
+      gente(['consejo']).map(p => [p.n, '', String(AH.ptsDe(f, p)), (AH.DONES.find(x => x[0] === (p.don || '')) || AH.DONES[0])[1], notas(p)]), 6)
+    + tabla([['Compañeros'], ['Lealtad', 'n'], ['Puntos', 'n'], ['Notas (Año de nacimiento, descripción de su trabajo, habilidades...)']], gente(['companeros']).map(p => [p.n, '', String(AH.ptsDe(f, p)), notas(p)]), 4)
+    + tabla([['Especialistas'], ['Lealtad', 'n'], ['Puntos', 'n'], ['Notas (Año de nacimiento, descripción de su trabajo, habilidades...)']],
+      gente(['aprendices', 'especialistas', 'artesanos']).map(p => [p.n, '', String(AH.ptsDe(f, p)), [grupoN(p.g), notas(p)].filter(Boolean).join('; ')]), 5)
+    + tabla([['Habitantes'], ['Lealtad', 'n'], ['Puntos', 'n'], ['Notas (Año de nacimiento, descripción de su trabajo, habilidades...)']],
+      gente(['turba', 'jornaleros', 'sirvientes', 'transportistas', 'dependientes', 'fuentes', 'nodep']).map(p => [p.n, '', String(AH.ptsDe(f, p)), [grupoN(p.g), notas(p)].filter(Boolean).join('; ')]), 8)
+    + tabla([['Caballos y Ganado'], ['Puntos', 'n'], ['Notas (Año de nacimiento, cantidad, descripción...)']], gente(['animales']).map(p => [p.n, String(AH.ptsDe(f, p)), notas(p)]), 3);
+  // 3 of 4: lands, enchanted and mundane items, weapons and armour
+  const armas = [];
+  AH.ARMAS.forEach(([k, n, pts]) => pts.forEach((v, i) => { const cant = numv((f.fin.armas[k] || [])[i]); if (v && cant) armas.push([n + ' (' + AH.CALIDAD[i].toLowerCase() + ')', String(v * cant), '', String(cant), v + (v === 1 ? ' punto' : ' puntos') + ' cada uno']); }));
+  armeria(ARM_ARMAS).forEach(x => armas.push([x.n, '', '', String(x.cant == null || x.cant === '' ? 1 : x.cant), [x.tipo, x.donde, x.nota].filter(Boolean).join('; ')]));
+  const p3 = tabla([['Tierras y Posesiones'], ['Notas (Localización, dimensiones, habitantes...)']], f.tierras.map(r => [r[0], [r[1], r[2] ? 'habitantes: ' + r[2] : '', r[3]].filter(Boolean).join('; ')]), 6)
+    + tabla([['Objetos Mágicos'], ['Creador', 'm'], ['Año', 'n'], ['Artes', 'n'], ['Nv.', 'n'], ['A/D/O', 'n'], ['Usos', 'n'], ['Efectos y Descripción']],
+      armeria([ARM_MAG]).map(x => [x.n, '', '', '', x.nivel ? String(x.nivel) : '', '', '', [x.nota, x.donde && x.donde !== 'En la armería' ? 'Lo lleva ' + x.donde : ''].filter(Boolean).join(' ')]), 10)
+    + tabla([['Objetos Mundanos'], ['Notas (Cantidad, descripción...)']], armeria(['Equipo', 'Otro']).map(x => [x.n, [numv(x.cant) > 1 ? x.cant + ' unidades' : '', x.donde, x.nota].filter(Boolean).join('; ')]), 8)
+    + tabla([['Armas y Armaduras'], ['Puntos', 'n'], ['Coste', 'n'], ['Cantidad', 'n'], ['Notas']], armas, 8);
+  // 4 of 4: the calendar and the money
+  const cal = calendarioAlianza(), orden = [3, 4, 1, 2];   // the sheet starts in Autumn
+  const p4 = h2('Calendario') + '<div class="cal">' + orden.map(e => '<div><b>' + esc(SEASONS[e - 1]) + '</b><ul>' + cal[e - 1].map(t => '<li>' + esc(t) + '</li>').join('') + '</ul></div>').join('') + '</div>'
+    + tabla([['Fuentes de ingresos'], ['Tipo', 'm'], ['Ingresos', 'n'], ['Notas (Descripción...)']], f.fin.fuentes.map(x => [x.n, [x.tipo, x.clase].filter(Boolean).join(', '), num(x.libras), x.det || '']), 3)
+    + '<div class="cols"><div>' + tabla([['Gastos Anuales'], ['Gastos', 'n'], ['Notas']], fin.gastos.map(g => [g[0], num(g[3]), g[1]]), 0) + '</div><div>'
+    + tabla([['Resumen de reglas'], ['(Límite al Ahorro de Costes)']], RESUMEN_GASTOS, 0)
+    + tabla([['Ahorro de Costes'], ['Resumen']], RESUMEN_AHORRO, 0) + '</div></div>'
+    + tabla([['Ahorro de Costes'], ['Cantidad', 'n'], ['Ahorro', 'n'], ['Notas']], fin.ahorro.map(a => [a[0], '', num(a[2]), a[1]]), 2)
+    + h2('Riqueza') + '<div class="kvs">' + kv('Puntos de Habitantes', String(hab.ph)) + kv('Ingresos Totales', num(fin.ingresos) + ' libras')
+    + kv('Puntos de Laboratorios', num(fin.plab)) + kv('Gastos (Antes del Ahorro de Costes)', num(fin.bruto) + ' libras')
+    + kv('Puntos de Armas y Armaduras', num(fin.parmas)) + kv('Ahorro de Costes', num(fin.ahorrado) + ' libras')
+    + kv('Balance', num(fin.balance) + ' libras al año') + kv('Gasto Final', num(fin.total) + ' libras') + '</div>';
+  return [hoja('Ficha de la Alianza', '1 de 4', p1, 173), hoja('Ficha de la Alianza', '2 de 4', p2, 174), hoja('Ficha de la Alianza', '3 de 4', p3, 175), hoja('Ficha de la Alianza', '4 de 4', p4, 176)];
+}
+// the summary of the rules in the sheet (pág. 176), as the book gives it
+const RESUMEN_GASTOS = [['Armas y Armaduras', '1 libra por cada 320 puntos (50%)'], ['Consumibles', '2 libras por 10 puntos de Habitantes (20%)'], ['Edificios', '1 libra por 10 puntos de Habitantes (50%)'],
+  ['Inflación', 'incrementa anualmente'], ['Laboratorios', '1 libra por cada 10 puntos de Laboratorios (20%)'], ['Materiales de Escritura', '1 libra por Magus y especialista librero (50%)'],
+  ['Provisiones', '5 libras por 10 puntos de Habitantes (20%)'], ['Salarios', '2 libras por cada 10 puntos de Habitantes'], ['Títulos', 'deudas y tasas']];
+const RESUMEN_AHORRO = [['Artesanos (comunes)', '1 + (Hab./2) libras por pers.'], ['Artesanos (raros)', '(Hab.) libras por pers.'], ['Jornaleros', '1 libra por pers.'], ['Objetos Mágicos', '1 libra por magnitud']];
+
+const imprimirFicha = () => abrir('Ficha de la Alianza', hojasFicha);
+
+export { abrir, esc, hoja, h2, imprimirFicha, kv, tabla };
