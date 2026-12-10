@@ -12,6 +12,8 @@ import { edadEn, envDe } from './envejecimiento.js';
 import { anotaInformidad } from './informidad.js';
 import { FORMA_MATERIAL, MATERIALES, TAMANOS } from '../formamaterial.js';
 import * as L from './labregla.js';
+import { txLabel, txList } from './library.js';
+import { ERRORES_TXT } from './bibliotecalibro.js';
 
 const simple = () => { const r = new Uint32Array(1); crypto.getRandomValues(r); return r[0] % 10 + 1; };
 const nota = t => h('p', { class: 'fh', text: t });
@@ -43,7 +45,7 @@ function openLabAsist(pjId, panel) {
   if (!pj) return;
   const ctx = { id: pjId, pj: pj, c: calc(pj, entriesOf(pjId)), can: canWrite() };
   const PAN = [['total', 'Total y ayuda', pTotal], ['vis', 'Vis', pVis], ['exp', 'Experimentación', pExp], ['fam', 'Familiar', pFam], ['long', 'Longevidad', pLong], ['inv', 'Investigar un objeto', pInv],
-    ['prof', 'Aprender de un profesor', pProf], ['apr', 'Aprendices', pApr], ['tal', 'Talismán y textos', pTal]];
+    ['prof', 'Aprender de un profesor', pProf], ['apr', 'Aprendices', pApr], ['tal', 'Talismán y textos', pTal], ['err', 'Textos con errores', pErr]];
   const area = h('div', { class: 'mg-panel' });
   const tabs = h('div', { class: 'cg-tools', role: 'group', 'aria-label': 'Asistente de laboratorio' });
   function show(k) {
@@ -314,6 +316,50 @@ function pApr(ctx) {
     h('h4', { class: 'sh-rub', text: 'El Desafío del aprendiz' }),
     ...notas('El aprendizaje finaliza con el “Desafío del Aprendiz”, que por lo normal acontece pasados quince años. El Desafío es establecido por el maestro, e intenta demostrar que el aprendiz merece convertirse en todo un magus. Si el aprendiz no consigue superar el Desafío, seguirá como tal, tradicionalmente durante otro año. Si un aprendiz fracasa en tres Desafíos, los Quaesitores establecen el cuarto y los consecutivos para asegurarse de que el maestro no está sometiéndole a Desafíos imposibles con la intención de seguir manteniendo sus servicios. Un aprendiz que fracase repetidas veces los Desafíos Quaesitoriales ganará una reputación de incompetente, incluso si finalmente consigue superarlos, pero no tiene otras consecuencias. Los Quaesitores tienden a realizar Desafíos más sencillos que los que hacen los maestros, examinando únicamente las competencias básicas, así, incluso aquellos aprendices entrenados por maestros con el Defecto Ininteligible pueden aprobar.'));
   dibuja();
+  return root;
+}
+
+/* =================================================================== Textos con errores deliberados («Alianzas», pág. 135) */
+function pErr(ctx) {
+  const { pj, c, id } = ctx, root = h('div'), log = h('ul', { class: 'ef-list', 'aria-live': 'polite' });
+  const intl = numv(pjCar(pj).Inteligencia), tm = habLevel(c, 'Teoría Mágica'), per = numv(pjCar(pj)['Percepción']);
+  const web = txList().filter(t => t.src === 'web').sort((a, b) => (b.errores ? 1 : 0) - (a.errores ? 1 : 0) || String(a.n).localeCompare(String(b.n), 'es'));
+  const st = { tx: (web.find(t => t.errores) || {}).doc || '', aura: Math.max(0, numv(sagaAura())), mod: 0 };
+  const linea = (t, z) => {
+    const li = h('li', { text: t });
+    if (z && ctx.can && id) { const a = h('button', { type: 'button', class: 'btn ghost' }, 'Anotar ' + z + (z === 1 ? ' punto' : ' puntos') + ' de Informidad'); a.addEventListener('click', async () => { a.disabled = true; if (!(await anotaInformidad(id, z, 'Texto de laboratorio con errores'))) a.disabled = false; }); li.appendChild(a); }
+    log.appendChild(li);
+  };
+  // the botch of an experiment: the Disaster table (simple die − Perception); 9–10 gives a Warping point for each zero on the botch dice
+  function desastre(prof) {
+    const v = simple() - per;
+    let z = 0;
+    if (v >= 9 && v <= 10) { const n = 1 + st.aura; for (let i = 0; i < n; i++) if (simple() === 10) z++; }
+    linea('Desastre (dado simple ' + (v + per) + ' − Percepción ' + per + ' = ' + v + '): ' + L.desastre(v) + (v >= 9 && v <= 10 ? ' Dados de pifia (1 + aura ' + st.aura + '): ' + z + (z === 1 ? ' cero.' : ' ceros.') : ''), v >= 9 && v <= 10 ? z : 0);
+    if (v >= 11 && prof < 3) { desastre(prof + 1); desastre(prof + 1); }
+  }
+  const tot = h('p', { class: 'note' });
+  const pinta = () => { tot.textContent = 'Inteligencia ' + sgn(intl) + ' + Teoría Mágica ' + tm + (st.mod ? ' + otros ' + sgn(st.mod) : '') + ' = ' + (intl + tm + st.mod) + ' + dado simple, contra 12.'; };
+  const b = h('button', { type: 'button', class: 'btn' }, 'Tirar Inteligencia + Teoría Mágica');
+  b.addEventListener('click', () => {
+    const t = web.find(x => x.doc === st.tx), dd = simple(), r = intl + tm + st.mod + dd;
+    linea((t ? t.n + ': ' : '') + 'dado simple ' + dd + ' + ' + (intl + tm + st.mod) + ' = ' + r + ' contra 12: ' + (r >= 12 ? 'descubre los errores y los evita.' : 'no los descubre: tira como si hubiera pifiado una experimentación.'));
+    if (r < 12) desastre(0);
+  });
+  const corr = h('button', { type: 'button', class: 'btn ghost' }, 'Marcar el texto como corregido');
+  corr.addEventListener('click', async () => {
+    const t = web.find(x => x.doc === st.tx); if (!t || !S.tx[t.doc]) { toast('Elige un texto de la biblioteca.'); return; }
+    const out = Object.assign({}, S.tx[t.doc]); delete out.errores;
+    corr.disabled = true;
+    const ok = await dbWrite(() => S.db.doc('textos/' + t.doc).set(stamp(out, false)), 'Texto corregido: ya no tiene errores deliberados');
+    corr.disabled = false;
+    if (ok) { localPut('tx', t.doc, out); t.errores = false; }
+  });
+  const txSel = web.length ? h('label', { class: 'fh' }, ['Texto ', sel([['', '— Otro texto —']].concat(web.map(t => [t.doc, txLabel(t) + (t.errores ? ' · con errores deliberados' : '')])), st.tx, v => { st.tx = v; }, { 'aria-label': 'Texto de laboratorio' })]) : nota('La biblioteca no tiene textos de laboratorio de la web; la tirada se puede hacer igual.');
+  root.append(...notas(...ERRORES_TXT), txSel,
+    h('div', { class: 'fld-row' }, [num('Aura mágica (dados de pifia)', st.aura, v => { st.aura = Math.max(0, numv(v)); }).el, num('Otros modificadores', 0, v => { st.mod = numv(v); pinta(); }).el]),
+    tot, botones(b, ctx.can && web.length ? corr : null), log);
+  pinta();
   return root;
 }
 

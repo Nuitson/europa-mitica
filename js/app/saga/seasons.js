@@ -1,17 +1,21 @@
 /* Estaciones: reparto de experiencia, vis y tesorería. */
 import { ABBR, artOf, ARTS, artVar, DOCS, esc, fmt, h, R, signed, toNum } from '../base.js';
-import { estudioTxt } from './virtudesjuego.js';
+import { efectosDe, estudioTxt } from './virtudesjuego.js';
+import { ESTUDIO_TXT, OPUS_TXT, SIGNIFICATOS_TXT } from './bibliotecalibro.js';
 import { page } from '../views.js';
 import { ABIL_STD, ACT_TIPOS, S, SEASONS, tkey } from './state.js';
 import { allSeen, confirmButton, datalist, dbWrite, field, inp, localDel, localPut, monogram, openModal, pjLink, pjsSorted, repChips, sagaChanged, sagaCrumbs, seasonPicker, sel, stamp, statusNote, sumRep, toast } from './core.js';
-import { abLvl, artLvl, calc, canWrite, clone, curSeason, entriesOf, numv, sagaAura, skey, sname, snext, sprev, traitLevel } from './rules.js';
+import { abLvl, artLvl, calc, canWrite, clone, curSeason, entriesOf, numv, sagaAura, skey, sname, snext, sprev, tiempoTxt, traitLevel, calendarioAlianza } from './rules.js';
 import { applyLocal, LAB_KIND, labOps, labPanel } from './labwork.js';
+import { rutGuarda, rutinaBox, rutTxt } from './rutinas.js';
+import { mejOps, mejoraBox, mejTxt } from './mejoralab.js';
 import { labSummary } from './library.js';
 import { openEnvejecimiento, pendientes } from './envejecimiento.js';
 import { openPasar } from './estacion.js';
 import { panelMaestro } from './objetivos.js';
 import { limiteActividad } from './combate.js';
 import { VIS_AVISO, VIS_NOM, VIS_REINOS } from './auras.js';
+import { PLATA_TXT, VIS_TXT } from './finanzaslibro.js';
 
 /* ---------- ESTACIONES */
 function viewSeasons(slug) {
@@ -37,6 +41,10 @@ function viewSeasons(slug) {
   const master = canWrite() && S.owner === true;
   if (master) meta.appendChild(h('button', { type: 'button', class: 'lnk', onclick: () => { const H = S.estado && S.estado.ficha && S.estado.ficha.aura && S.estado.ficha.aura.hist; if (H && H.length) location.hash = '#alianza--propia--aura'; else editAura(); } }, 'Cambiar aura'));
   page.appendChild(meta);
+  if (tiempoTxt()) page.appendChild(h('p', { class: 'note', text: tiempoTxt() }));
+  // what the covenant's year brings in this season (the calendar of its sheet)
+  { const ev = calendarioAlianza()[e - 1];
+    if (ev.length) page.appendChild(h('div', { class: 'note' }, [h('b', { text: 'En la alianza, ' + SEASONS[e - 1].toLowerCase() + ': ' }), document.createTextNode(ev.join(' · ') + '. '), h('a', { href: '#alianza--propia', text: 'Calendario de la alianza' })])); }
   if (canWrite()) {
     const actions = h('div', { class: 'actions' });
     if (isCur) {
@@ -75,6 +83,8 @@ function viewSeasons(slug) {
       if (ent) {
         info.appendChild(h('div', { class: 'xa', text: [ent.tipo, ent.actividad].filter(Boolean).join(' · ') || 'Sin descripción' }));
         if (ent.lab) info.appendChild(h('div', { class: 'xa lab-line', text: labSummary(ent) }));
+        if (mejTxt(ent)) info.appendChild(h('div', { class: 'xa lab-line', text: mejTxt(ent) }));
+        if (rutTxt(ent)) info.appendChild(h('div', { class: 'xa lab-line', text: rutTxt(ent) }));
         info.appendChild(repChips(ent.reparto));
         if (ent.nota) info.appendChild(h('div', { class: 'note', text: ent.nota }));
       } else info.appendChild(h('div', { class: 'xa muted', text: 'Sin reparto de experiencia.' }));
@@ -128,14 +138,25 @@ function viewSeasons(slug) {
   page.appendChild(content);
   document.title = sname(a, e) + ' — Europa Mítica';
 }
-async function writeEstado(patch, msg) {
+/* ops (optional): other documents written in the same request, all or none: [[path, data]] (data null deletes it) */
+async function writeEstado(patch, msg, ops) {
   // the saga's state has not arrived yet: writing now would rebuild it from defaults and lose the scene aura
   if (!S.seen.estado) { toast('Espera a que lleguen los datos de la saga y vuelve a intentarlo.'); return false; }
   if (S.owner !== true) { toast('Solo el máster puede cambiar la estación y el aura de la saga.'); return false; }
   const doc = Object.assign({ aura: sagaAura() }, S.estado || {}, patch);
   if (!doc.anio || !doc.est) { const [ca, ce] = curSeason(); doc.anio = doc.anio || ca; doc.est = doc.est || ce; }
-  const ok = await dbWrite(() => S.db.doc('saga/estado').set(stamp(doc)), msg);
-  if (ok) { S.estado = doc; sagaChanged(); }
+  const ok = await dbWrite(() => {
+    if (!ops || !ops.length) return S.db.doc('saga/estado').set(stamp(doc));
+    const b = S.db.batch();
+    ops.forEach(([p, d]) => { if (d) b.set(p, stamp(d)); else b.delete(p); });
+    b.set('saga/estado', stamp(doc));
+    return b.commit();
+  }, msg);
+  if (ok) {
+    S.estado = doc;
+    (ops || []).forEach(([p, d]) => { const [col, id] = p.split('/'), key = col === 'secretos' ? 'sec' : null; if (key) { S[key] = Object.assign({}, S[key]); if (d) S[key][id] = d; else delete S[key][id]; } });
+    sagaChanged();
+  }
   return ok;
 }
 async function setCurrent(a, e) { if (await writeEstado({ anio: a, est: e }, 'Estación actual: ' + sname(a, e))) location.hash = '#estaciones'; }
@@ -207,7 +228,7 @@ function openXpEditor(pjId, anio, est, pre) {
   if (!existing && pre) { d.tipo = pre.tipo || ''; d.actividad = pre.actividad || ''; d.nota = pre.nota || ''; d.reparto = (pre.reparto || []).map(r => ({ r: r.r, px: r.px })); }
   // what the player types: the advancement total; with Affinity the page stores it ×1.5 (and keeps the typed figure as raw).
   // Entries written before this (e.g. from the Excel) already hold the final px and are left as they are.
-  (d.reparto || []).forEach(r => { r._in = r.raw != null ? r.raw : r.px; r._raw = r.raw != null; });
+  (d.reparto || []).forEach(r => { r._in = r.raw != null ? r.raw : r.px; r._raw = r.raw != null && !r.corr; });
   if (!d.reparto || !d.reparto.length) d.reparto = [{ r: '', px: '', _in: '', _raw: true }];
   const base = calc(pj, entriesOf(pjId), origId);
   // the season's lab work: learning from texts, inventing, deciphering, translating (labwork.js)
@@ -218,7 +239,7 @@ function openXpEditor(pjId, anio, est, pre) {
   const effPx = r => { const v0 = numv(r._in), v = r._raw && affOn(r.r) ? Math.ceil(v0 * 1.5) : v0; return perdidos() ? Math.ceil(v * (3 - perdidos()) / 3) : v; };
   // one source of advancement per season (Reglas básicas, «Experiencia y Avance»)
   const avisoFuente = () => {
-    const rs = d.reparto.filter(r => String(r.r || '').trim()), n = rs.length, tot = rs.reduce((s, r) => s + effPx(r), 0), t = d.tipo || '';
+    const rs = d.reparto.filter(r => String(r.r || '').trim()), n = rs.filter(r => !r.corr).length, tot = rs.reduce((s, r) => s + effPx(r), 0), t = d.tipo || '';
     if (t === 'Aventura' && rs.some(r => effPx(r) > 5)) return 'Una aventura da un máximo de 5 px en un mismo rasgo; el resto se reparte entre otros.';
     if (t === 'Exposición' && (tot > 2 || n > 2)) return 'La exposición da 2 px, repartibles entre dos rasgos como mucho.';
     if (/^(Estudio|Enseñanza|Entrenamiento|Práctica)/.test(t) && n > 1 && t !== 'Estudio: vis') return 'Esta fuente da experiencia en un solo rasgo; con varios, solo la Práctica y la Aventura se reparten (y solo si no mezcla otra fuente en la misma estación).';
@@ -256,25 +277,90 @@ function openXpEditor(pjId, anio, est, pre) {
     });
   }
   drawRows();
+  /* studying in the library («Alianzas», págs. 122, 134 y 137): the book and its Quality, poor conditions,
+     a correspondence cycle (+1 px) and a significato studied as vis */
+  const estudio = h('div', { class: 'est-box' });
+  const ponerFila = (r, px) => { const i = d.reparto.findIndex(x => !String(x.r || '').trim()); const row = { r: r, px: px, _in: px, _raw: true }; if (i >= 0) d.reparto[i] = row; else d.reparto.unshift(row); drawRows(); };
+  const drawEstudio = () => {
+    const t = d.tipo || '', kids = [];
+    if (/^Estudio: (summa|tractatus)$/.test(t)) {
+      const summa = t === 'Estudio: summa';
+      const L = Object.keys(S.li || {}).map(k => Object.assign({ _id: k }, S.li[k])).filter(x => summa ? x.tipo === 'Summa' : x.tipo === 'Tractatus' || x.tipo === 'Realia')
+        .sort((a, b) => String(a.n).localeCompare(String(b.n), 'es'));
+      const res = h('p', { class: 'fh', 'aria-live': 'polite' });
+      const e = efectosDe(pj);
+      const calc2 = () => {
+        const b = L.find(x => x._id === d.libro);
+        if (!b) { res.textContent = L.length ? 'Elige el libro para proponer los PX.' : 'La biblioteca no tiene ' + (summa ? 'summae.' : 'tractatus ni realia.'); return null; }
+        const cond = Math.min(0, Math.max(-6, Math.round(numv(d.cond)))), vir = numv(e.libro), px = Math.max(1, numv(b.calidad) + vir + cond);
+        const lvl = traitLevel(base, b.tema || ''), tope = summa && numv(b.nivel) && lvl.lv >= numv(b.nivel);
+        res.textContent = 'Calidad ' + numv(b.calidad) + (vir ? ' ' + signed(vir) + ' (Virtudes y Defectos)' : '') + (cond ? ' ' + cond + ' (malas condiciones)' : '') + ' = ' + px + ' px en ' + (b.tema || '?') + '.' + (summa ? ' La summa no sube ' + (b.tema || 'el rasgo') + ' por encima de su nivel (' + (b.nivel || '?') + ')' + (tope ? ': ya lo tiene a ' + lvl.lv + ', no aprende nada.' : '.') : '');
+        return { b, px };
+      };
+      kids.push(h('div', { class: 'fld-row' }, [field(summa ? 'Summa de la biblioteca' : 'Tractatus de la biblioteca', sel([['', '—']].concat(L.map(x => [x._id, x.n + ' (' + (x.tema || '?') + (summa ? ' ' + (x.nivel || '?') : '') + ', Calidad ' + (x.calidad || '?') + ')'])), d.libro || '', v => { d.libro = v; calc2(); }, { 'aria-label': 'Libro que se estudia' }), null, 'w2'),
+        field('Condiciones de estudio', sel([[0, 'Buenas'], [-1, 'Algo malas (−1)'], [-2, 'Malas (−2)'], [-3, 'Malas (−3)'], [-4, 'Muy malas (−4)'], [-5, 'Muy malas (−5)'], [-6, 'Pésimas (−6)']], d.cond || 0, v => { d.cond = Number(v) || 0; calc2(); }, { 'aria-label': 'Condiciones de estudio' }), 'Hasta −6 a la Calidad, a discreción del narrador')]),
+        res, h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', onclick: () => { const r = calc2(); if (!r) return; ponerFila(r.b.tema || '', r.px); if (!String(d.actividad || '').trim()) { d.actividad = 'Estudiar «' + r.b.n + '»'; actI.value = d.actividad; } } }, 'Poner en el reparto')),
+        h('details', {}, [h('summary', { text: 'Condiciones de estudio («Alianzas», pág. 134)' })].concat(ESTUDIO_TXT.map(x => h('p', { class: 'fh', text: x })))));
+      calc2();
+    } else if (t === 'Estudio: vis') {
+      const res = h('p', { class: 'fh', 'aria-live': 'polite' });
+      const calc3 = () => {
+        if (!d.signif) { res.textContent = ''; return; }
+        const pod = Math.max(0, Math.round(numv(d.signif.poder))), pe = Math.ceil(pod / 5), rr = d.reparto.find(x => artOf(x.r || '')), art = rr ? artOf(rr.r) : '';
+        const need = art ? Math.max(1, Math.ceil(traitLevel(base, art).lv / 5)) : 0;
+        res.textContent = 'Poder ' + pod + ': el evento sustituye a ' + pe + (pe === 1 ? ' peón' : ' peones') + ' de vis.' + (art ? ' Estudiar ' + art + ' pide ' + need + (need === 1 ? ' peón' : ' peones') + (pe >= need ? ': basta.' : ': no basta.') : '') + ' No se gasta vis de la reserva.';
+      };
+      const box = h('div', { hidden: !d.signif }, [h('div', { class: 'fld-row' }, [field('El evento', inp((d.signif || {}).n || '', v => { d.signif = Object.assign(d.signif || {}, { n: v }); }, { placeholder: 'La eclosión de un huevo de dragón…' }), null, 'w2'),
+        field('Poder más alto de las criaturas', inp((d.signif || {}).poder || '', v => { d.signif = Object.assign(d.signif || {}, { poder: v }); calc3(); }, { type: 'number', min: '0', inputmode: 'numeric', 'aria-label': 'Poder más alto' }))]), res]);
+      kids.push(h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: d.signif ? true : null, onchange: ev => { d.signif = ev.target.checked ? (d.signif || { n: '', poder: '' }) : null; box.hidden = !d.signif; calc3(); } }), h('span', { text: 'Es un significato: un evento mágico que se estudia como vis' })]),
+        box, h('details', {}, [h('summary', { text: 'Significatos («Alianzas», pág. 137)' })].concat(SIGNIFICATOS_TXT.map(x => h('p', { class: 'fh', text: x })))));
+      calc3();
+    }
+    // a correspondence cycle: 1 extra px in any season, on what the magus is researching or reading
+    kids.push(h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: d.corr ? true : null, onchange: ev => {
+      d.corr = ev.target.checked;
+      if (d.corr) { const r0 = d.reparto.find(x => String(x.r || '').trim()); d.reparto.push({ r: r0 ? r0.r : '', px: 1, _in: 1, _raw: false, corr: true }); }
+      else d.reparto = d.reparto.filter(x => !x.corr).concat(d.reparto.every(x => x.corr) ? [{ r: '', px: '', _in: '', _raw: true }] : []);
+      drawRows();
+    } }), h('span', { text: 'Participa en un ciclo de correspondencias útil (+1 px esta estación, en lo que investiga o lee)' })]),
+      h('details', {}, [h('summary', { text: 'Correspondencias («Alianzas», pág. 122)' }), h('p', { class: 'fh', text: OPUS_TXT.correspondencia[0] })]));
+    estudio.replaceChildren(...kids);
+  };
+  // las rutinas poco frecuentes de una estación de laboratorio (rutinas.js): su bono va al Total del panel de laboratorio
+  const rutina = rutinaBox(d, pj, pjId, existing ? origId : null, r => lab.setRut(r), (px, n) => {
+    const i = d.reparto.findIndex(x => !String(x.r || '').trim());
+    const row = { r: 'Informidad', px: px, _in: px, _raw: false, rut: n };
+    if (i >= 0) d.reparto[i] = row; else d.reparto.push(row);
+    drawRows();
+  });
+  // mejorar el laboratorio (mejoralab.js): lo que cambia en su laboratorio al guardar la estación
+  const mejora = mejoraBox(d, pj, pjId, existing ? origId : null, base);
+  const actI = inp(d.actividad, v => { d.actividad = v; }, { placeholder: 'Estudiar la summa de Vim de la biblioteca…' });
   const body = [
     seasonPicker(d),
     avisoHeridas,
-    field('Tipo de actividad', sel([['', '—']].concat(ACT_TIPOS.map(x => x[0])), d.tipo, v => { d.tipo = v; setHint(); lab.draw(LAB_KIND[v]); })),
+    field('Tipo de actividad', sel([['', '—']].concat(ACT_TIPOS.map(x => x[0])), d.tipo, v => { d.tipo = v; setHint(); lab.draw(LAB_KIND[v]); drawEstudio(); rutina.draw(); mejora.draw(); })),
     hint,
+    estudio,
     lab.box,
-    field('Actividad', inp(d.actividad, v => { d.actividad = v; }, { placeholder: 'Estudiar la summa de Vim de la biblioteca…' })),
+    mejora.box,
+    rutina.box,
+    field('Actividad', actI),
     field('Meses perdidos por distracciones', sel([[0, 'Ninguno'], [1, 'Uno (un tercio menos)'], [2, 'Dos (solo un tercio)'], [3, 'Tres (nada)']], d.meses || 0, v => { d.meses = Number(v) || 0; drawRows(); })),
     h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Reparto de experiencia' }), rows, aviso,
       h('div', { class: 'rep-foot' }, [h('button', { type: 'button', class: 'lnk', onclick: () => { d.reparto.push({ r: '', px: '', _in: '', _raw: true }); drawRows(true); } }, '+ Añadir arte o habilidad'), total])]),
     field('Nota', h('textarea', { rows: 2, oninput: ev => { d.nota = ev.target.value; } }, d.nota || ''))];
   setHint();
+  drawEstudio();
   lab.draw(LAB_KIND[d.tipo]);
+  rutina.draw();
+  mejora.draw();
   const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
   const actions = [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')];
   // deleting the season also undoes its lab work (spells on the sheet, texts in the library)
   if (existing) actions.push(confirmButton('Borrar', 'Pulsa otra vez para borrar', async () => {
     let local = [];
-    if (await dbWrite(() => { const b = S.db.batch(); b.delete('avance/' + origId); local = labOps(b, pjId, origId, null); return b.commit(); }, 'Reparto borrado')) { localDel('av', origId); applyLocal(local); close(); }
+    if (await dbWrite(() => { const b = S.db.batch(); b.delete('avance/' + origId); local = labOps(b, pjId, origId, null).concat(mejOps(b, pj, base, existing, null)); return b.commit(); }, 'Reparto borrado')) { localDel('av', origId); applyLocal(local); close(); }
   }));
   const close = openModal('Reparto de PX · ' + pj.nombre, body, actions);
   save.addEventListener('click', async () => {
@@ -289,9 +375,15 @@ function openXpEditor(pjId, anio, est, pre) {
       const known = art ? null : base.hab.find(x => tkey(x.n) === tkey(name));
       const row = { r: art || (known ? known.n : tkey(name) === 'informidad' ? 'Informidad' : name), px: px };
       if (r._raw && affOn(name)) row.raw = Number(r._in);
+      if (r.corr) row.corr = true;
+      if (r.rut) row.rut = r.rut;
       out.reparto.push(row);
     }
     if (perdidos()) out.meses = perdidos();
+    if (/^Estudio: (summa|tractatus)$/.test(out.tipo)) { if (d.libro && S.li[d.libro]) out.libro = d.libro; if (numv(d.cond) < 0) out.cond = Math.max(-6, Math.round(numv(d.cond))); }
+    if (out.tipo === 'Estudio: vis' && d.signif) out.signif = { n: String(d.signif.n || '').trim(), poder: Math.max(0, Math.round(numv(d.signif.poder))) };
+    if (d.corr) out.corr = true;
+    rutGuarda(d, out);
     if (existing && existing.origen) out.origen = existing.origen;
     if (existing && existing.creado) out.creado = existing.creado;
     if (!out.anio) { toast('Indica el año.'); return; }
@@ -300,6 +392,9 @@ function openXpEditor(pjId, anio, est, pre) {
     const lw = lab.collect(id, out.anio, out.est);
     if (lw.error) { toast(lw.error); return; }
     if (lw.lab) out.lab = lw.lab;
+    const mj = mejora.collect();
+    if (mj.error) { toast(mj.error); return; }
+    if (mj.mej) out.mej = mj.mej;
     if (!out.reparto.length && !out.actividad && !out.lab) { toast('Añade al menos un arte o habilidad con sus PX, o describe la actividad.'); return; }
     save.disabled = true;
     // moved to another season: the new entry and the removal of the old one go in one request, never half of it
@@ -308,13 +403,14 @@ function openXpEditor(pjId, anio, est, pre) {
       const b = S.db.batch();
       b.set('avance/' + id, stamp(out, !existing));
       // the vis studied (proposed by objetivos.js): one pawn spent, written with the entry so it is never half done
-      if (!existing && pre && pre.vis && ARTS.includes(pre.vis.arte) && !Object.values(S.vis).some(x => x.auto === 'estudio-' + id)) {
+      if (!existing && pre && pre.vis && !out.signif && ARTS.includes(pre.vis.arte) && !Object.values(S.vis).some(x => x.auto === 'estudio-' + id)) {
         visDoc = stamp({ anio: out.anio, est: out.est, tipo: 'Estudio', nota: pj.nombre + ' estudia vis de ' + pre.vis.arte, v: { [pre.vis.arte]: -(pre.vis.peones || 1) }, auto: 'estudio-' + id }, true);
         visRef = S.db.collection('vis').doc(); b.set('vis/' + visRef.id, visDoc);
       }
       if (existing && id !== origId) b.delete('avance/' + origId);
       // and what its lab work changes: spells on the sheet, texts in the library (undoing what the entry did before)
       local = labOps(b, pjId, existing ? origId : null, { id: id, lab: out.lab || null, add: lw.add || [], tx: lw.tx || [] });
+      local = local.concat(mejOps(b, pj, base, existing, out));
       return b.commit();
     }, 'Reparto guardado: ' + sname(out.anio, out.est));
     save.disabled = false;
@@ -360,11 +456,50 @@ function openVisEditor(id, anio, est) {
     if (ok) { localPut('vis', ref.id, out); close(); }
   });
 }
+/* vis sold or bought for silver («Alianzas», pág. 93, «El precio de la Vis»): the movement of vis and the one of the treasury at
+   once; about ten pounds a pawn is the book's rule of thumb */
+function openVisPlata(anio, est) {
+  const d = { anio: anio, est: est, que: 'venta', arte: ARTS[0], peones: '', precio: 10, con: '' };
+  const tot = h('p', { class: 'note' });
+  const upd = () => { const n = Math.max(0, numv(d.peones)), lb = Math.round(n * numv(d.precio) * 100) / 100; tot.textContent = (d.que === 'venta' ? 'Salen ' : 'Entran ') + n + (n === 1 ? ' peón' : ' peones') + ' de ' + d.arte + ' y ' + (d.que === 'venta' ? 'entran ' : 'salen ') + lb + (lb === 1 ? ' libra' : ' libras') + ' de plata.'; };
+  const body = [seasonPicker(d),
+    h('div', { class: 'fld-row tri' }, [field('Es una', sel([['venta', 'Venta de vis'], ['compra', 'Compra de vis']], d.que, v => { d.que = v; upd(); })),
+      field('Arte', sel(ARTS.map(a => [a, a]), d.arte, v => { d.arte = v; upd(); })),
+      field('Peones', inp(d.peones, v => { d.peones = v; upd(); }, { type: 'number', min: '1', step: '1', inputmode: 'numeric' }))]),
+    h('div', { class: 'fld-row tri' }, [field('Libras por peón', inp(d.precio, v => { d.precio = v; upd(); }, { type: 'number', min: '0', step: 'any', inputmode: 'decimal' }), 'Unas 10 es la regla general; de un par a cien o más'),
+      field('Con quién', inp(d.con, v => { d.con = v; }, { placeholder: 'Un Mercere, la alianza vecina…' }), null, 'w2')]),
+    tot, h('details', {}, [h('summary', { text: 'El precio de la Vis («Alianzas», pág. 93)' })].concat(VIS_TXT.map(t => h('p', { class: 'fh', text: t }))))];
+  upd();
+  const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
+  const close = openModal('Vender o comprar vis por plata', body, [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
+  save.addEventListener('click', async () => {
+    const n = Math.round(numv(d.peones)), lb = Math.round(n * numv(d.precio) * 100) / 100;
+    if (!(n > 0)) { toast('Indica cuántos peones.'); return; }
+    const venta = d.que === 'venta', con = String(d.con || '').trim();
+    const txt = (venta ? 'Venta' : 'Compra') + ' de ' + n + (n === 1 ? ' peón' : ' peones') + ' de vis de ' + d.arte + (con ? (venta ? ' a ' : ' de ') + con : '');
+    const vis = stamp({ anio: Number(d.anio), est: Number(d.est), tipo: venta ? 'Venta por plata' : 'Compra por plata', nota: txt + ', por ' + lb + ' libras', v: { [d.arte]: venta ? -n : n } }, true);
+    const tes = stamp({ anio: Number(d.anio), est: Number(d.est), concepto: txt, libras: venta ? lb : -lb }, true);
+    if (contabilidad() === 'compleja') tes.cat = venta ? 'Ingresos' : 'Gastos varios';
+    const rv = S.db.collection('vis').doc(), rt = S.db.collection('tesoreria').doc();
+    save.disabled = true;
+    const ok = await dbWrite(() => { const b = S.db.batch(); b.set('vis/' + rv.id, vis); b.set('tesoreria/' + rt.id, tes); return b.commit(); }, txt + ': apuntado en la vis y en la tesorería');
+    save.disabled = false;
+    if (ok) { localPut('vis', rv.id, vis); localPut('tes', rt.id, tes); close(); }
+  });
+}
 // the categories of a detailed account: the book's yearly expenses, the income and the rest
 const TES_CATS = ['Ingresos', 'Armas y armaduras', 'Consumibles', 'Edificios', 'Laboratorios', 'Materiales de escritura', 'Provisiones', 'Salarios', 'Diezmos e impuestos', 'Viajes', 'Libros', 'Gastos varios'];
-function openTesEditor(id, anio, est) {
+/* the silver created by magic in a year («Alianzas», págs. 78 y 84): the Tribunals allow 2 pounds a magus; {plata, tope, magi} */
+function plataCreada(anio, sin) {
+  const per = (S.estado && S.estado.ficha && S.estado.ficha.hab && Array.isArray(S.estado.ficha.hab.personas)) ? S.estado.ficha.hab.personas : [];
+  const enCenso = per.filter(p => p && p.g === 'consejo' && !/muert/i.test(p.nota || '')).length;
+  const magi = enCenso || Object.keys(S.pj || {}).filter(id => S.pj[id] && /^(Magus|Maga)$/.test(S.pj[id].tipo || '') && S.pj[id].activo !== false && !S.pj[id].pnj).length;
+  const plata = Object.keys(S.tes || {}).filter(id => id !== sin && S.tes[id] && S.tes[id].plata && Number(S.tes[id].anio) === Number(anio)).reduce((s, id) => s + Math.max(0, numv(S.tes[id].libras)), 0);
+  return { plata: Math.round(plata * 100) / 100, tope: 2 * magi, magi: magi };
+}
+function openTesEditor(id, anio, est, pre) {
   const ex = id ? S.tes[id] : null;
-  const d = ex ? clone(ex) : { anio: anio, est: est, concepto: '', libras: '' };
+  const d = ex ? clone(ex) : Object.assign({ anio: anio, est: est, concepto: '', libras: '' }, pre || {});
   const body = [seasonPicker(d), field('Movimiento', inp(d.concepto, v => { d.concepto = v; }, { placeholder: 'Balance de la estación, compra de libros…' }))];
   const compleja = contabilidad() === 'compleja';
   if (compleja) {
@@ -377,6 +512,7 @@ function openTesEditor(id, anio, est) {
       field('Peniques', inp(d._d, x => { d._d = x; }, { type: 'number', min: '0', max: '11', inputmode: 'numeric' }))]));
     body.push(field('Categoría', inp(d.cat || '', x => { d.cat = x; }, { list: datalist('dl-tes-cat', TES_CATS), autocomplete: 'off', placeholder: 'Provisiones, Libros…' }), '1 libra = 20 chelines = 240 peniques.'));
   } else body.push(field('Libras de plata', inp(d.libras, v => { d.libras = v; }, { type: 'number', step: '0.01', inputmode: 'decimal' }), 'En negativo si es un gasto.'));
+  body.push(h('label', { class: 'chk', title: PLATA_TXT }, [h('input', { type: 'checkbox', checked: d.plata ? true : null, onchange: ev => { d.plata = ev.target.checked; } }), h('span', { text: 'Es plata creada con magia (los Tribunales la limitan a 2 libras por magus al año)' })]));
   const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
   const actions = [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')];
   if (ex) actions.push(confirmButton('Borrar', 'Pulsa otra vez para borrar', async () => { if (await dbWrite(() => S.db.doc('tesoreria/' + id).delete(), 'Movimiento borrado')) { localDel('tes', id); close(); } }));
@@ -387,13 +523,17 @@ function openTesEditor(id, anio, est) {
     const out = stamp({ anio: Number(d.anio), est: Number(d.est), concepto: String(d.concepto || '').trim() || 'Movimiento', libras: lb }, !ex);
     const cat = String(compleja ? d.cat || '' : (ex && ex.cat) || '').trim();
     if (cat) out.cat = cat;
+    if (d.plata && lb > 0) out.plata = true;
     if (ex && ex.creado) out.creado = ex.creado;
     const ref = ex ? S.db.doc('tesoreria/' + id) : S.db.collection('tesoreria').doc();
     save.disabled = true;
     const ok = await dbWrite(() => ref.set(out), 'Movimiento de tesorería guardado');
     save.disabled = false;
-    if (ok) { localPut('tes', ref.id, out); close(); }
+    if (ok) {
+      localPut('tes', ref.id, out); close();
+      if (out.plata) { const pc = plataCreada(out.anio); if (pc.plata > pc.tope) toast('Cuidado: en ' + out.anio + ' la alianza ha creado ' + pc.plata + ' libras de plata con magia, y los Tribunales permiten ' + pc.tope + ' (2 por magus). Los Quaesitores no andarán muy lejos.'); }
+    }
   });
 }
 
-export { contabilidad, lsd, openTesEditor, openVisEditor, openXpEditor, TES_CATS, tesMiniTable, viewSeasons, writeEstado };
+export { contabilidad, lsd, openTesEditor, openVisPlata, plataCreada, openVisEditor, openXpEditor, TES_CATS, tesMiniTable, viewSeasons, writeEstado };

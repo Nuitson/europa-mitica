@@ -1,0 +1,932 @@
+{
+ "fuente": "«Casas de Hermes: Castas» (Holocubierta Ediciones, 2016; © Trident, Inc. d/b/a Atlas Games), con licencia CC BY-SA 4.0",
+ "sec": [
+  {
+   "id": "circulos",
+   "n": "Los Círculos Interiores",
+   "pags": "12-15",
+   "bloques": [
+    {
+     "p": "Hay dos concilios de magi encargados de mantener el buen funcionamiento de la Casa. El primero es el de los Colentes Arcanorum, un grupo de magi Bonisagi responsable de la recolección, compilación y diseminación del conocimiento mágico, las prácticas teóricas y los avances arcanos. Igualmente importantes son los Tenentes Occultorum, un grupo de magi Trianomae que se aseguran de mantener esos mismos secretos dentro de la Orden de Hermes. Son también los magi Trianomae los que guardan y vigilan las fronteras de la Orden, buscando con gran interés otros poderes mágicos y a los que los practican."
+    },
+    {
+     "h": "Colentes Arcanorum"
+    },
+    {
+     "p": "Los Colentes Arcanorum (“Colens Arcanorum” en singular) son cinco magi Bonisagi que se encargan de extender las investigaciones más recientes de la Casa al resto de los linajes. En vez de hacer que cada magus sea personalmente responsable de compartir sus investigaciones, son los Colentes quienes se encargan de esta tarea. Un Colens Arcanorum sirve a su propósito durante siete años, desde la celebración de un Tribunal hasta su siguiente convocatoria. Los miembros del consejo son elegidos al azar por el Primus. El nombre de los magi Bonisagi que han alcanzado el rango de cannophori se graba en una moneda de arcilla y se deposita en una bolsa de cuero. En algún momento durante la celebración del Tribunal del Rin, el Primus saca cinco monedas de la bolsa, cuyos nombres inscritos pasan a formar parte del Círculo de los Colentes Arcanorum. Tras el suceso, los Boinas Rojas parten inmediatamente para informar a los elegidos. Es posible, y de hecho ha sucedido, que un Colens tenga que servir durante períodos consecutivos debido al método de elección. Esta práctica ha sido criticada por otras Casas, especialmente por la Tremere, que alegan que el azar a la hora de elegir a los candidatos minimiza la calidad del comité. La Casa Bonisagus opina lo contrario, pues según ellos, la selección al azar obliga a todos los magi Bonisagi de dicho rango a permanecer atentos a los proyectos Herméticos más importantes. También implica que cada cannophori debe prepararse para una hipotética selección, haciendo que toda la Casa sea más sabia y responsable con sus compañeros. Los Colentes Arcanorum no son un consejo de líderes, sino un comité de iguales."
+    },
+    {
+     "p": "Las oportunidades que tiene un personaje Bonisagus de ser un Colens Arcanorum dependen del número de cannophori que haya en una saga en particular. Normalmente, la mitad de los magi Bonisagi de una saga han alcanzado este rango o uno más alto. Así, en una saga “normal”, habrá 25 magi Bonisagi susceptibles de ser elegidos para esta tarea, por lo que un personaje jugador que haya alcanzado el rango de cannophori tiene un 20% de posibilidades de ser escogido. Si deseas empezar a jugar con un personaje que ya sea Colens, debes elegir la nueva Virtud Hermética Menor: Colens Arcanorum, descrita al final del capítulo."
+    },
+    {
+     "p": "Durante los siete años de servicio de los Colentes Arcanorum, reciben Textos de Laboratorio y tractatus de sus compañeros Bonisagi. Lo normal es que estas entregas las realicen los Boinas Rojas, aunque en ocasiones son los propios magi los que se los dan en persona. Un Colens lee el material que recibe en busca de investigaciones innovadoras que considere adecuadas para su difusión dentro de la Orden. Esta labor se lleva a cabo durante todo el tiempo que dura su cargo, al final del cual se reúne con sus compañeros Colentes. Estando todos reunidos, los Colentes deciden cuáles son los Textos de Laboratorio y los tractatus más importantes, recopilándolos en un volumen para su distribución. Los puntos más importantes a tener en cuenta son la originalidad y la utilidad, pero también valoran el rango del autor y su reputación. Estos volúmenes se conocen como folios y se pueden encontrar las reglas que los detallan en la sección de Nuevas Reglas para la Casa."
+    },
+    {
+     "p": "Solo se utiliza el mejor material. Se obvian los Textos de Laboratorio rutinarios y carentes de imaginación, así como los tractatus de baja calidad o aquellos que versan sobre materias sin interés. Existe una tercera posibilidad para dejar de lado un texto: que aborde investigaciones peligrosas. Mientras los Colentes revisan el material, en ocasiones deciden que un descubrimiento es demasiado peligroso para ser transmitido. Esta decisión nunca se toma a la ligera, así que los Colentes debaten cada caso en particular. Si parece que el material debe ser prohibido, se le pregunta al Quaesitor Presidente Bonisagus para que tome una decisión al respecto. Si resuelve que la investigación es demasiado peligrosa para salir a la luz, el inventor recibe la orden de destruir su descubrimiento. No cumplir con este mandato conlleva la ejecución de una Marcha de Magi."
+    },
+    {
+     "p": "Aparte de difundir estas investigaciones, los Colentes Arcanorum desempeñan dos funciones burocráticas. La primera es la capacidad de anular una investigación individual que responda a un mandato directo del Primus. Cualquier magus Bonisagi al que el Primus haya ordenado emprender una investigación en concreto puede pedirle a los Colentes que le libren de su deber. Si la mayoría de los Colentes acceden, puede ignorar la orden del Primus. La segunda, y más importante, es que tienen el poder de cambiar al Primus de la Casa. Pueden llegar a la conclusión de que la Casa estará mejor dirigida por otro magus y pedirle al Primus actual que abdique de su puesto. La causa debe presentarla un magus Bonisagi que ostente, al menos, el rango de cannophori. Después de escuchar los cargos, los Colentes deben decidir por unanimidad forzar la dimisión del Primus. Después seleccionan a su sustituto, elegido por mayoría de votos. A pesar de tener dicha potestad, esta situación jamás se ha dado en toda la historia de la Casa Bonisagus. Estas dos funciones se llevan a cabo durante el Colloquium Delectorum (ver más abajo)."
+    },
+    {
+     "c": "Textos enviados"
+    },
+    {
+     "p": "Un Colens Arcanorum recibe de quince a treinta envíos de Textos de Laboratorio y tractatus durante sus siete años de servicio, con una media de cuatro envíos al año. Normalmente estos envíos son traducciones que hace el magus de sus propios Textos de Laboratorio o copias de sus tractatus (los Textos de Laboratorio se deben enviar traducidos). Los Colens se interesan principalmente por las investigaciones originales y miran de cerca los Textos de Laboratorio que incluyan experimentaciones. Aunque también valoran aquellos tractatus que están muy bien escritos, los Colentes siempre prefieren incluir Textos de Laboratorio. A pesar de que los hechizos nuevos y los objetos mágicos sean realmente interesantes, el énfasis se pone en los conocimientos que desafíen los límites de la magia Hermética."
+    },
+    {
+     "p": "Un Colens emplea un día en leer por encima un texto enviado para determinar su valor. Los más valiosos e importantes se llevan al Colloquium Delectorum y se difunden por toda la Orden. El resto de envíos pasan a ser propiedad de los Colentes que los reciben."
+    },
+    {
+     "h": "Tenentes Occultorum"
+    },
+    {
+     "p": "Inicialmente, Trianoma era la única encargada de organizar la formación de los Tribunales y su cooperación. A medida que la Orden crecía, el trabajo comenzó a desbordarla, por lo que Trianoma eligió a algunos de sus seguidores como sus ayudantes, dividiendo la Europa Mítica en áreas más pequeñas y manejables que fueran más fáciles de supervisar. La responsabilidad de las relaciones entre los Tribunales y los magi fue asumida rápidamente por la Casa Guernicus, por lo que la labor que llevaban a cabo los Trianomae comenzó a redundar sobre aquello que los Quaesitores estaban haciendo de forma tan eficiente. Trianoma y sus filii comenzaron a recorrer las fronteras de la Orden, asegurándose de que los secretos de la Casa Bonisagus se mantenían a salvo dentro de la misma. Desde el principio se produjeron situaciones especiales que condujeron a la formación de los Tenentes Occultorum, los “Guardianes del Conocimiento Secreto”."
+    },
+    {
+     "p": "Los Tenentes Occultorum (“Tenens Occultorum” en singular) son cuatro magi Trianomae elegidos por el Primus para servir durante siete años con el fin de salvaguardar el conocimiento de la Orden. Protegen a la Orden de mundanos codiciosos haciendo un seguimiento de las investigaciones de los magi Bonisagi. Son magi itinerantes, tal y como lo fue su Fundadora; guías de la Orden inclinados a ayudar a los magi Trianomae en sus tareas y recolectores de información sobre los reinos mágicos de Europa."
+    },
+    {
+     "p": "La simetría es un ingrediente esencial en muchas prácticas Herméticas y los cuatro Tenentes representan las cuatro estaciones, siendo cada uno de ellos un reflejo simbólico de las mismas. El Tenens Primavera es un magus escogido nada más haber superado su Desafío, mientras que los Tenentes Verano, Otoño e Invierno tienen cada uno más experiencia que el anterior. El Primus los escoge de entre todos los magi Trianomae, esforzándose por cuadrar a los magi con más experiencia en los puestos más adecuados."
+    },
+    {
+     "p": "Algunas veces su decisión se basa en la localización actual de los magi Trianomae, ya que cada Tenens de una estación es responsable de un área determinada."
+    },
+    {
+     "p": "Las cuatro áreas se basan en una concepción romana de la Europa Mítica, formadas arbitrariamente tras el primer prototipo de los Tribunales. El Tenens Primavera opera e n Britania: en los Tribunales de Hibernia, Loch Leglean y Stonehenge, donde los errores de un Tenens poco experimentado no pueden hacer mucho daño. El Tenens Verano es responsable de las Provincias Ibéricas: inicialmente solo se encargaba de los Tribunales de Iberia y de Provenza, aunque después se añadió el Normando. Las Provincias Romanas las supervisa el Tenens Otoño e incluyen los Tribunales Romano, del Rin y de los Grandes Alpes. Aquí se encuentra la mayor concentración de magi Bonisagi y de mundanos interesados, por lo que se demanda un Tenens más experimentado. Los Tribunales restantes, es decir, Transilvania, Tebas, Levante y Novgorod, son responsabilidad del Tenens Invierno, el magus más anciano de los cuatro."
+    },
+    {
+     "tabla": {
+      "t": "Los cuatro Tenentes y sus áreas",
+      "cab": [
+       "Tenens",
+       "Área",
+       "Tribunales"
+      ],
+      "filas": [
+       [
+        "Primavera",
+        "Britania",
+        "Hibernia, Loch Leglean y Stonehenge"
+       ],
+       [
+        "Verano",
+        "Provincias Ibéricas",
+        "Iberia y Provenza (y después el Normando)"
+       ],
+       [
+        "Otoño",
+        "Provincias Romanas",
+        "Romano, del Rin y de los Grandes Alpes"
+       ],
+       [
+        "Invierno",
+        "Los restantes",
+        "Transilvania, Tebas, Levante y Novgorod"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Las áreas de las que se ocupan son tan vastas que los Tenentes Occultorum se sirven de la ayuda de los Boinas Rojas y de otros magi Trianomae. También se encuentran destinados en alianzas que pueden ayudarles prestándoles apoyo mágico y mundano; normalmente alianzas de Verano u Otoño. El hecho de tener un Tenens destinado en la alianza de una saga puede aportar varias Trabas de Historia, forzando a los personajes a salir de su alianza."
+    },
+    {
+     "p": "Si un jugador así lo desea, su magus Trianomae puede comenzar a jugar como un Tenens. Un personaje debe tener la Virtud Menor de Estatus Social: Tenens Occultorum y lo más probable es que ocupe el puesto de Tenens Primavera, a menos que haya sido diseñado de mayor edad utilizando las reglas que se encuentran en la sección “Después del Aprendizaje” del Capítulo de Personajes de ArM5 (página 63)."
+    },
+    {
+     "p": "La principal tarea de los Tenentes es mantener los secretos mágicos fuera del alcance de los mundanos. Para ello tienen que conocer las investigaciones que están llevando a cabo los Bonisagi en cada territorio, en la medida de sus posibilidades, así como la localización de las copias de esas investigaciones. No hay manera de obligar a un magus a confiar en un Tenens, y en ocasiones es un esfuerzo inútil. Los Tenentes Occultorum ponen especial interés en los Textos de Laboratorio y tractatus que los Bonisagi envían a los Colentes Arcanorum. Estos textos se han perdido en más de una ocasión, lo que es motivo de gran preocupación para los Tenentes. Si uno de estos textos se extravía, es responsabilidad del Tenens recuperarlo, pudiendo pedir ayuda para ello: primero a cualquier magi Trianomae del área y, después, recurriendo a los Boinas Rojas o a los magi de otras Casas."
+    },
+    {
+     "p": "Los Tenentes también buscan información sobre mundanos que exploran diversos misterios arcanos. Han acumulado información registrando la actividad de universidades mundanas, escuelas catedralicias y familias nobles. Resultan especialmente interesantes aquellas personas que buscaron conocimientos secretos en el pasado y tienen El Don. Este tipo de personas son observadas muy de cerca. Un Tenens puede pedirle a un magus Trianomae que intervenga para que utilice su talento con la intriga (u otras maniobras menos sutiles) con el objetivo de convencer a esa persona de que lo mejor es no seguir interesándose por esos secretos arcanos."
+    },
+    {
+     "p": "Los Tenentes Occultorum se reúnen cuando finaliza su período de servicio en el Colloquium Delectorum. En el concilio ponen en común sus notas sobre los magi de la Casa así como de los individuos e instituciones que pueden resultar conflictivos. Esas notas se recopilan para su posterior envío a Durenmar, junto con el folio de los Colentes Arcanorum. Tras esta reunión, los Tenentes abandonan sus obligaciones como tales y regresan a las alianzas que les acogieron mientras ejercitaban su cargo o a sus alianzas originales."
+    },
+    {
+     "h": "Tabula Geographica Magica"
+    },
+    {
+     "p": "Más fascinante incluso que el censo que hacen de los magi Bonisagi, es la Tabula Geographica Magica, el Atlas Geográfico de la Magia, un catálogo de lugares mágicos y regiones descubiertas en sus áreas de trabajo. Esta información se reúne a través de los magi Trianomae, quienes buscan emplazamientos antiguos y poderosos, y de los Buscadores, aquellos dedicados exclusivamente a este propósito. Durante el desarrollo de cada Colloquium, los Tenentes añaden al Atlas información sobre los nuevos terrenos descubiertos y completan la que ya poseen de otros lugares. Algunas de estas zonas son fuentes de vis, pero lo que realmente se persigue al compilar esta información es proporcionar un mayor conocimiento de Europa y sus secretos mágicos. El Atlas lo lleva desde Durenmar hasta el lugar de celebración del Colloquium un magus Trianomae o un Boina Roja de confianza. Regresa a la domus magna una vez que los Tenentes lo han actualizado."
+    },
+    {
+     "p": "Este recurso se comparte a regañadientes; la Casa Bonisagus siente que el conocimiento que encierra podría desembocar en violentas expropiaciones y actos de avaricia desmedida, generando conflictos entre los miembros de la Orden. Sin embargo, como cada magus de la Casa ha jurado compartir su conocimiento con la Orden, el Primus ha decidido que la información del Atlas también debe compartirse. Permiten consultarlo de manera controlada y limitada; se guarda bajo llave en la Gran Biblioteca en Durenmar y está escrito en el lenguaje secreto de los magi Trianomae (ver el Cifrado de Trianoma más abajo)."
+    },
+    {
+     "h": "Colloquium Delectorum"
+    },
+    {
+     "p": "Cada siete años, los Colentes Arcanorum y los Tenentes Occultorum celebran una reunión que se conoce como el Colloquium Delectorum (“Congreso de las Comisiones”), o Colloquium para abreviar. El Colloquium es una reunión itinerante que se celebra durante los Tribunales ordinarios, en uno de los trece Tribunales. El lugar lo deciden los nueve miembros del congreso, cinco Colentes y cuatro Tenentes, nada más ser nombrados. Cada uno propone un lugar (normalmente el Tribunal en el que viven) y la decisión se toma por votación de la mayoría. Debido a que los miembros del concilio no se reúnen hasta la conclusión de su cargo, la toma de esta decisión puede alargarse varias estaciones y se sabe de Tenentes que han influenciado a algunos Colentes gracias a su dominio de la Intriga. Si no son capaces de alcanzar un acuerdo en cinco años, el Primus decide el lugar."
+    },
+    {
+     "p": "El Colloquium es una reunión que dura una semana y se celebra justo después de la reunión del Tribunal que la acoge. La mayor parte se celebra a puerta cerrada, donde solo pueden acudir los Colentes y los Tenentes. Al Primus y al Quaesitor Bonisagus se les permite asistir, aunque generalmente solo acuden cuando el Colloquium se celebra en el Tribunal del Rin. Los Tenentes recopilan la información sobre sus compañeros de Casa, mundanos entrometidos y lugares mágicos. Los Colentes presentan las investigaciones que han recibido durante los siete años de servicio, comparando Textos de Laboratorio y tractatus para decidir cuáles deben ser compartidos con la Orden."
+    },
+    {
+     "p": "Los autores que se incluyen reciben el reconocimiento de su Casa y aumentan su estatus entre los magi Bonisagi. Los Colentes también incluyen una lista de los autores que han enviado sus investigaciones. Después de que los Colentes han alcanzado un acuerdo, permanecen en el lugar recopilando las investigaciones en un folio, lo que les lleva una estación, durante la cual los Colentes trabajan codo con codo para editar todo el material y unificarlo en un solo volumen. Las reglas para crear un folio se encuentran en la sección de Nuevas Reglas para la Casa."
+    },
+    {
+     "p": "Los magi Bonisagi pueden convocar al concilio de los Colentes para destituir al Primus (algo que nunca ha sucedido) o para liberar a un magus de una investigación ordenada por el Primus. Esto sucede durante el primer día del Colloquium, antes de que el consejo de reúna en privado para discutir sus propias tareas."
+    }
+   ]
+  },
+  {
+   "id": "primus",
+   "n": "El Primus y los Buscadores",
+   "pags": "16-18",
+   "bloques": [
+    {
+     "h": "El Primus"
+    },
+    {
+     "p": "El Primus de la Casa Bonisagus es la cabeza de la Casa y los hombros que soportan el peso de la Orden, aunque solo de manera simbólica. En primer lugar, y lo más importante de todo, es que el Primus es el Praeco de los Tribunales del Rin Ordinarios y del Gran Tribunal, que se celebra cada 33 años. Como los Praecones de otros Tribunales, el Primus tiene el poder para establecer la agenda de los eventos y para silenciar e incluso expulsar a los magi. El Primus utiliza este poder para que el Tribunal se desarrolle según sus propios y premeditados intereses políticos."
+    },
+    {
+     "p": "De puertas para dentro, el Primus es el responsable de decidir sobre el rumbo que debe seguir la Casa, dirigiendo a aquellos miembros que necesiten indicaciones y permitiendo a todos los magi beneficiarse de los derechos y privilegios que le corresponden a todo magus de la Casa. Es su deber elegir aleatoriamente a los Colentes Arcanorum. También designa a los cuatro magi que serán los Tenentes Occultorum, uno por cada estación. Puede dirigir la investigación de un magus Bonisagi, ordenándole que abandone aquello en lo que esté trabajando para centrarse en un objetivo específico. Lo que le pida dependerá del rango del magus en la Casa. Si el magus elegido no desea cumplir la orden del Primus, puede acudir a los Colentes Arcanorum, quienes pueden elegir, por mayoría, liberar de su obligación al magus."
+    },
+    {
+     "p": "El Primus también nombra a su sucesor, cuyo cargo es vitalicio. Ha habido siete Primi desde el Fundador, cada uno de ellos escogido por su predecesor para continuar el camino establecido por el propio Bonisagus. Un Primus puede abdicar de su cargo, lo que solo ha sucedido en una ocasión, cuando el Primus Thamus Collis abandonó su puesto tras la Expulsión de la Casa Diedne. La Casa le ha otorgado a los Colentes Arcanorum una herramienta para destituir a un Primus que abuse de su poder (ver los Colentes Arcanorum)."
+    },
+    {
+     "p": "Un candidato a Primus debe cumplir varios requisitos. En primer lugar, debe ser un magus Bonisagi, ya que ningún magus Trianomae jamás soñaría con liderar abiertamente la Casa. Es costumbre, aunque no necesario, que el Primus sea un archimagus. Debe haber concluido las enseñanzas de al menos un aprendiz con éxito, para así haber compartido su conocimiento con alguien más. También debe tener el rango de dendrophori, la más alta posición que puede alcanzar un magus Bonisagus. Finalmente, un aspirante debe haber servido como Colens Arcanorum para conocer de primera mano la organización y la burocracia de la Casa. En 1220, hay media docena de magi Bonisagi cualificados para ser Primus de la Casa."
+    },
+    {
+     "h": "Los Buscadores"
+    },
+    {
+     "p": "Durante los primeros días de la Orden, algunos magi Trianomae perdieron su interés por la política y, en vez de servir a sus compañeros, se interesaron por encontrar antiguos lugares mágicos. Codiciaban los secretos de los antiguos y para conseguirlos buscaron los viejos templos del Culto de Mercurio y los parajes mágicos de antaño. Buscaron a los Antiguos, entidades primigenias que según se decía habrían sido los dioses y diosas de la antigüedad. El buscador más activo fue Lucian, el primer aprendiz de Trianoma, aquel que quiso desertar de su linaje para comenzar otro de magi Buscadores. El Primus, Notatus, denegó su petición, aduciendo que la Casa ya estaba lo bastante dividida con dos linajes. Lucian aceptó el veredicto, pero continuó liderando de manera informal a un grupo de magi que tenían sus mismos intereses."
+    },
+    {
+     "p": "Los Buscadores son magi que se dedican a descubrir los secretos más antiguos de la magia. Su principal interés se centra en los Antiguos, pero también rastrean otros cultos mistéricos. Estos grupos ya extintos raras veces dejan pistas claras y normalmente los descubrimientos traen más preguntas que respuestas. El Tribunal de Tebas es uno de los lugares preferidos por los Buscadores, seguido por el de Levante, que está plagado de misterios. Pero los Buscadores no se limitan a explorar estos dos Tribunales, sino que también llegan hasta las fronteras de Europa para obtener cualquier información sobre los Antiguos. Aunque todavía no se ha hallado información concluyente que apoye las teorías de los Buscadores, parece que esto, en vez de desalentarlos, les anima."
+    },
+    {
+     "p": "Cualquier magus de cualquier Casa puede ser un Buscador. Aunque nominalmente están bajo el control de la Casa Bonisagus (ya que el primer magus que se llamó a sí mismo Buscador pertenecía a la misma), intentar controlarlos ha resultado inútil. Los Buscadores son competitivos y están poco dispuestos a compartir información que pueda ayudar a otros Buscadores."
+    },
+    {
+     "p": "Se supone que los Buscadores que también son Trianomae deben enviar sus descubrimientos a los Tenentes Occultorum, cosa que hacen a regañadientes. Debido a su secretismo, es difícil comprobar la veracidad de su información, una acusación que se ha vertido sobre más de un Buscador Trianomae."
+    },
+    {
+     "p": "En 1220 hay aproximadamente veinticinco Buscadores, de los cuales, cinco son magi de la Casa Bonisagus, convirtiéndoles en el linaje de mayor presencia en el grupo."
+    }
+   ]
+  },
+  {
+   "id": "usuales",
+   "n": "Virtudes y Defectos usuales",
+   "pags": "14",
+   "bloques": [
+    {
+     "p": "Todos los magi Bonisagi reciben gratis la Virtud General Menor: Maña con Teoría Mágica. Las siguientes Virtudes y Defectos también son usuales:"
+    },
+    {
+     "p": "Afinidad con (Arte). Tu parens te inculcó esta especialidad, y los demás magi Bonisagi esperan que haya merecido la pena el esfuerzo."
+    },
+    {
+     "p": "Deficiencia en (Técnica) y Deficiencia en (Forma). Dos desafortunados efectos secundarios producidos por aquellos maestros que se centran demasiado en Artes que son de su interés, o en las que el aprendiz es especialmente bueno."
+    },
+    {
+     "p": "Determinado. Te esfuerzas por ser un experto en tu campo de investigación."
+    },
+    {
+     "p": "Don Estridente. Estudiante Aplicado. Tu parens nunca salió del laboratorio. Estudio Polivalente. Comprendes de forma innata la conexión que existe entre las Artes. Genio Inventivo. Lector Perceptivo. Maestro Experimentado. Los magi Bonisagi están interesados en transmitir sus conocimientos a sus aprendices y se vuelcan en dicha actividad. Magia Formulaica Flexible. Es ideal para los diletantes que disfruten cambiando los Alcances, Duraciones y Objetivos. Prestigio Hermético. Tu parens era tan famoso que su reputación se extendió fuera de la Casa."
+    },
+    {
+     "p": "Todos los magi Trianomae reciben gratis la Virtud General Menor: Maña con Intriga. Las siguientes Virtudes y Defectos también son usuales:"
+    },
+    {
+     "p": "El Don Silencioso. Fuiste elegido por tu parens porque puedes interactuar fácilmente con los mundanos."
+    },
+    {
+     "p": "Enemigos. Las constantes interacciones políticas de tu parens tuvieron consecuencias."
+    },
+    {
+     "p": "Estudiante Competente. Casi todo lo que aprendiste te lo enseñó un profesor, no un libro."
+    },
+    {
+     "p": "Favores. Otra consecuencia política de las actividades de tu parens."
+    },
+    {
+     "p": "(Forma) Depurada. Tu aprendizaje te proporcionó un gran número de posibilidades para desarrollar un gran control sobre una de tus Artes."
+    },
+    {
+     "p": "Mal Estudiante. Tanto tiempo en los caminos mermaron tus capacidades para aprender lo que otros han escrito."
+    },
+    {
+     "p": "Lingüista. Tu aprendizaje itinerante hizo que te fuera sencillo aprender muchos idiomas."
+    },
+    {
+     "p": "Trotamundos. Vigoroso. Tanto viajar con tu parens fortaleció tu resistencia."
+    }
+   ]
+  },
+  {
+   "id": "tipos",
+   "n": "Tipos de magi Bonisagi",
+   "pags": "22",
+   "bloques": [
+    {
+     "h": "Tipos de Magi Bonisagi"
+    },
+    {
+     "p": "En líneas generales, se puede decir que hay tres tipos de magi Bonisagi. No son distinciones oficiales dentro de la Casa, simplemente son caminos que siguen muchos de ellos."
+    },
+    {
+     "p": "Los conservadores trabajan constantemente para refinar la Teoría Mágica, ya que piensan que era la principal motivación de Bonisagus. Lo que hacen es estirar y forzar los límites de la magia Hermética, buscando nuevas maneras de superar muchos de los límites menores que todavía inhiben el sistema de Bonisagus."
+    },
+    {
+     "p": "Los diletantes son magi que disfrutan con el uso de la magia Hermética, utilizando sus mecanismos para inventar hechizos inverosímiles y objetos encantados estrafalarios. Se dedican a investigar la magia para crear combinaciones originales de Alcances, Duraciones y Objetivos, disfrutando de la simetría que poseen las categorías creadas por su Fundador."
+    },
+    {
+     "p": "Los armonizadores creen que toda magia existente se puede integrar en la teoría de Bonisagus. Disfrutan plegando otras habilidades sobrenaturales a las reglas de Bonisagus."
+    },
+    {
+     "p": "Estas propensiones para los magi Bonisagi las puede usar un personaje como especialidades para su Habilidad de Teoría Mágica. Puedes escoger conservador, diletante o armonizador como especializaciones para tu Teoría Mágica (mira Especializaciones en la sección de Habilidades de ArM5, página 102). Como conservador, cada vez que tus investigaciones estén enfocadas a romper un Límite Hermético de la Magia, puedes añadir 1 a tu puntuación de Teoría Mágica (mira la Investigación Original más abajo). Si eres un diletante, puedes aplicar tu especialización cada vez que inventes un hechizo o efecto mágico con un Alcance, Duración u Objetivo diferente de la versión estándar. Como armonizador aplicarías tu especialización cada vez que inventes un hechizo o encantes un objeto que imite una Habilidad Sobrenatural. También se aplica a la investigación original. Tu narrador tiene la última palabra a la hora de decidir si tu especialización se aplica a tu investigación. Estas nuevas especializaciones solo las pueden escoger personajes que sean magi Bonisagi."
+    },
+    {
+     "h": "Trabajar en grupo"
+    },
+    {
+     "p": "Los magi Bonisagi no están tan interesados en trabajar conjuntamente en el laboratorio como se cree en general. El meollo de la discusión estriba en el hecho de que los magi siempre prefieren ser los investigadores principales antes que los ayudantes, ya que el investigador principal gana toda la notoriedad concerniente a la investigación, mientras que el que ayuda solo consigue experiencia por exposición y un reconocimiento menor por parte de la Casa. Una vez superado el rango de daduchos, ningún magi Bonisagi desea que se le considere nunca más como un “ayudante”. A Bonisagus se le recuerda por la Teoría Mágica y por la Parma Magica, no por ayudar a Tremere a inventar el certamen. Mientras que a los magi Bonisagi no les importa en absoluto compartir sus tractatus y Textos de Laboratorio una vez finalizados, son reacios a comprometerse con la investigación de otro magus para asumir un rol que pueda ser visto como servidumbre."
+    },
+    {
+     "p": "Aun así, hay dos excepciones: los magi Bonisagi recién nombrados que aún no han alcanzado ninguna posición en la Casa y los magi que regresan al laboratorio de sus parentes. Estos magi trabajarán con un magus Bonisagus más experimentado, invirtiendo sus esfuerzos en la lenta acumulación de estatus de Casa y puntos de experiencia por exposición. Se espera de los magi recién nombrados puedan dirigir sus propias investigaciones una vez han alcanzado el rango de daduchos. Los magi pueden trabajar con sus parentes sin avergonzarse hasta el rango de cannophori, pero a partir de ese punto deben iniciar sus propias investigaciones. Los magi que fueron acogidos pueden incluir a su magus adoptivo en esta última categoría (ver el apartado sobre la Acogida de aprendices más arriba)."
+    },
+    {
+     "p": "Cuando los magi Bonisagi deciden colaborar entre ellos, trabajan muy bien juntos. Les ayuda su afinidad natural en el laboratorio y pueden sobreponerse a las restricciones que provoca el hecho de compartirlo, lo que suele limitar a otros magi. Su práctica de acoger aprendices refuerza su habilidad para trabajar con múltiples ayudantes. Debido a esta propensión natural, los magi Bonisagi pueden tener siempre un ayudante más de lo que las reglas de ArM5 permiten normalmente. Esto solo se aplica a los magi Bonisagi, a sus aprendices y a sus familiares. Por ejemplo, sin puntuación en Liderazgo, un magus Bonisagus puede tener dos ayudantes de laboratorio además de su familiar."
+    }
+   ]
+  },
+  {
+   "id": "prestigio",
+   "n": "Prestigio de la Casa",
+   "pags": "24-25",
+   "bloques": [
+    {
+     "tabla": {
+      "t": "Investigación y Puntos de Prestigio",
+      "cab": [
+       "Tipo de Investigación",
+       "Puntos de Prestigio"
+      ],
+      "filas": [
+       [
+        "Escribir un tractatus de un Arte",
+        "Calidad/2"
+       ],
+       [
+        "Escribir una summa de un Arte",
+        "Nivel/2"
+       ],
+       [
+        "Inventar un hechizo original",
+        "1 x magnitud del hechizo"
+       ],
+       [
+        "Inventar un hechizo original experimentando",
+        "2 x magnitud del hechizo"
+       ],
+       [
+        "Crear un Talismán",
+        "2"
+       ],
+       [
+        "Vincular un familiar",
+        "Poder Mágico del familiar/5"
+       ],
+       [
+        "Entrenar un aprendiz",
+        "3"
+       ],
+       [
+        "Ayudar a un magus de mayor rango en el laboratorio",
+        "1 x proyecto"
+       ],
+       [
+        "Estabilizar un Avance",
+        "3 x magnitud del efecto"
+       ],
+       [
+        "Lograr un Avance Menor",
+        "15"
+       ],
+       [
+        "Lograr un Avance Mayor",
+        "30"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Los magi Bonisagi han desarrollado, dentro de su rama de la Casa Bonisagus, un sistema de reconocimiento que recompensa los esfuerzos presentes y pasados en sus investigaciones. Los magi avanzan a través de la graduación de este sistema dependiendo de los resultados finales de sus investigaciones. A esta clasificación de rangos se la conoce como Prestigio de la Casa, y cada actividad de laboratorio merece una cierta recompensa."
+    },
+    {
+     "p": "El Prestigio de la Casa es una Reputación gratuita que recibe cada magus Bonisagi durante la creación de personaje. Solo los magi Bonisagi están realmente interesados en esta Reputación. Los magi Trianomae entienden que es una medida del estatus de sus hermanos, pero no le prestan excesiva atención. Los magi de otras Casas tienen diferentes opiniones: algunos lo encuentran demasiado pedante, una práctica arrogante por parte de un linaje ya de por sí pretencioso; otros opinan que es un recurso práctico que fomenta la investigación original, algo de lo que se beneficia toda la Orden. Aunque fuera de la Casa tiene poca relevancia, lo cierto es que dentro de la Casa Bonisagus son muchos los magi que se obsesionan con ello, compitiendo contra sus compañeros por su posición."
+    },
+    {
+     "p": "El Prestigio de la Casa se incrementa mediante puntos de Prestigio. Las diferentes actividades de investigación en el laboratorio merecen diversos puntos de Prestigio. El Prestigio se incrementa como una Habilidad, guiando a los magi a través de los niveles la Casa según aumenta. El Prestigio de la Casa es una Reputación en base a una comunidad, por lo que los logros de la investigación deben hacerse públicos para que se recompensen con puntos de Prestigio. Sin embargo, hay que tener en cuenta que en la Edad Media esta Reputación se propaga de boca a boca, lo que supone un proceso lento. Normalmente, cada punto de Prestigio ganado tarda un año en extenderse. Tener un texto, un Texto de Laboratorio o un tractatus incluido en un folio, agilizan y magnifica la Reputación, de tal modo que el afortunado autor gana el doble de los puntos establecidos en la anterior tabla si su investigación se incluye en un folio."
+    },
+    {
+     "tabla": {
+      "t": "Puntos y Puntuación del Prestigio de la Casa",
+      "cab": [
+       "Puntuación de Prestigio",
+       "Puntos Totales",
+       "Puntos para el siguiente nivel",
+       "Título"
+      ],
+      "filas": [
+       [
+        "1",
+        "5",
+        "5",
+        "Boukoloi"
+       ],
+       [
+        "2",
+        "15",
+        "10",
+        "Daduchos"
+       ],
+       [
+        "3",
+        "30",
+        "15",
+        "Cannophori"
+       ],
+       [
+        "4",
+        "50",
+        "20",
+        "Dendrophori"
+       ],
+       [
+        "5",
+        "n/a",
+        "n/a",
+        "Primus"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Hay cuatro rangos de magi Bonisagi. En orden son, los boukoloi (“pastores”), los daduchos (“portadores del fuego”), los cannophori (“portadores de las ramas”), y los dendrophori (“portadores del árbol”). Los magi Bonisagi que acaban de jurar el Código no tienen rango, y el Primus está por encima de todos ellos. Estos rangos y sus responsabilidades están explicados en la sección de Los Magi Bonisagi."
+    },
+    {
+     "p": "La Casa utiliza este sistema de rangos para determinar quién está por encima de quién, un orden jerárquico algo clasista. Como el estatus nobiliario feudal de los mundanos, la graduación de los magi Bonisagi determina las relaciones entre los estudiosos Herméticos que llevan una vida recluida. Los magi solo adoptarán a aprendices que sean de otros magi de igual rango."
+    },
+    {
+     "p": "Además, los magi Bonisagi prefieren que un magus de mayor rango que ellos sea el que haga a su aprendiz el examen de acceso a la Casa."
+    },
+    {
+     "p": "Un magus Bonisagus puede añadir su puntuación de Prestigio de la Casa a cualquier tirada de una competencia social que incluya la interacción con otro magus de la Casa Bonisagus, incluyendo a los magi Trianomae. Como regla general, puedes añadir la puntuación de Prestigio de la Casa a cualquier tirada que requiera de la Característica de Presencia del personaje."
+    },
+    {
+     "p": "Esta ventaja solo se aplica cuando los magi involucrados son de la Casa Bonisagus; los magi de otros linajes no se ven influenciados por el estatus Bonisagus tal y como lo hacen los miembros de la Casa. Los magi Trianomae encuentran más dificultades para influenciar a magi Bonisagi que tienen un alto rango que a aquellos de menor estatus, y un magus Bonisagus puede añadir su puntuación de Prestigio de la Casa a cualquier tirada de Intriga o Embaucar utilizada para resistir la influencia de un magus Trianomae."
+    },
+    {
+     "p": "El Prestigio de la Casa no se añade a la Presencia del magus durante el Certamen; los miembros de la Casa Bonisagus rara vez utilizan el Certamen para dirimir disputas."
+    },
+    {
+     "p": "Un magus Bonisagus de cierta posición puede encontrar un aprendiz más fácilmente. Puedes añadir tu puntuación de Prestigio de la Casa a tu tirada para localizar a un aprendiz (ver ArM5, capítulo de Laboratorio, Aprendices, página 167). Si el resultado es de 12+, encuentras uno, tal y como dictan las reglas. Si fallas la tirada, sigues encontrándolo, pero en esta ocasión se lo reclamas a otro magus, tal y como te corresponde por derecho propio. Si tu tirada falla por 5 o más, te enemistas con el magus, que necesitará de algún tipo de compensación para calmarse. Si pifias la tirada, tu enemigo es tan importante que ganas el Defecto Mayor de Historia: Enemigos."
+    }
+   ]
+  },
+  {
+   "id": "folios",
+   "n": "Folios",
+   "pags": "26-28",
+   "bloques": [
+    {
+     "p": "Los folios son colecciones de Textos de Laboratorio y tractatus reunidos por los Colentes Arcanorum la estación siguiente a la conclusión del Colloquium Delectorum. Son gruesos volúmenes que contienen muchas páginas de pergamino, por lo que a simple vista pueden confundirse con una summa voluminosa. Sin embargo, son algo más que un análisis enciclopédico sobre un solo asunto; los folios contienen información sobre temas diversos. Después de haber estado recibiendo textos de otros magi Bonisagi durante los últimos siete años, los Colentes seleccionan los mejores envíos para incluirlos en el folio. Los folios también incluyen algo de información sobre los autores, así como valoraciones y opiniones de los Colentes. Codiciados por los magi a través de la Orden, los folios suministran abundante información en una única publicación."
+    },
+    {
+     "p": "Una vez que los Colentes han decidido el material exacto que se incluye en el folio, emplean la siguiente estación recopilándolo, permaneciendo en la alianza que dé acogida al Colloquium Delectorum durante el tiempo que dure su labor. Los folios se nombran por el año en el que fueron creados, por ejemplo, “El Folio de 1123”. Una vez completado, el folio se lleva a Durenmar, donde se copia tres veces. La primera copia se hace para la Casa Guernicus y se envía a Magvillus como muestra evidente de que la Casa Bonisagus comparte sus investigaciones. La segunda copia va a la alianza que hospedó a los Colentes durante la estación que invirtieron recopilándolo, como recompensa por su hospitalidad. La tercera copia se remite a Harco, la domus magna de la Casa Mercere. Esta copia circula por toda la Orden, transportada de alianza a alianza por los Boinas Rojas, siguiendo una ruta predeterminada. Cada alianza negocia con la Casa Mercere su posición en esta lista de espera, así como el tiempo que mantendrá el folio entre sus muros. Naturalmente, los Boinas Rojas cobran por este servicio."
+    },
+    {
+     "c": "Escribir Folios"
+    },
+    {
+     "p": "Se tarda una estación en crear un folio. La suma de las puntuaciones de Teoría Mágica de los Colentes Arcanorum es el máximo de magnitudes de Textos de Laboratorio y de Calidades de los tractatus que se pueden incluir en un solo volumen. Por ejemplo, si cada uno de los cinco Colentes tiene una puntuación de 7 en Teoría Mágica (incluyendo su Maña), el folio puede tener un total de 35 magnitudes de Textos de Laboratorio o Calidades de tractatus."
+    },
+    {
+     "f": "Folios: Suma de la Teoría Mágica de los cinco Colentes = Número de magnitudes de los Textos de Laboratorio y/o Calidades de los tractatus"
+    },
+    {
+     "p": "Una vez que se ha determinado el número total de trabajos permitidos, los textos se copian al folio. Para ello se aplican las reglas normales para copiar Textos de Laboratorio y tractatus. Los Textos de Laboratorio siempre se envían a los Colentes sin abreviaturas ni cifrados, así que están escritos claramente. Un Colens puede copiar un Texto de Laboratorio o un tractatus. Un Colens puede copiar en un folio 12 magnitudes de Textos de Laboratorio por cada punto que tenga en Profesión: Escriba."
+    },
+    {
+     "c": "Desacuerdos Editoriales"
+    },
+    {
+     "p": "Los magi Bonisagi no siempre están de acuerdo sobre los textos que deberían formar parte de los folios, y estas diferencias son motivo de acalorados debates. Un magus propondrá incluir un texto, mientras que uno o más de sus compañeros se pueden oponer. Como el espacio en un folio es limitado, suele haber discusiones al respecto. Estas pueden dirimirse en ocasiones gracias a la política. Por ejemplo, un magus puede declinar incluir un texto si el otro accede a acoger a su aprendiz. Los Colentes Arcanorum toman estas decisiones en una sesión a puerta cerrada del Colloquium, por lo que no se cortan a la hora de enzarzarse en pequeñas discusiones sobre cosas que sean de su interés. Si algún personaje se encuentra envuelto en estas decisiones, el narrador puede pedirle que haga tiradas de estrés enfrentadas para ver quién gana la discusión. Los personajes pueden elegir entre hacer callar a gritos a un oponente en desacuerdo o rebatirle elocuentemente con un argumento artero para la inclusión de un texto. Los personajes ruidosos pueden hacer una tirada de estrés de Presencia + Liderazgo. Los más astutos pueden hacer una tirada de estrés de Comunicación + Artes Liberales. El Prestigio se puede sumar a la puntuación de cualquiera de estas tiradas. El personaje con el total más alto gana la discusión."
+    },
+    {
+     "p": "Un Colens puede copiar un tractatus al detalle o rápidamente, dependiendo del número de tractatus incluidos. Como al copiar un tractatus rápidamente se reduce su Calidad en uno, se hace en raras ocasiones."
+    },
+    {
+     "p": "Los Colentes Arcanorum reciben puntos de experiencia por Exposición en la estación que invierten creando el folio, que se pueden utilizar para mejorar su Teoría Mágica o Profesión: Escriba."
+    },
+    {
+     "c": "Ejemplo de Folio"
+    },
+    {
+     "p": "Cinco Colentes han llegado a un acuerdo sobre los trabajos que se incluirán en un folio. Su total de Teoría Mágica es 35. Su elección incluye un tractatus de Herbam de Calidad 8, un tractatus de Conocimiento Mágico de Calidad 10 y tres Textos de Laboratorio: La Voz de la Roca (6ª magnitud), Bola de Fuego Infernal (7ª magnitud) y Manto de Invisibilidad (4ª magnitud). Los Textos de Laboratorio se escogieron porque los magi inventores experimentaron y cada hechizo tiene un efecto beneficioso adicional. Uno de los Colens tiene una puntuación en Profesión: Escriba lo suficientemente alta como para copiar los Textos de Laboratorio en el folio y dos Colentes pueden copiar los tractatus. Los otros dos Colentes ayudan a sus colegas."
+    },
+    {
+     "c": "Leer Folios"
+    },
+    {
+     "p": "En esencia, un folio no es más que una colección de Textos de Laboratorio y tractatus, y se aplican las mismas reglas que cuando los estudias. Tener un folio te provee de un puñado de opciones para tu estudio. Cada Texto de Laboratorio o tractatus se debe estudiar durante una estación, como si fuera un texto aparte."
+    },
+    {
+     "p": "Los Colentes Arcanorum incluyen datos biográficos del autor, así como breves explicaciones y opiniones sobre el texto. Una vez que has finalizado el estudio de uno de los trabajos incluidos en un folio, recibes un punto de experiencia en Conocimiento de la Orden de Hermes."
+    },
+    {
+     "c": "Copiar Folios"
+    },
+    {
+     "p": "Los folios son un conjunto de copias de Textos de Laboratorio y tractatus, organizados y editados por los Colentes. Una vez combinados, es más sencillo copiarlo que copiar sus partes por separado. Copiar un folio es muy parecido a copiar una summa, y se puede hacer al detalle o rápidamente. Si un escriba copia un folio al detalle, acumula puntos cada estación a razón de 6 + su puntuación en Profesión: Escriba. Una vez que ha acumulado tantos puntos como la suma de la puntuación de Teoría Mágica de los Colentes Arcanorum que crearon el folio, copia el folio. Si copia el folio rápidamente, acumula cada estación un número de puntos igual a 18 + 3 veces su puntuación en Profesión: Escriba. Copiar rápidamente un folio reduce la Calidad de cada tractatus incluido en 1 y elimina los puntos de experiencia adicionales en Conocimiento de la Orden de Hermes, sin embargo, los Textos de Laboratorio no se ven afectados."
+    }
+   ]
+  },
+  {
+   "id": "intriga",
+   "n": "Intriga y Don de Gentes",
+   "pags": "27-28",
+   "bloques": [
+    {
+     "p": "Los magi Trianomae empiezan a jugar con la Virtud gratuita: Maña con Intriga, la herramienta perfecta que les hace expertos en maquinar y conspirar. Aunque esta Habilidad se define en el libro de reglas básico de ArM5, los personajes magi podrían necesitar más información al respecto. Las reglas que vienen a continuación detallan cuándo es necesaria una tirada de Intriga y explican lo que significa realmente un resultado exitoso."
+    },
+    {
+     "p": "Cada vez que un magus Trianomae intente influir a un personaje no jugador, puede hacer una tirada de Presencia + Intriga. Si busca información, puede hacer una tirada de Comunicación + Intriga. Las consecuencias sociales del Don afectan a esta tirada, penalizándola con –3, o –6 si el magus tiene el Don Estridente. Ignora esta penalización si ambas partes están bajo la protección de una Parma Magica. Debido al carácter sospechoso y traicionero de esta tirada, debería ser siempre de estrés. El Factor de Dificultad necesario para tener éxito está reflejado en el siguiente recuadro."
+    },
+    {
+     "f": "Influenciar a un personaje no jugador: Presencia + Intriga vs. Factor de Dificultad variable"
+    },
+    {
+     "f": "Interrogar a un personaje no jugador: Comunicación + Intriga vs. Factor de Dificultad variable"
+    },
+    {
+     "tabla": {
+      "t": "Factor de Dificultad de Intriga",
+      "cab": [
+       "Factor de Dificultad",
+       "Puntos de Prestigio"
+      ],
+      "filas": [
+       [
+        "6+",
+        "Conocer con precisión los objetivos políticos explícitos de alguien; hacer que una persona continúe con el curso político que sigue actualmente"
+       ],
+       [
+        "9+",
+        "Saber quiénes son los aliados políticos de una persona; sembrar sospechas sobre una persona; retrasar el curso de acción actual de una persona; hacer que alguien acceda a reunirse con un rival"
+       ],
+       [
+        "12+",
+        "Conocer la agenda política tácita de una persona; hacer que los aliados indecisos se vuelvan los unos contra los otros; alterar el curso de acción de una persona; ayudar a los rivales a dirimir pequeñas disputas"
+       ],
+       [
+        "15+",
+        "Saber quiénes son los aliados ocultos de una persona; romper un acuerdo entre buenos aliados; reconducir a una persona hacia un curso de acción perjudicial en última instancia para sus intereses; ayudar a rivales a dirimir grandes disputas"
+       ]
+      ]
+     }
+    },
+    {
+     "tabla": {
+      "t": "Resultado de Intriga",
+      "cab": [
+       "Vencedor gana por",
+       "Resultado"
+      ],
+      "filas": [
+       [
+        "3+",
+        "Determinar si la persona es un posible aliado o antagonista; animar a una persona para que continúe con su curso de acción"
+       ],
+       [
+        "6+",
+        "Hacer perder a alguien la compostura; forzar a alguien a revelar un pequeño secreto; influenciar a un oponente para tomar un nuevo curso de acción"
+       ],
+       [
+        "9+",
+        "Avergonzar a una persona en público a propósito; forzar a alguien a revelar un gran secreto; forzar a un oponente a traicionar a un aliado indeciso"
+       ],
+       [
+        "12+",
+        "Sacar al descubierto cualquier secreto que el oponente pueda tener; forzar a un oponente a traicionar a un aliado de confianza"
+       ],
+       [
+        "15+",
+        "Forzar a un magus para que actúe contra los intereses de su Casa"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Raras son las veces en las que la política se presenta como un escenario estático, por lo que a veces el magus Trianomae debe hacer tiradas de Intriga contra otros participantes, ya sean tanto personajes jugadores como no jugadores. En ambos casos, el magus Trianomae tira Presencia + Intriga + un dado de estrés contra la Comunicación + Intriga + un dado de estrés del objetivo. El objetivo puede elegir utilizar su Habilidad de Embaucar en vez de su Habilidad de Intriga. El éxito se determina mediante la situación y la cantidad por la que el total del vencedor supera al del perdedor."
+    },
+    {
+     "p": "Las competiciones de Intriga no son eventos rápidos y el transcurso de estos intercambios puede prolongarse durante una cena, durante alguna actividad conjunta realizada a lo largo del día o incluso durante todo un Tribunal. Conforme el intercambio se acerca a su fin, el narrador puede pedir una tirada de Intriga."
+    },
+    {
+     "p": "Por ejemplo, Glaucon Trianomae visita la alianza de Semita Errabunda y cena con Moratamis de la Casa Guernicus. Moratamis sospecha que Glaucon robó el conejo dorado, una de las fuentes de vis de la alianza. Glaucon espera aplacar las sospechas de Moratamis sugiriendo que otra persona sustrajo el conejo. Cuando la cena acaba, el narrador les pide a ambos jugadores que hagan una tirada de Intriga. Determina que Glaucon necesita sacar 6 puntos de ventaja para tener éxito a la hora de hacer cambiar de parecer a Moratamis. La suma de Glaucon de Presencia (0) + Intriga (4), es 4, y la suma de Moratamis de Comunicación (1) + Intriga (3), es también 4: están empatados. Desafortunadamente para Glaucon, no consigue más que empatar con su tirada de estrés, por lo que fracasa en su intento de hacer cambiar de opinión al Quaesitor. Moratamis sugiere que continúen con este asunto en el siguiente Tribunal."
+    },
+    {
+     "c": "Don de Gentes y Embaucar"
+    },
+    {
+     "p": "Las competencias sociales hay que utilizarlas como complementos a la interpretación, no como sustitutas de la misma. Siempre que un personaje jugador interactúe con un personaje no jugador importante, el narrador puede hacer en secreto una tirada de Percepción + Don de Gentes. A partir de esta tirada, el narrador podría revelarle al jugador ciertos detalles sobre el comportamiento del sujeto. Una tirada de 6+ le permite una comprensión básica del carácter general del sujeto. Una tirada de 9+ le otorga una visión más concisa: el jugador podría descubrir cuando el sujeto no está siendo del todo honesto o no está actuando conforme a su personalidad. Un resultado de 12+ permite conocer qué afirmaciones parecen ser falsas. Resultados más elevados aseguran más certeza en las impresiones."
+    },
+    {
+     "p": "El Don de Gentes se puede contrarrestar con la Habilidad de Embaucar. El personaje que intenta mentir tira Comunicación + Embaucar. Un resultado de 9+ le permite al mentiroso construir una fachada razonable; el personaje puede mentir sin que resulte evidente. Si es de 12+, el engaño parece casi perfecto, pero una tirada más alta de Don de Gentes todavía revelará sus resquicios. Una tirada de Embaucar de 15+ es perfecta y, a menos que el observador sepa que alguien está mintiendo, sería imposible dilucidarlo. El hecho de que un personaje saque un buen resultado en una tirada de Embaucar no significa forzosamente que el oponente crea lo que le han dicho. Las impresiones que otorga la Habilidad Don de Gentes son importantes, pero es de sabios no confiar exclusivamente en ellas; se puede no creer a alguien que diga que el césped es azul, incluso si no se puede asegurar que miente. Don de Gentes e Intriga son Habilidades complementarias. La primera le permite al personaje evaluar el comportamiento de las personas y la segunda juzgar las interacciones entre esas personas. Una serie de tiradas de Don de Gentes en un Tribunal otorga bonificaciones o penalizaciones a las tiradas de Inteligencia + Intriga, que van, a discreción del narrador, desde –3 a +3. Esta tirada debe hacerse en secreto. Una tirada de 9+ permite un entendimiento bastante básico de las principales facciones y de sus agendas. Las tiradas más altas otorgan más comprensión, mientras que aquellas más bajas transmiten impresiones cada vez más engañosas."
+    }
+   ]
+  },
+  {
+   "id": "cifrado",
+   "n": "El cifrado de Trianoma",
+   "pags": "24",
+   "bloques": [
+    {
+     "p": "Durante los primeros días de la Orden, a Trianoma le resultó muy útil enviar mensajes cifrados a sus filii, de forma que si esas notas se interceptaban, no revelaran de forma prematura ninguno de sus planes políticos. La manera más sencilla de hacerlo era enseñar a sus filii su sistema de cifrado, es decir, las abreviaturas que utilizaba cuando creaba Textos de Laboratorio. Esta tradición continúa con los magi Trianomae, que utilizan un sistema de cifrado similar tanto para sus Textos de Laboratorio como para las notas clandestinas que se envían entre ellos. Esta escritura no es idéntica, sino que cada magus introduce sus propias variaciones. Los magi Trianomae usan este código para enviarse mensajes entre ellos y a los Tenentes Occultorum. A veces estos mensajes son pergaminos individuales. En otras ocasiones son notas escritas al final de Textos de Laboratorio o libros. El método más común consiste en incluir un mensaje cifrado en los márgenes de un Texto de Laboratorio de un magus Bonisagus que tengan en ese momento. Luego se lo envían a otro magus Trianomae siguiendo las rutas establecidas. Los magi Trianomae están entrenados para encontrar estos mensajes cifrados. Un magus de otro linaje puede intentar descifrar el código de dos maneras distintas. La primera y más sencilla es adquirir un Texto de Laboratorio transcrito según el cifrado de Trianoma. Decodificar este Texto de Laboratorio es como descifrar el Texto de Laboratorio de cualquier magus (ver ArM5, capítulo de Laboratorio, Traducir Textos de Laboratorio, página 162)."
+    },
+    {
+     "p": "El segundo método, y más complejo, es descifrar una nota secreta. Se tarda un día en completar esta tarea. Para lograrlo, haces una tirada de Inteligencia + Latín + un dado de estrés. Tienes éxito si el resultado supera 6 + Comunicación + Intriga del autor. El cifrado individual de cada magus Trianomae es similar entre ellos. El haber descifrado previamente este tipo de mensajes otorga un bono de +3 a la tirada."
+    },
+    {
+     "f": "Descifrar el Cifrado de Trianoma: (Inteligencia + Latín + dado de estrés) vs. (6 + Comunicación + Intriga del autor)"
+    }
+   ]
+  },
+  {
+   "id": "ininterrumpida",
+   "n": "Investigación Ininterrumpida",
+   "pags": "21",
+   "bloques": [
+    {
+     "p": "Los magi que se las apañan para evitar las distracciones externas y permanecen trabajando en su laboratorio en un único proyecto (es decir, los “ratones de laboratorio”) pueden ganar poco a poco ciertas ventajas. La Investigación Ininterrumpida es una herramienta para que los narradores premien a los jugadores que se las arreglan para permanecer a salvo en el interior de sus laboratorios, renunciando a todo lo demás y dedicándose exclusivamente al desarrollo de sus investigaciones. Esta ayuda se hace más obvia en proyectos a largo plazo, aquellos que requieren muchas estaciones de trabajo en el laboratorio. La Investigación Ininterrumpida es un bono que puedes añadir a tu Total de Laboratorio mientras trabajes en un solo proyecto. Por cada estación continua de trabajo de laboratorio invertida en tu proyecto, acumulas un punto de Investigación Ininterrumpida. La Investigación Ininterrumpida se construye como una Habilidad. Una vez que hayas gastado cinco estaciones en un proyecto, acumulando cinco puntos de Investigación Ininterrumpida, puedes sumar 1 a tu Total de Laboratorio. Puedes añadir este modificador durante todo el tiempo en el que trabajes en el mismo proyecto. Después de haber invertido quince estaciones en una Investigación Ininterrumpida, el modificador se incrementa a +2. La ventaja continúa aumentando mientras no cambies los objetivos de tu investigación o interrumpas tu trabajo estacional de laboratorio (ver el capítulo de Laboratorio de ArM5, el apartado “Distracciones en el Trabajo de Laboratorio”, página 163). Esta regla opcional tendrá diferentes efectos en diferentes sagas. En una saga lenta, los magi tendrán que manejar cuidadosamente su tiempo para que las interrupciones estacionales puedan ser solucionadas sin afectar a la investigación. En una saga rápida, esta regla alentará a los magi a trabajar en proyectos más grandes."
+    }
+   ]
+  },
+  {
+   "id": "investigacion",
+   "n": "Investigación Original",
+   "pags": "29-33",
+   "bloques": [
+    {
+     "p": "El mayor deseo de muchos magi Bonisagi es inventar algo nuevo, algo nunca visto dentro de los parámetros de la magia Hermética. Son muchos los que creen que la investigación original es la base de la magia Hermética, la verdadera pasión de un magus Bonisagus, que continúa con la obra del Fundador poniendo a prueba los límites de la magia. Muchos piensan también que es la mejor forma de cumplir específicamente con su Juramento Hermético, cumpliendo con su obligación de explorar sin miedo los fabulosos misterios de la magia. Sin embargo, también los hay que fuerzan los límites de la magia por razones egoístas o vanidosas, esperando unir su nombre al de un descubrimiento que perdure largo tiempo después de que su Ritual de Longevidad haya fallado."
+    },
+    {
+     "p": "De todas las Casas Herméticas, la Casa Bonisagus es la que más obligada se siente a aumentar la Teoría Mágica de su Fundador mediante la investigación original. Sin embargo, esto no hace que los magi Bonisagi sean mejores en esta tarea que el resto, solo implica que un gran número de ellos comience este tipo de investigaciones."
+    },
+    {
+     "p": "Un magus puede comenzar una investigación original en cualquier momento de su carrera. Algunos prefieren aumentar antes sus conocimientos en Artes para reforzar su Total de Laboratorio, mientras que otros comienzan nada más finalizar su aprendizaje. No hay requerimientos mínimos de Artes o Habilidades para llevar a cabo una investigación original, y el proceso es el mismo tanto si el magus es un viejo archimagus como si es un joven recién licenciado. Ten en cuenta que, eventualmente, enseñarás a otros cualquier Avance que hayas logrado a través de la instrucción individual o la escritura de un tractatus, por lo que sería útil una puntuación alta en Lenguaje o Enseñanza."
+    },
+    {
+     "c": "Avances"
+    },
+    {
+     "p": "Llevando a cabo una investigación original se busca alcanzar nuevas metas para la magia Hermética. Estos logros se llaman Avances y los hay de tres tipos: Menores, Mayores y Herméticos."
+    },
+    {
+     "p": "Un Avance Menor es algo que se puede utilizar y enseñar inmediatamente dentro del marco actual de la magia Hermética. Un nuevo Alcance o Duración es un buen ejemplo de Avance Menor. En muchas sagas, los Avances Menores ocurren con la suficiente frecuencia como para que un magus pueda esperar conseguir esta meta una o dos veces durante su vida. Los Avances Menores podrían ser más comunes, pero son pocos porque la mayoría de los magi Bonisagi tienen objetivos más elevados. ¿Por qué inventar un nuevo Alcance cuando puedes intentar romper un Límite Hermético? La búsqueda de grandeza suele incitar a los magi a llevar a cabo proyectos más complicados."
+    },
+    {
+     "p": "Un Avance Mayor fuerza los límites de la Teoría Mágica sin llegar a romperlos. Este tipo de Avances suelen ser Virtudes Herméticas que pueden enseñarse a las personas con El Don. Incorporar lanzamientos de hechizos no Herméticos a la magia Hermética es otro ejemplo de Avance Mayor; al final se convierten en Virtudes Sobrenaturales que pueden enseñarse. Un Avance Mayor también te puede permitir adaptar una aplicación estándar de una idea Hermética de una manera diferente. El desarrollo por parte de Notatus del Aegis de la Alianza fue un Avance Mayor, una variación sobre un hechizo basado en la Parma Magica de Bonisagus."
+    },
+    {
+     "p": "Los Avances Mayores hacen que un magus se haga famoso. Con perseverancia, un grupo jugando una saga rápida podría llegar a ver cómo un jugador logra un Avance Mayor."
+    },
+    {
+     "p": "Un Avance Hermético es una nueva Habilidad Arcana o la ruptura de un Límite Menor. Se puede conseguir casi todo; esto es magia en estado puro. Una nueva Habilidad Arcana podría ser la práctica de enviar imágenes mentales desde la mente de un magus a la de otro (una telepatía rudimentaria) o la habilidad para transitar a través de diferentes niveles de regiones sin el uso de hechizos. La ruptura de los Límites Menores de la magia Hermética es también un objetivo viable. Dependiendo de la sensibilidad del grupo, cualquier Límite Menor podría ser violado, lo que podría cambiar definitivamente la forma de la magia en tu saga. En un escenario canónico de Ars Magica, la Parma Magica es el único Avance Hermético que ha acontecido en los 450 años de historia que lleva vividos la Orden de Hermes."
+    },
+    {
+     "p": "Es importante que discutas con tu grupo las ideas que tienes y habléis acerca del Avance que se pretende lograr. Por ejemplo, ¿acaso quiere el grupo que se rompa un Límite Menor?, ¿podría alterar el curso del juego la enseñanza de una Virtud Hermética? Si se rompe el Límite de la Creación, los magi podrían crear objetos permanentes prácticamente del aire, sin la necesidad del uso de vis, lo que podría arruinar muchas de las próximas historias del narrador."
+    },
+    {
+     "c": "Explorar lo Desconocido"
+    },
+    {
+     "p": "Una vez que has determinado qué tipo de Avance quieres llevar a cabo, debes inventar algo Hermético que incorpore tus ideas de alguna forma. Puede ser un hechizo o un encantamiento mágico, tanto un encantamiento menor como un objeto con cargas. Detalla completamente el efecto, de acuerdo con las reglas que puedes encontrar en el capítulo de Laboratorio de ArM5 en la página 150 y las siguientes. Puesto que estás buscando pistas destinadas a rebasar la Teoría Hermética establecida, debes experimentar utilizando las reglas que se encuentran en la sección de Experimentación Arcana del capítulo de Laboratorio, luego tienes que escoger un Modificador de Riesgo para tu experimento y tirar en la Tabla de Resultados Extraordinarios. Para que tu investigación original dé sus frutos has de sacar en una tirada un resultado de Descubrimiento en la Tabla de Resultados Extraordinarios. La suerte juega un papel importante en el proceso de investigación. Sin embargo, con la investigación original puedes minimizar los riesgos, lo que con una investigación normal no puedes hacer. En vez de sumar el Modificador de Riesgo a tu Total de Laboratorio durante la estación, utilizas ese modificador para ajustar la tirada en la Tabla de Resultados Extraordinarios. Aunque el Modificador de Riesgo sigue estando entre +1 y +3, su elección está restringida por la puntuación que tengas en Teoría Mágica. Es decir, por cada cinco puntos o fracción que tengas en la puntuación de Teoría Mágica (incluyendo la Maña), puedes elegir aumentar el Modificador de Riesgo en 1. Así, para elegir un modificador de +2 tu Teoría Mágica debe ser 6 o más, por lo que un Modificador de Riesgo de +3 requiere una Teoría Mágica de 11+."
+    },
+    {
+     "f": "Modificador de Riesgo: +1 por cada 5 puntos de Teoría Mágica o fracción, hasta un máximo de +3"
+    },
+    {
+     "p": "Una vez has concluido la estación de investigación tienes que tirar en la Tabla de Resultados Extraordinarios para determinar lo que ocurre con tu hechizo o encantamiento, exactamente igual que harías al experimentar normalmente. Sin embargo, puedes sumar o restar el Modificador de Riesgo (o una parte del mismo) para obtener un Descubrimiento además del resultado normal que obtengas con la experimentación. Por lo tanto, si tienes un Modificador de Riesgo de +3 y sacas un 8, el resultado en la tabla es 11, es decir, un Efecto Modificado. Entonces, además de este resultado, puedes restar 1 (de tu Modificador de Riesgo) para conseguir un 10, un Descubrimiento. Los efectos del hechizo o del encantamiento siguen viéndose modificados (por lo que tendrás que tirar para ver qué pasa con sus efectos) y además habrás conseguido un Descubrimiento. Ten en cuenta que no puedes utilizar el Modificador de Riesgo para conseguir otro resultado que no sea un Descubrimiento."
+    },
+    {
+     "f": "Avance: Se produce un Avance si sacas un resultado de Descubrimiento en la Tabla de Resultados Extraordinarios durante cada estación en la que realices una Experimentación Arcana"
+    },
+    {
+     "f": "Modificador de Riesgo: No añadas el Modificador de Riesgo al Total de Laboratorio. Suma o resta el Modificador de Riesgo a la tirada de estrés que hagas en la Tabla de Resultados Extraordinarios"
+    },
+    {
+     "p": "Lo que buscas con la tirada es obtener un resultado de Descubrimiento en la tabla. Si el resultado es distinto, tu hechizo u objeto todavía estará afectado por la Tabla de Resultados Extraordinarios. Lo más probable es que acabes con un efecto Hermético algo extraño. Si tu investigación original estaba relacionada con un hechizo y este resultara defectuoso o difícil de lanzar, puedes reinventar el hechizo utilizando las reglas que se encuentran en la sección de Experimentación Arcana del capítulo de Laboratorio del libro de reglas básico. En el caso de que estuvieras trabajando con un objeto y saliera defectuoso, puedes intentar reinventarlo, pero pierdes toda la vis utilizada en el experimento inicial."
+    },
+    {
+     "p": "Si la investigación de tu hechizo u objeto encantado te lleva más de una estación, debes continuar tirando en la Tabla de Resultados Extraordinarios por cada estación. Una vez has decidido qué Modificador de Riesgo vas a utilizar, debes continuar usándolo de la misma forma durante todas las estaciones que dure tu investigación. Es decir, si en la primera estación restaste 1 a la tirada que hiciste en la Tabla de Resultados Extraordinarios, tendrás que restar 1 en cada tirada adicional que hagas durante las siguientes estaciones en la Tabla de Resultados Extraordinarios hasta que concluyas tu investigación con el hechizo u objeto. Puede que vayas acumulando resultados raros y extraños según avanza tu investigación, pero podrás continuar experimentado siempre que no consigas un resultado de Completo Fracaso o Desastre."
+    },
+    {
+     "p": "Si consigues un Descubrimiento durante tu experimentación, la investigación original ha tenido éxito. Ignora la subtabla de Descubrimientos de la Tabla de Resultados Extraordinarios; esa tabla se aplica a aquellos que no se dedican a investigar los misterios más profundos de la magia Hermética, sino que descubren algo más íntimo acerca de su conexión personal con la magia o las Artes. Sin embargo, tú has encontrado ese elemento esquivo de la magia por el que comenzaste tu investigación original. Ahora debes estabilizar ese procedimiento experimental para comprender mejor tu descubrimiento."
+    },
+    {
+     "p": "Cada hechizo o encantamiento mágico tan solo puede conducir a un único descubrimiento. Puedes inventar continuamente el mismo hechizo o encantamiento hasta que consigas un Descubrimiento en la tirada, incluso si el experimento tuvo éxito. De este modo, puedes acumular muchas versiones útiles del mismo hechizo durante el progreso de tu investigación. Sin embargo, una vez que un experimento concreto lleva a un Descubrimiento, no puedes continuar explorando ese hechizo o encantamiento mágico para futuros descubrimientos."
+    },
+    {
+     "c": "Estabilizar lo Desconocido"
+    },
+    {
+     "p": "Después de haber logrado tu Descubrimiento, debes estabilizar el proceso mediante una repetición exacta. Debes repetir la experimentación, durante un número idéntico de estaciones y utilizando el mismo Total de Laboratorio y Modificador de Riesgo que utilizaste para llegar a tu Descubrimiento. Si empleaste vis durante el procedimiento debes utilizar la misma cantidad. Debes tirar de nuevo en la Tabla de Resultados Extraordinarios, y debes modificar la tirada de la misma manera que lo hiciste anteriormente para conseguir un Descubrimiento. Esto implica que si sumaste el Modificador de Riesgo a tu tirada debes añadirlo de nuevo; si lo restaste la primera vez, tendrás que sustraerlo."
+    },
+    {
+     "p": "Durante la estación de estabilización no tienes que volver a sacar un resultado de Descubrimiento para tener éxito. Siempre que no saques en la tirada alguno de los efectos perjudiciales (Desastre, Sin Beneficios o Completo Fracaso) estabilizas tu descubrimiento. Ignora cualquier resultado beneficioso que puedas obtener. Si sacas un resultado pernicioso, el proceso de estabilización falla. Aunque tu hechizo o encantamiento mágico no se vea afectado, puesto que fue creado en la estación anterior, pierdes la oportunidad de estabilizar ese Descubrimiento."
+    },
+    {
+     "p": "La investigación original es un proceso en el que tienes que acumular descubrimientos estabilizados hasta lograr un Avance. Si tienes éxito en tu estación de estabilización, por cada magnitud del hechizo Hermético o del objeto encantado que hayas inventado ganas un punto que puedes utilizar para tu Avance. También creas un Texto de Laboratorio que explica tu descubrimiento. Cuando estos puntos alcanzan cierto umbral, tienes éxito; tu investigación se ha convertido en un Avance."
+    },
+    {
+     "f": "Magnitudes de Descubrimientos Estabilizados = puntos de Avance"
+    },
+    {
+     "p": "Como efecto adicional a este proceso de estabilización, ganas Puntos de Informidad debido a tus esfuerzos por comprender esta nueva magia. El número de Puntos de Informidad que ganas es igual a la magnitud del efecto menos un dado simple. Si ganas más de 2 Punto de Informidad debes tirar para evitar el Crepúsculo, tal y como se explica en la sección del Crepúsculo de los Magi del capítulo de Magia Hermética de ArM5 (página 141). Obviamente, si experimentas con efectos de magnitudes más pequeñas, tendrás menos posibilidades de ganar Puntos de Informidad. Sin embargo, esto alarga el tiempo de tu investigación original, ya que finalmente son los efectos acumulados de las magnitudes los que se añaden a tu Avance. Experimentar con hechizos de mayor magnitud te acerca más rápidamente hacia un Avance a la vez que incrementa el riesgo de sufrir el Crepúsculo de los Magi."
+    },
+    {
+     "f": "Puntos de Informidad ganados: la Magnitud del Descubrimiento Estabilizado menos un dado simple"
+    },
+    {
+     "p": "Recibes Puntos de Informidad tanto si tienes éxito al estabilizar tu descubrimiento como si no. Si tu intento de estabilización falla, puedes invertir otra estación e intentarlo de nuevo. Puedes continuar estabilizando tu descubrimiento hasta que lo consigas, siempre y cuando sean estaciones consecutivas y no suceda ningún acontecimiento desagradable por el camino."
+    },
+    {
+     "c": "Rebasar los Límites"
+    },
+    {
+     "p": "Una vez que los puntos que acumules debido a tus descubrimientos estabilizados alcancen una determinada cifra, tienes éxito e inventas un Avance. En general, se necesitan 30 puntos para un Avance Menor, 45 para uno Mayor y 60 para un verdadero Avance Hermético. Sin embargo, esto es solo una guía, y tu narrador establecerá el número exacto de magnitudes necesarias para tu Avance."
+    },
+    {
+     "p": "Es de vital importancia que el jugador no conozca el número de puntos necesarios para que su Avance tenga éxito. Hay dos razones para esto. La primera es que este largo proceso está sembrado de decepciones y fracasos, y solamente los más tenaces y apasionados continuarán trabajando en el laboratorio tras muchas estaciones fallidas para revelar un Descubrimiento. Que el objetivo no sepa el número de magnitudes necesarias refleja las dudas que yacen dentro del proceso de una investigación original."
+    },
+    {
+     "p": "En segundo lugar, esto le permite al narrador ajustar minuciosamente el número objetivo de manera improvisada mientras tú trabajas en tu investigación original para completarla. Si cree que te acercas muy rápidamente a tu Avance, puede aumentar ese número ligeramente. A la inversa, puede reducir el número un poco si el éxito aumentara el interés por el juego o añadiera un interesante giro de los acontecimientos a la saga. Este ligero ajuste debería utilizarse para el beneficio general de la saga y no como una herramienta para recompensar o castigar a los jugadores. El propósito de las reglas de la investigación original estima que los Avances son complicados y lleva mucho tiempo conseguirlos."
+    },
+    {
+     "p": "La investigación original es una tarea ardua y prolongada, y no tiene por qué llevarse a cabo en estaciones consecutivas. Puedes trabajar en un Avance durante un tiempo y luego parar, retomándolo cuando hayas descansado o después de aprender algo más sobre las Artes. Cada experimento se debe tratar hasta completarlo, y si se produce un Descubrimiento, hay que entrar en la fase de estabilización; puedes tomarte tus descansos entre ellos."
+    },
+    {
+     "c": "Textos de laboratorio múltiples"
+    },
+    {
+     "p": "No hay nada en el proceso de la investigación original que impida a varios magi trabajar juntos en un Avance. Lo único que se necesita es que los magi estén dispuestos a cooperar y que todos sean capaces de leer la caligrafía de los Textos de Laboratorio de los demás (ver la sección de Traducir Textos de Laboratorio del capítulo de Magia Hermética del libro básico de ArM5, página 162). Lo que suele impedir que los magi trabajen juntos en algún Avance son sus conflictos personales, su egoísmo y su afán de protagonismo. Incluso en la Casa Bonisagus, donde existe un atípico nivel de cooperación, los magi son reacios a compartir sus apuntes sobre investigaciones originales."
+    },
+    {
+     "p": "Ten en cuenta que la cooperación no es el único camino para conseguir los Textos de Laboratorio de la estabilización de alguien. Como cualquier otra valiosa mercancía Hermética, se pueden robar, canjear, regalar o tomar tras una Marcha de Magi. Debido a que es un proceso largo y laborioso, los Textos de Laboratorio de magi muertos también se pueden recuperar, puede que en algún lugar misterioso o como parte de un tesoro mítico. Tu narrador puede incluir Textos de Laboratorio de investigaciones originales como un aliciente para una aventura, un hallazgo fundamental a medio camino, o como recompensa al finalizar el arco argumental de un relato."
+    },
+    {
+     "p": "Si eres lo suficientemente afortunado como para tener los Textos de Laboratorio de otro magus, y están relacionados con el Avance que estás explorando, puedes incorporarlos a los puntos acumulados necesarios para tu investigación. Debes descifrar el código de escritura del autor e invertir una estación leyendo los Textos de Laboratorio y reconstruyendo el experimento, por lo que necesitas un laboratorio Hermético. Acumulas un número de puntos igual a tu Total de Laboratorio en las Artes implicadas. Una vez que tus puntos igualan el nivel del experimento descrito en el Texto de Laboratorio, puedes añadir la magnitud del efecto a tus puntos totales. En efecto, cada investigador tiene un total distinto de puntos acumulados. El Avance no se producirá hasta que uno de los participantes consiga los puntos suficientes para alcanzar su objetivo. De este modo, si dos o más magi están investigando el mismo Avance, el primero en alcanzar su objetivo en número de puntos es el que consigue realmente el Avance."
+    },
+    {
+     "p": "Un magus no gana Puntos de Informidad leyendo el Texto de Laboratorio sobre una investigación original de otro magus. Este es otro incentivo importante para obtener estas notas tan valiosas."
+    },
+    {
+     "c": "Los avances en el juego"
+    },
+    {
+     "p": "Una vez que has acumulado los suficientes puntos en tu investigación original, la tarea estará completa y habrás logrado un Avance. Si perseguías un Avance Menor, es instantáneamente entendible por los magi Herméticos y pueden usarlo de inmediato. Puedes añadirlo al siguiente hechizo o encantamiento mágico que inventes, lo que suele ser el medio de difusión normal entre tus sodales. Por ejemplo, si el magus Tillitus inventa un nuevo Alcance llamado “Horizonte”, y después inventa un hechizo cuyo Alcance es Horizonte, lo normal es que ofrezca los Textos de Laboratorio del hechizo a la Orden. Aquellos que los lean, aprenderán el hechizo y serán capaces de comprender el nuevo Alcance al mismo tiempo. Seguidamente, pueden utilizar este nuevo Alcance como si fuera uno más."
+    },
+    {
+     "p": "Los Avances Mayores son más complejos y deben enseñarse a otros magi, bien mediante instrucción personal o escribiendo un tractatus que describa el Avance en detalle. Ambos métodos de enseñanza siguen las reglas estándar descritas en el capítulo El Paso del Tiempo del libro de reglas básico de ArM5, página 244."
+    },
+    {
+     "p": "Aprender un Avance Mayor es similar a aprender una Habilidad Sobrenatural, pero con dos diferencias significativas. Los Avances Mayores son compatibles con el sistema de magia Hermética, y son frecuentemente Virtudes Herméticas, por lo que aprender una no es tan complicado como aprender una Habilidad Sobrenatural. No tienes que restar tu puntuación total de Artes Herméticas de la Calidad de la Fuente de enseñanza. Una segunda excepción es que, probablemente, los Avances Mayores se tengan que enseñar como Virtudes Herméticas sin una Habilidad asociada, lo que en términos de juego estaría prohibido, pero en este caso se puede."
+    },
+    {
+     "p": "Un Avance Hermético es un acontecimiento legendario y su transmisión depende de la naturaleza del propio Avance. Si es una Habilidad Arcana, como la Parma Magica, entonces debe aprenderse como cualquier otra Habilidad normal. Si el Avance rompe uno de los Límites Herméticos de la Magia, entonces se debe enseñar como un Avance Mayor, por instrucción personal o mediante la escritura de un tractatus."
+    },
+    {
+     "c": "Integración Hermética"
+    },
+    {
+     "p": "Lo que desea un magus investigador en última instancia es integrar completamente su Avance dentro de la Teoría Hermética. Un sistema de magia perfecto permitiría a cada uno de sus usuarios llevar a cabo cualquier tipo de acto mágico sin tener que recurrir a Virtudes o Habilidades Sobrenaturales. Esto se consigue fácilmente con los Avances Menores, pero es más difícil cuando se trata de Avances Mayores. Los Avances Herméticos presentan sus propios problemas de integración."
+    },
+    {
+     "p": "Los Avances Menores, por definición, funcionan dentro de los parámetros Herméticos y se integran instantáneamente en la teoría mágica de Bonisagus. Los Avances Mayores crean Virtudes Herméticas, que se deben aprender, garantizando el uso de la Virtud con una Habilidad asociada. Los Avances se pueden investigar más profundamente para permitir que un magus acceda a la Virtud sin aprender la Habilidad. Por consiguiente, hacer un Avance Mayor sobre un Avance Mayor ya existente modificará la naturaleza de la magia Hermética."
+    },
+    {
+     "p": "Por ejemplo, un magus consigue un Avance Mayor e inventa la Virtud Hermética Estímulo Vital. Puede enseñar esta competencia a otros magi, otorgándoles la Virtud Estímulo Vital una vez que la aprendan. Un segundo Avance Mayor integraría el Estímulo Vital dentro de la magia Hermética, lo que implicaría que cualquiera que aprendiera Teoría Mágica empleando esta nueva técnica sería capaz de utilizar el Estímulo Vital."
+    },
+    {
+     "caja": "Exempli Gratia: Investigación Original",
+     "p": [
+      "Recién completado su Desafío, y nada más llegar a la alianza de Semita Errabunda, Tillitus Bonisagi decide que quiere romper el Límite de la Vis, el cual establece que la magia Hermética no puede cambiar el Arte al que la Vis está asociada. El narrador y el grupo deciden que esencialmente es una operación de Muto Vim, y están de acuerdo en que una experimentación en estas Artes, así como con Intellego, puede conducir a este descubrimiento. Sediento de fama, Tillitus comienza inmediatamente.",
+      "Debido a la gran cantidad de magnitudes generales de hechizos de Muto Vim, Tillitus decide inventarlos todos, de uno en uno por supuesto, y experimentando en el camino. Esto le va bien a su naturaleza generalista. Su primer intento es inventar La Superación de la Magia para el Arte de Animal, a nivel 5. Su Total de Laboratorio es 20 (Inteligencia [+5] + Teoría Mágica 3 + Maña con Habilidad [+2] + Muto 5 + Vim 5). Escoge un Modificador de Riesgo de +1 para influir en su tirada en la tabla de Resultados Extraordinarios; su Teoría Mágica no es lo suficientemente alta como para permitirle un Modificador de Riesgo mayor.",
+      "El Total de Laboratorio de Tillitus dobla fácilmente el nivel del hechizo e inventa su primer hechizo de La Superación de la Magia de Animal. Saca un 5 en la tabla de Resultados Extraordinarios, que puede reducir en 1 (su Modificador de Riesgo), para un total de 4 que se traduce en: “sin efectos extraordinarios”. Maldiciendo su mala suerte, Tillitus continúa con las demás Formas, inventando La Superación de la Magia a nivel 5 para cada una de ellas. Podría seguir inventando el mismo hechizo, pero prefiere poseer diversas variaciones de La Superación de la Magia. Sigue con el mismo Total de Laboratorio y continúa con su Modificador de Riesgo de +1, ajustándolo arriba o abajo según sus necesidades. Finalmente, saca un 9 en la Tabla de Resultados Extraordinarios, que puede aumentar hasta 10 para conseguir un descubrimiento.",
+      "Utiliza la estación inmediatamente posterior para repetir el experimento esperando estabilizar su descubrimiento. Utilizando su Total de Laboratorio y su Modificador de Riesgo, debe tirar de nuevo en la tabla de Resultados Extraordinarios. Su tirada de estrés es 1, luego saca un 4, para un total de 8: “completo fracaso”. Debe aplicar el Modificador de Riesgo de la misma manera en que lo hizo durante la estación de experimentación, lo que transforma el 8 en un 9, salvándole del fracaso y estabilizando su descubrimiento. Ha conseguido un primer paso importante en su camino hacia la meta final.",
+      "Durante la estación de estabilización, Tillitus debe tirar un dado simple y, posiblemente, recibir Puntos de Informidad. Su prosaica aproximación es bastante segura a estas pequeñas magnitudes, por lo que tiene poco que temer; un hechizo de primera magnitud menos cualquier resultado en un dado simple no acarreará Puntos de Informidad en este punto. Tillitus ha conseguido un descubrimiento estabilizado de primera magnitud. ¡No puede creer la suerte que ha tenido!"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pliegues",
+   "n": "Los pliegues de la Parma Magica (Arma Magica)",
+   "pags": "33-35",
+   "bloques": [
+    {
+     "p": "La Arma Magica (“armadura mágica”) se basa en el ritual de la Parma Magica de Bonisagus. Bonisagus descubrió que la Parma Magica podía ampliarse para proteger a otros. Esto disminuye las energías protectoras del escudo y debilita su resistencia total, pero es una manera excelente de proteger a tus compañeros y aprendices. La Arma Magica utiliza la Parma Magica de manera similar, prensando o “plegando” el campo de resistencia sobre sí mismo para conseguir efectos variados, llamados pliegues. Cada pliegue es un Avance Mayor, ya que cada uno crea una nueva manera de utilizar los efectos Herméticos ya existentes. Hay seis pliegues de la Parma Magica; inventar uno es un gran éxito e inventar los seis convertiría a un magus en una leyenda."
+    },
+    {
+     "p": "Un magus puede conocer un número de pliegues igual a su puntuación en Parma Magica. El primer pliegue que se aprende es siempre la capacidad básica de proteger a otros. Los pliegues adicionales se deben aprender de un profesor, que puede enseñar un único pliegue a un número de estudiantes igual a su Habilidad de Enseñanza. Incluso si no tiene puntuación en Enseñanza, puede enseñar a un único alumno un único pliegue. Los magi Bonisagi siempre enseñarán de buena gana estos pliegues, y habrá algunos que incluso rechacen ser recompensados por ello."
+    },
+    {
+     "c": "Los pliegues de la Parma Magica"
+    },
+    {
+     "p": "Muchas de estas nuevas defensas modifican la puntuación de la Parma Magica del magus. Algunas la reducen, normalmente a la mitad, mientras que otras la aumentan o la disminuyen de manera concreta. Para determinar la Resistencia Mágica de un magus utilizando estos nuevos pliegues, cambia siempre la Parma Magica original (redondeando hacia arriba) antes de multiplicarla por 5 y de añadir los bonos específicos por las Formas. Pese a las restas y divisiones, una Parma Magica reducida nunca puede ser menor que 0. Un magus siempre recibe sus bonos por Forma contra los ataques mágicos."
+    },
+    {
+     "p": "Ten en cuenta que se tarda dos minutos en realizar el ritual normal de la Parma Magica, el cual permanece hasta el amanecer o el anochecer, lo que suceda antes. Excepto la Parma Ablativa, todos los pliegues de la Parma siguen estas reglas. Un magus puede suprimir su Parma Magica, pero no cancelarla, por lo que en la mayoría de los casos, el mismo pliegue de la Parma Magica que se realizó al comienzo permanece activo hasta que el ritual expira o es disipado. Un magus no puede ir de un pliegue a otro según surja la necesidad. Extender la Parma Magica a otros personajes es una excepción, y la Parma Restricta (ver más abajo) es otra. Ya que realizar el ritual de la Parma Magica es parte esencial de la vida de un magus Hermético, se llega a convertir en una rutina en cada amanecer y cada anochecer."
+    },
+    {
+     "p": "Parma Ablativa: El “escudo ablativo” crea un escudo mucho más poderoso, que se debilita con el tiempo. Dobla la puntuación en Parma Magica de un magus cuando calcules su Resistencia Mágica. Sin embargo, hay que restar de ese número los totales de Penetración de los hechizos resistidos. Por ejemplo, si la resistencia de la Parma Ablativa de un magus era 40 y resistió un hechizo o efecto mágico con una Penetración de 10, su resistencia mágica se reduce hasta 30. Este pliegue, que ha sido diseñado para el combate, ofrece una protección mucho mayor en un principio que la Parma Magica normal. Este pliegue tarda diez minutos en ejecutarse, más tiempo que los dos que lleva componer una Parma Magica normal. Si la resistencia de la Parma Ablativa se destruye por completo (es decir, si la Resistencia Mágica llega a ser 0) el magus puede realizar otro pliegue de la Parma Magica. Esta es la única excepción a la regla de una sola Parma por amanecer/anochecer."
+    },
+    {
+     "p": "Parma Absorbea: El “escudo de absorción” asimila los hechizos ofensivos entrantes (para ello tiene que haberlos resistido) y los atrapa en un repliegue místico que mantiene la energía mágica durante un asalto de combate, tiempo suficiente para que el magus utilice esa energía para potenciar uno de sus propios hechizos. Divide la Parma Magica del magus a la mitad (redondeando hacia arriba) para calcular su Resistencia Mágica. Los hechizos entrantes que logran resistirse se mantienen durante un breve periodo de tiempo. Un magus puede emplear esta energía atrapada para incrementar el Total de Lanzamiento de su siguiente hechizo. Si el magus supera con una tirada de Vitalidad + Penetración el Total de Penetración del hechizo apresado, puede sumar la mitad del Total de Penetración de ese hechizo a su Total de Lanzamiento. Si su siguiente hechizo tiene la misma Técnica y Forma que el hechizo cautivo, con los requisitos incluidos, puede sumar el valor completo del Total de Penetración a su siguiente Total de Lanzamiento."
+    },
+    {
+     "p": "Parma Condensa: El “escudo de condensación” protege al magus contra una Forma en particular, elegida en el momento del lanzamiento de la Parma. Dobla la puntuación de la Parma Magica contra esa Forma en concreto, pero divídela entre dos (redondeando hacia arriba) contra todas las demás. Esto puede ser especialmente efectivo contra enemigos ya conocidos o cuando se esté en ciertos Reinos. El magus debe tener una puntuación en el Arte que escoja de al menos el doble de su puntuación en Parma Magica."
+    },
+    {
+     "p": "Parma Custodia: El “escudo de la custodia” protege contra ataques físicos más que contra ataques mágicos, ralentizando las armas y los peligros físicos, atrapándolos en una especie de red mágica. El magus suma dos veces su puntuación en Parma Magica a cualquier Total de Defensa en combate. Aunque esta Parma no otorga ninguna protección contra la magia, las puntuaciones en las Formas sí que se añaden a la Resistencia Mágica."
+    },
+    {
+     "p": "Parma Repercussa: El “escudo de reflexión” le permite al magus manipular su Parma de manera que refleje los hechizos hacia el lanzador. La puntuación de la Parma Magica se reduce a la mitad (redondeando hacia arriba) a la hora de calcular su Resistencia Mágica. Si la Parma Repercussa detiene un hechizo o poder mágico, este rebota bajo la dirección mental del magus. El magus ha de ser capaz de ver al objetivo hacia el que desea repeler el hechizo entrante. El Total de Penetración no varía."
+    },
+    {
+     "p": "Parma Restricta: El “escudo defensor” le permite al magus envolver a otro en un manto protector a través del cual no pueden pasar los poderes mágicos. De forma similar a como haría una jaula mágica, la Parma Restricta envuelve al objetivo, y cualquier hechizo que intente lanzar a través de la jaula debe penetrar la Resistencia del Magus. La Habilidad de Parma Magica del magus se reduce en 3. El objetivo debe estar lo suficientemente cerca como para que el magus pueda tocarlo. Lleva dos minutos alzar una Parma Restricta, por lo que para nada se trata de un efecto instantáneo. Si tiene éxito, el magus y el objetivo se ven protegidos. Sin embargo, su Parma actúa como un supresor para el objetivo, que debe penetrarla para lanzar cualquier hechizo de Alcance mayor que Personal. Este pliegue se suele utilizar para suprimir las capacidades de las criaturas místicas."
+    }
+   ]
+  },
+  {
+   "id": "parmulae",
+   "n": "Parmulae",
+   "pags": "35",
+   "bloques": [
+    {
+     "p": "La Orden ha buscado largo tiempo medios para proteger a sus miembros mundanos de la magia. Los Boinas Rojas estarían especialmente interesados en tales descubrimientos. Las Parmulae son un ejemplo de una posible respuesta a este dilema. Son “escudos menores”, pequeños objetos como un broche o un peine, que otorgan al portador una Resistencia Mágica. Las Parmulae tienen dos grandes inconvenientes: los escudos no son permanentes y no permiten ninguna variación en el nivel de Resistencia Mágica. Además, la Orden en general obstaculizaría su aceptación, temiendo que pudiera ocasionar un gran perjuicio si cayera en malas manos. Paradójicamente, la Casa que más reacia se mostraría a las Parmulae sería la Bonisagus, la misma que podría ayudar más a su desarrollo."
+    },
+    {
+     "p": "Una Parmula es un encantamiento menor que otorga al portador una Resistencia Mágica de 30. Para construir una Parmula, un magus debe invertir una estación en el laboratorio, imbuyendo magia en el interior de un recipiente que sea adecuado, típicamente un broche de plata u otra pieza de joyería. Se trata de un efecto de Rego Vim de nivel base 30. Su efecto requiere un uso constante, lo que suma dos magnitudes y cuatro niveles al efecto o nivel final, lo que hace un total de 44. Como todos los objetos mágicos menores, se debe construir en una sola estación; el total de laboratorio de Rego Vim del creador debe doblar el nivel del efecto. El magus recibe un +4 de la Tabla de Bonos por Forma y Material para imbuir el efecto en una pieza de joyería. Cuesta cinco peones de vis Rego o Vim encantar una Parmula. Una vez concluido, la Parmula ofrece una Resistencia Mágica de 30. Poseer un Texto de Laboratorio que describa la creación de una Parmula sería muy útil para el magus inventor."
+    },
+    {
+     "f": "Parmulae: Encantamiento Menor que otorga una Resistencia Mágica de 30. El nivel total del efecto es 44."
+    },
+    {
+     "p": "Parece demasiado bonito para ser cierto, y así es."
+    },
+    {
+     "p": "Una Parmula solo dura un año antes de que su magia protectora se disipe; la experimentación no ha sido capaz de alterar este límite temporal. Además, todavía no se ha inventado un objeto más poderoso: la investigación original nunca supera este nivel de Resistencia Mágica de una Parmula. Se desconocen las causas de estas limitaciones, quizá debido a algún tipo de anomalía del proceso. Una Parmula se consideraría un Avance Menor. Se basan en los trabajos de Rego Vim de Notatus, el primer Primus de la Casa Bonisagus, y su Avance Mayor, el Aegis de la Alianza. Cambiar la duración o el nivel de Resistencia Mágica requeriría de un Avance Mayor."
+    },
+    {
+     "p": "Deberías discutir sobre las Parmulae con tu grupo antes de permitirlas en tu saga. La Parma Magica es el único tipo de resistencia mágica universal conocido en 1220, otorgando a los magi Herméticos una ventaja decisiva a la hora de monopolizar el panorama mágico de la Europa Mítica. Ciertamente, se podría argumentar que la Parma Magica es la razón principal por la que la Orden de Hermes ha tenido tanto éxito. Incluir las Parmulae en la saga rebajaría la posición dominante de la Parma Magica, e incluso si existiese, hay que tener en cuenta que la Orden podría vacilar a la hora de hacer circular dispositivos que puedan disminuir su monopolio. El grupo debe tener en cuenta el impacto de estos objetos de protección sobre su visión de la Europa Mítica antes de permitir las Parmulae en la saga."
+    }
+   ]
+  },
+  {
+   "id": "iconica",
+   "n": "Magia Icónica",
+   "pags": "35-37",
+   "bloques": [
+    {
+     "p": "La Magia Icónica es una antigua tradición, que consiste en la práctica de emplazar efectos mágicos en una figurilla previamente tallada. A través de estas estatuillas, los hechiceros crean efectos mágicos perdurables para otros, normalmente mundanos, pues son los que más pueden beneficiarse de estos artefactos menores. Han existido varias formas de este tipo de magia desde la Antigüedad hasta la Edad Media, y la Magia Icónica es una de ellas. Este es un ejemplo de práctica no Hermética integrada dentro de la magia Hermética a través de un Avance Mayor, consiguiendo una Virtud Sobrenatural que se puede enseñar."
+    },
+    {
+     "p": "Las estatuillas son figuras pequeñas, talladas en cera o madera, que se pueden encantar con hechizos Herméticos y efectos que reflejen Virtudes Menores. Ya que es el propio magus el que hace las figuritas, normalmente las construye con cera. Hay que determinar quién será el destinatario de la estatuilla antes de que comience su construcción, porque hay que escribir la carta astral del sujeto. Todos los magus saben cómo hacerlo, ya que la astrología es una de las disciplinas cubierta por la Habilidad de Artes Liberales. Debido a que cada figura se construye para un individuo en concreto, el magus no puede tener una reserva de estatuillas que pueda distribuir fácilmente según le convenga."
+    },
+    {
+     "f": "Encantar una estatuilla: Inteligencia + Magia Icónica + Aura"
+    },
+    {
+     "tabla": {
+      "t": "Factor de Dificultad de la estatuilla",
+      "cab": [
+       "Poder Imbuido",
+       "Factor de Dificultad"
+      ],
+      "filas": [
+       [
+        "Base",
+        "9"
+       ],
+       [
+        "Virtud General Menor",
+        "+3"
+       ],
+       [
+        "Virtud Sobrenatural Menor",
+        "+6"
+       ],
+       [
+        "Hechizo Hermético",
+        "+1 x Magnitud"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Se tarda un mes en construir una estatuilla de cera y dos meses una de madera. Las figuritas más simples son de cera, por lo que si quiere, el artesano puede fabricar tres en una estación. La diferencia en el material estipula la duración del encantamiento. Las estatuillas de cera mantienen la magia durante seis meses (dos estaciones) y las de madera durante un año (cuatro estaciones). Independientemente de la duración del encantamiento, si la figurita se daña o se destruye, su magia cesa de inmediato."
+    },
+    {
+     "p": "Cuanto mejor es la figurita, mayor es la fuerza de la unión mágica, por lo que se extreman las precauciones a la hora de construirla. Cuando comienza el proceso, el magus debe tener éxito en una tirada de estrés de Destreza + Manufactura: Escultor contra un Factor de Dificultad de 6 para una figurita de cera y 9 para una de madera. Si esta tirada se falla, la estatuilla es demasiado tosca como para representar al objetivo y se pierde el tiempo invertido en su construcción. Si la tirada pifia, el magus construye, sin darse cuenta, una figurita para otra persona. No se dará cuenta de su error hasta que se complete todo el proceso de su construcción y el objeto falle a la hora de afectar al objetivo."
+    },
+    {
+     "f": "Manufacturar una estatuilla: Destreza + Manufactura: Escultor + dado de estrés"
+    },
+    {
+     "f": "Factor de Dificultad: 6 para una estatuilla de cera y 9 para una de madera"
+    },
+    {
+     "p": "Recuerda que si un personaje no tiene puntuación en Manufactura: Escultor, todavía puede realizar la tirada: se considera que posee una puntuación de cero en la Habilidad y tirará tres dados extra de pifia si fuese necesario."
+    },
+    {
+     "p": "Una vez tallada la figurita, se puede imbuir con magia. Los magi herméticos pueden encantar las estatuillas con hechizos Herméticos, así como con Virtudes Menores Generales o Sobrenaturales. Los que no son magi solo pueden encantarlas con Virtudes Menores. Integrar la Magia Icónica dentro de la Magia Hermética permite el encantamiento de hechizos Herméticos así como de Virtudes. El magus decide al comienzo del proceso el tipo de poder que tendrá la figurita. Al finalizar su construcción, el magus hace una tirada de estrés de Inteligencia + Magia Icónica + Aura contra un Factor de Dificultad basado en la magia imbuida."
+    },
+    {
+     "p": "Las estatuillas imbuidas con una Habilidad Sobrenatural que tenga asociada una puntuación, como Premoniciones o Clarividencia, le permiten al portador actuar como si tuviera un 1 en la Habilidad específica, que se puede modificar por ciertas Características acordes con la descripción de la Virtud. Algunas Virtudes Generales del libro de reglas básico de ArM5 no son adecuadas; por ejemplo Amor Verdadero (PJ), Cambiapieles, Capacidad Mágica Latente, Características Mejoradas, Chismoso, Contactos Sociales, Criado en el Circo, Erudito del (Reino), Grande, Guerrero, Infancia Privilegiada, Instruido, Protegido, Reliquia, Sangre Feérica y Trotamundos."
+    },
+    {
+     "p": "Los hechizos Herméticos instalados en una estatuilla deben tener Alcance Toque y Objetivo Individuo. Es necesario que tenga Duración Solar y extenderla en el proceso de encantamiento hasta alcanzar un efecto constante, tal y como aparece en las reglas generales del laboratorio. El magus debe ser capaz de lanzar el hechizo que quiere instalar en la figurita. Al contrario que con los encantamientos menores normales, en este caso el efecto no es permanente. La estatuilla mantendrá el encantamiento durante un tiempo determinado por el material en el que se haya manufacturado, después del cual la magia dejará de funcionar."
+    },
+    {
+     "p": "Los magi que pueden realizar Magia Icónica la prefieren a los encantamientos menores por tres razones. Primero, no requieren de vis para su construcción, solamente tiempo y algo de esfuerzo, así que los recursos mágicos de un magus no se ven comprometidos cuando crea estatuillas. Segundo, se construyen en solo un mes en vez de en una estación, como suele ser normal. Finalmente, aunque pueden ser artefactos poderosos, su magia es efímera. Son demasiado débiles como para incordiar a un magus, cuya Parma Magica le protege de la magia de las figuritas. Las estatuillas encantadas tienen un Total de Penetración de cero."
+    },
+    {
+     "p": "Sería interesante sacar a los iconos fuera de la categoría de Habilidades Sobrenaturales e incorporarlos firmemente dentro de las prácticas Herméticas, permitiendo así a los magi construir figuritas sin que necesiten la Habilidad correspondiente. Tal evento se podría considerar un Avance Mayor, pues se inventaría un tipo de objeto encantado de menor poder que los encantamientos menores."
+    },
+    {
+     "p": "Todavía existen practicantes no Herméticos de este arte. Son personas sin El Don que imbuyen iconos con encantamientos mágicos, y siguen las mismas reglas que las descritas anteriormente con una notable excepción: no pueden encantar una estatuilla con un hechizo Hermético, por lo que solo pueden encantarlas con Virtudes Menores Generales o Sobrenaturales."
+    }
+   ]
+  },
+  {
+   "id": "alineados",
+   "n": "Hechizos Alineados a los Reinos",
+   "pags": "37-38",
+   "bloques": [
+    {
+     "p": "Los hechizos Herméticos se ven influidos por el reino donde se lanzan, el Divino y el Infernal los suprimen, mientras que el Reino Feérico los potencia levemente; además, en todos ellos aumentan las posibilidades de pifia. Los Hechizos Alineados a un Reino se crean para evitar estas influencias sobrenaturales, diseñándolos de tal manera que no se vean afectados cuando se lanzan en el aura para la que fueron alineados. Al no romper ninguno de los Límites de la Magia, se considera un Avance Menor. También sería un Avance Menor incluir esto mismo en las Habilidades de Hechizos Dominados."
+    },
+    {
+     "p": "En la práctica, es un proceso bastante sencillo: cuando inventas un Hechizo Alineado a un Reino, tu puntuación en Teoría Mágica se ve limitada por la puntuación que tengas en el Conocimiento del Reino que sea adecuado a la hora de calcular tu Total de Laboratorio (es decir, la puntuación que tengas en Conocimiento Mágico, Conocimiento del Poder Infernal o Cultura Feérica). Después, no tienes más que seguir los pasos descritos en la sección de Inventar Hechizos del capítulo de Laboratorio del libro básico de reglas, ArM5, página 151. Una vez que has terminado el proceso, el hechizo que has alineado o “impregnado” de un reino en particular será inmune a la influencia de ese reino."
+    },
+    {
+     "p": "Cuando lances un Hechizo Alineado en el reino correcto, puedes reemplazar la tabla de Interacción de Reinos del capítulo de Reinos del libro básico de reglas (página 269) con la tabla de Interacción de Hechizos Alineados a un Reino de más arriba. Además, los dados de pifia se reducen en un número igual a la puntuación que tenga el lanzador en la Habilidad de Conocimiento del Reino que utilizó como requisito para su Teoría Mágica."
+    },
+    {
+     "tabla": {
+      "t": "Tabla de Interacción de Hechizos Alineados a un Reino",
+      "cab": [
+       "Tipo de Aura",
+       "Hechizo Alineado Mágico",
+       "Hechizo Alineado Feérico",
+       "Hechizo Alineado Infernal"
+      ],
+      "filas": [
+       [
+        "Mágica",
+        "Sin bono",
+        "+ (1/2 Aura)",
+        "– Aura"
+       ],
+       [
+        "Divina",
+        "– (3 x Aura)",
+        "– (4 x Aura)",
+        "– (5 x Aura)"
+       ],
+       [
+        "Feérica",
+        "+ (1/2 Aura)",
+        "Sin bono",
+        "– Aura"
+       ],
+       [
+        "Infernal",
+        "– Aura",
+        "– (2 x Aura)",
+        "Sin bono"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Cada Hechizo Alineado a un reino está “impregnado” de uno de los tres reinos; Mágico, Infernal o Feérico. La magia Hermética no puede disipar la poderosa influencia del Reino Divino. Podría parecer raro que un magus creara un Hechizo Alineado al Reino Mágico, ya que el poder de un aura mágica se añade a la tirada de lanzamiento, pero hay que tener en cuenta que los Hechizos Alineados reducen enormemente las posibilidades de pifia. Esta reducción de dados se añade a otras que pueda tener el magus gracias al dominio de hechizos o Virtudes, y puede hacer incluso que el número de dados de pifia sea cero."
+    },
+    {
+     "p": "Los Hechizos Alineados a un reino se pueden lanzar en otro distinto a aquel para el que fueron creados. En este caso, utiliza la tabla de Interacción de Hechizos Alineados a un Reino, utilizando la alineación del hechizo que lances para determinar la influencia del reino."
+    },
+    {
+     "p": "Por ejemplo, Glaucon el Buscador quiere inventar una versión del hechizo Sentir las Emociones (InMe 10) para que esté alineado al Reino Feérico. Su Teoría Mágica de 3 queda limitada por su puntuación en Cultura Feérica, que es 1. Aun así inventa fácilmente el hechizo en una estación. El jugador anota que ese hechizo está Alineado con el Reino Feérico y apunta que al lanzarlo en auras o regiones feéricas tira un dado menos de pifia."
+    }
+   ]
+  }
+ ]
+}

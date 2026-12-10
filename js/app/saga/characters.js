@@ -4,7 +4,7 @@ import { page } from '../views.js';
 import { zoomImg } from '../blocks.js';
 import { ABIL_CATS, CHAR_DESC, CHARS, S, SEASONS, TIPOS, TIPOS_PL, tkey } from './state.js';
 import { allSeen, dbWrite, field, inp, localPut, monogram, openModal, pjsSorted, sagaCrumbs, sel, stamp, statusNote, sumRep, toast } from './core.js';
-import { edadTxt, abCost, abLvl, academic, artLvl, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, curSeason, entriesOf, estadoFisico, formaActiva, formaBlock, formaButtons, formasOf, HER, isRitual, magnitude, labBonos, labDe, malusOf, manaArt, manaHab, numv, pjCar, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, realmMod, refocusCer, sagaAura, saveHurt, sgn, sname, spellTotal, vdCards } from './rules.js';
+import { edadTxt, abCost, abLvl, academic, artLvl, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, curSeason, entriesOf, estadoFisico, formaActiva, formaBlock, formaButtons, formasOf, HER, isRitual, magnitude, labBonos, labDe, malusOf, manaArt, manaHab, numv, pjCar, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, realmMod, refocusCer, sagaAura, saveHurt, sgn, sname, spellTotal, vdCards, esReserva, TXT_RESERVA } from './rules.js';
 import { vidaDePj } from './alianzahojas.js';
 import { envDe, openRitual } from './envejecimiento.js';
 import { objetivoTxt, pjObjetivos } from './objetivos.js';
@@ -67,7 +67,7 @@ function viewCharacters() {
     list.forEach(p => {
       const ent = entriesOf(p._id);
       grid.appendChild(h('a', { class: 'dcard pj-card' + (p.activo === false ? ' inactive' : ''), href: '#pj--' + p._id }, [monogram(p, 'mono big'), h('div', { class: 'in' }, [
-        h('div', { class: 'dp', text: [p.casa, p.jugador ? 'juega ' + p.jugador : ''].filter(Boolean).join(' · ') }),
+        h('div', { class: 'dp', text: [p.casa, esReserva(p) ? 'grog de reserva: cualquier jugador' : p.jugador ? 'juega ' + p.jugador : ''].filter(Boolean).join(' · ') }),
         h('div', { class: 'dt1', text: p.nombre }),
         p.sub || p.nacimiento ? h('div', { class: 'db', text: [p.sub, edadTxt(ca, p.nacimiento)].filter(Boolean).join(' · ') }) : null,
         h('div', { class: 'dm', text: (ent.length === 1 ? '1 estación' : ent.length + ' estaciones') + (p.activo === false ? ' · fuera de juego' : '') + (p.publicado === false ? ' · sin publicar' : '') })])]));
@@ -146,9 +146,10 @@ function viewPj(id, tab) {
   if (pj.sub) hi.appendChild(h('div', { class: 'pj-sub', text: pj.sub }));
   const role = pj.casa ? (/^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '') ? pj.tipo + ' de la casa ' + pj.casa : [pj.tipo, pj.casa].filter(Boolean).join(', ')) : pj.tipo;
   const meta = h('div', { class: 'doc-meta pj-meta' }, [role, GENERO_TXT[pj.genero] ? 'Género ' + GENERO_TXT[pj.genero] : '', pj.nacimiento ? (edadTxt(ca, pj.nacimiento) ? edadTxt(ca, pj.nacimiento) + ' (n. ' + pj.nacimiento + ')' : 'n. ' + pj.nacimiento) : '', pj.aparenta ? String(pj.aparenta) : '',
-    pj.jugador ? 'Juega ' + pj.jugador : '', pj.activo === false ? 'Fuera de juego' : ''].filter(Boolean).map(t => h('span', { text: t })));
+    esReserva(pj) ? '' : pj.jugador ? 'Juega ' + pj.jugador : '', pj.activo === false ? 'Fuera de juego' : ''].filter(Boolean).map(t => h('span', { text: t })));
+  if (esReserva(pj)) meta.appendChild(h('span', { class: 'badge-cur', title: TXT_RESERVA + ' («Alianzas», pág. 58)', text: 'Grog de reserva: lo puede llevar cualquier jugador' + (pj.jugador ? ' (suele llevarlo ' + pj.jugador + ')' : '') }));
   const vida = vidaDePj(Object.assign({ _id: id }, pj));
-  if (vida) meta.appendChild(h('span', { title: vida.grupo + ': ' + (vida.base > 0 ? '+' : '') + vida.base + ' de la hoja de Finanzas de la alianza' + (vida.lab ? ', ' + (vida.lab > 0 ? '+' : '') + vida.lab + ' de la Salubridad de su laboratorio' : '') + '. Se suma a las tiradas de Envejecimiento.', text: 'Condiciones de vida ' + (vida.mod > 0 ? '+' : '') + vida.mod }));
+  if (vida) meta.appendChild(h('span', { title: vida.grupo + ': ' + (vida.base > 0 ? '+' : '') + vida.base + ' de la hoja de Finanzas de la alianza' + (vida.lab ? ', ' + (vida.lab > 0 ? '+' : '') + vida.lab + ' de la Salubridad de su laboratorio' : '') + '. Se resta de las tiradas de Envejecimiento.', text: 'Condiciones de vida ' + (vida.mod > 0 ? '+' : '') + vida.mod }));
   if (pj.excel && DOCS[pj.excel]) meta.appendChild(h('a', { href: '#' + pj.excel, text: 'Hoja de Excel original' }));
   if (pj.publicado === false) meta.appendChild(h('span', { class: 'badge-cur sin-pub', text: 'Sin publicar' }));
   const fa = formaActiva(pj);
@@ -919,7 +920,7 @@ function pjAvance(content, id, entries, c) {
   content.appendChild(R.stats({ items: [
     { l: 'Estaciones registradas', v: String(entries.length), s: entries.length ? sname(entries[0].anio, entries[0].est) + ' – ' + sname(entries[entries.length - 1].anio, entries[entries.length - 1].est) : '' },
     { l: 'Experiencia anotada', v: fmt(total), s: 'px' },
-    { l: 'Condiciones de vida', v: vida ? sg(vida.mod) : '—', s: vida ? vida.grupo + (vida.lab ? ': ' + sg(vida.base) + ' de la alianza y ' + sg(vida.lab) + ' de la Salubridad del laboratorio' : ', de la hoja de Finanzas de la alianza') + '; se suma al envejecer' : 'Falta la hoja de Finanzas de la alianza' },
+    { l: 'Condiciones de vida', v: vida ? sg(vida.mod) : '—', s: vida ? vida.grupo + (vida.lab ? ': ' + sg(vida.base) + ' de la alianza y ' + sg(vida.lab) + ' de la Salubridad del laboratorio' : ', de la hoja de Finanzas de la alianza') + '; se resta al envejecer' : 'Falta la hoja de Finanzas de la alianza' },
     { l: 'Ritual de longevidad', v: rit ? '−' + ritMod : 'No', s: rit ? 'a las tiradas de envejecimiento' + (bronce ? '; el lazo de bronce del familiar resta ' + bronce + ' más' : '') : bronce ? 'el lazo de bronce del familiar resta ' + bronce + ' al envejecer' : 'No tiene ritual de longevidad' }] }));
   // the ritual is set here, for anyone (saga/envejecimiento.js)
   if (canWrite() && pj.tipo !== 'Criatura') content.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => openRitual(id) }, rit ? 'Cambiar el ritual de longevidad' : 'Poner un ritual de longevidad')]));

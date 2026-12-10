@@ -12,6 +12,17 @@ import { dbWrite, field, inp, localPut, openModal, sel, stamp, toast } from './c
 import { AFINES, CONEXION, bonoForma, bonoPenetracion, multiplicador } from './magiaregla.js';
 
 const REINO_NOM = { magica: 'mágico', divina: 'divino', feerica: 'feérico', infernal: 'infernal' };
+/* the pleats of the Parma Magica of «Casas de Hermes: Castas» (pp. 33-35): the Parma Magica each one leaves for the Magic Resistance (always rounded
+   up, never below 0); Condensa doubles it against one Form and halves it against the rest, and Custodia leaves none */
+const PLIEGUES = [['normal', 'Parma Mágica (sin pliegue)'], ['ablativa', 'Parma Ablativa'], ['absorbea', 'Parma Absorbea'], ['condensa', 'Parma Condensa'], ['custodia', 'Parma Custodia'],
+  ['repercussa', 'Parma Repercussa'], ['restricta', 'Parma Restricta']];
+const parmaDe = (k, p) => ({ normal: p, ablativa: 2 * p, absorbea: Math.ceil(p / 2), repercussa: Math.ceil(p / 2), custodia: 0, restricta: Math.max(0, p - 3), condensa: p }[k]);
+const NOTA_PLIEGUE = { ablativa: 'Parma Ablativa: la Parma Mágica se dobla y cada hechizo resistido le resta su Total de Penetración (réstalo a mano). Tarda diez minutos.',
+  absorbea: 'Parma Absorbea: la Parma Mágica se divide a la mitad; el hechizo resistido se mantiene un asalto y puede potenciar el siguiente.',
+  custodia: 'Parma Custodia: no protege contra la magia (solo cuentan los bonos por Forma), pero suma dos veces la Parma Mágica (' + '× 2' + ') a cualquier Total de Defensa en combate.',
+  repercussa: 'Parma Repercussa: la Parma Mágica se divide a la mitad; el hechizo resistido rebota hacia el lanzador.',
+  restricta: 'Parma Restricta: la Parma Mágica se reduce en 3; envuelve a otro, que debe penetrarla para lanzar hechizos de Alcance mayor que Personal.' };
+const pliegueDe = pj => (pj.pliegue && pj.pliegue.k && pj.pliegue.k !== 'normal' ? pj.pliegue : null);
 
 /* the character's resistances against the aura given: [{ k, n, base, mod, total, nota }] */
 function resistencias(pj, c, aura, protege) {
@@ -21,7 +32,15 @@ function resistencias(pj, c, aura, protege) {
     const mod = realmMod(aura.tipo, aura.nivel, 'magica');
     // protecting others takes 3 points off the Parma, for the magus and for them (with 3 or less, Resistance 0)
     const prot = Math.max(0, Math.min(numv(protege), parma)), ef = prot ? Math.max(0, parma - 3) : parma;
-    out.push({ k: 'hermetica', n: 'Resistencia hermética (Parma Mágica ' + parma + (prot ? ', protegiendo a ' + prot + ': efectiva ' + ef : '') + ')', base: 5 * ef, mod: mod, total: 5 * ef + mod, nota: '5 × Parma Mágica, más el nivel de la Forma del hechizo que resiste.' + parmaNota(pj) });
+    const nom = 'Resistencia hermética (Parma Mágica ' + parma + (prot ? ', protegiendo a ' + prot + ': efectiva ' + ef : '') + ')', pl = pliegueDe(pj);
+    if (pl && pl.k === 'condensa') {
+      const f = pl.forma || 'la Forma elegida', art = pl.forma ? artLvl(c.arts[pl.forma]) + manaArt(c, pl.forma) : 0;
+      out.push({ k: 'hermetica', n: nom + ', Parma Condensa contra ' + f, base: 10 * ef, mod: mod, total: 10 * ef + mod, nota: 'Parma Condensa: la Parma Mágica se dobla contra la Forma elegida y se divide a la mitad contra las demás.' + (pl.forma && art < 2 * ef ? ' El magus debe tener en ' + pl.forma + ' al menos el doble de su Parma Mágica (' + 2 * ef + ') y tiene ' + art + '.' : '') + parmaNota(pj) });
+      out.push({ k: 'hermetica2', n: nom + ', Parma Condensa contra las demás Formas', base: 5 * Math.ceil(ef / 2), mod: mod, total: 5 * Math.ceil(ef / 2) + mod, nota: 'Más el nivel de la Forma del hechizo que resiste.' });
+    } else if (pl) {
+      const pn = parmaDe(pl.k, ef), nombre = (PLIEGUES.find(x => x[0] === pl.k) || [0, pl.k])[1];
+      out.push({ k: 'hermetica', n: nom + ', ' + nombre, base: 5 * pn, mod: mod, total: 5 * pn + mod, nota: (NOTA_PLIEGUE[pl.k] || '') + (pl.k === 'custodia' ? ' Defensa: +' + 2 * ef + '.' : '') + ' Más el nivel de la Forma del hechizo que resiste.' + parmaNota(pj) });
+    } else out.push({ k: 'hermetica', n: nom, base: 5 * ef, mod: mod, total: 5 * ef + mod, nota: '5 × Parma Mágica, más el nivel de la Forma del hechizo que resiste.' + parmaNota(pj) });
   }
   const fe = Math.max(numv(pj.fe), numv(pj.reliquia));
   if (fe > 0) {
@@ -53,10 +72,11 @@ function openResistencia(pjId) {
   const pj = S.pj[pjId];
   if (!pj) return;
   const can = canWrite(), c = calc(pj, entriesOf(pjId));
-  const d = { protege: 0, fe: numv(pj.fe), reliquia: numv(pj.reliquia), poder: Object.assign({ reino: 'magica', puntos: '' }, pj.poder || {}), penBono: numv(pj.penBono) };
+  const d = { protege: 0, pliegue: Object.assign({ k: 'normal', forma: '' }, pj.pliegue || {}), fe: numv(pj.fe), reliquia: numv(pj.reliquia), poder: Object.assign({ reino: 'magica', puntos: '' }, pj.poder || {}), penBono: numv(pj.penBono) };
   const aura = { tipo: auraNow().tipo, nivel: auraNow().nivel };
   const tabla = h('div', { class: 'res-tab' });
-  const tmp = () => Object.assign({}, pj, { fe: d.fe, reliquia: d.reliquia, poder: d.poder, penBono: d.penBono });
+  let fm;
+  const tmp = () => Object.assign({}, pj, { fe: d.fe, reliquia: d.reliquia, poder: d.poder, penBono: d.penBono, pliegue: d.pliegue });
   const dibuja = () => {
     tabla.replaceChildren();
     const rs = resistencias(tmp(), c, aura, d.protege);
@@ -71,6 +91,13 @@ function openResistencia(pjId) {
   const body = [h('p', { class: 'fh', text: 'La Resistencia que depende de un reino cambia con el aura del lugar (tabla de interacción de reinos). Aquí se parte del aura de la escena; puedes probar otra.' }),
     h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Aura ', auraTipo]), h('label', { class: 'fh' }, ['nivel ', auraNiv])]), tabla];
   body.push(field('Parma Mágica: personas a las que protege además de a sí mismo (hasta su puntuación)', inp('', v => { d.protege = numv(v); dibuja(); }, { type: 'number', inputmode: 'numeric', min: '0', placeholder: '0' }), 'Mientras protege a otros, su Parma efectiva baja 3 puntos, para él y para ellos; con 3 o menos, Resistencia 0 (más la de la Forma).'));
+  if (can && habLevel(c, 'Parma Mágica') > 0) {
+    const formas = ['Animal', 'Aquam', 'Auram', 'Corpus', 'Herbam', 'Ignem', 'Imaginem', 'Mentem', 'Terram', 'Vim'];
+    body.push(h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Pliegue de la Parma Mágica de hoy ', sel(PLIEGUES, d.pliegue.k || 'normal', v => { d.pliegue.k = v; fm.hidden = v !== 'condensa'; dibuja(); }, { 'aria-label': 'Pliegue de la Parma Mágica' })]),
+      fm = h('label', { class: 'fh', hidden: d.pliegue.k !== 'condensa' ? true : null }, ['contra la Forma ', sel(formas.map(f => [f, f]), d.pliegue.forma || 'Animal', v => { d.pliegue.forma = v; dibuja(); }, { 'aria-label': 'Forma de la Parma Condensa' })])]));
+    if (d.pliegue.k === 'condensa' && !d.pliegue.forma) d.pliegue.forma = 'Animal';
+    body.push(h('p', { class: 'fh', text: 'Un pliegue (Casas de Hermes: Castas, pp. 33–35) se hace al amanecer o al anochecer y dura hasta entonces; un magus conoce tantos como su puntuación en Parma Mágica.' }));
+  }
   if (can) {
     body.push(field('Puntos de Fe Verdadera', inp(String(d.fe || ''), v => { d.fe = numv(v); dibuja(); }, { type: 'number', inputmode: 'numeric', min: '0', placeholder: '0' })));
     body.push(field('Puntos de Fe de la reliquia que lleva (solo cuenta una)', inp(String(d.reliquia || ''), v => { d.reliquia = numv(v); dibuja(); }, { type: 'number', inputmode: 'numeric', min: '0', placeholder: '0' })));
@@ -117,7 +144,7 @@ function openResistencia(pjId) {
     const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
     save.addEventListener('click', async () => {
       save.disabled = true;
-      const patch = { fe: d.fe || 0, reliquia: d.reliquia || 0, poder: numv(d.poder.puntos) > 0 ? { reino: d.poder.reino || 'magica', puntos: numv(d.poder.puntos) } : null, penBono: d.penBono || 0 };
+      const patch = { fe: d.fe || 0, reliquia: d.reliquia || 0, poder: numv(d.poder.puntos) > 0 ? { reino: d.poder.reino || 'magica', puntos: numv(d.poder.puntos) } : null, penBono: d.penBono || 0, pliegue: d.pliegue.k && d.pliegue.k !== 'normal' ? { k: d.pliegue.k, forma: d.pliegue.k === 'condensa' ? d.pliegue.forma || 'Animal' : '' } : null };
       const ok = await dbWrite(() => S.db.doc('personajes/' + pjId).update(stamp(patch)), 'Resistencia guardada');
       if (ok) { localPut('pj', pjId, Object.assign({}, S.pj[pjId], patch)); close(); } else { save.disabled = false; toast('No se pudo guardar.'); }
     });
@@ -127,4 +154,4 @@ function openResistencia(pjId) {
   const close = openModal('Resistencia y Penetración · ' + pj.nombre, body, actions);
 }
 
-export { filasFicha, openResistencia, penBase, resistencias };
+export { PLIEGUES, filasFicha, openResistencia, parmaDe, penBase, resistencias };

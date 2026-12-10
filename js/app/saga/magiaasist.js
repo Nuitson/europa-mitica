@@ -1,6 +1,8 @@
 /* Magia Hermética en la mesa (libro básico, cap. VII): los asistentes de la ficha de un magus.
    - «Magia Hermética» (openMagia): Crepúsculo de los Magi, Certamen, Concentración, Lanzamiento Rápido y Apuntar, el Don y consulta
      (Bono por Forma, Límites de la Magia, vis, Improntas, Misterios, pifias, habilidades de los hechizos dominados).
+   - «Manufactura con Rego» (pManu): la tirada de Precisión de la magia de manufactura de «Alianzas» (sección 4), con su texto y su tabla.
+   - «Tableta de lanzamiento» (pTableta): lanzar un hechizo con una tableta de «Alianzas» (págs. 121–122) y su tabla de resultados.
    - tiraLanzamiento: la tirada de un hechizo de la ficha con su coste de Fatiga, las pifias y la Informidad que dan.
    Las reglas y las tablas están en magiaregla.js; aquí solo la pantalla y las tiradas. */
 import { h, fmt } from '../base.js';
@@ -14,6 +16,7 @@ import { anotaInformidad } from './informidad.js';
 import { efectosDe } from './virtudesjuego.js';
 import * as M from './magiaregla.js';
 import { pifiaDoble } from './reinosregla.js';
+import { TABLETAS } from './bibliotecalibro.js';
 
 const simple = () => { const r = new Uint32Array(1); crypto.getRandomValues(r); return r[0] % 10 + 1; };
 const caras = d => d.caras.join(' → ') + (d.caras.length > 1 ? ' = ' + d.v : '');
@@ -79,7 +82,7 @@ function openMagia(pjId, panel, op) {
   const pj = S.pj[pjId];
   if (!pj) return;
   const ctx = { id: pjId, pj: pj, c: calc(pj, entriesOf(pjId)), can: canWrite(), op: op || {} };
-  const PANELES = [['crep', 'Crepúsculo', pCrep], ['cert', 'Certamen', pCert], ['conc', 'Concentración', pConc], ['rap', 'Lanzamiento rápido y apuntar', pRapido], ['don', 'El Don', pDon], ['ref', 'Consulta', pRef]];
+  const PANELES = [['crep', 'Crepúsculo', pCrep], ['cert', 'Certamen', pCert], ['conc', 'Concentración', pConc], ['rap', 'Lanzamiento rápido y apuntar', pRapido], ['don', 'El Don', pDon], ['manu', 'Manufactura con Rego', pManu], ['tab', 'Tableta de lanzamiento', pTableta], ['ref', 'Consulta', pRef]];
   const area = h('div', { class: 'mg-panel' });
   const tabs = h('div', { class: 'cg-tools', role: 'group', 'aria-label': 'Asistente de Magia Hermética' });
   function show(k) {
@@ -293,6 +296,102 @@ function pDon(ctx) {
   };
   root.append(h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Don del personaje ', sel(Object.keys(M.DON).map(k => [k, M.DON[k].n]), st.t, v => { st.t = v; pinta(); })])]), area,
     nota('Es como si tuviera fama de deshonesto y traidor: solo actúa si llama la atención (vestir sin ostentación, ir entre el grupo, no hablar con nadie lo reduce; El Don Estridente casi nunca pasa inadvertido). La gente no se acostumbra al Don, pero sí a la persona: los habitantes de la alianza reaccionan a su comportamiento real, aunque desconfían de los magi de fuera, y quien ha tratado con muchos con Don lo reconoce y se contiene. La Parma Magica lo anula entre magi. Los animales se asustan y se ponen hostiles: ningún caballo lo monta sin ayuda mágica y ningún perro lo reconoce como amigo.'));
+  pinta();
+  return root;
+}
+
+/* =================================================================== Manufactura con Rego («Alianzas», pág. 67) */
+function pManu(ctx) {
+  const { pj, c } = ctx, car = cars(pj), root = h('div', { class: 'mg-manu' });
+  const st = { cx: 'Sencillo', df: 3, tiempo: 'dia', inter: 0, car: 'Percepción' }, dfOut = h('p', { class: 'note', 'aria-live': 'polite' }), out = salida();
+  const dfIn = num('Factor de Dificultad mundano', 3, v => { st.df = numv(v); pinta(); }, { min: '0' });
+  const pinta = () => {
+    const df = M.dfManufactura(st.df, st.tiempo, st.inter), t = M.MANU_TIEMPO.find(x => x[0] === st.tiempo);
+    dfOut.textContent = 'Factor de Dificultad de la tirada de Precisión: ' + df + ' (' + Math.max(0, Math.round(st.df)) + ' mundano + 3 por ser con Rego' + (t[2] ? ' + ' + t[2] + ' por el tiempo (' + t[1].toLowerCase() + ')' : '') + (st.inter > 0 ? ' + ' + Math.round(st.inter) + ' por las sustancias intermedias' : '') + '). Tirada: ' + st.car + ' ' + sgn(numv(car[st.car])) + ' + Precisión ' + habLevel(c, 'Precisión') + ' + dado de estrés.';
+    return df;
+  };
+  const cx = sel(M.MANU_TABLA.map(r => [r[0], r[0] + ' (' + r[1] + ')']), st.cx, v => { st.cx = v; st.df = parseInt(M.MANU_TABLA.find(r => r[0] === v)[1], 10); dfIn.i.value = String(st.df); pinta(); }, { 'aria-label': 'Complejidad de la manufactura' });
+  root.append(nota('La magia de Rego hace lo que un artesano mundano reordenando los materiales que ya hay; la tirada de Precisión controla el cambio. Elige la complejidad del trabajo (o escribe su Factor mundano), lo que tardaría el artesano y si usa muchas sustancias intermedias.'),
+    h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Complejidad ', cx]), dfIn.el]),
+    h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Tiempo del trabajo mundano ', sel(M.MANU_TIEMPO.map(x => [x[0], x[1] + (x[2] ? ' (+' + x[2] + ')' : '')]), st.tiempo, v => { st.tiempo = v; pinta(); }, { 'aria-label': 'Tiempo del trabajo mundano' })]),
+      num('Sustancias intermedias (+3 o más)', 0, v => { st.inter = numv(v); pinta(); }, { min: '0', step: '1' }).el,
+      h('label', { class: 'fh' }, ['Característica ', sel(['Percepción', 'Destreza', 'Comunicación'], st.car, v => { st.car = v; pinta(); }, { 'aria-label': 'Característica de la tirada' })])]),
+    nota('Los hechizos de manufactura del libro tiran Percepción + Precisión; los objetos encantados, la Característica de quien los usa (Destreza para el cincel o la Abluere Magica, Comunicación para el Cocinero Encantado).'), dfOut);
+  const b = h('button', { type: 'button', class: 'btn' }, 'Tirar la Precisión');
+  b.addEventListener('click', () => {
+    const df = pinta(), d = estres(1), pr = habLevel(c, 'Precisión'), cv = numv(car[st.car]), t = d.pifia ? 0 : d.v + cv + pr;
+    out.textContent = 'Dado ' + d.txt + ' + ' + st.car + ' ' + sgn(cv) + ' + Precisión ' + pr + ' = ' + t + ' contra ' + df + ': '
+      + (d.pifia ? 'pifia. «Una pifia consigue que la falla pase desapercibida (es decir, el objeto parece normal), hasta que se haga patente en el momento menos oportuno.»'
+        : t >= df ? 'lo consigue: el trabajo queda como lo haría el artesano.' : 'falla. «Un fallo hace que el hechizo produzca una porquería en lugar de algo útil.»');
+  });
+  root.append(h('div', { class: 'actions' }, b), out);
+  root.append(h('details', { class: 'vdr' }, [h('summary', { text: 'Magia de Rego para las manufacturas («Alianzas», pág. 67)' })].concat(M.MANU_TXT.map(t => h('p', { text: t })),
+    [h('table', { class: 'tabla' }, [h('thead', null, h('tr', null, ['Complejidad de la Manufactura', 'Factor de Dificultad Mundano', 'Factor de Dificultad Mínimo para la Manufactura con Rego'].map(x => h('th', { text: x })))),
+      h('tbody', null, M.MANU_TABLA.map(r => h('tr', null, r.map(x => h('td', { text: x })))))])])));
+  pinta();
+  return root;
+}
+
+/* =================================================================== Tableta de lanzamiento («Alianzas», págs. 121–122) */
+/* the result of casting with a tablet: Total − the spell's level against the book's table */
+function resultadoTableta(margen, nivel) {
+  const mag = Math.max(1, Math.ceil(nivel / 5));
+  if (margen >= 0) return { ok: true, fat: 1, inf: 0 };
+  if (margen >= -10) return { ok: true, fat: 2, inf: 0 };
+  if (margen >= -20) return { ok: true, fat: 3, inf: 0 };
+  if (margen >= -30) return { ok: true, fat: 2, inf: 1 };
+  return { ok: false, fat: 5, inf: mag };
+}
+const TABLA_TABLETA = [['0 o más', 'El hechizo sale; el magus pierde un nivel de Fatiga'], ['-1 a -10', 'El hechizo sale; el magus pierde dos niveles de Fatiga'], ['-11 a -20', 'El hechizo sale; el magus pierde tres niveles de Fatiga'],
+  ['-21 a -30', 'El hechizo sale; el magus gana 1 Punto de Informidad; pierde dos niveles de Fatiga'],
+  ['-31 o menos', 'El hechizo no sale; el magus gana un número de Puntos de Informidad igual a la magnitud del hechizo; pierde cinco niveles de Fatiga. Si el lanzador gana 2 o más Puntos de Informidad, debe tirar para evitar el Crepúsculo. (Un magus que esté lanzando un hechizo en un aura Divina poderosa, con puntuaciones de 0 en sus Artes y con una Vitalidad negativa, podría tener una penalización de más de 30 a su dado de estrés).']];
+function pTableta(ctx) {
+  const { pj, c, id } = ctx, car = cars(pj), root = h('div', { class: 'mg-tab' }), out = h('div', { 'aria-live': 'polite' });
+  const tabletas = Object.keys(S.li || {}).filter(k => S.li[k].tipo === 'Tableta').map(k => Object.assign({ _id: k }, S.li[k]));
+  const st = { tec: (tabletas[0] || {}).tec || 'Creo', forma: (tabletas[0] || {}).forma || 'Animal', nivel: numv((tabletas[0] || {}).nivel) || 5, n: (tabletas[0] || {}).n || '', mod: 0, aura: numv(auraNow().nivel) };
+  const totalTxt = h('p', { class: 'note', 'aria-live': 'polite' });
+  const base = () => numv(car.Vitalidad) + arteDe(c, st.tec) + arteDe(c, st.forma) + st.aura + st.mod;
+  const pinta = () => { totalTxt.textContent = 'Total de Lanzamiento: Vitalidad ' + sgn(numv(car.Vitalidad)) + ' + ' + st.tec + ' ' + arteDe(c, st.tec) + ' + ' + st.forma + ' ' + arteDe(c, st.forma) + ' + Aura ' + sgn(st.aura) + (st.mod ? ' + otros ' + sgn(st.mod) : '') + ' = ' + base() + ' + dado de estrés, contra nivel ' + st.nivel + '.'; };
+  const tecS = sel(ARTS_T, st.tec, v => { st.tec = v; pinta(); }, { 'aria-label': 'Técnica' }), forS = sel(ARTS_F, st.forma, v => { st.forma = v; pinta(); }, { 'aria-label': 'Forma' });
+  const nivI = num('Nivel del hechizo', st.nivel, v => { st.nivel = numv(v); pinta(); }, { min: '1' });
+  const elige = tabletas.length ? h('label', { class: 'fh' }, ['Tableta de la biblioteca ', sel([['', '— otra —']].concat(tabletas.map(t => [t._id, t.n + ' (' + String(t.tec || '').slice(0, 2) + String(t.forma || '').slice(0, 2) + ' ' + (t.nivel || '?') + ')'])), tabletas[0]._id, v => {
+    const t = tabletas.find(x => x._id === v); if (!t) return;
+    st.tec = t.tec || st.tec; st.forma = t.forma || st.forma; st.nivel = numv(t.nivel) || st.nivel; st.n = t.n || '';
+    tecS.value = st.tec; forS.value = st.forma; nivI.i.value = String(st.nivel); pinta();
+  }, { 'aria-label': 'Tableta de la biblioteca' })]) : nota('La biblioteca no tiene tabletas de lanzamiento: se añaden en «Libros» (tipo «Tableta de lanzamiento»). Aquí se puede lanzar una escribiendo su Técnica, su Forma y su nivel.');
+  root.append(nota('Quien lanza con una tableta no entiende el hechizo: no puede cambiar lo que decidió su autor (Alcance, Duración, Objetivo, vis, Conexión Arcana ni Penetración). El Total de Lanzamiento menos el nivel del hechizo se mira en la tabla del libro.'),
+    elige, h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Técnica ', tecS]), h('label', { class: 'fh' }, ['Forma ', forS]), nivI.el]),
+    h('div', { class: 'fld-row' }, [num('Aura', st.aura, v => { st.aura = numv(v); pinta(); }).el, num('Virtudes, Defectos y requisitos', 0, v => { st.mod = numv(v); pinta(); }).el]), totalTxt);
+  const b = h('button', { type: 'button', class: 'btn' }, 'Lanzar con la tableta');
+  b.addEventListener('click', () => {
+    const d = estresN(1 + botchAura(pj, c)), total = d.pifia ? 0 : base() + d.v, margen = total - st.nivel, r = resultadoTableta(margen, st.nivel), z = ceros(d);
+    const est = estadoFisico(pj), quedan = est.tr.length - 1 - est.fl, herida = M.heridaPorFatiga(quedan, r.fat), inf = r.inf + z;
+    const box = h('div', { class: 'mg-res' }, [h('p', { class: 'note', text: 'Dado de estrés ' + (d.pifia ? d.txt + ' (pifia: el total se queda en 0)' : caras(d)) + ' + ' + base() + ' = ' + total + ' contra nivel ' + st.nivel + ' (' + sgn(margen) + '): '
+      + (r.ok ? 'el hechizo sale' : 'el hechizo no sale') + '; pierde ' + r.fat + (r.fat === 1 ? ' nivel' : ' niveles') + ' de Fatiga' + (r.inf ? ' y gana ' + r.inf + (r.inf === 1 ? ' Punto' : ' Puntos') + ' de Informidad' : '') + '.'
+      + (z ? ' La pifia da ' + z + (z === 1 ? ' Punto' : ' Puntos') + ' de Informidad más.' : '') + (herida ? ' Como le quedan ' + Math.max(0, quedan) + ' niveles de Fatiga, además: ' + M.HERIDA_NOM[herida] + '.' : '') + (inf >= 2 ? ' Con 2 o más Puntos de Informidad debe tirar para evitar el Crepúsculo.' : '') + ' El hechizo conserva la impronta del autor de la tableta.' })]);
+    const acts = h('div', { class: 'actions' });
+    if (canWrite() && id) {
+      const bf = h('button', { type: 'button', class: 'btn ghost' }, 'Marcar la Fatiga' + (herida ? ' y la herida' : ''));
+      bf.addEventListener('click', () => {
+        const e = estadoFisico(S.pj[id] || pj), patch = { fatiga: Math.min(e.tr.length - 1, e.fl + r.fat) };
+        if (herida) { const hw = Object.assign({}, (S.pj[id] || pj).heridas || {}); hw[herida] = Math.max(0, Math.round(numv(hw[herida]))) + 1; patch.heridas = hw; }
+        saveHurt(id, patch); bf.disabled = true; toast('Fatiga marcada: ' + e.tr[patch.fatiga].n.toLowerCase() + (herida ? ' y ' + M.HERIDA_NOM[herida] : '') + '.');
+      });
+      acts.appendChild(bf);
+      if (inf) {
+        const bi = h('button', { type: 'button', class: 'btn ghost' }, 'Anotar ' + inf + (inf === 1 ? ' punto' : ' puntos') + ' de Informidad');
+        bi.addEventListener('click', async () => { bi.disabled = true; if (!(await anotaInformidad(id, inf, 'Tableta de lanzamiento' + (st.n ? ' de «' + st.n + '»' : '')))) bi.disabled = false; });
+        acts.appendChild(bi);
+      }
+    }
+    if (inf >= 2 && id) acts.appendChild(h('button', { type: 'button', class: 'btn', onclick: () => openMagia(id, 'crep', { pts: inf }) }, 'Resolver el Crepúsculo'));
+    if (acts.childNodes.length) box.appendChild(acts);
+    out.replaceChildren(box);
+  });
+  root.append(h('div', { class: 'actions' }, b), out,
+    h('details', { class: 'vdr' }, [h('summary', { text: 'Tabletas de Lanzamiento («Alianzas», págs. 121–122)' })].concat(TABLETAS.map(t => h('p', { text: t })),
+      [h('p', {}, h('b', { text: 'Total de Lanzamiento: Vitalidad + Técnica + Forma + Aura + dado de estrés (modificado por Virtudes, Defectos y requisitos)' })),
+        h('table', { class: 'tabla' }, [h('thead', null, h('tr', null, ['Total de Lanzamiento – Nivel del Hechizo', 'Resultado'].map(x => h('th', { text: x })))), h('tbody', null, TABLA_TABLETA.map(r => h('tr', null, r.map(x => h('td', { text: x })))))])])));
   pinta();
   return root;
 }

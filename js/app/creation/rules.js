@@ -739,8 +739,9 @@ function creationCheck(d) {
   const story = D.filter(x => catD(x) === 'historia').length;
   if (story > 1) avisos.push('Hay ' + story + ' defectos de Historia; lo normal es uno como mucho.');
   const pers = D.filter(x => catD(x) === 'personalidad');
-  if (pers.filter(x => valD(x) === 'Mayor').length > 1 || pers.length > (cls === 'grog' ? 1 : 2)) avisos.push('Demasiados defectos de Personalidad: ' + (cls === 'grog' ? 'un grog lleva uno como mucho.' : 'como mucho uno mayor y dos en total.'));
-  const hermV = V.filter(x => /^herm/.test(catV(x))), hermD = D.filter(x => /^herm/.test(catD(x)));
+  // «Alianzas» (pág. 59): «se suele hacer una excepción con los grogs. Un grog con dos Defectos Menores de Personalidad muy dispares
+  // puede convertirse en un personaje claramente definido dentro de la saga».
+  if (pers.filter(x => valD(x) === 'Mayor').length > 1 || pers.length > 2) avisos.push('Demasiados defectos de Personalidad: ' + (cls === 'grog' ? 'un grog lleva dos como mucho («Alianzas»: «Un grog con dos Defectos Menores de Personalidad muy dispares puede convertirse en un personaje claramente definido dentro de la saga»).' : 'como mucho uno mayor y dos en total.'));  const hermV = V.filter(x => /^herm/.test(catV(x))), hermD = D.filter(x => /^herm/.test(catD(x)));
   if ((hermV.length || hermD.length) && !gift) avisos.push('Las virtudes y defectos herméticos solo los llevan personajes con el Don.');
   if (cls === 'mago' && hermV.filter(x => valV(x) === 'Mayor').length > 1) avisos.push('Un mago solo puede llevar una virtud hermética mayor.');
   if (cls === 'mago' && !hermD.length) avisos.push('Según el reglamento, un mago debería llevar al menos un defecto hermético.');
