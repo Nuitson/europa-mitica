@@ -440,7 +440,9 @@ function masterAura() {
   let lugar_ = null;
   const now = auraNow();
   const raw = (S.estado && S.estado.escena) || null;   // the master edits what he set (the first aura), not the one that prevails now
-  if (MST.tipo == null) { MST.tipo = raw && now.escena ? raw.tipo : now.tipo; MST.nivel = raw && now.escena ? Number(raw.nivel) : now.nivel; MST.lugar = now.escena ? now.lugar : ''; const rv = raw && raw.rival; MST.rTipo = rv ? rv.tipo : ''; MST.rNivel = rv ? numv(rv.nivel) : 1; MST.prev = rv && rv.prevalece ? rv.prevalece : 'auto'; }
+  // the form follows the scene when it changes somewhere else (a place of a game, another master)
+  const firma = JSON.stringify(raw);
+  if (MST.tipo == null || MST.firma !== firma) { MST.firma = firma; MST.tipo = raw && now.escena ? raw.tipo : now.tipo; MST.nivel = raw && now.escena ? Number(raw.nivel) : now.nivel; MST.lugar = now.escena ? now.lugar : ''; const rv = raw && raw.rival; MST.rTipo = rv ? rv.tipo : ''; MST.rNivel = rv ? numv(rv.nivel) : 1; MST.prev = rv && rv.prevalece ? rv.prevalece : 'auto'; }
   const sec = h('section', { class: 'm-sec', 'aria-labelledby': 'm-aura-h' });
   sec.appendChild(h('h2', { class: 'm-h', id: 'm-aura-h', text: 'Aura de la escena' }));
   const nowP = h('p', { class: 'm-now' });

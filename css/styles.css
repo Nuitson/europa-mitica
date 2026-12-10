@@ -1515,6 +1515,10 @@ button.eq-cell:hover { border-color: var(--gold); }
 .par-add input[type=file] { flex: 1 1 200px; }
 .par-ficha { justify-self: start; }
 .par-pnj + .fh { margin: 0 0 4px; }
+.par-aura { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: flex-end; }
+.par-aura input[type=number], .par-add input[type=number] { width: 5.5em; }
+.par-aqui { font: 500 12px/1 var(--f-ui); letter-spacing: .05em; text-transform: uppercase; align-self: center; }
+.par-ent.aqui { border-color: var(--blood-ink); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--blood-ink) 35%, transparent); }
 .par-txt { margin: 0 0 20px; }
 .par-txt textarea { width: 100%; }
 .par-prev img { max-width: 100%; max-height: 220px; border-radius: 8px; border: 1px solid var(--rule); }

@@ -10,12 +10,16 @@
    - Un personaje no jugador puede tener ficha (pj: personajes/{id}): «Crear un PNJ» y «Elegir una plantilla» abren el editor
      de PNJ, que al guardarlo lo pone en la partida y vuelve a ella (creation/editor.js); también se añade uno que ya tiene
      la saga. Su retrato va primero entre sus fotos.
+   - Un lugar tiene el reino y el nivel de su aura (tipo, nivel). «Situar aquí a los jugadores» pone la escena de la saga en ese
+     lugar, con su aura (saga/estado → escena, como «Aura de la escena» del máster: cambian los totales de lanzamiento, las
+     fichas y los efectos de luz); la escena recuerda la partida y el lugar (par, ref) y sigue al aura si se cambia.
    - Al terminarla, pasa al cronograma de la crónica (cronica/{id}) con su resumen y la imagen que se elija. */
 import { h } from '../base.js';
 import { zoomImg } from '../blocks.js';
 import { S } from './state.js';
 import { confirmButton, dbWrite, field, localDel, localPut, openModal, seasonPicker, stamp, toast } from './core.js';
-import { curSeason, newId, sname } from './rules.js';
+import { AURA_TIPOS, AURA_X, auraTxt, curSeason, newId, sagaAura, sname } from './rules.js';
+import { writeEstado } from './seasons.js';
 import { botonesPantalla, fotoSrc, galeria, guarda, nuevoId, presAcciones, subirFotos } from './galeria.js';
 
 const ESTADOS = [['preparacion', 'En preparación'], ['curso', 'En curso'], ['terminada', 'Terminada']];
@@ -33,9 +37,11 @@ function partidaDe(x) {
   const o = { n: txt(x.n) || 'Sin título', desc: txt(x.desc), estado: ESTADO_TXT[x.estado] ? x.estado : 'preparacion', autor: txt(x.autor), autorN: txt(x.autorN),
     ver: Array.isArray(x.ver) ? x.ver.map(String) : [], resumen: txt(x.resumen), notas: txt(x.notas), cro: txt(x.cro), creado: x.creado || 0, actualizado: x.actualizado || 0 };
   SECC.forEach(([k]) => { o[k] = (Array.isArray(x[k]) ? x[k] : []).filter(e => e && e.id).map(e => Object.assign({ id: e.id, n: txt(e.n) || 'Sin nombre', sub: txt(e.sub), d: txt(e.d),
-    fotos: (e.fotos || []).filter(f => f && f.id).map(f => ({ id: f.id })) }, k === 'pnj' && txt(e.pj) ? { pj: txt(e.pj) } : {})); });
+    fotos: (e.fotos || []).filter(f => f && f.id).map(f => ({ id: f.id })) }, k === 'pnj' && txt(e.pj) ? { pj: txt(e.pj) } : {},
+    k === 'lugares' && AURA_X[e.tipo] ? { tipo: e.tipo, nivel: nivelDe(e.nivel) } : {})); });
   return o;
 }
+const nivelDe = v => Math.max(0, Math.min(10, Math.round(Number(v) || 0)));
 // a non-player character with a sheet: its portrait, if it has one
 const retratoDe = e => { const pj = e.pj && S.pj[e.pj]; return pj && pj.retrato && pj.retrato.id ? W().blobUrl(pj.retrato.id) : null; };
 const ORD = { curso: 0, preparacion: 1, terminada: 2 };
@@ -107,6 +113,18 @@ async function pnjEnPartida(pid, pjId, pj) {
   if (!p.pnj.some(e => e.pj === pjId)) p.pnj.push({ id: nuevoId(), n: txt(pj.nombre) || 'Sin nombre', sub: txt(pj.concepto) || txt(pj.tipo), d: '', fotos: [], pj: pjId });
   return guardaPar(pid, p, (txt(pj.nombre) || 'El PNJ') + ' en la partida «' + p.n + '»');
 }
+
+/* ---------- the players in a place of a game: the saga's scene aura, with the place's name, realm and level (without a realm,
+   aura 0), and the game and the place it comes from (par, ref) */
+const aquiEn = (pid, e) => { const x = S.estado && S.estado.escena; return !!x && x.par === pid && x.ref === e.id; };
+const auraLugarTxt = e => (AURA_X[e.tipo] ? 'aura ' + auraTxt(e.tipo, e.nivel) : 'sin aura');
+function situar(pid, e) {
+  const a = AURA_X[e.tipo] ? { tipo: e.tipo, nivel: e.nivel } : { tipo: 'magica', nivel: 0 };
+  return writeEstado({ escena: { tipo: a.tipo, nivel: a.nivel, lugar: e.n, par: pid, ref: e.id } }, 'Los jugadores, en ' + e.n + ': ' + auraLugarTxt(e));
+}
+const volverAlianza = () => writeEstado({ escena: null }, 'De vuelta en la alianza: aura ' + auraTxt('magica', sagaAura()));
+const auraSel = (tipo, label) => h('select', { 'aria-label': label }, [['', 'Sin aura']].concat(AURA_TIPOS).map(([v, t]) => h('option', { value: v, selected: v === (tipo || '') ? true : null }, t)));
+const nivelIn = (v, label, off) => h('input', { type: 'number', min: '0', max: '10', step: '1', inputmode: 'numeric', value: String(v), 'aria-label': label, disabled: off ? true : null });
 
 /* ---------- the players' notes on a part shown in the gallery (pnotas/{id}) */
 const notasDe = (pid, ref) => Object.entries(S.pno || {}).map(([id, x]) => Object.assign({ _id: id }, x))
@@ -268,8 +286,27 @@ function seccion(id, p, k, titulo, una, can) {
     const mas = h('input', { type: 'file', accept: 'image/*', multiple: true, 'aria-label': 'Añadir fotos a ' + e.n });
     mas.addEventListener('change', async () => { const n = await subirFotos([...(mas.files || [])], e); mas.value = ''; if (n) guardaPar(id, p, n + (n === 1 ? ' foto añadida' : ' fotos añadidas')); });
     const pantalla = !!enGal && !!(enGal.pi || enGal.pn);
-    ul.appendChild(h('li', { class: 'par-ent' + (gal ? ' visible' : '') + (pantalla ? ' en-pantalla' : '') }, [fotos, h('div', { class: 'gal-b' }, [nIn, sIn, dIn,
+    // a place: the realm and level of its aura, and the players in it (the saga's scene)
+    const aqui = k === 'lugares' && aquiEn(id, e);
+    let aura = null;
+    if (k === 'lugares' && can) {
+      const rSel = auraSel(e.tipo, 'Reino del aura de ' + e.n), nv = nivelIn(e.tipo ? e.nivel : 0, 'Nivel del aura de ' + e.n, !e.tipo);
+      const cambia = async () => {
+        nv.disabled = !rSel.value;
+        if (rSel.value) { e.tipo = rSel.value; e.nivel = nivelDe(nv.value); } else { delete e.tipo; delete e.nivel; }
+        // where the players are, the scene follows the place's aura
+        if ((await guardaPar(id, p, e.n + ': ' + auraLugarTxt(e))) && aquiEn(id, e)) await situar(id, e);
+      };
+      rSel.addEventListener('change', cambia);
+      nv.addEventListener('change', cambia);
+      const boton = (t, cls, fn) => h('button', { type: 'button', class: cls, onclick: async ev => { const b = ev.currentTarget; b.disabled = true; if (!(await fn())) b.disabled = false; } }, t);
+      aura = h('div', { class: 'par-aura' }, [field('Reino del aura', rSel), field('Nivel', nv),
+        aqui ? h('span', { class: 'badge-cur par-aqui', text: 'Los jugadores están aquí' }) : boton('Situar aquí a los jugadores', 'btn', () => situar(id, e)),
+        aqui ? boton('Volver a la alianza', 'btn ghost', volverAlianza) : null]);
+    } else if (k === 'lugares') aura = h('p', { class: 'fh', text: (AURA_X[e.tipo] ? 'Aura ' + auraTxt(e.tipo, e.nivel) : 'Sin aura') + (aqui ? ' · los jugadores están aquí' : '') });
+    ul.appendChild(h('li', { class: 'par-ent' + (gal ? ' visible' : '') + (pantalla ? ' en-pantalla' : '') + (aqui ? ' aqui' : '') }, [fotos, h('div', { class: 'gal-b' }, [nIn, sIn, dIn,
       e.pj ? (S.pj[e.pj] ? h('a', { class: 'lnk par-ficha', href: '#pj--' + e.pj, text: 'Ver su ficha' }) : h('small', { class: 'fh', text: 'Su ficha ya no está en la saga.' })) : null,
+      aura,
       can ? botonesPantalla(enGal, { par: id, ref: e.id, n: e.n, sub: e.sub, fotos: e.fotos, pj: e.pj }) : null,
       can ? h('div', { class: 'gal-ctl' }, [
         h('button', { type: 'button', class: gal ? 'btn ghost' : 'btn', onclick: ev => { ev.currentTarget.disabled = true; mostrar(id, e, !gal); } }, gal ? 'Quitar de la galería' : 'Mostrar a los jugadores'),
@@ -308,16 +345,20 @@ function seccion(id, p, k, titulo, una, can) {
     const n = h('input', { type: 'text', maxlength: '100', 'aria-label': 'Nombre del nuevo ' + una, placeholder: k === 'pnj' ? 'Nombre: el barón de Jaca…' : k === 'lugares' ? 'Nombre: la posada del Puente…' : 'Nombre' });
     const s = h('input', { type: 'text', maxlength: '140', 'aria-label': 'Quién o qué es', placeholder: k === 'pnj' ? 'Quién es (opcional)' : 'Qué es (opcional)' });
     const f = h('input', { type: 'file', accept: 'image/*', multiple: true, 'aria-label': 'Fotos' });
+    // a new place: the realm and level of its aura
+    const rNew = k === 'lugares' ? auraSel('', 'Reino del aura del nuevo lugar') : null, nNew = rNew ? nivelIn(0, 'Nivel del aura del nuevo lugar', true) : null;
+    if (rNew) rNew.addEventListener('change', () => { nNew.disabled = !rNew.value; });
     const add = h('button', { type: 'button', class: 'btn ghost', onclick: async () => {
       const nn = n.value.trim();
       if (!nn) { n.focus(); toast('Ponle un nombre.'); return; }
       add.disabled = true;
       const e = { id: nuevoId(), n: nn, sub: s.value.trim(), d: '', fotos: [] };
+      if (rNew && rNew.value) { e.tipo = rNew.value; e.nivel = nivelDe(nNew.value); }
       await subirFotos([...(f.files || [])], e);
       p[k].push(e);
       if (!(await guardaPar(id, p, nn + ' añadido'))) add.disabled = false;
     } }, 'Añadir');
-    sec.appendChild(h('div', { class: 'gal-row par-add' }, [n, s, f, add]));
+    sec.appendChild(h('div', { class: 'gal-row par-add' }, [n, s].concat(rNew ? [field('Reino del aura', rNew), field('Nivel', nNew)] : [], [f, add])));
   } else if (!L.length) sec.appendChild(h('p', { class: 'note', text: 'Nada todavía.' }));
   return sec;
 }
