@@ -112,6 +112,14 @@ function guernicusCard() {
     h('div', { class: 'dm', text: 'Una pestaña por tema' })]));
 }
 
+/* the House Mercere rules of «Casas de Hermes: Castas» (saga/mercere.js) */
+function mercereCard() {
+  return h('a', { class: 'dcard', href: '#mercere' }, h('div', { class: 'in' }, [
+    h('div', { class: 'dt1', text: 'La Casa Mercere' }),
+    h('div', { class: 'db', text: 'Las reglas del capítulo 3 de «Casas de Hermes: Castas»: los Boinas Rojas, el cambio de vis y los préstamos, las Societas Merceris, los Mutantes y la Magia Mutantum, los Hechizos Dominados y los Portales Mercere, con calculadoras.' }),
+    h('div', { class: 'dm', text: 'Una pestaña por tema' })]));
+}
+
 /* the cards of one folder of the tree (its documents and those of its subfolders) */
 function folderSection(top) {
   const s = h('section', { class: 'folder-sec' });
@@ -180,7 +188,7 @@ function viewHome(q) {
     h('p', { text: 'Material de consulta compartido por todas las sagas: guías para diseñar hechizos, maleficios y ritos feéricos, el compendio de virtudes y defectos, la pantalla del jugador, las tablas de artesanía y el Bestiario del libro.' })]));
   DATA.tree.filter(n => !n.saga).forEach(top => {
     const sec = folderSection(top), grid = sec.querySelector('.docs');
-    if (top.f === 'Ayudas de juego') { (grid || sec).appendChild(bestiarioCard()); (grid || sec).appendChild(tradicionesCard()); (grid || sec).appendChild(bonisagusCard()); (grid || sec).appendChild(guernicusCard()); }
+    if (top.f === 'Ayudas de juego') { (grid || sec).appendChild(bestiarioCard()); (grid || sec).appendChild(tradicionesCard()); (grid || sec).appendChild(bonisagusCard()); (grid || sec).appendChild(guernicusCard()); (grid || sec).appendChild(mercereCard()); }
     folders.appendChild(sec);
   });
   function run() {

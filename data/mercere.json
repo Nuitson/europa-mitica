@@ -1,0 +1,677 @@
+{
+ "fuente": "«Casas de Hermes: Castas» (Holocubierta Ediciones, 2016; © Trident, Inc. d/b/a Atlas Games), con licencia CC BY-SA 4.0",
+ "sec": [
+  {
+   "id": "boinas",
+   "n": "Los Boinas Rojas: mensajeros, protectores y juglares",
+   "pags": "88-99",
+   "bloques": [
+    {
+     "h": "Sociedades"
+    },
+    {
+     "p": "Dentro de la Orden hay muchos grupos pequeños de magi, cada uno comprometido con un ideal, una causa, un estudio particular de la magia o cualquier otro propósito compartido que hace que se unan. Las Casas Ex Miscellanea, Flambeau, Jerbiton y Tytalus se consideran sociedades, aunque hay numerosas sociedades Herméticas más reducidas por toda la Orden, que suelen incluir magi de diferentes Casas. En general, cualquier magus puede formar parte de una sociedad; puede que tengan requisitos de ingreso pero, en su conjunto, las sociedades prefieren contar con aliados a sus causas. Las sociedades que se describen a lo largo de este capítulo son completamente distintas, ya que están diseñadas principalmente para Boinas Rojas. Estos forman sociedades de muchas formas: algunos se unen o fundan alianzas; otros se asocian principalmente con otros Boinas Rojas de su Tribunal, supervisados por los Boinas Rojas de más edad o por magi; algunos Boinas Rojas forman grupos sobre la base de objetivos comunes o características compartidas (como vestirse y actuar como leprosos, o apreciar la naturaleza), y estos grupos suelen traspasar las fronteras del Tribunal; otras sociedades se basan en la familia, trazando su linaje hasta eminentes miembros de la Casa o congregándose con otros de su raza o credo. A continuación, cada sociedad Mercere, o Societas Merceris, cuenta con una breve descripción de la historia y actitud del grupo, y cualquier requisito que sea necesario para los personajes que quieran unirse a ellas. Se tratan tan solo de ideas de grupos que se pueden encontrar en tu saga, por lo que si consideras que un tipo de Boina Roja no puede encajar en tu visión de la Europa Mítica o no crees que pueda haber un número significativo de Boinas Rojas dedicados a una causa como para poder justificar su existencia, ignóralos. Siéntete libre de inventar tus propias sociedades y recuerda que habrá Boinas Rojas que no deseen formar parte de ninguna de ellas."
+    },
+    {
+     "h": "Mensajeros y heraldos"
+    },
+    {
+     "p": "La primera obligación de los Boinas Rojas es actuar como mensajeros entre alianzas, y la Casa está organizada para facilitar el desempeño de esta función. Puede que la alianza de los personajes sea visitada habitualmente por un solo Boina Roja, pero en cualquier momento podrían pasarse por ella otros tantos, ya que no hay estipulado un calendario o un sistema de invitaciones. A los Boina Rojas se les anima a que visiten alianzas por su propia iniciativa, donde su propio interés se ve recompensado."
+    },
+    {
+     "p": "Cada Tribunal tiene al menos una alianza que da cobijo a los Boinas Rojas, y que suele estar en centros neurálgicos desde los que poder viajar periódicamente a otras alianzas. Aquí es donde se suelen guardar los registros relativos a los Boinas Rojas locales y de la región, y sirve como sede administrativa y estructural de todo el Tribunal. Estas “alianzas de apoyo”, o aquellas que desempeñan estas funciones, se conocen como Casas Mercer."
+    },
+    {
+     "p": "Cada Casa Mercer está dirigida por un Boina Roja experimentado que se ocupa de las necesidades de la misma y de hacer un seguimiento de los otros Boinas Rojas de la región. Lo normal es que sea él quien represente a su Casa en el Tribunal. El carácter que tenga la Casa Mercer dependerá de este Boina Roja, ya que está a su cargo, y a veces, aquellas que son ilustres acaban por conocerse por el nombre del que las custodia. Por ejemplo, en el Tribunal de Iberia, la Casa Mercer de Barcelona se conoce informalmente como la de Yuval, por el Boina Roja que la regenta, e incluso se ha forjado una reputación entre los mundanos de casa adinerada y algo siniestra, donde se esconden la magia y el vicio."
+    },
+    {
+     "p": "Algunos Tribunales tienen más de una Casa Mercer, aunque se pueden considerar satélites de la sede central. Un Mercere con El Don podría crear un laboratorio en un aura mágica apartada de la sociedad, y de hecho su alianza podría llegar a convertirse en una Casa Mercer si se les unen Boinas Rojas y otros habitantes. También puede darse que dos Casas Mercer compitan entre sí, como en el Tribunal del Rin, donde dos alianzas luchan por el dominio de la región."
+    },
+    {
+     "p": "La única obligación oficial de una Casa Mercer es la de distribuir las invitaciones de las reuniones de los Tribunales, por lo general con un año de antelación. El Praeco decide cuándo y dónde se llevará a cabo la reunión, y los Boinas Rojas deben hacer todo lo posible para garantizar que todos los magi de la región reciben esta información con tiempo suficiente como para que puedan asistir. Antes de que pueda iniciarse el Tribunal, el Boina Roja que rige la Casa Mercer debe jurar solemnemente ante el Praeco y el Quaesitor Presidente que ha llevado a cabo diligentemente esta obligación."
+    },
+    {
+     "p": "En los días de los Fundadores, esta tarea fue sencilla para Mercere; lo único que tenía que hacer era visitar cada domus magna, y lo hacía al menos una vez cada siete años. Como la Orden fue creciendo, los magi comenzaron a reunirse en otros lugares, formando nuevas alianzas que seguían su propio camino, y los Boinas Rojas tuvieron que encontrar un método para saber cómo poder localizar a todos los magi. Por tanto, los descendientes de Mercere comenzaron la tradición del censo de las alianzas. Si los magi querían que un Boina Roja les visitara, tenían que llegar a un acuerdo con la Casa."
+    },
+    {
+     "p": "La Casa Mercere no hace un seguimiento de los magi, sino de las alianzas. A efectos del registro, los Boinas Rojas tratan con direcciones, no con personas. No importa cuántos magi vivan en un mismo sitio, cada dirección que los Boinas Rojas tengan en sus registros se considerará una alianza. Alguien de la Casa visitará cada alianza registrada al menos una vez antes de cada Tribunal, y de esta manera el Boina Roja más anciano podrá cumplir con su obligación legal y jurar que se ha esforzado por visitar todas las alianzas de las que tiene constancia."
+    },
+    {
+     "p": "Para registrar una alianza, los Boinas Rojas solicitan que un representante de la misma vaya a la Casa Mercer más cercana y les facilite las instrucciones para llegar a la alianza. Después, un Boina Roja le acompañará a la alianza para asegurarse de que las instrucciones son correctas y comprensibles. Además, el representante tendrá que firmar un contrato en nombre de la alianza, donde dice que admitirán como invitado a cualquier miembro de la Orden que les pida refugio, y que podrá estar allí, al menos, tres días al año. Esto asegura que los Boinas Rojas sean bienvenidos y estén seguros en cualquier alianza que visiten (aunque también se hace extensible para cualquier otro magus que esté viajando)."
+    },
+    {
+     "p": "Los Boinas Rojas mantienen en secreto la información sobre las alianzas y los magi que viven en ellas, por lo que los magi pueden permanecer ocultos de los demás, y seguir recibiendo mensajes. Como los Boinas Rojas tienen los mismos derechos que los magi, y espiarlos con magia es un delito Hermético, sus secretos suelen estar a salvo. Debido a su probada discreción, muchas de las alianzas y magi independientes también realizan censos de las fuentes de vis con los Boinas Rojas. Esto significa que los Boinas Rojas mantienen un registro de su ubicación y recolección anual, de forma que en caso de conflicto puedan jurar en un Tribunal a quién pertenecían anteriormente. Esto permite que las alianzas puedan proteger legalmente sus recursos sin necesidad de hacerlos públicos."
+    },
+    {
+     "p": "Los Boinas Rojas suelen ganarse la vida viajando y llevando mensajes entre las alianzas censadas. Si les viene bien, llevarán directamente las cartas que vayan a otras alianzas del Tribunal, o si no, las llevarán a la Casa Mercer para su clasificación y envío. Los mensajes para otros Tribunales suelen llevarse a Harco a través de los Portales Mercere, donde se ordenan y se envían a sus destinatarios. Casi todos los mensajes llegan en el plazo de un año, o en una estación si son direcciones cercanas."
+    },
+    {
+     "caja": "Listas negras",
+     "p": [
+      "Los Boinas Rojas pueden negarse a censar una alianza, pues aunque su deber sea informar a los magi del Tribunal, el hecho de registrar una alianza es tan solo una costumbre para facilitar esta tarea. No están obligados a visitar las alianzas, salvo por la promesa de visitar aquellas que se encuentren en sus registros, lo que teóricamente podría utilizarse para evitar que ciertos magi pudieran ejercer su derecho al voto. A menos que tenga una gran influencia, es muy difícil que un solo Boina Roja logre realizar este boicot, ya que es probable que los demás averigüen lo que está haciendo. Sin embargo, es verdad que cuando los miembros más ancianos de la Casa sienten una aversión extrema por alguien, se sabe que se han llegado a extraviar mensajes de gran importancia. Lo normal es que los magi o las alianzas no formen parte de listas negras, aunque cuando es así, la Casa puede complicarles mucho la vida. Por supuesto, muchos Boinas Rojas son muy independientes, y aunque haya algunos rebeldes que no creen ni en la organización ni en la autoridad, casi todos ellos respetarán la palabra de que alguien es su enemigo. Las listas negras no suelen ser frecuentes, se crean como consecuencia de años de malos tratos o de un acto particularmente atroz. Hay una historia del Tribunal de Hibernia que data del siglo X, que narra el rencor que sentía un hechicero Flambeau por un Boina Roja. Quizás su rencor estuviera justificado, pero la Casa se vio conmocionada cuando le declaró una Guerra de Magi. El Boina Roja huyó a Stonehenge para esconderse, donde permaneció para que no pudieran encontrarle. Sin embargo, durante la última noche, el hechicero encontró a su presa, le ató a una estaca y lo quemó vivo. Satisfecho con su victoria, regresó a Hibernia, donde se encontró con que ningún Mercere le reconocía ni admitía siquiera su existencia. Se mostraban educados, respetuosos y arrepentidos, pero aun así, sus registros desaparecieron inexplicablemente, no volvió a recibir ninguna carta y nunca le llegó notificación alguna del Tribunal. Cuando murió, su tumba tenía el nombre mal escrito y asistieron muy pocos a su funeral; nadie lloró la noticia de su muerte en su Casa ni entre sus sodales."
+     ]
+    },
+    {
+     "p": "Por tradición, las alianzas suelen pagar a los Boinas Rojas en plata por sus visitas. Lo normal es que reciban un total de tres chelines (unos doce peniques¹) por cada alianza que visitan, pagados en el transcurso de tres días. El primer chelín se les entrega cuando llegan, como pago por su viaje; el segundo se les da cuando entregan sus mensajes, en agradecimiento por sus servicios; y el tercero se les paga cuando se marchan de la alianza, como muestra de buena voluntad. Con visitar cuatro alianzas por estación, los Boinas Rojas ganan un salario modesto, casi una libra de plata al año, con el que poder vivir (si es que no pertenecen a ninguna alianza)."
+    },
+    {
+     "n": "¹ N.d.E.: Aunque durante el Imperio Romano y posteriormente durante el Imperio Carolingio existió unidad monetaria en Europa, en el siglo XIII cada rey (en no pocas ocasiones también los duques) empleaba su propio sistema monetario, con diferente peso y calidad. Los autores de Ars Magica han utilizado el sistema anglosajón, que perduró en las Islas Británicas entre los siglos VIII y XVI, pero existían otros: en Francia existía la libra de plata, que se dividía en 20 sueldos (en cierto modo, el equivalente al chelín), valiendo cada sueldo 12 denarios."
+    },
+    {
+     "p": "Si una alianza no puede permitirse el lujo de pagar a los Boinas Rojas, y tampoco les compensan de otra forma, los Boinas Rojas llegarán con menos frecuencia a medida que se va corriendo la voz por toda la Casa. La mayoría de las alianzas pagan con entusiasmo la propina estipulada para fomentar las visitas de los Boinas Rojas, y las hay que, por ganarse un favor especial, hacen que la estancia del Boina Roja resulte muy confortante, e incluso hay quien les hace entrega de regalos especiales. Sobre todo, la vis es muy apreciada entre los Boinas Rojas, y si se les entregan unos peones de vez en cuando, se conseguirá que sean unos buenos aliados."
+    },
+    {
+     "p": "También hay razones políticas para invitar a un Boina Roja a una alianza. Los rumores de la Orden se extienden con mayor rapidez a través de la red de Boinas Rojas, y una alianza puede enterarse de muchas cosas de sus vecinos si convence al mensajero para que le cuente lo que sabe. Si se trata bien a los Boinas Rojas, tenderán a guardar silencio sobre aquellas cosas que la alianza preferiría no hacer públicas. Además, si se retiene durante más tiempo a un Boina Roja en una alianza, no tendrá tanto tiempo para visitar a las demás, y de esta manera es probable que los rumores desfavorables viajen más despacio."
+    },
+    {
+     "p": "Aún mejor es animar a un Boina Roja para que se una a la alianza, pues su lealtad será tanto para con ella como para su Casa. La mayoría de los Boinas Rojas prefieren vivir de esta forma y no en la Casa Mercer, ya que así, generalmente, no tienen que pagar su sustento y se sienten más integrados en la Orden. Aproximadamente la mitad de los Boinas Rojas de los Tribunales suelen pertenecer a alguna alianza, por lo que no tienen que preocuparse tanto por la cantidad de plata que consiguen en sus visitas. Para ellos, el servicio es un deber y un privilegio, no un medio de subsistencia."
+    },
+    {
+     "h": "Mercenarios y protectores"
+    },
+    {
+     "p": "La Europa Mítica es un lugar peligroso, y muchos Boinas Rojas se ganan la vida protegiendo a los demás en sus viajes. En lugar de –o además de– transportar mensajes, acompañan a otros Boinas Rojas a través de los peligros a cambio de una parte de su cuota. Estos Boinas Rojas suelen denominarse custodios (del latín custodes), o Boinas Rojas de la custodia, y pasan la mayor parte de su tiempo en caminos peligrosos, guiando a los Boinas Rojas a través de lugares complicados o difíciles de encontrar. A cambio, reciben una parte proporcional de la paga, lo que en realidad no es muy rentable, ya que las alianzas suelen pagar lo mismo a un grupo de Boinas Rojas que a uno solo."
+    },
+    {
+     "p": "Las Casas Mercer también se interesan por los caminos y rutas que tienen que recorrer los Boinas Rojas. Cuando un Boina Roja de alto rango se entera de algo que puede amenazar la seguridad de los viajes, puede ofrecer una recompensa, que suelen ser varios peones de vis, y que es suficiente como para que le merezca la pena a un Boina Roja de la custodia. Dado que generalmente se acepta que los cazarrecompensas se queden con todo lo que consigan de su presa, ante la amenaza de una poderosa criatura mágica, no sería raro que a la caza también se unieran otros magi. En ocasiones los peligros son meros bandidos o animales salvajes, pero a veces hay que tratar con circunstancias más extrañas, como un pueblo maldito o un río que ha llegado a ser demasiado profundo como para poder vadearse."
+    },
+    {
+     "p": "Cuando los magi construyen un Portal Mercere, se suele asignar un custodio para que proteja el otro extremo, ya sea en una alianza o en un puesto de avanzada en medio de ninguna parte. Su trabajo consiste en conocer la identidad y las intenciones de los que quieren utilizar el Portal, abriéndolo para aquellos que pueden pasar o destruyéndolo en caso de peligro inminente, asegurándose así de que nadie pueda investigarlo para aprender los secretos de su construcción. Por estas labores, puede quedarse con el 10% de los peajes que cobre a un precio estándar de un peón de vis por cada uso. Ten en cuenta que dejar que pasen o cobrarles el peaje es decisión suya, aunque tradicionalmente los Boinas Rojas y los magi que sirven directamente a la Orden no tienen que pagar."
+    },
+    {
+     "p": "Hay otros servicios por los que un Boina Roja puede cobrar, siempre y cuando el precio sea adecuado. Por ejemplo, los magi necesitan de vez en cuando otros recursos para sus actividades mágicas, tales como materiales para objetos encantados, conexiones arcanas de lugares lejanos o vis recolectada de una fuente peligrosa. O bien podrían ser contratados para llevar un mensaje urgente a la otra punta de Europa o viajar a algún lugar donde la red de los Boinas Rojas no llega. Teóricamente, los magi paranoicos podrían emplear un Boina Roja custodio para realizar cualquier actividad que les suponga abandonar sus laboratorios (aunque los relatos serán muchos mejores si pagan al Boina Roja para que les acompañe en sus peligrosas incursiones)."
+    },
+    {
+     "p": "Como miembros viajeros de la Orden, los Boinas Rojas suelen ser los primeros en enterarse de los delitos Herméticos o mundanos, ya que a menudo visitan las alianzas o los lugares donde se han producido estos hechos. Algunos Boinas Rojas custodios ven como su responsabilidad investigar completamente una escena o un hecho antes de que el tiempo borre las pistas, y así poder presentar evidencias convincentes (si es que no hay pruebas fehacientes) de lo que sucedió ante la llegada de un Quaesitor. En este sentido, pueden actuar como investigadores privados, ayudando a los Quaesitores en sus tareas oficiales y echándoles una mano para preparar sus casos."
+    },
+    {
+     "p": "Los Boinas Rojas también pueden ser unos espías excelentes, ya que tienen acceso a una gran cantidad de información secreta y cuentan con razones más que evidentes para pasarse por las alianzas. Se les puede pagar para descubrir dónde se esconde un magus al que se le ha declarado una Guerra de Magi, averiguar la posición financiera de una alianza o simplemente informar sobre sus actividades recientes. Siempre y cuando no utilicen sus objetos mágicos, los Boinas Rojas no podrán ser acusados de espiar a sus sodales, ya que el delito en sí lo constituye el espiar usando medios mágicos. Sin embargo, si los Boinas Rojas más ancianos descubren que se están llevando a cabo estas tareas, no pensarán muy bien de aquellos que las estén realizando."
+    },
+    {
+     "p": "Además, muchos Boinas Rojas custodios no solo ven entre sus responsabilidades el respetar las decisiones del Tribunal, sino también forzar su cumplimiento, o al menos, lo ven como algo rentable. Esto puede suponer unirse a los Hoplitas e ir en busca de los magi que han sido expulsados de la Orden para hacerse con sus pertenencias, aunque lo que suele ser más frecuente es que se dediquen a recolectar la vis y los objetos mágicos cuando la justicia Hermética ha ordenado confiscarlos, una humilde tarea que suele ser vista como apta para los Boinas Rojas custodios."
+    },
+    {
+     "caja": "Prácticas de riesgo",
+     "p": [
+      "Aunque está muy mal visto tanto por la Orden como por la Casa, algunos Boinas Rojas osados y con pocos escrúpulos a veces se cobran los daños y perjuicios y las multas usando el subterfugio y el sigilo. Su razonamiento es que una vez el Tribunal ha condenado a un magus a pagar una multa o una indemnización, aquello que tenga que ceder ya no le pertenece. Aunque se pueden presentar cargos en el siguiente Tribunal contra aquellos magi que no han pagado, algunos Boinas Rojas prefieren no esperar, en busca de su propio beneficio. En Tribunales altamente reglados y estrictos, donde se castiga incluso el menor de los delitos, es posible que tales argucias no tengan éxito, pero en los límites de la Orden, donde solo se notifican oficialmente los incumplimientos evidentes del Código, existen muchas zonas de sombra, como se demuestra en los siguientes extractos del Código Periférico.",
+      "1151 d.C., Tribunal de Transilvania La maga Dorisa Ex Miscellanea acusa a Constantine de Mercere, un Boina Roja, de allanar su sanctum y sustraer doce peones de vis Rego, privándola así de su poder mágico. Constantine argumentó que, por contrato, Dorisa debía dicha cantidad de vis a sus sodales, pues eran los intereses generados por un préstamo que había firmado. Cuando le pidió que saldara su deuda, ella se negó, alegando que no podía pagarla. Ante la sospecha de que estaba mintiendo, entró en su sanctum, evitó sus defensas y se cobró dicha cantidad, que entregó a sus sodales “por su bien”. Dorisa respondió que también había más de doce peones de vis Animal en su sanctum, y que el Boina Roja se había aprovechado de la situación cogiendo las reservas más valiosas. Tras las deliberaciones, el Quaesitor presidente determinó que Constantine necesitaba doce peones de vis y doce habían sido pagados, independientemente del valor de los dos tipos de vis. El Boina Roja había arriesgado su vida por entrar en su sanctum, pero como eso no era ilegal en sí mismo y no había violado ninguna ley, se desestimaron los cargos.",
+      "1179 d.C., Tribunal Tebano Bartholomew de Mercere fue acusado por un doble delito de privar al magus Errantus de Criamon de su poder mágico. Errantus y otros testigos hablaron sobre su enfrentamiento con el Boina Roja, en el que describían como Bartholomew había entrado al salón de concilios de la alianza y le había arrancado la vara de las manos a Errantus, rompiendo un anillo mágico que el magus estaba manipulando. Durante el forcejeo, Bartholomew golpeó a Errantus tan fuerte que lo derribó, rompiéndose dos costillas e impidiendo que pudiera llevar a cabo cualquier actividad mágica durante el resto de la estación. Después, el Boina Roja cogió la vara y huyó. Bartholomew recordó a los presentes que en el pasado Tribunal se había descubierto que Errantus le había robado la vara a Justina de Criamon, su filia, y había decretado que se la devolviera. Aunque Errantus tuvo muchas oportunidades de cumplir con su deber, aún no lo había hecho y, efectivamente, seguía utilizando el objeto. Bartholomew sostuvo que Errantus quería utilizarlo lo máximo posible antes de devolverlo, y que al quitárselo y devolvérselo a Justina, lo único que estaba haciendo era ayudarla a recuperar lo que era suyo. El Tribunal absolvió a Bartholomew del robo del objeto, y ordenó que Errantus pagara a Justina doce peones de vis por daños y perjuicios por incumplimiento de la sanción previa. Como Bartholomew había atacado y herido a Errantus, fue encontrado culpable del segundo cargo, y se le ordenó pagar tres peones de vis al magus como compensación por su estación perdida."
+     ]
+    },
+    {
+     "p": "Las multas asignadas como castigo por el Tribunal se dividen entre el fiscal del caso y la tesorería. Después del Tribunal, si un Boina Roja cobra una multa del infractor y la deposita en las arcas, se le da una décima parte de su valor de los fondos de la Casa. Aunque este negocio sea rentable, es bastante impopular, ya que incluso los magi aborrecen a los acreedores, y podrán sentirse ofendidos si un Boina Roja solo visita su alianza para cobrar lo que deben. Además, también puede ser peligroso para los Boinas Rojas, ya que los magi que no estén de acuerdo con el veredicto podrían discutir del asunto con él, incluso molestarse por su insolencia. La mayoría de los Boinas Rojas contratan a un abogado antes de resolver cualquier reto a certamen que pueda derivarse de este asunto."
+    },
+    {
+     "p": "Cuando a un magus se le ordena pagar vis o un objeto mágico por daños y perjuicios, los Boinas Rojas custodios pueden conseguirlos para dárselos a los damnificados. Si no fuera así, los magi tendrían que esperar hasta el siguiente Tribunal para poder cobrarlos, por lo que suele ser habitual pagar al Boina Roja una recompensa por su trabajo, que por lo general suele estar en torno al 10% del valor total. Si el objeto es simplemente confiscado, va a la tesorería Mercere, y el Mercere que lo haya conseguido recibe ese porcentaje de su valor."
+    },
+    {
+     "p": "Los Boinas Rojas de la custodia también cobran el pago de los préstamos, recolectan la vis de las propiedades embargadas y pagan los intereses a los que han invertido en la Casa. A veces, en el transcurso de estas actividades, tendrán que convencer a los magi para cumplir con sus responsabilidades. Se supone que no pueden intimidar o amenazar a los que no pueden pagar, sino tratar de llegar a otros acuerdos, aunque en el peor de los casos tendrán que presentar cargos en su contra ante el Tribunal por incumplimiento del contrato. No obstante, algunos Boinas Rojas llevan a cabo métodos más indignos para conseguir recursos que son escasos. Dependiendo del grado en el que se aplique la ley en el Tribunal, los Boinas Rojas custodios podrían persuadir a los magi utilizando magia que produzca dolor o molestias, haciendo chantaje, hiriendo o incluso matando a sus compañeros y grogs. Obviamente, estos brutales Boinas Rojas tienen muy mala reputación entre sus sodales."
+    },
+    {
+     "h": "Juglares y tunantes"
+    },
+    {
+     "p": "Un número sorprendente de Boinas Rojas sirve un poco a regañadientes, trabajando para ganarse la vida, pero sin mostrar entusiasmo por su trabajo. Es decir, aunque llevan mensajes y realizan otras tareas para la Orden, no ponen todo su empeño en ello, y suelen estar un poco alejados de la Casa en general. Cumplen con su deber durante las estaciones requeridas porque es su obligación, pero el resto del tiempo viajan, gastan su dinero y, por lo general, dejan de lado los grandes ideales de Mercere."
+    },
+    {
+     "p": "Los Boinas Rojas errantes pueden viajar por toda Europa, incluso traspasar sus fronteras, llegando en ocasiones a tierras inexploradas. Gracias a sus descubrimientos, mientras están embarcados en estas expediciones, muchos de ellos pueden justificar su extraordinaria independencia. El motivo fundamental es que el descubrimiento de fuentes de vis no reclamadas financia sus viajes sin rumbo, y al registrarlas en la Casa, pueden adquirir objetos mágicos. Además, también hay que contar con el gran valor que tiene el intercambio de noticias y de información que han podido recopilar en sus viajes."
+    },
+    {
+     "caja": "Boinas Rojas errantes",
+     "p": [
+      "Como los Boinas Rojas son oficialmente magi, tienen los mismos derechos y privilegios que los magi de la Orden, incluida la libertad para hacer lo que quieran (no hay ninguna ley que les obligue a prestar servicio dos estaciones al año). Sin embargo, cuando los Boinas Rojas desatienden sus deberes, los magi se molestan y enfadan, pues empiezan a pensar de ellos que no son más que inútiles parásitos. Los Mercere temen que esto se generalice, pues si fuera así, podría dar pie a que se realizaran restricciones oficiales sobre sus actividades o a que se incluyera un precepto en el Código Periférico que obligase a tener El Don para unirse a la Orden. Por lo tanto, la Casa hace lo posible por castigar a los Boinas Rojas que no demuestran la suficiente devoción. Como la Casa no está especialmente bien organizada, se espera que los Boinas Rojas estén en contacto con aquel de mayor edad de su Tribunal para que este pueda garantizar que todo el mundo está desempeñando sus funciones. Los que las llevan a cabo son recompensados por sus servicios con objetos mágicos y Rituales de Longevidad. Los que no, pierden el respeto de sus compañeros y no se benefician de dichas recompensas. Algunos Boinas Rojas adoptan una solución intermedia, prefiriendo mantenerse al margen en lugar de andar informando a nadie. A estos se les suele conocer como Boinas Rojas Solitarios (ver las Virtudes y Defectos del Apéndice). Siempre y cuando no molesten a otros magi y puedan ser vistos cumpliendo con sus obligaciones, no serán sancionados por ser reservados y evitar a sus compañeros de Casa. Si un Boina Roja desatiende sus funciones durante una o dos estaciones, puede recuperarlas al año siguiente, aunque si las perdió a causa de otras actividades loables en servicio a la Orden (como contribuyendo a la construcción de una alianza, copiando libros para magi importantes o ayudando a un Quaesitor en sus investigaciones) o debido a circunstancias inevitables (como por una lesión grave, por disturbios sociales o por viajes accidentados), es poco probable que estas desatenciones se les tengan en cuenta. Lo más importante es estos casos son la actitud y la intención. Sin embargo, cuando un Boina Roja desatiende de forma descarada y continua sus responsabilidades, otro Boina Roja de alto rango podría hacerle llegar la situación al Primus Mercere, que se encargará de darle una severa advertencia. La máxima sanción es declarar al Boina Roja huérfano (“Orbus”), exiliándolo de la Casa. Nadie quiere llegar a esto, ya que es probable que ninguna otra Casa adopte al Boina Roja, y si los Mercere no lo aceptan de nuevo en el plazo de un año, se convierte en una sentencia a muerte, ya que pasado ese tiempo pasa a ser expulsado formalmente de la Orden. Por lo general, será suficiente con amenazar a un Boina Roja rebelde con este castigo para volver a encarrilarlo."
+     ]
+    },
+    {
+     "p": "Las Casas Mercer y otras alianzas permiten que, de vez en cuando, un Boina Roja errante se aloje y descanse durante una estación, a cambio de que comparta con otros en el Tribunal aquellas historias del mundo exterior que merezcan la pena ser contadas. Se les puede animar a que escriban un libro sobre sus viajes o dibujen algunos mapas. O bien, se les puede permitir relajarse y disfrutar, para que cuenten sus historias mientras beben; aunque muchos Boinas Rojas de alto rango piensan que es mejor pasar el rato sin hacer nada antes que dedicarse a chismorrear. Aun así, una buena historia bien merece un pequeño respiro entre carta y carta, sobre todo si se trata de información que pueda ser de utilidad para otros miembros de la Orden."
+    },
+    {
+     "p": "Los Boinas Rojas retirados suelen abrir posadas en carreteras transitadas, hospedando de forma gratuita a los miembros de su Casa y de la Orden, y ganándose la vida ofreciendo comida y cama a los viajeros de la Europa Mítica. Mercaderes, peregrinos, representantes de la Iglesia, diplomáticos, cruzados en su vuelta a casa, visitantes de ferias, incluso mensajeros mundanos; todos ellos hacen que abrir una posada en una vía transitada sea un buen negocio. Otros Boinas Rojas establecen hospicios, financiados por donativos de la caridad, donde atienden a los viajeros sin hogar y a los enfermos y heridos. Estos emplazamientos pueden funcionar como filiales de las Casas Mercer, aunque no suelen ser sedes activas de la Casa en el Tribunal."
+    },
+    {
+     "caja": "Posadas medievales",
+     "p": [
+      "Son muy pocas las posadas de la Europa Mítica que pueden encajar con la descripción habitual que se da a estos establecimientos en la literatura de fantasía: varias plantas, habitaciones independientes, baños y un posadero bonachón. La mayoría de las veces, las posadas de menor calidad no son más que una fuente de ingresos secundaria para un hogar que tiene una cama de sobra. Se espera que los viajeros que se alojen con estos “posaderos” traigan su propia comida y la preparen por su cuenta sobre el fuego. Además, tendrán que dormir en la misma habitación que, por ejemplo, un matrimonio con una hija adolescente y un bebé de un año. Las posadas de una categoría intermedia no son mucho mejores. Desde la caída del Imperio Romano, los baños se han convertido en algo extremadamente raro y hasta las bacinicas son escasas. Por la noche, los huéspedes tienen que irse fuera para hacer sus necesidades, y si no se pierden en el patio al regresar, tendrán que ir tanteando a través de un entorno desconocido para poder encontrar su cama y no meterse en la de otro. Las posadas algo más grandes pueden tener varios jergones colocados uno al lado del otro, y como las velas son caras y peligrosas, muchos de los viajeros tienen encuentros inoportunos (o afortunados) al ir a oscuras entre tanta gente. Las grandes posadas de las ciudades se acercan más al estereotipo; estas casas suelen tener un cartel con un emblema, como una corona o una rueda, con el que se anuncian como posadas y que suelen sugerir el tipo de viajeros que tiende a hospedarse en ellas. Estas pueden contar con una mayor variedad de platos disponibles para los visitantes, e incluso manteles especiales asignados según la clase, desde los sacerdotes a los laicos. Además, muchas posadas están regentadas por extranjeros; un viajero alemán por Francia agradecerá estar con otros que hablen su lengua y entiendan su cultura, por lo que las posadas alemanas en las carreteras más transitadas de Francia hacia Alemania se las arreglarán muy bien."
+     ]
+    },
+    {
+     "p": "Las posadas también suelen ser tabernas y cervecerías (o están cerca de ellas), donde los viajeros pueden comprar vino o cerveza, y tal vez jugar a los dados. Los Boinas Rojas errantes suelen ser ávidos jugadores, ya que con un par de tiradas afortunadas pueden ganar lo suficiente como para dejar de trabajar durante un par de semanas. Aunque tampoco tienen por qué depender de la suerte: con pedirle a los magi que carguen con magia los dados, se asegurarán de que ganan más de lo que pierden. Si los utilizan sutilmente y escogen a sus oponentes con cuidado, podrán parecer afortunados y no unos tramposos."
+    },
+    {
+     "p": "Algunos Boinas Rojas ensayan sus propios espectáculos, aprendiendo la profesión de los comediantes para actuar en casas públicas, alianzas y sitios por el estilo, ya que con un anfitrión o un público agradecido pueden cobrar incluso más que entregando mensajes; incluso el magus más solitario podría verse tentado a abandonar su laboratorio por la promesa de una representación. De vez en cuando, un grupo de Boinas Rojas podría unirse a una compañía de comediantes para hacer una gira por la Europa Mítica, quizás bajo la supervisión de un magus interesado en las artes. Se dice que estos espectáculos destilan una magia única, que no te puedes perder, y son espléndidamente recibidos en cualquier hogar en el que decidan actuar."
+    },
+    {
+     "p": "A pesar de las alternativas, hay algunos Boinas Rojas que parece que no hacen otra cosa más que jugar, beber y divertirse. Como un guiño a sus responsabilidades, estos haraganes a veces escriben poemas, componen canciones y arte en general, para subsistir en su breve estancia en este mundo. Aunque no tiene por qué haber algo sobrenatural en su arte (el buen arte no depende de virtudes especiales), estos poetas errantes suelen tener cualidades excepcionales, tal vez debido a su familiaridad con la magia o su pasión por la vida, y por lo general cuentan con influyentes mecenas que les animan financieramente en sus logros artísticos."
+    },
+    {
+     "caja": "El credo de los Goliardos",
+     "p": [
+      "En los buenos dados creo, Que en ocasiones me han alimentado, Y muchas veces me han emborrachado, Y tantas otras me han entregado Cada remiendo y cada centavo. […] Beber y putañear y jugar a los dados No me parecen tan graves pecados… Ningún hombre que haya conocido ha bajado A los Infiernos por haber jugado. Pedid de mí otras cosas… […] Creo en el vino cuya visión es razonable, Y en el barril del posadero Más que en el Espíritu Santo La taberna es mi amor, sí, Y la Santa Iglesia no es para mí aconsejable. […] Amén. Padre, ahora ya he acabado con todo. La vida se termina. La muerte es dolorosa. Demasiado… Demasiado… Esta agonía; Me muero. Os encomiendo a Dios. Os lo suplico; Rezad por mí.",
+      "– Del “Credo au Ribaut”* de los Goliardos.",
+      "* N. del T.: Texto en francés escrito a mediados del siglo XIII que parodia el Credo Apostólico."
+     ]
+    },
+    {
+     "p": "Algunos de estos Boinas Rojas son aceptados por la Orden con el único propósito de fomentar sus talentos únicos. No llevan mensajes, ni comercian con vis, ni protegen a la Orden, y pasan su aprendizaje desarrollando su arte hasta convertirse en auténticos virtuosos. Bajo acuerdo, algunos de estos heraldos del arte acaban siendo invitados a unirse a la Casa Jerbiton después de jurar el Código, donde se les anima a desarrollar su arte como “magi Larta”. No todos ellos pasan por la Casa Mercere, y es menos controvertido que las Casas adopten directamente a seguidores sin El Don. De la misma forma, los Boinas Rojas se pueden unir a otras Casas."
+    }
+   ]
+  },
+  {
+   "id": "banca",
+   "n": "Comerciantes y banqueros",
+   "pags": "91-95",
+   "bloques": [
+    {
+     "h": "Comerciantes y banqueros"
+    },
+    {
+     "p": "La Casa Mercere siempre ha tenido un gran interés por el comercio y los negocios. De hecho, muchos Boinas Rojas llevan mercancías mundanas, además de los mensajes de la Orden, para mejorar sus ingresos en diversas ferias Europeas. Sin embargo, la práctica más rentable desarrollada por los Boinas Rojas a lo largo de los siglos desde la Fundación es el intercambio de vis. Como los cambistas medievales, los Boinas Rojas suelen llevar consigo una gran variedad de divisa mágica, que los magi encuentran lo suficientemente valiosa como para intercambiarla por otra vis que no tengan previsto utilizar en un breve periodo de tiempo."
+    },
+    {
+     "p": "El sistema de intercambio de los Boinas Rojas es muy sencillo. Lo normal es que cambien una unidad de vis por dos. Para medir estas unidades, distinguen entre la vis asociada a una Técnica (vis tenta o v.t., “vis persistente”) y la vis asociada a una Forma (vis forma o v.f., “vis moldeada”). Un peón de vis tenta suele valorarse igual que dos peones de vis forma, ya que es más rara y más útil. Por lo tanto, para que les merezca la pena llevar vis, los Boinas Rojas suelen seguir las siguientes tasas de cambio:"
+    },
+    {
+     "tabla": {
+      "t": "Tasas de cambio de vis de los Boinas Rojas",
+      "cab": [
+       "Alianza",
+       "Boina Roja",
+       "Ejemplo"
+      ],
+      "filas": [
+       [
+        "1p (v.t.)",
+        "1p (v.f.)",
+        "1 de Muto por 1 de Corpus"
+       ],
+       [
+        "2p (v.f.)",
+        "1p (v.f.)",
+        "2 de Aquam por 1 de Ignem"
+       ],
+       [
+        "2p (v.t.)",
+        "1p (v.t.)",
+        "2 de Intellego por 1 de Creo"
+       ],
+       [
+        "4p (v.f.)",
+        "1p (v.t.)",
+        "4 de Vim por 1 de Rego"
+       ]
+      ],
+      "nota": "v.t. = vis tenta (de Técnica), v.f. = vis forma (de Forma). Lo que da la alianza y lo que recibe de los Boinas Rojas."
+     }
+    },
+    {
+     "caja": "Notación de la Vis",
+     "p": [
+      "Al realizar un registro de un intercambio de vis la “p” significa “pigni”, la palabra latina que quiere decir “prendas”. Sin embargo, muchos magi han llegado a referirse a las unidades de vis como “peones”, al igual que en el ajedrez, ya que el Boina Roja que popularizó este sistema de intercambio solía comerciar, literalmente, con peones de vis, pues estaban tallados como las fichas de este juego para indicar su valor. Según sus propios términos, diez de estos peones hacían una “torre”, y diez torres hacían una “reina”. Por lo tanto, las abreviaturas “t” y “r” se suelen utilizar para referirse a grandes cantidades de vis, aunque como las “p” y las “r” son fáciles de confundir a simple vista, especialmente si la caligrafía del escriba no es muy precisa, la mayoría de los Boinas Rojas prefiere tratar con una única unidad de medida en su contabilidad."
+     ]
+    },
+    {
+     "p": "Estas tarifas se aplican en toda la Europa Mítica, aunque puede que varíen en función de la oferta y la demanda de ciertos lugares. Si la Casa Mercer necesita un tipo determinado de vis, podría pedirles a los Boinas Rojas que comercien para conseguirla sin costo adicional alguno, o incluso podrían llegar a pagar más de lo que vale, por ejemplo, intercambiando vis tenta por vis forma. Pueden aplicar descuentos para grandes cantidades, como intercambiando cuatro unidades por cinco, o llevar a cabo intercambios de una unidad por otra, si es lo que les interesa. Sin embargo, en la práctica, la mayoría de los magi ve este intercambio como algo que les permite convertir dos peones en un peón distinto de vis, y la comodidad de que se los lleven hace que para ellos sea un intercambio razonable."
+    },
+    {
+     "p": "Los Boinas Rojas también piden y conceden préstamos de vis. La práctica más justa es tanto pagar como cobrar un 20% de interés anual, determinando tanto la divisa como la amortización del capital en el momento del préstamo. Hay una cierta controversia en torno a esta práctica, pues la Iglesia dice que cobrar intereses por los préstamos es pecado: el delito moral de la usura. Los prestamistas cristianos suelen evitar este problema negociando el pago en una divisa distinta, y de esa manera no queda del todo claro cuál es el beneficio de los préstamos y cuál es la ganancia producida por el intercambio. Por esta razón, los Boinas Rojas prestan un tipo de vis, y piden que sea retribuida con vis de otro tipo."
+    },
+    {
+     "p": "No es que los Boinas Rojas teman los cargos de usura; la mayor parte de Europa no le atribuye a la vis un valor monetario, como sucede con la plata o el oro. Pero en la sociedad medieval los prestamistas y los acreedores no están bien vistos, y los Mercere no quieren dar a los magi ningún motivo para que les odien. Aunque se benefician con el comercio de vis, pues con ello pueden sufragar el coste de sus objetos mágicos y Rituales de Longevidad para poder continuar con su labor, la banca no es su medio de subsistencia, y la Casa intenta evitar que sus acreedores acaben enemistándose con ellos. Su objetivo es servir a la Orden, no desangrar a sus sodales."
+    },
+    {
+     "p": "Los Boinas Rojas establecen un estándar bastante humilde para los préstamos, aunque eso no impide que los demás magi puedan establecer este tipo de acuerdos entre sí según los términos que hayan acordado. Los personajes que entren en el negocio como prestamistas de vis, tendrán serias dificultades para poder competir con las tasas de los Boinas Rojas, a menos que consigan monopolizar el mercado (por ejemplo, haciéndose con el control de todas las fuentes de Creo de la región). Es poco probable que este hecho tenga alguna consecuencia legal o moral, a excepción de la mala reputación que ganarán los magi entre los sodales cristianos al cobrar indignantes intereses."
+    },
+    {
+     "p": "Para un magus normal, el préstamo máximo son 10p. Sin embargo, y como forma alternativa, para evitar parecer que ejercen la usura, los Boinas Rojas suelen comerciar con vis a cambio del “usufructo” de una de las fuentes de vis del prestatario. El término legal para este tipo de préstamo se denomina derecho de retención, lo que significa que, hasta que no se devuelva la vis, el prestamista tiene derecho a los beneficios de la propiedad retenida del prestatario. La cuantía del préstamo depende de la producción anual de dicha propiedad, que suele ser el 20% del capital prestado. Así, a cambio de la utilización de una fuente de vis que produce 4p al año, los Boinas Rojas prestarán 20p. De esta forma, suponiendo que tengan ingresos suficientes, los magi podrán negociar préstamos de cientos de peones."
+    },
+    {
+     "p": "Los magi también pueden empeñar objetos mágicos. Con esta práctica, el Boina Roja le da al propietario el 50% del valor del objeto, en función de la cantidad de vis elaborada que contenga, y le promete que durante un tiempo determinado (generalmente un año) podrá volver a comprarlo al mismo precio. Si pasado ese tiempo no vuelve a adquirirlo, el objeto pasa a ser del Boina Roja. Hasta entonces, el Boina Roja puede utilizar el objeto como le plazca, aunque lo normal es que los objetos empeñados permanezcan en la Casa Mercer para evitar que puedan ocurrirles cualquier cosa antes del vencimiento del préstamo. Los Boinas Rojas a los que no les sirven los objetos suelen venderlos a la Casa Mercer, que a su vez acaba vendiéndolos a otros magi que estén interesados."
+    },
+    {
+     "p": "Por último, las Casas Mercer suelen especular financiando expediciones de riesgo en busca de fuentes de vis que sean muy productivas. A las iniciativas prometedoras les sufragan todos los gastos o les dan un préstamo de vis igual a la mitad de la producción que se estima conseguir de dicha fuente. A cambio, reciben una parte de los beneficios después de que les hayan devuelto el préstamo. Este es el préstamo más arriesgado que los Boinas Rojas ofrecen, ya que su inversión puede perderse por completo sin obtener nada a cambio. Sin embargo, lo normal es que estas expediciones sean propuestas por otros Boinas Rojas, y la Casa intenta recompensar este tipo de iniciativas. Será raro que aquellos de otras Casas reciban un préstamo de este tipo, a menos que un Boina Roja les acompañe en el viaje."
+    },
+    {
+     "p": "Los Boinas Rojas nunca aceptan bienes intangibles como aval. Antes de aceptar los términos de un préstamo, tendrán que ver que los objetos mágicos funcionan y examinar la vis para poder verificar su valor. Esta es otra razón por la que las alianzas suelen registrar sus fuentes de vis con la Casa Mercere: si alguna vez necesitan un préstamo a corto plazo, los Boinas Rojas ya sabrán dónde están sus propiedades y cuánto producen."
+    },
+    {
+     "caja": "Usureros",
+     "p": [
+      "Los prestamistas que no se preocupan por ser acusados de usura pueden pedir cerca del 50% de interés sobre los préstamos ordinarios y conseguir hasta un 150% con aquellos clientes que están desesperados. Estos personajes son extremadamente odiados en la Europa Mítica, y tienen muchos deudores que estarían encantados si dicho acreedor desapareciera o muriera repentinamente. De acuerdo con los preceptos establecidos por el derecho romano, los judíos pueden prestar dinero a los cristianos a un interés abusivo (pero no a otros judíos), sin poder ser acusados de usura. Por lo tanto, los prestamistas judíos son bastante comunes en algunas partes de Europa, donde el comercio está muy vivo, ya que su origen étnico les permite prestar a estas elevadas tasas. Los Boinas Rojas judíos podrían igualmente estar dispuestos a prestar más vis a los magi sin pedirles un aval, ya que como pueden sacar un mayor beneficio con estos intereses más elevados, pueden compensar el riesgo de que no se lo devuelvan. Los jugadores pueden hacerse un personaje usurero (ver las Virtudes y Defectos del Apéndice) para representar este tipo de grupo profesional. Además, los judíos deberían tener el Defecto Extranjero y los cristianos el Defecto Enemigos o algún otro que represente las consecuencias que supone el ir constantemente en contra de la Iglesia. Estos personajes deberían comenzar con algo de experiencia en Profesión: Contable."
+     ]
+    },
+    {
+     "caja": "Plata mágica",
+     "p": [
+      "1208 d.C., Tribunal de Stonehenge Ninguna alianza puede poner en circulación más de dos libras de plata creadas mágicamente por residente al año. Hacia finales del siglo XII, una serie de alianzas del Tribunal de Stonehenge utilizaron grandes cantidades de plata creada mágicamente. El resultado fue una inflación generalizada, que redujo a la mitad el valor de la plata durante algunas décadas. Un grupo de Boinas Rojas llevó el asunto al Tribunal de 1208, donde se decidió que dicho comportamiento suponía una intromisión en los asuntos mundanos, y donde acabó por añadirse la línea anterior al Código Periférico. Aunque se intentó castigar a los responsables, debido a la política de la región, la moción fue rechazada. La sentencia no tuvo en cuenta el oro, ya que las monedas de Inglaterra no están acuñadas en este metal. Sin embargo, este asunto se ha difundido por toda Europa entre los magi, por lo que la mayoría de los miembros de la Orden utilizan con moderación la magia para crear riquezas, y así evitar crear un precedente para una sentencia del Gran Tribunal."
+     ]
+    },
+    {
+     "p": "Solo en circunstancias muy raras, los Boinas Rojas aceptarán los pagos o intercambios en plata. Esto suele estar mal visto, ya que para los Boinas Rojas es más complicado poder justificar su valor, y algunos de ellos podrían verse tentados a guardarse las monedas en vez de llevarlas a la tesorería. Como punto de partida para las negociaciones en toda la Orden, y si las circunstancias lo justifican, se puede considerar que diez libras de plata equivalen a un peón de vis, aunque por supuesto, el precio fluctuará drásticamente en función de la disponibilidad relativa de la vis que haya en la región. Ten en cuenta que los Boinas Rojas nunca aceptarán a sabiendas plata mágica ni aquella creada mágicamente, ya que gastarla les resultará complicado e incluso peligroso. La vis que se gana en estas transacciones se lleva a la Casa Mercer, donde se registra antes de volver a ponerse en circulación. Los prestamistas de vis no reciben una parte de la operación; al igual que el resto de Boinas Rojas, reciben la comisión estándar establecida por visitar alianzas. Sin embargo, como llevar vis es un poco más peligroso, cada vez que un Boina Roja deposita vis en la tesorería, se le recompensa con el 10% del total que haya llevado. La mayoría de los Boinas Rojas no lleva más de 10p a la vez, pues les garantiza una ganancia de un 1p, y pueden cubrirla en caso de pérdida. Aunque algún Boina Roja sin escrúpulos pueda quedarse con las ganancias en lugar de depositarlas en la Casa Mercer, la verdad es que no podrá utilizar la vis más que en sus objetos mágicos y Rituales de Longevidad, y para ello tendrá que declararla. Todos los Boinas Rojas tienen una cuenta de vis, en la que se deposita aproximadamente 1p al año, y a la que se puede añadir cualquier cantidad de vis que ganen legítimamente. Si quieren, los Boinas Rojas también pueden sacar la vis de su cuenta, pero se les recomienda que no negocien con ella, ni la presten, para evitar una competencia innecesaria dentro de la Casa."
+    },
+    {
+     "p": "Cuando los Boinas Rojas quieren un nuevo objeto mágico o un Ritual de Longevidad, las Casas Mercer se los encargan a aquellos magi que estén dispuestos a ello. El Boina Roja trabaja en su diseño con el creador, que recibe una comisión de 1p por cada 10 niveles imbuidos en el objeto. Estos contratos son muy deseados, y los magi que son buenos en el laboratorio podrían tratar de relacionarse con los Boinas Rojas más ancianos del Tribunal para llevarse su parte. La Casa Mercer corre con los gastos de toda la vis, incluso con aquella que sea necesaria para preparar el encantamiento (que se deduce de la cuenta del Boina Roja en cuestión). Normalmente, esto suele tener un coste total de unos 2p por magnitud del efecto, y la Casa suele brindar este proceso a cualquier seguidor de Mercere que tenga vis para gastar."
+    },
+    {
+     "p": "Todos los Boinas Rojas pueden coger vis de la Casa Mercer para intercambiarla o prestarla, siempre que la devuelvan en un plazo de un año (eso sí, cualquier pérdida de vis se deduce de sus cuentas). Para prestar vis a los demás o para aceptarla en depósito, los Boinas Rojas tienen que contar con un Quaesitor que pueda atestiguar lo que se ha acordado o poseer una carta firmada por un Quaesitor que diga que tienen la potestad y la capacidad de emitir un contrato vinculante. Los Boinas Rojas que están en posesión de estas cartas suelen llamarse notarios, y además de autorizar préstamos, también pueden servir como testigos de los estatutos constitucionales de las alianzas o de otros documentos legales mientras están en sus rondas de trabajo."
+    },
+    {
+     "p": "Al igual que muchos bancos mundanos de la época, una carta de un Boina Roja de alto rango, incluso de un notario, se considera como moneda de curso legal en las Casas Mercer de toda la Europa Mítica. Al entregar una nota de este tipo, que contiene la cantidad de vis que se ha depositado en el Tribunal de procedencia, un magus puede recibir un préstamo instantáneo de hasta la totalidad del importe mencionado en la carta, siempre que los Boinas Rojas tengan la suficiente vis a mano. Un magus que viaje también puede invertir grandes cantidades de vis de esta forma, con la intención de retirarla una vez llegue a la Casa Mercer que esté cerca de su hogar, ahorrándose la molestia de transportar vis que sea poco manejable, o que tenga en grandes cantidades, en su viaje de regreso. Aunque estas cartas sean fáciles de falsificar, resulta tan sencillo descubrir a los delincuentes (que pueden ser acusados de robar vis, lo que constituye un delito mayor), que no suele ocurrir muy a menudo."
+    },
+    {
+     "p": "Como los Boinas Rojas tratan muy a menudo con vis, siendo en la práctica los banqueros Herméticos, las Casas Mercer también controlan la tesorería del Tribunal. Los Boinas Rojas reembolsan todos los gastos del Tribunal reclamados por el Praeco, sus delegados, los Quaesitores y los magi fiscales, y por esta razón también recaudan y registran la parte de las multas impuestas al Tribunal. Esta vis se mantiene al margen de los fondos de la Casa, y aunque se sabe que algunos Mercere se han endeudado con este fondo y no con el suyo, por lo general se abstienen de este tipo de contabilidad para evitar ser cogidos sin reservas durante una emergencia."
+    },
+    {
+     "p": "Como los Tribunales son uno de los pocos lugares donde una gran cantidad de magi se reúne periódicamente, el ambiente suele ser como el de una feria medieval, y los Boinas Rojas llevan un montón de vis para prestar o intercambiar. Otros magi llevan sus propios productos para vender, como objetos mágicos, materiales arcanos y libros. Los Boinas Rojas interesados en los aspectos mercantiles de la Casa pueden hacer buenos negocios en el Tribunal, y aunque no suelen votar durante los procesos llevados a cabo en el mismo, las oportunidades que se les presentan antes y después del evento son más que suficientes para asistir a ellos."
+    },
+    {
+     "caja": "Caridad Hermética",
+     "p": [
+      "Las prácticas mercantiles de los Boinas Rojas son tan rentables que de vez en cuando las Casas Mercer tienen un excedente de vis. Para evitar que los sodales más pobres sientan envidia o que surja algún poder sobrenatural que castigue su riqueza, los Boinas Rojas socorren periódicamente a aquellos magi que son merecedores de su ayuda con obsequios de vis durante sus visitas. Por tradición, estas misiones de caridad se llevan a cabo a principios del invierno, cuando se pagan los intereses anuales a sus inversores y se suelen ocultar para que no se encuentren hasta que no se haya ido el mensajero. Los Boinas Rojas se niegan categóricamente a admitir que tienen algo que ver con estos regalos, pero sus negaciones suelen ir acompañadas de guiños y sonrisas cómplices, lo que ha extendido la noticia de esta práctica por muchas partes de la Orden. Como consecuencia, muchas alianzas creen que trae buena suerte que un Boina Roja te visite durante el solsticio de invierno. Los magi más jóvenes suelen comportarse lo mejor posible durante la mayor parte del mes anterior, al menos cuando los Boinas Rojas están cerca."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "societas",
+   "n": "Societas Merceris",
+   "pags": "90-104",
+   "bloques": [
+    {
+     "h": "Societas Merceris: Los Seguidores de Belin"
+    },
+    {
+     "p": "Belin fue una de las seguidoras más devotas de Mercere, y la última aprendiza a la que enseñó. Sus aventuras se han relatado tantas veces en la Casa que prácticamente se ha convertido en una leyenda. Según se cuenta, nunca eludió su responsabilidad, consiguió entregar todos sus mensajes y siempre antepuso los intereses de la Orden a los suyos propios. Su reputación es tan conocida que incluso los magi de otras Casas se refieren a algunos custos poco capaces con la frase: “no va a ser como Belin”."
+    },
+    {
+     "p": "El hecho de que fuera una mujer le hizo ganarse una admiración especial, e incluso consiguió que sus pocos detractores la respetaran a regañadientes. En la Europa medieval, las mujeres no viajan solas, tanto por seguridad como por decoro, y si alguna vez lo hicieran, lo más seguro es que las autoridades mundanas las amonestaran por ello. Esto hizo que Belin tuviera muchas más dificultades para llevar a cabo sus obligaciones, y se dice que incluso a Mercere le preocupaba el hecho que no fuera capaz de servir a la Casa tan bien como un hombre. Sin embargo, Belin consiguió su propósito utilizando medios mágicos y mundanos para disfrazarse, y se abrió paso entre la sociedad de los hombres con una impresionante habilidad y una gran inteligencia."
+    },
+    {
+     "p": "Una de sus historias cuenta cómo Belin escapó de un castillo sitiado haciéndose pasar por un cadáver. Después de pasar a la intemperie la mayor parte de la noche para enfriar su cuerpo, fue trasladada junto con los muertos a la iglesia, donde mediante un susurro, y sin mover los labios, hizo que el sacerdote encargado de velar a los difuntos se desmayara. Después escapó, vestida como un hombre, dejando su vestido descansando en un féretro perfumado con aceite. Cuando el sacerdote despertó se quedó anonadado por el milagro del cuerpo desaparecido, y escribió un informe (que tuvo mucha difusión), sobre lo sucedido a su obispo. Muchos en la región le acreditaron a esta mártir desconocida otros actos antes de su supuesta ascensión, y algunos todavía la consideran una santa. Belin solo pasó unos diez años de su vida viajando, y después crio a muchos niños, a quienes enseñó a servir con diligencia y con dedicación desinteresada a la Orden. Sus seguidores tenían talento e inteligencia, y además demostraron ser muy humildes. Fue precisamente por su heroico esfuerzo, y por estar precedidos por la gran reputación de su madre, por lo que los Boinas Rojas han llegado a ser tan respetados; sus descendientes siguen sirviendo como mensajeros de élite por toda Europa. • Requisitos: Los personajes que pertenezcan a esta sociedad probablemente desciendan de Belin, aunque aquellos niños que hayan demostrado ser grandes promesas y posean una gran humildad también pueden ser adoptados por esta sociedad debido a sus méritos. Por tanto, deben tener el Defecto Legado (ver las Virtudes y Defectos más adelante) y no pueden tener rasgos de Personalidad que estén relacionados con una actitud orgullosa o rebelde."
+    },
+    {
+     "h": "Societas Merceris: Los Ajedrecistas"
+    },
+    {
+     "p": "Los años que siguieron a la Guerra del Cisma fueron una nueva era de prosperidad Hermética, y muchos Mercere aprovecharon las oportunidades comerciales que se les brindaron en Irlanda y las Islas Británicas. Un Boina Roja italiano llamado Venafro comenzó a buscar vis en las tierras salvajes que habían quedado desocupadas con la desaparición de los Diedne. Era un gran aficionado al ajedrez, desde que aprendió a jugar en su ciudad natal en el centro de Italia, y se había tallado en hueso y marfil una pieza de dicho juego que utilizaba como sigil. Cuando recolectaba vis con los objetos mágicos que había encargado a tal efecto, tenía la costumbre de transferir cada unidad a uno de estos peones, de forma que pudiera contabilizar fácilmente el valor de su colección, y marcaba cada uno de ellos con un símbolo que representaba el Arte con el que estaba asociado."
+    },
+    {
+     "p": "Estos peones de vis se hicieron muy populares entre los magi de toda Europa, especialmente entre los de la Casa Tremere. Se difundió la noticia de que un espectacular certamen de dos días de duración se había producido en el Gran Tribunal; el duelo había adquirido la imagen de una partida de ajedrez. Uno de los participantes hizo algo que todos los espectadores consideraron un movimiento especialmente inteligente, gastando ocho de los peones firmados por Venafro en el proceso. Parece ser que después de esto, todo el mundo quiso tener su propia colección."
+    },
+    {
+     "p": "Muchos Boinas Rojas y magi se unieron para poder satisfacer la demanda, y transfirieron la vis a piezas de ajedrez de una gran variedad de materiales: madera de avellano, cristal de roca, marfil tallado, hueso de ballena y hasta colmillo de morsa. La colección más famosa, encargada a Venafro por un magus Tremere muy rico, contenía más vis en las piezas más grandes: los alfiles, caballos y torres (o roques) tenían un valor de 10 peones, y los reyes y las damas valían cada uno 100 peones."
+    },
+    {
+     "p": "Con el tiempo la fiebre de las piezas de ajedrez fue perdiendo fuerza, y en 1220 estas piezas hechas a medida están pasadas de moda. No obstante, fruto de aquellos tiempos es el que las unidades individuales de vis se llamen “peones”, y los términos “torre” y “reina” aún suelen utilizarse para referirse a cantidades mayores."
+    },
+    {
+     "p": "Sin embargo, todavía hay Boinas Rojas que se dedican a recolectar vis para luego transferirla a contenedores con formas personalizadas. Venden estas piezas como obras de arte; algunos utilizan monedas, otros joyas, y se sabe que hay quienes transfieren la vis a receptáculos más raros, como perfumes o tatuajes. El por qué hacen esto también varía; algunos quieren utilizar su vis para estandarizar la moneda de la Orden, mientras que otros lo ven como un pequeño gesto para embellecer la magia, y los hay que simplemente quieren sacar algún provecho de sus manufacturas. En recuerdo de Venafro, el resto de la Casa les denomina cariñosamente “ajedrecistas”."
+    },
+    {
+     "p": "• Requisitos: Ninguno, aunque suelen empezar con vis propia. Los Boinas Rojas Ajedrecistas pueden intercambiar dos niveles de sus objetos mágicos iniciales por un peón de vis con la forma que caracterice su manufactura y, si quieren, pueden recibir un peón de vis al año de la Casa en lugar de objetos mágicos. Suelen tener objetos (con efectos de ReVi) que puedan contabilizar la vis y transferirla a otros materiales, y deberían tener al menos una Habilidad de Manufactura. Estos personajes también pueden escoger la Virtud Hermética Fuente de Vis Personal, para representar la vis que han descubierto en la naturaleza."
+    },
+    {
+     "h": "Societas Merceris: Los Boinas Sangrientas"
+    },
+    {
+     "p": "Cuenta la leyenda que en los vastos espacios naturales entre ciudades, en los campos de batalla y en los lugares donde se han producido masacres, en las antiguas fortalezas romanas y en las torres derruidas y solitarias, han vivido durante siglos hadas malvadas y violentas. Se sienten atraídas por lugares donde se han producido muertes y grandes carnicerías, por lo general en las fronteras donde se han librado grandes batallas, como en los páramos entre Inglaterra y Escocia. Se dice que estas criaturas son ancianas, de hombros anchos y muy fuertes, tienen grandes dientes, brazos y manos delgadas, y dedos terminados en grandes garras, como las de las águilas."
+    },
+    {
+     "p": "En los albores de la Orden, estas hadas fueron una amenaza para los Boinas Rojas que viajaron por esos lugares, hasta que, según se cuenta, la hija de uno de los hijos adoptivos de Mercere se hizo amiga de uno de estos seres, casándose con él a medianoche en una iglesia en ruinas, en una espantosa parodia del sacramento. La mujer crio a sus hijos como a Boinas Rojas, y aunque muchos de ellos ahora sirven a la Orden, su temible aspecto y su fuerza endiablada todavía habitan las pesadillas y plagan las historias que muchos campesinos fronterizos cuentan junto al fuego."
+    },
+    {
+     "p": "Cada vez que derrotan a un enemigo, ya sea un rival en combate o simplemente un viajero incauto que se refugie en una de sus torres, estas criaturas oscuras tienen la costumbre de teñir sus gorros de un rojo brillante con la sangre de sus enemigos caídos, por lo que los demás en la Orden suelen llamar a los de este linaje “Boinas Sangrientas”. Son muy vulnerables al Reino Divino; se dice que tienen que huir ante la presencia de una cruz y ante la lectura en voz alta de las Sagradas Escrituras, pues dichos ritos hacen que sus largos dientes y sus uñan se caigan una a una."
+    },
+    {
+     "p": "La mayoría de los Boinas Sangrientas solo se sienten cómodos viviendo en solitario entre ruinas encantadas, aunque pueden unirse a alianzas que les permitan vivir apartados de la sociedad humana a cambio de su lealtad. Aquellos cuya sangre feérica no es tan fuerte, pueden vivir como el resto de los Boinas Rojas. Son excelentes guardias fronterizos o porteros de los Portales Mercere, y son pocos los que se pueden igualar a acreedores tan intimidantes. Debido a las leyendas que hay en torno a ellos, y a las nefastas conclusiones que el público saca de ellas, la mayoría de los Boinas Rojas de las Islas Británicas renunciaron al tradicional sombrero de la Casa. Sin embargo, los Boinas Sangrientas llevan sus ensangrentados sombreros con orgullo."
+    },
+    {
+     "p": "• Requisitos: Todos los Boinas Sangrientas deben coger la Virtud Sangre Feérica (o Linaje Feérico) y una raza feérica cuyos beneficios se describen más adelante en el capítulo (ver Virtudes y Defectos, Sangre Feérica). También tienen que coger o un Maleficio Mayor (la visión de una cruz, o el recital de las Sagradas Escrituras hace que sus dientes y uñas se caigan, causándoles una Herida Leve por asalto) o un Maleficio Menor (las cruces y las Sagradas Escrituras les causan dolor, que les obliga a hacer tiradas de Concentración de 9+ en situaciones de estrés). Los Boinas Sangrientas que sean compañeros tienen que ser Boinas Rojas, y suelen tener objetos mágicos que son útiles en el combate; muchos Boinas Sangrientas llevan largas picas afiladas y calzan zapatos de hierro encantados con Regreso al Hogar (ReCo 35)."
+    },
+    {
+     "h": "Societas Merceris: Los Goliardos"
+    },
+    {
+     "p": "Golias fue un Boina Roja famoso del siglo X, un antiguo letrado que se unió a la Casa cuando perdió su puesto en un monasterio al norte de Francia. Aunque no sentía mucho amor por la Orden, le gustaban el vino y las mujeres, y de ellas escribió morbosas poesías y canciones subidas de tono, tan buenas, que muchos llegaron a pensar que su inspiración era de origen sobrenatural. También le gustaba viajar, especialmente en sus últimos años; una vocación que se ajustó a la perfección con su trabajo en la Casa Mercere. Fudarus (la domus magna de la Casa Tytalus), fue uno de los muchos mecenas que tuvo. En esta alianza pasó gran parte de su tiempo libre, pues los magi disfrutaban de su compañía e impulsaban su procaz talento. De hecho, cuando la corrupción de la Casa Tytalus salió a la luz, justo antes del final del milenio, él era un residente cuasi permanente. Se le acusó de diabolismo junto a los demás magi y fue expulsado de la Orden; todas las copias conocidas de sus obras fueron quemadas."
+    },
+    {
+     "p": "Aunque murió, su reputación le sobrevivió, y muchos años después, un pequeño grupo de magi dedicados a las artes, Boinas Rojas y sus seguidores, volvieron a rememorar su nombre. Lo llamaron “Obispo Golias”, y lo trataron como si fuera algo así como el santo patrón de su grupo, los Goliardos, o más formalmente, la Ordo Vagarum (“Los Tunantes”). Su filosofía se basa en saborear y compartir los placeres de la vida, y se hacen eco de ella con sus canciones y poesías. En especial destacan por sus ingeniosas parodias de conocidas piezas litúrgicas, en las que alteran las palabras para tergiversar su significado, alabando el vino, el sexo y el juego. Sin embargo, ya no están en auge, porque aunque crearon muchas obras maestras a finales del siglo XII y a principios del XIII (incluida la famosa Carmina Burana), en 1220 la Iglesia ha empezado a predicar en su contra en las misas, y a desenmascarar a supuestos Goliardos de entre sus filas."
+    },
+    {
+     "p": "Todavía cuentan con un número pequeño, aunque devoto, de seguidores dentro de la Orden de Hermes en Alemania y el norte de Francia, donde siguen predicando el ilustrado y libertino evangelio Goliardesco. A tres o cuatro de ellos se les conoce muy bien por haber provocado todo tipo de problemas en las ciudades y escuelas, y por buscar aprendices en la Universidad de París y demás lugares donde poder encontrar estudiantes jóvenes impresionables. Aunque este comportamiento suele ser intolerable para los Boinas Rojas (y es verdad que la Casa les ha reprendido muchas veces), su arte es realmente exquisito, y su pasión franca y sincera le ha llegado al corazón incluso al más serio de los magi."
+    },
+    {
+     "p": "• Requisitos: Para ser aceptado por los Goliardos, los personajes deben tener la Virtud Letrado o Instruido, para representar su formación académica, y tener una Compulsión hacia algún tipo de vicio que pueda inspirarles, que normalmente será el sexo, el juego o la bebida. Aunque suelen ser hombres, también puede haber mujeres. Muchos de ellos también tienen las Virtudes Creatividad o Alentador, y pueden tener un Patrón Hermético (ver las Virtudes y Defectos al final del capítulo), aunque estas Virtudes no son imprescindibles, pues no todos los Goliardos son tan consumados en sus expresiones artísticas."
+    },
+    {
+     "h": "Societas Merceris: El Culto de los Héroes"
+    },
+    {
+     "p": "El Culto de Mercurio incluye magi de muchas Casas, y por lo general se puede encontrar en cualquier sitio en el que haya magi que realicen rituales Mercurianos. En su interior, o a su alrededor, hay otros grupos más pequeños con creencias y prácticas similares, y uno de estos grupos está constituido principalmente por miembros de la Casa Mercere. Se les conoce como el Culto de los Héroes. Según ellos, los grandes héroes de la antigüedad todavía caminan por la tierra: Gilgamesh, Heracles, Arturo, Beowulf… Dicen que estas figuras legendarias, y otros tantos como ellos, descienden de los dioses, y el Culto de los Héroes cree que pueden volver a nacer."
+    },
+    {
+     "p": "Estos Cultistas buscan niños excepcionales con atributos sobrenaturales que sean identificativos de su naturaleza divina, a los cuales encuentran mediante relatos, magia de investigación o visiones sobrenaturales. Una vez hallados, los adoptan en la Casa como Boinas Rojas. Creen que bajo el cuidado y el apoyo de la Orden, estos semidioses en potencia alcanzarán el poder de sus predecesores. Estos héroes son muy raros; aunque puede que tan solo haya tres o cuatro de ellos en toda la Europa Mítica, sus orígenes son evidentes ya que han sido especialmente bendecidos por la naturaleza. Son claramente mejores que los hombres y las mujeres normales, y tal vez incluso sean superiores a los magi."
+    },
+    {
+     "p": "• Requisitos: Los jugadores que quieran jugar con héroes del Culto y no con magi, tienen que coger la Virtud Especial Sangre de Héroes (ver las Virtudes y Defectos al final del capítulo), que les permite coger el doble de Virtudes que Defectos durante la creación del personaje, y también les da acceso a otras Virtudes que representan su conexión especial con los dioses. En la sociedad también hay Boinas Rojas normales que están relacionados con el Culto o que sirven a uno de estos héroes. Tanto unos como otros pueden intercambiar 10 niveles de efectos de sus objetos mágicos de inicio por un incremento de +1 en una de sus Características negativas. Casi todos son Paganos (ver las Virtudes y Defectos más adelante). Los magi que pertenecen al Culto de los Héroes deberían tener Sangre Mítica (que les permite coger Virtudes y Defectos Heroicos) o Magia Mercuriana, y también deberían ser Paganos. Pueden sustituir la Virtud gratuita Maña con (Arte) por Hechizos Dominados, y pueden elegir entre las Habilidades de Hechizos Dominados especiales del Culto, junto con las descritas en ArM5, cuando asignen estos puntos de experiencia."
+    },
+    {
+     "caja": "Los héroes y la magia",
+     "p": [
+      "Los magi del Culto de los Héroes utilizan su magia para potenciar a los simples mortales, y lo hacen fundamentalmente rezando a los dioses para que bendigan a los que los adoran. Su mayor sueño, el descubrimiento que según creen reviviría la grandeza del mundo antiguo y provocaría la llegada de una nueva Edad de los Héroes, es un hechizo que otorgue El Don. Aunque todavía no ha podido lograrse tal hazaña, han desarrollado otros prometedores rituales que acercan a los hombres y mujeres mundanos a este ideal. Aunque solo los Mercere más ancianos conocen estos hechizos, se pueden ver con frecuencia en los rituales Mercurianos por los que el Culto es famoso, y a menudo se llevan a cabo para recompensar a los que sirven con lealtad al Culto de los Héroes. Los hechizos se describen más adelante en este capítulo. (Característica) de los Adeptos (CrCo35/CrMe35) (Característica) de los Héroes (CrCo60/CrMe60) La Bendición de Mercurio (CrVi25)"
+     ]
+    },
+    {
+     "h": "Societas Merceris: Milvi Antiquiti"
+    },
+    {
+     "p": "En la antigüedad, tal y como Diodoro Sículo escribió en su Bibliotheca Historica, había cambiaformas egipcios que servían como sacerdotes de dignidad hereditaria y que mantenían un registro de sus prácticas mágicas. Las raíces de estos hechizos primitivos se incorporaron posteriormente a los rituales Mercurianos y acabaron formando parte de la magia Hermética. Muchos de los Mutantes creen que el origen de su sangre mágica se remonta a estos sacerdotes, y que por lo tanto descienden de ellos por medio de Mercere el Fundador."
+    },
+    {
+     "p": "Otras leyendas descubiertas por los Mutantes sugieren que estos antepasados primigenios de los magi Herméticos se encargaban de mantener la Gran Biblioteca de Alejandría antes de que César la destruyera, y que rescataron muchos libros del fuego. Diodoro narra cómo los libros fueron transportados a Tebas por hombres capaces de transformarse en halcón, que llevaban sombreros de un color rojo púrpura con una pluma en sus bandas. Según los Mutantes, la prueba de su ascendencia es que el propio Mercere vestía ese mismo sombrero."
+    },
+    {
+     "p": "Por lo tanto, los Milvi Antiquiti, o “milanos de la antigüedad”, están constituidos por Mutantes y sus compañeros que tratan de conservar y difundir el conocimiento en toda la Orden. Lo hacen de dos formas: copiando libros antiguos y prestándolos a otros magi. Como muchos de estos libros tienen una gran demanda, y como asumen que los prestatarios harán copias de ellos, los Milvi cobran una pequeña cantidad de vis por este servicio, por lo general 1p por una estación o 3p por un año. Generalmente los magi están dispuestos a pagar esta cantidad para conseguir unos libros que de otra forma no podrían ni llegar a ver de lejos, y las alianzas de primavera generalmente le sacarán más partido a un buen libro que al estudio de la vis que les cuesta alquilarlos."
+    },
+    {
+     "p": "Para llevar libros de una alianza a otra, los Milvi lanzan hechizos que transforman al portador y todas sus posesiones en un pájaro, que por tradición suele ser el pequeño halcón que tiene como símbolo esta sociedad, para que pueda volar sin lastre a su destino. Aunque los Milvi sigan llevando mensajes y cumpliendo con otras tareas ordinarias de los Boinas Rojas, esta práctica hace que también sea fácil para ellos transportar objetos valiosos y pesados. Suelen tener la lista de libros disponibles de sus bibliotecas, y a veces llevan consigo preciados volúmenes que puedan interesar a los magi para que los tomen prestados."
+    },
+    {
+     "p": "• Requisitos: Los magi Milvini tienen que coger Magia Mutantum como su Virtud Gratuita. Sus seguidores Boinas Rojas suelen aprender Latín, Profesión: Escriba, y Teoría Mágica, para poder copiar libros, y suelen tener un magus Milvinus como Patrón Hermético (ver Virtudes y Defectos). La mayoría tiene objetos mágicos (suelen ser sus boinas emplumadas) que pueden lanzar una versión de La Forma del Milano Ancestral (MuCo40)."
+    },
+    {
+     "caja": "Hechizos de los Milvini",
+     "p": [
+      "Los Milvi Antiquiti han desarrollado muchos hechizos que utilizan su herencia Mutant y sus habilidades para domar la magia. Aunque por lo general suelen mantenerlos en secreto, los personajes que se ganen su respeto y que tengan alguna habilidad con la Magia Mutantum, podrían convencer a los Milvi para que les presten un Texto de Laboratorio, o para encargarles un objeto mágico, consiguiendo así que estos efectos estén disponibles para los magi que no pertenecen a esta sociedad. Los hechizos se describen más adelante en este capítulo. Crear el Facsímile (CrAn50) El Folio Transformado (MuAn35) La Flecha Letal del Cazador (PeAn40) La Forma del Milano Ancestral (MuCo40) Vuelo Infatigable (ReCo20) Elegir el Camino Correcto (InTe15)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mercere",
+   "n": "Mercere con El Don, Mercurianos y Mutantes",
+   "pags": "99-105",
+   "bloques": [
+    {
+     "h": "Mercere mágicos"
+    },
+    {
+     "p": "Aunque la mayoría de la Casa está compuesta por Boinas Rojas, hay un pequeño número de Mercere con El Don. Suelen estar menos interesados en servir a la Orden y tienen más libertad para elegir su propio camino. Aunque los Mercere con El Don mantienen vínculos estrechos con el resto de la Casa, a veces despiertan temor o envidia entre los sodales que no lo poseen."
+    },
+    {
+     "p": "El Don es extremadamente raro en la Casa Mercere, más que en cualquier otra Casa. Esto es debido a que el Fundador tan solo tomó como aprendices a aquellos de sus hijos que poseían El Don, y llevó al resto de posibles estudiantes que encontraba ante Bonisagus y Trianoma."
+    },
+    {
+     "p": "Esta tradición aún se conserva, y los magi que no pueden trazar su ascendencia hasta el Fundador se consideran ilegítimos (ver Linaje Ilegítimo en las Virtudes y Defectos del final del capítulo), por lo que se espera que compensen el error que cometió su maestro tomando un aprendiz del linaje familiar al que puedan enseñar. Los Boinas Rojas no tienen por qué respetar esta costumbre, ya que los únicos requisitos por los que Mercere eligió a sus seguidores sin El Don fueron la dedicación y la lealtad a la Casa, si bien aquellos Boinas Rojas cuyo linaje está vinculado a la Casa se les suele dar un trato especial y respetuoso, y huelga decir que aquellos de entre sus hijos que tienen El Don son muy deseados entre los magi Mercere."
+    },
+    {
+     "p": "Los magi de la Casa Mercere disfrutan de varios privilegios. Por un lado, reciben un trato preferencial cuando los Boinas Rojas necesitan a un magus para que manufacture objetos mágicos o Rituales de Longevidad: si algún magus Mercere está interesado, será el primero en firmar dicho contrato. Asimismo, pueden solicitar y adquirir estos productos de la misma forma que los Boinas Rojas. Pueden pedir prestados hasta 10p de vis de su Casa sin pagar intereses e intercambiar vis sin coste adicional. Generalmente, los Boinas Rojas harán todo lo posible por ayudarles: servir a un magus Mercere suele estar bien visto, por lo que vale la pena dejar de lado otras tareas. Se les permite pasar sin coste alguno por los Portales Mercere. Y por último, los magi Mercere siempre son bienvenidos en las Casas Mercer, y suelen estar financiados por ellas. Un Mercere con El Don que no tenga alianza solo tiene que seguir a los Boinas Rojas para encontrar un lugar en el que vivir cómodamente y donde pueda trabajar con magia."
+    },
+    {
+     "p": "Aunque a los magi Mercere no se les disuade de votar en los Tribunales, lo normal es que se abstengan para evitar parecer superiores a los Boinas Rojas. Estos respetan su autoridad y, a cambio, los magi no se la restriegan por las narices. Todos los magi Mercere viajan y llevan mensajes (tal y como lo hacen los Boinas Rojas) durante al menos una estación cada siete años, para ver las cosas con la perspectiva adecuada y no perder la humildad, y en todo momento procuran evitar parecer hechiceros ante los demás. En realidad, algunos magi Mercere disfrutan bastante manteniendo su magia en secreto, actuando como Boinas Rojas durante el mayor tiempo posible para confundir a los extraños."
+    },
+    {
+     "p": "En cierta medida, la Casa hace que los magi Mercere casi se avergüencen de su Don. Para la Casa, lanzar hechizos es algo tabú; muchos Mercere creen que la magia debería realizarse en privado o mediante objetos imbuidos, tal y como lo hacen los Boinas Rojas, por lo que los magi Mercere prefieren omitir palabras y gestos, o utilizar objetos pequeños que parecen “activar” cuando quieren hacer magia delante de los demás. Los Defectos Herméticos Circunstancias Adversas (estar en público) y Condición Necesaria (útiles de lanzamiento), son apropiados para los magi Mercere que han sido educados con ese sentimiento de culpabilidad a la hora de lanzar magia."
+    },
+    {
+     "p": "Sin embargo, la Casa tiene pocas restricciones en cuanto al ámbito sexual. Como El Don se manifiesta de forma impredecible y los aprendices preferidos son los que están en el seno de la Casa, se anima a que todos los Mercere tengan tantos hijos como puedan, tanto si están casados como si no, por lo que se han ganado una reputación de promiscuos. Todos los Mercere, en especial las mujeres, empiezan a tener hijos muy pronto, ya que se espera que al menos tengan un hijo antes de crear o encargar sus Rituales de Longevidad. Todos estos niños se crían en las alianzas o en las Casas Mercer, atesorando a los que nacen con El Don, y educando a los niños mundanos que han sobrevivido a la dura infancia de la Edad Media como grogs o incluso como Boinas Rojas."
+    },
+    {
+     "p": "Como los seguidores de Mercere tienen en tan alta estima su casta, suelen saber con precisión su ascendencia, y tienden a utilizar la magia heredada de sus maestros. Se dice que Mercere poseía una afinidad natural con Muto, y como Creo es muy útil para muchas cosas (especialmente la curación y la realización de Rituales de Longevidad) suelen recibir una educación especial en una de estas dos Artes, aunque hay magi Mercere que prefieren seguir su propio camino mágico. De esta forma, la Virtud gratuita de los Mercere recién creados siempre es una Maña con Creo o una Maña con Muto, a menos que estén profundamente relacionados con uno de los dos linajes únicos de la Casa que se describen a continuación."
+    },
+    {
+     "h": "Magi mercurianos"
+    },
+    {
+     "p": "Mercere ya tenía a uno de sus hijos como aprendiz antes de que se formara la Orden, y ya le había empezado a enseñar sus secretos cuando Trianoma lo encontró."
+    },
+    {
+     "p": "Con las nuevas obligaciones que adquirió en los años venideros, no pudo más que dar lecciones esporádicas a su aprendiz, con lo que este tenía que acompañar a Mercere en sus viajes o quedarse estudiando para aprender por sí mismo. Después de la Fundación, Mercere se estableció en Harco e invirtió más tiempo en ayudar a su joven seguidor con sus estudios, nombrándolo magus al poco tiempo. Según su educación, su deber era servir a la nueva Orden tal y como había servido a Mercere, y tras jurar el Código fue llamado Priamitus: el último de un antiguo linaje y el primero de una nueva estirpe."
+    },
+    {
+     "caja": "Prácticas del Culto",
+     "p": [
+      "El Culto de Mercurio mantiene vivas las creencias paganas de los romanos anteriores a la difusión del cristianismo, donde todas las potencias del mundo natural eran adoradas como entidades individuales y no como aspectos de la creación de Dios. Fundamentalmente, los cultistas de Mercurio son adoradores de la naturaleza del Mediterráneo, y sus ceremonias se centran en antropomorfizar fuerzas como el clima, la muerte, el amor, la guerra, etc. No realizan sacrificios humanos, aunque sí que ofrecen sacrificios animales a sus dioses e incineran a sus muertos. También le dan una gran importancia a los augurios, y practican diversas formas de adivinación y magia ceremonial para leer e interpretar estos signos. Evitan la Iglesia y el Dominio, pues cuando reparan en ellas, consideran que dichas fuerzas asfixian la magia pura. Otros magi que conocen el Culto suelen pensar que sus miembros son fanáticos retrógrados o herejes peligrosos, y aunque siguen honrando su herencia Hermética, por lo general prefieren hacerlo a una distancia prudencial."
+     ]
+    },
+    {
+     "p": "El primer seguidor de Mercere reverenciaba a sus ancestros. A Priamitus no le interesaba mucho llevar mensajes, lo que le fascinaba de verdad eran los dioses antiguos; cuando era niño pensaba que su Don era tanto una bendición como una maldición, una señal del favor divino y una gran responsabilidad, y en sus viajes con Mercere se dio cuenta de que debido a su Don, cuando pedía ayuda a los dioses, le escuchaban y le respondían. Ya siendo magus, regresó a muchos de los lugares donde, según las leyendas, los dioses habían caminado sobre la tierra, y aprendió mucho sobre los antiguos ritos de adoración que se practicaban. Llegó a vislumbrar que su deber era convertirse en un sacerdote del Culto de Mercurio, un nuevo líder del viejo orden, y volvió a Harco para comenzar con esta gran tarea. Otras Casas le ayudaron a reconstruir el Culto, sobre todo los magi de la Casa Flambeau. De hecho, lo más correcto sería decir que fue él quien les ayudó a ellos, ya que como Priamitus había aprendido magia Mercuriana de Mercere y se la había enseñado a sus numerosos seguidores respetando la casta Hermética, tenían una posición especial dentro del Culto como descendientes directos de los sacerdotes de la antigüedad. Son estos magi Mercere los que dicen que su Fundador era la reencarnación de Mercurio, venerándolo como el máximo responsable de su herencia Mercuriana. Muchos de ellos creen que al morir ascenderán al Reino Mágico para reunirse con él. Al igual que sus antepasados, aproximadamente la mitad de todos los magi Mercere siguen practicando la magia Mercuriana, y la mayoría de sus antiguas ceremonias se integraron en la Teoría Mágica. Las raíces de su antigua orden todavía pueden verse en los Hechizos Dominados, pues en los primeros días, los magi no sabían más que unos pocos hechizos y la única manera que tenían de mejorar era desarrollando diferentes formas de lanzarlos. Priamitus aprendió muchas de estas habilidades de Hechizos Dominados de Mercere, y sus seguidores desarrollaron otras. Se incluyen entre ellas: Lanzamiento Flexible, Lanzamiento Ceremonial, Lanzamiento Encubierto, Maestría del Laboratorio, Aprender de los Errores y Lanzamiento Vigoroso. Todas se describen en la sección de “Laboratorio”, en el epígrafe Habilidades Especiales de Hechizos Dominados."
+    },
+    {
+     "h": "Mutantes"
+    },
+    {
+     "p": "Varios años después de la Fundación de la Orden, Mercere tomó otro aprendiz, que al igual que Priamitus, también era hijo suyo. Algunos sospechan que la madre del niño también era miembro de la Orden pero, por alguna razón, Mercere mantuvo su identidad en secreto y, según parece, también se la ocultó al chico. Este creció en Durenmar, no en Harco, ya que en esos días Mercere prefería pasar allí la mayor parte de su tiempo, donde dejó claro que tenía un gran potencial como teórico de la magia desde una temprana edad."
+    },
+    {
+     "p": "A mitad de su aprendizaje, Mercere perdió su Don, y se marchó sin previo aviso. Así como su primer aprendiz, el muchacho siguió estudiando por su cuenta y con otros magi que se tomaron la molestia de enseñarle, para acabar presentándose a sí mismo en el Tribunal con el nombre de Hermes Triceres. Había heredado la Afinidad de su maestro con el nuevo Arte de Muto, y demostró sus capacidades transformándose en tres animales distintos: un pájaro, un pez y un lobo. Aunque los magi allí reunidos estuvieron de acuerdo en aprobar su Desafío, no estaban dispuestos a nominar al joven magus con un nombre tan importante como “Hermes”, por lo que en su lugar le llamaron cariñosamente “Mutant”, palabra latina que significa “cambiante”, debido a su habilidad como metamorfo."
+    },
+    {
+     "p": "Triceres se sintió ofendido y decidió ganarse el nombre que él creía merecerse y que sus mayores le habían negado. Se mudó a la casa de su maestro en Harco, y allí comenzó a trabajar con el mismo ímpetu que Mercere había puesto en viajar y fascinar a sus sodales, estudiando y experimentando con la Teoría de Bonisagus para llevar al límite lo que había aprendido. Se especializó en Muto Vim, lo que más tarde se llamó metamagia, y desarrolló versiones rudimentarias de hechizos como La Superación de la Magia, que desde entonces fueron mejorados por otros magi."
+    },
+    {
+     "p": "Durante la mayor parte de su vida casi no se relacionó con su padre o con el resto de la Orden. Tuvo tres hijos, pero ninguno de ellos pudo hacer magia. Estos tuvieron varios hijos, que también fueron mundanos. Sin embargo, cuando uno de sus bisnietos nació milagrosamente con El Don, Triceres adoptó al niño en su linaje mágico y le enseñó todo lo que pudo. Había escrito muchos libros sobre metamagia, que le dejó en herencia; aunque muchos de estos libros han sobrevivido, la mayoría de los magi no los tienen en mucha consideración, ya que son de baja calidad y sus ideas carecen de sentido para aquellos que no pertenecen a su linaje."
+    },
+    {
+     "p": "El bisnieto de Triceres se apodó con el nombre Hermético Mutantus tras la muerte de su maestro, y continuó experimentando con Muto, un Arte con la que se sentía bastante a gusto. En particular, estudió magia para realizar transformaciones, y desarrolló varios hechizos que incorporaban las extraordinarias ideas de su bisabuelo. Fue capaz de cancelar hechizos después de lanzarlos, sin tener que esperar a que terminara su duración. En 1220 este concepto ya ha sido integrado en las funcionalidades básicas de los hechizo de Muto Corpus, aunque la mayoría de los magi no son conscientes de lo que ello implica."
+    },
+    {
+     "p": "Mutantus tuvo una gran familia y al final educó a tres sucesores con El Don, que se llamaron a sí mismos Mutantes. Basándose por una parte en los hechizos de su padre y por otra en la metamagia de Triceres, desarrollaron una nueva forma de ver la Teoría Mágica que les otorgó un gran control sobre el funcionamiento de sus hechizos. Este poder está ligado a una afinidad especial de Muto de su linaje, llamada Magia Mutantum (que significa “la magia de los Mutantes”), y por lo tanto, solo puede ser dominada totalmente por otros seguidores de Mercere, si bien, pueden transmitir los aspectos más superficiales a otros magi. Esta afinidad está representada por la Virtud Hermética Menor, Magia Mutantum (ver las Virtudes y Defectos al final del capítulo)."
+    },
+    {
+     "p": "Los mutantes llaman a este proceso “domar la magia”. Se imaginan la magia como una bestia salvaje o un espíritu caótico. Lo que hacen la mayoría de los magi es invocar a estas criaturas y dejarlas en libertad para que se comporten según su naturaleza. Sin embargo, los Mutantes se ven a sí mismos como “domadores” de estas bestias mágicas, capaces de ordenarlas y ponerlas a su servicio. Lo que hacen es domesticar la magia salvaje, como hacen los jinetes con los caballos o los pastores con las ovejas."
+    },
+    {
+     "p": "La sólida base que tienen los Mutantes en esta filosofía mágica y su afinidad natural con el cambio les permite inventar hechizos con un poder extraordinario sobre la magia, pudiendo alterarla de manera específica. Los Mutantes pueden utilizar estos poderes cuando lanzan hechizos formulaicos diseñados para beneficiarse de ellos o imbuyen objetos mágicos con los efectos adecuados. También pueden transcribir o enseñar los hechizos resultantes de forma que solo puedan entenderlos los Mutantes. Estas modificaciones incluyen:"
+    },
+    {
+     "l": [
+      "Inducción: Los Mutantes pueden gastar vis mientras lanzan un hechizo inducido o activan un objeto inducido para incrementar el Alcance, la Duración o el Objetivo en una magnitud por cada peón. Por ejemplo, un hechizo con Duración Solar podría durar un año gastando dos peones de vis. La vis tiene que gastarse antes de la tirada de dado y aumenta el número de dados de pifia. Los Mutantes se imaginan este proceso como si estuvieran “alimentando” la magia, utilizando vis para hacer que crezca en tamaño y fuerza.",
+      "Control: Normalmente los hechizos completan su duración antes de terminar, pero los efectos controlados funcionan como animales domesticados que pueden liberarse cuando sea necesario. Están diseñados para terminar antes de tiempo, lo único que tiene que hacer el lanzador es concentrarse en ellos, lo que lleva más o menos la misma cantidad de tiempo y concentración que el lanzamiento de un hechizo, y se puede hacer a cualquier distancia. Si se le distrae durante el proceso, el lanzador puede volver a intentarlo de nuevo.",
+      "Deslocalización: Los “anclajes” mágicos le permiten al lanzador conceder las riendas de su hechizo a otro, o atarlo a un objeto inanimado. El control puede ser transferido a otra persona dentro del Alcance del lanzador, y aquella debe tratar el efecto como si fuera quien lo ha lanzado; o puede transferirse a cualquier cosa que pueda contener el hechizo, como un objeto con cargas, que lo lanzará automáticamente cuando cualquier objetivo que sea apropiado esté dentro de su alcance. La duración del anclaje está limitada por la Duración del efecto sobre el que ejerce su control, y no puede ser permanente. Los hechizos Rituales no pueden ser anclados. Como los magi de otras Casas pueden tener los mismos orígenes extraños que los Mutantes, hay varias Virtudes que incorporan estos poderes y que pueden ser elegidas por cualquier magus: Magia Inducida, Control de la Magia y Magia Deslocalizada (ver las Virtudes y Defectos de este capítulo). Cada una de ellas se corresponde a las habilidades mágicas descritas antes, si bien tienen algunas desventajas inherentes, ya que solo los magi educados por los Mutantes parecen dominar por completo las habilidades innatas de su linaje. También hay dos Defectos, Magia Caduca y Magia Conectiva, que cuentan con todos los inconvenientes y ninguno de los beneficios, ideales para personajes que ni siquiera hayan comenzado a descubrir su potencial como Mutantes o cuya comprensión de estos poderes esté igualmente limitada."
+     ]
+    },
+    {
+     "p": "Los Mutantes también tienen sus tres Habilidades de Hechizos Dominados correspondientes, que pueden enseñar a los que estudien con ellos. Con ellas, los Mutantes pueden enseñar a domesticar la magia de manera muy limitada, centrándose en un método en particular que permita cambiar un hechizo en especial, que es lo máximo que podrán conseguir aquellos magi que no lo lleven en la sangre. Los magi que estén interesados pueden aprender estas Habilidades de los Mutantes, aunque una vez aprendidas, no serán capaces de enseñárselas a otros."
+    },
+    {
+     "p": "Para conocer los detalles del Lanzamiento Inducido, Lanzamiento Controlado y Lanzamiento Deslocalizado, échale un vistazo a las Habilidades Especiales de Hechizos Dominados de este capítulo."
+    },
+    {
+     "h": "Otras especialidades"
+    },
+    {
+     "p": "Todos los seguidores de Mercere son proclives a ser algo independientes y a tener cierta pasión por los viajes, y aunque se les anima para que sigan el linaje de sus maestros, no todos los estudiantes Herméticos lo hacen. Algunos buscan su propia senda mágica, tal y como hicieron los dos aprendices de Mercere; siempre y cuando ayuden a la Casa y sirvan a la Orden, se ve de forma positiva. Para ello, a continuación se dan algunas sugerencias para desarrollar magi de la Casa Mercere que vayan en otras direcciones."
+    },
+    {
+     "l": [
+      "Animalistas. Muchos Boinas Rojas viajan con mulas, camellos o caballos, y estarían muy agradecidos si hubiera un magus Mercere que pudiera crearlos o transformarlos en caso de necesidad, o pudiera curarlos cuando están heridos. El Arte de Animal también les permite a los magi crear carne, ropas, armaduras y demás materiales que pueden resultar útiles a los viajeros. Además, los Mutantes simpatizan con los que estudian este Arte, y puede que los consideren tan cercanos como para enseñarles algunos de sus secretos.",
+      "Campeones. Los Boinas Rojas a veces están en desacuerdo con otros miembros de la Orden, y el método adecuado para resolver sus diferencias es a través del uso del certamen, algo que los Boinas Rojas no pueden hacer. En lugar de conceder el duelo, algunos Boinas Rojas buscarán un campeón que los represente, por lo que los Mercere que se especialicen para ayudar a defender en duelo las causas sus sodales serán muy respetados.",
+      "Curanderos. Desde la Guerra del Cisma, la Casa Mercere ha estado entregada a la paz, y algunos de sus magi se toman su trabajo para con la Orden socorriendo a sus sodales. Manufacturan objetos mágicos que ayudan a sanar a los enfermos y curar las heridas, y lanzan hechizos como La Mano Curativa del Cirujano (CrCo20) y Purificar las Heridas Infectadas (CrCo20). Muchos magi Mercurianos se desarrollan en este sentido, ya que lanzar Rituales les cuesta menos vis.",
+      "Pícaros. ¡Qué sencillo sería para los magi Mercere hacerse pasar por Boinas Rojas, visitar otras alianzas a voluntad y reunir información sobre ellos para sus propios fines! Pueden transformar e incluso mejorar su apariencia, hacer que la gente triste se sienta feliz, alterar los puntos de los dados e incluso transformar las rocas en oro. Siempre que se guarden de cumplir la Ley Hermética para con sus sodales, podrán pasar un buen rato a costa de los demás.",
+      "Profesores. En la Casa Mercere hay menos magi que en el resto de Casas, y los magi Mercere podrían ir en contra de la tradición de educar aprendices dentro del seno de sus familias, entrenando en su lugar a forasteros con El Don en el arte de la magia. O bien, podrían comenzar su propia societas y educar Boinas Rojas que apoyen su causa. De cualquier manera, esto tendría un profundo efecto en la Orden mientras su linaje crece.",
+      "Ratones de Laboratorio. Este término despectivo es utilizado por algunos miembros de la Orden para designar a aquellos magi que dedican exclusivamente su tiempo a juguetear en el laboratorio; los genios inventivos se pueden encontrar en cualquier Casa, y los Mercere con aptitudes para Creo son muy útiles para realizar Rituales de Longevidad y extraer vis. La Casa Mercere siempre está comprando objetos mágicos, y sus precios son muy tentadores, especialmente si los hacen para sí mismos."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lab",
+   "n": "Reglas de laboratorio",
+   "pags": "106-107",
+   "bloques": [
+    {
+     "h": "Reglas de laboratorio"
+    },
+    {
+     "p": "Aquí se incluyen actividades desarrolladas a lo largo del tiempo, así como variaciones en el trabajo de laboratorio estándar."
+    },
+    {
+     "h": "Hechizos Dominados"
+    },
+    {
+     "p": "Cada vez que los magi ganan un nivel en una Habilidad de un Hechizo Dominado, pueden elegir estas habilidades especiales además de las descritas en ArM5, siempre y cuando alguien con estas Habilidades les haya enseñado algún punto de experiencia. La mayoría de las castas de magi prefieren compartir este conocimiento especializado únicamente con sus aprendices, aunque pueden escribir sus métodos en libros que cualquiera puede leer, y no es del todo imposible que un maestro decida enseñárselos a aquellos estudiantes que tengan objetivos y lealtades similares."
+    },
+    {
+     "p": "Los personajes que elijan la Virtud Hechizos Dominados durante la creación del personaje y tengan acceso a estas habilidades durante el aprendizaje, podrán gastar los puntos de esta Virtud en estas habilidades."
+    },
+    {
+     "c": "Lanzamiento Flexible"
+    },
+    {
+     "p": "(Culto de Mercurio) Esta habilidad especial solo puede escogerse para hechizos de nivel General. Puedes utilizar tu puntuación del Hechizo Dominado y todas las habilidades especiales relacionadas con este hechizo cuando lances el mismo hechizo a diferente nivel."
+    },
+    {
+     "c": "Lanzamiento Inducido"
+    },
+    {
+     "p": "(Mutantes) Cuando se lanza este hechizo, se puede utilizar vis para incrementar el Alcance, la Duración o el Objetivo en una magnitud por cada peón gastado. No se puede hacer que la Duración aumente hasta Anual, o el Objetivo hasta Límite, a menos que el hechizo sea un Ritual."
+    },
+    {
+     "c": "Lanzamiento Ceremonial"
+    },
+    {
+     "p": "(Culto de Mercurio) Puedes utilizar métodos ceremoniales cuando lanzas este hechizo, incrementando el tiempo de lanzamiento y sumando las puntuaciones de Artes Liberales y Philosophiae a tu total. Esta Habilidad no puede escogerse para hechizos Rituales, pues siempre requieren lanzamientos ceremoniales."
+    },
+    {
+     "c": "Lanzamiento Encubierto"
+    },
+    {
+     "p": "(Culto de Mercurio) Cuando lanzas este hechizo, puedes suprimir o alterar tu impronta para ocultar tu identidad o hacer que el hechizo parezca haber sido lanzado por algún otro. Como este hechizo cambia realmente tu impronta, es imposible que otros te reconozcan a partir de la misma, aunque los magi podrían ser capaces de reconocer que dicha impronta no es la original. Cuando imitas la impronta de otro magus, puedes sumar tu puntuación del Hechizo Dominado a la tirada para determinar la dificultad para reconocer que se trata de una copia."
+    },
+    {
+     "c": "Lanzamiento Controlado"
+    },
+    {
+     "p": "(Mutantes) Puedes terminar con los efectos de este hechizo a voluntad, lo único que tienes que hacer es concentrarte. Con respecto al tiempo y a la concentración, es como si estuvieras lanzando el hechizo. Si te distraes y fallas tu tirada de Concentración, puedes volver a intentarlo en otro asalto."
+    },
+    {
+     "c": "Maestría del Laboratorio"
+    },
+    {
+     "p": "(Culto de Mercurio) Comprendes tan a la perfección la teoría de este hechizo, que puedes sumar tu puntuación del Hechizo Dominado a tu Total de Laboratorio cuando diseñes efectos que sean similares al mismo (ver Hechizos Similares, ArM5, página 160). Esto se suma junto con el bono que se gana normalmente por conocer un hechizo similar."
+    },
+    {
+     "c": "Aprender de los Errores"
+    },
+    {
+     "p": "(Culto de Mercurio) La primera vez en una sesión de juego que pifies una tirada con este hechizo o falles exactamente por un punto, ganas cinco puntos de experiencia en su Habilidad del Hechizo Dominado. Estas tiradas no pueden forzarse en el transcurso del relato."
+    },
+    {
+     "c": "Lanzamiento Vigoroso"
+    },
+    {
+     "p": "(Culto de Mercurio) Lanzar este hechizo te cuesta menos esfuerzo. Si se trata de un Ritual, al lanzarlo pierdes la mitad de los niveles de Fatiga, redondeando hacia arriba (por lo que siempre pierdes al menos uno) y es Fatiga Breve en vez de Fatiga por Agotamiento. Si es formulaico, nunca pierdes niveles de Fatiga por un total de lanzamiento bajo, incluso aunque no consigas lanzarlo."
+    },
+    {
+     "c": "Lanzamiento Deslocalizado"
+    },
+    {
+     "p": "(Mutantes) Puedes ceder el control de este hechizo a otra persona (a partir de ese momento se considera la lanzadora del mismo) o a un objeto para que albergue el hechizo como si fuera un objeto con cargas durante un tiempo igual a su Duración, y que se lanza si algún objetivo apropiado entra dentro de su Alcance. Esta habilidad no se puede escoger para hechizos Rituales."
+    },
+    {
+     "h": "Portales Mercere"
+    },
+    {
+     "p": "Esta actividad suele estar restringida a los magi Mercere. Esto se debe a que tienen que invertir una estación estudiando un Portal Mercere existente o el Texto de Laboratorio de alguien que ya haya construido uno para aprender cómo construirlos, y la Casa prefiere limitar el acceso a esta información, manteniéndola exclusivamente dentro de la Casa Mercere."
+    },
+    {
+     "p": "Una vez que se aprende el secreto de cómo hacerlos, el magus debe diseñar dos arcadas como objetos imbuidos, cada uno de ellos con un efecto imbuido de Rego Terram, nivel 65 (nivel base 35, +4 Conexión Arcana; +10 por usos Ilimitados). Pueden ser construidos por magi que estén en distintos lugares, aunque las dos partes del conjunto deben incluir una Conexión Arcana de la otra. Los Portales que se construyeron después de la Guerra del Cisma siempre incluyen contraseñas especiales, y muchos de ellos tienen mecanismos de activación vinculados que impiden que alguien que no sea de la Casa Mercere pueda hacerlos funcionar."
+    },
+    {
+     "p": "Después de encantar ambos arcos en el laboratorio, hay que llevarlos a su lugar y realizar una ceremonia de conexión parecida a El Portal de Hermes (ReTe75) de manera simultánea en ambas localizaciones. Esta ceremonia se aprende como parte del procedimiento, y aunque no hay que tirar, los objetos no funcionan hasta que no se ha completado. Una vez los dos Portales están conectados, no pueden moverse sin destruir permanentemente sus efectos."
+    }
+   ]
+  },
+  {
+   "id": "mutantum",
+   "n": "La Magia Mutantum",
+   "pags": "107-109",
+   "bloques": [
+    {
+     "h": "Reglas Sobre Magia"
+    },
+    {
+     "p": "Aquí se explican algunas variaciones sobre la ejecución de la magia Hermética."
+    },
+    {
+     "h": "Magia Mutantum"
+    },
+    {
+     "p": "La Magia Mutantum es una forma especial de metamagia que se encuentra fundamentalmente en la Casa Mercere. El profundo conocimiento que tienen en la filosofía mágica de su linaje y su afinidad natural con las transformaciones hacen que los Mutantes puedan inventar hechizos capaces de ejercer un poder extraordinario sobre la magia, modificándola de manera específica. Los Mutantes pueden utilizar esta metamagia cuando lanzan hechizos formulaicos diseñados para tal fin o para imbuir objetos mágicos con los efectos apropiados. También pueden escribir y enseñar los hechizos resultantes para que otros Mutantes puedan comprenderlos y aprenderlos. Estos cambios incluyen:"
+    },
+    {
+     "l": [
+      "Inducción: Los Mutantes pueden gastar vis mientras lanzan un hechizo inducido o activan un objeto inducido para incrementar el Alcance, la Duración o el Objetivo en una magnitud por cada peón. Por ejemplo, un hechizo con duración Solar podría durar un año gastando dos peones de vis. La vis tiene que gastarse antes de la tirada de dado, y aumenta el número de dados de pifia. Los Mutantes se imaginan este proceso como si estuvieran “alimentando” la magia, utilizando vis para hacer que crezca en tamaño y fuerza. No se puede aumentar las Duraciones Anuales ni los Objetivos Límite, a menos que el hechizo sea un Ritual.",
+      "Control: Normalmente los hechizos completan su duración antes de terminar, pero los efectos controlados funcionan como animales domesticados que pueden liberarse cuando sea necesario. Están diseñados para terminar antes de tiempo, lo único que tiene que hacer el lanzador es concentrarse en ellos, lo que lleva más o menos la misma cantidad de tiempo y concentración que el lanzamiento de un hechizo, y se puede hacer a cualquier distancia. Si se le distrae durante el proceso, el lanzador puede volver a intentarlo de nuevo.",
+      "Deslocalización: Los “anclajes” mágicos le permiten al lanzador conceder las riendas de su hechizo a otro o atarlo a un objeto inanimado. El control puede ser transferido a otra persona dentro del alcance del lanzador, y aquella debe tratar el efecto como si fuera quien lo ha lanzado; o puede transferirse a cualquier cosa que pueda contener el hechizo, como un objeto con cargas, que lo lanzará automáticamente cuando cualquier objetivo que sea apropiado esté dentro de su alcance. La duración del anclaje está limitada por la duración del efecto sobre el que ejerce su control, y no puede ser permanente. Los hechizos Rituales no pueden ser anclados."
+     ]
+    },
+    {
+     "h": "Hechizos Mutantum"
+    },
+    {
+     "p": "Los Mutantes diseñan hechizos que tienen variaciones inusuales que incorporan en los efectos de la magia ordinaria, y solo los personajes que tienen la Virtud apropiada pueden realizar este tipo de magia. Si un personaje no posee alguna de las cualidades de los hechizos Mutantum, no puede aprender dicho hechizo."
+    },
+    {
+     "l": [
+      "Inducción: Requiere las Virtudes Magia Inducida o Magia Mutantum.",
+      "Control: Requiere las Virtudes Control de la Magia o Magia Mutantum.",
+      "Deslocalización: Requiere las Virtudes Magia Deslocalizada o Magia Mutantum."
+     ]
+    },
+    {
+     "p": "Ten en cuenta que la Virtud Magia Mutantum permite que los personajes puedan aprender, lanzar e inventar cualquiera de estos efectos como parte de hechizos formulaicos y objetos imbuidos, y la Virtud Magia Domada hace que también sea posible con hechizos espontáneos (ver Virtudes y Defectos). Estas cualidades se han descrito más arriba, bajo el epígrafe de Magia Mutantum. Estos hechizos los utilizan sobre todo los Milvi Antiquiti (puedes ver la descripción de esta sociedad más arriba, bajo el epígrafe Mutantes)."
+    }
+   ]
+  },
+  {
+   "id": "heroes",
+   "n": "Héroes y Compañeros Míticos",
+   "pags": "110-111",
+   "bloques": [
+    {
+     "h": "Compañeros Míticos"
+    },
+    {
+     "p": "Los personajes con Sangre de Héroes son Compañeros Míticos, un nuevo tipo de personaje. Estos personajes se acercan al poder que tienen los magi Herméticos mucho más que cualquier otro compañero, y no pueden tener El Don bajo ningún concepto. En futuros suplementos se introducirán más tipos de Compañeros Míticos."
+    },
+    {
+     "h": "Personajes Heroicos en la saga"
+    },
+    {
+     "p": "Los personajes heroicos sin El Don son muy raros dentro de la Casa Mercere, a pesar de que el Culto de los Héroes intenta localizarlos de forma específica. En el resto del mundo, son increíblemente raros. Intenta en la medida de lo posible no tener más de un personaje jugador Heroico sin El Don en la saga, y si son varios los jugadores que los quieren, deberías encontrar una buena razón que explique por qué hay tantos de ellos en un mismo lugar. En el mundo no hay tantos como para se trate de una mera coincidencia."
+    },
+    {
+     "h": "Virtudes y Defectos"
+    },
+    {
+     "p": "Aunque estas nuevas Virtudes y Defectos se encuentran más frecuentemente en personajes que pertenecen a la Casa Mercere, la mayoría de ellas no son exclusivas de la Casa."
+    },
+    {
+     "h": "Sangre de Héroes"
+    },
+    {
+     "p": "Desciendes de un gran héroe de leyenda o de un poderoso ser sobrenatural. No tienes El Don, y al coger esta Virtud te conviertes en un Compañero Mítico."
+    },
+    {
+     "p": "Deberías confeccionar algunas ideas de la herencia del personaje, vinculando tu trasfondo a la historia de algún antiguo héroe legendario o medieval. No tienes por qué ser su descendiente, sino que deberías pensar un poco en cómo se ha reencarnado o cómo se pone de manifiesto en tu personaje, y considerar lo que se espera que consigas por tener esta herencia. Esto te ayudará a describir tu personalidad y tus poderes heroicos, aunque si quieres, los detalles pueden seguir siendo un misterio para el personaje."
+    },
+    {
+     "p": "Puedes coger Virtudes y Defectos Heroicos, y cada punto de Defectos que cojas durante la creación del personaje vale por dos puntos de Virtudes en vez de uno. También recibes una Virtud Menor gratuita que ha de describir tu herencia sobrenatural. Tienes que tener el Defecto Menor Personalidad Heroica (descrito más abajo), y lo normal es que pertenezcas a la Casa Mercere. Para la mayoría de los personajes heroicos, esto significa que hay que coger la Virtud Boina Roja, por lo que te quedan por coger nueve puntos más en Defectos, y hasta diecisiete puntos en Virtudes. Como miembro de la Casa Mercere, se te considera un miembro de pleno derecho de la Orden de Hermes, y tu Casa te respeta especialmente. Puede que otros magi te hagan de menos, de la misma forma que hacen con otros Boinas Rojas, aunque tienes muchas más posibilidades de salirte con la tuya en una votación del Tribunal que un Boina Roja normal sin El Don. Sin embargo, lo normal es que te abstengas, como señal de respeto por aquellos que tienen El Don."
+    },
+    {
+     "p": "Este tipo de personajes son muy raros, y mucho más poderosos que cualquier otro Boina Roja sin El Don; su potencial es similar al de los magi Herméticos. Para equilibrar el juego, el narrador puede decidir que no se pueda jugar con un magus y un personaje con Sangre de Héroes, y prohibir personajes heroicos que sean abrumadores o inverosímiles para la saga."
+    },
+    {
+     "p": "Como El Don, la Sangre de Héroes es una Virtud gratuita. Sin embargo, no se puede tener Sangre de Héroes y El Don; los magi pueden conseguir Virtudes y Defectos Heroicos cogiendo la Virtud Sangre Mítica. Además, al igual que El Don, la Sangre de Héroes no está disponible para los grogs; esta Virtud hace que los personajes sean demasiado importantes como para ser grogs."
+    },
+    {
+     "h": "Heroico"
+    },
+    {
+     "p": "Solo los personajes “Heroicos” pueden coger Virtudes y Defectos Heroicos. Estos personajes tienen la Virtud Sangre de Héroes o el Defecto Legado, o son magi con Sangre Mítica. A discreción del narrador, otras circunstancias narrativas, como la Virtud Capacidad Mágica Latente, podrían justificar la posesión de estas Virtudes."
+    }
+   ]
+  }
+ ]
+}
