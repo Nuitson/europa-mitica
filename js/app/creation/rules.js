@@ -380,12 +380,13 @@ function pideNota(x, clase) {
 // the capitalised words of a name, with their «de», «lo», «y»… («Clarividencia con una puntuación de» → «Clarividencia»)
 function soloNombre(s) {
   const out = [];
-  for (const x of String(s || '').trim().split(/\s+/)) { if (/^[A-ZÁÉÍÓÚÑ]/.test(x) || (out.length && /^(de|del|la|lo|los|las|y|e)$/.test(x))) out.push(x); else break; }
+  for (const x of String(s || '').trim().split(/\s+/)) { if (/^\p{Lu}/u.test(x) || (out.length && /^(de|del|la|lo|los|las|y|e)$/.test(x))) out.push(x); else break; }
   while (out.length && /^(de|del|la|lo|los|las|y|e)$/.test(out[out.length - 1])) out.pop();
   return out.join(' ');
 }
 function habDeTexto(t) {
-  const m = String(t || '').match(/Habilidad(?:\s+Sobrenatural)?\s+(?:de\s+)?«?([^,.;:()»\n]+)/);
+  // also the accelerated ones of Iberia: «otorga la habilidad acelerada Abjuración», «la nueva habilidad acelerada sobrenatural Tempestiario»
+  const m = String(t || '').match(/Habilidad(?:\s+Sobrenatural)?\s+(?:de\s+)?«?([^,.;:()»\n]+)/) || String(t || '').match(/habilidad\s+acelerada(?:\s+sobrenatural)?\s+«?([^,.;:()»\n]+)/i);
   return m ? soloNombre(m[1]) : '';
 }
 function sobGranted(pj) {
