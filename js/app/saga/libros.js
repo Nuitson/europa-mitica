@@ -5,10 +5,10 @@
    com, virt, bajo, esc/enc/ilu (artesanos expertos), res (1 comprados, 2 de relatos) y escl ('curso' desde el año esclA, o 'hecho') */
 import { ARTS, ARTS_F, ARTS_T, artOf, h } from '../base.js';
 import { page } from '../views.js';
-import { ABIL_STD, S, tkey } from './state.js';
-import { confirmButton, datalist, dbWrite, field, inp, localDel, localPut, openModal, sagaCrumbs, sel, stamp, statusNote, toast } from './core.js';
+import { ABIL_STD, S, SEASONS, tkey } from './state.js';
+import { confirmButton, datalist, dbWrite, field, inp, localDel, localPut, openModal, sagaCrumbs, seasonPicker, sel, stamp, statusNote, toast } from './core.js';
 import { canWrite, curSeason, numv, sagaAura } from './rules.js';
-import { CALIDAD_INTRO, COMPONENTES, EDICIONES_TXT, OBRAS_TXT, OPUS_INTRO, OPUS_TXT, REALIA_TXT, RESONANCIAS, TABLETAS, RESUMEN_BASICAS, RESUMEN_EXTENDIDAS } from './bibliotecalibro.js';
+import { CALIDAD_INTRO, COMPONENTES, EDICIONES_TXT, OBRAS_TXT, OPUS_INTRO, OPUS_TXT, PRECIOS_TXT, REALIA_TXT, RESONANCIAS, TABLETAS, RESUMEN_BASICAS, RESUMEN_EXTENDIDAS } from './bibliotecalibro.js';
 import { openGenerarLibros } from './generadores.js';
 
 // a collection of realia and a lot of pictorial works («Alianzas», págs. 123 y 137–138) live in the library too
@@ -340,6 +340,75 @@ function openLibroEditor(id) {
   });
 }
 
+/* =================================================================== the price of a book («Alianzas», págs. 127–128) */
+const PRECIO_CATS = [['digno', 'Digno'], ['vano', 'Vano (comprado a su autor)'], ['estropeado', 'Estropeado o desechado'], ['excelente', 'Excelente'], ['mundano', 'Mundano']];
+/* the guide's price: { peones | libras, txt, espera } */
+function precioLibro(d) {
+  const summa = d.tipo === 'Summa', n = Math.max(0, Math.round(numv(d.nivel)));
+  if (d.cat === 'mundano') return { libras: d.barato ? 0.5 : 1, txt: d.barato ? 'Media libra: una edición barata, en papel o sin encuadernar.' : 'Una libra en una librería de una gran ciudad.', espera: d.raro ? 'El librero tarda una estación en conseguir un libro menos frecuente.' : '' };
+  if (d.cat === 'estropeado') return summa ? { peones: 1, txt: 'Más o menos un peón por summa estropeada.' } : { peones: 1, txt: 'Es raro encontrarlos: después de una inundación o un desastre parecido, entre tres y nueve tractatus estropeados por un peón, según el daño.' };
+  if (d.cat === 'vano') return summa ? { peones: Math.max(1, Math.ceil(n / 2)), txt: 'La mitad de su nivel en peones (' + n + ' / 2), o menos si el autor es propenso a la adulación. Comprado a otro que no sea su autor, cuesta como uno digno.' } : { peones: 1, txt: 'Alrededor de un peón. Comprado a otro que no sea su autor, cuesta como uno digno.' };
+  if (d.cat === 'excelente') return { peones: null, txt: 'La mayoría no se pueden comprar: se reciben como regalo por un servicio excepcional, casi siempre bajo el Juramento de la Vaca y el Ternero. Si alguien lo vende, el precio es el que se acuerde.' };
+  if (summa) return d.ya ? { peones: Math.ceil(n * 1.2), txt: 'Su nivel en peones (' + n + ') con un recargo de hasta el 20 % por tenerlo ya.' } : { peones: n, txt: 'Su nivel en peones (' + n + '), esperando una estación a que lo copien.', espera: 'Hay que esperar una estación a que lo copien.' };
+  return d.ya ? { peones: 3, txt: 'Tres peones, para los impacientes.' } : { peones: 2, txt: 'Alrededor de dos peones (es muy común cambiarlo por otro tractatus digno equivalente).', espera: 'Hay que esperar una estación a que lo copien.' };
+}
+function openPrecioLibro() {
+  const [anio, est] = curSeason();
+  const d = Object.assign(libroVacio(), { cat: 'digno', tipo: 'Summa', nivel: 10, ya: false, barato: false, raro: false, vaca: true, arte: ARTS[0], peones: '', libras: '', anio: anio, est: est, con: '' });
+  const res = h('p', { class: 'note', 'aria-live': 'polite' }), pagoBox = h('div');
+  let ultimo = null;
+  const pinta = () => {
+    const p = precioLibro(d), mundano = d.cat === 'mundano';
+    nivelF.hidden = d.tipo !== 'Summa'; yaF.hidden = d.cat !== 'digno'; mundF.hidden = !mundano; vacaF.hidden = mundano;
+    res.textContent = (p.peones != null ? 'Precio orientativo: ' + p.peones + (p.peones === 1 ? ' peón' : ' peones') + ' de vis. ' : p.libras != null ? 'Precio: ' + p.libras + (p.libras === 1 ? ' libra' : ' libras') + ' de plata. ' : '') + p.txt + (p.espera ? ' ' + p.espera : '');
+    const k = d.cat + '|' + d.tipo + '|' + d.nivel + '|' + d.ya + '|' + d.barato;
+    if (k !== ultimo) { ultimo = k; d.peones = p.peones != null ? p.peones : ''; d.libras = p.libras != null ? p.libras : ''; drawPago(); }
+  };
+  const drawPago = () => {
+    const mundano = d.cat === 'mundano';
+    pagoBox.replaceChildren(h('div', { class: 'fld-row tri' }, mundano
+      ? [field('Libras que se pagan', inp(d.libras, v => { d.libras = v; }, { type: 'number', min: '0', step: 'any', inputmode: 'decimal' }))]
+      : [field('Peones que se pagan', inp(d.peones, v => { d.peones = v; }, { type: 'number', min: '0', step: '1', inputmode: 'numeric' }), 'El regateo manda: el precio del libro es orientativo'),
+        field('Vis de', sel(ARTS.map(a => [a, a]), d.arte, v => { d.arte = v; }))]));
+  };
+  const nivelF = field('Nivel', inp(d.nivel, v => { d.nivel = v; pinta(); }, { type: 'number', min: '1', inputmode: 'numeric', 'aria-label': 'Nivel' }));
+  const yaF = h('label', { class: 'chk' }, [h('input', { type: 'checkbox', onchange: ev => { d.ya = ev.target.checked; pinta(); } }), h('span', { text: 'Lo quiere ya, sin esperar a que lo copien (recargo)' })]);
+  const mundF = h('div', {}, [h('label', { class: 'chk' }, [h('input', { type: 'checkbox', onchange: ev => { d.barato = ev.target.checked; pinta(); } }), h('span', { text: 'Edición barata, en papel o sin encuadernar' })]),
+    h('label', { class: 'chk' }, [h('input', { type: 'checkbox', onchange: ev => { d.raro = ev.target.checked; pinta(); } }), h('span', { text: 'Es un texto poco frecuente (el librero tarda una estación)' })])]);
+  const vacaF = h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: true, onchange: ev => { d.vaca = ev.target.checked; } }), h('span', { text: 'Se compra bajo el Juramento de la Vaca y el Ternero (no se puede copiar ni regalar sin permiso del vendedor)' })]);
+  const body = [h('p', { class: 'fh', text: 'Lo que cuesta un libro según la guía de «Alianzas». «Comprarlo» lo añade a la biblioteca y apunta el pago en la vis (o en la tesorería, si es un libro mundano).' }),
+    h('div', { class: 'fld-row tri' }, [field('Categoría', sel(PRECIO_CATS, d.cat, v => { d.cat = v; pinta(); }, { 'aria-label': 'Categoría' })), field('Tipo', sel([['Summa', 'Summa'], ['Tractatus', 'Tractatus']], d.tipo, v => { d.tipo = v; pinta(); }, { 'aria-label': 'Tipo' })), nivelF]),
+    yaF, mundF, res,
+    h('details', {}, [h('summary', { text: 'Los precios de los libros («Alianzas», págs. 127–128)' })].concat(PRECIOS_TXT.map(t => t.length < 60 ? h('p', {}, h('b', { text: t })) : h('p', { class: 'fh', text: t })))),
+    h('h3', { text: 'Comprarlo' }),
+    h('div', { class: 'fld-row' }, [field('Título', inp(d.n, v => { d.n = v; }, { placeholder: 'El título del libro' }), null, 'w2'),
+      field('Tema', inp(d.tema, v => { d.tema = v; }, { list: datalist('dl-lib-tema', TEMAS()), autocomplete: 'off', placeholder: 'Vim, Latín, Teoría Mágica…' })),
+      field('Calidad', inp(d.calidad, v => { d.calidad = v; }, { type: 'number', min: '1', inputmode: 'numeric' }))]),
+    h('div', { class: 'fld-row' }, [field('Autor', inp(d.autor, v => { d.autor = v; })), field('A quién se compra', inp(d.con, v => { d.con = v; }, { placeholder: 'Un Mercere, la alianza vecina, Coeris…' }), null, 'w2')]),
+    pagoBox, seasonPicker(d), vacaF];
+  pinta();
+  const buy = h('button', { type: 'button', class: 'btn' }, 'Comprarlo');
+  const close = openModal('Precio de un libro', body, [buy, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')]);
+  buy.addEventListener('click', async () => {
+    const mundano = d.cat === 'mundano', p = precioLibro(d), con = String(d.con || '').trim();
+    const pe = Math.round(numv(d.peones)), lb = Math.round(numv(d.libras) * 100) / 100;
+    if (mundano ? !(lb > 0) : !(pe > 0)) { toast(mundano ? 'Indica las libras que se pagan.' : 'Indica los peones que se pagan.'); return; }
+    const notaC = 'Comprado' + (con ? ' a ' + con : '') + ' en ' + SEASONS[d.est - 1].toLowerCase() + ' de ' + d.anio + ' por ' + (mundano ? lb + (lb === 1 ? ' libra' : ' libras') : pe + (pe === 1 ? ' peón' : ' peones') + ' de vis de ' + d.arte) + '.' + (p.espera && !d.ya ? ' ' + p.espera : '') + (!mundano && d.vaca ? ' Bajo el Juramento de la Vaca y el Ternero.' : '');
+    const out = libroDoc({ n: d.n, tipo: d.tipo, tema: d.tema, nivel: d.tipo === 'Summa' ? d.nivel : '', calidad: d.calidad, autor: d.autor, idioma: d.idioma, nota: notaC });
+    if (out.error) { toast(out.error); return; }
+    const txt = 'Compra del libro «' + out.n + '»' + (con ? ' a ' + con : '');
+    const rl = S.db.collection('libros').doc(), rp = S.db.collection(mundano ? 'tesoreria' : 'vis').doc();
+    const pago = mundano ? stamp({ anio: Number(d.anio), est: Number(d.est), concepto: txt, libras: -lb }, true)
+      : stamp({ anio: Number(d.anio), est: Number(d.est), tipo: 'Compra de un libro', nota: txt, v: { [d.arte]: -pe } }, true);
+    if (mundano && S.estado && S.estado.contabilidad === 'compleja') pago.cat = 'Libros';
+    const lib = stamp(out, true);
+    buy.disabled = true;
+    const ok = await dbWrite(() => { const b = S.db.batch(); b.set('libros/' + rl.id, lib); b.set((mundano ? 'tesoreria/' : 'vis/') + rp.id, pago); return b.commit(); }, txt + ': en la biblioteca y apuntado en ' + (mundano ? 'la tesorería' : 'la vis'));
+    buy.disabled = false;
+    if (ok) { localPut('li', rl.id, lib); localPut(mundano ? 'tes' : 'vis', rp.id, pago); close(); if (location.hash === '#libros') viewLibros(); }
+  });
+}
+
 function viewLibros() {
   page.innerHTML = '';
   page.appendChild(sagaCrumbs([['Alianza', null], ['Libros', null]]));
@@ -347,6 +416,7 @@ function viewLibros() {
   document.title = 'Libros — Europa Mítica';
   page.appendChild(h('p', { class: 'doc-blurb', text: 'Las summae y los tractatus de la alianza. Los de la ficha de la alianza (Puntos de Construcción) salen de aquí, y los personajes los estudian en las estaciones.' }));
   if (canWrite()) page.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn', onclick: () => openLibroEditor(null) }, 'Añadir un libro'),
+    h('button', { type: 'button', class: 'btn ghost', onclick: () => openPrecioLibro() }, 'Precio de un libro'),
     h('button', { type: 'button', class: 'btn ghost', onclick: () => openGenerarLibros() }, 'Generar libros')]));
   const content = h('div', { class: 'content', style: 'margin-top:18px' });
   const note = statusNote(); if (note) content.appendChild(note);
@@ -366,4 +436,4 @@ function viewLibros() {
   page.appendChild(content);
 }
 
-export { calidadDe, calidadExt, crearLibro, EDICIONES, LIBRO_TIPOS, OPUS, realiaCal, IDIOMAS, libroCampos, libroDoc, libroLabel, libroPts, libroProblemas, libros, libroVacio, openLibroEditor, viewLibros };
+export { calidadDe, calidadExt, crearLibro, openPrecioLibro, precioLibro, EDICIONES, LIBRO_TIPOS, OPUS, realiaCal, IDIOMAS, libroCampos, libroDoc, libroLabel, libroPts, libroProblemas, libros, libroVacio, openLibroEditor, viewLibros };
