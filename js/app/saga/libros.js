@@ -8,7 +8,7 @@ import { page } from '../views.js';
 import { ABIL_STD, S, tkey } from './state.js';
 import { confirmButton, datalist, dbWrite, field, inp, localDel, localPut, openModal, sagaCrumbs, sel, stamp, statusNote, toast } from './core.js';
 import { canWrite, curSeason, numv, sagaAura } from './rules.js';
-import { CALIDAD_INTRO, COMPONENTES, RESONANCIAS, RESUMEN_BASICAS, RESUMEN_EXTENDIDAS } from './bibliotecalibro.js';
+import { CALIDAD_INTRO, COMPONENTES, EDICIONES_TXT, RESONANCIAS, RESUMEN_BASICAS, RESUMEN_EXTENDIDAS } from './bibliotecalibro.js';
 import { openGenerarLibros } from './generadores.js';
 
 const LIBRO_TIPOS = ['Summa', 'Tractatus'];
@@ -30,14 +30,32 @@ const libros = () => Object.keys(S.li || {}).map(id => Object.assign({ _id: id }
    +1 when enlightened; 3 at most) + Virtues + the bonus for a lower level (at most Communication + Virtues + craftsmen + 3); the
    effective maximum is 35 − Level for a summa of an Art and 17 for a tractatus of an Art. {cal, partes: [[text, value]], tope} */
 function calidadExt(d) {
-  const com = numv(d.com), virt = numv(d.virt), art = ['esc', 'enc', 'ilu'].filter(k => d[k]).length;
-  const res = Math.min(3, Math.min(2, Math.max(0, Math.round(numv(d.res)))) + (d.escl === 'hecho' ? 1 : 0));
+  // some editions lose craftsmen or resonances: a juvenile copy is not illuminated nor bound, an unbound book has no binder, and
+  // the cheap ones (del montón, juveniles, unbound) carry no resonant materials
+  const sinArt = { juvenil: ['enc', 'ilu'], sinenc: ['enc'] }[d.ed] || [], sinRes = ['monton', 'juvenil', 'sinenc'].includes(d.ed);
+  const com = numv(d.com), virt = numv(d.virt), art = ['esc', 'enc', 'ilu'].filter(k => d[k] && !sinArt.includes(k)).length;
+  const res = sinRes ? 0 : Math.min(3, Math.min(2, Math.max(0, Math.round(numv(d.res)))) + (d.escl === 'hecho' ? 1 : 0));
   const bajoMax = Math.max(0, com + virt + art + 3), bajo = d.tipo === 'Tractatus' ? 0 : Math.min(Math.max(0, numv(d.bajo)), bajoMax);
   const partes = [['Comunicación', com], ['base', 3], ['artesanos expertos', art], ['resonancias', res], ['Virtudes', virt], ['nivel más bajo', bajo]].filter(p => p[1] || p[0] === 'base');
-  let cal = partes.reduce((s, p) => s + p[1], 0), tope = null;
-  if (esArte(d.tema)) tope = d.tipo === 'Tractatus' ? 17 : 35 - numv(d.nivel);
-  if (tope != null && cal > tope) cal = tope;
-  return { cal: Math.max(0, cal), partes: partes, tope: tope, bajoMax: bajoMax };
+  const tope = esArte(d.tema) ? (d.tipo === 'Tractatus' ? 17 : 35 - numv(d.nivel)) : null;
+  return { cal: partes.reduce((s, p) => s + p[1], 0), partes: partes, tope: tope, bajoMax: bajoMax, sinRes: sinRes };
+}
+/* the editions of «Funciones Secundarias» («Alianzas», págs. 119–121): [key, label, modifier to the Quality, key of its text] */
+const EDICIONES = [['', 'Normal', 0], ['lujo', 'Edición de lujo (menos lo que se reduzca)', 0, 'lujo'], ['enjoyado', 'Libro enjoyado', 0, 'lujo'], ['epitome', 'Epítome (encantado como objeto)', 0, 'epitome'],
+  ['monton', 'Del montón (sin materiales resonantes)', 0, 'monton'], ['ejemplar', 'Ejemplar (−3)', -3, 'ejemplar'], ['blanda', 'Tapa blanda (−1)', -1, 'blanda'], ['holografo', 'Hológrafo', 0, 'holografo'],
+  ['gigante', 'Códice gigante', 0, 'gigante'], ['congregacional', 'Congregacional', 0, 'gigante'], ['juvenil', 'Copia juvenil (−3)', -3, 'juvenil'], ['palimpsesto', 'Palimpsesto (−3)', -3, 'palimpsesto'],
+  ['sinenc', 'Sin encuadernar (sin resonancias)', 0, 'sinenc']];
+/* the Quality of a book: the text's (cal0, or the one of the extended rules) with the edition's modifier, and the extended rules'
+   effective maximum. {cal, base, mods: [[text, value]], q (the extended rules' parts, or null)} */
+function calidadDe(d) {
+  const q = d.ext ? calidadExt(d) : null;
+  const base = q ? q.cal : Math.round(numv(d.cal0 != null && d.cal0 !== '' ? d.cal0 : d.calidad));
+  const mods = [], e = EDICIONES.find(x => x[0] === (d.ed || ''));
+  if (e && e[2]) mods.push([e[1].replace(/ \(.*\)$/, ''), e[2]]);
+  if (d.ed === 'lujo' && numv(d.lujo) > 0) mods.push(['edición de lujo', -Math.round(numv(d.lujo))]);
+  let cal = base + mods.reduce((s, m) => s + m[1], 0);
+  if (q && q.tope != null && cal > q.tope) cal = q.tope;
+  return { cal: Math.max(0, cal), base: base, mods: mods, q: q };
 }
 /* enlightening a book («Alianzas», pág. 118): 12 / the aura's strength years in a magical aura; {anios, fin} (null with no aura) */
 function esclarecer(d) {
@@ -84,15 +102,26 @@ function libroCampos(d, onChange) {
   const exc = h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: d.excepcional ? true : null, onchange: ev => { if (ev.target.checked) d.excepcional = true; else delete d.excepcional; ch(); } }),
     h('span', { text: 'Volumen Excepcional: la mejor summa nunca escrita de un Arte (Ventaja de la alianza; Nivel + Calidad 35, Calidad 25 y Nivel 20 como mucho)' })]);
   // the extended rules: the quality is worked out from its parts and the field shows it
-  const calidad = inp(d.calidad, v => { d.calidad = v; ch(); }, { type: 'number', min: '1', inputmode: 'numeric', 'aria-label': 'Calidad' });
-  const extBox = h('div', { class: 'lib-ext' }), extTxt = h('p', { class: 'fh', 'aria-live': 'polite' });
+  if (d.cal0 == null || d.cal0 === '') d.cal0 = d.calidad;
+  const calidad = inp(d.cal0, v => { d.cal0 = v; recalc(); ch(); }, { type: 'number', min: '1', inputmode: 'numeric', 'aria-label': 'Calidad' });
+  const extBox = h('div', { class: 'lib-ext' }), extTxt = h('p', { class: 'fh', 'aria-live': 'polite' }), calTxt = h('p', { class: 'fh', 'aria-live': 'polite' });
   const recalc = () => {
-    if (!d.ext) { calidad.disabled = false; return; }
-    const q = calidadExt(d);
-    d.calidad = q.cal; calidad.value = String(q.cal); calidad.disabled = true;
+    const r = calidadDe(d), q = r.q;
+    d.calidad = r.cal;
+    calTxt.textContent = r.mods.length || (q && q.tope != null && r.base + r.mods.reduce((s, m) => s + m[1], 0) > q.tope) ? 'Calidad efectiva ' + r.cal + ' = ' + r.base + r.mods.map(m => (m[1] < 0 ? ' − ' : ' + ') + Math.abs(m[1]) + ' (' + m[0] + ')').join('') + (q && q.tope != null ? ', como mucho ' + q.tope : '') + '.' : '';
+    if (!q) { calidad.disabled = false; return; }
+    d.cal0 = q.cal; calidad.value = String(q.cal); calidad.disabled = true;
     extTxt.textContent = 'Calidad ' + q.cal + ' = ' + q.partes.map(p => p[0] + ' ' + p[1]).join(' + ') + (q.tope != null ? ' (como mucho ' + q.tope + (d.tipo === 'Tractatus' ? ', la de un tractatus de un Arte' : ' = 35 − Nivel, la de una summa de un Arte') + ')' : '') + '.'
-      + (d.tipo === 'Tractatus' ? '' : ' El bono por un nivel más bajo llega a ' + q.bajoMax + ' como mucho.');
+      + (d.tipo === 'Tractatus' ? '' : ' El bono por un nivel más bajo llega a ' + q.bajoMax + ' como mucho.') + (q.sinRes ? ' Esta edición no lleva materiales resonantes.' : '');
   };
+  // the edition, with the book's text
+  const edTxt = h('div'), lujoF = field('Calidad que se reduce', inp(d.lujo == null ? '' : d.lujo, v => { d.lujo = v; recalc(); ch(); }, { type: 'number', min: '0', inputmode: 'numeric', 'aria-label': 'Calidad que se reduce' }), 'Hasta (Profesión: Escriba + Encuadernador + Iluminador) / 2');
+  const drawEd = () => {
+    const e = EDICIONES.find(x => x[0] === (d.ed || ''));
+    lujoF.hidden = d.ed !== 'lujo';
+    edTxt.replaceChildren(...(e && e[3] ? [h('details', {}, [h('summary', { text: e[1].replace(/ \(.*\)$/, '') + ' («Alianzas», págs. 119–121)' })].concat(EDICIONES_TXT[e[3]].map(t => h('p', { class: 'fh', text: t }))))] : []));
+  };
+  const edRow = h('div', { class: 'fld-row tri' }, [field('Edición', sel(EDICIONES.map(x => [x[0], x[1]]), d.ed || '', v => { if (v) d.ed = v; else delete d.ed; drawEd(); recalc(); ch(); })), lujoF]);
   const num = (k, lab, nota) => field(lab, inp(d[k] == null ? '' : d[k], v => { d[k] = v; recalc(); ch(); }, { type: 'number', inputmode: 'numeric', step: '1', 'aria-label': lab }), nota);
   const chk = (k, lab) => h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: d[k] ? true : null, onchange: ev => { if (ev.target.checked) d[k] = true; else delete d[k]; recalc(); ch(); } }), h('span', { text: lab })]);
   const esclBox = h('p', { class: 'note' });
@@ -131,18 +160,18 @@ function libroCampos(d, onChange) {
     h('div', { class: 'fld-row tri' }, [field('Calidad', calidad),
       field('Autor', inp(d.autor, v => { d.autor = v; ch(); }, { placeholder: 'Quién lo escribió' })),
       field('Idioma', inp(d.idioma, v => { d.idioma = v; ch(); }, { list: datalist('dl-lib-idioma', IDIOMAS), autocomplete: 'off' }))]),
-    ext, extBox,
+    calTxt, edRow, edTxt, ext, extBox,
     field('Nota', inp(d.nota, v => { d.nota = v; ch(); }, { placeholder: 'De dónde viene, en qué estado está…' }))];
   nivel.addEventListener('input', () => recalc());
   body.push(exc);
-  showNivel(); drawExt();
+  showNivel(); drawEd(); drawExt(); recalc();
   return body;
 }
 const libroVacio = () => ({ n: '', tipo: 'Summa', tema: '', nivel: '', calidad: '', autor: '', idioma: 'Latín', nota: '' });
 /* the clean document of a book, or { error } */
 function libroDoc(d) {
   const tema = String(d.tema || '').trim(), n = String(d.n || '').trim() || (d.tipo === 'Tractatus' ? 'Tractatus' : 'Summa') + ' de ' + tema;
-  const out = { n: n, tipo: d.tipo === 'Tractatus' ? 'Tractatus' : 'Summa', tema: artOf(tema) || tema, calidad: Math.round(numv(d.calidad)), autor: String(d.autor || '').trim(),
+  const out = { n: n, tipo: d.tipo === 'Tractatus' ? 'Tractatus' : 'Summa', tema: artOf(tema) || tema, calidad: Math.round(numv(d.cal0 != null && d.cal0 !== '' ? d.cal0 : d.calidad)), autor: String(d.autor || '').trim(),
     idioma: String(d.idioma || '').trim() || 'Latín', nota: String(d.nota || '').trim() };
   if (out.tipo === 'Summa') out.nivel = Math.round(numv(d.nivel));
   if (out.tipo === 'Summa' && d.excepcional) out.excepcional = true;
@@ -155,9 +184,14 @@ function libroDoc(d) {
     if (d.escl === 'curso' || d.escl === 'hecho') out.escl = d.escl;
     if (out.escl !== 'curso') delete out.esclA;
     const q = calidadExt(Object.assign({}, out));
-    out.calidad = q.cal;
     if (out.bajo > q.bajoMax) out.bajo = q.bajoMax;
   }
+  if (EDICIONES.some(x => x[0] && x[0] === d.ed)) out.ed = d.ed;
+  if (out.ed === 'lujo' && Math.round(numv(d.lujo)) > 0) out.lujo = Math.round(numv(d.lujo));
+  // calidad is the effective Quality (the one studied and paid for); cal0 the text's, when they differ
+  const r = calidadDe(Object.assign({}, out, { cal0: out.calidad }));
+  if (r.cal !== r.base || out.ext) out.cal0 = r.base;
+  out.calidad = r.cal;
   const p = libroProblemas(out);
   return p.length ? { error: p[0] } : out;
 }
@@ -211,8 +245,8 @@ function viewLibros() {
     const tb = h('tbody');
     L.forEach(x => tb.appendChild(h('tr', { 'data-k': 'li.' + x._id }, [
       h('td', null, [h('b', { text: x.n }), x.nota ? h('div', { class: 'note', text: x.nota }) : null]),
-      h('td', { text: x.tipo || '' }), h('td', { text: x.tema || '' }), h('td', { class: 'num', text: x.tipo === 'Tractatus' ? '—' : String(x.nivel || '') }),
-      h('td', { class: 'num', text: String(x.calidad || '') }), h('td', { text: [x.autor, x.idioma].filter(Boolean).join(' · ') }), h('td', { class: 'num', text: String(libroPts(x)) }),
+      h('td', { text: [x.tipo || '', x.ed ? (EDICIONES.find(e => e[0] === x.ed) || ['', ''])[1].replace(/ \(.*\)$/, '').toLowerCase() : ''].filter(Boolean).join(' · ') }), h('td', { text: x.tema || '' }), h('td', { class: 'num', text: x.tipo === 'Tractatus' ? '—' : String(x.nivel || '') }),
+      h('td', { class: 'num', text: String(x.calidad || '') + (x.cal0 != null && x.cal0 !== x.calidad ? ' (texto ' + x.cal0 + ')' : '') }), h('td', { text: [x.autor, x.idioma].filter(Boolean).join(' · ') }), h('td', { class: 'num', text: String(libroPts(x)) }),
       canWrite() ? h('td', { class: 'act' }, h('button', { type: 'button', class: 'lnk', onclick: () => openLibroEditor(x._id) }, 'Editar')) : null])));
     content.appendChild(h('div', { class: 'tw' }, h('table', { class: 'mini' }, [
       h('thead', null, h('tr', null, ['Libro', 'Tipo', 'Tema', 'Nivel', 'Calidad', 'Autor e idioma', 'Puntos'].concat(canWrite() ? [''] : []).map(t => h('th', { scope: 'col', text: t })))), tb])));
@@ -221,4 +255,4 @@ function viewLibros() {
   page.appendChild(content);
 }
 
-export { calidadExt, crearLibro, IDIOMAS, libroCampos, libroDoc, libroLabel, libroPts, libroProblemas, libros, libroVacio, openLibroEditor, viewLibros };
+export { calidadDe, calidadExt, crearLibro, EDICIONES, IDIOMAS, libroCampos, libroDoc, libroLabel, libroPts, libroProblemas, libros, libroVacio, openLibroEditor, viewLibros };
