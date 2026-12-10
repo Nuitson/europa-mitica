@@ -14,6 +14,7 @@ import { ANIMALES, CRIATURAS, REINOS_LIB, REINO_TXT } from './bestiariodatos.js'
 import { MAGIA, MAGIA_LIBRO, MAGIA_SECS } from './bestiariomagia.js';
 import { FEERICO, FEERICO_LIBRO, FEERICO_SECS } from './bestiariofeerico.js';
 import { DIVINO, DIVINO_LIBRO, DIVINO_SECS } from './bestiariodivino.js';
+import { INFERNAL, INFERNAL_LIBRO, INFERNAL_SECS } from './bestiarioinfernal.js';
 
 const nota = t => h('p', { class: 'fh', text: t });
 const notas = l => l.map(nota);
@@ -28,10 +29,10 @@ const num = (label, val, on, attrs) => h('label', { class: 'fh' }, [label + ' ',
 const dato = v => (v == null || v === 'n/a' ? 'n/a' : /^[-+−]?\d+$/.test(String(v).trim()) ? sgn(numv(v)) : String(v));
 const costeTxt = c => { const t = String(c == null ? '' : c).trim(), n = numv(t); return n || !t || t === '0' ? n + (n === 1 ? ' punto' : ' puntos') : /variable/i.test(t) ? 'coste variable' : t + ' puntos'; };
 /* «Poder Mágico 22 (Animal)», or none (the animals touched by Warping) */
-const POD_NOM = { magica: 'Mágico', feerica: 'Feérico', divina: 'Divino' };
+const POD_NOM = { magica: 'Mágico', feerica: 'Feérico', divina: 'Divino', infernal: 'Infernal' };
 const poderTxt = e => (e.c.poder ? 'Poder ' + POD_NOM[e.reino] + ' ' + e.c.poder + (e.c.forma ? ' (' + e.c.forma + ')' : '') : 'Sin Poder ' + POD_NOM[e.reino]);
 /* the books of «Reinos de Poder» whose sheets are in the Bestiary */
-const LIBRO_DE = e => (e.id.startsWith('rpf-') ? '«Reinos de Poder: Feérico»' : e.id.startsWith('rpd-') ? '«Realms of Power: The Divine»' : '«Reinos de Poder: La Magia»');
+const LIBRO_DE = e => (e.id.startsWith('rpf-') ? '«Reinos de Poder: Feérico»' : e.id.startsWith('rpd-') ? '«Realms of Power: The Divine»' : e.id.startsWith('rpi-') ? '«Realms of Power: The Infernal»' : '«Reinos de Poder: La Magia»');
 const carTxt = (car, animal) => CHARS.map(k => (k === 'Inteligencia' && animal ? 'Ast' : ABR[k]) + ' ' + sgn(numv((car || {})[k]))).join(', ');
 const ataqueTxt = a => a.n + ': Ini ' + dato(a.ini) + ', Ataq ' + dato(a.ata) + ', Def ' + dato(a.def) + ', Daño ' + dato(a.dan);
 
@@ -82,7 +83,7 @@ function viewBestiario(k) {
     h('p', { class: 'doc-blurb', text: 'Las criaturas del libro básico (cap. XIII) y de «Reinos de Poder», por reinos. Las que no tienen Poder están en «El reino mundano», con los animales. Cada ficha se añade a la saga como Criatura o, si eres el máster, como PNJ.' }),
     h('details', { class: 'cr-card' }, [h('summary', null, h('b', { text: 'Introducción del capítulo XIII' })), ...notas(G.LIBRO.intro)]),
     reinos, h('p', { class: 'fh', text: 'Herramientas para crear y cambiar criaturas:' }), utiles, area,
-    h('p', { class: 'fh', text: 'Texto de «Ars Magica» 5.ª edición, cap. XIII «Bestiario» (Atlas Games; edición española de Holocubierta), de ' + MAGIA_LIBRO + ', de ' + FEERICO_LIBRO + ' y de ' + DIVINO_LIBRO + '.' }));
+    h('p', { class: 'fh', text: 'Texto de «Ars Magica» 5.ª edición, cap. XIII «Bestiario» (Atlas Games; edición española de Holocubierta), de ' + MAGIA_LIBRO + ', de ' + FEERICO_LIBRO + ', de ' + DIVINO_LIBRO + ' y de ' + INFERNAL_LIBRO + '.' }));
   show(PAN.some(p => p[0] === k) ? k : 'magico', true);
 }
 
@@ -100,6 +101,7 @@ function plantillaCriatura(elegido, sustituye, filtro) {
   if (!filtro || filtro === 'magica') body.push(h('h4', { text: 'De «Reinos de Poder: La Magia»' }), h('div', { class: 'actions' }, MAGIA.map(e => boton(e, poderTxt(e) + ' · p. ' + e.pag))));
   if (!filtro || filtro === 'feerica') body.push(h('h4', { text: 'De «Reinos de Poder: Feérico»' }), h('div', { class: 'actions' }, FEERICO.map(e => boton(e, poderTxt(e) + ' · p. ' + e.pag))));
   if (!filtro || filtro === 'divina') body.push(h('h4', { text: 'De «Realms of Power: The Divine»' }), h('div', { class: 'actions' }, DIVINO.map(e => boton(e, poderTxt(e) + ' · p. ' + e.pag))));
+  if (!filtro || filtro === 'infernal') body.push(h('h4', { text: 'De «Realms of Power: The Infernal»' }), h('div', { class: 'actions' }, INFERNAL.map(e => boton(e, poderTxt(e) + ' · p. ' + e.pag))));
   if (!filtro || filtro === 'animal') body.push(h('h4', { text: 'Bestias' }), h('div', { class: 'actions' }, ANIMALES.map(e => boton(e, e.lat + ' · Tamaño ' + sgn(e.tam)))));
   const close = openModal('Empezar desde una plantilla', body, [h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
 }
@@ -145,7 +147,7 @@ function tarjeta(e, ctx, resumen) {
 }
 
 /* =================================================================== the realms */
-const LIBROS = [['«Reinos de Poder: La Magia»', MAGIA, MAGIA_SECS], ['«Reinos de Poder: Feérico»', FEERICO, FEERICO_SECS], ['«Realms of Power: The Divine»', DIVINO, DIVINO_SECS]];
+const LIBROS = [['«Reinos de Poder: La Magia»', MAGIA, MAGIA_SECS], ['«Reinos de Poder: Feérico»', FEERICO, FEERICO_SECS], ['«Realms of Power: The Divine»', DIVINO, DIVINO_SECS], ['«Realms of Power: The Infernal»', INFERNAL, INFERNAL_SECS]];
 const conPoder = e => numv(e.c.poder) > 0;
 /* a book's sheets, by its sections */
 function deLibro(root, ctx, titulo, l, SECS, resumen) {
@@ -266,11 +268,11 @@ function pCrear(ctx) {
 function pTamano(ctx) {
   const root = h('div'), out = h('div', { 'aria-live': 'polite' });
   const entradas = () => {
-    const l = ANIMALES.concat(CRIATURAS).map(e => [e.id, e.nombre + (e.lat ? ' (' + e.lat + ')' : ' · libro')]).concat(MAGIA.map(e => [e.id, e.nombre + ' · La Magia']), FEERICO.map(e => [e.id, e.nombre + ' · Feérico']), DIVINO.map(e => [e.id, e.nombre + ' · Divino']));
+    const l = ANIMALES.concat(CRIATURAS).map(e => [e.id, e.nombre + (e.lat ? ' (' + e.lat + ')' : ' · libro')]).concat(MAGIA.map(e => [e.id, e.nombre + ' · La Magia']), FEERICO.map(e => [e.id, e.nombre + ' · Feérico']), DIVINO.map(e => [e.id, e.nombre + ' · Divino']), INFERNAL.map(e => [e.id, e.nombre + ' · Infernal']));
     Object.keys(S.pj).filter(id => S.pj[id].tipo === 'Criatura').forEach(id => l.push(['saga-' + id, S.pj[id].nombre + ' · en la saga']));
     return l;
   };
-  const busca = id => (id.startsWith('saga-') ? (S.pj[id.slice(5)] ? deSaga(id.slice(5)) : null) : ANIMALES.concat(CRIATURAS, MAGIA, FEERICO, DIVINO).find(e => e.id === id));
+  const busca = id => (id.startsWith('saga-') ? (S.pj[id.slice(5)] ? deSaga(id.slice(5)) : null) : ANIMALES.concat(CRIATURAS, MAGIA, FEERICO, DIVINO, INFERNAL).find(e => e.id === id));
   const st = { id: ANIMALES[0].id, delta: 0 };
   function dibuja() {
     const e = busca(st.id);
