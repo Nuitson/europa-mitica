@@ -17,6 +17,7 @@ import { DIVINO, DIVINO_LIBRO, DIVINO_SECS } from './bestiariodivino.js';
 import { INFERNAL, INFERNAL_LIBRO, INFERNAL_SECS } from './bestiarioinfernal.js';
 import { CULTOS, CULTOS_LIBRO, CULTOS_SECS, MAGOS, MAGOS_SECS } from './bestiariocultos.js';
 import { IBERIA, IBERIA_LIBRO, IBERIA_SECS, IBERIA_MAGOS } from './bestiarioiberia.js';
+import { HABITAT, HABITATS } from './bestiariohabitat.js';
 import { aBorrador } from './plantillas.js';
 import { TRIBUNALES } from '../tribunales.js';
 
@@ -174,9 +175,12 @@ function ventana(titulo, sub, det, botones) {
   let close = () => {};
   close = openModal(titulo, [h('p', { class: 'fh', text: sub }), det], botones(() => close()).concat(h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')));
 }
+/* where it lives (bestiariohabitat.js; only the sheets with Might have it) */
+const habitatDe = e => HABITAT[e.id] || [];
+const habitatTxt = e => habitatDe(e).map(k => HABITATS.find(x => x[0] === k)[1].replace(/:.*/, '')).join(', ');
 function tarjeta(e, ctx) {
-  const etiq = etiquetas(e);
-  return cartaBase(e.nombre, etiq, resumenDe(e), libroDe(e), () => ventana(e.nombre, etiq.join(' · ') + ' · ' + libroDe(e), detalle(e), cierra => {
+  const etiq = etiquetas(e), hab = habitatTxt(e);
+  return cartaBase(e.nombre, etiq, resumenDe(e), libroDe(e), () => ventana(e.nombre, etiq.join(' · ') + ' · ' + libroDe(e) + (hab ? ' · Hábitat: ' + hab : ''), detalle(e), cierra => {
     const boton = h('button', { type: 'button', class: 'btn', disabled: !ctx.can ? true : null }, 'Añadir a la saga');
     boton.addEventListener('click', async () => { boton.disabled = true; const r = await añade(e); boton.disabled = !ctx.can; if (r) boton.textContent = 'Añadida otra vez'; });
     return [boton, botonPnj(() => e, Object.assign({}, ctx, { cerrar: cierra }))];
@@ -233,11 +237,14 @@ function gruposReino(reino) {
   });
   return G;
 }
-/* a realm: its creatures with Might, from the core book and from the other books, with a button for each group */
+/* a realm: its creatures with Might, from the core book and from the other books, with a button for each group and a drop-down with
+   the habitats its sheets have */
 function pReino(reino, ctx) {
   const root = h('div'), lib = REINOS_LIB.find(r => r[0] === reino);
   if ((REINO_TXT[reino] || []).length) root.append(h('details', { class: 'cr-card' }, [h('summary', null, h('b', { text: (lib ? lib[1] : 'Este reino') + ' en el libro básico' })), ...notas(REINO_TXT[reino])]));
-  root.append(filtrable(gruposReino(reino), [], e => tarjeta(e, ctx)));
+  const grupos = gruposReino(reino), todas = grupos.reduce((a, g) => a.concat(g.l), []);
+  const habs = HABITATS.filter(([k]) => todas.some(e => habitatDe(e).includes(k)));
+  root.append(filtrable(grupos, [{ n: 'Hábitat', opts: habs, f: (e, v) => habitatDe(e).includes(v) }], e => tarjeta(e, ctx)));
   root.append(nota('Cada ficha se puede añadir a la saga como ficha de Criatura (y editarla después) o como PNJ: sale en la página de PNJ, sin publicar (solo la ve el máster hasta que la publique). La descripción de las de «Reinos de Poder» sigue en la página del libro que se indica.'));
   return finPanel(root, ctx);
 }
