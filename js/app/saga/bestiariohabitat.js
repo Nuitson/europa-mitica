@@ -55,4 +55,9 @@ export const HABITAT = {
   // «El Tribunal de Iberia»
   'tdi-cuelebre': ['subterraneo', 'aguas'], 'tdi-pataricos': ['montana', 'bosque'], 'tdi-serenas': ['aguas'], 'tdi-hashim': ['bosque', 'montana', 'cielo'],
   'tdi-nasnas': ['campo'], 'tdi-nuberu': ['cielo', 'montana'],
+  // «Alianzas» (habitantes de la alianza)
+  'perro-virtuoso': ['poblado'], 'gato-familiar': ['poblado'], 'guardian-espectral-alianzas': ['poblado'],
+  // «Casas de Hermes: Castas» (Casa Tremere)
+  'htl-legionario': ['campo'], 'htl-catafracto': ['campo'], 'htl-veela': ['subterraneo'], 'htl-moro': ['campo'], 'htl-lobo-blanco': ['bosque', 'montana'],
+  'htl-buho-halcon': ['cielo'],
 };
