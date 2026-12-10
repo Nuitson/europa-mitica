@@ -1,4 +1,4 @@
-/* Tradiciones de Iberia: la página (#tradiciones, #tradiciones--<id>) con las tradiciones mágicas no herméticas de «El Tribunal
+/* Magia de Iberia: la página (#tradiciones, #tradiciones--<id>) con las tradiciones mágicas no herméticas de «El Tribunal
    de Iberia» (cap. «Tradiciones no herméticas», pp. 275-303): una pestaña por tradición (los distaurnanja, los hechiceros astrales
    de Córdoba, los riadiines, los tiryāqi, los saḥirs y los yinn, los tempestiarios), con su texto entero, sus tablas y una
    calculadora de sus tiradas. El texto está en data/tradiciones.json (lo hace herramientas/tradiciones_iberia.py); las mansiones
@@ -213,20 +213,20 @@ const CALC = {
 
 function viewTradiciones(k) {
   page.innerHTML = '';
-  document.title = 'Tradiciones de Iberia — Europa Mítica';
+  document.title = 'Magia de Iberia — Europa Mítica';
   const area = h('div', { class: 'mg-panel', style: 'margin-top:14px' });
-  page.append(h('h1', { class: 'doc-title', text: 'Tradiciones de Iberia' }),
-    h('p', { class: 'doc-blurb', text: 'Las tradiciones mágicas no herméticas de «El Tribunal de Iberia», cada una con su texto, sus tablas y una calculadora de sus tiradas.' }), area);
+  page.append(h('h1', { class: 'doc-title', text: 'Magia de Iberia' }),
+    h('p', { class: 'doc-blurb', text: 'Las tradiciones mágicas no herméticas de «El Tribunal de Iberia», cada una con su texto, sus tablas y una calculadora de sus tiradas, y sus lugares de poder (el templo púnico de Sancti Petri y el túmulo de Zalamea).' }), area);
   area.appendChild(h('p', { class: 'note', text: 'Cargando…' }));
   return cargar().then(({ T, I }) => {
     const L = T.trad;
-    const grupo = h('div', { class: 'cg-tools', role: 'group', 'aria-label': 'Tradiciones' }, L.map(t => h('button', { type: 'button', class: 'seg', 'data-k': t.id, onclick: () => show(t.id) }, t.n)));
+    const grupo = h('div', { class: 'cg-tools', role: 'group', 'aria-label': 'Tradiciones y lugares de poder' }, L.map(t => h('button', { type: 'button', class: 'seg', 'data-k': t.id, onclick: () => show(t.id) }, t.n)));
     const panel = h('div');
     const show = (id, inicio) => {
       const t = L.find(x => x.id === id) || L[0];
       grupo.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === t.id ? 'true' : 'false'));
       panel.replaceChildren(h('h2', { class: 'm-h', text: t.n }), h('p', { class: 'fh', text: 'El Tribunal de Iberia, pp. ' + t.pags.replace('-', '–') + '.' }),
-        h('details', { class: 'cr-card', open: true }, [h('summary', null, h('b', { text: 'Calculadora' })), ...(CALC[t.id] ? CALC[t.id](I) : [])]),
+        CALC[t.id] ? h('details', { class: 'cr-card', open: true }, [h('summary', null, h('b', { text: 'Calculadora' })), ...CALC[t.id](I)]) : null,
         ...texto(t, I));
       if (!inicio) history.replaceState(null, '', '#tradiciones--' + t.id);
     };

@@ -88,12 +88,12 @@ function bestiarioCard() {
     h('div', { class: 'dm', text: 'Una pestaña por reino' })]));
 }
 
-/* the magical traditions of «El Tribunal de Iberia» (saga/tradiciones.js) */
+/* the magical traditions and places of power of «El Tribunal de Iberia» (saga/tradiciones.js) */
 function tradicionesCard() {
   return h('a', { class: 'dcard', href: '#tradiciones' }, h('div', { class: 'in' }, [
-    h('div', { class: 'dt1', text: 'Tradiciones de Iberia' }),
-    h('div', { class: 'db', text: 'Las tradiciones mágicas no herméticas de «El Tribunal de Iberia»: los distaurnanja, los hechiceros astrales de Córdoba, los riadiines, los tiryāqi, los saḥirs y los yinn, y los tempestiarios, con su texto, sus tablas y calculadoras de sus tiradas.' }),
-    h('div', { class: 'dm', text: 'Una pestaña por tradición' })]));
+    h('div', { class: 'dt1', text: 'Magia de Iberia' }),
+    h('div', { class: 'db', text: 'Las tradiciones mágicas no herméticas de «El Tribunal de Iberia»: los distaurnanja, los hechiceros astrales de Córdoba, los riadiines, los tiryāqi, los saḥirs y los yinn, y los tempestiarios, con su texto, sus tablas y calculadoras de sus tiradas; y sus lugares de poder, Sancti Petri y Zalamea.' }),
+    h('div', { class: 'dm', text: 'Una pestaña por tradición y otra de lugares de poder' })]));
 }
 
 /* the cards of one folder of the tree (its documents and those of its subfolders) */

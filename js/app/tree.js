@@ -37,11 +37,11 @@ const PATA = '<svg viewBox="0 0 16 16" fill="currentColor"><ellipse cx="3.6" cy=
 function bestiarioLi() {
   return h('li', null, h('a', { class: 't-doc', href: '#bestiario', html: PATA + '<span>Bestiario del libro</span>' }));
 }
-/* the magical traditions of «El Tribunal de Iberia» (saga/tradiciones.js): a page too, #tradiciones (#tradiciones--<tradition>) */
+/* the magical traditions and places of power of «El Tribunal de Iberia» (saga/tradiciones.js): a page too, #tradiciones (#tradiciones--<tradition>) */
 const abreTradiciones = k => import('./saga/tradiciones.js').then(m => m.viewTradiciones(k));
 const ESTRELLA = '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.6 4.4L14 6l-3.5 2.9L11.6 14 8 11.3 4.4 14l1.1-5.1L2 6l4.4-.6z"/></svg>';
 function tradicionesLi() {
-  return h('li', null, h('a', { class: 't-doc', href: '#tradiciones', html: ESTRELLA + '<span>Tradiciones de Iberia</span>' }));
+  return h('li', null, h('a', { class: 't-doc', href: '#tradiciones', html: ESTRELLA + '<span>Magia de Iberia</span>' }));
 }
 
 /* the shared aids (game aids…); the saga's own folder goes in its sections (saga/home.js) */

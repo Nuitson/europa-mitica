@@ -15,7 +15,7 @@ import json, os, re, subprocess
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PDF = os.path.join(RAIZ, 'libros', 'es', 'tdi.pdf')
 SALIDA = os.path.join(RAIZ, 'data', 'tradiciones.json')
-PRIMERA, ULTIMA = 276, 304   # páginas del PDF (la impresa es una menos)
+PRIMERA, ULTIMA = 276, 316   # páginas del PDF (la impresa es una menos): las tradiciones (pp. 275-303) y los lugares de poder (pp. 311-314)
 LETRAS = [('sa irs', 'saḥirs'), ('Sa irs', 'Saḥirs'), ('sa ir', 'saḥir'), ('saḤir', 'saḥir'), ('saḤirs', 'saḥirs'), ('al-Ma s ', 'al-Maŷūs '), ('número de yinn que', 'número de yinnī que'), ('los yinn con los', 'los yinnī con los')]
 
 # id, nombre y los trozos de cada una, en orden de lectura: (principio del primer bloque, principio del último), inclusive
@@ -28,6 +28,7 @@ TRADICIONES = [
     ('sahirs', 'Los saḥirs y los yinn', [('En este epígrafe se describen', 'Como la magia hermética carece'), ('Los saḥirs en la saga', 'Llevar un personaje saḥir')]),
     ('tempestiarios', 'Los tempestiarios', [('Puntos clave', 'La llegada de la Orden de Hermes supuso'), ('Durante mucho tiempo, los tempestiarios', 'Invocar una tormenta también'),
                                             ('como desea el tempestiario', '12: Rayo.'), ('Ideas para relatos', 'el resurgir de los tempestiarios')]),
+    ('lugares', 'Lugares de poder', [('em ipsus iliquas', 'El idioma combina un sistema')])
 ]
 INTRO = 'En este apartado encontrarás'   # la entradilla del capítulo
 # títulos de recuadro que el PDF pone detrás de su texto: (tradición, título, delante del bloque que empieza por)
@@ -42,7 +43,7 @@ UNE_TITULOS = [('El linaje superviviente y la Ordo', 'Miscellanea')]
 EN_MEDIO = [('Invocar un yinnī', 'h'), ('Relaciones con los saḥirs no herméticos', 'h'), ('La ira de Suleimán sobre el yinnī traidor', 'c')]
 C_TITULOS = {'Esponja revigorizante', 'Cataplasma de agrimonia', 'Mitridato', 'Teriaca universal'}
 # bloques que sobran (títulos de columnas de tabla, el de una tabla que se escribe a mano)
-QUITA = {'Conjuro', 'Técnica', 'Conjuros', 'Modificadores a la negociación', 'Disposición Modificador', 'Resultado Bono', 'Mansión de la Luna'}
+QUITA = {'XI. Lugares de poder', 'Conjuro', 'Técnica', 'Conjuros', 'Modificadores a la negociación', 'Disposición Modificador', 'Resultado Bono', 'Mansión de la Luna'}
 # tablas a mano: el bloque que empieza así se cambia por la tabla («mansiones» y «conjuros» salen de data/iberia.json)
 TABLAS = {
     'Mansión Zodiaco Mansión Zodiaco': 'mansiones',
@@ -70,7 +71,7 @@ UNA_VEZ = {'El ñuberu'}   # títulos repetidos (el de la ficha del ñuberu, que
 # detrás de este bloque, una nota
 NOTAS = {'Aunque el ñuberu que se describe aquí': 'La ficha del ñuberu está entera en el Bestiario (Ayudas de juego), en la pestaña «El reino mágico», con «Añadir como PNJ».'}
 # títulos de «Ideas para relatos» (lo que sigue a «Ideas para relatos:»)
-IDEAS = ['la maldición de la sorgina', 'non statu quo', 'al-Maŷūs', 'el resurgir de los tempestiarios']
+IDEAS = ['la maldición de la sorgina', 'non statu quo', 'al-Maŷūs', 'el resurgir de los tempestiarios', 'una puerta a cualquier lugar', 'las tablillas del ritual']
 SUBTITULOS = re.compile(r'(Bono del guion|Nivel de la Carta|Detalle:|Nivel \d+$|Potencia:)')
 CONJURO = re.compile(r'[A-ZÁÉÍÓÚÑ][^.()]{2,130}\((?:Cr|In|Mu|Pe|Re)(?:An|Aq|Au|Co|He|Ig|Im|Me|Te|Vi)(?:\[[A-Za-z]+\])? \d+\)')
 NOTA_PIE = re.compile(r'(?:[IVX]{1,3}|\d{1,2}) (?:Fragmento de|De Ibn)')
@@ -253,6 +254,61 @@ def a_json(bl):
     return res
 
 
+def lugares(B):
+    """el capítulo «Lugares de poder», que el PDF deja revuelto: la entradilla (con texto de relleno delante), el título partido de
+    Sancti Petri, los dos efectos de vis, el recuadro «Tarteso» dentro de un párrafo de Zalamea y la segunda parte de una idea"""
+    out = []
+    for b in B:
+        x = b.get('p')
+        if isinstance(x, str) and x.startswith('em ipsus') and 'beria es un Tribunal' in x:
+            b = dict(b, p='I' + x[x.index('beria es un Tribunal'):])
+        elif isinstance(x, str) and x.startswith('El templo púnico del islote de Sancti Petri '):
+            out.append({'h': 'El templo púnico del islote de Sancti Petri', 'pag': b['pag']}); b = dict(b, p=x[len('El templo púnico del islote de Sancti Petri '):])
+        elif b.get('h') == 'El templo púnico del':
+            continue
+        elif isinstance(x, str) and x.startswith('islote de Sancti Petri '):
+            out.append({'h': 'El templo púnico del islote de Sancti Petri', 'pag': b['pag']}); b = dict(b, p=x[len('islote de Sancti Petri '):])
+        out.append(b)
+    B, out = out, []
+    k = 0
+    while k < len(B):
+        b = B[k]
+        # un efecto: su nombre, «ReTe 10», «Penetración 0» y «A: …, D: …, O: … texto»
+        if b.get('h') and k + 3 < len(B) and re.fullmatch(r'(?:Cr|In|Mu|Pe|Re)(?:An|Aq|Au|Co|He|Ig|Im|Me|Te|Vi) \d+', B[k + 1].get('h') or '') and re.fullmatch(r'Penetración \d+', B[k + 2].get('h') or ''):
+            m = re.match(r'(A: [^,]+, D: [^,]+, O: \S+) (.*)$', B[k + 3].get('p') or '')
+            out.append({'c': b['h'] + ' (' + B[k + 1]['h'] + ')', 'pag': b['pag']})
+            out.append({'p': B[k + 2]['h'] + ' · ' + (m.group(1) if m else ''), 'pag': b['pag']})
+            if m: out.append({'p': m.group(2), 'pag': b['pag']})
+            k += 4; continue
+        out.append(b); k += 1
+    B, out = out, []
+    nota4 = nota5 = cita = None
+    for b in B:
+        x = b.get('p')
+        if isinstance(x, str) and ' […] Cuando llegaron a Tarteso' in x:
+            antes, resto = x.split(' […] Cuando llegaron a Tarteso', 1)
+            cita, caja = resto.split('.V ', 1)
+            cita = '[…] Cuando llegaron a Tarteso' + cita + '.'
+            out.append(dict(b, p=antes)); out.append({'caja': 'Tarteso', 'p': [caja], 'pag': b['pag']}); continue
+        if isinstance(x, str) and out and out[-1].get('caja') == 'Tarteso' and (x.startswith('Sin embargo, Tarteso') or x.startswith('Poco antes de exhalar')):
+            out[-1]['p'].append(x); continue
+        if b.get('h') == 'TartesoIV': continue
+        if isinstance(x, str) and x.startswith('IV El nombre de Tarteso'):
+            nota4, nota5 = x[3:].split(' V ', 1); continue
+        if isinstance(x, str) and x.startswith('atraviesa toda la zona'):
+            prev = next(o for o in reversed(out) if isinstance(o.get('p'), str) and o['p'].endswith('detectará una vena de agua que'))
+            prev['p'] += ' ' + x; continue
+        if isinstance(x, str) and x.startswith('El idioma combina') and out and out[-1].get('caja'):
+            out[-1]['p'].append(x); continue
+        out.append(b)
+    caja = next(o for o in out if o.get('caja') == 'Tarteso')
+    if cita: caja['p'].insert(0, cita + ' (' + (nota5 or '').rstrip('.') + ')')
+    if nota4: caja['p'].append('Nota: ' + nota4)
+    # el recuadro, después del párrafo en que estaba
+    i = out.index(caja); out.pop(i); j = next(k for k in range(i, len(out)) if out[k].get('h') == 'Fuentes de vis'); out.insert(j, caja)
+    return out
+
+
 def main():
     G = arreglos(texto())
     intro = next(b[2] for b in G if INTRO in b[2])
@@ -288,8 +344,10 @@ def main():
             k = next((i for i, x in enumerate(bl) if x[2].startswith(src)), None)
             k2 = next((i for i, x in enumerate(bl) if x[2].startswith(dst)), None)
             if k is not None and k2 is not None: bl[k2][2] += ' ' + bl.pop(k)[2]
-        datos.append({'id': tid, 'n': nombre, 'pags': '%d-%d' % (min(b[0] for b in bl), max(b[0] for b in bl)), 'bloques': a_json(bl)})
-    D = {'v': 1, 'fuente': 'El Tribunal de Iberia, «Tradiciones no herméticas», pp. 275-303 (Holocubierta Ediciones), con licencia CC BY-SA 4.0.',
+        J = a_json(bl)
+        if tid == 'lugares': J = lugares(J)
+        datos.append({'id': tid, 'n': nombre, 'pags': '%d-%d' % (min(b[0] for b in bl), max(b[0] for b in bl)), 'bloques': J})
+    D = {'v': 1, 'fuente': 'El Tribunal de Iberia, «Tradiciones no herméticas», pp. 275-303, y «Lugares de poder», pp. 311-314 (Holocubierta Ediciones), con licencia CC BY-SA 4.0.',
          'intro': intro, 'trad': datos}
     with open(SALIDA, 'w', encoding='utf-8', newline='\n') as f:
         f.write(json.dumps(D, ensure_ascii=False, separators=(',', ':')) + '\n')
