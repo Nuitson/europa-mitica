@@ -9,7 +9,7 @@ import { ABIL_STD, S, SEASONS, tkey } from './state.js';
 import { confirmButton, datalist, dbWrite, field, inp, localDel, localPut, openModal, pjsSorted, sagaCrumbs, seasonPicker, sel, stamp, statusNote, toast } from './core.js';
 import { calc, canWrite, curSeason, entriesOf, habLevel, numv, pjCar, sagaAura, sgn } from './rules.js';
 import { estres } from './combate.js';
-import { CALIDAD_INTRO, COMPONENTES, EDICIONES_TXT, OBRAS_TXT, INVESTIGACION_TXT, OPUS_INTRO, OPUS_TXT, PRECIOS_TXT, REALIA_TXT, RESONANCIAS, TABLETAS, RESUMEN_BASICAS, RESUMEN_EXTENDIDAS } from './bibliotecalibro.js';
+import { ALTERNATIVAS_TXT, CALIDAD_INTRO, CONOCIMIENTO_TXT, COMPONENTES, EDICIONES_TXT, OBRAS_TXT, INVESTIGACION_TXT, OPUS_INTRO, OPUS_TXT, PRECIOS_TXT, REALIA_TXT, RESONANCIAS, TABLETAS, RESUMEN_BASICAS, RESUMEN_EXTENDIDAS } from './bibliotecalibro.js';
 import { openGenerarLibros } from './generadores.js';
 
 // a collection of realia and a lot of pictorial works («Alianzas», págs. 123 y 137–138) live in the library too
@@ -215,7 +215,12 @@ function libroCampos(d, onChange) {
   const esclA = field('Año en que se dejó en el aura', inp(d.esclA == null ? '' : d.esclA, v => { d.esclA = v; drawEscl(); ch(); }, { type: 'number', inputmode: 'numeric', 'aria-label': 'Año en que se dejó en el aura' }));
   const libroSolo = h('div');
   const temaF = field('Tema', inp(d.tema, v => { d.tema = v; recalc(); ch(); }, { list: datalist('dl-lib-tema', TEMAS()), autocomplete: 'off', placeholder: 'Vim, Latín, Teoría Mágica…' }));
-  const ext = h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: d.ext ? true : null, onchange: ev => { if (ev.target.checked) d.ext = true; else delete d.ext; drawExt(); recalc(); ch(); } }),
+  // an alternative to parchment: very resonant, and as if written by an expert scribe («Alianzas», pág. 138 del PDF)
+  const altDef = () => { if (!d.esc) d.esc = true; if (!numv(d.res)) d.res = 2; };
+  const altF = field('Soporte, si no es pergamino', inp(d.alt || '', v => { const nuevo = !String(d.alt || '').trim() && String(v).trim(); d.alt = v; if (nuevo && d.ext) { altDef(); drawExt(); } ch(); },
+    { placeholder: 'Un espejo que muestra caracteres escritos, tablillas de cera…', 'aria-label': 'Soporte' }), 'Se estudia como un libro; con las reglas extendidas propone escriba experto y materiales resonantes (+2)');
+  const altTxt = h('details', {}, [h('summary', { text: 'Alternativas a los libros («Alianzas», pág. 138)' })].concat(ALTERNATIVAS_TXT.map(t => h('p', { class: 'fh', text: t }))));
+  const ext = h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: d.ext ? true : null, onchange: ev => { if (ev.target.checked) { d.ext = true; if (String(d.alt || '').trim()) altDef(); } else delete d.ext; drawExt(); recalc(); ch(); } }),
     h('span', { text: 'Calcular la calidad con las reglas extendidas («Alianzas», págs. 118–120): autor, artesanos, resonancias y esclarecimiento' })]);
   // realia and pictorial works: their own fields, and none of a book's
   const realiaTxt = h('p', { class: 'note', 'aria-live': 'polite' });
@@ -258,7 +263,7 @@ function libroCampos(d, onChange) {
     field('Nota', inp(d.nota, v => { d.nota = v; ch(); }, { placeholder: 'De dónde viene, en qué estado está…' }))];
   nivel.addEventListener('input', () => recalc());
   body.push(exc);
-  libroSolo.append(opusSel, opusBox, calTxt, edRow, edTxt, obra, obraTxt, ext, extBox);
+  libroSolo.append(opusSel, opusBox, calTxt, edRow, edTxt, altF, altTxt, obra, obraTxt, ext, extBox);
   showNivel(); drawOpus(); drawEd(); drawExt(); recalc();
   return body;
 }
@@ -292,6 +297,7 @@ function libroDoc(d) {
     return p.length ? { error: p[0] } : o2;
   }
   if (d.obra) out.obra = true;
+  if (String(d.alt || '').trim()) out.alt = String(d.alt).trim();
   if (EDICIONES.some(x => x[0] && x[0] === d.ed)) out.ed = d.ed;
   const o = opusDe(Object.assign({}, d, { tipo: out.tipo }));
   if (o) out.opus = o[0];
@@ -471,6 +477,8 @@ function viewLibros() {
   page.appendChild(h('h1', { class: 'doc-title', text: 'Libros' }));
   document.title = 'Libros — Europa Mítica';
   page.appendChild(h('p', { class: 'doc-blurb', text: 'Las summae y los tractatus de la alianza. Los de la ficha de la alianza (Puntos de Construcción) salen de aquí, y los personajes los estudian en las estaciones.' }));
+  page.appendChild(h('details', { class: 'lib-con' }, [h('summary', { text: 'Bibliotecas de conocimiento: las que enseñan («Alianzas», pág. 139)' })].concat(CONOCIMIENTO_TXT.map(t => h('p', { class: 'fh', text: t })),
+    [h('p', { class: 'fh', text: 'En la web, quien enseña así (un fantasma, un espíritu, un familiar…) se apunta como un personaje o un PNJ y se estudia con él como «Enseñanza» en el reparto de PX de la estación.' })])));
   if (canWrite()) page.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn', onclick: () => openLibroEditor(null) }, 'Añadir un libro'),
     h('button', { type: 'button', class: 'btn ghost', onclick: () => openPrecioLibro() }, 'Precio de un libro'),
     h('button', { type: 'button', class: 'btn ghost', onclick: () => openInvestigacion() }, 'Investigar en la biblioteca'),
@@ -483,7 +491,7 @@ function viewLibros() {
     const tb = h('tbody');
     L.forEach(x => tb.appendChild(h('tr', { 'data-k': 'li.' + x._id }, [
       h('td', null, [h('b', { text: x.n }), x.nota ? h('div', { class: 'note', text: x.nota }) : null]),
-      h('td', { text: [(LIBRO_TIPOS.find(t => t[0] === x.tipo) || [0, x.tipo || ''])[1], x.obra ? 'Obra Maestra' : '', x.ed ? (EDICIONES.find(e => e[0] === x.ed) || ['', ''])[1].replace(/ \(.*\)$/, '').toLowerCase() : ''].filter(Boolean).join(' · ') }), h('td', { text: x.tema || '' }), h('td', { class: 'num', text: x.tipo !== 'Summa' && x.tipo !== 'Tableta' ? '—' : String(x.nivel || '') }),
+      h('td', { text: [(LIBRO_TIPOS.find(t => t[0] === x.tipo) || [0, x.tipo || ''])[1], x.obra ? 'Obra Maestra' : '', x.alt ? 'en ' + x.alt.charAt(0).toLowerCase() + x.alt.slice(1) : '', x.ed ? (EDICIONES.find(e => e[0] === x.ed) || ['', ''])[1].replace(/ \(.*\)$/, '').toLowerCase() : ''].filter(Boolean).join(' · ') }), h('td', { text: x.tema || '' }), h('td', { class: 'num', text: x.tipo !== 'Summa' && x.tipo !== 'Tableta' ? '—' : String(x.nivel || '') }),
       h('td', { class: 'num', text: String(x.calidad || '') + (x.cal0 != null && x.cal0 !== x.calidad ? ' (texto ' + x.cal0 + ')' : '') }), h('td', { text: [x.autor, x.idioma].filter(Boolean).join(' · ') }), h('td', { class: 'num', text: String(libroPts(x)) }),
       canWrite() ? h('td', { class: 'act' }, h('button', { type: 'button', class: 'lnk', onclick: () => openLibroEditor(x._id) }, 'Editar')) : null])));
     content.appendChild(h('div', { class: 'tw' }, h('table', { class: 'mini' }, [
