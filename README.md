@@ -67,7 +67,7 @@ js/app/               la aplicación, en módulos de JavaScript (ES modules):
   saga/generadores.js   los generadores de la biblioteca (libros) y del laboratorio
   efectos.js            efectos de luz: siguen el aura de la escena o de la alianza (cada reino distinto, más fuerte con más nivel), chispas de dados y hechizos; botón ✦
   saga/agencia.js       los PNJ (pj.pnj) avanzan solos hacia su objetivo al pasar de estación
-  saga/resistencia.js   Resistencia Mágica (Parma, Fe Verdadera, Poder) con el aura y calculadora de Penetración
+  saga/resistencia.js   Resistencia Mágica (Parma, Fe Verdadera, Poder) con el aura y calculadora de Penetración; con el pliegue de la Parma Magica del día (Ablativa, Absorbea, Condensa, Custodia, Repercussa o Restricta, de «Casas de Hermes: Castas»), que se guarda en la ficha (pj.pliegue)
   saga/tiradas.js       Tiradas de Personalidad y de Reputación (¿han oído hablar de él?) con las tablas del libro
   saga/nuevo.js         la ventana de «Nuevo personaje» y «Nuevo PNJ» (papel y qué ser es) y el permiso del máster para los seres no humanos
   saga/plantillas.js    «Empezar desde una plantilla», dentro del personaje nuevo y del PNJ nuevo: los 23 personajes hechos del libro (grogs, compañeros y un magus por Casa) y los 18 habitantes de la alianza de «Alianzas» (sección 4, con `libro` y `entorno`; datos en data/plantillas.json), y las plantillas de la saga (plantillas/{id}) que sube el máster
