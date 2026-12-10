@@ -5,6 +5,9 @@
 import { h } from '../base.js';
 import { page } from '../views.js';
 
+/* each House's colour, from the site palette (css/styles.css), so they work in the light and the dark theme */
+const COLOR = { Bonisagus: 'in', Guernicus: 'me', Mercere: 'blood', Tremere: 'mu', 'Ex Miscellanea': 'te', Flambeau: 'ig', Jerbiton: 'au',
+  Tytalus: 're', Bjornaer: 'an', Criamon: 'vi', Merinita: 'he', Verditius: 'cr' };
 /* [grupo, texto, [[Casa, enlace o null, qué hay]]] */
 const GRUPOS = [
   ['Castas', 'Las Casas que descienden en línea directa de su Fundador y se unen por el linaje hermético («Casas de Hermes: Castas»).', [
@@ -23,12 +26,12 @@ function viewOrden() {
   document.title = 'Orden de Hermes — Europa Mítica';
   page.append(h('h1', { class: 'doc-title', text: 'Orden de Hermes' }),
     h('p', { class: 'doc-blurb', text: 'Las doce Casas de la Orden, agrupadas en Castas, Societates y Cultos Mistéricos. Pulsa una Casa para ir a su página.' }));
-  // the three groups side by side, one column each (one under another on a narrow screen)
+  // the three groups side by side, one column each (one under another on a narrow screen), and in each its four Houses, two by two
   page.append(h('div', { class: 'orden-grupos' }, GRUPOS.map(([g, txt, casas]) => h('section', { class: 'orden-g' }, [
     h('h2', { class: 'm-h', text: g }), h('p', { class: 'fh', text: txt }),
     h('div', { class: 'orden-casas', role: 'group', 'aria-label': g }, casas.map(([n, href, que]) => href
-      ? h('a', { class: 'btn', href, title: que || '' }, 'Casa ' + n)
-      : h('span', { class: 'btn ghost', 'aria-disabled': 'true', title: 'Aún no tiene página' }, 'Casa ' + n)))]))));
+      ? h('a', { class: 'btn casa', href, title: que || '', style: '--c: var(--' + COLOR[n] + ')' }, 'Casa ' + n)
+      : h('span', { class: 'btn casa sin', 'aria-disabled': 'true', title: 'Aún no tiene página', style: '--c: var(--' + COLOR[n] + ')' }, 'Casa ' + n)))]))));
   page.append(h('p', { class: 'fh', text: 'Las Casas sin enlace aún no tienen página en la web; sus magi de ejemplo están en el Bestiario, pestaña «Magos».' }));
 }
 

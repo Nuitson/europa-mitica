@@ -2324,8 +2324,12 @@ body.gate-on > .fx-fijo, body.pres-on .fx-fijo { display: none !important; }
 .orden-grupos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px 24px; align-items: start; margin-top: 8px; }
 .orden-g { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 6px; }
 .orden-g .m-h { margin-top: 0; }
-.orden-casas { display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
-.orden-casas .btn { justify-content: center; text-align: center; }
+.orden-casas { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.orden-casas .btn { justify-content: center; text-align: center; min-height: 3.2em; line-height: 1.25; }
+/* each House in its colour (--c, set in orden.js): filled if it has a page, outlined and dashed if not yet */
+.orden-casas .casa { background: var(--c); border-color: var(--c); color: var(--card); }
+.orden-casas .casa.sin { background: color-mix(in srgb, var(--c) 9%, var(--card)); color: var(--c); border: 1px dashed color-mix(in srgb, var(--c) 60%, transparent); cursor: default; }
+.orden-casas .casa.sin:hover { filter: none; }
 .content .cr-pod details p { font: 400 16px/1.5 var(--f-body); margin: 0 0 6px; }
 
 /* the covenant's government (saga/gobierno.js): one box per member in its window */
