@@ -17,6 +17,7 @@ import { vidaDePj } from './alianzahojas.js';
 import { efectosDe } from './virtudesjuego.js';
 import { crcoDeCrisis, decrepitudTxt, informidadCrCo } from './pasoregla.js';
 import { bonoLongevidad } from './labregla.js';
+import { rutinasAnio } from './rutinas.js';
 
 /* Texto literal de «Ars Magica» 5.ª edición, cap. X «El Paso del Tiempo» (Envejecimiento y Crisis) */
 const TXT_ENV = ['Los personajes comienzan a envejecer en el primer Invierno después de haber cumplido 35 años. Cada año, el personaje debe tirar en la tabla de Envejecimiento.',
@@ -40,7 +41,8 @@ const envDe = pj => Object.assign({ pts: {}, tot: 0, rit: null, hist: [] }, (pj 
 const decrepitud = pj => abLvl(envDe(pj).tot);
 const edadEn = (pj, anio) => { const n = parseInt(pj.nacimiento, 10); return n ? anio - n : null; };
 /* does it roll this winter? (35 or more, or a longevity ritual), and has not rolled yet */
-const debeTirar = (pj, anio) => { const e = edadEn(pj, anio); return pj.activo !== false && e != null && (e >= 35 || !!envDe(pj).rit) && (pj.muerto !== true); };
+/* con menos de 35 años, una penalización a las Condiciones de Vida por las rutinas de laboratorio también obliga a tirar («Alianzas», pág. 146) */
+const debeTirar = (pj, anio) => { const e = edadEn(pj, anio); return pj.activo !== false && e != null && (e >= 35 || !!envDe(pj).rit || (!!pj._id && rutinasAnio(pj._id, anio).cv > 0)) && (pj.muerto !== true); };
 const hecho = (pj, anio) => envDe(pj).hist.find(x => x.a === anio);
 function pendientes(anio) { return pjsSorted(true).filter(p => debeTirar(p, anio) && !hecho(p, anio)); }
 
@@ -86,9 +88,12 @@ function anosExtra(pj, anio) {
 function tira(pj, anio, dado, extra) {
   const env = envDe(pj), ef = efectosDe(pj), edad = edadEn(pj, anio) + (ef.rapido ? anosExtra(pj, anio) + (extra || 0) : 0), vida = (vidaDePj(pj) || { mod: 0 }).mod, rit = (env.rit ? numv(env.rit.mod) : 0) + Math.max(0, numv(pj.familiar && pj.familiar.lazos && pj.familiar.lazos.bronce));
   const d = dado != null ? { v: Number(dado), caras: [Number(dado)] } : dadoEstres();
-  let total = d.v + Math.ceil(edad / 10) + vida - rit;
+  // las rutinas poco frecuentes del año: lo que restan a las Condiciones de Vida empeora el total (rutinas.js)
+  const rut = !extra && pj._id ? rutinasAnio(pj._id, anio).cv : 0;
+  let total = d.v + Math.ceil(edad / 10) + vida - rit + rut;
   if (edad < 35 && total >= 10) total = 9;   // under 35, a longevity ritual only makes them look younger
   const t = { die: d.v, caras: d.caras, edad: edad, mod: vida, rit: rit, total: total, res: resultado(total) };
+  if (rut) t.rut = rut;
   // Envejecimiento Rápido: two rolls a year, the second with one more year of effective age (with a die set by hand, only the first)
   if (ef.rapido && !extra && dado == null) t.seg = tira(pj, anio, null, 1);
   return t;
@@ -210,9 +215,11 @@ function openEnvejecimiento(anio) {
     const id = p._id, e = hecho(p, anio), env = envDe(p), edad = edadEn(p, anio);
     const cab = h('div', { class: 'env-h' }, [pjLink(id), h('span', { class: 'fh', text: edad + ' años' + (efectosDe(p).rapido ? ' (edad efectiva ' + (edad + anosExtra(p, anio)) + ', Envejecimiento Rápido)' : '') + (efectosDe(p).sinVejez ? ' · Resistente a la Edad: solo suma Decrepitud' : '') + ' · Condiciones de Vida ' + sg((vidaDePj(p) || { mod: 0 }).mod) + (env.rit ? ' · Ritual de Longevidad ' + sg(numv(env.rit.mod)) : '') + ' · Decrepitud ' + decrepitud(p) + ' (' + env.tot + ' puntos)' })]);
     const row = h('div', { class: 'env-row' + (e ? ' done' : '') }, [cab]);
+    const ru = rutinasAnio(id, anio);
+    if (ru.txt) row.appendChild(h('p', { class: 'fh', text: ru.txt + (ru.extra ? ' La web apunta una tirada por invierno: las de más las tira y las aplica el narrador aparte.' : '') }));
     if (decrepitud(p) >= 4) row.appendChild(h('p', { class: 'warn', text: decrepitudTxt(decrepitud(p)) }));
     if (e) {
-      row.appendChild(h('p', { text: 'Dado ' + e.die + ' + edad ' + Math.ceil(e.edad / 10) + ' ' + sg(e.mod) + (e.rit ? ' − ' + e.rit : '') + ' = ' + e.total + '. ' + e.res + (e.seg ? ' Segunda tirada (Envejecimiento Rápido): dado ' + e.seg.die + ' = ' + e.seg.total + '. ' + e.seg.res : '') + (e.puntos && e.puntos.length ? ' (' + e.puntos.join(', ') + (e.bajan && e.bajan.length ? '; baja ' + e.bajan.join(', ') : '') + ')' : '') }));
+      row.appendChild(h('p', { text: 'Dado ' + e.die + ' + edad ' + Math.ceil(e.edad / 10) + ' ' + sg(e.mod) + (e.rit ? ' − ' + e.rit : '') + (e.rut ? ' + ' + e.rut + ' (rutinas)' : '') + ' = ' + e.total + '. ' + e.res + (e.seg ? ' Segunda tirada (Envejecimiento Rápido): dado ' + e.seg.die + ' = ' + e.seg.total + '. ' + e.seg.res : '') + (e.puntos && e.puntos.length ? ' (' + e.puntos.join(', ') + (e.bajan && e.bajan.length ? '; baja ' + e.bajan.join(', ') : '') + ')' : '') }));
       if (e.crisis) row.appendChild(h('p', { class: 'warn', text: 'Crisis: dado ' + e.crisis.dado + ' + edad + Decrepitud ' + e.crisis.dec + ' = ' + e.crisis.total + '. ' + e.crisis.txt + (e.crisis.muere ? ' ' + decrepitudTxt(5) : '') + ' Cuando suceda la crisis, el ritual asegurará la supervivencia del personaje, pero su poder se agotará y tendrá que realizar de nuevo el ritual (ver página 160).' + (crcoDeCrisis(e.crisis.total) ? ' La magia de Creo Corpus puede posponer una crisis o resolverla si se lanza como un ritual Momentáneo (nivel ' + crcoDeCrisis(e.crisis.total) + ').' + (informidadCrCo(crcoDeCrisis(e.crisis.total)) ? ' La magia necesaria para resolver una enfermedad grave, o peor, provocada por una crisis, será lo suficientemente poderosa como para provocar Informidad (ya que tendrá una magnitud de 6 o más).' : '') : '') + ' Las Virtudes que afectan a las tiradas de envejecimiento no afectan a las tiradas de supervivencia de una crisis.' }));
       if (e.crisis && e.crisis.req !== undefined) row.appendChild(supervivencia(p, e));
       if (canWrite() && S.owner === true) row.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', onclick: async () => { if (await deshace(id, anio)) draw(); } }, 'Deshacer y volver a tirar')));
@@ -234,7 +241,7 @@ function openEnvejecimiento(anio) {
       destello(go, 'dado');
     });
     function muestra(t, pj2) {
-      out.replaceChildren(h('p', null, [h('b', { text: 'Dado ' + t.caras.join(' → ') + (t.caras.length > 1 ? ' = ' + t.die : '') + ' + edad ' + Math.ceil(t.edad / 10) + ' ' + sg(t.mod) + (t.rit ? ' − ' + t.rit : '') + ' = ' + t.total + '. ' }), ' ' + t.res.texto + (t.seg ? ' Segunda tirada (Envejecimiento Rápido): dado ' + t.seg.die + ', total ' + t.seg.total + '. ' + t.seg.res.texto : '')]));
+      out.replaceChildren(h('p', null, [h('b', { text: 'Dado ' + t.caras.join(' → ') + (t.caras.length > 1 ? ' = ' + t.die : '') + ' + edad ' + Math.ceil(t.edad / 10) + ' ' + sg(t.mod) + (t.rit ? ' − ' + t.rit : '') + (t.rut ? ' + ' + t.rut + ' (rutinas)' : '') + ' = ' + t.total + '. ' }), ' ' + t.res.texto + (t.seg ? ' Segunda tirada (Envejecimiento Rápido): dado ' + t.seg.die + ', total ' + t.seg.total + '. ' + t.seg.res.texto : '')]));
       let elige = null;
       if (t.res.cualquiera || t.res.crisis || (t.seg && (t.seg.res.cualquiera || t.seg.res.crisis))) {
         const car = pj2.car || {}, mejor = CHARS.slice().sort((a, b) => Math.abs(numv(car[b])) - Math.abs(numv(car[a])))[0];

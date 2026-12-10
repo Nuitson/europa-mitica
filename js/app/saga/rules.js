@@ -341,9 +341,12 @@ function labTotal(pj, c, tec, forma, o) {
   if (o.ajeno && hasVd(pj, LAB_VD.malEst)) add('Mal estudiante', -6);
   if (o.inventar && hasVd(pj, LAB_VD.bloqueo)) add('Bloqueo Creativo', -3);
   add('otros bonos', numv(o.mod));
-  return { total: parts.reduce((s, x) => s + x[1], 0), parts: parts };
+  add('rutina', numv(o.rut));   // rutinas poco frecuentes (saga/rutinas.js)
+  const suma = parts.reduce((s, x) => s + x[1], 0), horas = Math.max(0, Math.min(9, Math.round(numv(o.horas))));
+  // menos horas al día: −10 % del Total por cada una («Alianzas», pág. 146)
+  return { total: horas ? Math.floor(suma * (10 - horas) / 10) : suma, parts: parts, horas: horas };
 }
-const labTxt = L => L.parts.map(([l, v], i) => (i ? (v < 0 ? ' − ' : ' + ') : v < 0 ? '−' : '') + l + ' ' + Math.abs(v)).join('') + ' = ' + L.total;
+const labTxt = L => (L.horas ? '(' : '') + L.parts.map(([l, v], i) => (i ? (v < 0 ? ' − ' : ' + ') : v < 0 ? '−' : '') + l + ' ' + Math.abs(v)).join('') + (L.horas ? ') × ' + (100 - 10 * L.horas) + ' %' : '') + ' = ' + L.total;
 function traitLevel(c, name) {
   const art = artOf(name);
   if (art) return { lv: artLvl(c.arts[art]), xp: c.arts[art], art: true };

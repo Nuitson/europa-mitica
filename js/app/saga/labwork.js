@@ -52,6 +52,8 @@ function labPanel(pjId, pj, base, origId, pre) {
   const modIn = () => field('Otros bonos al Total de Laboratorio', inp(w.mod, v => { w.mod = v; upd(); }, { type: 'number', step: '1', inputmode: 'numeric', placeholder: '0' }), 'Calidad del laboratorio, familiar, especialidad de Teoría Mágica, hechizos parecidos…');
   const sum = h('div', { class: 'lab-sum', 'aria-live': 'polite' });
   let upd = () => {};
+  // las rutinas poco frecuentes de la estación (rutinas.js): su bono, o lo que resta dejar la Estimulada, y las horas de menos
+  const rx = { bono: 0, horas: 0 };
 
   /* a searchable list of texts with a checkbox each; extra(t): the notes for one text */
   function textList(L, extra) {
@@ -87,7 +89,7 @@ function labPanel(pjId, pj, base, origId, pre) {
       const chosen = w.textos.map(id => byId.get(id)).filter(Boolean);
       if (!chosen.length) { sum.appendChild(h('p', { class: 'fh', text: 'Marca los textos de los que aprende esta estación.' })); return; }
       const t0 = chosen[0];
-      const LT = labTotal(pj, base, t0.tec, t0.forma, { ajeno: chosen.some(ajeno), mod: w.mod, pjId: pjId, act: ['Hechizos', 'Textos'] });
+      const LT = labTotal(pj, base, t0.tec, t0.forma, { ajeno: chosen.some(ajeno), mod: w.mod, rut: rx.bono, horas: rx.horas, pjId: pjId, act: ['Hechizos', 'Textos'] });
       const niv = chosen.reduce((s, t) => s + numv(t.nivel), 0), av = [];
       if (chosen.some(t => t.tec !== t0.tec || t.forma !== t0.forma)) av.push('En una estación solo se aprenden textos de la misma Técnica y Forma.');
       if (niv > LT.total) av.push('Los niveles suman ' + niv + ' y el Total de Laboratorio es ' + LT.total + ': no le da para todos.');
@@ -153,7 +155,7 @@ function labPanel(pjId, pj, base, origId, pre) {
       sum.innerHTML = '';
       const x = cur ? cur.hechizo : w.hechizo, nivel = numv(x.nivel);
       if (!artOf(x.tec) || !artOf(x.forma) || !nivel) { sum.appendChild(h('p', { class: 'fh', text: 'Elige el hechizo, su Técnica, su Forma y su nivel.' })); return; }
-      const LT = labTotal(pj, base, x.tec, x.forma, { inventar: true, mod: w.mod, pjId: pjId, act: ['Hechizos'] });
+      const LT = labTotal(pj, base, x.tec, x.forma, { inventar: true, mod: w.mod, rut: rx.bono, horas: rx.horas, pjId: pjId, act: ['Hechizos'] });
       const pts = Math.max(0, LT.total - nivel), acc = (cur ? cur.acc : 0) + pts, av = [];
       if (LT.total <= nivel) av.push('El Total de Laboratorio (' + LT.total + ') tiene que superar el nivel del hechizo (' + nivel + ').');
       if (spells.has(tkey(x.n))) av.push((x.n || 'Ese hechizo') + ': ya lo conoce.');
@@ -176,7 +178,7 @@ function labPanel(pjId, pj, base, origId, pre) {
       sum.innerHTML = '';
       const t = byId.get(w.texto);
       if (!t) { sum.appendChild(h('p', { class: 'fh', text: 'Elige las notas cifradas que estudia.' })); return; }
-      const LT = labTotal(pj, base, t.tec, t.forma, { mod: w.mod, pjId: pjId, act: ['Textos'] }), before = decAcc(t._id), acc = before + LT.total, nivel = numv(t.nivel);
+      const LT = labTotal(pj, base, t.tec, t.forma, { mod: w.mod, rut: rx.bono, horas: rx.horas, pjId: pjId, act: ['Textos'] }), before = decAcc(t._id), acc = before + LT.total, nivel = numv(t.nivel);
       sum.appendChild(h('p', { class: 'fh', text: 'Total de Laboratorio de ' + tefo(t) + ': ' + labTxt(LT) + '. Acumula ' + acc + ' de ' + nivel + (before ? ' (llevaba ' + before + ')' : '') + '.' }));
       sum.appendChild(okLine(acc >= nivel ? 'Lo descifra: puede usar y traducir las notas de ' + t.cifra + ' hasta nivel ' + nivel + '.' : 'Faltan ' + (nivel - acc) + ' puntos: necesita más estaciones.'));
     };
@@ -226,7 +228,7 @@ function labPanel(pjId, pj, base, origId, pre) {
     if (kind === 'aprender') {
       const chosen = w.textos.map(id => byId.get(id)).filter(Boolean);
       if (!chosen.length) return { error: 'Marca al menos un texto del que aprende.' };
-      const t0 = chosen[0], LT = labTotal(pj, base, t0.tec, t0.forma, { ajeno: chosen.some(ajeno), mod: w.mod, pjId: pjId, act: ['Hechizos', 'Textos'] });
+      const t0 = chosen[0], LT = labTotal(pj, base, t0.tec, t0.forma, { ajeno: chosen.some(ajeno), mod: w.mod, rut: rx.bono, horas: rx.horas, pjId: pjId, act: ['Hechizos', 'Textos'] });
       return { lab: { tipo: kind, textos: chosen.map(t => t._id), hechizos: chosen.map(txLabel), tec: t0.tec, forma: t0.forma, total: LT.total, mod: numv(w.mod) || 0 },
         add: chosen.filter(t => !spells.has(tkey(t.n))).map(spellOf) };
     }
@@ -234,7 +236,7 @@ function labPanel(pjId, pj, base, origId, pre) {
       const cur = projects().get(w.proyecto), x = cur ? cur.hechizo : w.hechizo, nivel = numv(x.nivel);
       if (!String(x.n || '').trim() || !artOf(x.tec) || !artOf(x.forma) || !nivel) return { error: 'Escribe el hechizo que inventa, su Técnica, su Forma y su nivel.' };
       const hech = spellOf(Object.assign({}, x, { n: String(x.n).trim(), tec: artOf(x.tec), forma: artOf(x.forma) }));
-      const LT = labTotal(pj, base, hech.tec, hech.forma, { inventar: true, mod: w.mod, pjId: pjId, act: ['Hechizos'] });
+      const LT = labTotal(pj, base, hech.tec, hech.forma, { inventar: true, mod: w.mod, rut: rx.bono, horas: rx.horas, pjId: pjId, act: ['Hechizos'] });
       const pts = Math.max(0, LT.total - nivel), acc = (cur ? cur.acc : 0) + pts, fin = acc >= nivel;
       const lab = { tipo: kind, proyecto: w.proyecto || ('p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)), hechizo: hech, total: LT.total, puntos: pts, acumulado: acc, fin: fin, mod: numv(w.mod) || 0 };
       return { lab: lab, add: fin && !spells.has(tkey(hech.n)) ? [hech] : [] };
@@ -242,7 +244,7 @@ function labPanel(pjId, pj, base, origId, pre) {
     if (kind === 'descifrar') {
       const t = byId.get(w.texto);
       if (!t) return { error: 'Elige las notas cifradas que descifra.' };
-      const LT = labTotal(pj, base, t.tec, t.forma, { mod: w.mod, pjId: pjId, act: ['Textos'] }), acc = decAcc(t._id) + LT.total;
+      const LT = labTotal(pj, base, t.tec, t.forma, { mod: w.mod, rut: rx.bono, horas: rx.horas, pjId: pjId, act: ['Textos'] }), acc = decAcc(t._id) + LT.total;
       return { lab: { tipo: kind, texto: t._id, nombre: txLabel(t), nivel: numv(t.nivel), autor: first(t.cifra), autorTxt: t.cifra, tec: t.tec, forma: t.forma, total: LT.total, puntos: LT.total, acumulado: acc, mod: numv(w.mod) || 0 }, add: [] };
     }
     const chosen = w.textos.map(id => byId.get(id)).filter(Boolean);
@@ -250,7 +252,7 @@ function labPanel(pjId, pj, base, origId, pre) {
     return { lab: { tipo: kind, textos: chosen.map(t => ({ id: t._id, n: txLabel(t) })) }, add: [] };
   }
 
-  return { box: box, draw: draw, collect: collect };
+  return { box: box, draw: draw, collect: collect, setRut: r => { rx.bono = r.bono || 0; rx.horas = r.horas || 0; upd(); } };
 }
 
 /* adds to the batch the spells a season's lab work puts on the sheet, taking out what the entry put there before.

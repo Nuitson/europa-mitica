@@ -7,6 +7,7 @@ import { ABIL_STD, ACT_TIPOS, S, SEASONS, tkey } from './state.js';
 import { allSeen, confirmButton, datalist, dbWrite, field, inp, localDel, localPut, monogram, openModal, pjLink, pjsSorted, repChips, sagaChanged, sagaCrumbs, seasonPicker, sel, stamp, statusNote, sumRep, toast } from './core.js';
 import { abLvl, artLvl, calc, canWrite, clone, curSeason, entriesOf, numv, sagaAura, skey, sname, snext, sprev, tiempoTxt, traitLevel, calendarioAlianza } from './rules.js';
 import { applyLocal, LAB_KIND, labOps, labPanel } from './labwork.js';
+import { rutGuarda, rutinaBox, rutTxt } from './rutinas.js';
 import { labSummary } from './library.js';
 import { openEnvejecimiento, pendientes } from './envejecimiento.js';
 import { openPasar } from './estacion.js';
@@ -81,6 +82,7 @@ function viewSeasons(slug) {
       if (ent) {
         info.appendChild(h('div', { class: 'xa', text: [ent.tipo, ent.actividad].filter(Boolean).join(' · ') || 'Sin descripción' }));
         if (ent.lab) info.appendChild(h('div', { class: 'xa lab-line', text: labSummary(ent) }));
+        if (rutTxt(ent)) info.appendChild(h('div', { class: 'xa lab-line', text: rutTxt(ent) }));
         info.appendChild(repChips(ent.reparto));
         if (ent.nota) info.appendChild(h('div', { class: 'note', text: ent.nota }));
       } else info.appendChild(h('div', { class: 'xa muted', text: 'Sin reparto de experiencia.' }));
@@ -322,14 +324,22 @@ function openXpEditor(pjId, anio, est, pre) {
       h('details', {}, [h('summary', { text: 'Correspondencias («Alianzas», pág. 122)' }), h('p', { class: 'fh', text: OPUS_TXT.correspondencia[0] })]));
     estudio.replaceChildren(...kids);
   };
+  // las rutinas poco frecuentes de una estación de laboratorio (rutinas.js): su bono va al Total del panel de laboratorio
+  const rutina = rutinaBox(d, pj, pjId, existing ? origId : null, r => lab.setRut(r), (px, n) => {
+    const i = d.reparto.findIndex(x => !String(x.r || '').trim());
+    const row = { r: 'Informidad', px: px, _in: px, _raw: false, rut: n };
+    if (i >= 0) d.reparto[i] = row; else d.reparto.push(row);
+    drawRows();
+  });
   const actI = inp(d.actividad, v => { d.actividad = v; }, { placeholder: 'Estudiar la summa de Vim de la biblioteca…' });
   const body = [
     seasonPicker(d),
     avisoHeridas,
-    field('Tipo de actividad', sel([['', '—']].concat(ACT_TIPOS.map(x => x[0])), d.tipo, v => { d.tipo = v; setHint(); lab.draw(LAB_KIND[v]); drawEstudio(); })),
+    field('Tipo de actividad', sel([['', '—']].concat(ACT_TIPOS.map(x => x[0])), d.tipo, v => { d.tipo = v; setHint(); lab.draw(LAB_KIND[v]); drawEstudio(); rutina.draw(); })),
     hint,
     estudio,
     lab.box,
+    rutina.box,
     field('Actividad', actI),
     field('Meses perdidos por distracciones', sel([[0, 'Ninguno'], [1, 'Uno (un tercio menos)'], [2, 'Dos (solo un tercio)'], [3, 'Tres (nada)']], d.meses || 0, v => { d.meses = Number(v) || 0; drawRows(); })),
     h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Reparto de experiencia' }), rows, aviso,
@@ -338,6 +348,7 @@ function openXpEditor(pjId, anio, est, pre) {
   setHint();
   drawEstudio();
   lab.draw(LAB_KIND[d.tipo]);
+  rutina.draw();
   const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
   const actions = [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')];
   // deleting the season also undoes its lab work (spells on the sheet, texts in the library)
@@ -359,12 +370,14 @@ function openXpEditor(pjId, anio, est, pre) {
       const row = { r: art || (known ? known.n : tkey(name) === 'informidad' ? 'Informidad' : name), px: px };
       if (r._raw && affOn(name)) row.raw = Number(r._in);
       if (r.corr) row.corr = true;
+      if (r.rut) row.rut = r.rut;
       out.reparto.push(row);
     }
     if (perdidos()) out.meses = perdidos();
     if (/^Estudio: (summa|tractatus)$/.test(out.tipo)) { if (d.libro && S.li[d.libro]) out.libro = d.libro; if (numv(d.cond) < 0) out.cond = Math.max(-6, Math.round(numv(d.cond))); }
     if (out.tipo === 'Estudio: vis' && d.signif) out.signif = { n: String(d.signif.n || '').trim(), poder: Math.max(0, Math.round(numv(d.signif.poder))) };
     if (d.corr) out.corr = true;
+    rutGuarda(d, out);
     if (existing && existing.origen) out.origen = existing.origen;
     if (existing && existing.creado) out.creado = existing.creado;
     if (!out.anio) { toast('Indica el año.'); return; }
