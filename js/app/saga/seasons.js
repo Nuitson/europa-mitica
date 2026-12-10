@@ -245,9 +245,9 @@ function openXpEditor(pjId, anio, est, pre) {
     if (/^(Estudio|Enseñanza|Entrenamiento|Práctica)/.test(t) && n > 1 && t !== 'Estudio: vis') return 'Esta fuente da experiencia en un solo rasgo; con varios, solo la Práctica y la Aventura se reparten (y solo si no mezcla otra fuente en la misma estación).';
     return '';
   };
-  const aviso = h('p', { class: 'fh', style: 'color:var(--warn,#b8860b)' });
+  const aviso = h('p', { class: 'fh', style: 'color:var(--gold)' });
   const heridas = limiteActividad(pj);
-  const avisoHeridas = heridas ? h('p', { class: 'fh', style: 'color:var(--warn,#b8860b)', text: heridas.txt }) : null;
+  const avisoHeridas = heridas ? h('p', { class: 'fh', style: 'color:var(--gold)', text: heridas.txt }) : null;
   const dl = datalist('dl-rasgos', ARTS.concat(base.hab.map(x => x.n), ['Informidad'], ...Object.values(ABIL_STD)));
   const hint = h('p', { class: 'fh' });
   const setHint = () => { const t = ACT_TIPOS.find(x => x[0] === d.tipo); hint.textContent = ((t && t[1] ? 'PX de referencia: ' + t[1] : '') + ' ' + estudioTxt(pj, d.tipo)).trim(); hint.hidden = !hint.textContent; };
