@@ -13,7 +13,8 @@
    Laboratorio de la ficha y de las estaciones (saga/rules.js: labDe, labBonos). */
 import { h, R } from '../base.js';
 import { S } from './state.js';
-import { confirmButton, dbWrite, field, inp, localPut, openModal, sagaChanged, sel, stamp, toast } from './core.js';
+import { confirmButton, dbWrite, field, inp, localPut, openModal, sagaChanged, sel, shrinkImage, stamp, toast } from './core.js';
+import { zoomImg } from '../blocks.js';
 import { canWrite, labDe, numv, sgn } from './rules.js';
 import { openGenerarLab } from './generadores.js';
 import { openObjeto } from '../objetos.js';
@@ -175,16 +176,48 @@ function efectoTxt(d) {
 const fmt = v => v > 0 ? '+' + v : v < 0 ? '−' + Math.abs(v) : '0';
 const espTxt = esp => Object.keys(esp).sort((a, b) => esp[b] - esp[a]).map(k => k + ' ' + esp[k]).join(', ');
 
+/* ---------- el plano del laboratorio: una imagen subida con la saga (lab.plano = { id }), como las de la crónica;
+   va en la hoja de Laboratorio del libro (pág. 181), y la que ningún otro laboratorio usa se borra con él */
+const PLANO_MAX = 1600, SUBIDOS = {};
+const planoSrc = l => (l && l.plano && l.plano.id ? SUBIDOS[l.plano.id] || (window.EM_WEB.blobUrl && window.EM_WEB.blobUrl(l.plano.id)) || null : null);
+const planoLibre = (id, sin) => !!id && !Object.keys(S.lab || {}).some(k => k !== sin && S.lab[k] && S.lab[k].plano && S.lab[k].plano.id === id);
+async function subirPlano(file) {
+  const small = await shrinkImage(file, PLANO_MAX);
+  const up = () => (small ? S.assets.upload(small, { type: 'image/jpeg' }) : S.assets.upload(file));
+  let r;
+  try { r = await up(); } catch (e) { if (e && e.code === 'store_unavailable') r = await up(); else throw e; }
+  SUBIDOS[r.id] = r.url;
+  return { id: r.id };
+}
+// p: { file, quitar } lo elegido en el editor; d: el laboratorio
+function planoField(d, p) {
+  const prev = h('div', { class: 'cro-prev' }), fi = h('input', { type: 'file', accept: 'image/*', 'aria-label': 'Plano del laboratorio' });
+  const quitar = h('button', { type: 'button', class: 'lnk' }, 'Quitar el plano');
+  let url = null;
+  function draw() {
+    if (url) { URL.revokeObjectURL(url); url = null; }
+    const src = p.file ? (url = URL.createObjectURL(p.file)) : p.quitar ? null : planoSrc(d);
+    prev.replaceChildren(...(src ? [(img => { zoomImg(img, src); return img; })(h('img', { src: src, alt: 'Plano del laboratorio' }))] : []));
+    quitar.hidden = !src;
+  }
+  fi.addEventListener('change', () => { const f = fi.files && fi.files[0]; if (f) { p.file = f; p.quitar = false; } fi.value = ''; draw(); });
+  quitar.addEventListener('click', () => { p.file = null; p.quitar = true; draw(); });
+  draw();
+  return h('div', { class: 'fld cro-imgf' }, [h('span', { class: 'fl', text: 'Plano del laboratorio' }), prev, h('div', { class: 'cro-imgc' }, [fi, quitar]),
+    h('span', { class: 'fh', text: 'Una imagen (JPG o PNG) del plano o un boceto. Se reduce a ' + PLANO_MAX + ' píxeles, se guarda con la saga y sale en la hoja de laboratorio para imprimir.' })]);
+}
+
 /* ---------- la pestaña «Laboratorio» de la ficha */
 function pjLab(content, id, pj) {
   const D = labData(), lab = labDe(id), mio = canWrite();
   // the enchanted-item generator, with this magus's Lab Totals (objetos.js)
   const disenar = h('button', { type: 'button', class: 'btn ghost', onclick: () => openObjeto({ pjId: id }) }, 'Diseñar un objeto mágico'), asist = h('button', { type: 'button', class: 'btn ghost', onclick: () => openLabAsist(id) }, 'Asistentes de laboratorio');
+  const imprimir = h('button', { type: 'button', class: 'btn ghost', title: 'Las dos hojas de Laboratorio de «Alianzas», rellenas con su laboratorio y su sanctum, en una pestaña nueva', onclick: () => import('./hojasimp.js').then(m => m.imprimirLab(id)) }, 'Imprimir la hoja de laboratorio');
   if (mio) content.appendChild(h('div', { class: 'actions lab-acts' }, [
     h('button', { type: 'button', class: 'btn', onclick: () => openLabEditor(null, id) }, 'Crear un laboratorio'),
     h('button', { type: 'button', class: 'btn', onclick: () => openLabChooser(id) }, 'Elegir un laboratorio'),
-    h('button', { type: 'button', class: 'btn ghost', onclick: () => openGenerarLab(id) }, 'Generar un laboratorio'), disenar, asist]));
-  else content.appendChild(h('div', { class: 'actions lab-acts' }, [disenar, asist]));
+    h('button', { type: 'button', class: 'btn ghost', onclick: () => openGenerarLab(id) }, 'Generar un laboratorio'), disenar, asist, imprimir]));
+  else content.appendChild(h('div', { class: 'actions lab-acts' }, [disenar, asist, imprimir]));
   if (!lab) {
     content.appendChild(h('p', { class: 'note', text: (pj.nombre || 'Este magus') + ' no tiene laboratorio asignado: sus Totales de Laboratorio son los de uno estándar (todo a 0). ' +
       (mio ? 'Crea uno a su medida o elige uno de la alianza o de los ejemplos del libro.' : '') }));
@@ -234,6 +267,7 @@ function pjLab(content, id, pj) {
   if (lab.rasgos) { content.appendChild(h('h3', { text: 'Rasgos de personalidad' })); content.appendChild(h('p', { text: lab.rasgos })); }
   if (lab.foco) { content.appendChild(h('h3', { text: 'Distintivos y foco' })); content.appendChild(h('p', { text: lab.foco })); }
   if (lab.desc) { content.appendChild(h('h3', { text: 'Descripción' })); String(lab.desc).split(/\n{2,}/).forEach(p => content.appendChild(h('p', { text: p }))); }
+  { const src = planoSrc(lab); if (src) { const img = h('img', { src: src, alt: 'Plano de ' + (lab.n || 'el laboratorio'), loading: 'lazy' }); zoomImg(img, src); content.appendChild(h('h3', { text: 'Plano del laboratorio' })); content.appendChild(h('figure', { class: 'cro-img' }, img)); } }
   if (mio) content.appendChild(h('div', { class: 'actions' }, [
     h('button', { type: 'button', class: 'btn ghost', onclick: () => openLabEditor(lab._id, id) }, 'Editar el laboratorio'),
     confirmButton('Dejar el laboratorio', 'Pulsa otra vez: quedará libre en la alianza', () => asignar(lab._id, '', 'Laboratorio libre'))]));
@@ -250,7 +284,7 @@ function labTextos() {
 }
 
 /* ---------- guardar: un laboratorio para un magus (el que tenía queda libre) */
-async function guardar(id, doc, pjId, msg) {
+async function guardar(id, doc, pjId, msg, borrar) {
   const batch = S.db && S.db.batch();
   if (!batch) { toast('La saga en curso no está disponible en esta vista.'); return null; }
   const nuevo = !id;
@@ -258,6 +292,7 @@ async function guardar(id, doc, pjId, msg) {
   const out = stamp(doc, nuevo);
   if (!nuevo && S.lab[id] && S.lab[id].creado) out.creado = S.lab[id].creado;
   batch.set('laboratorios/' + id, out);
+  (borrar || []).forEach(x => batch.delete(x));
   const libres = [];
   if (pjId) Object.keys(S.lab).forEach(k => { if (k !== id && S.lab[k].dueno === pjId) { const o = Object.assign({}, S.lab[k], { dueno: '', previo: pjId }); batch.set('laboratorios/' + k, o); libres.push([k, o]); } });
   const ok = await dbWrite(() => batch.commit(), msg || 'Laboratorio guardado');
@@ -286,6 +321,7 @@ function openLabEditor(labId, pjId, base) {
   const d = JSON.parse(JSON.stringify(Object.assign({ n: '', tam: 0, perf: 0, vd: [], obj: [], ajuste: {}, espAjuste: {}, descartes: [], rasgos: '', foco: '', desc: '' }, base || ex || {})));
   if (!d.n) d.n = 'Laboratorio de ' + (pj.nombre || 'magus');
   if (!Array.isArray(d.obj)) d.obj = [];
+  const plano = { file: null, quitar: false };
   const objLista = h('div', { class: 'lab-objs' });
   const lista = h('div', { class: 'lab-vds' }), res = h('div', { class: 'lab-res' }), prev = h('p', { class: 'fh lab-prev' });
   const draw = () => { drawList(); drawObjs(); drawRes(); };
@@ -419,23 +455,31 @@ function openLabEditor(labId, pjId, base) {
     ejemplos, ajuste,
     field('Rasgos de personalidad', inp(d.rasgos, v => { d.rasgos = v; }, { placeholder: 'Con Informidad, uno o más: Extravagante +1…' })),
     field('Distintivos y foco', inp(d.foco, v => { d.foco = v; }, { placeholder: 'Un gran caldero de cobre en el centro…' })),
-    field('Descripción', h('textarea', { rows: 4, oninput: ev => { d.desc = ev.target.value; } }, d.desc || '')),
+    field('Descripción', h('textarea', { rows: 4, oninput: ev => { d.desc = ev.target.value; } }, d.desc || '')), planoField(d, plano),
     h('h3', { class: 'lab-sub', text: 'Cómo queda' }), res];
   const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
   const actions = [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')];
   if (ex) actions.push(confirmButton('Borrar', 'Pulsa otra vez para borrar el laboratorio', async () => {
-    if (await dbWrite(() => S.db.doc('laboratorios/' + labId).delete(), 'Laboratorio borrado')) { const o = Object.assign({}, S.lab); delete o[labId]; S.lab = o; sagaChanged(); close(); }
+    const old = ex.plano && ex.plano.id;
+    if (await dbWrite(() => { const b = S.db.batch(); b.delete('laboratorios/' + labId); if (planoLibre(old, labId)) b.delete(old); return b.commit(); }, 'Laboratorio borrado')) { const o = Object.assign({}, S.lab); delete o[labId]; S.lab = o; sagaChanged(); close(); }
   }));
   const close = openModal(ex ? 'Laboratorio' : 'Crear un laboratorio', body, actions);
   draw();
   save.addEventListener('click', async () => {
     const n = String(d.n || '').trim();
     if (!n) { toast('Ponle un nombre al laboratorio.'); return; }
-    const c = labCalc(d, D);
+    const c = labCalc(d, D), viejo = d.plano && d.plano.id;
+    if (plano.file) {
+      save.disabled = true;
+      try { toast('Subiendo el plano…'); d.plano = await subirPlano(plano.file); }
+      catch (e) { save.disabled = false; toast(e && (e.code === 'unsupported_type' || e.code === 'invalid_request') ? 'Ese formato de imagen no se admite; prueba con JPG o PNG.' : 'No se ha podido subir el plano.'); return; }
+    } else if (plano.quitar) delete d.plano;
+    // the plan it had, when it changes and no other laboratory uses it (a copy of a lab keeps the same image)
+    const borrar = viejo && (!d.plano || d.plano.id !== viejo) && planoLibre(viejo, ex && !base ? labId : null) ? [viejo] : [];
     const doc = Object.assign({}, d, { n: n, tam: Math.round(numv(d.tam)), perf: Math.round(numv(d.perf)), dueno: ex && !base ? (ex.dueno || '') : pjId,
       calc: { car: c.car, esp: c.esp, puntos: c.puntos } });
     save.disabled = true;
-    const ok = await guardar(ex && !base ? labId : null, doc, doc.dueno, ex ? 'Laboratorio guardado' : 'Laboratorio creado para ' + (pj.nombre || 'el magus'));
+    const ok = await guardar(ex && !base ? labId : null, doc, doc.dueno, ex ? 'Laboratorio guardado' : 'Laboratorio creado para ' + (pj.nombre || 'el magus'), borrar);
     save.disabled = false;
     if (ok) close();
   });
@@ -498,4 +542,4 @@ function desdeEjemplo(e, D, pj) {
   return lab;
 }
 
-export { desdeEjemplo, efectivo, labCalc, labData, openLabChooser, openLabEditor, opciones, pjLab, PTS };
+export { desdeEjemplo, efectivo, efectoTxt, labCalc, labData, modsTxt, openLabChooser, openLabEditor, opciones, pjLab, planoSrc, PTS, tipoTxt };

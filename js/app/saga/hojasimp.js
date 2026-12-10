@@ -1,12 +1,12 @@
 /* Las hojas de registro de «Alianzas» («Ayudas para el Juego», págs. 173–183 del PDF), rellenas con lo que tiene la web y
-   abiertas en una pestaña nueva, listas para imprimir: la Ficha de la Alianza (4 hojas), la Biblioteca (3) y el Registro de la Vis.
+   abiertas en una pestaña nueva, listas para imprimir: la Ficha de la Alianza (4 hojas), la Biblioteca (3), el Laboratorio de un magus (2) y el Registro de la Vis.
    Cada hoja va con los apartados y las columnas de la del libro; lo que la web no guarda queda en blanco, para escribirlo a mano,
    y las tablas llevan filas vacías de sobra. La pestaña no lleva scripts (la web no los permite en línea): el botón
    «Imprimir» lo conecta este módulo. */
 import { ARTS } from '../base.js';
 import { CAT_OF, S, SEASONS, tkey } from './state.js';
 import { toast } from './core.js';
-import { calendarioAlianza, curSeason, numv, sagaAura, sname, visAnual, visEstTxt } from './rules.js';
+import { calendarioAlianza, curSeason, labDe, numv, sagaAura, sgn, sname, visAnual, visEstTxt } from './rules.js';
 
 /* ---------- the page */
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -45,6 +45,8 @@ td.t, th.t { width: 34mm; }
 .cal div { min-height: 21mm; padding: 1.5mm 2mm; border: .5pt solid #9b8a6f; }
 .cal b { display: block; font-variant: small-caps; color: #85200c; }
 .cal ul { margin: .5mm 0 0; padding-left: 4mm; font-size: 9.5pt; }
+.plano { display: flex; align-items: center; justify-content: center; height: 105mm; margin-bottom: 2.5mm; border: .5pt solid #9b8a6f; }
+.plano img { width: 100%; height: 100%; object-fit: contain; }
 .nota { margin: 0 0 2mm; font-size: 8.5pt; font-style: italic; color: #5e4f42; }`;
 const FUENTES = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
   + '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Quintessential&display=swap">';
@@ -198,4 +200,43 @@ async function hojasVis() {
 }
 const imprimirVis = () => abrir('Registro de la Vis', hojasVis);
 
-export { abrir, esc, hoja, h2, imprimirBiblioteca, imprimirFicha, imprimirVis, kv, tabla };
+/* ---------- Laboratorio (págs. 180–181): the magus's laboratory, with its calculation, and his sanctum */
+// what each Characteristic does in his work, as the Laboratory tab says it (laboratory.js)
+function efectoCar(k, v, c) {
+  if (k === 'Tamaño') return c && c.puntos ? 'Ocupado ' + c.puntos.ocupado + '; ' + c.puntos.neto + ' puntos de Virtudes y Defectos, de ' + c.puntos.limite + ' que caben (Tamaño + Perfeccionamiento)' : '';
+  if (!v) return '';
+  return { 'Calidad General': 'a todos sus Totales de Laboratorio (no al enseñar ni al escribir)', 'Seguridad': v > 0 ? v + ' dado(s) de pifia menos en el laboratorio' : 'laboratorio inseguro: cada estación, un dado simple ≤ ' + -v + ' da un percance',
+    'Salubridad': 'a las tiradas de recuperación; ' + sgn(Math.floor(v / 2)) + ' a las Condiciones de Vida si pasa allí medio año', 'Informidad': v > 0 ? 'cada estación, un dado simple ≤ ' + v + ' tuerce lo que salga de su trabajo' : '',
+    'Estética': Math.abs(v) * 5 + ' puntos de experiencia en una Reputación apropiada', 'Mantenimiento': 'cambia su coste de construcción y anual', 'Perfeccionamiento': 'da sitio a más Virtudes; quien no lo montó ha de adueñarse de él' }[k] || '';
+}
+async function hojasLab(pjId) {
+  const [L, { DONDE }] = await Promise.all([import('./laboratory.js'), import('./sanctum.js')]);
+  const D = L.labData() || await fetch('data/laboratorio.json').then(r => { if (!r.ok) throw new Error('laboratorio.json: ' + r.status); return r.json(); });
+  const pj = S.pj[pjId] || {}, lab = labDe(pjId), sc = pj.sanctum || {}, c = lab ? L.labCalc(lab, D) : null, car = c ? c.car : {};
+  const vdDe = x => { const d = D.vd.find(v => v.n === x.n); return d && L.efectivo(d, x, D); };
+  const o = x => x.por && ((lab && lab.obj) || []).find(z => z.id === x.por);
+  const vd = ((lab && lab.vd) || []).map(x => { const d = vdDe(x);
+    return [x.n, d ? L.tipoTxt(d) : '', [d ? L.efectoTxt(d) : '', o(x) ? 'por ' + (o(x).n || 'un objeto') + ', sin ocupar sitio' : '', x.dist ? 'Distintivo: ' + x.dist : '', (x.sel || []).filter(Boolean).length ? 'Especialización: ' + x.sel.filter(Boolean).join(', ') : '', x.nota].filter(Boolean).join('; ')]; });
+  const esp = Object.entries((c && c.esp) || {}).sort((a, b) => b[1] - a[1]).map(([k, v]) => [(D.actividades.includes(k) ? 'Actividad: ' : 'Arte: ') + k, sgn(v), '']);
+  const rasgos = String((lab && lab.rasgos) || '').split(/[,;]/).map(t => t.trim()).filter(Boolean).map(t => { const m = /^(.*?)\s*([+\-−]\s*\d+)$/.exec(t); return m ? [m[1], m[2].replace(/\s/g, ''), ''] : [t, '', '']; });
+  const dist = ((lab && lab.vd) || []).filter(x => /^Distintivo/.test(x.n)).map(x => [x.dist || x.n, (x.sel || []).filter(Boolean).join(', '), '', [x.n, x.nota].filter(Boolean).join('; ')]);
+  const donde = [(DONDE.find(x => x[0] === sc.donde) || ['', ''])[1], sc.lugar].filter(Boolean).join(': ');
+  const p1 = '<div class="kvs">' + kv('Propietario', pj.nombre || '') + kv('Laboratorio', lab ? lab.n || '' : 'Sin laboratorio asignado (uno estándar)')
+    + kv('Localización/Edificio', donde) + kv('Puntos', c ? c.puntos.virtudes + ' de Virtudes − ' + c.puntos.defectos + ' de Defectos = ' + c.puntos.neto : '')
+    + kv('Nombres añadidos a la Marca de Sanctum', sc.nombres || '', 'ancho') + '</div>'
+    + h2('Características') + tabla([['Característica'], ['Puntuación', 'n'], ['Descripción']], D.car.map(k => [k, k === 'Tamaño' ? String(lab ? numv(lab.tam) : 0) : k === 'Perfeccionamiento' ? String(lab ? numv(lab.perf) : 0) : sgn(numv(car[k])), efectoCar(k, numv(car[k]), c)]), 0)
+    + tabla([['Virtudes y Defectos'], ['Tipo', 't'], ['Notas']], vd, 10)
+    + '<div class="cols"><div>' + tabla([['Especializaciones'], ['Puntos', 'n'], ['Notas']], esp, 6) + '</div><div>' + tabla([['Rasgos de Personalidad'], ['Puntos', 'n'], ['Notas']], rasgos, 6) + '</div></div>'
+    + tabla([['Distintivos'], ['Especialización', 't'], ['Bono', 'n'], ['Notas (Localización, descripción...)']], dist, 3)
+    + '<div class="kvs">' + kv('Foco', (lab && lab.foco) || '', 'ancho') + '</div>';
+  const src = lab && L.planoSrc(lab);
+  const p2 = tabla([['Cámaras del Sanctum'], ['Superficie', 'm'], ['Descripción']], (sc.camaras || []).map(x => [x.n, x.sup, x.d]), 6)
+    + h2('Plano del Laboratorio') + '<div class="plano">' + (src ? '<img src="' + esc(src) + '" alt="Plano del laboratorio">' : '') + '</div>'
+    + tabla([['Objetos Mágicos'], ['Efecto', 't'], ['Artes', 'n'], ['Nv.', 'n'], ['A/D/O', 'n'], ['Usos', 'n'], ['Beneficios/Descripción']],
+      ((lab && lab.obj) || []).filter(x => x && x.n).map(x => [x.n, [x.vd ? 'Da ' + x.vd : '', L.modsTxt(x.car), L.modsTxt(x.esp), x.tipo === 'hechizo' ? (x.pena === 'Seguridad' ? '−1 Seguridad' : '+1 Informidad') : ''].filter(Boolean).join('; '),
+        x.artes || '', x.nivel ? String(x.nivel) : '', '', '', [x.tipo === 'ritual' ? 'Hechizo Ritual' : x.tipo === 'hechizo' ? 'Hechizo no Ritual' : '', x.nota].filter(Boolean).join('; ')]), 8);
+  return [hoja('Laboratorio', '1 de 2', p1, 180), hoja('Laboratorio', '2 de 2', p2, 181)];
+}
+const imprimirLab = pjId => abrir('Laboratorio de ' + ((S.pj[pjId] || {}).nombre || 'magus'), () => hojasLab(pjId));
+
+export { abrir, esc, hoja, h2, imprimirBiblioteca, imprimirFicha, imprimirLab, imprimirVis, kv, tabla };

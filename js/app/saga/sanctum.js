@@ -1,6 +1,7 @@
 /* El sanctum de un magus («Alianzas», cap. VIII «Sanctum», págs. 140–142 del PDF): dónde está, su marca y su antecámara, quién
    puede pasar y cómo, y sus defensas por capas (mundanas, trampas, protecciones de anillo y círculo, objetos mágicos, hechizos).
-   Se guarda en la ficha, pj.sanctum = { donde, lugar, marca, ante, pasan: [{ q, como }], def: [{ n, tipo, capa, efecto, pen }], nota }.
+   Se guarda en la ficha, pj.sanctum = { donde, lugar, marca, nombres, ante, camaras: [{ n, sup, d }], pasan: [{ q, como }], def: [{ n, tipo, capa, efecto, pen }], nota }:
+   nombres, los que se añaden a la marca del sanctum; camaras, sus cámaras con su superficie, como en la hoja de Laboratorio del libro (pág. 181).
    «Comprobar un intruso» dice qué defensas lo detienen: la Parma no resiste lo mundano, y la magia ha de superar su Resistencia
    Mágica con la Penetración. Se pinta al final de la pestaña Laboratorio (laboratory.js). */
 import { h } from '../base.js';
@@ -16,7 +17,7 @@ const TIPOS_DEF = [['mundana', 'Defensa mundana (puerta, cerrojo, cerradura)'], 
 const CAPAS = [[1, '1: alejar a los curiosos y a los sirvientes'], [2, '2: inmovilizar o transformar'], [3, '3: letal']];
 const QUIEN = ['Aprendiz', 'Familiar', 'Cónyuge', 'Grog escudo', 'Asistente doméstico', 'Otro magus'];
 const magica = t => t === 'anillo' || t === 'objeto' || t === 'hechizo';
-const vacio = () => ({ donde: '', lugar: '', marca: true, ante: false, pasan: [], def: [], nota: '' });
+const vacio = () => ({ donde: '', lugar: '', marca: true, nombres: '', ante: false, camaras: [], pasan: [], def: [], nota: '' });
 
 /* what one defense does to an intruder: { para, txt } */
 function contraIntruso(x, it) {
@@ -44,7 +45,13 @@ function openSanctum(id, onDone) {
   const d = JSON.parse(JSON.stringify(Object.assign(vacio(), pj.sanctum || {})));
   const cat = hechCat(), dlH = datalist('dl-sanc-hech', cat.list.filter(x => x.tec === 'Rego' || x.dur === 'Anillo').map(x => x.n));
   const dlQ = datalist('dl-sanc-quien', QUIEN);
-  const pasanBox = h('div'), defBox = h('div');
+  if (!Array.isArray(d.camaras)) d.camaras = [];
+  const pasanBox = h('div'), defBox = h('div'), camBox = h('div');
+  const drawCam = () => camBox.replaceChildren(...d.camaras.map((x, i) => h('div', { class: 'fld-row' }, [
+    field('Cámara', inp(x.n, v => { x.n = v; }, { placeholder: 'Laboratorio, dormitorio, biblioteca privada…', 'aria-label': 'Cámara del sanctum' })),
+    field('Superficie', inp(x.sup, v => { x.sup = v; }, { placeholder: '50 m²', 'aria-label': 'Superficie' })),
+    field('Descripción', inp(x.d, v => { x.d = v; }, { 'aria-label': 'Descripción de la cámara' }), null, 'w2'),
+    h('button', { type: 'button', class: 'x', 'aria-label': 'Quitar la cámara', onclick: () => { d.camaras.splice(i, 1); drawCam(); } }, '×')])));
   const drawPasan = () => pasanBox.replaceChildren(...d.pasan.map((p, i) => h('div', { class: 'fld-row' }, [
     field('Quién', inp(p.q, v => { p.q = v; }, { list: dlQ, autocomplete: 'off', placeholder: 'Aprendiz, familiar…', 'aria-label': 'Quién puede pasar' })),
     field('Cómo pasa las protecciones', inp(p.como, v => { p.como = v; }, { placeholder: 'Lleva un objeto sin saberlo, un tatuaje, solo con el magus…' }), null, 'w2'),
@@ -65,11 +72,14 @@ function openSanctum(id, onDone) {
     return h('div', { class: 'sanc-def' }, [h('div', { class: 'fld-row' }, [field('Defensa', nI, null, 'w2'), field('Tipo', tS), field('Capa', sel(CAPAS, x.capa || 1, v => { x.capa = Number(v); }, { 'aria-label': 'Capa' }))]),
       h('div', { class: 'fld-row' }, [field('Efecto', efI, null, 'w2'), penF, h('button', { type: 'button', class: 'x', 'aria-label': 'Quitar la defensa', onclick: () => { d.def.splice(i, 1); drawDef(); } }, '×')])]);
   }));
-  drawPasan(); drawDef();
+  drawPasan(); drawDef(); drawCam();
   const body = [h('p', { class: 'fh', text: 'El sanctum es el lugar privado del magus: el Código le permite matar a cualquier magus que entre sin su permiso. Debe estar señalizado con su marca y el nombre de su dueño.' }),
     h('div', { class: 'fld-row' }, [field('Dónde está', sel(DONDE, d.donde, v => { d.donde = v; }, { 'aria-label': 'Dónde está el sanctum' })), field('Descripción del lugar', inp(d.lugar, v => { d.lugar = v; }, { placeholder: 'Las dos plantas intermedias de la torre norte…' }), null, 'w2')]),
     h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: d.marca ? true : null, onchange: ev => { d.marca = ev.target.checked; } }), h('span', { text: 'Está señalizado con la marca del sanctum y el nombre de su dueño' })]),
+    field('Nombres añadidos a la marca del sanctum', inp(d.nombres, v => { d.nombres = v; }, { placeholder: 'Otros magi que comparten el sanctum…' })),
     h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: d.ante ? true : null, onchange: ev => { d.ante = ev.target.checked; } }), h('span', { text: 'Tiene antecámara (sala de reuniones, cocina y habitación de invitados, fuera del límite legal del sanctum)' })]),
+    h('h3', { class: 'lab-sub', text: 'Cámaras del sanctum' }), camBox,
+    h('div', { class: 'actions' }, h('button', { type: 'button', class: 'lnk', onclick: () => { d.camaras.push({ n: '', sup: '', d: '' }); drawCam(); } }, '+ Añadir una cámara')),
     h('h3', { class: 'lab-sub', text: 'Quién puede pasar' }), pasanBox,
     h('div', { class: 'actions' }, h('button', { type: 'button', class: 'lnk', onclick: () => { d.pasan.push({ q: '', como: '' }); drawPasan(); } }, '+ Añadir a alguien')),
     h('h3', { class: 'lab-sub', text: 'Defensas' }), h('p', { class: 'fh', text: 'Un sanctum estratificado: protecciones menores en la primera capa, un hechizo para inmovilizar o transformar en la segunda y el letal en la última.' }), defBox,
@@ -78,7 +88,8 @@ function openSanctum(id, onDone) {
   const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
   const close = openModal('Sanctum · ' + pj.nombre, body, [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
   save.addEventListener('click', async () => {
-    const out = { donde: d.donde || '', lugar: String(d.lugar || '').trim(), marca: !!d.marca, ante: !!d.ante, nota: String(d.nota || '').trim(),
+    const out = { donde: d.donde || '', lugar: String(d.lugar || '').trim(), marca: !!d.marca, nombres: String(d.nombres || '').trim(), ante: !!d.ante, nota: String(d.nota || '').trim(),
+      camaras: d.camaras.map(x => ({ n: String(x.n || '').trim(), sup: String(x.sup || '').trim(), d: String(x.d || '').trim() })).filter(x => x.n),
       pasan: d.pasan.map(p => ({ q: String(p.q || '').trim(), como: String(p.como || '').trim() })).filter(p => p.q),
       def: d.def.map(x => { const o = { n: String(x.n || '').trim(), tipo: x.tipo || 'mundana', capa: Number(x.capa) || 1, efecto: String(x.efecto || '').trim() }; if (magica(o.tipo) && String(x.pen).trim() !== '') o.pen = Math.round(numv(x.pen)); return o; }).filter(x => x.n)
         .sort((a, b) => a.capa - b.capa) };
@@ -117,8 +128,9 @@ function sanctumSec(content, id, pj, redraw) {
     const lin = [];
     const dn = (DONDE.find(x => x[0] === sc.donde) || ['', ''])[1];
     if (dn || sc.lugar) lin.push([dn, sc.lugar].filter(Boolean).join(': ') + '.');
-    lin.push((sc.marca ? 'Señalizado con su marca' : 'Sin la marca del sanctum (el Código exige señalizarlo)') + (sc.ante ? '; con antecámara.' : '.'));
+    lin.push((sc.marca ? 'Señalizado con su marca' + (sc.nombres ? ', con ' + sc.nombres : '') : 'Sin la marca del sanctum (el Código exige señalizarlo)') + (sc.ante ? '; con antecámara.' : '.'));
     content.appendChild(h('p', { text: lin.join(' ') }));
+    if ((sc.camaras || []).length) content.appendChild(h('p', { class: 'fh', text: 'Cámaras: ' + sc.camaras.map(x => x.n + (x.sup ? ' (' + x.sup + ')' : '') + (x.d ? ': ' + x.d : '')).join('; ') + '.' }));
     if ((sc.pasan || []).length) content.appendChild(h('p', { class: 'fh', text: 'Pueden pasar: ' + sc.pasan.map(p => p.q + (p.como ? ' (' + p.como + ')' : '')).join('; ') + '.' }));
     if ((sc.def || []).length) content.appendChild(h('ul', { class: 'lab-ef-l' }, sc.def.map(x => h('li', null, [h('b', { text: 'Capa ' + x.capa + ' · ' + x.n }), ' ' + (TIPOS_DEF.find(t => t[0] === x.tipo) || ['', ''])[1].toLowerCase() + (x.pen != null ? ', Penetración ' + x.pen : '') + (x.efecto ? ': ' + x.efecto : '')]))));
     else content.appendChild(h('p', { class: 'fh', text: 'Sin defensas apuntadas.' }));
@@ -131,4 +143,4 @@ function sanctumSec(content, id, pj, redraw) {
   content.appendChild(textos());
 }
 
-export { contraIntruso, openIntruso, openSanctum, sanctumSec };
+export { contraIntruso, DONDE, openIntruso, openSanctum, sanctumSec };
