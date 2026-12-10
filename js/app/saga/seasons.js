@@ -1,6 +1,7 @@
 /* Estaciones: reparto de experiencia, vis y tesorería. */
 import { ABBR, artOf, ARTS, artVar, DOCS, esc, fmt, h, R, signed, toNum } from '../base.js';
-import { estudioTxt } from './virtudesjuego.js';
+import { efectosDe, estudioTxt } from './virtudesjuego.js';
+import { ESTUDIO_TXT, OPUS_TXT, SIGNIFICATOS_TXT } from './bibliotecalibro.js';
 import { page } from '../views.js';
 import { ABIL_STD, ACT_TIPOS, S, SEASONS, tkey } from './state.js';
 import { allSeen, confirmButton, datalist, dbWrite, field, inp, localDel, localPut, monogram, openModal, pjLink, pjsSorted, repChips, sagaChanged, sagaCrumbs, seasonPicker, sel, stamp, statusNote, sumRep, toast } from './core.js';
@@ -223,7 +224,7 @@ function openXpEditor(pjId, anio, est, pre) {
   if (!existing && pre) { d.tipo = pre.tipo || ''; d.actividad = pre.actividad || ''; d.nota = pre.nota || ''; d.reparto = (pre.reparto || []).map(r => ({ r: r.r, px: r.px })); }
   // what the player types: the advancement total; with Affinity the page stores it ×1.5 (and keeps the typed figure as raw).
   // Entries written before this (e.g. from the Excel) already hold the final px and are left as they are.
-  (d.reparto || []).forEach(r => { r._in = r.raw != null ? r.raw : r.px; r._raw = r.raw != null; });
+  (d.reparto || []).forEach(r => { r._in = r.raw != null ? r.raw : r.px; r._raw = r.raw != null && !r.corr; });
   if (!d.reparto || !d.reparto.length) d.reparto = [{ r: '', px: '', _in: '', _raw: true }];
   const base = calc(pj, entriesOf(pjId), origId);
   // the season's lab work: learning from texts, inventing, deciphering, translating (labwork.js)
@@ -234,7 +235,7 @@ function openXpEditor(pjId, anio, est, pre) {
   const effPx = r => { const v0 = numv(r._in), v = r._raw && affOn(r.r) ? Math.ceil(v0 * 1.5) : v0; return perdidos() ? Math.ceil(v * (3 - perdidos()) / 3) : v; };
   // one source of advancement per season (Reglas básicas, «Experiencia y Avance»)
   const avisoFuente = () => {
-    const rs = d.reparto.filter(r => String(r.r || '').trim()), n = rs.length, tot = rs.reduce((s, r) => s + effPx(r), 0), t = d.tipo || '';
+    const rs = d.reparto.filter(r => String(r.r || '').trim()), n = rs.filter(r => !r.corr).length, tot = rs.reduce((s, r) => s + effPx(r), 0), t = d.tipo || '';
     if (t === 'Aventura' && rs.some(r => effPx(r) > 5)) return 'Una aventura da un máximo de 5 px en un mismo rasgo; el resto se reparte entre otros.';
     if (t === 'Exposición' && (tot > 2 || n > 2)) return 'La exposición da 2 px, repartibles entre dos rasgos como mucho.';
     if (/^(Estudio|Enseñanza|Entrenamiento|Práctica)/.test(t) && n > 1 && t !== 'Estudio: vis') return 'Esta fuente da experiencia en un solo rasgo; con varios, solo la Práctica y la Aventura se reparten (y solo si no mezcla otra fuente en la misma estación).';
@@ -272,18 +273,70 @@ function openXpEditor(pjId, anio, est, pre) {
     });
   }
   drawRows();
+  /* studying in the library («Alianzas», págs. 122, 134 y 137): the book and its Quality, poor conditions,
+     a correspondence cycle (+1 px) and a significato studied as vis */
+  const estudio = h('div', { class: 'est-box' });
+  const ponerFila = (r, px) => { const i = d.reparto.findIndex(x => !String(x.r || '').trim()); const row = { r: r, px: px, _in: px, _raw: true }; if (i >= 0) d.reparto[i] = row; else d.reparto.unshift(row); drawRows(); };
+  const drawEstudio = () => {
+    const t = d.tipo || '', kids = [];
+    if (/^Estudio: (summa|tractatus)$/.test(t)) {
+      const summa = t === 'Estudio: summa';
+      const L = Object.keys(S.li || {}).map(k => Object.assign({ _id: k }, S.li[k])).filter(x => summa ? x.tipo === 'Summa' : x.tipo === 'Tractatus' || x.tipo === 'Realia')
+        .sort((a, b) => String(a.n).localeCompare(String(b.n), 'es'));
+      const res = h('p', { class: 'fh', 'aria-live': 'polite' });
+      const e = efectosDe(pj);
+      const calc2 = () => {
+        const b = L.find(x => x._id === d.libro);
+        if (!b) { res.textContent = L.length ? 'Elige el libro para proponer los PX.' : 'La biblioteca no tiene ' + (summa ? 'summae.' : 'tractatus ni realia.'); return null; }
+        const cond = Math.min(0, Math.max(-6, Math.round(numv(d.cond)))), vir = numv(e.libro), px = Math.max(1, numv(b.calidad) + vir + cond);
+        const lvl = traitLevel(base, b.tema || ''), tope = summa && numv(b.nivel) && lvl.lv >= numv(b.nivel);
+        res.textContent = 'Calidad ' + numv(b.calidad) + (vir ? ' ' + signed(vir) + ' (Virtudes y Defectos)' : '') + (cond ? ' ' + cond + ' (malas condiciones)' : '') + ' = ' + px + ' px en ' + (b.tema || '?') + '.' + (summa ? ' La summa no sube ' + (b.tema || 'el rasgo') + ' por encima de su nivel (' + (b.nivel || '?') + ')' + (tope ? ': ya lo tiene a ' + lvl.lv + ', no aprende nada.' : '.') : '');
+        return { b, px };
+      };
+      kids.push(h('div', { class: 'fld-row' }, [field(summa ? 'Summa de la biblioteca' : 'Tractatus de la biblioteca', sel([['', '—']].concat(L.map(x => [x._id, x.n + ' (' + (x.tema || '?') + (summa ? ' ' + (x.nivel || '?') : '') + ', Calidad ' + (x.calidad || '?') + ')'])), d.libro || '', v => { d.libro = v; calc2(); }, { 'aria-label': 'Libro que se estudia' }), null, 'w2'),
+        field('Condiciones de estudio', sel([[0, 'Buenas'], [-1, 'Algo malas (−1)'], [-2, 'Malas (−2)'], [-3, 'Malas (−3)'], [-4, 'Muy malas (−4)'], [-5, 'Muy malas (−5)'], [-6, 'Pésimas (−6)']], d.cond || 0, v => { d.cond = Number(v) || 0; calc2(); }, { 'aria-label': 'Condiciones de estudio' }), 'Hasta −6 a la Calidad, a discreción del narrador')]),
+        res, h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', onclick: () => { const r = calc2(); if (!r) return; ponerFila(r.b.tema || '', r.px); if (!String(d.actividad || '').trim()) { d.actividad = 'Estudiar «' + r.b.n + '»'; actI.value = d.actividad; } } }, 'Poner en el reparto')),
+        h('details', {}, [h('summary', { text: 'Condiciones de estudio («Alianzas», pág. 134)' })].concat(ESTUDIO_TXT.map(x => h('p', { class: 'fh', text: x })))));
+      calc2();
+    } else if (t === 'Estudio: vis') {
+      const res = h('p', { class: 'fh', 'aria-live': 'polite' });
+      const calc3 = () => {
+        if (!d.signif) { res.textContent = ''; return; }
+        const pod = Math.max(0, Math.round(numv(d.signif.poder))), pe = Math.ceil(pod / 5), rr = d.reparto.find(x => artOf(x.r || '')), art = rr ? artOf(rr.r) : '';
+        const need = art ? Math.max(1, Math.ceil(traitLevel(base, art).lv / 5)) : 0;
+        res.textContent = 'Poder ' + pod + ': el evento sustituye a ' + pe + (pe === 1 ? ' peón' : ' peones') + ' de vis.' + (art ? ' Estudiar ' + art + ' pide ' + need + (need === 1 ? ' peón' : ' peones') + (pe >= need ? ': basta.' : ': no basta.') : '') + ' No se gasta vis de la reserva.';
+      };
+      const box = h('div', { hidden: !d.signif }, [h('div', { class: 'fld-row' }, [field('El evento', inp((d.signif || {}).n || '', v => { d.signif = Object.assign(d.signif || {}, { n: v }); }, { placeholder: 'La eclosión de un huevo de dragón…' }), null, 'w2'),
+        field('Poder más alto de las criaturas', inp((d.signif || {}).poder || '', v => { d.signif = Object.assign(d.signif || {}, { poder: v }); calc3(); }, { type: 'number', min: '0', inputmode: 'numeric', 'aria-label': 'Poder más alto' }))]), res]);
+      kids.push(h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: d.signif ? true : null, onchange: ev => { d.signif = ev.target.checked ? (d.signif || { n: '', poder: '' }) : null; box.hidden = !d.signif; calc3(); } }), h('span', { text: 'Es un significato: un evento mágico que se estudia como vis' })]),
+        box, h('details', {}, [h('summary', { text: 'Significatos («Alianzas», pág. 137)' })].concat(SIGNIFICATOS_TXT.map(x => h('p', { class: 'fh', text: x })))));
+      calc3();
+    }
+    // a correspondence cycle: 1 extra px in any season, on what the magus is researching or reading
+    kids.push(h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: d.corr ? true : null, onchange: ev => {
+      d.corr = ev.target.checked;
+      if (d.corr) { const r0 = d.reparto.find(x => String(x.r || '').trim()); d.reparto.push({ r: r0 ? r0.r : '', px: 1, _in: 1, _raw: false, corr: true }); }
+      else d.reparto = d.reparto.filter(x => !x.corr).concat(d.reparto.every(x => x.corr) ? [{ r: '', px: '', _in: '', _raw: true }] : []);
+      drawRows();
+    } }), h('span', { text: 'Participa en un ciclo de correspondencias útil (+1 px esta estación, en lo que investiga o lee)' })]),
+      h('details', {}, [h('summary', { text: 'Correspondencias («Alianzas», pág. 122)' }), h('p', { class: 'fh', text: OPUS_TXT.correspondencia[0] })]));
+    estudio.replaceChildren(...kids);
+  };
+  const actI = inp(d.actividad, v => { d.actividad = v; }, { placeholder: 'Estudiar la summa de Vim de la biblioteca…' });
   const body = [
     seasonPicker(d),
     avisoHeridas,
-    field('Tipo de actividad', sel([['', '—']].concat(ACT_TIPOS.map(x => x[0])), d.tipo, v => { d.tipo = v; setHint(); lab.draw(LAB_KIND[v]); })),
+    field('Tipo de actividad', sel([['', '—']].concat(ACT_TIPOS.map(x => x[0])), d.tipo, v => { d.tipo = v; setHint(); lab.draw(LAB_KIND[v]); drawEstudio(); })),
     hint,
+    estudio,
     lab.box,
-    field('Actividad', inp(d.actividad, v => { d.actividad = v; }, { placeholder: 'Estudiar la summa de Vim de la biblioteca…' })),
+    field('Actividad', actI),
     field('Meses perdidos por distracciones', sel([[0, 'Ninguno'], [1, 'Uno (un tercio menos)'], [2, 'Dos (solo un tercio)'], [3, 'Tres (nada)']], d.meses || 0, v => { d.meses = Number(v) || 0; drawRows(); })),
     h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Reparto de experiencia' }), rows, aviso,
       h('div', { class: 'rep-foot' }, [h('button', { type: 'button', class: 'lnk', onclick: () => { d.reparto.push({ r: '', px: '', _in: '', _raw: true }); drawRows(true); } }, '+ Añadir arte o habilidad'), total])]),
     field('Nota', h('textarea', { rows: 2, oninput: ev => { d.nota = ev.target.value; } }, d.nota || ''))];
   setHint();
+  drawEstudio();
   lab.draw(LAB_KIND[d.tipo]);
   const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
   const actions = [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')];
@@ -305,9 +358,13 @@ function openXpEditor(pjId, anio, est, pre) {
       const known = art ? null : base.hab.find(x => tkey(x.n) === tkey(name));
       const row = { r: art || (known ? known.n : tkey(name) === 'informidad' ? 'Informidad' : name), px: px };
       if (r._raw && affOn(name)) row.raw = Number(r._in);
+      if (r.corr) row.corr = true;
       out.reparto.push(row);
     }
     if (perdidos()) out.meses = perdidos();
+    if (/^Estudio: (summa|tractatus)$/.test(out.tipo)) { if (d.libro && S.li[d.libro]) out.libro = d.libro; if (numv(d.cond) < 0) out.cond = Math.max(-6, Math.round(numv(d.cond))); }
+    if (out.tipo === 'Estudio: vis' && d.signif) out.signif = { n: String(d.signif.n || '').trim(), poder: Math.max(0, Math.round(numv(d.signif.poder))) };
+    if (d.corr) out.corr = true;
     if (existing && existing.origen) out.origen = existing.origen;
     if (existing && existing.creado) out.creado = existing.creado;
     if (!out.anio) { toast('Indica el año.'); return; }
@@ -324,7 +381,7 @@ function openXpEditor(pjId, anio, est, pre) {
       const b = S.db.batch();
       b.set('avance/' + id, stamp(out, !existing));
       // the vis studied (proposed by objetivos.js): one pawn spent, written with the entry so it is never half done
-      if (!existing && pre && pre.vis && ARTS.includes(pre.vis.arte) && !Object.values(S.vis).some(x => x.auto === 'estudio-' + id)) {
+      if (!existing && pre && pre.vis && !out.signif && ARTS.includes(pre.vis.arte) && !Object.values(S.vis).some(x => x.auto === 'estudio-' + id)) {
         visDoc = stamp({ anio: out.anio, est: out.est, tipo: 'Estudio', nota: pj.nombre + ' estudia vis de ' + pre.vis.arte, v: { [pre.vis.arte]: -(pre.vis.peones || 1) }, auto: 'estudio-' + id }, true);
         visRef = S.db.collection('vis').doc(); b.set('vis/' + visRef.id, visDoc);
       }
