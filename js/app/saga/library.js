@@ -10,6 +10,7 @@ import { S, tkey } from './state.js';
 import { canWrite, numv, sname, skey } from './rules.js';
 import { confirmButton, datalist, dbWrite, field, inp, localDel, localPut, openModal, pjsSorted, sel, stamp, toast } from './core.js';
 import { hechCat } from '../info.js';
+import { ERRORES_TXT } from './bibliotecalibro.js';
 
 const IDIOMAS = ['Latín', 'Griego', 'Árabe', 'Hebreo'];
 const LEER = 4; // score in the language needed to read a text
@@ -174,7 +175,9 @@ function openTextEditor(id) {
     h('div', { class: 'fld-row tri' }, [field('Alcance', alcI), field('Duración', durI), field('Objetivo', objI)]),
     h('div', { class: 'fld-row' }, [field('Idioma', inp(d.idioma, v => { d.idioma = v; }, { list: dlI, autocomplete: 'off' }), 'Latín u otro idioma; el nombre de un mago si son sus notas cifradas.'),
       field('Autor o escriba', inp(d.autor, v => { d.autor = v; }, { list: dlA, autocomplete: 'off' }))]),
-    h('div', { class: 'fld-row' }, [field('Propietario', inp(d.prop, v => { d.prop = v; })), field('Nota', inp(d.nota, v => { d.nota = v; }, { placeholder: 'De dónde viene…' }))])];
+    h('div', { class: 'fld-row' }, [field('Propietario', inp(d.prop, v => { d.prop = v; })), field('Nota', inp(d.nota, v => { d.nota = v; }, { placeholder: 'De dónde viene…' }))]),
+    h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: d.errores ? true : null, onchange: ev => { d.errores = ev.target.checked; } }), h('span', { text: 'Es una copia con errores deliberados, sin corregir' })]),
+    h('details', {}, [h('summary', { text: 'Errores deliberados («Alianzas», pág. 135)' })].concat(ERRORES_TXT.map(t => h('p', { class: 'fh', text: t })), [h('p', { class: 'fh', text: 'Quien la use tira Inteligencia + Teoría Mágica desde «Laboratorio» → «Textos con errores» en la ficha del magus.' })]))];
   const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
   const actions = [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')];
   if (ex) actions.push(confirmButton('Borrar', 'Pulsa otra vez para borrar', async () => { if (await dbWrite(() => S.db.doc('textos/' + id).delete(), 'Texto borrado')) { localDel('tx', id); close(); } }));
@@ -186,7 +189,7 @@ function openTextEditor(id) {
     if (!(nivel > 0)) { toast('Indica el nivel del hechizo.'); return; }
     const out = { n: n, tec: artOf(d.tec), forma: artOf(d.forma), nivel: nivel, alc: String(d.alc || '').trim(), dur: String(d.dur || '').trim(), obj: String(d.obj || '').trim(),
       idioma: String(d.idioma || '').trim() || 'Latín', autor: String(d.autor || '').trim(), prop: String(d.prop || '').trim(), nota: String(d.nota || '').trim() };
-    ['cat', 'ritual', 'agotado'].forEach(k => { if (d[k]) out[k] = d[k]; });
+    ['cat', 'ritual', 'agotado', 'errores'].forEach(k => { if (d[k]) out[k] = d[k]; });
     if (ex && ex.creado) out.creado = ex.creado;
     const ref = ex ? S.db.doc('textos/' + id) : S.db.collection('textos').doc();
     save.disabled = true;

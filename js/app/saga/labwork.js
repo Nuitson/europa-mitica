@@ -66,7 +66,7 @@ function labPanel(pjId, pj, base, origId, pre) {
         const x = extra(t);
         list.appendChild(h('label', { class: 'lab-it' + (x.length ? ' warn' : '') }, [
           h('input', { type: 'checkbox', checked: w.textos.includes(t._id) ? true : null, onchange: ev => { w.textos = w.textos.filter(id => id !== t._id); if (ev.target.checked) w.textos.push(t._id); draw(); upd(); } }),
-          h('span', null, [h('b', { text: txLabel(t) }), h('small', { text: [t.cifra ? (ownNotes(pj, t) ? 'sus notas cifradas' : 'notas cifradas de ' + t.cifra) : (t.idioma || 'Latín'), t.autor, t.prop && t.prop !== t.autor ? 'de ' + t.prop : ''].filter(Boolean).concat(x).join(' · ') })])]));
+          h('span', null, [h('b', { text: txLabel(t) }), h('small', { text: [t.cifra ? (ownNotes(pj, t) ? 'sus notas cifradas' : 'notas cifradas de ' + t.cifra) : (t.idioma || 'Latín'), t.autor, t.prop && t.prop !== t.autor ? 'de ' + t.prop : '', t.errores ? 'con errores deliberados' : ''].filter(Boolean).concat(x).join(' · ') })])]));
       });
     };
     const q = h('input', { type: 'search', value: w.q, placeholder: 'Buscar por hechizo, arte (CrIg), autor…', 'aria-label': 'Buscar textos', autocomplete: 'off' });
@@ -94,6 +94,7 @@ function labPanel(pjId, pj, base, origId, pre) {
       chosen.forEach(t => {
         const p = problems(t);
         if (p.length) av.push(txLabel(t) + ': ' + p.join('; ') + '.');
+        if (t.errores) av.push(t.n + ': es una copia con errores deliberados sin corregir; si falla una tirada de Inteligencia + Teoría Mágica contra 12, tira como si hubiera pifiado una experimentación («Laboratorio» → «Textos con errores»).');
         if (known(t)) av.push(t.n + ': ya lo conoce.');
       });
       sum.appendChild(h('p', { class: 'fh', text: 'Total de Laboratorio de ' + tefo(t0) + ': ' + labTxt(LT) + '. Niveles de esta estación: ' + niv + '.' }));
