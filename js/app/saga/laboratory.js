@@ -18,6 +18,7 @@ import { canWrite, labDe, numv, sgn } from './rules.js';
 import { openGenerarLab } from './generadores.js';
 import { openObjeto } from '../objetos.js';
 import { openLabAsist } from './labasist.js';
+import { sanctumSec } from './sanctum.js';
 
 let LD = null, LD_P = null;
 /* las reglas del libro: se piden la primera vez que hacen falta; al llegar, se vuelve a pintar */
@@ -145,6 +146,7 @@ function pjLab(content, id, pj) {
     content.appendChild(h('p', { class: 'note', text: (pj.nombre || 'Este magus') + ' no tiene laboratorio asignado: sus Totales de Laboratorio son los de uno estándar (todo a 0). ' +
       (mio ? 'Crea uno a su medida o elige uno de la alianza o de los ejemplos del libro.' : '') }));
     content.appendChild(h('p', { class: 'fh', text: 'Las reglas son las de Alianzas, sección 9 (Laboratorio).' }));
+    sanctumSec(content, id, pj);
     return;
   }
   const c = lab.calc || {}, car = c.car || {}, esp = c.esp || {};
@@ -181,6 +183,7 @@ function pjLab(content, id, pj) {
   if (mio) content.appendChild(h('div', { class: 'actions' }, [
     h('button', { type: 'button', class: 'btn ghost', onclick: () => openLabEditor(lab._id, id) }, 'Editar el laboratorio'),
     confirmButton('Dejar el laboratorio', 'Pulsa otra vez: quedará libre en la alianza', () => asignar(lab._id, '', 'Laboratorio libre'))]));
+  sanctumSec(content, id, pj);
 }
 
 /* ---------- guardar: un laboratorio para un magus (el que tenía queda libre) */
