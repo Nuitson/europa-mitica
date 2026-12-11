@@ -2027,6 +2027,7 @@ body.gate-on > .topbar, body.gate-on > .shell, body.gate-on > .scrim, body.gate-
 .cro-tl .crn-ev > .crn-dot { left: -24px; top: 3px; }
 .crn-a { font: 600 13px/1.4 var(--f-ui); color: var(--ink-2); min-width: 5ch; }
 .crn-casa { font: 500 11px/1 var(--f-ui); letter-spacing: .06em; text-transform: uppercase; padding: 3px 7px; border-radius: 99px; border: 1px solid var(--c); color: var(--ink-2); }
+.crn-tr { font: 500 11px/1 var(--f-ui); letter-spacing: .06em; text-transform: uppercase; padding: 3px 7px; border-radius: 99px; border: 1px dashed var(--rule-2); color: var(--ink-3); }
 .crn-t { flex: 1 1 30ch; }
 .crn-pop { position: absolute; z-index: 60; width: max-content; max-width: min(320px, calc(100vw - 16px)); padding: 10px 12px; background: var(--card); color: var(--ink);
   border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 6px 24px rgba(0, 0, 0, .18); pointer-events: none; font-size: 14.5px; line-height: 1.4; }

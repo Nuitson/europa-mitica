@@ -5,9 +5,10 @@
 import { h } from '../base.js';
 import { page } from '../views.js';
 
-const CASAS = ['Bonisagus', 'Guernicus', 'Mercere', 'Tremere', 'Ex Miscellanea', 'Flambeau', 'Jerbiton', 'Tytalus', 'Bjornaer', 'Criamon', 'Merinita', 'Verditius'];
-const COLOR = { Bonisagus: 'in', Guernicus: 'me', Mercere: 'co', Tremere: 'mu', 'Ex Miscellanea': 'te', Flambeau: 'ig', Jerbiton: 'au',
-  Tytalus: 're', Bjornaer: 'an', Criamon: 'vi', Merinita: 'he', Verditius: 'cr' };
+// the twelve Houses, and Diedne, destroyed in the Schism War, which is in the history of the Order
+const CASAS = ['Bonisagus', 'Guernicus', 'Mercere', 'Tremere', 'Ex Miscellanea', 'Flambeau', 'Jerbiton', 'Tytalus', 'Bjornaer', 'Criamon', 'Merinita', 'Verditius', 'Diedne'];
+const COLOR = { Bonisagus: 'in', Guernicus: 'me', Mercere: 'pe', Tremere: 'mu', 'Ex Miscellanea': 'te', Flambeau: 'ig', Jerbiton: 'au',
+  Tytalus: 're', Bjornaer: 'an', Criamon: 'vi', Merinita: 'he', Verditius: 'cr', Diedne: 'aq' };
 const PAGINA = { Bonisagus: '#bonisagus', Guernicus: '#guernicus', Mercere: '#mercere', Tremere: '#tremere', 'Ex Miscellanea': '#exmiscellanea',
   Flambeau: '#flambeau', Jerbiton: '#jerbiton', Tytalus: '#tytalus', Bjornaer: '#bjornaer', Criamon: '#criamon', Merinita: '#merinita', Verditius: '#verditius' };
 // the Crónica's other colours: historical events, events of the whole Order (no House) and the saga's own chronicle

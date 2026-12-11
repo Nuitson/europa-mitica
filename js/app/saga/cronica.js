@@ -36,7 +36,8 @@ const cargarHist = () => HIST || (HIST = fetch('data/historia.json').then(r => {
   .catch(e => { HIST = null; throw e; }));
 const TIPOS_CRN = [['historia', 'Eventos históricos', COLOR_HISTORIA], ['orden', 'Historia de la Orden', COLOR_ORDEN], ['saga', 'Crónica de la saga', COLOR_SAGA]];
 const VER_K = 'em:cronica:ver';    // which of the three this browser shows
-const anios = x => (x.b ? x.a + '–' + x.b : String(x.a));
+// the date as the book gives it: «h. 715», «Principios del s. IX»…, or the years
+const anios = x => x.ft || (x.b ? x.a + '–' + x.b : String(x.a));
 const casasDe = x => (x.casas || []).filter(c => CASAS.includes(c));
 // a dot's colour: the saga's, the historical events', or its House's (two Houses: half each, unless plano, for a line), or the whole Order's
 function tinta(x, plano) {
@@ -48,13 +49,14 @@ function tinta(x, plano) {
 const yJunta = l => (l.length > 1 ? l.slice(0, -1).join(', ') + ' y ' + l[l.length - 1] : l.join(''));
 function etiqueta(x) {
   if (x.tipo === 'saga') return sname(x.a, x.est) + ' · Crónica de la saga';
-  if (x.tipo === 'historia') return anios(x) + ' · Evento histórico';
+  const tr = x.tr ? ' · Tribunal de ' + x.tr : '';
+  if (x.tipo === 'historia') return anios(x) + ' · Evento histórico' + tr;
   const cs = casasDe(x);
-  return anios(x) + ' · ' + (cs.length ? (cs.length > 1 ? 'Casas ' : 'Casa ') + yJunta(cs) : 'Orden de Hermes');
+  return anios(x) + ' · ' + (cs.length ? (cs.length > 1 ? 'Casas ' : 'Casa ') + yJunta(cs) : 'Orden de Hermes') + tr;
 }
 // everything in one list, from the oldest: a book's event goes before the saga's entries of its year
 function todo(D) {
-  const libro = (D ? D.ev : []).map((e, i) => ({ tipo: e.k, id: 'crn-h' + i, a: e.a, b: e.b, t: e.a * 4 - 1, titulo: e.t, texto: e.d || '', frase: e.f || '', casas: e.c || [], ref: e.ref }));
+  const libro = (D ? D.ev : []).map((e, i) => ({ tipo: e.k, id: 'crn-h' + i, a: e.a, b: e.b, t: e.a * 4 - 1, titulo: e.t, texto: e.d || '', frase: e.f || '', casas: e.c || [], tr: e.tr || '', ft: e.ft || '', ref: e.ref }));
   const saga = Object.keys(S.cro).map(id => {
     const x = S.cro[id];
     return { tipo: 'saga', id: 'cro-' + id, _id: id, a: Number(x.anio), est: Number(x.est), t: Number(x.anio) * 4 + Number(x.est) - 1, titulo: x.titulo || sname(x.anio, x.est), texto: x.texto, img: imgSrc(x), creado: x.creado };
@@ -114,9 +116,9 @@ function detalle(x) {
   const fuente = bk.nombre ? ['«' + bk.nombre + '», pág. ' + pag, bk.es ? h('a', { class: 'lnk', href: bk.es + '#page=' + pdf, target: '_blank', rel: 'noopener', text: 'Abrir el libro en esa página' }) : null] : [];
   const body = [h('p', { class: 'crn-pop-k', style: '--c:' + tinta(x) }, [h('span', { class: 'crn-sw', 'aria-hidden': 'true' }), etiqueta(x)]),
     h('p', null, h('strong', { text: x.titulo })),
-    x.texto ? h('blockquote', { class: 'crn-cita', style: '--c:' + tinta(x, true) }, h('p', null, marca(x.texto, x.frase))) : null,
+    x.texto ? h('blockquote', { class: 'crn-cita', style: '--c:' + tinta(x, true) }, parrafos(x.texto).map(p => h('p', null, marca(p, x.frase)))) : null,
     h('p', { class: 'fh' }, [fuente[0] || '', fuente[1] ? ' · ' : '', fuente[1] || null]),
-    h('p', { class: 'fh', text: (n > 0 ? 'Hace ' + n + (n === 1 ? ' año' : ' años') : n === 0 ? 'Este mismo año' : 'Dentro de ' + -n + (n === -1 ? ' año' : ' años')) + ': la saga va por ' + hoy + '.' })];
+    h('p', { class: 'fh', text: (n > 0 ? 'Hace ' + (x.ft ? 'unos ' : '') + n + (n === 1 ? ' año' : ' años') : n === 0 ? 'Este mismo año' : 'Dentro de ' + -n + (n === -1 ? ' año' : ' años')) + ': la saga va por ' + hoy + '.' })];
   const close = openModal(anios(x) + ' · ' + (x.tipo === 'historia' ? 'Evento histórico' : 'Historia de la Orden'), body,
     [...cs.filter(c => PAGINA[c]).map(c => h('a', { class: 'btn ghost', href: PAGINA[c], text: 'Casa ' + c })), h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')]);
 }
@@ -124,7 +126,7 @@ function detalle(x) {
 /* ---------- the page: the buttons, the bar with every dot and the timeline */
 function viewCronica(param) {
   const q = String(param || ''), m = q.match(/^casa--(.+)$/);
-  let casa = m ? casaDeSlug(m[1]) : null, ver;
+  let casa = m ? casaDeSlug(m[1]) : null, trib = null, ver;
   if (m) ver = new Set(['orden', 'historia']);
   else if (TIPOS_CRN.some(t => t[0] === q)) ver = new Set([q]);
   else { const v = load(VER_K); ver = new Set(v != null ? String(v).split(',').filter(Boolean) : TIPOS_CRN.map(t => t[0])); }
@@ -144,19 +146,27 @@ function viewCronica(param) {
   };
   const sel = h('select', { class: 'crn-casa-sel', 'aria-label': 'Casa', onchange: e => { casa = e.target.value || null; guarda(); dibuja(); } },
     [h('option', { value: '', text: 'Todas las Casas' }), ...CASAS.map(c => h('option', { value: c, text: 'Casa ' + c, selected: c === casa ? true : null }))]);
+  const selTr = h('select', { class: 'crn-casa-sel', 'aria-label': 'Tribunal', onchange: e => { trib = e.target.value || null; dibuja(); } });
   function dibuja() {
     filtros.replaceChildren(h('div', { class: 'cg-tools', role: 'group', 'aria-label': 'Qué se ve en la crónica' }, TIPOS_CRN.map(([k, n, c]) =>
       h('button', { type: 'button', class: 'seg crn-tipo', 'aria-pressed': String(ver.has(k)), style: '--c: var(--' + c + ')', onclick: () => { if (ver.has(k)) ver.delete(k); else ver.add(k); guarda(); dibuja(); } },
         [h('span', { class: 'crn-sw', 'aria-hidden': 'true' }), n]))), sel);
+    // the Tribunals the history has events of
+    const trs = D ? [...new Set(D.ev.map(e => e.tr).filter(Boolean))].sort() : [];
+    if (trs.length) {
+      if (selTr.options.length !== trs.length + 1) selTr.replaceChildren(h('option', { value: '', text: 'Todos los Tribunales' }), ...trs.map(t => h('option', { value: t, text: 'Tribunal de ' + t })));
+      selTr.value = trib || '';
+      filtros.appendChild(selTr);
+    }
     if (casa && PAGINA[casa]) filtros.appendChild(h('a', { class: 'lnk', href: PAGINA[casa], text: 'Ir a la página de la Casa ' + casa }));
     content.replaceChildren();
     const note = statusNote(); if (note) content.appendChild(note);
     if (fallo && (ver.has('orden') || ver.has('historia'))) content.appendChild(h('p', { class: 'warn', text: 'No se ha podido cargar la historia de la Orden (data/historia.json).' }));
     else if (!D && (ver.has('orden') || ver.has('historia'))) content.appendChild(h('p', { class: 'note', text: 'Cargando la historia de la Orden…' }));
-    const L = todo(D).filter(x => ver.has(x.tipo) && (!casa || x.tipo === 'saga' || x.casas.includes(casa)));
+    const L = todo(D).filter(x => ver.has(x.tipo) && (!casa || x.tipo === 'saga' || x.casas.includes(casa)) && (!trib || x.tipo === 'saga' || x.tr === trib));
     if (!L.length) {
       content.appendChild(h('p', { class: 'note', text: !ver.size ? 'Elige arriba qué quieres ver.'
-        : casa && D && !ver.has('saga') ? 'Los libros no dan fechas de la historia de la Casa ' + casa + '.'
+        : casa && D && !ver.has('saga') && !trib ? 'Los libros no dan fechas de la historia de la Casa ' + casa + '.'
           : ver.has('saga') && ver.size === 1 ? 'La crónica está vacía: cuenta aquí lo que pase en la saga, o importa los resúmenes de las aventuras.' : 'No hay nada que ver con estos filtros.' }));
       return;
     }
@@ -172,7 +182,7 @@ function viewCronica(param) {
         tl.appendChild(h('div', { class: 'crn-ev', id: x.id }, [punto(x), h('span', { class: 'crn-a', text: anios(x) }),
           ...(x.tipo === 'historia' ? [h('span', { class: 'crn-casa', style: '--c: var(--' + COLOR_HISTORIA + ')', text: 'Historia' })]
             : cs.length ? cs.map(c => h('span', { class: 'crn-casa', style: '--c:' + color(c), text: c })) : [h('span', { class: 'crn-casa', style: '--c: var(--' + COLOR_ORDEN + ')', text: 'Orden' })]),
-          h('span', { class: 'crn-t', text: x.titulo })]));
+          x.tr ? h('span', { class: 'crn-tr', text: x.tr }) : null, h('span', { class: 'crn-t', text: x.titulo })]));
         return;
       }
       let fig = null;
