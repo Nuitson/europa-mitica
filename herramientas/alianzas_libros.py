@@ -16,6 +16,9 @@ Dónde empieza y acaba cada alianza (a la línea, no a la página: en la misma p
 - El Tribunal de Iberia: cada alianza (viva o en ruinas) tiene su recuadro «Vida: Fundador: Estación: Aura…»; acaba en el
   encabezado de la siguiente, en el de una región o una ciudad, en la portada del capítulo o en la página TDI_FIN. Sus magi,
   en «Los magi de X» / «Las magae de X». Lo que tras un recuadro empieza en minúscula es el texto de la alianza anterior.
+- Faith & Flame: como The Lion and the Lily, por el índice (ULTIMA, donde no da bien dónde acaba una). Lo que dicen de cada
+  alianza «The Covenants of the Provençal Tribunal» y «Other Magi of Provence» (pp. 22-25: sus votos y lo que piensan de ella
+  las demás) va al final de su texto, y las que no tienen apartado propio (Fraxinetum Redux, la banda de Tres) son solo eso.
 - Tribunals of Hermes: Rome (tercera edición, escaneado con mal OCR): las alianzas del capítulo cinco a mano (ROMA, y las
   pequeñas de «Other Covenants», que se reparten los párrafos por el nombre que llevan); su ficha, su recuadro
   («Symbol: … Year Founded: …»); sin magi aparte (vienen en «Miembros»).
@@ -36,10 +39,12 @@ LIBROS = {
     'AtD': ('transilvania', 'libros/en/atd.pdf', 'en', 'Against the Dark', 'atd'),
     'TdI': ('iberia', 'libros/es/tdi.pdf', 'es', 'El Tribunal de Iberia', 'tdi'),
     'ToH:R': ('roma', 'libros/en/toh-r.pdf', 'en', 'Tribunals of Hermes: Rome', 'toh-r'),
+    'F&F': ('provenza', 'libros/en/ff.pdf', 'en', 'Faith & Flame: The Provençal Tribunal', 'ff'),
 }
-TRIB = {'normandia': 'Normandía', 'rin': 'el Rin', 'tebas': 'Tebas', 'transilvania': 'Transilvania', 'iberia': 'Iberia', 'roma': 'Roma'}
+TRIB = {'normandia': 'Normandía', 'rin': 'el Rin', 'tebas': 'Tebas', 'transilvania': 'Transilvania', 'iberia': 'Iberia', 'roma': 'Roma', 'provenza': 'Provenza'}
 # alianzas que el índice no marca con «History» y «Setting» (vasallas dentro de la sección de otra, un capítulo entero)
-EXTRA = {'L&L': {'Exspectatio', 'Spider’s Palace', 'Dragon’s Rest', 'Atramentum Renatus', 'XI. Confluensis'}}
+EXTRA = {'L&L': {'Exspectatio', 'Spider’s Palace', 'Dragon’s Rest', 'Atramentum Renatus', 'XI. Confluensis'},
+         'F&F': {'Castra Solis', 'Aedes Mercurii', 'IX. The Lost Covenant'}}
 GOTF = ['Triamore', 'Durenmar', 'Dankmar', 'Waddenzee', 'Oculus Septentrionalis', 'Fengheld', 'Crintera', 'Irencillia', 'Roznov', 'Blue Sea']
 GOTF_MANO = [('Heorot', 90, 'Rügen')]   # alianzas que el índice no trae: (encabezado, página del PDF, encabezado donde acaba)
 # Roma, capítulo cinco (páginas del PDF): (nombre, primera, última, página de su recuadro «Symbol: … Season: …» o None).
@@ -47,7 +52,8 @@ GOTF_MANO = [('Heorot', 90, 'Rügen')]   # alianzas que el índice no trae: (enc
 ROMA = [('Harco', 61, 68, None), ('Literatus', 69, 75, 68), ('Magvillus', 76, 82, 76), ('Rellantali', 83, 87, None), ('Verdi', 88, 94, 87)]
 ROMA_OTRAS = [('Luctatio', 'Luctatio'), ('Postestas', 'Postestas'), ('Vardian’s Tomb', 'Vardian'), ('Sansaron', 'Sansaron'), ('Feritel', 'Feritel')]
 ROMA_CAMPOS = r'(Symbo\w*|Season|Year Founded|House Affiliation|Aura|Members|Number of Grogs|A[nr]+a?ments)\s*:'
-NOMBRE = {'The Ladies of Thessaloniki': 'Oikos tou Eleous', 'XI. Confluensis': 'Confluensis'}
+NOMBRE = {'The Ladies of Thessaloniki': 'Oikos tou Eleous', 'XI. Confluensis': 'Confluensis', 'IX. The Lost Covenant': 'Val-Negra',
+          'Covenant of Stella Durus': 'Stella Durus', 'Covenant of Ara Maxima Nova': 'Ara Maxima Nova', 'The Coenobium Rhodanien': 'Coenobium Rhodanien'}
 
 CASAS = r'(Bjornaer|Bonisagus|Criamon|Flambeau|Guernicus|Jerbiton|Mercere|Merinita|Tremere|Tytalus|Verditius|Ex Miscellanea|Miscellanea)'
 MAGO = re.compile(r'^([A-ZÁÉÍÓÚÑĂŶʿʾ][\w’\'´ .\-ʾʿ]{1,45}?),?\s+(?:(?:filius|filia) [\w ]{2,30}? |(?:[Ff]ollower|Prima|Primus|Princeps|Member|Magus|Maga|Archmage|Archmagus) )?(?:of House|of the House|of|ex|Ex|de la Casa|de)\s+' + CASAS + r'\b(.{0,60})$')
@@ -179,8 +185,11 @@ def busca(L, titulo, desde, p_ini, p_fin):
 
 
 # ---------------------------------------------------------------- las alianzas de cada libro
-NIVELES = {'L&L', 'TSE'}   # libros cuyo índice sangra bien todas sus páginas
+NIVELES = {'L&L', 'TSE', 'F&F'}   # libros cuyo índice sangra bien todas sus páginas
 FIN = {('AtD', 'The Oppidum of Coeris'): 'Plot Hooks', ('AtD', 'The Oppidum of Kezdö Válasz'): 'Dragons of the Tribunal'}
+# la última página (del PDF) de una alianza cuyo final no sale bien del índice: Castra Solis sigue con sus apartados de historias
+# hasta el final del capítulo, y el índice de Faith & Flame no da bien dónde acaban el Coenobium ni Val-Negra (antes de los anuncios)
+ULTIMA = {('F&F', 'Castra Solis'): 74, ('F&F', 'Coenobium Rhodanien'): 134, ('F&F', 'Val-Negra'): 142}
 
 
 def alianzas_indice(ab, L, ent):
@@ -211,7 +220,7 @@ def secciones(ab, L, pags):
     """[{'n', 'i0', 'i1', 'hijos'}] con las líneas de L que son de cada alianza (sin las de una vasalla que tenga dentro)"""
     ruta = LIBROS[ab][1]
     res = []
-    if ab in ('L&L', 'TSE', 'AtD', 'GotF'):
+    if ab in ('L&L', 'TSE', 'AtD', 'GotF', 'F&F'):
         ent = indice(ruta, pags)
         if ab == 'GotF':
             covs = []
@@ -233,6 +242,10 @@ def secciones(ab, L, pags):
             if i1 is None:
                 fin = (c['sig'][2] + (pdf - c['p']) - 1) if c['sig'] and c['sig'][2] else pdf + 12
                 i1 = next((k for k in range(i0, len(L)) if L[k][0] > fin), len(L))
+            if (ab, c['n']) in ULTIMA:
+                ult = ULTIMA[(ab, c['n'])]
+                i1 = next((k for k in range(i0, len(L)) if L[k][0] > ult), len(L))
+                c['hijos'] = [x for x in c['hijos'] if x[2] is None or pdf <= x[2] <= ult]
             cap = next((k for k in range(i0 + 1, i1) if re.match(r'^Chapter (?:One|Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten|Eleven|Twelve|Thirteen|Fourteen|\d+)\b', L[k][1])), None)
             if cap: i1 = cap
             res.append({'n': c['n'], 'i0': i0, 'i1': i1, 'hijos': c['hijos'], 'lvl': c['lvl']})
@@ -1057,6 +1070,78 @@ def arreglos_iberia(res, textos):
 
 
 # ---------------------------------------------------------------- todo
+# ---------------------------------------------------------------- Faith & Flame: el Tribunal de Provenza
+FF_COVS = r'(Aedes Mercurii|Ara Maxima Nova|Bellaquin|Castra Solis|Coenobium|Ostal des? Exiles|Stella Durus|Tolosa Paratge)'
+FF_NOMBRE = {'Coenobium': 'Coenobium Rhodanien', 'Ostal des Exiles (The House of Exiles)': 'Ostal des Exiles', 'Tres’ Band': 'Tres’ Band'}
+FF_VOTOS = re.compile(r'^(.+?) \((Approximately )?(\d+) [Vv]otes?(.*)\)$')
+
+
+def provenza_tribunal(L):
+    """«The Covenants of the Provençal Tribunal» y «Other Magi of Provence» (pp. 22-25): de cada alianza, sus votos en el Tribunal
+    y lo que dice el libro de ella y lo que piensan de ella las demás -> {nombre: (votos, [párrafos], página)}"""
+    i0 = next(k for k, (p, l) in enumerate(L) if l.startswith('The Covenants of the Proven'))
+    i1 = next(k for k in range(i0, len(L)) if L[k][1] == 'New Mercurian Rituals')
+    cabs = [k for k in range(i0, i1) if FF_VOTOS.match(L[k][1])]
+    out = {}
+    for n, k in enumerate(cabs):
+        fin = cabs[n + 1] if n + 1 < len(cabs) else i1
+        ls = [l for _, l in L[k + 1:fin] if l not in ('General opinion within the Tribunal', 'Other Magi of Provence') and not l.startswith('A few other Hermetic groups')]
+        if L[k + 1][1] == 'General opinion within the Tribunal' or 'General opinion within the Tribunal' in [l for _, l in L[k + 1:fin]]:
+            ls = [l if not l.startswith('holds that') else 'General opinion within the Tribunal ' + l for l in ls]
+        # el último (Tres’ Band) sigue en la página 27, tras los rituales mercurianos
+        if fin == i1 and ls and ls[-1].endswith('-'):
+            ls.append(next(l for p, l in L[i1:] if p == 27 and l[:1].islower()))
+        texto = [x for t, x in items(ls) if t == 'p']
+        # «Ara Maxima Nova: They…  Bellaquin: The magi…»: lo que piensa cada alianza, un párrafo
+        ps = [y for x in texto for y in re.split(r'(?<=[.!?”])\s+(?=' + FF_COVS + r': )', x) if y and not re.fullmatch(FF_COVS, y)]
+        m = FF_VOTOS.match(L[k][1])
+        nombre = FF_NOMBRE.get(m.group(1), m.group(1))
+        votos = ('unos ' if m.group(2) else '') + m.group(3) + {'': '', ' divided': ', divididos', ', unused': ' (no los usa)',
+                                                                    ', plus Praeco & Presiding Quaesitor': ', más el praeco y el quaesitor que preside'}[m.group(4)]
+        out[nombre] = (votos, ps, L[k][0])
+    return out
+
+
+def provenza(L, res, textos):
+    """Faith & Flame: los votos de cada alianza y lo que piensan de ella las demás (pp. 22-25), al final de su texto; Val-Negra, en
+    ruinas; y las dos que no tienen apartado propio (Fraxinetum Redux y la banda de Tres), con lo que dicen esas páginas"""
+    trib = provenza_tribunal(L)
+
+    def falso(t):   # un trozo de ficha que parece un encabezado: «Genteel +1», «Magic Resistance) Familiar Chains…», «Power x4»
+        return bool(re.search(r'[+\-–]\d+$', t) or t.startswith('Power x') or re.match(r'^[^(]*\)', t))
+
+    def une(bs):
+        out = []
+        for t, ps in bs:
+            if out and falso(t):
+                if out[-1][1]: out[-1][1][-1] += ' ' + t
+                else: out[-1][1].append(t)
+                out[-1][1].extend(ps)
+            else: out.append([t, list(ps)])
+        return out
+    for a in res:
+        tx = textos[a['id']]
+        tx['desc'] = une(tx['desc'])
+        for m in tx['magos']: m['t'] = une(m['t'])
+        # «Symbol: A flaming yellow sun», encima de todo: a su ficha
+        if tx['desc'] and tx['desc'][0][0].startswith('Symbol: '):
+            a['ficha'].insert(2, ['Símbolo', tx['desc'][0][0][8:]])
+            tx['desc'][0][0] = ''
+        if a['n'] == 'Castra Solis': a['ficha'].insert(2, ['Domus magna', 'de la Casa Flambeau'])
+        if a['n'] == 'Val-Negra':
+            a['estado'] = 'ruinas'
+            a['ficha'].insert(2, ['Estado', 'En ruinas'])
+        if a['n'] in trib:
+            votos, ps, p = trib.pop(a['n'])
+            a['ficha'].insert(2, ['Votos', votos])
+            textos[a['id']]['desc'].append(['The Covenants of the Provençal Tribunal (p. %d)' % p, ps])
+    for n, (votos, ps, p) in trib.items():
+        id_ = norm('F&F ' + n).replace(' ', '-')
+        res.append({'id': id_, 'n': n, 'trib': 'provenza', 'ab': 'F&F', 'p': p, 'pf': p, 'estado': '',
+                    'ficha': [['Denominación', n], ['Tribunal', 'Tribunal de Provenza'], ['Votos', votos]], 'magos': []})
+        textos[id_] = {'desc': [['', ps]], 'magos': []}
+
+
 def libro(ab):
     trib, ruta, idi, titulo, fich = LIBROS[ab]
     pags = paginas(ruta)
@@ -1139,6 +1224,7 @@ def libro(ab):
                               for m in magos]})
         textos[id_] = {'desc': desc, 'magos': [{'t': m['texto'], 'f': m['ficha']} for m in magos]}
     if ab == 'TdI': repara_iberia(ruta, res, textos)
+    if ab == 'F&F': provenza(L, res, textos)
     return res, textos
 
 

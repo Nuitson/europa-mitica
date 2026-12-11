@@ -225,13 +225,13 @@
  {"ab": "F&F", "nota": "Solo hay PDF en inglés.", "caps": [
   ["I. Introducción", "no", "Falta."],
   ["II. Historia y cultura", "parcial", "Su historia, con fechas, en la Crónica (filtro «Tribunal de Provenza»), con el párrafo del libro en inglés: de la Septimania visigoda a la Cruzada Albigense, Val-Negra, Fraxinetum, el Coenobium, las alianzas caídas y los Tribunales de 1129 y 1207. Falta: los cátaros y los demás herejes, trovadores, notarios, las lenguas y las Virtudes Trovador/Trobairitz, Notario y Perfectus.", "#cronica"],
-  ["III. Cultura hermética", "parcial", "El Tribunal de 1214, Tolomae, Tibaut y los cátaros gorgiásticos (975), en la Crónica. Falta: fundar una alianza, la residencia, las alianzas y magi del Tribunal, los cultos y facciones (Legión de Mitra, Culto de Mercurio…), la tradición de los cátaros gorgiásticos y el Tribunal de 1221.", "#cronica"],
-  ["IV. El condado de Tolosa", "no", "Falta."],
-  ["V. Gascuña", "parcial", "Las fechas de la historia de Castra Solis (Kaeso, Sinapis, los vikingos, el Gran Tribunal de 997 y la división de 1103), en la Crónica. Falta: el resto.", "#cronica"],
-  ["VI. Los Pirineos y la Marca Hispánica", "parcial", "Las fechas de Bellaquin, Miniata Sophia y las sorginak, en la Crónica. Falta: el resto.", "#cronica"],
-  ["VII. Narbonés", "no", "Falta."],
-  ["VIII. Arelat", "parcial", "Las fechas de Portus Cottiae y del fin del Tribunal de Lotaringia (898), en la Crónica. Falta: el resto.", "#cronica"],
-  ["IX. La alianza perdida de Val-Negra", "parcial", "Su historia (774, la Guerra del Cisma), en la Crónica. Falta: el lugar, la fortaleza y el clan Aerie.", "#cronica"]
+  ["III. Cultura hermética", "parcial", "El Tribunal de 1214, Tolomae, Tibaut y los cátaros gorgiásticos (975), en la Crónica. Las alianzas del Tribunal (pp. 22-25: sus votos y lo que piensan de cada una las demás, Fraxinetum Redux y la banda de Tres), en la lista de alianzas del Tribunal. Falta: fundar una alianza, la residencia, los cultos y facciones (Legión de Mitra, Culto de Mercurio…), la tradición de los cátaros gorgiásticos y el Tribunal de 1221.", "#cronica"],
+  ["IV. El condado de Tolosa", "parcial", "Tolosa Paratge y Ostal des Exiles, con sus magi y sus fichas (en inglés), en la lista de alianzas del Tribunal. Falta: el resto."],
+  ["V. Gascuña", "parcial", "Las fechas de la historia de Castra Solis (Kaeso, Sinapis, los vikingos, el Gran Tribunal de 997 y la división de 1103), en la Crónica; Castra Solis, con sus magi y sus fichas (en inglés), en la lista de alianzas del Tribunal. Falta: el resto.", "#cronica"],
+  ["VI. Los Pirineos y la Marca Hispánica", "parcial", "Las fechas de Bellaquin, Miniata Sophia y las sorginak, en la Crónica; Bellaquin, Aedes Mercurii y Miniata Sophia, con sus magi y sus fichas (en inglés), en la lista de alianzas del Tribunal. Falta: el resto.", "#cronica"],
+  ["VII. Narbonés", "parcial", "Stella Durus y Ara Maxima Nova, con sus magi y sus fichas (en inglés), en la lista de alianzas del Tribunal. Falta: el resto."],
+  ["VIII. Arelat", "parcial", "Las fechas de Portus Cottiae y del fin del Tribunal de Lotaringia (898), en la Crónica; el Coenobium Rhodanien, con sus magi y sus fichas (en inglés), en la lista de alianzas del Tribunal. Falta: el resto.", "#cronica"],
+  ["IX. La alianza perdida de Val-Negra", "parcial", "Su historia (774, la Guerra del Cisma), en la Crónica; la alianza en ruinas, con su texto entero (en inglés: el lugar, la fortaleza, el clan Aerie y sus fichas), en la lista de alianzas del Tribunal.", "#cronica"]
  ]},
  {"ab": "TC&TC", "nota": "Solo hay PDF en inglés.", "caps": [
   ["Virtudes y Defectos", "parcial", "Los 33 del libro están en el compendio; ninguno tiene su texto (columna «Descripción»).", "#virtudes-defectos"],
