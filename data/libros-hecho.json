@@ -39,8 +39,8 @@
  ]},
  {"ab": "TdI", "caps": [
   ["I. Introducción", "parcial", "El calendario «En Iberia» de la pantalla del máster (fechas, fiestas, oraciones, ferias, mansión de la Luna). Falta: la página «Iberia en 1220» y las monedas (pág. 10)."],
-  ["II. Historia mítica", "no", "Falta: la página del Tribunal."],
-  ["III. Historia y cultura hermética", "no", "Falta: la página del Tribunal (historia de la Orden en la Península, praecones, Código Periférico, portales Mercere)."],
+  ["II. Historia mítica", "parcial", "Sus fechas (10, de la invasión del 711 a la V cruzada), en la Crónica (filtro «Tribunal de Iberia»), con el párrafo del libro. Falta: la página del Tribunal.", "#cronica"],
+  ["III. Historia y cultura hermética", "parcial", "La historia de la Orden en la Península, con fechas (27, de Val-Negra al Tribunal de 1200), en la Crónica (filtro «Tribunal de Iberia»), con el párrafo del libro. Falta: la página del Tribunal (praecones, Código Periférico, portales Mercere).", "#cronica"],
   ["IV. El reino de Portugal", "parcial", "Sus alianzas, con ficha. Falta: el texto del reino."],
   ["V. El reino de León", "parcial", "Sus alianzas, con ficha. Falta: el texto del reino."],
   ["VI. El reino de Castilla", "parcial", "Sus alianzas, con ficha. Falta: el texto del reino."],
