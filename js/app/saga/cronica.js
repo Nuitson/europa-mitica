@@ -56,7 +56,9 @@ function etiqueta(x) {
 }
 // everything in one list, from the oldest: a book's event goes before the saga's entries of its year
 function todo(D) {
-  const libro = (D ? D.ev : []).map((e, i) => ({ tipo: e.k, id: 'crn-h' + i, a: e.a, b: e.b, t: e.a * 4 - 1, titulo: e.t, texto: e.d || '', frase: e.f || '', casas: e.c || [], tr: e.tr || '', ft: e.ft || '', ref: e.ref }));
+  const fuera = (D && D.libros) || {};   // the books that are not in the library: their name and the language of their text
+  const libro = (D ? D.ev : []).map((e, i) => ({ tipo: e.k, id: 'crn-h' + i, a: e.a, b: e.b, t: e.a * 4 - 1, titulo: e.t, texto: e.d || '', frase: e.f || '', casas: e.c || [], tr: e.tr || '', ft: e.ft || '', ref: e.ref,
+    lib: (e.ref && fuera[e.ref[0]]) || null }));
   const saga = Object.keys(S.cro).map(id => {
     const x = S.cro[id];
     return { tipo: 'saga', id: 'cro-' + id, _id: id, a: Number(x.anio), est: Number(x.est), t: Number(x.anio) * 4 + Number(x.est) - 1, titulo: x.titulo || sname(x.anio, x.est), texto: x.texto, img: imgSrc(x), creado: x.creado };
@@ -78,7 +80,7 @@ function muestra(x, el) {
   // replaceChildren would write «null»: only the parts there are
   POP.replaceChildren(...[x.img ? h('img', { src: x.img, alt: '' }) : null,
     h('div', { class: 'crn-pop-k', style: '--c:' + tinta(x) }, [h('span', { class: 'crn-sw', 'aria-hidden': 'true' }), etiqueta(x)]),
-    h('b', { text: corta(x.titulo, 160) }), res && res !== x.titulo ? h('p', { text: res }) : null,
+    h('b', { text: corta(x.titulo, 160) }), res && res !== x.titulo ? h('p', { text: res, lang: x.lib && x.lib.lang }) : null,
     h('small', { text: 'Pulsa el punto para verlo entero.' })].filter(Boolean));
   POP.hidden = false;
   const r = el.getBoundingClientRect(), w = POP.offsetWidth, alto = POP.offsetHeight;
@@ -112,11 +114,14 @@ function detalle(x) {
       h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')]);
     return;
   }
-  const [ab, pag, pdf] = x.ref || [], bk = LIBROS.libros[ab] || {}, cs = casasDe(x), n = hoy - (x.b || x.a);
-  const fuente = bk.nombre ? ['«' + bk.nombre + '», pág. ' + pag, bk.es ? h('a', { class: 'lnk', href: bk.es + '#page=' + pdf, target: '_blank', rel: 'noopener', text: 'Abrir el libro en esa página' }) : null] : [];
+  const [ab, pag, pdf] = x.ref || [], bk = LIBROS.libros[ab] || x.lib || {}, cs = casasDe(x), n = hoy - (x.b || x.a);
+  // a book without a translation: its text goes in English, and its page is the English PDF's
+  const en = !!(x.lib && x.lib.lang === 'en'), url = en ? bk.en : bk.es;
+  const fuente = bk.nombre ? ['«' + bk.nombre + '», pág. ' + pag + (en ? ' (sin traducir: el texto va en inglés)' : ''),
+    url ? h('a', { class: 'lnk', href: url + '#page=' + pdf, target: '_blank', rel: 'noopener', text: 'Abrir el libro en esa página' }) : null] : [];
   const body = [h('p', { class: 'crn-pop-k', style: '--c:' + tinta(x) }, [h('span', { class: 'crn-sw', 'aria-hidden': 'true' }), etiqueta(x)]),
     h('p', null, h('strong', { text: x.titulo })),
-    x.texto ? h('blockquote', { class: 'crn-cita', style: '--c:' + tinta(x, true) }, parrafos(x.texto).map(p => h('p', null, marca(p, x.frase)))) : null,
+    x.texto ? h('blockquote', { class: 'crn-cita', style: '--c:' + tinta(x, true), lang: x.lib && x.lib.lang }, parrafos(x.texto).map(p => h('p', null, marca(p, x.frase)))) : null,
     h('p', { class: 'fh' }, [fuente[0] || '', fuente[1] ? ' · ' : '', fuente[1] || null]),
     h('p', { class: 'fh', text: (n > 0 ? 'Hace ' + (x.ft ? 'unos ' : '') + n + (n === 1 ? ' año' : ' años') : n === 0 ? 'Este mismo año' : 'Dentro de ' + -n + (n === -1 ? ' año' : ' años')) + ': la saga va por ' + hoy + '.' })];
   const close = openModal(anios(x) + ' · ' + (x.tipo === 'historia' ? 'Evento histórico' : 'Historia de la Orden'), body,
