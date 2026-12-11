@@ -1,4 +1,4 @@
-/* Las Habilidades del libro (Reglas básicas, «Habilidades», pp. 102-110, y las nuevas de El Tribunal de Iberia, pp. 310-311): la guía de cada una (descripción, tipo, especialidades sugeridas,
+/* Las Habilidades del libro (Reglas básicas, «Habilidades», pp. 102-110, las nuevas de El Tribunal de Iberia, pp. 310-311, y las de Faith & Flame: Ayuda del Santo, Magia Extática y el Mal de Ojo de las sorginak): la guía de cada una (descripción, tipo, especialidades sugeridas,
    Característica con que se usa, dificultades de las sobrenaturales, tabla de fluidez de los idiomas) y las reglas de uso:
    - una Habilidad con asterisco no se puede usar sin puntuación; sin asterisco se usa con 0 y 3 dados extra de pifia; con 1 px, con 0 y sin dados extra;
    - con especialidad, +1 a la puntuación en lo que cubre.
@@ -129,7 +129,7 @@ function openGuiaHabilidades(ctx) {
       lista.replaceChildren();
       DATOS.hab.filter(x => (!tipo || x.tipo === tipo) && (!q || tkey(x.n + ' ' + x.web + ' ' + x.desc).includes(tkey(q)))).forEach(x => {
         const hb = ctx && ctx.c ? ctx.c.hab.find(y => tkey(y.n) === tkey(x.web)) : null;
-        lista.appendChild(h('button', { type: 'button', class: 'lnk', style: 'display:block', onclick: () => abre(x.web, ctx || {}) }, x.n + (x.ast ? '*' : '') + ' · ' + x.tipo + (x.acel ? ' (acelerada)' : '') + (x.lib ? ' · Iberia' : '') + (hb ? ' · nivel ' + abLvl(hb.xp) : '')));
+        lista.appendChild(h('button', { type: 'button', class: 'lnk', style: 'display:block', onclick: () => abre(x.web, ctx || {}) }, x.n + (x.ast ? '*' : '') + ' · ' + x.tipo + (x.acel ? ' (acelerada)' : '') + (x.lib ? (/^Faith/.test(x.lib) ? ' · Provenza' : ' · Iberia') : '') + (hb ? ' · nivel ' + abLvl(hb.xp) : '')));
       });
       if (!lista.childNodes.length) lista.appendChild(h('p', { class: 'fh', text: 'Ninguna coincide.' }));
     };

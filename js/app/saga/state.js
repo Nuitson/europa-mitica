@@ -59,7 +59,7 @@ const ABIL_STD = {
   'Marciales': ['Un arma', 'Arma grande', 'Arco', 'Arrojadiza'],
   'Académicas': ['Artes Liberales', 'Filosofía', 'Ley civil y canónica', 'Ley común', 'Medicina', 'Teología', 'Derecho Islámico', 'Derecho Rabínico', 'Teología Islámica', 'Teología Hebrea', 'Conocimiento de los Distaurnanja', 'Conocimiento de los Riadiines'],
   'Arcanas': ['Con. divino', 'Con. feérico', 'Con. infernal', 'Con. mágico', 'Derecho Hermético', 'Parma Mágica', 'Penetración', 'Precisión', 'Sab. Enigmática', 'Teoría Mágica'],
-  'Sobrenaturales': ['Augurios', 'Segunda vista', 'Sentir lo santo y lo profano', 'Zahorí', 'Cambiaformas', 'Conexión con la Naturaleza', 'Empatía Animal', 'Fascinación', 'Música Encantada', 'Sensibilidad a la Magia', 'Abjuración', 'Ataduras de Protección', 'Siḥr', 'Tempestiario', 'Ṭillasm'],
+  'Sobrenaturales': ['Augurios', 'Segunda vista', 'Sentir lo santo y lo profano', 'Zahorí', 'Cambiaformas', 'Conexión con la Naturaleza', 'Empatía Animal', 'Fascinación', 'Música Encantada', 'Sensibilidad a la Magia', 'Abjuración', 'Ataduras de Protección', 'Siḥr', 'Tempestiario', 'Ṭillasm', 'Ayuda del Santo', 'Magia Extática', 'Mal de Ojo'],
   'Lenguas muertas': ['Latin', 'Griego', 'Hebreo'],
   'Conocimientos de Organización': ['Orden de Hermes', 'Iglesia']
 };
