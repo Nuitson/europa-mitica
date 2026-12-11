@@ -65,10 +65,10 @@
  ]},
  {"ab": "HoH:S", "caps": [
   ["La Casa Flambeau", "si", "Su página, en «Orden de Hermes»; sus 22 hechizos en el catálogo y sus 4 guías de Artes en las guías de hechizos.", "#flambeau"],
-  ["La Casa Jerbiton", "no", "Falta: su página (con el texto y las reglas). Va en «Orden de Hermes».", "#orden"],
-  ["La Casa Tytalus", "no", "Falta: su página (con el texto y las reglas). Va en «Orden de Hermes».", "#orden"],
-  ["La Casa Ex Miscellanea", "no", "Falta: su página (con el texto y las reglas). Va en «Orden de Hermes»; sus tradiciones, también en «Magia no hermética».", "#orden"],
-  ["Apéndice", "no", "Falta."],
+  ["La Casa Jerbiton", "si", "Su página, en «Orden de Hermes» (sin la historia); sus 16 hechizos en el catálogo y sus 4 guías de Artes en las guías de hechizos.", "#jerbiton"],
+  ["La Casa Tytalus", "si", "Su página, en «Orden de Hermes» (sin la historia); sus 16 hechizos en el catálogo, su guía de Artes en las guías de hechizos y sus 2 espíritus en el Bestiario.", "#tytalus"],
+  ["La Casa Ex Miscellanea", "si", "Su página, en «Orden de Hermes», con sus ocho tradiciones; sus 6 hechizos en el catálogo, sus 11 guías de Artes en las guías de hechizos y Wahhab en el Bestiario.", "#exmiscellanea"],
+  ["Apéndice: Agencias", "si", "Su página, en «Orden de Hermes»: agentes, reclutar, utilizar y mantener, con las tablas de Resistencia y de Encargos.", "#agencias"],
   ["Virtudes y Defectos", "si", "Los 28 del libro, en el compendio, con su texto.", "#virtudes-defectos"],
   ["Fórmulas", "si", "Las 25 fórmulas de reglas del libro, en la pestaña «Fórmulas» del máster.", "#master--formulas"]
  ]},

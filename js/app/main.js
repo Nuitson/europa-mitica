@@ -1,7 +1,7 @@
 /* Punto de entrada: rutas y arranque. js/gate.js lo importa cuando los datos están listos. */
 import { DOCS, h, load, store } from './base.js';
 import { currentRaw } from './saga/rules.js';
-import { abreBestiario, abreBonisagus, abreCronologia, abreFlambeau, abreNoHermetica, abreOrden, abreGuernicus, abreMercere, abreTremere, abreTradiciones, renderTree } from './tree.js';
+import { abreBestiario, abreBonisagus, abreCronologia, abreFlambeau, abreJerbiton, abreTytalus, abreExMiscellanea, abreAgencias, abreNoHermetica, abreOrden, abreGuernicus, abreMercere, abreTremere, abreTradiciones, renderTree } from './tree.js';
 import { focusPending, pendingFocus, viewDoc, viewHome, viewSaga } from './views.js';
 import { sagaInit } from './saga/core.js';
 import { renderSagaSide } from './saga/home.js';
@@ -43,6 +43,10 @@ function route(keep) {
   if (!doc && parts[0] === 'mercere') { abreMercere(parts[1]).then(() => window.scrollTo(0, keep ? y : 0)); return; }
   if (!doc && parts[0] === 'tremere') { abreTremere(parts[1]).then(() => window.scrollTo(0, keep ? y : 0)); return; }
   if (!doc && parts[0] === 'nohermetica') { abreNoHermetica().then(() => window.scrollTo(0, keep ? y : 0)); return; }
+  if (!doc && parts[0] === 'jerbiton') { abreJerbiton(parts[1]).then(() => window.scrollTo(0, keep ? y : 0)); return; }
+  if (!doc && parts[0] === 'tytalus') { abreTytalus(parts[1]).then(() => window.scrollTo(0, keep ? y : 0)); return; }
+  if (!doc && parts[0] === 'exmiscellanea') { abreExMiscellanea(parts[1]).then(() => window.scrollTo(0, keep ? y : 0)); return; }
+  if (!doc && parts[0] === 'agencias') { abreAgencias(parts[1]).then(() => window.scrollTo(0, keep ? y : 0)); return; }
   if (!doc && parts[0] === 'flambeau') { abreFlambeau(parts[1]).then(() => window.scrollTo(0, keep ? y : 0)); return; }
   if (!doc && parts[0] === 'cronologia') { abreCronologia(parts[1]).then(() => window.scrollTo(0, keep ? y : 0)); return; }
   if (!doc && parts[0] === 'orden') { abreOrden().then(() => window.scrollTo(0, keep ? y : 0)); return; }

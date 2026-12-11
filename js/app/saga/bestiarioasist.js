@@ -18,6 +18,8 @@ import { INFERNAL, INFERNAL_LIBRO, INFERNAL_SECS } from './bestiarioinfernal.js'
 import { CULTOS, CULTOS_LIBRO, CULTOS_SECS, MAGOS, MAGOS_SECS } from './bestiariocultos.js';
 import { IBERIA, IBERIA_LIBRO, IBERIA_SECS, IBERIA_MAGOS } from './bestiarioiberia.js';
 import { CASTAS, CASTAS_CRI_SECS, CASTAS_LIBRO, CASTAS_MAGOS, CASTAS_SECS } from './bestiariocastas.js';
+import { TYTALUS, TYTALUS_CRI_SECS } from './bestiariotytalus.js';
+import { EXMISC, EXMISC_CRI_SECS } from './bestiarioexmiscellanea.js';
 import { HABITAT, HABITATS } from './bestiariohabitat.js';
 import { aBorrador } from './plantillas.js';
 import { TRIBUNALES } from '../tribunales.js';
@@ -190,7 +192,7 @@ function tarjeta(e, ctx) {
 const rejilla = (l, f) => h('div', { class: 'bst-grid' }, l.map(f));
 
 /* =================================================================== the realms */
-const LIBROS = [['«Reinos de Poder: La Magia»', MAGIA, MAGIA_SECS], ['«Reinos de Poder: Feérico»', FEERICO, FEERICO_SECS], ['«Realms of Power: The Divine»', DIVINO, DIVINO_SECS], ['«Realms of Power: The Infernal»', INFERNAL, INFERNAL_SECS], ['«Casas de Hermes: Cultos Mistéricos»', CULTOS, CULTOS_SECS], ['«El Tribunal de Iberia: Finis Terrae»', IBERIA, IBERIA_SECS], ['«Casas de Hermes: Castas»', CASTAS, CASTAS_CRI_SECS]];
+const LIBROS = [['«Reinos de Poder: La Magia»', MAGIA, MAGIA_SECS], ['«Reinos de Poder: Feérico»', FEERICO, FEERICO_SECS], ['«Realms of Power: The Divine»', DIVINO, DIVINO_SECS], ['«Realms of Power: The Infernal»', INFERNAL, INFERNAL_SECS], ['«Casas de Hermes: Cultos Mistéricos»', CULTOS, CULTOS_SECS], ['«El Tribunal de Iberia: Finis Terrae»', IBERIA, IBERIA_SECS], ['«Casas de Hermes: Castas»', CASTAS, CASTAS_CRI_SECS], ['«Casas de Hermes: Societates»', TYTALUS.concat(EXMISC), TYTALUS_CRI_SECS.concat(EXMISC_CRI_SECS)]];
 const conPoder = e => numv(e.c.poder) > 0;
 /* a list with filters: a button for each group (grupos: [{ k, t, sub, txt, l }]; «Todas» shows every group, each under its title) and
    drop-downs (selects: [{ n, opts: [[valor, texto]], f: (e, valor) => bool }]; '' is «all»). carta(e) makes each card. Without
@@ -429,11 +431,11 @@ function pCrear(ctx) {
 function pTamano(ctx) {
   const root = h('div'), out = h('div', { 'aria-live': 'polite' });
   const entradas = () => {
-    const l = ANIMALES.concat(CRIATURAS).map(e => [e.id, e.nombre + (e.lat ? ' (' + e.lat + ')' : ' · libro')]).concat(MAGIA.map(e => [e.id, e.nombre + ' · La Magia']), FEERICO.map(e => [e.id, e.nombre + ' · Feérico']), DIVINO.map(e => [e.id, e.nombre + ' · Divino']), INFERNAL.map(e => [e.id, e.nombre + ' · Infernal']), CULTOS.map(e => [e.id, e.nombre + ' · Cultos Mistéricos']), IBERIA.map(e => [e.id, e.nombre + ' · Iberia']), CASTAS.map(e => [e.id, e.nombre + ' · Castas']));
+    const l = ANIMALES.concat(CRIATURAS).map(e => [e.id, e.nombre + (e.lat ? ' (' + e.lat + ')' : ' · libro')]).concat(MAGIA.map(e => [e.id, e.nombre + ' · La Magia']), FEERICO.map(e => [e.id, e.nombre + ' · Feérico']), DIVINO.map(e => [e.id, e.nombre + ' · Divino']), INFERNAL.map(e => [e.id, e.nombre + ' · Infernal']), CULTOS.map(e => [e.id, e.nombre + ' · Cultos Mistéricos']), IBERIA.map(e => [e.id, e.nombre + ' · Iberia']), CASTAS.map(e => [e.id, e.nombre + ' · Castas']), TYTALUS.concat(EXMISC).map(e => [e.id, e.nombre + ' · Societates']));
     Object.keys(S.pj).filter(id => S.pj[id].tipo === 'Criatura').forEach(id => l.push(['saga-' + id, S.pj[id].nombre + ' · en la saga']));
     return l;
   };
-  const busca = id => (id.startsWith('saga-') ? (S.pj[id.slice(5)] ? deSaga(id.slice(5)) : null) : ANIMALES.concat(CRIATURAS, MAGIA, FEERICO, DIVINO, INFERNAL, CULTOS, IBERIA, CASTAS).find(e => e.id === id));
+  const busca = id => (id.startsWith('saga-') ? (S.pj[id.slice(5)] ? deSaga(id.slice(5)) : null) : ANIMALES.concat(CRIATURAS, MAGIA, FEERICO, DIVINO, INFERNAL, CULTOS, IBERIA, CASTAS, TYTALUS, EXMISC).find(e => e.id === id));
   const st = { id: ANIMALES[0].id, delta: 0 };
   function dibuja() {
     const e = busca(st.id);

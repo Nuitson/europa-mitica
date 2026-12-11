@@ -50,6 +50,11 @@ const abreTremere = k => import('./saga/tremere.js').then(m => m.viewTremere(k))
 const abreCronologia = k => import('./saga/cronologia.js').then(m => m.viewCronologia(k));
 /* the House Flambeau chapter of «Casas de Hermes: Societates» (saga/flambeau.js): a page too, #flambeau (#flambeau--<topic>), reached from the Order page */
 const abreFlambeau = k => import('./saga/flambeau.js').then(m => m.viewFlambeau(k));
+/* the other Societates chapters (saga/jerbiton.js, tytalus.js, exmiscellanea.js, agencias.js): pages too, #jerbiton, #tytalus, #exmiscellanea, #agencias */
+const abreJerbiton = k => import('./saga/jerbiton.js').then(m => m.viewJerbiton(k));
+const abreTytalus = k => import('./saga/tytalus.js').then(m => m.viewTytalus(k));
+const abreExMiscellanea = k => import('./saga/exmiscellanea.js').then(m => m.viewExMiscellanea(k));
+const abreAgencias = k => import('./saga/agencias.js').then(m => m.viewAgencias(k));
 /* the House Mercere rules of «Casas de Hermes: Castas» (saga/mercere.js): a page too, #mercere (#mercere--<topic>) */
 const abreMercere = k => import('./saga/mercere.js').then(m => m.viewMercere(k));
 /* the Houses of the Order (saga/orden.js): one page, #orden, with a button for each House, grouped in Castas, Societates and Mystery Cults */
@@ -87,4 +92,4 @@ function renderTree() {
   root.appendChild(ul(DATA.tree.filter(n => !n.saga), []));
 }
 
-export { abreBestiario, abreBonisagus, abreCronologia, abreFlambeau, abreNoHermetica, abreOrden, abreGuernicus, abreMercere, abreTremere, abreTradiciones, foldLi, folderLabel, PATH, renderTree };
+export { abreBestiario, abreBonisagus, abreCronologia, abreFlambeau, abreJerbiton, abreTytalus, abreExMiscellanea, abreAgencias, abreNoHermetica, abreOrden, abreGuernicus, abreMercere, abreTremere, abreTradiciones, foldLi, folderLabel, PATH, renderTree };
