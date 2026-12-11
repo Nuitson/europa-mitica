@@ -50,6 +50,12 @@ const abreTremere = k => import('./saga/tremere.js').then(m => m.viewTremere(k))
 const abreCronologia = k => import('./saga/cronologia.js').then(m => m.viewCronologia(k));
 /* the House Flambeau chapter of «Casas de Hermes: Societates» (saga/flambeau.js): a page too, #flambeau (#flambeau--<topic>), reached from the Order page */
 const abreFlambeau = k => import('./saga/flambeau.js').then(m => m.viewFlambeau(k));
+/* the Mystery Cults book (saga/misterios.js, bjornaer.js, criamon.js, merinita.js, verditius.js): pages too, #misterios, #bjornaer, #criamon, #merinita, #verditius */
+const abreMisterios = k => import('./saga/misterios.js').then(m => m.viewMisterios(k));
+const abreBjornaer = k => import('./saga/bjornaer.js').then(m => m.viewBjornaer(k));
+const abreCriamon = k => import('./saga/criamon.js').then(m => m.viewCriamon(k));
+const abreMerinita = k => import('./saga/merinita.js').then(m => m.viewMerinita(k));
+const abreVerditius = k => import('./saga/verditius.js').then(m => m.viewVerditius(k));
 /* the other Societates chapters (saga/jerbiton.js, tytalus.js, exmiscellanea.js, agencias.js): pages too, #jerbiton, #tytalus, #exmiscellanea, #agencias */
 const abreJerbiton = k => import('./saga/jerbiton.js').then(m => m.viewJerbiton(k));
 const abreTytalus = k => import('./saga/tytalus.js').then(m => m.viewTytalus(k));
@@ -92,4 +98,4 @@ function renderTree() {
   root.appendChild(ul(DATA.tree.filter(n => !n.saga), []));
 }
 
-export { abreBestiario, abreBonisagus, abreCronologia, abreFlambeau, abreJerbiton, abreTytalus, abreExMiscellanea, abreAgencias, abreNoHermetica, abreOrden, abreGuernicus, abreMercere, abreTremere, abreTradiciones, foldLi, folderLabel, PATH, renderTree };
+export { abreBestiario, abreBonisagus, abreCronologia, abreFlambeau, abreMisterios, abreBjornaer, abreCriamon, abreMerinita, abreVerditius, abreJerbiton, abreTytalus, abreExMiscellanea, abreAgencias, abreNoHermetica, abreOrden, abreGuernicus, abreMercere, abreTremere, abreTradiciones, foldLi, folderLabel, PATH, renderTree };

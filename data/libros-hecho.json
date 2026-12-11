@@ -73,11 +73,11 @@
   ["Fórmulas", "si", "Las 25 fórmulas de reglas del libro, en la pestaña «Fórmulas» del máster.", "#master--formulas"]
  ]},
  {"ab": "HoH:MC", "caps": [
-  ["I. Los Misterios", "parcial", "Las fórmulas de iniciación, en «Fórmulas». Falta: el texto y un asistente de iniciación.", "#master--formulas"],
-  ["II. La Casa Bjornaer", "parcial", "Sus magi y animales, en el Bestiario. Falta: su página (con el texto y las reglas).", "#bestiario--magos"],
-  ["III. La Casa Criamon", "parcial", "Sus magi, en el Bestiario. Falta: su página (con el texto y las reglas).", "#bestiario--magos"],
-  ["IV. La Casa Merinita", "parcial", "«Alcances Merinita» y sus magi en el Bestiario. Falta: su página (con el texto y las reglas).", "#alcances-merinita"],
-  ["V. La Casa Verditius", "parcial", "Sus magi, en el Bestiario. Falta: su página (con el texto y las reglas).", "#bestiario--magos"],
+  ["I. Los Misterios", "si", "Su página (#misterios) con el texto, las tablas y las calculadoras; 9 hechizos en el catálogo y 2 guías de Artes. Las Virtudes Mistéricas están en el compendio y las fórmulas de iniciación en «Fórmulas».", "#misterios"],
+  ["II. La Casa Bjornaer", "si", "Su página, en «Orden de Hermes», con el texto y las calculadoras; 19 hechizos en el catálogo y sus magi y animales en el Bestiario. La historia y las Virtudes y Defectos no se repiten (están en el compendio).", "#bjornaer"],
+  ["III. La Casa Criamon", "si", "Su página, en «Orden de Hermes», con 13 pestañas (las cinco Sendas, la Caverna de las Sombras Danzantes…) y calculadoras; 5 hechizos en el catálogo y sus magi en el Bestiario.", "#criamon"],
+  ["IV. La Casa Merinita", "si", "Su página, en «Orden de Hermes», con el texto y las calculadoras; 19 hechizos en el catálogo, 22 guías de Artes (animae y glamour), «Alcances Merinita» y sus magi en el Bestiario. La historia y las Virtudes y Defectos no se repiten.", "#merinita"],
+  ["V. La Casa Verditius", "si", "Su página, en «Orden de Hermes», con 16 pestañas (los ocho Misterios Interiores, objetos y bonos por Forma y Material) y calculadoras; 6 hechizos en el catálogo, 5 guías de Artes y sus magi en el Bestiario.", "#verditius"],
   ["Virtudes y Defectos", "si", "Los 98 del libro, en el compendio, con su texto.", "#virtudes-defectos"]
  ]},
  {"ab": "RoP:M", "caps": [

@@ -18,7 +18,7 @@ const GRUPOS = [
   ['Societates', 'Las Casas que se unen por una meta o un modo de vida común («Casas de Hermes: Societates»).', [
     ['Ex Miscellanea', '#exmiscellanea', 'Tradiciones de la Casa: columbae, donatores, culto a Orfeo, pharmacopolae…'], ['Flambeau', '#flambeau', 'Primus y Castra Solis, torneos, Guerras de Magi, escuelas de combate mágico, Prestigio, invisibilidad…'], ['Jerbiton', '#jerbiton', 'Vida exquisita, magia urbana, percepción y engaño, memoria…'], ['Tytalus', '#tytalus', 'Filosofía del conflicto, cultura, el arte del debate…']]],
   ['Cultos Mistéricos', 'Las Casas que se unen por sus Misterios, a los que se accede por iniciación («Casas de Hermes: Cultos Mistéricos»).', [
-    ['Bjornaer', null], ['Criamon', null], ['Merinita', '#alcances-merinita', 'Alcances Merinita'], ['Verditius', null]]],
+    ['Bjornaer', '#bjornaer', 'La Bestia Interior, costumbres, Misterios, Cazadoras del Bosque…'], ['Criamon', '#criamon', 'El Credo, la Caverna de las Sombras Danzantes, las Sendas…'], ['Merinita', '#merinita', 'La sociedad de la Casa, Misterios Merinitae, Alcances…'], ['Verditius', '#verditius', 'Los magi Verditius, el culto mistérico, Misterios interiores…']]],
 ];
 
 function viewOrden() {
@@ -33,6 +33,7 @@ function viewOrden() {
       ? h('a', { class: 'btn casa', href, title: que || '', style: '--c: var(--' + COLOR[n] + ')' }, 'Casa ' + n)
       : h('span', { class: 'btn casa sin', 'aria-disabled': 'true', title: 'Aún no tiene página', style: '--c: var(--' + COLOR[n] + ')' }, 'Casa ' + n)))]))));
   page.append(h('p', { class: 'fh' }, [h('a', { class: 'btn', href: '#cronologia' }, 'Cronología de las Castas'), ' Las fechas importantes de las cuatro Castas, del Apéndice de «Casas de Hermes: Castas».']));
+  page.append(h('p', { class: 'fh' }, [h('a', { class: 'btn', href: '#misterios' }, 'Los Misterios'), ' La mecánica de la Iniciación, la Adivinación y las reglas generales de «Casas de Hermes: Cultos Mistéricos».']));
   page.append(h('p', { class: 'fh' }, [h('a', { class: 'btn', href: '#agencias' }, 'Agencias'), ' El apéndice de «Casas de Hermes: Societates».']));
   page.append(h('p', { class: 'fh', text: 'Las Casas sin enlace aún no tienen página en la web; sus magi de ejemplo están en el Bestiario, pestaña «Magos».' }));
 }
