@@ -1,88 +1,215 @@
-/* La crónica de la saga (cronica/{id}): una entrada por aventura o por estación, con su estación, título, texto y, si se
-   quiere, una imagen (guardada como los retratos, en retratos/{id}). Se ve como un cronograma: una barra con un punto por
-   entrada, de la más antigua a la más reciente, y debajo la línea de tiempo con cada una; la imagen se amplía al pulsarla.
-   «Importar resúmenes» crea varias de golpe a partir de documentos (.doc, .docx, .odt, .rtf, .html, .txt, .md; los lee
+/* La crónica (#cronica): lo que ha pasado en la saga, la historia de la Orden de Hermes y los eventos históricos, en una sola línea
+   de tiempo, de lo más antiguo a lo más reciente.
+   - La crónica de la saga (cronica/{id}): una entrada por aventura o por estación, con su estación, título, texto y, si se quiere,
+     una imagen (guardada como los retratos, en retratos/{id}); la imagen se amplía al pulsarla.
+   - La historia de la Orden y los eventos históricos: data/historia.json (lo hace herramientas/historia_orden.py): la cronología de
+     las Castas y las fechas de las Casas de «Societates» y «Cultos Mistéricos», y eventos de la Península y de Europa, cada uno con
+     el párrafo y la página del libro.
+   Tres botones eligen qué se ve (Eventos históricos, Historia de la Orden, Crónica de la saga; el navegador lo recuerda) y un
+   desplegable, de qué Casa. Cada evento lleva un punto de su color (el de su Casa, saga/casas.js; los históricos, los de toda la
+   Orden y los de la saga, cada uno el suyo), en la barra de arriba y en la línea de tiempo: al pasar el ratón sale un recuadro con
+   el evento, su resumen y su imagen, y al pulsarlo, una ventana con todo. #cronica--casa--<casa> abre la crónica con solo lo de esa
+   Casa (el botón de cada página de Casa); #cronica--orden, #cronica--historia y #cronica--saga, solo eso.
+   «Importar resúmenes» crea varias entradas de golpe a partir de documentos (.doc, .docx, .odt, .rtf, .html, .txt, .md; los lee
    saga/documentos.js) y luego sus imágenes: cada documento da una entrada (o una por título, si se pide); su título sale
    del primer título o de la primera línea y la estación, de lo que diga el texto («Primavera de 1225»). Las imágenes de
    dentro del documento van con su entrada, y una imagen subida con el mismo nombre que un documento, también. Todo se
    revisa antes de guardarlo. */
-import { h, norm } from '../base.js';
-import { lightbox, zoomImg } from '../blocks.js';
+import { h, LIBROS, load, norm, store } from '../base.js';
+import { zoomImg } from '../blocks.js';
 import { page } from '../views.js';
 import { S, SEASONS } from './state.js';
 import { confirmButton, dbWrite, field, inp, localDel, localPut, openModal, sagaCrumbs, seasonPicker, shrinkImage, stamp, statusNote, toast } from './core.js';
-import { canWrite, curSeason, numv, skey, sname } from './rules.js';
+import { canWrite, curSeason, numv, sname } from './rules.js';
 import { EXTS, esDocumento, leerDocumento } from './documentos.js';
+import { CASAS, casaDeSlug, casaSlug, color, COLOR_HISTORIA, COLOR_ORDEN, COLOR_SAGA, PAGINA } from './casas.js';
 
 const IMG_MAX = 1280;   // the longest side of a chronicle image, in pixels: big enough to be enlarged
 const SUBIDAS = {};     // the images just uploaded, until the saga's data brings them
 const imgSrc = x => (x && x.img && x.img.id ? SUBIDAS[x.img.id] || window.EM_WEB.blobUrl(x.img.id) || null : null);
 const parrafos = t => String(t || '').split(/\n{2,}/).map(p => p.trim()).filter(Boolean);
-const orden = (a, b) => skey(a.anio, a.est) - skey(b.anio, b.est) || numv(a.creado) - numv(b.creado);
+const corta = (t, n) => { t = String(t || '').replace(/\s+/g, ' ').trim(); return t.length > n ? t.slice(0, n).replace(/\s+\S*$/, '') + '…' : t; };
 
-/* ---------- the page: the timeline bar and the entries, from the oldest */
-function viewCronica() {
+/* ---------- the Order's history and the historical events (data/historia.json) */
+let HIST = null;
+const cargarHist = () => HIST || (HIST = fetch('data/historia.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .catch(e => { HIST = null; throw e; }));
+const TIPOS_CRN = [['historia', 'Eventos históricos', COLOR_HISTORIA], ['orden', 'Historia de la Orden', COLOR_ORDEN], ['saga', 'Crónica de la saga', COLOR_SAGA]];
+const VER_K = 'em:cronica:ver';    // which of the three this browser shows
+const anios = x => (x.b ? x.a + '–' + x.b : String(x.a));
+const casasDe = x => (x.casas || []).filter(c => CASAS.includes(c));
+// a dot's colour: the saga's, the historical events', or its House's (two Houses: half each, unless plano, for a line), or the whole Order's
+function tinta(x, plano) {
+  if (x.tipo === 'saga') return 'var(--' + COLOR_SAGA + ')';
+  if (x.tipo === 'historia') return 'var(--' + COLOR_HISTORIA + ')';
+  const cs = casasDe(x);
+  return cs.length > 1 && !plano ? 'conic-gradient(' + color(cs[0]) + ' 0 50%, ' + color(cs[1]) + ' 0)' : cs.length ? color(cs[0]) : 'var(--' + COLOR_ORDEN + ')';
+}
+const yJunta = l => (l.length > 1 ? l.slice(0, -1).join(', ') + ' y ' + l[l.length - 1] : l.join(''));
+function etiqueta(x) {
+  if (x.tipo === 'saga') return sname(x.a, x.est) + ' · Crónica de la saga';
+  if (x.tipo === 'historia') return anios(x) + ' · Evento histórico';
+  const cs = casasDe(x);
+  return anios(x) + ' · ' + (cs.length ? (cs.length > 1 ? 'Casas ' : 'Casa ') + yJunta(cs) : 'Orden de Hermes');
+}
+// everything in one list, from the oldest: a book's event goes before the saga's entries of its year
+function todo(D) {
+  const libro = (D ? D.ev : []).map((e, i) => ({ tipo: e.k, id: 'crn-h' + i, a: e.a, b: e.b, t: e.a * 4 - 1, titulo: e.t, texto: e.d || '', frase: e.f || '', casas: e.c || [], ref: e.ref }));
+  const saga = Object.keys(S.cro).map(id => {
+    const x = S.cro[id];
+    return { tipo: 'saga', id: 'cro-' + id, _id: id, a: Number(x.anio), est: Number(x.est), t: Number(x.anio) * 4 + Number(x.est) - 1, titulo: x.titulo || sname(x.anio, x.est), texto: x.texto, img: imgSrc(x), creado: x.creado };
+  });
+  return libro.concat(saga).sort((p, q) => p.t - q.t || numv(p.creado) - numv(q.creado));
+}
+
+/* ---------- the box that comes out over a dot */
+let POP = null, POP_T = 0;
+function muestra(x, el) {
+  clearTimeout(POP_T);
+  if (!POP) {
+    POP = h('div', { class: 'crn-pop', id: 'crn-pop', role: 'tooltip' });
+    document.body.appendChild(POP);
+    window.addEventListener('hashchange', () => { POP.hidden = true; });
+  }
+  // the summary: the start of a saga's entry; of a book's event, the sentence of the book with its date
+  const res = x.tipo === 'saga' ? corta(parrafos(x.texto)[0], 220) : corta(x.frase || x.texto, 260);
+  // replaceChildren would write «null»: only the parts there are
+  POP.replaceChildren(...[x.img ? h('img', { src: x.img, alt: '' }) : null,
+    h('div', { class: 'crn-pop-k', style: '--c:' + tinta(x) }, [h('span', { class: 'crn-sw', 'aria-hidden': 'true' }), etiqueta(x)]),
+    h('b', { text: corta(x.titulo, 160) }), res && res !== x.titulo ? h('p', { text: res }) : null,
+    h('small', { text: 'Pulsa el punto para verlo entero.' })].filter(Boolean));
+  POP.hidden = false;
+  const r = el.getBoundingClientRect(), w = POP.offsetWidth, alto = POP.offsetHeight;
+  const left = Math.max(8, Math.min(r.left + r.width / 2 - w / 2, window.innerWidth - w - 8));
+  const top = r.bottom + 10 + alto > window.innerHeight && r.top - 10 - alto > 0 ? r.top - 10 - alto : r.bottom + 10;
+  POP.style.left = (left + window.scrollX) + 'px';
+  POP.style.top = (top + window.scrollY) + 'px';
+}
+function oculta() { POP_T = setTimeout(() => { if (POP) POP.hidden = true; }, 60); }
+function punto(x) {
+  const b = h('button', { type: 'button', class: 'crn-dot', style: '--c:' + tinta(x), 'aria-label': etiqueta(x) + ': ' + x.titulo, 'aria-describedby': 'crn-pop',
+    onclick: () => { oculta(); detalle(x); } });
+  ['mouseenter', 'focus'].forEach(ev => b.addEventListener(ev, () => muestra(x, b)));
+  ['mouseleave', 'blur'].forEach(ev => b.addEventListener(ev, oculta));
+  return b;
+}
+
+/* ---------- the window with everything about an event */
+// the book's paragraph, with the sentence of the date highlighted
+function marca(t, f) {
+  const i = f ? t.indexOf(f) : -1;
+  return i < 0 ? [t] : [t.slice(0, i), h('mark', { text: f }), t.slice(i + f.length)].filter(Boolean);
+}
+function detalle(x) {
+  const [hoy] = curSeason();
+  if (x.tipo === 'saga') {
+    const fig = x.img ? (() => { const img = h('img', { src: x.img, alt: 'Imagen de «' + x.titulo + '»' }); zoomImg(img, x.img); return h('figure', { class: 'cro-img' }, img); })() : null;
+    const body = [h('p', { class: 'crn-pop-k', style: '--c:' + tinta(x) }, [h('span', { class: 'crn-sw', 'aria-hidden': 'true' }), etiqueta(x)]),
+      h('div', { class: 'cro-b' }, [fig, ...parrafos(x.texto).map(p => h('p', { text: p }))])];
+    const close = openModal(x.titulo, body, [canWrite() ? h('button', { type: 'button', class: 'btn', onclick: () => { close(); openCroEditor(x._id); } }, 'Editar') : null,
+      h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')]);
+    return;
+  }
+  const [ab, pag, pdf] = x.ref || [], bk = LIBROS.libros[ab] || {}, cs = casasDe(x), n = hoy - (x.b || x.a);
+  const fuente = bk.nombre ? ['«' + bk.nombre + '», pág. ' + pag, bk.es ? h('a', { class: 'lnk', href: bk.es + '#page=' + pdf, target: '_blank', rel: 'noopener', text: 'Abrir el libro en esa página' }) : null] : [];
+  const body = [h('p', { class: 'crn-pop-k', style: '--c:' + tinta(x) }, [h('span', { class: 'crn-sw', 'aria-hidden': 'true' }), etiqueta(x)]),
+    h('p', null, h('strong', { text: x.titulo })),
+    x.texto ? h('blockquote', { class: 'crn-cita', style: '--c:' + tinta(x, true) }, h('p', null, marca(x.texto, x.frase))) : null,
+    h('p', { class: 'fh' }, [fuente[0] || '', fuente[1] ? ' · ' : '', fuente[1] || null]),
+    h('p', { class: 'fh', text: (n > 0 ? 'Hace ' + n + (n === 1 ? ' año' : ' años') : n === 0 ? 'Este mismo año' : 'Dentro de ' + -n + (n === -1 ? ' año' : ' años')) + ': la saga va por ' + hoy + '.' })];
+  const close = openModal(anios(x) + ' · ' + (x.tipo === 'historia' ? 'Evento histórico' : 'Historia de la Orden'), body,
+    [...cs.filter(c => PAGINA[c]).map(c => h('a', { class: 'btn ghost', href: PAGINA[c], text: 'Casa ' + c })), h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')]);
+}
+
+/* ---------- the page: the buttons, the bar with every dot and the timeline */
+function viewCronica(param) {
+  const q = String(param || ''), m = q.match(/^casa--(.+)$/);
+  let casa = m ? casaDeSlug(m[1]) : null, ver;
+  if (m) ver = new Set(['orden', 'historia']);
+  else if (TIPOS_CRN.some(t => t[0] === q)) ver = new Set([q]);
+  else { const v = load(VER_K); ver = new Set(v != null ? String(v).split(',').filter(Boolean) : TIPOS_CRN.map(t => t[0])); }
   page.innerHTML = '';
   page.appendChild(sagaCrumbs([['Alianza', null], ['Crónica', null]]));
   page.appendChild(h('h1', { class: 'doc-title', text: 'Crónica' }));
   document.title = 'Crónica — Europa Mítica';
-  page.appendChild(h('p', { class: 'doc-blurb', text: 'Lo que ha pasado en la saga, aventura a aventura, de la más antigua a la más reciente.' }));
+  page.appendChild(h('p', { class: 'doc-blurb', text: 'Lo que ha pasado en la saga, la historia de la Orden de Hermes y los eventos históricos, de lo más antiguo a lo más reciente. Pasa el ratón por un punto para ver el evento; púlsalo para verlo entero.' }));
   if (canWrite()) page.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn', onclick: () => openCroEditor(null) }, 'Añadir a la crónica'),
     h('button', { type: 'button', class: 'btn ghost', onclick: () => openImport() }, 'Importar resúmenes')]));
-  const content = h('div', { class: 'content', style: 'margin-top:18px' });
-  const note = statusNote(); if (note) content.appendChild(note);
-  const L = Object.keys(S.cro).map(id => Object.assign({ _id: id }, S.cro[id])).sort(orden);
-  if (!L.length) {
-    content.appendChild(h('p', { class: 'note', text: 'La crónica está vacía: cuenta aquí lo que pase en la saga, o importa los resúmenes de las aventuras.' }));
-    page.appendChild(content);
-    return;
-  }
-  content.appendChild(cronograma(L));
-  const tl = h('div', { class: 'cro-tl' });
-  let year = null;
-  L.forEach(x => {
-    if (x.anio !== year) { year = x.anio; tl.appendChild(h('h2', { class: 'cro-y', id: 'cro-y-' + year, text: String(year) })); }
-    const src = imgSrc(x), titulo = x.titulo || sname(x.anio, x.est);
-    let fig = null;
-    if (src) {
-      const img = h('img', { src: src, alt: 'Imagen de «' + titulo + '»', loading: 'lazy' });
-      zoomImg(img, src);
-      fig = h('figure', { class: 'cro-img' }, img);
+  const filtros = h('div', { class: 'crn-f' }), content = h('div', { class: 'content crn-c' });
+  page.append(filtros, content);
+  let D = HIST && HIST.done ? HIST.done : null, fallo = false;
+  const guarda = () => {
+    store(VER_K, [...ver].join(','));
+    history.replaceState(null, '', '#cronica' + (casa ? '--casa--' + casaSlug(casa) : ''));
+  };
+  const sel = h('select', { class: 'crn-casa-sel', 'aria-label': 'Casa', onchange: e => { casa = e.target.value || null; guarda(); dibuja(); } },
+    [h('option', { value: '', text: 'Todas las Casas' }), ...CASAS.map(c => h('option', { value: c, text: 'Casa ' + c, selected: c === casa ? true : null }))]);
+  function dibuja() {
+    filtros.replaceChildren(h('div', { class: 'cg-tools', role: 'group', 'aria-label': 'Qué se ve en la crónica' }, TIPOS_CRN.map(([k, n, c]) =>
+      h('button', { type: 'button', class: 'seg crn-tipo', 'aria-pressed': String(ver.has(k)), style: '--c: var(--' + c + ')', onclick: () => { if (ver.has(k)) ver.delete(k); else ver.add(k); guarda(); dibuja(); } },
+        [h('span', { class: 'crn-sw', 'aria-hidden': 'true' }), n]))), sel);
+    if (casa && PAGINA[casa]) filtros.appendChild(h('a', { class: 'lnk', href: PAGINA[casa], text: 'Ir a la página de la Casa ' + casa }));
+    content.replaceChildren();
+    const note = statusNote(); if (note) content.appendChild(note);
+    if (fallo && (ver.has('orden') || ver.has('historia'))) content.appendChild(h('p', { class: 'warn', text: 'No se ha podido cargar la historia de la Orden (data/historia.json).' }));
+    else if (!D && (ver.has('orden') || ver.has('historia'))) content.appendChild(h('p', { class: 'note', text: 'Cargando la historia de la Orden…' }));
+    const L = todo(D).filter(x => ver.has(x.tipo) && (!casa || x.tipo === 'saga' || x.casas.includes(casa)));
+    if (!L.length) {
+      content.appendChild(h('p', { class: 'note', text: !ver.size ? 'Elige arriba qué quieres ver.'
+        : casa && D && !ver.has('saga') ? 'Los libros no dan fechas de la historia de la Casa ' + casa + '.'
+          : ver.has('saga') && ver.size === 1 ? 'La crónica está vacía: cuenta aquí lo que pase en la saga, o importa los resúmenes de las aventuras.' : 'No hay nada que ver con estos filtros.' }));
+      return;
     }
-    tl.appendChild(h('article', { class: 'cro-e', id: 'cro-' + x._id, 'data-k': 'cro.' + x._id, tabindex: '-1' }, [
-      h('div', { class: 'cro-h' }, [h('span', { class: 'cro-s', text: SEASONS[x.est - 1] || '' }), h('h3', { text: titulo }),
-        canWrite() ? h('button', { type: 'button', class: 'lnk', onclick: () => openCroEditor(x._id) }, 'Editar') : null]),
-      h('div', { class: 'cro-b' }, [fig, ...parrafos(x.texto).map(p => h('p', { text: p }))])]));
-  });
-  content.appendChild(tl);
-  page.appendChild(content);
+    content.appendChild(cronograma(L));
+    const tl = h('div', { class: 'cro-tl' });
+    // a heading for each year of the saga's chronicle; a book's event says its year on its own line
+    const deSaga = new Set(L.filter(x => x.tipo === 'saga').map(x => x.a));
+    let year = null;
+    L.forEach(x => {
+      if (x.a !== year && deSaga.has(x.a)) { year = x.a; tl.appendChild(h('h2', { class: 'cro-y', id: 'cro-y-' + year, text: String(year) })); }
+      if (x.tipo !== 'saga') {
+        const cs = casasDe(x);
+        tl.appendChild(h('div', { class: 'crn-ev', id: x.id }, [punto(x), h('span', { class: 'crn-a', text: anios(x) }),
+          ...(x.tipo === 'historia' ? [h('span', { class: 'crn-casa', style: '--c: var(--' + COLOR_HISTORIA + ')', text: 'Historia' })]
+            : cs.length ? cs.map(c => h('span', { class: 'crn-casa', style: '--c:' + color(c), text: c })) : [h('span', { class: 'crn-casa', style: '--c: var(--' + COLOR_ORDEN + ')', text: 'Orden' })]),
+          h('span', { class: 'crn-t', text: x.titulo })]));
+        return;
+      }
+      let fig = null;
+      if (x.img) {
+        const img = h('img', { src: x.img, alt: 'Imagen de «' + x.titulo + '»', loading: 'lazy' });
+        zoomImg(img, x.img);
+        fig = h('figure', { class: 'cro-img' }, img);
+      }
+      tl.appendChild(h('article', { class: 'cro-e', id: x.id, 'data-k': 'cro.' + x._id, tabindex: '-1' }, [punto(x),
+        h('div', { class: 'cro-h' }, [h('span', { class: 'cro-s', text: SEASONS[x.est - 1] || '' }), h('h3', { text: x.titulo }),
+          canWrite() ? h('button', { type: 'button', class: 'lnk', onclick: () => openCroEditor(x._id) }, 'Editar') : null]),
+        h('div', { class: 'cro-b' }, [fig, ...parrafos(x.texto).map(p => h('p', { text: p }))])]));
+    });
+    content.appendChild(tl);
+  }
+  dibuja();
+  if (!D) cargarHist().then(d => { HIST.done = d; D = d; if (content.isConnected) dibuja(); }).catch(() => { fallo = true; if (content.isConnected) dibuja(); });
 }
-// the bar: a point for each entry where its season falls between the first and the last; pressing one goes to it
+// the bar: every dot in order, evenly spaced (the Order's history covers five centuries and the saga a few years), with the years
+// where they change; it scrolls sideways when there are many
 function cronograma(L) {
-  const t = x => x.anio * 4 + (x.est - 1);
-  const a = t(L[0]), b = t(L[L.length - 1]), span = Math.max(1, b - a);
-  const pos = x => (L.length === 1 || a === b ? 50 : ((t(x) - a) / span) * 100);
-  const bar = h('div', { class: 'crg-bar' }, h('span', { class: 'crg-l' }));
-  // the years: the first, the last and some between, so they do not overlap
-  const years = [...new Set(L.map(x => x.anio))];
-  const step = Math.max(1, Math.ceil(years.length / 8));
-  years.forEach((y, i) => {
-    if (i % step && i !== years.length - 1) return;
-    const p = L.length === 1 || a === b ? 50 : ((y * 4 - a) / span) * 100;
-    bar.appendChild(h('span', { class: 'crg-y', style: 'left:' + Math.min(100, Math.max(0, p)) + '%', text: String(y) }));
+  const n = L.length, pos = i => (n === 1 ? 50 : (i / (n - 1)) * 100);
+  const bar = h('div', { class: 'crg-bar', style: '--n-ev:' + n }, h('span', { class: 'crg-l' }));
+  // a year where it changes, if there is room for its label (about 40 pixels; the bar is at least 18 pixels per dot)
+  const hueco = 4000 / Math.max(n * 18, 600);
+  let ult = -100;
+  L.forEach((x, i) => {
+    if (i && L[i - 1].a === x.a) return;
+    const p = pos(i);
+    if (p - ult < hueco) return;
+    ult = p;
+    bar.appendChild(h('span', { class: 'crg-y', style: 'left:' + p + '%', text: String(x.a) }));
   });
-  // entries of the same season share their place: the later ones go a little higher
-  const usados = new Map();
-  L.forEach(x => {
-    const k = t(x), n = usados.get(k) || 0;
-    usados.set(k, n + 1);
-    const titulo = x.titulo || sname(x.anio, x.est);
-    bar.appendChild(h('button', { type: 'button', class: 'crg-p' + (imgSrc(x) ? ' img' : ''), style: 'left:' + pos(x) + '%;--n:' + n,
-      title: sname(x.anio, x.est) + ' · ' + titulo, 'aria-label': sname(x.anio, x.est) + ': ' + titulo,
-      onclick: () => { const el = document.getElementById('cro-' + x._id); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); el.focus({ preventScroll: true }); } } }));
-  });
-  return h('nav', { class: 'crg', 'aria-label': 'Cronograma de la saga' }, [bar,
-    h('p', { class: 'fh crg-txt', text: L.length + (L.length === 1 ? ' entrada' : ' entradas') + ', de ' + sname(L[0].anio, L[0].est).toLowerCase() + (L.length > 1 ? ' a ' + sname(L[L.length - 1].anio, L[L.length - 1].est).toLowerCase() : '') + '. Pulsa un punto para ir a su entrada.' })]);
+  L.forEach((x, i) => { const d = punto(x); d.style.left = pos(i) + '%'; bar.appendChild(d); });
+  const de = L[0], a = L[n - 1];
+  return h('nav', { class: 'crg', 'aria-label': 'Cronograma' }, [h('div', { class: 'crg-sc' }, bar),
+    h('p', { class: 'fh crg-txt', text: n + (n === 1 ? ' evento' : ' eventos') + ', de ' + de.a + (n > 1 ? ' a ' + a.a : '') + '.' })]);
 }
 
 /* ---------- an image: chosen, shown, and uploaded when the entry is saved */

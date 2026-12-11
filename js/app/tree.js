@@ -1,5 +1,6 @@
 /* El árbol de carpetas de la barra lateral. */
 import { DATA, DOCS, esc, h, ICON, load, store } from './base.js';
+import { abreCronologia, conCasa } from './saga/casas.js';
 
 /* ---------------------------------------------------------------- tree / paths */
 const PATH = {}; // doc id -> [folder nodes]
@@ -41,28 +42,28 @@ function bestiarioLi() {
 const abreTradiciones = k => import('./saga/tradiciones.js').then(m => m.viewTradiciones(k));
 const ESTRELLA = '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.6 4.4L14 6l-3.5 2.9L11.6 14 8 11.3 4.4 14l1.1-5.1L2 6l4.4-.6z"/></svg>';
 /* the House Bonisagus rules of «Casas de Hermes: Castas» (saga/bonisagus.js): a page too, #bonisagus (#bonisagus--<topic>) */
-const abreBonisagus = k => import('./saga/bonisagus.js').then(m => m.viewBonisagus(k));
+const abreBonisagus = k => conCasa('Bonisagus', import('./saga/bonisagus.js').then(m => m.viewBonisagus(k)));
 /* the House Guernicus rules of «Casas de Hermes: Castas» (saga/guernicus.js): a page too, #guernicus (#guernicus--<topic>) */
-const abreGuernicus = k => import('./saga/guernicus.js').then(m => m.viewGuernicus(k));
+const abreGuernicus = k => conCasa('Guernicus', import('./saga/guernicus.js').then(m => m.viewGuernicus(k)));
 /* the House Tremere rules of «Casas de Hermes: Castas» (saga/tremere.js): a page too, #tremere (#tremere--<topic>) */
-const abreTremere = k => import('./saga/tremere.js').then(m => m.viewTremere(k));
-/* the timeline of the Castas of «Casas de Hermes: Castas» (saga/cronologia.js): a page, #cronologia (#cronologia--<House>), reached from the Order page */
-const abreCronologia = k => import('./saga/cronologia.js').then(m => m.viewCronologia(k));
+const abreTremere = k => conCasa('Tremere', import('./saga/tremere.js').then(m => m.viewTremere(k)));
+/* #cronologia, the old page of the Castas' timeline, now opens the Crónica (saga/casas.js abreCronologia); each House page has a button
+   to its history there (conCasa) */
 /* the House Flambeau chapter of «Casas de Hermes: Societates» (saga/flambeau.js): a page too, #flambeau (#flambeau--<topic>), reached from the Order page */
-const abreFlambeau = k => import('./saga/flambeau.js').then(m => m.viewFlambeau(k));
+const abreFlambeau = k => conCasa('Flambeau', import('./saga/flambeau.js').then(m => m.viewFlambeau(k)));
 /* the Mystery Cults book (saga/misterios.js, bjornaer.js, criamon.js, merinita.js, verditius.js): pages too, #misterios, #bjornaer, #criamon, #merinita, #verditius */
 const abreMisterios = k => import('./saga/misterios.js').then(m => m.viewMisterios(k));
-const abreBjornaer = k => import('./saga/bjornaer.js').then(m => m.viewBjornaer(k));
-const abreCriamon = k => import('./saga/criamon.js').then(m => m.viewCriamon(k));
-const abreMerinita = k => import('./saga/merinita.js').then(m => m.viewMerinita(k));
-const abreVerditius = k => import('./saga/verditius.js').then(m => m.viewVerditius(k));
+const abreBjornaer = k => conCasa('Bjornaer', import('./saga/bjornaer.js').then(m => m.viewBjornaer(k)));
+const abreCriamon = k => conCasa('Criamon', import('./saga/criamon.js').then(m => m.viewCriamon(k)));
+const abreMerinita = k => conCasa('Merinita', import('./saga/merinita.js').then(m => m.viewMerinita(k)));
+const abreVerditius = k => conCasa('Verditius', import('./saga/verditius.js').then(m => m.viewVerditius(k)));
 /* the other Societates chapters (saga/jerbiton.js, tytalus.js, exmiscellanea.js, agencias.js): pages too, #jerbiton, #tytalus, #exmiscellanea, #agencias */
-const abreJerbiton = k => import('./saga/jerbiton.js').then(m => m.viewJerbiton(k));
-const abreTytalus = k => import('./saga/tytalus.js').then(m => m.viewTytalus(k));
-const abreExMiscellanea = k => import('./saga/exmiscellanea.js').then(m => m.viewExMiscellanea(k));
+const abreJerbiton = k => conCasa('Jerbiton', import('./saga/jerbiton.js').then(m => m.viewJerbiton(k)));
+const abreTytalus = k => conCasa('Tytalus', import('./saga/tytalus.js').then(m => m.viewTytalus(k)));
+const abreExMiscellanea = k => conCasa('Ex Miscellanea', import('./saga/exmiscellanea.js').then(m => m.viewExMiscellanea(k)));
 const abreAgencias = k => import('./saga/agencias.js').then(m => m.viewAgencias(k));
 /* the House Mercere rules of «Casas de Hermes: Castas» (saga/mercere.js): a page too, #mercere (#mercere--<topic>) */
-const abreMercere = k => import('./saga/mercere.js').then(m => m.viewMercere(k));
+const abreMercere = k => conCasa('Mercere', import('./saga/mercere.js').then(m => m.viewMercere(k)));
 /* the Houses of the Order (saga/orden.js): one page, #orden, with a button for each House, grouped in Castas, Societates and Mystery Cults */
 const abreOrden = () => import('./saga/orden.js').then(m => m.viewOrden());
 function ordenLi() {

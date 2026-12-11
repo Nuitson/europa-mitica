@@ -983,7 +983,7 @@ function sagaRoute(raw) {
   if (raw === 'personajes') { viewCharacters(); return true; }
   if (raw === 'armeria') { viewArmeria(); return true; }
   if (raw === 'libros') { viewLibros(); return true; }
-  if (raw === 'cronica') { viewCronica(); return true; }
+  if (raw === 'cronica' || raw.startsWith('cronica--')) { viewCronica(raw.slice(9)); return true; }
   if (raw.startsWith('alianza--')) { const p = raw.split('--'); viewAlianza(p[1], p[2]); return true; }
   if (raw === 'opciones' || raw.startsWith('opciones--')) { viewOpciones(raw.split('--')[1]); return true; }
   // the old tabs of the master's screen moved to the options

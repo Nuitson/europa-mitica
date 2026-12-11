@@ -1992,26 +1992,53 @@ body.gate-on > .topbar, body.gate-on > .shell, body.gate-on > .scrim, body.gate-
 .cro-e p { margin: 0; }
 /* the chronicle as a timeline (saga/cronica.js): the bar with a point for each entry, and the line down the entries */
 .crg { margin: 0 0 22px; }
-.crg-bar { position: relative; height: 58px; margin: 0 14px; }
+.crg-sc { overflow-x: auto; padding: 0 14px 2px; }
+.crg-bar { position: relative; height: 58px; min-width: calc(var(--n-ev, 1) * 18px); }
 .crg-l { position: absolute; left: 0; right: 0; top: 34px; height: 2px; background: var(--rule-2); }
 .crg-y { position: absolute; top: 44px; transform: translateX(-50%); font: 500 11px/1 var(--f-ui); letter-spacing: .06em; color: var(--ink-3); white-space: nowrap; }
-.crg-p { position: absolute; top: calc(28px - var(--n, 0) * 12px); width: 14px; height: 14px; margin-left: -7px; padding: 0; border-radius: 50%; border: 2px solid var(--card);
-  background: var(--blood); box-shadow: 0 0 0 1px var(--blood); cursor: pointer; }
-.crg-p.img { background: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
-.crg-p:hover, .crg-p:focus-visible { transform: scale(1.3); outline: none; box-shadow: 0 0 0 2px var(--focus); }
 .crg-txt { margin: 2px 0 0; }
 .cro-tl { position: relative; display: flex; flex-direction: column; gap: 14px; max-width: 80ch; padding-left: 26px; }
 .cro-tl::before { content: ''; position: absolute; left: 8px; top: 6px; bottom: 6px; width: 2px; background: var(--rule-2); }
 .cro-tl .cro-y { position: relative; }
-.cro-tl .cro-y::before { content: ''; position: absolute; left: -24px; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: var(--blood); }
+.cro-tl .cro-y::before { content: ''; position: absolute; left: -24px; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 3px; background: var(--card); border: 2px solid var(--rule-2); box-sizing: border-box; }
 .cro-tl .cro-e { position: relative; scroll-margin-top: 70px; }
-.cro-tl .cro-e::before { content: ''; position: absolute; left: -22px; top: 20px; width: 10px; height: 10px; border-radius: 50%; background: var(--card); border: 2px solid var(--blood); }
 .cro-tl .cro-e:focus { outline: 2px solid var(--focus); outline-offset: 2px; }
 .cro-b { display: flow-root; }
 .cro-b p + p { margin-top: 8px; }
 .cro-img { float: right; width: min(42%, 300px); margin: 2px 0 8px 16px; }
 .cro-img img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--rule); }
-@media (max-width: 560px) { .cro-img { float: none; width: 100%; margin: 0 0 10px; } .cro-tl { padding-left: 20px; } .cro-tl::before { left: 5px; } .cro-tl .cro-y::before { left: -21px; } .cro-tl .cro-e::before { left: -19px; } }
+@media (max-width: 560px) { .cro-img { float: none; width: 100%; margin: 0 0 10px; } .cro-tl { padding-left: 20px; } .cro-tl::before { left: 5px; } .cro-tl .cro-y::before { left: -21px; } .cro-tl .crn-ev > .crn-dot { left: -21px; } .cro-tl .cro-e > .crn-dot { left: -22px; } }
+/* the Crónica's three filters, the House picker, a dot for each event (the colour of its House, of the historical events, of the
+   whole Order or of the saga: saga/casas.js), the box over a dot and the book's paragraph in the window */
+.crn-f { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 14px 0 0; }
+.crn-c { margin-top: 16px; }
+.crn-sw { display: inline-block; flex: none; width: 10px; height: 10px; margin-right: 7px; border-radius: 50%; background: var(--c); vertical-align: 0; }
+.crn-tipo { display: inline-flex; align-items: center; }
+.crn-tipo[aria-pressed="false"] .crn-sw { background: transparent; box-shadow: inset 0 0 0 2px var(--c); }
+.crn-tipo[aria-pressed="true"] { background: var(--c); border-color: var(--c); color: var(--card); }
+.crn-tipo[aria-pressed="true"] .crn-sw { background: var(--card); }
+.crn-casa-sel { font: 500 14px/1.2 var(--f-ui); padding: 6px 8px; border: 1px solid var(--rule-2); border-radius: 8px; background: var(--card); color: var(--ink); }
+.crn-dot { width: 14px; height: 14px; padding: 0; border-radius: 50%; border: 2px solid var(--card); background: var(--c); box-shadow: 0 0 0 1px var(--rule-2); cursor: pointer; }
+.crn-dot:hover, .crn-dot:focus-visible { transform: scale(1.35); outline: none; box-shadow: 0 0 0 2px var(--focus); }
+.crg .crn-dot { position: absolute; top: 27px; margin-left: -7px; }
+.cro-tl .crn-dot { position: absolute; z-index: 1; }
+.cro-tl .cro-e > .crn-dot { left: -25px; top: 18px; }
+.crn-ev { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; scroll-margin-top: 70px; }
+.cro-tl .crn-ev > .crn-dot { left: -24px; top: 3px; }
+.crn-a { font: 600 13px/1.4 var(--f-ui); color: var(--ink-2); min-width: 5ch; }
+.crn-casa { font: 500 11px/1 var(--f-ui); letter-spacing: .06em; text-transform: uppercase; padding: 3px 7px; border-radius: 99px; border: 1px solid var(--c); color: var(--ink-2); }
+.crn-t { flex: 1 1 30ch; }
+.crn-pop { position: absolute; z-index: 60; width: max-content; max-width: min(320px, calc(100vw - 16px)); padding: 10px 12px; background: var(--card); color: var(--ink);
+  border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 6px 24px rgba(0, 0, 0, .18); pointer-events: none; font-size: 14.5px; line-height: 1.4; }
+.crn-pop img { display: block; width: 100%; max-height: 170px; object-fit: cover; border-radius: 6px; margin-bottom: 8px; }
+.crn-pop b { display: block; font: 400 17px/1.25 var(--f-head); }
+.crn-pop p { margin: 4px 0 0; }
+.crn-pop small { display: block; margin-top: 6px; color: var(--ink-3); }
+.crn-pop-k { display: flex; align-items: center; margin: 0 0 4px; font: 500 11px/1.3 var(--f-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.crn-cita { margin: 10px 0; padding: 4px 0 4px 14px; border-left: 3px solid var(--c); }
+.crn-cita p { margin: 0; }
+.crn-cita mark { background: var(--lav); color: inherit; padding: 0 2px; border-radius: 3px; }
+.casa-cro .btn .crn-sw { margin-right: 8px; }
 img.zoom { cursor: zoom-in; }
 img.zoom:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .cro-prev img { display: block; max-width: 260px; max-height: 200px; border-radius: 8px; border: 1px solid var(--rule); margin: 4px 0 6px; }

@@ -4,10 +4,9 @@
    salen sin enlace. */
 import { h } from '../base.js';
 import { page } from '../views.js';
+import { COLOR } from './casas.js';
 
-/* each House's colour, from the site palette (css/styles.css), so they work in the light and the dark theme */
-const COLOR = { Bonisagus: 'in', Guernicus: 'me', Mercere: 'blood', Tremere: 'mu', 'Ex Miscellanea': 'te', Flambeau: 'ig', Jerbiton: 'au',
-  Tytalus: 're', Bjornaer: 'an', Criamon: 'vi', Merinita: 'he', Verditius: 'cr' };
+/* each House's colour is in saga/casas.js: the same in the Crónica's dots */
 /* [grupo, texto, [[Casa, enlace o null, qué hay]]] */
 const GRUPOS = [
   ['Castas', 'Las Casas que descienden en línea directa de su Fundador y se unen por el linaje hermético («Casas de Hermes: Castas»).', [
@@ -32,7 +31,7 @@ function viewOrden() {
     h('div', { class: 'orden-casas', role: 'group', 'aria-label': g }, casas.map(([n, href, que]) => href
       ? h('a', { class: 'btn casa', href, title: que || '', style: '--c: var(--' + COLOR[n] + ')' }, 'Casa ' + n)
       : h('span', { class: 'btn casa sin', 'aria-disabled': 'true', title: 'Aún no tiene página', style: '--c: var(--' + COLOR[n] + ')' }, 'Casa ' + n)))]))));
-  page.append(h('p', { class: 'fh' }, [h('a', { class: 'btn', href: '#cronologia' }, 'Cronología de las Castas'), ' Las fechas importantes de las cuatro Castas, del Apéndice de «Casas de Hermes: Castas».']));
+  page.append(h('p', { class: 'fh' }, [h('a', { class: 'btn', href: '#cronologia' }, 'Historia de la Orden'), ' Las fechas de las Casas de los tres libros de «Casas de Hermes» y los eventos históricos, en la Crónica de la saga, con un punto del color de cada Casa.']));
   page.append(h('p', { class: 'fh' }, [h('a', { class: 'btn', href: '#misterios' }, 'Los Misterios'), ' La mecánica de la Iniciación, la Adivinación y las reglas generales de «Casas de Hermes: Cultos Mistéricos».']));
   page.append(h('p', { class: 'fh' }, [h('a', { class: 'btn', href: '#agencias' }, 'Agencias'), ' El apéndice de «Casas de Hermes: Societates».']));
   page.append(h('p', { class: 'fh', text: 'Las Casas sin enlace aún no tienen página en la web; sus magi de ejemplo están en el Bestiario, pestaña «Magos».' }));
