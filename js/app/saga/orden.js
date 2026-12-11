@@ -32,6 +32,7 @@ function viewOrden() {
     h('div', { class: 'orden-casas', role: 'group', 'aria-label': g }, casas.map(([n, href, que]) => href
       ? h('a', { class: 'btn casa', href, title: que || '', style: '--c: var(--' + COLOR[n] + ')' }, 'Casa ' + n)
       : h('span', { class: 'btn casa sin', 'aria-disabled': 'true', title: 'Aún no tiene página', style: '--c: var(--' + COLOR[n] + ')' }, 'Casa ' + n)))]))));
+  page.append(h('p', { class: 'fh' }, [h('a', { class: 'btn', href: '#cronologia' }, 'Cronología de las Castas'), ' Las fechas importantes de las cuatro Castas, del Apéndice de «Casas de Hermes: Castas».']));
   page.append(h('p', { class: 'fh', text: 'Las Casas sin enlace aún no tienen página en la web; sus magi de ejemplo están en el Bestiario, pestaña «Magos».' }));
 }
 

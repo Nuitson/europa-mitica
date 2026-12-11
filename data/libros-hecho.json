@@ -59,7 +59,7 @@
   ["La Casa Guernicus", "si", "Su página, en «Orden de Hermes».", "#guernicus"],
   ["La Casa Mercere", "si", "Su página, en «Orden de Hermes».", "#mercere"],
   ["La Casa Tremere", "si", "Su página, en «Orden de Hermes», y sus criaturas en el Bestiario.", "#tremere"],
-  ["Apéndice: Cronología", "no", "Falta."],
+  ["Apéndice: Cronología", "si", "Sus 38 fechas, con filtro por Casa, en «Orden de Hermes».", "#cronologia"],
   ["Virtudes y Defectos", "si", "Los 41 del libro, en el compendio, con su texto.", "#virtudes-defectos"],
   ["Hechizos y guías", "si", "Los 55 hechizos del libro en el catálogo y sus guías (págs. 78–81) en las guías de hechizos.", "#guias-hechizos"]
  ]},

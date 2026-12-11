@@ -46,6 +46,8 @@ const abreBonisagus = k => import('./saga/bonisagus.js').then(m => m.viewBonisag
 const abreGuernicus = k => import('./saga/guernicus.js').then(m => m.viewGuernicus(k));
 /* the House Tremere rules of «Casas de Hermes: Castas» (saga/tremere.js): a page too, #tremere (#tremere--<topic>) */
 const abreTremere = k => import('./saga/tremere.js').then(m => m.viewTremere(k));
+/* the timeline of the Castas of «Casas de Hermes: Castas» (saga/cronologia.js): a page, #cronologia (#cronologia--<House>), reached from the Order page */
+const abreCronologia = k => import('./saga/cronologia.js').then(m => m.viewCronologia(k));
 /* the House Mercere rules of «Casas de Hermes: Castas» (saga/mercere.js): a page too, #mercere (#mercere--<topic>) */
 const abreMercere = k => import('./saga/mercere.js').then(m => m.viewMercere(k));
 /* the Houses of the Order (saga/orden.js): one page, #orden, with a button for each House, grouped in Castas, Societates and Mystery Cults */
@@ -83,4 +85,4 @@ function renderTree() {
   root.appendChild(ul(DATA.tree.filter(n => !n.saga), []));
 }
 
-export { abreBestiario, abreBonisagus, abreNoHermetica, abreOrden, abreGuernicus, abreMercere, abreTremere, abreTradiciones, foldLi, folderLabel, PATH, renderTree };
+export { abreBestiario, abreBonisagus, abreCronologia, abreNoHermetica, abreOrden, abreGuernicus, abreMercere, abreTremere, abreTradiciones, foldLi, folderLabel, PATH, renderTree };
