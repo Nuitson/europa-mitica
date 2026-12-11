@@ -64,7 +64,7 @@
   ["Hechizos y guías", "si", "Los 55 hechizos del libro en el catálogo y sus guías (págs. 78–81) en las guías de hechizos.", "#guias-hechizos"]
  ]},
  {"ab": "HoH:S", "caps": [
-  ["La Casa Flambeau", "no", "Falta: su página (con el texto y las reglas). Va en «Orden de Hermes».", "#orden"],
+  ["La Casa Flambeau", "si", "Su página, en «Orden de Hermes»; sus 22 hechizos en el catálogo y sus 4 guías de Artes en las guías de hechizos.", "#flambeau"],
   ["La Casa Jerbiton", "no", "Falta: su página (con el texto y las reglas). Va en «Orden de Hermes».", "#orden"],
   ["La Casa Tytalus", "no", "Falta: su página (con el texto y las reglas). Va en «Orden de Hermes».", "#orden"],
   ["La Casa Ex Miscellanea", "no", "Falta: su página (con el texto y las reglas). Va en «Orden de Hermes»; sus tradiciones, también en «Magia no hermética».", "#orden"],

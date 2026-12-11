@@ -16,7 +16,7 @@ const GRUPOS = [
     ['Mercere', '#mercere', 'Boinas Rojas, cambio de vis, Mutantes, Portales Mercere…'],
     ['Tremere', '#tremere', 'Estructura de la Casa, Certamen y sus Escuelas, ajedrez Tremere…']]],
   ['Societates', 'Las Casas que se unen por una meta o un modo de vida común («Casas de Hermes: Societates»).', [
-    ['Ex Miscellanea', null], ['Flambeau', null], ['Jerbiton', null], ['Tytalus', null]]],
+    ['Ex Miscellanea', null], ['Flambeau', '#flambeau', 'Primus y Castra Solis, torneos, Guerras de Magi, escuelas de combate mágico, Prestigio, invisibilidad…'], ['Jerbiton', null], ['Tytalus', null]]],
   ['Cultos Mistéricos', 'Las Casas que se unen por sus Misterios, a los que se accede por iniciación («Casas de Hermes: Cultos Mistéricos»).', [
     ['Bjornaer', null], ['Criamon', null], ['Merinita', '#alcances-merinita', 'Alcances Merinita'], ['Verditius', null]]],
 ];

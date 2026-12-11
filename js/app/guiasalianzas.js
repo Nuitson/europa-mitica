@@ -3,6 +3,7 @@
    así salen en la guía, en la ayuda rápida y en el generador de hechizos. El texto es el del libro.
    La de Creo Animal 2 («Evita la putrefacción de un cadáver.») ya estaba en la hoja (Nigromancia), así que no se repite. */
 import { GUIAS_CASTAS } from './guiascastas.js';
+import { GUIAS_SOCIETATES } from './guiassocietates.js';
 
 const REF = 'Alianzas, pág. 69';
 const GUIAS = [
@@ -18,7 +19,7 @@ const GUIAS = [
     nota: 'Suma una magnitud para piedra o cristal y dos para los metales o las piedras preciosas. Además, suma una o dos magnitudes en función de la complejidad.',
     niveles: [['2', 'Moldea y trabaja el barro como lo haría un artesano.']] }
 ];
-const tabla = g => ({ t: 'levels', alianzas: true, _k: (g.ref ? 'castas-' : 'alianzas-') + g.a + g.b, cols: [g.n + (g.nota ? '\n' + g.nota : '')],
+const tabla = g => ({ t: 'levels', alianzas: true, _k: g.k || (g.ref ? 'castas-' : 'alianzas-') + g.a + g.b, cols: [g.n + (g.nota ? '\n' + g.nota : '')],
   rows: g.niveles.map(([n, t]) => [n, [[t]]]).concat([['', [[g.ref || REF]]]]) });
 
 /* docs: los documentos de data/ayudas.json; cambia el de las guías de hechizos (solo una vez) */
@@ -27,7 +28,7 @@ function anadeGuias(docs) {
   if (!doc || doc._alianzas) return;
   doc._alianzas = true;
   const norm = s => String(s || '').trim().toLowerCase();
-  GUIAS.concat(GUIAS_CASTAS).forEach(g => {
+  GUIAS.concat(GUIAS_CASTAS, GUIAS_SOCIETATES).forEach(g => {
     for (const s of doc.sheets) {
       const i = s.blocks.findIndex(b => b.t === 'sec' && norm(b.a) === norm(g.a) && norm(b.b) === norm(g.b));
       if (i < 0) continue;
