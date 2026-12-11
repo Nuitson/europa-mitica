@@ -10,13 +10,13 @@ filtros «Historia de la Orden» y «Eventos históricos», el de Casa y el de T
 - La historia hermética del Tribunal de Iberia (cap. III de «El Tribunal de Iberia») y eventos históricos de la Península
   (cap. II) y de los libros de las Casas.
 - La historia del Tribunal de Provenza (cap. II de «Faith & Flame», con los Tribunales de 1207 y 1214, las alianzas caídas y la
-  Cruzada Albigense, y el cap. IX, Val-Negra). Ese libro no está traducido ni en libros/: el texto va en inglés y la Crónica
-  nombra el libro sin enlace (lo que dice «libros» en historia.json).
+  Cruzada Albigense, las fechas de sus alianzas y el cap. IX, Val-Negra). Ese libro no está traducido: el texto va en inglés
+  (lo dice «libros» en historia.json) y la Crónica enlaza a la página de su PDF en inglés (libros/en/ff.pdf).
 Cuando el libro solo da una fecha aproximada («a principios del siglo IX»), el evento lleva el año con el que se ordena y lo
 que dice el libro («Principios del s. IX»), que es lo que se ve.
 
-Uso: python herramientas/historia_orden.py [--ff RUTA]   (lee los PDF con pdftotext; RUTA es el PDF de «Faith & Flame»,
-     por defecto libros/en/ff.pdf)
+Uso: python herramientas/historia_orden.py [--ff RUTA]   (lee los PDF de libros/ con pdftotext; con --ff, el de «Faith & Flame»
+     sale de RUTA en vez de libros/en/ff.pdf)
 Texto de los libros (Holocubierta Ediciones y Atlas Games; © Trident, Inc. d/b/a Atlas Games), con licencia CC BY-SA 4.0. """
 import json, os, re, subprocess, sys
 
@@ -26,8 +26,8 @@ for i, a in enumerate(sys.argv):
     if a == '--ff' and i + 1 < len(sys.argv): PDF['F&F'] = os.path.abspath(sys.argv[i + 1])
 # la página impresa es la del PDF menos uno en los libros en castellano; en «Faith & Flame», la misma
 DESFASE = {'HoH:TL': 1, 'HoH:S': 1, 'HoH:MC': 1, 'TdI': 1, 'F&F': 0}
-# los libros que no están en data/libros.json: su nombre, para la Crónica, y en qué lengua va su texto
-LIBROS_FUERA = {'F&F': {'nombre': 'Faith & Flame: The Provençal Tribunal', 'lang': 'en'}}
+# los libros cuyo texto no va en castellano: su lengua, para la Crónica, y su nombre por si no está en data/libros.json
+OTRA_LENGUA = {'F&F': {'nombre': 'Faith & Flame: The Provençal Tribunal', 'lang': 'en'}}
 TR_LIBRO = {'F&F': 'Provenza'}  # el Tribunal de todos los eventos de un libro
 FUENTES = {
     'HoH:TL': '«Casas de Hermes: Castas» (Holocubierta Ediciones, 2016; © Trident, Inc. d/b/a Atlas Games), con licencia CC BY-SA 4.0',
@@ -357,7 +357,7 @@ def main():
         sys.exit('No se encuentra en el libro: ' + '; '.join(f'{ab}: «{t}»' for ab, t in falta))
     for ab, t, n in dudas: print(f'aviso: «{t}» sale {n} veces en {ab}; se toma la última')
     ev.sort(key=lambda x: (x['a'], x.get('b') or x['a']))
-    out = {'fuentes': FUENTES, 'libros': LIBROS_FUERA, 'nota': 'Las fechas de las Castas son el Apéndice de «Casas de Hermes: Castas»; las demás salen del texto de los libros, con un título que resume el párrafo. A qué Casas toca cada fecha no es del libro.', 'ev': ev}
+    out = {'fuentes': FUENTES, 'libros': OTRA_LENGUA, 'nota': 'Las fechas de las Castas son el Apéndice de «Casas de Hermes: Castas»; las demás salen del texto de los libros, con un título que resume el párrafo. A qué Casas toca cada fecha no es del libro.', 'ev': ev}
     with open(os.path.join(RAIZ, 'data', 'historia.json'), 'w', encoding='utf-8', newline='\n') as f:
         json.dump(out, f, ensure_ascii=False, separators=(',', ':'))
     print(len(ev), 'eventos:', sum(x['k'] == 'orden' for x in ev), 'de la Orden y', sum(x['k'] == 'historia' for x in ev), 'históricos;',
