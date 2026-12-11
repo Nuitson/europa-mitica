@@ -2193,10 +2193,12 @@ img.zoom:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .pc-bar { height: 8px; border-radius: 99px; background: var(--rule-2); overflow: hidden; margin: 4px 0 12px; }
 .pc-bar i { display: block; height: 100%; background: var(--blood-ink); }
 .hoja-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.hoja-3.n4 { grid-template-columns: repeat(4, 1fr); }
 .hoja-res { display: block; text-decoration: none; color: inherit; padding: 8px 0; border-top: 1px solid var(--rule-2); }
 .hoja-res b { display: block; font: 400 24px/1.25 var(--f-head); }
 .hoja-res:hover b { color: var(--blood-ink); }
-@media (max-width: 760px) { .hoja-3 { grid-template-columns: 1fr; } }
+@media (max-width: 1100px) { .hoja-3.n4 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 760px) { .hoja-3, .hoja-3.n4 { grid-template-columns: 1fr; } }
 /* the covenant's calendar: a column per season, the current one marked (saga/alianza.js) */
 .cal-alz { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
 .cal-alz ul { margin: 4px 0 0; padding-left: 18px; }

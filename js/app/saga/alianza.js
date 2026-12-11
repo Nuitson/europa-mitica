@@ -9,7 +9,7 @@ import { page } from '../views.js';
 import { coordsDe, coordsTxt } from '../astro.js';
 import { S, SEASONS } from './state.js';
 import { confirmButton, datalist, dbWrite, field, inp, localPut, openModal, sagaChanged, sagaCrumbs, sel, stamp, statusNote, toast } from './core.js';
-import { calendarioAlianza, canWrite, curSeason, ID_TIEMPO, numv, sagaAura, sname, TXT_CALENDARIO, tiempoAlianza } from './rules.js';
+import { calendarioAlianza, canWrite, curSeason, ID_TIEMPO, numv, reservaVis, sagaAura, sname, TXT_CALENDARIO, tiempoAlianza, visAnual } from './rules.js';
 import { writeEstado } from './seasons.js';
 import { fichaArchivo, sagaCov, sagaTrib, TRIBUNALES, tribName, tribTitle } from './covenant.js';
 import { calcFin, calcHab, generar, HOJAS, movimientos, nivelVida, hojasDesdeArchivo, limpiaHojas, normalizaHojas, viewHoja } from './alianzahojas.js';
@@ -516,15 +516,17 @@ function viewFicha(tab) {
     else content.appendChild(h('p', { class: 'fh', text: 'Las fuentes de vis salen de la hoja de Finanzas; lo demás lo apunta el máster.' })); }
 
   // the other sheets, in a line each
-  content.appendChild(h('h2', { class: 'sheet-h hoja-h', text: 'Aura, habitantes y cuentas' }));
+  content.appendChild(h('h2', { class: 'sheet-h hoja-h', text: 'Aura, habitantes, cuentas y vis' }));
   const vtE = f.vt.map(vtDe);
   const fin = calcFin(f, hab, vtE), Hh = f.aura.hist.slice().sort((x, y) => numv(x.a) - numv(y.a)), ult = Hh[Hh.length - 1];
   const saldo = (movimientos(f).slice(-1)[0] || { saldo: 0 }).saldo, r0 = x => String(Math.round(numv(x) * 100) / 100).replace('.', ',');
   const res = (href, l, v, s) => h('a', { class: 'hoja-res', href: '#alianza--propia--' + href }, [h('span', { class: 'lab', text: l }), h('b', { text: v }), h('span', { class: 'lab', text: s })]);
-  content.appendChild(h('div', { class: 'hoja-3' }, [
+  const rv = reservaVis(), va = f.fin.visf.reduce((t, x) => t + visAnual(x, f.fin), 0);
+  content.appendChild(h('div', { class: 'hoja-3 n4' }, [
     res('aura', 'Aura', 'Nivel ' + sagaAura(), ult ? (ult.res || 'año ' + ult.a) + (ult.mod !== '' && ult.mod != null ? ' · modificador ' + sg(numv(ult.mod)) : '') : 'sin historia todavía'),
     res('habitantes', 'Habitantes', hab.poblacion + (hab.poblacion === 1 ? ' persona' : ' personas'), hab.ph + ' puntos'),
-    res('finanzas', 'Finanzas', r0(saldo) + ' libras en tesorería', f.fin.fuentes.length ? 'balance ' + sg(Math.round(fin.balance)) + ' al año' : 'sin fuentes de ingresos')]));
+    res('finanzas', 'Finanzas', r0(saldo) + ' libras en tesorería', f.fin.fuentes.length ? 'balance ' + sg(Math.round(fin.balance)) + ' al año' : 'sin fuentes de ingresos'),
+    res('vis', 'Vis', rv.total + (rv.total === 1 ? ' peón en reserva' : ' peones en reserva'), f.fin.visf.length ? va + (va === 1 ? ' peón' : ' peones') + ' al año de ' + f.fin.visf.length + (f.fin.visf.length === 1 ? ' fuente' : ' fuentes') : 'sin fuentes de vis')]));
   page.appendChild(content);
 }
 // one Boon or Hook on the sheet: its name and value; opened, its summary and the way to its page in the book

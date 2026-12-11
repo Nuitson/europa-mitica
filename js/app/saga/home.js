@@ -5,7 +5,7 @@ import { covenantsOf, fichaArchivo, TRIBUNALES, tribHidden } from './covenant.js
 import { S, SEASONS } from './state.js';
 import { monogram, pjsSorted, sagaChanged, statusNote } from './core.js';
 import { hbActive, hbSync, hbTitle } from './homebrew.js';
-import { auraNow, auraTxt, canWrite, currentRaw, curSeason, entriesOf, esReserva, numv, skey, sname } from './rules.js';
+import { auraNow, auraTxt, canWrite, currentRaw, curSeason, entriesOf, esReserva, numv, reservaVis, skey, sname } from './rules.js';
 import { openTesEditor, openVisEditor, tesMiniTable } from './seasons.js';
 import { VIS_AVISO, VIS_NOM, visContaminada } from './auras.js';
 import { galeriaFlotante } from './galeria.js';
@@ -22,6 +22,7 @@ const SVG = {
   arm: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 13 11.5 4.5M10 3l3 3M4.5 9.5l2 2M2.5 13.5l1-1"/></svg>',
   cro: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 2.5h8v11H4z"/><path d="M6 5.5h4M6 8h4M6 10.5h2.5"/></svg>',
   pnj: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4.6 8.2V6.9a3.4 3.4 0 0 1 6.8 0v1.3"/><path d="M4.6 8.2c0 1.6 1.5 2.7 3.4 2.7s3.4-1.1 3.4-2.7"/><path d="M6.3 7.6h.01M9.7 7.6h.01" stroke-width="2" stroke-linecap="round"/><path d="M2.8 14.5c.6-2 2.7-3.3 5.2-3.3s4.6 1.3 5.2 3.3"/></svg>',
+  vis: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1.8c2.6 3.3 4.2 5.7 4.2 7.9a4.2 4.2 0 0 1-8.4 0c0-2.2 1.6-4.6 4.2-7.9z"/><path d="M6.2 10.2a1.9 1.9 0 0 0 1.8 1.6"/></svg>',
   trib: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 6 8 2.5 13.5 6M3.5 6v6M6.5 6v6M9.5 6v6M12.5 6v6M2 13.5h12"/></svg>'
 };
 // the characters by kind, as the side panel groups them (an «Otro» goes with the companions)
@@ -93,6 +94,9 @@ function renderSagaSide() {
   const cov = h('ul', null, sd.cov.map(d => h('li', null, sheetLink(d, raw, d === fa ? 'archivo' : ''))));
   const nAl = window.EM_WEB.saga && window.EM_WEB.saga.alianza;
   cov.insertBefore(h('li', null, docLink('#alianza--propia', ICON.sheet, nAl ? 'Ficha de ' + nAl : 'Ficha de la alianza', raw === 'alianza--propia')), cov.firstChild);
+  // the covenant's vis: its sheet «Vis» (saga/alianzahojas.js), with the pawns in the stock
+  const rv = reservaVis();
+  cov.insertBefore(h('li', null, docLink('#alianza--propia--vis', SVG.vis, 'Vis de la alianza', raw === 'alianza--propia--vis', rv.total + (rv.total === 1 ? ' peón' : ' peones'))), cov.firstChild.nextSibling);
   cov.appendChild(h('li', null, docLink('#armeria', SVG.arm, 'Armería', raw === 'armeria', narm ? String(narm) : '')));
   const nli = Object.keys(S.li).length;
   cov.appendChild(h('li', null, docLink('#libros', ICON.sheet, 'Libros', raw === 'libros', nli ? String(nli) : '')));

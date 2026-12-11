@@ -462,13 +462,13 @@ function idDe(string $nombre): string {
 }
 
 /* crea la saga con su estado inicial y su primer máster; la usan «crear» y las herramientas de línea de órdenes */
-function nuevaSaga(string $nombre, string $alianza, int $anio, int $est, int $aura, string $masterId, string $tribunal = ''): array {
-    return transaccion(function () use ($nombre, $alianza, $anio, $est, $aura, $masterId, $tribunal) {
+function nuevaSaga(string $nombre, string $alianza, int $anio, int $est, int $aura, string $masterId, string $tribunal = '', string $vis = ''): array {
+    return transaccion(function () use ($nombre, $alianza, $anio, $est, $aura, $masterId, $tribunal, $vis) {
         $id = idDe($nombre);
         consulta('INSERT INTO sagas (id, nombre, alianza, anio, est, aura, rev, invitacion, creada) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
             [$id, $nombre, $alianza, $anio, $est, $aura, (string) ahora(), nuevoCodigoInvitacion(), ahora()]);
         consulta('INSERT INTO miembros (saga, usuario, rol, desde) VALUES (?, ?, \'master\', ?)', [$id, $masterId, ahora()]);
-        guardarDoc($id, 'saga/estado', json_encode(array_merge(['anio' => $anio, 'est' => $est, 'aura' => $aura], $tribunal !== '' ? ['tribunal' => $tribunal] : [], ['actualizado' => ahora()]), JSON_OUT), ahora(), $masterId);
+        guardarDoc($id, 'saga/estado', json_encode(array_merge(['anio' => $anio, 'est' => $est, 'aura' => $aura], $tribunal !== '' ? ['tribunal' => $tribunal] : [], $vis !== '' ? ['visNivel' => $vis] : [], ['actualizado' => ahora()]), JSON_OUT), ahora(), $masterId);
         return sagaPorId($id);
     });
 }
@@ -485,7 +485,10 @@ function crear(array $u, array $p): array {
     $est = min(4, max(1, (int) ($p['est'] ?? 0) ?: 1));
     $tribunal = (string) ($p['tribunal'] ?? '');
     if (!in_array($tribunal, TRIBUNALES, true)) $tribunal = '';
-    $saga = nuevaSaga($nombre, $alianza, $anio, $est, (int) ($p['aura'] ?? 0), $u['id'], $tribunal);
+    // how much vis the saga has («Alianzas», pág. 98): the productivity of the covenant's vis sources (js/app/saga/rules.js, VIS_PROD)
+    $vis = (string) ($p['vis'] ?? '');
+    if (!in_array($vis, ['poca', 'moderada', 'mucha'], true)) $vis = '';
+    $saga = nuevaSaga($nombre, $alianza, $anio, $est, (int) ($p['aura'] ?? 0), $u['id'], $tribunal, $vis);
     return ['saga' => publica($saga), 'rol' => 'master', 'perfil' => perfil(usuarioPorId($u['id']))];
 }
 

@@ -556,8 +556,8 @@ R.visledger = (b) => {
       ]));
     });
     tb.appendChild(frag);
-    if (!shown) tb.appendChild(h('tr', null, h('td', { colspan: 5, class: 'dt-empty', text: 'Ningún movimiento coincide con el filtro.' })));
-    count.textContent = shown === rows.length ? rows.length + ' movimientos' : shown + ' de ' + rows.length;
+    if (!shown) tb.appendChild(h('tr', null, h('td', { colspan: 5, class: 'dt-empty', text: rows.length ? 'Ningún movimiento coincide con el filtro.' : 'Sin movimientos todavía.' })));
+    count.textContent = shown === rows.length ? rows.length + (rows.length === 1 ? ' movimiento' : ' movimientos') : shown + ' de ' + rows.length;
   }
   draw();
   return wrap;

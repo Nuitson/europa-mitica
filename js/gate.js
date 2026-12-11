@@ -321,8 +321,8 @@ function merge(ses, arc, st) {
     D.docs.push(alianzaWeb(s));
     node.children.unshift({ d: 'alianza-web' });
     node.glance = node.glance.concat([
-      { l: 'Vis en reserva', v: '0', href: 'alianza-web--vis', live: 'vis' },
-      { l: 'Tesorería (libras)', v: '0', href: 'alianza-web--tesoreria', live: 'tes' }]);
+      { l: 'Vis en reserva', v: '0', href: 'alianza--propia--vis', live: 'vis' },
+      { l: 'Tesorería (libras)', v: '0', href: 'alianza--propia--tesoreria', live: 'tes' }]);
   }
   D.tree = D.tree.concat([node]);
   D.saga = { anio: Number(s.anio) || 1220, est: Number(s.est) || 1, aura: Number(s.aura) || 0 };

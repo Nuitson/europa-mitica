@@ -1,5 +1,5 @@
 /* Reglas de ArM5 para las fichas: formas, heridas y fatiga, totales de hechizos y experiencia. */
-import { artOf, ARTS, DATA, h, load, R, store, toNum } from '../base.js';
+import { artOf, ARTS, ARTS_T, DATA, DOCS, h, load, R, store, toNum } from '../base.js';
 import { page } from '../views.js';
 import { CAT_OF, KEYP, S, SEASONS, tkey } from './state.js';
 import { dbWrite, localPut, stamp } from './core.js';
@@ -374,12 +374,40 @@ function tiempoTxt() {
 }
 /* the vis sources of Finanzas (fin.visf): est is the season they are collected in (1-4), 0 every season, and Autumn when empty.
    visAnual: the pawns of a year, the ones written or, when empty, the productivity table of «Alianzas» (pág. 98) for how productive
-   the source is (x.prod) and how much vis the saga has (fin.visNivel, moderate when not set); visDeEstacion: the ones of season ne
-   (every season: the year's pawns shared out, the odd ones first) */
+   the source is (x.prod) and how much vis the saga has (visNivel); visDeEstacion: the ones of season ne (every season: the year's
+   pawns shared out, the odd ones first) */
 const VIS_NIVELES = [['poca', 'Poca vis'], ['moderada', 'Vis moderada'], ['mucha', 'Mucha vis']];
 const VIS_PRODS = [['poco', 'Poco productiva'], ['moderada', 'Moderadamente productiva'], ['muy', 'Muy productiva']];
 const VIS_PROD = { poca: { poco: 1, moderada: 2, muy: 4 }, moderada: { poco: 2, moderada: 4, muy: 8 }, mucha: { poco: 4, moderada: 8, muy: 16 } };
-function visNivel(fin) { return VIS_PROD[fin && fin.visNivel] ? fin.visNivel : 'moderada'; }
+const VIS_NIVEL_TXT = { poca: 'El vis escasea y vale mucho: cada fuente da la mitad que en una saga normal (1, 2 o 4 peones al año, según lo productiva que sea).',
+  moderada: 'Lo habitual: cada fuente da 2, 4 u 8 peones al año, según lo productiva que sea.',
+  mucha: 'El vis abunda: cada fuente da el doble que en una saga normal (4, 8 o 16 peones al año, según lo productiva que sea).' };
+/* how much vis the saga has: the master's, in «Opciones» or on creating the saga (saga/estado visNivel); a saga without it keeps the
+   one its covenant's sheet had (fin.visNivel, chosen in Finanzas before), and else moderate */
+function visNivel(fin) { const k = S.estado && S.estado.visNivel; return VIS_PROD[k] ? k : VIS_PROD[fin && fin.visNivel] ? fin.visNivel : 'moderada'; }
+/* the covenant's stock of vis by Art: the one of the saga's archive (its old spreadsheet of the vis, when it has one: its stock and its
+   ledger, which the web's movements follow) and every movement put in the web (S.vis) */
+// every block of a sheet, those in its columns too
+const bloquesDe = B => (B || []).flatMap(b => b && b.t === 'cols' ? (b.items || []).flatMap(bloquesDe) : [b]);
+function visArchivo() {
+  // the archive's live ones: its stock and ledger of the vis (not, say, the vis set aside for enchanting)
+  for (const d of Object.values(DOCS)) {
+    if (!d.saga || !Array.isArray(d.sheets)) continue;
+    for (const sh of d.sheets) {
+      const B = bloquesDe(sh.blocks), stock = B.find(b => b.t === 'artstock' && b.live), ledger = B.find(b => b.t === 'visledger' && b.live);
+      if (stock || ledger) return { doc: d, sheet: sh, stock: stock, ledger: ledger };
+    }
+  }
+  return null;
+}
+function reservaVis() {
+  const A = visArchivo(), base = (A && A.stock && A.stock.v) || {}, o = {};
+  ARTS.forEach(a => { o[a] = numv(base[a]); });
+  Object.values(S.vis).forEach(v => ARTS.forEach(a => { o[a] += numv(v.v && v.v[a]); }));
+  const total = ARTS.reduce((t, a) => t + o[a], 0), tec = ARTS_T.reduce((t, a) => t + o[a], 0);
+  return { arte: o, total: total, tec: tec, forma: total - tec, archivo: A };
+}
+const visNivelTxt = fin => (VIS_NIVELES.find(v => v[0] === visNivel(fin)) || ['', 'Vis moderada'])[1];
 function visEst(x) { const e = String(x && x.est != null ? x.est : '').trim(); return e === '0' ? 0 : Math.round(numv(e)) || 3; }
 function visDeTabla(x, fin) { return x && String(x.peones == null ? '' : x.peones).trim() === '' && VIS_PROD.moderada[x.prod] ? VIS_PROD[visNivel(fin)][x.prod] : null; }
 function visAnual(x, fin) { const t = visDeTabla(x, fin); return t != null ? t : Math.max(0, numv(x && x.peones) || 0); }
@@ -403,4 +431,4 @@ function calendarioAlianza() {
   return L;
 }
 const TXT_CALENDARIO = 'Sitúa en un calendario todos los eventos que se producen al año. Por ejemplo, podrías anotar las tiradas de Envejecimiento durante el solsticio de invierno, el lanzamiento anual del ritual Aegis de la Alianza, las reuniones del concilio y la recolección de las diferentes fuentes de vis de la alianza.';
-export { VIS_NIVELES, VIS_PROD, VIS_PRODS, visAnual, visDeEstacion, visDeTabla, visEst, visEstTxt, visNivel, calendarioAlianza, TXT_CALENDARIO, ID_TIEMPO, tiempoAlianza, tiempoTxt, fatTrack, habLevel, labBonos, labDe, labTotal, labTxt, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, edadTxt, abCost, abLvl, academic, afXp, artCost, artLvl, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, clone, currentRaw, curSeason, entriesOf, estadoFisico, estadoTxt, formaActiva, formaBlock, formaButtons, formasOf, guessCat, HER, isRitual, magnitude, malusOf, manaArt, manaHab, newId, numv, pjCar, REALM_POW, realmMod, refocusCer, sagaAura, saveHurt, sgn, skey, sname, snext, spellTotal, sprev, traitLevel, vdCards, vdTreeCards, TXT_RESERVA, esReserva };
+export { VIS_NIVELES, VIS_NIVEL_TXT, VIS_PROD, VIS_PRODS, visAnual, visDeEstacion, visDeTabla, visEst, visEstTxt, visNivel, visNivelTxt, reservaVis, calendarioAlianza, TXT_CALENDARIO, ID_TIEMPO, tiempoAlianza, tiempoTxt, fatTrack, habLevel, labBonos, labDe, labTotal, labTxt, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, edadTxt, abCost, abLvl, academic, afXp, artCost, artLvl, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, clone, currentRaw, curSeason, entriesOf, estadoFisico, estadoTxt, formaActiva, formaBlock, formaButtons, formasOf, guessCat, HER, isRitual, magnitude, malusOf, manaArt, manaHab, newId, numv, pjCar, REALM_POW, realmMod, refocusCer, sagaAura, saveHurt, sgn, skey, sname, snext, spellTotal, sprev, traitLevel, vdCards, vdTreeCards, TXT_RESERVA, esReserva };

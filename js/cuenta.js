@@ -219,6 +219,16 @@ function crear(ctx) {
       const sit = el('select', { id: 's-sit' }, [el('option', { value: '', text: 'Ninguna: la crearé yo' })].concat(SITS.map((n, i) => el('option', { value: String(i), text: n }))));
       const niv = el('select', { id: 's-niv', 'aria-label': 'Recursos de la alianza' }, [['debil', 'Débil (200 puntos)'], ['media', 'Media (800 puntos)'], ['poderosa', 'Poderosa (2000 puntos)'], ['', 'Sin recursos']]
         .map(([v, t]) => el('option', { value: v, text: t })));
+      // how much vis the saga has («Alianzas», pág. 98; js/app/saga/rules.js, VIS_NIVELES and VIS_NIVEL_TXT): the master changes it later in «Opciones»
+      const VIS = [['poca', 'Poca vis', 'El vis escasea y vale mucho: cada fuente de vis da la mitad que en una saga normal (1, 2 o 4 peones al año, según lo productiva que sea).'],
+        ['moderada', 'Vis moderada', 'Lo habitual: cada fuente de vis da 2, 4 u 8 peones al año, según lo productiva que sea.'],
+        ['mucha', 'Mucha vis', 'El vis abunda: cada fuente de vis da el doble que en una saga normal (4, 8 o 16 peones al año, según lo productiva que sea).']];
+      const vis = el('select', { id: 's-vis' }, VIS.map(([v, t]) => el('option', { value: v, text: t })));
+      vis.value = 'moderada';
+      const visTxt = el('span', { class: 'gate-hint' });
+      const pintaVis = () => { visTxt.textContent = VIS.find(x => x[0] === vis.value)[2] + ' Se cambia luego en «Opciones».'; };
+      vis.addEventListener('change', pintaVis);
+      pintaVis();
       // the tribunal of the covenant, with its description and its place on a sketch of Europe
       const trib = el('select', { id: 's-trib', 'aria-label': 'Tribunal' }, TRIBUNALES.map(([k, n]) => el('option', { value: k, text: n.replace(/^(el|los) /, '').replace(/^./, c => c.toUpperCase()) })));
       trib.value = 'iberia';
@@ -252,6 +262,7 @@ function crear(ctx) {
         el('div', { class: 'gate-row' }, [
           el('div', { class: 'gate-fld' }, [el('span', { class: 'gate-lab', text: 'Primera estación' }), el('div', { class: 'gate-pair' }, [est, anio])]),
           fld('s-aura', 'Aura de la alianza', aura)]),
+        el('div', { class: 'gate-fld' }, [el('label', { for: 's-vis', class: 'gate-lab', text: 'Vis de la saga' }), vis, visTxt]),
         fld('s-trib', 'Tribunal de la alianza', trib), el('div', { class: 'trib-box' }, [mapa.el, tribTxt]),
         el('div', { class: 'gate-row' }, [fld('s-sit', 'Alianza pregenerada', sit), fld('s-niv', 'Recursos', niv)]),
         sitDet,
@@ -259,7 +270,7 @@ function crear(ctx) {
         err, el('div', { class: 'gate-act' }, [go, back])]);
       enviar(form, go, err, 'Creando…', async () => {
         if (nombre.value.trim().length < 3) { nombre.focus(); throw new Error('Ponle un nombre a la saga.'); }
-        const r = await api('crear', { token: ses.token, nombre: nombre.value, alianza: alianza.value, est: Number(est.value), anio: Number(anio.value), aura: Number(aura.value), tribunal: trib.value });
+        const r = await api('crear', { token: ses.token, nombre: nombre.value, alianza: alianza.value, est: Number(est.value), anio: Number(anio.value), aura: Number(aura.value), tribunal: trib.value, vis: vis.value });
         ses.perfil = r.perfil;
         if (sit.value !== '' || niv.value) {
           try { sessionStorage.setItem('em:pregen', JSON.stringify({ saga: r.saga.id, sit: sit.value, nivel: niv.value, estacion: SEASONS[Number(est.value) - 1] })); } catch (e) { /* without storage it is made from its sheet */ }
