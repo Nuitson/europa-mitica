@@ -15,13 +15,14 @@
      fichas y los efectos de luz); la escena recuerda la partida y el lugar (par, ref) y sigue al aura si se cambia.
    - Al terminarla, pasa al cronograma de la crónica (cronica/{id}) con su resumen y la imagen que se elija. */
 import { h } from '../base.js';
+import { fechaError, MESES } from '../astro.js';
 import { zoomImg } from '../blocks.js';
 import { S } from './state.js';
 import { confirmButton, dbWrite, field, localDel, localPut, openModal, seasonPicker, stamp, toast } from './core.js';
 import { AURA_TIPOS, AURA_X, auraTxt, curSeason, newId, sagaAura, sname } from './rules.js';
 import { writeEstado } from './seasons.js';
 import { botonesPantalla, fotoSrc, galeria, guarda, nuevoId, presAcciones, subirFotos } from './galeria.js';
-import { openPremios, porRellenar, seccionEscenas } from './escenas.js';
+import { openPremios, porRellenar, seccionEscenas, temporada } from './escenas.js';
 import { viewReglas } from './reglas.js';
 
 const ESTADOS = [['preparacion', 'En preparación'], ['curso', 'En curso'], ['terminada', 'Terminada']];
@@ -202,13 +203,31 @@ function viewPartidas(content) {
 function openNueva() {
   const nIn = h('input', { type: 'text', maxlength: '120', 'aria-label': 'Título', placeholder: 'El asedio de Jaca, la feria de Monzón…' });
   const dIn = h('textarea', { rows: 3, maxlength: '600', 'aria-label': 'Descripción breve', placeholder: 'De qué va, en un par de líneas' });
+  // the day it is played, in the saga's calendar: day and month are chosen, the year starts at the saga's
+  const dia = h('input', { type: 'number', min: '1', max: '31', step: '1', inputmode: 'numeric', 'aria-label': 'Día' });
+  const mes = h('select', { 'aria-label': 'Mes' }, [h('option', { value: '' }, '—')].concat(MESES.map((n, i) => h('option', { value: String(i + 1) }, n))));
+  const anio = h('input', { type: 'number', min: '900', max: '1600', step: '1', inputmode: 'numeric', 'aria-label': 'Año', value: String(curSeason()[0]) });
+  const cae = h('p', { class: 'fh', 'aria-live': 'polite' });
+  const fecha = () => ({ y: parseInt(anio.value, 10), m: parseInt(mes.value, 10), d: parseInt(dia.value, 10) });
+  const mal = () => { const f = fecha(); return fechaError(f.y, f.m, f.d); };
+  const pinta = () => {
+    if (!dia.value || !mes.value || !anio.value) { cae.textContent = 'Es el día de la partida en la saga: su estación es la de la aventura.'; return; }
+    const err = mal(), t = err ? null : temporada(fecha());
+    cae.textContent = err || 'Cae en ' + sname(t[0], t[1]).toLowerCase() + '.';
+  };
+  [dia, anio].forEach(x => x.addEventListener('input', pinta));
+  mes.addEventListener('change', pinta);
+  pinta();
   const go = h('button', { type: 'button', class: 'btn' }, 'Crear la partida');
-  const close = openModal('Nueva partida', [field('Título', nIn), field('Descripción breve', dIn, 'Es lo que sale en su tarjeta.')], [go, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
+  const close = openModal('Nueva partida', [field('Título', nIn), h('div', { class: 'fld-row tri' }, [field('Día', dia), field('Mes', mes), field('Año', anio)]), cae,
+    field('Descripción breve', dIn, 'Es lo que sale en su tarjeta.')], [go, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
   go.addEventListener('click', async () => {
     const n = nIn.value.trim();
     if (!n) { nIn.focus(); return; }
+    if (!dia.value || !mes.value || !anio.value) { toast('Elige la fecha en la que se juega.'); (!dia.value ? dia : !mes.value ? mes : anio).focus(); return; }
+    if (mal()) { toast(mal()); dia.focus(); return; }
     const id = newId(n);
-    const p = partidaDe({ n: n, desc: dIn.value.trim(), estado: 'preparacion', autor: S.uid, autorN: (W().user && W().user.nombre) || yo(), ver: [] });
+    const p = partidaDe({ n: n, desc: dIn.value.trim(), fecha: fecha(), estado: 'preparacion', autor: S.uid, autorN: (W().user && W().user.nombre) || yo(), ver: [] });
     go.disabled = true;
     if (await guardaPar(id, p, 'Partida creada', true)) { close(); location.hash = '#master--galeria--' + id; } else go.disabled = false;
   });

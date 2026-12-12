@@ -229,4 +229,4 @@ function openPremios(pid, p, marca) {
 const aventurasDe = (pj, anio, est) => ((pj && pj.aventuras) || []).filter(x => skey(x.anio, x.est) === skey(anio, est));
 const premioTxt = pr => 'Partida «' + pr.n + '»: ' + pr.px + ' px' + (pr.hab && pr.hab.length ? ', solo en ' + pr.hab.join(', ') : '') + '.';
 
-export { aventurasDe, openPremios, porRellenar, premioTxt, seccionEscenas };
+export { aventurasDe, openPremios, porRellenar, premioTxt, seccionEscenas, temporada };
