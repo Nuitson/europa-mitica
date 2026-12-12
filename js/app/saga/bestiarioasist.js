@@ -83,19 +83,24 @@ function viewBestiario(k) {
   const PAN = REINOS_PAG.map(([id, t, reino]) => [id, t, reino ? ctx => pReino(reino, ctx) : pMundano]).concat([['magos', 'Magos', pMagos]], UTILES);
   const area = h('div', { class: 'mg-panel', style: 'margin-top:14px' });
   const grupo = (l, label) => h('div', { class: 'cg-tools', role: 'group', 'aria-label': label }, l.map(p => h('button', { type: 'button', class: 'seg', 'data-k': p[0], onclick: () => show(p[0]) }, p[1])));
-  const reinos = grupo(PAN.slice(0, REINOS_PAG.length + 1), 'Reinos y magos'), utiles = grupo(UTILES, 'Herramientas del Bestiario');
+  // the realms, the magi and «Creación», which holds the tools to make and change creatures (UTILES), each a tab of its own
+  const reinos = grupo(PAN.slice(0, REINOS_PAG.length + 1).concat([['creacion', 'Creación']]), 'Reinos, magos y creación'), utiles = grupo(UTILES, 'Creación de criaturas');
+  const creacion = h('div', { class: 'bs-creacion' }, [h('p', { class: 'fh', text: 'Herramientas para crear y cambiar criaturas:' }), utiles]);
   const ctx = { ir: k => show(k), can: canWrite(), master: S.owner === true && canWrite(), cerrar: () => {} };
   const show = (k, inicio) => {
-    [reinos, utiles].forEach(g => g.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k ? 'true' : 'false')));
+    if (k === 'creacion') k = UTILES[0][0];
+    const crea = UTILES.some(u => u[0] === k);
+    creacion.hidden = !crea;
+    [reinos, utiles].forEach(g => g.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k || (crea && b.dataset.k === 'creacion') ? 'true' : 'false')));
     area.replaceChildren((PAN.find(p => p[0] === k) || PAN[0])[2](ctx));
     if (!inicio) history.replaceState(null, '', '#bestiario--' + k);
   };
   page.append(h('h1', { class: 'doc-title', text: 'Bestiario' }),
     h('p', { class: 'doc-blurb', text: 'Las criaturas del libro básico (cap. XIII), de «Reinos de Poder», de «Casas de Hermes: Cultos Mistéricos», de «El Tribunal de Iberia» y de «Faith & Flame» (Provenza), por reinos. Las que no tienen Poder están en «El reino mundano», con los animales; los magi de los libros, en «Magos». Cada ficha se añade a la saga como Criatura o, si eres el máster, como PNJ.' }),
     h('details', { class: 'cr-card' }, [h('summary', null, h('b', { text: 'Introducción del capítulo XIII' })), ...notas(G.LIBRO.intro)]),
-    reinos, h('p', { class: 'fh', text: 'Herramientas para crear y cambiar criaturas:' }), utiles, area,
+    reinos, creacion, area,
     h('p', { class: 'fh', text: 'Texto de «Ars Magica» 5.ª edición, cap. XIII «Bestiario» (Atlas Games; edición española de Holocubierta), de ' + MAGIA_LIBRO + ', de ' + FEERICO_LIBRO + ', de ' + DIVINO_LIBRO + ', de ' + INFERNAL_LIBRO + ', de ' + CULTOS_LIBRO + ', de ' + IBERIA_LIBRO + ', de ' + PROVENZA_LIBRO + ' y de ' + CASTAS_LIBRO + '.' }));
-  show(PAN.some(p => p[0] === k) ? k : 'magico', true);
+  show(PAN.some(p => p[0] === k) || k === 'creacion' ? k : 'magico', true);
 }
 
 /* «Empezar desde una plantilla» of a new creature (criaturas.js): the book's creatures, by realm, and its beasts; the chosen one goes to
