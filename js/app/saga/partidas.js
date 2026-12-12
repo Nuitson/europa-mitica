@@ -22,6 +22,7 @@ import { AURA_TIPOS, AURA_X, auraTxt, curSeason, newId, sagaAura, sname } from '
 import { writeEstado } from './seasons.js';
 import { botonesPantalla, fotoSrc, galeria, guarda, nuevoId, presAcciones, subirFotos } from './galeria.js';
 import { openPremios, porRellenar, seccionEscenas } from './escenas.js';
+import { viewReglas } from './reglas.js';
 
 const ESTADOS = [['preparacion', 'En preparación'], ['curso', 'En curso'], ['terminada', 'Terminada']];
 const ESTADO_TXT = Object.fromEntries(ESTADOS);
@@ -225,7 +226,9 @@ function repartir(id) {
 }
 
 /* ---------- one game */
-function viewPartida(content, id) {
+// sub: the game's id, or {id}--reglas for its tab with all the rules (saga/reglas.js)
+function viewPartida(content, sub) {
+  const enReglas = /--reglas$/.test(sub), id = enReglas ? sub.slice(0, -8) : sub;
   const back = h('a', { class: 'lnk par-back', href: '#master--galeria', text: '← Todas las partidas' });
   if (!S.par || !S.par[id]) {
     content.appendChild(back);
@@ -235,6 +238,9 @@ function viewPartida(content, id) {
   const p = partidaDe(S.par[id]), can = esMaster(), autor = mia(p);
   const save = msg => guardaPar(id, p, msg);
   content.appendChild(back);
+  content.appendChild(h('div', { class: 'tabs-wrap par-tabs' }, h('div', { class: 'tabs', role: 'navigation', 'aria-label': 'Pestañas de la partida' },
+    [['', 'Partida'], ['--reglas', 'Reglas']].map(([k, t]) => h('a', { class: 'tab', href: '#master--galeria--' + id + k, 'aria-current': !!k === enReglas ? 'page' : null, text: t })))));
+  if (enReglas) { content.appendChild(h('h2', { class: 'm-h', text: p.n })); viewReglas(content); return; }
   // the head: title, short description, state; who prepared it
   const tIn = h('input', { type: 'text', class: 'par-tin', value: p.n, maxlength: '120', 'aria-label': 'Título de la partida', disabled: can ? null : true });
   tIn.addEventListener('change', () => { p.n = tIn.value.trim() || p.n; save('Título guardado'); });

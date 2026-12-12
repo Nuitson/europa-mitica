@@ -8,6 +8,8 @@ import { glanceNode, homeSaga } from './saga/home.js';
 /* ---------------------------------------------------------------- views */
 const page = document.getElementById('page');
 let pendingFocus = null;
+// the block to scroll to when its page is drawn (saga/reglas.js)
+function enfoca(k) { pendingFocus = k; }
 
 function crumbs(docId) {
   const trail = PATH[docId] || [];
@@ -223,4 +225,4 @@ function focusPending() {
   });
 }
 
-export { focusPending, page, pendingFocus, viewDoc, viewHome, viewSaga };
+export { enfoca, focusPending, page, pendingFocus, viewDoc, viewHome, viewSaga };

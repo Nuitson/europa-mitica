@@ -1589,6 +1589,23 @@ body:has(#page .gf-abrir:not([hidden])) .gf-tab { display: none !important; }
 .gf-abrir.nuevo::after { content: 'Nuevo'; margin-left: 8px; padding: 2px 7px; border-radius: 99px; background: var(--gold); color: #1a1208; }
 @media (prefers-reduced-motion: reduce) { .gf-abrir.nuevo { animation: none; } }
 @media print { .gf-root, .gf-abrir { display: none !important; } }
+/* all the rules, a tab of a game (saga/reglas.js) */
+.par-tabs { margin-bottom: 14px; }
+.rg-sec { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.rg-box { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.rg-grupo { border: 1px solid var(--rule-2); border-radius: 10px; background: var(--card); padding: 0 14px; }
+.rg-grupo > summary { padding: 11px 0; cursor: pointer; font: 600 16.5px/1.3 var(--f-body); }
+.rg-grupo > summary small { margin-left: 8px; font: 500 12px/1 var(--f-ui); color: var(--ink-3); }
+.rg-l { list-style: none; margin: 0 0 8px; padding: 0; }
+.rg-i { display: grid; gap: 3px; padding: 8px 0; border-top: 1px solid var(--rule-2); overflow-wrap: anywhere; }
+.rg-a { justify-self: start; color: var(--ink); text-decoration: none; }
+.rg-a b, .rg-d summary b { font-weight: 600; }
+.rg-a b { color: var(--blood-ink); text-decoration: underline; text-underline-offset: 3px; }
+.rg-d summary { cursor: pointer; }
+.rg-d p { margin: 6px 0; font-size: 14.5px; }
+.rg-sub { margin-left: 8px; font: 500 11.5px/1.3 var(--f-ui); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); }
+.rg-formula { font-size: 14.5px; color: var(--ink-2); }
+.rg-frag { font-size: 13.5px; line-height: 1.35; color: var(--ink-2); }
 /* scenes of a game (saga/escenas.js) */
 .esc-sec { margin: 0 0 18px; }
 .esc-bar { align-items: center; }

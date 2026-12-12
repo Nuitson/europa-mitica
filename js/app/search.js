@@ -83,4 +83,4 @@ function keyBlocks(blocks, counter) {
 }
 DATA.docs.forEach(d => d.sheets.forEach(s => keyBlocks(s.blocks, { n: 0 })));
 
-export { highlight, resetIndex, search };
+export { blockTexts, highlight, resetIndex, search };
