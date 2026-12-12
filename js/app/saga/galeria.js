@@ -262,7 +262,7 @@ function galeriaFlotante() {
   const g = galeria(), items = g.items.filter(x => x.ver !== false);
   // not over the presentation (saga/presentacion.js)
   const on = !!(S.db && (g.activa || enPrevia(g)) && items.length && !(window.EM_WEB && window.EM_WEB.guest) && !document.body.classList.contains('pres-on'));
-  if (!on) { if (FLOT) FLOT.root.hidden = true; return; }
+  if (!on) { if (FLOT) FLOT.root.hidden = true; marcaBotones(false); return; }
   if (!FLOT) FLOT = crear();
   FLOT.root.hidden = false;
   FLOT.aviso.hidden = !enPrevia(g);
@@ -272,6 +272,7 @@ function galeriaFlotante() {
   FLOT.panel.hidden = plegada;
   FLOT.tab.hidden = !plegada;
   FLOT.tab.classList.toggle('nuevo', plegada && g.cambio > oculta);
+  marcaBotones(true, plegada && g.cambio > oculta);
   FLOT.tabN.textContent = String(items.length);
   const firma = JSON.stringify(items.map(x => [x.n, x.sub, fotosDe(x), x.par && x.ref ? notasDe(x.par, x.ref).length : null]));
   if (firma === FIRMA) return;
@@ -293,10 +294,27 @@ function verComoJugador() {
   const g = galeria();
   if (!g.items.some(x => x.ver !== false)) { toast('No hay nada visible: marca como «Visible» lo que quieras que vean.'); return; }
   PREVIA = true;
+  verGaleria();
+}
+/* opens the window if it is folded and brings it into view: whole inside the screen, on top, with a flash */
+function verGaleria() {
   store(OCULTA_KEY, null);
   galeriaFlotante();
-  if (FLOT) { FLOT.panel.classList.remove('gf-llama'); void FLOT.panel.offsetWidth; FLOT.panel.classList.add('gf-llama'); FLOT.panel.querySelector('.gf-btn').focus(); }
+  if (!FLOT || FLOT.root.hidden) return;
+  const p = FLOT.panel, r = p.getBoundingClientRect();
+  const x = Math.min(Math.max(0, r.left), Math.max(0, window.innerWidth - r.width)), y = Math.min(Math.max(0, r.top), Math.max(0, window.innerHeight - r.height));
+  if (Math.abs(x - r.left) > 1 || Math.abs(y - r.top) > 1) Object.assign(p.style, { left: x + 'px', top: y + 'px', right: 'auto', bottom: 'auto' });
+  p.classList.remove('gf-llama'); void p.offsetWidth; p.classList.add('gf-llama');
+  p.querySelector('.gf-btn').focus({ preventScroll: true });
 }
+/* «Ver la partida», in a character's sheet: there while there is a window to see. With it on the page, the window's own tab
+   is not shown (css), so there is one button only */
+function botonGaleria() {
+  const b = h('button', { type: 'button', class: 'btn gf-abrir', hidden: true, title: 'La ventana de la partida: la abre o la trae al frente', onclick: verGaleria }, 'Ver la partida');
+  if (FLOT && !FLOT.root.hidden) { b.hidden = false; b.classList.toggle('nuevo', FLOT.tab.classList.contains('nuevo')); }
+  return b;
+}
+const marcaBotones = (hay, nuevo) => document.querySelectorAll('.gf-abrir').forEach(b => { b.hidden = !hay; b.classList.toggle('nuevo', !!nuevo); });
 function crear() {
   const titulo = h('span', { class: 'gf-t' });
   const ocultar = h('button', { type: 'button', class: 'gf-btn', title: 'Ocultar la galería', 'aria-label': 'Ocultar la galería' }, '–');
@@ -339,4 +357,4 @@ function crear() {
   return { root: root, panel: panel, body: body, titulo: titulo, tab: tab, tabN: tabN, aviso: aviso };
 }
 
-export { botonesPantalla, fotoSrc, fotosDe, galeria, galeriaFlotante, guarda, jugadoresPres, nuevoId, presAcciones, subirFotos, viewGaleria };
+export { botonGaleria, botonesPantalla, fotoSrc, fotosDe, galeria, galeriaFlotante, guarda, jugadoresPres, nuevoId, presAcciones, subirFotos, viewGaleria };

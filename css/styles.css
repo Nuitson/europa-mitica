@@ -1582,7 +1582,13 @@ button.eq-cell:hover { border-color: var(--gold); }
 .gf-tab.nuevo::after { content: 'Nuevo'; padding: 3px 7px; border-radius: 99px; background: var(--gold); color: #1a1208; }
 @keyframes gf-aviso { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--gold) 45%, transparent); } }
 @media (prefers-reduced-motion: reduce) { .gf-tab.nuevo { animation: none; } }
-@media print { .gf-root { display: none !important; } }
+/* «Ver la partida» in a character's sheet: with it, the window's folded tab is not needed */
+.gf-abrir[hidden] { display: none !important; }
+body:has(#page .gf-abrir:not([hidden])) .gf-tab { display: none !important; }
+.gf-abrir.nuevo { animation: gf-aviso 1.4s ease-in-out infinite; }
+.gf-abrir.nuevo::after { content: 'Nuevo'; margin-left: 8px; padding: 2px 7px; border-radius: 99px; background: var(--gold); color: #1a1208; }
+@media (prefers-reduced-motion: reduce) { .gf-abrir.nuevo { animation: none; } }
+@media print { .gf-root, .gf-abrir { display: none !important; } }
 /* the presentation mode (saga/presentacion.js): the screen the players look at, their characters on the right */
 .pres-sec { display: grid; gap: 8px; margin: 0 0 20px; padding: 14px 16px; border: 1px solid var(--rule-2); border-radius: 10px; background: var(--card); max-width: 900px; }
 .pres-sec h3 { margin: 0; }
