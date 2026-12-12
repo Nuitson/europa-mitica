@@ -1,7 +1,9 @@
 /* Magia de Provenza: la página (#magiaprovenza, #magiaprovenza--<id>) con las tradiciones mágicas no herméticas de «Faith & Flame:
    The Provençal Tribunal»: las sorginak (pp. 89-98, con su mitología, sus poderes, el Mal de Ojo, la Informidad y la tradición
    Ex Miscellanea de las sorginak herméticas) y los cátaros gorgiásticos (pp. 30-31), con su texto traducido y calculadoras de sus
-   tiradas. El texto está en data/provenza.json; se pinta como «Magia de Iberia» (saga/tradiciones.js).
+   tiradas. Aparte (pestañas «aparte», que «Magia no hermética» no enseña), las costumbres del Tribunal (pp. 21-22, 31-32 y 115), sus
+   cultos y facciones (pp. 27-30) y algunas reliquias y fuentes de vis (pp. 104 y 123). El texto está en data/provenza.json; se pinta
+   como «Magia de Iberia» (saga/tradiciones.js).
    Texto de «Faith & Flame» (Atlas Games), con licencia CC BY-SA 4.0. */
 import { h } from '../base.js';
 import { page } from '../views.js';
@@ -54,18 +56,18 @@ function viewMagiaProvenza(k) {
   document.title = 'Magia de Provenza — Europa Mítica';
   const area = h('div', { class: 'mg-panel', style: 'margin-top:14px' });
   page.append(h('h1', { class: 'doc-title', text: 'Magia de Provenza' }),
-    h('p', { class: 'doc-blurb', text: 'Las tradiciones mágicas no herméticas de «Faith & Flame: The Provençal Tribunal», traducidas: las sorginak, con calculadoras del Mal de Ojo y de la Catarsis, y los cátaros gorgiásticos.' }), area);
+    h('p', { class: 'doc-blurb', text: 'Las tradiciones mágicas no herméticas de «Faith & Flame: The Provençal Tribunal», traducidas: las sorginak, con calculadoras del Mal de Ojo y de la Catarsis, y los cátaros gorgiásticos; y, aparte, las costumbres del Tribunal, sus cultos y facciones y algunas reliquias y fuentes de vis.' }), area);
   area.appendChild(h('p', { class: 'note', text: 'Cargando…' }));
   return cargar().then(T => {
     const L = T.trad;
-    const grupo = h('div', { class: 'cg-tools', role: 'group', 'aria-label': 'Tradiciones' }, L.map(t => h('button', { type: 'button', class: 'seg', 'data-k': t.id, onclick: () => show(t.id) }, t.n)));
+    const grupo = h('div', { class: 'cg-tools', role: 'group', 'aria-label': 'Tradiciones y costumbres del Tribunal' }, L.map(t => h('button', { type: 'button', class: 'seg', 'data-k': t.id, onclick: () => show(t.id) }, t.n)));
     const panel = h('div');
     const show = (id, inicio) => {
       const t = L.find(x => x.id === id) || L[0];
       grupo.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === t.id ? 'true' : 'false'));
       const pdf = (t.pags.match(/\d+/) || [])[0];
       panel.replaceChildren(h('h2', { class: 'm-h', text: t.n }),
-        h('p', { class: 'fh' }, ['Faith & Flame, pp. ' + t.pags.replace('-', '–') + ' ', h('a', { href: T.libro + '#page=' + pdf, target: '_blank', rel: 'noopener', text: '(el PDF en inglés)' }), '.']),
+        h('p', { class: 'fh' }, ['Faith & Flame, pp. ' + t.pags.replace(/-/g, '–') + ' ', h('a', { href: T.libro + '#page=' + pdf, target: '_blank', rel: 'noopener', text: '(el PDF en inglés)' }), '.']),
         CALC[t.id] ? h('details', { class: 'cr-card', open: true }, [h('summary', null, h('b', { text: 'Calculadora' })), ...CALC[t.id]()]) : null,
         ...texto(t));
       if (!inicio) history.replaceState(null, '', '#magiaprovenza--' + t.id);
