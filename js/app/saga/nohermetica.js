@@ -13,17 +13,10 @@ const TRIBUNALES_NH = [
   ['iberia', { t: 'Magia de Iberia', href: '#tradiciones', libro: '«El Tribunal de Iberia», pp. 275-314', datos: 'data/tradiciones.json', tab: id => '#tradiciones--' + id }],
 ];
 
-/* the books give the Tribunals no arms: these are from the heraldry of the time. { Tribunal: [what it is, the drawing] } */
-const FORMA = 'M2 2H38V24C38 35 30 41 20 45C10 41 2 35 2 24Z', ORO = '#e0ad2c', GULES = '#9e2a1f';
-const svg = dentro => '<svg viewBox="0 0 40 47" aria-hidden="true" focusable="false">' + dentro +
-  '<path d="' + FORMA + '" fill="none" stroke="#3a2a12" stroke-width="1.6"/></svg>';
-const pinta = (d, color) => '<path d="' + d + '" fill="' + color + '"/>';
-// the Occitan cross: one arm, hollow, with its three balls, turned four times
-const brazo = a => '<g transform="rotate(' + a + ' 20 21)" fill="' + ORO + '"><path d="M18 19L13 10L20 6L27 10L22 19Z" fill="none" stroke="' + ORO +
-  '" stroke-width="2" stroke-linejoin="round"/><circle cx="13" cy="10" r="1.9"/><circle cx="20" cy="6" r="1.9"/><circle cx="27" cy="10" r="1.9"/></g>';
+/* the books give the Tribunals no arms: these are composed from the heraldry of the time, each drawn apart (img/escudo-{tribunal}.svg).
+   { Tribunal: [what it shows, the drawing] } */
 const ESCUDOS = {
-  provenza: ['la cruz occitana (o de Tolosa)', svg(pinta(FORMA, GULES) + [0, 90, 180, 270].map(brazo).join(''))],
-  // drawn apart (img/escudo-iberia.svg): too much for a line of code
+  provenza: ['la cruz occitana (o de Tolosa), de oro sobre gules', '<img src="img/escudo-provenza.svg" alt="">'],
   iberia: ['sobre el ajedrezado almohade, el castillo de Castilla, el león rampante coronado de León, la cruz sobre la carrasca de Sobrarbe (por Aragón), las quinas de Portugal y el cáliz con las cruces de Galicia, con las cadenas de Navarra por los lados', '<img src="img/escudo-iberia.svg" alt="">']
 };
 const escudo = k => h('span', { class: 'nh-emb', html: ESCUDOS[k] ? ESCUDOS[k][1] : '' });
