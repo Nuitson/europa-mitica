@@ -1616,7 +1616,18 @@ body:has(#page .gf-abrir:not([hidden])) .gf-tab { display: none !important; }
 .esc-card b { font: 600 17px/1.25 var(--f-body); }
 .esc-res { color: var(--ink-2); font: 400 14px/1.35 var(--f-body); }
 .esc-meta { font: 500 11.5px/1.3 var(--f-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
-.esc-nombre[hidden] { display: none !important; }
+/* the list that opens at a sign (saga/menciones.js) */
+.men-caja { position: relative; }
+.men-caja textarea { display: block; width: 100%; }
+.men-lista { position: absolute; z-index: 5; list-style: none; margin: 0; padding: 4px; width: min(300px, 100%); max-height: 240px; overflow-y: auto;
+  background: var(--card); border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 8px 26px rgb(0 0 0 / .22); }
+.men-lista[hidden] { display: none; }
+.men-op { display: grid; gap: 2px; padding: 8px 10px; border-radius: 7px; cursor: pointer; }
+.men-op b { font: 600 15px/1.25 var(--f-body); overflow-wrap: anywhere; }
+.men-op small { font: 500 11px/1.3 var(--f-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.men-op:hover, .men-op[aria-selected="true"] { background: color-mix(in srgb, var(--blood) 10%, transparent); }
+.men-op.nuevo small { color: var(--blood-ink); }
+.men-vacio { padding: 8px 10px; font-size: 13.5px; color: var(--ink-3); }
 .esc-refs { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .esc-refs li { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border: 1px solid var(--rule-2); border-radius: 99px; font-size: 13.5px; }
 .esc-falta { justify-self: start; }

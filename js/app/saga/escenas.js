@@ -1,6 +1,7 @@
 /* Las escenas de una partida (saga/partidas.js), el paso de los días y el reparto al terminarla.
-   - Una escena es un título y un texto. Al escribirla, «+ Personaje», «+ Lugar», «+ Imagen» y «+ Mapa» apuntan su entrada
-     en esa parte de la partida (solo el nombre), para rellenarla después. Se guarda en partidas/{id} → escenas:
+   - Una escena es un título y un texto. Al escribirla, @ (personaje), + (lugar), * (imagen) y $ (mapa) abren un selector
+     (saga/menciones.js) con lo que ya hay y con «nuevo»; lo nuevo entra al guardar en esa parte de la partida (solo el
+     nombre), para rellenarlo después. Se guarda en partidas/{id} → escenas:
      [{id, t, texto, refs: [{k, id}], fecha}].
    - El día de la partida (partidas/{id} → fecha: {y, m, d}) avanza con «Pasar días»; también es el día del calendario
      astrológico de la pantalla del máster en este navegador.
@@ -9,12 +10,13 @@
      esa estación, la aventura se elige en «Tipo de actividad», con sus PX y solo en las habilidades que el máster haya
      permitido (sin marcar ninguna, en cualquiera); el reparto la guarda como premio: {partida, n, px, hab}. Quién la tiene
      ya queda en partidas/{id} → premiados. */
-import { ARTS, h, load, store } from '../base.js';
+import { ARTS, h, load, norm, store } from '../base.js';
 import { fechaDe, jdn, MESES } from '../astro.js';
 import { KEYP, S, SEASONS, tkey } from './state.js';
 import { confirmButton, dbWrite, field, inp, localPut, openModal, pjsSorted, sel, stamp, toast } from './core.js';
 import { calc, curSeason, entriesOf, newId, numv, skey, sname } from './rules.js';
 import { conConfianza, puntosDe, SESION } from './confianza.js';
+import { menciones } from './menciones.js';
 
 /* ---------- the day of the game */
 const EST_DIA = { 1: [3, 21], 2: [6, 21], 3: [9, 21], 4: [12, 21] };
@@ -53,20 +55,20 @@ function openPasarDias(p, guarda) {
 
 /* ---------- the scenes */
 // [the part of the game it goes to, the button, the word for one]
-const COMANDOS = [['pnj', '+ Personaje', 'Personaje'], ['lugares', '+ Lugar', 'Lugar'], ['imagenes', '+ Imagen', 'Imagen'], ['mapas', '+ Mapa', 'Mapa']];
+const COMANDOS = [['pnj', '@', 'Personaje'], ['lugares', '+', 'Lugar'], ['imagenes', '*', 'Imagen'], ['mapas', '$', 'Mapa']];   // [part, sign, word]
 const PALABRA = Object.fromEntries(COMANDOS.map(([k, , w]) => [k, w]));
+const PARTE = Object.fromEntries(COMANDOS.map(([k, s]) => [s, k]));
 const resumen = t => { const s = String(t || '').replace(/\s+/g, ' ').trim(); return s.length > 140 ? s.slice(0, 137).replace(/\s+\S*$/, '') + '…' : s; };
 const cuantos = esc => COMANDOS.map(([k, , w]) => { const n = (esc.refs || []).filter(r => r.k === k).length; return n ? n + ' ' + (n === 1 ? w : k === 'imagenes' ? 'imágenes' : w + (k === 'lugares' ? 'es' : 's')).toLowerCase() : ''; }).filter(Boolean).join(' · ');
 
 function openEscena(p, escId, can, guarda) {
   const vieja = p.escenas.find(x => x.id === escId) || null;
   let refs = vieja ? (vieja.refs || []).filter(r => p[r.k] && p[r.k].some(e => e.id === r.id)).map(r => ({ k: r.k, id: r.id })) : [];
-  let pide = null;   // the command waiting for a name
   const tIn = h('input', { type: 'text', maxlength: '120', 'aria-label': 'Título de la escena', placeholder: 'La llegada a la posada…', value: vieja ? vieja.t : '', disabled: can ? null : true });
-  const txtIn = h('textarea', { rows: 10, maxlength: '20000', 'aria-label': 'Qué pasa en la escena', placeholder: 'Escribe la escena. Marca un nombre y pulsa «+ Personaje» (o el que toque) para apuntarlo.', disabled: can ? null : true }, vieja ? vieja.texto : '');
+  const txtIn = h('textarea', { rows: 10, maxlength: '20000', 'aria-label': 'Qué pasa en la escena', placeholder: 'Escribe la escena. Usa @ para un personaje, + para un lugar, * para una imagen y $ para un mapa.', disabled: can ? null : true }, vieja ? vieja.texto : '');
   const chips = h('ul', { class: 'esc-refs' });
   const nombreDe = r => r.n || ((p[r.k].find(e => e.id === r.id) || {}).n) || 'Sin nombre';
-  const pintaChips = () => chips.replaceChildren(...refs.map(r => h('li', null, [h('b', { text: PALABRA[r.k] + ': ' }), nombreDe(r) + (r.n ? ' (nuevo)' : ''),
+  const pintaChips = () => chips.replaceChildren(...refs.map(r => h('li', null, [h('b', { text: PALABRA[r.k] + ': ' }), nombreDe(r) + (r.pj ? ' (con ficha)' : r.n ? ' (nuevo)' : ''),
     can ? h('button', { type: 'button', class: 'x', 'aria-label': 'Quitar de la escena a ' + nombreDe(r), onclick: () => { refs = refs.filter(x => x !== r); pintaChips(); } }, '×') : null])));
   // a name: the one of that part with the same name, or a new entry that is made when the scene is saved
   const apunta = (k, nombre) => {
@@ -77,23 +79,34 @@ function openEscena(p, escId, can, guarda) {
     pintaChips();
     return true;
   };
-  const nIn = h('input', { type: 'text', maxlength: '100' });
-  const nOk = h('button', { type: 'button', class: 'btn ghost' }, 'Apuntar');
-  const nFila = h('div', { class: 'gal-row esc-nombre', hidden: true }, [nIn, nOk]);
-  const pon = () => {
-    const n = nIn.value.trim();
-    if (!apunta(pide, n)) { nIn.focus(); return; }
-    const a = txtIn.selectionStart, pre = txtIn.value.slice(0, a);
-    txtIn.setRangeText((pre && !/\s$/.test(pre) ? ' ' : '') + n, a, txtIn.selectionEnd, 'end');
-    nFila.hidden = true; nIn.value = ''; txtIn.focus();
+  // what the sign's list offers: what the game has (and what this scene is adding), the saga's characters for «@», and «new»
+  const opciones = (signo, buscado) => {
+    const k = PARTE[signo], w = PALABRA[k].toLowerCase(), q = norm(buscado), out = [], vistos = new Set();
+    const pon = (n, nota, elige) => { const nn = norm(n); if (!vistos.has(nn) && nn.includes(q)) { vistos.add(nn); out.push({ t: n, nota: nota, elige: elige }); } };
+    const deLaPartida = n => () => { apunta(k, n); return n; };
+    p[k].forEach(e => pon(e.n, e.sub || 'En la partida', deLaPartida(e.n)));
+    refs.filter(r => r.k === k && r.n).forEach(r => pon(r.n, 'Nuevo en esta escena', deLaPartida(r.n)));
+    if (k === 'pnj') {
+      const fichas = Object.keys(S.pj).map(id => Object.assign({ _id: id }, S.pj[id])).filter(x => x.nombre && x.activo !== false)
+        .sort((a, b) => String(a.nombre).localeCompare(String(b.nombre), 'es'));
+      // a PNJ of the saga goes into the game with its sheet; a players' character is only named
+      fichas.filter(x => x.pnj && !p.pnj.some(e => e.pj === x._id)).forEach(x => pon(x.nombre, 'PNJ de la saga', () => {
+        if (!refs.some(r => r.pj === x._id)) { refs.push({ k: k, id: newId(x.nombre), n: x.nombre, pj: x._id }); pintaChips(); }
+        return x.nombre;
+      }));
+      fichas.filter(x => !x.pnj && x.tipo !== 'Criatura').forEach(x => pon(x.nombre, x.jugador ? 'Jugador: ' + x.jugador : 'Personaje de la saga', () => x.nombre));
+    }
+    out.sort((a, b) => (norm(a.t).startsWith(q) ? 0 : 1) - (norm(b.t).startsWith(q) ? 0 : 1));
+    const L = out.slice(0, 6);
+    if (buscado && !vistos.has(q)) L.push({ t: buscado, nota: 'Añadir ' + (k === 'imagenes' ? 'imagen nueva' : w + ' nuevo'), nuevo: true, elige: () => { apunta(k, buscado); return buscado; } });
+    return L;
   };
-  nOk.addEventListener('click', pon);
-  nIn.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); pon(); } });
-  const barra = can ? h('div', { class: 'actions esc-cmd', role: 'group', 'aria-label': 'Apuntar en la partida' }, COMANDOS.map(([k, t, w]) => h('button', { type: 'button', class: 'seg', onclick: () => {
+  const men = menciones(txtIn, opciones);
+  const barra = can ? h('div', { class: 'actions esc-cmd', role: 'group', 'aria-label': 'Apuntar en la partida' }, COMANDOS.map(([k, s, w]) => h('button', { type: 'button', class: 'seg', onclick: () => {
     const marcado = txtIn.value.slice(txtIn.selectionStart, txtIn.selectionEnd).trim();
-    if (marcado && marcado.length <= 100) { nFila.hidden = true; apunta(k, marcado); txtIn.focus(); return; }
-    pide = k; nFila.hidden = false; nIn.value = ''; nIn.placeholder = 'Nombre (' + w.toLowerCase() + ')'; nIn.setAttribute('aria-label', 'Nombre (' + w.toLowerCase() + ')'); nIn.focus();
-  } }, t))) : null;
+    if (marcado && marcado.length <= 100) { apunta(k, marcado); txtIn.focus(); return; }
+    men.inserta(s);
+  } }, s + ' ' + w))) : null;
   pintaChips();
   const firma = () => JSON.stringify([tIn.value, txtIn.value, refs]);
   const inicial = firma();
@@ -104,13 +117,17 @@ function openEscena(p, escId, can, guarda) {
     p.escenas = p.escenas.filter(x => x.id !== vieja.id);
     if (await guarda('Escena borrada')) { guardada = true; close(); }
   }));
-  const close = openModal(vieja ? (can ? 'Escena' : vieja.t) : 'Añadir escena', [field('Título', tIn), barra, nFila, field('Escena', txtIn), chips].filter(Boolean), acciones,
+  const close = openModal(vieja ? (can ? 'Escena' : vieja.t) : 'Añadir escena', [field('Título', tIn), barra, h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Escena' }), men.caja]), chips].filter(Boolean), acciones,
     () => (can && !guardada && firma() !== inicial ? 'La escena tiene cambios sin guardar.' : ''));
   ok.addEventListener('click', async () => {
     const t = tIn.value.trim(), texto = txtIn.value.trim();
     if (!t) { tIn.focus(); toast('Ponle un título a la escena.'); return; }
     ok.disabled = true;
-    refs.filter(r => r.n).forEach(r => { if (!p[r.k].some(e => e.id === r.id)) p[r.k].push({ id: r.id, n: r.n, sub: '', d: '', fotos: [] }); });
+    refs.filter(r => r.n).forEach(r => {
+      if (p[r.k].some(e => e.id === r.id)) return;
+      const ficha = r.pj ? S.pj[r.pj] : null;
+      p[r.k].push(Object.assign({ id: r.id, n: r.n, sub: ficha ? String(ficha.concepto || ficha.tipo || '') : '', d: '', fotos: [] }, ficha ? { pj: r.pj } : {}));
+    });
     const esc = { id: vieja ? vieja.id : newId('escena ' + t), t: t, texto: texto, refs: refs.map(r => ({ k: r.k, id: r.id })), fecha: vieja && vieja.fecha ? vieja.fecha : fechaDeHoy(p) };
     if (!p.fecha) p.fecha = fechaDeHoy(p);
     if (vieja) p.escenas = p.escenas.map(x => (x.id === vieja.id ? esc : x)); else p.escenas.push(esc);
