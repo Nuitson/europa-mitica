@@ -1513,7 +1513,7 @@ button.eq-cell:hover { border-color: var(--gold); }
 .par-nueva { place-content: center; justify-items: center; min-height: 200px; padding: 12px; border-style: dashed; background: transparent; color: var(--ink-2); }
 .par-mas { font: 300 40px/1 var(--f-display); color: var(--gold); }
 .par-back { display: inline-block; margin-bottom: 10px; }
-.par-head { display: grid; gap: 8px; margin-bottom: 14px; }
+.par-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-bottom: 14px; }
 .par-tin { font: 600 26px/1.2 var(--f-display) !important; padding: 6px 10px; }
 .par-head textarea { width: 100%; }
 .par-head-r { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; }
