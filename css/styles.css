@@ -1608,7 +1608,6 @@ body:has(#page .gf-abrir:not([hidden])) .gf-tab { display: none !important; }
 .prem-cuerpo { display: grid; gap: 6px; margin-top: 6px; }
 .prem-pj .prem-cuerpo input[type=number] { width: 6em; }
 .prem-rasgos { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 2px 10px; }
-.prem-pendiente { align-items: center; }
 /* the presentation mode (saga/presentacion.js): the screen the players look at, their characters on the right */
 .pres-sec { display: grid; gap: 8px; margin: 0 0 20px; padding: 14px 16px; border: 1px solid var(--rule-2); border-radius: 10px; background: var(--card); max-width: 900px; }
 .pres-sec h3 { margin: 0; }

@@ -4,15 +4,16 @@
      [{id, t, texto, refs: [{k, id}], fecha}].
    - El día de la partida (partidas/{id} → fecha: {y, m, d}) avanza con «Pasar días»; también es el día del calendario
      astrológico de la pantalla del máster en este navegador.
-   - Al terminarla, el máster reparte Puntos de Confianza y experiencia de aventura. La experiencia se apunta en la estación
-     de cada personaje (avance/{pj}--{año}-{estación}, con premio: {px, hab, partida, n}) y la reparte su jugador desde la
-     ficha, solo en las habilidades que el máster haya permitido (sin marcar ninguna, en cualquiera). Quién ha cobrado queda
-     en partidas/{id} → premiados. */
+   - Al terminarla, el máster reparte Puntos de Confianza y apunta la aventura a cada personaje para la estación de la
+     partida (su ficha → aventuras: [{partida, n, anio, est, px, hab}]). La experiencia no se reparte entonces: al repartir
+     esa estación, la aventura se elige en «Tipo de actividad», con sus PX y solo en las habilidades que el máster haya
+     permitido (sin marcar ninguna, en cualquiera); el reparto la guarda como premio: {partida, n, px, hab}. Quién la tiene
+     ya queda en partidas/{id} → premiados. */
 import { ARTS, h, load, store } from '../base.js';
 import { fechaDe, jdn, MESES } from '../astro.js';
 import { KEYP, S, SEASONS, tkey } from './state.js';
 import { confirmButton, dbWrite, field, inp, localPut, openModal, pjsSorted, sel, stamp, toast } from './core.js';
-import { calc, curSeason, entriesOf, newId, numv, sname } from './rules.js';
+import { calc, curSeason, entriesOf, newId, numv, skey, sname } from './rules.js';
 import { conConfianza, puntosDe, SESION } from './confianza.js';
 
 /* ---------- the day of the game */
@@ -25,6 +26,8 @@ function fechaDeHoy(p) {
 }
 const fechaTxt = f => f.d + ' de ' + MESES[f.m - 1] + ' de ' + f.y;
 const estacionDe = f => { const md = f.m * 100 + f.d; return md >= 321 && md <= 620 ? 1 : md >= 621 && md <= 920 ? 2 : md >= 921 && md <= 1220 ? 3 : 4; };
+// the saga's season a date falls in: the winter that runs into March still belongs to the year it began
+const temporada = f => { const e = estacionDe(f); return [e === 4 && f.m <= 3 ? f.y - 1 : f.y, e]; };
 const masDias = (f, n) => { const x = fechaDe(jdn(f.y, f.m, f.d) + n); return { y: x.y, m: x.m, d: x.d }; };
 
 function openPasarDias(p, guarda) {
@@ -135,13 +138,13 @@ const porRellenar = (p, k, e) => !e.sub && !e.d && !e.fotos.length && !e.pj && p
 /* ---------- at the end: Confidence Points and adventure experience */
 const AYUDA = [
   ['Puntos de Confianza', 'Uno por cada cosa lograda en la sesión: un objetivo personal, colaborar en uno del grupo, salir bien de una tarea complicada (solo uno), jugar bien y de forma amena, y un bono (solo uno) para lo que merezca premio. Lo normal son dos o tres. Los grogs no tienen Confianza.'],
-  ['Puntos de experiencia', 'Una aventura da de 5 a 10 px, según lo que haya pasado. En un mismo rasgo caben 5 como mucho: el resto se reparte en otros, entre lo que de verdad se usó. La aventura es la fuente de avance de esa estación: quien ya tenga un reparto en ella no suma otro (elige otra estación).']
+  ['Puntos de experiencia', 'Una aventura da de 5 a 10 px, según lo que haya pasado. En un mismo rasgo caben 5 como mucho: el resto se reparte en otros, entre lo que de verdad se usó. No se reparten ahora, sino al repartir la estación de la partida, donde la aventura se elige como actividad. Es la fuente de avance de esa estación: en lugar de estudiar, practicar o trabajar en el laboratorio.']
 ];
 const lista = t => String(t || '').split(',').map(x => x.trim()).filter(Boolean);
 
 /* premiados: what each one has had; marca(premiados) saves it in the game */
 function openPremios(pid, p, marca) {
-  const [ca, ce] = curSeason();
+  const [ca, ce] = p.fecha ? temporada(p.fecha) : curSeason();
   const d = { anio: ca, est: ce };
   const hechos = Object.assign({}, p.premiados);
   const pjs = pjsSorted(false).filter(x => x.activo !== false && !x.pnj);
@@ -156,7 +159,7 @@ function openPremios(pid, p, marca) {
     const rasgos = calc(pj, entriesOf(id)).hab.map(x => x.n).concat(/^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '') ? ARTS : []);
     const marcados = new Set();
     const chk = (set, k, t, al) => h('label', { class: 'chk' }, [h('input', { type: 'checkbox', onchange: ev => { if (ev.target.checked) set.add(k); else set.delete(k); if (al) al(); } }), h('span', { text: t })]);
-    const cuerpo = ya ? h('p', { class: 'fh', text: 'Ya repartido: ' + ya.c + ' de Confianza y ' + ya.px + ' px' + (ya.px ? ' (' + sname(ya.a, ya.e) + ')' : '') + '.' }) : h('div', { class: 'prem-cuerpo' }, [
+    const cuerpo = ya ? h('p', { class: 'fh', text: 'Ya repartido: ' + ya.c + ' de Confianza' + (ya.px ? ' y la aventura, de ' + ya.px + ' px, para ' + sname(ya.a, ya.e).toLowerCase() : '') + '.' }) : h('div', { class: 'prem-cuerpo' }, [
       conConfianza(pj) ? h('details', null, [h('summary', null, ['Confianza (tiene ' + puntosDe(pj) + '): +', cuenta]),
         h('div', null, SESION.map(([k, t]) => chk(conf, k, t, () => { cuenta.textContent = String(conf.size); })))]) : h('small', { class: 'fh', text: 'Sin Confianza.' }),
       h('label', { class: 'fh' }, ['PX ', px]), aviso,
@@ -164,12 +167,11 @@ function openPremios(pid, p, marca) {
     const li = h('li', { class: 'prem-pj' }, [h('label', { class: 'chk' }, [va, h('b', { text: pj.nombre + (pj.jugador ? ' · ' + pj.jugador : '') })]), cuerpo]);
     return { id, pj, ya, va, conf, px, aviso, marcados, li };
   });
-  // one source of advancement per season: who has one already gets no experience there
+  // one source of advancement per season: who has one already would have to change it to take the adventure
   const revisa = () => filas.forEach(f => {
     if (f.ya) return;
     const e = S.av[f.id + '--' + d.anio + '-' + d.est];
-    f.px.disabled = !!e;
-    f.aviso.textContent = e ? 'Ya tiene reparto en ' + sname(d.anio, d.est).toLowerCase() + ' (' + (e.tipo || 'sin tipo') + '): no suma PX en esa estación.' : '';
+    f.aviso.textContent = e ? 'Ya tiene reparto en ' + sname(d.anio, d.est).toLowerCase() + ' (' + (e.tipo || 'sin tipo') + '): para cobrar la aventura, tendrá que cambiarlo.' : '';
   });
   revisa();
   pxTodos.addEventListener('input', () => filas.forEach(f => { if (!f.ya) f.px.value = pxTodos.value; }));
@@ -178,6 +180,7 @@ function openPremios(pid, p, marca) {
   const ok = h('button', { type: 'button', class: 'btn' }, 'Repartir');
   const body = [h('details', { class: 'cr-card', open: true }, [h('summary', null, h('b', { text: 'Cómo se reparten' }))].concat(AYUDA.map(([t, x]) => h('p', { class: 'fh' }, [h('b', { text: t + ': ' }), x])))),
     h('div', { class: 'fld-row' }, [field('Estación', est), field('Año', anio), field('PX para todos', pxTodos)]),
+    h('p', { class: 'fh', text: 'La aventura se podrá elegir al repartir esa estación.' }),
     field('Permitido a todos (opcional)', habTodos, 'Separadas por comas. Se suman a las que marques en cada personaje.'),
     pjs.length ? h('ul', { class: 'prem-lista' }, filas.map(f => f.li)) : h('p', { class: 'note', text: 'No hay personajes en la saga.' })];
   const close = openModal('Confianza y experiencia · ' + p.n, body, [pjs.length ? ok : null, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')].filter(Boolean));
@@ -187,31 +190,26 @@ function openPremios(pid, p, marca) {
     ok.disabled = true;
     let n = 0;
     for (const f of quien) {
-      const c = f.conf.size, avId = f.id + '--' + d.anio + '-' + d.est;
-      const px = S.av[avId] ? 0 : Math.max(0, Math.round(numv(f.px.value)));
+      const c = f.conf.size, px = Math.max(0, Math.round(numv(f.px.value)));
       if (!c && !px) continue;
-      if (c) {
-        const patch = { confPts: puntosDe(S.pj[f.id]) + c };
-        if (!(await dbWrite(() => S.db.doc('personajes/' + f.id).update(stamp(Object.assign({}, patch), false)), null))) break;
-        localPut('pj', f.id, Object.assign({}, S.pj[f.id], patch));
-      }
+      const patch = {};
+      if (c) patch.confPts = puntosDe(S.pj[f.id]) + c;
       if (px) {
         const hab = [...new Set(lista(habTodos.value).concat([...f.marcados]))];
-        const doc = { pj: f.id, anio: d.anio, est: d.est, tipo: 'Aventura', actividad: 'Partida «' + p.n + '»', nota: '', reparto: [], premio: { px: px, hab: hab, partida: pid, n: p.n } };
-        if (!(await dbWrite(() => S.db.doc('avance/' + avId).set(stamp(doc, true)), null))) break;
-        localPut('av', avId, doc);
+        patch.aventuras = (S.pj[f.id].aventuras || []).filter(x => x.partida !== pid).concat({ partida: pid, n: p.n, anio: d.anio, est: d.est, px: px, hab: hab });
       }
+      if (!(await dbWrite(() => S.db.doc('personajes/' + f.id).update(stamp(Object.assign({}, patch), false)), null))) break;
+      localPut('pj', f.id, Object.assign({}, S.pj[f.id], patch));
       hechos[f.id] = { c: c, px: px, a: d.anio, e: d.est };
       n++;
     }
-    if (n && (await marca(hechos))) toast('Repartido a ' + n + (n === 1 ? ' personaje.' : ' personajes.') + ' Los PX los reparte cada jugador desde su ficha.');
+    if (n && (await marca(hechos))) toast('Apuntado a ' + n + (n === 1 ? ' personaje.' : ' personajes.') + ' La aventura se elige al repartir la estación.');
     if (n) close(); else { ok.disabled = false; toast('No hay nada que repartir: marca Confianza o pon PX.'); }
   });
 }
 
-/* ---------- the experience still to be spent, for the character's sheet and the XP editor */
-const gastados = e => (e.reparto || []).reduce((s, r) => s + numv(r.raw != null ? r.raw : r.px), 0);
-const porRepartir = pjId => entriesOf(pjId).filter(e => e.premio && gastados(e) < numv(e.premio.px)).map(e => Object.assign({ quedan: numv(e.premio.px) - gastados(e) }, e));
+/* ---------- the adventures a character can choose as a season's activity (seasons.js, estacion.js) */
+const aventurasDe = (pj, anio, est) => ((pj && pj.aventuras) || []).filter(x => skey(x.anio, x.est) === skey(anio, est));
 const premioTxt = pr => 'Partida «' + pr.n + '»: ' + pr.px + ' px' + (pr.hab && pr.hab.length ? ', solo en ' + pr.hab.join(', ') : '') + '.';
 
-export { openPremios, porRellenar, porRepartir, premioTxt, seccionEscenas };
+export { aventurasDe, openPremios, porRellenar, premioTxt, seccionEscenas };

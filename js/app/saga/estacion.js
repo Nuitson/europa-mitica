@@ -15,6 +15,7 @@ import { contabilidad, writeEstado } from './seasons.js';
 import { pendientes } from './envejecimiento.js';
 import { propuestasPnj } from './agencia.js';
 import { propuestasInf } from './informidad.js';
+import { aventurasDe } from './escenas.js';
 
 const r2 = x => Math.round(x * 100) / 100;
 const CAT_GASTO = { 'Armas y armaduras': 'Armas y armaduras', 'Consumibles': 'Consumibles', 'Edificios': 'Edificios', 'Laboratorios': 'Laboratorios', 'Materiales de escritura': 'Materiales de escritura', 'Provisiones': 'Provisiones', 'Salarios': 'Salarios' };
@@ -61,6 +62,8 @@ function pendientesDe(a, e) {
   const k = '--' + a + '-' + e, out = [];
   const sinReparto = pjsSorted(false).filter(p => !S.av[p._id + k]);
   if (sinReparto.length) out.push({ txt: 'Sin reparto de experiencia en esta estación', pjs: sinReparto });
+  const conAventura = sinReparto.filter(p => aventurasDe(p, a, e).length);
+  if (conAventura.length) out.push({ txt: 'De ellos, con una aventura que elegir', pjs: conAventura });
   if (e === 4) {
     const env = pendientes(a);
     if (env.length) out.push({ txt: 'Sin tirada de envejecimiento de este invierno', pjs: env });

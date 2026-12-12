@@ -13,7 +13,7 @@ import { labSummary } from './library.js';
 import { openEnvejecimiento, pendientes } from './envejecimiento.js';
 import { openPasar } from './estacion.js';
 import { panelMaestro } from './objetivos.js';
-import { premioTxt } from './escenas.js';
+import { aventurasDe, premioTxt } from './escenas.js';
 import { limiteActividad } from './combate.js';
 import { VIS_AVISO, VIS_NOM, VIS_REINOS } from './auras.js';
 import { PLATA_TXT, VIS_TXT } from './finanzaslibro.js';
@@ -88,7 +88,10 @@ function viewSeasons(slug) {
         if (rutTxt(ent)) info.appendChild(h('div', { class: 'xa lab-line', text: rutTxt(ent) }));
         info.appendChild(repChips(ent.reparto));
         if (ent.nota) info.appendChild(h('div', { class: 'note', text: ent.nota }));
-      } else info.appendChild(h('div', { class: 'xa muted', text: 'Sin reparto de experiencia.' }));
+      } else {
+        info.appendChild(h('div', { class: 'xa muted', text: 'Sin reparto de experiencia.' }));
+        aventurasDe(p, a, e).forEach(x => info.appendChild(h('div', { class: 'xa lab-line', text: 'Puede elegir la aventura. ' + premioTxt(x) })));
+      }
       row.appendChild(info);
       const side = h('div', { class: 'xs' }, [ent && sumRep(ent.reparto) ? h('div', { class: 'xpx', html: '<b>' + esc(fmt(sumRep(ent.reparto))) + '</b> px' }) : null]);
       if (canWrite()) side.appendChild(h('button', { type: 'button', class: 'btn' + (ent ? ' ghost' : ''), onclick: () => openXpEditor(p._id, a, e) }, ent ? 'Editar' : 'Repartir PX'));
@@ -249,10 +252,12 @@ function openXpEditor(pjId, anio, est, pre) {
   const aviso = h('p', { class: 'fh', style: 'color:var(--gold)' });
   const heridas = limiteActividad(pj);
   const avisoHeridas = heridas ? h('p', { class: 'fh', style: 'color:var(--gold)', text: heridas.txt }) : null;
-  // the experience a game gave (saga/escenas.js): no more than that and, if the master chose, only in those traits
-  const pr = existing && existing.premio;
-  const dl = pr && pr.hab && pr.hab.length ? datalist('dl-premio', pr.hab)
-    : datalist('dl-rasgos', ARTS.concat(base.hab.map(x => x.n), ['Informidad'], ...Object.values(ABIL_STD)));
+  // an adventure chosen as the season's activity (saga/escenas.js): no more px than it gave and, if the master chose, only in those traits
+  let pr = (existing && existing.premio) || null;
+  const rasgos = ARTS.concat(base.hab.map(x => x.n), ['Informidad'], ...Object.values(ABIL_STD));
+  const dl = 'dl-rasgos';
+  const ponLista = () => datalist(dl, pr && pr.hab && pr.hab.length ? pr.hab : rasgos);
+  ponLista();
   const hint = h('p', { class: 'fh' });
   const setHint = () => { const t = ACT_TIPOS.find(x => x[0] === d.tipo); hint.textContent = ((t && t[1] ? 'PX de referencia: ' + t[1] : '') + ' ' + estudioTxt(pj, d.tipo)).trim(); hint.hidden = !hint.textContent; };
   const rows = h('div', { class: 'rep-rows' });
@@ -340,11 +345,37 @@ function openXpEditor(pjId, anio, est, pre) {
   // mejorar el laboratorio (mejoralab.js): lo que cambia en su laboratorio al guardar la estación
   const mejora = mejoraBox(d, pj, pjId, existing ? origId : null, base);
   const actI = inp(d.actividad, v => { d.actividad = v; }, { placeholder: 'Estudiar la summa de Vim de la biblioteca…' });
+  // «Tipo de actividad»: the usual ones and, first, the adventures the character played this season
+  const avisoAv = h('p', { class: 'note', 'aria-live': 'polite' });
+  const tipoBox = h('div');
+  const aventuras = () => { const L = aventurasDe(pj, d.anio, d.est); return pr && !L.some(x => x.partida === pr.partida) ? [pr].concat(L) : L; };
+  const ponTipo = () => {
+    const av = aventuras();
+    tipoBox.replaceChildren(field('Tipo de actividad', sel([['', '—']].concat(av.map(x => ['av:' + x.partida, 'Aventura: «' + x.n + '» (' + x.px + ' px)']), ACT_TIPOS.map(x => x[0])), pr ? 'av:' + pr.partida : d.tipo, elige)));
+    avisoAv.textContent = pr ? premioTxt(pr) : av.length ? 'En esta estación jugó ' + av.map(x => '«' + x.n + '»').join(' y ') + ': se elige en «Tipo de actividad».' : '';
+    avisoAv.hidden = !avisoAv.textContent;
+  };
+  function elige(v) {
+    const auto = pr && d.actividad === 'Partida «' + pr.n + '»';
+    const x = v.startsWith('av:') ? aventuras().find(y => 'av:' + y.partida === v) : null;
+    pr = x ? { partida: x.partida, n: x.n, px: x.px, hab: x.hab || [] } : null;
+    d.tipo = x ? 'Aventura' : v;
+    if (x && (auto || !d.actividad)) d.actividad = 'Partida «' + x.n + '»'; else if (!x && auto) d.actividad = '';
+    actI.value = d.actividad;
+    ponTipo(); ponLista(); setHint(); drawRows(); lab.draw(LAB_KIND[d.tipo]); drawEstudio(); rutina.draw(); mejora.draw();
+  }
+  ponTipo();
+  const cuando_ = seasonPicker(d);
+  // another season, other adventures (on «change»: while the year is being typed it is not a season yet)
+  cuando_.addEventListener('change', () => {
+    if (pr && !aventurasDe(pj, d.anio, d.est).some(x => x.partida === pr.partida) && !(existing && existing.premio === pr)) elige('');
+    else ponTipo();
+  });
   const body = [
-    seasonPicker(d),
+    cuando_,
     avisoHeridas,
-    pr ? h('p', { class: 'note', text: premioTxt(pr) }) : null,
-    field('Tipo de actividad', sel([['', '—']].concat(ACT_TIPOS.map(x => x[0])), d.tipo, v => { d.tipo = v; setHint(); lab.draw(LAB_KIND[v]); drawEstudio(); rutina.draw(); mejora.draw(); })),
+    avisoAv,
+    tipoBox,
     hint,
     estudio,
     lab.box,
@@ -363,7 +394,7 @@ function openXpEditor(pjId, anio, est, pre) {
   const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
   const actions = [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')];
   // deleting the season also undoes its lab work (spells on the sheet, texts in the library)
-  if (existing && (!pr || S.owner === true)) actions.push(confirmButton('Borrar', 'Pulsa otra vez para borrar', async () => {
+  if (existing) actions.push(confirmButton('Borrar', 'Pulsa otra vez para borrar', async () => {
     let local = [];
     if (await dbWrite(() => { const b = S.db.batch(); b.delete('avance/' + origId); local = labOps(b, pjId, origId, null).concat(mejOps(b, pj, base, existing, null)); return b.commit(); }, 'Reparto borrado')) { localDel('av', origId); applyLocal(local); close(); }
   }));
