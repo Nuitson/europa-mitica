@@ -2449,3 +2449,11 @@ body.gate-on > .fx-fijo, body.pres-on .fx-fijo { display: none !important; }
 .bs-creacion { display: grid; gap: 6px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--rule-2); }
 .bs-creacion[hidden] { display: none; }
 .bs-creacion .fh { margin: 0; }
+/* «Mis creaciones» (js/cuenta.js): each section with its button to show or hide it, and deleting a saga */
+.crea-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.crea-sec { display: flex; flex-direction: column; gap: 8px; }
+.crea-sec[hidden], .crea-del[hidden], .glink[hidden] { display: none; }
+.crea-saga { display: flex; flex-direction: column; gap: 8px; }
+.crea-del { display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border: 1px solid var(--neg); border-radius: 8px; background: var(--paper); }
+.glink.danger { color: var(--neg); }
+.gbtn.danger { background: var(--neg); border-color: var(--neg); }
