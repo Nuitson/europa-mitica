@@ -42,7 +42,7 @@ function route(keep) {
   if (!doc && parts[0] === 'guernicus') { abreGuernicus(parts[1]).then(() => window.scrollTo(0, keep ? y : 0)); return; }
   if (!doc && parts[0] === 'mercere') { abreMercere(parts[1]).then(() => window.scrollTo(0, keep ? y : 0)); return; }
   if (!doc && parts[0] === 'tremere') { abreTremere(parts[1]).then(() => window.scrollTo(0, keep ? y : 0)); return; }
-  if (!doc && parts[0] === 'nohermetica') { abreNoHermetica().then(() => window.scrollTo(0, keep ? y : 0)); return; }
+  if (!doc && parts[0] === 'nohermetica') { abreNoHermetica(parts[1]).then(() => window.scrollTo(0, keep ? y : 0)); return; }
   if (!doc && parts[0] === 'jerbiton') { abreJerbiton(parts[1]).then(() => window.scrollTo(0, keep ? y : 0)); return; }
   if (!doc && parts[0] === 'tytalus') { abreTytalus(parts[1]).then(() => window.scrollTo(0, keep ? y : 0)); return; }
   if (!doc && parts[0] === 'exmiscellanea') { abreExMiscellanea(parts[1]).then(() => window.scrollTo(0, keep ? y : 0)); return; }

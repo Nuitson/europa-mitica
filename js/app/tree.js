@@ -72,7 +72,7 @@ function ordenLi() {
   return h('li', null, h('a', { class: 't-doc', href: '#orden', html: ESTRELLA + '<span>Orden de Hermes</span>' }));
 }
 /* the non-Hermetic traditions of the books, by Tribunal (saga/nohermetica.js): a page, #nohermetica, that leads to each Tribunal's (Magia de Iberia…) */
-const abreNoHermetica = () => import('./saga/nohermetica.js').then(m => m.viewNoHermetica());
+const abreNoHermetica = k => import('./saga/nohermetica.js').then(m => m.viewNoHermetica(k));
 function noHermeticaLi() {
   return h('li', null, h('a', { class: 't-doc', href: '#nohermetica', html: ESTRELLA + '<span>Magia no hermética</span>' }));
 }
