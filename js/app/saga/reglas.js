@@ -7,8 +7,14 @@ import { DATA, h, norm } from '../base.js';
 import { blockTexts, highlight } from '../search.js';
 import { enfoca } from '../views.js';
 
-const CATS = [['', 'Todas'], ['guias', 'Guías de juego'], ['casas', 'Casas de Hermes'], ['magia', 'Magia no hermética'],
-  ['hab', 'Habilidades'], ['formulas', 'Fórmulas']];
+const CATS = [['', 'Todas'], ['guias', 'Guías de juego'], ['formulas', 'Fórmulas'], ['hab', 'Habilidades'], ['magia', 'Magia no hermética'],
+  ['casas', 'Casas de Hermes']];
+/* the list's order, what is looked up most at the table first; the Houses, always at the end. An apartado not named here goes before them */
+const ORDEN = ['Pantalla del jugador', 'Fórmulas: Habilidades y otras tiradas', 'Fórmulas: Combate, heridas y salud', 'Fórmulas: Lanzamiento de hechizos',
+  'Guías de hechizos', 'Habilidades', 'Virtudes y Defectos', 'Fórmulas: Criaturas, reinos y auras', 'Fórmulas: Social, mundano y viajes',
+  'Fórmulas: Crepúsculo e Informidad', 'Fórmulas: Certamen', 'Guías de maleficios', 'Guías de hechicería feérica', 'Alcances Merinita',
+  'Fórmulas: Misterios e iniciación', 'Fórmulas: Otras', 'Magia de Iberia', 'Magia de Provenza'];
+const puesto = e => { if (e.cat === 'casas') return ORDEN.length + 1; const i = ORDEN.indexOf(e.g); return i < 0 ? ORDEN.length : i; };
 /* never used while playing: these guides (by document) and these topics of the formulas */
 const FUERA_GUIAS = ['guia-creacion-objetos', 'tiempos-creacion-objetos'];
 const FUERA_FORMULAS = ['laboratorio', 'estudio', 'envejecimiento'];
@@ -52,7 +58,7 @@ function cargar() {
   if (!pendiente) {
     fallos = 0;
     pendiente = Promise.all(FUENTES.map(f => f().catch(() => { fallos++; return []; }))).then(partes => {
-      LISTA = guias().concat(...partes);
+      LISTA = guias().concat(...partes).sort((a, b) => puesto(a) - puesto(b));   // stable: inside an apartado, as they come
       LISTA.forEach(e => { e.kt = norm(e.t); e.k = norm([e.t, e.g, e.sub].concat(e.txt).join(' ')); });
       pendiente = null;
       return LISTA;
