@@ -431,4 +431,4 @@ function iberiaDia(A, I, c, su, lugar) {
   return { items: items, nota: 'Del libro El Tribunal de Iberia (era hispánica y calendarios, pp. 12 y 19; oraciones, p. 13; ferias, p. 59; mansiones de la Luna, pp. 281-286). La Hiŷra va con el calendario tabular: el real empezaba cada mes al ver la luna nueva, así que puede variar un día o dos. Las oraciones son aproximadas, desde la salida y la puesta del Sol; la mansión, desde la Luna en los signos.' };
 }
 
-export { cargarAstro, cargarIberia, cielo, coordsDe, coordsTxt, cuando, fechaError, hora, iberiaDia, lugarDe, MESES, sucesos };
+export { cargarAstro, cargarIberia, cielo, coordsDe, coordsTxt, cuando, fechaDe, fechaError, hora, iberiaDia, jdn, lugarDe, MESES, sucesos };

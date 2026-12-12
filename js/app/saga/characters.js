@@ -4,6 +4,7 @@ import { page } from '../views.js';
 import { zoomImg } from '../blocks.js';
 import { ABIL_CATS, CHAR_DESC, CHARS, S, SEASONS, TIPOS, TIPOS_PL, tkey } from './state.js';
 import { botonGaleria } from './galeria.js';
+import { porRepartir, premioTxt } from './escenas.js';
 import { allSeen, dbWrite, field, inp, localPut, monogram, openModal, pjsSorted, sagaCrumbs, sel, stamp, statusNote, sumRep, toast } from './core.js';
 import { edadTxt, abCost, abLvl, academic, artLvl, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, curSeason, entriesOf, estadoFisico, formaActiva, formaBlock, formaButtons, formasOf, HER, isRitual, magnitude, labBonos, labDe, malusOf, manaArt, manaHab, numv, pjCar, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, realmMod, refocusCer, sagaAura, saveHurt, sgn, sname, spellTotal, vdCards, esReserva, TXT_RESERVA } from './rules.js';
 import { vidaDePj } from './alianzahojas.js';
@@ -170,6 +171,9 @@ function viewPj(id, tab) {
   // a file with the sheet, its seasons and the portrait, to keep or to import into this saga or another one
   acts.push(h('button', { type: 'button', class: 'btn ghost', onclick: () => exportPj(id) }, 'Exportar'));
   hi.appendChild(h('div', { class: 'actions' }, acts));
+  // the experience a game gave and is not spent yet (saga/escenas.js)
+  porRepartir(id).forEach(e => hi.appendChild(h('div', { class: 'actions prem-pendiente' }, [h('span', { class: 'note', text: premioTxt(e.premio) + ' Quedan ' + e.quedan + ' por repartir.' }),
+    canWrite() ? h('button', { type: 'button', class: 'btn', onclick: () => openXpEditor(id, e.anio, e.est) }, 'Repartir ' + e.quedan + ' px') : null])));
   // not published yet: only its player and the master see it (a player only receives it if it is theirs: api/lib.php, leer)
   if (pj.publicado === false) {
     const pub = canWrite() ? h('button', { type: 'button', class: 'btn', onclick: async () => {

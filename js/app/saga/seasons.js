@@ -13,6 +13,7 @@ import { labSummary } from './library.js';
 import { openEnvejecimiento, pendientes } from './envejecimiento.js';
 import { openPasar } from './estacion.js';
 import { panelMaestro } from './objetivos.js';
+import { premioTxt } from './escenas.js';
 import { limiteActividad } from './combate.js';
 import { VIS_AVISO, VIS_NOM, VIS_REINOS } from './auras.js';
 import { PLATA_TXT, VIS_TXT } from './finanzaslibro.js';
@@ -248,7 +249,10 @@ function openXpEditor(pjId, anio, est, pre) {
   const aviso = h('p', { class: 'fh', style: 'color:var(--gold)' });
   const heridas = limiteActividad(pj);
   const avisoHeridas = heridas ? h('p', { class: 'fh', style: 'color:var(--gold)', text: heridas.txt }) : null;
-  const dl = datalist('dl-rasgos', ARTS.concat(base.hab.map(x => x.n), ['Informidad'], ...Object.values(ABIL_STD)));
+  // the experience a game gave (saga/escenas.js): no more than that and, if the master chose, only in those traits
+  const pr = existing && existing.premio;
+  const dl = pr && pr.hab && pr.hab.length ? datalist('dl-premio', pr.hab)
+    : datalist('dl-rasgos', ARTS.concat(base.hab.map(x => x.n), ['Informidad'], ...Object.values(ABIL_STD)));
   const hint = h('p', { class: 'fh' });
   const setHint = () => { const t = ACT_TIPOS.find(x => x[0] === d.tipo); hint.textContent = ((t && t[1] ? 'PX de referencia: ' + t[1] : '') + ' ' + estudioTxt(pj, d.tipo)).trim(); hint.hidden = !hint.textContent; };
   const rows = h('div', { class: 'rep-rows' });
@@ -339,6 +343,7 @@ function openXpEditor(pjId, anio, est, pre) {
   const body = [
     seasonPicker(d),
     avisoHeridas,
+    pr ? h('p', { class: 'note', text: premioTxt(pr) }) : null,
     field('Tipo de actividad', sel([['', '—']].concat(ACT_TIPOS.map(x => x[0])), d.tipo, v => { d.tipo = v; setHint(); lab.draw(LAB_KIND[v]); drawEstudio(); rutina.draw(); mejora.draw(); })),
     hint,
     estudio,
@@ -358,7 +363,7 @@ function openXpEditor(pjId, anio, est, pre) {
   const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
   const actions = [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')];
   // deleting the season also undoes its lab work (spells on the sheet, texts in the library)
-  if (existing) actions.push(confirmButton('Borrar', 'Pulsa otra vez para borrar', async () => {
+  if (existing && (!pr || S.owner === true)) actions.push(confirmButton('Borrar', 'Pulsa otra vez para borrar', async () => {
     let local = [];
     if (await dbWrite(() => { const b = S.db.batch(); b.delete('avance/' + origId); local = labOps(b, pjId, origId, null).concat(mejOps(b, pj, base, existing, null)); return b.commit(); }, 'Reparto borrado')) { localDel('av', origId); applyLocal(local); close(); }
   }));
@@ -385,6 +390,15 @@ function openXpEditor(pjId, anio, est, pre) {
     if (d.corr) out.corr = true;
     rutGuarda(d, out);
     if (existing && existing.origen) out.origen = existing.origen;
+    if (pr) {
+      const libre = !pr.hab || !pr.hab.length, vale = new Set((pr.hab || []).map(tkey));
+      const fuera = out.reparto.filter(r => !libre && !vale.has(tkey(r.r))).map(r => r.r);
+      const suma = out.reparto.reduce((s, r) => s + numv(r.raw != null ? r.raw : r.px), 0);
+      const mal = fuera.length ? 'La partida no deja subir ' + fuera.join(', ') + '.' : suma > numv(pr.px) ? 'La partida da ' + pr.px + ' px y has repartido ' + fmt(suma) + '.' : '';
+      // the master may go beyond what the game said; a player may not
+      if (mal && S.owner !== true) { toast(mal); return; }
+      out.premio = pr;
+    }
     if (existing && existing.creado) out.creado = existing.creado;
     if (!out.anio) { toast('Indica el año.'); return; }
     const id = pjId + '--' + out.anio + '-' + out.est;

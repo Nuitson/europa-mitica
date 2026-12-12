@@ -21,6 +21,7 @@ import { confirmButton, dbWrite, field, localDel, localPut, openModal, seasonPic
 import { AURA_TIPOS, AURA_X, auraTxt, curSeason, newId, sagaAura, sname } from './rules.js';
 import { writeEstado } from './seasons.js';
 import { botonesPantalla, fotoSrc, galeria, guarda, nuevoId, presAcciones, subirFotos } from './galeria.js';
+import { openPremios, porRellenar, seccionEscenas } from './escenas.js';
 
 const ESTADOS = [['preparacion', 'En preparación'], ['curso', 'En curso'], ['terminada', 'Terminada']];
 const ESTADO_TXT = Object.fromEntries(ESTADOS);
@@ -39,6 +40,10 @@ function partidaDe(x) {
   SECC.forEach(([k]) => { o[k] = (Array.isArray(x[k]) ? x[k] : []).filter(e => e && e.id).map(e => Object.assign({ id: e.id, n: txt(e.n) || 'Sin nombre', sub: txt(e.sub), d: txt(e.d),
     fotos: (e.fotos || []).filter(f => f && f.id).map(f => ({ id: f.id })) }, k === 'pnj' && txt(e.pj) ? { pj: txt(e.pj) } : {},
     k === 'lugares' && AURA_X[e.tipo] ? { tipo: e.tipo, nivel: nivelDe(e.nivel) } : {})); });
+  o.escenas = (Array.isArray(x.escenas) ? x.escenas : []).filter(e => e && e.id).map(e => ({ id: e.id, t: txt(e.t) || 'Sin título', texto: txt(e.texto),
+    refs: (Array.isArray(e.refs) ? e.refs : []).filter(r => r && r.k && r.id).map(r => ({ k: r.k, id: r.id })), fecha: e.fecha || null }));
+  if (x.fecha && x.fecha.y) o.fecha = { y: x.fecha.y, m: x.fecha.m, d: x.fecha.d };
+  o.premiados = x.premiados && typeof x.premiados === 'object' ? Object.assign({}, x.premiados) : {};
   return o;
 }
 const nivelDe = v => Math.max(0, Math.min(10, Math.round(Number(v) || 0)));
@@ -209,6 +214,16 @@ function openNueva() {
   setTimeout(() => nIn.focus(), 30);
 }
 
+// Confidence and experience for a finished game (saga/escenas.js); who has had them stays in the game
+function repartir(id) {
+  if (!S.par || !S.par[id]) return;
+  openPremios(id, partidaDe(S.par[id]), async hechos => {
+    const p = partidaDe(S.par[id]);
+    p.premiados = hechos;
+    return guardaPar(id, p, null);
+  });
+}
+
 /* ---------- one game */
 function viewPartida(content, id) {
   const back = h('a', { class: 'lnk par-back', href: '#master--galeria', text: '← Todas las partidas' });
@@ -226,10 +241,15 @@ function viewPartida(content, id) {
   const dIn = h('textarea', { rows: 2, maxlength: '600', 'aria-label': 'Descripción breve', placeholder: 'De qué va, en un par de líneas', disabled: can ? null : true }, p.desc);
   dIn.addEventListener('change', () => { p.desc = dIn.value.trim(); save('Descripción guardada'); });
   const eSel = h('select', { 'aria-label': 'Estado', disabled: can ? null : true }, ESTADOS.map(([k, t]) => h('option', { value: k, selected: k === p.estado ? true : null }, t)));
-  eSel.addEventListener('change', () => { p.estado = eSel.value; save(ESTADO_TXT[p.estado]); });
+  eSel.addEventListener('change', async () => {
+    const antes = p.estado;
+    p.estado = eSel.value;
+    if ((await save(ESTADO_TXT[p.estado])) && p.estado === 'terminada' && antes !== 'terminada') repartir(id);
+  });
   const acts = [];
   if (can) acts.push(p.cro && S.cro && S.cro[p.cro] ? h('a', { class: 'btn ghost', href: '#cronica', text: 'Ver en la crónica' }) : null,
     h('button', { type: 'button', class: 'btn', onclick: () => openTerminar(id) }, p.cro ? 'Rehacer su entrada en la crónica' : 'Terminar la partida'));
+  if (can && p.estado === 'terminada') acts.push(h('button', { type: 'button', class: 'btn', onclick: () => repartir(id) }, 'Repartir Confianza y PX'));
   if (can && autor) acts.push(confirmButton('Borrar la partida', 'Pulsa otra vez para borrarla', async () => {
     const fotos = SECC.flatMap(([k]) => p[k].flatMap(e => e.fotos));
     const g = galeria(), antes = g.items.length;
@@ -240,6 +260,7 @@ function viewPartida(content, id) {
   content.appendChild(h('header', { class: 'par-head' }, [tIn, dIn, h('div', { class: 'par-head-r' }, [field('Estado', eSel),
     h('small', { class: 'fh', text: autor ? 'La has preparado tú.' : 'La ha preparado ' + (p.autorN || 'otro máster') + ': puedes verla y cambiarla.' })]),
     h('div', { class: 'actions' }, acts.filter(Boolean))]));
+  content.appendChild(seccionEscenas(p, can, save));
   // who else may see it (its author decides): the saga's other masters
   if (can && autor) content.appendChild(permisos(id, p));
   // the screen of the presentation: each part goes on it with its «Imagen» and «Nombre»
@@ -320,6 +341,7 @@ function seccion(id, p, k, titulo, una, can) {
         aqui ? h('span', { class: 'badge-cur par-aqui', text: 'Los jugadores están aquí' }) : boton('Situar aquí a los jugadores', 'btn', () => situar(id, e)),
         aqui ? boton('Volver a la alianza', 'btn ghost', volverAlianza) : null]);
     } else if (k === 'lugares') aura = h('p', { class: 'fh', text: (AURA_X[e.tipo] ? 'Aura ' + auraTxt(e.tipo, e.nivel) : 'Sin aura') + (aqui ? ' · los jugadores están aquí' : '') });
+    if (porRellenar(p, k, e)) fotos.appendChild(h('small', { class: 'badge-cur esc-falta', text: 'Por rellenar' }));
     ul.appendChild(h('li', { class: 'par-ent' + (gal ? ' visible' : '') + (pantalla ? ' en-pantalla' : '') + (aqui ? ' aqui' : '') }, [fotos, h('div', { class: 'gal-b' }, [nIn, sIn, dIn,
       e.pj ? (S.pj[e.pj] ? h('a', { class: 'lnk par-ficha', href: '#pj--' + e.pj, text: 'Ver su ficha' }) : h('small', { class: 'fh', text: 'Su ficha ya no está en la saga.' })) : null,
       aura,
@@ -408,8 +430,10 @@ function openTerminar(id) {
     localPut('cro', croId, ent);
     const p2 = partidaDe(S.par[id]);
     p2.estado = 'terminada'; p2.cro = croId; if (!p2.resumen) p2.resumen = texto;
-    await guardaPar(id, p2, null);
+    const acababa = p2.estado === 'terminada' && p.estado !== 'terminada';
+    const bien = await guardaPar(id, p2, null);
     close();
+    if (bien && acababa) setTimeout(() => repartir(id), 60);
   });
 }
 
