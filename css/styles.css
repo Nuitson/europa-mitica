@@ -2044,9 +2044,9 @@ body.gate-on > .topbar, body.gate-on > .shell, body.gate-on > .scrim, body.gate-
 /* the chronicle as a timeline (saga/cronica.js): the bar with a point for each entry, and the line down the entries */
 .crg { margin: 0 0 22px; }
 .crg-sc { overflow-x: auto; padding: 0 14px 2px; }
-.crg-bar { position: relative; height: 58px; min-width: calc(var(--n-ev, 1) * 18px); }
-.crg-l { position: absolute; left: 0; right: 0; top: 34px; height: 2px; background: var(--rule-2); }
-.crg-y { position: absolute; top: 44px; transform: translateX(-50%); font: 500 11px/1 var(--f-ui); letter-spacing: .06em; color: var(--ink-3); white-space: nowrap; }
+.crg-bar { position: relative; height: calc(58px + var(--alto, 0px)); min-width: calc(var(--n-ev, 1) * 18px); }
+.crg-l { position: absolute; left: 0; right: 0; top: calc(34px + var(--alto, 0px)); height: 2px; background: var(--rule-2); }
+.crg-y { position: absolute; top: calc(44px + var(--alto, 0px)); transform: translateX(-50%); font: 500 11px/1 var(--f-ui); letter-spacing: .06em; color: var(--ink-3); white-space: nowrap; }
 .crg-txt { margin: 2px 0 0; }
 .cro-tl { position: relative; display: flex; flex-direction: column; gap: 14px; max-width: 80ch; padding-left: 26px; }
 .cro-tl::before { content: ''; position: absolute; left: 8px; top: 6px; bottom: 6px; width: 2px; background: var(--rule-2); }
@@ -2071,7 +2071,7 @@ body.gate-on > .topbar, body.gate-on > .shell, body.gate-on > .scrim, body.gate-
 .crn-casa-sel { font: 500 14px/1.2 var(--f-ui); padding: 6px 8px; border: 1px solid var(--rule-2); border-radius: 8px; background: var(--card); color: var(--ink); }
 .crn-dot { width: 14px; height: 14px; padding: 0; border-radius: 50%; border: 2px solid var(--card); background: var(--c); box-shadow: 0 0 0 1px var(--rule-2); cursor: pointer; }
 .crn-dot:hover, .crn-dot:focus-visible { transform: scale(1.35); outline: none; box-shadow: 0 0 0 2px var(--focus); }
-.crg .crn-dot { position: absolute; top: 27px; margin-left: -7px; }
+.crg .crn-dot { position: absolute; top: calc(27px + var(--alto, 0px) - var(--piso, 0px)); margin-left: -7px; }
 .cro-tl .crn-dot { position: absolute; z-index: 1; }
 .cro-tl .cro-e > .crn-dot { left: -25px; top: 18px; }
 .crn-ev { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; scroll-margin-top: 70px; }

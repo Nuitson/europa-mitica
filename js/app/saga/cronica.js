@@ -209,23 +209,26 @@ function viewCronica(param) {
 // the bar: every dot in order, evenly spaced (the Order's history covers five centuries and the saga a few years), with the years
 // where they change; it scrolls sideways when there are many
 function cronograma(L) {
-  const n = L.length, pos = i => (n === 1 ? 50 : (i / (n - 1)) * 100);
-  const bar = h('div', { class: 'crg-bar', style: '--n-ev:' + n }, h('span', { class: 'crg-l' }));
-  // a year where it changes, if there is room for its label (about 40 pixels; the bar is at least 18 pixels per dot)
+  // the events of the same year share a column, one over another, from the line up
+  const G = [];
+  L.forEach(x => { const g = G[G.length - 1]; if (g && g[0].a === x.a) g.push(x); else G.push([x]); });
+  const n = G.length, pos = i => (n === 1 ? 50 : (i / (n - 1)) * 100), alto = Math.max(...G.map(g => g.length)) - 1;
+  const bar = h('div', { class: 'crg-bar', style: '--n-ev:' + n + ';--alto:' + alto * PISO + 'px' }, h('span', { class: 'crg-l' }));
+  // a year where it changes, if there is room for its label (about 40 pixels; the bar is at least 18 pixels per column)
   const hueco = 4000 / Math.max(n * 18, 600);
   let ult = -100;
-  L.forEach((x, i) => {
-    if (i && L[i - 1].a === x.a) return;
+  G.forEach((g, i) => {
     const p = pos(i);
     if (p - ult < hueco) return;
     ult = p;
-    bar.appendChild(h('span', { class: 'crg-y', style: 'left:' + p + '%', text: String(x.a) }));
+    bar.appendChild(h('span', { class: 'crg-y', style: 'left:' + p + '%', text: String(g[0].a) }));
   });
-  L.forEach((x, i) => { const d = punto(x); d.style.left = pos(i) + '%'; bar.appendChild(d); });
-  const de = L[0], a = L[n - 1];
+  G.forEach((g, i) => g.forEach((x, j) => { const d = punto(x); d.style.left = pos(i) + '%'; d.style.setProperty('--piso', j * PISO + 'px'); bar.appendChild(d); }));
+  const de = L[0], a = L[L.length - 1];
   return h('nav', { class: 'crg', 'aria-label': 'Cronograma' }, [h('div', { class: 'crg-sc' }, bar),
-    h('p', { class: 'fh crg-txt', text: n + (n === 1 ? ' evento' : ' eventos') + ', de ' + de.a + (n > 1 ? ' a ' + a.a : '') + '.' })]);
+    h('p', { class: 'fh crg-txt', text: L.length + (L.length === 1 ? ' evento' : ' eventos') + ', de ' + de.a + (L.length > 1 ? ' a ' + a.a : '') + '.' })]);
 }
+const PISO = 16;   // pixels between two dots of the same year
 
 /* ---------- an image: chosen, shown, and uploaded when the entry is saved */
 // d.file: the image chosen now (a File); d.img: the one it had ({id}); d.quitar: take it away
