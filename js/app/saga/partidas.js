@@ -114,6 +114,22 @@ async function pnjEnPartida(pid, pjId, pj) {
   return guardaPar(pid, p, (txt(pj.nombre) || 'El PNJ') + ' en la partida «' + p.n + '»');
 }
 
+/* ---------- «Añadir a partida» (the Bestiary): a window with the games in preparation; mete(pid) puts the character in the
+   chosen one. A game that has one of that name already says so */
+function elegirPartida(nombre, mete) {
+  const L = lista().filter(p => p.estado === 'preparacion');
+  let close = () => {};
+  const filas = L.map(p => {
+    const ya = p.pnj.some(e => e.n === nombre);
+    const b = h('button', { type: 'button', class: 'btn ghost', disabled: ya ? true : null }, p.n + (ya ? ' · ya está' : ''));
+    b.addEventListener('click', async () => { b.disabled = true; if (await mete(p._id)) close(); else b.disabled = false; });
+    return b;
+  });
+  close = openModal('Añadir a partida', filas.length ? [h('p', { class: 'fh', text: nombre + ' entra como PNJ, sin publicar, en la partida que elijas.' }), h('div', { class: 'actions' }, filas)]
+    : [h('p', { class: 'note', text: 'No hay ninguna partida en preparación.' }), h('a', { class: 'lnk', href: '#master--galeria', text: 'Ir a las partidas' })],
+    [h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
+}
+
 /* ---------- the players in a place of a game: the saga's scene aura, with the place's name, realm and level (without a realm,
    aura 0), and the game and the place it comes from (par, ref) */
 const aquiEn = (pid, e) => { const x = S.estado && S.estado.escena; return !!x && x.par === pid && x.ref === e.id; };
@@ -397,4 +413,4 @@ function openTerminar(id) {
   });
 }
 
-export { fotoUsada, notasDe, olvidaPnjPartida, openNotas, partidaDelPnj, pnjEnPartida, viewPartida, viewPartidas };
+export { elegirPartida, fotoUsada, notasDe, olvidaPnjPartida, openNotas, partidaDelPnj, pnjEnPartida, viewPartida, viewPartidas };

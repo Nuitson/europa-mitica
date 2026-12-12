@@ -23,6 +23,7 @@ import { TYTALUS, TYTALUS_CRI_SECS } from './bestiariotytalus.js';
 import { EXMISC, EXMISC_CRI_SECS } from './bestiarioexmiscellanea.js';
 import { HABITAT, HABITATS } from './bestiariohabitat.js';
 import { aBorrador } from './plantillas.js';
+import { elegirPartida, pnjEnPartida } from './partidas.js';
 import { TRIBUNALES } from '../tribunales.js';
 
 const nota = t => h('p', { class: 'fh', text: t });
@@ -150,6 +151,14 @@ function botonPnj(dameE, ctx, extra, listo, crea) {
   });
   return b;
 }
+/* «Añadir a partida»: the games in preparation in a window; the chosen one gets a PNJ of the sheet (master only) */
+function botonPartida(e, ctx, crea) {
+  return h('button', { type: 'button', class: 'btn ghost', disabled: ctx.master ? null : true,
+    onclick: () => elegirPartida(e.nombre, async pid => {
+      const r = await (crea || añade)(e, { pnj: true });
+      return !!r && pnjEnPartida(pid, r, S.pj[r]);
+    }) }, 'Añadir a partida');
+}
 /* each sheet is a card (bst-card): its name and, below it, its Form and Might (or what it is, when it has none); then a short summary and,
    at the foot, its book. A click opens the whole sheet in a window, with «Añadir a la saga» and «Añadir como PNJ» */
 const BASICO = new Set(CRIATURAS.concat(ANIMALES).map(e => e.id));
@@ -182,15 +191,15 @@ function ventana(titulo, sub, det, botones) {
 /* where it lives (bestiariohabitat.js; only the sheets with Might have it) */
 const habitatDe = e => HABITAT[e.id] || [];
 const habitatTxt = e => habitatDe(e).map(k => HABITATS.find(x => x[0] === k)[1].replace(/:.*/, '')).join(', ');
-function tarjeta(e, ctx) {
-  const etiq = etiquetas(e), hab = habitatTxt(e);
+function tarjeta(e, ctx, etqs) {
+  const etiq = etqs || etiquetas(e), hab = habitatTxt(e);
   return cartaBase(e.nombre, etiq, resumenDe(e), libroDe(e), () => ventana(e.nombre, etiq.join(' · ') + ' · ' + libroDe(e) + (hab ? ' · Hábitat: ' + hab : ''), detalle(e), cierra => {
     const boton = h('button', { type: 'button', class: 'btn', disabled: !ctx.can ? true : null }, 'Añadir a la saga');
     boton.addEventListener('click', async () => { boton.disabled = true; const r = await añade(e); boton.disabled = !ctx.can; if (r) boton.textContent = 'Añadida otra vez'; });
-    return [boton, botonPnj(() => e, Object.assign({}, ctx, { cerrar: cierra }))];
+    return [boton, botonPnj(() => e, Object.assign({}, ctx, { cerrar: cierra })), botonPartida(e, ctx)];
   }));
 }
-const rejilla = (l, f) => h('div', { class: 'bst-grid' }, l.map(f));
+const rejilla = (l, f) => h('div', { class: 'bst-grid' }, l.map(x => f(x)));
 
 /* =================================================================== the realms */
 const LIBROS = [['«Reinos de Poder: La Magia»', MAGIA, MAGIA_SECS], ['«Reinos de Poder: Feérico»', FEERICO, FEERICO_SECS], ['«Realms of Power: The Divine»', DIVINO, DIVINO_SECS], ['«Realms of Power: The Infernal»', INFERNAL, INFERNAL_SECS], ['«Casas de Hermes: Cultos Mistéricos»', CULTOS, CULTOS_SECS], ['«El Tribunal de Iberia: Finis Terrae»', IBERIA, IBERIA_SECS], ['«Faith & Flame: The Provençal Tribunal»', PROVENZA, PROVENZA_SECS], ['«Casas de Hermes: Castas»', CASTAS, CASTAS_CRI_SECS], ['«Casas de Hermes: Societates»', TYTALUS.concat(EXMISC), TYTALUS_CRI_SECS.concat(EXMISC_CRI_SECS)]];
@@ -258,7 +267,7 @@ function pReino(reino, ctx) {
 }
 /* the mundane realm: the core book's beasts and every sheet with no Might */
 function pMundano(ctx) {
-  const root = h('div'), todas = ANIMALES.concat(CRIATURAS.filter(e => !conPoder(e)), ...LIBROS.map(([, L]) => L.filter(e => !conPoder(e))));
+  const root = h('div'), todas = ANIMALES.concat(CRIATURAS.filter(e => !conPoder(e)), ...LIBROS.map(([, L]) => L.filter(e => !conPoder(e) && !e.mago)));
   root.append(h('details', { class: 'cr-card' }, [h('summary', null, h('b', { text: 'Los animales mundanos en el libro básico' })),
     h('p', { class: 'fl', text: 'Animales Mundanos' }), ...notas(G.LIBRO.animales), h('p', { class: 'fl', text: 'Estadísticas de los Animales' }), ...notas(G.LIBRO.estadisticas)]));
   // a button for each class and a drop-down with the books that have some
@@ -327,20 +336,22 @@ function detalleMago(m) {
    in Salama, in León; Ḏū al-ʿAynayn in Barzaj; Urgen in Crintera and Handri, in the Rhine; Muscaria, in the Great Alps; Conundrum, in
    Hibernia, where he was born and trained; Lana and Stouritus, in Thebes) */
 const TRIB_MAGO = { 'hmc-caronglo': 'iberia', 'hmc-urgen': 'rin', 'hmc-wallada': 'iberia', 'hmc-muscaria': 'alpes', 'hmc-conundrum': 'hibernia', 'hmc-handri': 'rin', 'hmc-lana': 'tebas', 'hmc-stouritus': 'tebas', 'htl-glaucon': 'alpes' };
-const tribMago = m => (m.id.startsWith('tdi-') ? 'iberia' : TRIB_MAGO[m.id] || '');
+const tribMago = m => (m.id.startsWith('tdi-') ? 'iberia' : m.id.startsWith('ff-') ? 'provenza' : TRIB_MAGO[m.id] || '');
 const tribNom = k => { const t = TRIBUNALES.find(x => x[0] === k); return t ? t[1].charAt(0).toUpperCase() + t[1].slice(1) : ''; };
 const etiquetasMago = m => ['Casa ' + m.casa, tribMago(m) ? 'Tribunal: ' + tribNom(tribMago(m)) : '', m.grupo === 'aprendiz' ? 'Aprendiz' : ''].filter(Boolean);
 function tarjetaMago(m, ctx) {
+  // the ones with no Arts (mago: true) keep their character sheet, with its buttons
+  if (m.mago) return tarjeta(m, ctx, etiquetasMago(m));
   const etiq = etiquetasMago(m), pie = LIBRO_DE(m).replace(/[«»]/g, '') + ', p. ' + m.pag;
   return cartaBase(m.nombre, etiq, [m.concepto, frase(m.apariencia)].filter(Boolean).join('. '), pie,
-    () => ventana(m.nombre, etiq.join(' · ') + ' · ' + pie, detalleMago(m), cierra => [botonPnj(() => m, Object.assign({}, ctx, { cerrar: cierra }), null, undefined, añadeMago)]));
+    () => ventana(m.nombre, etiq.join(' · ') + ' · ' + pie, detalleMago(m), cierra => [botonPnj(() => m, Object.assign({}, ctx, { cerrar: cierra }), null, undefined, añadeMago), botonPartida(m, ctx, añadeMago)]));
 }
 /* the magi of the books, by their sections (the Houses in «Cultos Mistéricos», the kingdoms in «El Tribunal de Iberia») */
-const LIBROS_MAGOS = [['«Casas de Hermes: Cultos Mistéricos»', MAGOS, MAGOS_SECS], ['«El Tribunal de Iberia: Finis Terrae»', IBERIA_MAGOS, IBERIA_SECS], ['«Casas de Hermes: Castas»', CASTAS_MAGOS, CASTAS_SECS]];
+const LIBROS_MAGOS = [['«Casas de Hermes: Cultos Mistéricos»', MAGOS, MAGOS_SECS], ['«El Tribunal de Iberia: Finis Terrae»', IBERIA_MAGOS.concat(IBERIA.filter(e => e.mago)), IBERIA_SECS], ['«Faith & Flame: The Provençal Tribunal»', PROVENZA.filter(e => e.mago), PROVENZA_SECS], ['«Casas de Hermes: Castas»', CASTAS_MAGOS, CASTAS_SECS]];
 function pMagos(ctx) {
   const todos = LIBROS_MAGOS.reduce((a, [, L]) => a.concat(L), []);
   const root = h('div');
-  root.append(nota('Magi Herméticos ya hechos, con sus Artes, Habilidades, Virtudes y Defectos y hechizos. «Añadir como PNJ» (solo el máster) crea un PNJ de tipo Magus (o Aprendiz) con todo eso rellenado: sale en la página de PNJ, sin publicar (solo lo ve el máster hasta que lo publique), y luego se edita como cualquier ficha.'));
+  root.append(nota('Magi Herméticos ya hechos, con sus Artes, Habilidades, Virtudes y Defectos y hechizos. «Añadir como PNJ» (solo el máster) crea un PNJ de tipo Magus (o Aprendiz) con todo eso rellenado: sale en la página de PNJ, sin publicar (solo lo ve el máster hasta que lo publique), y luego se edita como cualquier ficha. Yubal (Boina Roja) y Rebecca (sorgina) no tienen Artes: su ficha es la de personaje, sin ellas.'));
   // their sections are the titles (no buttons); two drop-downs, the Tribunal and the House
   const grupos = [];
   LIBROS_MAGOS.forEach(([titulo, L, SECS]) => SECS.forEach(([k, t, txt]) => { const l = L.filter(m => m.sec === k); if (l.length) grupos.push({ k: titulo + k, t, sub: titulo, txt, l }); }));
