@@ -133,7 +133,7 @@ function elegirPartida(nombre, mete) {
     return b;
   });
   close = openModal('Añadir a partida', filas.length ? [h('p', { class: 'fh', text: nombre + ' entra como PNJ, sin publicar, en la partida que elijas.' }), h('div', { class: 'actions' }, filas)]
-    : [h('p', { class: 'note', text: 'No hay ninguna partida en preparación.' }), h('a', { class: 'lnk', href: '#master--galeria', text: 'Ir a las partidas' })],
+    : [h('p', { class: 'note', text: 'No hay ninguna partida en preparación.' }), h('a', { class: 'lnk', href: '#master', text: 'Ir a las partidas' })],
     [h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
 }
 
@@ -185,7 +185,7 @@ function openNotas(item) {
 /* ---------- the cards */
 function viewPartidas(content) {
   const L = lista(), can = esMaster();
-  const sec = h('section', { class: 'par-sec', 'aria-labelledby': 'par-h' }, [h('h3', { id: 'par-h', text: 'Partidas' }),
+  const sec = h('section', { class: 'm-sec par-sec', 'aria-labelledby': 'par-h' }, [h('h2', { class: 'm-h', id: 'par-h', text: 'Partidas' }),
     h('p', { class: 'fh', text: 'Cada máster ve sus partidas y las que otro le deja ver. Dentro preparas los personajes no jugadores, los lugares, las imágenes, los mapas y el resumen; lo que muestres sale a los jugadores en la ventana flotante, y al terminarla pasa al cronograma de la crónica.' })]);
   const cards = L.map(p => {
     const src = portada(p), n = SECC.map(([k, , una]) => p[k].length ? p[k].length + ' ' + (p[k].length === 1 ? una : k === 'pnj' ? 'personajes' : k) : '').filter(Boolean);
@@ -199,6 +199,7 @@ function viewPartidas(content) {
   if (!cards.length) sec.appendChild(h('p', { class: 'note', text: 'Todavía no hay partidas.' }));
   else sec.appendChild(h('ul', { class: 'par-cards' }, cards));
   content.appendChild(sec);
+  return sec;
 }
 function openNueva() {
   const nIn = h('input', { type: 'text', maxlength: '120', 'aria-label': 'Título', placeholder: 'El asedio de Jaca, la feria de Monzón…' });
@@ -248,7 +249,7 @@ function repartir(id) {
 // sub: the game's id, or {id}--reglas for its tab with all the rules (saga/reglas.js)
 function viewPartida(content, sub) {
   const enReglas = /--reglas$/.test(sub), id = enReglas ? sub.slice(0, -8) : sub;
-  const back = h('a', { class: 'lnk par-back', href: '#master--galeria', text: '← Todas las partidas' });
+  const back = h('a', { class: 'lnk par-back', href: '#master', text: '← Todas las partidas' });
   if (!S.par || !S.par[id]) {
     content.appendChild(back);
     content.appendChild(h('p', { class: 'note', text: S.status === 'ready' ? 'Esta partida no existe o no tienes permiso para verla.' : 'Cargando…' }));
@@ -280,7 +281,7 @@ function viewPartida(content, sub) {
     const g = galeria(), antes = g.items.length;
     g.items = g.items.filter(x => x.par !== id);
     if (g.items.length !== antes) await guarda(g, null);
-    if (await dbWrite(() => S.db.doc('partidas/' + id).delete(), 'Partida borrada')) { localDel('par', id); location.hash = '#master--galeria'; setTimeout(() => borraFotos(fotos), 500); }
+    if (await dbWrite(() => S.db.doc('partidas/' + id).delete(), 'Partida borrada')) { localDel('par', id); location.hash = '#master'; setTimeout(() => borraFotos(fotos), 500); }
   }));
   content.appendChild(h('header', { class: 'par-head' }, [tIn, dIn, h('div', { class: 'par-head-r' }, [field('Estado', eSel),
     h('small', { class: 'fh', text: autor ? 'La has preparado tú.' : 'La ha preparado ' + (p.autorN || 'otro máster') + ': puedes verla y cambiarla.' })]),

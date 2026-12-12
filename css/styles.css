@@ -881,7 +881,7 @@ table.mini .note { font-size: 14.5px; }
 .m-fold-btn[aria-expanded="false"]::after { transform: translateY(1px) rotate(-135deg); }
 .m-sec.folded .m-sec-h h2.m-h { margin-bottom: 0; }
 /* the session's gallery is for the table, not for paper */
-@media print { .m-gal { display: none !important; } }
+@media print { .m-gal, .par-sec { display: none !important; } }
 @media (max-width: 1100px) { .m-duo { grid-template-columns: minmax(0, 1fr); } }
 .hb-list { display: flex; flex-direction: column; gap: 10px; }
 .hb-rule { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1px solid var(--rule-2); border-radius: 6px; }
@@ -1494,8 +1494,6 @@ button.eq-cell:hover { border-color: var(--gold); }
 .gal-mas { position: relative; overflow: hidden; cursor: pointer; }
 .gal-mas input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 /* the games inside the session gallery (saga/partidas.js): cards, and each game with its parts */
-.par-sec { display: grid; gap: 8px; margin: 6px 0 22px; }
-.par-sec h3 { margin: 0; }
 .par-cards { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 12px; }
 .par-card { position: relative; display: grid; gap: 4px; align-content: start; height: 100%; padding: 0 0 12px; border: 1px solid var(--rule-2); border-radius: 12px;
   background: var(--card); color: inherit; text-decoration: none; overflow: hidden; font: inherit; text-align: left; cursor: pointer; }

@@ -14,6 +14,7 @@ import { cargarAstro, cargarIberia, cielo, coordsDe, coordsTxt, cuando, fechaErr
 import { contabilidadSec, visSec } from './saga/alianzahojas.js';
 import { seresSec } from './saga/nuevo.js';
 import { viewGaleria } from './saga/galeria.js';
+import { viewPartidas } from './saga/partidas.js';
 import { ritualesSec } from './saga/rituales.js';
 import { auraReferencia } from './saga/auras.js';
 import { masterTablas } from './saga/tablas.js';
@@ -69,12 +70,14 @@ function viewMaster(tab, sub) {
   if (cur === 'tribunales') { content.appendChild(masterTribunales()); return; }
   if (cur === 'formulas') { content.appendChild(masterFormulas()); return; }
   if (cur === 'tablas') { content.appendChild(masterTablas()); return; }
-  content.appendChild(h('p', { class: 'doc-blurb', text: 'La sesión de juego en una página: arriba, el aura de la escena (al aplicarla cambian los totales de lanzamiento de todas las fichas) y la fecha con su cielo; luego, la galería de la sesión, con las partidas y lo que ven los jugadores; y debajo, cualquier personaje con sus rasgos de personalidad, virtudes y defectos.' }));
+  content.appendChild(h('p', { class: 'doc-blurb', text: 'La sesión de juego en una página: arriba, las partidas; después, el aura de la escena (al aplicarla cambian los totales de lanzamiento de todas las fichas) y la fecha con su cielo; luego, la galería de la sesión, con lo que ven los jugadores; y debajo, cualquier personaje con sus rasgos de personalidad, virtudes y defectos.' }));
   content.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => window.print() }, 'Imprimir la pantalla'),
     canWrite() ? h('button', { type: 'button', class: 'btn ghost', onclick: () => openSesionConfianza() }, 'Puntos de Confianza de la sesión') : null]));
+  // the games, the first section (saga/partidas.js)
+  foldable(viewPartidas(content), 'partidas');
   // the scene's aura on the left, the day and its sky on the right; each folds away
   content.appendChild(h('div', { class: 'm-duo' }, [foldable(masterAura(), 'aura'), foldable(masterFecha(), 'fecha')]));
-  // the session's gallery: what the players see, the presentation and the games (saga/galeria.js)
+  // the session's gallery: what the players see and the presentation (saga/galeria.js)
   const galSec = h('section', { class: 'm-sec m-gal', 'aria-labelledby': 'm-gal-h' }, [h('h2', { class: 'm-h', id: 'm-gal-h', text: 'Galería de la sesión' })]);
   viewGaleria(galSec);
   content.appendChild(foldable(galSec, 'galeria'));

@@ -19,7 +19,7 @@ import { KEYP, S } from './state.js';
 import { confirmButton, dbWrite, field, inp, pjsSorted, shrinkImage, toast } from './core.js';
 import { canWrite } from './rules.js';
 import { writeEstado } from './seasons.js';
-import { notasDe, openNotas, viewPartida, viewPartidas } from './partidas.js';
+import { notasDe, openNotas, viewPartida } from './partidas.js';
 
 const IMG_MAX = 1280;
 const SUBIDAS = {};   // the photos just uploaded, until the saga's data brings them
@@ -165,7 +165,7 @@ async function subirFotos(files, x) {
 }
 
 /* ---------- the master's window */
-/* sub: a game's id (#master--galeria--{id}): that game; else the controls, the games' cards and what the gallery shows now */
+/* sub: a game's id (#master--galeria--{id}): that game; else the controls and what the gallery shows now (the games' cards, above it: master.js) */
 function viewGaleria(content, sub) {
   if (sub) { viewPartida(content, sub); return; }
   const g = galeria(), can = canWrite() && S.owner === true;
@@ -184,7 +184,6 @@ function viewGaleria(content, sub) {
   content.appendChild(h('section', { class: 'pres-sec' }, [h('h3', { text: 'Modo presentación' }),
     h('p', { class: 'fh', text: 'Una ventana aparte para la pantalla o la tele que ven los jugadores: a la derecha, siempre, los personajes de los jugadores de la partida; en el resto, lo que actives con los botones «Imagen» y «Nombre» de cada personaje, lugar, imagen o mapa dentro de la partida (o en la lista de abajo): la imagen, el nombre o las dos cosas. Se pone a pantalla completa con su botón, con la tecla F o con un doble clic.' }),
     presAcciones(), presJugadores()]));
-  viewPartidas(content);
   // add: one of the saga's characters, or someone (or somewhere) with a name and photos
   const pjs = pjsSorted(true).filter(p => !g.items.some(x => x.pj === p._id || x.pj === p.id));
   const pjSel = h('select', { 'aria-label': 'Personaje de la saga' }, [h('option', { value: '', text: 'Personaje de la saga…' })].concat(pjs.map(p => h('option', { value: p._id || p.id, text: p.nombre }))));
