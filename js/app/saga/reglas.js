@@ -1,14 +1,17 @@
 /* La pestaña «Reglas» de una partida (saga/partidas.js): el listado de todas las reglas de la web, por apartados, con un buscador
    (en los títulos y en el texto) y filtros. Salen de los documentos de las guías (data/ayudas.json), los capítulos de las Casas y la
-   magia no hermética (sus JSON: cada tema lleva a su página), las habilidades, las Ventajas y Trabas de alianza, el laboratorio y
-   las fórmulas de los libros. Lo que no tiene página propia se despliega aquí mismo. Los JSON se piden la primera vez que se abre;
+   magia no hermética (sus JSON: cada tema lleva a su página), las habilidades y las fórmulas de los libros. Solo lo que se usa en
+   la mesa: lo de entre partidas (FUERA) no sale. Lo que no tiene página propia se despliega aquí mismo. Los JSON se piden la primera vez que se abre;
    lo buscado, los filtros y lo desplegado se recuerdan al volver. */
 import { DATA, h, norm } from '../base.js';
 import { blockTexts, highlight } from '../search.js';
 import { enfoca } from '../views.js';
 
 const CATS = [['', 'Todas'], ['guias', 'Guías de juego'], ['casas', 'Casas de Hermes'], ['magia', 'Magia no hermética'],
-  ['hab', 'Habilidades'], ['alianza', 'Alianza y laboratorio'], ['formulas', 'Fórmulas']];
+  ['hab', 'Habilidades'], ['formulas', 'Fórmulas']];
+/* never used while playing: these guides (by document) and these topics of the formulas */
+const FUERA_GUIAS = ['guia-creacion-objetos', 'tiempos-creacion-objetos'];
+const FUERA_FORMULAS = ['laboratorio', 'estudio', 'envejecimiento'];
 /* [data/{file}.json and its page #{file}, its name in the list] */
 const CASAS = [['bonisagus', 'Casa Bonisagus'], ['guernicus', 'Casa Guernicus'], ['mercere', 'Casa Mercere'], ['tremere', 'Casa Tremere'],
   ['exmiscellanea', 'Casa Ex Miscellanea'], ['flambeau', 'Casa Flambeau'], ['jerbiton', 'Casa Jerbiton'], ['tytalus', 'Casa Tytalus'],
@@ -26,7 +29,7 @@ const pags = p => (p ? 'pp. ' + String(p).replace('-', '–') : '');
 /* ---------- the list: { cat, g (apartado), t, sub, href | formula | (inline) , txt: [] } */
 function guias() {
   const out = [];
-  DATA.docs.forEach(d => d.sheets.forEach(s => {
+  DATA.docs.filter(d => !FUERA_GUIAS.includes(d.id)).forEach(d => d.sheets.forEach(s => {
     const txt = [], claves = [];   // claves: each text's block, to open the page at it
     s.blocks.forEach(b => blockTexts(b, (k, t) => { if (t) { txt.push(t); claves.push(k); } }));
     out.push({ cat: 'guias', g: d.title, t: d.sheets.length > 1 ? s.title : d.title, sub: '', href: '#' + d.id + '--' + s.id, txt: txt, claves: claves });
@@ -37,13 +40,9 @@ const pide = f => fetch('data/' + f + '.json').then(r => { if (!r.ok) throw new 
 const FUENTES = CASAS.map(([f, g]) => () => pide(f).then(D => D.sec.map(s => ({ cat: 'casas', g: g, t: s.n, sub: pags(s.pags), href: '#' + f + '--' + s.id, txt: textos(s.bloques, []) }))))
   .concat(MAGIA.map(([f, pagina, g]) => () => pide(f).then(D => D.trad.map(s => ({ cat: 'magia', g: g, t: s.n, sub: pags(s.pags), href: '#' + pagina + '--' + s.id, txt: textos(s.bloques, []) })))),
     [() => pide('habilidades').then(D => D.hab.map(x => ({ cat: 'hab', g: 'Habilidades', t: x.n, sub: x.tipo || '', txt: String(x.desc || '').split(/\n+/).filter(Boolean) }))),
-      () => pide('alianza').then(D => D.vt.map(x => ({ cat: 'alianza', g: 'Alianza: Ventajas y Trabas', t: x.n, sub: [x.cat, x.tipo, x.valor !== x.tipo ? x.valor : '', x.p ? 'p. ' + x.p : ''].filter(Boolean).join(' · '),
-        txt: textos([x.r, x.req, x.t, x.nota], []) }))),
-      () => pide('laboratorio').then(D => D.vd.map(x => ({ cat: 'alianza', g: 'Laboratorio: Virtudes y Defectos', t: x.n, sub: [x.cat, x.clase, x.valor].filter(Boolean).join(' · '), txt: textos([x.txt], []) }))
-        .concat(D.distintivos.map(x => ({ cat: 'alianza', g: 'Laboratorio: Distintivos', t: x.n, sub: (x.de || []).join(', '), txt: textos([x.txt], []) })))),
       () => pide('formulas').then(D => {
         const nombres = Object.fromEntries(D.temas);
-        return D.f.map(x => ({ cat: 'formulas', g: 'Fórmulas: ' + (nombres[x.tema] || x.tema), t: x.n, sub: x.refs.map(r => r[0] + ' p. ' + (r[2] != null ? r[2] : r[1])).join(' · '), formula: x.f, txt: [x.f] }))
+        return D.f.filter(x => !FUERA_FORMULAS.includes(x.tema)).map(x => ({ cat: 'formulas', g: 'Fórmulas: ' + (nombres[x.tema] || x.tema), t: x.n, sub: x.refs.map(r => r[0] + ' p. ' + (r[2] != null ? r[2] : r[1])).join(' · '), formula: x.f, txt: [x.f] }))
           .sort((a, b) => a.g.localeCompare(b.g, 'es') || a.t.localeCompare(b.t, 'es'));
       })]);
 
