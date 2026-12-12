@@ -2444,5 +2444,5 @@ body.gate-on > .fx-fijo, body.pres-on .fx-fijo { display: none !important; }
 .nh-tab { display: inline-flex; align-items: center; gap: 8px; }
 .nh-head { display: flex; align-items: center; gap: 14px; margin: 18px 0 8px; }
 .nh-head h2, .nh-head p { margin: 0; }
-.nh-head .nh-emb svg, .nh-head .nh-emb img { width: 96px; height: 113px; }
-@media (max-width: 480px) { .nh-tab { padding-inline: 5px; gap: 4px; letter-spacing: 0; } .nh-head .nh-emb svg, .nh-head .nh-emb img { width: 72px; height: 85px; } }
+.nh-head .nh-emb svg, .nh-head .nh-emb img { width: 132px; height: 156px; }
+@media (max-width: 480px) { .nh-tab { padding-inline: 5px; gap: 4px; letter-spacing: 0; } .nh-head .nh-emb svg, .nh-head .nh-emb img { width: 96px; height: 113px; } }

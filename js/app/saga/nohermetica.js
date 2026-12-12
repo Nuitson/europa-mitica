@@ -24,7 +24,7 @@ const brazo = a => '<g transform="rotate(' + a + ' 20 21)" fill="' + ORO + '"><p
 const ESCUDOS = {
   provenza: ['la cruz occitana (o de Tolosa)', svg(pinta(FORMA, GULES) + [0, 90, 180, 270].map(brazo).join(''))],
   // drawn apart (img/escudo-iberia.svg): too much for a line of code
-  iberia: ['el pendón ajedrezado almohade sobre los cuarteles de Castilla, León, Aragón y Portugal, con Galicia en la punta', '<img src="img/escudo-iberia.svg" alt="">']
+  iberia: ['sobre el ajedrezado almohade, Castilla, León, Sobrarbe (la cruz sobre la carrasca, por Aragón), Portugal y Galicia, con las cadenas de Navarra por los lados', '<img src="img/escudo-iberia.svg" alt="">']
 };
 const escudo = k => h('span', { class: 'nh-emb', html: ESCUDOS[k] ? ESCUDOS[k][1] : '' });
 const tribTitulo = k => { const t = TRIBUNALES.find(x => x[0] === k), n = t ? t[1] : k; return 'Tribunal ' + (/^(el|los) /.test(n) ? n.replace(/^el /, 'del ').replace(/^los /, 'de los ') : 'de ' + n); };
