@@ -2440,9 +2440,9 @@ body.gate-on > .fx-fijo, body.pres-on .fx-fijo { display: none !important; }
 
 /* Magia no hermética (saga/nohermetica.js): a tab and a shield per Tribunal */
 .nh-emb { display: inline-flex; flex: none; }
-.nh-emb svg { width: 18px; height: 21px; }
+.nh-emb svg, .nh-emb img { width: 20px; height: 24px; }
 .nh-tab { display: inline-flex; align-items: center; gap: 8px; }
 .nh-head { display: flex; align-items: center; gap: 14px; margin: 18px 0 8px; }
 .nh-head h2, .nh-head p { margin: 0; }
-.nh-head .nh-emb svg { width: 52px; height: 61px; }
-@media (max-width: 480px) { .nh-tab { padding-inline: 6px; gap: 5px; letter-spacing: 0; } }
+.nh-head .nh-emb svg, .nh-head .nh-emb img { width: 96px; height: 113px; }
+@media (max-width: 480px) { .nh-tab { padding-inline: 5px; gap: 4px; letter-spacing: 0; } .nh-head .nh-emb svg, .nh-head .nh-emb img { width: 72px; height: 85px; } }
