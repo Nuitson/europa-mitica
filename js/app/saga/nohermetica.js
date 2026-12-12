@@ -8,6 +8,7 @@ import { TRIBUNALES } from '../tribunales.js';
 
 /* [Tribunal (tribunales.js), su página, el libro, el JSON con sus tradiciones, la ruta de cada pestaña] */
 const TRIBUNALES_NH = [
+  ['provenza', { t: 'Magia de Provenza', href: '#magiaprovenza', libro: '«Faith & Flame: The Provençal Tribunal» (en inglés; aquí, traducido), pp. 30-31 y 89-98', datos: 'data/provenza.json', tab: id => '#magiaprovenza--' + id }],
   ['iberia', { t: 'Magia de Iberia', href: '#tradiciones', libro: '«El Tribunal de Iberia», pp. 275-314', datos: 'data/tradiciones.json', tab: id => '#tradiciones--' + id }],
 ];
 const tribTitulo = k => { const t = TRIBUNALES.find(x => x[0] === k), n = t ? t[1] : k; return 'Tribunal ' + (/^(el|los) /.test(n) ? n.replace(/^el /, 'del ').replace(/^los /, 'de los ') : 'de ' + n); };
@@ -22,8 +23,8 @@ function viewNoHermetica() {
     const x = TRIBUNALES_NH.find(y => y[0] === k)[1];
     const botones = h('div', { class: 'cg-tools', role: 'group', 'aria-label': tribTitulo(k) }, [h('a', { class: 'btn', href: x.href }, x.t)]);
     page.append(h('h2', { class: 'm-h', text: tribTitulo(k) }), h('p', { class: 'fh', text: 'De ' + x.libro + '.' }), botones);
-    // a button for each tradition (not the places of power, which are on the Tribunal's page)
-    fetch(x.datos).then(r => r.json()).then(d => (d.trad || []).filter(t => t.id !== 'lugares').forEach(t => botones.appendChild(h('a', { class: 'btn ghost', href: x.tab(t.id) }, t.n)))).catch(() => {});
+    // a button for each tradition (not the places of power or the Tribunal's customs, which are on the Tribunal's page: «aparte»)
+    fetch(x.datos).then(r => r.json()).then(d => (d.trad || []).filter(t => t.id !== 'lugares' && !t.aparte).forEach(t => botones.appendChild(h('a', { class: 'btn ghost', href: x.tab(t.id) }, t.n)))).catch(() => {});
   });
 }
 

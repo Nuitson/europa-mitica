@@ -88,11 +88,11 @@ function bestiarioCard() {
     h('div', { class: 'dm', text: 'Una pestaña por reino' })]));
 }
 
-/* the magical traditions and places of power of «El Tribunal de Iberia» (saga/tradiciones.js) */
+/* the non-Hermetic traditions of the books, by Tribunal (saga/nohermetica.js) */
 function noHermeticaCard() {
   return h('a', { class: 'dcard', href: '#nohermetica' }, h('div', { class: 'in' }, [
     h('div', { class: 'dt1', text: 'Magia no hermética' }),
-    h('div', { class: 'db', text: 'Las tradiciones mágicas no herméticas de los libros, por Tribunal: en Iberia, los distaurnanja, los hechiceros astrales de Córdoba, los riadiines, los tiryāqi, los saḥirs y los yinn y los tempestiarios, con su texto, sus tablas y calculadoras de sus tiradas.' }),
+    h('div', { class: 'db', text: 'Las tradiciones mágicas no herméticas de los libros, por Tribunal: en Iberia, los distaurnanja, los hechiceros astrales de Córdoba, los riadiines, los tiryāqi, los saḥirs y los yinn y los tempestiarios; en Provenza, las sorginak y los cátaros gorgiásticos. Con su texto, sus tablas y calculadoras de sus tiradas.' }),
     h('div', { class: 'dm', text: 'Por Tribunal' })]));
 }
 

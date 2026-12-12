@@ -40,6 +40,8 @@ function bestiarioLi() {
 }
 /* the magical traditions and places of power of «El Tribunal de Iberia» (saga/tradiciones.js): a page too, #tradiciones (#tradiciones--<tradition>) */
 const abreTradiciones = k => import('./saga/tradiciones.js').then(m => m.viewTradiciones(k));
+/* the non-Hermetic traditions of «Faith & Flame: The Provençal Tribunal» (saga/magiaprovenza.js): a page too, #magiaprovenza (#magiaprovenza--<tradition>) */
+const abreMagiaProvenza = k => import('./saga/magiaprovenza.js').then(m => m.viewMagiaProvenza(k));
 const ESTRELLA = '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.6 4.4L14 6l-3.5 2.9L11.6 14 8 11.3 4.4 14l1.1-5.1L2 6l4.4-.6z"/></svg>';
 /* the House Bonisagus rules of «Casas de Hermes: Castas» (saga/bonisagus.js): a page too, #bonisagus (#bonisagus--<topic>) */
 const abreBonisagus = k => conCasa('Bonisagus', import('./saga/bonisagus.js').then(m => m.viewBonisagus(k)));
@@ -99,4 +101,4 @@ function renderTree() {
   root.appendChild(ul(DATA.tree.filter(n => !n.saga), []));
 }
 
-export { abreBestiario, abreBonisagus, abreCronologia, abreFlambeau, abreMisterios, abreBjornaer, abreCriamon, abreMerinita, abreVerditius, abreJerbiton, abreTytalus, abreExMiscellanea, abreAgencias, abreNoHermetica, abreOrden, abreGuernicus, abreMercere, abreTremere, abreTradiciones, foldLi, folderLabel, PATH, renderTree };
+export { abreBestiario, abreBonisagus, abreCronologia, abreFlambeau, abreMisterios, abreBjornaer, abreCriamon, abreMerinita, abreVerditius, abreJerbiton, abreTytalus, abreExMiscellanea, abreAgencias, abreNoHermetica, abreOrden, abreGuernicus, abreMercere, abreTremere, abreTradiciones, abreMagiaProvenza, foldLi, folderLabel, PATH, renderTree };
