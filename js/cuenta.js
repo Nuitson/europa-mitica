@@ -305,7 +305,7 @@ function crear(ctx) {
         guardaOcultos(SEC_CREA.every(([k]) => ocultos().includes(k)) ? [] : SEC_CREA.map(([k]) => k));
         pintaLista();
       } });
-      /* a saga you are master of: enter it, or delete it for ever after writing its name */
+      /* a saga you are master of: enter it, or delete it for ever after writing ELIMINAR */
       function filaSaga(x) {
         const sg = x.saga, fila = el('div', { class: 'crea-row' });
         const caja = el('div', { class: 'crea-del', hidden: true });
@@ -315,9 +315,9 @@ function crear(ctx) {
           api('resumenSaga', { token: ses.token, saga: sg.id }).then(r => {
             const docs = r.docs || {}, n = Object.values(docs).reduce((a, b) => a + b, 0), pj = docs.personajes || 0;
             const err = errBox();
-            const nom = campo('del-' + sg.id, 'text', { placeholder: sg.nombre, 'aria-label': 'Nombre de la saga' });
+            const nom = campo('del-' + sg.id, 'text', { placeholder: 'ELIMINAR', autocapitalize: 'characters' });
             const go = el('button', { type: 'button', class: 'gbtn danger', text: 'Eliminar para siempre', disabled: true });
-            nom.addEventListener('input', () => { go.disabled = nom.value.trim() !== sg.nombre.trim(); });
+            nom.addEventListener('input', () => { go.disabled = nom.value.trim() !== 'ELIMINAR'; });
             go.addEventListener('click', async () => {
               go.disabled = true; showErr(err, '');
               try {
@@ -334,7 +334,7 @@ function crear(ctx) {
               el('p', { class: 'gate-hint', text: 'Se borra todo lo que tiene: ' + pj + (pj === 1 ? ' personaje' : ' personajes') + ' y ' + (n - pj) + ' documentos más (estaciones, vis, tesorería, crónica, partidas…)' +
                 (r.hojas ? ', ' + r.hojas + (r.hojas === 1 ? ' hoja de cálculo' : ' hojas de cálculo') : '') + ' y la pertenencia de ' + r.miembros + (r.miembros === 1 ? ' persona' : ' personas') +
                 ' (sus cuentas no se borran). Si quieres conservar algo, entra antes y descarga una copia en la pantalla del máster.' }),
-              fld('del-' + sg.id, 'Para confirmar, escribe el nombre de la saga: ' + sg.nombre, nom), err,
+              fld('del-' + sg.id, 'Para confirmar, escribe ELIMINAR', nom), err,
               el('div', { class: 'gate-act' }, [go, el('button', { type: 'button', class: 'glink', text: 'Cancelar', onclick: () => { caja.hidden = true; borrar.hidden = false; } })]));
             nom.focus();
           }, e => { caja.replaceChildren(el('p', { class: 'gate-err', role: 'alert', text: e.message })); borrar.hidden = false; });
