@@ -59,7 +59,8 @@ function aBorrador(t) {
       t.decrepitud && t.decrepitud !== '0' ? 'Decrepitud: ' + t.decrepitud : '', t.equipo ? 'Equipo: ' + t.equipo : '', t.libro && t.carga ? 'Carga: ' + t.carga : '',
       t.notas ? (t.libro ? 'Notas para su personalización: ' : '') + t.notas : ''].filter(Boolean).join('\n'),
     personalidad: (t.pers || []).map(x => ({ n: x.n, v: x.v })),
-    creacion: { lengua: '', tierra: '', infancia: '', edadAprendizaje: 10, infAplicada: [], nativaAuto: false }
+    // made from a template: its childhood is already in its abilities, so it takes no childhood package (creation/editor.js)
+    creacion: { lengua: '', tierra: '', infancia: '', edadAprendizaje: 10, infAplicada: [], nativaAuto: false, plantilla: t.n }
   };
   // the book's figures already include what Grande, Enano or Sangre de Gigantes give; the sheet adds it again, so it is taken off here
   const ef = efectosDe(d);
@@ -90,6 +91,7 @@ function borradorDe(t) {
   if (!isObj(t.d)) return aBorrador(t);
   const d = clone(t.d), [ca] = curSeason();
   d.nombre = ''; d.jugador = ''; d.activo = true; d.nacimiento = ca - (Number(t.edad) || 25);
+  d.creacion = Object.assign({}, d.creacion, { plantilla: t.n });
   d.notas = ['Plantilla «' + t.n + '» de la saga.', d.notas || ''].filter(Boolean).join('\n');
   return d;
 }

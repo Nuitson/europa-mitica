@@ -153,6 +153,8 @@ function viewEditor(id, override, opts) {
     const tieIn = inp(cr.tierra, () => {}, { placeholder: 'Sobrarbe, Ribagorza, Jaca…', id: 'cr-tierra' });
     tieIn.addEventListener('change', () => { renameSlot(d, 'tierra', cr.tierra, tieIn.value.trim()); cr.tierra = tieIn.value.trim(); drawHab(); });
     const preSel = sel([['', '— Ninguno —']].concat(presets.map(p => [p.n, p.n + ' · ' + p.resumen])), cr.infancia, v => { applyPreset(d, v); drawHab(); }, { id: 'cr-infancia' });
+    // one made from a template already has its childhood in its abilities: no childhood package
+    if (cr.plantilla) { preSel.disabled = true; preSel.title = 'Hecho desde una plantilla: no lleva paquete de infancia'; }
     eaField = field('Edad al empezar el aprendizaje', inp(cr.edadAprendizaje, v => { cr.edadAprendizaje = parseInt(v, 10) || 10; syncAnio(); refresh(); }, { type: 'number', min: '5', max: '30', inputmode: 'numeric', id: 'cr-ea' }), 'Magos y aprendices; el aprendizaje dura 15 años.');
     eaField.hidden = !isMagic(CLASE[d.tipo]);
     // an apprentice: the year of the apprenticeship he is in; his px are those of the years completed, and his age follows
@@ -179,7 +181,7 @@ function viewEditor(id, override, opts) {
     syncAnio();
     f.appendChild(sec('Creación', [
       h('div', { class: 'fgrid' }, [field('Lengua materna', lenIn, 'Se empieza con ella a 5; sus 75 px van aparte.'), field('Tierra natal', tieIn, 'Su conocimiento de área.'),
-        field('Paquete de infancia', preSel, 'Los de tu Excel de creación: reparten la infancia (y la lengua materna).', 'w2'), eaField, anioField]),
+        field('Paquete de infancia', preSel, cr.plantilla ? 'Hecho desde la plantilla «' + cr.plantilla + '»: su infancia ya está en sus Habilidades, así que no lleva paquete de infancia.' : 'Los de tu Excel de creación: reparten la infancia (y la lengua materna).', 'w2'), eaField, anioField]),
       panel], 'cr'));
   }
   // portrait
