@@ -11,6 +11,7 @@
      está en otro ordenador. Mientras está abierta, la pantalla no se apaga (si el navegador lo permite). */
 import { h } from '../base.js';
 import { S } from './state.js';
+import { retratoPos } from './core.js';
 import { fotosDe, galeria, jugadoresPres } from './galeria.js';
 
 const RAPIDO = 4000;   // how often it reads the saga while open (the changes from this browser arrive at once)
@@ -48,17 +49,17 @@ function pinta() {
 
 // the players' characters, on the right
 function pintaLado(p) {
-  const L = jugadoresPres(p).map(pj => ({ id: pj._id, n: pj.nombre || '', src: pj.retrato && pj.retrato.id ? window.EM_WEB.blobUrl(pj.retrato.id) : null }));
+  const L = jugadoresPres(p).map(pj => ({ id: pj._id, n: pj.nombre || '', src: pj.retrato && pj.retrato.id ? window.EM_WEB.blobUrl(pj.retrato.id) : null, pos: retratoPos(pj) }));
   P.root.classList.toggle('sin-lado', !L.length);
-  const firma = JSON.stringify(L.map(x => [x.id, x.n, x.src ? x.src.length + x.src.slice(-40) : '']));
+  const firma = JSON.stringify(L.map(x => [x.id, x.n, x.src ? x.src.length + x.src.slice(-40) : '', x.pos]));
   if (firma === P.firmaLado) return;
   P.firmaLado = firma;
   const nuevos = new Map();
   const els = L.map(x => {
-    const f = x.n + '|' + (x.src ? x.src.length + x.src.slice(-40) : '');
+    const f = x.n + '|' + (x.src ? x.src.length + x.src.slice(-40) : '') + '|' + x.pos;
     const viejo = P.lados.get(x.id);
     if (viejo && viejo.f === f) { nuevos.set(x.id, viejo); return viejo.el; }
-    const el = h('li', { class: 'pr-pj entra' }, [x.src ? h('img', { src: x.src, alt: '' }) : h('span', { class: 'pr-pj-sin', 'aria-hidden': 'true', text: inicial(x.n) }), h('span', { class: 'pr-pj-n', text: x.n })]);
+    const el = h('li', { class: 'pr-pj entra' }, [x.src ? h('img', { src: x.src, alt: '', style: x.pos ? 'object-position:' + x.pos : null }) : h('span', { class: 'pr-pj-sin', 'aria-hidden': 'true', text: inicial(x.n) }), h('span', { class: 'pr-pj-n', text: x.n })]);
     yaEntro(el);
     nuevos.set(x.id, { el: el, f: f });
     return el;

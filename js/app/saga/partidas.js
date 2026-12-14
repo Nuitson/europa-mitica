@@ -18,7 +18,7 @@ import { h } from '../base.js';
 import { fechaError, MESES } from '../astro.js';
 import { zoomImg } from '../blocks.js';
 import { S } from './state.js';
-import { confirmButton, dbWrite, field, localDel, localPut, openModal, seasonPicker, stamp, toast } from './core.js';
+import { confirmButton, dbWrite, field, localDel, localPut, openModal, retratoPos, seasonPicker, stamp, toast } from './core.js';
 import { AURA_TIPOS, AURA_X, auraTxt, curSeason, newId, sagaAura, sname } from './rules.js';
 import { writeEstado } from './seasons.js';
 import { botonesPantalla, fotoSrc, galeria, guarda, nuevoId, presAcciones, subirFotos } from './galeria.js';
@@ -412,7 +412,7 @@ function seccion(id, p, k, titulo, una, can) {
     });
     // the portrait of its sheet goes first (it is changed in the sheet)
     const ret = retratoDe(e);
-    if (ret) propias.unshift(h('span', { class: 'gal-f' }, zoomImg(h('img', { src: ret, alt: 'Retrato de ' + e.n, loading: 'lazy' }), ret)));
+    if (ret) propias.unshift(h('span', { class: 'gal-f' }, zoomImg(h('img', { src: ret, alt: 'Retrato de ' + e.n, loading: 'lazy', style: retratoPos(S.pj[e.pj]) ? 'object-position:' + retratoPos(S.pj[e.pj]) : null }), ret)));
     const fotos = h('div', { class: 'par-fotos' }, propias.length ? propias : [h('span', { class: 'gal-sin', text: 'Sin fotos' })]);
     const nIn = h('input', { type: 'text', value: e.n, maxlength: '100', 'aria-label': 'Nombre', class: 'gal-n', disabled: can ? null : true });
     const sIn = h('input', { type: 'text', value: e.sub, maxlength: '140', 'aria-label': 'Quién es o qué es', placeholder: k === 'pnj' ? 'Quién es' : 'Qué es', class: 'gal-sub', disabled: can ? null : true });

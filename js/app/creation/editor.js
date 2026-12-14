@@ -203,12 +203,40 @@ function viewEditor(id, override, opts) {
   }
   // portrait
   const prev = h('div', { class: 'ret-prev' });
-  const drawPrev = () => { prev.innerHTML = ''; prev.appendChild(monogram(d, 'pj-portrait')); };
+  // the framing: drag the picture (or the two sliders) to choose which part of it shows; it is kept in retratoPos {x, y}
+  const posDe = () => (d.retratoPos && Number.isFinite(+d.retratoPos.x) ? { x: +d.retratoPos.x, y: +d.retratoPos.y } : { x: 50, y: 20 });
+  const rango = (label, k) => { const r = h('input', { type: 'range', min: '0', max: '100', step: '1', 'aria-label': label }); r.addEventListener('input', () => { const p = posDe(); p[k] = Number(r.value); ponPos(p); }); return r; };
+  const rx = rango('Encuadre horizontal del retrato', 'x'), ry = rango('Encuadre vertical del retrato', 'y');
+  const encuadre = h('div', { class: 'ret-encuadre' }, [h('span', { class: 'fl', text: 'Encuadre' }), h('label', { class: 'fh' }, ['Izquierda – derecha ', rx]), h('label', { class: 'fh' }, ['Arriba – abajo ', ry]),
+    h('button', { type: 'button', class: 'lnk', onclick: () => ponPos({ x: 50, y: 50 }) }, 'Centrar'),
+    h('span', { class: 'fh', text: 'También puedes arrastrar la foto.' })]);
+  function ponPos(p) {
+    d.retratoPos = { x: Math.max(0, Math.min(100, Math.round(p.x))), y: Math.max(0, Math.min(100, Math.round(p.y))) };
+    const img = prev.querySelector('img');
+    if (img) img.style.objectPosition = d.retratoPos.x + '% ' + d.retratoPos.y + '%';
+    rx.value = String(d.retratoPos.x); ry.value = String(d.retratoPos.y);
+    refresh();
+  }
+  // dragging moves the picture under the frame: dragging right shows more of its left side
+  let arrastre = null;
+  prev.addEventListener('pointerdown', ev => { if (!prev.querySelector('img')) return; ev.preventDefault(); arrastre = { x: ev.clientX, y: ev.clientY, p: posDe() }; prev.setPointerCapture(ev.pointerId); });
+  prev.addEventListener('pointermove', ev => {
+    if (!arrastre) return;
+    const r = prev.getBoundingClientRect();
+    ponPos({ x: arrastre.p.x - (ev.clientX - arrastre.x) / Math.max(1, r.width) * 100, y: arrastre.p.y - (ev.clientY - arrastre.y) / Math.max(1, r.height) * 100 });
+  });
+  ['pointerup', 'pointercancel'].forEach(t => prev.addEventListener(t, () => { arrastre = null; }));
+  const drawPrev = () => {
+    prev.innerHTML = ''; prev.appendChild(monogram(d, 'pj-portrait'));
+    const hay = !!prev.querySelector('img');
+    prev.classList.toggle('ret-mueve', hay); encuadre.hidden = !hay;
+    const p = posDe(); rx.value = String(p.x); ry.value = String(p.y);
+  };
   drawPrev();
-  const retKids = [prev];
+  const retKids = [prev, encuadre];
   if (S.assets) {
     const fi = h('input', { type: 'file', accept: 'image/*', id: 'pj-retrato' });
-    const rm = h('button', { type: 'button', class: 'lnk', hidden: !(d.retrato || d.retratoStatic), onclick: () => { delete d.retrato; delete d.retratoStatic; delete d._retUrl; rm.hidden = true; drawPrev(); refresh(); } }, 'Quitar retrato');
+    const rm = h('button', { type: 'button', class: 'lnk', hidden: !(d.retrato || d.retratoStatic), onclick: () => { delete d.retrato; delete d.retratoStatic; delete d._retUrl; delete d.retratoPos; rm.hidden = true; drawPrev(); refresh(); } }, 'Quitar retrato');
     fi.addEventListener('change', async () => {
       const file = fi.files && fi.files[0];
       if (!file) return;
@@ -218,7 +246,7 @@ function viewEditor(id, override, opts) {
       try {
         let r;
         try { r = await up(); } catch (e) { if (e && e.code === 'store_unavailable') r = await up(); else throw e; }
-        d.retrato = { id: r.id }; d._retUrl = r.url; delete d.retratoStatic; rm.hidden = false; drawPrev(); refresh();
+        d.retrato = { id: r.id }; d._retUrl = r.url; delete d.retratoStatic; delete d.retratoPos; rm.hidden = false; drawPrev(); refresh();
         toast('Retrato subido. Guarda la ficha para conservarlo.');
       } catch (e) { toast(e && (e.code === 'unsupported_type' || e.code === 'invalid_request') ? 'Ese formato de imagen no se admite; prueba con JPG o PNG.' : 'No se ha podido subir la imagen.'); }
       fi.value = '';

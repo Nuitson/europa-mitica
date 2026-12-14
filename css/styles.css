@@ -675,6 +675,12 @@ table.mini .note { font-size: 14.5px; }
 .fgrid.chars-in { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 760px; }
 .ret-row { display: flex; flex-wrap: wrap; gap: 16px 22px; align-items: center; }
 .ret-ctl { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.ret-mueve { cursor: grab; touch-action: none; user-select: none; }
+.ret-mueve:active { cursor: grabbing; }
+.ret-mueve img { pointer-events: none; }
+.ret-encuadre { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.ret-encuadre label { display: flex; align-items: center; gap: 6px; }
+.ret-encuadre input[type=range] { width: 120px; }
 .rowlist { display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
 .rowlist > .lnk { align-self: flex-start; margin-top: 2px; }
 .lrow { display: grid; gap: 8px; align-items: center; }
