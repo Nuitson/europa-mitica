@@ -41,7 +41,7 @@ function partidaDe(x) {
     ver: Array.isArray(x.ver) ? x.ver.map(String) : [], resumen: txt(x.resumen), notas: txt(x.notas), cro: txt(x.cro), creado: x.creado || 0, actualizado: x.actualizado || 0 };
   SECC.forEach(([k]) => { o[k] = (Array.isArray(x[k]) ? x[k] : []).filter(e => e && e.id).map(e => Object.assign({ id: e.id, n: txt(e.n) || 'Sin nombre', sub: txt(e.sub), d: txt(e.d),
     fotos: (e.fotos || []).filter(f => f && f.id).map(f => ({ id: f.id })) }, k === 'pnj' && txt(e.pj) ? { pj: txt(e.pj) } : {},
-    k === 'lugares' && AURA_X[e.tipo] ? { tipo: e.tipo, nivel: nivelDe(e.nivel) } : {})); });
+    k === 'lugares' && AURA_X[e.tipo] ? { tipo: e.tipo, nivel: nivelDe(e.nivel) } : {}, k === 'lugares' && txt(e.lug) ? { lug: txt(e.lug) } : {})); });
   o.escenas = (Array.isArray(x.escenas) ? x.escenas : []).filter(e => e && e.id).map(e => ({ id: e.id, t: txt(e.t) || 'Sin título', texto: txt(e.texto),
     refs: (Array.isArray(e.refs) ? e.refs : []).filter(r => r && r.k && r.id).map(r => ({ k: r.k, id: r.id })), fecha: e.fecha || null }));
   if (x.fecha && x.fecha.y) o.fecha = { y: x.fecha.y, m: x.fecha.m, d: x.fecha.d };
@@ -58,19 +58,36 @@ const mia = p => !p.autor || p.autor === S.uid;
 // its picture on the card: the first image, else the first photo of anything
 const portada = p => { for (const k of ['imagenes', 'lugares', 'pnj', 'mapas']) for (const e of p[k]) if (e.fotos[0]) return fotoSrc(e.fotos[0].id); return null; };
 async function guardaPar(id, p, msg, nueva) {
+  // every place of the game is kept among the saga's places too (lugares/{lug}), to use it again in another game
+  (p.lugares || []).forEach(e => { if (!e.lug) e.lug = newId('lugar ' + e.n); });
   const o = Object.assign({}, p);
   delete o._id;
   const datos = stamp(o, !!nueva);
   if (!nueva && S.par[id] && S.par[id].creado) datos.creado = S.par[id].creado;
   const ok = await dbWrite(() => S.db.doc('partidas/' + id).set(datos), msg);
-  if (ok) { localPut('par', id, datos); sincroniza(id, datos); }
+  if (ok) { localPut('par', id, datos); sincroniza(id, datos); guardaLugares(datos.lugares); }
   return ok;
 }
+
+/* ---------- the saga's places (lugares/{id}): what a game's place is, without the game. They are kept up to date with the game's
+   copy, and a new game takes one of them from «Un lugar guardado» */
+const lugarDe = e => Object.assign({ n: txt(e.n) || 'Sin nombre', sub: txt(e.sub), d: txt(e.d), fotos: (e.fotos || []).filter(f => f && f.id).map(f => ({ id: f.id })) },
+  AURA_X[e.tipo] ? { tipo: e.tipo, nivel: nivelDe(e.nivel) } : {});
+const mismoLugar = (a, b) => !!a && !!b && JSON.stringify(lugarDe(a)) === JSON.stringify(lugarDe(b));
+function guardaLugares(lugares) {
+  const ops = (lugares || []).filter(e => e.lug && !mismoLugar(e, S.lug && S.lug[e.lug])).map(e => [e.lug, stamp(lugarDe(e), !(S.lug && S.lug[e.lug]))]);
+  if (!ops.length) return;
+  dbWrite(() => { const b = S.db.batch(); ops.forEach(([lid, d]) => b.set('lugares/' + lid, d)); return b.commit(); }, null)
+    .then(ok => { if (ok) ops.forEach(([lid, d]) => localPut('lug', lid, d)); });
+}
+const lugaresGuardados = () => Object.entries(S.lug || {}).filter(([, x]) => x && x.n).map(([lid, x]) => Object.assign({ _id: lid }, x))
+  .sort((a, b) => String(a.n).localeCompare(String(b.n), 'es'));
 // a photo nothing else uses (another part, the gallery, the chronicle, a portrait) goes away with it
 function fotoUsada(fid) {
   if (galeria().items.some(x => (x.fotos || []).some(f => f.id === fid))) return true;
   if (Object.values(S.cro || {}).some(c => c && c.img && c.img.id === fid)) return true;
   if (Object.values(S.pj || {}).some(p => p && p.retrato && p.retrato.id === fid)) return true;
+  if (Object.values(S.lug || {}).some(x => x && (x.fotos || []).some(f => f && f.id === fid))) return true;
   return Object.values(S.par || {}).some(x => SECC.some(([k]) => (Array.isArray(x[k]) ? x[k] : []).some(e => (e.fotos || []).some(f => f && f.id === fid))));
 }
 const borraFotos = fotos => fotos.forEach(f => { if (!fotoUsada(f.id)) dbWrite(() => S.db.doc(f.id).delete(), null); });
@@ -330,6 +347,32 @@ function permisos(id, p) {
   }, () => box.replaceChildren(h('p', { class: 'note', text: 'No se han podido cargar los miembros.' })));
   return sec;
 }
+/* the saga's places kept from other games: one goes into this game as it was left (name, notes, photos, aura); «Olvidar» takes it
+   out of the list (the games that have it keep it) */
+function guardados(id, p) {
+  const ya = new Set(p.lugares.map(e => e.lug).filter(Boolean));
+  const L = lugaresGuardados().filter(x => !ya.has(x._id));
+  if (!L.length) return h('p', { class: 'fh', text: ya.size ? 'Los lugares que añadas se guardan en la saga para usarlos en otras partidas.' : 'Cada lugar que añadas se guarda en la saga: en otra partida lo eliges en «Un lugar guardado».' });
+  const opt = x => h('option', { value: x._id, text: x.n + (x.sub ? ' · ' + x.sub : '') + (AURA_X[x.tipo] ? ' · aura ' + auraTxt(x.tipo, x.nivel) : '') });
+  const lSel = h('select', { 'aria-label': 'Un lugar guardado' }, [h('option', { value: '', text: 'Un lugar guardado…' })].concat(L.map(opt)));
+  const elegido = () => lSel.value && S.lug[lSel.value];
+  const add = h('button', { type: 'button', class: 'btn ghost', onclick: async () => {
+    const x = elegido();
+    if (!x) { lSel.focus(); return; }
+    add.disabled = true;
+    p.lugares.push(Object.assign({ id: nuevoId(), lug: lSel.value }, lugarDe(x)));
+    if (!(await guardaPar(id, p, x.n + ' añadido'))) add.disabled = false;
+  } }, 'Añadirlo');
+  const olvidar = confirmButton('Olvidar', 'Pulsa otra vez para olvidarlo', async () => {
+    const lid = lSel.value, x = elegido();
+    if (!x) { lSel.focus(); return; }
+    if (await dbWrite(() => S.db.doc('lugares/' + lid).delete(), x.n + ': ya no está entre los lugares guardados')) {
+      localDel('lug', lid);
+      setTimeout(() => borraFotos(x.fotos || []), 500);
+    }
+  });
+  return h('div', { class: 'gal-row par-guardados' }, [field('Lugares de otras partidas', lSel), add, olvidar]);
+}
 /* a PNJ of the game with only its name (or whose sheet is gone): a sheet for it, blank, from a template or one the saga has */
 function darFicha(id, p, e) {
   const usados = new Set(p.pnj.map(x => x.pj).filter(Boolean));
@@ -455,6 +498,7 @@ function seccion(id, p, k, titulo, una, can) {
       if (!(await guardaPar(id, p, nn + ' añadido'))) add.disabled = false;
     } }, 'Añadir');
     sec.appendChild(h('div', { class: 'gal-row par-add' }, [n, s].concat(rNew ? [field('Reino del aura', rNew), field('Nivel', nNew)] : [], [f, add])));
+    if (k === 'lugares') sec.appendChild(guardados(id, p));
   } else if (!L.length) sec.appendChild(h('p', { class: 'note', text: 'Nada todavía.' }));
   return sec;
 }
