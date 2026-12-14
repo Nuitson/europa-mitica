@@ -33,6 +33,9 @@ function loadDraft() {
 function draftHasContent(d) {
   return !!(String(d.nombre || '').trim() || (d.hab || []).length || (d.defectos || []).some(x => String(x.n || '').trim()) || (d.virtudes || []).some(x => String(x.n || '').trim() && vdFx(x, 'virtud') !== 'don') || (d.hechizos || []).length || String(d.concepto || '').trim());
 }
+// a noble virtue or flaw (Noble Menor, Noble Hacendado, Gran Noble, Caballero, Bastardo, in any gender): it has a noble house
+const NOBLE_RE = /^(noble-menor|noble-hacendad|gran-noble|caballer|bastard)/;
+const esNoble = d => (d.virtudes || []).concat(d.defectos || []).some(x => NOBLE_RE.test(tkey(x.n || '')));
 const cleanVd = l => (l || []).filter(x => x && String(x.n || '').trim()).map(x => { const o = Object.assign({}, x); delete o._otra; o.n = String(o.n).trim(); if (!String(o.obj || '').trim()) delete o.obj; if (!String(o.obj2 || '').trim()) delete o.obj2; if (!(o.sinOtorgar || []).length) delete o.sinOtorgar; if (!String(o.detalle || '').trim()) delete o.detalle; else o.detalle = String(o.detalle).trim(); if (!o.por) { delete o.por; delete o.og; } return o; });
 /* opts.pnj: a new non-player character, from the PNJ section (it starts blank, saved as pnj and unpublished). A new one comes from the
    window of «Nuevo personaje» / «Nuevo PNJ» (saga/nuevo.js) with its type; reached without it (a link), that window opens first */
@@ -101,7 +104,7 @@ function viewEditor(id, override, opts) {
   const sec = (t, kids, key) => { const m = key ? h('span', { class: 'sec-meta', id: 'sm-' + key }) : null; if (m) meta[key] = m; return h('section', { class: 'fs', id: key ? 'fs-' + key : null }, [h('h3', null, [document.createTextNode(t), m])].concat(kids)); };
   // datos
   const casaDl = datalist('dl-casas', CASAS);
-  let artSec = null, eaField = null, anioField = null, syncAnio = () => {};
+  let artSec = null, eaField = null, anioField = null, syncAnio = () => {}, syncCasa = () => {};
   const ageNote = h('span', { class: 'fh' });
   const drawAge = () => { const a = ageOf(d); ageNote.textContent = a != null ? a + ' años en ' + ca : ''; };
   drawAge();
@@ -126,6 +129,20 @@ function viewEditor(id, override, opts) {
   };
   linSel.addEventListener('change', () => { d.linaje = linSel.value; ensureHouse(d); drawLin(); drawVd(); drawHab(); });
   drawLin();
+  // the House: a magus's or an apprentice's Hermetic House; a companion or a grog has none, unless a noble virtue or flaw
+  // (Noble Menor, Noble Hacendado, Gran Noble, Caballero, Bastardo): then it is the noble house he belongs to
+  const casaIn = inp(d.casa, v => { d.casa = v; const ch = ensureHouse(d); drawLin(); if (ch) { drawVd(); drawHab(); } }, { list: casaDl, autocomplete: 'off', id: 'pj-casa' });
+  const casaFld = field('Casa', casaIn, 'Un mago recibe gratis la virtud de su casa.');
+  syncCasa = () => {
+    const herm = ['Magus', 'Aprendiz'].includes(d.tipo), noble = !herm && esNoble(d);
+    casaFld.hidden = !herm && !noble;
+    const fl = casaFld.querySelector('.fl'), fh = casaFld.querySelector('.fh');
+    if (fl) fl.textContent = herm ? 'Casa' : 'Casa nobiliaria';
+    if (fh) fh.textContent = herm ? 'Un mago recibe gratis la virtud de su casa.' : 'Su linaje o casa noble, por su virtud o defecto de nobleza.';
+    if (herm) casaIn.setAttribute('list', 'dl-casas'); else casaIn.removeAttribute('list');
+    casaIn.placeholder = herm ? '' : 'Los Abarca, la casa de Urgel…';
+  };
+  syncCasa();
   // «Alianzas», pág. 58: a grog of the covenant that any player may take (Personajes de Reserva, ArM5 pág. 320)
   const resFld = field('De reserva', h('span', { class: 'chk' }, [h('input', { type: 'checkbox', id: 'pj-reserva', checked: d.reserva ? true : null, onchange: ev => { if (ev.target.checked) d.reserva = true; else delete d.reserva; } }), h('span', { text: 'Grog de reserva: lo puede llevar cualquier jugador' })]), 'Personajes de Reserva (ArM5, pág. 320; «Alianzas», pág. 58). «Jugador» queda como quien suele llevarlo.');
   resFld.title = TXT_RESERVA;
@@ -133,10 +150,10 @@ function viewEditor(id, override, opts) {
   f.appendChild(sec('Datos', [h('div', { class: 'fgrid' }, [
     field('Nombre', inp(d.nombre, v => { d.nombre = v; }, { required: true, placeholder: 'Nombre ex Casa', id: 'pj-nombre', autocomplete: 'off' }), null, 'w2'),
     field('Epíteto o apodo', inp(d.sub, v => { d.sub = v; }, { placeholder: 'fili de…' })),
-    field('Tipo', sel(TIPOS, d.tipo, v => { d.tipo = v; resFld.hidden = v !== 'Grog'; ensureGift(d); syncAnio(); drawLin(); drawVd(); drawHab(); if (artSec) artSec.hidden = !showArts(); if (eaField) eaField.hidden = !isMagic(CLASE[d.tipo]); }, { id: 'pj-tipo' })),
+    field('Tipo', sel(TIPOS, d.tipo, v => { d.tipo = v; resFld.hidden = v !== 'Grog'; syncCasa(); ensureGift(d); syncAnio(); drawLin(); drawVd(); drawHab(); if (artSec) artSec.hidden = !showArts(); if (eaField) eaField.hidden = !isMagic(CLASE[d.tipo]); }, { id: 'pj-tipo' })),
     // the gender of the names of the virtues and flaws on the sheet: «Compasivo», «Compasiva», «Compasive»
     field('Género', sel(GENERO, d.genero || 'm', v => { d.genero = v; drawVd(); }, { id: 'pj-genero' }), 'Para los nombres de virtudes y defectos; el neutro, en -e.'),
-    field('Casa', inp(d.casa, v => { d.casa = v; const ch = ensureHouse(d); drawLin(); if (ch) { drawVd(); drawHab(); } }, { list: casaDl, autocomplete: 'off' }), 'Un mago recibe gratis la virtud de su casa.'),
+    casaFld,
     linFld,
     field('Jugador', inp(d.jugador, v => { d.jugador = v; })),
     resFld,
@@ -808,6 +825,7 @@ function viewEditor(id, override, opts) {
   function refresh() { clearTimeout(rt); rt = setTimeout(doRefresh, 90); }
   function doRefresh() {
     if (!f.isConnected) return;
+    syncCasa();
     if (!orig && !esPnj) { try { const o = clone(d); delete o._retUrl; store(DRAFT_KEY, JSON.stringify(o)); } catch (e) { /* storage unavailable */ } }
     if (!showRules) return;
     const r = creationCheck(d);
