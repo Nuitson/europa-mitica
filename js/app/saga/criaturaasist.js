@@ -19,7 +19,7 @@ import { allSeen, field, inp, sagaCrumbs, sel, statusNote, toast } from './core.
 import { canWrite, sgn } from './rules.js';
 import { DRAFT_KEY } from '../creation/rules.js';
 import { ARMAS_NOMBRES, ataqueNatural, EJEMPLOS_TAMANO } from './bestiarioregla.js';
-import { datosDe, guardaCriatura, heridasTxt, openCriatura } from './criaturas.js';
+import { datosDe, guardaCriatura, heridasTxt, openCriatura, trasCrear } from './criaturas.js';
 import * as R from './criaturaregla.js';
 import { CUALIDADES_M, ESTATUS_M, PODERES_HAB_M, TIPOS_M } from './criaturadatos.js';
 import { LISTAS_F, nuevaF, PAPELES_F } from './criaturareglaf.js';
@@ -425,7 +425,7 @@ function viewCreacion(reino, o) {
     save.disabled = false;
     if (!pid) return;
     if (conBorrador) store(clave, null);
-    location.hash = '#pj--' + pid;
+    location.hash = orig ? '#pj--' + pid : trasCrear(pid);
   });
   page.appendChild(form);
   document.title = titulo + ' — Europa Mítica';

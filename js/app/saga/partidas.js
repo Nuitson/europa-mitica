@@ -107,18 +107,26 @@ function sincroniza(pid, p) {
 /* ---------- a PNJ made for a game: «Crear un PNJ» and «Elegir una plantilla» leave the game in this tab and open the PNJ
    editor (#pnj-nuevo), which puts the new sheet in the game when it is saved (creation/editor.js). It lasts a few hours */
 const PNJ_PAR = 'em-pnj-partida';
-function pnjParaPartida(pid) { try { sessionStorage.setItem(PNJ_PAR, JSON.stringify({ id: pid, t: Date.now() })); } catch (e) { /* then a PNJ of the saga, without the game */ } }
+/* ref, n: the game's PNJ that had only its name, and gets its sheet now (it keeps its name, its photos and its notes) */
+function pnjParaPartida(pid, ref, n) { try { sessionStorage.setItem(PNJ_PAR, JSON.stringify(Object.assign({ id: pid, t: Date.now() }, ref ? { ref: ref, n: n || '' } : {}))); } catch (e) { /* then a PNJ of the saga, without the game */ } }
 function olvidaPnjPartida() { try { sessionStorage.removeItem(PNJ_PAR); } catch (e) { /* nothing kept */ } }
-function partidaDelPnj() {
-  try { const o = JSON.parse(sessionStorage.getItem(PNJ_PAR) || 'null'); return o && o.id && S.par && S.par[o.id] && Date.now() - o.t < 6 * 3600e3 ? o.id : null; } catch (e) { return null; }
+function pnjPendiente() {
+  try { const o = JSON.parse(sessionStorage.getItem(PNJ_PAR) || 'null'); return o && o.id && S.par && S.par[o.id] && Date.now() - o.t < 6 * 3600e3 ? o : null; } catch (e) { return null; }
 }
-/* the PNJ just created (personajes/{pjId}) into the game's «Personajes no jugadores» */
-async function pnjEnPartida(pid, pjId, pj) {
+function partidaDelPnj() { const o = pnjPendiente(); return o ? o.id : null; }
+// the name of the game's PNJ that gets its sheet (the editor writes it in, also over a template)
+function nombreDelPnj() { const o = pnjPendiente(); return o && o.ref ? o.n || '' : ''; }
+/* the PNJ just created (personajes/{pjId}) into the game's «Personajes no jugadores»; suya: it was asked for from the game, and if it
+   was for one the game had by its name, it becomes that one's sheet */
+async function pnjEnPartida(pid, pjId, pj, suya) {
+  const o = suya ? pnjPendiente() : null, ref = o && o.id === pid ? o.ref : null;
   olvidaPnjPartida();
   if (!S.par || !S.par[pid]) return false;
   const p = partidaDe(S.par[pid]);
-  if (!p.pnj.some(e => e.pj === pjId)) p.pnj.push({ id: nuevoId(), n: txt(pj.nombre) || 'Sin nombre', sub: txt(pj.concepto) || txt(pj.tipo), d: '', fotos: [], pj: pjId });
-  return guardaPar(pid, p, (txt(pj.nombre) || 'El PNJ') + ' en la partida «' + p.n + '»');
+  const suyo = ref && p.pnj.find(e => e.id === ref && !e.pj);
+  if (suyo) { suyo.pj = pjId; if (!suyo.sub) suyo.sub = txt(pj.concepto) || txt(pj.tipo); }
+  else if (!p.pnj.some(e => e.pj === pjId)) p.pnj.push({ id: nuevoId(), n: txt(pj.nombre) || 'Sin nombre', sub: txt(pj.concepto) || txt(pj.tipo), d: '', fotos: [], pj: pjId });
+  return guardaPar(pid, p, (txt(pj.nombre) || 'El PNJ') + (suyo ? ' ya tiene ficha en' : ' en') + ' la partida «' + p.n + '»');
 }
 
 /* ---------- «Añadir a partida» (the Bestiary): a window with the games in preparation; mete(pid) puts the character in the
@@ -322,6 +330,29 @@ function permisos(id, p) {
   }, () => box.replaceChildren(h('p', { class: 'note', text: 'No se han podido cargar los miembros.' })));
   return sec;
 }
+/* a PNJ of the game with only its name (or whose sheet is gone): a sheet for it, blank, from a template or one the saga has */
+function darFicha(id, p, e) {
+  const usados = new Set(p.pnj.map(x => x.pj).filter(Boolean));
+  const otros = Object.keys(S.pj || {}).filter(pj => S.pj[pj] && (S.pj[pj].pnj || S.pj[pj].tipo === 'Criatura') && !usados.has(pj))
+    .sort((a, b) => String(S.pj[a].nombre || '').localeCompare(String(S.pj[b].nombre || ''), 'es'));
+  const fila = [h('span', { class: 'fl', text: 'Darle ficha' }),
+    h('button', { type: 'button', class: 'btn ghost', onclick: () => { pnjParaPartida(id, e.id, e.n); location.hash = '#pnj-nuevo'; } }, 'Crear su ficha'),
+    h('button', { type: 'button', class: 'btn ghost', onclick: () => import('./plantillas.js').then(m => m.openPlantillas({ destino: '#pnj-nuevo', alElegir: () => pnjParaPartida(id, e.id, e.n) })) }, 'Desde una plantilla')];
+  if (otros.length) {
+    const pSel = h('select', { 'aria-label': 'Un PNJ de la saga para ' + e.n }, [h('option', { value: '', text: 'O uno de la saga…' })]
+      .concat(otros.map(pj => h('option', { value: pj, text: (S.pj[pj].nombre || 'Sin nombre') + (S.pj[pj].tipo ? ' · ' + S.pj[pj].tipo : '') }))));
+    pSel.addEventListener('change', async () => {
+      const pj = S.pj[pSel.value];
+      if (!pj) return;
+      pSel.disabled = true;
+      e.pj = pSel.value;
+      if (!e.sub) e.sub = txt(pj.concepto) || txt(pj.tipo);
+      if (!(await guardaPar(id, p, e.n + ': su ficha es la de ' + (txt(pj.nombre) || 'ese PNJ')))) { delete e.pj; pSel.disabled = false; }
+    });
+    fila.push(pSel);
+  }
+  return h('div', { class: 'gal-row par-darficha' }, fila);
+}
 function seccion(id, p, k, titulo, una, can) {
   const L = p[k];
   const sec = h('section', { class: 'par-parte', 'aria-labelledby': 'par-' + k }, [h('h3', { id: 'par-' + k, text: titulo + (L.length ? ' · ' + L.length : '') })]);
@@ -370,6 +401,7 @@ function seccion(id, p, k, titulo, una, can) {
     if (porRellenar(p, k, e)) fotos.appendChild(h('small', { class: 'badge-cur esc-falta', text: 'Por rellenar' }));
     ul.appendChild(h('li', { class: 'par-ent' + (gal ? ' visible' : '') + (pantalla ? ' en-pantalla' : '') + (aqui ? ' aqui' : '') }, [fotos, h('div', { class: 'gal-b' }, [nIn, sIn, dIn,
       e.pj ? (S.pj[e.pj] ? h('a', { class: 'lnk par-ficha', href: '#pj--' + e.pj, text: 'Ver su ficha' }) : h('small', { class: 'fh', text: 'Su ficha ya no está en la saga.' })) : null,
+      k === 'pnj' && can && (!e.pj || !S.pj[e.pj]) ? darFicha(id, p, e) : null,
       aura,
       can ? botonesPantalla(enGal, { par: id, ref: e.id, n: e.n, sub: e.sub, fotos: e.fotos, pj: e.pj }) : null,
       can ? h('div', { class: 'gal-ctl' }, [
@@ -463,4 +495,4 @@ function openTerminar(id) {
   });
 }
 
-export { elegirPartida, fotoUsada, notasDe, olvidaPnjPartida, openNotas, partidaDelPnj, pnjEnPartida, viewPartida, viewPartidas };
+export { elegirPartida, fotoUsada, nombreDelPnj, notasDe, olvidaPnjPartida, openNotas, partidaDelPnj, pnjEnPartida, viewPartida, viewPartidas };

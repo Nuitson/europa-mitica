@@ -90,7 +90,10 @@ function viewEditor(id, override, opts) {
   if (!orig && esPnj) import('../saga/partidas.js').then(m => {
     const par = m.partidaDelPnj();
     if (!par || !f.isConnected) return;
-    const nota = h('p', { class: 'note' }, ['Al guardarlo, entra en «Personajes no jugadores» de la partida «' + (S.par[par].n || 'Sin título') + '». ',
+    // the sheet of a PNJ the game already had by its name: that name goes in (also over a template's empty one)
+    const suNombre = m.nombreDelPnj();
+    if (suNombre && !String(d.nombre || '').trim()) { d.nombre = suNombre; const ni = f.querySelector('#pj-nombre'); if (ni) ni.value = suNombre; }
+    const nota = h('p', { class: 'note' }, [(suNombre ? 'Es la ficha de «' + suNombre + '»: al guardarla, queda unida a él' : 'Al guardarlo, entra') + ' en «Personajes no jugadores» de la partida «' + (S.par[par].n || 'Sin título') + '». ',
       h('button', { type: 'button', class: 'lnk', onclick: () => { m.olvidaPnjPartida(); nota.remove(); } }, 'No añadirlo a la partida')]);
     f.before(nota);
   });
@@ -873,7 +876,7 @@ function viewEditor(id, override, opts) {
       // a PNJ asked for from a game goes into it, and the master goes back to the game (saga/partidas.js)
       if (!orig && esPnj) {
         const m = await import('../saga/partidas.js'), par = m.partidaDelPnj();
-        if (par && await m.pnjEnPartida(par, pid, out)) { location.hash = '#master--galeria--' + par; return; }
+        if (par && await m.pnjEnPartida(par, pid, out, true)) { location.hash = '#master--galeria--' + par; return; }
       }
       location.hash = '#pj--' + pid;
     }

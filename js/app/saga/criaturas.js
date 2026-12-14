@@ -327,7 +327,7 @@ function openCriatura(id, base, opts) {
     if (!String(d.nombre || '').trim()) { toast('Ponle un nombre.'); return; }
     save.disabled = true;
     const pid = await guardaCriatura(id, d, c, opts);
-    if (pid) { close(); if (!id) location.hash = '#pj--' + pid; } else save.disabled = false;
+    if (pid) { close(); if (!id) location.hash = trasCrear(pid); } else save.disabled = false;
   });
   const close = openModal(id ? 'Editar criatura' : opts.pnj ? 'Nuevo PNJ: ' + (opts.ser === 'animal' ? 'animal' : 'criatura') : opts.ser === 'animal' ? 'Nuevo animal' : 'Nueva criatura', body, [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
   const card = document.querySelector('.modal-card'); if (card) card.classList.add('env-card');
@@ -350,7 +350,16 @@ async function guardaCriatura(id, d, c, opts) {
   const ok = await dbWrite(() => S.db.doc('personajes/' + pid).set(stamp(doc, !orig)), id ? 'Criatura guardada' : opts.pnj ? 'PNJ creado: solo lo ves tú hasta que lo publiques' : 'Criatura creada');
   if (!ok) return null;
   localPut('pj', pid, doc);
+  // a PNJ asked for from a game goes into it, as the editor's do (saga/partidas.js)
+  TRAS[pid] = null;
+  if (!orig && opts.pnj) {
+    const m = await import('./partidas.js'), par = m.partidaDelPnj();
+    if (par && await m.pnjEnPartida(par, pid, doc, true)) TRAS[pid] = '#master--galeria--' + par;
+  }
   return pid;
 }
+/* where to go once a new one is saved: its sheet, or the game it went into */
+const TRAS = {};
+const trasCrear = pid => TRAS[pid] || '#pj--' + pid;
 
-export { criaturasSorted, datosDe, esCriatura, guardaCriatura, heridasTxt, openCriatura, pjCriatura, pjCriaturaPoderes, poderDe, recupera, reservaDe };
+export { criaturasSorted, datosDe, esCriatura, guardaCriatura, heridasTxt, openCriatura, pjCriatura, trasCrear, pjCriaturaPoderes, poderDe, recupera, reservaDe };
