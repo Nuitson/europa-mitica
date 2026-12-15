@@ -358,7 +358,7 @@ function pTableta(ctx) {
     const t = tabletas.find(x => x._id === v); if (!t) return;
     st.tec = t.tec || st.tec; st.forma = t.forma || st.forma; st.nivel = numv(t.nivel) || st.nivel; st.n = t.n || '';
     tecS.value = st.tec; forS.value = st.forma; nivI.i.value = String(st.nivel); pinta();
-  }, { 'aria-label': 'Tableta de la biblioteca' })]) : nota('La biblioteca no tiene tabletas de lanzamiento: se añaden en «Libros» (tipo «Tableta de lanzamiento»). Aquí se puede lanzar una escribiendo su Técnica, su Forma y su nivel.');
+  }, { 'aria-label': 'Tableta de la biblioteca' })]) : nota('La biblioteca no tiene tabletas de lanzamiento: se añaden en «Biblioteca» (tipo «Tableta de lanzamiento»). Aquí se puede lanzar una escribiendo su Técnica, su Forma y su nivel.');
   root.append(nota('Quien lanza con una tableta no entiende el hechizo: no puede cambiar lo que decidió su autor (Alcance, Duración, Objetivo, vis, Conexión Arcana ni Penetración). El Total de Lanzamiento menos el nivel del hechizo se mira en la tabla del libro.'),
     elige, h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Técnica ', tecS]), h('label', { class: 'fh' }, ['Forma ', forS]), nivI.el]),
     h('div', { class: 'fld-row' }, [num('Aura', st.aura, v => { st.aura = numv(v); pinta(); }).el, num('Virtudes, Defectos y requisitos', 0, v => { st.mod = numv(v); pinta(); }).el]), totalTxt);

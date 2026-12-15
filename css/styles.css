@@ -2128,6 +2128,16 @@ body.gate-on > .topbar, body.gate-on > .shell, body.gate-on > .scrim, body.gate-
 .casa-cro .btn .crn-sw { margin-right: 8px; }
 img.zoom { cursor: zoom-in; }
 img.zoom:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+/* the covenant's library (saga/biblioteca.js): its photo and name, then the counts */
+.bib-hero { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 22px; align-items: center; margin-bottom: 18px; }
+@media (max-width: 700px) { .bib-hero { grid-template-columns: 1fr; } }
+.bib-foto { margin: 0; }
+.bib-foto img { display: block; width: 100%; max-height: 280px; object-fit: cover; border-radius: 12px; border: 1px solid var(--rule-2); }
+.bib-sinfoto { display: grid; place-items: center; min-height: 180px; border: 1px dashed var(--rule-2); border-radius: 12px; color: var(--ink-3); font-style: italic; padding: 12px; text-align: center; }
+.bib-hero-t { display: grid; gap: 8px; justify-items: start; }
+.bib .stats { margin-bottom: 18px; }
+.bib-otros { margin: 6px 0 0; padding-left: 18px; }
+.bib-imp { border: 1px solid color-mix(in srgb, var(--gold) 45%, var(--rule)); border-radius: 12px; padding: 12px 16px; background: color-mix(in srgb, var(--gold) 6%, var(--card)); margin-bottom: 18px; }
 .cro-prev img { display: block; max-width: 260px; max-height: 200px; border-radius: 8px; border: 1px solid var(--rule); margin: 4px 0 6px; }
 .cro-imgc { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .cro-imp-l { display: grid; gap: 14px; }

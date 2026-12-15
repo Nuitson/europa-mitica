@@ -98,8 +98,8 @@ function renderSagaSide() {
   const rv = reservaVis();
   cov.insertBefore(h('li', null, docLink('#alianza--propia--vis', SVG.vis, 'Vis de la alianza', raw === 'alianza--propia--vis', rv.total + (rv.total === 1 ? ' peón' : ' peones'))), cov.firstChild.nextSibling);
   cov.appendChild(h('li', null, docLink('#armeria', SVG.arm, 'Armería', raw === 'armeria', narm ? String(narm) : '')));
-  const nli = Object.keys(S.li).length;
-  cov.appendChild(h('li', null, docLink('#libros', ICON.sheet, 'Libros', raw === 'libros', nli ? String(nli) : '')));
+  const nli = Object.keys(S.li).length + Object.keys(S.tx).length;
+  cov.appendChild(h('li', null, docLink('#libros', ICON.sheet, 'Biblioteca', raw === 'libros' || raw.startsWith('libros--'), nli ? String(nli) : '')));
   cov.appendChild(h('li', null, docLink('#cronica', SVG.cro, 'Crónica', raw === 'cronica', ncro ? String(ncro) : '')));
   box.appendChild(h('div', { class: 'tree t-sec' }, h('ul', null, foldLi('alianza', folderLabel('Alianza'), cov))));
   // the master's: the screen, and the Tribunals with their covenants (the master hides the ones the saga does not use)
