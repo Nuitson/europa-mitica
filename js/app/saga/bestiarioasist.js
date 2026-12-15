@@ -24,7 +24,7 @@ import { EXMISC, EXMISC_CRI_SECS } from './bestiarioexmiscellanea.js';
 import { HABITAT, HABITATS } from './bestiariohabitat.js';
 import { aBorrador } from './plantillas.js';
 import { equipoDeLibro } from './equipo.js';
-import { vdEntry, vdNormalize } from '../creation/rules.js';
+import { partes, vdDeCualidades } from './criaturavd.js';
 import { elegirPartida, pnjEnPartida } from './partidas.js';
 import { TRIBUNALES } from '../tribunales.js';
 
@@ -57,41 +57,6 @@ function deSaga(id) {
 /* a book's person (no Might, no Form, not an animal, with «Virtudes y Defectos:»): a character like the templates', not a creature,
    so its Virtues and Flaws, Abilities and equipment are the sheet's own and not text */
 const esPersona = e => !numv(e.c.poder) && !e.c.forma && !e.c.animal && /^\s*Virtudes y Defectos:/i.test(e.c.cualidades || '');
-// the top-level parts of a text (not inside brackets), cut at sep
-function partes(t, sep) {
-  const out = []; let cur = '', d = 0;
-  for (const ch of String(t || '')) { if (ch === '(') d++; if (ch === ')') d = Math.max(0, d - 1); if (sep.includes(ch) && !d) { out.push(cur); cur = ''; } else cur += ch; }
-  return out.concat(cur).map(x => x.trim()).filter(Boolean);
-}
-/* «Virtudes y Defectos: Letrado; Erudito del Dominio; Soberbio, Propósito elevado. Aguante 0…» → the list (the book's groups by «;»: the
-   last are Flaws) and the rest of the text (Aguante, Combate…) */
-function vdDeCualidades(txt) {
-  const s = String(txt || '').replace(/^\s*Virtudes y Defectos:\s*/i, '');
-  let d = 0, fin = s.length;
-  for (let i = 0; i < s.length; i++) {
-    if (s[i] === '(') d++; else if (s[i] === ')') d = Math.max(0, d - 1);
-    else if (s[i] === '.' && !d && (i === s.length - 1 || /\s/.test(s[i + 1]))) { fin = i; break; }
-  }
-  const grupos = /^ningun[oa]s?$/i.test(s.slice(0, fin).trim()) ? [] : partes(s.slice(0, fin), ';');
-  const vd = grupos.flatMap((g, gi) => partes(g, ',').map(x => {
-    // a footnote («Propenso al Mareo * Virtudes y Defectos ganados…») is not part of the name
-    x = x.replace(/\s*\*[\s\S]*$/, '').trim();
-    const m = /^(.*?)\s*\(([^)]*)\)\s*$/.exec(x), o = { n: (m ? m[1] : x).trim() };
-    if (m && /^(mayor|menor)$/i.test(m[2].trim())) o.valor = m[2].trim().charAt(0).toUpperCase() + m[2].trim().slice(1).toLowerCase();
-    // «Maña con (Ley Islámica)», «Negado con (Habilidades Marciales)»: the choice is part of the name, as the compendium reads it
-    else if (m && /\b(con|de|del|en)$/i.test(o.n)) o.n += ' ' + m[2].trim();
-    else if (m) o.detalle = m[2].trim();
-    o.g = gi;
-    return o;
-  })).filter(o => o.n);
-  // the book puts the Flaws last (social status, Virtues, Flaws): one the compendium does not know is a Flaw if it comes after the last
-  // group with a Virtue it knows (the social status, the first group, may be either); with none known, from the first with a known Flaw
-  const clase = o => { const x = vdNormalize({ n: o.n }), v = !!vdEntry(x, 'virtud'), f = !!vdEntry(x, 'defecto'); return v && !f ? 'v' : f && !v ? 'f' : ''; };
-  const tras = vd.filter(o => o.g >= 1), conVir = tras.filter(o => clase(o) === 'v').map(o => o.g), conDef = tras.filter(o => clase(o) === 'f').map(o => o.g);
-  const desde = grupos.length < 2 ? Infinity : Math.min(grupos.length - 1, conVir.length ? Math.max(...conVir) + 1 : conDef.length ? Math.min(...conDef) : grupos.length - 1);
-  vd.forEach(o => { if (o.g >= desde) o.tipo = 'defecto'; delete o.g; });
-  return { vd: vd, resto: s.slice(fin + 1).trim() };
-}
 const rasgosDe = t => partes(t, ',;').map(x => /^(.+?)\s*([+\-−–]\s*\d+)$/.exec(x)).filter(Boolean).map(m => ({ n: m[1].trim(), v: numv(m[2].replace(/[−–]/, '-').replace(/\s/g, '')) }));
 const repsDe = t => (/^\s*ningun[oa]s?\.?\s*$/i.test(t || '') ? [] : partes(t, ',;').map(x => /^(.+?)\s+(\d+)\s*(?:\((.*)\))?\.?$/.exec(x)).filter(Boolean)
   .map(m => ({ n: m[1].trim(), v: numv(m[2]), tipo: (m[3] || '').trim() })));

@@ -19,6 +19,7 @@ import { danoDe } from './hechizoregla.js';
 import { ESPECIALES, vozGestosEsp } from './magiaregla.js';
 import { nivelHerida, openDano, openFatiga, openRecuperacion } from './combate.js';
 import { criaturasSorted, openCriatura, pjCriatura, pjCriaturaPoderes, poderDe } from './criaturas.js';
+import { pjCriaturaVirtudes, tieneVD } from './criaturavd.js';
 import { openNuevo } from './nuevo.js';
 import { viewCreacion } from './criaturaasist.js';
 import { conConfianza, openConfianza, puntosDe } from './confianza.js';
@@ -193,7 +194,9 @@ function viewPj(id, tab) {
     .filter(t => t[0] !== 'laboratorio' || /^(Magus|Maga)$/.test(pj.tipo || '') || labDe(id) || tab === 'laboratorio')
     // a creature: its sheet, its powers (with the Might it loses), its equipment and notes
     .filter(t => t[0] !== 'poderes' || pj.tipo === 'Criatura')
-    .filter(t => pj.tipo !== 'Criatura' || ['ficha', 'poderes', 'equipo', 'notas'].includes(t[0]));
+    // its Virtues and Qualities, read from its sheet, when it has any
+    .filter(t => pj.tipo !== 'Criatura' || ['ficha', 'poderes', 'equipo', 'notas'].includes(t[0]) || (t[0] === 'virtudes' && tieneVD(pj.criatura)))
+    .map(t => (t[0] === 'virtudes' && pj.tipo === 'Criatura' ? ['virtudes', 'Virtudes y cualidades'] : t));
   const cur = TABS.some(t => t[0] === tab) ? tab : 'ficha';
   const tabs = h('div', { class: 'tabs', role: 'navigation', 'aria-label': 'Pestañas de ' + pj.nombre }, TABS.map(([k, t]) => h('a', { class: 'tab', href: '#pj--' + id + '--' + k, 'aria-current': k === cur ? 'page' : null, text: t + (k === 'avance' && entries.length ? ' · ' + entries.length : k === 'hechizos' && (pj.hechizos || []).length ? ' · ' + pj.hechizos.length : '') })));
   page.appendChild(h('div', { class: 'tabs-wrap' }, tabs));
@@ -255,6 +258,8 @@ function viewPj(id, tab) {
       canWrite() ? h('button', { type: 'button', class: 'btn', onclick: () => abreGenerador(id, pj, c) }, 'Diseñar un hechizo') : null,
       h('a', { class: 'btn ghost', href: '#guias-hechizos', text: 'Guías de hechizos' }),
       canWrite() ? h('a', { class: 'btn ghost', href: '#pj--' + id + '--editar', text: 'Añadir o cambiar hechizos' }) : null]));
+  } else if (cur === 'virtudes' && pj.tipo === 'Criatura') {
+    pjCriaturaVirtudes(content, pj);
   } else if (cur === 'virtudes') {
     const pts = l => l.reduce((s, x) => s + (x.valor === 'Mayor' ? 3 : x.valor === 'Menor' ? 1 : 0), 0);
     const V = pj.virtudes || [], D = pj.defectos || [];
