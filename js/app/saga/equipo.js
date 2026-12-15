@@ -421,4 +421,37 @@ function viewEquipo(content, pj, id, opts) {
   content.appendChild(wrap);
 }
 
-export { ARMAS, ESCUDOS, ARMADURAS, combate, equipoDe, ropaTxt, viewEquipo };
+/* the equipment a book's sheet lists as text («Maza, escudo de lágrima, armadura completa de escamas de metal, un fardo…»), as the tab's:
+   the weapons, shield and armour of the tables; the rest goes to the backpack. armas: more names of weapons (its attacks, its «Combate:») */
+const trozos = t => { const out = []; let cur = '', d = 0;
+  for (const ch of String(t || '')) { if (ch === '(') d++; if (ch === ')') d = Math.max(0, d - 1); if (ch === ',' && !d) { out.push(cur); cur = ''; } else cur += ch; }
+  return out.concat(cur).map(x => x.trim().replace(/\.$/, '').trim()).filter(Boolean); };
+const ALIAS_ARMA = [[/hacha de asta|alabarda|bisarma|guja/, 'arma de asta'], [/espada grande|espada a dos manos/, 'mandoble'], [/\bmartillo\b(?! de guerra)/, 'martillo de guerra'], [/\bballesta\b(?! (histórica|anacrónica))/, 'ballesta histórica']];
+const armaDe = n => { let k = norm(n); ALIAS_ARMA.forEach(([re, v]) => { k = k.replace(re, v); }); return deTabla(ARMAS, k); };
+const capital = x => x.charAt(0).toUpperCase() + x.slice(1);
+function equipoDeLibro(texto, armas) {
+  const eq = equipoDe({}), vistas = new Set();
+  const ponArma = (r, n) => { if (vistas.has(r[0])) return; vistas.add(r[0]);
+    eq.armas.push({ t: r[0], n: n && norm(n) !== norm(r[0]) ? capital(n) : '', d: '', hab: r[1], ini: r[2], ata: r[3], def: r[4], dan: r[5], alc: String(r[6]), fue: r[7], peso: r[8], coste: r[9], ars: '' }); };
+  trozos(/^ningun[oa]s?\.?$/i.test(String(texto || '').trim()) ? '' : texto).forEach(p => {
+    const k = norm(p);
+    if (/escudo|rodela|broquel/.test(k) && !eq.escudo) {
+      const r = ESCUDOS.find(x => x[0] === (/lagrima|cometa/.test(k) ? 'Escudo cometa' : /rodela|broquel/.test(k) ? 'Rodela' : 'Escudo'));
+      eq.escudo = { t: r[0], n: norm(p) !== norm(r[0]) ? capital(p) : '', d: '', def: r[1], fue: r[2], peso: r[3], coste: r[4], ars: '' };
+      return;
+    }
+    const ra = /armadura|cota|cuero|acolchad|escamas|placas|pieles/.test(k) && !eq.armadura ? deTabla(ARMADURAS, p.replace(/\b(cota|armadura) de malla\b/i, 'Cota de malla')) : null;
+    if (ra) {
+      const full = /complet/.test(k) && ra[3] != null;
+      eq.armadura = { t: ra[0], cob: full ? 'Completa' : 'Parcial', n: '', d: capital(p), mag: '', prot: full ? ra[3] : ra[1], peso: full ? ra[4] : ra[2], coste: ra[5], ars: '' };
+      return;
+    }
+    const rw = armaDe(p);
+    if (rw && k.split(' ').length <= 5) { ponArma(rw, p); return; }
+    eq.mochila.push({ n: capital(p), cant: 1, peso: 0, d: '', ars: '' });
+  });
+  (armas || []).forEach(n => String(n || '').split(/\s+y\s+/).forEach(x => { const r = armaDe(x); if (r) ponArma(r, ''); }));
+  return limpio(eq);
+}
+
+export { ARMAS, ESCUDOS, ARMADURAS, combate, equipoDe, equipoDeLibro, ropaTxt, viewEquipo };

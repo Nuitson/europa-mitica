@@ -23,6 +23,8 @@ import { TYTALUS, TYTALUS_CRI_SECS } from './bestiariotytalus.js';
 import { EXMISC, EXMISC_CRI_SECS } from './bestiarioexmiscellanea.js';
 import { HABITAT, HABITATS } from './bestiariohabitat.js';
 import { aBorrador } from './plantillas.js';
+import { equipoDeLibro } from './equipo.js';
+import { vdEntry, vdNormalize } from '../creation/rules.js';
 import { elegirPartida, pnjEnPartida } from './partidas.js';
 import { TRIBUNALES } from '../tribunales.js';
 
@@ -52,10 +54,75 @@ function deSaga(id) {
   const p = S.pj[id];
   return { id: 'saga-' + id, nombre: p.nombre, concepto: p.concepto || '', tam: numv(p.tam), car: copia(p.car || {}), c: copia(p.criatura || {}), saga: true };
 }
+/* a book's person (no Might, no Form, not an animal, with «Virtudes y Defectos:»): a character like the templates', not a creature,
+   so its Virtues and Flaws, Abilities and equipment are the sheet's own and not text */
+const esPersona = e => !numv(e.c.poder) && !e.c.forma && !e.c.animal && /^\s*Virtudes y Defectos:/i.test(e.c.cualidades || '');
+// the top-level parts of a text (not inside brackets), cut at sep
+function partes(t, sep) {
+  const out = []; let cur = '', d = 0;
+  for (const ch of String(t || '')) { if (ch === '(') d++; if (ch === ')') d = Math.max(0, d - 1); if (sep.includes(ch) && !d) { out.push(cur); cur = ''; } else cur += ch; }
+  return out.concat(cur).map(x => x.trim()).filter(Boolean);
+}
+/* «Virtudes y Defectos: Letrado; Erudito del Dominio; Soberbio, Propósito elevado. Aguante 0…» → the list (the book's groups by «;»: the
+   last are Flaws) and the rest of the text (Aguante, Combate…) */
+function vdDeCualidades(txt) {
+  const s = String(txt || '').replace(/^\s*Virtudes y Defectos:\s*/i, '');
+  let d = 0, fin = s.length;
+  for (let i = 0; i < s.length; i++) {
+    if (s[i] === '(') d++; else if (s[i] === ')') d = Math.max(0, d - 1);
+    else if (s[i] === '.' && !d && (i === s.length - 1 || /\s/.test(s[i + 1]))) { fin = i; break; }
+  }
+  const grupos = /^ningun[oa]s?$/i.test(s.slice(0, fin).trim()) ? [] : partes(s.slice(0, fin), ';');
+  const vd = grupos.flatMap((g, gi) => partes(g, ',').map(x => {
+    // a footnote («Propenso al Mareo * Virtudes y Defectos ganados…») is not part of the name
+    x = x.replace(/\s*\*[\s\S]*$/, '').trim();
+    const m = /^(.*?)\s*\(([^)]*)\)\s*$/.exec(x), o = { n: (m ? m[1] : x).trim() };
+    if (m && /^(mayor|menor)$/i.test(m[2].trim())) o.valor = m[2].trim().charAt(0).toUpperCase() + m[2].trim().slice(1).toLowerCase();
+    // «Maña con (Ley Islámica)», «Negado con (Habilidades Marciales)»: the choice is part of the name, as the compendium reads it
+    else if (m && /\b(con|de|del|en)$/i.test(o.n)) o.n += ' ' + m[2].trim();
+    else if (m) o.detalle = m[2].trim();
+    o.g = gi;
+    return o;
+  })).filter(o => o.n);
+  // the book puts the Flaws last (social status, Virtues, Flaws): one the compendium does not know is a Flaw if it comes after the last
+  // group with a Virtue it knows (the social status, the first group, may be either); with none known, from the first with a known Flaw
+  const clase = o => { const x = vdNormalize({ n: o.n }), v = !!vdEntry(x, 'virtud'), f = !!vdEntry(x, 'defecto'); return v && !f ? 'v' : f && !v ? 'f' : ''; };
+  const tras = vd.filter(o => o.g >= 1), conVir = tras.filter(o => clase(o) === 'v').map(o => o.g), conDef = tras.filter(o => clase(o) === 'f').map(o => o.g);
+  const desde = grupos.length < 2 ? Infinity : Math.min(grupos.length - 1, conVir.length ? Math.max(...conVir) + 1 : conDef.length ? Math.min(...conDef) : grupos.length - 1);
+  vd.forEach(o => { if (o.g >= desde) o.tipo = 'defecto'; delete o.g; });
+  return { vd: vd, resto: s.slice(fin + 1).trim() };
+}
+const rasgosDe = t => partes(t, ',;').map(x => /^(.+?)\s*([+\-−–]\s*\d+)$/.exec(x)).filter(Boolean).map(m => ({ n: m[1].trim(), v: numv(m[2].replace(/[−–]/, '-').replace(/\s/g, '')) }));
+const repsDe = t => (/^\s*ningun[oa]s?\.?\s*$/i.test(t || '') ? [] : partes(t, ',;').map(x => /^(.+?)\s+(\d+)\s*(?:\((.*)\))?\.?$/.exec(x)).filter(Boolean)
+  .map(m => ({ n: m[1].trim(), v: numv(m[2]), tipo: (m[3] || '').trim() })));
+async function añadePersona(e, opts) {
+  const c = e.c, { vd, resto } = vdDeCualidades(c.cualidades), nombre = opts.nombre || e.nombre;
+  const grog = vd.some(x => /habitante de la alianza|^grog/i.test(x.n));
+  const d = aBorrador({ n: e.nombre, grupo: grog ? 'grog' : 'companero', nombre: e.concepto || e.nombre, edad: numv((/\d+/.exec(c.edad || '') || [25])[0]) || 25,
+    car: Object.assign({}, e.car), tam: numv(e.tam), vd: vd, hab: (c.habilidades || []).map(x => ({ n: x.n, v: numv(x.v), esp: x.esp || '' })),
+    rep: repsDe(c.reputaciones), pers: rasgosDe(c.rasgos) });
+  // a Flaw by the book's order stays a Flaw, also when the compendium knows it by a name that sounds like a Virtue
+  const def = new Set(vd.filter(x => x.tipo === 'defecto').map(x => x.n)), todas = d.virtudes.concat(d.defectos);
+  const esDef = o => def.has(o.n) || d.defectos.includes(o);
+  d.virtudes = todas.filter(o => !esDef(o));
+  d.defectos = todas.filter(esDef);
+  const combate = (/Combate:\s*([\s\S]*)$/.exec(resto) || [])[1] || '';
+  d.equipo = equipoDeLibro(c.equipo, (c.ataques || []).map(a => a.n).concat(combate.split(/\.\s+/).map(x => x.split(':')[0])));
+  d.nombre = nombre;
+  d.publicado = opts.pnj ? false : S.owner === true;
+  if (opts.pnj) d.pnj = true;
+  d.notas = ['Ficha de ' + LIBRO_DE(e) + (e.pag ? ', página ' + e.pag : '') + ' (Bestiario).', resto, c.equipo && !/^\s*ningun/i.test(c.equipo) ? 'Equipo: ' + c.equipo : '',
+    c.vis ? 'Vis: ' + c.vis : '', c.apariencia ? 'Apariencia: ' + c.apariencia : '', c.notas ? 'Notas: ' + c.notas : ''].filter(Boolean).join('\n');
+  const pid = newId(nombre);
+  const ok = await dbWrite(() => S.db.doc('personajes/' + pid).set(stamp(d, true)), opts.pnj ? 'PNJ creado: ' + nombre + ' (solo lo ves tú hasta que lo publiques)' : 'Personaje añadido: ' + nombre);
+  if (ok) { localPut('pj', pid, d); return pid; }
+  return false;
+}
 async function añade(e, opts) {
   opts = opts || {};
   if (!canWrite()) { toast('Tu perfil no puede escribir en esta saga.'); return false; }
   if (opts.pnj && S.owner !== true) { toast('Solo el máster de la saga puede crear PNJ.'); return false; }
+  if (esPersona(e) && !opts.delta) return añadePersona(e, opts);
   const c = copia(e.c), nombre = opts.nombre || e.nombre, notas = c.notas;
   delete c.notas;
   const base = { nombre: e.nombre, car: e.car, tam: e.tam, ataques: c.ataques };
