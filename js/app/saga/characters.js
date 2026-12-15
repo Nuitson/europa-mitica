@@ -188,7 +188,7 @@ function viewPj(id, tab) {
   // the objectives are in Avance (an old link to their tab lands there, on them)
   const aObjetivos = tab === 'objetivos';
   if (aObjetivos) tab = 'avance';
-  const TABS = [['ficha', 'Ficha'], ['poderes', 'Poderes'], ['avance', 'Avance'], ['hechizos', 'Hechizos'], ['laboratorio', 'Laboratorio'], ['virtudes', 'Virtudes y defectos'], ['equipo', 'Equipo'], ['notas', 'Notas']]
+  const TABS = [['ficha', 'Ficha'], ['poderes', 'Poderes'], ['avance', 'Avance'], ['hechizos', 'Hechizos'], ['laboratorio', 'Laboratorio'], ['virtudes', 'Virtudes y defectos'], ['equipo', 'Equipo'], ['varias', 'Reglas varias'], ['notas', 'Notas']]
     .filter(t => t[0] !== 'hechizos' || (pj.hechizos || []).length || /^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '') || tab === 'hechizos')
     .filter(t => t[0] !== 'laboratorio' || /^(Magus|Maga)$/.test(pj.tipo || '') || labDe(id) || tab === 'laboratorio')
     // a creature: its sheet, its powers (with the Might it loses), its equipment and notes
@@ -272,6 +272,8 @@ function viewPj(id, tab) {
       content.appendChild(h('h3', { text: 'Del ' + fa.n.toLowerCase() + ', mientras está transformado' }));
       content.appendChild(vdCards((fa.virtudes || []).concat(fa.defectos || []), x => (fa.defectos || []).includes(x) ? 'defecto' : 'virtud', pj.genero));
     }
+  } else if (cur === 'varias') {
+    content.appendChild(sheetReglas(pj, c, id));
   } else if (cur === 'equipo') {
     // what they carry: weapons, shield, armour, clothing, backpack and purse (saga/equipo.js)
     // a creature: its own Abilities (by level, in its sheet) count for the weapons it carries; what its sheet says it carries, above
@@ -339,12 +341,23 @@ function sheetState(pj, c, id) {
     { l: 'Confianza', n: conConfianza(pj) ? puntosDe(pj) + (puntosDe(pj) === 1 ? ' Punto' : ' Puntos') : '', v: String(numv(pj.confianza)) },
     { l: 'Informidad', n: fmt(c.inf) + ' puntos', v: String(abLvl(c.inf)) },
     { l: 'Experiencia anotada', v: fmt(c.total), u: 'px' }].concat(filasFicha(pj, c))));
-  if (id) sec.appendChild(h('button', { type: 'button', class: 'lnk', onclick: () => openTiradasPers(id) }, 'Tiradas de personalidad y reputación'));
-  if (id && conConfianza(pj)) sec.appendChild(h('button', { type: 'button', class: 'lnk', onclick: () => openConfianza(id) }, 'Puntos de Confianza'));
-  if (id) sec.appendChild(h('button', { type: 'button', class: 'lnk', onclick: () => openInformidad(id) }, 'Exposición mística e Informidad'));
-  if (id) sec.appendChild(h('button', { type: 'button', class: 'lnk', onclick: () => openResistencia(id) }, 'Resistencia Mágica y Penetración'));
-  if (id && (/^(Magus|Maga)$/.test(pj.tipo || '') || Object.keys(c.arts || {}).some(a => c.arts[a] > 0))) sec.append(h('button', { type: 'button', class: 'lnk', onclick: () => openMagia(id) }, 'Magia Hermética: Crepúsculo, Certamen, Concentración…'), h('button', { type: 'button', class: 'lnk', onclick: () => openHechizoAsist(id) }, 'Asistente de hechizos: variantes, tamaño, sentidos y duraciones'), h('button', { type: 'button', class: 'lnk', onclick: () => openPasoAsist(id) }, 'Libros y enseñanza: escribir una summa, enseñar a varios'), h('button', { type: 'button', class: 'lnk', onclick: () => openReinos(id) }, 'Reinos: regiones, Fe Verdadera y fuentes de vis'));
   return sec;
+}
+/* the «Reglas varias» tab: the rules windows that work out of this character's sheet */
+function sheetReglas(pj, c, id) {
+  const magia = /^(Magus|Maga)$/.test(pj.tipo || '') || Object.keys(c.arts || {}).some(a => c.arts[a] > 0);
+  const L = [
+    ['Tiradas de personalidad y reputación', () => openTiradasPers(id)],
+    conConfianza(pj) ? ['Puntos de Confianza', () => openConfianza(id)] : null,
+    ['Exposición mística e Informidad', () => openInformidad(id)],
+    ['Resistencia Mágica y Penetración', () => openResistencia(id)],
+    magia ? ['Magia Hermética: Crepúsculo, Certamen, Concentración…', () => openMagia(id)] : null,
+    magia ? ['Asistente de hechizos: variantes, tamaño, sentidos y duraciones', () => openHechizoAsist(id)] : null,
+    magia ? ['Libros y enseñanza: escribir una summa, enseñar a varios', () => openPasoAsist(id)] : null,
+    magia ? ['Reinos: regiones, Fe Verdadera y fuentes de vis', () => openReinos(id)] : null
+  ].filter(Boolean);
+  return h('section', { class: 'sh-reglas', 'aria-label': 'Reglas varias' }, [h('p', { class: 'fh', text: 'Las ventanas de reglas que se calculan con la ficha de ' + pj.nombre + '.' }),
+    h('ul', { class: 'reglas-l' }, L.map(([t, f]) => h('li', null, h('button', { type: 'button', class: 'reglas-b', onclick: id ? f : null, disabled: id ? null : true }, t))))]);
 }
 /* o.soak (the Equipo tab): a box for the damage received, whose excess over the Soak becomes the wound */
 function sheetHurt(pj, id, o) {
