@@ -46,6 +46,8 @@ function partidaDe(x) {
   o.escenas = (Array.isArray(x.escenas) ? x.escenas : []).filter(e => e && e.id).map(e => ({ id: e.id, t: txt(e.t) || 'Sin título', texto: txt(e.texto),
     refs: (Array.isArray(e.refs) ? e.refs : []).filter(r => r && r.k && r.id).map(r => ({ k: r.k, id: r.id })), fecha: e.fecha || null }));
   if (x.fecha && x.fecha.y) o.fecha = { y: x.fecha.y, m: x.fecha.m, d: x.fecha.d };
+  // the day it began (the first «fecha»): with the day it has reached, how long the adventure lasts (escenas.js, diasDe)
+  if (x.inicio && x.inicio.y) o.inicio = { y: x.inicio.y, m: x.inicio.m, d: x.inicio.d };
   o.premiados = x.premiados && typeof x.premiados === 'object' ? Object.assign({}, x.premiados) : {};
   return o;
 }
@@ -261,7 +263,7 @@ function openNueva() {
     if (!dia.value || !mes.value || !anio.value) { toast('Elige la fecha en la que se juega.'); (!dia.value ? dia : !mes.value ? mes : anio).focus(); return; }
     if (mal()) { toast(mal()); dia.focus(); return; }
     const id = newId(n);
-    const p = partidaDe({ n: n, desc: dIn.value.trim(), fecha: fecha(), estado: 'preparacion', autor: S.uid, autorN: (W().user && W().user.nombre) || yo(), ver: [] });
+    const p = partidaDe({ n: n, desc: dIn.value.trim(), fecha: fecha(), inicio: fecha(), estado: 'preparacion', autor: S.uid, autorN: (W().user && W().user.nombre) || yo(), ver: [] });
     go.disabled = true;
     if (await guardaPar(id, p, 'Partida creada', true)) { close(); location.hash = '#master--galeria--' + id; } else go.disabled = false;
   });

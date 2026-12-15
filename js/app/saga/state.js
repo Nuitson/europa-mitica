@@ -38,6 +38,8 @@ const ACT_TIPOS = [
   ['Estudio: summa', 'la calidad de la summa; no sube por encima de su nivel.'],
   ['Estudio: tractatus', 'la calidad del tractatus.'],
   ['Estudio: vis', 'dado de estrés + aura (solo Artes).'],
+  ['Aprender', 'de un maestro que enseña esta estación: Comunicación + Enseñanza + 3 (+6 con un solo alumno, +3 con dos) + Virtudes; límite: la puntuación del maestro. Los hechizos, hasta sus Totales de Laboratorio.'],
+  ['Enseñar', 'el maestro solo gana exposición: 2 px en Enseñanza o en el idioma de la clase.'],
   ['Enseñanza', 'Comunicación del maestro + Enseñanza + 3 + bonos; límite: la puntuación del maestro.'],
   ['Entrenamiento', 'puntuación del maestro + 3; límite: la puntuación del maestro.'],
   ['Aventura', '5 a 10, repartida entre lo que se usó.'],
@@ -48,6 +50,7 @@ const ACT_TIPOS = [
   ['Laboratorio: inventar un hechizo', 'exposición: 2 px en algo relacionado.'],
   ['Laboratorio: descifrar un texto', 'exposición: 2 px en algo relacionado.'],
   ['Laboratorio: mejorar el laboratorio', 'exposición: 2 px en algo relacionado.'],
+  ['Laboratorio: fijar una Conexión Arcana', 'exposición: 2 px en algo relacionado. Una estación y un peón de vis de Vim.'],
   ['Traducir textos de laboratorio', 'exposición: 2 px en algo relacionado.'],
   ['Escribir un libro', 'summa: Comunicación + Lenguaje puntos por estación hasta el nivel (Artes) o 5 × nivel (Habilidades); tractatus: una estación.'],
   ['Copiar un libro', 'detallada: un tractatus por estación o 6 + Profesión: Escriba puntos para una summa; rápida: el triple, con un punto menos de calidad.'],
@@ -55,6 +58,9 @@ const ACT_TIPOS = [
   ['Informidad', 'puntos de Informidad (no de experiencia): 5 × la puntuación que va a alcanzar; se ganan viviendo en un aura de 6 o más o por efectos místicos poderosos.'],
   ['Otro', '']
 ];
+/* types no longer offered when choosing a season's activity (an adventure is chosen below the type, teaching is «Aprender» /
+   «Enseñar»); an entry that already has one keeps it */
+const ACT_OCULTOS = ['Aventura', 'Enseñanza', 'Reputación', 'Informidad'];
 const ABIL_CATS = ['Generales', 'Marciales', 'Académicas', 'Arcanas', 'Sobrenaturales', 'Idiomas vivos', 'Lenguas muertas', 'Conocimientos de área', 'Conocimientos de Organización', 'Profesiones', 'Reputaciones', 'Otras'];
 const ABIL_STD = {
   'Generales': ['Ajedrez', 'Atención', 'Atletismo', 'Cazar', 'Cirugía', 'Concentración', 'Don de gentes', 'Embaucar', 'Encanto', 'Enseñanza', 'Etiqueta', 'Intriga', 'Liderazgo', 'Manejo de animales', 'Montar', 'Música', 'Nadar', 'Pelea', 'Prestidigitación', 'Regatear', 'Sigilo', 'Socializar', 'Supervivencia'],
@@ -86,4 +92,4 @@ const KEYP = (window.EM_WEB.saga ? window.EM_WEB.saga.id : 'invitado') + ':';
 const S = { db: null, assets: null, uid: null, canWrite: null, owner: null, status: 'loading', pj: {}, av: {}, vis: {}, tes: {}, vd: {}, tx: {}, li: {}, arm: {}, cro: {}, al: {}, lab: {}, par: {}, pno: {}, pla: {}, lug: {}, sec: {}, con: {}, vot: {}, estado: null, seen: {}, fresh: {}, timer: null };
 const SUBS = [['personajes', 'pj'], ['avance', 'av'], ['vis', 'vis'], ['tesoreria', 'tes'], ['virtudes', 'vd'], ['textos', 'tx'], ['libros', 'li'], ['armeria', 'arm'], ['cronica', 'cro'], ['alianzas', 'al'], ['laboratorios', 'lab'], ['partidas', 'par'], ['pnotas', 'pno'], ['plantillas', 'pla'], ['lugares', 'lug'], ['secretos', 'sec'], ['concilio', 'con'], ['votos', 'vot'], ['saga/estado', 'estado']];
 
-export { CHAR_DESC, TAM_DESC, ABIL_CATS, ABIL_STD, ACT_TIPOS, CASAS, CAT_OF, CHARS, KEYP, S, SEASONS, SUBS, TIPOS, TIPOS_PL, tkey, VD_CATS };
+export { CHAR_DESC, TAM_DESC, ABIL_CATS, ABIL_STD, ACT_OCULTOS, ACT_TIPOS,CASAS, CAT_OF, CHARS, KEYP, S, SEASONS, SUBS, TIPOS, TIPOS_PL, tkey, VD_CATS };

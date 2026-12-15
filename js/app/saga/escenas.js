@@ -213,7 +213,8 @@ function openPremios(pid, p, marca) {
       if (c) patch.confPts = puntosDe(S.pj[f.id]) + c;
       if (px) {
         const hab = [...new Set(lista(habTodos.value).concat([...f.marcados]))];
-        patch.aventuras = (S.pj[f.id].aventuras || []).filter(x => x.partida !== pid).concat({ partida: pid, n: p.n, anio: d.anio, est: d.est, px: px, hab: hab });
+        const dd = diasDe(p);
+        patch.aventuras = (S.pj[f.id].aventuras || []).filter(x => x.partida !== pid).concat(Object.assign({ partida: pid, n: p.n, anio: d.anio, est: d.est, px: px, hab: hab }, dd ? { dias: dd } : {}));
       }
       if (!(await dbWrite(() => S.db.doc('personajes/' + f.id).update(stamp(Object.assign({}, patch), false)), null))) break;
       localPut('pj', f.id, Object.assign({}, S.pj[f.id], patch));
@@ -227,6 +228,18 @@ function openPremios(pid, p, marca) {
 
 /* ---------- the adventures a character can choose as a season's activity (seasons.js, estacion.js) */
 const aventurasDe = (pj, anio, est) => ((pj && pj.aventuras) || []).filter(x => skey(x.anio, x.est) === skey(anio, est));
+/* how many days the adventure lasted: from the day it began (inicio, or the first scene's, for the games made before it was kept)
+   to the day it has reached; null when it has no date */
+function diasDe(p) {
+  if (!p || !p.fecha || !p.fecha.y) return null;
+  const desde = [p.inicio].concat((p.escenas || []).map(e => e.fecha)).filter(f => f && f.y).map(f => jdn(f.y, f.m, f.d));
+  if (!desde.length) return null;
+  return Math.max(1, jdn(p.fecha.y, p.fecha.m, p.fecha.d) - Math.min(...desde) + 1);
+}
+/* the days of an adventure of a sheet: those of its game, if this browser has it (the master's), else those kept when it was handed out */
+const diasAventura = x => { const p = x && S.par && S.par[x.partida]; return (p && diasDe(p)) || (x && Number(x.dias)) || 0; };
+// whole months lost to the season's activity (Distracciones duraderas): one for every thirty days, three at most
+const mesesPerdidos = dias => Math.max(0, Math.min(3, Math.floor((Number(dias) || 0) / 30)));
 const premioTxt = pr => 'Partida «' + pr.n + '»: ' + pr.px + ' px' + (pr.hab && pr.hab.length ? ', solo en ' + pr.hab.join(', ') : '') + '.';
 
-export { aventurasDe, openPremios, porRellenar, premioTxt, seccionEscenas, temporada };
+export { aventurasDe, diasAventura, diasDe, mesesPerdidos, openPremios, porRellenar, premioTxt, seccionEscenas, temporada };

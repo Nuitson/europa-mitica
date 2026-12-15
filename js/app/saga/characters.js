@@ -163,7 +163,7 @@ function viewPj(id, tab) {
   if (canWrite()) {
     const has = S.av[id + '--' + ca + '-' + ce];
     if (pj.tipo === 'Criatura') acts.push(h('button', { type: 'button', class: 'btn', onclick: () => openCriatura(id) }, 'Editar criatura'));
-    else acts.push(h('button', { type: 'button', class: 'btn', onclick: () => openXpEditor(id, ca, ce) }, (has ? 'Editar PX de ' : 'Repartir PX de ') + sname(ca, ce)),
+    else acts.push(h('button', { type: 'button', class: 'btn', onclick: () => openXpEditor(id, ca, ce) }, (has ? 'Editar la actividad de ' : 'Elegir actividad de ') + sname(ca, ce)),
       h('a', { class: 'btn ghost', href: '#pj--' + id + '--editar', text: 'Editar ficha' }), ...formaButtons(id, pj));
   }
   // on paper: the Ars Magica character sheet, filled in and still editable, in a new tab ready to print (saga/hojapdf.js).
@@ -973,7 +973,7 @@ function pjAvance(content, id, entries, c) {
     const [ca, ce] = curSeason();
     const oa = h('input', { type: 'number', value: String(ca), min: '1000', max: '1500', inputmode: 'numeric', 'aria-label': 'Año' });
     const oe = h('select', { 'aria-label': 'Estación' }, SEASONS.map((s, i) => h('option', { value: i + 1, selected: i + 1 === ce ? true : null }, s)));
-    content.appendChild(h('div', { class: 'actions fx' }, [h('button', { type: 'button', class: 'btn', onclick: () => openXpEditor(id, ca, ce) }, 'Repartir PX de ' + sname(ca, ce)),
+    content.appendChild(h('div', { class: 'actions fx' }, [h('button', { type: 'button', class: 'btn', onclick: () => openXpEditor(id, ca, ce) }, 'Elegir actividad de ' + sname(ca, ce)),
       h('span', { class: 'other-season' }, [h('span', { class: 'fh', text: 'u otra estación:' }), oe, oa,
         h('button', { type: 'button', class: 'btn ghost', onclick: () => openXpEditor(id, parseInt(oa.value, 10) || ca, Number(oe.value)) }, 'Abrir')])]));
   }

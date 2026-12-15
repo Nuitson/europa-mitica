@@ -1258,6 +1258,13 @@ table.mx { width: 100%; table-layout: fixed; border-collapse: separate; border-s
 /* the tab for choosing Virtues and Flaws (creation/vdtab.js): the whole screen, the filters held at the top,
    one card per entry with its small selection box */
 .modal.vd-tab { padding: 0; }
+/* the season's activity (saga/seasons.js): the whole screen too */
+.modal.pleno { padding: 0; }
+.modal.pleno .modal-card { width: 100%; height: 100%; max-height: none; border-radius: 0; border: 0; }
+.modal.pleno .modal-b { flex: 1 1 auto; padding-left: max(20px, calc((100% - 980px) / 2)); padding-right: max(20px, calc((100% - 980px) / 2)); }
+.av-box p { margin: 4px 0; }
+.av-box .chk { align-self: flex-start; }
+.av-box .fld .chk input[type=radio] { flex: none; width: 18px; height: 18px; min-height: 0; margin: 0; }
 .modal.vd-tab .modal-card { width: 100%; height: 100%; max-height: none; border-radius: 0; border: 0; }
 .modal.vd-tab .modal-b { padding-top: 0; flex: 1 1 auto; } /* the bar with «Listo» stays at the foot even when a page is short */
 .modal.vd-tab [hidden] { display: none !important; } /* the form of a virtue of the saga takes the place of the list */
