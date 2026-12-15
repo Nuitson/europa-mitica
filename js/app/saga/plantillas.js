@@ -4,11 +4,11 @@
    luego se personaliza como cualquier ficha. Las criaturas tienen las suyas, del Bestiario (saga/bestiarioasist.js).
    Plantillas de la saga (plantillas/{id}, solo las suben los másteres): un personaje de la saga guardado como plantilla, o un archivo
    .json subido a mano: un personaje exportado («Exportar personaje»), o plantillas con el formato del libro (el «ejemplo» que se descarga). */
-import { h } from '../base.js';
-import { S } from './state.js';
+import { ARTS, h } from '../base.js';
+import { CHARS, S, tkey } from './state.js';
 import { canWrite, clone, curSeason, guessCat, newId } from './rules.js';
 import { dbWrite, localDel, localPut, openModal, pjsSorted, stamp, toast } from './core.js';
-import { vdEntry, vdNormalize } from '../creation/rules.js';
+import { casaVariantes, ensureHouse, vdEntry, vdNormalize, vdSlots } from '../creation/rules.js';
 import { efectosDe } from './virtudesjuego.js';
 
 let CACHE = null;
@@ -39,6 +39,13 @@ function aBorrador(t) {
       if (x.detalle) o.detalle = x.detalle;
       if (x.valor) o.valor = x.valor;
       if (x.estrella) o.estrella = true;
+      if (x.gratis) { o.valor = 'Gratuita'; o.nota = 'Gratuita por la casa ' + (t.casa || ''); }   // a House gift the page cannot tell (a tradition of its own)
+      // «Característica Notable» + Destreza, «Negado con (Tipo Habilidad)» + Habilidades Marciales: the note fills the name's choice
+      if (!o.obj && o.detalle) {
+        const clase = vdEntry(o, 'virtud') ? 'virtud' : 'defecto', s = (vdSlots(o, clase) || [])[0];
+        const pick = s && (s.k === 'car' ? CHARS.find(c => c.toLowerCase() === o.detalle.toLowerCase()) : s.k === 'art' || s.k === 'forma' || s.k === 'tec' ? ARTS.find(a => a.toLowerCase() === o.detalle.toLowerCase()) : s.k ? o.detalle : '');
+        if (pick) { o.obj = pick; delete o.detalle; }
+      }
       if (vdEntry(o, 'virtud')) virtudes.push(o);
       else if (vdEntry(o, 'defecto')) defectos.push(o);
       else sinResolver.push(o);
@@ -67,7 +74,26 @@ function aBorrador(t) {
   d.tam = (t.tam || 0) - (ef.tam || 0);
   Object.keys(ef.car).forEach(k => { d.car[k] = (Number(d.car[k]) || 0) - ef.car[k]; });
   if (t.cicatrices) d.cicatrices = t.cicatrices;
+  casaGratis(d);
   return d;
+}
+/* the book's magi list their House's virtue (and Ex Miscellanea's flaw) with the rest: that copy is the free one, not a paid
+   one (else the editor charges it and adds another). Each variant of the House is tried; the one whose gifts are all there wins. */
+function casaGratis(d) {
+  if (d.virtudes.concat(d.defectos).some(x => x.valor === 'Gratuita' && /^Gratuita por la casa/.test(x.nota || ''))) { if (casaVariantes(d).some(v => v.k === 'otra')) d.linaje = 'otra'; return; }
+  const key = (x, cl) => tkey(((vdEntry(x, cl) || {}).en) || x.n);
+  for (const v of casaVariantes(d)) {
+    const probe = { tipo: d.tipo, casa: d.casa, linaje: v.k, virtudes: [], defectos: [], hab: [] };
+    ensureHouse(probe);
+    const dones = [['virtudes', 'virtud'], ['defectos', 'defecto']].flatMap(([lk, cl]) => probe[lk].filter(x => x.casaGratis).map(g => ({ g, lk, cl })));
+    if (!dones.length) continue;
+    const usados = new Set();
+    const hits = dones.map(({ g, lk, cl }) => d[lk].find(x => !usados.has(x) && key(x, cl) === key(g, cl) && (!g.obj || tkey(x.obj) === tkey(g.obj)) && usados.add(x)));
+    if (hits.some(x => !x)) continue;
+    hits.forEach((x, i) => Object.assign(x, { valor: 'Gratuita', casaGratis: dones[i].g.casaGratis, nota: dones[i].g.nota }));
+    d.linaje = v.k;
+    return;
+  }
 }
 
 /* ---------- the saga's own templates */
