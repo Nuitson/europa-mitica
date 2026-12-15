@@ -675,6 +675,21 @@ table.mini .note { font-size: 14.5px; }
 .fgrid.chars-in { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 760px; }
 .ret-row { display: flex; flex-wrap: wrap; gap: 16px 22px; align-items: center; }
 .ret-ctl { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+/* the calendar of a game (saga/calendario.js) */
+.par-cal .cal-cab { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 8px 0; }
+.par-cal .cal-mes { font: 400 22px/1.2 var(--f-head); color: var(--blood-ink); min-width: 12ch; text-align: center; }
+.cal-rej { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; max-width: 640px; }
+.cal-sem { font: 500 11px/1.2 var(--f-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); text-align: center; padding: 2px 0; }
+.cal-dia { display: flex; flex-direction: column; align-items: center; gap: 1px; min-height: 62px; padding: 4px 2px; border: 1px solid var(--rule); border-radius: 8px; background: var(--card); color: var(--ink); cursor: pointer; font: inherit; }
+.cal-dia:hover { border-color: var(--rule-2); }
+.cal-dia.fase { background: var(--paper-2); }
+.cal-dia.partida { border: 2px solid var(--blood-ink); }
+.cal-dia.sel { box-shadow: 0 0 0 3px rgb(160 40 30 / .25); }
+.cal-n { font: 600 13px/1 var(--f-ui); align-self: flex-start; }
+.cal-luna { font-size: 20px; line-height: 1.1; }
+.cal-m { font-size: 12px; letter-spacing: 1px; color: var(--blood-ink); }
+.cal-ley { margin-top: 6px; }
+.cal-det { margin-top: 14px; }
 .ret-mueve { cursor: grab; touch-action: none; user-select: none; }
 .ret-mueve:active { cursor: grabbing; }
 .ret-mueve img { pointer-events: none; }

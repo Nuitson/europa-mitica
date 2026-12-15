@@ -53,6 +53,7 @@ js/app/               la aplicación, en módulos de JavaScript (ES modules):
   saga/escenas.js       las escenas de una partida, el paso de los días y el reparto de Confianza y experiencia al terminarla
   saga/menciones.js     el selector que sale al escribir @, +, * o $ en una escena
   saga/reglas.js        la pestaña «Reglas» de una partida: las reglas de la mesa, con buscador y filtros
+  saga/calendario.js    la pestaña «Calendario» de una partida: el mes con la fase de la Luna y los sucesos del cielo de cada día, y el cielo del día elegido
   saga/galeria.js       la galería de la sesión: la pestaña del máster y la ventana flotante que ven todos
   saga/presentacion.js  el modo presentación de la galería: la ventana para la pantalla de la mesa, con los jugadores a la derecha
   creation/rules.js     compendio de virtudes y defectos y reglas de creación

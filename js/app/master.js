@@ -833,4 +833,4 @@ async function eliminarSaga(W, s) {
   });
 }
 
-export { viewMaster, viewOpciones };
+export { astroView, viewMaster, viewOpciones };
