@@ -1,5 +1,6 @@
 /* El modo presentación de la galería de la sesión (#presentacion): una ventana aparte para la pantalla o la tele que ven los
-   jugadores, que se pone a pantalla completa (botón, tecla F o doble clic). Solo para el máster.
+   jugadores, que se pone a pantalla completa (botón, tecla F o doble clic). Del máster; los jugadores también la ven mientras
+   hay una partida en curso (saga/estado.enCurso), con el botón «Ver la presentación» de las fichas.
    - A la derecha, siempre, los retratos de los personajes de los jugadores de la partida (galeria.pres.pjs; sin elegir, los
      que tienen jugador en su ficha).
    - En el resto, lo que el máster activa con los botones «Imagen» y «Nombre» de cada cosa, dentro de la partida o en la
@@ -31,11 +32,12 @@ function viewPresentacion() {
 
 /* ---------- what is on the screen */
 function pinta() {
-  const master = S.owner === true && !!S.db;
-  P.aviso.hidden = master;
-  if (!master) {
+  // the master always; the players while a game is in course (saga/estado.enCurso), to follow it on their own screen
+  const master = S.owner === true && !!S.db, jugador = !master && !!S.db && !!(S.estado && S.estado.enCurso && S.estado.enCurso.par);
+  P.aviso.hidden = master || jugador;
+  if (!master && !jugador) {
     P.aviso.textContent = window.EM_WEB && window.EM_WEB.offline ? 'Sin conexión: el modo presentación necesita el servidor de la saga.'
-      : S.owner == null && S.db ? 'Cargando la saga…' : 'El modo presentación es del máster: entra en la saga con el código de máster.';
+      : S.owner == null && S.db ? 'Cargando la saga…' : S.db ? 'Ahora no hay ninguna partida en curso: la presentación se ve mientras se juega.' : 'El modo presentación es del máster: entra en la saga con el código de máster.';
     P.aviso.hidden = false;
     P.esc.replaceChildren(); P.celdas.clear();
     P.lado.replaceChildren(); P.lados.clear(); P.firmaLado = '';
@@ -154,7 +156,7 @@ function crear() {
   const lado = h('ul', { class: 'pres-lado', 'aria-label': 'Los jugadores' });
   const aviso = h('p', { class: 'pres-aviso', hidden: true });
   const full = h('button', { type: 'button', class: 'seg', title: 'Tecla F o doble clic', onclick: () => pantallaCompleta() }, 'Pantalla completa');
-  const cerrar = h('button', { type: 'button', class: 'seg', onclick: () => { window.close(); setTimeout(() => { if (!window.closed) location.hash = '#master--galeria'; }, 250); } }, 'Cerrar');
+  const cerrar = h('button', { type: 'button', class: 'seg', onclick: () => { window.close(); setTimeout(() => { if (!window.closed) location.hash = S.owner === true ? '#master--galeria' : '#personajes'; }, 250); } }, 'Cerrar');
   const barra = h('div', { class: 'pres-barra', role: 'toolbar', 'aria-label': 'Presentación' }, [full, cerrar]);
   const root = h('div', { class: 'pres', role: 'region', 'aria-label': 'Presentación de la galería' }, [h('div', { class: 'pres-main' }, [esc, aviso]), h('aside', { class: 'pres-der' }, lado), barra]);
   document.body.appendChild(root);

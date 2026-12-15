@@ -170,6 +170,13 @@ function situar(pid, e) {
   const a = AURA_X[e.tipo] ? { tipo: e.tipo, nivel: e.nivel } : { tipo: 'magica', nivel: 0 };
   return writeEstado({ escena: { tipo: a.tipo, nivel: a.nivel, lugar: e.n, par: pid, ref: e.id } }, 'Los jugadores, en ' + e.n + ': ' + auraLugarTxt(e));
 }
+/* the game being played (saga/estado → enCurso: {par, n}): every character sheet shows «Ver la presentación» while it lasts */
+const enCursoId = () => (S.estado && S.estado.enCurso && S.estado.enCurso.par) || '';
+function marcaEnCurso(pid, p) {
+  if (p.estado === 'curso') return writeEstado({ enCurso: { par: pid, n: p.n, t: Date.now() } }, null);
+  if (enCursoId() === pid) return writeEstado({ enCurso: null }, null);
+  return true;
+}
 const volverAlianza = () => writeEstado({ escena: null }, 'De vuelta en la alianza: aura ' + auraTxt('magica', sagaAura()));
 const auraSel = (tipo, label) => h('select', { 'aria-label': label }, [['', 'Sin aura']].concat(AURA_TIPOS).map(([v, t]) => h('option', { value: v, selected: v === (tipo || '') ? true : null }, t)));
 const nivelIn = (v, label, off) => h('input', { type: 'number', min: '0', max: '10', step: '1', inputmode: 'numeric', value: String(v), 'aria-label': label, disabled: off ? true : null });
@@ -295,7 +302,9 @@ function viewPartida(content, sub) {
   eSel.addEventListener('change', async () => {
     const antes = p.estado;
     p.estado = eSel.value;
-    if ((await save(ESTADO_TXT[p.estado])) && p.estado === 'terminada' && antes !== 'terminada') repartir(id);
+    if (!(await save(ESTADO_TXT[p.estado]))) return;
+    if (p.estado !== antes) await marcaEnCurso(id, p);
+    if (p.estado === 'terminada' && antes !== 'terminada') repartir(id);
   });
   const acts = [];
   if (can) acts.push(p.cro && S.cro && S.cro[p.cro] ? h('a', { class: 'btn ghost', href: '#cronica', text: 'Ver en la crónica' }) : null,
@@ -306,7 +315,7 @@ function viewPartida(content, sub) {
     const g = galeria(), antes = g.items.length;
     g.items = g.items.filter(x => x.par !== id);
     if (g.items.length !== antes) await guarda(g, null);
-    if (await dbWrite(() => S.db.doc('partidas/' + id).delete(), 'Partida borrada')) { localDel('par', id); location.hash = '#master'; setTimeout(() => borraFotos(fotos), 500); }
+    if (await dbWrite(() => S.db.doc('partidas/' + id).delete(), 'Partida borrada')) { localDel('par', id); if (enCursoId() === id) writeEstado({ enCurso: null }, null); location.hash = '#master'; setTimeout(() => borraFotos(fotos), 500); }
   }));
   content.appendChild(h('header', { class: 'par-head' }, [tIn, dIn, h('div', { class: 'par-head-r' }, [field('Estado', eSel),
     h('small', { class: 'fh', text: autor ? 'La has preparado tú.' : 'La ha preparado ' + (p.autorN || 'otro máster') + ': puedes verla y cambiarla.' })]),
@@ -534,6 +543,7 @@ function openTerminar(id) {
     p2.estado = 'terminada'; p2.cro = croId; if (!p2.resumen) p2.resumen = texto;
     const acababa = p2.estado === 'terminada' && p.estado !== 'terminada';
     const bien = await guardaPar(id, p2, null);
+    if (bien && enCursoId() === id) await writeEstado({ enCurso: null }, null);
     close();
     if (bien && acababa) setTimeout(() => repartir(id), 60);
   });

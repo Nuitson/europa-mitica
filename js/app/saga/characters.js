@@ -158,6 +158,8 @@ function viewPj(id, tab) {
   hi.appendChild(meta);
   if (pj.concepto) hi.appendChild(h('p', { class: 'doc-blurb', text: pj.concepto }));
   const acts = [botonGaleria()];
+  // a game in course (saga/partidas.js → saga/estado.enCurso): what the master shows on the screen, in its own window
+  if (S.estado && S.estado.enCurso && S.estado.enCurso.par) acts.push(h('a', { class: 'btn', href: '#presentacion', target: '_blank', rel: 'opener', title: 'La pantalla de la partida «' + (S.estado.enCurso.n || '') + '»: lo que el máster muestra', text: 'Ver la presentación' }));
   if (canWrite()) {
     const has = S.av[id + '--' + ca + '-' + ce];
     if (pj.tipo === 'Criatura') acts.push(h('button', { type: 'button', class: 'btn', onclick: () => openCriatura(id) }, 'Editar criatura'));
