@@ -675,6 +675,9 @@ table.mini .note { font-size: 14.5px; }
 .fgrid.chars-in { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 760px; }
 .ret-row { display: flex; flex-wrap: wrap; gap: 16px 22px; align-items: center; }
 .ret-ctl { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+/* the Equipo tab: wounds and fatigue, and the combat virtues and flaws, above what they carry (saga/equipo.js) */
+.eq-estado { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 18px; align-items: start; }
+.eq-estado .eq-sec { margin: 0; }
 /* the calendar of a game (saga/calendario.js) */
 .par-cal .cal-cab { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 8px 0; }
 .par-cal .cal-mes { font: 400 22px/1.2 var(--f-head); color: var(--blood-ink); min-width: 12ch; text-align: center; }

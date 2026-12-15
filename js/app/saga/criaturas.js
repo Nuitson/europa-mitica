@@ -8,7 +8,7 @@
 import { ARTS_F, fmt, h } from '../base.js';
 import { ABIL_CATS, CAT_OF, CHARS, S, tkey } from './state.js';
 import { dbWrite, field, inp, localPut, openModal, sel, stamp, toast } from './core.js';
-import { auraNow, auraTxt, canWrite, newId, numv, realmMod, saveHurt, sgn } from './rules.js';
+import { auraNow, auraTxt, canWrite, estadoFisico, newId, numv, realmMod, saveHurt, sgn } from './rules.js';
 import { resistencias } from './resistencia.js';
 import { destello } from '../efectos.js';
 import { confianzaDe, FEROCIDAD } from './bestiarioregla.js';
@@ -187,9 +187,12 @@ function pjCriatura(content, pj, id, ayuda) {
       .map(x => h('div', null, [h('span', null, [x.n, x.esp ? h('em', { text: ' (' + x.esp + ')' }) : null].filter(Boolean)), h('span', { class: 'ab-r' }, h('b', { text: String(numv(x.v)) }))]))))))]));
   }
   // combat
-  const cb = [];
+  // the wounds and fatigue take their malus off Initiative, Attack and Defence (not off Damage nor Soak)
+  const cb = [], mal = estadoFisico(pj).total || 0;
+  const fig = (a, k) => (a[k] == null || a[k] === 'n/a' ? 'n/a' : /^[-+−]?\d+$/.test(String(a[k]).trim()) ? sgn(numv(String(a[k]).replace('−', '-')) + (k === 'dan' ? 0 : mal)) : String(a[k]));
   if (c.ataques.length) cb.push(h('div', { class: 'tw' }, h('table', { class: 'mini' }, [h('thead', null, h('tr', null, ['Ataque', 'Ini', 'Atq', 'Def', 'Daño'].map(t => h('th', { scope: 'col', text: t })))),
-    h('tbody', null, c.ataques.map(a => h('tr', null, [h('td', { text: a.n }), ...['ini', 'ata', 'def', 'dan'].map(k => h('td', { class: 'num', text: a[k] == null || a[k] === 'n/a' ? 'n/a' : /^[-+−]?\d+$/.test(String(a[k]).trim()) ? sgn(numv(a[k])) : String(a[k]) }))])))])));
+    h('tbody', null, c.ataques.map(a => h('tr', null, [h('td', { text: a.n }), ...['ini', 'ata', 'def', 'dan'].map(k => h('td', { class: 'num' + (mal && k !== 'dan' ? ' neg' : ''), text: fig(a, k) }))])))])));
+  if (mal && c.ataques.length) cb.push(h('p', { class: 'sh-aside', text: 'Iniciativa, Ataque y Defensa llevan ya el malus de ' + sgn(mal) + ' por heridas y fatiga.' }));
   cb.push(ledger('sh-com', [{ l: 'Aguante', v: sgn(numv(c.aguante)) }].concat(c.fatiga ? [{ l: 'Fatiga', s: c.fatiga }] : []).concat(c.carga ? [{ l: 'Carga', v: String(c.carga) }] : [])));
   cb.push(h('p', { class: 'sh-aside', text: 'Heridas con Tamaño ' + sgn(tam) + ': ' + heridasTxt(tam) }));
   main.appendChild(sec('sh-com', 's-com', 'Combate', cb));
