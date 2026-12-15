@@ -11,7 +11,7 @@ import { envDe, openRitual } from './envejecimiento.js';
 import { objetivoTxt, pjObjetivos } from './objetivos.js';
 import { openInformidad } from './informidad.js';
 import { filasFicha, openResistencia } from './resistencia.js';
-import { openMagia, tiraLanzamiento } from './magiaasist.js';
+import { MAGIA_SECC, openMagia, openReglaMagia, tiraLanzamiento } from './magiaasist.js';
 import { openHechizoAsist } from './hechizoasist.js';
 import { openPasoAsist } from './pasoasist.js';
 import { openReinos } from './reinosasist.js';
@@ -343,21 +343,19 @@ function sheetState(pj, c, id) {
     { l: 'Experiencia anotada', v: fmt(c.total), u: 'px' }].concat(filasFicha(pj, c))));
   return sec;
 }
-/* the «Reglas varias» tab: the rules windows that work out of this character's sheet */
+/* the «Reglas varias» tab: the rules windows that work out of this character's sheet, in sections; Hermetic magic, rule by rule */
 function sheetReglas(pj, c, id) {
   const magia = /^(Magus|Maga)$/.test(pj.tipo || '') || Object.keys(c.arts || {}).some(a => c.arts[a] > 0);
-  const L = [
-    ['Tiradas de personalidad y reputación', () => openTiradasPers(id)],
-    conConfianza(pj) ? ['Puntos de Confianza', () => openConfianza(id)] : null,
-    ['Exposición mística e Informidad', () => openInformidad(id)],
-    ['Resistencia Mágica y Penetración', () => openResistencia(id)],
-    magia ? ['Magia Hermética: Crepúsculo, Certamen, Concentración…', () => openMagia(id)] : null,
-    magia ? ['Asistente de hechizos: variantes, tamaño, sentidos y duraciones', () => openHechizoAsist(id)] : null,
-    magia ? ['Libros y enseñanza: escribir una summa, enseñar a varios', () => openPasoAsist(id)] : null,
-    magia ? ['Reinos: regiones, Fe Verdadera y fuentes de vis', () => openReinos(id)] : null
-  ].filter(Boolean);
-  return h('section', { class: 'sh-reglas', 'aria-label': 'Reglas varias' }, [h('p', { class: 'fh', text: 'Las ventanas de reglas que se calculan con la ficha de ' + pj.nombre + '.' }),
-    h('ul', { class: 'reglas-l' }, L.map(([t, f]) => h('li', null, h('button', { type: 'button', class: 'reglas-b', onclick: id ? f : null, disabled: id ? null : true }, t))))]);
+  const SECC = [
+    ['El personaje', [['Tiradas de personalidad y reputación', () => openTiradasPers(id)], conConfianza(pj) ? ['Puntos de Confianza', () => openConfianza(id)] : null]],
+    ['Lo sobrenatural', [['Exposición mística e Informidad', () => openInformidad(id)], ['Resistencia Mágica y Penetración', () => openResistencia(id)],
+      magia ? ['Reinos: regiones, Fe Verdadera y fuentes de vis', () => openReinos(id)] : null]]
+  ].concat(magia ? MAGIA_SECC.map(([t, L]) => ['Magia Hermética · ' + t, L.map(([k, n]) => [n, () => openReglaMagia(id, k)])]) : [])
+    .concat(magia ? [['Hechizos y libros', [['Asistente de hechizos: variantes, tamaño, sentidos y duraciones', () => openHechizoAsist(id)], ['Libros y enseñanza: escribir una summa, enseñar a varios', () => openPasoAsist(id)],
+      ['Magia Hermética: todas las reglas en una ventana', () => openMagia(id)]]]] : []);
+  return h('section', { class: 'sh-reglas', 'aria-label': 'Reglas varias' }, [h('p', { class: 'fh', text: 'Las ventanas de reglas que se calculan con la ficha de ' + pj.nombre + '.' })]
+    .concat(SECC.map(([t, L]) => h('div', { class: 'reglas-sec' }, [h('h3', { class: 'reglas-h', text: t }),
+      h('ul', { class: 'reglas-l' }, L.filter(Boolean).map(([n, f]) => h('li', null, h('button', { type: 'button', class: 'reglas-b', onclick: id ? f : null, disabled: id ? null : true }, n))))]))));
 }
 /* o.soak (the Equipo tab): a box for the damage received, whose excess over the Soak becomes the wound */
 function sheetHurt(pj, id, o) {
