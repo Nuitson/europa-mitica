@@ -2513,3 +2513,23 @@ body.gate-on > .fx-fijo, body.pres-on .fx-fijo { display: none !important; }
 .crea-del { display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border: 1px solid var(--neg); border-radius: 8px; background: var(--paper); }
 .glink.danger { color: var(--neg); }
 .gbtn.danger { background: var(--neg); border-color: var(--neg); }
+
+/* the lab matrix and the bar of levels inside a season's activity (saga/matrizlab.js) */
+.mx-lab-frame { margin: 10px 0; }
+.mx-lab-frame > .fl { margin: 4px 0 2px; }
+.mx-lab td { height: 40px; }
+.mx-lab td.mx-go { cursor: pointer; }
+.mx-lab td.mx-go:hover { outline: 2px solid color-mix(in srgb, var(--ink) 35%, transparent); outline-offset: -2px; }
+.mx-lab td.mx-uso { background: color-mix(in srgb, var(--gold) 28%, transparent); }
+.mx-lab td.mx-mal { background: color-mix(in srgb, var(--blood) 30%, transparent); }
+.mx-lab .mx-tot { display: block; font-size: 15px; color: var(--ink-3); text-decoration: line-through; }
+.mx-lab .mx-rest { display: block; font: 600 15px/1.1 var(--f-body); color: var(--ink); }
+.mx-lab td.mx-mal .mx-rest { color: var(--blood); }
+.lv-bar { margin: 10px 0 6px; }
+.lv-bar-t { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font: 500 13px/1.3 var(--f-ui); color: var(--ink-2); margin-bottom: 4px; }
+.lv-bar-f { height: 12px; border-radius: 6px; background: var(--rule); overflow: hidden; }
+.lv-bar-f > span { display: block; height: 100%; border-radius: 6px; background: var(--gold); transition: width .25s; }
+.lv-bar.mal .lv-bar-f > span { background: var(--blood); }
+.lv-bar.mal .lv-bar-t b { color: var(--blood); }
+.lv-lista { margin: 4px 0 8px; padding-left: 20px; font-size: 14px; }
+.lv-lista li.mal { color: var(--blood); }

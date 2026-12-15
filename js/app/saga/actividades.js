@@ -11,15 +11,18 @@
    - Fijar una Conexión Arcana (avance/{id}.ca: {con, obj, vis}): un peón de Vim (vis/ca-{id}) y, terminada la estación, la
      conexión entra en la armería (armeria/ca-{id}): al guardar si la estación ya ha pasado, si no al pasar de estación
      (estacion.js). */
-import { ARTS, artOf, h } from '../base.js';
+import { ARTS, ARTS_F, ARTS_T, artOf, h } from '../base.js';
 import { S, tkey } from './state.js';
 import { field, inp, sel, stamp } from './core.js';
 import { abCost, artCost, calc, clone, curSeason, entriesOf, labTotal, numv, pjCar, skey, sname, traitLevel } from './rules.js';
 import { avanceEnsenado, efectosDe } from './virtudesjuego.js';
 import * as P from './pasoregla.js';
 import { ENS_NOTA, LIB_REQ, LIB_SUMMA, LIB_TRACT } from './pasoasist.js';
+import { barraNiveles, clave, matrizLab } from './matrizlab.js';
 
 const TIPO_CA = 'Laboratorio: fijar una Conexión Arcana';
+const TIPO_OBJ = 'Laboratorio: crear un objeto mágico';
+const OBJ_TXT = 'Un dispositivo encantado menor se crea como se inventa un hechizo: cada estación se acumulan los puntos en que el Total de Laboratorio (en la Técnica y la Forma del efecto) supera el nivel del efecto, y se termina cuando los puntos llegan al nivel. Con un Total de al menos el doble del nivel, se hace en una estación. Hace falta vis de la Técnica o la Forma del efecto: un peón por cada 10 niveles (o fracción).';
 const CA_TXT = 'Un magus que posea una Conexión Arcana activa puede hacerla permanente empleando una estación de trabajo en el laboratorio y gastando un peón de vis Vim. La conexión debe estar activa al principio de la estación, sin que sea necesario que permanezca activa durante todo ese tiempo.';
 const SPELL_KEYS = ['n', 'tec', 'forma', 'nivel', 'alc', 'dur', 'obj', 'cat', 'ritual', 'base', 'comp', 'desc', 'etq'];
 const spellOf = t => { const s = {}; SPELL_KEYS.forEach(k => { if (t[k] != null && t[k] !== '' && t[k] !== false) s[k] = t[k]; }); s.nivel = numv(s.nivel); return s; };
@@ -99,7 +102,16 @@ function revisaHechizos(tId, sId, a, e, L) {
   });
   por.forEach((n, k) => { const x = L.find(y => tefo(y) === k), lt = ltT(x); if (n > lt) av.push('En ' + k + ' suman ' + n + ' niveles y el Total de Laboratorio de ' + nombre(tId) + ' es ' + lt + '.'); });
   if (suma > topeT) av.push('Suman ' + suma + ' niveles y en una estación caben ' + topeT + ' (el Total de Laboratorio más alto de ' + nombre(tId) + ').');
-  return { av: av, lin: lin };
+  // the visual part: how much of the teacher's season is used, spell by spell, and the student's matrix with what each takes
+  const vis = h('div');
+  if (L.length) {
+    let resto = topeT;
+    vis.append(barraNiveles(suma, topeT, 'Niveles que enseña ' + nombre(tId) + ' esta estación (su Total de Laboratorio más alto)'),
+      h('ul', { class: 'lv-lista' }, L.map(x => { resto -= numv(x.nivel); return h('li', { class: resto < 0 || numv(x.nivel) > ltS(x) ? 'mal' : null, text: hechTxt(x) + ': −' + numv(x.nivel) + ' → quedan ' + resto + ' · su Total en ' + tefo(x) + ': ' + ltS(x) }); })));
+    const usado = new Map(); L.forEach(x => { const k = clave(x.tec, x.forma); usado.set(k, (usado.get(k) || 0) + numv(x.nivel)); });
+    vis.append(matrizLab(s, cs, sId, { opts: { act: ['Hechizos'] }, usado: usado, marca: new Set(usado.keys()), titulo: 'Matriz de laboratorio de ' + nombre(sId) + ' (quien aprende)' }));
+  }
+  return { av: av, lin: lin, vis: vis };
 }
 
 /* the panel inside the season's editor. d: the draft of the entry (it keeps ense, apr, esc and ca there); hooks: { meses(),
@@ -131,8 +143,14 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
       } else {
         const L = (pj.hechizos || []).filter(s => w.hechizos.some(x => tkey(x.n) === tkey(s.n)));
         if (!L.length) kids.push(fh('Marca los hechizos que enseña.'));
-        else if (w.alumno) { const r = revisaHechizos(pjId, w.alumno, a(), e(), L); r.lin.forEach(t => kids.push(fh(t))); kids.push(warn(r.av) || okLine('Puede enseñarle ' + L.map(s => s.n).join(', ') + '.')); }
-        else kids.push(fh('Clase abierta: los Totales de Laboratorio se miran en la ficha del alumno cuando la elija. Un hechizo se enseña a un alumno.'));
+        else if (w.alumno) { const r = revisaHechizos(pjId, w.alumno, a(), e(), L); kids.push(r.vis); kids.push(warn(r.av) || okLine('Puede enseñarle ' + L.map(s => s.n).join(', ') + '.')); }
+        else {
+          kids.push(fh('Clase abierta: los Totales de Laboratorio del alumno se miran en su ficha cuando la elija. Un hechizo se enseña a un alumno.'));
+          const lt = x => labTotal(pj, base, x.tec, x.forma, { pjId: pjId, act: ['Hechizos'] }).total, tope = Math.max(0, ...L.map(lt)), suma = L.reduce((n, x) => n + numv(x.nivel), 0);
+          const usado = new Map(); L.forEach(x => { const k = clave(x.tec, x.forma); usado.set(k, (usado.get(k) || 0) + numv(x.nivel)); });
+          kids.push(barraNiveles(suma, tope, 'Niveles que enseña esta estación (su Total de Laboratorio más alto)'));
+          kids.push(matrizLab(pj, base, pjId, { opts: { act: ['Hechizos'] }, usado: usado, marca: new Set(usado.keys()), titulo: 'Matriz de laboratorio de ' + pj.nombre + ' (quien enseña)' }));
+        }
       }
       res.replaceChildren(...kids.filter(Boolean));
     };
@@ -168,7 +186,7 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
         const r = revisaHechizos(m.tId, pjId, a(), e(), elegidos);
         res.replaceChildren(h('div', { class: 'lab-list' }, sp.map(s => h('label', { class: 'lab-it' }, [h('input', { type: 'checkbox', checked: w.hechizos.some(n => tkey(n) === tkey(s.n)) ? true : null,
           onchange: ev => { w.hechizos = w.hechizos.filter(n => tkey(n) !== tkey(s.n)); if (ev.target.checked) w.hechizos.push(s.n); upd(); } }), h('span', null, h('b', { text: hechTxt(s) }))]))),
-        ...r.lin.map(fh), elegidos.length ? (warn(r.av) || okLine('Aprende ' + elegidos.map(s => s.n).join(', ') + ': pasa' + (elegidos.length > 1 ? 'n' : '') + ' a su ficha al guardar. No da PX: la experiencia de la estación puede ser la de una aventura.')) : fh('Marca los hechizos que aprende.'));
+        r.vis, elegidos.length ? (warn(r.av) || okLine('Aprende ' + elegidos.map(s => s.n).join(', ') + ': pasa' + (elegidos.length > 1 ? 'n' : '') + ' a su ficha al guardar. No da PX: la experiencia de la estación puede ser la de una aventura.')) : fh('Marca los hechizos que aprende.'));
         return;
       }
       const tema = m.ense.tema, n = m.n + 1, r = deLaClase(pjId, origId, m.tId, a(), e(), tema, n);
@@ -257,10 +275,58 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
     box.appendChild(h('details', {}, [h('summary', { text: 'Fijar una Conexión Arcana' }), fh(CA_TXT)]));
   }
 
+  /* ---- a magic item (a lesser enchanted device): like inventing a spell, with the item's name, its effect and its vis */
+  const objProyectos = () => {
+    const m = new Map();
+    entriesOf(pjId).filter(x => x._id !== origId && x.obj && x.obj.proyecto).forEach(x => {
+      const p = m.get(x.obj.proyecto) || Object.assign({}, x.obj, { acc: 0, fin: false });
+      p.acc += numv(x.obj.puntos); p.fin = p.fin || !!x.obj.fin; m.set(x.obj.proyecto, p);
+    });
+    return m;
+  };
+  function calcObj() {
+    const w = d.obj, cur = w.proyecto ? objProyectos().get(w.proyecto) : null, x = cur || w, nivel = numv(x.nivel);
+    if (!artOf(x.tec) || !artOf(x.forma) || !nivel) return null;
+    const meses = Math.max(0, Math.min(3, Number(hooks.meses()) || 0));
+    const LT = labTotal(pj, base, x.tec, x.forma, { pjId: pjId, inventar: true, act: ['Objetos'] }).total;
+    let pts = Math.max(0, LT - nivel);
+    if (meses) pts = Math.floor(pts * (3 - meses) / 3);
+    const acc = (cur ? cur.acc : 0) + pts;
+    return { cur, x, nivel, LT, pts, acc, fin: acc >= nivel, vis: Math.ceil(nivel / 10) };
+  }
+  function drawObjeto() {
+    const w = d.obj = Object.assign({ proyecto: '', n: '', efecto: '', tec: '', forma: '', nivel: '' }, d.obj || {});
+    const P2 = objProyectos(), abiertos = [...P2.values()].filter(p => !p.fin), cur = w.proyecto ? P2.get(w.proyecto) : null;
+    if (!esMago(pj)) box.appendChild(h('p', { class: 'note', text: 'Encantar objetos es trabajo de laboratorio de un magus.' }));
+    if (abiertos.length || cur) box.appendChild(field('Objeto', sel([['', 'Un objeto nuevo']].concat(abiertos.concat(cur && cur.fin ? [cur] : []).map(p => [p.proyecto, 'Continuar «' + p.n + '» · lleva ' + p.acc + ' de ' + p.nivel])), w.proyecto, v => { w.proyecto = v; draw(tipo); })));
+    const res = h('div', { 'aria-live': 'polite' });
+    if (!cur) {
+      box.appendChild(h('div', { class: 'fld-row' }, [field('Objeto', inp(w.n, v => { w.n = v; }, { placeholder: 'Un anillo de plata, un bastón…' }), null, 'w2'),
+        field('Efecto', inp(w.efecto, v => { w.efecto = v; }, { placeholder: 'Lanza de llamas, una vez al día…' }), null, 'w2')]));
+      box.appendChild(h('div', { class: 'fld-row tri' }, [field('Técnica', sel([['', '—']].concat(ARTS_T), w.tec, v => { w.tec = v; draw(tipo); })),
+        field('Forma', sel([['', '—']].concat(ARTS_F), w.forma, v => { w.forma = v; draw(tipo); })),
+        field('Nivel del efecto', inp(w.nivel, v => { w.nivel = v; upd(); }, { type: 'number', min: '1', inputmode: 'numeric' }))]));
+    }
+    box.appendChild(res);
+    function upd() {
+      const r = calcObj(), x = cur || w, k = artOf(x.tec) && artOf(x.forma) ? clave(artOf(x.tec), artOf(x.forma)) : '';
+      const mx = matrizLab(pj, base, pjId, { opts: { inventar: true, act: ['Objetos'] }, usado: r ? new Map([[k, r.nivel]]) : new Map(), marca: k ? new Set([k]) : new Set(),
+        titulo: 'Matriz de laboratorio de ' + pj.nombre + (cur ? '' : ' (pulsa una casilla para elegir Técnica y Forma)'), pick: cur ? null : (t, f) => { w.tec = t; w.forma = f; draw(tipo); } });
+      if (!r) { res.replaceChildren(fh('Elige la Técnica, la Forma y el nivel del efecto.'), mx); return; }
+      const av = [];
+      if (r.LT <= r.nivel) av.push('El Total de Laboratorio (' + r.LT + ') tiene que superar el nivel del efecto (' + r.nivel + ').');
+      res.replaceChildren(fh('Total de Laboratorio de ' + tefo(r.x) + ': ' + r.LT + ' − nivel ' + r.nivel + ' = ' + r.pts + ' puntos esta estación' + (r.cur ? ' (llevaba ' + r.cur.acc + ')' : '') + '. Vis: ' + r.vis + (r.vis === 1 ? ' peón' : ' peones') + ' de ' + r.x.tec + ' o ' + r.x.forma + '.'),
+        barraNiveles(Math.min(r.acc, r.nivel), r.nivel, 'Puntos del encantamiento'), mx,
+        warn(av) || okLine(r.fin ? 'Lo termina esta estación: al guardar, el objeto entra en la armería.' : 'Faltan ' + (r.nivel - r.acc) + ' puntos' + (!r.pts ? '.' : Math.ceil((r.nivel - r.acc) / r.pts) === 1 ? ': una estación más a este ritmo.' : ': unas ' + Math.ceil((r.nivel - r.acc) / r.pts) + ' estaciones más a este ritmo.')));
+    }
+    box.appendChild(h('details', {}, [h('summary', { text: 'Encantar un objeto (dispositivo encantado menor)' }), fh(OBJ_TXT)]));
+    upd();
+  }
+
   function draw(t) {
     tipo = t || '';
     box.innerHTML = '';
-    const f = { 'Enseñar': drawEnsenar, 'Aprender': drawAprender, 'Escribir un libro': drawEscribir, [TIPO_CA]: drawConexion }[tipo];
+    const f = { 'Enseñar': drawEnsenar, 'Aprender': drawAprender, 'Escribir un libro': drawEscribir, [TIPO_CA]: drawConexion, [TIPO_OBJ]: drawObjeto }[tipo];
     box.hidden = !f;
     if (f) f();
   }
@@ -293,6 +359,13 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
       if (w.tipo === 'Summa') { esc.nivel = r.nivel; esc.proyecto = w.proyecto || ('e' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)); }
       return { out: { esc: esc }, add: [] };
     }
+    if (tipo === TIPO_OBJ) {
+      const r = calcObj(), w = d.obj;
+      if (!r) return { error: 'Elige la Técnica, la Forma y el nivel del efecto.' };
+      const n = r.cur ? r.cur.n : String(w.n || '').trim() || 'Objeto encantado';
+      return { out: { obj: { proyecto: w.proyecto || ('o' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)), n: n, efecto: r.cur ? r.cur.efecto : String(w.efecto || '').trim(),
+        tec: artOf(r.x.tec), forma: artOf(r.x.forma), nivel: r.nivel, total: r.LT, puntos: r.pts, acumulado: r.acc, fin: r.fin } }, add: [] };
+    }
     if (tipo === TIPO_CA) {
       const w = d.ca, con = String(w.con || '').trim();
       if (!con) return { error: 'Escribe con quién o con qué es la Conexión Arcana.' };
@@ -319,6 +392,9 @@ function extrasOps(b, pj, oldId, old, id, doc) {
   if (doc && doc.esc && doc.esc.fin) put('libros', 'li', 'esc-' + id, Object.assign({}, (S.li || {})['esc-' + id] || {}, libroDe(pj, id, doc)));
   if (oldId && (oldId !== id || !(doc && doc.ca))) { del('armeria', 'arm', 'ca-' + oldId); }
   if (oldId && (oldId !== id || !(doc && doc.ca && doc.ca.vis))) del('vis', 'vis', 'ca-' + oldId);
+  if (oldId && (oldId !== id || !(doc && doc.obj && doc.obj.fin))) del('armeria', 'arm', 'obj-' + oldId);
+  if (doc && doc.obj && doc.obj.fin) put('armeria', 'arm', 'obj-' + id, Object.assign({}, (S.arm || {})['obj-' + id] || {}, { n: doc.obj.n, tipo: 'Objeto mágico', cant: 1, donde: pj.nombre,
+    nota: [doc.obj.efecto, tefo(doc.obj) + ' ' + doc.obj.nivel, 'Encantado por ' + pj.nombre + ' en ' + sname(Number(doc.anio), Number(doc.est)).toLowerCase()].filter(Boolean).join('. ') + '.', nivel: doc.obj.nivel, auto: 'obj-' + id }));
   if (doc && doc.ca) {
     if (caPasada(doc) || (S.arm || {})['ca-' + id]) put('armeria', 'arm', 'ca-' + id, Object.assign({}, (S.arm || {})['ca-' + id] || {}, conexionDe(pj, id, doc)));
     if (doc.ca.vis) put('vis', 'vis', 'ca-' + id, { anio: Number(doc.anio), est: Number(doc.est), tipo: 'Laboratorio', nota: pj.nombre + ' fija una Conexión Arcana con ' + doc.ca.con, v: { Vim: -1 }, auto: 'ca-' + id });
@@ -358,4 +434,4 @@ function recalcAlumnos(b, tIds, a, e, cambios) {
   return local;
 }
 
-export { actividadPanel, conexionDe, conexionesPendientes, extrasOps, recalcAlumnos, TIPO_CA };
+export { actividadPanel, conexionDe, conexionesPendientes, extrasOps, recalcAlumnos, TIPO_CA, TIPO_OBJ };
