@@ -632,9 +632,10 @@ function masterCard(p, compact) {
   if (sp.length) {
     // the aura as this magus's magic takes it (Magia Sagrada, Verdadera Comprensión de los Reinos)
     const ma = magiaAura(p, c, { tipo: MST.tipo, nivel: MST.nivel }), m = ma.mod, cer = ceremonialOn() && canCeremony(c);
+    const muerto = estadoFisico(p).muerto;
     const rows = sp.map(x => {
-      const tot = spellTotal(p, c, x, m, cer), lv = toNum(x.nivel);
-      return { x: x, r: [x.n, [x.tec, x.forma].filter(Boolean).map(a => ABBR[artOf(a)] || a).join(''), x.nivel != null ? String(x.nivel) : '', tot == null ? '' : String(tot),
+      const tot = muerto ? null : spellTotal(p, c, x, m, cer), lv = toNum(x.nivel);
+      return { x: x, r: [x.n, [x.tec, x.forma].filter(Boolean).map(a => ABBR[artOf(a)] || a).join(''), x.nivel != null ? String(x.nivel) : '', muerto ? '—' : tot == null ? '' : String(tot),
         tot == null || !isFinite(lv) ? '' : sgn(tot - lv)] };
     }).sort((a, b) => { // highest total first; spells without a total (unknown Art) last
       const x = toNum(a.r[3]), y = toNum(b.r[3]), fx = isFinite(x), fy = isFinite(y);

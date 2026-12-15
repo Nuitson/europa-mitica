@@ -225,6 +225,7 @@ function viewPj(id, tab) {
       // voice and gestures add to every spell; the vis only to the spell it is spent on (spellCasting)
       const cast = spellCasting(id, pj, c, hz, aura, cer, () => drawTabla());
       const drawTabla = () => {
+        const muertoH = estadoFisico(pj).muerto;
         const rows = hz.map((s, i) => {
           const m = ms(s);
           const tot = spellTotal(pj, c, s, aura, cer);
@@ -236,7 +237,7 @@ function viewPj(id, tab) {
             dz.base == null ? '—' : (dz.comp ? sgn(dz.comp) : '0') + (dz.compTxt ? ' (' + dz.compTxt + ')' : ''),
             dz.mags != null ? String(dz.mags) : '—',
             nv + (dz.nivel != null && nv && Number(nv) !== dz.nivel ? ' (la suma da ' + dz.nivel + ')' : !nv && dz.nivel != null ? String(dz.nivel) : ''),
-            tot == null ? '' : String(tot + cast.extra(i)), [s.nota || '', slow, espTxt(s)].filter(Boolean).join(' · ')];
+            tot == null ? '' : muertoH ? '—' : String(tot + cast.extra(i)), [s.nota || '', slow, espTxt(s)].filter(Boolean).join(' · ')];
           if (anyM) r.splice(10, 0, m ? String(m) : '');
           return r;
         });
@@ -564,7 +565,8 @@ function spellCasting(id, pj, c, hz, aura, cer, onChange) {
     if (x) {
       const nombre = '«' + (x.n || 'Sin nombre') + '»', tot = spellTotal(pj, c, x, aura, cer), lv = Number(x.nivel);
       if (v.bonus) parts.push('vis +' + v.bonus + ' (' + gastados + ')');
-      if (tot != null) {
+      if (tot != null && estadoFisico(pj).muerto) txt = nombre + ': lanzamiento —. Está muerto.';
+      else if (tot != null) {
         const t = tot + extra(Number(ESP.hz));
         txt = nombre + ': lanzamiento ' + t + (x.nivel !== '' && x.nivel != null && isFinite(lv) ? ' contra nivel ' + lv + ' (margen ' + sgn(t - lv) + ')' : '') + (parts.length ? ', con ' + parts.join(' + ') : '') + '.';
       } else txt = nombre + ' no tiene Técnica y Forma: edítalo para calcularlo.';
@@ -601,6 +603,7 @@ function spellCasting(id, pj, c, hz, aura, cer, onChange) {
     const xr = reqSel.value ? Object.assign({}, x, { req: (Array.isArray(x.req) ? x.req : []).concat([reqSel.value]) }) : x;
     const tot = spellTotal(pj, c, xr, aura, cer);
     if (tot == null) { lanzado.replaceChildren(h('p', { class: 'note', text: 'El hechizo no tiene Técnica y Forma.' })); return; }
+    if (estadoFisico(pj).muerto) { lanzado.replaceChildren(h('p', { class: 'note', text: 'Está muerto: no puede lanzar.' })); return; }
     lanzado.replaceChildren(tiraLanzamiento({ pj: pj, id: id, c: c, x: x, punt: tot + extra(Number(ESP.hz)) + (talSel && talSel.value !== '' ? numv(sint[Number(talSel.value)] && sint[Number(talSel.value)].b) : 0), ritual: isRitual(x), calma: calma.checked, vis: cuenta().n, regioExtrana: regioX.checked, visInfernal: visInf.checked }));
     const dn = danoDe(x.desc, x.nota, (spellCat(x) || {}).desc);
     if (dn != null) {
@@ -742,7 +745,7 @@ function sheetArts(pj, c, id) {
     ARTS_F.forEach((f, i) => tb.appendChild(h('tr', null, [artTh(f, 'row', 'mx-f')].concat(vals[i].map((v, j) => {
       const k = max > min ? (v - min) / (max - min) : 0;
       const expr = parts(ARTS_T[j], f), pt = postTxt(ARTS_T[j], f);
-      const td = h('td', { class: lab ? null : 'mx-go', style: '--k:' + Math.round(4 + k * 24) + '%', title: (esp ? '(' + expr + ') ÷ ' + (ESP.fat ? 2 : 5) : expr) + (pt ? ' + ' + pt : '') + ' = ' + decs(v) + (lab ? '' : '. Pulsa para ver qué efectos llegan.'), text: decs(v) });
+      const td = h('td', { class: lab ? null : 'mx-go', style: '--k:' + (est.muerto ? 4 : Math.round(4 + k * 24)) + '%', title: est.muerto ? 'Muerto' : (esp ? '(' + expr + ') ÷ ' + (ESP.fat ? 2 : 5) : expr) + (pt ? ' + ' + pt : '') + ' = ' + decs(v) + (lab ? '' : '. Pulsa para ver qué efectos llegan.'), text: est.muerto ? '—' : decs(v) });
       if (!lab) td.addEventListener('click', () => guiaDeCasilla(ARTS_T[j], f, v, esp, pj, c, id));
       return td;
     })))));
@@ -837,7 +840,7 @@ function sheetAbil(c, id, pj, fa) {
       + ': nivel + característica' + (e.total ? ' + malus' : '') + ', sin el dado.' + (e.fuera ? ' ' + e.fuera + '.' : '')
       + (anySob ? ' Las sobrenaturales suman además el aura según su reino (' + (an.escena && an.lugar ? an.lugar + ', ' : '') + 'aura ' + auraTxt(an.tipo, an.nivel) + ').' : '')
       + ' Pulsa ' + CAR_INI[habCar] + ' otra vez para ver solo los niveles.';
-    block.replaceChildren(abilBlock(c, habCar ? cv + e.total : null, sob, espCtl(id), x => botonInfo(x, ctxHab)));
+    block.replaceChildren(abilBlock(c, habCar ? cv + e.total : null, sob, espCtl(id), x => botonInfo(x, ctxHab), e.muerto));
     bar.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.car === habCar)));
   };
   CHARS.forEach(n => bar.appendChild(h('button', { type: 'button', class: 'hab-car', 'data-car': n, title: n + ' ' + sgn(numv(car[n])), 'aria-label': 'Sumar ' + n + ' (' + sgn(numv(car[n])) + ')',
@@ -926,7 +929,7 @@ function vdTabla(pj, id, l, col) {
   return h('div', { class: 'tw' }, h('table', { class: 'grid vd-tabla' }, [h('thead', null, h('tr', null, ['Nombre', 'Tipo', 'Valor', 'Nota'].concat(can ? [''] : []).map(t => h('th', { scope: 'col', text: t })))), tb]));
 }
 
-function abilBlock(c, mod, sob, ctl, info) {
+function abilBlock(c, mod, sob, ctl, info, muerto) {
   const groups = {};
   c.hab.forEach(x => { if (habLv(c, x) >= 1) (groups[x.cat || 'Otras'] = groups[x.cat || 'Otras'] || []).push(x); });
   const order = ABIL_CATS.filter(g => groups[g]).concat(Object.keys(groups).filter(g => !ABIL_CATS.includes(g)));
@@ -936,7 +939,7 @@ function abilBlock(c, mod, sob, ctl, info) {
     const tags = [b ? 'Maña ' + sgn(b) : '', x.af ? 'Afinidad' : '', so ? REINO_POW_TXT[so.reino] + (mod == null ? '' : ' · aura ' + sgn(so.aura)) : ''].filter(Boolean);
     return h('div', { 'data-base': String(L), title: fmt(x.xp) + ' px · faltan ' + fmt(need) + ' para el nivel ' + (L + 1) + (b ? ' · ' + L + ' + ' + b + ' de Maña' : '') + (so ? ' · reino ' + REINO_POW_TXT[so.reino] + ': el aura le da ' + sgn(so.aura) : '') }, [
       h('span', null, [h('span', { html: esc(x.n) + (x.esp ? ' <em>(' + esc(x.esp) + ')</em>' : '') + tags.map(t => ' <small class="vtag">' + esc(t) + '</small>').join('') }), ctl ? ctl(x) : null, info ? info(x) : null]),
-      h('span', { class: 'ab-r' }, [h('small', { text: roll == null ? fmt(x.xp) + ' px' : 'nivel ' + lv }), h('b', { class: roll != null && roll < 0 ? 'neg' : null, text: roll == null ? String(lv) : sgn(roll) })])]);
+      h('span', { class: 'ab-r' }, [h('small', { text: roll == null ? fmt(x.xp) + ' px' : 'nivel ' + lv }), h('b', { class: roll != null && roll < 0 && !muerto ? 'neg' : null, text: roll == null ? String(lv) : muerto ? '—' : sgn(roll) })])]);
   })))));
 }
 function pjAvance(content, id, entries, c) {

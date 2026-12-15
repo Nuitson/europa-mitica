@@ -145,7 +145,8 @@ function estadoFisico(pj) {
   const fl = Math.min(tr.length - 1, Math.max(0, Math.round(numv(pj && pj.fatiga))));
   const fat = ajustaMalus(pj, tr[fl].p || 0);
   const fuera = n('muerto') ? 'Muerto' : n('incapacitado') ? 'Incapacitado: no puede actuar' : tr[fl].p === null ? 'Inconsciente' : '';
-  return { her: her, fat: fat, total: her + fat, fl: fl, tr: tr, n: n, fuera: fuera };
+  // dead: its totals no longer count, and the sheets show them as «—»
+  return { her: her, fat: fat, total: her + fat, fl: fl, tr: tr, n: n, fuera: fuera, muerto: n('muerto') > 0 };
 }
 const malusOf = pj => estadoFisico(pj).total;
 function estadoTxt(pj) {

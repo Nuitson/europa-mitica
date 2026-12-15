@@ -2,7 +2,7 @@
 import { artChip, artOf, h, LIBROS, norm, toNum } from './base.js';
 import { S, tkey } from './saga/state.js';
 import { dbWrite, field, localPut, openModal, stamp, toast } from './saga/core.js';
-import { auraNow, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, entriesOf, isRitual, magiaAura, spellTotal } from './saga/rules.js';
+import { auraNow, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, entriesOf, estadoFisico, isRitual, magiaAura, spellTotal } from './saga/rules.js';
 import { etqChips, vdEntry, vdLabel } from './creation/rules.js';
 import { hbGroup, hbSpells, hbSpellSig } from './saga/homebrew.js';
 import { openGuiaRapida, openGenerador } from './generador.js';
@@ -163,7 +163,7 @@ function castBox(pj, pjId, s) {
   const c = calc(pj, entriesOf(pjId));
   const cer = ceremonialOn() && canCeremony(c);
   const tot = spellTotal(pj, c, s, castAura(pj, c), cer);
-  if (tot == null) return null;
+  if (tot == null || estadoFisico(pj).muerto) return null; // dead: no casting
   const lv = toNum(s.nivel), rit = isRitual(s);
   // one botch die, plus one per point of an aura of another realm (for the realm of this magus's magic); each point of mastery takes one away
   const bd = Math.max(0, 1 + magiaAura(pj, c).botch - Math.max(0, Math.round(Number(s.maestria) || 0)));

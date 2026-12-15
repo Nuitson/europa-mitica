@@ -299,14 +299,14 @@ function combateVd(pj, ef) {
 /* a creature's natural weapons: its sheet's figures are already totals; here they take the wounds and fatigue, and what the
    virtues give that the sheet did not count (berserker while it lasts) */
 const esNum = v => /^\s*[-+−]?\d+\s*$/.test(String(v == null ? '' : v));
-function naturales(pj, ef, mal) {
+function naturales(pj, ef, mal, muerto) {
   const A = (pj && pj.tipo === 'Criatura' && pj.criatura && Array.isArray(pj.criatura.ataques) ? pj.criatura.ataques : []).filter(a => a && String(a.n || '').trim());
   if (!A.length) return null;
   const v = k => numv(ef[k]);
-  const val = (v, extra) => (esNum(v) ? fig(numv(String(v).replace('−', '-')) + extra) : String(v == null || v === '' ? '—' : v));
+  const val = (v, extra) => (muerto ? '—' : esNum(v) ? fig(numv(String(v).replace('−', '-')) + extra) : String(v == null || v === '' ? '—' : v));
   const tb = h('tbody', null, A.map(a => h('tr', null, [h('th', { scope: 'row', text: String(a.n).trim() }),
     h('td', { class: 'num', text: val(a.ini, mal + v('ini')) }), h('td', { class: 'num', text: val(a.ata, mal + v('ata')) }), h('td', { class: 'num', text: val(a.def, mal + v('def')) }), h('td', { class: 'num', text: val(a.dan, v('dan')) })])));
-  const notas = [mal ? 'Iniciativa, Ataque y Defensa llevan el malus de ' + sgn(mal) + ' por heridas y fatiga.' : '', ['ini', 'ata', 'def', 'dan'].some(k => v(k)) ? 'Con lo que suman sus virtudes y defectos: ' + [['ini', 'Iniciativa'], ['ata', 'Ataque'], ['def', 'Defensa'], ['dan', 'Daño']].filter(([k]) => v(k)).map(([k, n]) => n + ' ' + sgn(v(k))).join(', ') + '.' : ''].filter(Boolean);
+  const notas = muerto ? ['Muerto: sus totales ya no cuentan.'] : [mal ? 'Iniciativa, Ataque y Defensa llevan el malus de ' + sgn(mal) + ' por heridas y fatiga.' : '', ['ini', 'ata', 'def', 'dan'].some(k => v(k)) ? 'Con lo que suman sus virtudes y defectos: ' + [['ini', 'Iniciativa'], ['ata', 'Ataque'], ['def', 'Defensa'], ['dan', 'Daño']].filter(([k]) => v(k)).map(([k, n]) => n + ' ' + sgn(v(k))).join(', ') + '.' : ''].filter(Boolean);
   return h('section', { class: 'eq-sec', 'aria-labelledby': 'eq-hnat' }, [h('h3', { id: 'eq-hnat', class: 'sh-h', text: 'Armas naturales' }),
     h('div', { class: 'tw' }, h('table', { class: 'grid eq-armas' }, [h('thead', null, h('tr', null, ['Arma', 'Ini', 'Ata', 'Def', 'Daño'].map(t => h('th', { scope: 'col', text: t })))), tb])),
     h('p', { class: 'fh', text: ['Sus totales, de su ficha (con Pelea, sus Características y su Tamaño).'].concat(notas).join(' ') })]);
@@ -331,7 +331,10 @@ function viewEquipo(content, pj, id, opts) {
       eq.armadura ? [['Prot', '+' + eq.armadura.prot], ['Carga', String(eq.armadura.peso)]] : null, () => openArmadura(id, eq))]);
   // the wounds and fatigue: their malus goes into Initiative, Attack and Defence (not into Soak nor Damage), as the dice will need it
   const e = estadoFisico(pj), mal = e.total || 0, malTxt = mal ? ' · heridas y fatiga ' + sgn(mal) : '';
-  const stat = (l, v, s, cls) => h('div', { class: 'eq-stat' + (cls ? ' ' + cls : '') }, [h('span', { text: l }), h('b', { text: v }), s ? h('small', { text: s }) : null]);
+  // dead: every total reads «—»
+  const stat = (l, v, s, cls) => e.muerto ? h('div', { class: 'eq-stat muerto' }, [h('span', { text: l }), h('b', { text: '—' }), h('small', { text: 'Muerto' })])
+    : h('div', { class: 'eq-stat' + (cls ? ' ' + cls : '') }, [h('span', { text: l }), h('b', { text: v }), s ? h('small', { text: s }) : null]);
+  const fd = v => (e.muerto ? '—' : fig(v));
   const stats = h('div', { class: 'eq-statblock', 'aria-label': 'Totales de combate' }, [
     stat('Iniciativa', fig(m.ini + mal), 'Rap ' + fig(cb.car('Rapidez')) + (w.ini ? ' · arma ' + fig(w.ini) : '') + (cb.carga ? ' · carga −' + cb.carga : '') + (cb.ef.ini ? ' · virtudes ' + sgn(cb.ef.ini) : '') + malTxt, mal ? 'neg' : ''),
     stat('Ataque', fig(m.ata + mal), 'Des ' + fig(cb.car('Destreza')) + ' · ' + w.hab + ' ' + m.hab + (w.ata ? ' · arma ' + fig(w.ata) : '') + (cb.ef.ata ? ' · virtudes ' + sgn(cb.ef.ata) : '') + malTxt, mal ? 'neg' : ''),
@@ -342,13 +345,13 @@ function viewEquipo(content, pj, id, opts) {
   // three columns: the wounds and fatigue (characters.js, sheetHurt, with the box for the damage received), what is in use,
   // and the virtues and flaws that count in a fight
   const uso = h('section', { class: 'eq-pj', 'aria-labelledby': 'eq-h1' }, [h('h3', { id: 'eq-h1', class: 'sh-h', text: 'En uso' }), h('div', { class: 'eq-pj-in' }, [slots, stats]),
-    h('p', { class: 'fh', text: 'Sin el dado. ' + (e.fuera ? e.fuera + '. ' : '') + (mal ? 'Iniciativa, Ataque y Defensa llevan ya el malus de ' + sgn(mal) + ' por heridas y fatiga (la absorción y el daño, no). ' : '') + (m.falta ? 'Le falta ' + m.falta + ' de Fuerza para esta arma. ' : '') + 'La carga resta a la Iniciativa y a las tiradas de fatiga.' })]);
+    h('p', { class: 'fh', text: e.muerto ? 'Muerto: sus totales ya no cuentan.' : 'Sin el dado. ' + (e.fuera ? e.fuera + '. ' : '') + (mal ? 'Iniciativa, Ataque y Defensa llevan ya el malus de ' + sgn(mal) + ' por heridas y fatiga (la absorción y el daño, no). ' : '') + (m.falta ? 'Le falta ' + m.falta + ' de Fuerza para esta arma. ' : '') + 'La carga resta a la Iniciativa y a las tiradas de fatiga.' })]);
   const hurt = opts && opts.hurt ? opts.hurt(pj, id, { soak: cb.soak }) : null;
   wrap.appendChild(h('div', { class: 'eq-top' + (hurt ? '' : ' sin-her') }, [hurt ? h('div', { class: 'eq-col eq-col-her' }, hurt) : null, h('div', { class: 'eq-col eq-col-uso' }, uso), h('div', { class: 'eq-col eq-col-vd' }, combateVd(pj, cb.ef))].filter(Boolean)));
 
   // a creature's natural weapons (its sheet: pj.criatura.ataques), with its own totals, the wounds and fatigue, and what its
   // virtues add that its sheet does not have yet (berserker, a weapon's flaw…: efectosDe)
-  const nat = naturales(pj, cb.ef, mal);
+  const nat = naturales(pj, cb.ef, mal, e.muerto);
   if (nat) wrap.appendChild(nat);
 
   // 2. the weapons: all, with their totals; one is in the hand
@@ -358,8 +361,8 @@ function viewEquipo(content, pj, id, opts) {
       h('td', null, can ? h('input', { type: 'radio', name: 'eq-mano-' + id, checked: i === eq.enUso ? true : null, 'aria-label': 'En la mano: ' + (r.w.n || r.w.t),
         onchange: () => { const e2 = equipoDe(S.pj[id]); e2.enUso = i; guardar(id, e2, (r.w.n || r.w.t) + ' en la mano'); } }) : (i === eq.enUso ? '✋' : '')),
       h('th', { scope: 'row' }, [h('b', { text: r.w.n || r.w.t }), r.w.n && r.w.t ? h('small', { text: ' ' + r.w.t }) : null, r.w.ars ? h('small', { class: 'eq-ars', text: ' del arsenal' }) : null, r.w.d ? h('div', { class: 'note', text: r.w.d }) : null]),
-      h('td', { text: r.w.hab + ' ' + r.hab }), h('td', { class: 'num', text: fig(r.ini + mal) }), h('td', { class: 'num', text: fig(r.ata + mal) }), h('td', { class: 'num', text: fig(r.def + mal) }),
-      h('td', { class: 'num', text: fig(r.dan) }), h('td', { class: 'num', text: r.w.alc ? r.w.alc + ' p' : '—' }), h('td', { class: 'num', text: String(r.w.peso) }),
+      h('td', { text: r.w.hab + ' ' + r.hab }), h('td', { class: 'num', text: fd(r.ini + mal) }), h('td', { class: 'num', text: fd(r.ata + mal) }), h('td', { class: 'num', text: fd(r.def + mal) }),
+      h('td', { class: 'num', text: fd(r.dan) }), h('td', { class: 'num', text: r.w.alc ? r.w.alc + ' p' : '—' }), h('td', { class: 'num', text: String(r.w.peso) }),
       can ? h('td', { class: 'act' }, btn('Editar', () => openArma(id, eq, i))) : null])));
     sw.appendChild(h('div', { class: 'tw' }, h('table', { class: 'grid eq-armas' }, [h('thead', null, h('tr', null, ['', 'Arma', 'Habilidad', 'Ini', 'Ata', 'Def', 'Daño', 'Alcance', 'Carga'].concat(can ? [''] : [])
       .map(t => h('th', { scope: 'col', text: t })))), tb])));
