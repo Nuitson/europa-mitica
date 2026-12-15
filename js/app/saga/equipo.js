@@ -290,7 +290,8 @@ const icono = k => { const s = h('span', { class: 'eq-ico', 'aria-hidden': 'true
 const COMBATE_RE = /combat|ataque|defensa|iniciativa|da[ñn]o|aguante|absorci|armas?\b|esquiv|pelea|herid|fatiga|berserk/i;
 function combateVd(pj, ef) {
   const L = (ef.it || []).filter(x => COMBATE_RE.test(x.t + ' ' + x.cond + ' ' + x.n));
-  if (!L.length) return null;
+  if (!L.length) return h('section', { class: 'eq-sec eq-vd', 'aria-labelledby': 'eq-hvd' }, [h('h3', { id: 'eq-hvd', class: 'sh-h', text: 'Virtudes y defectos de combate' }),
+    h('p', { class: 'note', text: 'No tiene virtudes ni defectos que cuenten en combate.' })]);
   return h('section', { class: 'eq-sec eq-vd', 'aria-labelledby': 'eq-hvd' }, [h('h3', { id: 'eq-hvd', class: 'sh-h', text: 'Virtudes y defectos de combate' }),
     h('ul', { class: 'ef-list' }, L.map(x => h('li', { class: 'ef-' + x.clase }, [h('b', { text: x.n + ': ' }), x.t ? x.t + ' ' : '', x.cond ? h('i', { text: (x.t ? 'Además, ' : 'Si procede: ') + x.cond.charAt(0).toLowerCase() + x.cond.slice(1) }) : null].filter(Boolean)))),
     h('p', { class: 'fh', text: 'Lo que es una cifra fija ya está sumado en los totales; lo que depende de la situación, no.' })]);
@@ -338,14 +339,12 @@ function viewEquipo(content, pj, id, opts) {
     stat('Daño', fig(m.dan), 'Fue ' + fig(cb.car('Fuerza')) + (w.dan ? ' · arma ' + fig(w.dan) : '') + (cb.ef.dan ? ' · virtudes ' + sgn(cb.ef.dan) : '')),
     stat('Absorción', fig(cb.soak), 'Vit ' + fig(cb.car('Vitalidad')) + (cb.prot ? ' · armadura +' + cb.prot : '') + (cb.ef.ag ? ' · virtudes ' + sgn(cb.ef.ag) : '')),
     stat('Carga', String(cb.carga), 'peso ' + cb.peso + ' → sobrecarga ' + cb.sob + ' − Fue', cb.carga ? 'neg' : '')]);
-  // the wounds and the fatigue, as in the sheet (characters.js, sheetHurt), and the virtues and flaws that count in a fight
-  const extra = [];
-  if (opts && opts.hurt) extra.push(opts.hurt(pj, id));
-  const efc = combateVd(pj, cb.ef);
-  if (efc) extra.push(efc);
-  if (extra.length) wrap.appendChild(h('div', { class: 'eq-estado' }, extra));
-  wrap.appendChild(h('section', { class: 'eq-pj', 'aria-labelledby': 'eq-h1' }, [h('h3', { id: 'eq-h1', class: 'sh-h', text: 'En uso' }), h('div', { class: 'eq-pj-in' }, [slots, stats]),
-    h('p', { class: 'fh', text: 'Sin el dado. ' + (e.fuera ? e.fuera + '. ' : '') + (mal ? 'Iniciativa, Ataque y Defensa llevan ya el malus de ' + sgn(mal) + ' por heridas y fatiga (la absorción y el daño, no). ' : '') + (m.falta ? 'Le falta ' + m.falta + ' de Fuerza para esta arma. ' : '') + 'La carga resta a la Iniciativa y a las tiradas de fatiga.' })]));
+  // three columns: the wounds and fatigue (characters.js, sheetHurt, with the box for the damage received), what is in use,
+  // and the virtues and flaws that count in a fight
+  const uso = h('section', { class: 'eq-pj', 'aria-labelledby': 'eq-h1' }, [h('h3', { id: 'eq-h1', class: 'sh-h', text: 'En uso' }), h('div', { class: 'eq-pj-in' }, [slots, stats]),
+    h('p', { class: 'fh', text: 'Sin el dado. ' + (e.fuera ? e.fuera + '. ' : '') + (mal ? 'Iniciativa, Ataque y Defensa llevan ya el malus de ' + sgn(mal) + ' por heridas y fatiga (la absorción y el daño, no). ' : '') + (m.falta ? 'Le falta ' + m.falta + ' de Fuerza para esta arma. ' : '') + 'La carga resta a la Iniciativa y a las tiradas de fatiga.' })]);
+  const hurt = opts && opts.hurt ? opts.hurt(pj, id, { soak: cb.soak }) : null;
+  wrap.appendChild(h('div', { class: 'eq-top' + (hurt ? '' : ' sin-her') }, [hurt ? h('div', { class: 'eq-col eq-col-her' }, hurt) : null, h('div', { class: 'eq-col eq-col-uso' }, uso), h('div', { class: 'eq-col eq-col-vd' }, combateVd(pj, cb.ef))].filter(Boolean)));
 
   // a creature's natural weapons (its sheet: pj.criatura.ataques), with its own totals, the wounds and fatigue, and what its
   // virtues add that its sheet does not have yet (berserker, a weapon's flaw…: efectosDe)

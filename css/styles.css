@@ -675,9 +675,20 @@ table.mini .note { font-size: 14.5px; }
 .fgrid.chars-in { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 760px; }
 .ret-row { display: flex; flex-wrap: wrap; gap: 16px 22px; align-items: center; }
 .ret-ctl { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
-/* the Equipo tab: wounds and fatigue, and the combat virtues and flaws, above what they carry (saga/equipo.js) */
-.eq-estado { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 18px; align-items: start; }
-.eq-estado .eq-sec { margin: 0; }
+/* the Equipo tab, on top: wounds and fatigue on the left, what is in use in the middle, the combat virtues and flaws on the
+   right; below, what they carry (saga/equipo.js) */
+.eq-top { display: grid; grid-template-columns: minmax(250px, 1fr) minmax(0, 1.7fr) minmax(220px, 1fr); gap: 22px; align-items: start; }
+.eq-top.sin-her { grid-template-columns: minmax(0, 1.7fr) minmax(220px, 1fr); }
+.eq-top .eq-sec, .eq-top .sh-sec { margin: 0; }
+.eq-top .her-grid { grid-template-columns: minmax(0, 1fr); }
+.eq-col-uso .eq-pj-in { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 1180px) { .eq-top { grid-template-columns: minmax(250px, 1fr) minmax(0, 1.7fr); } .eq-col-vd { grid-column: 1 / -1; } }
+@media (max-width: 760px) { .eq-top, .eq-top.sin-her { grid-template-columns: 1fr; } }
+.her-dano { display: grid; gap: 4px; margin: 10px 0 4px; }
+.her-dano > label { font: 600 11px/1.2 var(--f-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.her-dano-in { display: flex; gap: 8px; align-items: center; }
+.her-dano-in input { width: 6em; }
+.her-dano-r { margin: 0; }
 /* the calendar of a game (saga/calendario.js) */
 .par-cal .cal-cab { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 8px 0; }
 .par-cal .cal-mes { font: 400 22px/1.2 var(--f-head); color: var(--blood-ink); min-width: 12ch; text-align: center; }

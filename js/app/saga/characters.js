@@ -17,7 +17,7 @@ import { openPasoAsist } from './pasoasist.js';
 import { openReinos } from './reinosasist.js';
 import { danoDe } from './hechizoregla.js';
 import { ESPECIALES, vozGestosEsp } from './magiaregla.js';
-import { openDano, openFatiga, openRecuperacion } from './combate.js';
+import { nivelHerida, openDano, openFatiga, openRecuperacion } from './combate.js';
 import { criaturasSorted, openCriatura, pjCriatura, pjCriaturaPoderes, poderDe } from './criaturas.js';
 import { openNuevo } from './nuevo.js';
 import { viewCreacion } from './criaturaasist.js';
@@ -345,7 +345,8 @@ function sheetState(pj, c, id) {
   if (id && (/^(Magus|Maga)$/.test(pj.tipo || '') || Object.keys(c.arts || {}).some(a => c.arts[a] > 0))) sec.append(h('button', { type: 'button', class: 'lnk', onclick: () => openMagia(id) }, 'Magia Hermética: Crepúsculo, Certamen, Concentración…'), h('button', { type: 'button', class: 'lnk', onclick: () => openHechizoAsist(id) }, 'Asistente de hechizos: variantes, tamaño, sentidos y duraciones'), h('button', { type: 'button', class: 'lnk', onclick: () => openPasoAsist(id) }, 'Libros y enseñanza: escribir una summa, enseñar a varios'), h('button', { type: 'button', class: 'lnk', onclick: () => openReinos(id) }, 'Reinos: regiones, Fe Verdadera y fuentes de vis'));
   return sec;
 }
-function sheetHurt(pj, id) {
+/* o.soak (the Equipo tab): a box for the damage received, whose excess over the Soak becomes the wound */
+function sheetHurt(pj, id, o) {
   const fa = formaActiva(pj), tam = fa ? numv(fa.tam) : tamEf(pj), r = Math.max(1, 5 + tam);
   const can = canWrite() && !!id;
   let e = estadoFisico(pj);
@@ -360,6 +361,32 @@ function sheetHurt(pj, id) {
       h('small', { text: e.total ? [e.her ? 'heridas ' + sgn(e.her) : '', e.fat ? 'fatiga ' + sgn(e.fat) : ''].filter(Boolean).join(', ') + '; no se aplica a la absorción' : 'Sin heridas ni cansancio que resten' })]));
   };
   paint();
+  const ins = {};
+  // the damage received: minus the Soak, by ranges of 5 + Size (Tabla de Daño), it adds the wound it makes
+  if (can && o && o.soak != null) {
+    const soak = numv(o.soak);
+    const dIn = h('input', { type: 'number', min: '0', step: '1', inputmode: 'numeric', class: 'her-in', id: 'her-dano-' + id, placeholder: '0' });
+    const dOut = h('p', { class: 'fh her-dano-r', 'aria-live': 'polite', text: 'Se le resta la Absorción (' + sgn(soak) + '); cada ' + r + ' puntos de más, la herida es un nivel más grave.' });
+    const aplicar = () => {
+      if (dIn.value === '') { dIn.focus(); return; }
+      const dn = Math.round(numv(dIn.value)), ex = dn - soak, k = nivelHerida(ex, tam);
+      if (!k) { dOut.textContent = 'Daño ' + dn + ' contra Absorción ' + soak + ': no la supera, sin herida.'; return; }
+      const hw = {};
+      HER.forEach(([kk]) => { hw[kk] = Math.max(0, Math.round(numv(ins[kk] ? ins[kk].value : e.n(kk)))); });
+      hw[k] += 1;
+      const nom = (HER.find(x => x[0] === k) || [])[1];
+      dOut.textContent = 'Daño ' + dn + ' − Absorción ' + soak + ' = ' + ex + ': herida ' + nom.toLowerCase() + ' anotada.';
+      dIn.value = '';
+      if (ins[k]) ins[k].value = String(hw[k]);
+      e = estadoFisico(Object.assign({}, S.pj[id] || pj, { heridas: hw }));
+      paint();
+      saveHurt(id, { heridas: hw });
+      toast((pj.nombre || 'Personaje') + ': herida ' + nom.toLowerCase() + '.');
+    };
+    dIn.addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); aplicar(); } });
+    sec.appendChild(h('div', { class: 'her-dano' }, [h('label', { for: 'her-dano-' + id, text: 'Daño recibido' }),
+      h('div', { class: 'her-dano-in' }, [dIn, h('button', { type: 'button', class: 'btn', onclick: aplicar }, 'Aplicar herida')]), dOut]));
+  }
   // wounds: one count per range
   const span = (a, b) => b == null ? a + '+' : a === b ? String(a) : a + '–' + b;
   const rng = [span(1, r), span(r + 1, 2 * r), span(2 * r + 1, 3 * r), span(3 * r + 1, 4 * r), span(4 * r + 1)];
@@ -369,7 +396,6 @@ function sheetHurt(pj, id) {
   const colF = h('div', { class: 'her-col' }, [h('h4', { class: 'sh-rub', text: 'Fatiga' })]);
   grid.appendChild(colW); grid.appendChild(colF);
   const ul = h('ul', { class: 'sh-ledger her-list fx' });
-  const ins = {};
   HER.forEach(([k, n, pen], i) => {
     const inp = h('input', { type: 'number', min: '0', step: '1', inputmode: 'numeric', class: 'her-in', value: String(e.n(k)), 'aria-label': 'Heridas: ' + n.toLowerCase(), disabled: can ? null : true });
     ins[k] = inp;
