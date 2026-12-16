@@ -3,9 +3,9 @@ import { ABBR, artOf, ARTS, ARTS_F, ARTS_T, artVar, DOCS, esc, fmt, h, R, signed
 import { efectosDe, estudioTxt } from './virtudesjuego.js';
 import { ESTUDIO_TXT, OPUS_TXT, SIGNIFICATOS_TXT } from './bibliotecalibro.js';
 import { page } from '../views.js';
-import { ABIL_STD, ACT_OCULTOS, ACT_TIPOS, S, SEASONS, tkey } from './state.js';
+import { ABIL_CATS, ABIL_STD, ACT_OCULTOS, ACT_TIPOS, S, SEASONS, tkey } from './state.js';
 import { allSeen, confirmButton, datalist, dbWrite, field, inp, localDel, localPut, monogram, openModal, pjLink, pjsSorted, repChips, sagaChanged, sagaCrumbs, seasonPicker, sel, stamp, statusNote, sumRep, toast } from './core.js';
-import { abCost, abLvl, artCost, artLvl, calc, canWrite, clone, curSeason, entriesOf, numv, sagaAura, skey, sname, snext, sprev, tiempoTxt, traitLevel, calendarioAlianza } from './rules.js';
+import { abCost, abLvl, artCost, artLvl, calc, canWrite, clone, curSeason, entriesOf, numv, sagaAura, skey, sname, snext, sprev, tiempoTxt, traitLevel, calendarioAlianza, guessCat } from './rules.js';
 import { applyLocal, LAB_KIND, labOps, labPanel } from './labwork.js';
 import { rutGuarda, rutinaBox, rutTxt } from './rutinas.js';
 import { mejOps, mejoraBox, mejTxt } from './mejoralab.js';
@@ -224,34 +224,50 @@ function tesMiniTable(rows, withSeason) {
   return h('div', { class: 'tw' }, t);
 }
 
-/* la tabla de todo lo que sube con experiencia: Artes y Habilidades, su nivel, sus px y cuántos faltan para el siguiente nivel.
-   extra: los px de este reparto por rasgo (Map clave → px), que se cuentan como ganados («tras este reparto») */
-function openTablaPx(pj, base, extra, cuando) {
-  const ext = n => { const a = artOf(n); return numv(extra.get(a || tkey(n))); };
-  const fila = (nombre, art, xp, nuevo) => {
-    const x = xp + ext(nombre), lv = art ? artLvl(x) : abLvl(x), sig = (art ? artCost : abCost)(lv + 1), falta = sig - x, mas = ext(nombre);
-    return h('tr', { class: mas ? 'tpx-mas' : '' }, [h('td', { text: nombre }), h('td', { class: 'num', text: String(lv) }), h('td', { class: 'num', text: fmt(x) + (mas ? ' (+' + fmt(mas) + ')' : '') }),
-      h('td', { class: 'num', text: fmt(falta) + ' para el ' + (lv + 1) }), nuevo ? h('td', { class: 'fh', text: 'aún sin experiencia' }) : h('td')]);
+/* la tabla de experiencia dentro del reparto (no en una ventana): las Técnicas y las Formas y todas las Habilidades, con el mismo aspecto que en la creación
+   de personajes y en «Editar ficha» (creation/editor.js): nivel, cuántos PX faltan para el siguiente nivel y los PX que lleva (contando lo que se
+   está repartiendo ahora, marcado con +N). getExtra(): Map rasgo → px de este reparto. Devuelve { el, draw } */
+function tablaPx(pj, base, getExtra) {
+  const el = h('div', { class: 'tpx', hidden: true }), todas = h('input', { type: 'checkbox' });
+  const caja = h('div');
+  const cifras = (nombre, art, xp, extra) => {
+    const x = xp + extra, lv = art ? artLvl(x) : abLvl(x), falta = (art ? artCost : abCost)(lv + 1) - x;
+    const L = h('output', { class: 'hg-lv', 'aria-label': 'Nivel de ' + nombre, title: fmt(x) + ' px' }, String(lv));
+    const F = h('output', { class: 'hg-fa', 'aria-label': 'PX que faltan para el nivel ' + (lv + 1) + ' de ' + nombre, title: 'Faltan ' + fmt(falta) + ' px para el nivel ' + (lv + 1) }, fmt(falta));
+    const P = h('output', { class: 'hg-fa', 'aria-label': 'PX de ' + nombre, title: fmt(x) + ' px' + (extra ? ' (' + fmt(xp) + ' + ' + fmt(extra) + ' de este reparto)' : '') }, fmt(x));
+    return [L, F, P];
   };
-  const tabla = (titulo, filas) => h('div', null, [h('h3', { class: 'bal-sh', text: titulo }), h('div', { class: 'tw' }, h('table', { class: 'mini' }, [h('thead', null, h('tr', null,
-    ['Rasgo', 'Nivel', 'PX', 'Faltan', ''].map(t => h('th', { scope: 'col', text: t })))), h('tbody', null, filas)]))]);
-  const caja = h('div'), todas = h('input', { type: 'checkbox' });
   const dibuja = () => {
-    const A = a => fila(a, true, numv(base.arts[a]));
+    const extra = getExtra(), ext = n => numv(extra.get(artOf(n) || tkey(n)));
+    const artes = h('div', { class: 'arts-in' });
+    [['Técnicas', ARTS_T], ['Formas', ARTS_F]].forEach(([t, list]) => {
+      const g = h('div', { class: 'ag' }, [h('h4', { text: t }), h('div', { class: 'arow head', 'aria-hidden': 'true' }, [h('span'), h('span', { text: 'Nivel' }), h('span', { text: 'Faltan' }), h('span', { text: 'PX' })])]);
+      list.forEach(a => { const e = ext(a); g.appendChild(h('div', { class: 'arow' + (e ? ' tpx-mas' : ''), style: '--a:' + artVar(a) }, [h('span', { class: 'an' }, [document.createTextNode(a), e ? h('small', { class: 'vtag', text: '+' + fmt(e), title: 'Se suman en este reparto' }) : null]), ...cifras(a, true, numv(base.arts[a]), e)])); });
+      artes.appendChild(g);
+    });
+    // las Habilidades: la lista de siempre y las del personaje, por categoría (las Sobrenaturales, solo si ya tiene alguna)
     const propias = new Map(base.hab.map(x => [tkey(x.n), x]));
-    const nombres = base.hab.map(x => ({ n: x.n, cat: x.cat || 'Otras', xp: numv(x.xp), nuevo: false }));
-    if (todas.checked) Object.entries(ABIL_STD).forEach(([cat, l]) => l.forEach(n => { if (!propias.has(tkey(n))) nombres.push({ n: n, cat: cat, xp: 0, nuevo: true }); }));
-    const cats = [...new Set(nombres.map(x => x.cat))];
-    const sobran = [...extra.keys()].filter(k => !artOf(k) && ![...nombres].some(x => tkey(x.n) === k) && k !== 'informidad' && numv(extra.get(k)));
-    caja.replaceChildren(tabla('Técnicas', ARTS_T.map(A)), tabla('Formas', ARTS_F.map(A)),
-      ...cats.map(c => tabla('Habilidades · ' + c, nombres.filter(x => x.cat === c).sort((a, b) => a.n.localeCompare(b.n, 'es')).map(x => fila(x.n, false, x.xp, x.nuevo)))),
-      ...(sobran.length ? [h('p', { class: 'fh', text: 'Con experiencia en este reparto pero sin ficha todavía: ' + sobran.join(', ') + '.' })] : []));
+    const grupos = new Map(ABIL_CATS.map(c => [c, []])), vistas = new Set();
+    Object.keys(ABIL_STD).forEach(c => ABIL_STD[c].forEach(n => {
+      const k = tkey(n), p = propias.get(k);
+      if (c === 'Sobrenaturales' && !p && !ext(n)) return;
+      vistas.add(k); grupos.get(c).push({ n: p ? p.n : n, xp: p ? numv(p.xp) : 0 });
+    }));
+    base.hab.forEach(x => { const k = tkey(x.n); if (vistas.has(k)) return; vistas.add(k); const c = ABIL_CATS.includes(x.cat) ? x.cat : guessCat(x.n); grupos.get(c).push({ n: x.n, xp: numv(x.xp) }); });
+    [...extra.keys()].forEach(k => { if (!artOf(k) && k !== 'informidad' && !vistas.has(k) && numv(extra.get(k))) { vistas.add(k); grupos.get(guessCat(k)).push({ n: k, xp: 0 }); } });
+    const hab = h('div', { class: 'hab-grid', lang: 'es' });
+    grupos.forEach((list, cat) => {
+      if (!list.length) return;
+      hab.appendChild(h('div', { class: 'hg-h' }, [h('span', { class: 'hg-t', text: cat }), h('i', { text: 'Nivel' }), h('i', { text: 'Faltan' }), h('i', { text: 'PX' })]));
+      list.sort((a, b) => a.n.localeCompare(b.n, 'es')).forEach(a => {
+        const e = ext(a.n), c = cifras(a.n, false, a.xp, e);
+        hab.appendChild(h('div', { class: 'hg-row' + (!a.xp && !e ? ' zero' : '') + (e ? ' tpx-mas' : '') }, [h('span', { class: 'hg-n' }, [h('span', { class: 'hg-nt', text: a.n }), e ? h('small', { class: 'vtag', text: '+' + fmt(e), title: 'Se suman en este reparto' }) : null]), ...c]));
+      });
+    });
+    caja.replaceChildren(h('h3', { class: 'bal-sh', text: 'Artes' }), artes, h('h3', { class: 'bal-sh', text: 'Habilidades' }), hab);
   };
-  todas.addEventListener('change', dibuja);
-  dibuja();
-  const close = openModal('Experiencia de ' + pj.nombre + (cuando ? ' · ' + cuando : ''), [
-    h('p', { class: 'fh', text: 'Nivel, puntos de experiencia y los que faltan para subir al siguiente nivel (Artes: n(n+1)/2; Habilidades: 5 × n(n+1)/2). Cuenta lo que llevas ahora en este reparto, marcado entre paréntesis.' }),
-    h('label', { class: 'fh chk' }, [todas, ' Mostrar también las Habilidades que aún no tiene']), caja], [h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')]);
+  el.append(h('p', { class: 'fh', text: 'Todas las Artes y Habilidades, con su nivel, los PX que faltan para el siguiente nivel (Artes: n(n+1)/2; Habilidades: 5 × n(n+1)/2) y los PX que lleva. Cuenta lo que llevas escrito en este reparto, marcado con +N. Las Habilidades Sobrenaturales salen si ya tiene alguna.' }), caja);
+  return { el: el, draw: dibuja };
 }
 
 /* ---------- XP editor */
@@ -298,7 +314,15 @@ function openXpEditor(pjId, anio, est, pre) {
   const setHint = () => { const t = ACT_TIPOS.find(x => x[0] === d.tipo); hint.textContent = ((t && t[1] ? 'PX de referencia: ' + t[1] : '') + ' ' + estudioTxt(pj, d.tipo)).trim(); hint.hidden = !hint.textContent; };
   const rows = h('div', { class: 'rep-rows' });
   const total = h('div', { class: 'rep-total' });
-  const updTotal = () => { total.textContent = 'Total: ' + fmt(d.reparto.reduce((s, r) => s + (String(r.r || '').trim() ? effPx(r) : 0), 0)) + ' px' + (perdidos() ? ' (tras ' + perdidos() + (perdidos() === 1 ? ' mes perdido' : ' meses perdidos') + ')' : ''); aviso.textContent = avisoFuente(); aviso.hidden = !aviso.textContent; };
+  // la tabla de experiencia, dentro del reparto (se muestra u oculta con su botón; se rehace al cambiar el reparto)
+  let tpxVisible = () => false;
+  const tpx = tablaPx(pj, base, () => { const extra = new Map(); d.reparto.forEach(r => { const n = String(r.r || '').trim(); if (n) { const k = artOf(n) || tkey(n); extra.set(k, numv(extra.get(k)) + effPx(r)); } }); return extra; });
+  tpxVisible = () => !tpx.el.hidden;
+  const verTabla = h('button', { type: 'button', class: 'lnk', 'aria-expanded': 'false', onclick: ev => {
+    tpx.el.hidden = !tpx.el.hidden; if (!tpx.el.hidden) tpx.draw();
+    ev.currentTarget.setAttribute('aria-expanded', tpx.el.hidden ? 'false' : 'true'); ev.currentTarget.textContent = tpx.el.hidden ? 'Ver la tabla de experiencia' : 'Ocultar la tabla de experiencia';
+  } }, 'Ver la tabla de experiencia');
+  const updTotal = () => { total.textContent = 'Total: ' + fmt(d.reparto.reduce((s, r) => s + (String(r.r || '').trim() ? effPx(r) : 0), 0)) + ' px' + (perdidos() ? ' (tras ' + perdidos() + (perdidos() === 1 ? ' mes perdido' : ' meses perdidos') + ')' : ''); aviso.textContent = avisoFuente(); aviso.hidden = !aviso.textContent; if (tpxVisible()) tpx.draw(); };
   function drawRows(focusLast) {
     rows.innerHTML = '';
     rows.appendChild(h('div', { class: 'rep-head', 'aria-hidden': 'true' }, [h('span', { text: 'Arte o habilidad' }), h('span', { text: 'PX' }), h('span', { text: 'Nivel' }), h('span')]));
@@ -497,11 +521,8 @@ function openXpEditor(pjId, anio, est, pre) {
     field('Meses perdidos por distracciones', mesesSel = sel([[0, 'Ninguno'], [1, 'Uno (un tercio menos)'], [2, 'Dos (solo un tercio)'], [3, 'Tres (nada)']], d.meses || 0, v => { d.meses = Number(v) || 0; drawRows(); act.draw(d.tipo); }), 'Una aventura de la estación los pone sola: un mes por cada treinta días.'),
     h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Reparto de experiencia' }), rows, aviso,
       h('div', { class: 'rep-foot' }, [h('button', { type: 'button', class: 'lnk', onclick: () => { d.reparto.push({ r: '', px: '', _in: '', _raw: true }); drawRows(true); } }, '+ Añadir arte o habilidad'),
-        h('button', { type: 'button', class: 'lnk', onclick: () => {
-          const extra = new Map();
-          d.reparto.forEach(r => { const n = String(r.r || '').trim(); if (n) { const k = artOf(n) || tkey(n); extra.set(k, numv(extra.get(k)) + effPx(r)); } });
-          openTablaPx(pj, base, extra, sname(d.anio, d.est));
-        } }, 'Ver la tabla de experiencia'), total])]),
+        verTabla, total]),
+      tpx.el]),
     field('Nota', h('textarea', { rows: 2, oninput: ev => { d.nota = ev.target.value; } }, d.nota || ''))];
   setHint();
   ponMatriz();

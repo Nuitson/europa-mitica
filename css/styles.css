@@ -2562,3 +2562,8 @@ body.gate-on > .fx-fijo, body.pres-on .fx-fijo { display: none !important; }
 /* Alianzas aliadas: el botón y su desplegable, juntos, en la ficha de una alianza */
 .cov-aliadas { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .cov-aliadas select { max-width: 18em; }
+
+/* Tabla de experiencia dentro del reparto de la estación: lo que sube con este reparto, resaltado */
+.tpx { margin-top: 12px; }
+.tpx .tpx-mas .hg-lv, .tpx .tpx-mas .hg-fa { border-color: var(--gold, #b8860b); }
+.tpx .tpx-mas .hg-nt, .tpx .tpx-mas .an { font-weight: 600; }
