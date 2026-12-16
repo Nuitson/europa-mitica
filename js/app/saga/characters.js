@@ -4,7 +4,7 @@ import { page } from '../views.js';
 import { zoomImg } from '../blocks.js';
 import { ABIL_CATS, CHAR_DESC, CHARS, S, SEASONS, TIPOS, TIPOS_PL, tkey } from './state.js';
 import { botonGaleria } from './galeria.js';
-import { allSeen, dbWrite, field, inp, localPut, monogram, openModal, pjsSorted, sagaCrumbs, sel, stamp, statusNote, sumRep, toast } from './core.js';
+import { allSeen, confirmButton, dbWrite, field, inp, localPut, monogram, openModal, pjsSorted, sagaCrumbs, sel, stamp, statusNote, sumRep, toast } from './core.js';
 import { edadTxt, abCost, abLvl, academic, artLvl, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, curSeason, entriesOf, estadoFisico, formaActiva, formaBlock, formaButtons, formasOf, HER, isRitual, magnitude, labBonos, labDe, malusOf, manaArt, manaHab, numv, pjCar, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, realmMod, refocusCer, sagaAura, saveHurt, sgn, sname, spellTotal, vdCards, esReserva, TXT_RESERVA } from './rules.js';
 import { vidaDePj } from './alianzahojas.js';
 import { envDe, openRitual } from './envejecimiento.js';
@@ -26,7 +26,7 @@ import { viewCreacion } from './criaturaasist.js';
 import { conConfianza, openConfianza, puntosDe } from './confianza.js';
 import { openTiradasPers } from './tiradas.js';
 import { openXpEditor, viewSeasons } from './seasons.js';
-import { exportPj, importButton } from './pjfile.js';
+import { borrarPj, exportPj, importButton } from './pjfile.js';
 import { imprimirHoja } from './hojapdf.js';
 import { viewEquipo } from './equipo.js';
 import { botones as ritBotones } from './rituales.js';
@@ -173,6 +173,13 @@ function viewPj(id, tab) {
   acts.push(h('button', { type: 'button', class: 'btn ghost', title: 'La hoja de personaje de Ars Magica, rellena con esta ficha y editable, en PDF', onclick: () => imprimirHoja(id) }, 'Imprimir ficha'));
   // a file with the sheet, its seasons and the portrait, to keep or to import into this saga or another one
   acts.push(h('button', { type: 'button', class: 'btn ghost', onclick: () => exportPj(id) }, 'Exportar'));
+  // a PNJ (a creature too) is deleted from its sheet by the master, with its seasons and its portrait (pjfile.js), and the page goes back to PNJ
+  if (pj.pnj && S.owner === true && canWrite()) {
+    const n = entries.length;
+    acts.push(confirmButton('Borrar PNJ', n ? 'Pulsa otra vez: se borra con ' + (n === 1 ? 'su estación' : 'sus ' + n + ' estaciones') : 'Pulsa otra vez para borrarlo', async () => {
+      if (await borrarPj(id)) location.hash = '#pnj';
+    }));
+  }
   hi.appendChild(h('div', { class: 'actions' }, acts));
   // not published yet: only its player and the master see it (a player only receives it if it is theirs: api/lib.php, leer)
   if (pj.publicado === false) {
