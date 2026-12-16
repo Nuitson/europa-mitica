@@ -2,7 +2,7 @@
 import { artChip, artOf, h, LIBROS, norm, toNum } from './base.js';
 import { S, tkey } from './saga/state.js';
 import { dbWrite, field, localPut, openModal, stamp, toast } from './saga/core.js';
-import { auraNow, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, entriesOf, estadoFisico, isRitual, magiaAura, spellTotal } from './saga/rules.js';
+import { auraNow, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, entriesOf, estadoFisico, isRitual, magiaAura, spellTotal, domLvl, domXp } from './saga/rules.js';
 import { etqChips, vdEntry, vdLabel } from './creation/rules.js';
 import { hbGroup, hbSpells, hbSpellSig } from './saga/homebrew.js';
 import { openGuiaRapida, openGenerador } from './generador.js';
@@ -166,7 +166,7 @@ function castBox(pj, pjId, s) {
   if (tot == null || estadoFisico(pj).muerto) return null; // dead: no casting
   const lv = toNum(s.nivel), rit = isRitual(s);
   // one botch die, plus one per point of an aura of another realm (for the realm of this magus's magic); each point of mastery takes one away
-  const bd = Math.max(0, 1 + magiaAura(pj, c).botch - Math.max(0, Math.round(Number(s.maestria) || 0)));
+  const bd = Math.max(0, 1 + magiaAura(pj, c).botch - domLvl(c, s));
   const log = h('ol', { class: 'roll-log', 'aria-live': 'polite' });
   const roll = () => {
     const d = stressDie();
@@ -224,7 +224,7 @@ function spellInfo(pjId, i) {
   if (dz.nivel != null) body.push(h('p', { class: 'info-nota' }, [h('i', { text: 'Nivel: ' }), 'base ' + dz.base + ' + ' + dz.mags + (dz.mags === 1 ? ' magnitud' : ' magnitudes') + ' (' + [[s.alc, dz.a], [s.dur, dz.d], [s.obj, dz.o]].map(([t, v]) => (t || '—') + ' +' + v).concat(dz.comp ? ['complejidad ' + (dz.comp > 0 ? '+' : '−') + Math.abs(dz.comp) + (dz.compTxt ? ' (' + dz.compTxt + ')' : '')] : []).join(', ') + ') = ' + dz.nivel
     + (s.nivel != null && s.nivel !== '' && Number(s.nivel) !== dz.nivel ? '; en la ficha pone ' + s.nivel : '') + '.']));
   if (s.nota) body.push(h('p', { class: 'info-nota' }, [h('i', { text: 'Notas: ' }), String(s.nota)]));
-  if (s.maestria) body.push(h('p', { class: 'info-nota', text: 'Maestría ' + s.maestria + '.' }));
+  { const mc = calc(pj, entriesOf(pjId)), ml = domLvl(mc, s), mx = domXp(mc, s); body.push(h('p', { class: 'info-nota', text: 'Maestría ' + ml + (ml ? ' (se suma a la puntuación de lanzamiento y resta dados de pifia)' : ' (sin dominar todavía)') + '. ' + mx + ' px; el nivel ' + (ml + 1) + ' pide ' + 5 * (ml + 1) * (ml + 2) / 2 + '. Se sube en el reparto de una estación con la fila «Maestría: ' + (s.n || 'el hechizo') + '».' })); }
   const actions = [];
   let close = null;
   if (canWrite()) {
