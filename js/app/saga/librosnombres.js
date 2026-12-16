@@ -3,7 +3,8 @@
    inventados con el mismo estilo para cada Arte y cada Habilidad (o: nuevo); en las Habilidades mundanas, además, obras reales escritas
    en Europa entre 700 y 1400 (o: real, con su autor, su año aproximado, a, su lugar y el idioma en que se escribió).
    - temas: cada Arte y cada Habilidad de la que puede haber un libro, con su estilo (h: título latino y autor «Nombre ex Casa»;
-     m: libro mundano, título en castellano o en latín y autor mundano) y su grupo (Artes, Generales, Arcanas…).
+     m: libro mundano, título en castellano o en latín y autor mundano) y su grupo (Artes, Generales, Arcanas…); el Conocimiento de cada
+     una de las trece Casas («Conocimiento de la Casa Merinita»…) lleva casa: lo escribe un magus de esa Casa.
    - Se elige un título del tema que no se haya usado. En una Habilidad mundana, primero las obras reales ya escritas en el año de la
      saga (las posteriores no salen nunca) y los libros mundanos de Duxmollis; gastados esos, o si aún no hay ninguno, los inventados.
      En un Arte o una Habilidad mágica, los de Duxmollis y los inventados, mezclados. El de Duxmollis y la obra real llevan su autor, y
@@ -31,7 +32,8 @@ function autorNuevo(tema) {
   const A = DB.autores, idioma = A.idiomaDeTema[tema];
   if (idioma) { const L = A.extranjeros.filter(x => x.idioma === idioma); if (L.length) return pick(L); }
   if (esMundano(tema)) return { n: pick(A.mundanos), idioma: 'Latín' };
-  return { n: pick(A.magos) + ' ex ' + pick(A.casas), idioma: 'Latín' };
+  // the lore of a House (casa) is written by one of its magi
+  return { n: pick(A.magos) + ' ex ' + ((DB.temas[tema] || {}).casa || pick(A.casas)), idioma: 'Latín' };
 }
 /* a title for a book of tema that is not in usados (a Set of the titles already given, which this fills), among the ones written by
    the year anio (0: any): { n, autor, idioma, mundano, obra (of a real work: who wrote it, when and where) } */
