@@ -2546,3 +2546,6 @@ body.gate-on > .fx-fijo, body.pres-on .fx-fijo { display: none !important; }
 .ef-acc { display: flex; gap: 6px; }
 .ef-mod { font-weight: 600; }
 .ef-mods { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 6px 12px; }
+.ef-barra { height: 6px; border-radius: 3px; background: var(--line, rgba(0,0,0,.12)); overflow: hidden; margin-top: 6px; }
+.ef-barra > span { display: block; height: 100%; background: var(--acc, #8a5a2b); }
+.ef-quedan { margin: 4px 0 0; font-weight: 600; }

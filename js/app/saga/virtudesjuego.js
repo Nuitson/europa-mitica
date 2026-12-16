@@ -6,6 +6,7 @@
      - condicional (cond): solo en una situación que decide el narrador o el jugador (+3 a la vista…): se enseña como recordatorio;
      - acción (acc): algo que se hace en la partida (Reflejos Rápidos, Reservas de Fuerza). */
 import { tkey } from './state.js';
+import { agotado } from './efectosdur.js';
 
 const sg = n => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n);
 
@@ -91,7 +92,7 @@ function modsEfectos(pj) {
   const out = { car: {}, ag: 0, ini: 0, ata: 0, def: 0, dan: 0, it: [] };
   efectosOf(pj).forEach(x => {
     const m = x.mods || {}, txt = modsTxt(m);
-    if (!txt) return;
+    if (!txt || agotado(x)) return;   // a formulaic spell already spent no longer counts
     Object.keys(m.car || {}).forEach(k => { if (nEf(m.car[k])) out.car[k] = (out.car[k] || 0) + nEf(m.car[k]); });
     EF_COMBATE.forEach(([k]) => { out[k] += nEf(m[k]); });
     const neto = Object.values(m.car || {}).reduce((s, v) => s + nEf(v), 0) + EF_COMBATE.reduce((s, [k]) => s + nEf(m[k]), 0);
