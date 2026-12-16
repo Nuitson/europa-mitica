@@ -9,7 +9,7 @@
 import { ARTS, fmt, h, norm } from '../base.js';
 import { ABIL_CATS, CHARS, S } from './state.js';
 import { toast } from './core.js';
-import { abLvl, artLvl, calc, curSeason, entriesOf, habLevel, HER, malusOf, manaArt, manaHab, numv, pjCar, sagaAura, sgn, spellTotal } from './rules.js';
+import { abLvl, artLvl, calc, curSeason, entriesOf, habLevel, HER, malusOf, manaArt, manaHab, numv, pjCar, sagaAura, sgn, spellTotal, domLvl } from './rules.js';
 import { GENERO_TXT, vdLabel, vdNest } from '../creation/rules.js';
 import { combate, equipoDe, ropaTxt } from './equipo.js';
 import { spellCat } from '../info.js';
@@ -260,7 +260,7 @@ function valores(J, pj, id) {
     // the description (the one written for the saga, else the catalogue's, as in the card the web opens: info.js)
     const descDe = s => { const cat = spellCat(s); return String(String(s.desc || '').trim() || (cat && cat.desc) || '').replace(/\s+/g, ' ').trim(); };
     filas(J.hz, (pj.hechizos || []).filter(s => s && String(s.n || '').trim()), (r, s) => {
-      const tot = spellTotal(pj, c, s, 0, false), m = Math.max(0, Math.round(numv(s.maestria)));
+      const tot = spellTotal(pj, c, s, 0, false), m = domLvl(c, s);
       put(r[0], s.n); put(r[1], s.forma); put(r[2], s.tec); put(r[3], s.nivel); put(r[4], tot == null ? '' : num(tot - malusOf(pj)));
       put(r[5], s.alc); put(r[6], s.dur); put(r[7], s.obj); put(r[9], m ? 'Maestría ' + m : '');
       put(r[10], [String(s.nota || '').trim(), descDe(s)].filter(Boolean).join(' · '));

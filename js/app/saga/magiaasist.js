@@ -9,7 +9,7 @@ import { h, fmt } from '../base.js';
 import { ARTS_F, ARTS_T } from '../base.js';
 import { S } from './state.js';
 import { dbWrite, inp, localPut, openModal, pjsSorted, sel, stamp, toast } from './core.js';
-import { abLvl, artLvl, auraNow, calc, canWrite, castAura, entriesOf, estadoFisico, habLevel, magiaAura, manaArt, numv, pjCar, saveHurt, sgn, spellTotal } from './rules.js';
+import { abLvl, artLvl, auraNow, calc, canWrite, castAura, entriesOf, estadoFisico, habLevel, magiaAura, manaArt, numv, pjCar, saveHurt, sgn, spellTotal, domLvl } from './rules.js';
 import { estres } from './combate.js';
 import { dadoEstres } from './envejecimiento.js';
 import { anotaInformidad } from './informidad.js';
@@ -69,7 +69,7 @@ const botchAura = (pj, c) => numv(magiaAura(pj, c).botch);
 /* =================================================================== la tirada de un hechizo de la ficha */
 /* x: el hechizo; punt: su puntuación de lanzamiento con todo (aura, voz, gestos, vis…); ritual: Magia Ritual; calma: sin presión; vis: peones gastados */
 function tiraLanzamiento(o) {
-  const { pj, id, c, x, punt } = o, nivel = numv(x.nivel), dom = Math.max(0, Math.round(numv(x.maestria)));
+  const { pj, id, c, x, punt } = o, nivel = numv(x.nivel), dom = domLvl(c, x);
   const oro = Math.max(0, numv(pj.familiar && pj.familiar.lazos && pj.familiar.lazos.oro)), bot0 = Math.max(1, 1 + botchAura(pj, c) + (o.vis || 0) - oro) - dom, bot = pifiaDoble(bot0, (o.regioExtrana ? 1 : 0) + (o.visInfernal ? 1 : 0));
   let d, plano = false;
   if (o.ritual) d = estresN(bot);

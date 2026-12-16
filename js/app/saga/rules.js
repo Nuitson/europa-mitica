@@ -223,7 +223,7 @@ function spellTotal(pj, c, s, aura, cer) {
   let tv = artLvl(c.arts[t]) + manaArt(c, t), fv = artLvl(c.arts[f]) + manaArt(c, f);
   const rq = reqDe(s, spellCat(s));   // with requirements, the lowest Art of each kind counts (ArM5, Hermetic Spells)
   if (rq.length) { const r = conRequisitos(t, f, rq, a => artLvl(c.arts[a]) + manaArt(c, a)); tv = r.tec; fv = r.forma; }
-  return tv + fv + numv(pjCar(pj, formaActiva(pj))[castCar(t)]) + aura + Math.max(0, Math.round(numv(s.maestria))) + ac + malusOf(pj) + impioBonus(pj, c, t, f);
+  return tv + fv + numv(pjCar(pj, formaActiva(pj))[castCar(t)]) + aura + domLvl(c, s) + ac + malusOf(pj) + impioBonus(pj, c, t, f);
 }
 /* Ceremonial casting and Ritual spells (ArM5, Hermetic Magic): + Artes Liberales + Filosofía, fifteen minutes per magnitude.
    Ceremony needs some experience in at least one of the two; a Ritual always adds them. */
@@ -265,6 +265,9 @@ const artCost = l => l * (l + 1) / 2;
 const abCost = l => 5 * l * (l + 1) / 2;
 function artLvl(xp) { let l = 0; while (artCost(l + 1) <= xp + 1e-9) l++; return l; }
 function abLvl(xp) { let l = 0; while (abCost(l + 1) <= xp + 1e-9) l++; return l; }
+/* the xp a spell's Mastery Ability has (what its sheet level is worth + the seasons') and its level */
+function domXp(c, s) { const k = tkey(s.n || ''); return c && c.dom && k in c.dom ? c.dom[k] : abCost(Math.max(0, Math.round(numv(s.maestria)))); }
+function domLvl(c, s) { return abLvl(domXp(c, s)); }
 function entriesOf(id) {
   return Object.keys(S.av).map(k => Object.assign({ _id: k }, S.av[k])).filter(e => e.pj === id)
     .sort((x, y) => skey(x.anio, x.est) - skey(y.anio, y.est));
@@ -273,8 +276,14 @@ function guessCat(name) { return CAT_OF[tkey(name)] || 'Otras'; }
 /* starting xp + every season's allocation → totals per Art, Ability and Warping */
 /* Affinity (ArM5): creation xp in that Ability or Art rises by half, rounded up; season entries store it already applied */
 const afXp = (b, on) => on ? Math.ceil(b * 1.5) : b;
+/* Spell Mastery (ArM5, «Spell Mastery»): each spell has its own Ability, costed like any Ability. A season's row «Maestría: Palpabunt»
+   puts its px there (not in the Abilities); the level the spell had on the sheet counts as the px it is worth. */
+const DOM_ROW = /^\s*maestr[ií]a\s*(?:de\b|:)\s*(.+?)\s*$/i;
+const domName = r => { const m = DOM_ROW.exec(String(r || '')); return m ? m[1] : ''; };
 function calc(pj, entries, skip) {
   const fx = vdEffects(pj);
+  const dom = {};
+  (pj.hechizos || []).forEach(x => { if (x && x.n) dom[tkey(x.n)] = abCost(Math.max(0, Math.round(numv(x.maestria)))); });
   const arts = {};
   ARTS.forEach(a => { arts[a] = afXp(numv(pj.artes && pj.artes[a]), fx.af.art.has(a)); });
   const hab = new Map();
@@ -289,6 +298,8 @@ function calc(pj, entries, skip) {
     (e.reparto || []).forEach(r => {
       const px = numv(r.px);
       if (!r.r || !px) return;
+      const dn = domName(r.r);
+      if (dn) { total += px; dom[tkey(dn)] = (dom[tkey(dn)] || 0) + px; return; }
       const art = artOf(r.r), k = tkey(r.r);
       if (!art && k === 'informidad') { inf += px; return; }   // Informidad points are not experience
       total += px;
@@ -297,7 +308,7 @@ function calc(pj, entries, skip) {
       hab.get(k).xp += px;
     });
   });
-  return { arts, hab: [...hab.values()], inf, total, fx };
+  return { arts, hab: [...hab.values()], inf, total, fx, dom };
 }
 /* Puissant (Maña): +2 to an Ability, +3 to an Art, whenever it is used */
 const manaHab = (c, n) => (c.fx && c.fx.mana.hab[tkey(n)]) || 0;
@@ -351,6 +362,8 @@ function labTotal(pj, c, tec, forma, o) {
 }
 const labTxt = L => (L.horas ? '(' : '') + L.parts.map(([l, v], i) => (i ? (v < 0 ? ' − ' : ' + ') : v < 0 ? '−' : '') + l + ' ' + Math.abs(v)).join('') + (L.horas ? ') × ' + (100 - 10 * L.horas) + ' %' : '') + ' = ' + L.total;
 function traitLevel(c, name) {
+  const dn = domName(name);
+  if (dn) { const x = (c.dom && c.dom[tkey(dn)]) || 0; return { lv: abLvl(x), xp: x, dom: true }; }
   const art = artOf(name);
   if (art) return { lv: artLvl(c.arts[art]), xp: c.arts[art], art: true };
   const k = tkey(name);
@@ -434,4 +447,4 @@ function calendarioAlianza() {
   return L;
 }
 const TXT_CALENDARIO = 'Sitúa en un calendario todos los eventos que se producen al año. Por ejemplo, podrías anotar las tiradas de Envejecimiento durante el solsticio de invierno, el lanzamiento anual del ritual Aegis de la Alianza, las reuniones del concilio y la recolección de las diferentes fuentes de vis de la alianza.';
-export { VIS_NIVELES, VIS_NIVEL_TXT, VIS_PROD, VIS_PRODS, visAnual, visDeEstacion, visDeTabla, visEst, visEstTxt, visNivel, visNivelTxt, reservaVis, calendarioAlianza, TXT_CALENDARIO, ID_TIEMPO, tiempoAlianza, tiempoTxt, fatTrack, habLevel, labBonos, labDe, labTotal, labTxt, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, edadTxt, abCost, abLvl, academic, afXp, artCost, artLvl, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, clone, currentRaw, curSeason, entriesOf, estadoFisico, estadoTxt, formaActiva, formaBlock, formaButtons, formasOf, guessCat, HER, isRitual, magnitude, malusOf, manaArt, manaHab, newId, numv, pjCar, REALM_POW, realmMod, refocusCer, sagaAura, saveHurt, sgn, skey, sname, snext, spellTotal, sprev, traitLevel, vdCards, vdTreeCards, TXT_RESERVA, esReserva };
+export { DOM_ROW, domName, domXp, domLvl, VIS_NIVELES, VIS_NIVEL_TXT, VIS_PROD, VIS_PRODS, visAnual, visDeEstacion, visDeTabla, visEst, visEstTxt, visNivel, visNivelTxt, reservaVis, calendarioAlianza, TXT_CALENDARIO, ID_TIEMPO, tiempoAlianza, tiempoTxt, fatTrack, habLevel, labBonos, labDe, labTotal, labTxt, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, edadTxt, abCost, abLvl, academic, afXp, artCost, artLvl, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, clone, currentRaw, curSeason, entriesOf, estadoFisico, estadoTxt, formaActiva, formaBlock, formaButtons, formasOf, guessCat, HER, isRitual, magnitude, malusOf, manaArt, manaHab, newId, numv, pjCar, REALM_POW, realmMod, refocusCer, sagaAura, saveHurt, sgn, skey, sname, snext, spellTotal, sprev, traitLevel, vdCards, vdTreeCards, TXT_RESERVA, esReserva };

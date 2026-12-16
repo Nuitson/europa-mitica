@@ -5,7 +5,7 @@ import { zoomImg } from '../blocks.js';
 import { ABIL_CATS, CHAR_DESC, CHARS, S, SEASONS, TIPOS, TIPOS_PL, tkey } from './state.js';
 import { botonGaleria } from './galeria.js';
 import { allSeen, confirmButton, dbWrite, field, inp, localPut, monogram, openModal, pjsSorted, sagaCrumbs, sel, stamp, statusNote, sumRep, toast } from './core.js';
-import { edadTxt, abCost, abLvl, academic, artLvl, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, curSeason, entriesOf, estadoFisico, formaActiva, formaBlock, formaButtons, formasOf, HER, isRitual, magnitude, labBonos, labDe, malusOf, manaArt, manaHab, numv, pjCar, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, realmMod, refocusCer, sagaAura, saveHurt, sgn, sname, spellTotal, vdCards, esReserva, TXT_RESERVA } from './rules.js';
+import { edadTxt, abCost, abLvl, academic, artLvl, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, curSeason, entriesOf, estadoFisico, formaActiva, formaBlock, formaButtons, formasOf, HER, isRitual, magnitude, labBonos, labDe, malusOf, manaArt, manaHab, numv, pjCar, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, realmMod, refocusCer, sagaAura, saveHurt, sgn, sname, spellTotal, vdCards, esReserva, TXT_RESERVA, domLvl, domXp } from './rules.js';
 import { vidaDePj } from './alianzahojas.js';
 import { envDe, openRitual } from './envejecimiento.js';
 import { objetivoTxt, pjObjetivos } from './objetivos.js';
@@ -221,8 +221,8 @@ function viewPj(id, tab) {
   else if (cur === 'laboratorio') pjLab(content, id, pj);
   else if (cur === 'hechizos') {
     const aura = castAura(pj, c), cer = ceremonialOn() && canCeremony(c);
-    const ms = s => Math.max(0, Math.round(numv(s.maestria)));
-    const anyM = (pj.hechizos || []).some(s => ms(s) > 0);
+    const ms = s => domLvl(c, s);
+    const anyM = true;   // the Mastery column is always there: every spell has its Ability (ArM5, «Spell Mastery»)
     const hz = pj.hechizos || [];
     if (hz.length) {
       // rituals a player picked, waiting for the master (saga/rituales.js)
@@ -252,7 +252,7 @@ function viewPj(id, tab) {
             dz.mags != null ? String(dz.mags) : '—',
             nv + (dz.nivel != null && nv && Number(nv) !== dz.nivel ? ' (la suma da ' + dz.nivel + ')' : !nv && dz.nivel != null ? String(dz.nivel) : ''),
             tot == null ? '' : muertoH ? '—' : String(tot + cast.extra(i)), [s.nota || '', slow, espTxt(s)].filter(Boolean).join(' · ')];
-          if (anyM) r.splice(10, 0, m ? String(m) : '');
+          if (anyM) r.splice(10, 0, String(m));
           return r;
         });
         tabla.replaceChildren(R.table({ id: 'pjh-' + id, _k: 'pjh', cols: cols, rows: rows, filters: [1, 2, 9], num: anyM ? [3, 7, 8, 9, 10, 11] : [3, 7, 8, 9, 10], art: [1, 2], sort: 9, search: rows.length > 8, info: i => spellInfo(id, i) }));
@@ -260,9 +260,10 @@ function viewPj(id, tab) {
       content.appendChild(cast.node);
       drawTabla();
       content.appendChild(tabla);
+      content.appendChild(maestriaPanel(id, pj, c, hz, ms, () => drawTabla()));
       content.appendChild(h('p', { class: 'fh info-hint', text: 'Pulsa el nombre de un hechizo para ver su descripción.' }));
       const bd = magiaAura(pj, c).botch;
-      content.appendChild(h('p', { class: 'note', text: 'Lanzamiento: Técnica + Forma (con sus Mañas) + ' + castCarTxt() + ' + aura (' + castAuraTxt(pj, c) + ')' + (anyM ? ' + maestría' : '') + (malusOf(pj) ? ' + malus por heridas y fatiga (' + sgn(malusOf(pj)) + ')' : '') + ' + voz y gestos + vis (en el hechizo elegido, de cada Arte no más peones que su puntuación)' + (cer ? ' + Artes Liberales + Filosofía (ceremonial)' : hz.some(isRitual) ? '; los rituales suman además Artes Liberales + Filosofía' : '') + (imp && impioOn() ? ' + el Arte más bajo otra vez (acto impío)' : '') + ', sin dado. Un hechizo formulaico se lanza sin fatiga si el total más el dado iguala su nivel.' + (bd ? ' En esta aura se tiran ' + bd + ' dados de pifia más.' : '') }));
+      content.appendChild(h('p', { class: 'note', text: 'Lanzamiento: Técnica + Forma (con sus Mañas) + ' + castCarTxt() + ' + aura (' + castAuraTxt(pj, c) + ')' + ' + maestría' + (malusOf(pj) ? ' + malus por heridas y fatiga (' + sgn(malusOf(pj)) + ')' : '') + ' + voz y gestos + vis (en el hechizo elegido, de cada Arte no más peones que su puntuación)' + (cer ? ' + Artes Liberales + Filosofía (ceremonial)' : hz.some(isRitual) ? '; los rituales suman además Artes Liberales + Filosofía' : '') + (imp && impioOn() ? ' + el Arte más bajo otra vez (acto impío)' : '') + ', sin dado. Un hechizo formulaico se lanza sin fatiga si el total más el dado iguala su nivel.' + (bd ? ' En esta aura se tiran ' + bd + ' dados de pifia más.' : '') }));
       content.appendChild(h('p', { class: 'note', text: 'Ceremonial y rituales: 15 minutos por magnitud. En ArM5 el lanzamiento ceremonial es para hechizos espontáneos; con un formulaico hace falta la maestría Lanzamiento ceremonial (Houses of Hermes: Societates p. 60). La casilla se recuerda en este navegador.' }));
     } else content.appendChild(h('p', { class: 'note', text: 'Sin hechizos todavía.' }));
     content.appendChild(h('div', { class: 'actions' }, [
@@ -509,6 +510,48 @@ function openVisPj(id) {
     if (await dbWrite(() => S.db.doc('personajes/' + id).update(datos), 'Reserva de vis guardada')) { localPut('pj', id, Object.assign({}, S.pj[id] || pj, datos)); close(); }
     else go.disabled = false;
   });
+}
+/* Spell Mastery (ArM5, «Spell Mastery»): the Ability of each spell, its level and the special abilities: one for each level.
+   The px come from the seasons' rows «Maestría: <hechizo>» (rules.js, calc); the level the sheet gives is the starting one. */
+function maestriaPanel(id, pj, c, hz, ms, redraw) {
+  const box = h('details', { class: 'sp-dom' });
+  const sumario = h('summary');
+  const body = h('div');
+  const dominados = () => hz.map((s, i) => [s, i]).filter(([s]) => s && String(s.n || '').trim() && ms(s) > 0);
+  const hechos = s => (Array.isArray(s.domEsp) ? s.domEsp : []);
+  const guarda = async (i, lista, msg) => {
+    const live = S.pj[id] || pj, nueva = JSON.parse(JSON.stringify(live.hechizos || []));
+    const j = nueva.findIndex(y => y && y.n === hz[i].n);
+    if (j < 0) { toast('No se encuentra el hechizo en la ficha: edítala y vuelve a probar.'); return; }
+    if (lista.length) nueva[j].domEsp = lista; else delete nueva[j].domEsp;
+    const datos = stamp({ hechizos: nueva }, false);
+    if (await dbWrite(() => S.db.doc('personajes/' + id).update(datos), msg)) { hz[i].domEsp = lista.length ? lista : undefined; localPut('pj', id, Object.assign({}, live, datos)); draw(); redraw(); }
+  };
+  const draw = () => {
+    const L = dominados();
+    const faltan = L.reduce((t, [s]) => t + Math.max(0, ms(s) - hechos(s).length), 0);
+    sumario.textContent = 'Hechizos dominados y sus habilidades especiales' + (L.length ? ' (' + L.length + ')' : '') + (faltan ? ' · ' + faltan + (faltan === 1 ? ' por elegir' : ' por elegir') : '');
+    if (faltan) box.open = true;
+    const kids = [h('p', { class: 'fh', text: 'Cada hechizo tiene su propia Habilidad de maestría, que se estudia como cualquier otra. Con 1 o más se dice que está dominado: su puntuación se suma al lanzamiento y resta dados de pifia. Por cada nivel se elige una habilidad especial, que vale solo para ese hechizo. Para subirla, en el reparto de una estación pon la fila «Maestría: nombre del hechizo» (Práctica: lanzarlo una y otra vez vale Calidad 5; también se estudia de un libro sobre ese hechizo).' })];
+    if (!L.length) kids.push(h('p', { class: 'note', text: 'Ningún hechizo está dominado todavía.' }));
+    L.forEach(([s, i]) => {
+      const lv = ms(s), xp = domXp(c, s), esp = hechos(s), cuenta = k => esp.filter(y => y === k).length;
+      const quedan = lv - esp.length;
+      const setK = (k, veces) => { const nueva = esp.filter(y => y !== k).concat(Array.from({ length: veces }, () => k)); guarda(i, nueva, 'Habilidades de ' + s.n + ' guardadas'); };
+      const checks = ESPECIALES.map(e => {
+        const mk = (n, rot) => { const ok = cuenta(e.k) >= n, bloq = !canWrite() || (!ok && quedan <= 0) || (n === 2 && cuenta(e.k) < 1);
+          const c1 = h('input', { type: 'checkbox', checked: ok ? true : null, disabled: bloq ? true : null, 'aria-label': rot + ' de ' + s.n }); c1.addEventListener('change', () => setK(e.k, c1.checked ? n : n - 1)); return h('label', { class: 'chk', title: e.t }, [c1, h('span', { text: rot })]); };
+        return e.dos ? h('span', null, [mk(1, e.n), mk(2, e.n + ' (2.ª vez)')]) : mk(1, e.n);
+      });
+      kids.push(h('div', { class: 'sp-dom-fila' }, [
+        h('p', null, [h('b', { text: s.n }), ' · maestría ' + lv + ' (' + fmt(xp) + ' px; para la ' + (lv + 1) + ': ' + abCost(lv + 1) + ') · ' + (quedan > 0 ? quedan + (quedan === 1 ? ' habilidad por elegir' : ' habilidades por elegir') : quedan < 0 ? 'hay ' + (-quedan) + ' de más' : 'habilidades elegidas')]),
+        h('div', { class: 'actions' }, checks)]));
+    });
+    body.replaceChildren(...kids);
+  };
+  draw();
+  box.append(sumario, body);
+  return box;
 }
 const espTxt = s => (Array.isArray(s.domEsp) && s.domEsp.length ? 'Dominado: ' + s.domEsp.map(k => { const e = ESPECIALES.find(y => y.k === k); return e ? e.n.replace(/^Lanzamiento /, '').toLowerCase() : k; }).join(', ') : '');
 const decs = v => Number.isInteger(v) ? String(v) : (Math.round(v * 10) / 10).toFixed(1).replace('.', ',').replace(/,0$/, '');

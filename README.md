@@ -30,7 +30,7 @@ js/app/               la aplicación, en módulos de JavaScript (ES modules):
   blocks.js, views.js   bloques de las ayudas de juego (tablas, gráficos…) y páginas de documentos e inicio
   saga/state.js         tablas fijas y el estado compartido S de la saga en curso
   saga/core.js          carga y suscripciones, escrituras, avisos, ventanas y controles de formulario
-  saga/rules.js         reglas de ArM5 para las fichas: formas, heridas, fatiga, hechizos, experiencia
+  saga/rules.js         reglas de ArM5 para las fichas: formas, heridas, fatiga, hechizos (con su maestría: la fila «Maestría: hechizo» del reparto de una estación), experiencia
   saga/home.js          la saga en la barra lateral, en el inicio y en las cifras vivas de las hojas
   saga/homebrew.js      reglas caseras y material de blogs que el máster activa (pestaña «Homebrew» de las Opciones)
   saga/hbview.js        las páginas del material homebrew: #hb, cada grupo de tipo y autor y cada entrada

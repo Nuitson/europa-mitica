@@ -259,7 +259,7 @@ function openXpEditor(pjId, anio, est, pre) {
   const avisoHeridas = heridas ? h('p', { class: 'fh', style: 'color:var(--gold)', text: heridas.txt }) : null;
   // an adventure chosen as the season's activity (saga/escenas.js): no more px than it gave and, if the master chose, only in those traits
   let pr = (existing && existing.premio) || null;
-  const rasgos = ARTS.concat(base.hab.map(x => x.n), ...Object.values(ABIL_STD));
+  const rasgos = ARTS.concat(base.hab.map(x => x.n), ...Object.values(ABIL_STD), (pj.hechizos || []).filter(x => x && String(x.n || '').trim()).map(x => 'Maestría: ' + String(x.n).trim()));
   const dl = 'dl-rasgos';
   const ponLista = () => datalist(dl, pr && pr.hab && pr.hab.length ? pr.hab : rasgos);
   ponLista();
@@ -283,7 +283,7 @@ function openXpEditor(pjId, anio, est, pre) {
           (r._raw && affOn(r.r) && numv(r._in) ? ' · Afinidad: ' + fmt(numv(r._in)) + ' × 1,5 = ' + fmt(px) : '');
         prev.className = 'rep-prev' + (after > before.lv ? ' up' : '') + (before.nuevo ? ' new' : '');
       };
-      const ri = inp(r.r, v => { r.r = v; upd(); }, { list: dl, placeholder: 'Vim, Latin, Teoría Mágica…', 'aria-label': 'Arte o habilidad', autocomplete: 'off' });
+      const ri = inp(r.r, v => { r.r = v; upd(); }, { list: dl, placeholder: 'Vim, Latin, Teoría Mágica, Maestría: hechizo…', 'aria-label': 'Arte o habilidad', autocomplete: 'off' });
       const pi = inp(r._in, v => { r._in = v === '' ? '' : Number(v); upd(); }, { type: 'number', step: '1', inputmode: 'numeric', placeholder: 'PX', 'aria-label': 'PX' });
       rows.appendChild(h('div', { class: 'rep-row' }, [ri, pi, prev, h('button', { type: 'button', class: 'x', 'aria-label': 'Quitar fila', onclick: () => { d.reparto.splice(i, 1); if (!d.reparto.length) d.reparto.push({ r: '', px: '', _in: '', _raw: true }); drawRows(); } }, '×')]));
       upd();
