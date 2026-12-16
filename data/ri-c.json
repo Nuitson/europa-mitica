@@ -1,0 +1,946 @@
+{
+ "fuente": "«Realms of Power: The Infernal» (Atlas Games, 2006; © Trident, Inc. d/b/a Atlas Games)",
+ "sec": [
+  {
+   "id": "c-5-falsos-dioses",
+   "n": "Corruptores: Falsos Dioses y famuli",
+   "pags": "50-55",
+   "bloques": [
+    {
+     "n": "Chapter Five"
+    },
+    {
+     "h": "Demons as Corrupters"
+    },
+    {
+     "c": "Adramelech, King of Fire"
+    },
+    {
+     "n": "[Ficha en el Bestiario (reino infernal): Adramelech, Rey del Fuego, p. 50]"
+    },
+    {
+     "p": "Appearance: As a king, crowned in gold and robed in scarlet. His hair is made of living flames, his beard is made of smoke, and his eyes are glowing coals. He carries an immense sword. His constant companion and mount is a huge peacock, whose tail eyespots are glowing eyes of fire."
+    },
+    {
+     "p": "Adramelech is a mighty demon, one of the most powerful in Hell. He is of ancient origin; he was among those who fell with Satan, and first lit the fires of Hell in an attempt to mimic the glorious light of Heaven. In olden times he was worshiped by the men of Tyre and Carthage as a god called Moloch. His devout worshipers sacrificed babies to him, for he has a special hatred of children. The infants were killed by placing them on the outstretched hands of Adramelech’s immense bronze idols, so that they fell into the fire which was lit below the statues. In modern times, he is seen on earth only upon the instigation of some diabolist. If anyone has the temerity to attack him physically, he can produce fire hot enough to melt steel and scorch flesh. He is not a particularly subtle demon, but he is not to be taken lightly."
+    },
+    {
+     "c": "Baal-Peor, Lord of Filth"
+    },
+    {
+     "n": "[Ficha en el Bestiario (reino infernal): Baal-Peor, Señor de la Inmundicia, p. 50]"
+    },
+    {
+     "p": "Appearance: Baal-Peor appears as an immensely fat naked man, with rolls of flab cascading down his body. He is completely hairless, and has a repulsive, snake-like tongue. He wears a serpent wrapped around his girth like a belt, and its head is usually draped over his shoulder."
+    },
+    {
+     "p": "Baal-Peor (or Belphegor) is a demon of wealth. He creates discord by moving mortal riches in disruptive ways (using the Wealth of Nations Power). He gives money to the vulnerable, so that the strong are tempted to take it. He gives the possessions of the powerful to others. This tempts the recipients to keep their stolen treasures, and rouses the powerful to recover them by force."
+    },
+    {
+     "p": "Baal-Peor was worshipped, in ancient times, less as a wealth-god than as an embodiment of the desire to consume everything and transform it into vileness. His title, “Lord of the Openings” describes him: an unfillable mouth leading to a ceaseless defecation. Priests and pilgrims used the space before his statue as a latrine, as a form of worship. Baal-Peor, it is said, was sent by his masters to seek the truth of rumors that humans lived in marital bliss. He tried to live as a woman, but was so disgusted by marital relations that he fled back to Hell."
+    },
+    {
+     "c": "Gaap, a Prince of Hell"
+    },
+    {
+     "n": "[Ficha en el Bestiario (reino infernal): Gaap, un Príncipe del Infierno, p. 52]"
+    },
+    {
+     "p": "Appearance: Gaap appears as a handsome, regal man, with black eyes and hair. He is clothed only in a loose toga. An immense bat perches on his back, its claws on his shoulders, so that its wings appear at first to belong to the demon."
+    },
+    {
+     "p": "Gaap claims to be a great president and a mighty prince of Hell, in command of 66 legions of infernal spirits. What he claims and what is true are hard to distinguish, but his supposed rank has been recorded in infernal grimoires copied and disseminated across Europe, so he is a popular choice for summoning. In actual fact, Gaap is ineffectual, with only weak capabilities, yet he is a great speaker and highly persuasive. He is of use to those infernalists who wish to learn about Hell’s plots, as Gaap is usually well-aware of the various intrigues of his superiors."
+    },
+    {
+     "caja": "Famuli",
+     "p": [
+      "Order: False Gods",
+      "The famuli are amongst the least of the False Gods; they are the demonic familiars given to some diabolists in return for service (see Chapter 9: Infernal Characters, New Virtues). They prove invaluable to such wizards due to their ability to hide the taint of Infernal Powers. At first glance, a famulus appears to be only a small animal (such as a cat, toad, small dog, or the like), but within the animal form is a homunculus of half the size (one point of Size smaller), which can detach itself from the animal and roam independently. By using the Lend Senses Power, a famulus can allow its owner to see or hear whatever is being sensed by the homunculus, as long as the animal half is in physical contact. The homunculus bears more than a passing resemblance to the diabolist to whom the famulus is bonded.",
+      "An example of a famulus is Lickspitten.",
+      "Infernal Might: 10 (Animal)",
+      "Weakness: Running Water",
+      "Powers:",
+      "Lend Senses, 1 point, Init 0, Mentem: While in physical contact with another being (the owner, for example), the famulus can lend that being either its hearing or sight. This effect lasts indefinitely, but if the eavesdroppers witness a display of religious sentiment, it is immediately terminated. For example, if a witch borrows the sense of sight, and sees someone cross himself, or views a crucifix, the power of the demon fails. Likewise, if the power of hearing has been borrowed then hearing church bells, the name of God, or a mosque’s call to prayer terminates the Power."
+     ]
+    },
+    {
+     "c": "Lickspitten, a Famulus"
+    },
+    {
+     "n": "[Ficha en el Bestiario (reino infernal): Lickspitten, un famulus, p. 54]"
+    },
+    {
+     "p": "Appearance: Lickspitten is a cat, completely back except for ten white hairs on his belly, which form a five pointed star."
+    },
+    {
+     "p": "Lickspitten is a typical famulus in service to a witch. He demands to be fed blood from the witch’s own body, and in return performs minor chores such as hiding the taint of her unclean Powers, and allowing her to eavesdrop on the plans of her rivals."
+    },
+    {
+     "caja": "Story Seed: Lickspitten",
+     "p": [
+      "The player magi slay an infernalist, and discover amongst his belongings a “magical” talking cat, trapped in a cage for some nefarious purpose. Lickspitten actually climbed into the cage when it became obvious that his former master would meet his end. He would love to become the familiar of a magus of the Order...."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c-5-vengadores",
+   "n": "Corruptores: Vengadores del Mal y decani",
+   "pags": "52-55",
+   "bloques": [
+    {
+     "n": "Chapter Five: Demons as Corrupters"
+    },
+    {
+     "caja": "Decani",
+     "p": [
+      "Order: Masters of the Avengers of Evil",
+      "The decani are a type of Angel of Punishment, all of whom hold the rank of Master. They are powerful demons of disease, 36 in number, three for each sign of the zodiac. The diseases they cause each affect a different organ of the body, and these ailments are inflicted as a punishment for sin. Atonement is usually not sufficient for a surcease from the pain; suffering often continues until exorcism is sought out. Each decanus is balanced by a specific angel who is capable of providing relief from the disease it inflicts, if this angel can be persuaded to intercede on behalf of the victim. The names of the 36 decani, and the angels specifically designated to counter their diseases, are listed in the Testament of Solomon. The decani appear as typical Avengers of Evil, but appear to be afflicted with the diseases that they inflict.",
+      "An example of a decanus is Metathiax.",
+      "Infernal Might: 30 (Corpus)",
+      "Weakness: Abhorrent Material (amulet inscribed with the name and sigil of its opposing angel)",
+      "Powers:",
+      "Ride the Diseased Body, 0 points, Init 0, Corpus: This operates in the same way as the Possession Power, except that when a decanus possesses a body, the target becomes riddled with disease. Each decanus inflicts a particular disease, and no amount of medical or magical care effects a cure. The only way to free the victim is to end the possession. The diseases inflicted by decanus possession tend to be long-term and debilitating, requiring a Stamina roll against an Ease Factor of 9 every week to avoid suffering a Light Wound, and the recovery roll is based on Stamina only. Typically, a decanus possesses many victims simultaneously with only one Might Point each, and it is capable of dividing its attention equally between all energumen without loss of ability."
+     ]
+    },
+    {
+     "c": "Metathiax, Decanus of Kidney Diseases"
+    },
+    {
+     "n": "[Ficha en el Bestiario (reino infernal): Metathiax, decano de las enfermedades del riñón, p. 55]"
+    },
+    {
+     "p": "Appearance: Metathiax appears as an emaciated angelic figure composed of black fire and clothed in a robe of red with a blue hood. He carries a jug of water. Like all Avengers of Evil, his face is expressionless. He rarely assumes a gross physical form, instead attacking his chosen victim using his Powers."
+    },
+    {
+     "p": "Metathiax is the decanus who inflicts diseases of the kidneys. When he uses his Punish the Sinner Power, stabbing abdominal pains are inflicted on the victim. The diseases he inflicts rot the kidneys and the bladder, causing extreme pain when urinating and the passing of blood. He rules the first third of Cancer’s reign, and always commences his attacks during the full moon. A knowledgeable exorcist knows that the attacks of Metathiax may be calmed by the reading of poetry, and those who attempt such therapy may gain a bonus to recovery rolls equal to one=half of the poet’s Ability score. Metathiax is thwarted by the angel Adonael."
+    },
+    {
+     "c": "Guazzo, a Personal Punisher"
+    },
+    {
+     "n": "[Ficha en el Bestiario (reino infernal): Guazzo, un castigador personal, p. 53]"
+    },
+    {
+     "p": "Appearance: Clothed in a white robe and shining with white fire, Guazzo’s white-feathered wings are usually wrapped around his comely frame. He carries a sword of fire."
+    },
+    {
+     "p": "Guazzo is an angel of punishment who targets an individual for his particular attention (that is, an unfortunate with the Plagued by a Demon Flaw). However, his victim is unaware of the Infernal status of his “guardian angel,” and has instead been told that he is destined for great things, so God has sent an angel to watch over him. Guazzo encourages his charge to do things that work towards his destiny (but which actually work towards a more dubious goal), while punishing him at every opportunity for any character flaws he might display. Guazzo is only appropriate for a character whose player is comfortable with the difference between player and character knowledge."
+    },
+    {
+     "c": "Hutriel, the Rod of God"
+    },
+    {
+     "n": "[Ficha en el Bestiario (reino infernal): Hutriel, la Vara de Dios, p. 54]"
+    },
+    {
+     "p": "Appearance: Hutriel, like other Malakhe Habbalah, is forged from chains of fire, gold and black in his case. He carries a rod of iron, bound in chains, with which he strikes wrongdoers."
+    },
+    {
+     "p": "Hutriel (the “Rod of God”) punishes the profligate, particularly those who are extravagant with their wealth. He despises those who use their wealth as a display of status, and those who use it as a means to other sins, such as gluttony and lust. Unfortunately, Hutriel’s zeal in pursuing squanderers often spills over onto those who are merely generous, and the “angel” seems unaware of the difference. While understanding the virtue of charity, Hutriel believes that only “professionals” such as the clergy are qualified to identity the needy and distribute alms with impartiality; others exercising charity are (in his view) doing it for reasons of self-importance. He uses his Obsession of Wastefulness to tempt mortals into profligacy; those who fail his test are doomed to suffer his punishments, for they clearly need to learn the error of their ways and reform. Those undergoing re-education by Hutriel often become misers (thanks to his second Obsession of Frugality). This modus operandi is typical of the Avengers of Evil."
+    }
+   ]
+  },
+  {
+   "id": "c-5-tentadores",
+   "n": "Corruptores: Tentadores (ruchin, íncubos, shedim, Valefar)",
+   "pags": "51-57",
+   "bloques": [
+    {
+     "n": "Chapter Five: Demons as Corrupters"
+    },
+    {
+     "caja": "Ruchin",
+     "p": [
+      "Order: Tempters",
+      "The ruchin (singular ruach) are the evil spirits who cause misfortune and ill-luck, in the vernacular often referred to as imps. It is said that a ruach is released from Hell every time a sin is freely committed, and that one is destroyed every time a selfless act is performed. It is a sad comment on the state of the world that the number of ruchin seems to be increasing day by day.",
+      "Ruchin appear as vermin: rats, bats, and insects, each with a twisted human face. They are never larger than Size –5.",
+      "An example of a ruach is Bomburkhan.",
+      "Infernal Might: 5 (Vim)",
+      "Weakness: Vulnerability (salt)",
+      "Powers:",
+      "Misfortune, 0 points, Init 0, Vim: As agents of misfortune, the presence of ruach causes the worst luck. In games of sheer chance, the odds always favor the opponent of the imp’s target. In other matters where luck is more of a factor than judgment or skill, the target receives a penalty of –2 to any rolls. This misfortune lasts until the ruach grows bored or is driven off."
+     ]
+    },
+    {
+     "c": "Bomburkhan"
+    },
+    {
+     "n": "[Ficha en el Bestiario (reino infernal): Bomburkhan, p. 51]"
+    },
+    {
+     "p": "Appearance: Bomburkhan appears as a jet–black bat, no bigger than a person’s hand, but with a pinched and twisted human face protruding from the black fur."
+    },
+    {
+     "p": "Bomburkhan was released from Hell after the false bravado of a crusader led to the capture of Jerusalem. Since then he has taken great delight in puncturing the over-inflated egos of the prideful. This ruach has an ability that could be exceedingly powerful, depending upon the magnitude of a speaker’s self-importance. For example, should a magus declaim “no one can breach my Parma Magica!”, a nearby grog might suddenly hurl a Pilum of Fire which slices straight through it! Fortunately for all concerned, this Power uses all of Bomburkhan’s Might Pool, and he grows bored very easily, wandering off once his mischief is done."
+    },
+    {
+     "caja": "Incubi & Succubae",
+     "p": [
+      "Order: Tempters",
+      "These two manifestations of the same creature are described by their role in sexual intercourse. The incubus, literally the one that lies above, is a masculine form, while the succubus, that which lies below, is a feminine form. They are, however, the same creature, one that uses its capacity to switch gender to harvest the seed of evil men, and convey it to evil women. These demons rarely target those outside the age of virility. An incubus or succubus appears as a handsome or beautiful human being, but can be distinguished from a human because its right hand is on the end of its left arm, and vice versa; the same is true for its feet. These demons take pains to conceal this fact.",
+      "Sex is a powerful corrupting force in the service of Hell (just take a look at the Book of Leviticus), and there are more demons devoted to it than just the Incubi/Succubae; while these are the most common, they are also the least powerful. More powerful sexual demons can often cause wounds to their targets or kill them instantly.",
+      "An example succubus is Druia.",
+      "Infernal Might: 5 (Corpus)",
+      "Virtues and Flaws: Enduring Constitution",
+      "Weakness: Abhorrent Material (light)",
+      "Powers:",
+      "Mutable Gender, 0 points, Init 0, Corpus: These demons can switch gender at will.",
+      "Harness the Wind, 1 point, Init 0, Corpus: This Power allows the demon to fly swiftly from one place to any other. The Power lasts until the journey’s end, or dawn. Most demons do not bother to do this: they instead discorporate and then generate a fresh body at the new location. Sexual demons can do this, instead of using this Power, but lose their cargo when they do.",
+      "Hag Ride, 1 point, Init 0, Corpus: The demon may “ride” a victim for an evening. This Power causes the victim to lie, fully conscious but unable to struggle, while assaulted by the demon. If the demon is in spiritual form, the victim can see ghost-like glimpses of his assailant. Being ridden by these demons causes the loss of a long-term Fatigue level, and prevents the recovery of any other Fatigue levels during the night. Sometimes a victim is ridden on consecutive evenings, and loses additional Fatigue level each evening. Some powerful sexual demons can cause wounds, or can kill with a single ride, but these lowly spirits cannot. Others can ride victims in their dreams. The target regains the power to move at dawn."
+     ]
+    },
+    {
+     "c": "Druia the Seducer"
+    },
+    {
+     "n": "[Ficha en el Bestiario (reino infernal): Druia la Seductora, p. 52]"
+    },
+    {
+     "p": "Appearance: Druia appears to be a young, fit woman with particularly beautiful, long hair."
+    },
+    {
+     "p": "Between missions for senior demons, Druia often works in the sex trade. She haunts her clients, who rarely seek help to dispel her. Many do not realize she is more than an exhausting dream, while those who do are unwilling to discuss the circumstances of their meeting."
+    },
+    {
+     "caja": "Shedim",
+     "p": [
+      "Order: Tempters",
+      "The shedim (singular shedeh) are the true tempters of mankind; one of them is assigned to every human being in direct opposition to that person’s guardian angel. However, most people are not aware of their shedeh; those who have the Major Story Flaw Plagued by a Demon may have shedim that they are consciously aware of, that they can see, and that actively try to cause them to stray from the path of good.",
+      "The shedeh feeds from the yezer ha-ra (evil inclination), which is part of every person, and it is very difficult to shake off the influence of a shedeh, as it seems like an old friend. It may whisper to its target using its Envisioning Power, and such comments appear to come from the victim’s own head (and should be provided as advice from the story-guide with nary a mention of a demon).",
+      "A shedeh is left powerless if its victim realizes he is being manipulated and makes a positive effort to throw off the demon’s influence. This requires the spending of either a point of Confidence or a point of Faith (perhaps a point of Faith acquired by repenting of the sins committed while influenced by the demon).",
+      "An example of a shedeh is Nitibus.",
+      "Infernal Might: 20 (Vim)",
+      "Weakness: Protected Group (victims who willingly and totally rejects the demon, fueling the rejection with a Confidence or Faith Point)",
+      "Powers:",
+      "Apparition, 1 point, Init 0, Imaginem: Shedim may assume an illusory form that only their chosen victims can perceive. To victims, the form appears to be a real person in all respects.",
+      "Protection of the Close Friend, 0 points, Init +3, Mentem: The chosen victim of a shedeh cannot act directly against it without extreme provocation; it would be akin to attacking one’s own mother. The victim may be as angry as they like with the demon, but actually physically opposing it requires a huge effort of will, which must be repeated every time the victim wants to renew his attacks."
+     ]
+    },
+    {
+     "c": "Nitibus, a Personal Corrupter"
+    },
+    {
+     "n": "[Ficha en el Bestiario (reino infernal): Nitibus, un corruptor personal, p. 56]"
+    },
+    {
+     "p": "Appearance: His true appearance is as a pointy-nosed man with a face on both sides of his head. One face flatters his victim, the other criticizes others. He wears the same clothes as his victim, but does not look quite as good in them. When clothed in his Apparition Power, only one of his faces can be seen at a time, but his neck spins to interchange between the two."
+    },
+    {
+     "p": "Nitibus attaches himself to those who have a natural inclination towards criticism. He then encourages this vice at every opportunity, whispering into the ear of his victim to indicate any opportunities that he might have otherwise missed to put others down and belittle their efforts. Nitibus panders to the vanity of his chosen victim (who suffers from the Story Flaw Plagued by a Demon), always pointing out how much better he is than his peers."
+    },
+    {
+     "c": "Valefar, the Thief’s Demon"
+    },
+    {
+     "n": "[Ficha en el Bestiario (reino infernal): Valefar, el demonio de los ladrones, p. 56]"
+    },
+    {
+     "p": "Appearance: Valefar appears as a large hairless lion with the head of a man."
+    },
+    {
+     "p": "Diabolists have many uses for Valefar."
+    },
+    {
+     "p": "His Powers assist conspiracy, and he is one of the demons that teaches how to manufacture magical items out of the remains of hanged criminals. Valefar can also find mandrakes for his masters. His imposing physical presence and knowledge of thievery make him a skilled guard. Because he is of relatively low intelligence, he is easily dominated by a quick-witted master. However, Valefar is not as dim-witted as one might think. He always leads his masters to the gallows before they can repent. He is aware that he is not a skilled schemer, but he knows many demons that are, and he is willing to work under their direction, so long as it always appears that he works alone. His limitation includes members of the Order of Hermes, who venerate Hermes. He therefore hates Hermetic magi and sets his people against them."
+    },
+    {
+     "caja": "The Hand of Glory",
+     "p": [
+      "Valefar can teach any individual, whether Gifted or not, to make a hand of glory by taking the hand of a hanged murderer and dipping it in specially prepared wax. Those Valefar has aided in thievery are particularly suitable donors. The hand is fitted with candles made from a noxious wax, with wicks made from the hair of a dead man, so that each finger can be lit like a candle. A hand of glory has five charges, once per finger. Each has the effect described below, which can also be created by Hermetic magic, as the spell Infernal Sleep of the Damned. (Since this Power is identical to a possible Hermetic spell, some magi make Hermetic hands of glory, which need not even be hands; Valefar loathes magi who do this.) The Infernal item has Penetration 0, but does not suffer from Valefar’s weakness unless the demon made it personally.",
+      "Infernal Sleep of the Damned",
+      "Re(In)Me 25",
+      "Pen +0",
+      "R: Touch, D: Sun, T: Structure",
+      "A hand of glory renders most people within a building, other than its holder, unconscious until sunrise or the hand is extinguished, whichever comes first. The hand does not affect brave or pious people (with appropriate Personality Traits at +3 or more), or those possessing relics. Those rendered unconscious cannot be awakened by natural means, which allows them to be bound or murdered while they sleep. The hand may not be doused with water, but can be extinguished with milk or the breath of whoever lit it. The hand will not light if there is anyone awake in the building. Failure to light the hand does not use a charge.",
+      "(Effect: Base 4, +1 Touch, +3 Structure, +1 In requisite)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c-6-acusadores",
+   "n": "Engañadores: Acusadores",
+   "pags": "58-64",
+   "bloques": [
+    {
+     "n": "Chapter Six"
+    },
+    {
+     "h": "Demons as Deceivers"
+    },
+    {
+     "c": "Andrew, an Infernal Ghost"
+    },
+    {
+     "n": "[Ficha en el Bestiario (reino infernal): Andrew, un fantasma infernal, p. 58]"
+    },
+    {
+     "p": "Appearance: Andrew can only be seen by those with Second Sight (and those whom he targets with his Envisioning Power). He appears as he did in life, a husky peasant with a misshapen nose, except that he has a pair of horns, and bat wings protrude from his shoulders. He carries a mallet and a handful of rusty nails, each eight inches long."
+    },
+    {
+     "p": "Andrew was hanged eight years ago for murdering his wife and her lover. This crime, while motivated by passion, was not a crime of the moment: Andrew carefully staged the situation which would cause the most torment to the adulterers, poisoning them with a slow-acting toxin and then driving nails into their writhing bodies as they died. Andrew now walks the earth uncovering the crimes of unfaithful lovers."
+    },
+    {
+     "c": "Bordelon, a Personal Tormentor"
+    },
+    {
+     "n": "[Ficha en el Bestiario (reino infernal): Bordelon, una atormentadora personal, p. 60]"
+    },
+    {
+     "p": "Appearance: Bordelon appears as a stern-faced old woman, with hair tied back in such a tight bun that it distorts her face. Her small horns are hidden within this hair. Her skin is mottled with liver-spots, and she wears an austere gown which covers her cloven hooves and forked tail. She affects the demeanor of a stern governess. She carries a switch of willow bound with leather, which she wields with expert ability to inflict the most pain."
+    },
+    {
+     "p": "Bordelon believes that meekness is a virtue, and that those who strive to better themselves are victims of pride. Her goal is to crush all ambition and prevent those whom she watches from committing the very sin of Satan himself. Bordelon chooses a child early on in his life and becomes his personal tormentor (granting the Story Flaw Plagued by a Demon). The child soon learns that the demon’s periodic appearances are more frequent whenever he tries to distinguish himself from his peers, so her victims tend to become withdrawn, unambitious, and meek. Whenever her victim acts in a way that would grant a Confidence Point due to increased self-worth, he can expect a visit from Bordelon to punish the presumption."
+    },
+    {
+     "c": "Miser’s Pot, Bane of the Hoarder"
+    },
+    {
+     "n": "[Ficha en el Bestiario (reino infernal): La olla del avaro, perdición del acaparador, p. 62]"
+    },
+    {
+     "p": "Appearance: The Miser’s Pot looks like a small, three–legged cooking cauldron made of brass. Its outer surface is usually shiny and smooth, but it is able to tarnish itself or scribe designs on its face at will. When it speaks, its voice is hollow and tinny."
+    },
+    {
+     "p": "The Miser’s Pot claims its mission is to punish the greedy rich. It does this by removing some of their wealth and then, if they do not demonstrate a suitable change of attitude, inflicts them with its Obsession Power to ensure that they arrive in Hell. The Pot is able to speak, and it tells both the rich person from whom it steals, and the poor person whom it patronizes, that its acts are a punishment for greed and mistreatment of the poor."
+    },
+    {
+     "c": "Nithael, the Great Leveller"
+    },
+    {
+     "n": "[Ficha en el Bestiario (reino infernal): Nithael, el Gran Nivelador, p. 63]"
+    },
+    {
+     "p": "Appearance: Nithael takes the appearance of an emaciated man, with blue-green skin and a face that looks like it has been drawn outwards from the head with a pair of pliers. His legs end with the claws of a bird. He is hairless and eschews clothing."
+    },
+    {
+     "p": "Nithael’s interests are in those who abuse their positions of power. He takes great delight in visiting both secular and ecclesiastical princes who govern for the love of power, but he does not restrict himself to such luminaries. All who use the power of their offices — whether granted by birth, by man, or by God — are his prey."
+    },
+    {
+     "p": "He tests those whom he accuses, going to them with a legitimate complaint, and woe betide those to whom he takes a dislike. His main weapons are his obsessions: he spends weeks or months working on increasing the self-importance of his victim, inflating her own opinion of herself and causing her to abuse her power even more. He then switches to self-loathing, and crushes her ego. She is tormented in her sleep though the use of his Envisioning until she is a different woman altogether, stripped of confidence and weakly trembling. Once he is done with her, suicide seems the only way out."
+    }
+   ]
+  },
+  {
+   "id": "c-6-embaucadores",
+   "n": "Engañadores: Embaucadores (Aqrab, Forcas y los vigilantes)",
+   "pags": "58-64",
+   "bloques": [
+    {
+     "n": "Chapter Six: Demons as Deceivers"
+    },
+    {
+     "c": "Aqrab the Conjurer"
+    },
+    {
+     "n": "[Ficha en el Bestiario (reino infernal): Aqrab la Conjuradora, p. 58]"
+    },
+    {
+     "p": "Appearance: In her natural form, Aqrab is a cloud of midnight-blue smoke filled with eyes and gaping maws. She usually cloaks herself in illusion so that she appears as an Arabic woman with blue skin and dark blue hair, wearing only a loincloth. She may also appear as the same woman, but without the blue coloring; in this form she dresses in blue."
+    },
+    {
+     "p": "Aqrab is a Deluder who is most active in Islamic lands. She masquerades as either a sorceress or a djinnja who is willing to teach others her magic, which, along with other Powers, includes knowledge of how to summon magical creatures. What she actually does is places them on the road towards becoming diabolists. She is capable of teaching the Infernal Abilities of Incantation and Diablerie (see Chapter 10: Maleficia), and the Goetic Arts of Summoning and Commanding (see Chapter 11: Ars Goetia) to Gifted students. Anyone learning from her subtracts her Might from the penalty applied to Study Totals when learning Supernatural Abilities (ArM5, page 166)."
+    },
+    {
+     "caja": "Enervators",
+     "p": [
+      "Order: Deluders",
+      "These demons lurk around magicians and make their magic appear to be stronger than it really is. They promote overconfidence. This surge of power is often used to negate the usual draining effect on magic-affiliated Powers in an Infernal aura, and sometimes to even mimic the effects of a Magical aura. Enervators appear as typical Deluders — slashes of darkness filled with eyes and teeth — but also have disembodied, clawed hands floating around in the darkness.",
+      "Infernal Might: 20 (Vim)",
+      "Weakness: Salt",
+      "Powers:",
+      "Deceiver’s Boost, 1 or more points, Init +5, Vim: When a demon uses this Power, its target is a spell cast by a mortal. The demon must spend at least one Might Point on the effect, but can choose to spend more. The demon must also penetrate the Magic Resistance of the spellcaster, if any. For every point of Might spent by the demon, the magus gets +2 to his Casting Total. However, spells enhanced by this Power may be manipulated in minor ways by the demon, such as changing the target of the spell, ending concentration at the whim of the demon, and the like. The spell must remain within the rules for Similar Spells (ArM5, page 101), and can’t be more powerful than the spell level + Might Points spent, but the demon is free to manipulate any one aspect of the spell otherwise. If a spellcaster’s player rolls a zero while being influenced by this Power, he must roll an extra botch die."
+     ]
+    },
+    {
+     "caja": "Watchers",
+     "p": [
+      "Order: Dukes of the Deluders",
+      "The legend of the Watchers states that there were once angels (collectively called the Grigori) sent to earth by God to instruct mankind. However, some of these Grigori started to cohabit with the daughters of men. They became corrupted and fell from God’s grace, joining the ranks of the Deluders and teaching mankind the secrets of Supernatural Powers. The Watchers are among the most powerful members of the order, and are highly sought after by those who would practice magic. Because there are some holy Watchers (see Realms of Power: The Divine, page 26), many do not realize that these creatures teach “magic” from an unholy source. Unlike the other Deluders, the unholy Grigori are human-shaped, although solid black and taller than giants; no details of their shape can be made out other than the hundreds of eyes which cover their featureless skin. They are eternally silent, communicating their teaching directly into the minds of their pupils. All of these high-status demons have the rank of Duke.",
+      "An example of a Watcher is Forcas.",
+      "Infernal Might: 40 (Corpus)",
+      "Weakness: Ordering",
+      "Powers:",
+      "The Wordless Conversation, 0 points, Init 0, Mentem: Watchers may speak directly into the mind of any creature whom they can see (assuming Magic Resistance is penetrated), and may choose to hear any mental or verbal response that the target may make.",
+      "Corrupted Knowledge, 2 points, Init –3, Mentem: When a Watcher spends a season teaching an Ability (of any kind, including Supernatural), he uses this Power to corrupt the knowledge that he teaches, granting the Flaw Corrupted (Ability) (see Chapter 9: Infernal Characters, New Flaws). The Power only inflicts the Flaw if the character being schooled acquires an increase in the Ability score because of the teaching supplied by the demon. Those affected by this Power soon learn that they get greater rewards if they use their Ability for selfish or sinful purposes."
+     ]
+    },
+    {
+     "c": "Forcas"
+    },
+    {
+     "n": "[Ficha en el Bestiario (reino infernal): Forcas, p. 61]"
+    },
+    {
+     "p": "Appearance: His natural form is that of a Watcher, although by using his Unholy Power of Phantasm (see Chapter 10: The Maleficia: Phantasm) he usually takes the form of an aged man who leans on a gnarled staff carved with many watching eyes. Like all Watchers he is mute, but communicates directly with the minds of his targets while pretending to speak by moving his mouth in the appropriate manner."
+    },
+    {
+     "p": "Forcas is well known among natural magicians and other educated hedge wizards; he devotes his time to teaching them rhetoric, logic, and mathematics, as well as the Unholy Powers he knows. Like many Deluders, he claims to be an airy spirit (aligned to the Magic realm, rather than the Infernal realm), and seemingly teaches his lore out of goodwill. He usually acquires a famulus (see Chapter 5: Demons as Corrupters, Famuli) for any of his students who have magical abilities, so that the famulus can hide his Infernal nature. He can render people invisible, and can restore lost property. However, he claims to his students that he teaches them to become invisible, whereas in reality it is Forcas who enacts the illusion, hidden from sight in his discorporate form."
+    },
+    {
+     "caja": "Spirits of Solomon",
+     "p": [
+      "Order: Deluders",
+      "The mighty Wizard-king Solomon commanded many demons in the service of God. Among those whom he summoned were seven female spirits, who appeared together and spoke with one voice. They called themselves Deception, Strife, Battle, Envy, Power, Error, and Corruption. Each threatened King Solomon with her powers, but his holiness was too great and he put them to work in building his temple.",
+      "Although Solomon bound the demons to the power of his seal, they have since escaped his control and roam the earth once more. These demons never appear singly, and they may indeed be seven reflections of the same, more powerful demon.",
+      "The Seven Spirits of Solomon take the form of beautiful women with long, fair hair, clothed in fine silk apparel. However, their hands are bound with wire, behind their backs and to each other, and their eyes are blank holes. This appearance is actually the inside of their bodies; if they turn themselves inside out they reveal their true forms, which is seven columns of darkness filled with eyes and weapons.",
+      "Infernal Might: 20 (Corpus)",
+      "Weakness: Abhorrent Material (gemstone inscribed with the Seal of Solomon)",
+      "Powers:",
+      "The Worst You Can Be, 2 points, Init +0, Mentem: The Spirits of Solomon can inflict upon a victim one of the seven curses for which they are named. The Curse of Deception prevents the victim from speaking the truth. The Curse of Strife makes the victim quarrelsome over the slightest issue. The Curse of Battle causes others to fight over the victim. The Curse of Envy causes others to envy the victim, and work evil against him. The Curse of Power causes the victim to be filled with an overwhelming ambition and obsession for raw power. The Curse of Error causes the victim to misinterpret anything he is told in earnest. The Curse of Corruption amplifies the worst trait of the victim to tragic proportions. Each curse should be treated as a Lesser Malediction, and is permanent unless the spirits are forced to retract it, or it is removed by some Divine agency."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c-6-espiritus-engano",
+   "n": "Engañadores: Espíritus del Engaño (Ataf, Berith, dragones, Premnemosyne)",
+   "pags": "59-65",
+   "bloques": [
+    {
+     "n": "Chapter Six: Demons as Deceivers"
+    },
+    {
+     "c": "Ataf the Separator"
+    },
+    {
+     "n": "[Ficha en el Bestiario (reino infernal): Ataf el Separador, p. 59]"
+    },
+    {
+     "p": "Appearance: Ataf’s natural form is of a human male with the head of a serpent. However, as a shapechanging demon he can adopt the form of any man or woman he meets. When he changes shape, he adopts the clothing of his new form."
+    },
+    {
+     "p": "Ataf’s special province is in separating a husband from his wife. He does not target those whose marriages are already on shaky ground; instead he victimizes those couples who have an apparently happy marriage. His usual modus operandi is to impersonate one half of the couple and be seen conspicuously by neighbors and friends acting in an inappropriate manner. Ataf prefers to allow suspicion, jealousy, and recrimination to drive husband and wife apart, feelings that he reinforces with his Obsessions. To his eternal frustration, his Powers do not work on those with True Love; they never mistake his shapechanged form for their beloved (but merely see someone who looks vaguely similar to them), and his other Powers are similarly affected. However, he is unable to recognize True Love until his Powers fail; more than one of his “projects” has been brought low by True Lovers, and when he encounters them, he often abandons his usual subtlety and lashes out against them with uncharacteristic violence."
+    },
+    {
+     "c": "Berith the Ennobler"
+    },
+    {
+     "n": "[Ficha en el Bestiario (reino infernal): Berith el Ennoblecedor, p. 59]"
+    },
+    {
+     "p": "Appearance: Berith appears as a soldier, dressed completely in red, and riding a red horse. He always wears a crown. Berith may look like a mounted man, but his humanoid portion does not detach from his equine portion."
+    },
+    {
+     "p": "Berith can transform the way that things seem, so that they appear nobler than they are. Berith is a consummate liar because he can make ideas seem noble. He is popular with alchemists, because he can make base metals seem valuable, and offers valueless instruction that seems wise. Berith’s arrogance prevents him from transforming himself: his demonic nature is always apparent, and he never chooses to manifest in any other shape."
+    },
+    {
+     "p": "Berith’s favorite ploy is the production of unworthy noblemen. Sometimes, he arranges for a landowner to be slain, and then substitutes a magically altered servant. Such imposters do not have the memories or personalities of the people they replace and must work diligently to forestall discovery. Berith’s illusion cannot survive the sacraments, so his servants usually pretend to take communion privately. Berith also often helps usurpers to claim honors. His greatest success, helping Abimelech to rule over Israel of three years as if he were its king, is recorded in the Book of Judges."
+    },
+    {
+     "caja": "Infernal Dragons",
+     "p": [
+      "Order: Masters of the Spirits of Deceit",
+      "These hideous demons can be found haunting isolated patches of wilderness, often mountains and swamps. They take the form of dragons of at least Size +5, with corroded scales of a disgusting green-black hue and immense, tooth-filled maws. Infernal dragons rarely have wings. Each dragon has at least one human form that it regularly adopts, and may take an interest in the local human population, often exploiting them and causing misery. Many use their powers of deceit to provoke wars between neighboring lands, to slake their hunger for corpses. They may only be safely confronted by the pure of heart, whom they cannot harm; to claim this protection a character must have either True Faith or at least two noble Personality Traits at +3 or higher, and no sins on her conscience which have not been absolved.",
+      "Infernal Might: 35 (Animal)",
+      "Weakness: Protected Group (the pure of heart)",
+      "Powers:",
+      "Venom, 0 points, Init +3, Aquam: The spittle of an Infernal Dragon is a hideous venom that rots flesh and other organic material. Anyone bitten by one of these creatures, even if the bite damage was fully Soaked, must make a Stamina roll against an Ease Factor of 9 or suffer a Medium Wound. If the saliva comes into contact with wood or any softer organic material (such as leather armor, or the leather straps of metal armor), it dissolves it in one round.",
+      "Poison the Air, 8 points, Init +0, Auram: The demon can exhale a cloud of poisonous smoke which pollutes the air for up to a league (depending upon the prevailing wind). Plants coming into contact with this smoke wither and die, and creatures take +15 corrosion damage."
+     ]
+    },
+    {
+     "caja": "Men of Good Intent",
+     "p": [
+      "Order: Spirits of Deceit",
+      "Men of Good Intent are minor demons that encourage spiritual laxity, usually through excesses of virtue. They encourage the idea that the Church is too strict in its interpretation of the Bible, or too lax. They suggest that minor vices are harmless, and so are not really vices. Men of Good Intent usually appear otherwise upright in their views, peddling only a single vice.",
+      "In their natural material form, they are human-sized snakes with a man’s head. When using the Form of Man Power from their order, they can only take a single form, that of a generic human being of a particular type (merchant, soldier, nobleman, priest, etc.) However, every viewer sees them differently, according to the viewer’s preconceptions of that group of individuals. If a victim describes a specific Man of Good Intent to a group, the rest of that group see the demon as they expect to, that is, suiting the description given.",
+      "An example Man (or rather, Woman) of Good Intent is Premnemosyne",
+      "Infernal Might: 5 (Mentem)",
+      "Weakness: Protected Group (those already given to their vice)"
+     ]
+    },
+    {
+     "c": "Premnenosyne, False Prophetess"
+    },
+    {
+     "n": "[Ficha en el Bestiario (reino infernal): Premnemosyne, falsa profetisa, p. 64]"
+    },
+    {
+     "p": "Appearance: This demoness always looks like a Wise One, but as is common to her demon family, her actual appearance varies to suit the preconceptions of the viewer."
+    },
+    {
+     "p": "Premnemosyne is a demon of acedia, the spiritual version of the sin of sloth. She harms by spreading false prophecies. The events she predicts are always precipitous: they encourage characters to avoid involvement in situations that they might correct, since, she assures them, everything will turn out alright in the end. Premnemosyne encourages people to trust in Providence, beyond all limits of caution. She often serves other demons. Her skill at predicting the pattern of future events is highly developed, and she advises diabolists concerning the future. She is not a warrior and never fights, but she occasionally maneuvers people into appearing to kill her, so that she can have them charged with murder."
+    },
+    {
+     "p": "Premnemosyne is currently active in a small town in the Rhineland, ruled by a nobleman under diabolic influence. She spreads folktales about a hero who will come to cast him down, so that people are tempted to wait for a savior who will never come."
+    }
+   ]
+  },
+  {
+   "id": "c-7-furias",
+   "n": "Destructores: Furias",
+   "pags": "66-75",
+   "bloques": [
+    {
+     "n": "Chapter Seven"
+    },
+    {
+     "h": "Demons as Destroyers"
+    },
+    {
+     "c": "Architectus, Demon Builder"
+    },
+    {
+     "n": "[Ficha en el Bestiario (reino infernal): Architectus, el demonio constructor, p. 66]"
+    },
+    {
+     "p": "Appearance: Architectus’s natural form is a large, bat-winged man, with goat’s horns, hooves, and beard. In this form he carries an enormous, oily whip, which he cracks thunderously toward each of the four directions before commanding his host of servants. The whip’s four thongs end in flaming weights. His most commonly used human shape looks like a powerfully built man. He uses this form when making initial contact with his victims. In this form, he has sometimes claimed that his family comes from Sicily, and one entrance to the regio in which he makes is home is found there."
+    },
+    {
+     "p": "Architectus commands a host of lesser creatures, and uses them to build roads and bridges overnight. Architectus often builds a structure after making a deal with a mortal. As an example, he often agrees that in exchange for his labor, he will take the first being to cross a bridge. He is usually cheated of his fee by mortal cunning. Architectus welcomes this process, for over time, each bridge or road harms those who live near it. Villages previously separated by ravines are able to raid each other’s flocks. Traders develop routes through the area, and bring wealth and vice. Generals use them to move their armies, and their foraging soldiers ravage the countryside. This harm usually consumes the person who made the initial agreement with Architectus. Myths about how Architectus was tricked into building a road or bridge never include this detail."
+    },
+    {
+     "p": "Architectus seems, to his victims, to be a Fury. He has the ability to halt his Berserker Rage at will, and his preference for schemes requiring decades to develop makes him difficult to classify. He often pretends that daylight, or the cock’s crow, repels him, but they do not. He finds sunlight unpleasant, but can tolerate it if necessary. His servants find sunlight painful, but are more frightened of his whip than the sun, and so can be forced to work during the day in exceptional cases."
+    },
+    {
+     "caja": "Story Seed: The Demon’s Daughter",
+     "p": [
+      "Architectus raises children, partially as a hobby, but also as an extension of his grand schemes. He finds an orphaned girl with a strong Supernatural Talent and raises her as his own daughter in an Infernal regio. The girl always meets a heroic boy from the mundane world, always steals the whip that she thinks commands Architectus’s horde of demons, and always arranges for her swain to escape with her. She uses the horde, controlled by the whip, to build a great castle and fill its treasury with gold stolen as a dowry, and then tricks her wrathful father into acquiescence.",
+      "Architectus’s “daughters” always seem to attract heroes from small domains assailed by a slightly more powerful neighbor. The addition of a new fortress, and a pile of gold, always extends the war, by giving the advantage to the girl’s adopted nation, but only to a slight degree. The castles and palaces built by Architectus’s daughters are focuses of tragedy, and he maintains an interest in his grandchildren, since his daughters often pass on a few of their tricks to their descendants. This makes them vulnerable to further corruption."
+     ]
+    },
+    {
+     "c": "Bael, Destroyer of Nations"
+    },
+    {
+     "n": "[Ficha en el Bestiario (reino infernal): Bael, Destructor de Naciones, p. 67]"
+    },
+    {
+     "p": "Appearance: Bael appears as a creature who has three heads, those of a toad, a cat, and a man. His body is like that of a lion, but hairless and tailless."
+    },
+    {
+     "p": "Bael is one of the most terrible of his demonic order. He claims the title of King, which is clearly ironic, for he seeks to provoke wars between nations and destroy kingdoms. Under his direction, lesser demons cause petty troubles to flare up between adjoining territories, while Bael lurks in the court of one or other of the rulers and uses his power to prompt his victim into rash actions. He prefers not to turn his royal targets into slaves (see his Worm of the Mind Power), for by bypassing free will, it wins no souls for Hell."
+    },
+    {
+     "caja": "Demons of the Fifth Trump",
+     "p": [
+      "Order: Furies",
+      "These horrible demons are the elite force of the Furies, under the direct command of its chief, Abaddon. These demons will burst forth from Hell when the Fifth Trump is sounded at the End of Days, and consume all who remain on the earth (as detailed in the Book of Revelation). Until that day, these demons make occasional forays onto earth at the behest of their lord or at the request of an Infernal wizard who wishes to wreak destruction on his enemies.",
+      "These demons appear like horses, but with the faces of men. They are crowned with gold, have long hair, and the teeth of a lion. They sport a pair of bat-wings, and the tail of a scorpion. They are often mistaken for manticores by those who have studied bestiaries, however, manticores are not demons.",
+      "Infernal Might: 20 (Animal)",
+      "Weakness: Abhorrent Material (the sound of a brass horn)",
+      "Powers:",
+      "Inescapable, 0 points, Init 0, Corpus: If provided with the beginning of a trail of footprints, or an Arcane Connection to some target, these demons can unfailingly track down any prey. The tracker cannot be fooled by typical ruses, such as crossing water or doubling back, but should the pursued enter a Church, come into the presence of a relic with at least 2 Faith Points, or enter a magical ward which exceeds its Might (such as the Aegis of the Hearth or Circular Ward against Demons), then the demon loses track of its prey until he emerges.",
+      "Scorpion’s Tail, 0 points, Init 0, Corpus: Their tails can strike at any opponent once per combat round, in addition to any other attack. The tail has the weapon statistics of a long spear, and if it hits it injects venom, even if all weapon damage is soaked. The venom has an Ease Factor of 9 to resist, and inflicts a Medium Wound. This venom also dissolves metal, stone, or weaker material as if the item had been struck by Obliteration of the Metallic Barrier."
+     ]
+    },
+    {
+     "caja": "Story Seed: Demons of the Fifth Trump",
+     "p": [
+      "A group of Luciferans (see Chapter 13: Infernal Traditions) have summoned some of these demons to confirm their own interpretations of the Last Days. However, they had not counted on the demons being so powerful, were unable to bind them, and were eaten. The demons still prowl the region, spreading fear and confusion. A priest has recognized their description from the Book of Revelations, and has convinced his flock that the Fifth Trump has already been sounded."
+     ]
+    },
+    {
+     "c": "Gavi, a Dibbuk"
+    },
+    {
+     "n": "[Ficha en el Bestiario (reino infernal): Gavi, un dibbuk, p. 69]"
+    },
+    {
+     "p": "Appearance: None; if seen with Second Sight, Gavi appears as he did in life, a wealthy Jew, but with feral eyes containing a glint of madness. His hands are hooked into claws and his mouth contains sharp, dagger-like teeth."
+    },
+    {
+     "p": "Gavi was a greedy merchant in life who went to Hell for his sins. Desperate to rid himself of the sin of greed, thinking this will allow him to enter Heaven, Gavi forces his victims to carry out mad acts of charity. He gives all their money away, forces others to take their greatest possessions, and even force-feeds beggars."
+    },
+    {
+     "caja": "Dibbukim",
+     "p": [
+      "Order: Furies",
+      "A dibbuk is a disembodied human spirit from Jewish lore, that, because of former sins, wanders restlessly until it finds a haven in the body of a living person made vulnerable through sin. It can be driven out through exorcism, which causes it to leave the body by the little toe. Like other Infernal ghosts, a dibbuk has no ability to coagulate a material body, but instead must lurk about invisibly until it sees one of the living commit a sin. Dibbukim can be distinguished from the living in that they speak with the voice that they had in life, and always act in an erratic manner. To those who can see a dibbuk’s discorporate form, dibbukim appear as they did in life, except that their features are infused with those of predatory animals such as wolves, lions, bears, and vultures.",
+      "An example of a Dibbuk is Gavi.",
+      "Infernal Might: 15 (Mentem)",
+      "Weakness: Compulsiveness",
+      "Powers:",
+      "Possession, variable points, Init +2, Mentem: See Chapter 4: Infernal Legions, Demonic Powers."
+     ]
+    },
+    {
+     "c": "Sabaoth"
+    },
+    {
+     "n": "[Ficha en el Bestiario (reino infernal): Sabaoth, p. 75]"
+    },
+    {
+     "p": "Appearance: In their natural form, Sabaoth appear as a single raven, the size of an eagle. Their eyes are always of different colors, the left one red, the right one blue. This feature is preserved when the demon exercises their Murder of Crows Power."
+    },
+    {
+     "p": "Sabaoth is always referred to in the plural, even when there is only one of them. They have the ability to break into a score of smaller birds, in which forms they cause all sorts of mischief. Their main purpose is to ensure that long-standing feuds are continued, and they ensure that key members of the feud are aware of the actions of the other side. Sabaoth uses their Envisioning Power to impart information to their intended victims."
+    }
+   ]
+  },
+  {
+   "id": "c-7-potencias-aereas",
+   "n": "Destructores: Potencias Aéreas",
+   "pags": "67-76",
+   "bloques": [
+    {
+     "n": "Chapter Seven: Demons as Destroyers"
+    },
+    {
+     "caja": "Aethnici",
+     "p": [
+      "Order: Aerial Powers",
+      "In ancient times, the aethnici dwelt within the flames of the sacrificial fires; now any fire in profane regions, especially Infernal auras, may contain them. They naturally appear as vaguely human-shaped figures made purely out of flames, but often take the form of serpents or lizards. They cause mischief such as causing sparks to fly from a hearth and ignite nearby materials, although some have greater ambitions and promote the kinds of fires that can engulf entire towns.",
+      "Infernal Might: 15 (Ignem)",
+      "Virtues and Flaws: Greater Immunity to Flame and Heat",
+      "Weakness: Vulnerability (water)",
+      "Powers:",
+      "Form of the Serpent, 1 point, Init 0, Animal: The aethnicus can adopt the form of any snake, lizard, or salamander. This Power lasts until the demon decides to turn back.",
+      "Elemental Control of Fire, variable points, Init +1, Ignem: As the Power common to all Aerial Powers. The aethnici prefer effects such as Hornet Fire and Tremulous Vault of the Torch’s Flame."
+     ]
+    },
+    {
+     "c": "Fimus, Warrior Demon"
+    },
+    {
+     "n": "[Ficha en el Bestiario (reino infernal): Fimus, demonio guerrero, p. 68]"
+    },
+    {
+     "p": "Appearance: Fimus appears as an immense man apparently put together out of boulders. He has but one eye, in the center of his forehead. He carries an immense cudgel made out of a stalagmite."
+    },
+    {
+     "p": "Fimus is but one of many brother-demons (all with the same name); their mother produces more every time she evacuates her bowels. He and his brothers are popular footsoldiers and shock troops used by other demons, because they are effective warriors, and too stupid to effectively entertain rebellious thoughts. Each of the brothers has a different Abhorrent Material, depending upon what their mother had been eating prior to their birth."
+    },
+    {
+     "caja": "Fictiles",
+     "p": [
+      "Order: Aerial Powers",
+      "In their natural form, the fictiles (singular fictilis) seem to be composed of wet clay. They are larger than a man in size, and have crudely formed limbs that are often mismatched as those of different animals. However, the fictiles are shapechangers who usually take the form of animals — particularly of domestic animals and pets — and dwell alongside man. They often remain with a family for a long period of time, subtly corrupting them in many minor ways, usually through the imposition of minor calamities.",
+      "Infernal Might: 10 (Terram)",
+      "Virtues and Flaws: Shapeshifter",
+      "Weakness: Running water",
+      "Powers:",
+      "Elemental Control of Earth, variable points, Init +1, Terram: As the Power common to all Aerial Powers. They prefer effects such as Earth That Breaks No More and Fist of Shattering.",
+      "Blight the Household, 1 point, Init 0, Herbam: Fictiles can cause misfortune to a family by spoiling food, rotting foundations, and even blighting crops. Each use of this Power can destroy three portions of food or an Individual amount of plant material. Alternatively, if used daily throughout the spring growing season, it can halve the productivity of a field of crops or fodder."
+     ]
+    },
+    {
+     "caja": "Lucifuges",
+     "p": [
+      "Order: Aerial Powers",
+      "The lucifuges are a breed of demon that naturally dwell deep in the earth and prefer to have no dealings with mankind. However, some sorcerers draw them forth for their ability to reveal secret thoughts. Lucifuges require absolute darkness (they are also known as “fly-the-lights”), and it is unknown what their true form is, if indeed they have one. Most assume they take the form of shadows or patches of darkness.",
+      "Infernal Might: 20 (Ignem)",
+      "Weakness: Vulnerability (Light)",
+      "Powers:",
+      "Elemental Control of Fire, variable points, Init +1, Ignem: As the Power common to all Aerial Powers. However, Lucifuges can only affect light, not fire or heat, with this Power, and even then they cannot create light at all. They prefer effects such as Gloom of Evening and Vision of Heat’s Light.",
+      "Steal Blood, 1 point, Init +2, Corpus: The touch of a lucifuge causes blood to be drawn from the victim’s body through the skin. If a Stamina roll against an Ease Factor of 3 succeeds, the target loses a Fatigue level, otherwise she takes a Light Wound. The wound appears as a bruise covered in blood.",
+      "Steal Thoughts, 4 points, Init 0, Mentem: This demon may choose to take a single fact, memory, or desire from a person’s mind. This Power will only ever work once for the lucifuge on a given target. The stolen thought is gone forever, although a desire may naturally return, and facts may be re-learned."
+     ]
+    },
+    {
+     "c": "Morrighu, the Screech-Hag"
+    },
+    {
+     "n": "[Ficha en el Bestiario (reino infernal): Morrighu, la Bruja Chillona, p. 73]"
+    },
+    {
+     "p": "Appearance: Morrighu appears with the body of a carrion crow, but the upper parts of an ancient woman. Huge black wings extend from her shoulders. She has long, pointed ears and is always accompanied by a strong wind."
+    },
+    {
+     "p": "Morrighu is a demon of warfare. In former times she was more powerful, and she claims she was a mighty goddess of Faerie who received worship in return for victory. Now she is forced to perform her services for those infernalists who know about her, for she is a useful spirit to have on one’s side, even though she is no great warrior herself. Note that Morrighu may not actually be the remnant of a pagan goddess, as she claims."
+    },
+    {
+     "c": "Rahab, Prince of the Primordial Sea"
+    },
+    {
+     "n": "[Ficha en el Bestiario (reino infernal): Rahab, Príncipe del Mar Primordial, p. 74]"
+    },
+    {
+     "p": "Appearance: Rahab appears as a mighty king, bare-chested and with skin of a blue-green hue. His hair and beard are curled with seaweed. His lower quarters — which rarely protrude above the surface of the sea — are similar to that of a fish or whale, but with stubby legs like those of a walrus."
+    },
+    {
+     "p": "Rahab is known as sar shel yam (“prince of the primordial sea”) to the Hebrews. As an angel he was the authority of the world’s oceans, but had a nature that was as wild and rebellious as the element he represented. He refused to separate the upper and lower waters at the time of Creation, and was thus cast down by God and became a demon. When Moses was leading the Hebrew people from the tyranny of the Pharaoh of Egypt, it was Rahab whom Moses commanded to part the Red Sea. However, the power of Moses was insufficient for the mighty demon, so God struck down Rahab again and parted the sea himself. Rahab’s Infernal Might has never recovered from this miracle, which effectively demoted him from a Prince to a Lord, although he retains his former reputation."
+    },
+    {
+     "c": "Xaphan, Forge-man of Hell"
+    },
+    {
+     "n": "[Ficha en el Bestiario (reino infernal): Xaphan, el herrero del Infierno, p. 76]"
+    },
+    {
+     "p": "Appearance: Unusually for the Aerial Powers, Xaphan is of small stature. He appears as a sprightly man apparently made of polished brass, with swollen cheeks. A huge pair of horns, each almost a complete circle, spring from his temples. He carries an enormous set of brass bellows. When he speaks, sparks escape from his mouth."
+    },
+    {
+     "p": "Xaphan claims he suggested to Satan that, given the rebellion had failed, he should burn Heaven to cover his escape. Although Xaphan was unable to incinerate Heaven, he is now chief stoker of the fires of Hell. Xaphan cannot burn churches himself, but it is the sin he most prizes in humans."
+    },
+    {
+     "p": "Xaphan avoids combat where possible, evading his enemies, and incinerate their homes while they sleep. Xaphan hates and fears smiths, who have stolen his invention, the bellows, and turned it to human use."
+    }
+   ]
+  },
+  {
+   "id": "c-7-vasos-iniquidad",
+   "n": "Destructores: Vasos de Iniquidad",
+   "pags": "70-75",
+   "bloques": [
+    {
+     "n": "Chapter Seven: Demons as Destroyers"
+    },
+    {
+     "c": "Golab, Foe of the Seraphim"
+    },
+    {
+     "n": "[Ficha en el Bestiario (reino infernal): Golab, Enemigo de los Serafines, p. 70]"
+    },
+    {
+     "p": "Appearance: In common with all Vessels of Iniquity, his natural form is indescribable; it is hatred given solid form. Any who see it are driven to indulge in the desecration of those things they hold most sacred and spiritual. When appearing as a human, Golab takes the form of an obese member of the clergy, usually one from a group known in the region for hypocrisy or other moral failings."
+    },
+    {
+     "p": "Golab is the self-declared adversary of the seraphim. He specializes in sedition against God, which he achieves through the emotion of hatred. He delights in causing riots on holy days, causing pilgrims to stampede innocents, and inciting his victims to murder the clergy."
+    },
+    {
+     "c": "Gourmand the Sweet-Toothed"
+    },
+    {
+     "n": "[Ficha en el Bestiario (reino infernal): Gourmand el Goloso, p. 70]"
+    },
+    {
+     "p": "Appearance: Gourmand manifests the human form of a fleshy man of middle age. Food of vivid colors stains his sumptuous clothes, chubby fingers, and the corners of his mouth. His smell, of rotting fruit, is transmitted to anything he touches, and does not fade until sunrise. Gourmand looks unfit and flabby, but is surprisingly swift and strong if forced to engage in combat. He uses a double-handed, basalt pestle as his preferred weapon."
+    },
+    {
+     "p": "Gourmand seeks additional power over men through their sense of taste, and their greed for valuable spices. Gourmand favors many schemes, but those most dear to him are the propagation of trade along the Silk Road, and the introduction of sugar into the cuisines of Europe. He is not a particularly powerful demon, so he often works with others who are more suited to physical conflict."
+    },
+    {
+     "caja": "Merry Devils",
+     "p": [
+      "Order: Vessels of Iniquity",
+      "Merry devils are a family of demons that encourage humans, particularly young men, to seek pleasure without regard for the consequences. Some prefer to afflict a single victim at a time, using a mixture of intoxicants and illusions to encourage the young man to perform increasingly depraved acts. Others goad bands of revelers into bacchanalian mobs.",
+      "When they unveil their true form, those who witness it are driven into acts of debauchery and excess.",
+      "An example is Merry Devil is Hulikang",
+      "Infernal Might: 20 (Mentem)",
+      "Weakness: Protected Group (the solemn)",
+      "Powers:",
+      "Pleasant Clouds in the Mind, 1 points, Init 0, Mentem: The Merry Devil uses this Power to create an illusion within the mind of his victim. Each use allows the demon to cloud one real object or person in illusion. For example, the demon may use this Power twice on two victims so that they do not recognize each other. The victims may be goaded into inappropriate activities, like violence or coitus. This Power is also used to make men think that urine is beer, or that a pig is a willing, young woman."
+     ]
+    },
+    {
+     "c": "Hulikang, a Rabble Rouser"
+    },
+    {
+     "n": "[Ficha en el Bestiario (reino infernal): Hulikang, un agitador, p. 71]"
+    },
+    {
+     "p": "Appearance: In human form, Hulikang takes the appearance of a hulking man with a bruised face and broken nose. He always wears a knitted cap and scarf, as a tribute to his greatest mischief ever."
+    },
+    {
+     "p": "Hulikang is a Merry Devil who specializes in destroying public celebrations, particularly those involving athletic contests. During the early part of the celebration, he encourages intoxication and rivalries in the crowd. Once the crowd has been prepared, he frightens them, in the hope that they will become a violent mob. He is particularly skilled at disrupting sporting events between rival villages. Hulikang often works with a partner, a female demon who names herself Nike after the ancient Greek goddess of victory. When operating as a pair, each claims the portion of the crowd supporting one team in a competition, and tries to outdo the violence the other provokes. He is also the captain of a sports team consisting entirely of demons, called the Red Devils."
+    },
+    {
+     "caja": "Story Seed: Hulikang",
+     "p": [
+      "A vis source takes the form of a yearly sporting contest between the covenant and a team of faeries. The winner of the contest receives the prize of vis. However, Hulikang has discovered the vis source, and if he is successful in influencing the winning team to violence, the prize becomes vis infesta (see Chapter 1: The Infernal Realm, Infernal Vis) instead. This situation can last for years before the characters realize that a demon is involved."
+     ]
+    },
+    {
+     "c": "Naonhaithya"
+    },
+    {
+     "n": "[Ficha en el Bestiario (reino infernal): Naonhaithya, p. 73]"
+    },
+    {
+     "p": "Appearance: Naonhaithya’s true form is the indescribable visual embodiment of rebellion, which provokes those who witness its unveiling to react violently against civic restraint and perform acts of rebellion and anarchy. Naonhaithya can also take the form of an immense man, with the head of an eagle and two pairs of wings."
+    },
+    {
+     "p": "Naonhaithya represents rebellion and irreverence in Zoroastrian belief; he is one of the seven daevas who oppose the seven spentas (Zoroastrian spirits of goodness). Wherever he goes, this filthy spirit spreads anarchy and the corruption of good rulership."
+    },
+    {
+     "caja": "Reveners",
+     "p": [
+      "Order: Vessels of Iniquity",
+      "Literally “those who come again,” these demons have the capacity to reanimate a corpse, and use this Power to spread fear. Reveners often work together, in groups of three or more. Reveners lack the Form of Man Power, and very rarely use their Form of Wickedness Power, preferring instead to spread horror through having the dead walk again. However, if they do use Form of Wickedness — as a last defense — it causes an overpowering urge to desecrate the dead. All Reveners share the same Obsession Power of Fear, which they can spread using their Order’s Contagious Obsession Power.",
+      "Infernal Might: 20 (Corpus)",
+      "Weakness: Abhorrent Material (garlic)",
+      "Powers:",
+      "The Dead That Walk Again, 3 points, Init –4, Corpus: A Revener may animate any corpse or intact skeleton that has not been given a proper Divine burial (or buried with garlic, as some are wont to do). There is no limit to the freshness or age of a cadaver beyond this requirement. These corpses have physical Characteristics and Weapon Abilities equal to those of the demon, and a single Revener can animate and control as many corpses as he has the Might to do so. However, as this is a Supernatural Power, the physical attacks of the cadavers are blocked by Magic Resistance."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c-7-tentadores",
+   "n": "Destructores: Tentadores (lilin, gusanos, mazzikim)",
+   "pags": "71-76",
+   "bloques": [
+    {
+     "n": "Chapter Seven: Demons as Destroyers"
+    },
+    {
+     "caja": "Lilin",
+     "p": [
+      "Order: Tempters",
+      "The lilin (singular lil) are the night spirits who give nightmares and smother children in their sleep. They are always female, and lilin are among the demons who can produce more demons through intercourse with a human man. Their male children are shedim, and their female children are lilin. The fully demonic lilin have the upper bodies of beautiful women and the lower bodies of serpents. Those lilin who have a human father have wholly human bodies, although their legs are hairy like those of a goat. When lilin use their Envisioning Power to inflict nightmares, they can, if the lilin wishes, be so horrific that the victim fails to recover any Fatigue levels for that night’s sleep.",
+      "Infernal Might: 15 (Vim)",
+      "Weakness: Vulnerability (light)",
+      "Powers:",
+      "Steal Life, 1 point, Init +2, Corpus: The touch of a lilim’s lips causes a withering blight. If a Stamina roll against an Ease Factor of 3 succeeds, the victim loses a Fatigue level, otherwise he takes a Light Wound.",
+      "Mass Hallucination, 3 points, Init 0, Imaginem: Lilin using their Envisioning Power to influence someone’s dreams can activate this Power so that other sleepers join the same dream. They can combine many dreams to make up to ten people experience the same nightmare, or they may involve other beings (usually other demons) as conscious agents in the victims’ dreams."
+     ]
+    },
+    {
+     "c": "Mahonin"
+    },
+    {
+     "n": "[Ficha en el Bestiario (reino infernal): Mahonin, p. 72]"
+    },
+    {
+     "p": "Appearance: Indistinguishable from other Maggots, Mahonin appears as a twisted mockery of a tailless monkey, with the iridescent wings of a greenbottle."
+    },
+    {
+     "p": "Mahonin is a demon who deludes his victims into believing that all kinds of inedible objects are luxurious food items. His hosts may be seen consuming filth from the night soil like it is the most delicious soup, or eating broken glass with relish while blood pours down their faces. Forcing his energumen to consume fennel seeds usually drives this demon away."
+    },
+    {
+     "caja": "Maggots",
+     "p": [
+      "Order: Tempters",
+      "The larvae of blowflies were named after these demons, rather than the other way around; the term “maggoty” is used to indicate someone who is deluded by the fantasies of one of these demons. Maggots are tiny demons, no bigger than a grain of wheat, and appear like grotesque apes with the wings of flies. They eat into the brains of their victims and bring about fantasy, madness, and dementia. Often, several of these demons simultaneously possess the same victim, each inducing a different Delusion (see Powers), and each must be exorcised separately. Maggots are also called by the Greek name astasian (meaning “unfixed”), as they swarm in the air like mosquitoes and are under the command of Beelzebub. They are particularly useful to diabolists in matters involving secret communication. An example of a maggot is Mahonin.",
+      "Infernal Might: 5 (Animal)",
+      "Weakness: Abhorrent Material (fennel)",
+      "Powers:",
+      "Possession, variable points, Init +2, Mentem: See Chapter 4: Infernal Legions, Demonic Powers. Maggots rarely have sufficient Might Pool to control their energumens effectively, but possession by a maggot is akin to acquiring the Delusion Flaw, as they may use their Envisioning Power to induce waking dreams without expending Might. Each maggot possessing a person inflicts a different Delusion."
+     ]
+    },
+    {
+     "caja": "Mazzikim",
+     "p": [
+      "Order: Tempters",
+      "The Mazzikim (singular mazzik) are the harmers of man, demons of the wilderness who lie in wait to waylay the innocent. Some of the spirits that the Islamic people call “jinn” — specifically the group known as shaitans — are undoubtedly of this family of demons, as they share many qualities in common with the mazzikim. However, most jinn are more similar to faeries than to demons, and one should take care before considering them all to be evil. Many travelers or merchants take a member of the clergy with them just to be on the safe side. Mazzikim are far from limited to the lands of the Arabs, however, and may be found lurking anywhere forsaken by man. Their shape is that of a wild animal standing upon two legs, with a naked human chest and arms.",
+      "An example of a mazzik is Thaphaboath.",
+      "Infernal Might: 15 (Animal)",
+      "Weakness: Protected Group (members of the clergy)",
+      "Powers:",
+      "Fear of the Wilderness, 2 points, Init +1, Mentem: The victim of this Power suffers an overwhelming dread, and if he fails a Brave stress die roll against an Ease Factor of 7, he runs in fear until exhausted, or (if unable to run) collapses in a quivering heap until the sun rises. If the mazzik uses this Power when it may be seen, then anyone who sees it (up to ten people) is affected; otherwise it can affect only one target."
+     ]
+    },
+    {
+     "c": "Thaphaboath"
+    },
+    {
+     "n": "[Ficha en el Bestiario (reino infernal): Thaphaboath, p. 75]"
+    },
+    {
+     "p": "Appearance: Thaphaboath appears as a huge man, with the head and hindquarters of a bear. The skin of his arms and torso, devoid of hair, is blotched and sun-burnt, while the coarse brown hair which clothes his body from the neck up and the waist down is matted with filth. He carries an immense cudgel."
+    },
+    {
+     "p": "Thaphaboath is typical of the sort of demon drafted to act as “muscle” in the plans of more powerful demons. He has few motives or ambitions other than a love of violence, and spends much of his time in his gross physical form enjoying the pleasures of the hunt and the kill. He attempts to use his Obsession Power on stronger-looking opponents before a fight; if they survive (and succumb to its power) then they are driven to oppress others with their clear superiority of strength."
+    }
+   ]
+  },
+  {
+   "id": "c-8-bestias",
+   "n": "Bestias corruptas: reglas y ejemplos",
+   "pags": "77-79",
+   "bloques": [
+    {
+     "n": "Chapter Eight"
+    },
+    {
+     "h": "Corrupted Beasts"
+    },
+    {
+     "p": "Corrupted beasts can become so in a number of different ways. Some are mundane beasts corrupted directly by the power of a demon, while others are born corrupted after a coupling between a demon and a beast. Creatures that dwell in an Infernal aura become corrupted by the very nature of the area; this may only become apparent in the offspring of animals moving into a weak Infernal aura, but is a result of Infernal Warping in stronger auras. Certain Infernal auras (see Chapter 1: The Infernal Realm, Infernal Auras) may corrupt a creature overnight. Finally, some diabolists and Infernalists have the power to create corrupted beasts, either intentionally or as an unintended side effect of their Powers."
+    },
+    {
+     "p": "To create the game statistics of a corrupted beast, start with the statistics of a mundane beast (for example, using the rules in Houses of Hermes: Mystery Cults, pages 38–43), and apply the Corrupted Beast Flaw, described below. Balance this Flaw with a Virtue, or, if the beast has been corrupted for a long time, or was born in such a state, apply more Flaws to acquire further Virtues. Virtues and Flaws for corrupted beasts may only be chosen from the list below, and are described on the following pages. The corpse of a corrupted beast typically contains one pawn of vis for each 5 Might Points it possessed."
+    },
+    {
+     "c": "Corrupted Beast"
+    },
+    {
+     "f": "Minor Supernatural Flaw, animals only"
+    },
+    {
+     "p": "The creature has been corrupted by Infernal power, and acquires an Infernal Might of 5. The negative side of its character is brought to the fore and it receives one sinful Personality Trait at +6, such as Violent, Gluttonous, or Lustful. As part of the corruption, the beast takes on some sort of disgusting or repellent appearance, decreasing its Presence to –6. However, should the animal make any attempt to scare or intimidate an opponent, this should be treated as a Presence of +6. Despite the creature’s deformity, it is possible (although difficult) to pass the animal off as a natural member of its species. Finally, the creature is afflicted with the Tainted with Evil Flaw, which affects the reactions of both humans and other animals towards it. Corrupted beasts do not react negatively to The Gift."
+    },
+    {
+     "c": "Demonic Weakness"
+    },
+    {
+     "f": "Minor Supernatural Flaw, corrupted beasts only"
+    },
+    {
+     "p": "The beast has a weakness similar to those of demons. Choose an appropriate limitation from the list given in Chapter 4: The Infernal Legions, Demonic Weaknesses. Corrupted beasts cannot, however, have the Ordering or Compulsion weaknesses."
+    },
+    {
+     "caja": "Virtues & Flaws for Corrupted Beasts",
+     "p": [
+      "Compulsory Flaw: Corrupted Beast",
+      "Virtues: Greater Immunity, Greater Infernal Power, Ferocity, Lesser Immunity, Lesser Infernal Power",
+      "Optional Flaws: Horrifying Appearance, Demonic Weakness, Lesser Malediction"
+     ]
+    },
+    {
+     "c": "Ferocity"
+    },
+    {
+     "f": "Minor General Virtue, animals only"
+    },
+    {
+     "p": "Like companion and magus characters, the animal has a Confidence score of 1. However, it can only use Confidence in situations where its corrupt nature is triggered, such as when hunting children or attacking a priest. Describe a situation which activates the Confidence of the creature; in such circumstances the creature has 3 Confidence Points. Some creatures have this Virtue without it being derived from an Infernal source."
+    },
+    {
+     "c": "Horrifying Appearance"
+    },
+    {
+     "f": "Major Supernatural Flaw, corrupted beasts only"
+    },
+    {
+     "p": "The creature is hideously deformed in some waythat is a major hindrance in its life. Such a deformity may have some minor side benefit (a creature without a skeleton can seep through cracks, for example), but prevents the animal from ever being passed off as a member of its original species."
+    },
+    {
+     "caja": "Example Horrifying Appearances",
+     "p": [
+      "The creature has a pair of huge but useless wings, which hang limply at the sides of its body.",
+      "The creature’s skin is transparent, so that its organs can be seen pulsating within its flesh.",
+      "The creature has a snake’s body instead of hindquarters, forcing it to move with a combined crawl and slither.",
+      "The creature lacks an internal skeleton. It can force itself into its original form for short periods, but soon collapses into a puddle of hair, teeth, and claws, oozing slowly along the ground.",
+      "There is a head at each end of the creature’s body, or in the center of its back."
+     ]
+    },
+    {
+     "c": "Greater Infernal Power"
+    },
+    {
+     "f": "Major Supernatural Virtue, corrupted beasts only"
+    },
+    {
+     "p": "Choosing this Virtue adds 5 to the Infernal Might of the corrupted beast and gives the creature an Infernal Power, which it may activate by spending points from its Might Pool. Design the effect as an Infernal Power (see Chapter 10: Maleficia), with a level of effect that cannot exceed the corrupted beast’s (Infernal Might + 10). Such a Power typically costs its magnitude in Might Points to activate, and has an Initiative bonus equal to Quickness + magnitude. A given Power is appropriate for this Virtue only if it requires a Penetration Total to work. (Otherwise, it is a Lesser Infernal Power.) To calculate a Penetration Total, see ArM5, page 191. Corrupted beasts may have this Virtue more than once, each for a different Power, and Infernal Might increases for each Power acquired."
+    },
+    {
+     "c": "Lesser Infernal Power"
+    },
+    {
+     "f": "Minor Supernatural Virtue, corrupted beasts only"
+    },
+    {
+     "p": "Choosing this Virtue adds 2 to the Infernal Might of the corrupted beast and gives the creature an Infernal Power, which either affects it constantly or may be activated by spending points from its Might Pool. Design the effect as an Infernal Power (see Chapter 10: Maleficia, making sure to adjust the level for constant effect or maintaining concentration if appropriate (and ignoring other effect modifications). The level of effect cannot exceed the corrupted beast’s Infernal Might. A Power granted by this Virtue typically costs 0–2 Might Points to activate and has an Initiative bonus equal to magnitude. A given Power is only appropriate for this Virtue if it does not require a Penetration Total; if the Power would have to exceed the Magic Resistance of a target to operate (even if a given target might lack such), then it must be a Greater Infernal Power instead. Corrupted beasts may have this Virtue more than once, each for a different Power, and Infernal Might increases for each Power acquired."
+    },
+    {
+     "c": "Two-Headed Hound"
+    },
+    {
+     "n": "[Ficha en el Bestiario (reino infernal): Perro de dos cabezas, p. 79]"
+    },
+    {
+     "p": "Appearance: This huge dog has two slavering heads protruding from its massive shoulders. The two heads are cursed with independent minds that hate each other, and each would like nothing more than to bite the other; it is only because the hound’s necks are too short that it cannot. The dog is covered in gray fur in the few areas that are not affected by mange, which has left patches of puffy, purulent red flesh."
+    },
+    {
+     "p": "This corrupted beast was created by a diabolist to be a guard for his sanctum. He controls it with an Infernal charm, but is fearful of the day that this charm fails, for he knows that the dog hates him."
+    },
+    {
+     "c": "Demonic Steed"
+    },
+    {
+     "n": "[Ficha en el Bestiario (reino infernal): Corcel demoníaco, p. 79]"
+    },
+    {
+     "p": "Appearance: A fearsome black stallion with bloodshot eyes, fangs in its mouth, and hooves of iron."
+    },
+    {
+     "p": "This horse is one of three created by an Infernalist magus in a tribunal at the fringes of the Order by repeated applications of a tainted version of Steed of Vengeance (MuAn 35). There were many failures before he successfully created these three corrupted beasts. Because the untainted version of the spell is well-known, he is able to use the steeds in front of other magi with impunity."
+    }
+   ]
+  }
+ ]
+}

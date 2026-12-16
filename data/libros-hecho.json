@@ -99,17 +99,17 @@
   ["7. Relatos feéricos", "no", "Falta."]
  ]},
  {"ab": "RoP:I", "nota": "Solo hay PDF en inglés, sin marcadores.", "caps": [
-  ["1. El reino infernal", "parcial", "Las auras infernales, en la referencia de auras, y la vis infernal en Finanzas. Falta: el resto."],
-  ["2. Pecado y tentación", "no", "Falta."],
-  ["3. El Diablo y el origen de los demonios", "no", "Falta."],
+  ["1. El reino infernal", "si", "Texto del libro y calculadoras (auras, regiones, deformación, vis) en «El Reino Infernal».", "#reino-infernal--a-intro"],
+  ["2. Pecado y tentación", "si", "Pecado, Rasgos pecaminosos, influencia y mancha, en «El Reino Infernal».", "#reino-infernal--b-pecado"],
+  ["3. El Diablo y el origen de los demonios", "si", "El Diablo y la caída de los ángeles, en «El Reino Infernal».", "#reino-infernal--b-diablo"],
   ["4. Las legiones infernales", "si", "Crear una criatura infernal: órdenes y rangos, Poder, poderes y debilidades."],
   ["5–7. Demonios corruptores, engañadores y destructores", "si", "Sus fichas, traducidas, en el Bestiario (reino infernal).", "#bestiario--infernal"],
   ["8. Bestias corruptas", "si", "Sus fichas y sus reglas de creación.", "#bestiario--infernal"],
-  ["9. Personajes infernales", "parcial", "Sus Virtudes y Defectos (85) están en el compendio, sin texto."],
+  ["9. Personajes infernales", "si", "Sus Virtudes y Defectos con texto en el compendio, las Habilidades y el texto del capítulo con calculadoras, en «El Reino Infernal».", "#reino-infernal--d-intro"],
   ["10. Los maleficia", "si", "Las Guías de maleficios.", "#guias-maleficios"],
-  ["11. Ars Goetia", "no", "Falta."],
-  ["12. Magia negra", "no", "Falta."],
-  ["13. Tradiciones infernales", "no", "Falta."],
+  ["11. Ars Goetia", "si", "Ars Goetia con calculadoras, en «El Reino Infernal».", "#reino-infernal--e-goetia"],
+  ["12. Magia negra", "si", "Magia negra y hechizos apotropaicos, en «El Reino Infernal».", "#reino-infernal--e-magianegra"],
+  ["13. Tradiciones infernales", "si", "Las tradiciones infernales, en «El Reino Infernal».", "#reino-infernal--f-intro"],
   ["Fórmulas", "si", "Las 20 fórmulas de reglas del libro, en la pestaña «Fórmulas» del máster.", "#master--formulas"]
  ]},
  {"ab": "RoP:D", "nota": "Solo hay PDF en inglés, sin marcadores.", "caps": [
