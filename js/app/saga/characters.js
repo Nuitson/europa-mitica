@@ -23,7 +23,7 @@ import { pjCriaturaVirtudes, tieneVD } from './criaturavd.js';
 import { pjEfectos } from './efectosmagicos.js';
 import { openNuevo } from './nuevo.js';
 import { viewCreacion } from './criaturaasist.js';
-import { conConfianza, openConfianza, puntosDe } from './confianza.js';
+import { conConfianza, openConfianza, puntosDe, puntuacion } from './confianza.js';
 import { openTiradasPers } from './tiradas.js';
 import { openXpEditor, viewSeasons } from './seasons.js';
 import { borrarPj, exportPj, importButton } from './pjfile.js';
@@ -354,7 +354,8 @@ function ledger(cls, rows) {
 function sheetState(pj, c, id) {
   const sec = h('section', { class: 'sh-sec s-est', 'aria-label': 'Confianza, informidad y experiencia' });
   sec.appendChild(ledger('sh-est', [
-    { l: 'Confianza', n: conConfianza(pj) ? puntosDe(pj) + (puntosDe(pj) === 1 ? ' Punto' : ' Puntos') : '', v: String(numv(pj.confianza)) },
+    // pressed, the window to spend them (confianza.js); the score counts Determinación, Personalidad Heroica and Poca Determinación
+    { l: 'Confianza', n: conConfianza(pj) ? puntosDe(pj) + (puntosDe(pj) === 1 ? ' Punto' : ' Puntos') : '', v: String(conConfianza(pj) ? puntuacion(pj).v : numv(pj.confianza)), info: conConfianza(pj) && id ? () => openConfianza(id) : null },
     { l: 'Informidad', n: fmt(c.inf) + ' puntos', v: String(abLvl(c.inf)) }].concat(filasFicha(pj, c))));   // the experience written down is in Avance
   return sec;
 }
