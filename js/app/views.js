@@ -106,6 +106,20 @@ function ordenCard() {
     h('div', { class: 'dm', text: 'Un botón por Casa' })]));
 }
 
+/* «El Reino del Poder Mágico» (saga/reino-magico.js) and «Señores de Hombres» (saga/lords-of-men.js) */
+function reinoMagicoCard() {
+  return h('a', { class: 'dcard', href: '#reino-magico' }, h('div', { class: 'in' }, [
+    h('div', { class: 'dt1', text: 'El Reino del Poder Mágico' }),
+    h('div', { class: 'db', text: 'El libro «Reinos de Poder: La Magia» con su texto y calculadoras: las auras mágicas y el Reino Mágico, los personajes y animales mágicos, los espíritus y humanos mágicos, y la vis, los objetos y los elementales.' }),
+    h('div', { class: 'dm', text: 'Una pestaña por tema' })]));
+}
+function lordsOfMenCard() {
+  return h('a', { class: 'dcard', href: '#lords-of-men' }, h('div', { class: 'in' }, [
+    h('div', { class: 'dt1', text: 'Señores de Hombres' }),
+    h('div', { class: 'db', text: 'El libro «Lords of Men» (en inglés) con calculadoras: política y títulos de la nobleza, ocio noble (caza, caballos, torneos), señoríos y campesinos, combate de masas y asedios, reglas de combate opcionales y armas y armaduras.' }),
+    h('div', { class: 'dm', text: 'Una pestaña por tema' })]));
+}
+
 /* the cards of one folder of the tree (its documents and those of its subfolders) */
 function folderSection(top) {
   const s = h('section', { class: 'folder-sec' });
@@ -174,7 +188,7 @@ function viewHome(q) {
     h('p', { text: 'Material de consulta compartido por todas las sagas: guías para diseñar hechizos, maleficios y ritos feéricos, el compendio de virtudes y defectos, la pantalla del jugador, las tablas de artesanía y el Bestiario del libro.' })]));
   DATA.tree.filter(n => !n.saga).forEach(top => {
     const sec = folderSection(top), grid = sec.querySelector('.docs');
-    if (top.f === 'Ayudas de juego') { (grid || sec).appendChild(bestiarioCard()); (grid || sec).appendChild(noHermeticaCard()); (grid || sec).appendChild(ordenCard()); }
+    if (top.f === 'Ayudas de juego') { (grid || sec).appendChild(bestiarioCard()); (grid || sec).appendChild(noHermeticaCard()); (grid || sec).appendChild(ordenCard()); (grid || sec).appendChild(reinoMagicoCard()); (grid || sec).appendChild(lordsOfMenCard()); }
     folders.appendChild(sec);
   });
   function run() {

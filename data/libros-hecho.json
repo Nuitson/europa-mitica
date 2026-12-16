@@ -253,10 +253,15 @@
   ["Fórmulas", "si", "Las 9 fórmulas de reglas del libro, en la pestaña «Fórmulas» del máster.", "#master--formulas"],
   ["Capítulos 2–8 (la congregación, la diócesis, la vida religiosa, templarios, franciscanos)", "no", "Falta."]
  ]},
- {"ab": "LoM", "nota": "Solo hay PDF en inglés.", "caps": [
-  ["Virtudes y Defectos", "parcial", "Los 4 del libro están en el compendio; ninguno tiene su texto (columna «Descripción»).", "#virtudes-defectos"],
+ {"ab": "LoM", "nota": "Solo hay PDF en inglés: el texto de la web va en inglés, literal.", "caps": [
+  ["Virtudes y Defectos", "si", "Las del libro están en el compendio con su texto: Derechos pagados, Noble Hacendado, Caballero, Juramento de lealtad, Gran Noble y Obligaciones caballerescas (cap. II-III) y Master of Kennels, Falconer y Marshal (cap. V).", "#virtudes-defectos"],
   ["Fórmulas", "si", "Las 22 fórmulas de reglas del libro, en la pestaña «Fórmulas» del máster.", "#master--formulas"],
-  ["Capítulos 1–9 (gobierno, política, títulos, feudos, campesinos, combate en masa)", "no", "Falta."]
+  ["II-IV. Política, títulos e Interferencia (pp. 6-43)", "si", "«Señores de Hombres», grupo «Política y títulos», con calculadoras (Gratitud, familia noble, agentes, Reputación noble, vasallos, Afinidad, títulos y Resistencia Mágica de autoridades).", "#lords-of-men--a-intro"],
+  ["V. Ocio noble (pp. 44-70)", "si", "Caza con jauría, caballos, cetrería, perreras y establos, mecenazgo y torneo, con calculadoras; 14 fichas de animales (urraca, mono, ardilla, perros de caza, caballos y gerifalte) en el Bestiario, reino mundano.", "#lords-of-men--b-ocio"],
+  ["VI-VII. Señoríos y campesinos (pp. 71-101)", "si", "Unidades de tierra, aldea, cosecha, rentas, tribunal, diezmos, manumisión y el año agrícola mes a mes, con calculadoras.", "#lords-of-men--c-feudo"],
+  ["VIII. Combate de masas y asedios (pp. 102-116)", "si", "Simulador de eventos de batalla, planificador de ejército, ficha de castillo y asedio; los 4 hechizos de asedio están en el catálogo y las 3 Habilidades nuevas en la Guía de Habilidades.", "#lords-of-men--d-ejercito"],
+  ["IX. Reglas de combate opcionales (pp. 117-135)", "si", "Acciones e interrupciones, movimiento, combate montado, cobertura y ocultación, Bruises, maniobras especiales y grupos (Disciplina, Moral, Reagrupar), con calculadoras.", "#lords-of-men--e-ronda"],
+  ["Armas y armaduras (pp. 136-142)", "parcial", "Tablas de armas y armaduras con calculadoras (calidad, ballestas, rotura, armadura por prendas y por zonas). Falta pasar esas armas y armaduras al Equipo de las fichas (están preparadas en js/app/saga/equipolom.js).", "#lords-of-men--f-reglas"]
  ]},
  {"ab": "LoH", "nota": "Solo hay PDF en inglés.", "caps": [
   ["Virtudes y Defectos", "parcial", "Los 4 del libro están en el compendio; ninguno tiene su texto (columna «Descripción»).", "#virtudes-defectos"],
