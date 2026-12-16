@@ -3,6 +3,7 @@
    Summa de un Arte: nivel + calidad; de una Habilidad: 3 × nivel + calidad; tractatus: su calidad («Alianzas», sección 3).
    {n, tipo, tema, nivel, calidad, autor, idioma, nota}; con las reglas extendidas de la Calidad («Alianzas», págs. 118–120), ext y sus partes:
    com, virt, bajo, esc/enc/ilu (artesanos expertos), res (1 comprados, 2 de relatos) y escl ('curso' desde el año esclA, o 'hecho') */
+import { campoImagen, dibujoArte, guardaImagen } from './imagenlibro.js';
 import { ARTS, ARTS_F, ARTS_T, artOf, h } from '../base.js';
 import { ABIL_STD, S, SEASONS, tkey } from './state.js';
 import { confirmButton, datalist, dbWrite, field, inp, localDel, localPut, openModal, pjsSorted, seasonPicker, sel, stamp, toast } from './core.js';
@@ -274,6 +275,7 @@ function libroDoc(d) {
   if (d.mundano && (r0.tipo === 'Summa' || r0.tipo === 'Tractatus')) r0.mundano = true;
   ['prop', 'agotado'].forEach(k => { const v = String(d[k] == null ? '' : Array.isArray(d[k]) ? d[k].join(', ') : d[k]).trim(); if (v) r0[k] = v; });
   if (d.hoja) r0.hoja = String(d.hoja);
+  if (d.img && d.img.id) r0.img = { id: d.img.id };   // the picture of its card (imagenlibro.js)
   return r0;
 }
 function libroDoc0(d) {
@@ -340,6 +342,7 @@ function openLibroEditor(id, pre, onSaved) {
   const body = libroCampos(d, upd).concat([
     h('div', { class: 'fld-row' }, [field('Propietario', inp(d.prop || '', v => { d.prop = v; }, { placeholder: 'Alianza de Arazas, un mago…' })),
       field('Agotado por', inp(Array.isArray(d.agotado) ? d.agotado.join(', ') : d.agotado || '', v => { d.agotado = v; }, { placeholder: 'Nombres separados por comas' }), 'Quien ya lo ha leído y no saca más de él (un tractatus solo se aprovecha una vez).')]),
+    campoImagen(d, () => dibujoArte(d.tema, d.tec, d.forma)),
     h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: d.mundano ? true : null, onchange: ev => { d.mundano = ev.target.checked; } }), h('span', { text: 'Libro mundano: de una Habilidad que no es mágica (sale en la pestaña «Libros mundanos»)' })]),
     info]);
   upd();
@@ -348,8 +351,10 @@ function openLibroEditor(id, pre, onSaved) {
   if (ex) actions.push(confirmButton('Borrar', 'Pulsa otra vez para borrar', async () => { if (await dbWrite(() => S.db.doc('libros/' + id).delete(), 'Libro borrado')) { localDel('li', id); close(); } }));
   const close = openModal(ex ? 'Libro' : 'Nuevo libro', body, actions);
   save.addEventListener('click', async () => {
+    save.disabled = true;
+    if (!(await guardaImagen(d))) { save.disabled = false; return; }
     const out = libroDoc(d);
-    if (out.error) { toast(out.error); return; }
+    if (out.error) { toast(out.error); save.disabled = false; return; }
     if (ex && ex.creado) out.creado = ex.creado;
     const ref = ex ? S.db.doc('libros/' + id) : S.db.collection('libros').doc();
     save.disabled = true;

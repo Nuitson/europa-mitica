@@ -5,6 +5,7 @@
    La columna Idioma dice en qué está el texto: «Latín» (o griego, árabe…) es legible para quien sepa el idioma a 4
    (ArM5 p. 164); el nombre de un mago («Nuit ex Merenita») son sus notas cifradas, que otro tiene que descifrar o
    traducir antes (ArM5 p. 161). «Agotado por» lleva los nombres de pila de quien ya lo ha aprendido. */
+import { campoImagen, dibujoArte, guardaImagen } from './imagenlibro.js';
 import { ABBR, ARTS_F, ARTS_T, artOf, DOCS, h, R } from '../base.js';
 import { S, tkey } from './state.js';
 import { canWrite, numv, sname, skey } from './rules.js';
@@ -186,6 +187,7 @@ function openTextEditor(id) {
     h('div', { class: 'fld-row' }, [field('Idioma', inp(d.idioma, v => { d.idioma = v; }, { list: dlI, autocomplete: 'off' }), 'Latín u otro idioma; el nombre de un mago si son sus notas cifradas.'),
       field('Autor o escriba', inp(d.autor, v => { d.autor = v; }, { list: dlA, autocomplete: 'off' }))]),
     h('div', { class: 'fld-row' }, [field('Propietario', inp(d.prop, v => { d.prop = v; })), field('Nota', inp(d.nota, v => { d.nota = v; }, { placeholder: 'De dónde viene…' }))]),
+    campoImagen(d, () => dibujoArte(d.forma, d.tec)),
     h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: d.errores ? true : null, onchange: ev => { d.errores = ev.target.checked; } }), h('span', { text: 'Es una copia con errores deliberados, sin corregir' })]),
     h('details', {}, [h('summary', { text: 'Errores deliberados («Alianzas», pág. 135)' })].concat(ERRORES_TXT.map(t => h('p', { class: 'fh', text: t })), [h('p', { class: 'fh', text: 'Quien la use tira Inteligencia + Teoría Mágica desde «Laboratorio» → «Textos con errores» en la ficha del magus.' })]))];
   const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
@@ -197,9 +199,12 @@ function openTextEditor(id) {
     if (!n) { toast('Escribe el efecto (el nombre del hechizo).'); return; }
     if (!artOf(d.tec) || !artOf(d.forma)) { toast('Elige la Técnica y la Forma.'); return; }
     if (!(nivel > 0)) { toast('Indica el nivel del hechizo.'); return; }
+    save.disabled = true;
+    if (!(await guardaImagen(d))) { save.disabled = false; return; }
     const out = { n: n, tec: artOf(d.tec), forma: artOf(d.forma), nivel: nivel, alc: String(d.alc || '').trim(), dur: String(d.dur || '').trim(), obj: String(d.obj || '').trim(),
       idioma: String(d.idioma || '').trim() || 'Latín', autor: String(d.autor || '').trim(), prop: String(d.prop || '').trim(), nota: String(d.nota || '').trim() };
     ['cat', 'ritual', 'agotado', 'errores', 'hoja', 'pag', 'req'].forEach(k => { if (d[k]) out[k] = d[k]; });
+    if (d.img && d.img.id) out.img = { id: d.img.id };
     if (ex && ex.creado) out.creado = ex.creado;
     const ref = ex ? S.db.doc('textos/' + id) : S.db.collection('textos').doc();
     save.disabled = true;

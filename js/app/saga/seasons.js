@@ -1,4 +1,5 @@
 /* Estaciones: reparto de experiencia, vis y tesorería. */
+import { selectorLibros } from './tarjetalibro.js';
 import { ABBR, artOf, ARTS, ARTS_F, ARTS_T, artVar, DOCS, esc, fmt, h, R, signed, toNum } from '../base.js';
 import { efectosDe, estudioTxt } from './virtudesjuego.js';
 import { ESTUDIO_TXT, OPUS_TXT, SIGNIFICATOS_TXT } from './bibliotecalibro.js';
@@ -348,7 +349,7 @@ function openXpEditor(pjId, anio, est, pre) {
         return { b, px };
       };
       if (leidos.length) kids.push(h('p', { class: 'fh', text: 'Cada mago lee un tractatus una sola vez: no salen los que ya ha estudiado (' + leidos.map(x => x.n).join(', ') + ').' }));
-      kids.push(h('div', { class: 'fld-row' }, [field(summa ? 'Summa de la biblioteca' : 'Tractatus de la biblioteca', sel([['', '—']].concat(L.map(x => [x._id, x.n + ' (' + (x.tema || '?') + (summa ? ' ' + (x.nivel || '?') : '') + ', Calidad ' + (x.calidad || '?') + ')'])), d.libro || '', v => { d.libro = v; calc2(); }, { 'aria-label': 'Libro que se estudia' }), null, 'w2'),
+      kids.push(h('div', { class: 'fld-row' }, [h('div', { class: 'fld w2' }, [h('span', { class: 'fl', text: summa ? 'Summa de la biblioteca' : 'Tractatus de la biblioteca' }), selectorLibros(L, d.libro || '', v => { d.libro = v; calc2(); }, { rotulo: summa ? 'Elegir una summa' : 'Elegir un tractatus', vacio: 'Elige el libro: verás su tarjeta.', titulo: summa ? 'Elige una summa' : 'Elige un tractatus', sin: 'La biblioteca no tiene ' + (summa ? 'summae.' : 'tractatus ni realia.') })]),
         field('Condiciones de estudio', sel([[0, 'Buenas'], [-1, 'Algo malas (−1)'], [-2, 'Malas (−2)'], [-3, 'Malas (−3)'], [-4, 'Muy malas (−4)'], [-5, 'Muy malas (−5)'], [-6, 'Pésimas (−6)']], d.cond || 0, v => { d.cond = Number(v) || 0; calc2(); }, { 'aria-label': 'Condiciones de estudio' }), 'Hasta −6 a la Calidad, a discreción del narrador')]),
         e.libroCond ? h('button', { type: 'button', class: 'btn ghost', 'aria-pressed': d.bonoEst ? 'true' : 'false', title: 'Bono de Estudio: +' + e.libroCond + ' a la Calidad de los textos que estudia, si el entorno lo permite',
           onclick: ev => { d.bonoEst = !d.bonoEst; ev.currentTarget.setAttribute('aria-pressed', d.bonoEst ? 'true' : 'false'); ev.currentTarget.textContent = (d.bonoEst ? 'Quitar' : 'Aplicar') + ' el Bono de Estudio (+' + e.libroCond + ')'; calc2(); } }, (d.bonoEst ? 'Quitar' : 'Aplicar') + ' el Bono de Estudio (+' + e.libroCond + ')') : null,

@@ -4,6 +4,7 @@
    Al guardar, lo aprendido o inventado pasa a la ficha (hechizos con est: la estación); lo que la estación hace en la
    biblioteca (agotar, traducir, el texto de lo inventado) lo calcula library.js a partir de ella. Borrar o cambiar la
    estación lo deshace. */
+import { selectorTextos } from './tarjetalibro.js';
 import { ARTS_F, ARTS_T, artOf, h, norm } from '../base.js';
 import { S, tkey } from './state.js';
 import { clone, entriesOf, habLevel, labTotal, labTxt, numv } from './rules.js';
@@ -188,7 +189,7 @@ function labPanel(pjId, pj, base, origId, pre) {
   function drawDescifrar() {
     const L = lib.filter(t => t._id === w.texto || (t.cifra && !ownNotes(pj, t) && (cif[first(t.cifra)] || 0) < numv(t.nivel)));
     if (!L.length) { box.appendChild(h('p', { class: 'note', text: 'No hay en la biblioteca notas cifradas de otro mago que le falte descifrar.' })); return; }
-    box.appendChild(field('Notas cifradas que descifra', sel([['', '— Elige el texto —']].concat(L.map(t => [t._id, txLabel(t) + ' · notas de ' + t.cifra])), w.texto, v => { w.texto = v; upd(); })));
+    box.appendChild(h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Notas cifradas que descifra' }), selectorTextos(L, w.texto || '', v => { w.texto = v; upd(); }, { rotulo: 'Elegir el texto', vacio: 'Elige el texto: verás su tarjeta.', titulo: 'Elige las notas que descifra' })]));
     box.appendChild(modIn());
     box.appendChild(sum);
     upd = () => {

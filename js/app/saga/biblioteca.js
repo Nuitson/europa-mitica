@@ -8,6 +8,7 @@
    - Encantamientos (#libros--encantamientos): textos de laboratorio de objetos encantados (textos/{id} con clase 'enc').
    - Hechizos (#libros--hechizos): los textos de laboratorio de hechizos, con lo que hacen las estaciones (saga/library.js).
    Lo que se trae de la hoja guarda en hoja el id que tenía cada fila, para que lo que dicen las estaciones de ella siga valiendo. */
+import { campoImagen, dibujoArte, guardaImagen } from './imagenlibro.js';
 import { ARTS_F, ARTS_T, artOf, DOCS, h, IMG, R, scrollHint } from '../base.js';
 import { page } from '../views.js';
 import { S } from './state.js';
@@ -18,6 +19,7 @@ import { CONOCIMIENTO_TXT } from './bibliotecalibro.js';
 import { openGenerarLibros } from './generadores.js';
 import { LIBRO_TIPOS, libroPts, libros, openInvestigacion, openLibroEditor, openPrecioLibro } from './libros.js';
 import { esEnc, hojaRows, names, openTextEditor, txList } from './library.js';
+import { abreLibro, abreTexto, cuadricula, libroTarjeta, textoTarjeta } from './tarjetalibro.js';
 
 const TABS = [['inicio', 'Inicio'], ['summas', 'Summas'], ['tractatus', 'Tractatus'], ['encantamientos', 'Encantamientos'], ['hechizos', 'Hechizos'], ['mundanos', 'Libros mundanos']];
 const IMG_MAX = 1600;
@@ -131,6 +133,23 @@ async function subir(file) {
   return { id: r.id };
 }
 
+/* a list as cards or as a table, as the reader chooses (it is remembered in this browser) */
+const vistaDe = () => (localStorage.getItem('em:bibvista') === 'tabla' ? 'tabla' : 'tarjetas');
+function conVista(content, tabla, tarjetas) {
+  const holder = h('div');
+  const bT = h('button', { type: 'button', class: 'btn ghost' }, 'Tarjetas'), bB = h('button', { type: 'button', class: 'btn ghost' }, 'Tabla');
+  const draw = () => {
+    const v = vistaDe();
+    bT.setAttribute('aria-pressed', v === 'tarjetas' ? 'true' : 'false'); bB.setAttribute('aria-pressed', v === 'tabla' ? 'true' : 'false');
+    holder.replaceChildren(v === 'tabla' ? tabla() : tarjetas());
+  };
+  const pon = v => () => { try { localStorage.setItem('em:bibvista', v); } catch (e) { /* private mode */ } draw(); };
+  bT.addEventListener('click', pon('tarjetas')); bB.addEventListener('click', pon('tabla'));
+  content.appendChild(h('div', { class: 'actions bk-vista', role: 'group', 'aria-label': 'Cómo ver la lista' }, [bT, bB]));
+  content.appendChild(holder);
+  draw();
+}
+
 /* ---------- the tabs of books */
 const COLS_L = {
   summas: [['Libro', x => x.n], ['Autor', x => x.autor], ['Idioma', x => x.idioma], ['Arte o Habilidad', x => x.tema], ['Nivel', x => String(x.nivel || '')], ['Calidad', x => String(x.calidad || '')], ['Propietario', x => x.prop], ['Agotado por', x => lista(x.agotado)], ['Notas', x => x.nota]],
@@ -144,10 +163,11 @@ function tablaLibros(content, L, k) {
   if (!L.length) { content.appendChild(h('p', { class: 'note', text: VACIO[k] })); return; }
   const C = COLS_L[k], ci = n => C.findIndex(c => c[0] === n);
   const rows = L.map(x => C.map(c => String(c[1](x) == null ? '' : c[1](x))));
-  content.appendChild(R.table({ id: 'bib-' + k, _k: 'bib' + k, cols: C.map(c => c[0]), rows: rows, filters: [ci('Arte o Habilidad'), ci('Habilidad'), ci('Tipo'), ci('Idioma')].filter(i => i >= 0),
+  conVista(content, () => R.table({ id: 'bib-' + k, _k: 'bib' + k, cols: C.map(c => c[0]), rows: rows, filters: [ci('Arte o Habilidad'), ci('Habilidad'), ci('Tipo'), ci('Idioma')].filter(i => i >= 0),
     num: [ci('Nivel'), ci('Calidad')].filter(i => i >= 0), art: k === 'mundanos' ? [] : [ci('Arte o Habilidad')], long: [ci('Notas')], search: true,
-    info: canWrite() ? i => openLibroEditor(L[i]._id) : null }));
-  content.appendChild(h('p', { class: 'fh', text: L.length + (L.length === 1 ? ' libro' : ' libros') + (canWrite() ? '. Pulsa el título para editarlo.' : '.') + (k === 'mundanos' ? '' : ' ' + L.reduce((s, x) => s + libroPts(x), 0) + ' Puntos de Construcción si se cuentan en la ficha de la alianza.') }));
+    info: canWrite() ? i => openLibroEditor(L[i]._id) : null }),
+    () => cuadricula(L, l => libroTarjeta(l, { onClick: () => abreLibro(l) })));
+  content.appendChild(h('p', { class: 'fh', text: L.length + (L.length === 1 ? ' libro' : ' libros') + '. Pulsa un libro para verlo' + (canWrite() ? ' y editarlo.' : '.') + (k === 'mundanos' ? '' : ' ' + L.reduce((s, x) => s + libroPts(x), 0) + ' Puntos de Construcción si se cuentan en la ficha de la alianza.') }));
 }
 
 /* ---------- Hechizos: the lab texts of spells */
@@ -156,9 +176,10 @@ function tablaHech(content) {
   if (canWrite()) content.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn', onclick: () => openTextEditor(null) }, 'Añadir un texto de hechizo')));
   if (!L.length) { content.appendChild(h('p', { class: 'note', text: 'No hay textos de laboratorio de hechizos todavía.' })); return; }
   const rows = L.map(t => [t.n || '', t.tec || '', t.forma || '', String(t.nivel || ''), t.alc || '', t.dur || '', t.obj || '', t.idioma || '', t.autor || '', t.prop || '', lista(t.agotado), t.ritual ? 'Sí' : '', t.pag || '', t.nota || t.traducido && 'Traducido en ' + t.traducido || '']);
-  content.appendChild(R.table({ id: 'bib-hech', _k: 'bibhech', cols: ['Efecto', 'Técnica', 'Forma', 'Nivel', 'Alcance', 'Duración', 'Objetivo', 'Idioma', 'Autor', 'Propietario', 'Agotado por', 'Ritual', 'Página', 'Notas'],
+  conVista(content, () => R.table({ id: 'bib-hech', _k: 'bibhech', cols: ['Efecto', 'Técnica', 'Forma', 'Nivel', 'Alcance', 'Duración', 'Objetivo', 'Idioma', 'Autor', 'Propietario', 'Agotado por', 'Ritual', 'Página', 'Notas'],
     rows: rows, filters: [1, 2, 7, 11], num: [3], art: [1, 2], long: [13], search: true,
-    info: i => { const t = L[i]; if (t.doc && canWrite()) openTextEditor(t.doc); else toast(t.src === 'estacion' ? 'Es un hechizo inventado en una estación: se cambia desde esa estación.' : t.src === 'hoja' ? 'Viene de la hoja de la biblioteca del archivo de la saga.' : 'Solo quien puede editar la saga cambia los textos.'); } }));
+    info: i => { const t = L[i]; if (t.doc && canWrite()) openTextEditor(t.doc); else toast(t.src === 'estacion' ? 'Es un hechizo inventado en una estación: se cambia desde esa estación.' : t.src === 'hoja' ? 'Viene de la hoja de la biblioteca del archivo de la saga.' : 'Solo quien puede editar la saga cambia los textos.'); } }),
+    () => cuadricula(L, t => textoTarjeta(t, { onClick: () => abreTexto(t) })));
   const niv = L.reduce((s, t) => s + numv(t.nivel), 0);
   content.appendChild(h('p', { class: 'fh', text: L.length + (L.length === 1 ? ' texto' : ' textos') + ', ' + niv + ' niveles en total. Las estaciones de la web añaden quién agota cada texto, los que se traducen al latín y los hechizos inventados.' }));
 }
@@ -170,8 +191,9 @@ function tablaEnc(content) {
   if (canWrite()) content.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn', onclick: () => openEncEditor(null) }, 'Añadir un encantamiento')));
   if (!L.length) { content.appendChild(h('p', { class: 'note', text: 'No hay textos de encantamientos todavía.' })); return; }
   const rows = L.map(t => [t.n || '', t.tipo || '', t.tec || '', t.forma || '', String(t.base || ''), t.alc || '', t.dur || '', t.obj || '', t.extra || '', t.usos || '', String(t.nivel || ''), t.autor || '', t.prop || '', t.nota || '']);
-  content.appendChild(R.table({ id: 'bib-enc', _k: 'bibenc', cols: ['Efecto', 'Tipo', 'Técnica', 'Forma', 'Base', 'Alcance', 'Duración', 'Objetivo', 'Extra', 'Usos al día', 'Nivel', 'Autor', 'Propietario', 'Notas'],
-    rows: rows, filters: [1, 2, 3], num: [4, 10], art: [2, 3], long: [13], search: true, info: canWrite() ? i => openEncEditor(L[i]._id) : null }));
+  conVista(content, () => R.table({ id: 'bib-enc', _k: 'bibenc', cols: ['Efecto', 'Tipo', 'Técnica', 'Forma', 'Base', 'Alcance', 'Duración', 'Objetivo', 'Extra', 'Usos al día', 'Nivel', 'Autor', 'Propietario', 'Notas'],
+    rows: rows, filters: [1, 2, 3], num: [4, 10], art: [2, 3], long: [13], search: true, info: canWrite() ? i => openEncEditor(L[i]._id) : null }),
+    () => cuadricula(L, t => textoTarjeta(t, { onClick: () => abreTexto(t) })));
   content.appendChild(h('p', { class: 'fh', text: L.length + (L.length === 1 ? ' texto' : ' textos') + ' de objetos encantados.' }));
 }
 function openEncEditor(id) {
@@ -184,6 +206,7 @@ function openEncEditor(id) {
     h('div', { class: 'fld-row tri' }, [f('base', 'Base', { type: 'number', inputmode: 'numeric' }), f('nivel', 'Nivel', { type: 'number', inputmode: 'numeric' }), f('usos', 'Usos al día', { placeholder: '1, 24, Ilimitado…' })]),
     h('div', { class: 'fld-row tri' }, [f('alc', 'Alcance'), f('dur', 'Duración'), f('obj', 'Objetivo')]),
     f('extra', 'Extra', { placeholder: 'Penetración, control de objeto, efecto ambiental…' }),
+    campoImagen(d, () => dibujoArte(d.forma, d.tec)),
     h('div', { class: 'fld-row' }, [f('autor', 'Autor o escriba'), f('prop', 'Propietario')]), f('nota', 'Notas')];
   const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
   const actions = [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')];
@@ -192,7 +215,10 @@ function openEncEditor(id) {
   save.addEventListener('click', async () => {
     const n = String(d.n || '').trim();
     if (!n) { toast('Escribe el efecto.'); return; }
+    save.disabled = true;
+    if (!(await guardaImagen(d))) { save.disabled = false; return; }
     const out = { clase: 'enc', n: n };
+    if (d.img && d.img.id) out.img = { id: d.img.id };
     ['tipo', 'alc', 'dur', 'obj', 'extra', 'usos', 'autor', 'prop', 'nota', 'hoja'].forEach(k => { const v = String(d[k] == null ? '' : d[k]).trim(); if (v) out[k] = v; });
     if (artOf(d.tec)) out.tec = artOf(d.tec);
     if (artOf(d.forma)) out.forma = artOf(d.forma);
@@ -288,4 +314,4 @@ async function importar(doc, ops) {
   return writeEstado({ biblioteca: out }, null);
 }
 
-export { viewBiblioteca };
+export { openEncEditor, viewBiblioteca };

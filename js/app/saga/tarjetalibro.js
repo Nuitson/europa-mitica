@@ -1,0 +1,163 @@
+/* La tarjeta de un libro: la misma en todos los sitios donde se elige, se lista o se abre un libro de la alianza.
+   - libroTarjeta(l, o) / textoTarjeta(t, o): la tarjeta de un libro (libros/{id}: summa, tractatus, tableta…) o de un texto de
+     laboratorio (un hechizo o un encantamiento de la biblioteca). o: { onClick, compacta, acciones }.
+   - ponLibro(hueco, l) / ponTexto(hueco, t): la tarjeta, compacta, bajo un selector; sin libro elegido, el hueco se vacía.
+   - abreLibro(l) / abreTexto(t): la tarjeta grande con todos sus datos y, para quien puede escribir, el botón de editarlo.
+   - cuadricula(items, dibuja, o): la lista de tarjetas con su buscador. */
+import { ABBR, artOf, artVar, h } from '../base.js';
+import { canWrite, numv } from './rules.js';
+import { openModal } from './core.js';
+import { dibujoLibro, urlImagen } from './imagenlibro.js';
+import { libroLabel, libroPts, libroProblemas, openLibroEditor } from './libros.js';
+import { openTextEditor, tefo } from './library.js';
+
+const lista = v => (Array.isArray(v) ? v.join(', ') : String(v || ''));
+const txt = v => (v == null ? '' : String(v).trim());
+/* the colour of the cover: that of the Art of the book, else one for its kind */
+const TIPO_COLOR = { Summa: 'var(--blood)', Tractatus: 'var(--gold)', Tableta: 'var(--lav-ink)', Realia: 'var(--ink-3)', 'Pictóricas': 'var(--sage)' };
+const colorLibro = l => (artOf(l.tema) ? artVar(artOf(l.tema)) : TIPO_COLOR[l.tipo] || 'var(--blood)');
+const colorTexto = t => (artOf(t.forma) ? artVar(artOf(t.forma)) : artOf(t.tec) ? artVar(artOf(t.tec)) : 'var(--lav-ink)');
+/* «Nuit ex Merenita» → NM; «Bonisagus» → B */
+const iniciales = s => { const w = txt(s).split(/\s+/).filter(x => x && !/^(ex|de|del|la|el|of|the)$/i.test(x)); return (w.length > 1 ? w[0][0] + w[1][0] : (w[0] || '?').slice(0, 2)).toUpperCase(); };
+const TIPO_ABBR = { Summa: 'Sum', Tractatus: 'Tr', Tableta: 'Tab', Realia: 'Re', 'Pictóricas': 'Pic' };
+const NOMBRE_TIPO = { Tableta: 'Tableta de lanzamiento', Realia: 'Colección de realia', 'Pictóricas': 'Obras pictóricas' };
+
+const reloj = '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>';
+const icono = () => h('span', { class: 'bk-ico', 'aria-hidden': 'true', html: reloj });
+
+/* the card itself, horizontal: the cover (the picture, or a book drawn in the colour of the Art) on the left; on the right the kind
+   of book and its Quality or Level, the title, what it is about, and the author with where it is */
+function tarjeta(d, o) {
+  o = o || {};
+  const src = urlImagen(d.img);
+  const media = h('div', { class: 'bk-media', style: '--a:' + d.color, 'aria-hidden': 'true' }, [src ? h('img', { class: 'bk-img', src: src, alt: '', loading: 'lazy', decoding: 'async' }) : dibujoLibro(d.color, d.abbr)]);
+  const body = h('div', { class: 'bk-body' }, [
+    h('div', { class: 'bk-tags' }, [h('span', { class: 'bk-rank', style: '--a:' + d.color, text: d.insignia }), h('span', { class: 'bk-eye', text: d.eye }),
+      ...(d.marcas || []).map(m => h('span', { class: 'bk-mark' + (m.mal ? ' mal' : ''), text: m.t, title: m.title || null })),
+      d.cifra != null && d.cifra !== '' ? h('span', { class: 'bk-q' }, [icono(), d.cifraTxt + ' ' + d.cifra]) : null]),
+    h('h3', { class: 'bk-title', text: d.titulo }),
+    d.desc ? h('p', { class: 'bk-desc', text: d.desc }) : null,
+    h('div', { class: 'bk-foot' }, [
+      h('span', { class: 'bk-avatar', 'aria-hidden': 'true', text: iniciales(d.autor) }),
+      h('div', { class: 'bk-author' }, [h('span', { class: 'bk-author-name', text: d.autor || 'Autor desconocido' }), h('span', { class: 'bk-author-sub', text: d.sub })]),
+      o.acciones ? h('div', { class: 'bk-actions' }, o.acciones) : null])]);
+  return h(o.onClick ? 'button' : 'article', { class: 'bk-card' + (o.compacta ? ' bk-card--compacta' : '') + (o.grande ? ' bk-card--grande' : ''), type: o.onClick ? 'button' : null,
+    'aria-label': o.onClick ? 'Ver ' + d.titulo : null, onclick: o.onClick || null }, [media, body]);
+}
+
+/* ---------- a book of the library */
+function datosLibro(l) {
+  const mundano = !!l.mundano, tipo = l.tipo || 'Summa', arte = artOf(l.tema);
+  const tema = txt(l.tema);
+  const nivelTxt = tipo === 'Summa' || tipo === 'Tableta' ? (txt(l.nivel) ? 'nivel ' + l.nivel : '') : '';
+  const prob = libroProblemas(l);
+  const agot = Array.isArray(l.agotado) ? l.agotado : [];
+  const resumen = tipo === 'Tableta' ? libroLabel(l) : tipo === 'Realia' ? 'Colección de ' + (numv(l.piezas) || '?') + ' piezas' : tipo === 'Pictóricas' ? 'Obras pictóricas de ' + (tema || '?') : [tema ? (tipo === 'Tractatus' ? 'Tractatus' : 'Summa') + ' de ' + tema : '', nivelTxt].filter(Boolean).join(', ');
+  return {
+    img: l.img, abbr: artOf(l.tema) ? ABBR[artOf(l.tema)] : (TIPO_ABBR[l.tipo] || 'Lib'), color: colorLibro(l), insignia: (NOMBRE_TIPO[tipo] || tipo).split(' ')[0], eye: tema ? tema : NOMBRE_TIPO[tipo] || tipo,
+    cifra: tipo === 'Realia' || tipo === 'Pictóricas' ? '' : txt(l.calidad), cifraTxt: 'Calidad',
+    marcas: [arte ? null : tema ? { t: 'Habilidad' } : null, mundano ? { t: 'MUNDANO' } : null, agot.length ? { t: 'Leído por ' + agot.length, title: agot.join(', ') } : null, prob.length ? { t: 'Revisar', mal: true, title: prob.join(' ') } : null].filter(Boolean),
+    titulo: txt(l.n) || 'Sin título', desc: txt(l.nota) || resumen,
+    autor: txt(l.autor), sub: [txt(l.idioma), txt(l.prop) ? 'de ' + txt(l.prop) : ''].filter(Boolean).join(' · ') || resumen };
+}
+const libroTarjeta = (l, o) => tarjeta(datosLibro(l), o);
+
+/* ---------- a lab text: a spell or an enchantment */
+function datosTexto(t) {
+  const enc = t.clase === 'enc';
+  const tf = enc ? [t.tec, t.forma].filter(Boolean).map(x => String(x).slice(0, 2)).join('') : tefo(t);
+  const prob = [];
+  const agot = Array.isArray(t.agotado) ? t.agotado : [];
+  const detalle = [t.alc, t.dur, t.obj].filter(x => txt(x)).join(' · ');
+  return {
+    img: t.img, abbr: enc ? 'Enc' : (artOf(t.tec) ? ABBR[artOf(t.tec)] : '') + (artOf(t.forma) ? ABBR[artOf(t.forma)] : '') || 'Hz', color: colorTexto(t), insignia: enc ? 'Encantamiento' : t.ritual ? 'Ritual' : 'Hechizo', eye: enc ? txt(t.tipo) || 'Encantamiento' : tf || 'Hechizo',
+    cifra: txt(t.nivel), cifraTxt: 'Nivel',
+    marcas: [t.ritual && !enc ? { t: 'RITUAL' } : null, t.cifra ? { t: 'Notas cifradas', title: 'Notas de ' + t.cifra } : null, t.errores ? { t: 'Con errores', mal: true } : null, agot.length ? { t: 'Agotado por ' + agot.length, title: agot.join(', ') } : null].filter(Boolean).concat(prob),
+    titulo: txt(t.n) || 'Sin nombre', desc: txt(t.nota) || detalle,
+    autor: txt(t.cifra) || txt(t.autor), sub: [txt(t.idioma), txt(t.prop) ? 'de ' + txt(t.prop) : ''].filter(Boolean).join(' · ') || detalle };
+}
+const textoTarjeta = (t, o) => tarjeta(datosTexto(t), o);
+
+/* ---------- under a selector: the card of the book chosen */
+function ponLibro(hueco, l) { hueco.replaceChildren(...(l ? [libroTarjeta(l, { compacta: true, onClick: () => abreLibro(l) })] : [])); hueco.hidden = !l; }
+function ponTexto(hueco, t) { hueco.replaceChildren(...(t ? [textoTarjeta(t, { compacta: true, onClick: () => abreTexto(t) })] : [])); hueco.hidden = !t; }
+const hueco = () => h('div', { class: 'bk-hueco', hidden: true, 'aria-live': 'polite' });
+
+/* ---------- the big card, in a window */
+function filas(pares) {
+  const L = pares.filter(([, v]) => v != null && String(v).trim() !== '');
+  return h('dl', { class: 'bk-dl' }, L.flatMap(([k, v]) => [h('dt', { text: k }), h('dd', { text: String(v) })]));
+}
+function abreLibro(l) {
+  const pts = libroPts(l), prob = libroProblemas(l);
+  const cuerpo = [libroTarjeta(l, { grande: true }),
+    filas([['Tipo', NOMBRE_TIPO[l.tipo] || l.tipo || 'Summa'], ['Arte o Habilidad', l.tema], ['Nivel', l.tipo === 'Summa' || l.tipo === 'Tableta' ? l.nivel : ''], ['Calidad', l.calidad], ['Autor', l.autor], ['Idioma', l.idioma],
+      ['Propietario', l.prop], ['Leído por', lista(l.agotado)], ['Puntos de Construcción', pts ? pts + ' PC' : ''], ['Libro mundano', l.mundano ? 'Sí' : '']]),
+    l.nota ? h('p', { class: 'bk-nota', text: l.nota }) : null,
+    prob.length ? h('div', { class: 'note warn' }, prob.map(p => h('p', { text: p }))) : null].filter(Boolean);
+  const edit = canWrite() && l._id ? h('button', { type: 'button', class: 'btn', onclick: () => { close(); openLibroEditor(l._id); } }, 'Editar') : null;
+  const close = openModal(txt(l.n) || 'Libro', cuerpo, [edit, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')].filter(Boolean));
+}
+function abreTexto(t) {
+  const enc = t.clase === 'enc';
+  const cuerpo = [textoTarjeta(t, { grande: true }),
+    filas(enc ? [['Tipo', t.tipo], ['Técnica', t.tec], ['Forma', t.forma], ['Base', t.base], ['Nivel', t.nivel], ['Alcance', t.alc], ['Duración', t.dur], ['Objetivo', t.obj], ['Extra', t.extra], ['Usos al día', t.usos], ['Autor', t.autor], ['Propietario', t.prop]]
+      : [['Técnica', t.tec], ['Forma', t.forma], ['Nivel', t.nivel], ['Alcance', t.alc], ['Duración', t.dur], ['Objetivo', t.obj], ['Idioma', t.idioma], ['Autor', t.autor], ['Notas cifradas de', t.cifra], ['Propietario', t.prop], ['Agotado por', lista(t.agotado)], ['Ritual', t.ritual ? 'Sí' : '']]),
+    t.nota ? h('p', { class: 'bk-nota', text: t.nota }) : null].filter(Boolean);
+  const id = t.doc || (t.clase === 'enc' ? t._id : null);
+  const edit = canWrite() && id ? h('button', { type: 'button', class: 'btn', onclick: () => { close(); if (enc) import('./biblioteca.js').then(m => m.openEncEditor && m.openEncEditor(id)); else openTextEditor(id); } }, 'Editar') : null;
+  const close = openModal(txt(t.n) || 'Texto', cuerpo, [edit, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')].filter(Boolean));
+}
+
+/* ---------- a list of cards, with its search box */
+function cuadricula(items, dibuja, o) {
+  o = o || {};
+  const box = h('div', { class: 'bk-lista' });
+  const grid = h('div', { class: 'bk-grid' });
+  const cuenta = h('p', { class: 'fh', 'aria-live': 'polite' });
+  const buscar = h('input', { type: 'search', class: 'bk-buscar', placeholder: 'Buscar por título, autor, Arte…', 'aria-label': 'Buscar en las tarjetas' });
+  const pinta = () => {
+    const q = buscar.value.trim().toLowerCase();
+    const ok = items.filter(x => !q || JSON.stringify(x).toLowerCase().includes(q));
+    grid.replaceChildren(...ok.map(dibuja));
+    cuenta.textContent = q ? ok.length + ' de ' + items.length : '';
+    cuenta.hidden = !q;
+    if (!ok.length) grid.appendChild(h('p', { class: 'note', text: 'Ninguno coincide con la búsqueda.' }));
+  };
+  buscar.addEventListener('input', pinta);
+  pinta();
+  box.append(...(items.length > 6 || o.buscar ? [buscar] : []), cuenta, grid);
+  return box;
+}
+
+/* ---------- the selector: instead of a drop-down, the card of what is chosen and a window with all of them as cards.
+   items: the books or texts ({ _id | doc … }); valor: the id chosen; onChange(id); o: { texto: true for lab texts, id: item → id, vacio, titulo, rotulo } */
+function selector(items, valor, onChange, o) {
+  o = o || {};
+  const idDe = o.id || (x => x._id);
+  const dibuja = o.texto ? textoTarjeta : libroTarjeta;
+  const root = h('div', { class: 'bk-sel' });
+  const slot = h('div', { class: 'bk-sel-slot' });
+  const btn = h('button', { type: 'button', class: 'btn ghost', 'aria-haspopup': 'dialog' });
+  const quitar = h('button', { type: 'button', class: 'lnk' }, 'Quitar');
+  const draw = () => {
+    const it = items.find(x => idDe(x) === valor);
+    slot.replaceChildren(...(it ? [dibuja(it, { compacta: true, onClick: abrir })] : [h('p', { class: 'fh', text: items.length ? (o.vacio || 'Ninguno elegido.') : (o.sin || 'No hay ninguno.') })]));
+    btn.textContent = it ? 'Cambiar' : (o.rotulo || 'Elegir');
+    btn.disabled = !items.length;
+    quitar.hidden = !it || o.obligatorio;
+  };
+  function abrir() {
+    const lista = cuadricula(items, x => dibuja(x, { onClick: () => { valor = idDe(x); close(); draw(); onChange(valor); } }), { buscar: true });
+    const close = openModal(o.titulo || 'Elegir', [lista], [h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
+  }
+  btn.addEventListener('click', abrir);
+  quitar.addEventListener('click', () => { valor = ''; draw(); onChange(''); });
+  root.append(slot, h('div', { class: 'actions bk-sel-b' }, [btn, quitar]));
+  draw();
+  return root;
+}
+const selectorLibros = (items, valor, onChange, o) => selector(items, valor, onChange, o);
+const selectorTextos = (items, valor, onChange, o) => selector(items, valor, onChange, Object.assign({ texto: true }, o));
+
+export { abreLibro, abreTexto, cuadricula, hueco, libroTarjeta, ponLibro, ponTexto, selectorLibros, selectorTextos, textoTarjeta };
