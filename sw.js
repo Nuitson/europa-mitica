@@ -7,7 +7,7 @@
    version fetches all its files again (cache: 'reload'). When a new version replaces an older one, the open tabs
    reload once, so they stop running the old files.
    Keep FILES in step with the repository: a new module, image or data file goes here too. */
-const CACHE = 'europa-mitica-v300';
+const CACHE = 'europa-mitica-v301';
 const FILES = [
   './',
   'index.html',
@@ -120,6 +120,14 @@ const FILES = [
   'js/app/saga/rmcalc_c.js',
   'js/app/saga/rmcalc_d.js',
   'js/app/saga/rmcalc_e.js',
+  'js/app/saga/lords-of-men.js',
+  'js/app/saga/lomcalc_a.js',
+  'js/app/saga/lomcalc_b.js',
+  'js/app/saga/lomcalc_c.js',
+  'js/app/saga/lomcalc_d.js',
+  'js/app/saga/lomcalc_e.js',
+  'js/app/saga/lomcalc_f.js',
+  'js/app/saga/bestiariolomb.js',
   'js/app/saga/misterios.js',
   'js/app/saga/bjornaer.js',
   'js/app/saga/criamon.js',
@@ -188,6 +196,12 @@ const FILES = [
   'data/rm-c.json',
   'data/rm-d.json',
   'data/rm-e.json',
+  'data/lom-a.json',
+  'data/lom-b.json',
+  'data/lom-c.json',
+  'data/lom-d.json',
+  'data/lom-e.json',
+  'data/lom-f.json',
   'data/misterios.json',
   'data/bjornaer.json',
   'data/criamon.json',
