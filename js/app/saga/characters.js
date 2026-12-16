@@ -5,7 +5,7 @@ import { zoomImg } from '../blocks.js';
 import { ABIL_CATS, CHAR_DESC, CHARS, S, SEASONS, TIPOS, TIPOS_PL, tkey } from './state.js';
 import { botonGaleria } from './galeria.js';
 import { allSeen, confirmButton, dbWrite, field, inp, localPut, monogram, openModal, pjsSorted, sagaCrumbs, sel, stamp, statusNote, sumRep, toast } from './core.js';
-import { edadTxt, abCost, abLvl, academic, artLvl, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, curSeason, entriesOf, estadoFisico, formaActiva, formaBlock, formaButtons, formasOf, HER, isRitual, magnitude, labBonos, labDe, malusOf, manaArt, manaHab, numv, pjCar, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, realmMod, refocusCer, sagaAura, saveHurt, sgn, sname, spellTotal, vdCards, esReserva, TXT_RESERVA } from './rules.js';
+import { skey, edadTxt, abCost, abLvl, academic, artLvl, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, curSeason, entriesOf, estadoFisico, formaActiva, formaBlock, formaButtons, formasOf, HER, isRitual, magnitude, labBonos, labDe, malusOf, manaArt, manaHab, numv, pjCar, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, realmMod, refocusCer, sagaAura, saveHurt, sgn, sname, spellTotal, vdCards, esReserva, TXT_RESERVA } from './rules.js';
 import { vidaDePj } from './alianzahojas.js';
 import { envDe, openRitual } from './envejecimiento.js';
 import { objetivoTxt, pjObjetivos } from './objetivos.js';
@@ -60,8 +60,8 @@ function viewCharacters() {
   const note = statusNote();
   if (note) content.appendChild(note);
   // the non-player characters have their own section (viewPnjs)
-  const all = pjsSorted(true).filter(p => !p.pnj), crias = criaturasSorted().filter(p => !p.pnj);
-  if (!all.length && !crias.length && (S.status === 'ready' || allSeen())) content.appendChild(h('div', { class: 'empty' }, [h('p', { text: 'Todavía no hay personajes en la saga.' }), canWrite() ? h('button', { type: 'button', class: 'btn', onclick: () => openNuevo() }, 'Crear el primero') : null]));
+  const all = pjsSorted(true).filter(p => !p.pnj && !p.enterrado), crias = criaturasSorted().filter(p => !p.pnj && !p.enterrado);
+  if (!all.length && !crias.length && !enterrados().length && (S.status === 'ready' || allSeen())) content.appendChild(h('div', { class: 'empty' }, [h('p', { text: 'Todavía no hay personajes en la saga.' }), canWrite() ? h('button', { type: 'button', class: 'btn', onclick: () => openNuevo() }, 'Crear el primero') : null]));
   const [ca] = curSeason();
   TIPOS.forEach(t => {
     const list = all.filter(p => (TIPOS.includes(p.tipo) ? p.tipo : 'Otro') === t);
@@ -79,8 +79,21 @@ function viewCharacters() {
     content.appendChild(grid);
   });
   if (crias.length) content.append(...gridCriaturas(crias));
+  content.append(...cementerio());
   page.appendChild(content);
   document.title = 'Personajes — Europa Mítica';
+}
+/* el cementerio: los personajes (y PNJ y criaturas) a los que se enterró desde su ficha cuando murieron (pj.enterrado = { anio, est }); por fecha */
+const enterrados = () => pjsSorted(true).concat(criaturasSorted()).filter(p => p.enterrado)
+  .sort((a, b) => skey(numv(a.enterrado.anio), numv(a.enterrado.est)) - skey(numv(b.enterrado.anio), numv(b.enterrado.est)) || String(a.nombre).localeCompare(String(b.nombre), 'es'));
+function cementerio() {
+  const L = enterrados(), grid = h('div', { class: 'docs saga-cards' });
+  L.forEach(p => grid.appendChild(h('a', { class: 'dcard pj-card inactive', href: '#pj--' + p._id }, [monogram(p, 'mono big'), h('div', { class: 'in' }, [
+    h('div', { class: 'dp', text: [p.pnj ? 'PNJ' : p.tipo, p.casa].filter(Boolean).join(' · ') }),
+    h('div', { class: 'dt1', text: p.nombre }),
+    h('div', { class: 'db', text: 'Enterrado en ' + sname(numv(p.enterrado.anio), numv(p.enterrado.est)) + (p.nacimiento ? ' · n. ' + p.nacimiento : '') }),
+    h('div', { class: 'dm', text: p.jugador ? 'jugaba ' + p.jugador : '' })])])));
+  return [h('h3', { text: 'Cementerio' }), L.length ? grid : h('p', { class: 'fh', text: 'Nadie enterrado todavía. Cuando un personaje recibe la herida «Muerto», su ficha tiene un botón «Enterrar» que lo trae aquí.' })];
 }
 /* the creatures' cards, under «Criaturas» (in Personajes, and the PNJ ones in PNJ) */
 function gridCriaturas(crias) {
@@ -105,7 +118,7 @@ function viewPnjs() {
   const content = h('div', { class: 'content', style: 'margin-top:22px' });
   const note = statusNote();
   if (note) content.appendChild(note);
-  const all = pjsSorted(true).filter(p => p.pnj), crias = criaturasSorted().filter(p => p.pnj);
+  const all = pjsSorted(true).filter(p => p.pnj && !p.enterrado), crias = criaturasSorted().filter(p => p.pnj && !p.enterrado);
   if (!all.length && !crias.length && (S.status === 'ready' || allSeen())) content.appendChild(h('div', { class: 'empty' }, [h('p', { text: 'Todavía no hay PNJ en la saga.' }), master ? h('button', { type: 'button', class: 'btn', onclick: () => openNuevo({ pnj: true }) }, 'Crear el primero') : null]));
   const [ca] = curSeason();
   TIPOS.forEach(t => {
@@ -176,6 +189,20 @@ function viewPj(id, tab) {
   acts.push(h('button', { type: 'button', class: 'btn ghost', title: 'La hoja de personaje de Ars Magica, rellena con esta ficha y editable, en PDF', onclick: () => imprimirHoja(id) }, 'Imprimir ficha'));
   // a file with the sheet, its seasons and the portrait, to keep or to import into this saga or another one
   acts.push(h('button', { type: 'button', class: 'btn ghost', onclick: () => exportPj(id) }, 'Exportar'));
+  // dead: «Enterrar» moves the character to the cemetery (Personajes) and out of the game; the master can take it out again
+  if (canWrite() && !pj.enterrado && estadoFisico(pj).muerto) {
+    acts.push(confirmButton('Enterrar', 'Pulsa otra vez: pasa al cementerio de Personajes', async () => {
+      const datos = stamp({ enterrado: { anio: ca, est: ce }, activo: false }, false);
+      if (await dbWrite(() => S.db.doc('personajes/' + id).update(datos), pj.nombre + ' descansa en el cementerio')) localPut('pj', id, Object.assign({}, S.pj[id] || pj, datos));
+    }));
+  }
+  if (pj.enterrado) {
+    meta.appendChild(h('span', { class: 'badge-cur', text: 'Enterrado en ' + sname(numv(pj.enterrado.anio), numv(pj.enterrado.est)) }));
+    if (S.owner === true && canWrite()) acts.push(confirmButton('Sacar del cementerio', 'Pulsa otra vez: vuelve a Personajes y a la partida', async () => {
+      const datos = stamp({ enterrado: null, activo: true }, false);
+      if (await dbWrite(() => S.db.doc('personajes/' + id).update(datos), pj.nombre + ' vuelve a Personajes')) localPut('pj', id, Object.assign({}, S.pj[id] || pj, datos));
+    }));
+  }
   // a PNJ (a creature too) is deleted from its sheet by the master, with its seasons and its portrait (pjfile.js), and the page goes back to PNJ
   if (pj.pnj && S.owner === true && canWrite()) {
     const n = entries.length;
