@@ -1,0 +1,2163 @@
+{
+ "fuente": "«Realms of Power: The Divine» (Atlas Games, 2006; © Trident, Inc. d/b/a Atlas Games)",
+ "sec": [
+  {
+   "id": "b-virtudes",
+   "n": "Personajes santos y Virtudes nuevas",
+   "pags": "34-36",
+   "bloques": [
+    {
+     "h": "Chapter Three: Blessed By God"
+    },
+    {
+     "caja": "",
+     "p": [
+      "For to one is given by the Spirit the word of wisdom; to another the word of knowledge by the same Spirit;",
+      "To another faith by the same Spirit; to another the gifts of healing by the same Spirit; To another the working of miracles; to another prophesy; to another discerning of spirits; to another [divers] kinds of tongues; to another the interpretation of tongues:",
+      "But one and the same Spirit works all these things, distributing to each one individually as He wills.",
+      "1 Corinthians 12:8-11"
+     ]
+    },
+    {
+     "p": "The holy men and women of God’s faithful receive many gifts from heaven, and in Ars Magica, these blessed people are called holy characters, meaning that they possess powers and backgrounds aligned with the Divine realm. These include Virtues and Flaws, Abilities, influence over others, the power to work miracles, Faith Points, Divine Warping, and magic in God’s service. This chapter provides rules for using these concepts in the game, and for playing characters devoted to the Almighty."
+    },
+    {
+     "h": "Holy Characters"
+    },
+    {
+     "p": "In order to have a holy person in Mythic Europe, you must first design the character. To this end, many new Virtues, Flaws, and Abilities are presented here for you to use when creating a character, or to modify existing characters to bring them more in line with your vision of them in the game. There are more of these in later chapters, for character qualities that are generally associated with a particular faith; the ones below are intended to be universal, available to any character with an interest in the Divine."
+    },
+    {
+     "p": "Many of these Virtues and Abilities are associated with special Supernatural Abilities called Holy Methods and Holy Powers, and rules for how these may be used to work miracles can be found under Miraculous Abilities, later in this chapter."
+    },
+    {
+     "h": "New Virtues"
+    },
+    {
+     "tabla": {
+      "t": "New Virtues (índice del libro, p. 35)",
+      "cab": [
+       "Categoría",
+       "Virtudes"
+      ],
+      "filas": [
+       [
+        "Major, Hermetic",
+        "Holy Magic"
+       ],
+       [
+        "Major, Supernatural Abilities",
+        "Holy Magic"
+       ],
+       [
+        "Major, Supernatural Methods",
+        "Invocation, Meditation, Purity"
+       ],
+       [
+        "Major, Supernatural Powers",
+        "Adjuration, Blessing, Cursing, Intervention, Transcendence, Understanding, Wonders"
+       ],
+       [
+        "Major, Supernatural",
+        "Blood of the Nephilim"
+       ],
+       [
+        "Major, General",
+        "Powerful Relic"
+       ],
+       [
+        "Minor, Supernatural Abilities",
+        "Ceremony"
+       ],
+       [
+        "Minor, Supernatural",
+        "Strong Angelic Heritage"
+       ]
+      ]
+     }
+    },
+    {
+     "c": "Adjuration"
+    },
+    {
+     "f": "Major, Supernatural Power"
+    },
+    {
+     "p": "This Virtue allows you to command and control supernatural beings; you begin with the Supernatural Ability Adjuration 1."
+    },
+    {
+     "c": "Blessing"
+    },
+    {
+     "f": "Major, Supernatural Power"
+    },
+    {
+     "p": "Through Blessing, you can invoke the protective and inspirational aspects of the Divine. Taking this Virtue grants you the Supernatural Ability Blessing 1."
+    },
+    {
+     "c": "Ceremony"
+    },
+    {
+     "f": "Minor, Supernatural Ability"
+    },
+    {
+     "p": "This Ability allows you to focus a group of people on holy prayer, concentrating their efforts and thus making it possible for them to bring about greater holy effects together. This gives you the Supernatural Ability Ceremony 1."
+    },
+    {
+     "c": "Cursing"
+    },
+    {
+     "f": "Major, Supernatural Power"
+    },
+    {
+     "p": "With this Virtue, you can curse those who oppose the Divine Will, giving you the Supernatural Ability Cursing 1."
+    },
+    {
+     "c": "Holy Magic"
+    },
+    {
+     "f": "Major, Hermetic, Supernatural Ability"
+    },
+    {
+     "p": "This Virtue is only available to characters with The Gift. You did not learn Magic Theory; instead, you begin with the Supernatural Ability Holy Magic 1, and all of your spells are specially adapted to your divine focus. You also have a poor reputation within the Order of Hermes at level 3 as a hedge wizard."
+    },
+    {
+     "p": "See Holy Magic, later in this chapter, for other restrictions and benefits of this sort of magic."
+    },
+    {
+     "c": "Intervention"
+    },
+    {
+     "f": "Major, Supernatural Power"
+    },
+    {
+     "p": "God occasionally gives guidance to the world through signs and wonders and the power of divine intervention. Taking this Virtue grants you the Supernatural Ability Intervention 1, which allows you to bring about similar effects."
+    },
+    {
+     "c": "Invocation"
+    },
+    {
+     "f": "Major, Supernatural Method"
+    },
+    {
+     "p": "This Virtue gives you Invocation 1, a Supernatural Ability that allows you use the Holy Method of Invocation and roll a stress die for miraculous effects."
+    },
+    {
+     "c": "Meditation"
+    },
+    {
+     "f": "Major, Supernatural Method"
+    },
+    {
+     "p": "This gives you the Supernatural Ability Meditation 1, which you may use with your holy powers to gain insight into the Divine through the Holy Method of Meditation."
+    },
+    {
+     "c": "Blood of the Nephilim"
+    },
+    {
+     "f": "Major, Supernatural"
+    },
+    {
+     "p": "You have the blood of angels in your veins and descend from the great heroes of the Antediluvian Age, the Nephilim. Unless you take the Mythic Companion virtue, your heritage is somewhat diluted, although still significant."
+    },
+    {
+     "p": "Your size is increased to +1, and this increases by +1 for every century you are alive."
+    },
+    {
+     "p": "You may learn Dominion Lore during character creation without needing to take the Arcane Lore Minor Virtue."
+    },
+    {
+     "p": "You age incredibly slowly, and may live for thousands of years. You need make an aging roll only once every ten years after the age of 150, and receive a –5 to Aging Rolls. You gain no benefit from Longevity Potions or any magic or supernatural power that slows or relieves Aging or Decrepitude. Once you gain your first Decrepitude Point, it becomes increasingly difficult for you to learn new things: subtract your age ÷ 10 from all Advancement Totals , although the Advancement Total for a season cannot drop below 1."
+    },
+    {
+     "p": "Due to your great size, you must eat vast amounts of food (equal to what three normal people would eat in a day), and have the Minor Personality Flaw Greedy. If you go without food for even a single day you fall into a deep slumber, a kind of supernatural hibernation. You will starve to death in (2 + your Divine Might) days unless you are fed your own body-weight in food. (Note that this Virtue does not itself grant Divine Might; see Strong Angelic Heritage, below.) After awakening, you suffer a number of lost Long Term Fatigue Levels equal to the number of days you went without food."
+    },
+    {
+     "p": "You may not take The Gift or True Faith, Hermetic Virtues or Flaws, Methods or Powers, Virtues such as Giant, Mythic, or Faerie Blood, Flaws such as Age Quickly or Lycanthrope, or Virtues or Flaws that affect your size. Magi and Grogs may not take this virtue."
+    },
+    {
+     "c": "Powerful Relic"
+    },
+    {
+     "f": "Major, General"
+    },
+    {
+     "p": "You own an unusually powerful relic with a Faith score of 3. The relic also has one power, which should be agreed upon with the storyguide (see Relics, below). As with the Minor General Virtue Relic, the item may be built into any other item that you possess, like a sword or a pendant."
+    },
+    {
+     "p": "Owning such a powerful relic is a great responsibility, and your character should behave in an appropriate manner. If you ever behave impiously (as judged by the storyguide) your relic will cease to function until suitable penance is made."
+    },
+    {
+     "c": "Purity"
+    },
+    {
+     "f": "Major, Supernatural Method"
+    },
+    {
+     "p": "Taking this Virtue gives you Purity 1. This Supernatural Ability allows you to use the Holy Method of Purity with your holy powers to bring about miraculous effects."
+    },
+    {
+     "c": "Strong Angelic Heritage"
+    },
+    {
+     "f": "Minor, Supernatural"
+    },
+    {
+     "p": "Your angelic heritage is purer, granting you a Divine Might score and supernatural powers. This virtue may only be taken if you have the Greater Virtue Blood of the Nephilim."
+    },
+    {
+     "p": "You are a divine being and possess a Divine Might (Corpus) score equal to your age divided by 20, which increases as you grow older. This grants you a Magic Resistance score. You contain a number of pawns of Corpus vis equal to your Divine Might divided by 10 (but always at least one pawn) that can only be extracted if you are dead. You are also immune to Warping of any sort."
+    },
+    {
+     "p": "You have up to thirty levels of holy powers that may be invoked by spending Might points. Design the powers’ effects using the Holy Powers or Hermetic spell guidelines. The Might cost for each power is equal to its magnitude divided by two (but always at least one point). The initiative score of the power is your Quickness."
+    },
+    {
+     "p": "You may take this virtue multiple times. Each additional time you take it increases by thirty the number of levels of holy powers you may invoke, but has no other effect; in particular, it does not increase your Divine Might."
+    },
+    {
+     "c": "Transcendence"
+    },
+    {
+     "f": "Major, Supernatural Power"
+    },
+    {
+     "p": "This power allows you to overcome the limitations of the physical world, improving your body and mind through miraculous effects. Taking this Virtue gives you the Supernatural Ability Transcendence 1."
+    },
+    {
+     "c": "Understanding"
+    },
+    {
+     "f": "Major, Supernatural Power"
+    },
+    {
+     "p": "You can glean understanding of the Divine plan through this power, which gives you the Supernatural Ability Understanding 1."
+    },
+    {
+     "c": "Wonders"
+    },
+    {
+     "f": "Major, Supernatural Power"
+    },
+    {
+     "p": "You begin with the Supernatural Ability Wonders 1, which allows you to conjure holy items, creatures, and the elements at God’s Will."
+    }
+   ]
+  },
+  {
+   "id": "b-defectos",
+   "n": "Defectos nuevos",
+   "pags": "35-36",
+   "bloques": [
+    {
+     "h": "New Flaws"
+    },
+    {
+     "tabla": {
+      "t": "New Flaws (índice del libro, p. 35)",
+      "cab": [
+       "Categoría",
+       "Defectos"
+      ],
+      "filas": [
+       [
+        "Major, Story",
+        "Raised from the Dead"
+       ],
+       [
+        "Major, Supernatural",
+        "Eremite, Raised from the Dead"
+       ],
+       [
+        "Minor, Supernatural",
+        "Non-traditional"
+       ],
+       [
+        "Minor, General",
+        "Apostate"
+       ]
+      ]
+     }
+    },
+    {
+     "c": "Apostate"
+    },
+    {
+     "f": "Minor, General"
+    },
+    {
+     "p": "You have converted from one faith to another or from one set of beliefs to another. You have a bad reputation at 4 among members of your previous faith, and you may receive some slight distrust from your new faith as well, depending upon how sincere your conversion seems."
+    },
+    {
+     "c": "Eremite"
+    },
+    {
+     "f": "Major, Supernatural"
+    },
+    {
+     "p": "You do not belong to a holy tradition, as you prefer to explore the mysteries of the divine on your own. You cannot learn Supernatural Abilities from any tradition, favored or not, as you already have your own ideas about influencing the supernatural fixed in your philosophy. You must have True Faith to take this Flaw."
+    },
+    {
+     "c": "Non-traditional"
+    },
+    {
+     "f": "Minor, Supernatural"
+    },
+    {
+     "p": "You do not belong to a holy tradition, as your practices and beliefs are too unusual to be classified by an overarching philosophy. You may still learn Supernatural Abilities from other holy characters who are willing to teach you, though always with a penalty to your Advancement Total — you do not have any favored Abilities. You must have True Faith to take this Flaw."
+    },
+    {
+     "c": "Raised from the Dead"
+    },
+    {
+     "f": "Major, Story, Supernatural"
+    },
+    {
+     "p": "You died, and were brought back to life through a holy miracle. You begin with at least three Warping points, plus one Warping point for every year that has passed since you were resurrected, and you automatically receive another Warping point every year you continue living. You also have a level 4 reputation in the area where the miracle occurred. You do not remember what happened to you while you were dead, although you may have virtuous impulses that you cannot explain."
+    }
+   ]
+  },
+  {
+   "id": "b-habilidades",
+   "n": "Habilidades nuevas",
+   "pags": "35-38",
+   "bloques": [
+    {
+     "h": "New Abilities"
+    },
+    {
+     "tabla": {
+      "t": "New Abilities (índice del libro, p. 35)",
+      "cab": [
+       "Tipo",
+       "Habilidades"
+      ],
+      "filas": [
+       [
+        "Arcane",
+        "Holy Magic*"
+       ],
+       [
+        "Supernatural",
+        "Adjuration*, Blessing*, Ceremony*, Cursing*, Holy Magic*, Intervention*, Transcendence*, Understanding*, Wonders*"
+       ]
+      ]
+     }
+    },
+    {
+     "n": "*Indicates an Ability that cannot be used at all if a character has no score in it."
+    },
+    {
+     "c": "Adjuration*"
+    },
+    {
+     "p": "You are skilled in controlling and banishing supernatural creatures and their powers (see Miraculous Effects, later in this chapter)."
+    },
+    {
+     "p": "Specialties: type of creatures (angels, demons, ghosts, faeries), causing a specific effect. (Supernatural)"
+    },
+    {
+     "c": "Blessing*"
+    },
+    {
+     "p": "You bring about beneficial or protective effects associated with the divine (see Miraculous Effects)."
+    },
+    {
+     "p": "Specialties: a particular effect, specific targets, in special circumstances. (Supernatural)"
+    },
+    {
+     "c": "Ceremony*"
+    },
+    {
+     "p": "This Ability is used in conjunction with another Divine Supernatural Ability or a holy Method and Power to produce a greater effect. You must gather a group together and determine what you are going to do. Since it increases the potency of divine effects, at least one of the participants must possess the Ability (this character is called the focus character), and if it is a Power, whatever Method the character would normally use must be used by each member of the group. Because of this, all of the participants are considered to be the caster when evaluating the effect."
+    },
+    {
+     "p": "The group may appoint a character to be their leader. The leader’s Ceremony score determines how many others may contribute to the effect. Additional characters may still participate in the ceremony, but their scores are not counted in the total and they are not treated as the caster. Characters with spiritual authority over others in the group must always lead; they cannot join a group unless led by a character with spiritual authority over them all."
+    },
+    {
+     "p": "Alternatively, any number of people can participate in a ceremony without a leader. In this case, the group generates a group modifier by adding up all of their Ceremony scores and subtracting the total number of participants. This group modifier is applied to the focus character’s total, and might be positive or negative, depending on how many people have joined the ceremony and how skilled they are at praying together."
+    },
+    {
+     "f": "GROUP MODIFIER: total Ceremony scores – number of participants"
+    },
+    {
+     "p": "Whether or not there is a leader, all participants then add their scores in the appropriate (Characteristic + Ability) or (Characteristic + Method) to the focus character’s total. If a character does not have the relevant Ability or Method, only the Characteristic is added. After this bonus has been applied, the focus character rolls the die and resolves the effect as normal."
+    },
+    {
+     "p": "Note that if every participating character has a score of at least 1 in Ceremony, it is better not to have a leader, but since Ceremony is a supernatural ability such groups will be very rare."
+    },
+    {
+     "p": "Specialties: with a certain Power or Ability, in particular circumstances, with a specific group or leader. (Supernatural)"
+    },
+    {
+     "c": "Cursing*"
+    },
+    {
+     "p": "You can bring about negative effects associated with God’s wrath (see Miraculous Effects)."
+    },
+    {
+     "p": "Specialties: a particular effect, punishing a specific kind of sin, a particular kind of target. (Supernatural)"
+    },
+    {
+     "c": "Holy Magic*"
+    },
+    {
+     "p": "You have translated your Hermetic Arts into a form of magic that is compatible with the Dominion and holy powers."
+    },
+    {
+     "p": "Specialties: inventing spells, enchanting items, with a particular Power or Art. (Supernatural, Arcane)"
+    },
+    {
+     "c": "Intervention*"
+    },
+    {
+     "p": "You cause the divine to manifest in the physical world, often with startling effects (see Miraculous Effects)."
+    },
+    {
+     "p": "Specialties: causing a specific effect, a particular image, in specific circumstances. (Supernatural)"
+    },
+    {
+     "c": "Invocation*"
+    },
+    {
+     "p": "Using holy words, phrases, and prayers, you can invoke God’s power. You must either cry out your prayer in a loud voice, or somehow inscribe your prayer in writing. This adds Communication to your roll, and requires that you spend a point of Confidence (or Faith) to bring the effect into being."
+    },
+    {
+     "p": "You may also roll a stress die instead of a simple die when calling a holy effect if you wish. By doing so, you essentially command rather than entreat God’s aid, summoning more potential power but risking giving greater offense should you prove unworthy."
+    },
+    {
+     "p": "Specialties: using holy names, in writing, affecting a particular kind of target. (Supernatural)"
+    },
+    {
+     "c": "Meditation*"
+    },
+    {
+     "p": "You can achieve an ecstatic state by chanting or focusing your mind on a performance. This takes approximately an hour, and you must make a Stamina roll every ten minutes against an Ease Factor of 6. A failed roll results in a lost Fatigue level, and a botch disrupts the ritual. If you or the performer is distracted, you must make a Concentration roll to keep your focus. When the ritual is complete, if you are still conscious, you add your Intelligence + Meditation to your effect total."
+    },
+    {
+     "p": "Your Meditation score also increases your chances of temporarily becoming part of the Divine Realm, but reduces the penalty for doing so. You may subtract your score in Meditation from your roll to avoid Divine Ascent, and this does not increase the number of additional Warping points you receive from the experience."
+    },
+    {
+     "p": "Specialties: type of meditation, a particular performance, affecting a certain person. (Supernatural)"
+    },
+    {
+     "c": "Purity*"
+    },
+    {
+     "p": "Through intense physical effort and will, you can bring about miraculous effects. You must engage in an activity that is strenuous enough to cause you to lose a long-term Fatigue level or suffer a Light Wound, and you use your Stamina for your effect roll."
+    },
+    {
+     "p": "You may also perform holy rituals that last longer than usual, potentially increasing your effect total over time — usually several hours, days, or even weeks. This can be done with any Method, not just Purity effects. When you have finished the activation activity associated with your effect’s Method, you do not have to roll the die, but may instead begin the ritual again, paying all the same costs as before. This allows you to spend additional Confidence (or Faith) on an effect — normally, a character can only spend as many Confidence points on a single action as his Confidence Score. Each time you extend a ritual by performing the activity associated with the Method again, you may treat it as a new action, allowing you to spend additional Confidence (or Faith) points to boost the effect. You do not roll the die until you declare the ritual is finished."
+    },
+    {
+     "p": "Specialties: affecting a certain person, a particular form of deprivation, over long periods of time. (Supernatural)"
+    },
+    {
+     "c": "Transcendence*"
+    },
+    {
+     "p": "You can overcome the limitations of the physical world and thus bring about miraculous changes to your mind and body (see Miraculous Effects)."
+    },
+    {
+     "p": "Specialties: causing a specific effect, in particular circumstances, affecting a specific part of the body. (Supernatural)"
+    },
+    {
+     "c": "Understanding*"
+    },
+    {
+     "p": "You receive holy visions that can provide guidance and information directly from the divine (see Miraculous Effects)."
+    },
+    {
+     "p": "Specialties: concerning a specific person, in particular circumstances, a certain kind of information. (Supernatural)"
+    },
+    {
+     "c": "Wonders*"
+    },
+    {
+     "p": "You can cause living creatures, non-living objects, and forces of nature to manifest through God’s power (see Miraculous Effects, below)."
+    },
+    {
+     "p": "Specialties: causing a specific effect, a particular kind of material, in specific circumstances. (Supernatural)"
+    }
+   ]
+  },
+  {
+   "id": "b-influencia",
+   "n": "Influencia santa (Holy Influence)",
+   "pags": "38",
+   "bloques": [
+    {
+     "h": "Holy Influence"
+    },
+    {
+     "p": "Characters associated with the divine have the ability (and the responsibility) to care for their people, guiding their followers away from vice and towards virtue. A great part of the reason they have such power is to convert others to God’s worship, and to combat the forces that tempt men and women to evil acts. Thus, reaching out to those who have not heard, preaching to those who might doubt, and teaching those who wish to know more are paramount activities for characters who wish to walk in God’s footsteps."
+    },
+    {
+     "p": "One of the tools holy characters have is the ability to inspire Personality traits in those who follow them. This is done in two ways. One is to spend a season with the character or characters, either working or studying beside them, or simply visiting them briefly each day. As the holy character sets a good example and demonstrates positive behavior in word and deed, the student learns good habits. This is called personal influence. The second method involves a short ceremony, wherein the holy character says a prayer for his followers and either invokes the power of the Divine or his own personal conviction, spending a Faith or Confidence Point. This is called ceremonial influence."
+    },
+    {
+     "p": "Both methods also require the holy character to have spiritual authority over these followers. This means that he is invested with responsibility for their spiritual well being. Spiritual authority is usually based on a physical location; a bishop’s charge is his see, for example, and everyone who lives and worships in this area is considered to be within his spiritual authority. This can also apply in other circumstances, such as with a parent and her child, or a teacher with his pupil, or a host and his guests. Characters with Temporal Influence may use personal influence on those within their temporal authority, and those with the Inspirational Virtue may ceremonially influence anyone who is willing to listen to them."
+    },
+    {
+     "p": "Characters being influenced in this way must be willing to follow the holy character’s advice. That is, they may not know exactly what he is doing, but they trust him enough to listen to what he says and to think about what he tells them to do. Therefore, characters who do not want to be influenced cannot be affected."
+    },
+    {
+     "p": "The formula for determining the results of holy influence is a simple die + Presence + Leadership, and if using ceremonial influence, the Confidence point that must be spent does not add 3 to the roll. The results determine the value of the new trait, according to the following chart."
+    },
+    {
+     "tabla": {
+      "t": "Holy Influence",
+      "cab": [
+       "Ease Factor",
+       "Value"
+      ],
+      "filas": [
+       [
+        "9+",
+        "+1"
+       ],
+       [
+        "15+",
+        "+2"
+       ],
+       [
+        "24+",
+        "+3 (max)"
+       ]
+      ]
+     }
+    },
+    {
+     "f": "HOLY INFLUENCE: simple die + Presence + Leadership"
+    },
+    {
+     "p": "Characters performing ceremonial influence may use the Ceremony Ability to increase this total (see New Abilities, earlier in this chapter)."
+    },
+    {
+     "p": "This new trait represents a new facet of the character, though it may be similar to a trait that the character already possesses, or even the opposite of an existing trait. These new traits are temporary, fading over time unless reinforced by the character’s actions. As a rough guide, personal influence can produce traits that persist for as long as a year, while those from ceremonial influence fade more quickly, rarely lasting more than a week."
+    },
+    {
+     "p": "Note that characters subject to holy influence may acquire more than three Personality traits, particularly if they are temporary ones."
+    },
+    {
+     "caja": "Personality Flaws",
+     "p": [
+      "For the purposes of rules involving Personality Traits, treat a Minor Personality Flaw as a +3 trait, and a Major Personality Flaw as a +6 trait. Characters under holy influence may thus occasionally overcome these Personality Flaws with opposing Personality Traits, though they need constant encouragement and reinforcement to avoid returning to their old ways — these traits will never become permanent as long as the character still has an opposing Flaw."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-temperamentos",
+   "n": "Temperamentos (Tempers)",
+   "pags": "38-41",
+   "bloques": [
+    {
+     "h": "Tempers"
+    },
+    {
+     "p": "Besides influencing their followers, holy characters can also influence the Dominion by invoking a holy temper. A temper is a particular aspect of the divine; in a sense, tempers are expressions on the face of God that smile upon one type of virtuous behavior while frowning upon its opposite. By invoking a temper in a Dominion aura, the holy character encourages a class of activities that serve God’s interests while discouraging activities that oppose them."
+    },
+    {
+     "p": "Invoking a holy temper (sometimes called “tempering” the aura) is essentially giving an aura a virtuous Personality trait using holy influence. That is, the character either spends a season within the aura performing services to the community and setting a positive example (personal influence), or performs a short ceremony describing the sort of behavior associated with the temper that he would like to invoke (ceremonial influence). This requires a stress die, rather than a simple die — botches might cause the character Warping, Fatigue, or a bad reputation among the populace."
+    },
+    {
+     "f": "TEMPERING AN AURA: stress die + Presence + Leadership"
+    },
+    {
+     "p": "Tempering produces a special Personality Trait in the divine aura. It actually changes the Dominion to highlight that particular quality of God’s character. Within that aura, the value of the Temper Trait is added as a bonus to all rolls that are compatible with the purpose of the temper, and subtracted from all rolls that run counter to it. This trait also fades over time, decreasing the value of the temper by one at the end of each day (if ceremonial influence was used) or each season (for personal influence), until the aura returns to normal. A holy character may not invoke more than one temper at a time, and any temper he has already invoked is replaced by a new one."
+    },
+    {
+     "p": "There are seven varieties of holy temper described below, with examples of the sort of behavior that would receive a bonus or a penalty. Each type is associated with a particular kind of good activity that directly opposes an evil one. This is entirely based on the circumstances surrounding the characters’ actions in the aura, and the storyguide should try to judge them based upon the desired outcome rather than the specifics of what the characters are doing."
+    },
+    {
+     "c": "Loyal"
+    },
+    {
+     "p": "Loyalty applies in situations where the character is called to follow orders or aid a friend or partner in need. To some extent it governs fidelity and faithfulness, but it is most appropriate when a character is called upon to fulfill an obligation to one who is worthy of respect, or when the character must give up something for the greater good. It is similar to Faith, the Christian virtue that represents the character’s devotion to God and adherence to His order of things, and offsets the capital vice of Pride, which might be described as wicked independence. The proud man thinks himself better than others in his community, and perhaps even better than God in that he is more confident in his own powers and abilities than the Divine Will. Many magi fall prey to this vice, often considered “the beginning of all sin” because by turning away from God, one naturally turns toward evil."
+    },
+    {
+     "p": "Exempla Gratia: A village priest ceremonially invokes a Loyal temper in his parish, to encourage them to bond together during a difficult harvest. Two of the men go hunting birds together, and are much more successful than a boy who just wants to show off his skill with the bow by himself. However, when the pair try to shoot a deer belonging to their lord, they cannot seem to hit it and it escapes. Later, when they realize the boy is missing, they decide to search the area and quickly find traces of his trail, eventually discovering him lost and wandering aimlessly through the forest."
+    },
+    {
+     "c": "Calm"
+    },
+    {
+     "p": "A Calm temper represents tolerance, optimism, understanding, and a willingness to work out differences. Calm characters promote peaceful discussion, encourage reasoned debate, and seek common ground. They believe in others and trust God even in the face of great difficulties, doing their best to overcome violence and hate. Those who are not calm may eventually give in to the desperate sin of Wrath, and behave spitefully and vengefully. Such people boil over with anger and rage, which prevents them from thinking positively. This may be based in fear or despair, but its measure is in how characters act when they encounter adversity — wrathful characters become violent, not cowardly. Most fighting is opposed by a Calm temper. The theological virtue related to this temper is Hope, which represents confidence in God and the belief that He will watch over and protect those who follow Him."
+    },
+    {
+     "p": "Exempla Gratia: The parish is joined by a new family — a strange group of Eastern refugees. The priest thinks it would be a good idea for everyone to put aside their prejudices for a while to get to know them, tempering a Calm aura through his personal influence, and thus succeeds in getting a good reaction from them when he calls. The village drunk tries to pick a fight with the father of the family when he encounters them on the green one evening, but cannot seem to hit his target and soon passes out from exhaustion."
+    },
+    {
+     "c": "Kind"
+    },
+    {
+     "p": "Kind characters are filled with love and good feeling for fellow beings. Their actions are directed outwards, usually to make others more comfortable or to help them through hardship, grief, and suffering. They see to the needy, look after strangers, and care for the sick. They seek to do good for others, as they would have others do for them. Kind tempers support mercy, forgiveness, and generosity. Kindness is tied to the theological virtue of Charity or love, which means doing God’s work by giving as much of oneself as possible. It counters the capital vice of Envy, which is the jealous desire to “even the score” between oneself and others with whom there is a perceived imbalance. Acts done with envy are hateful and cruel, designed primarily to punish and destroy. It differs from Avarice in that the envious character wants to hurt those who prosper, not possess what is theirs."
+    },
+    {
+     "p": "Exempla Gratia: The priest realizes that the new residents have fallen on hard times, and encourages his Kind parish to share what little they have with their neighbors. The village carpenter builds them some new furniture, which is of particularly high quality, and in thanks the man performs a holy ritual designed to protect the carpenter’s house from evil spirits, which is also more effective than normal. When a jealous neighbor tries to spy on them, they easily spot her and run her off, and the rest of the village seems uninterested in her gossiping."
+    },
+    {
+     "c": "Brave"
+    },
+    {
+     "p": "Bravery and courage represent characters’ ability to hold their ground, or advance in the face of opposition or great risk. Brave characters might undertake dangerous adventures, work diligently at a difficult task, or valiantly charge an enemy. They persist and pursue their ideals no matter what the cost, and are not easily swayed by fright or fatigue. The capital vice this temper opposes is Sloth, which is a physical and spiritual laziness that prevents characters from doing what needs to be done, either because they fear the consequences of their actions or cannot believe they will succeed. Like Wrath, this vice is usually based in cowardice, but in this case the characters will flee or hide, or stand petrified and unable to move. The temper’s cardinal virtue is Courage, in which the character finds the heart to continue and the zeal to strive for greater and better things."
+    },
+    {
+     "p": "Exempla Gratia: Wolves attack the village, and the priest prays for God to aid the brave men and women fighting to protect their homes. Those of them who stand their ground against the animals soon defeat them, sending them off into the night. A few of the wolves try to hide and sneak back into the village, but they are easily caught and routed by the perceptive guards."
+    },
+    {
+     "c": "Wise"
+    },
+    {
+     "p": "Characters who are aware of their limitations and strive to overcome them can be said to be Wise. They behave in traditional and tested methods of overcoming temptation or folly, and strive to act in ways that set a good example for others. While knowledge and experience can aid them in this, they also possess an innate affinity for moral right and wrong. A Wise temper triumphs when reason overpowers base desires. Lust is the corresponding vice, found in those who give in to physical needs and the reckless abandonment of caution. It can indicate carnal pleasures, but also lust for fantasy and illusion, which lead to an inability to treat people and things as they truly are, but rather imagining what they might be. The cardinal virtue is Prudence; meaning practicality and chastity, being more mindful of the consequences of one’s actions than the fulfillment of fleeting impulses."
+    },
+    {
+     "p": "Exempla Gratia: The priest is worried that the people in his parish will behave foolishly during the traditional revelry of the holidays. He tempers the aura to encourage Wisdom. Sure enough, one of the women has too much to drink, and it goes right to her head. She dances and jokes, but her witticisms fall flat, and when she tries to seduce a young man, he sees through her misguided intentions and convinces her to go home instead."
+    },
+    {
+     "c": "Strong"
+    },
+    {
+     "p": "Strength of mind, body, and will indicates an ability to overcome distractions and do without unnecessary luxury. This temper governs self-control, and how characters deal with hardship that comes from within. Strong characters are healthy, practice virtuous moderation and restraint, and are thus better able to resist temptation. The temper opposes the capital vice of Gluttony, which indicates an excessive appreciation of fine living. It is essentially the inability to satiate oneself, a sort of greed for the pleasures of excess. Unlike Envy or Avarice, Gluttony is tied to desire, and unlike Lust this desire is inherently selfish and self-centered, deliberate rather than impulsive. A glutton is an addict. Those who practice the cardinal virtue of Temperance resist this sort of overindulgence, which is found not just in food and drink, but in all ways by which characters coerce themselves into sin."
+    },
+    {
+     "p": "Exempla Gratia: The winter becomes even more severe, and the new family fears that they will not have enough fuel if they do not ration more carefully. Their father asks the priest to help, and he invokes a Strong temper that makes everyone better able to endure the cold. However, when the father tries to use his holy powers to create more wood he does not succeed, so instead he sends his daughter out to forage. A mischievous faerie tries to coerce her into its hut just beyond the edges of the Dominion, but she more easily resists the faerie magic and escapes home."
+    },
+    {
+     "c": "Just"
+    },
+    {
+     "p": "This temper is concerned with fairness and the decision to do the right thing despite personal wants and desires. Just characters accept that there are consequences for acts that bend or ignore the rules. They give others their due and do not deprive them of that to which they are entitled. These actions come from the cardinal virtue of Justice — a kind of general even-handedness for everyone. Opposite this is the capital vice of Avarice — the greed for material goods and the desire to take more than one’s fair share. An avaricious character cares little for codes of conduct, but instead seeks to acquire by any means necessary, cheating and even stealing when given the opportunity. Avarice is sometimes called the root of all sin, in that most sinful actions stem from unreasonable want — thus it is said that the love of money is the root of all evil."
+    },
+    {
+     "p": "Exempla Gratia: The lord of the village is concerned that someone has been hunting his game without permission. The priest vows to help the investigation and tempers the aura to Justice. His men question the suspects, and quickly discern who is lying and who is telling the truth, though they do not discover any information related to the missing deer. The faerie in the wood soon finds that its magic is even less effective than usual in the Dominion, and is subsequently caught trying to lead the stolen deer through the wood."
+    },
+    {
+     "caja": "Personality Traits",
+     "p": [
+      "In order to play holy characters, you must already have some idea of how they behave virtuously, and these tendencies are probably described as part of your character’s Personality Traits. This makes it easy for you to tell at a glance how your characters act in any given situation by comparing the values of traits that seem applicable. It also gives you some idea of how your characters don’t act, especially when they are tempted or manipulated by outside forces. By determining which traits are similar enough to lead to the same sorts of behavior, and how these traits directly oppose other traits, you can better understand and play your characters.",
+      "To this end, you might wish to associate each of your character’s Personality traits with a particular virtue or vice. The tempers listed here are a good model, as it is convenient if they correspond to the various tempers that holy characters might invoke; they are each listed below with their opposing vices, and each has several related Personality traits."
+     ]
+    },
+    {
+     "tabla": {
+      "t": "Tempers and Personality Traits",
+      "cab": [
+       "Temper",
+       "Positive traits",
+       "Opposes",
+       "Negative traits"
+      ],
+      "filas": [
+       [
+        "Loyal",
+        "Dedicated, Faithful, Humble, Reliable, Trusting",
+        "Proud",
+        "Arrogant, Haughty, Rebellious, Suspicious, Vain"
+       ],
+       [
+        "Calm",
+        "Cheerful, Hopeful, Optimistic, Patient, Peaceful",
+        "Wrathful",
+        "Angry, Desperate, Spiteful, Vengeful, Violent"
+       ],
+       [
+        "Kind",
+        "Charitable, Compassionate, Forgiving, Generous, Merciful",
+        "Envious",
+        "Cruel, Gossipy, Gruff, Jealous, Meddlesome"
+       ],
+       [
+        "Brave",
+        "Bold, Courageous, Determined, Ready, Zealous",
+        "Slothful",
+        "Cowardly, Cynical, Indecisive, Lazy, Shy"
+       ],
+       [
+        "Wise",
+        "Careful, Cautious, Chaste, Practical, Prudent",
+        "Lustful",
+        "Fanatical, Lecherous, Naïve, Overconfident, Reckless"
+       ],
+       [
+        "Strong",
+        "Healthy, Pious, Selfless, Temperate, Vigilant",
+        "Greedy",
+        "Gluttonous, Indulgent, Selfish, Sickly, Weak"
+       ],
+       [
+        "Just",
+        "Even-handed, Fair, Honest, Honorable, Straightforward",
+        "Avaricious",
+        "Ambitious, Corrupt, Cunning, Devious, Manipulative"
+       ]
+      ]
+     }
+    },
+    {
+     "caja": "",
+     "p": [
+      "To indicate which temper or sin a Personality trait is associated with, you can simply note it afterward: e.g. Dedicated +3 (Loyal) or Cruel +3 (Envious). When dealing with opposing tempers or sins, treat the trait’s value as negative. For example, Dedicated +3 (Loyal) also means a character is Proud –3, and Cruel +3 (Envious) is the same as Kind –3.",
+      "All Personality traits do not need to fit perfectly into this model, but those that do can be applied to greater effect when combined with holy influence and other aspects of the game that deal with human behavior."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-cisma",
+   "n": "Cisma (Schism)",
+   "pags": "41",
+   "bloques": [
+    {
+     "h": "Schism"
+    },
+    {
+     "p": "When a character has two Personality traits that conflict with each other, or several different traits that could apply to the current situation, the player simply chooses which one is most applicable. Just as it is possible for a character to have conflicting traits, however, it is possible for the same aura to have multiple tempers. This occurs when two different leaders have spiritual authority and invoke different tempers in the same aura, either by visiting the aura themselves or by authorizing and sending delegates. In such cases, both a bonus and a penalty might affect the same action, effectively canceling each other out. This is called schism, and happens when those who represent the Divine turn upon themselves, usually over questions of opposing doctrine, faiths, or heresy."
+    },
+    {
+     "p": "In 1220, large parts of Mythic Europe are in schism: Iberia, as the Christian Reconquista fights back the Muslim armies; Southern France, after the denunciation of the Cathar heresy and the declaration of the Albigensian Crusade; Byzantium, where the Eastern and Western churches irreconcilably disagree on matters of doctrine and authority; and the Holy Land, where Christians and Muslims struggle for control over Jerusalem and other places sacred to both of their faiths. Even the great cities of Europe can suffer conflict as both Jews and Christians influence their shared Dominion."
+    },
+    {
+     "p": "Schism is very troubling, often leading to feelings of confusion, unease, or spiritual indifference within the people of the area, and fortunately it does not happen very often. However, it is a good way to demonstrate how different faiths can still serve God even when they fight among themselves."
+    }
+   ]
+  },
+  {
+   "id": "b-ayuda",
+   "n": "Invocar la ayuda de Dios",
+   "pags": "41-42",
+   "bloques": [
+    {
+     "h": "Invoking God’s Aid"
+    },
+    {
+     "p": "It is a common practice, among peasants, nobles, and clergy alike, to invoke God’s aid when embarking upon a venture of some sort. While this practice is less common (though not unknown) in Christian Europe, where people normally pray to saints to intercede with God on their behalf, among Muslims and Jews, for whom such holy figures have less importance, frequent invocations are made directly to God, in the hope that He will aid them in their efforts."
+    },
+    {
+     "p": "In this section we present rules for invoking God’s blessing on endeavors. The mechanics are intended to be universal and reflect realities on the ground as much as the application of doctrine, even when doctrine might forbid a character from invoking God’s aid in a given situation; for example, the three major religious traditions restrict participation in holy war to men, but it is apparent from the historical sources that women did take part, either as camp followers or sometimes on the front line, and their participation was not always disapproved of. For game purposes it has been assumed that any character, regardless of gender, race, or social status, may invoke God’s aid in any endeavor that he or she undertakes. The only other game restriction on who may invoke God’s aid is that the character must be able to expend a Confidence Point; thus God’s aid may not be invoked by either grogs or characters with the Major General Flaw Low Self-Esteem. As an exception, any character with the Major General Virtue True Faith may invoke God’s aid by expending a Faith Point, even if the character does not have a Confidence Score."
+    },
+    {
+     "p": "To invoke God’s aid, the character has only to utter a simple prayer aloud and expend the Confidence or Faith Point. The player should then roll a stress die and add the character’s Communication and Dominion Lore Ability."
+    },
+    {
+     "f": "INVOKING GOD’S AID: stress die + Communication + Dominion Lore"
+    },
+    {
+     "p": "Note that seeking God’s aid should be a matter of pious reverence not taken lightly, and failure to do this can result in the unintentional provocation of divine wrath. Thus if the player rolls a zero, at least three Botch dice must be rolled, and storyguides should make botches particularly nasty and suitably indicative of divine disfavor. The character might suddenly be struck dumb or blind for his presumptuousness, or rendered clumsy or mentally slow with a penalty to die rolls. These are simply examples; storyguides should feel free to impose other perhaps more fitting punishments. However, it should be possible to remove the effects by doing suitable penance."
+    },
+    {
+     "p": "Compare the total rolled to the Divine Aid Bonus Table to see what, if any, bonus the character receives to rolls made during the scene as a result of his or her efforts. The bonus may be added to any rolls made during the scene, provided that they are clearly and unambiguously being made to further the objective for which the character requested Divine Aid. Within this limit, the bonus may be applied to any roll the player makes, including spell-casting rolls, but the bonus will cease to operate as soon as the player fails a roll or at the end of the scene (as dictated by the storyguide), whichever comes first."
+    },
+    {
+     "tabla": {
+      "t": "Divine Aid Bonus Table",
+      "cab": [
+       "Ease Factor",
+       "Bonus"
+      ],
+      "filas": [
+       [
+        "9+",
+        "+1"
+       ],
+       [
+        "15+",
+        "+2"
+       ],
+       [
+        "24+",
+        "+3 (maximum bonus)"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Exempla Gratia: Mansur, the Muslim emir of Semita Errabunda, is about to enter combat with a Christian knight. He decides to invoke God’s aid for the combat, so he utters a short prayer as he draws his sword. Mansur’s player expends a Confidence Point and rolls a stress die, rolling a 7. He then adds Mansur’s Communication (2). His final total is 9, just giving him a +1 bonus to his rolls. Niall, Mansur’s player, hopes that he does not fail a roll in the near future, as the knight sounds awfully dangerous."
+    },
+    {
+     "p": "Characters with spiritual authority may also invoke God’s aid on the behalf of a group of followers, which may be as small as a group of two or three parishioners or as large as an entire army! In order to do this, the character must essentially pray on their behalf, blessing them and invoking his ceremonial influence. As in the case of individuals, the character should utter a prayer for God’s aid and expend a Confidence or Faith Point. The player should then roll a stress die and add the character’s Communication and Dominion Lore. Consult the Divine Aid Bonus Table to see what bonus the character’s followers receive. The character who invoked divine aid also receives this bonus."
+    },
+    {
+     "p": "Characters with the Ceremony Supernatural Virtue (see New Abilities) may use that Ability to increase their totals when leading a group in prayer. Add each participant’s Communication + Dominion Lore to the total."
+    },
+    {
+     "caja": "Invoking God’s Aid in Warfare",
+     "p": [
+      "The Jewish, Christian, and Islamic traditions all contain doctrines on religiously sanctioned warfare and its pursuit. As indicated above, characters may invoke God’s aid in combat; however, there are a number of additional points that must be take into consideration if they wish to do so:",
+      "Characters may invoke God’s aid in all sorts of military conflict, be they simple duels, group skirmishes, or full-scale battlefield encounters, but may only do so if the enemy is seen as an infidel or heretic. Thus Latin Christians, for example, may invoke God’s aid against non-Latin Christians as well as Muslims, Jews, pagans, and so on, while Sunni Muslims may invoke God’s aid against non-Sunni Muslims, Jews, Christians, pagans, and so forth. In the example given, Mansur can only invoke divine aid against his opponent because he is a Muslim and his opponent is a Christian. God’s aid may also be invoked against supernatural menaces that are not affiliated to or do not belong to the Divine realm, such as faeries, demons, and magi. It is possible for both sides in a battle to invoke God’s aid against each other and for both sides to be successful in doing so; in such cases the deity chooses to support both sides for reasons beyond the understanding of mere mortals. As a side note, the storyguide should feel free to apply this restriction in non-combat situations, should it seem appropriate.",
+      "If a recipient of a Divine Aid bonus is part of a Trained Group (see Ars Magica 5th Edition, pages 172-173) the character’s Divine Aid bonus is added to the usual bonus to combat rolls generated by the group. This may cause the group’s combat bonus to exceed the usual limit of three times the group leader’s Leadership score, but if more than one character in the group is receiving God’s aid, only the highest Divine Aid Bonus applies to the group’s combat bonus. All Divine Aid bonuses received by any members of the group are lost either as soon as the group fails a die roll or when the group voluntarily or involuntarily splits, whichever comes first.",
+      "Please see the following chapters on the three religious traditions for more background information on each faith’s holy war teachings."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-aura",
+   "n": "El aura de mando (The Commanding Aura)",
+   "pags": "42-43",
+   "bloques": [
+    {
+     "h": "The Commanding Aura"
+    },
+    {
+     "p": "Secular and religious leaders in Ars Magica are not merely rulers of areas of territory or religious communities. Rather, they are divinely appointed figures, ruling by the will of God, as expressed through the religious ceremonies by which their positions are confirmed. Such ceremonies are normally carried out by the religious leaders of communities or their subordinates. Both the religious and secular rulers receive certain benefits deriving from their positions, as follows:"
+    },
+    {
+     "l": [
+      "1. God frequently intervenes to protect them from harm. They receive a Magic Resistance score with the value listed below and a bonus to their Soak equal to their Magic Resistance score divided by 5.",
+      "2. They have a commanding aura that extends to Voice Range. This has an effect equivalent to that of the Hermetic spell Aura of Rightful Authority (ReMe 20), affecting all within earshot of the individual. The Penetration of this power is 0, meaning that most Hermetic magi will be unaffected; in fact, most Hermetic magi have little respect for mundane authorities."
+     ]
+    },
+    {
+     "p": "In the Latin Christian world, the supreme religious leader is the Pope, with a Magic Resistance of 25. Cardinals have a Magic Resistance of 20, while archbishops have a Magic Resistance of 10. The kings of Latin Christian countries, once crowned by the religious authorities of their realms, have Magic Resistance of 10."
+    },
+    {
+     "p": "Until the conquest of Constantinople by the Fourth Crusade in 1204, the Byzantine emperor, as head of the Greek Orthodox Church, had a Magic Resistance of 25. Now the claimants to the Byzantine Empire in Nicaea, Trebizond and Epirus have Magic Resistance of 10, once crowned by their respective religious authorities. The rulers of other eastern Christian states, such as Georgia and Armenia, also have Magic Resistance of 10 once suitably crowned. Patriarchs of the Greek Orthodox Church have Magic Resistance of 20, while their archbishops or metropolitans have Magic Resistance of 10. Heads of other eastern churches have Magic Resistance of 25, while their subordinates have Magic Resistance of 20 or 10, depending on their seniority."
+    },
+    {
+     "p": "In the Muslim world, the ultimate religious authority in Baghdad is the ‘Abbasid caliph, who has Magic Resistance of 25. Rivaling him are the Shi‘i imams and the Almohad caliph, who also have Magic Resistance of 25. The chief qadis and muftis of the Muslim states have Magic Resistance of 20, while their senior subordinates have Magic Resistance of 10. Muslim sultans, once officially invested by their respective religious leaders, have Magic Resistance scores of 10."
+    },
+    {
+     "p": "The exilarch of Baghdad, as the head of the Jews, has Magic Resistance of 25. Chief rabbis have Magic Resistance of 20, while other senior rabbis have Magic Resistance of 10. Any Jewish kings would have Magic Resistance of 10."
+    },
+    {
+     "p": "Wives, once suitably crowned, married, or invested, have Magic Resistance, Soak bonuses and commanding auras matching those of their husbands."
+    },
+    {
+     "p": "Exempla Gratia: The current sultan of Egypt, al-Kamil, has been officially invested as sultan by the ‘Abbasid caliph, al-Nasir. As a result, both al-Kamil and his wives have Magic Resistance score of 10. His investiture also grants them a Soak bonus of +2, and they radiate a commanding aura up to Voice range, such that anyone within earshot of them will be subject to the equivalent of Aura of Rightful Authority."
+    },
+    {
+     "p": "It is common, particularly in the Christian world, for rulers to carry relics. These provide the benefits listed in the section on Relics in this chapter. It should be noted, in particular, that the Magic Resistance provided by the most powerful relic carried by the ruler is added to his inherent Magic Resistance, providing him with an increased score. This does not affect his Soak score or commanding aura."
+    },
+    {
+     "p": "Exempla Gratia: Henry I, the crowned king of Cyprus, has an inherent Magic Resistance of 10. He carries a large fragment of the True Cross — a relic containing 2 Faith Points. This relic provides him with a +20 bonus to his Magic Resistance, granting him a total Magic Resistance of 30! However, he still only has a Soak bonus of +2."
+    },
+    {
+     "p": "Should a religious or secular leader be subject to excommunication or similar sanctions, the leader will lose the benefits described above until suitable penitential measures are taken, but only if the leader accepts the sanctions as valid. It is actually God, rather than the clergy, who determines how much favor to give to leaders, and by the same token only He can take it away again. This means, in practice, that such sanctions will rarely have an effect on leaders, as they normally regard themselves as justified in disobeying their religious authorities. However, the storyguide may indeed deem it appropriate to withdraw the benefits granted by the commanding aura if a leader has genuinely incurred direct divine displeasure, such as by falling into mortal sin."
+    },
+    {
+     "caja": "Player Characters and the Commanding Aura",
+     "p": [
+      "It is entirely possible for player characters to rise through the appropriate ecclesiastical or secular ranks to the point that they will themselves be the conferrers of the commanding aura. The actual ceremonies of investiture used in the Mythic world vary from region to region and culture to culture, ranging from complicated ceremonies lasting many hours to the simple presentation of a letter or title-deed. However, the rules governing the conferral of the commanding aura are the same in all cases, and are as follows.",
+      "1. The character may only confer the commanding aura on another character if the conferring character has authorization from his or her superiors in the appropriate hierarchy. This rule enables storyguides to prevent unscrupulous players from, for example, crowning several grogs in order to give them all Magic Resistance.",
+      "2. A character may not confer a Magic Resistance and Soak bonus greater than that he or she possesses. Thus an archbishop, for example, may not invest a cardinal or pope with Magic Resistance or a Soak bonus, as the archbishop does not have a commanding aura as strong as that of a cardinal or pope. Those at the top of the hierarchy, such as the Pope or the Caliph, receive their commanding aura directly from God upon appointment.",
+      "3. During the actual ceremony, the conferring character becomes a temporary channel for divine power, something that while exhilarating also requires intense physical and mental focus. The conferring character must spend a Confidence or Faith Point in order to channel the divine energies successfully, otherwise the ceremony simply has no effect."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-reliquias",
+   "n": "Reliquias",
+   "pags": "43-46",
+   "bloques": [
+    {
+     "h": "Relics"
+    },
+    {
+     "p": "From the wood of the True Cross and the Holy Lance to the Prophet’s Seal Ring and the Brazen Serpent of Moses, in the eyes of practitioners of all three of the monotheistic religious traditions there are certain objects that receive special respect and veneration. These relics range from the physical remains of important religious figures, such as finger bones, blood, and hair, through objects constructed, blessed, used by, or dedicated to them, such as staves, rings, and clothes, to the containers and wrappings in which the original relics were kept (known as brandea), which are themselves regarded as having become imbued with the sanctity of the objects. Such relics have uncanny powers that can be called upon by the faithful in times of need."
+    },
+    {
+     "c": "Relics in the Christian Faith"
+    },
+    {
+     "p": "It is in Christianity that relics make their most frequent appearance. Since the earliest days of the faith, the physical remains of and objects used by religious figures have been viewed as foci of divine power in the earthly realm. By 1220, a number of practices have become associated with relics. They form an important part of the Cult of Saints, providing physical representations of the saints in the world. As a direct result, shrines and churches in which relics are kept are frequently the objects of pilgrimages, made either to seek help in difficulty or sickness, or to perform penance for sins, though “portable” relics may be used by the faithful in the same way. Not only are relics used by the faithful to focus their attentions as they pray to the saints to intercede for them with God, but they themselves are treated in ways that attest to their representation of either the will of the saint or the saint’s neglect of the needs of the people."
+    },
+    {
+     "p": "Relics are sometimes subjected to a process known as humiliation, by which they are subjected by the clergy to some form of physical humbling, such as removal from their outer reliquaries (in the case of relics stored in smaller containers placed within larger ones), being placed on the floor or buried, or being covered with a cloth. This procedure can serve one of two purposes: either the saint’s relics are “punished” for allowing misfortune to fall on the people, in the hope that the saint will take action to heal the ill he or she has allowed to occur, or the relics are treated in this way to persuade the laity to return to pious or peaceful behavior that they may have abandoned. For example, in 1060, in Blaringhem in Flanders, the relics of Saint Ursmar were placed on the floor of the church in order to persuade the local lord, Hugh, to show clemency to a knight who had killed one of his followers. The relics were taken to represent the saint symbolically “begging” Hugh to be merciful, and he was indeed moved to pardon the murderer."
+    },
+    {
+     "p": "Relics are also used in judicial procedures, as criminals are sometimes required to swear their innocence upon them, with the expectation that they will be struck down if they perjure themselves. By the same token, other oaths are also taken on relics, in order to cement their binding nature."
+    },
+    {
+     "p": "As objects of great power and value, relics are periodically translated, stolen, sold, traded, or otherwise moved from one location to another. In cases where a theft or other illegal acquisition has occurred, if the effort is successful it is often assumed that the saint inspired the criminal, with the success indicating that the saint wanted the relics to be moved, and so attempts are not always made to recover them."
+    },
+    {
+     "p": "From time to time one also comes across multiple relics representing the same thing; for example, there are several heads of John the Baptist located in both Europe and the Middle East. Generally, in such cases the Divine has allowed more than one object to represent the same person or object, but characters may encounter unscrupulous individuals who will seek to sell them fake (and ineffective) relics, claiming that they are genuine."
+    },
+    {
+     "c": "Relics in the Jewish and Muslim Faiths"
+    },
+    {
+     "p": "Relics are actually relatively rare in the Jewish and Muslim faiths. This is a result of two major influential factors. The first of these is that both traditions strictly forbid idolatry, and the veneration that is accorded relics in the Christian world smacks too much of this sort of worship for the Jewish or Muslim mind. The second reason is that both religions also strictly forbid the disturbance of graves. Thus few Jewish or Muslim relics are human remains, instead taking the form of other items."
+    },
+    {
+     "c": "The Powers of Relics"
+    },
+    {
+     "p": "All relics have a number of common powers, listed below:"
+    },
+    {
+     "l": [
+      "1. Faith: All relics contain a Faith score, giving it Faith Points that may be used to give the carrier Magic Resistance and also be used as Confidence (for full details, see Ars Magica 5th Edition, Chapter 12: Realms, The Divine Realm and the section on True Faith in this book).",
+      "2. Divine Might: All relics have a Divine Might score, which limits how often their powers may be used (effectively preventing characters from over-using their powers). The Might score also acts as Magic Resistance for the relic against any spells or supernatural effects that target it directly. A relic’s Divine Might is equal to the relic’s Faith score (or highest Faith score, if more than one applies) multiplied by 10, and is refreshed with every sunrise.",
+      "3. Scourging the Infernal: As supremely holy items, relics are anathema to demons and their followers. Relics radiate an aura of hostility to such creatures that extends a number of feet equal to the Might score of the relic. Any creatures belonging to the Infernal realm that seek to enter this aura will be unable to do so if their Infernal Might does not exceed the Divine Might of the relic. Should they succeed in entering the aura, every round that they remain within it they will be assailed by divine energies causing an amount of damage equal to the Might of the relic, although their Soak still protects them as normal. The assault is accompanied by suitably dramatic visual effects, such as holy fire, lightning, or whatever the storyguide feels is appropriate. It ends as soon as they leave the aura. This power does not affect characters or creatures merely affiliated with the Infernal realm, though they will feel discomfort if they handle the relics for extended periods of time."
+     ]
+    },
+    {
+     "p": "In addition, some relics have powers specific to them. In the case of relics of saints, these powers usually match those of the saint to whom they once belonged. In the case of other relics, the powers are conferred directly by Divine Will. (For more information on these powers, see Mythic Christianity, Saints.) The powers of most relics only work for followers of one of the monotheistic faiths, and such items, while not harmful to followers of other religions (with the exception of worshippers of the Infernal), are simply of no immediate use to them. However, there are some relics that are respected by members of two or even all three religions. In such cases, and particularly in cases where a relic has reduced importance to followers of one tradition in comparison to its importance to followers of another tradition, what powers are available to followers of each tradition should be listed in its description. By the same token, it should be noted when a relic’s powers will only function for a group of believers within a tradition (such as only Shi‘i Muslims or only Greek Orthodox Christians). The storyguide should also feel free to override these rules, should it be appropriate for the story."
+    },
+    {
+     "p": "Naturally, all powers of a relic, both common and specific, will cease to function in situations when the person who carries it behaves impiously. For example, if the bearer of a portable relic behaves in an inappropriate fashion, they will find themselves unable to make use of the relic until a suitable act of contrition is performed. By the same token, a whole community may suddenly find itself deprived of the benefits of a stationary relic if some or all of them behave in a manner that offends the Divine; the sudden withdrawal of divine favor may serve as a warning that some among them are performing acts of darkest evil."
+    },
+    {
+     "h": "Sample Relics"
+    },
+    {
+     "p": "The following are relics that are important to more than one monotheistic tradition. For relics that are specific to only one of the monotheistic religions, see the appropriate chapters."
+    },
+    {
+     "c": "The Ark of the Covenant"
+    },
+    {
+     "p": "Built to carry the tablets of the Law given to Moses by God, the Ark of the Covenant was carried by the Jews throughout their journey from Egypt to the Holy Land. Eventually it was placed in the debir (Holy of Holies) in the Temple of Solomon, where it remained until the city was taken by troops from Babylon in 587 B.C. What became of it then is unknown. Some say it was hidden, while others say it was carried off by the victorious Babylonians. Whatever happened, it has never been found again."
+    },
+    {
+     "p": "The Ark is an immensely powerful relic, which would be best used by storyguides as the focus for a saga or at least a major adventure. For Jews it has a Faith score of 10, giving it 10 Faith points and a Divine Might of 100. It is also important to the Christians and Muslims, for whom it has a Faith score of 7, though the Divine Might remains 100. In addition, the storyguide should feel free to give the Ark any powers that seem appropriate for the purposes of the story."
+    },
+    {
+     "c": "The Head of John the Baptist"
+    },
+    {
+     "p": "Regarded in Christianity as the precursor to Jesus and in Islam as one of the prophets who preceded Muhammad, John the Baptist (Yahya in Arabic) was beheaded during the life of Christ by King Herod at the request of his daughter Salome. What became of the head afterwards in unclear, but there are now several churches and mosques claiming to have the head, as far apart as Amiens in France, Constantinople in the Byzantine Empire, and Damascus in Syria. Of course, if the head has been miraculously duplicated by God, it is possible that all will be equally effective as relics."
+    },
+    {
+     "p": "A head of John the Baptist has a Faith score of 5, giving it 5 Faith Points and a Divine Might of 50, usable by Christians and Muslims. The head may also be used to invoke the Saint Powers Resist Temptation and The Faithful Made Whole."
+    },
+    {
+     "c": "Nehushtan"
+    },
+    {
+     "p": "During their travels through the wilderness, the Israelites incurred the wrath of God, who sent fiery serpents among them that killed many of them. However, Moses interceded for his people, and God instructed him to set up a brazen image of a serpent that would heal all who looked upon it. This image, later named Nehushtan, was carried by the Israelites with them to the Holy Land, where they burned incense in its honor. Centuries later it was broken into pieces by King Hezekiah during his fight against paganism."
+    },
+    {
+     "p": "What became of the pieces of Nehushtan is not known. It might be, however, that if they could be recovered, the serpent re-assembled, and appropriate religious sacrifices made, then the serpent would again become a conduit of God’s power on earth. It is likely that the re-assembled brazen serpent would be a relatively minor relic, most useful to Jews but also important to Christians and Muslims, who also accord Moses importance in the history of their faiths. For Jews, the relic would have a Faith score of 3, giving it 3 Faith points and a Divine Might of 30. For Christians and Muslims, the Faith score would be reduced to 2, though the Divine Might score would remain 30. The serpent would also be imbued with the Saint Power Mass Healing, which would be cast upon any group of people who looked at the serpent and prayed together for healing. Once the serpent’s Might was exhausted, it would not perform any more acts of healing until the following sunrise."
+    },
+    {
+     "caja": "Nehushtan",
+     "p": [
+      "Then they went on from Mount Hor by the way to the Red Sea, going round the land of Edom: and the spirit of the people was overcome with weariness on the way. And crying out against God and against Moses, they said, “Why have you taken us out of Egypt to come to our death in the waste land? For there is no bread and no water, and this poor bread is disgusting to us.” Then the Lord sent poison-snakes among the people; and their bites were a cause of death to numbers of the people of Israel. Then the people came to Moses and said, “We have done wrong in crying out against the Lord and against you: make prayer to the Lord to take away the snakes from us.” So Moses made prayer for the people. And the Lord said to Moses, “Make an image of a snake and put it on a rod, and anyone who has been wounded by the snakes, looking on it will be made well.” So Moses made a snake of brass and put it on a rod; and anyone who had a snake bite, after looking on the snake of brass, was made well.",
+      "Numbers 21: 4-9"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-efectos",
+   "n": "Efectos milagrosos y tragedias de soberbia",
+   "pags": "46",
+   "bloques": [
+    {
+     "h": "Miraculous Effects"
+    },
+    {
+     "p": "Characters associated with the divine may learn the ability to perform limited (though still miraculous) supernatural effects in a reliable fashion. This procedure requires the combination of two kinds of Supernatural Abilities: Methods and Powers. A Method is combined with a Power to produce an effect, which is treated much like casting a Hermetic spell or activating an enchanted item. Methods describe what characters must do to activate the effect, while Powers describe all the effects that are possible with particular Methods."
+    },
+    {
+     "p": "To produce an effect, the character must have an Ability score in both the Power and the Method. The player designs the effect he is trying to produce according to the guidelines given below, and notes the resulting Level. Then, the character performs the activity associated with the Method, and once this is completed, the player rolls a simple die and adds it to the following formula: (the Characteristic associated with the Method) + (the character’s Method score) + (the character’s score in the Power) + the aura bonus, if there is one. If this result equals or exceeds the target Level, the effect occurs."
+    },
+    {
+     "f": "EFFECT TOTAL: simple die + (Characteristic) + (Method) + (Power) + Aura Bonus"
+    },
+    {
+     "p": "If this total is less than the target Level, the effect doesn’t happen, but there might be other effects instead, in the form of supernatural retribution. This is called a tragedy of hubris. It might manifest as a curse, a loss of ability, fatigue, a physical injury, or even a Flaw. It is also a great opportunity for an appropriate story event. This tragedy usually lasts only until the character has somehow atoned or made amends for his presumptuous actions, though the effects are sometimes permanent, depending on the severity of the transgression."
+    },
+    {
+     "p": "Characters with True Faith may be less likely to experience tragedies when using Holy Powers, as there is less presumption involved in their striving for miraculous effects beyond their understanding. They may substitute their (Faith score x 10) for their effect total when determining if they would suffer a tragedy of hubris. For example, a holy character attempts an effect of level 30, but only rolls a total of 15. Normally, this might result in a major tragedy in addition to having no effect, but if he had Faith 3, the character would be safe. If he had only a Faith score of 2, a minor tragedy might occur instead."
+    },
+    {
+     "p": "At the storyguide’s discretion, holy characters might also suffer a tragedy of hubris whenever they perform an evil act, transgress against their religion, or botch a roll involving Faith points. Any reduction of a character’s Faith score could also signify a tragedy of hubris, and conversely these tragedies might be accompanied with a loss of Faith."
+    },
+    {
+     "caja": "Tragedies of Hubris",
+     "p": [
+      "MINOR TRAGEDY (–1 TO –10)",
+      "• A Method, Power or other Supernatural Ability is halved",
+      "• Gain a Minor Flaw, e.g. Lesser Malediction, Fear, Poor Memory, Simple-Minded",
+      "• Suffer a Light Wound",
+      "• Receive three extra botch dice on all rolls",
+      "• Gain a Warping point",
+      "MAJOR TRAGEDY (–11 TO –20)",
+      "• A Method, Power or other Supernatural Ability is lost",
+      "• Gain a Major Flaw, e.g. Greater Malediction, Lycanthrope, Blind, or Enfeebled",
+      "• Suffer a Heavy Wound",
+      "• Permanently suffer a minor tragedy",
+      "• Gain a Decrepitude point",
+      "ULTIMATE TRAGEDY (–21 OR MORE)",
+      "• All Supernatural Abilities are lost",
+      "• Character possessed by a supernatural creature",
+      "• Suffer an Incapacitating Wound",
+      "• Permanently suffer a major tragedy",
+      "• A terrible plague, war, or famine affects the entire region"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-metodos",
+   "n": "Métodos y tradiciones",
+   "pags": "46-47",
+   "bloques": [
+    {
+     "h": "Methods and Traditions"
+    },
+    {
+     "p": "Methods are the means of calling Powers into effect. There are three types of Methods that a holy character might employ for this purpose."
+    },
+    {
+     "p": "Invocation: By addressing God and the servants of the Divine, commanding them by their names, and entreating them for aid, you can cause holy effects to manifest. This might be because they hear your pleas and intervene on your behalf, or because your understanding of God’s word is such that you can wield His power using His voice. This typically relies on Communication, and requires that the character invest Confidence in the effect."
+    },
+    {
+     "p": "Meditation: Through some mundane activity that occupies the mind and relaxes the body, you concentrate your thoughts upon the Divine and slowly enter an ecstatic state where you can examine yourself and your thoughts and even gain insight into the Will of God. Effects associated with Meditation are usually based in Intelligence and are introspective and intensely personal."
+    },
+    {
+     "p": "Purity: You may create holy effects by going without food, drink, sleep, or other bodily needs, to purify your spirit and flesh. This allows you to bring about changes to the physical world that seem natural and yet miraculous, effects that seem to come from inside the target rather than from heaven or your own holiness. The skill tends to require great Stamina, and usually costs long-term Fatigue to activate."
+    },
+    {
+     "c": "Learning Methods and Powers"
+    },
+    {
+     "p": "Methods and Powers are learned and taught as Supernatural Abilities, which are usually linked to a group of like-minded people called a tradition. A holy tradition is often based in a particular faith, and suggests the sorts of things the characters do in service to the Divine. Traditions are not themselves religions, however, but rather broad cultural or philosophical attitudes toward miracles; while they tend to attract like-minded followers, characters from different faiths can belong to the same tradition."
+    },
+    {
+     "p": "At the most basic level, holy traditions are organized around the divine Abilities that define how they serve God. These are called favored Abilities — each tradition only favors a few Abilities, usually Methods and Powers, though this sometimes includes other Supernatural Abilities as well. Their powers are not necessarily unique, as two different traditions might essentially use the same Method or Power, perhaps only calling it by another term. The actions necessary to activate a Method might vary from tradition to tradition, of course. Or, it may be that a particular tradition is the only source of a particular Method — a secret guarded closely by its adherents."
+    },
+    {
+     "p": "Just as characters with The Gift may learn Magical Supernatural Abilities, characters with True Faith may learn Supernatural Abilities associated with the Divine realm. And, if they study one of their tradition’s favored Abilities, they do not have to subtract the total of their Supernatural Ability scores from their Advancement Total (as described in Ars Magica 5th Edition, page 166). However, characters may only ever receive this benefit from one tradition; there is no mechanical advantage to joining a second tradition after learning the favored Abilities of another. That is, they can still learn new Supernatural Abilities, but with the study penalty."
+    },
+    {
+     "p": "Other characters can join a tradition, but without True Faith they cannot learn the favored Abilities. These Abilities are also available as Virtues, though, and this is another way that holy characters can gain access to them. Virtues are usually taken only during character creation, but it may also be possible for a holy tradition to initiate members into Supernatural Abilities like a mystery cult. Rules that can be adapted for this process will be described in a later supplement, The Mysteries (Revised)."
+    },
+    {
+     "p": "Through their tradition, holy characters may also gain access to the Arcane Abilities that help control holy effects and teach them about the Divine realm. These typically include Dominion Lore, Finesse, and Penetration. Characters in the same tradition will usually teach each other various Academic and General Abilities useful to their purpose as well, though of course any characters can learn these Abilities from someone willing to teach them."
+    },
+    {
+     "p": "A sample holy tradition is described below, and three others may be found in the chapters that follow."
+    },
+    {
+     "c": "Holy Tradition: Ascetics"
+    },
+    {
+     "f": "Favored Abilities: Adjuration, Cursing, Purity, Second Sight"
+    },
+    {
+     "p": "Ascetics practice ritual purity of mind and body, and so distance themselves from the physical world to become closer to the spiritual. They take vows of self-sacrifice, usually based on obedience and humility, and live their lives according to a rigid and spiritual code of laws that makes it easier for them to resist temptation and drive away evil. Many ascetics are especially aware of boundaries between worlds, perceiving creatures that exist only in spirit, and are rarely fooled by illusions and fantasy."
+    },
+    {
+     "p": "Most Christian ascetics follow the Rule of one of the holy orders, though the same practice of starving the flesh to feed the soul is found among hermits and holy folk throughout Mythic Europe. Thus, ascetics may follow any faith associated with the Divine, and can be found in every part of the medieval world. Like the many saintly men and women described in early medieval legends, they are well-protected against spirits and their prayers bring powerful curses upon their enemies. They are a good choice for a “generic” holy character."
+    },
+    {
+     "caja": "Creating New Traditions",
+     "p": [
+      "To create a new holy tradition, you should first figure out how it differs from the others. This will help you describe any unusual Methods or Powers associated with it. If you invent a new Method, you should carefully consider how it interacts with existing Powers — it should be associated with at least two of them. It is easier to simply create a new Supernatural Ability based on one of the three Methods given here. If you design a new Power, it must be associated with at least one Method. Once you have these worked out, you should assign your new tradition a maximum of four favored Abilities, though newer or isolated traditions probably have fewer than the more established ones."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-poderes",
+   "n": "Poderes y efectos: crear nuevos y combinaciones",
+   "pags": "47-49",
+   "bloques": [
+    {
+     "h": "Powers and Effects"
+    },
+    {
+     "p": "A Power is a Supernatural Ability associated with several related effects, each one with a target level and linked to at least one Method. Many of these Powers are described below. Characters may take any Power as a Major Supernatural Virtue, and those with True Faith may learn them from others in their tradition, as described above. When a Power is activated with a Method, it produces an effect. Guidelines for these effects and examples are given below, organized by the Power associated with them."
+    },
+    {
+     "caja": "Creating New Powers and Effects",
+     "p": [
+      "New effects can be based on the Hermetic spell guidelines, and you can make them easier or more difficult depending on how you imagine holy characters using them. Each effect should be described as a combination of a Method and a Power, which means that it simply can be part of an existing Power, paired with a particular Method. If it seems more appropriate as a completely new Power, you can design a new Supernatural Ability to represent it, though you must still choose a Method describing how the character calls the effect.",
+      "For convenience, you should calculate the range, duration, and target of holy effects just as you would Hermetic magic, though holy traditions might use different categories (such as those found in Holy Magic, below). For example, to affect a group of targets by touch, you would add three magnitudes to an effect’s given level (+1 for Touch and +2 for Group). This also holds true for targets of unusual size, or for effects that target the senses. As always, the storyguide may feel free to adjust the resulting level because of particularly intricate or flashy effects, or simply to balance the power level of the game.",
+      "Miraculous effects that would require an Arcane Connection in Hermetic magic use a holy connection instead. For the most part, holy connections are formed through religious ceremonies and prayer. In general, anything that bonds people together through a religious ceremony can create a holy connection between them. Objects and places with holy connections are rarer; if the character is particularly associated with it, has holy authority over it, or has consecrated it in God’s name, he may consider himself to have a holy connection to it.",
+      "Hermetic limitations to Duration and Target do not apply to holy effects, since holy characters do not have rituals or need vis. Instead, the Level is increased by 20. Some of these guidelines include creation with permanent duration, which for magic would require a ritual. For comparison, holy effects generally add four magnitudes for a Boundary target, Year duration, or permanent duration. Thus “Permanently heal a Light Wound” has a base level of 35 instead of 15, and a level 5 effect that targets a Boundary would be Level 45 instead of 25.",
+      "Holy Powers are associated with the Divine realm, but are essentially only tools that a holy character wields. For a person who commits murder or theft using a holy effect, for example, it is the same as if he had killed or stolen with his own hands. Characters who abuse their Powers may find that they cease to function, for God will not allow evil work to be done in His name. Still, holy characters tend to have a lot of leeway as long as their intentions are good, for they serve God above all, and God recognizes that in complicated circumstances it is not always easy to tell right from wrong."
+     ]
+    },
+    {
+     "c": "Effect Combinations by Method"
+    },
+    {
+     "p": "The three Methods are used to activate the seven Powers in the following combinations."
+    },
+    {
+     "tabla": {
+      "t": "Effect Combinations by Method",
+      "cab": [
+       "Method",
+       "Powers"
+      ],
+      "filas": [
+       [
+        "Invocation",
+        "Adjuration, Blessing, Cursing, Wonders"
+       ],
+       [
+        "Meditation",
+        "Blessing, Intervention, Transcendence, Understanding"
+       ],
+       [
+        "Purity",
+        "Adjuration, Cursing, Intervention, Transcendence"
+       ]
+      ]
+     }
+    },
+    {
+     "c": "Effect Combinations by Power"
+    },
+    {
+     "p": "The seven Powers combine with the three Methods as below."
+    },
+    {
+     "tabla": {
+      "t": "Effect Combinations by Power",
+      "cab": [
+       "Power",
+       "Methods"
+      ],
+      "filas": [
+       [
+        "Adjuration",
+        "Invocation, Purity"
+       ],
+       [
+        "Blessing",
+        "Invocation, Meditation"
+       ],
+       [
+        "Cursing",
+        "Invocation, Purity"
+       ],
+       [
+        "Intervention",
+        "Meditation, Purity"
+       ],
+       [
+        "Transcendence",
+        "Meditation, Purity"
+       ],
+       [
+        "Understandic",
+        "Meditation"
+       ],
+       [
+        "Wonders",
+        "Invocation"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "b-abjuracion",
+   "n": "Poder: Adjuration",
+   "pags": "48-49",
+   "bloques": [
+    {
+     "h": "Adjuration"
+    },
+    {
+     "p": "Adjuration is the Power to summon, control, and banish supernatural creatures of all kinds, including dispelling their powers and compelling their cooperation. Through adjuration, God asserts His ultimate authority over creation and both the natural and supernatural worlds. Adjuration is also the witnessing of oaths and truths, by forcing otherworldly beings to recognize God’s authority and obey Him. The target might cry out in pain and wonder when affected, or speak in a different voice that represents its true nature for the effect’s duration."
+    },
+    {
+     "p": "Invocation is used to compel creatures to act, often forcing them to use their powers on the holy character’s behalf. Purity can create a holy bond with them, or protect the holy character against their influence. Tragedies of hubris might anger the target, freeing or summoning it, or making the caster more vulnerable."
+    },
+    {
+     "c": "My covenant will I not break, nor alter the thing that is gone out of my lips (Invocation, Adjuration, Level 20)"
+    },
+    {
+     "f": "R: Per, D: Mom, T: Ind"
+    },
+    {
+     "p": "If this effect is invoked immediately before concluding an agreement with a supernatural being, neither of you is able to act against the terms of the bargain. This does not force either of you to do anything, but it does prevent you from taking actions that would invalidate the contract. For example, “you will protect this church” would prevent the creature from harming the building or fleeing when it comes under attack, but it would not be forced to take any particular action to defend it. The effect can be dissolved at any time so long as both of you agree to it."
+    },
+    {
+     "p": "(Base 4, +4 ritual effect)"
+    },
+    {
+     "c": "Give unto the LORD the glory due unto his name: bring an offering, and come into his courts (Invocation, Adjuration, Level 50)"
+    },
+    {
+     "f": "R: Arc, D: Conc, T: Ind"
+    },
+    {
+     "p": "Using a holy connection, you force a supernatural being to appear before you, summoning it from wherever it may be, though you must penetrate its resistance to succeed. The being is not compelled to do anything more than attend you with this effect, though it will probably be curious to know what you want. When the effect ends, the being is released from your control, and may try to exact revenge upon you for summoning it if it is so inclined."
+    },
+    {
+     "p": "(Base 5, +4 Arc, +1 Conc)"
+    },
+    {
+     "c": "The angel of the LORD encampeth round about them that fear him, and delivereth them (Purity, Adjuration, Level 25)"
+    },
+    {
+     "f": "R: Voice, D: Sun, T: Ind"
+    },
+    {
+     "p": "This effect causes a magical, faerie, or infernal being to perceive you as surrounded by holiness for the duration of the effect, assuming you penetrate its resistance. This feeling is so powerful that demons must flee your presence completely, and beings from other realms may not look at you directly without being blinded, or touch you."
+    },
+    {
+     "p": "(Base 5, +2 Voice, +2 Sun)"
+    },
+    {
+     "caja": "Adjuration",
+     "p": [
+      "He said to me: “The name of the Prince of the Torah is Yofiel, and everyone who seeks him must sit for forty days in fast, eat his bread with salt, and must not eat any kind of defilement; he must perform twenty-four immersions, and not look at any kind of colored garments; his eyes must be cast to the ground.",
+      "“And he must pray with all his strength, direct his heart to his prayer, and seal himself with his own seal, and pronounce twelve utterances.",
+      "“He must pronounce letters so that he will not be harmed;",
+      "“He must raise his eyes to heaven so that he does not die;",
+      "“He must stand and recite a name and give praise so that the name is engraved on all his limbs and the search of understanding be in his heart;",
+      "“He should call upon His name, and he should pray in His name;",
+      "“He should make a circle for himself and stand in it, so that the demons will not come and liken him to the angels and kill him.”",
+      "I sat twelve days in fasting. When I saw I could not endure, I employed the forty-two letter name, and Yofiel descended in anger. He said to me:",
+      "“Son of a stinking drop! I will not give it to you until you sit for forty days.”",
+      "Then, I sat for forty days and said three prayers in the morning, three prayers at noon, and three prayers in the evening. And I pronounced twelve utterances at every one.",
+      "On the last day I prayed three times and pronounced twelve utterances, and Yofiel descended and with him angels of mercy, and they caused understanding to dwell in my heart.",
+      "— excerpt from the Ma’aseh Merkavah"
+     ]
+    },
+    {
+     "p": "When these guidelines refer to a supernatural creature, it means a specific entity with a Might score."
+    },
+    {
+     "tabla": {
+      "t": "Adjuration Guidelines",
+      "cab": [
+       "Level",
+       "Effect",
+       "Method"
+      ],
+      "filas": [
+       [
+        "General",
+        "Dispel magic, infernal, or faerie effects of level less than (this effect level + 10).",
+        "Purity"
+       ],
+       [
+        "General",
+        "Prevent a supernatural creature with Might less than (the level of the effect + 10) from crossing a clearly defined circle or affecting those on the other side of the boundary.",
+        "Purity"
+       ],
+       [
+        "General",
+        "Protect a target against all supernatural creatures with Might of (the level of the effect + 10) and their powers.",
+        "Purity"
+       ],
+       [
+        "Level 4",
+        "Bind a supernatural creature to the terms of a contract.",
+        "Invocation"
+       ],
+       [
+        "Level 4",
+        "Create a temporary holy connection to a person or thing within range of this effect.",
+        "Purity"
+       ],
+       [
+        "Level 5",
+        "Compel a supernatural creature within range to manifest in your presence.",
+        "Invocation"
+       ],
+       [
+        "Level 5",
+        "Drive away a non-divine supernatural creature. The creature cannot stand your immediate presence and cannot return for the effect’s duration.",
+        "Purity"
+       ],
+       [
+        "Level 10",
+        "Compel a supernatural creature to reveal the truth, even a demon; you may ask one question, and if you overcome the creature’s resistance it must answer you honestly.",
+        "Invocation"
+       ],
+       [
+        "Level 10",
+        "Open a spiritual portal between you and a supernatural being within range, allowing you to see and hear each other for the duration of the effect.",
+        "Purity"
+       ],
+       [
+        "Level 15",
+        "Compel a supernatural creature to do your bidding; you may give it one command which it must follow exactly for the duration.",
+        "Invocation"
+       ],
+       [
+        "Level 15",
+        "Ward the target against all non-divine supernatural creatures.",
+        "Purity"
+       ],
+       [
+        "Level 20",
+        "Compel a mundane creature to do your bidding, as above.",
+        "Invocation"
+       ],
+       [
+        "Level 25",
+        "Compel a human being to do your bidding, as above. This command must be within the person’s nature, as evidenced by appropriate Personality traits.",
+        "Invocation"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "b-bendicion",
+   "n": "Poder: Blessing",
+   "pags": "49-51",
+   "bloques": [
+    {
+     "h": "Blessing"
+    },
+    {
+     "p": "These effects aid and protect the target from harm by sanctifying it and dedicating it to God’s service. They often have a noticeable effect on the target, perhaps briefly glowing with holy light or ringing with a faint sound. Blessings on a person or an object usually include a concise statement of how God is watching over the subject, and what sort of help He is likely to give. Like any supernatural effect, characters constantly under the influence of a blessing will gain Warping points at the rate of one per year."
+    },
+    {
+     "p": "When designing Blessing effects, Invocation draws supernatural aid; this extends the target’s capabilities and boosts his efforts with otherworldly powers. Meditation inspires and nurtures the target through natural means, speeding healing and heartening his spirit. Tragedies of hubris with Blessing might involve gaining Warping points or Flaws."
+    },
+    {
+     "c": "The LORD shall preserve thee from all evil: he shall preserve thy soul (Invocation, Blessing, General)"
+    },
+    {
+     "f": "R: Touch, D: Sun, T: Ind"
+    },
+    {
+     "p": "This blessing bestows Magic Resistance from the Divine realm, equal to the effect’s level. It has no effect when called at a lower level. This resistance is not cumulative with resistance from other sources, such as the Parma Magica or True Faith."
+    },
+    {
+     "p": "(Base effect, +1 Touch, +2 Sun)"
+    },
+    {
+     "c": "Thou wilt prolong the king’s life: and his years as many generations (Meditation, Blessing, General)"
+    },
+    {
+     "f": "R: Touch, D: Year, T: Ind"
+    },
+    {
+     "p": "The target receives a bonus to all aging rolls that year equal to (the magnitude of the effect – 5); this is a +1 bonus at Level 30, +3 at Level 40, +5 at Level 50, and so on."
+    },
+    {
+     "p": "(Base effect, +1 Touch, +4 Year)"
+    },
+    {
+     "c": "My heart is inditing a good matter: I speak of the things which I have made touching the king: my tongue is the pen of a ready writer (Invocation, Blessing, Level 20)"
+    },
+    {
+     "f": "R: Per, D: Sun, T: Ind"
+    },
+    {
+     "p": "Until the sun passes through the heavens, you are inspired with the creative essence of the Divine. You essentially have the Free Expression Virtue for the duration of the effect."
+    },
+    {
+     "p": "(Base 10, +2 Sun)"
+    },
+    {
+     "caja": "Blessing",
+     "p": [
+      "Isabelle, the beautiful companion from the covenant of Semita Errabunda, has joined a tradition that practices a Presence-based variant of Meditation called Holy Music (see Mythic Christianity, New Abilities). She has also learned the Blessing Power from a kindly hermit. Her new Ability scores are Holy Music 2, Blessing 1.",
+      "Paul, one of the covenant’s grogs, has been badly wounded in battle. Isabelle goes to his side and sings to him to soothe the pain and help him recover. Matt, Isabelle’s player, decides she will try for a +6 recovery bonus, using the Level 2 Blessing guideline “Give a character a +6 bonus to recovery rolls.” At Touch range and Moon duration, this is a Level 10 effect.",
+      "The formula for activating this power is (a simple die + Presence + Holy Music + Blessing + aura bonus), and to use Holy Music she must competently perform a meditative song. She eventually lulls him to sleep (die roll of 3, +4 Presence, Music 1), so she rolls for the effect: she gets an 7 + Presence (+4) + Holy Music (2) + Blessing (1) + aura bonus (0), or 14. She succeeds, and Paul is miraculously blessed with a speedier recovery."
+     ]
+    },
+    {
+     "tabla": {
+      "t": "Blessing Guidelines",
+      "cab": [
+       "Level",
+       "Effect",
+       "Method"
+      ],
+      "filas": [
+       [
+        "General",
+        "Give a person, object, or area Magic Resistance equal to (the level of the effect + 15), which is not cumulative with other forms of resistance.",
+        "Invocation"
+       ],
+       [
+        "General",
+        "Invoke a bonus to all rolls associated with a virtuous task equal to (the magnitude of the effect – 3), +3 maximum.",
+        "Invocation"
+       ],
+       [
+        "General",
+        "Enchant a tool or object so that the next time it is used for a virtuous purpose, it gives the wielder a bonus on the roll equal to (the magnitude of the effect – 3), +3 maximum.",
+        "Invocation"
+       ],
+       [
+        "General",
+        "Temper a Divine aura, with a value equal to half (the magnitude of the effect – 3), +3 maximum.",
+        "Invocation"
+       ],
+       [
+        "General",
+        "Give a character a bonus to Recovery rolls equal to ((the magnitude of the effect + 4) x 3).",
+        "Meditation"
+       ],
+       [
+        "General",
+        "Give a character a bonus to aging rolls equal to the magnitude of the effect; this must be called with Year duration to have any effect.",
+        "Meditation"
+       ],
+       [
+        "Level 1",
+        "Give a character a +3 bonus to Recovery rolls.",
+        "Meditation"
+       ],
+       [
+        "Level 2",
+        "Give a character a +6 bonus to Recovery rolls.",
+        "Meditation"
+       ],
+       [
+        "Level 3",
+        "Give a character a +9 bonus to Recovery rolls.",
+        "Meditation"
+       ],
+       [
+        "Level 4",
+        "Give a character a +12 bonus to Recovery rolls.",
+        "Meditation"
+       ],
+       [
+        "Level 4",
+        "Cause the target to feel a powerful emotion.",
+        "Meditation"
+       ],
+       [
+        "Level 5",
+        "Temporarily increase or decrease a character’s Personality trait by one step, a maximum of +3 or –3.",
+        "Meditation"
+       ],
+       [
+        "Level 10",
+        "Give the target the equivalent of Free Expression or Inspirational for the effect’s duration.",
+        "Invocation"
+       ],
+       [
+        "Level 15",
+        "Transfer a point of Confidence from you to the target.",
+        "Meditation"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "b-maldicion",
+   "n": "Poder: Cursing",
+   "pags": "50-51",
+   "bloques": [
+    {
+     "h": "Cursing"
+    },
+    {
+     "p": "Holy folk are not all passive and kind; they can also bring ruin upon God’s enemies and destroy parts of His creation that they believe offend Him. They can often feel like powers that come from the ancient world, perhaps with a darkening of the sky or a sound of thunder or cracking stone accompanying the results."
+    },
+    {
+     "p": "Invocation brings God’s disfavor, a curse that forces the target to overcome greater adversity to encourage repentance. This typically involves lasting effects that do not have an immediate effect, as they merely remove some of the natural protection that God extends to everyone. Purity destroys a target immediately, causing damage, ruin, and death. In a sense, the holy character banishes the essence of the offending thing with his holiness, making it no more. A tragedy of hubris might affect the holy character instead of the target."
+    },
+    {
+     "c": "As he loved cursing, so let it come unto him: as he delighted not in blessing, so let it be far from him (Invocation, Cursing, General)"
+    },
+    {
+     "f": "R: Voice, D: Sun, T: Ind"
+    },
+    {
+     "p": "This effect causes the target to suffer a penalty equal to half (the effect’s magnitude – 3) to all actions for the duration of the effect. This is a –1 penalty at Level 20, –2 at Level 30, –3 at Level 40, and so on."
+    },
+    {
+     "p": "(Base effect, +2 Voice, +2 Sun)"
+    },
+    {
+     "c": "God shall likewise destroy thee for ever, he shall take thee away, and pluck thee out of thy dwelling place, and root thee out of the land of the living (Purity, Cursing, Level 40)"
+    },
+    {
+     "f": "R: Voice, D: Mom, T: Ind"
+    },
+    {
+     "p": "Your target is instantly stricken dead, with no visible wounds or injury. Beware: unless you are serving God’s justice by punishing one who cannot be redeemed, or defending yourself against a deadly threat, this is a grievous sin. Murder in God’s name never goes unpunished in the hereafter, but there may be consequences in this world as well."
+    },
+    {
+     "p": "(Base 30, +2 Voice)"
+    },
+    {
+     "c": "Let death seize upon them, and let them go down quick into hell: for wickedness is in their dwellings, and among them (Purity, Cursing, Level 85)"
+    },
+    {
+     "f": "R: Sight, D: Mom, T: Bound"
+    },
+    {
+     "p": "Cause utter waste to an area, leveling buildings, trees, and slaying every person within the boundary. Few acts merit this sort of destruction, but it is certainly within the power of those who follow God to call this curse upon His enemies."
+    },
+    {
+     "p": "(Base 30, +3 Sight, +4 Bound, +4 ritual effect)"
+    },
+    {
+     "caja": "Cursing",
+     "p": [
+      "Now in the morning as he returned into the city, he [Jesus] hungered.",
+      "And when he saw a fig tree in the way, he came to it, and found nothing thereon, but leaves only, and said unto it, Let no fruit grow on thee henceforward for ever. And presently the fig tree withered away.",
+      "And when the disciples saw it, they marveled, saying, How soon is the fig tree withered away!",
+      "Jesus answered and said unto them, Verily I say unto you, If ye have faith, and doubt not, ye shall not only do this which is done to the fig tree, but also if ye shall say unto this mountain, Be thou removed, and be thou cast into the sea; it shall be done.",
+      "And all things, whatsoever ye shall ask in prayer, believing, ye shall receive.",
+      "— Matthew, 21:18-22"
+     ]
+    },
+    {
+     "tabla": {
+      "t": "Cursing Guidelines",
+      "cab": [
+       "Level",
+       "Effect",
+       "Method"
+      ],
+      "filas": [
+       [
+        "General",
+        "Reduce a supernatural creature’s Might by (the level of the effect + 10), assuming you overcome its resistance.",
+        "Invocation"
+       ],
+       [
+        "General",
+        "Give a target half (the magnitude of the effect + 3) additional botch dice on all stress rolls.",
+        "Invocation"
+       ],
+       [
+        "General",
+        "Give a target a penalty on all die rolls equal to half (the magnitude of the effect + 1), rounded up.",
+        "Invocation"
+       ],
+       [
+        "General",
+        "Give a target a penalty equal to ((the magnitude of the effect + 3) x 3) on all of his or her Recovery rolls.",
+        "Invocation"
+       ],
+       [
+        "General",
+        "Give a character a penalty to aging rolls equal to (the magnitude of the effect + 5); must be Year duration for any effect.",
+        "Invocation"
+       ],
+       [
+        "Level 4",
+        "Destroy a single non-living object.",
+        "Purity"
+       ],
+       [
+        "Level 5",
+        "Hamper a person without actually injuring him, making him lame or blurring his senses.",
+        "Purity"
+       ],
+       [
+        "Level 5",
+        "Destroy a tree or other sort of living plant.",
+        "Purity"
+       ],
+       [
+        "Level 10",
+        "Inflict a Light wound, causing great pain.",
+        "Purity"
+       ],
+       [
+        "Level 10",
+        "Cause the loss of a Fatigue level.",
+        "Purity"
+       ],
+       [
+        "Level 15",
+        "Inflict a Medium wound, crippling a limb.",
+        "Purity"
+       ],
+       [
+        "Level 15",
+        "Reduce a person’s mental capabilities to those of a young child.",
+        "Purity"
+       ],
+       [
+        "Level 20",
+        "Inflict a Heavy wound, destroying a major sense such as sight or hearing.",
+        "Purity"
+       ],
+       [
+        "Level 20",
+        "Give a person or animal a major disease.",
+        "Purity"
+       ],
+       [
+        "Level 30",
+        "Strike a person or animal instantly dead.",
+        "Purity"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "b-intervencion",
+   "n": "Poder: Intervention",
+   "pags": "51-53",
+   "bloques": [
+    {
+     "h": "Intervention"
+    },
+    {
+     "p": "These effects are associated with changes to nature that can be either disturbing or inspiring. In most cases, they are intended to frighten away those who would defile God’s temples, or act as conduits for holy information from above. Most unexplained phenomena and miraculous happenings associated with the divine fall into this category. Intervention is how God works His will in the physical world directly, and while characters can control these effects to some degree, there is always an element of the unknown involved in their use. It is a potent and mysterious Power."
+    },
+    {
+     "p": "Through Meditation, the holy character can see the strange shapes of the spiritual world through the curtain that binds him to reality, and can cause these portentous apparitions to become visible to others. Likewise, via Purity, a holy character can draw the essence of God into his own body or another’s, changing and perfecting it according to His will. Both Methods leave a mark of some sort upon the character and others who observe the effect, forever transforming them through the experience. Tragedies of hubris might cause frightening visions, madness, or unwanted attention from supernatural beings."
+    },
+    {
+     "c": "Man is like to vanity: his days are as a shadow that passeth away (Meditation, Intervention, Level 20)"
+    },
+    {
+     "f": "R: Voice, D: Conc, T: Ind"
+    },
+    {
+     "p": "You create the appearance of a human being that lasts for as long as you concentrate. It has a voice but no substance, and cannot travel in a realistic fashion from where it is summoned, though you can move it within range if you wish. It may behave in unexpected ways, as it is not completely under your control."
+    },
+    {
+     "p": "(Base 4, +2 Voice, +1 Conc, +1 additional sense)"
+    },
+    {
+     "c": "That he should still live for ever, and not see corruption (Meditation, Intervention, Level 25)"
+    },
+    {
+     "f": "R: Per, D: Conc, T: Vision"
+    },
+    {
+     "p": "You can perceive the stain of sin upon human beings, twisting and deforming them to your sight in a manner appropriate to their transgressions. For example, a glutton might appear distended and obese, a murderer’s hands would drip blood, and a liar’s tongue would seem forked. This may allow you to recognize demons masquerading as angels, for true angels are without sin."
+    },
+    {
+     "p": "(Base 4, +1 Conc, +4 Vision)"
+    },
+    {
+     "c": "Have mercy upon me, O LORD for I am weak: O LORD, heal me; for my bones are vexed (Purity, Intervention, Level 50)"
+    },
+    {
+     "f": "R: Touch, D: Mom, T: Ind"
+    },
+    {
+     "p": "This miracle heals the target of a Heavy Wound, instantly mending the body where it has been damaged or broken."
+    },
+    {
+     "p": "(Base 45, +1 Touch)"
+    },
+    {
+     "caja": "Intervention",
+     "p": [
+      "[Patrick] preached throughout Ireland but with very meager results, so he besought the Lord to show some sign that would terrify the people and move them to repentance. He then did as the Lord commanded him, and in a certain place he drew a circle with a stick; and behold, the earth opened within the circle and a very deep, wide pit appeared. Then it was revealed to blessed Patrick that this was the place of Purgatory; that anyone who wished to go down into it would have no other penance to do and would endure no other purgatory for his sins; but that most would not come back from there, and that those who did come back would have had to stay below from one morning to the next. There were indeed many who went down into the pit and did not come out.",
+      "— Jacobus de Voragine, The Golden Legend"
+     ]
+    },
+    {
+     "tabla": {
+      "t": "Intervention Guidelines",
+      "cab": [
+       "Level",
+       "Effect",
+       "Method"
+      ],
+      "filas": [
+       [
+        "General",
+        "Causes active supernatural effects less than or equal to (this effect’s level + 25) to become apparent to one of your senses, for example as a vision or an odor; the image’s properties indicate the realm with which it is associated and give some idea of its function.",
+        "Meditation"
+       ],
+       [
+        "Level 1",
+        "Prevent a corpse from decaying.",
+        "Purity"
+       ],
+       [
+        "Level 3",
+        "Perceive the boundaries of a regio, and if the target is Vision, how to enter or leave it.",
+        "Meditation"
+       ],
+       [
+        "Level 4",
+        "Perceive the evil in a target by the appearance of its image; the more deformed and evil-looking it becomes to your sight, the more tainted it is.",
+        "Meditation"
+       ],
+       [
+        "Level 4",
+        "Create an image or change an existing image, and cause it to move and behave as you direct it. This is usually alien and unnatural, even frightening; examples include animating a statue or causing an image of an angel to appear. Each sense beyond the first adds one magnitude to this effect.",
+        "Meditation"
+       ],
+       [
+        "Level 5",
+        "Translate the sound of unfamiliar words into a language with which you are fluent; everyone involved in the effect understands the words in a slightly different way.",
+        "Meditation"
+       ],
+       [
+        "Level 5",
+        "Transform nonliving material into something of similar shape and substance.",
+        "Purity"
+       ],
+       [
+        "Level 10",
+        "Permanently mend a non-living object, sealing rips and tears and reattaching separated parts, though missing pieces are not restored.",
+        "Purity"
+       ],
+       [
+        "Level 10",
+        "Permanently change a single nonliving thing into several objects of the same size, shape, and material.",
+        "Purity"
+       ],
+       [
+        "Level 15",
+        "Read meaning into unfamiliar writing; you see the symbols as an alphabet you know, with some semblance of the original meaning, though the effect may include divine messages and censor profane or evil thoughts.",
+        "Meditation"
+       ],
+       [
+        "Level 20",
+        "Harry the target with visible and unsettling images appropriate to its sins: bloody wounds, harassing locusts, darkened skies, or rivers turned to blood.",
+        "Meditation"
+       ],
+       [
+        "Level 20",
+        "Transform a living target into something of similar shape and substance.",
+        "Purity"
+       ],
+       [
+        "Level 25",
+        "Cause a sign of God’s will regarding the target to manifest; this might be subtle, such as a dove flying overhead, or overt, such as an angel that commands that a task be performed.",
+        "Meditation"
+       ],
+       [
+        "Level 30",
+        "Transform living material into nonliving material or vice-versa, such as turning a person to stone or a statue into an animal; such creatures do not have the ability to reason or act on experience, but instead are docile or follow divine instruction.",
+        "Purity"
+       ],
+       [
+        "Level 30",
+        "Mend a living person or animal, permanently reattaching separated limbs or restoring lost senses.",
+        "Purity"
+       ],
+       [
+        "Level 35",
+        "Create a temporary and one-way entrance into Purgatory, like a divine regio; those who enter usually seek to gain information that has passed from the physical world, but must properly atone for their earthly sins to leave.",
+        "Purity"
+       ],
+       [
+        "Level 35",
+        "Permanently heal a Light Wound.",
+        "Purity"
+       ],
+       [
+        "Level 40",
+        "Permanently heal a Medium Wound.",
+        "Purity"
+       ],
+       [
+        "Level 45",
+        "Permanently heal a Heavy Wound.",
+        "Purity"
+       ],
+       [
+        "Level 50",
+        "Create a terrestrial regio at level 1. Adding five levels increases the level by one, or adds an extra layer. A character who creates a regio is able to enter and leave it as though he were a native inhabitant of the regio.",
+        "Purity"
+       ],
+       [
+        "Level 50",
+        "Permanently heal an Incapacitating Wound.",
+        "Purity"
+       ],
+       [
+        "Level 55",
+        "Permanently heal all wounds.",
+        "Purity"
+       ],
+       [
+        "Level 60",
+        "Create a Celestial regio at level 1.",
+        "Purity"
+       ],
+       [
+        "Level 70",
+        "Return the dead to life with all memories and personality seemingly restored, so long as their spirits are willing and their bodies have not decayed — targets return with a Warping point for each dawn and each dusk that has passed since death, and subsequently gain another Warping point each year they continue living. They will not remember anything about the afterlife, though they may remember being ghosts.",
+        "Purity"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "b-trascendencia",
+   "n": "Poder: Transcendence",
+   "pags": "53-54",
+   "bloques": [
+    {
+     "h": "Transcendence"
+    },
+    {
+     "p": "Transcendence brings about spiritual changes to the mind and body, and these changes often result in physical changes as well. The holy character travels in spirit to another place, one that is beyond human experience, and what he does there often affects the part of him that is left behind. It is a way to escape the boundaries of this world and become closer to God, but those who depart in this way may appear to be dead or comatose until they return, and usually have no memories of what they saw or experienced while away. This is similar to Divine Ascent (see Divine Warping, below), and characters who spend too much time in a transcendent state may receive Warping points and need to check for other effects."
+    },
+    {
+     "p": "Meditation is transcendence of the body, allowing the character to leave his physical shell and travel to other places, overcome Fatigue, and feel no pain. Transcendence of the body requires Purity, allowing the holy character to strengthen his body and spirit by tapping into the other world. Characters who suffer a tragedy of hubris with Transcendence may become trapped in the spiritual world, or their bodies and minds might be affected, causing premature aging, wounds, or lost memories."
+    },
+    {
+     "c": "For they intended evil against thee: they imagined a mischievous device, which they are not able to perform (Meditation, Transcendence, General)"
+    },
+    {
+     "f": "R: Per, D: Conc, T: Ind"
+    },
+    {
+     "p": "For as long as you concentrate, you cannot be the target of supernatural effects of less than the level of this miracle. Spells that would affect you directly simply do nothing, as if they were cast on a target that is not there. This is not Magic Resistance; a magically created stone that is thrown at you can still hit you, for example. Once they realize how you are protected, your enemies may begin to aim their spells and powers (Ars Magica 5th Edition, page 86), which easily overcomes this effect."
+    },
+    {
+     "p": "(Base effect, +1 Conc)"
+    },
+    {
+     "c": "Surely every man walketh in a vain shew: surely they are disquieted in vain: he heapeth up riches, and knoweth not who shall gather them (Meditation, Transcendence, Level 30)"
+    },
+    {
+     "f": "R: Per, D: Conc, T: Ind"
+    },
+    {
+     "p": "You may push yourself through non-living physical obstacles for the duration of the effect, as if wading through mud. This does not cause you to sink into the floor or fall through bridges or the like, as natural buoyancy causes you to float on solid objects like wood on water, though you can still dive down through them if you wish."
+    },
+    {
+     "p": "(Base 25, +1 Conc)"
+    },
+    {
+     "c": "Behold, he that keepeth Israel shall neither slumber nor sleep (Purity, Transcendence, Level 50)"
+    },
+    {
+     "f": "R: Per, D: Year, T: Ind"
+    },
+    {
+     "p": "This miraculous effect allows you to go an entire year without needing sleep. This effectively gives you two additional seasons of study, though each is spread over two other seasons and thus the experience you gain must be spent on things that you can do while engaged in other activities, such as Practice or Adventure. You can also hurry a seasonal activity by devoting all your focus to it, finishing it in two months instead of three."
+    },
+    {
+     "p": "(Base 30, +4 Year)"
+    },
+    {
+     "caja": "Transcendence",
+     "p": [
+      "One day [Hasan of Basra] saw Rabi‘a [al-‘Adawiyya] when she was near a lake. Throwing his prayer rug on the surface of the water, he called, “Rabi‘a, come! Let us pray two rak‘as here!”",
+      "“Hasan,” Rabi‘a replied, “when you are showing off your spiritual goods in this worldly market, it should be things that your fellow-men are incapable of displaying.”",
+      "And she flung her prayer rug into the air and flew up on it.",
+      "“Come up here, Hasan, where people can see us!” she cried.",
+      "Hasan, who had not attained that station, said nothing. Rabi‘a sought to console him.",
+      "“Hasan,” she said, “what you did fishes also do, and what I did flies also do. The real business is outside both these tricks. One must apply one’s self to the real business.”",
+      "— Farid al-Din ‘Attar (d. c. 1230), Stories of Holy Men"
+     ]
+    },
+    {
+     "tabla": {
+      "t": "Transcendence Guidelines",
+      "cab": [
+       "Level",
+       "Effect",
+       "Method"
+      ],
+      "filas": [
+       [
+        "General",
+        "You cannot be targeted by spells or powers less than (the level of this effect + 5).",
+        "Meditation"
+       ],
+       [
+        "General",
+        "Make the body more resistant to damage, increasing Soak by (the magnitude of the effect + 3).",
+        "Purity"
+       ],
+       [
+        "Level 2",
+        "See clearly through a particular type of material, such as water, stone, or mist.",
+        "Meditation"
+       ],
+       [
+        "Level 4",
+        "Take no damage from a single material, such as wood or metal.",
+        "Meditation"
+       ],
+       [
+        "Level 5",
+        "Perceive events in another location that is in range of the effect, basically projecting yourself out of your body.",
+        "Meditation"
+       ],
+       [
+        "Level 5",
+        "Walk upon the surface of water as if it were solid.",
+        "Meditation"
+       ],
+       [
+        "Level 10",
+        "Ignore all Fatigue penalties.",
+        "Purity"
+       ],
+       [
+        "Level 10",
+        "Ignore all wound penalties.",
+        "Purity"
+       ],
+       [
+        "Level 10",
+        "Survive without food, water, air, or shelter.",
+        "Meditation"
+       ],
+       [
+        "Level 10",
+        "Postpone a minor aging crisis.",
+        "Purity"
+       ],
+       [
+        "Level 15",
+        "Read another’s thoughts as if they were written in a book. It may take you some time to comprehend the entire text and discover information you seek.",
+        "Meditation"
+       ],
+       [
+        "Level 15",
+        "Float in the air, moving through it in any direction at will.",
+        "Meditation"
+       ],
+       [
+        "Level 15",
+        "Postpone a serious aging crisis.",
+        "Purity"
+       ],
+       [
+        "Level 20",
+        "Mentally communicate with someone you know well or have a holy connection to, as if both of you are speaking in each others’ thoughts for as long as you concentrate.",
+        "Meditation"
+       ],
+       [
+        "Level 20",
+        "Postpone a major aging crisis.",
+        "Purity"
+       ],
+       [
+        "Level 25",
+        "Pass smoothly through solid matter as if it were liquid.",
+        "Meditation"
+       ],
+       [
+        "Level 25",
+        "Restore a Fatigue level.",
+        "Purity"
+       ],
+       [
+        "Level 25",
+        "Postpone a critical aging crisis.",
+        "Purity"
+       ],
+       [
+        "Level 30",
+        "Permanently restore a mind that has been damaged or tampered with.",
+        "Purity"
+       ],
+       [
+        "Level 30",
+        "Become immune to all forms of physical damage.",
+        "Meditation"
+       ],
+       [
+        "Level 30",
+        "Go without sleep, remaining awake for the duration of the effect.",
+        "Purity"
+       ],
+       [
+        "Level 30",
+        "Purge the body of all poisons, diseases, or other malign influences, restoring it to an entirely natural state.",
+        "Purity"
+       ],
+       [
+        "Level 30",
+        "Postpone a terminal aging crisis.",
+        "Purity"
+       ],
+       [
+        "Level 35",
+        "Resolve a minor aging crisis.",
+        "Purity"
+       ],
+       [
+        "Level 40",
+        "Travel to any place within range in the blink of an eye.",
+        "Meditation"
+       ],
+       [
+        "Level 40",
+        "Resolve a serious aging crisis.",
+        "Purity"
+       ],
+       [
+        "Level 45",
+        "Resolve a major aging crisis.",
+        "Purity"
+       ],
+       [
+        "Level 50",
+        "Resolve a critical aging crisis.",
+        "Purity"
+       ],
+       [
+        "Level 55",
+        "Resolve a terminal aging crisis.",
+        "Purity"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "b-comprension",
+   "n": "Poder: Understanding",
+   "pags": "54-55",
+   "bloques": [
+    {
+     "h": "Understanding"
+    },
+    {
+     "p": "Characters with Understanding can learn hidden information, often about the future or the Divine Will. This information will often be difficult to understand, include additional misleading information, and will not always take into account sinful or mundane possibilities. This is because while this Power gives unique insight into God’s Will and the future, it is impossible for the mortal mind to comprehend things the way that God sees them. The more you explore a subject with your holy Understanding, the less focused the information will become; and revisiting the same questions will bring more confusion than wisdom. God’s ways are not ours, and we cannot ever fully grasp His designs. Thus, reckless glimpses into His plan can break and even destroy the fragile human mind."
+    },
+    {
+     "p": "Meditation is the only Method that allows this sort of prophetic knowledge. Mistakes that lead to tragedies of hubris with Understanding usually involve false, harmful or even abusive information. You might perceive events that never happened, revisit scarring and painful memories, or learn dangerous secrets that you did not wish to know."
+    },
+    {
+     "c": "Teach me thy way, O LORD, and lead me in a plain path, because of mine enemies (Meditation, Understanding, Level 15)"
+    },
+    {
+     "f": "R: Per, D: Mom, T: Ind"
+    },
+    {
+     "p": "You receive an inspirational vision that highlights information of which you are aware but have perhaps overlooked, in the manner of the Common Sense Virtue. In a dream emphasizing events in your past, the storyguide tells you something you already know that is applicable to your current situation."
+    },
+    {
+     "p": "(Base 15)"
+    },
+    {
+     "c": "Thou shalt guide me with thy counsel, and afterward receive me to glory (Meditation, Understanding, Level 20)"
+    },
+    {
+     "f": "R: Per, D: Mom, T: Ind"
+    },
+    {
+     "p": "You receive a holy vision that advises you what you should do in your current situation to more closely follow God’s purpose. The storyguide describes this to you, designing it to be cryptic and full of symbolism, so that it may not be easily understood. There should be some sort of useful clue to be gleaned from the vision if you interpret it correctly."
+    },
+    {
+     "p": "(Base 20)"
+    },
+    {
+     "c": "I delight to do thy will, O my God; yea, thy law is within my heart (Meditation, Understanding, Level 35)"
+    },
+    {
+     "f": "R: Per, D: Mom, T: Ind"
+    },
+    {
+     "p": "This effect reveals to you if it is God’s will that you pursue a particular course of action: protecting a synagogue, for example, or chasing after a criminal. If it is, then for as long as you are engaged in that activity, you cannot botch a stress roll. Treat all 0s on stress dice as 0, but do not roll botch dice."
+    },
+    {
+     "p": "(Base 35)"
+    },
+    {
+     "caja": "Understanding",
+     "p": [
+      "The woman said to [the shaykh, Muhammad al-Basri], “O my master, thou wert one of the witnesses in the certificate of my marriage. I have now lost the certificate specifying my dowry. I ask thee to favor me by coming to the tribunal and testifying in my favor.” The shaykh replied, “I shall not do so unless thou bringest me first some sweets.” [...] She went out and then returned pulling out from her pocket underneath her wrapper a piece of paper in which were wrapped some dry sweets. [...] He took the paper and opened it, throwing away the sweets, one piece after the other, until the paper was empty. Then he examined the paper and lo, it was itself the dowry certificate of the woman.",
+      "Usama ibn Munqidh (d. 1188), The Book of Learning by Example"
+     ]
+    },
+    {
+     "tabla": {
+      "t": "Understanding Guidelines",
+      "cab": [
+       "Level",
+       "Effect",
+       "Method"
+      ],
+      "filas": [
+       [
+        "General",
+        "Reduce the number of botch dice you must roll by the magnitude of this effect, by predicting the best possible time and circumstances to perform virtuous actions.",
+        "Meditation"
+       ],
+       [
+        "Level 5",
+        "Enhance details of a memory of an event in the last day, so that you can more easily remember it.",
+        "Meditation"
+       ],
+       [
+        "Level 10",
+        "Receive a vision summarizing your current situation, perhaps depicting conflicting emotions, powerful influences, or a dominant theme.",
+        "Meditation"
+       ],
+       [
+        "Level 10",
+        "Enhance details of a memory of an event in the last year, so that you can more easily remember it.",
+        "Meditation"
+       ],
+       [
+        "Level 15",
+        "Receive a vision giving you simple advice on your current situation, much as if you possessed the Common Sense Virtue.",
+        "Meditation"
+       ],
+       [
+        "Level 15",
+        "Revisit an enhanced memory to search for significant details that you may have overlooked.",
+        "Meditation"
+       ],
+       [
+        "Level 20",
+        "Receive a vision giving cryptic advice on your current situation, based on what God says is best for you.",
+        "Meditation"
+       ],
+       [
+        "Level 25",
+        "Receive a vision that addresses a specific question about your situation.",
+        "Meditation"
+       ],
+       [
+        "Level 30",
+        "Predict the most likely outcome of your current situation based on a particular action, summarized by a single word or concept, like “ruin,” “justice,” or “good fortune.”",
+        "Meditation"
+       ],
+       [
+        "Level 35",
+        "Receive a prophetic vision concerning future events.",
+        "Meditation"
+       ],
+       [
+        "Level 35",
+        "Learn if it is God’s Will that you perform a particular action.",
+        "Meditation"
+       ],
+       [
+        "Level 40",
+        "Receive a vision addressing a question that does not apply to your current situation, but rather more general circumstances.",
+        "Meditation"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "b-maravillas",
+   "n": "Poder: Wonders (inicio)",
+   "pags": "55",
+   "bloques": [
+    {
+     "h": "Wonders"
+    },
+    {
+     "p": "Those who ask properly will receive God’s gifts, for God provides for the faithful in need. God also summons storms, fire, winds, and other powerful natural forces. These wonders are created at the holy character’s command, and even controlled by him to some extent, although God always keeps His hand upon His miracles. Such things may appear at times to listen to another voice, and act in ways that the holy character does not anticipate."
+    },
+    {
+     "p": "These effects use Invocation to conjure and command divine forces by their name and purpose. When a character suffers a tragedy of hubris with Wonders, he might create unwanted items, such as rotten food, vermin, or mud. Or, the effect might still happen, but manifest completely out of his control."
+    },
+    {
+     "caja": "Wonders",
+     "p": [
+      "Moratamis of Guernicus, a maga at Semita Errabunda, witnesses a miracle of Wonders: Samein Guernicus, another member of her House, is a Zoroastrian holy magus (see Holy Magic, later in this chapter, and Mythic Islam, Zoroastrians). She does not know what this is, as she only knows his reputation as a hedge wizard, but she is intrigued and a little troubled when she sees him destroy what appears to be an evil spirit at Tribunal.",
+      "The ghostly figure had appeared in the chamber where the magi were meeting and had begun harassing them with insults and derision, when Samein stood and uttered a loud prayer in what sounded like Arabic. Almost immediately, a great light filled the room. The shade seemed to catch fire, burning with white flames, and though it tried to shield itself from the glare, it was soon reduced to ashes and faded from sight. In the silence that followed, Samein quietly announced that the creature would not trouble them again.",
+      "Later, Moratamis speaks privately with Samein, and he tells her some of the details of his magic’s capabilities. He is frank and forthright about his strange beliefs and powers, and soon inspires her curiosity. He in turn senses that she might have the will and wisdom necessary to join his ancient tradition. She agrees to meet with him after Tribunal to learn more about his faith and his magic, though she makes no promises about converting."
+     ]
+    }
+   ]
+  }
+ ]
+}

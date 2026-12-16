@@ -53,6 +53,7 @@ const abreTremere = k => conCasa('Tremere', import('./saga/tremere.js').then(m =
    to its history there (conCasa) */
 /* the House Flambeau chapter of «Casas de Hermes: Societates» (saga/flambeau.js): a page too, #flambeau (#flambeau--<topic>), reached from the Order page */
 const abreReinoInfernal = k => import('./saga/reino-infernal.js').then(m => m.viewReinoInfernal(k));
+const abreReinoDivino = k => import('./saga/reino-divino.js').then(m => m.viewReinoDivino(k));
 const abreArtAcademe = k => import('./saga/art-academe.js').then(m => m.viewArtAcademe(k));
 const abreLordsOfMen = k => import('./saga/lords-of-men.js').then(m => m.viewLordsOfMen(k));
 const abreReinoMagico = k => import('./saga/reino-magico.js').then(m => m.viewReinoMagico(k));
@@ -82,6 +83,9 @@ function reinoMagicoLi() {
 function reinoInfernalLi() {
   return h('li', null, h('a', { class: 't-doc', href: '#reino-infernal', html: ESTRELLA + '<span>El Reino Infernal</span>' }));
 }
+function reinoDivinoLi() {
+  return h('li', null, h('a', { class: 't-doc', href: '#reino-divino', html: ESTRELLA + '<span>El Reino Divino</span>' }));
+}
 function artAcademeLi() {
   return h('li', null, h('a', { class: 't-doc', href: '#art-academe', html: ESTRELLA + '<span>Arte y Academia</span>' }));
 }
@@ -109,7 +113,7 @@ function renderTree() {
         const aids = !trail.length && n.f === 'Ayudas de juego', esGuia = c => c.d && /^Guía/.test(DOCS[c.d].title);
         const dentro = ul((n.children || []).filter(c => !aids || !esGuia(c)), trail.concat(n.f));
         if (aids) dentro.insertBefore(foldLi('t:' + key + '/Guías', folderLabel('Guías'), ul(n.children.filter(esGuia), trail.concat(n.f, 'Guías'))), dentro.firstChild);
-        if (!trail.length && n.f === 'Ayudas de juego') { dentro.appendChild(bestiarioLi()); dentro.appendChild(noHermeticaLi()); dentro.appendChild(ordenLi()); dentro.appendChild(reinoMagicoLi()); dentro.appendChild(lordsOfMenLi()); dentro.appendChild(artAcademeLi()); dentro.appendChild(reinoInfernalLi()); }
+        if (!trail.length && n.f === 'Ayudas de juego') { dentro.appendChild(bestiarioLi()); dentro.appendChild(noHermeticaLi()); dentro.appendChild(ordenLi()); dentro.appendChild(reinoMagicoLi()); dentro.appendChild(lordsOfMenLi()); dentro.appendChild(artAcademeLi()); dentro.appendChild(reinoInfernalLi()); dentro.appendChild(reinoDivinoLi()); }
         u.appendChild(foldLi('t:' + key, folderLabel(n.f), dentro));
       }
     });
@@ -118,4 +122,4 @@ function renderTree() {
   root.appendChild(ul(DATA.tree.filter(n => !n.saga), []));
 }
 
-export { abreReinoInfernal, abreArtAcademe, abreLordsOfMen, abreReinoMagico, abreBestiario, abreBonisagus, abreCronologia, abreFlambeau, abreMisterios, abreBjornaer, abreCriamon, abreMerinita, abreVerditius, abreJerbiton, abreTytalus, abreExMiscellanea, abreAgencias, abreNoHermetica, abreOrden, abreGuernicus, abreMercere, abreTremere, abreTradiciones, abreMagiaProvenza, foldLi, folderLabel, PATH, renderTree };
+export { abreReinoDivino, abreReinoInfernal, abreArtAcademe, abreLordsOfMen, abreReinoMagico, abreBestiario, abreBonisagus, abreCronologia, abreFlambeau, abreMisterios, abreBjornaer, abreCriamon, abreMerinita, abreVerditius, abreJerbiton, abreTytalus, abreExMiscellanea, abreAgencias, abreNoHermetica, abreOrden, abreGuernicus, abreMercere, abreTremere, abreTradiciones, abreMagiaProvenza, foldLi, folderLabel, PATH, renderTree };

@@ -113,12 +113,12 @@
   ["Fórmulas", "si", "Las 20 fórmulas de reglas del libro, en la pestaña «Fórmulas» del máster.", "#master--formulas"]
  ]},
  {"ab": "RoP:D", "nota": "Solo hay PDF en inglés, sin marcadores.", "caps": [
-  ["1. El reino divino", "no", "Falta."],
-  ["2. Cielo y tierra", "parcial", "Crear un ángel (coros, poderes), sus fichas en el Bestiario y las auras divinas en la referencia de auras. Falta: el resto.", "#bestiario--divino"],
-  ["3. Bendecidos por Dios", "parcial", "Sus Virtudes y Defectos (63) están en el compendio, sin texto."],
-  ["4. Cristianismo mítico", "no", "Falta."],
-  ["5. Islam mítico", "no", "Falta."],
-  ["6. Judaísmo mítico", "no", "Falta."],
+  ["1. El reino divino", "si", "El texto del libro y su introducción, en «El Reino Divino».", "#reino-divino--a-intro"],
+  ["2. Cielo y tierra", "si", "Auras y regiones divinas, ángeles y coros, con calculadoras, en «El Reino Divino»; las fichas, en el Bestiario.", "#reino-divino--a-aura-div"],
+  ["3. Bendecidos por Dios", "si", "Virtudes y Defectos (con texto en el compendio), reliquias, métodos y poderes, Fe verdadera, deformación y magia santa, en «El Reino Divino».", "#reino-divino--b-virtudes"],
+  ["4. Cristianismo mítico", "si", "Cristianismo mítico, santos y Ars Notoria, en «El Reino Divino».", "#reino-divino--d-intro"],
+  ["5. Islam mítico", "si", "Islam mítico, en «El Reino Divino».", "#reino-divino--e-origenes"],
+  ["6. Judaísmo mítico", "si", "Judaísmo mítico y misticismo, en «El Reino Divino».", "#reino-divino--f-historia"],
   ["Fórmulas", "si", "Las 20 fórmulas de reglas del libro, en la pestaña «Fórmulas» del máster.", "#master--formulas"]
  ]},
  {"ab": "HMRE", "nota": "El PDF en castellano no tiene marcadores: los capítulos son los de la edición en inglés. Sus tradiciones van en «Magia no hermética».", "caps": [
