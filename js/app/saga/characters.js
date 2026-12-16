@@ -158,7 +158,9 @@ function viewPj(id, tab) {
   const fa = formaActiva(pj);
   if (fa) meta.appendChild(h('span', { class: 'badge-cur forma-on', text: 'En forma de ' + fa.n.toLowerCase() }));
   hi.appendChild(meta);
-  if (pj.concepto) hi.appendChild(h('p', { class: 'doc-blurb', text: pj.concepto }));
+  // the description and, on its right, the personality (narrow screens: one under the other)
+  const persHead = sheetPers(pj);
+  if (pj.concepto || persHead) hi.appendChild(h('div', { class: 'pj-desc' + (persHead ? ' con-pers' : '') }, [pj.concepto ? h('p', { class: 'doc-blurb', text: pj.concepto }) : h('div'), persHead].filter(Boolean)));
   const acts = [botonGaleria()];
   // a game in course (saga/partidas.js → saga/estado.enCurso): what the master shows on the screen, in its own window
   if (S.estado && S.estado.enCurso && S.estado.enCurso.par) acts.push(h('a', { class: 'btn', href: '#presentacion', target: '_blank', rel: 'opener', title: 'La pantalla de la partida «' + (S.estado.enCurso.n || '') + '»: lo que el máster muestra', text: 'Ver la presentación' }));
@@ -318,8 +320,7 @@ function pjFicha(content, pj, c, id) {
   rail.appendChild(sheetHurt(pj, id));
   const efs = panelEfectos(pj, id);
   if (efs) rail.appendChild(efs);
-  const pers = sheetPers(pj);
-  if (pers) rail.appendChild(pers);
+  // the personality is in the header, beside the description (viewPj)
   if (String(pj.cicatrices || '').trim()) rail.appendChild(h('section', { class: 'sh-sec s-cic', 'aria-label': 'Cicatrices del Crepúsculo' }, [shHead('sh-cic', 'Cicatrices del Crepúsculo'), h('p', { text: String(pj.cicatrices).trim() })]));
   rail.appendChild(sheetVd(pj, id));
   if (fa) main.appendChild(formaBlock(pj, c, fa));
