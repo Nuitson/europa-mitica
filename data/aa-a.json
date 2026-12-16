@@ -1,0 +1,1316 @@
+{
+ "fuente": "«Art & Academe» (Atlas Games, 2008; © Trident, Inc. d/b/a Atlas Games)",
+ "sec": [
+  {
+   "id": "a-intro",
+   "n": "Introducción: el libro",
+   "pags": "6",
+   "bloques": [
+    {
+     "h": "Chapter One: Introduction"
+    },
+    {
+     "p": "Welcome to Art & Academe, a supplement for the Ars Magica Fifth Edition role-playing game. Art & Academe details the intellectual and artistic environment of early thirteenth century Mythic Europe. With this book, players will be able to include academic and artistic characters in their saga, and reap the benefits of those characters’ intellectual and creative activities. Here you will find detailed descriptions of the educational system of the academic class and the subjects covered. Additional rules will allow the characters of your saga access to the current philosophical and academic learning of the time."
+    },
+    {
+     "p": "Art & Academe offers a wide range of suggestions for companion characters: schoolmen, professional healers, artists, and performers. These characters are similar to magi characters, in that there are things for them to do in any individual session (adventure), and meaningful ways to develop them over time (long-term advancement). But Art & Academe is not aimed exclusively at companions; many of the systems of philosophy, medicine, and art can be applicable to the magus himself, providing a player with additional interests and pursuits for her magus character."
+    },
+    {
+     "p": "This book begins with an intellectual history, covering the basic tenets of medieval philosophy and providing a “Who’s Who” of medieval philosophers. Rather than detail every important medieval thinker, it aims at explaining the concepts relevant to the academic philosophers of 1220."
+    },
+    {
+     "p": "Next is a detailed view of Artes Liberales, the seven liberal arts that form the established basis of medieval education. Artes Liberales is the foundation for further scholarly endeavors, including philosophy and medicine. The medieval philosophy chapter describes reality as perceived and explained by the most learned men of the time. The chapter on medicine describes the human body, its health and illnesses. Diseases are explained, as are their cures, and different types of bodily damage are assessed. Art & Academe then details a system of experimental philosophy, a type of “natural” magic that produces wondrous effects produced solely through the intrinsic power of the individual subject, and not by any arcane or magical force."
+    },
+    {
+     "p": "All of these academic sciences are learned at school, and medieval educational institutions are detailed in Chapters Six and Seven. Most educated characters will come from these institutions, including the ubiquitous parish school, the secluded monastic school, and the renowned cathedral schools. Muslim and Jewish schools are presented for non-Christian scholar characters. The acme of learning institutions in the thirteen century is the university, and Art & Academe explains the culture and life of medieval schoolmen. All of the existing universities in Mythic Europe are detailed, with specifics to allow characters to fully interact with the university. Suggestions are provided for creating a saga centered on the largest universities. Rules are given for the formal debates of scholars, which will allow your characters to participate in this verbal sparring."
+    },
+    {
+     "p": "Last but not least is a description of medieval artists — masters of the plastic and performance arts — and rules to determine the aesthetic qualities of their artwork. Rules are included to track their rise to fame, wealth, and power. The life of an artist character can be a glorious adventure, as he gallivants around Mythic Europe looking for clients and places to display his artwork. He is interested in his fellows, and will seek out their artwork to improve his own. And as he rises in prominence he attracts the attention of the mystical entities of Mythic Europe, otherworldly creatures that appreciate the artist’s handiwork as much as the throngs of mundane spectators do. Here you will find the “maestro,” a Mythic Companion who can include doses of magical power in his artistic creations."
+    },
+    {
+     "p": "The appendices feature a “Who’s Who” listing of the philosophers who are most important to the thirteenth century, with their most influential works and a brief summary of their philosophic arguments. Also included is a glossary of terms, intended to serve as a foothold in understanding the circuitous paths of medieval intellectuals and their educational institutions."
+    },
+    {
+     "p": "The authors have taken pains to ensure that this book is based on accurate historical facts that are not anachronistic for the time period. However, these facts are merely a springboard for the authors’ imaginations, in hopes of delivering a supplement that is flavorful and full of ideas for your saga. Many complicated academic subjects have been pared down to their essential idea and simply glossed over, so that emphasis can be placed on the mythic aspects of the subjects. History as a whole has been skimmed at best, to provide a foundation for your game rather than a historical treatment of any one academic subject."
+    }
+   ]
+  },
+  {
+   "id": "a-fondo",
+   "n": "Trasfondo intelectual: Platón, Aristóteles y el neoplatonismo",
+   "pags": "6-8",
+   "bloques": [
+    {
+     "h": "Intellectual Background"
+    },
+    {
+     "p": "Thirteenth-century scholastic thought is based in antiquity. Considered as a whole, medieval philosophy — which in its widest definition includes all academic knowledge and branches of learning — begins with the Greek philosopher Plato. Unlike his contemporaries, Plato persistently followed a set philosophical framework to form his theories, reaching conclusions through logical arguments based on premises gained from experience, thought, and observation. Most Greek philosophers discussed aspects of life and self-awareness. They discussed virtue, for example, as a desirable goal and determined ways for a man to become virtuous. Plato stated that Virtue in itself is a thing; a non-corporeal, external entity that exists outside our reality. According to Plato, for a thing to be true, it must exist, or “be.” Its existence must be eternal, without beginning or end, universal, always the same and not changing, and known through the mind, existing outside the physical senses. Thus, before determining if a man is virtuous, one must know what true Virtue really is."
+    },
+    {
+     "p": "Plato called these external truths forms or ideas, and the entire collection of these forms are referred to as his universals. Of all the universals, the highest form is the form of Good. Plato described the form of Good as the guiding principle for all the forms, setting up a three-tiered theory of reality. The form of Good creates and defines all the other universals, known collectively as the Intellect, because they are perceived through reason, and all the universals together create reality, which Plato calls the Soul, since reality is perceived through the senses. This tripartite theory of Good \\ the Intellect \\ the Soul will be generally accepted by later thinkers. Universals are a cornerstone of medieval thought, philosophy, and even theology."
+    },
+    {
+     "p": "Plato expresses all these ideas in the Timaeus, his only work available in the Middle Ages. In explaining the nature of the universe, Plato reversed the common Greek argument for the existence of its creator. Rather than say that, since the world is beautiful and good it must have a creator, he argued first for a beautiful and good creator, one that justly necessitates the formation of our reality through universal truths. Being a pagan, Plato did not name this creator, who he claims existed prior to the beginning of the world. Named simply, “The Divine Craftsman,” this creator made the world almost like a single, living entity, complete with intelligence and a soul. This combined physical, mental, and spiritual creation is named the “World-Soul.” This conforms to his three-fold theory, becoming the Divine Craftsman — the Intellect — the World-Soul. He argued that man’s soul is immortal, and can return to the Divine Craftsman by ascending from the World-Soul, through the Intellect, back to the Divine Craftsman. Christian writers will find many similar themes between Christian cosmology and Plato’s. They will also find differences, which they will either ignore or synthesize into Christian theology. For example, Plato argues that the soul, once returned to the Divine Craftsman, returns again to reality, the World-Soul. Mass reincarnation is not part of the Christian paradigm."
+    },
+    {
+     "p": "Aristotle, Plato’s greatest student, disagreed with his master. Where Plato looked ever upward, combining mysticism with rationalism, Aristotle looked at the world around him. He taught a system based on direct observation and logical analysis. Instead of believing in external universals, he proposed internal properties of reality, creating categories, ten characteristics of the things of reality. These ten categories are: quantity, quality, relation, time, place, posture, possession, action, passion, and a more complicated category called “substance.” Logically, he created the system of syllogisms, which is thinking of the form that, if all A are B, and all B are C, then all A must be C. Aristotle’s logic and categories are especially important to medieval intellectual thought."
+    },
+    {
+     "c": "Neoplatonism"
+    },
+    {
+     "p": "In the third century, the writer Plotinus refashioned Plato’s mystical ideas into a single, systematic, and spiritual philosophy. Plato’s Divine Craftsman was limited in nature, forced to work with the elements that existed in the Chaos before creation, but Plotinus’s “the One” was a true creator, fashioning reality out of nothingness. In his Enneads, Plotinus explained Plato’s three-fold cosmology as the One — Intelligence — Soul. The One emanates or flows downward, to the Soul, which may transcend through transmigration back to the One. Universals are thoughts in the One’s mind. Plotinus still drew a hard line between external and internal reality, claiming that the One existed outside of reality, like Plato’s universals and his Divine Crafter."
+    },
+    {
+     "p": "Plontius’s Neoplatonism provided the intellectual foundation for the development of early Christian theology. Early Christianity was not uniform; different sects developed different theologies. Since Christianity had become the legal religion of the Roman Empire, these different ideas were tied to different political factions. Where emperors desired to unite the empire, theologians desired to unite the faith. Not every early Christian wrote to unite the faith, but many did, especially the most influential."
+    },
+    {
+     "p": "A trained rhetorician writing in the early fifth century, St. Augustine used Neoplatonism in his intellectual arguments with other Christian sects to logically prove his interpretation of Christianity. His work, as well as that of other western Church Fathers, is the foundation of thirteenth-century Christian theology. God exists beyond our senses, externally, but is not removed from His flock, an important difference from Plato or Plotinus. Neither the Divine Craftsman nor the One could cross the line between external reality and internal (our) reality. God can, and does, and his miracles are many in the world of Mythic Europe. St. Augustine’s influence can not be understated. Besides Plato and to a lesser degree Aristotle, Augustine relied on the Scriptures, weaving them into his logical arguments as truth revealed by God. His reliance on the Bible and his logical arguments based on the greatest thinkers of the past set the benchmark for intellectual development."
+    },
+    {
+     "p": "Boethius continued this treatment of combining Christianity with Neoplatonism. A prolific writer and translator of Greek texts, he commentated extensively on all seven of the liberal arts. His greatest work, written while he was in prison for treason, is The Consolation of Philosophy, in which philosophy, personified in the female figure Philosophia, visits him, telling him not to fret his fall from fortune or his upcoming execution. She extols the virtues of knowledge and lauds the seeker of intelligence with copious praise. The Consolation is strikingly nonreligious, making later medievals wonder at Boethius’ Christianity. Rather than denying his faith, which he had firmly embraced, Boethius wrote The Consolation as a poetic masterpiece, in the vein of Virgil and Ovid."
+    }
+   ]
+  },
+  {
+   "id": "a-carlomagno",
+   "n": "Las reformas de Carlomagno y la era de la traducción",
+   "pags": "8-9",
+   "bloques": [
+    {
+     "c": "Charlemagne’s Educational Reforms"
+    },
+    {
+     "p": "Scholars continued the philosophical trends set by St. Augustine and Boethius. The sixth through eighth centuries are marked by philosophy always serving theological ideas and premises, and a continued emphasis on logic to prove religious and metaphysical theories. Students learned from individual masters, much like the ancient Greek model of a teacher instructing several students, or even the Hermetic scheme of a parens instructing his filius. This was not universal, and a few other models of education continued in select areas (see Chapter Six: Institutional Education), but it was the overall rule. Philosophers would never refer to themselves by such a title; they were churchmen, debating theological issues like predestination vs. free will and whether the Eucharist actually or symbolically changed into the blood and body of Christ."
+    },
+    {
+     "p": "In the late eighth century, Charlemagne met an English scholar, Alcuin of York, and asked him to join his royal entourage. Accepting, Alcuin was charged with creating Charlemagne’s Palace School at Aachen. Formerly, noble children were taught courtly etiquette and military tactics. With Alcuin’s guidance, these children were also taught to read, write, and think academically. Alcuin became Charlemagne’s counselor on education, and helped him create schools throughout Charlemagne’s large empire. Although never able to write himself, Charlemagne placed great emphasis on learning. His empire ran on the “missi” system, with messages and royal edicts delivered to the far reaches of his empire. Eventually, the messengers themselves were called missi. Charlemagne’s model of messengers collapsed with his empire, but his educational model of learning spread throughout northern Mythic Europe, being copied in the Frankish and Germanic lands first before spreading to Spain and England."
+    },
+    {
+     "c": "The Age of Translation"
+    },
+    {
+     "p": "Medieval learning received its next great change in the late tenth century, with the efforts of Gerbert of Aurillac, who later became Pope Sylvester II. A French-born scholar studying in Barcelona, Cordova, and Seville, Gerbert was introduced to several scientific and academic Arabic treatises, which he translated into Latin. Influenced by this “foreign” knowledge, he wrote groundbreaking works on logic and mathematics. He introduced the abacus to the west, making complicated arithmetic easier, although he still used Roman numerals and did not use 0 in his calculations. Teaching at Rheims, his efforts invigorated a new interest into the theoretical procedures of philosophy, and his pupils continued his work by creating new cathedral schools across France and further advancing his theories. Western scholars began to appreciate academic works from their non-Christian neighbors."
+    },
+    {
+     "p": "In the twelfth century, with the retreat of Arabs from parts of Spain, and their complete defeat in Sicily, the Christian West came into the possession of great centers of Arab learning. Their libraries included Arabic translations of Greek works hitherto lost to the intellectually-starved Christian academics, and the basic physical works of Aristotle, Ptolemy, Euclid, Plato, and Galen, as well as original Arabic works by Averroes, Avempace, and Rhazes, amongst others. Twelfth-century translators such as Gerard of Cremona and Adelard of Bath earned fame and gratitude by producing Latin versions of these valuable works; Gerard is credited with translating no fewer than 70 treatises, and made available some works which had not been seen in the west for over twelve centuries."
+    },
+    {
+     "caja": "Story Seed: The Spoils of Gerbert",
+     "p": [
+      "Gerbert of Aurillac was such a prolific scholar that his genius frightened the superstitious locals, who assumed he must be in league with the devil to achieve such monumental learning. Legends say he was also a wizard, although the investigations of various Hermetic seekers have failed to verify this claim. However, they are interested in the treasures Gerbert supposedly left behind. According to legend, Gerbert stole a book of magic from a Saracen wizard, from which he developed several of his ideas. He is said to have made a golden head, also, which would answer “yes” or “no” to any question asked of it. The book, if it exists, is certainly not Hermetic, having been stolen long before the Order of Hermes came to any peace with Arabic wizards. Some claim the head exists, and is used by Verditius magi in their complicated and obscure Mystery Cult initiations, although these are rumors at best. Mundane scholars are intrigued by these artifacts as well, postulating that the golden head works by hidden natural sciences. Both mundane and magi characters would certainly perk up their ears at rumors telling where the stolen book or golden head reside."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-escolastica",
+   "n": "Escolares errantes, escolástica y el Nuevo Aristóteles",
+   "pags": "9-10",
+   "bloques": [
+    {
+     "c": "Wandering Scholars"
+    },
+    {
+     "p": "With more teachers and more schools, the idea of learning from a single master passed out of vogue. Why stay at Chartres when a famous intellectual was teaching at Laon? Students wandered from master to master, satisfying their curiosity and passionate drive for learning. Perhaps the most famous wandering scholar is Peter Abelard, whose cutting intellect and often bilious temperament drove him from one master to another. Abelard never refused the chance to argue with his masters, and became famous for showing their errors in his persuasive and mentally dazzling treatises. His academic work is sometimes forgotten though, his good name besmirched by heresy and his scandalous love affair with his young student, Heloise."
+    },
+    {
+     "p": "As a result of their heightened interest in the trivium, medieval schoolmen who closely read ancient and patristic texts discovered several contradictions. Their speculative thought combined with personal observation lead to innovative solutions to questions of man, God, and nature. Recent ingenuity, based on classical wisdom, led Bernard of Chartres to write, “We are dwarfs perched on the shoulders of giants.” The analogy is that thirteenth-century scholars can see further, for though they might not be the ancient’s intellectual equals, basing recent knowledge on past wisdom leads to greater understanding."
+    },
+    {
+     "c": "The Scholastic Method"
+    },
+    {
+     "p": "The method and manner in which medieval intellectuals think, teach, and argue is called “scholasticism,” a contemporary term used to differentiate their own type of intellectualism from the Greeks of antiquity. Coined from the Latin “scholasticus” (plural: “scholastici”), meaning the head teacher of a school, the scholastic method stems from the intense stress placed on dialectic in the early Middle Ages. Scholasticism is shaped by two factors: rational, logical arguments based on reason; and a clear distinction between philosophy and theology."
+    },
+    {
+     "p": "Stemming from St. Augustine and the other Church Fathers, who synthesized pagan writing into Christian thought by claiming that God granted Plato and Aristotle their ideas, scholasticism is a continuing attempt to express reality in reasonable, Christian terms. Reason itself is laudable, and God’s truths can be understood rationally to augment a thinker’s faith. Philosophical subjects are always subservient to theological subjects, and it is difficult to find a purely philosophical discussion that is not somehow wrapped in Christian theology. Scholastics regard earlier writers highly — Plato, Aristotle, and the Church Fathers especially — and form their own arguments based on theirs. They believe God has one truth, and by continuing to think, argue, and understand theology logically, they can gain this understanding."
+    },
+    {
+     "p": "Scholasticism was hotly condemned in the twelfth century by mystical writers, ecclesiastics who preferred to write about the spiritual contemplation of God. They claimed that scholastics elevated philosophy over theology, and that they placed reason above revelation. Certain Hermetic critics claim that scholastics place their adherence to authority over their individual reasoning, and that they have completely confused pure philosophy with theology. These criticisms have a grain of truth in them, certainly, but overall they are too harsh. Using logic and dialectic, scholastics strive to provide a reasonable philosophical proof that explains reality within the framework of Christian theology, without refuting any of the truths already expressed by the authorities."
+    },
+    {
+     "c": "The New Aristotle"
+    },
+    {
+     "p": "Before the twelfth century, the only surviving copies of Aristotle in Latin were his Categories and On Interpretations, both works of logic, translated and commented on by Boethius. While these were sufficient to convey Aristotle’s logic and syllogisms, only the most able minds were able to effectively utilize them. Starting around 1150, a handful of scholars translated Aristotle’s remaining works, filtered through the able minds and commentaries of Arabic and Jewish scholars, which were quickly disseminated throughout western Mythic Europe. These works, including Prior Analytics, Posterior Analytics, Topics, On Sophistical Refutations, Physics, Metaphysics, and De anima (On the Soul), grouped together are referred to as the “New Aristotle.” The New Aristotle made syllogisms and his logical method much clearer. Aristotle claimed that a scholar knows something only if he knows the beginnings of that thing and the reason for its existence. Secondly, Aristotle offered a new approach to verifying the knowledge of a thing. A thinker has to discover accurate truths about a specific thing that then apply to the general group, and then make sure those truths are accurate when applied from the group back to the specific."
+    },
+    {
+     "p": "Although emphasized by Aristotle, dubbed “the Philosopher,” personal observation does not alone guarantee truth. Observation must be supported with reasonable arguments, based on antiquity and extrapolated by contemporaries. All agree that the senses are too susceptible to misinformation and illusion to be absolutely reliable. Philosophers do not reject the senses, though. Far from it, they merely demand that they be supported by rationally defined arguments that incorporate the ideas of celebrated pagan and Christian philosophical writings."
+    },
+    {
+     "p": "This new body of knowledge has had a profound effect on the seven liberal arts and the men that study them. The most profound change is the attempt of the logica nova (new logic) to replace the logica veta (old logic) in medieval schools, but each of the liberal arts is affected to some degree. Some schoolmen are conservative, and reluctant to make major changes to a school’s curriculum. And the New Aristotle is not accepted by all scholars. In 1220, the University of Paris has banned teaching any of the New Aristotle, although copies of his translated works exist. Specific changes of the New Aristotle to the various liberal arts are discussed in the next chapter."
+    }
+   ]
+  },
+  {
+   "id": "a-societas",
+   "n": "Societates herméticas: el Liceo y el Collegium",
+   "pags": "10",
+   "bloques": [
+    {
+     "h": "Hermetic Societas: The Lyceum"
+    },
+    {
+     "p": "The Lyceum consists of about eight members, still lead by Venatus Trianomae, who is now eighty years from his Gauntlet. They hardly ever meet due to their wide geographical spread across, principally, the southern Tribunals of the Order, but they correspond with one another avidly, and compose their correspondences into volumes that are copied for new members to their group (see Covenants, page 90 for rules on Correspondences). Several Lyceum members regularly attend — and Venatus still teaches at — a university. Despite Aristotle’s insistence on theoretical, practical, and productive philosophy, the Lyceum concentrates only on the former, and actively promulgates rationalism through the New Aristotle and the seven liberal arts. They believe that Bonisagus, like Aristotle, was divinely inspired, and that Hermetic breakthroughs that push the bounds of Magic Theory are unnecessary — Bonisagus provided for all facets of the world when he devised Magic Theory, although the more arcane applications of his theory still need to be revealed."
+    },
+    {
+     "caja": "Story Seed: The Academic’s Demand",
+     "p": [
+      "When the characters stumble across a rare book (perhaps one of Aristotle’s lost dialogues), they receive a visit from Antimedes of Tytalus, a member of the Lyceum. He wants to copy the tome, but refuses to offer payment, since he believes it is for the good of everyone that it re-enters academic circles. What is suspicious, however, is how he found out that they had the book in the first place. The manner in which they deal with Antimedes’ request will determine whether they secure an ally or an enemy. The Lyceum could prove to be useful to a young covenant due to its access to both mundane and arcane knowledge, but it is well connected enough to cause them serious problems as well."
+     ]
+    },
+    {
+     "h": "Hermetic Societas: The Collegium"
+    },
+    {
+     "p": "The Collegium is a Hermetic societas — a group of magi from different houses who share a common interest in the Academic Sciences, particularly Philosophiae. They are dedicated to testing the nature of the world as revealed through the application of magic, and are keen to promote a greater understanding of philosophy and technology throughout the Order. They seek to expand the limits of Hermetic Theory through experimentation — in the words of Xenophon, they are dedicated to “exploring the awesome complexity of the emanated world;” and are often keen empirici (see Chapter Five: Experimental Philosophy). It is likely that the Order of the Green Cockerel (see The Mysteries, Revised Edition) boasts at least one member of the Collegium."
+    },
+    {
+     "p": "There are about a dozen active members, and an undetermined number of inactive members who surface from time to time with new results. They have no formal leader, but a secretary is elected to serve a ten-year term to organize the symposia, the official meetings of the Collegium. The purpose of the symposia is to exchange the results of the members’ research, and they are attended by half to two-thirds of the societas’ active members. These symposia usually take place in a town in the Normandy, Provencal, or Rhine Tribunals, which are those regions where most of the Collegium reside. Often, the secretary rents a hall from a university or cathedral school, and select students or masters are invited to attend at least a portion of the event."
+    },
+    {
+     "caja": "Story Seed: A Living Library",
+     "p": [
+      "Borbygus of Verditius has been corresponding with a scholar (an ally of the covenant) for years with encouragement for his research, though the scholar is unaware that Borbygus is a magus. Borbygus — a member of the Collegium — invites the scholar to a colloquium to meet with other prominent academics. Unfortunately for the scholars, they’ve just become part of the magus’ new collection of realia (see Covenants, page 102), a collection of “objects” that take the place of a library (in this case, on Intellego). Borbygus intends to keep the scholars in magical confinement until he has a sufficiently large collection to complete his studies, and he is sure he’ll be the envy of his peers."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-paisaje",
+   "n": "El panorama intelectual hermético",
+   "pags": "11",
+   "bloques": [
+    {
+     "h": "The Hermetic Intellectual Landscape"
+    },
+    {
+     "p": "When developing Hermetic magic, Bonisagus did not attempt to synthesize the nature of magic or its causes with academic rational philosophies that explain reality. Nevertheless, Hermetic magic is very much rooted in academic tradition, with its systematic treatment of theory, and the focus on study, research, experimentation, and the recording of knowledge. This is in stark contrast to pre-Hermetic days, when magic was most often a religious or mystical experience based in personal revelation, and knowledge was often transmitted orally rather than recorded for posterity. Bonisagus was deeply interested in language, analyzing and deconstructing the dialectical formulas of the Cult of Mercury’s Latin rituals and synthesizing them with those of other pagan magical cults. Reading his original treatise, it is evident that Bonisagus had read the Timaeus and was capable of understanding Aristotle’s system of logic. He did not emphasize one over the other, and merely pulled bits and pieces from both authors to explain his theory of magic."
+    },
+    {
+     "p": "Bonisagus wrote circuitously, using Gnostic and other allegorical examples to elucidate the finer points of Hermetic magic. Select passages suggest that he believed Plato had perfectly explained creation, and that better understanding Platonic creation would lead to a better understanding of magic. Other passages imply the opposite viewpoint, that Aristotle’s categories are a better way of understanding magic, and an enhanced comprehension of magic can only be gained by mastering Aristotle’s method. The tenth-century scholastic debates between universals and categories migrated to the Order of Hermes, where a handful of academic-minded magi argued the same distinction concerning Bonisagus’ magic theory."
+    },
+    {
+     "p": "The Platonic position was championed by a Hermetic societas called the Collegium, founded by Xenophon of Bonisagus. Xenophon felt that The Founder had performed an injustice to the Order by stripping Hermetic Theory to its bare essentials. He felt (and others agreed) that Hermetic magic was focused too heavily on practice, making no attempt to investigate or explain either the nature of magic or its origin. The Collegium sought among the teachings of Plotinus and Boethius for insight into such weighty questions, and conducted their own experiments to investigate magic’s nature and source."
+    },
+    {
+     "p": "Venatus was a Collegium magus of Trianoma’s lineage and had discovered the New Aristotle while at the university of Bologna, before his Gentle Gift was made manifest. However, he soon found the societas unwilling to consider pure thought as a route to understanding, and was openly ridiculed for his Aristotelian position that experience was no substitute for reason. The Collegium was simply unwilling to discard their philosophical paradigm in favor of rationalism. With many bitter recriminations, Venatus (and a few like-minded young magi) split from the Collegium to form the Lyceum, a new societas named after Aristotle’s famous school."
+    },
+    {
+     "p": "The debates between the rationalist Lyceum and the empirical Collegium were intriguing, at first, and enjoyed by many Hermetic magi. Fundamentalists in both camps, however, took the philosophical debate much more personally, becoming invested in being right and proving the others wrong. This passion made the debates unsavory for Order members in general, and many ignored the abusive exchanges between the two camps. In 1220 both factions still exist, each attempting to augment Hermetic magic through specific academic breakthroughs, while at the same time disparaging the opposing camp."
+    },
+    {
+     "h": "Hermetic Magic and Philosophical Breakthroughs"
+    },
+    {
+     "p": "Whether Bonisagus used Plato or Aristotle as a logical model for magic theory is entirely dependent upon your saga. Although he wrote before the scholastic period, Bonisagus’ education did include Aristotle and Plato, as well as other classical authors. As a troupe, you could decide that Bonisagus followed Aristotle, and that synthesizing the New Aristotle with Magic Theory would be a minor breakthrough, as per the original research rules suggested in Houses of Hermes: True Lineages, page 26. Or, if Bonisagus modeled Magic Theory on Platonic universals, such a breakthrough would require synthesizing newly found works of Plato with Magic Theory. This would be harder, since the majority of Plato’s works will not be rediscovered for two hundred years (historically, in the fifteenth century). You could decide that Magic Theory and academic theories, Platonic and Aristotelian, won’t affect Hermetic magic in the slightest. Paradoxically, you could decide that both could affect Hermetic magic — that both Aristotelian Magic Theory and Platonic Magic Theory are possible breakthroughs. Such an event would further the debates between the Collegium and the Lyceum, adding fuel to the fire in proving which philosopher was more influential to the founder."
+    },
+    {
+     "p": "Trying to create Aristotleian Magic Theory as a breakthrough would require the magus to experiment with any combination of Hermetic Forms and Intellego magic, since Aristotle is so keen on knowing a subject. Platonic Magic Theory would require a magus to experiment with any Technique and the four elemental Forms (Auram, Aquam, Ignem, Terram), since Plato is definitive about the building blocks of reality. Once properly incorporated, either version of the breakthrough — Aristotelian Magic Theory or Platonic Magic Theory — would allow a magus character to add his score in Artes Liberales to his Lab Totals and his formulaic spell casting totals."
+    },
+    {
+     "p": "Once such a breakthrough occurs, the researcher can disseminate his discovery through a written tractatus, describing the improved Magic Theory. Such a tractatus will allow any reader to incorporate the minor breakthrough into their own laboratory work."
+    }
+   ]
+  },
+  {
+   "id": "a-artes",
+   "n": "Artes Liberales y sus nuevas Virtudes",
+   "pags": "12",
+   "bloques": [
+    {
+     "h": "Chapter Two: Artes Liberales"
+    },
+    {
+     "p": "The medieval tradition of splitting up formal education into seven liberal arts is carried over from the classical Roman method. By continuing this traditional division, both Boethius and Martianus Capella cemented it into the minds and curricula of medieval scholars. The trivium (grammar, rhetoric, and logic) and the quadrivium (arithmetic, geometry, music, and astrology) are the two main divisions, the trivium dealing essentially with words and the quadrivium with mathematics. Students are taught the subjects of the trivium before advancing to the quadrivium’s topics. The twelfth century saw an enhanced emphasis on grammar and rhetoric, providing a strong literary foundation for the scholars of the thirteenth century."
+    },
+    {
+     "p": "This section augments the information about Artes Liberales found in ArM5 (page 62), expounding and explaining that section with minimal repetition."
+    },
+    {
+     "caja": "New Virtues",
+     "p": [
+      "This chapter contains two new Virtues, both of which are primarily useful only for academic characters.",
+      "Aristotelian Training",
+      "General, Minor",
+      "The character is trained in the New Aristotle, having received his instruction from a teacher using recently translated texts of Aristotle in preference to the normal curriculum. The character gains a +1 bonus on Artes Liberales rolls for grammar, logic, and rhetoric, as well as a +1 bonus when calculating Disputatio Totals. A magus with this Virtue may add +1 to his Lab Totals if attempting to synthesize the New Aristotle with Magic Theory (see Chapter One: Hermetic Magic and Philosophical Breakthroughs). This Virtue is compatible with Puissant Artes Liberales.",
+      "Academic Concentration (subject)",
+      "General, Minor",
+      "The character has concentrated in one of the seven subjects of Artes Liberales, in preference to the other six. He may add +3 to his Artes Liberales score for that subject. However, he must subtract 1 from Artes Liberales rolls and totals for the subjects he did not concentrate in. Include the bonus and penalty modifier in every total that Artes Liberales is used for, including writing books. This Virtue is incompatible with the Virtue: Puissant Artes Liberales. Puissant Artes Liberales means a character is particularly adept with all seven liberal arts, while Academic Concentration means the character focused on one liberal art in preference to the others.",
+      "With troupe approval, this Virtue could be extended to Philosophiae. It is not allowed for any other Ability besides Artes Liberales and Philosophiae."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-gramatica",
+   "n": "Gramática y retórica",
+   "pags": "12-13",
+   "bloques": [
+    {
+     "c": "Grammar"
+    },
+    {
+     "p": "Grammar is the first subject taught in formal education, usually to students of a young age. Besides the basic skills of reading and writing, grammar is also the study and appreciation of classical literature. This is the foundation of academic instruction, and western teachers include examples of proper Christian living within their curriculum. Both of the authoritative authors used to teach grammar, Donatus and Priscian, use the Latin classics as examples of excellent grammatical construction. This taste for classical authors is ebbing in the thirteenth century, however, with anthologies replacing original authors. An anthology uses sections of the original author’s verse, but paraphrases and glosses large sections of the text."
+    },
+    {
+     "p": "Moving even further away from the classics, Eberhard of Béthune and Alexander of Ville-Dei independently wrote grammars using a new type of instruction, a metrical grammar based on Latin poems. Written near the end of the twelfth century, these new grammars offer easier instruction for the new student than the older classics. Other grammarians are following this trend, and this new wave of grammatical teaching is just entering educational institutions in 1220. Historically, by mid-century these new grammars will replace the classical authors in many northern educational institutions."
+    },
+    {
+     "p": "Grammarians are always looking for new sources of suitable reading material for their students. Fables, local folklore, and biblical proverbs are collected as “readers” — simple texts that younger students can use to practice reading. Teachers have found that their students are more interested in local tales than those germane to all of Mythic Europe, and are willing to do their own research to find such stories. This often involves scouring the countryside, visiting local villages and roadside inns, ever hopeful that they will hear a new story for their growing collection. Rumors of a collection of scholars living in a remote tower could well prompt a curious grammarian to visit."
+    },
+    {
+     "p": "Besides the basic texts and the readers, grammarians write vocabularies (Latin: vocabularii) and dictionaries (Latin: dictionarii) to aid their students. Both terms refer to the same type of text, one that explains complicated Latin terms in easier words and phrases. Some dictionaries even translate Latin terms into the vernacular, resembling a modern-day language dictionary. In game terms, dictionaries are equivalent to tractatus, the relevant Ability being Latin."
+    },
+    {
+     "p": "The New Aristotle has led to a new type of grammar, called speculative grammar, which is heavily influenced by logic and dialectic ideas. According to practitioners, grammar is a mirror of universal structures that, if properly studied, bring understanding of the nature of thinking and ultimately that of being. Speculative grammar claims to mimic the divine structure placed by the Creator in all His works."
+    },
+    {
+     "c": "Rhetoric"
+    },
+    {
+     "p": "Rhetoric is the intelligent arrangement of sentences and facts to form a persuasive argument. Lauded in the Greek philosophical schools and the Roman senate, rhetoric holds a prestigious place in the seven liberal arts. The tool of orators and lawyers, rhetoric made a man wealthy and famous in years past. In the Middle Ages, rhetoric has lost the political function it had in the Roman Empire. It is now used to write formal documents and as the foundation for the verbal debates of medieval scholars."
+    },
+    {
+     "p": "Cicero is the authority, with his De inventione and Ad Herennium. De inventione focuses on politics, and how rhetoric is properly practiced in the political arena. Ad Herennium focuses on styles of argument and their elocution. (Ad Herennium is by Cicero in Mythic Europe, as everyone in 1220 accepted his authorship. In the real world, it is known to be by another, anonymous, writer.) The large demand for written documents, epistles, wills, land grants, papal decrees, correspondences, and records of inheritances has led to the creation of the art of letter-writing, called ars dictaminis, and the art of writing documents, ars dictandi. Both these arts use formalized styles of composition for the proper construction of a document, including stylized introductions, bodies, and closings. With the increase in secular litigation, the exact wording of a document is especially important. Increasingly elaborate rules of cultural etiquette demand that letters and correspondences adhere to formal patterns as well. It sometimes happens that a rhetorician who composed a letter is asked to deliver it as well. Entrusted to write the letter for a superior, it is natural that the same man is trustworthy enough to deliver it. Academics and ecclesiastics can often travel more easily than others, their status as clerics offering them a measure of protection."
+    },
+    {
+     "caja": "Story Seed: The Sons of the Peters, filii petrorum",
+     "p": [
+      "The Sons of the Peters are a group of northern speculative grammarians who claim superiority over other academic instructors, insisting that their grammatical method is nearer and dearer to God, and should be taught exclusively. They base their studies on the various manners, or modes, of language. They are a small group, who have based their theory on two late-twelfth-century scholars (Peter Helias and Peter of Spain). They are tight-knit and argumentative, and steadfast in their opinions. They are also expert disputers, so far winning every disputatio that has made claims against their notions.",
+      "Hermetic thinkers wonder if the Sons of the Peters’ claims are true, that their speculative considerations of language reflect a more comprehensive understanding of reality. The Sons have been influenced by the New Aristotle. Reading a summa or tractatus written by one of them will grant Breakthrough Points to a magus trying to synthesize the New Aristotle with Magic Theory, 1 point per summa or tractatus read. Gaining access to such books is difficult, due to the restrictive mindset of the group.",
+      "On the whole, however, the Sons of the Peters are wrong. Their theory is reflective only of the grammatical properties of Latin, and any individual theorem does not necessarily correlate to another language, or to reality itself. Their boastfulness has led to pride, and Satan has “rewarded” the group, secretly, with the ability to win many of their disputationes. A specially commanded group of demonic tempters (see Realms of Power: The Infernal, page 43) has been sent to clandestinely accompany the most renowned members, each demon having the power to grant a recipient an Infernally tainted Puissant Artes Liberales Virtue, which is usually enough to allow the recipient to win his dispute."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-predicacion",
+   "n": "Predicación",
+   "pags": "13-14",
+   "bloques": [
+    {
+     "c": "Preaching"
+    },
+    {
+     "p": "Rhetoric had a profound effect on the early Christian Fathers, especially St. Augustine, who used argumentative styles as a way to preach. In the thirteenth century, several texts exist that expound upon these ideas, showing a preacher how he can more effectively influence his audience. Books about preaching are popular with the new mendicant order, the Dominicans, who have been charged with teaching the Christian faith to the laity."
+    },
+    {
+     "p": "Preaching is a Profession (Type) Ability that characters can use to emotionally influence an audience. It can also serve as an educational tool, teaching a listener about various aspects of their religious faith. In 1220, preaching is almost exclusively the domain of Dominican friars. This sort of preaching does not happen at church, where parish priests lead Mass and give sermons in Latin. To be effective, the audience must have a Living Language score of at least 4 to understand the preacher’s sermon."
+    },
+    {
+     "p": "Preachers may influence the emotions of an audience to induce a specific behavior or course of action in the group. To do this, a character delivers a sermon, after which the player makes a Communication + Preaching + stress die roll against an Ease Factor of 12. If successful when preaching to a group, the group will follow the preacher’s instructions for a limited time. Failure means that the group listens but takes no action, and botching the roll means that the group reacts negatively to the preacher, perhaps even removing him from the premises. The behavior has to be one that the group might practice under its own volition: following religious doctrines, not eating meat on Good Friday, or traveling to a distant land to fight God’s heathen enemies. The storyguide should make the Ease Factor higher for behaviors or actions that seem counter to the tenets of the preacher’s religion. The group can be no larger than the character’s Leadership score times ten."
+    },
+    {
+     "f": "Giving a Sermon: Communication + Preaching + stress die vs. 12"
+    },
+    {
+     "p": "A preaching character can also instruct his listeners, teaching them Theology. Listeners must attend weekly sermons preached during an entire season to receive instruction in this way. Those who attend receive 1 experience point in Theology, in addition to whatever other experience points they may be eligible for according to their seasonal activities, although this may not raise their score above that of the preacher."
+    },
+    {
+     "caja": "Story Seed: An Authoritative Voice",
+     "p": [
+      "A local parish priest is becoming concerned with the active preaching of a new Dominican friar, worried that the preacher is delivering sermons that sound odd. Rather than extolling Christian virtues, the friar preaches about loyalty and the audiences’ commitment to tell him of any heretical thinkers in the vicinity. Knowing that a group of odd scholars live in a nearby tower, the priest is afraid that the Dominican will get the wrong idea about them.",
+      "The scholars are magi, who have a pleasant relationship with the priest and the village. The new friar could upset that. If he hears about them, he will demand to visit them, read through any books they might have, and conduct extensive interviews with their servants. The priest worries that this will upset the friendship between them and his flock. The friar’s vehement sermons could even push the villagers to aggression. The friar seems to have a supernatural command over the villagers when he is speaking.",
+      "Indeed, the friar may have been possessed by a demon to use his authoritative preaching for ill ends. Can the player characters discover the infernal controller and save the friar along with themselves, or will they fall prey to the demon’s devious plan? Even more difficult, the friar may be pious, sincere, and a little over-zealous, but completely free of infernal influence."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-aritmetica",
+   "n": "Lógica y aritmética (con Leonardo de Pisa)",
+   "pags": "14-15",
+   "bloques": [
+    {
+     "c": "Logic"
+    },
+    {
+     "p": "Also called “dialectic,” logic is a method of reasoning, of building truthful statements based on previously disclosed truths, and of discerning true from false reasoning. There are two types of logic. Much like the various parts of speech, medieval teachers deconstruct logic in various parts of arguments and thinking. Besides the syllogism and causality, instruction in logic teaches students about definitions, divisions, homonyms, moods, figures of speech, and probable reasoning. Formal logic is the practical application of syllogisms and other logical reasoning, and theoretical logic is the use of reasonable deliberations on physics and metaphysics. Artes Liberales only teaches formal logic, making a clear distinction between the two types, and leaves the second to philosophers and theologians."
+    },
+    {
+     "p": "The authorities used prior to the rediscovery of Aristotle — Boethius and Porphyry — teach only formal logic. With the infusion of translated works in the mid-twelfth century, Aristotle replaced the former authorities as the preeminent logician. While not making the same distinction as Boethius and Porphyry, Aristotle still views logic as merely a tool useful for metaphysical speculation. Despite this, Aristotle’s works on logic far surpass those of others. The logica nova, the new logic, offers a more complete understanding of both causality and syllogisms. The incomplete teaching of the logica veta, the old logic, led to misinterpretations. While Aristotle’s logical metaphysics are unorthodox and disputed by the Church, his treatment of formal logic is readily accepted in medieval educational institutions. This does not mean that every instructor in 1220 uses the New Aristotle, but that most academics agree that the Philosopher is the authority on logic."
+    },
+    {
+     "c": "Arithmetic"
+    },
+    {
+     "p": "According to scholastics, arithmetic is superior to the remaining three fields of the quadrivium because the other three depend upon arithmetic for their foundation. Academic arithmetic is only marginally concerned with computational mathematics, leaving that to accountants and merchants. Instead, scholastic arithmetic focuses on number theory — the division of numbers into even and odd, perfect and prime, plane and solid. Highly theoretical, it does not step completely into number mysticism, which is practiced by Jewish Cabalists and certain Mystery Cults within the Order of Hermes, although this distinction is sometimes difficult to find."
+    },
+    {
+     "p": "Arithmetic is based on Boethius’ De Arithmetica and draws heavily on the twelfth-century Heptateuchon, a compilation by Thierry of Chartres of Ptolemy, Aristotle, Euclid, and the famous encyclopedias of Isidore of Seville and Cassiodorus. Numbers are ordered, definable, and concrete, and serve as an example for the other liberal arts, whose suppositions and theories should be just as regular. Many numbers have superior attributes. 6 is a perfect number because it can be divided by 1, 2, and 3, the sum of which also add up to 6. Other perfect numbers are 28, 496, and 8,128. Even and odd numbers can be further categorized as even even numbers, and even odd numbers. An even even number is one whose factors are all even numbers (16), while an even odd number contains even and odd factors (14)."
+    },
+    {
+     "p": "Although arithmetic has remained unaffected by the New Aristotle, the translations of the twelfth century did introduce Hindu-Arabic numerals to the west. Roman numerals are cumbersome for mathematical calculations, even with the aid of Gerbert of Aurillac’s abacus. Hindu-Arabic numerals, including 0, allow swift calculations of even the largest numbers. Hindu-Arabic numerals are more popular with merchants than scholars, but they are slowly being included in the scholastic curriculum. One of the most influential proponents of the new numerals is Leonardo of Pisa (see inset)."
+    },
+    {
+     "caja": "Story Seed: The Golden Section",
+     "p": [
+      "Besides nature, Leonardo’s golden section also shows up in magic, buried but present in Bonisagus’ Hermetic theory and in plants growing in magic realms. It is a simple process to apply Leonardo’s observations to Herbam magic. Any character who reads Liber abbaci or receives instruction from Leonardo himself, and then spends a season studying Herbam, may add +1 to future Lab Total that includes the Art of Herbam. Based on countless observations, Leonardo’s work can be used by a magus wishing to create the Aristotelian Magic Theory breakthrough (see Chapter One: Introduction). Researchers would need to read the Liber abbaci first before experimenting with Herbam effects to achieve Breakthrough Points.",
+      "Since Leonardo is relatively unknown in Mythic Europe as a whole, discovering his text or residence is difficult."
+     ]
+    },
+    {
+     "caja": "Leonardo Fibonacci of Pisa",
+     "p": [
+      "Characteristics: Int +4, Per +1, Pre –2, Com +5, Str –4, Sta –1(1), Dex +1(1), Qik –1",
+      "Size: 0",
+      "Age: 50 (50)",
+      "Decrepitude: 1 (0)",
+      "Warping Score: 0 (0)",
+      "Confidence Score: 1 (3)",
+      "Virtues and Flaws: Gentleman; Academic Concentration (arithmetic), Educated, Free Expression, Good Teacher, Great Communication (x2), Great Intelligence, Privileged Upbringing, Well-Traveled; Curse of Venus, Driven; Ability Block (Arcane), Poor Hearing, Poor Strength, Reclusive",
+      "Personality Traits: Driven in Mathematics +3, Reclusive +2, Humble +2",
+      "Combat:",
+      "Dodge: Init –1, Attack n/a, Defense –1, Damage n/a",
+      "Soak: –1",
+      "Fatigue Levels: OK, 0, –1, –3, –5, Unconscious",
+      "Wound Penalties: –1 (1–5), –3 (6–10), –5 (11–15), Incapacitated (16–20), Dead (21+)",
+      "Abilities: Arabic 5 (mathematical terms), Artes Liberales 7 (arithmetic), Awareness 2 (hostels), Bargain 3 (foreign merchants), Bugia Lore 3 (merchant quarter), Carouse 2 (staying sober), Greek 5 (mathematical terms), Etiquette 3 (merchant guild dinners), Folk Ken 5 (Arab merchants), Italian 5 (accounting terminology), Latin 6 (Roman numeral terms), Merchant Guild Lore 3 (usury laws), Pisa Lore 4 (merchant quarter), Profession: Accountant 5 (abacus calculations), Profession: Scribe 5 (binding), Teaching 1 (single student)",
+      "Equipment: Black scholar robes and a leather satchel containing quills, pen knives, ink pots, and parchment. At home, a large study with a sizable library collection.",
+      "Encumbrance: 0 (0)",
+      "Appearance: Leonardo is a thin to average-build man, with dark eyes, heavy eyebrows, and a prominent nose. He wears the black robes of a scholar and often wears a white or light-colored cloth cap. His fingernails are permanently stained black from writing, and his hands and face are dotted with small smudges of ink.",
+      "Leonardo of Pisa was born in Pisa in 1170. His father served as a customs official in the Algerian port of Bugia for the merchant’s guild of Pisa. Leonardo was privately educated in North Africa and started helping his father at an early age. He took swiftly to numbers and accounting, developing a life-long fondness for numbers and their practical application.",
+      "In Bugia, he was introduced to “Hindu numbers,” whose use over Roman numerals made his calculations much faster. At the age of twenty he traveled around the Mediterranean basin, studying with Arab mathematicians and synthesizing their ideas into his own. A mathematical genius, Leonardo seeks to turn the theoretical study of numbers to practical applications.",
+      "Leonardo returned to Pisa in 1200, living off a family stipend and continuing his studies. In 1202 he wrote a book, Liber abbaci, which focused on calculating interest, the square roots of numbers whose square roots are not whole numbers, and the accurate percentages of silver and copper used to form the alloys of different nations’ coins. While working on this book, he discovered a sequence of numbers he called, “the golden section,” a revolutionary theory of sequential numbers.",
+      "Leonardo wondered, if a farmer had a closed pen of one male and one female new-born rabbits (1 pair), which can produce offspring after one month, then how many rabbits would the farmer have in a year. The answer, 466 (233 pairs), was found after he determined the pattern of numbers associated with this problem: 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233. This sequence of numbers continues infinitely. Leonardo also discovered that this pattern of numbers appears throughout nature, in plant leaves, seed heads, pinecones, and a plethora of growing plants.",
+      "Continuing this and other mathematical experiments, Leonardo lives in Pisa, a self-declared recluse who would rather calculate and write than interact with almost anyone. He is a shy man, more comfortable at home than with his neighbors.",
+      "As a historical note, Leonardo, better known as Fibonacci, was a real man, living from 1170 to 1250. Around the time a canonical Ars Magica saga begins, his work will be noticed by Frederick II of Sicily and his court astrologer, Michael Scot. Frederick will invite Fibonacci to his court and offer him a post at the University of Naples, which Fibonacci will decline. Historically, Fibonacci and his work were largely ignored until the sixteenth century.",
+      "Leonardo’s book, Liber abbaci, is a tractatus on Artes Liberales (arithmetic), Quality 14."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-musica",
+   "n": "Música",
+   "pags": "15-16",
+   "bloques": [
+    {
+     "c": "Music"
+    },
+    {
+     "p": "In academia, music is studied theoretically, mathematically analyzing ratios and intervals of sound through harmony and rhythm. Using Boethius’ De institutione musica as the authority, music is classified into three main categories. Musica mundana is the harmony of the world, the sounds emitted by the heavenly spheres as they make their orbits, and unheard by human ears because of man’s imperfect nature. Musica humana is the harmony of the body, the relationship between the body and the soul, and taking into account the humors and other medical theories. Musica instrumentalis is the harmony of instruments, including singing."
+    },
+    {
+     "p": "The main instrument used for studying music is the monochord, a single string stretched across a hollow, wooden chamber with a bridge that moves back and forth along its length. Sliding the bridge lengthens or shortens the string and produces different notes. These notes are studied as ratios to each other; an octave has a ratio of 2:1, a fifth note 3:2, and a fourth note 4:3. Ratios between scales are also studied. This complex analysis of ratios is thought to mirror reality and influence human emotion."
+    },
+    {
+     "p": "Musicians are categorized into classes. Servants play instruments, but are separated from the intellectualized study of music because they lack reason. Inventors create songs through speculation rather than rational thought. Judges intellectually understand the value of mood, rhythm, and melody, knowledge that can only be gained through academia. These elitist demarcations are hazy, owing to the interwoven nature of education and religion. Ecclesiastics who understand music theory also create hymns and antiphons for religious services, including mass, feast days, and the daily offices. Such pieces will be performed, crossing the classical distinction between performed music and formal theory. Various styles of musical notation are popular, which allow religious songs to be recorded in song books. To retain homogeneity in religious services, these song books are sent throughout western Christendom. More about medieval music can be found in chapter eight."
+    },
+    {
+     "caja": "Musica Mundana",
+     "p": [
+      "Academically-minded magi have invented a spell that allows a listener to hear the normally “unheard” sounds of the orbiting planets. Having heard these sounds, a person can then compose divinely inspired church music, or gain a better understanding of the heavenly bodies. This spell is problematic; Hermetic magic easily augments human hearing, but is stunted by the Limit of the Lunar Sphere. Emanating from the heavens, the sounds’ volume may not be affected, but a listener can be made more receptive to them.",
+      "Hearing the Silent Chorus",
+      "Intellego Imaginem 15",
+      "R: Per, D: Conc, T: Hearing",
+      "This spell allows the recipient to barely hear the unheard sounds of the planetary orbits. Interpreting the sounds depends upon the listener, whose player makes an Intelligence + Artes Liberales + stress die roll against an Ease Factor of 12. If successful, the player gains a +3 to the next astrology roll her character makes, or +3 to the next song the character composes. If the roll botches, the listener gains a Warping Point per zero on the botch dice. This spell only affects the specified astrology activity or song composition once; repeated castings for that activity are not effective.",
+      "(Base 3, +1 Conc, +3 Hearing,)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-geometria",
+   "n": "Geometría",
+   "pags": "16",
+   "bloques": [
+    {
+     "c": "Geometry"
+    },
+    {
+     "p": "Geometry is the study of immovable magnitude — lines, angles, figures, volume, and area. Study is broken into three subcategories: Theoretical geometry concerns geometric proofs and measures distances through speculative reasoning; Practical geometry surveys surfaces, calculates areas, and measures volume; Constructive geometry covers the type of geometry used by artisans and craftsmen, and is ignored by academic instructors. Because Boethius’ authoritative commentary on Euclid’s Elements doesn’t contain geometrical proofs, he inadvertently placed practical geometry above theoretical. This situation is still maintained in most universities, bolstered by several books written on practical geometry, most titled Practica geometriae. Academics do not write books about constructive geometry, although various craftsmen do (City & Guild, page 73). While containing geometric calculations, a craft manual can not be read to increase a character’s Artes Liberales score. Theoretical geometry measures the earth and the stars, circumferences, distances, and orbits. Since no one can touch the stars to actually measure them, this remains a speculative art, based on classical authors and geometric theorems. Practical geometry, on the other hand, has realistic uses. Using a short measuring stick and an astrolabe, an academic can determine the distance, height, depth, area, and/or volume of a surface or figure. For example, he can calculate the height of a castle wall by comparing the length of the wall’s shadow to the length of the shadow cast by his stick, which is of a known height. Calculating the ratio will tell him how high the wall is."
+    },
+    {
+     "p": "By 1220, Euclid’s Elements has been completely translated, as have the Greek mathematician Archimedes’ works. In circulation for 50 years, they have not yet made any real impact on university instructors. The few men who have incorporated these more elaborate theories into geometry, Jordanus Nemorarius and Leonardo of Pisa for example, have so far gone unnoticed."
+    }
+   ]
+  },
+  {
+   "id": "a-astronomia",
+   "n": "Astronomía",
+   "pags": "16-19",
+   "bloques": [
+    {
+     "c": "Astronomy"
+    },
+    {
+     "p": "Astronomy is the study of movable magnitude, the orbits of the planets and the fixed stars. The authorities are Ptolemy’s Almagest, as translated by Gerard of Cremona in the last century, and Plato’s Timaeus, especially Macrobius’ treatment of it in his Commentary on the Dream of Scipio. Both texts accurately describe the physical heavens, but disagree on the order of Mercury and Venus in the heavenly hierarchy."
+    },
+    {
+     "p": "The heavens are a sphere, as is evident from observation. The outermost sphere is the celestial sphere, home of the fixed stars, girdled by the Milky Way — more philosophically correctly called the Milky Circle — a stream of stellar heat. The celestial sphere is further banded by ten circles that are incorporeal and can only be comprehended by the mind. The first of these bands, the zodiac, is the only one that can be considered to have breadth, with the other bands consisting of length only. The zodiac has breadth so that the errant planets can move through and linger in it. Five of the circles are called parallels, which bisect the zodiac obliquely. The middle parallel is the equinoctial. Two bands closer to the north and south poles are called the septentrional and the austral, and between them and the equinoctial are two more, called the tropics. Two other bands, called the colors, cross the upper half of the celestial sphere at the north pole, running in perpendicular directions to divide the five greater parallels into four equal quadrants. The remaining three bands are not fixed in location in the celestial sphere: These are the meridian, the point at which the sun is directly over the head of an individual; the visible horizon, which is personal to each specific viewer; and the celestial horizon."
+    },
+    {
+     "p": "The celestial sphere is unchangeable and moves from east to west. The five errant planets and the two brilliant planets move in the opposite direction, from west to east, at amazing speed. Below the celestial sphere is Saturn, which makes one complete revolution in thirty years. Second is Jupiter, with an orbit of twelve years. The ruddy sphere of Mars is next; its orbit is two years. Below Mars is Mercury then Venus, according to Plato, or Venus then Mercury, according to Ptolemy. In Mythic Europe, Ptolemy is right and Plato is wrong, a fact that disturbs many Neoplatonists, who refuse to accept Ptolemy’s version. Both Venus and Mercury have an orbit of about a year."
+    },
+    {
+     "p": "Below Mercury is the sun, the heart of the errant planets according to poets. The sun is twice the diameter of the earth in size, and 523,230 miles from the earth. It has light, obviously, as do the planets above it, each generating their own light but to a lesser degree than the sun. The sun is the demarcation between the lunar sphere, below it, and the celestial sphere, above it. Above, everything is fixed, immutable, and unchangeable. Below the sun, everything is mutable, changeable, and impermanent. The lowest planet, the moon, orbits the earth every 28 days, making thirteen orbits in a year. It does not have its own light but shares the sun’s."
+    },
+    {
+     "p": "The cosmos is also divided into the ethereal region and the elemental region, with the moon making this demarcation. Beneath the moon are the elemental spheres of fire, air, water, and earth, according to Plato’s theory of the simplest, atomic elements of the visible cosmos. They are ordered by weight and clarity. Fire, being the lightest, resides just under the moon’s sphere, followed by the less-dense air, the more-dense water, and the densest, earth. The earth itself does not move, being the very “bottom” or center of the spheres of reality, and its diameter is 8,720 miles. Being the bottom or heaviest, physical things are naturally attracted to the earth, which is the reason why earthly things fall. Heavy things fall toward the center and lighter things “fall” to the edge of the cosmos (the celestial sphere). Flames rise because fire, being lighter than earth, water, and air, “falls” to the sphere of fire, its natural home."
+    },
+    {
+     "p": "Astronomy touches ecclesiastical circles, because only by the stars can the exact date of Easter be determined. Disagreements over the exact dates have led to protracted arguments between church leaders, even schisms between countries. In the years to come, Roger Bacon will write the pope and ask him to reform the current Julian calendar, in hopes of resolving such arguments. In 1220, clerical authors write computi (singular computus) — astrological calculations that accurately determine Easter’s date. Named after the mathematical computations they contain, computi are useful to scholars as well as the ecclesiastical audience for whom they are meant."
+    },
+    {
+     "p": "The Almagest is advanced and difficult to understand, but it contains the most correct theories and predictable patterns for astronomic calculations. The New Aristotle makes understanding astronomy easier, but presents a problem because it conflicts with Ptolemy’s theories. Aristotelian explanations prefer rational philosophy over observable data, and any intelligent scholar can witness that the stars do not move exactly as Ptolemy proposes. Scholastics invent a variety of solutions to correct the difference between the two authorities. This is less of a problem in the north, where teaching the New Aristotle is restricted."
+    },
+    {
+     "p": "The best source of current astronomical information is by the Arab scholar Mashal al-lal, and several of his tractatus exist in 1220. They have yet to be translated, but can be found in libraries in Spain and the Levant. Along with Arabic texts, the astrolabe has been reintroduced to western Mythic Europe. This device is used to determine celestial altitudes and tell time, as well as being useful for surveying by determining the depth of wells and the height of objects. Alongside the astrolabe, the quadrant and the portable sundial have likewise been introduced to the west."
+    },
+    {
+     "caja": "Story Seed: Flying to the Moon",
+     "p": [
+      "The ancients amazingly calculated the diameter and circumference of the earth and moon, as well as the distance from the earth to various celestial bodies, by using geometric measurements of shadows. They expressed these distances in “stades,” a measurement ambiguous to thirteenth-century scholars, who prefer to express distances in miles walked in a day. Historically, Roger Bacon will calculate in the 1250s that, walking 20 miles a day, it would take a man 14 years, 7 months, and 29 days to theoretically walk to the moon. This conforms to the ancients’ measurements, and places the moon 105,600 miles away from earth. The sun is 523,230 miles from earth, and the fixed stars are 6,506,125 miles removed.",
+      "Some Hermetic thinkers have already determined this distance, and think it is possible to fly to the moon. Their reasoning is as follows: Wings of the Soaring Winds allows a maga to move at 40 miles per hour, meaning she could travel 320 miles in an eight-hour day. Flying from sunup to sundown, she could cover 480 miles in a 12-hour day. Using this second calculation, it would take her 7 months and 10 days to fly to the moon. Flying constantly, it would only take her 3 months and 20 days. Most magi find this idea lunacy.",
+      "Such an expedition would be a serious challenge, as a magus must fly through the sub-lunar spheres of water, air, and fire. Hermetic thinkers differ on their understanding of the Limit of the Lunar Sphere, with some saying magic will extend to the moon and others claiming it stops just outside the sphere of fire. Even if arriving is possible, nothing would keep a man standing on the moon. Since the natural place of the human body is the earth, a magus would fall right off the moon’s surface. See Astronomy (below) for more information on the cosmos.",
+      "Some Hermetic thinkers postulate that a magus would only have to make this trip once, taking a piece of the moon to use as an arcane connection and then inventing a spell similar to The Leap of Homecoming to instantly transport him to the moon. Others say this wouldn’t work: since Hermetic magic cannot affect the lunar sphere, a piece of the moon cannot serve as an arcane connection. Does magic work on the moon? While it cannot affect the moon, can it affect a man who stands on the moon? Is the moon inhabited? Aristotle speculated that, since there were animals on earth that lived on earth, air, and water, there must be animals on the moon that lived on fire. These are unanswered questions, and no magus has attempted such a trip.",
+      "Such a saga should have many difficulties, to ensure that reaching the moon is a climactic event. Meteorites and other “fallen stars” should not originate from the moon, refusing the magi a quick and easy arcane connection. The Limit of the Lunar Sphere is a real limit of Hermetic magic, so that magi cannot affect the moon or its environs. Whatever the moon is made of, it is different than earth, having been constructed out of a lighter element. Working magic on the moon would require a Hermetic breakthrough. The Lunar sphere is the division between the ethereal region and the elemental region (see below), and making magic work in the ethereal region is beyond mortal powers, at least so far."
+     ]
+    },
+    {
+     "n": "[Diagram: full-page illustration with no caption or text in the PDF, p. 18]"
+    }
+   ]
+  },
+  {
+   "id": "a-escritura",
+   "n": "Sistemas de escritura",
+   "pags": "19",
+   "bloques": [
+    {
+     "h": "Writing Systems"
+    },
+    {
+     "p": "Besides indicating the particular subjects of the liberal arts known to a character, the Artes Liberales Ability also covers his ability to read and write. Each point of a character’s Artes Liberales score allows him to use one writing system, defined as a separate alphabet and script as well as a separate language. Several languages can use the same writing system. For example, knowing the Latin alphabet allows a character to write in most of the vernacular languages of Western Mythic Europe. Naturally, a character must also be able to speak the language he wishes to write in."
+    },
+    {
+     "p": "Historically, vernacular languages are undergoing great changes during the thirteenth and fourteenth centuries. English is changing from Old English (the language of Beowulf) to Middle English (the language of Chaucer). This change is not constant, so that the English of northern England is again different from the English of southern England. Every country is undergoing this process, with France being especially divided between the language of the north, langue d’oïl, and the Occitan language of the south, langue d’oc. While the writing systems of all of these languages have subtle differences, they are all close enough to the Latin writing system to fall within it."
+    },
+    {
+     "p": "There are several writing systems in Mythic Europe, each with its own separate alphabet and script. Certain writing systems — Latin, Greek, and Arabic — are popular with western academics who use foreign texts to augment their own knowledge. Eastern scholars prefer Greek, Arabic, and Persian. Hermetic magi, as is their wont, are often interested in a wide variety of writing systems. The existing writing systems in Mythic Europe are:"
+    },
+    {
+     "l": [
+      "Arabic – Used for the language of the Muslim people in the Near East and Spain.",
+      "Aramaic – Used for an ancient language, believed to be the language of Jesus, and still in use in Assyria.",
+      "Armenian – Developed in the fifth century, for the language of Armenia.",
+      "Coptic – Used for a religious and spoken language found only in Egypt, presently fading out of usage.",
+      "Cyrillic – Based on Glagolitic and used in Bosnia, Bulgaria, Macedonia, parts of Russia, Serbia, and the Ukrainian countries.",
+      "Glagolitic – Created by the brothers St.",
+      "Cyril and St. Methodius around 860 to write the Bible into a Slavic language; still used in some Slavic countries.",
+      "Gothic – Used for the language of the Goths and Visigoths of the fourth through sixth century, now nearly extinct.",
+      "Greek – Used for the language of the ancient philosophers and the official language of the Byzantine Empire.",
+      "Hebrew – Derived from Aramaic, used for the language of Jewish scholars and clerics.",
+      "Latin – Used for most languages of western Mythic Europe, most notably Latin itself, which, in its medieval version, differs somewhat from the classical.",
+      "Mongolian – Developed in 1208 by a captured scribe and based on the Syriac writing system, this is the writing system of the Mongol tribes. Historically, it is changed again in 1269, by order of Kublai Khan.",
+      "Ogham – The effectively extinct system of the Celts, which flourished from the fourth to the sixth century in Ireland and Wales.",
+      "Persian – The writing system used for the language of Persia.",
+      "Runes – The nearly extinct writing system of Germany and Scandinavia, called the “Futhark.”",
+      "Syriac – Used for the religious writings of Christian living in Syria."
+     ]
+    },
+    {
+     "p": "Each time a character increases her Artes Liberales score, she can learn a new writing system. She must have a source — either a teacher or a bi-lingual text. Sources for learning Latin, Arabic, and Greek are common, but sources for other writing systems are not. Access depends on where a character is located. It is much easier to learn Coptic in Egypt than anywhere else, for example. If a player wants his character to learn an uncommon writing system, the storyguide can insist that the character spend some in-game time acquiring an appropriate source."
+    }
+   ]
+  },
+  {
+   "id": "a-filosofia",
+   "n": "Philosophiae: las tres ramas y el Nuevo Aristóteles",
+   "pags": "20-21",
+   "bloques": [
+    {
+     "h": "Chapter Three: Philosophiae"
+    },
+    {
+     "p": "Philosophy in the thirteenth century has resolved into three branches. Metaphysics is the study of the nature of existence itself. Natural philosophy is the study of the world, both its non-living components (geography and meteorology) and its living ones (botany and zoology). Finally, moral philosophy concerns itself with questions of good and evil, of what is right and wrong. These three branches of scientific study are discussed in more detail in this chapter."
+    },
+    {
+     "p": "Prior to the thirteenth century and the New Aristotle, philosophical works had revolved around the theological expositions of Plotinus, Porphyry, and the other Platonists by St. Augustine and Boethius, which still today constitute much of moral philosophy. These two authors and their contemporaries tackled such weighty subjects as the soul, free will, and the constituents of happiness. Cosmology and natural philosophy, on the other hand, were principally the product of a single school — the school of Chartres — which produced writers like Thierry the Breton, William of Conches, and Bernard Silvestris. Collectively the school of Chartres produced a body of teaching on the structure of the universe and man’s place within it, before access to the new Aristotelian science. The works of the school of Chartres are even today among the primary works on natural philosophy and cosmology taught in the universities of Mythic Europe."
+    },
+    {
+     "p": "As central as the works of Aristotle are now to education and intellectual life, his scientific and philosophic works are viewed by theologians with suspicion and hostility in the thirteenth century. Fear of Aristotle’s influences stemmed from his books on natural philosophy, which contain judgments and opinions that are subversive to Christian faith and dogma. The most vital concern for the medieval philosophers — Christian, Muslim, and Jew alike — was Aristotle’s claim, with accompanying proofs, that the world is eternal, having neither beginning nor end. Under Aristotle’s worldview the soul does not survive the body, and it denies transubstantiation in the Eucharist since the substance cannot change while retaining its former properties; although both these assertions are challenged by some interpreters of Aristotle (and these interpretations will make Aristotle doctrinally acceptable in the decades to come). The Philosopher also presented a view of the world that was regular and unalterable, denying the possibility of miracles."
+    },
+    {
+     "p": "In 1210 a special synod at Sens decreed that the philosophy of the New Aristotle and all commentaries on those works were not to be read at Paris in public or in secret, under threat of excommunication. This ban was repeated in 1215 specifically for the University of Paris, and there are rumors that the pope is planning to establish a commission to expurgate doctrinal errors from Aristotle. This edict applies only to Paris, but Paris’s influence is such that the teaching of Philosophiae is disparaged throughout northern Europe, although still taught and debated openly in Italy and Iberia. The material presented in this chapter is a consolidation of the major points of philosophy in Mythic Europe, drawn mainly from Aristotle, but tempered with Christian teaching and supplemented by material from older sources, such as St. Augustine, Boethius, and the school of Chartres."
+    },
+    {
+     "caja": "Fact vs. Theory",
+     "p": [
+      "In common with the rest of Art & Academe, this chapter presents a view of the world that is factual rather than theoretical. Unlike other chapters in this book, however, not all the issues have been resolved. Specifically, the metaphysical subjects are still speculative and are the subject of debate by the scholars of the day. Even so, the broad brush-strokes of metaphysics have been worked out. For example, a Neoplatonist might dispute the existence of Aristotle’s categories, but he does not deny that substance is made of matter and form. The two fundamental Limits of Magic — the Limit of the Divine and the Limit of Essential Nature — prevent magi from delving too deeply “behind the scenes” as to how the world operates, so metaphysical debates are as hotly contested in the Order as they are among mundane philosophers. Fundamentally, however, Hermetic theory is a theory of magic, not philosophy. Magic works in the same way whether the magus is an Aristotelian, a Neoplatonist, or has no interest in philosophy at all.",
+      "The practical and productive philosophical sciences of Mythic Europe — particularly natural philosophy — are largely free from such uncertainty, and the views of thirteenth-century scholars are correct. Prior to the modern (13th century) understanding, Hermetic magic could (and did) produce results that were anomalous according to the theory of the day. Such inconsistencies have become fewer and fewer as scientific thought has evolved. For example, the Hermetic Forms of Auram, Animal, and Mentem match fairly well to the current philosophies of meteorology, animals, and the human mind, respectively. This is not to say that a complete understanding of the world has been achieved; there are still many wonders to be explored and explained."
+     ]
+    },
+    {
+     "n": "[Diagram: full-page illustration with no caption or text in the PDF, p. 21]"
+    }
+   ]
+  },
+  {
+   "id": "a-metafisica",
+   "n": "Metafísica: formas, materia y sustancia",
+   "pags": "22-23",
+   "bloques": [
+    {
+     "h": "Metaphysics"
+    },
+    {
+     "p": "The part of philosophy that attempts to posit explanations for existence, causality, and change is called metaphysics. The principle author on the subject of metaphysics is still Aristotle, who devoted much of his writing to the nature and purpose of existence, not least of which was the Metaphysica. Nevertheless, as in many parts of academia throughout the thirteenth century, new texts on the subject have been written — or are being written by scholars such as Robert Grosseteste — that reconcile theology with the New Aristotle, and it is this version that is presented here."
+    },
+    {
+     "c": "Forms, Matter, and Substance"
+    },
+    {
+     "p": "At the moment of creation, God brought into being from nothing all possible forms and all possible matter. Everything was created in this single act, and there have been no subsequent creations since. Matter is the formless raw material of the universe. It was originally created as one large body called the Chaos (meaning “confusion”) which occupied the whole place now occupied by the world; there was nothing outside it. The Chaos was made up of particles that are the minimal components of any object, thus they are occasionally called atoms, meaning “uncuttable.” Some particles of matter are moist, and some are dry. Some of the moist particles are hot, and some are cold, similarly the case with the dry particles. These four types of particle, the building blocks of matter, are literally formless, and therefore cannot be sensed in any way."
+    },
+    {
+     "p": "Without a form, matter is simply the potentiality of a thing to exist. The form (not to be confused with a Hermetic Form) is the outline and design — the template, if you will — of what matter will become. The form of a dog, for example, is the very essence of dogness, the thing that makes a dog recognizable as a dog regardless of its size, color, demeanor, and so forth. All things that have existed, do exist, or will exist have a form, even if that thing has no physicality, such as Justice or Truth. There are some who claim that the human soul is the form of that individual, although this is not universally accepted. The forms themselves are non-material, just as matter has no form."
+    },
+    {
+     "p": "A thing comes into being only when a form is impressed on (or more correctly “informs”) matter. Informed matter has ten categories, the first and most important of which is substance, which determines its properties. Thus the degree to which a thing is composed of hot, cold, moist, and dry particles of matter gives that thing its physical properties; things made of a lot of hot particles have little mass, whereas things that are cold tend to be heavy. Those things that are more moist than dry are flexible, whereas dry things are breakable, and so on."
+    },
+    {
+     "p": "All substances contain some particles of all four types of matter, but the most basic of substances — the four elements — are overwhelmingly composed of a single type. Fire is composed mainly of hot and dry particles that take the form of tetrahedral corpuscles (literally, “tiny bodies”). Air is primarily made of hot and moist octahedral corpuscles; Water is principally cold and moist icosahedra and Earth is predominantly cold and dry cubes. It is common to refer to the hot and dry particles as particles of fire because of this association (and similarly for the other particles and elements), although it is important to remember that the substance of fire, for example, is composed of all four types of particle even though it is predominantly made of particles of fire matter."
+    },
+    {
+     "p": "The other nine categories give the substance its non-material characteristics. Categories of quality describe its appearance, sound, taste, flavor, and texture; whereas those of quantity describe its size in terms of number, mass, length, and so forth. Categories of relation describe its association with another substance, such as next to it, or descended from it; whereas place indicates the substance’s actual physical location. The category of time indicates when a substance did, does, or will exist, such as yesterday or tomorrow. Posture describes the relationship of parts of the thing to itself (such as sitting or standing); whereas possession indicates what it is holding or adorned with. Finally, the categories of action and passion indicate what the thing is doing (such as cutting or running) and what is being done to it (such as being cut or being ridden), respectively. Thus a horse might possess the categories of whiteness and being 18 hands in height, and it might acquire categories of possessing a saddle and being ridden."
+    },
+    {
+     "caja": "The Lyceum on Substance and Categories",
+     "p": [
+      "The Lyceum (see Chapter One: Introduction) have posited that the primary effect of all magic is concerned with a thing’s categories. In particular, they believe that the Techniques and Forms of Bonisagus’s theory map directly onto Aristotle’s theories of form, matter, and substance. They believe that it should be possible to manipulate all categories of a substance using various Hermetic Techniques, but of the ten categories recognized by Aristotle, only six are currently included in Hermetic practice — and some of those are incomplete in their operation. The Lyceum does not hold that Bonisagus’s theory is deficient, just that the Order’s understanding of it is, and they seek to encourage those who succeed in creating new effects without the need of a Hermetic Breakthrough.",
+      "To take each category in turn:",
+      "Substance: The substance of a object gives it its density, hardness, malleability, warmth, and other physical characteristics. In magical terms, the substance is the Hermetic Form that the object falls under. Substance is not affected directly by Hermetic magic except through its creation and destruction. Rego and Muto instead work on the values of the substance; that is, those determined by the other categories.",
+      "Quality: A man turned into a pig has all categories of quality changed, so that he looks, sounds, smells, feels, and tastes like a pig. To mundane senses, therefore, he appears as a pig. He is still a human, however, as Intellego Corpus would reveal. Note that it is not the species that are changed (unless Imaginem magic is used), it is the substance’s production of those species that is affected. Natural changes in quality (such as a change in color of a stoat’s fur with the season) can be produced by Rego spells.",
+      "Quantity: The measurable values of a substance can be continuous (e.g. length, weight) or discrete (e.g. one, 10). The substance provides the thing that has quantity; so a stone is heavy (substance), but has a heaviness of 80 pounds (quantity). Changes in continuous quantity are under the control of Muto; such changes are rarely natural. Hermetic magic has not yet encompassed changes in discrete quantity, else a Muto Terram spell could change the quantity of a coin from one to two without using Target Group.",
+      "Place: The location of a substance is changed through the most common applications of the Technique of Rego.",
+      "Time: The time at which the substance exists cannot currently be affected by Hermetic magic, although there is no theoretical reason why it should not be. Changing the time of an object does not affect the passage of time per se, but could change the time at which a thing exists. So a stone could be altered to exist yesterday, or next week. It would probably need the invention of a new Technique to achieve this.",
+      "Action: What a substance is doing can be affected through the Technique of Rego. All action must be logically possible; for example, an object could not be made to fall when it is resting on a solid surface.",
+      "Passion: What a substance is having done to it is currently outside the realm of Hermetic magic, largely because its effects can be caused indirectly. A log being burned is an example of a substance with a passion; indirectly this effect can be brought about with Ignem spells. Were it possible to affect the passion directly, this would be a Herbam spell, with no requisites.",
+      "Posture: Affecting the relation of a substance to itself is clearly an application of Rego magics, which can make a man sit, stand, and so forth.",
+      "Relation: The connection between a substance and another substance can be a physical relation (e.g. the man is next to the horse) or a metaphysical one (e.g. the man is the owner of the horse). Rego spells can indirectly affect the first through the category of place; by moving a man close to a horse, he acquires the relational category of being next to it. The second type of relation cannot currently be affected either directly or indirectly. Hermetic theory suggests that magic could conceivably directly affect this category, but this would probably need a new Technique to relate Forms to each other and produce Sympathetic Connections.",
+      "Possession: Integration of a Hermetic Technique to affect that with which a substance is adorned could eliminate the need for casting requisites when affecting a Form; a man’s clothes are merely categories of himself, and therefore should be affected by the Form of Corpus, without need for Herbam, Animal, and Terram for his linen shirt, leather belt, and metal buttons. Further, possession could indicate Arcane Connections in the same way that relation affects Sympathetic Connections, and the two categories could be combined into the same new Technique."
+     ]
+    },
+    {
+     "c": "Cosmology"
+    },
+    {
+     "p": "At the very center of the world is a perfect sphere of earth upon the surface of which all material life can be found. Surrounding the sphere of earth on all sides is the sphere of water that constitutes the seas, although in some places the expansive water enters into the pores of the earth and runs beneath it, leaving dry land. Surrounding the sphere of water is the sphere of air and surrounding that is the sphere of fire. The fire in this outer layer is of the purest kind found, not the smoky fire found on earth, and when illuminated by the sun it burns with a bright blue flame giving the sky its color. These four spheres constitute the sublunar world, for they are divided from the heavens by the Lunar Sphere described by the orbit of the moon. Each of the other six of the planets has a sphere of its own, each one wholly enclosing the preceding one, until the twelfth and final sphere, that of the fixed stars (see Chapter Two: Artes Liberales, Astrology)."
+    },
+    {
+     "p": "The constitution of the supralunar spheres, and indeed the heavenly orbs themselves, is a matter of conjecture among philosophers. The majority opinion is in accordance with Aristotle, that earth, water, air, and fire exist only below the sphere of the Moon. Above this limit there is a fifth element called aether, which is neither hot nor cold, dry nor moist, and has corpuscles that are the shape of dodecahedra. According to Aristotle, aether exists only above the Lunar Sphere and is the only thing that exists there, being the constituent matter of both the planetary spheres and the planets themselves. There are some who deny the existence of aether, preferring that the sphere of fire extends out unto the sphere of fixed stars. In such a cosmology, the spheres of the planets do not exist as actual entities, but are simply the orbits of the wandering stars. Among the Order of Hermes the consensus is that Aristotle was right; and many consider the Limit of the Lunar Sphere and the sphere of the Moon to be one and the same: the boundary between the laws of the mundane world, which can be manipulated with magic; and the laws of the celestial realm, which are the exclusive domain of the Divine."
+    },
+    {
+     "caja": "The Collegium and Platonic Metaphysics",
+     "p": [
+      "The Collegium (see Chapter One: Introduction) reject Aristotle’s close association between form and matter. In keeping with their Platonist viewpoint, they see all creation as an “emanation” of an ineffable principle called the One. They do not deny the Aristotelian analysis of the coming together of matter and form to make substance, but add a moral dimension, in that all things only exist in so far as they are images of the forms in the mind of God; they are more or less imperfect copies of God’s perfection.",
+      "The Collegium sees the study of magic as the study of the chain of being from nature right up to the One, an ascent through states of reality. They seek to know nature just as the Intellect knows the One, and have an intense desire to explain the workings of the world, to seek the perfect by investigating the commonality of the imperfect. They conduct experiments to elucidate scraps of knowledge that add to their knowledge of the One."
+     ]
+    },
+    {
+     "caja": "Story Seed: Fire from Heaven",
+     "p": [
+      "A magus attempting to make purer, hotter fire causes fire to descend from the heavens (perhaps using fancy weather effects — see later). This fire, due to its pure and subtle nature, naturally enters the pores of the earth and spreads outwards; then, by its separating nature, divides the earth part by part in its desire to escape from the earth. All natural things are incinerated by the scorching fury of the fire. The magus may have found a perfect weapon, or else he may have spelled the destruction of his covenant. The characters must try to stop the spread of the pure fire before it consumes everything."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-causalidad",
+   "n": "Causalidad y cambio",
+   "pags": "24-25",
+   "bloques": [
+    {
+     "h": "Causality and Change"
+    },
+    {
+     "caja": "",
+     "p": [
+      "All causes of things are beginnings; when we know the cause of a thing we have scientific knowledge of it — to know a thing’s existence is to know the reason why it is.",
+      "— Aristotle, Metaphysica"
+     ]
+    },
+    {
+     "p": "The very subject matter of natural science consists of how things change, and the cause of those changes. “Changes” in this case covers a number of processes. Substantial change is the generation or dissipation of substance, resulting in something either coming into existence or passing from the world. Quantitative change is the change in the amount of a thing resulting in either increase or decrease. Qualitative change is the change in the nature of a thing, transforming it from one substance into another. Finally, locative changes result in alteration of the physical location of a thing. All changes have a number of things in common: they all have an initial point and an end point, and these states must be distinct from one another, else no change has occurred. The thing that is changed must also persist through the change: change can neither create something from nothing nor completely eliminate a thing."
+    },
+    {
+     "p": "All changes have causes that give the things they affect reasons — why the thing exists and what it is. It is of vital importance to the philosopher to understand the causation of change. The material cause of a thing is the matter out of which the thing is made. The formal cause of a thing is the form that gives it definite being, and makes it this thing and not another. The efficient cause is that which makes the change, and is perhaps the most simple to understand; it is the agent, living or nonliving, which acts as the source of the change. The efficient cause of natural objects is normally another individual of the same species; dogs beget dogs and apple seeds give rise to apple trees. The efficient cause of a manufactured thing is its maker. The purpose of a thing is called the final cause, the sake for which it exists, or the reason that the change occurs. For all natural things, the final cause is to realize its form as perfectly as possible, to be as good a specimen of man, horse, tree, etc., as conditions will permit. This is not the case for manufactured objects. To take an example of a statue, its material cause is marble, its formal cause is a statue of Frederick Barbarossa, its efficient cause is the sculptor who crafted it, and its final cause is to commemorate the king, and perhaps win his favor."
+    },
+    {
+     "c": "Change in Substance: Generation and Destruction"
+    },
+    {
+     "p": "A change in respect to substance is when a thing is generated and destroyed. When a person is born, he comes into being, when he dies, he goes out of existence. Likewise when a statue is made and when it is smashed. The form and the matter of the thing survive a change in substance, satisfying the condition that all changes must have something that persists through the change. It is the substance — that combination of form and matter — which is created or destroyed."
+    },
+    {
+     "p": "The act of generation is rarely the creation of a substance where there was none previously (that is, de novo creation), but instead takes a pre-existing substance and impresses upon it a new form, making it into a new substance. Thus when a statue is made, it begins with the form of marble. At the end of its generation, the object still possesses this form, but also possesses the form of a statue. Similarly, when the act of destruction removes a form from a substance: the smashed statue loses the form that made it identifiable as a statue, and is left with the form of marble rather than losing all form altogether."
+    },
+    {
+     "c": "Consequences of Generation and Destruction"
+    },
+    {
+     "p": "Only supernatural powers (such as the Hermetic Art of Creo) can combine matter and form together to apparently create something de novo from thin air. The ambient matter from which things are magically generated is all around us, but without a form it has no categories, and thus possesses no mass or dimensions, nor generates sensory species. It is impossible for a magus to use Creo to create something that cannot exist, such as a four-sided triangle — such things are not natural, pre-existing forms, and so are outside the capacity of Creo magics. However, a green dog is possible, because “green” is part of the category of quality of the dog, not part of its form. Further, Creo magic cannot cause a cat to grow wings, because wings are not part of the form of a cat, but it can restore a leg which has been removed. When Creo is used to heal or repair, it is reasserting the original form of the substance, thus banishing any changes in categories (such as wounds)."
+    },
+    {
+     "p": "Perdo magic dissolves substances, not matter. When the form is separated from its matter, the substance no longer exists, but both the form and the matter from which it was made are still there. However, since form is non-material and matter is formless, the destroyed object vanishes. Because Perdo magic damages categories and substance, it cannot improve an object since its target moves further away from its ideal form."
+    },
+    {
+     "c": "Change in Quality: Alteration"
+    },
+    {
+     "p": "The process of alteration is where the properties of a substance are changed. A wax candle alters when it is warmed, becoming softer, and alters again in the cold, becoming hard. These changes come about through alterations in the relative amounts of hot, cold, dry, and moist particles within an object. Natural philosophers recognize that all substances have a digestive capacity that is their propensity to change, and a retentive capacity that is their tendency to remain the same. Digestion is imparted by hot and moist particles, so an object that has a predominance of such particles is easily capable of change. Air, which is particularly moist and hot, readily condenses into rain, or rarefies into lightning. In particular, moistness gives an object its fluidity and flexibility, so an object that becomes moist becomes more flexible. Moist things also tend to be volatile and expansive, filling the spaces in their surroundings. Heat encourages particles to separate from unalike particles and cling to their own kind, encouraging alteration. Retention is caused by cold and dry particles; objects with these properties do not experience alteration naturally, and are subject to accidental alteration with reluctance. Coldness causes things to mix together and coagulate and dryness fixes them solid — it is the quality of rigidity, granting structure and defining shape, rather than being defined by the environment. For this reason, rock breaks rather than changes, and metal only melts because it is more moist than other types of earth, and it requires extreme circumstances to do so."
+    },
+    {
+     "caja": "Causality and Spell Design",
+     "p": [
+      "Aristotelian concepts of causality are useful when considering spell design, particularly when mimicking natural phenomena. The target of Hermetic magic is always the material cause of the spell, and so the correct Hermetic Form can be determined by considering that which is changed. The efficient cause is replaced with magic. For example, later in this chapter we learn that air trapped underground is the efficient cause of earthquakes. The material cause is the earth itself, thus Earth Shock (ArM5, page 156) is a Terram spell, not an Auram spell. Likewise, A Plague of Frogs (see Worms, below) is an Animal spell: while the efficient cause is the pool in which the frogs spontaneously generate, the material cause (the frogs themselves) are animals."
+     ]
+    },
+    {
+     "c": "Consequences of Alteration"
+    },
+    {
+     "p": "Alteration does not necessarily fall under the Hermetic Technique of Muto; in fact, most alteration is in terms of natural changes, and is the purview of Rego spells. For example, water can become steam or ice under the influence of Rego, for these are both natural states of water, the first caused by an alteration of the amount of moist particles in water, the latter by digestion into more cold particles. Rego can also make a substance more resistant to alteration by enhancing its retentive capacity. Alchemy (see Chapter Five: Experimental Philosophy) operates through these natural alterations in substance through refinement and purification."
+    },
+    {
+     "p": "The Technique of Muto, on the other hand, does not work through digestion or retention; instead, it directly manipulates the category of quality to alter the properties of a substance — such as its color, shape, or density — without an actual change in substance. The original form and matter remain unchanged, so a man turned into a pig with a Muto spell is simply a man with the categories of a pig, and can still be affected with Corpus spells, as well as Animal spells that target his new shape. Members of House Bjornaer achieve a deeper level of change; the heartbeast seems to have a different form than the human shape, although the matter remains the same. If this was fully understood by Hermetic magi, then perhaps permanent unnatural change would be possible."
+    },
+    {
+     "c": "Change in Quantity: Growth and Diminution"
+    },
+    {
+     "p": "Just as an object has a digestive and retentive capacity, so it has an attractive and an expulsive capacity; the former imparted by its hot and dry particles and the latter by its cold and moist ones. Because all substances have all four types of particles, all things are capable of attracting to themselves more matter (and thus growing), or expelling superfluous matter (thus shrinking). Those objects with an abundance of heat and dryness are naturally inclined to grow by attracting more of themselves to themselves; witness the capacity of fire to expand and grow rapidly. Conversely, a particularly moist and cold object naturally decreases its own substance, much as water tends to evaporate or seep away if not prevented from doing so."
+    },
+    {
+     "p": "It is the attractive properties of living things that enable them to grow throughout their lives, and the forces of attraction and expulsion also order the seasons, causing the hot spheres of air and fire to expand in the summer at the expense of the cold spheres of water and earth (and vice versa in winter)."
+    },
+    {
+     "c": "Consequences of Growth and Diminution"
+    },
+    {
+     "p": "Growth is most easily simulated with magic by creating more substance directly by informing new matter to account for the change in size, and thus is an exercise of the Technique of Creo. Muto can also make something grow, but it does this through the manipulation of the categories of quantity, making an object or creature larger and/or heavier without the concomitant increase in substance; such a change is unnatural, and cannot result in permanent growth."
+    },
+    {
+     "caja": "Story Seed: A Sizable Matter",
+     "p": [
+      "Within a faculty of a university, a debate between the masters rages. Is size a feature of substance or quantity? Can an object become bigger with no increase in substance? Would such an item weigh the same, or would its weight increase? What begins as an academic dispute becomes more when it spills over into the student body, who take up the fight with enthusiasm. Soon, the two sides have resorted to physical violence and it has spilled out into the city where it threatens to get really ugly (see Chapter Seven: Universities, Town and Gown). The resources of a covenant (or even the covenant itself) are imperiled by the riot. (Note that such violent reactions to academic debates are not unheard of in Mythic Europe!) And the cause of this riot? The faculty has gained possession of an item enchanted with Object of Increased Size. From a Hermetic perspective, it is important to discover how this item fell into the hands of the university, and to retrieve it from mundane hands. The object’s creator faces potential charges of endangering his sodales in the Order and, if his actions were intentional, interfering with mundanes."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-movimiento",
+   "n": "Cambio de lugar: el movimiento",
+   "pags": "25-27",
+   "bloques": [
+    {
+     "c": "Change in Place: Motion"
+    },
+    {
+     "p": "Everything capable of motion, whether inanimate or animate, is moved by something that is distinguishable from the thing which it moved. Thus the living spirit within an animate thing is the mover and the creature’s body the thing that is moved. In inanimate objects, however, the mover and the thing moved are physically and spatially distinct from each other; and it is this which separates the animate from the inanimate."
+    },
+    {
+     "p": "In the sublunar world, the natural movement of inanimate objects is always in a straight line. All objects find their own level according to the balance of their elements, unless restrained in some fashion. Thus a stone, being made predominantly of the cold and dry particles, seeks to move to the center of the world, and rests on the surface of the world. Water is relatively heavy but not absolutely heavy (like earth), so it rises above earth, but sinks below air or fire. Fire is absolutely light; being a hot element it rises as far as it can from the center of the world, whereas air is relatively light, so finds its own level between the layers of fire and water. The initial mover in the case of all natural motion is the generans (or generator) that originally produced the body which is in motion. Thus fire produces fire (as when a log is set ablaze) and confers on the new fire all the properties that belong to fire, including the ability to rise naturally when unimpeded."
+    },
+    {
+     "p": "In addition to the natural motion of objects, they may also experience precipitate motion (also called violent or accidental motion), which is motion contrary to that naturally determined by an object’s dominant element. The initial mover in precipitate motion is usually easy to identify since it must be in physical contact with the thing it moves. Thus a man is the initial mover when he throws a stone, and to do so he must overcome the resistance of the stone that comes about through its desire to move naturally downwards. But what keeps the stone moving once it has lost contact with its initial mover? The initial mover not only moves the stone, but also moves the air through which it is launched. The first portion of air pushes the stone and simultaneously activates the adjacent portion of air, which pushes the stone a bit further, and so on. As the process continues, the motive power of successive units of air gradually diminishes until a unit of air is reached that is incapable of activating the next unit because its own resistance is too great. At this point the stone begins to fall with its natural downward motion."
+    },
+    {
+     "p": "Both fire and water can also propagate the precipitate motion of an object; only the element of earth, which is absolutely immobile, cannot do so. Water is more dense than air and thus has more resistance, consequentially precipitate motion does not take an object so far as in air before natural motion takes over. Fire, on the other, hand is less dense than air and an object set in precipitate motion in the sphere of fire continues to move for much longer than would be possible in air; witness the long years that comets or meteors stay within the sphere of fire."
+    },
+    {
+     "p": "Above the Lunar Sphere, movement may operate according to different rules. Those philosophers who, following Aristotle, posit the existence of aether in the celestial realm theorize that the natural motion of aether is circular rather than linear, and thus the rotation of the heavenly spheres is a product of their eternal natural motion. Dissenting voices who deny the existence of aether claim that the sphere of fire extends into the celestial realm, becoming increasingly rarefied until it offers objects no resistance at all. Consequentially the wandering stars, set in precipitate motion by the Prime Mover when He created them, still move unto this day in their eternal orbits."
+    },
+    {
+     "c": "Consequences of Motion"
+    },
+    {
+     "p": "It might seem counter-intuitive to the modern reader, but without a concept of momentum an object’s speed bears no relationship to the force that propels it. Thus a missile weapon such as the bullet from a sling cannot do any more damage if it is thrown with greater speed; only the force imparted by the initial mover is important. Further, stones thrown by a strong man do not travel faster than those thrown by a weak man, although they can travel further because the ability to overcome the resistance of the stone and the air is greater."
+    },
+    {
+     "p": "An object propelled and guided infallibly to its target with Rego magic (such as Wielding the Invisible Sling) has magic as its initial and subsequent mover and thus is affected by Magic Resistance. To overcome this problem, a few Rego spells do not require Penetration because they work in one of two ways. Firstly, the object can be positioned high in the air with magic and then released, allowing natural motion (that is, falling) to bring the object down on the intended target. This method requires an Aiming roll to ensure the object is released in the right position. The second method is to use magic as the initial mover of an object but allow subsequent motion to be provided by the motive force of the air. This method also requires an Aiming roll because the magical control of the object must be released early enough for non-magical movers to have taken over by the time the object reaches its target. Certain members of House Flambeau have become experts in either method, and example spells employing them can be found in Houses of Hermes: Societates, House Flambeau."
+    },
+    {
+     "caja": "Story Seed: Up and Away",
+     "p": [
+      "True sustained flight of a vessel could be magically achieved by relying on the natural motion of the elements. The creation of fire (in an enclosed space) would encourage an object to rise, whereas the creation of earth would cause it to fall. If the balance was correct, then a vessel could sail through the skies at any desired altitude. A magus who creates just such a ship is likely to cause a stir among the communities he flies over."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-enciclopedias",
+   "n": "Enciclopedias",
+   "pags": "26",
+   "bloques": [
+    {
+     "h": "Encyclopedias"
+    },
+    {
+     "p": "An encyclopedia is usually composed of multiple books containing a vast number of facts but very little commentary, theory, or extemporization. In game terms, they are represented by a series of tractatus, each of which can be studied independently of the others. Some of the bigger collections can have in excess of a dozen books, but those authored several centuries ago are often transmitted to the current time incomplete, and several books may be exceedingly rare, or altogether lost. The “books” that make up a typical encyclopedia are shorter than a standard tome; treat every 5 books (or fraction) as a single tractatus on a given subject, and on average each tractatus constitutes a separate volume. Encyclopedias are written in the same way as tractatus; it is the organization of the subject material and the serial nature that causes a tractatus to be considered encyclopedic in scope."
+    },
+    {
+     "p": "As well as being used as tractatus, encyclopedias have another, perhaps more important, use: they can aid in research of a particular subject. The encyclopedia can aid research as if it were a library in its own right (see Covenants, pages 98–99 for rules on research). A character seeking a fact in an encyclopedia who takes an hour to search through it can make an Intelligence + Ability roll, with an Ease Factor determined by the obscurity of the information sought. The character need not have the Ability in question to research with an encyclopedia but, naturally, he must be able to read the language in which it is written. If the character does not have the Ability, treat it as zero, as if it were an Ability that can be used without training. Large encyclopedias give a bonus to this roll: each tractatus in an encyclopedia on the appropriate subject gives a +1 bonus to the Ability roll for that subject. The extent of the encyclopedia determines which subjects can be researched; some are restricted to particular Abilities, or even particular specializations of Abilities. One can even use an encyclopedia that one has written oneself for research (but not for study), since it records what might have been forgotten by the author."
+    },
+    {
+     "p": "Example: Isidore’s Etymologies contains two tractatus on Philosophiae (natural philosophy), so it gives a +2 bonus to an Intelligence + Philosophiae roll to discover a fact about the wonders of the natural world, but cannot be used for research into other specializations of Philosophiae."
+    },
+    {
+     "p": "Example encyclopedias, and the tractatus that they comprise are listed below. Any specializations of the subject should be ignored for the purposes of study; these are only relevant to research."
+    },
+    {
+     "l": [
+      "The Etymologies, by Isidore of Seville; four tractatus of Quality 8 (20 books): Artes Liberales, Philosophiae (natural philosophy) x 2, Medicine.",
+      "Natural Histories, by Pliny the Elder; eight tractatus of Quality 6 (37 books): Philosophiae (metaphysics) x 2, Philosophiae (moral philosophy), Philosophiae (natural philosophy) x 5.",
+      "Aphorisms, by Hippocrates; two tractatus of Quality 7 (7 books): Medicine x 2.",
+      "Bibliotheca, by Photius; four tractatus of Quality 7 (17 books): Theology x 2, Church Lore (history), European Lore (history).",
+      "Quadrivium, by Boethius; two tractatus of Quality 8 (6 books); Artes Liberales (quadrivium) x 2.",
+      "On the Division of Time, by the Venerable Bede; two tractatus of Quality 9 (6 books); Artes Liberales (arithmetic) x 2.",
+      "De Ordinis Hermetici, by Quaertus of Bonisagus, five tractatus of Quality 9 (22 books); Code of Hermes x 2, Order of Hermes Lore (history) x 2, Order of Hermes Lore (geography)."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-natural",
+   "n": "Filosofía natural y geografía",
+   "pags": "27-28",
+   "bloques": [
+    {
+     "h": "Natural Philosophy"
+    },
+    {
+     "p": "Whereas metaphysics is the study of why the world like it is, natural philosophy considers what the world is. Those who study natural philosophy seek answers about geography, geology, and meteorology as well as about living things such as plants, fish, birds, and mammals. Much of this knowledge is contained within the great works of the encyclopedic authors. Pliny’s Natural Histories covers 37 books, in the first of which he claims to include the wisdom of over 2,000 other books by no less than a hundred primary authors (and countless secondary sources). Pliny’s work emphasizes the curious and the odd in natural phenomena: 24 books on zoology and botany; five on mineralogy; two on geography; and one each on cosmography and the human condition. Almost as extensive, and even more influential, is Isidore of Seville’s 20-volume encyclopedia The Etymologies. This vast work, as the name suggests, emphasizes the importance of knowing the derivation of a word, and the insight that conveys into the essence and structure of that thing to which it refers."
+    },
+    {
+     "c": "Geography"
+    },
+    {
+     "p": "Geography is the study of the sphere of earth, and by association the sphere of water that covers it. It is plainly evident to all with reason that the earth is not flat but rather a ball. Earth is the element at the center of the world, and were it flat then there could be something below it, which reason tells us is false. Further, a city situated in the extreme east of a flat earth would have morning and midday at the same time; for no sooner had the sun risen there it would be at its zenith. Likewise a city at the extreme west would have an exceptionally long morning, then midday and sunset would occur simultaneously. Since for all people the time between morning till midday and from midday till sunset is equally long, it is clear that the earth is round."
+    },
+    {
+     "p": "The earth is by nature cold and dry. However, the middle zone directly beneath the path of the sun is scorched by its heat. Further, the two poles of the earth (the arctic on this side of the torrid zone, and the antarctic on the other side) are so far removed from the sun that they are bound in perpetual ice. Two parts, however — one between the arctic zone and the torrid zone, and one between the torrid zone and the antarctic zone — are suitable to support inhabitants, and are referred to as the temperate zones."
+    },
+    {
+     "p": "Within each temperate zone there are two habitable areas. The ocean divides the ball of the earth along its equator and along the meridian that connects the two poles with each other. Thus the known habitable area occupies only one quarter of the globe of the earth. Its partnering habitable area on the same side of the torrid zone but divided from it by the meridian is the antichthones. On the same side of the meridian but divided from it by the torrid zone are the antoeci. Finally, directly opposite the known area on the ball of the earth are the antipodes."
+    },
+    {
+     "p": "The known habitable area is bounded to the north by the arctic zone, to the south by the torrid zone, and to the east and west by the tidal currents of the ocean. Although termed temperate it is not evenly so, for those regions closest to the arctic zone are cold and moist and those closer to torrid zone are hot and dry. The eastern portion is hot and moist and the western portion is cold and dry; only the middle part is evenly temperate. It is divided into three parts: Asia, Africa, and Europe. Asia begins in the east and stretches north to the arctic and south to the torrid zone. It ends in the west at the River Don (which separates it from Europe), and the River Nile (which separates it from Africa). Of the known habitable area not occupied by Asia, Africa takes the southern portion and Europe the northern portion, and they are separated from each other by the Mediterranean Sea. The very center of the habitable area is found at Jerusalem, where Asia, Europe, and Africa all meet."
+    },
+    {
+     "p": "The Great Ocean that separates the north and south hemispheres of the world is the source of all moisture, lying in the middle of the torrid zone and surrounding the earth all along the equator. The excessive heat of the torrid zone makes it impossible to reach this place, and yet philosophy has proved it to exist. At each meridian the Great Ocean splits into two currents: one heads north, and the other south. In the known habitable area this means that one tidal current (called the Indian Sea) heads north to the east of Asia, and the other (called the Atlantic Sea) heads north to the west of Africa and Europe. When these two tidal currents meet each other in the north, the sea is sucked back from the collision creating the ebb and flow of the tides. As these tidal currents circle the land they flow into the North Sea, Mediterranean and Black Seas, Arabian Sea, and Caspian Sea."
+    },
+    {
+     "caja": "Journeys into the Unknown",
+     "p": [
+      "The natures of the other three habitable areas are unknown, but it is presumed that they are occupied just as the known area is. Each is separated from the known habitable region by either the torrid zone, the meridian, or both. The torrid zone is a region of intense heat since there the sun is the closest to the earth. It is also the location of the Great Ocean and the source of the tides and should pose a significant obstacle, even to magi. The meridian that runs between the poles is no easier to cross; the mighty tidal currents streaming from the equator to the poles generate immense waves and wind, and the region is haunted by demons under the control of Meririm the Meridian Devil (see Realms of Power: The Infernal, pages 27 and 42 for more details on Meririm and his Order of Aerial Powers).",
+      "The antipodal region (across both the torrid zone and the meridian) is commonly believed to house Mount Purgatory at its center, directly opposite Jerusalem. This place of contrition and repentance sits on top of Hell, which extends to the very center of the world. The inhabitants of the antipodes, under this view, would be the demons and damned souls who reject God and who thus suffer for their sins.",
+      "However, Hell is just one of the three sublunar realms, and an intriguing possibility is that the remaining two non-Divine supernatural realms are found in the other two habitable regions. Under such a cosmology, the Faerie realm would be physically located to the west of Europe in the antichthonal region. Any intrepid adventurer who manages to negotiate the perils of the meridian could physically enter Arcadia rather than relying on Faerie magic to do so. Likewise, an explorer heading south from Africa who by some miracle manages to survive the torrid zone would find himself in the Magic realm in the antoecian temperate region. Needless to say, any saga that involves the exploration of the other temperate regions (whether or not, in fact, they house the sublunar realms) is decidedly unusual and is likely to have few of the features of Mythic Europe."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-meteorologia",
+   "n": "Meteorología",
+   "pags": "28",
+   "bloques": [
+    {
+     "c": "Meteorology"
+    },
+    {
+     "p": "Meteorology is the study of the sphere of air, and by association of the sphere of fire that surrounds it. Weather is the product of the motion of moist and hot particles that make up air. Rain, while composed of water, is a product of the moisture of the air, which is why it is a phenomenon of the sphere of air. Likewise lightning and associated aerial fires are a product of the heat of the air, and thus once again are airy rather than fiery in nature."
+    },
+    {
+     "p": "Wind is the result of the precipitate motion of the air, which has a number of causes. The air might be moved through the refluxes of the tidal currents, which is why it tends to be more windy at the coast. Alternatively, air trapped in the caverns of the earth struggles to escape and the motion of it rising from the center through fissures in the earth creates mighty winds. If this air is unable to escape from the caverns of the earth, and it finds yielding soil, it breaks through causing an earthquake."
+    },
+    {
+     "p": "Air that is chilled by the cold of the earth or water is changed into a watery substance, which is what we call a cloud. When the rays of the sun touch the cloud they separate it, for such is the nature of heat. Divided from the air, the watery particles fall to earth as rain according to their natural propensity, and as it falls it collides with the air, causing stormy winds, the most violent of all. Occasionally, rain is caused by wind lifting moisture from rivers, marshes, and lakes; rain of this kind often contains frogs or fishes. In the summer the heat carries the moisture raised by winds to the upper parts of the sky, where it encounters a cold dry wind. The water is thus frozen and turned into a stony substance that then falls as hail. In winter, the moisture is not carried so far and it is chilled by the cold atmosphere instead, and falls as snow."
+    },
+    {
+     "p": "Air rising from the earth sometimes carries with it particles of earth that dry under the heat of the sun to form a stony substance carried within the clouds. When the clouds in the highest part of the sky collide with one another they create thunder. This motion results in heat, igniting the air into a fiery substance. This is coruscation — flashes of fire that leap among the clouds. Since it is the nature of fire to separate, the coruscation splits the clouds and ignites the stones carried within it, and they then descend to earth with violent force producing lightning. Meteors have the same origin but result from more moderate collisions between clouds; consequently the stones have less force and are consumed before they reach the earth. Comets have a different origin altogether; whereas meteors descend from the upper atmosphere to the lower, comets travel in the opposite direction. They are an earthly exhalation from a hot place, like a volcano, and their motion through the lower atmosphere creates heat and causes them to ignite. The light of a comet, unlike that of a meteor, is spread out behind it like long hair."
+    },
+    {
+     "p": "Aerial fire can also be created by wind in the high atmosphere rushing over still moisture in the lower atmosphere; such fires drift downwards to rest upon high places such as trees, masts, and spear points. These fires have no stones within them, so they do not strike or wound. They differ in size, shape, and color: they can occupy half the northern sky, in which case they are known as the aurora borealis; or they may appear as balls or barrels that drift close to the ground, which are called pithia."
+    },
+    {
+     "p": "After rain often appears a rainbow. Some philosophers claim that this is composed of substance — that it is a bright cloud that reflects the colors of the elements infusing it: red from fire; purple from air; blue from water; and green from earth. Others maintain that the rainbow has no substance, but instead that it is an image of the sun cast onto clouds. No one doubts that the final cause of the rainbow is the promise made by God to Noah as described in the book of Genesis."
+    },
+    {
+     "caja": "The Collegium on Meteorology",
+     "p": [
+      "Collegium magi use the example of meteorology to refute Aristotelian causality. After all, if the material cause of lightning is a stone that has caught fire, why is The Incantation of Lightning an Auram spell? The rejoinder from the Lyceum is that the “stone” is simply an agglomeration of cold and dry particles, and the “fire” is hot and dry particles, but both types of atom are contained within air. Neither side is convinced by the arguments of the other; nevertheless, weather phenomena are indisputably Auram magics and attempts to recreate them with other Forms have not produced believable results."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-vivos",
+   "n": "Seres vivos: plantas, aguas, aire y tierra",
+   "pags": "28-30",
+   "bloques": [
+    {
+     "caja": "The Collegium on Living Things",
+     "p": [
+      "Some magi would argue that the commonly accepted definition of life is insufficient. They argue that anything with a mind is alive, extending the category to include spirits, demons, faeries, angels, and even inanimate objects (after all, spells like Stone Tell of the Mind that Sits allows one to converse with a rock). The Collegium rejects this view, and permits a mind to exist independently of life and vice versa. The Collegium claims that when a magus talks to a rock or a tree, he is talking to the spirit of that object; a disembodied mind that is nevertheless not alive. Other magi see no need for a distinction between life and non-life, since this was not a distinction made by Bonisagus when he devised the Forms and has no meaningful use in Hermetic magic."
+     ]
+    },
+    {
+     "c": "Living Things"
+    },
+    {
+     "caja": "",
+     "p": [
+      "And God said, Let the earth bring forth the living creature after its kind, cattle and creeping thing, and beast of the earth after its kind: and it was so.",
+      "— Genesis 1.24"
+     ]
+    },
+    {
+     "p": "The minimum definition of life is the ability to take nourishment and to increase and decrease under the thing’s own power rather than as a result of mechanical action from the outside. All things are composed of four types of particles and thus have the capacity to attract that which nourishes them, retain what has been drawn in, digest what has been held onto, and expel what is impure; but living things are able to direct these forces actively rather than experience them passively, allowing them to direct their own changes (see Metaphysics, above)."
+    },
+    {
+     "p": "The least and lowest level of sharing life is that of the plant, which possesses the basic power of the natural faculty to change under its own power, and act as the efficient cause of others of its own kind. At the next stage in the hierarchy of living things are those things that in addition to the natural faculty have the sensitive faculty, and thus perceive the world about them. There are things that possess this power but lack the consequent powers of desire and moving in order to satisfy their desires; these are the immobile creatures like shellfish that are part-way between plant and animal. Most beings with the sensitive faculty are possessed of movement, however, and make up the class of animals. The third degree of life is occupied by the rational creatures such as humans and spirits. While natural animals have no rationality or knowledge, they have a natural wisdom born from their instinct (see the Human Mind, Estimation, below). They can build dwellings, raise their young, seek their food, flee from danger, and defend themselves from harm. They can seek herbs that will cure their ills, and know which will help or harm them through estimation; and yet they cannot truly be said to have either intellect or reason (see The Human Mind, below)."
+    },
+    {
+     "c": "Plants"
+    },
+    {
+     "p": "God made the plants before He made the sun in order that it should not seem that the sun caused the production of plants, yet pagans are still in error in worshiping the sun as the originator of green herbs and trees. Plants are provided for the sake of humans: many are food for humans, others are food for animals which in turn are food for humans. Some are medicines for humans, still others provide fiber for clothes, and the more solid plants are used in buildings and fortifications, and as instruments of craft and war."
+    },
+    {
+     "p": "The plants are of two kinds: the green herbs and the fruit-bearing trees. The herbs themselves are food for animals and humans, with the whole plant being consumed; whereas the trees yield food, such as fruit and leaves, which is replenished every year from the main body of the plant. There are also those thorns, thistles, and poisonous herbs, which cannot provide any benefit to mankind. Their origin is attributed to one of three causes. The first is that they did not exist before the sin of man but were made after it. The second is that they preceded man’s first crime but were not a cause of harm since they were unable to hurt humans while they remained free from sin. The third is that these noxious plants acquired their rough shapes and harmful qualities subsequent to man’s expulsion from Eden. Whatever their origins, the purpose of such plants is to convince man of his error, and punish him for his sin."
+    },
+    {
+     "caja": "Story Seed: A Cure by Proxy",
+     "p": [
+      "The son of an important nobleman is sorely injured and no medical help can effect a cure. The characters cannot use magic to save him, because they are either unable (they lack the spells or vis) or unwilling (it is not always politically expedient to be uncovered as a magus). A scholar suggests that a wild animal is captured, injured in the same way, and let free. The instincts of the animal should lead it to seek a cure, which the medics can then apply to the lord’s heir. It is left to the characters to find a suitable animal to represent the boy without offering insult, capture and wound it appropriately, and then follow it on its meandering through the wilderness to find a cure. When the animal wanders into a regio, the characters must follow it into unknown dangers to discover the cure they need to save the lordling."
+     ]
+    },
+    {
+     "caja": "Story Seed: The Unremarkable Tree",
+     "p": [
+      "A scholar comes across a tree that he does not recognize. He tells his colleagues of his studies of this unfamiliar plant — its fruit is unpalatable and indigestible, but not poisonous; no animal will eat it. The wood is too soft for any purpose, and does not even burn well. By all standards the tree has no use at all, which contravenes the doctrine that plants exist for the purpose of serving man. His findings cause no end of debate in academic circles until the bishop is forced to step in. He examines the tree and his conclusion is this — the tree’s purpose is to remind man of the ineffability of God. The tree’s purpose is more transparent to a magus: it is a source of vis, perhaps one that predates the visit by the scholar. However, the scholastic attention has made the tree somewhat of a local celebrity and many visit this natural wonder on their way to and from the city. The attention is vexing to the magi trying to gather their vis, not least because the visitors often take souvenirs of the unremarkable tree."
+     ]
+    },
+    {
+     "c": "Living Creatures of the Waters"
+    },
+    {
+     "p": "Those things that live in the water, even if they can also live on land, are accounted among the pisces or fishes. Swimming is a form of creeping — fish pull themselves through the water with their fins just as reptiles pull themselves across the surface of the land. Some fish are called amphibians if they can live on land as well as in the water, and such creatures include crocodiles, seals, beavers, and otters. Fish have a lesser share in the apprehensive powers of the living soul than do land animals. Hence they are less able to respond to their environment, and on that account they have less life."
+    },
+    {
+     "c": "Living Creatures of the Air"
+    },
+    {
+     "p": "The aves or birds occupy the space above the earthly and watery spheres, but below the fiery vault of the firmament. The flight of every bird is known to be able to reach the earth, but not all are capable of reaching the firmament; only noble birds such as eagles can achieve such heights and even they cannot actually fly within the sphere of fire that surrounds the earth. There are numerous types of birds, differing by kind and custom: some shun man (like the rock dove) whereas others delight in him (like the swallow); some are bold (like the hawk) whereas others are timid (like the quail); some go in flocks (like the starling) whereas others are solitary (like the eagle); and some can sing (like the swan) whereas others only squawk (like the duck). And yet they are all called birds because they do not follow straight roads (a-viae) but stray through any byway."
+    },
+    {
+     "c": "Living Creatures of the Earth"
+    },
+    {
+     "p": "The animals of the earth were made in three kinds. The first kind are the pecora or cattle: mild animals made apt for the use of man. This includes animals intended by God to be beasts of burden, and also those that provide food, both milk and meat. Second are the repta or creeping things, which move by dragging their bellies on the earth. Finally are the ferae or beasts, those land animals that possess untamed wildness. Some philosophers divide from the ferae the quadrupeds, those animals that lack the raging cruelty of the predatory beasts but are untamable nevertheless, such as antelopes, stags, and hares."
+    },
+    {
+     "p": "Some animals are harmful to man, but, like those plants that are poisonous, they only became injurious after Man sinned. Whether they were created following the Fall from Grace, or pre-existed but became dangerous afterward is a matter of debate among the philosophers; whichever is the case, their purpose is clear. Harmful animals exist for the sake of instilling fear and of punishing vices in mankind in order to test and perfect virtue."
+    }
+   ]
+  },
+  {
+   "id": "a-gusanos",
+   "n": "Gusanos y generación espontánea",
+   "pags": "30-31",
+   "bloques": [
+    {
+     "c": "Worms"
+    },
+    {
+     "p": "The living creatures of the waters, the air, and the earth multiply through propagation, but there are also those animals that multiply through simple generation. These creatures arise from the elements, from plants, or from rottenness, and are called the vermes, or worms, from whence we get the name “vermin.” Mice are the largest of the vermin, born of damp earth; scorpions come from dry earth; other land-worms include centipedes, earthworms, and ants. Spiders are worms of the air, which produce from their bodies long threads and never cease in their weaving. Eels and frogs are born from slime and mud in rivers and ponds, and the blood-sucking leech is also a water-worm. Leaf-worms include the caterpillars, locusts, and beetles; they are born from rotting plants, and consume vegetation. Flesh worms are the most unpleasant for they live inside of man and living creatures; enigramus is a worm that lives in the head, and lumbicus dwells in the stomach. Lice and fleas live on the skin, whereas bees and flies emerge from rotting flesh."
+    },
+    {
+     "caja": "Generating Worms",
+     "p": [
+      "The generation of “worms” from rotting vegetation, meat, earth, air, and water is a natural process, and can therefore be produced using Rego Animal spells. Only vermin appropriate to the raw substrate can be created naturally. The potential for Hermetic magic to produce vermin is immense; a Target: Group spell is capable of producing a mass of animals equal to 10 standard targets (animals of Size +1), which is about 2 million insects (Size –15), 50,000 mice (Size –10), 20,000 frogs (Size –9), or 1000 eels (Size –5). However, since this is a natural process, the base material must be capable of supporting this number of creatures. A standard individual of a given Form (the corpse of an animal of Size +1, a plant 1 pace in each direction, ten cubic paces of soil, and so forth) can produce a maximum of 1000 creatures regardless of their size."
+     ]
+    },
+    {
+     "c": "New Rego Animal Guideline"
+    },
+    {
+     "p": "A requisite is required for the substrate that gives rise to the worms only if the caster cannot perceive the worms when they are generated. Thus, a Corpus requisite is needed to create intestinal worms, but not fleas or lice. To create worms from living flesh, a Perdo requisite is required to rot the flesh first."
+    },
+    {
+     "p": "Level 5: Cause vermin to spontaneously generate in appropriate matter, such as flesh, plants, soil, or water."
+    },
+    {
+     "caja": "Plague of Frogs",
+     "p": [
+      "Rego Animal 20",
+      "R: Touch, D: Mom, T: Group",
+      "A swarm of frogs spontaneously generates in a pool of water touched by the caster. A pool five paces across and two paces deep can produce one thousand frogs; for every ten-fold increase in volume, ten times as many frogs are produced up to a maximum of 20,000 (which is a mass of frogs equal to that of ten pigs). Likewise, a smaller pool produces fewer frogs: a pool one tenth the size produces a hundred frogs, and one that is a hundredth of the size (about one pace across and half a pace deep) spawns just 10 frogs. The water in the pool is not diminished by this spell.",
+      "(Base 5, +1 Touch, +2 Group)"
+     ]
+    },
+    {
+     "caja": "The Verminous Infestation",
+     "p": [
+      "Rego Animal 20",
+      "R: Eye, D: Mom, T: Ind",
+      "Req: Perdo, Corpus",
+      "The target of this spell is infested with fleshworms, which set up residence in his intestines. The victim immediately acquires Worms, as described in Chapter Four: Medicine, Disease, except that the symptoms occur immediately.",
+      "(Base 5, +1 Eye, +1 Perdo requisite, +1 Corpus requisite)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-mente",
+   "n": "La mente humana: los cinco sentidos interiores",
+   "pags": "31-32",
+   "bloques": [
+    {
+     "h": "The Human Mind"
+    },
+    {
+     "p": "The mind, as nourished by the sensitive faculty (see Chapter Four: Medicine), is the link between the body and the soul. The functions of the sensitive faculty — collectively called the inner wits — are the five components of the mind. Note that these wits have common names that do not exactly match their meanings in modern English. The common sense gathers the input of the sense organs, and the imagination stores them. The memory archives experiences and thoughts, which are used by the cognition to make decisions. Finally, the estimation deals with instinctual responses to external stimuli. Each of the wits is described in detail below. These five wits are possessed by any being with a sensitive faculty, not just humans; however, the animal mind has a greatly diminished cognition and an abundance of estimation."
+    },
+    {
+     "p": "The principle difference between the mind of an animal and that of a human is the possession of a soul, which is unique to rational beings such as humans, angels, and demons. The soul provides both reason (ratio) and intellect (intellectus). Reason is exercised when one proceeds step by step to prove a truth that is not self-evident, and is the highest function of the cognition working in conjunction with the soul. Reason uses the input from all the inner wits — the sensory species composited in the common sense, the unsensed impressions of the estimation, the memory of past events, and the imaginative powers of the cognition — to reach a conclusion that none of the individual parts of the mind is capable of reaching alone."
+    },
+    {
+     "p": "The intellect is the power of understanding, the process of revealing the self-evident, a simple grasp of an intelligible truth. Angels are blessed with perfect understanding — intelligentia — in that things which are sensed are fully comprehended; there is no need for reason to reveal them. Intellect is clouded intelligentia, which provides frequent but momentary glimpses of true understanding; the flash of inspiration and the dawning of comprehension. The intellect is also the organ of morality and the seat of conscience; the soul knows what is good and what is bad without the need for logic."
+    },
+    {
+     "c": "Common Sense"
+    },
+    {
+     "p": "The common sense or vis compositiva receives all forms and images perceived by the external senses and combines them into one common mental picture. These composite images can then be compared with those stored in the memory or held in the imagination. It also judges the operation of a sense, so that when we see, we know what we are seeing. Anesthesia separates out the common sense, providing sentience without full consciousness."
+    },
+    {
+     "c": "Imagination"
+    },
+    {
+     "p": "The imagination or vis imaginativa retains what has been seen and experienced even after the sense-impressions have subsided, and serves as the link between memory and cognition. What the common sense assembles, the imagination preserves. It is distinct from the memory for the imagination stores only images, with no concepts, ideas, or emotions connected to them. What is commonly referred to as “thinking” is the recall of images within the imagination, although planning for the future is covered by cognition."
+    },
+    {
+     "c": "Cognition"
+    },
+    {
+     "p": "Cognition is the part of the mind where decisions are made. It is a receptacle of the judgment exercised by the soul, which then coordinates the other parts of the mind and body to enact the will of the soul. Also known as vis phantastica, cognition reaches decisions by manipulating mental images drawn from the other inner wits, separating and uniting the information they contain. The imagination can only hold in mind what has been directly sensed, whereas cognition can use the perceptions from the imagination and combine them into things never experienced — for example, mountains made of emeralds, or flying dogs. This faculty involves invention, planning for the future, design, and poetic imagery. Dreams can come from the cognition into the sleeping mind, but this is not their only source; some are drawn from the memory to replay events in the past, and others come direct from the soul."
+    },
+    {
+     "c": "Estimation"
+    },
+    {
+     "p": "The estimation or vis aestimativa covers instinct. It detects the practical, the biological significance of things. It enables a cow to pick out her calf, or to seek shelter from the elements. Such decisions are not formed by the reasoning powers, and friendship or enmity are not perceived by the senses. Estimation is the instinct to act in a particular manner based on judgment rather than decision, so is distinct from cognition. Cognition is concerned with the images of the senses to open the way to a discursive synthesis and analysis of sense-perceptions. Estimation, on the other hand, operates on the derivatives of the current sense-perceptions, recognizing danger, food, friendship, and so forth — none of which are directly sensed — and motivating the locomotive powers appropriately. It is this wit that causes the emotional states of gaudium, laetitia, ira, tristitia, and timor (see Chapter Four: Medicine, Emotional States) as a response to the instinctual reaction to an object."
+    },
+    {
+     "c": "Memory"
+    },
+    {
+     "p": "The power of memory or vis memorativa is to act as a treasury or repository for information discovered by the estimation, and it relates to estimation in the same way that imagination relates to the common sense. The imagination is a storehouse for images, whereas the memory preserves ideas. The memory is two-fold; the sensuous memory retains, reproduces and recognizes representations of past experience and places those experiences in time. The rational memory is the power of recollection, reminiscence, and active recall and is the province of man rather than beast."
+    }
+   ]
+  },
+  {
+   "id": "a-mentem",
+   "n": "El Arte de Mentem y Creo Mentem",
+   "pags": "32",
+   "bloques": [
+    {
+     "h": "The Hermetic Art of Mentem"
+    },
+    {
+     "p": "The Art of Mentem operates directly on the five wits. Most magi have only a small understanding of the philosophy of the mind and do not care which wits are affected by their spells. However, experts in the Art have supplemented their magical practice with a philosophical background, and devised spells that manipulate the intelligent mind in interesting and inventive ways. This section details how the Mentem spell guidelines in Ars Magica Fifth Edition (pages 148–152) can be applied to all five inner wits. Broadly speaking, an existing guideline that mentions emotions is operating on the estimation, and a guideline that mentions thoughts is operating on the imagination. These two wits, along with the common sense, are usually more easily affected with magic than are memory or cognition. These revised guidelines may also inspire Animal spells to affect beasts with Cunning, although in general the memoritive and cognitive wits are far inferior in animals, and the estimation is much stronger."
+    },
+    {
+     "p": "Hermetic magic cannot affect the functions of the soul — reason and intellect — even though they form part of the thinking mind. However, it can improve overall intelligence by enhancing the operation of all five wits, making reason come easier (as in The Gift of Reason), or cause a mind to be so consumed by one of those wits that reason does not get a look in (such as in Mind of the Beast). Cognition covers dreaming as described below, but other spells affecting dreams through cognition (such as by inserting the caster’s spirit into another’s dream) can be found in The Mysteries Revised Edition, pages 102–113."
+    },
+    {
+     "c": "Creo Mentem Spells"
+    },
+    {
+     "caja": "Look at Me",
+     "p": [
+      "CrMe 15",
+      "R: Sight, D: Mom, T: Ind",
+      "This spell creates a thought in the imagination of the target, causing him to look directly at the caster even if the caster has not been previously noticed by the target. This glance is sufficient to make eye contact. If concentrating on another task, the target may make a Stamina + Concentration roll against an Ease Factor of 6 to resist. This spell is most often cast with no voice or gestures as a subtle way of attracting someone’s attention.",
+      "(Base 4, +3 Sight)"
+     ]
+    },
+    {
+     "caja": "Human Figment of the Waking Mind",
+     "p": [
+      "CrMe 25",
+      "R: Eye, D: Conc, T: Ind",
+      "This spell places a hallucinatory person in the mind of another through the common sense. No one else can see or hear the person seen and heard by the target. The caster determines what the hallucination looks like, and can cause it to act in the way he wishes by concentrating. He cannot, however, see it himself.",
+      "(Base 3, +1 Eye, +1 Conc, +1 for two sensory species, +2 move at command, +1 intricacy)"
+     ]
+    },
+    {
+     "c": "Creo Mentem Guidelines"
+    },
+    {
+     "p": "The Level 3 guideline “Form words in another’s mind” can create any sensory species in another’s common sense (not just audible ones), thus creating a hallucination that only the target can perceive. Additional species cost one magnitude each, and particularly complex hallucinations require the same modifications as creating complex images (ArM5, page 144)."
+    },
+    {
+     "p": "The Level 4 guideline “Put a thought or emotion into another’s mind” creates imagination or estimation respectively. Creating imagination literally puts thoughts in another’s mind. Creating estimation invokes the emotion of gaudium, laetitia, ira, tristitia, or timor (see Chapter Four: Medicine, Emotional States) without an appropriate stimulus."
+    },
+    {
+     "p": "The Level 5 guideline “Create a memory in another’s mind” can also create items of cognition. This can bring a dream to a sleeping person, instill in him a long-term plan for the future, or make him apply his mind to trying to overcome a problem. It cannot force him to follow through with these plans."
+    },
+    {
+     "p": "The Creo Mentem guidelines that increase mental Characteristics do so by enhancing all of the five wits, allowing the rational functions of the soul to be less-encumbered."
+    }
+   ]
+  },
+  {
+   "id": "a-mentem-in",
+   "n": "Intellego Mentem",
+   "pags": "33",
+   "bloques": [
+    {
+     "c": "Intellego Mentem Spells"
+    },
+    {
+     "caja": "Borrow the Eyes of Another",
+     "p": [
+      "InMe 30",
+      "R: Arc; D: Conc; T: Ind",
+      "The caster can see through the eyes of another person to whom he has an Arcane Connection. It must penetrate any Magic Resistance of the target.",
+      "(Base 5, +4 Arc, +1 Conc)"
+     ]
+    },
+    {
+     "c": "Intellego Mentem Guidelines"
+    },
+    {
+     "p": "The Level 5 guideline “Sense a single emotion in a being” reads the target’s estimation, as does the Level 10 “Sense all of the emotions in a being.” This guideline can also read a single sensory input from the target’s common sense."
+    },
+    {
+     "p": "The Level 15 guideline “Read a person’s surface thoughts” interrogates the imagination, and can also be used to read the entire common sense, thus perceiving whatever the target is perceiving with all of his sense organs."
+    },
+    {
+     "p": "The Level 20 guideline “Read the last day’s memories from one person” can also read the short-term plans from the person’s cognition. If cast while a target is dreaming, spells based on this guideline can eavesdrop on those dreams."
+    }
+   ]
+  },
+  {
+   "id": "a-mentem-mu",
+   "n": "Muto Mentem",
+   "pags": "33",
+   "bloques": [
+    {
+     "c": "Muto Mentem Spells"
+    },
+    {
+     "caja": "Distraction of the Magpie",
+     "p": [
+      "MuMe 10",
+      "R: Eye, D: Sun, T: Ind",
+      "The target’s estimation is altered so that shiny objects become highly desirous to him. For the duration of the spell he is easily distracted by anything that glints, and given the opportunity he will acquire such things and secret them somewhere about his person. He must make an Intelligence + Concentration roll against an Ease Factor of 9 to complete a complex task in the presence of a shiny object that he does not yet possess.",
+      "(Base 3, +1 Eye, +2 Sun)"
+     ]
+    },
+    {
+     "caja": "Lost in the Memory",
+     "p": [
+      "MuMe 35",
+      "R: Eye, D: Moon, T: Ind",
+      "The mind of the target is filled with memory, dominating all other mental faculties. He will relive scenes from his past and visit places of particular significance while neglecting all but the basic urges to eat, drink, and rest. During this time he cannot put any mental effort into any task, and can only be temporarily roused from his fugue if he succeeds in an Intelligence + Concentration roll of 9 or more.",
+      "(Base 15, +1 Eye, +3 Moon)"
+     ]
+    },
+    {
+     "caja": "Rewriting the Mind",
+     "p": [
+      "MuMe 45",
+      "R: Voice, D: Year, T: Ind, Ritual",
+      "This spell utterly changes the target’s capacity for cognitive thought; all previous goals, hopes and desires are set aside in favor of the agenda dictated by the magus at the time of casting this spell. For the Duration of the spell the target is unusually single-minded in pursuing his new goals, but still has command of his other mental faculties. This spell incurs Warping as a constant effect of high power.",
+      "(Base 15, +2 Voice, +4 Year)"
+     ]
+    },
+    {
+     "c": "Muto Mentem Guidelines"
+    },
+    {
+     "p": "All the guidelines that refer to memories can also affect imagination. Changing the imagination makes the target ignore the current focus of attention in favor of something of the caster’s choosing. This must be an unnatural refocusing of attention to fall under Muto Mentem; for example, a major change in imagination might make a soldier in battle become focused on the grass rather than the enemy."
+    },
+    {
+     "p": "All the guidelines that refer to emotions (i.e. estimation) can also affect common sense and cognition. Changing the estimation can also make the target react inappropriately to an emotional stimulus; for example, seeking shelter in the water, or fleeing from something non-threatening. A major change to the common sense can cause the target to hear a man’s praise as condemnation, or see a sword as a haddock. Completely rewriting the common sense causes the target to comprehend sounds as visual images, or smells as feelings of pain (although these do no real damage). A major change to cognition can redirect a plan towards a different goal (revenge on Carolus rather than Darius), but the cognition must be completely rewritten to give someone a new aspiration — at least for the duration of the spell."
+    },
+    {
+     "p": "The Level 10 guideline “Completely rewrite a person’s memories” can rewrite any of the five wits."
+    },
+    {
+     "p": "The Level 15 guideline “Utterly change a person’s mind” can do so by dominating the mind with a particular wit; for example, Mind of the Beast leaves the estimation in charge of all mental actions."
+    }
+   ]
+  },
+  {
+   "id": "a-mentem-pe",
+   "n": "Perdo Mentem",
+   "pags": "33-34",
+   "bloques": [
+    {
+     "c": "Perdo Mentem Spells"
+    },
+    {
+     "caja": "The Stultified Peasant",
+     "p": [
+      "PeMe 30",
+      "R: Eye, D: Sun, T: Ind",
+      "The target has all ability to think removed; his imagination (which controls thinking) is destroyed, causing him to stand, mouth open, until the spell ends. Only his imagination is affected, so he acts according to his estimation if threatened.",
+      "(Base 15, +1 Eye, +2 Sun)"
+     ]
+    },
+    {
+     "caja": "The Ever-Watchful Turb",
+     "p": [
+      "PeMe 35",
+      "R: Touch, D: Moon, T: Group",
+      "This spell prevents the target group from falling asleep by quelling the inclination to rest when tiredness sets in. The target group accrues fatigue as usual: after being awake for a full day, every eight hours of wakefulness causes the loss of a Fatigue level. Thus, after two days awake, they will be reduced to Unconscious (or earlier if they exert themselves) at which time they sleep for eight hours and then wake again.",
+      "(Base 5, +1 Touch, +3 Moon, +2 Group)"
+     ]
+    },
+    {
+     "caja": "The Clean Slate",
+     "p": [
+      "PeMe 50",
+      "R: Touch, D: Year, T: Ind",
+      "This spell wipes the memory of the target clean, removing every stored idea and sense of identity he possesses. All general Abilities (including Languages) are retained, but knowledge of Academic, Arcane, Martial and Supernatural Abilities are lost, as are all Arts. His imagination, which stores images, is not affected, so he recognizes the faces of people he knows, places he has been, and songs he has heard, but lacks all knowledge about those things such as names, locations, emotional importance, and so forth. He cannot relearn those memories for the duration of the spell.",
+      "(Base 25, +1 Touch, +4 Year)"
+     ]
+    },
+    {
+     "c": "Perdo Mentem Guidelines"
+    },
+    {
+     "p": "Unlike memories, destroyed aspects of the imagination, cognition, common sense, and estimation naturally restore themselves."
+    },
+    {
+     "p": "All the guidelines that affect memories (rather than details from memories) can affect imagination or cognition as well."
+    },
+    {
+     "p": "The Level 10 guideline “Remove a minor or short memory from a person’s mind” can stop a person thinking about a certain thing, or make him neglect one of his goals or banish a dream."
+    },
+    {
+     "p": "The Level 15 guideline “Remove a major or long memory from a person’s mind” can prevent all active thought through the imagination; or stifle creative thought or prevent dreaming entirely through the cognition."
+    },
+    {
+     "p": "All the guidelines that affect emotions work through the estimation, and can also affect the common sense. Quelling the estimation can also cause a person to neglect appetitive urges for shelter, rest, food, and drink, although the estimation must be removed entirely to cause the target to suffer deprivation through this neglect. Quelling the common sense leaves the target unable to correctly interpret a particular type of sensory input — he might see, but be unable to understand what he is seeing."
+    }
+   ]
+  },
+  {
+   "id": "a-mentem-re",
+   "n": "Rego Mentem",
+   "pags": "34",
+   "bloques": [
+    {
+     "c": "Rego Mentem Spells"
+    },
+    {
+     "caja": "Call the Dream",
+     "p": [
+      "ReMe 20",
+      "R: Touch, D: Sun, T: Ind",
+      "The caster touches a sleeping person and determines the theme for that night’s dreaming. The actual content of the dream cannot be determined. For example, if the theme is “death” the target might dream about the death of a loved one, or the life-threatening circumstances he has been in. If the theme is “dogs” he might dream of a beloved childhood pet or being hunted by the lord’s hounds. Some magi try to interpret the meaning of the dreams called by this spell.",
+      "(Base 5, +1 Touch, +2 Sun)"
+     ]
+    },
+    {
+     "caja": "Searching the Haystack for a Needle",
+     "p": [
+      "ReMe 20",
+      "R: Eye, D: Sun, T: Ind",
+      "The target of this spell gets a +3 to all sight-based Perception rolls involving a specific object or quality defined at the time of casting. Examples might include the color red, a particular person, or a unusually shaped shell. Magi often employ this spell to help their servants locate a particular type of vis, as long as they have a sample to show the servant. It does not give the target any extra senses, just more sensitivity to a particular visual characteristic.",
+      "(Base 5, +1 Eye, +2 Sun)"
+     ]
+    },
+    {
+     "caja": "Singlemindedness of the Concentrating Wizard",
+     "p": [
+      "ReMe 25",
+      "R: Per, D: Sun, T: Ind",
+      "The caster receives a +3 to all Concentration rolls for the Duration of this spell, but automatically fails any Intelligence roll which does not involve Concentration.",
+      "(Base 15, +2 Sun)"
+     ]
+    },
+    {
+     "c": "Rego Mentem Guidelines"
+    },
+    {
+     "p": "The Level 5 guideline “Control a natural emotion” and the Level 10 guideline “Control an unnatural emotion” operate on the estimation, and can also affect the common sense. Such spells make the common sense pay particular attention to a given sensory stimulus; in this context an unnatural stimulus is one that has not been experienced by the target before."
+    },
+    {
+     "p": "The Level 5 guideline “Incline a person to a particular sort of response” affects the imagination, as does the Level 15 guideline “Control a human being as long as you can see him.” These guidelines do not affect free will, but the caster can influence or control current thought (and thus action). For example, the Level 5 guideline can cause a watchman to concentrate on a man with a cart entering the city, rather than the group of armed people. Controlling the imagination can also hold a thought in a person’s mind, increasing focus. The same guidelines can also affect the cognition through dreams; the Level 5 guideline allows the subject (but not the content) of the dream to be determined by the caster, and the Level 15 guideline can determine subject and content."
+    },
+    {
+     "p": "The Level 20 guideline “Give a person a complex command, which he tries to carry out to the best of his abilities” directly controls the cognition, setting the target’s goals towards that determined by the caster."
+    }
+   ]
+  },
+  {
+   "id": "a-moral",
+   "n": "Filosofía moral, ética y conciencia",
+   "pags": "34-35",
+   "bloques": [
+    {
+     "h": "Moral Philosophy"
+    },
+    {
+     "p": "Moral philosophy focuses on man’s ethical, political, and economic condition. Discussions of moral philosophy are merely beginning in 1220, historically not reaching any discernible importance until the end of the thirteenth century. Little has yet been written on economics. John of Salisbury’s Policraticus is the text that stands out among the few books written about politics. John describes the difference between a prince and a tyrant; that the prince rules through love and follows the higher law of “justice” (meaning the Church). It makes the analogy that the prince is the head of the family. A clergyman, John places ecclesiastical law over secular rulers, and much of the Policraticus is a justification for this hierarchy."
+    },
+    {
+     "p": "Moral philosophy is discussed both in the courses of the liberal arts and the faculties of theology. The largest debate is between the faculties, and the University of Paris is at the center of this debate. The faculty of arts proposes that man can find happiness in and of himself, through good actions and sound judgment, while the faculty of theology declares that man’s earthly happiness is only a pale shadow of the happiness found in the afterlife. Man can find true happiness only in God, say they. While scholars might expresses opinions on the proper role of a king and his governance, no princely lord is obligated to listen. And when proper prices and monetary responsibility are discussed, which is rarely, it stays at the university and does not penetrate the minds of guilds and craftsmen. Most moral questions can be answered by adherence to the scriptures and patristic writings."
+    },
+    {
+     "c": "Ethics"
+    },
+    {
+     "p": "The introduction of Aristotle’s Nicomachean Ethics had less of an impact on philosophical discussion than other texts of the New Aristotle, primarily because the whole of it is still not translated. Aristotle states that man can be happy, and that his happiness does not depend upon any outside force, like the One God, but upon his own actions and decisions. This practical ethics is later modified by the Philosopher’s ideas of theoretical ethics, in which Aristotle does admit that there is a distinction between the theory and practice of human ethics. This later volume of theoretical ethics is unknown in 1220, making scholars believe that Aristotle’s practical ethics carries more weight then initially imagined."
+    },
+    {
+     "p": "Prior to the New Aristotle, Peter Abelard wrote extensively on the matter of sin, good, and evil, and these topics fell within the range of moral philosophy. Before him, these issues were extensively discussed, but not in a philosophical context. Rather, commentators had been moralizers (recommending certain behaviors rather than analyzing morality itself), theologians (deriving morality from scripture), or metaphysicians (interested in concepts rather than conduct). Abelard makes an attempt to explain what moral concepts actually are, and what their relation is to choice and deliberation. He makes a distinction between the willingness to sin and the act itself. While both are evil, the intent is worse than the action, since the intent is the necessary cause of the action and the action is inevitable once the intent is accepted. Abelard’s theories were declared heretical and burned, more so for the polemical and egotistical personality of the author than for the ideas expressed. They are, however, the canonical definition of sin in Ars Magica Fifth Edition (see Realms of Power: The Infernal)."
+    },
+    {
+     "p": "In general, scholars propose a direct link between the quality of goodness and the act of being, the quality of evil being a privation of good, or a lack of being. Thus, evil itself does not exist, but is the absence of good from a thing. This repeats the Neoplatonic sentiment that the universal Good can only create good, not evil. All agree that mankind’s job is to cultivate goodness, and many writers have given exact actions that do so. For example, one Jewish philosopher described how a man should eat, sleep, work, exercise, pass bodily waste, and enjoy marital intimacy. He claims that everything should be done in moderation, a common theme of the ancient Greek philosophers."
+    },
+    {
+     "c": "Conscience"
+    },
+    {
+     "p": "It is evident that good men sometimes do bad things, with the contrary also being true, but more rarely. Every soul is made by God, who has also given man aid in determining if his actions are good, leading to salvation, or bad, leading to damnation. Every man has also been given free will, to determine which course he will take when presented with good and bad choices for action. The active agent in choosing between good and evil is conscience. There are two aspects to conscience: synderesis, which is the spark of God-given conscience that cannot be mistaken between good and evil, and which is not subject to free will; and conscientia, which is subject to free choice and can be mistaken."
+    },
+    {
+     "p": "Conscience is not an active agent, rather being a reactive response to an experience or choice. A man feels the pangs of conscientia antecedens when the choice to do evil is made, and this serves as a warning. The stronger conscientia consequens follows an evil deed and serves to realign bad behavior. An intelligent man, one who has turned his bad will into bad (evil) actions, should remember the experience of conscientia consequens as uncomfortable, and judge future actions based on the unease of his past behavior. God’s gift of free will is strong, though, and many men have grown accustomed to suppressing their conscientia, and ignoring the small stings of synderesis."
+    },
+    {
+     "c": "Magic Affecting Conscience"
+    },
+    {
+     "p": "The Art of Mentem already affects a target’s emotions and thoughts, and can easily override his conscience. Most magi are uninterested in the conscience reactions of their targets. Magi who hunt demons, however, have discovered that sparking a man’s conscience can remove him from a demon’s obsession power (see Realms of Power: The Infernal, pages 31-32). If successful, a target will lose the Obsession Trait completely, regardless of whether it is a temporary or permanent Trait. Sparking a man’s conscience is not powerful enough to remove or alter Personality Traits that already exist."
+    },
+    {
+     "c": "Creo Mentem Guidelines"
+    },
+    {
+     "n": "Level 10: Spark a twinge of conscience in an intelligent being’s mind, overriding the temporary obsession of a demon."
+    },
+    {
+     "caja": "A Moment’s Reflection",
+     "p": [
+      "CrMe 20",
+      "R: Voice, D: Mom, T: Ind",
+      "This spell removes the Obsession Personality Trait imposed by a demon’s obsession power.",
+      "(Base 10, +2 Voice)"
+     ]
+    }
+   ]
+  }
+ ]
+}

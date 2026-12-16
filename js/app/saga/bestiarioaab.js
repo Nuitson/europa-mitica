@@ -1,0 +1,23 @@
+/* Ficha de «Art & Academe» (Atlas Games, 2008; © Trident, Inc. d/b/a Atlas Games), para añadirla a la saga desde el Bestiario (bestiarioasist.js):
+   Gilles de Corbeil (cap. IV, p. 51), el médico del rey de Francia. Una entrada es como las de bestiarioprovenza.js, { id, sec, pag, reino, nombre,
+   concepto, tam, car, c }, con sec la sección del libro y pag su página impresa. El texto de la ficha es el del libro, literal y en inglés (nombres,
+   Virtudes y Defectos, Habilidades y especialidades); solo las etiquetas del Bestiario (Aguante, Ataq., Def., etc.) salen en español. Sin Poder: reino
+   '' (el reino mundano). Lo genera herramientas/aa_b.py a partir de libros/en/aa.pdf. */
+
+const C = (int, per, pre, com, fue, vit, des, rap) => ({ Inteligencia: int, Percepción: per, Presencia: pre, Comunicación: com, Fuerza: fue, Vitalidad: vit, Destreza: des, Rapidez: rap });
+
+export const AAB_LIBRO = '«Art & Academe» (Atlas Games, 2008; © Trident, Inc. d/b/a Atlas Games), ficha literal en inglés';
+export const AAB_SECS = [
+  ["medicos", "Los médicos", "Capítulo IV, p. 51: Gilles de Corbeil, archiater del rey Felipe Augusto de Francia."],
+];
+
+export const AAB = [
+  { id: "aa-gilles-de-corbeil", sec: "medicos", pag: 51, reino: '', nombre: "Gilles de Corbeil", concepto: "Archiater (chief physician) to King Philip Augustus of France", tam: 0, car: C(2, -1, -1, 1, -3, -3, -2, -3),
+    c: { reino: '', poder: 0, forma: "", animal: false, edad: "80 (Apparent Age 78, Born 1140); Decrepitude 3 (3)", confianza: "3 (9 points)", aguante: -3, fatiga: "OK, 0, –1, –3, –5, Unconscious", carga: "",
+      ataques: [{"n": "Dodge", "ini": -3, "ata": "n/a", "def": -3, "dan": "n/a"}],
+      habilidades: [{"n": "Artes Liberales", "v": 7, "esp": "grammar"}, {"n": "Bargain", "v": 1, "esp": "supplies"}, {"n": "Civil & Canon Law", "v": 3, "esp": "restrictions on physicians"}, {"n": "Charm", "v": 3, "esp": "patrons"}, {"n": "Chirurgy", "v": 4, "esp": "phlebotomy"}, {"n": "Church Lore", "v": 3, "esp": "Benedictines"}, {"n": "Etiquette", "v": 3, "esp": "French court"}, {"n": "Folk Ken", "v": 3, "esp": "patients"}, {"n": "French", "v": 5, "esp": "Norman"}, {"n": "Guile", "v": 2, "esp": "to the dying"}, {"n": "Italian", "v": 4, "esp": "Campania"}, {"n": "Latin", "v": 6, "esp": "verse"}, {"n": "Leadership", "v": 5, "esp": "physicians"}, {"n": "Medicine", "v": 13, "esp": "regimens; +2"}, {"n": "Music", "v": 2, "esp": "hymns"}, {"n": "Philosophiae", "v": 6, "esp": "moral philosophy"}, {"n": "Profession: Apothecary", "v": 4, "esp": "febrifuges"}, {"n": "Ride", "v": 3, "esp": "long distance"}, {"n": "Teaching", "v": 8, "esp": "Medicine"}, {"n": "Theology", "v": 4, "esp": "morality"}, {"n": "University of Paris Lore", "v": 4, "esp": "Faculty of Medicine"}],
+      poderes: [],
+      cualidades: "Virtues and Flaws: Magister in Medicina; Affinity with Medicine, Book Learner, Good Teacher, Physician of Salerno, Protection, Puissant Medicine; Ambitious, Enemies, Monastic Vows · Wound Penalties: –1 (1–5), –3 (6–10), –5 (11–15), Incapacitated (16–20), Dead (21+)", rasgos: "Ambitious +3, Humanist +2, Kind-Hearted –1", reputaciones: "Medical Authority 5 (Academic), Physician to King of France 3 (Local)", equipo: "", vis: "",
+      apariencia: "In his prime, Gilles was a tall man of phlegmatic complexion, with a noble mien and commanding presence. However, his remarkable age has ravaged his body, leaving him bent almost double from a spine fused by arthritis, with shaking hands and a bandy-legged gait. Nevertheless, his voice and his mind are still strong.",
+      notas: "Gilles de Corbeil, or Aegidius Corboliensis as he is known in Latin, is the archiater (chief physician) to King Philip Augustus of France. He was born in northern France in 1140, joined the Benedictine Order at Salerno, and trained under the great Petrus Musandinus. After receiving his doctorate he taught at Montpelier, but left there in acrimonious circumstances after feuding with the faculty, who resented his genius and sought to curtail his career. As a consequence, several masters of Montpelier have attempted to destroy his credibility, largely to no avail. Gilles has written copiously, including two famous summae on urine and the pulse which he composed in hexameter verse. He has researched some twenty formulae (see Chapter Five: Experimental Philosophy); mainly theriacs, but some inceptions for prognostical purposes. As the main channel though which Salernitan teaching has reached Parisian physicians, his contributions to his science cannot be underestimated. If your saga follows real history, Gilles will die in 1224; even the greatest physician of the era cannot escape old age forever." } },
+];
