@@ -2,7 +2,8 @@
    - Biblioteca: con unos Puntos de Construcción (por omisión, los de las filas «Biblioteca» escritas a mano en la ficha de la alianza)
      reparte summae y tractatus entre los Artes y las Habilidades: más los que el máster destaca y los que más faltan a los magos de
      la saga. Respeta los límites de nivel y calidad de «Alianzas» (libros.js, libroProblemas) y el coste de cada libro (libroPts).
-     Los títulos y los autores son de la Europa medieval. Se ve la lista antes de guardar y se desmarca lo que no guste.
+     Los títulos y los autores salen de data/libros-nombres.json (librosnombres.js: los de la Biblioteca de Duxmollis y otros con su
+     estilo); puede salir cualquier Habilidad, aunque las de los magos (HAB_FAV) más a menudo. Se ve la lista antes de guardar y se desmarca lo que no guste.
    - Laboratorio: para un magus (piensa en la actividad a la que se dedica y en sus Artes más altas) o genérico (para una actividad
      o un Arte que se elige): elige las Virtudes y Defectos del libro (data/laboratorio.json) que más le valen dentro del sitio que
      dan el Tamaño y el Perfeccionamiento, con sus Especializaciones, y abre el editor del laboratorio para repasarlo antes de
@@ -12,6 +13,7 @@ import { S } from './state.js';
 import { dbWrite, field, inp, localPut, openModal, sel, stamp, toast } from './core.js';
 import { artLvl, calc, canWrite, entriesOf, numv } from './rules.js';
 import { libroPts, libroProblemas } from './libros.js';
+import { cargarNombres, habilidadesLibro, nombraLibro } from './librosnombres.js';
 import { efectivo, labCalc, labData, openLabEditor, opciones, PTS } from './laboratory.js';
 
 const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
@@ -20,43 +22,25 @@ const esMago = p => /^(Magus|Maga)$/.test(p.tipo || '');
 const magos = () => Object.keys(S.pj).filter(id => esMago(S.pj[id])).map(id => ({ id: id, pj: S.pj[id], c: calc(S.pj[id], entriesOf(id)) }));
 
 /* ================================================================== biblioteca */
-const HABILIDADES = ['Teoría Mágica', 'Filosofía', 'Artes Liberales', 'Medicina', 'Teología', 'Ley civil y canónica', 'Penetración', 'Concentración', 'Parma Mágica', 'Con. mágico', 'Derecho Hermético', 'Latín', 'Griego', 'Cirugía', 'Enseñanza', 'Liderazgo'];
-const NIVEL_HAB = { 'Latín': 'Latin', 'Griego': 'Griego' };
-const DE_TEMA = {
-  Creo: 'la creación', Intellego: 'el entendimiento', Muto: 'la transformación', Perdo: 'la destrucción', Rego: 'el gobierno de las cosas',
-  Animal: 'las bestias', Aquam: 'las aguas', Auram: 'los aires', Corpus: 'el cuerpo', Herbam: 'las plantas', Ignem: 'el fuego', Imaginem: 'las imágenes', Mentem: 'la mente', Terram: 'la tierra', Vim: 'la fuerza oculta'
-};
-const PREF = ['Summa de', 'Liber de', 'Speculum de', 'Compendio de', 'Lumen de', 'Doctrina de', 'Principios de', 'Instituciones de', 'Las cuestiones sobre', 'Observaciones sobre', 'Ars de', 'Fundamentos de'];
-const PREF_T = ['Breve tratado sobre', 'Tractatus de', 'Opúsculo sobre', 'Notas sobre', 'Apuntes de', 'Glosas a', 'Epístola sobre', 'Disputación sobre'];
-const NOMBRES = ['Alberto', 'Gerberto', 'Hildegarda', 'Isidoro', 'Adelardo', 'Roberto', 'Guillermo', 'Teodora', 'Gilberto', 'Bernardo', 'Alfredo', 'Hugo', 'Esteban', 'Pedro', 'Juan', 'Miguel', 'Rodrigo', 'Tomás', 'Eloísa', 'Ricardo', 'Anselmo', 'Odón', 'Matilde', 'Ramón', 'Domingo', 'Lorenzo', 'Walafrido', 'Beda', 'Notker', 'Berengario'];
-const LUGARES = ['de Chartres', 'el Inglés', 'de Toledo', 'de Salerno', 'de Córdoba', 'el Anciano', 'de Bolonia', 'de Colonia', 'el Sabio', 'de Alejandría', 'de Praga', 'de Oxford', 'de Montpellier', 'de Reims', 'de Lieja', 'de Ravena', 'de Burgos', 'de Cluny', 'el Cartujo', 'de Sevilla'];
-const ARABES = [['Ibn Yabir', 'de Basora'], ['Al-Razi', ''], ['Ibn Rushd', 'de Córdoba'], ['Abu Bakr', 'el Médico'], ['Al-Kindi', ''], ['Ibn Sina', ''], ['Al-Farabi', '']];
-const HEBREOS = [['Rabí Abraham', 'ben Meir'], ['Rabí Yehudá', 'ha-Leví'], ['Rabí Moshé', 'de Gerona'], ['Rabí Isaac', 'el Ciego'], ['Rabí Salomón', 'de Troyes']];
-const GRIEGOS = [['Teófilo', 'el Monje'], ['Demetrio', 'de Constantinopla'], ['Nicéforo', 'Blemides'], ['Miguel', 'Psellos'], ['Focio', 'el Patriarca']];
-
-function nombreAutor() {
-  const r = Math.random();
-  if (r < .1) { const [a, b] = pick(ARABES); return { n: [a, b].filter(Boolean).join(' '), idioma: 'Árabe' }; }
-  if (r < .17) { const [a, b] = pick(HEBREOS); return { n: a + ' ' + b, idioma: 'Hebreo' }; }
-  if (r < .24) { const [a, b] = pick(GRIEGOS); return { n: a + ' ' + b, idioma: 'Griego' }; }
-  return { n: pick(NOMBRES) + ' ' + pick(LUGARES), idioma: 'Latín' };
-}
-const temaTxt = t => DE_TEMA[t] || t.toLowerCase();
+// the Abilities a library favours (and the ones the saga's magi lack, below); the rest of the Abilities of data/libros-nombres.json
+// can come out too, less often. Titles and authors: librosnombres.js (the Biblioteca de Duxmollis and others in its style)
+const HAB_FAV = ['Teoría Mágica', 'Filosofía', 'Artes Liberales', 'Medicina', 'Teología', 'Ley civil y canónica', 'Penetración', 'Concentración', 'Parma Mágica', 'Con. mágico', 'Derecho Hermético', 'Latín', 'Griego', 'Cirugía', 'Enseñanza', 'Liderazgo'];
 
 /* o: { puntos, tract (0–1), enfasis: Set, magos } → [libro] (puntos gastados ≤ puntos) */
 function generaLibros(o) {
-  const temas = ARTS.map(t => ({ t: t, arte: true })).concat(HABILIDADES.map(t => ({ t: t, arte: false })));
+  const temas = ARTS.map(t => ({ t: t, arte: true })).concat(HAB_FAV.map(t => ({ t: t, arte: false, fav: true })),
+    habilidadesLibro().filter(t => !HAB_FAV.includes(t)).map(t => ({ t: t, arte: false })));
   const nivMago = (m, t) => { const a = artOf(t.t); return a ? artLvl(m.c.arts[a]) : (() => { const x = m.c.hab.find(y => y.n === t.t); return x ? Math.floor((Math.sqrt(1 + 8 * x.xp / 5) - 1) / 2) : 0; })(); };
   const peso = t => {
-    let w = t.arte ? 1.4 : 0.6;
+    let w = t.arte ? 1.4 : t.fav ? 0.6 : 0.06;
     if (o.enfasis.has(t.t)) w += 5;
-    o.magos.forEach(m => { const l = nivMago(m, t); w += t.arte ? (l < 14 ? 0.35 : 0) : (l < 4 ? 0.3 : 0); });
+    if (t.arte || t.fav) o.magos.forEach(m => { const l = nivMago(m, t); w += t.arte ? (l < 14 ? 0.35 : 0) : (l < 4 ? 0.3 : 0); });
     return w;
   };
   const pesos = temas.map(peso), suma = pesos.reduce((a, b) => a + b, 0);
   const eligeTema = () => { let r = Math.random() * suma; for (let i = 0; i < temas.length; i++) { r -= pesos[i]; if (r <= 0) return temas[i]; } return temas[0]; };
   const nivelTipico = t => { const L = o.magos.map(m => nivMago(m, t)); return L.length ? Math.round(L.reduce((a, b) => a + b, 0) / L.length) : (t.arte ? 6 : 2); };
-  const libros = [], titulos = new Set(), autores = [];
+  const libros = [], titulos = new Set();
   let resto = o.puntos, intentos = 0;
   while (resto >= 4 && intentos++ < 200) {
     const t = eligeTema();
@@ -80,14 +64,9 @@ function generaLibros(o) {
       if (maxQ < 1) continue;
       l = { tipo: 'Summa', tema: t.t, nivel: n, calidad: Math.max(1, Math.min(maxQ, rnd(6, 12))) };
     }
-    let au = autores.length && Math.random() < .2 ? pick(autores) : nombreAutor();
-    if (!autores.includes(au)) autores.push(au);
-    const tx = (NIVEL_HAB[t.t] ? t.t : null) || temaTxt(t.t);
-    let n = (l.tipo === 'Tractatus' ? pick(PREF_T) : pick(PREF)) + ' ' + tx, k = 2;
-    while (titulos.has(n)) n = (l.tipo === 'Tractatus' ? pick(PREF_T) : pick(PREF)) + ' ' + tx + (k++ > 6 ? ' (' + k + ')' : '');
-    titulos.add(n);
-    Object.assign(l, { n: n, autor: au.n, idioma: au.idioma, nota: 'Generado para la biblioteca.' });
     if (libroProblemas(l).length || libroPts(l) > resto) continue;
+    const nm = nombraLibro(t.t, titulos);
+    Object.assign(l, { n: nm.n, autor: nm.autor, idioma: nm.idioma, nota: 'Generado para la biblioteca.' }, nm.mundano ? { mundano: true } : {});
     libros.push(l);
     resto -= libroPts(l);
   }
@@ -127,7 +106,8 @@ function openGenerarLibros() {
     info.textContent = st.on.size + ' libros marcados · ' + total() + ' de ' + st.puntos + ' Puntos de Construcción.';
     guarda.disabled = !st.on.size;
   };
-  gen.addEventListener('click', () => {
+  gen.addEventListener('click', async () => {
+    try { await cargarNombres(); } catch (e) { toast('No se han podido cargar los nombres de los libros: prueba otra vez.'); return; }
     st.lista = generaLibros({ puntos: st.puntos, tract: st.tract, enfasis: st.enfasis, magos: M });
     st.on = new Set(st.lista.map((_, i) => i));
     gen.textContent = 'Generar otra vez';
