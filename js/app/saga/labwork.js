@@ -82,7 +82,11 @@ function labPanel(pjId, pj, base, origId, pre) {
   function drawAprender() {
     if (!lib.length) { box.appendChild(h('p', { class: 'note', text: 'La saga no tiene biblioteca con textos de laboratorio.' })); return; }
     box.appendChild(h('span', { class: 'fl', text: 'Textos de la biblioteca que estudia' }));
-    textList(lib, t => problems(t).concat(known(t) ? ['ya lo conoce'] : [])).forEach(n => box.appendChild(n));
+    // un hechizo que el mago ya conoce no se ofrece (los que aprende en esta misma estación, al editarla, sí se ven)
+    const nuevos = lib.filter(t => !known(t) || w.textos.includes(t._id)), conocidos = lib.length - nuevos.length;
+    if (conocidos) box.appendChild(h('p', { class: 'fh', text: 'No salen ' + conocidos + (conocidos === 1 ? ' texto' : ' textos') + ' de hechizos que ' + pj.nombre + ' ya conoce.' }));
+    if (!nuevos.length) { box.appendChild(h('p', { class: 'note', text: 'No hay en la biblioteca textos de hechizos que no conozca.' })); return; }
+    textList(nuevos, t => problems(t).concat(known(t) ? ['ya lo conoce'] : [])).forEach(n => box.appendChild(n));
     box.appendChild(modIn());
     box.appendChild(sum);
     upd = () => {
