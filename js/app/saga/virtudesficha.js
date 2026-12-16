@@ -1,5 +1,7 @@
 /* El panel «Efectos en juego» de la ficha: lo que sus Virtudes y Defectos suman o restan mientras se juega (virtudesjuego.js).
-   Lo automático ya está en las cifras (Aguante, Tamaño, combate…); lo condicional sale como recordatorio. */
+   Lo automático ya está en las cifras (Aguante, Tamaño, combate…); lo condicional sale como recordatorio. Solo sale lo útil en partida:
+   no las Virtudes y Defectos con las etiquetas del compendio «Mejoras sociales», «Mejora al subterfugio» o «Mejora de la artesanía»,
+   ni los efectos mágicos (pestaña «Efectos mágicos»), que ya se suman directamente a sus cifras. */
 import { h } from '../base.js';
 import { S } from './state.js';
 import { canWrite, numv, pjCar, sgn } from './rules.js';
@@ -7,10 +9,13 @@ import { dbWrite, localPut, stamp, toast } from './core.js';
 import { shHead } from './characters.js';
 import { dadoEstres } from './envejecimiento.js';
 import { efectosDe } from './virtudesjuego.js';
+import { vdEntry } from '../creation/rules.js';
+
+const NO_EN_JUEGO = ['Mejoras sociales', 'Mejora al subterfugio', 'Mejora de la artesanía'];
+const util = x => !x.sumado && !(x.vd && ((vdEntry(x.vd, x.clase) || {}).tags || []).some(t => NO_EN_JUEGO.includes(t)));
 
 function panelEfectos(pj, id) {
-  const ef = efectosDe(pj);
-  if (!ef.it.length) return null;
+  const ef = efectosDe(pj), it = ef.it.filter(util);
   const sec = h('section', { class: 'sh-sec s-efectos', 'aria-labelledby': 'sh-efectos' }, [shHead('sh-efectos', 'Efectos en juego')]);
   const auto = [];
   if (ef.ag) auto.push('Aguante ' + sgn(ef.ag));
@@ -22,10 +27,11 @@ function panelEfectos(pj, id) {
   if (ef.tam != null) auto.push('Tamaño ' + sgn(ef.tam));
   if (ef.lanz) auto.push('Lanzamiento ' + sgn(ef.lanz));
   if (ef.resiste) auto.push('un punto menos de malus por heridas y fatiga');
+  if (!it.length && !auto.length && !ef.tieneFuria && !ef.reflejos) return null;
   if (auto.length) sec.appendChild(h('p', { class: 'ef-auto', text: 'Ya sumado en las cifras: ' + auto.join(' · ') + '.' }));
   const ul = h('ul', { class: 'ef-list' });
-  ef.it.forEach(x => ul.appendChild(h('li', { class: 'ef-' + x.clase }, [h('b', { text: x.n + ': ' }), x.t ? x.t + ' ' : '', x.cond ? h('i', { text: (x.t ? 'Además, ' : 'Si procede: ') + x.cond.charAt(0).toLowerCase() + x.cond.slice(1) }) : '', x.acc ? x.acc : ''])));
-  sec.appendChild(ul);
+  it.forEach(x => ul.appendChild(h('li', { class: 'ef-' + x.clase }, [h('b', { text: x.n + ': ' }), x.t ? x.t + ' ' : '', x.cond ? h('i', { text: (x.t ? 'Además, ' : 'Si procede: ') + x.cond.charAt(0).toLowerCase() + x.cond.slice(1) }) : '', x.acc ? x.acc : ''])));
+  if (it.length) sec.appendChild(ul);
   const acts = h('div', { class: 'actions' }), out = h('p', { class: 'fh', 'aria-live': 'polite' });
   if (ef.tieneFuria && id && canWrite()) {
     const chk = h('input', { type: 'checkbox', checked: pj.furia ? true : null, 'aria-label': 'En estado berserker' });
@@ -47,7 +53,7 @@ function panelEfectos(pj, id) {
     acts.appendChild(b);
   }
   // the situational bonuses: tick the ones that apply to this roll, and roll with them
-  const bonos = ef.it.filter(x => x.bono);
+  const bonos = it.filter(x => x.bono);
   if (bonos.length) {
     const marcas = bonos.map(x => ({ x: x, chk: h('input', { type: 'checkbox', 'aria-label': x.n + ' ' + sgn(x.bono) }) }));
     const base = h('input', { type: 'number', inputmode: 'numeric', placeholder: '0', style: 'width:5.5em', 'aria-label': 'Total de la tirada sin dado' });

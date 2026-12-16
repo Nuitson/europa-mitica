@@ -96,7 +96,7 @@ function modsEfectos(pj) {
     Object.keys(m.car || {}).forEach(k => { if (nEf(m.car[k])) out.car[k] = (out.car[k] || 0) + nEf(m.car[k]); });
     EF_COMBATE.forEach(([k]) => { out[k] += nEf(m[k]); });
     const neto = Object.values(m.car || {}).reduce((s, v) => s + nEf(v), 0) + EF_COMBATE.reduce((s, [k]) => s + nEf(m[k]), 0);
-    out.it.push({ n: 'Efecto mágico: ' + x.n, clase: neto < 0 ? 'defecto' : 'virtud', t: txt + (x.dur ? ' (' + x.dur + ')' : '') + '.', cond: '', acc: '', bono: 0 });
+    out.it.push({ n: 'Efecto mágico: ' + x.n, clase: neto < 0 ? 'defecto' : 'virtud', t: txt + (x.dur ? ' (' + x.dur + ')' : '') + '.', cond: '', acc: '', bono: 0, sumado: true });   // already in the figures
   });
   return out;
 }
@@ -113,7 +113,7 @@ function efectosDe(pj) {
     if (!e) return;
     const f = e[1];
     const nombre = String(x.n || x.en || '').trim() + (x.obj ? ' (' + x.obj + ')' : '');
-    r.it.push({ n: nombre, clase: clase, t: f.t || '', cond: f.cond || '', acc: f.acc || '', bono: f.bono || 0 });
+    r.it.push({ n: nombre, clase: clase, t: f.t || '', cond: f.cond || '', acc: f.acc || '', bono: f.bono || 0, vd: x });   // vd: the virtue or flaw, for its tags (virtudesficha.js)
     NUM.forEach(k => { if (f[k]) r[k] += f[k]; });
     if (f.lanzMago && mago) r.lanz += f.lanzMago;
     if (f.tam != null) r.tam = (r.tam || 0) + f.tam;
