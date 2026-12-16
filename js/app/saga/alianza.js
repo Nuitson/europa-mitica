@@ -78,6 +78,9 @@ const PAQUETES = {
     ['Objetos encantados', '500 niveles de efectos (hasta nivel 40, al menos uno por encima de 30; al menos 100 en encantamientos menores)', '200']] }
 };
 const PREGEN_KEY = 'em:pregen';
+// the books and the spells of the resources: made by the master or at random (alianzaazar.js); also in js/cuenta.js, «Saga nueva»
+const LIBROS_OP = [['', '— Elige —'], ['crear', 'Los creo yo'], ['azar', 'Al azar']];
+const TXT_LIBROS_OP = 'Los creo yo: quedan las filas de los recursos (summae, tractatus, niveles de hechizos) para crear o elegir cada libro y cada texto en la ficha. Al azar: la web crea los libros con Artes y Habilidades al azar y elige hechizos del catálogo hasta sumar los niveles, y los pone en la biblioteca.';
 // what an entry needs («requiere …» in the book), as any of these
 const SOLDADOS = ['armas-de-proyectiles-v1', 'ballesteros-v1', 'caballeria-pesada-v3', 'criminales-v1', 'guerreros-veteranos-v1', 'jinetes-v1', 'campesinos-g0', 'cazadores-o-marineros-g0'];
 const REQ = {
@@ -958,11 +961,18 @@ async function aplicaPregen(o) {
   }
   if (paq) { f.pc = paq.pc.map(r => r.slice()); f.poder = paq.poder; f.presupuesto = f.pc.reduce((s, r) => s + (numv(r[2]) || 0), 0); }
   if (o.estacion) f.estacion = o.estacion;
+  // the books and spells of the resources: rows for the master to link by hand (crear) or made now at random (alianzaazar.js)
+  let azarTxt = '';
+  if (paq && o.libros === 'azar') {
+    const r = await (await import('./alianzaazar.js')).librosAlAzar(f);
+    if (!r) { toast('No se han podido crear los libros y los textos al azar: la alianza no se ha creado.'); return false; }
+    azarTxt = r.libros + ' libros y ' + r.textos + ' textos de laboratorio al azar';
+  }
   const vtE = f.vt.map(vtDe);
   const que = { hab: true, aura: true, fin: true, tes: true };
   const hecho = generar(f, vtE, que);
   const extra = que._aura != null && que._aura !== sagaAura() ? { aura: que._aura } : null;
-  return guarda(f, extra, 'Alianza pregenerada' + (sit ? ': ' + sit.n : '') + (paq ? ', recursos ' + paq.n.toLowerCase() : '') + (hecho.length ? ' (' + hecho.join(', ') + ')' : ''));
+  return guarda(f, extra, 'Alianza pregenerada' + (sit ? ': ' + sit.n : '') + (paq ? ', recursos ' + paq.n.toLowerCase() : '') + (hecho.concat(azarTxt ? [azarTxt] : []).length ? ' (' + hecho.concat(azarTxt ? [azarTxt] : []).join(', ') + ')' : ''));
 }
 function pregenPendiente() {
   let o = null;
@@ -979,13 +989,14 @@ async function openPregen() {
   // the blog covenants, when the master has switched on a group of homebrew covenants
   if (hbAlianzasOn()) try { await cargarHb(); } catch (e) { toast('No se han podido cargar las alianzas homebrew: salen solo las del libro.'); }
   const hbL = hbAlianzas();
-  const o = { sit: '', nivel: 'debil', estacion: fichaDe().estacion || 'Primavera' };
+  const o = { sit: '', nivel: 'debil', estacion: fichaDe().estacion || 'Primavera', libros: '' };
   const txt = h('p', { class: 'fh' });
   const det = h('div', { class: 'sit-box', 'aria-live': 'polite' });
   const draw = () => {
     const s = situacion(o.sit);
     det.innerHTML = '';
     if (s) det.appendChild(detalleSituacion(s, DAT));
+    libFld.hidden = !PAQUETES[o.nivel];
     txt.textContent = (s ? (s.vt.length ? '' : 'No trae Ventajas ni Trabas: se quedan las que tenga la ficha. ') : 'Sin situación: no se cambian las Ventajas y Trabas. ') + (PAQUETES[o.nivel] ? 'Recursos del libro básico para una alianza ' + PAQUETES[o.nivel].n.toLowerCase() + '.' : 'Sin recursos: no se cambia el reparto de Puntos de Construcción.');
   };
   // the book's and, apart and marked, the homebrew ones
@@ -993,6 +1004,9 @@ async function openPregen() {
     h('optgroup', { label: 'Del libro «Alianzas»' }, DAT.situaciones.map((s, i) => h('option', { value: String(i) }, s.n))),
     hbL.length ? h('optgroup', { label: 'Homebrew de blogs (activado por el máster)' }, hbL.map(a => h('option', { value: 'hb:' + a.k }, '✦ ' + a.n + ' · homebrew'))) : null]);
   const estSel = sel(['Primavera', 'Verano', 'Otoño', 'Invierno'], o.estacion, v => { o.estacion = v; });
+  // with resources: whether the master makes the books and spells or they come at random
+  const libSel = sel(LIBROS_OP, o.libros, v => { o.libros = v; }, { 'aria-label': 'Libros y hechizos' });
+  const libFld = field('Libros y hechizos', libSel, TXT_LIBROS_OP);
   const nivSel = sel([['', '— Ninguno —']].concat(Object.entries(PAQUETES).map(([k, p]) => [k, p.n])), o.nivel, v => { o.nivel = v; draw(); });
   const ejTxt = h('p', { class: 'fh' });
   const ejSel = sel([['', '— Ninguno —']].concat(EJEMPLOS.map((x, i) => [String(i), x.n])), '', v => {
@@ -1015,7 +1029,7 @@ async function openPregen() {
     field('Situación', sitSel),
     hbL.length ? null : h('p', { class: 'fh' }, ['Las alianzas homebrew de los blogs salen aquí, marcadas con ✦, si activas sus grupos en ', h('a', { href: '#opciones--homebrew', text: 'Homebrew' }), '.']),
     h('div', { class: 'fld-row' }, [field('Recursos', nivSel),
-      field('Estación', estSel)]),
+      field('Estación', estSel)]), libFld,
     det, txt, puntoPartida()].filter(Boolean);
   draw();
   const lleno = fichaDe().vt.length || fichaDe().pc.length;
@@ -1024,6 +1038,7 @@ async function openPregen() {
   const close = openModal('Alianza pregenerada', body, [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
   save.addEventListener('click', async () => {
     if (o.sit === '' && !o.nivel) { toast('Elige una situación, unos recursos o las dos cosas.'); return; }
+    if (PAQUETES[o.nivel] && !o.libros) { toast('Elige si creas tú los libros y los hechizos o te los da la web al azar.'); libSel.focus(); return; }
     save.disabled = true;
     const ok = await aplicaPregen(o);
     save.disabled = false;
