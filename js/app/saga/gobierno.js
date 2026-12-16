@@ -9,6 +9,7 @@
    Va en saga/estado → ficha → gob; lo cambia el máster y lo ven todos (la pestaña «Gobierno» de la ficha de la alianza). */
 import { h, norm, R } from '../base.js';
 import { S, SEASONS } from './state.js';
+import { DS } from './alianzactx.js';
 import { field, inp, openModal, sel } from './core.js';
 import { curSeason, numv } from './rules.js';
 
@@ -155,8 +156,8 @@ function candidatos(f) {
   const ya = new Set(f.gob.miembros.map(m => norm(m.n)));
   const o = [];
   (f.hab.personas || []).filter(p => p.g === 'consejo' && t(p.n) && !/muert/i.test(p.nota || '')).forEach(p => { if (!ya.has(norm(p.n))) { ya.add(norm(p.n)); o.push({ n: t(p.n) }); } });
-  Object.keys(S.pj || {}).filter(id => S.pj[id] && S.pj[id].tipo === 'Magus' && S.pj[id].nombre && S.pj[id].activo !== false).forEach(id => {
-    const n = t(S.pj[id].nombre), hay = o.find(x => norm(x.n) === norm(n));
+  Object.keys(DS().pj || {}).filter(id => DS().pj[id] && DS().pj[id].tipo === 'Magus' && DS().pj[id].nombre && DS().pj[id].activo !== false).forEach(id => {
+    const n = t(DS().pj[id].nombre), hay = o.find(x => norm(x.n) === norm(n));
     if (hay) hay.pj = id; else if (!ya.has(norm(n))) { ya.add(norm(n)); o.push({ n: n, pj: id }); }
   });
   return o;
@@ -165,7 +166,7 @@ function editMiembros(f, guarda) {
   const L = f.gob.miembros, box = h('div'), W = window.EM_WEB;
   let cuentas = null, autores = {};
   if (W && W.api) Promise.all([W.api('miembros'), W.api('autores').catch(() => ({}))]).then(([r, a]) => { cuentas = r.miembros || []; autores = (a && a.autores) || {}; draw(); }, () => { cuentas = []; draw(); });
-  const pjs = Object.keys(S.pj || {}).filter(id => S.pj[id] && S.pj[id].nombre).sort((a, b) => String(S.pj[a].nombre).localeCompare(String(S.pj[b].nombre), 'es'));
+  const pjs = Object.keys(DS().pj || {}).filter(id => DS().pj[id] && DS().pj[id].nombre).sort((a, b) => String(DS().pj[a].nombre).localeCompare(String(DS().pj[b].nombre), 'es'));
   const cuandoCtl = (x, lab, redraw) => h('div', { class: 'fld-row' }, [sel(SEASONS.map((s, i) => [String(i + 1), s]), String(x.e || 1), v => { x.e = Number(v); if (redraw) redraw(); }, { 'aria-label': lab + ': estación' }),
     inp(x.a, v => { x.a = v; if (redraw) redraw(); }, { type: 'number', class: 'fa-n', 'aria-label': lab + ': año' })]);
   function draw() {
@@ -180,7 +181,7 @@ function editMiembros(f, guarda) {
         h('div', { class: 'fld-row tri' }, [field('Nombre', inp(m.n, v => { m.n = v; leg.textContent = t(v) || 'Nuevo miembro'; }, { 'aria-label': 'Nombre ' + quien })),
           field('Estatus', sel(ESTADOS, m.estado, v => { m.estado = v; re(); }, { 'aria-label': 'Estatus ' + quien })),
           field('Desde', cuandoCtl(m.desde || (m.desde = ahora()), 'Desde ' + quien, re))]),
-        h('div', { class: 'fld-row tri' }, [field('Personaje', sel([['', '—']].concat(pjs.map(id => [id, S.pj[id].nombre])), m.pj || '', v => { m.pj = v; if (v && !m.cuenta && autores['personajes/' + v]) { m.cuenta = autores['personajes/' + v]; draw(); } }, { 'aria-label': 'Personaje ' + quien })),
+        h('div', { class: 'fld-row tri' }, [field('Personaje', sel([['', '—']].concat(pjs.map(id => [id, DS().pj[id].nombre])), m.pj || '', v => { m.pj = v; if (v && !m.cuenta && autores['personajes/' + v]) { m.cuenta = autores['personajes/' + v]; draw(); } }, { 'aria-label': 'Personaje ' + quien })),
           field('Cuenta que vota', sel([['', cuentas ? 'Nadie (vota el máster)' : 'Cargando las cuentas…']].concat(C), m.cuenta || '', v => { m.cuenta = v; }, { 'aria-label': 'Cuenta que vota ' + quien }), 'Quien vota por este miembro en las reuniones del concilio'),
           field('Notas', inp(m.nota, v => { m.nota = v; }, { 'aria-label': 'Notas ' + quien }))]),
         h('div', { class: 'fld-row' }, [
@@ -280,7 +281,7 @@ function cobran(g, a) {
 // the covenant's vis stocks: the vis movements kept in the web, by Art
 function reservas() {
   const o = {};
-  Object.values(S.vis || {}).forEach(v => Object.entries((v && v.v) || {}).forEach(([art, n]) => { o[art] = (o[art] || 0) + numv(n); }));
+  Object.values(DS().vis || {}).forEach(v => Object.entries((v && v.v) || {}).forEach(([art, n]) => { o[art] = (o[art] || 0) + numv(n); }));
   return o;
 }
 function pagoAnual(f, a) {

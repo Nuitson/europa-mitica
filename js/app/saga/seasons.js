@@ -30,12 +30,12 @@ function viewSeasons(slug) {
   const pjs = pjsSorted(true).filter(p => p.activo !== false || S.av[p._id + k]);
   const pending = pjs.filter(p => !S.av[p._id + k]).length;
   page.innerHTML = '';
-  page.appendChild(sagaCrumbs([['Estaciones', '#estaciones'], [sname(a, e), null]]));
+  page.appendChild(sagaCrumbs([['Estación actual', '#estaciones'], [sname(a, e), null]]));
   const [pa, pe] = sprev(a, e), [na, ne] = snext(a, e);
   page.appendChild(h('div', { class: 'season-nav' }, [
     h('a', { class: 'chip', href: '#estaciones--' + pa + '-' + pe, text: '‹ ' + sname(pa, pe) }),
     h('a', { class: 'chip', href: '#estaciones--' + na + '-' + ne, text: sname(na, ne) + ' ›' })]));
-  page.appendChild(h('h1', { class: 'doc-title', text: sname(a, e) }));
+  page.appendChild(h('h1', { class: 'doc-title', text: (isCur ? 'Estación actual · ' : '') + sname(a, e) }));
   const meta = h('div', { class: 'doc-meta' }, [isCur ? h('span', { class: 'badge-cur', text: 'Estación actual' }) : h('span', { text: 'Estación actual: ' + sname(ca, ce) })]);
   if (!isCur) meta.appendChild(h('a', { href: '#estaciones', text: 'Ir a la actual' }));
   meta.appendChild(h('span', { text: 'Aura de la alianza ' + sagaAura() }));

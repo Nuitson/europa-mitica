@@ -34,7 +34,8 @@ import { GENERO_TXT, habReino, magiaFx, pideNota, REINO_POW_TXT, vdLabel, vdNest
 import { viewEditor } from '../creation/editor.js';
 import { labSummary } from './library.js';
 import { pjLab } from './laboratory.js';
-import { viewAlianza, viewArmeria } from './covenant.js';
+import { viewAlianza, viewArmeria, viewOtras } from './covenant.js';
+import { usaAjena } from './alianzactx.js';
 import { viewCronica } from './cronica.js';
 import { viewMaster, viewOpciones } from '../master.js';
 import { viewBiblioteca } from './biblioteca.js';
@@ -1039,9 +1040,11 @@ function sagaIndex(push) {
   });
 }
 function sagaRoute(raw) {
+  usaAjena(null);   // every page works on the saga's own covenant, until one of another's sets its own (alianzactx.js)
   if (raw === 'estaciones' || raw.startsWith('estaciones--')) { viewSeasons(raw.split('--')[1]); return true; }
   if (raw === 'personajes') { viewCharacters(); return true; }
   if (raw === 'armeria') { viewArmeria(); return true; }
+  if (raw === 'otras-alianzas') { viewOtras(); return true; }
   if (raw === 'libros' || raw.startsWith('libros--')) { viewBiblioteca(raw.split('--')[1]); return true; }
   if (raw === 'cronica' || raw.startsWith('cronica--')) { viewCronica(raw.slice(9)); return true; }
   if (raw.startsWith('alianza--')) { const p = raw.split('--'); viewAlianza(p[1], p[2]); return true; }

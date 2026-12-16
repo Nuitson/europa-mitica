@@ -43,7 +43,7 @@ function viewBiblioteca(tab) {
   const cur = TABS.some(t => t[0] === tab) ? tab : 'inicio';
   page.innerHTML = '';
   const nom = nombreDe();
-  page.appendChild(sagaCrumbs([['Alianza', null], ['Biblioteca', cur === 'inicio' ? null : '#libros']].concat(cur === 'inicio' ? [] : [[TABS.find(t => t[0] === cur)[1], null]])));
+  page.appendChild(sagaCrumbs([['Alianza Principal', null], ['Biblioteca', cur === 'inicio' ? null : '#libros']].concat(cur === 'inicio' ? [] : [[TABS.find(t => t[0] === cur)[1], null]])));
   page.appendChild(h('h1', { class: 'doc-title', text: nom }));
   document.title = (cur === 'inicio' ? nom : TABS.find(t => t[0] === cur)[1] + ' · ' + nom) + ' — Europa Mítica';
   const n = { summas: summas().length, tractatus: tractatus().length, encantamientos: encantamientos().length, hechizos: hechizos().length, mundanos: mundanos().length };

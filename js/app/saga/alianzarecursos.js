@@ -147,4 +147,4 @@ function viewRecursos(content, k, c) {
   else viewPuntos(content, c);
 }
 
-export { PESTANAS as PESTANAS_RECURSOS, viewRecursos };
+export { generar as generarRecursos, PESTANAS as PESTANAS_RECURSOS, viewRecursos };

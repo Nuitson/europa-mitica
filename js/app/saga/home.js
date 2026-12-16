@@ -1,7 +1,7 @@
 /* La saga en la barra lateral, en el inicio y en las cifras vivas de las hojas. */
 import { ARTS, ARTS_T, DOCS, esc, fmt, h, ICON, R, signed } from '../base.js';
 import { foldLi, folderLabel } from '../tree.js';
-import { covenantsOf, fichaArchivo, TRIBUNALES, tribHidden } from './covenant.js';
+import { covenantsOf, fichaArchivo, otrasList, TRIBUNALES, tribHidden } from './covenant.js';
 import { S, SEASONS } from './state.js';
 import { monogram, pjsSorted, sagaChanged, statusNote } from './core.js';
 import { hbActive, hbSync, hbTitle } from './homebrew.js';
@@ -54,7 +54,7 @@ function renderSagaSide() {
   const sd = sagaDocs();
   box.appendChild(h('a', { class: 't-folder', href: '#saga', html: SVG.saga + '<span>Saga en curso</span>' }));
   const u = h('ul');
-  u.appendChild(h('li', null, docLink('#estaciones', SVG.est, 'Estaciones', /^estaciones/.test(raw), sname(a, e))));
+  u.appendChild(h('li', null, docLink('#estaciones', SVG.est, 'Estación actual', /^estaciones/.test(raw), sname(a, e))));
   // the characters, in three groups that fold, like the folder itself; the master's (PNJ) go in their own section below
   const todos = pjsSorted(false), pjs = todos.filter(p => !p.pnj), pnjs = todos.filter(p => p.pnj);
   const groups = h('ul');
@@ -101,7 +101,15 @@ function renderSagaSide() {
   const nli = Object.keys(S.li).length + Object.keys(S.tx).length;
   cov.appendChild(h('li', null, docLink('#libros', ICON.sheet, 'Biblioteca', raw === 'libros' || raw.startsWith('libros--'), nli ? String(nli) : '')));
   cov.appendChild(h('li', null, docLink('#cronica', SVG.cro, 'Crónica', raw === 'cronica', ncro ? String(ncro) : '')));
-  box.appendChild(h('div', { class: 'tree t-sec' }, h('ul', null, foldLi('alianza', folderLabel('Alianza'), cov))));
+  box.appendChild(h('div', { class: 'tree t-sec' }, h('ul', null, foldLi('alianza', folderLabel('Alianza Principal'), cov))));
+  // the other covenants that matter to the saga (the master picks them on its page: saga/covenant.js viewOtras)
+  const otras = otrasList();
+  if (S.owner === true || otras.length) {
+    const ol = h('ul', null, otras.map(c => h('li', null, h('a', { class: 't-doc t-pj', href: c.href, 'aria-current': raw === 'alianza--' + c._id || raw.startsWith('alianza--' + c._id + '--') ? 'page' : null, text: c.n + (c.oculta ? ' · oculta' : '') }))));
+    if (!otras.length) ol.appendChild(h('li', { class: 't-none', text: 'Ninguna' }));
+    const lab = h('a', { class: 't-folder', href: '#otras-alianzas', 'aria-current': raw === 'otras-alianzas' ? 'page' : null, html: ICON.folder + '<span>Otras alianzas' + (otras.length ? ' · ' + otras.length : '') + '</span>' });
+    box.appendChild(h('div', { class: 'tree t-sec' }, h('ul', null, foldLi('otras-alianzas', lab, ol))));
+  }
   // the master's: the screen, and the Tribunals with their covenants (the master hides the ones the saga does not use)
   if (S.owner === true && mbox) {
     const m = h('ul', null, h('li', null, docLink('#master', SVG.master, 'Pantalla del máster', /^master(--|$)/.test(raw) && raw !== 'master--tribunales', auraTxt(auraNow().tipo, auraNow().nivel))));

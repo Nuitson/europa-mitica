@@ -11,10 +11,11 @@
      máster en «Opciones»), las fuentes de vis de Finanzas y todos los movimientos.
    Todo va en saga/estado → ficha (hab, aura, fin, tes). «Generar» lo rellena a partir de la creación: los personajes
    de la saga, las Ventajas y Trabas elegidas y los Puntos de Construcción. */
-import { ARTS, h, norm, R } from '../base.js';
+import { ARTS, ARTS_T, h, norm, R } from '../base.js';
 import { S, SEASONS } from './state.js';
+import { auraCtx as sagaAura, DS, esAjena, fichaCruda } from './alianzactx.js';
 import { dbWrite, field, inp, localPut, openModal, sel, stamp, toast } from './core.js';
-import { calc, canWrite, curSeason, entriesOf, guessCat, habLevel, newId, numv, pjCar, sagaAura, skey, sname, VIS_NIVELES, VIS_NIVEL_TXT, VIS_PROD, VIS_PRODS, visAnual, visDeEstacion, visDeTabla, visEst, visEstTxt, visNivel, visNivelTxt, reservaVis } from './rules.js';
+import { calc, canWrite, curSeason, entriesOf, guessCat, habLevel, newId, numv, pjCar, skey, sname, VIS_NIVELES, VIS_NIVEL_TXT, VIS_PROD, VIS_PRODS, visAnual, visDeEstacion, visDeTabla, visEst, visEstTxt, visNivel, visNivelTxt, reservaVis } from './rules.js';
 import { contabilidad, lsd, openTesEditor, openVisEditor, plataCreada, tesMiniTable, writeEstado } from './seasons.js';
 import { VIS_AVISO, VIS_NOM, visContaminada } from './auras.js';
 import { labCalc, labData } from './laboratory.js';
@@ -58,7 +59,7 @@ const ESP = [['capitan', 'Capitán de la Turba', 'Liderazgo'], ['mayoral', 'Mayo
 const TXT_ESP = 'Por último, unos especialistas competentes y diligentes a cargo de los habitantes de la alianza pueden incrementar la lealtad si trabajan duramente. Los magi pueden contratar hasta tres especialistas que los representen para tratar con los habitantes de la alianza y así evitar relacionarse con ellos directamente (estos especialistas se adquieren con Puntos de Construcción, tal y como se describe en la página 115 de ArM5). El capitán de la turba media entre los magi y los grogs, el mayoral entre los magi y los especialistas, y el chambelán entre los magi y los sirvientes. Una sola persona puede realizar hasta dos de estas tareas (lo normal es que asuma las responsabilidades de mayoral y chambelán); a esta persona se la suele denominar autócrata. En este caso, se suman los puntos de lealtad generados por ambos papeles.';
 // an Ability of a sheet by its name; a Profession by its trade («Profesión: Mayoral», «Profesión (mayoral)», «Mayoral»)
 function habDePj(id, nombre) {
-  const pj = S.pj && S.pj[id];
+  const pj = DS().pj && DS().pj[id];
   if (!pj) return null;
   let c;
   try { c = calc(pj, entriesOf(id)); } catch (e) { return null; }
@@ -187,7 +188,7 @@ function vidaDePj(pj) {
   const nv = fila ? nvDe(fila) : '';
   const base = nv === 'pobre' ? 0 : nv === 'comun' ? nivelVida(f).grogs.mod : nivelVida(f)[k].mod;
   let lab = 0;
-  if (k === 'magi') { const l = (S.lab || {})[Object.keys(S.lab || {}).find(id => S.lab[id] && S.lab[id].dueno === pj._id)]; lab = l && l.calc && l.calc.car ? Math.floor(numv(l.calc.car['Salubridad']) / 2) : 0; }
+  if (k === 'magi') { const l = (DS().lab || {})[Object.keys(DS().lab || {}).find(id => DS().lab[id] && DS().lab[id].dueno === pj._id)]; lab = l && l.calc && l.calc.car ? Math.floor(numv(l.calc.car['Salubridad']) / 2) : 0; }
   return { mod: base + lab, grupo: nv === 'pobre' ? 'Empobrecido' : nv === 'comun' ? 'Como los habitantes' : VIDA.find(v => v[0] === k)[1], base: base, lab: lab };
 }
 
@@ -218,12 +219,12 @@ const librasFuente = x => (numv(x.libras) || 0) * (modDelAnio(x) ? numv(x.anioM)
 const vacioFin = () => ({ vida: { magi: '', comp: '', grogs: '' }, fuentes: [], visf: [], labs: [], armas: {}, inflacion: 0, escritura: '', soldados: 0, fortif: '', varios: [], ahorro: [] });
 const r2 = x => Math.round(x * 100) / 100;
 function labPts(l) {
-  const lab = l.id && S.lab && S.lab[l.id], D = labData();
+  const lab = l.id && DS().lab && DS().lab[l.id], D = labData();
   if (lab && D) { const m = Math.round(numv(labCalc(lab, D).car['Mantenimiento'])); return { m: m, pts: mantPts(m) }; }
   return { m: null, pts: numv(l.pts) || 0 };
 }
 /* the laboratories of the covenant's accounts: the ones written down, and the web's own that are not yet (each used once) */
-const labsFin = fin => fin.labs.concat(Object.keys(S.lab || {}).filter(id => !fin.labs.some(l => l.id === id)).map(id => ({ id: id, n: S.lab[id].n || id, uso: 1 })));
+const labsFin = fin => fin.labs.concat(Object.keys(DS().lab || {}).filter(id => !fin.labs.some(l => l.id === id)).map(id => ({ id: id, n: DS().lab[id].n || id, uso: 1 })));
 function calcFin(f, hc, vt) {
   const fin = f.fin;
   const ingresos = fin.fuentes.reduce((s, x) => s + librasFuente(x), 0);
@@ -276,7 +277,7 @@ function calcFin(f, hc, vt) {
 const vacioTes = () => ({ hist: [] });
 function movimientos(f) {
   const hist = f.tes.hist.map((x, i) => ({ concepto: x.n, libras: numv(x.libras) || 0, anio: x.a, est: null, _h: i }));
-  const web = Object.keys(S.tes).map(id => Object.assign({ _id: id }, S.tes[id], { libras: numv(S.tes[id].libras) || 0 })).sort((x, y) => skey(x.anio, x.est) - skey(y.anio, y.est));
+  const web = Object.keys(DS().tes).map(id => Object.assign({ _id: id }, DS().tes[id], { libras: numv(DS().tes[id].libras) || 0 })).sort((x, y) => skey(x.anio, x.est) - skey(y.anio, y.est));
   let s = 0;
   return hist.concat(web).map(m => { s += m.libras; return Object.assign(m, { saldo: r2(s) }); });
 }
@@ -301,6 +302,7 @@ function normalizaHojas(f) {
   if (!f.fin.armas || typeof f.fin.armas !== 'object') f.fin.armas = {};
   f.tes = Object.assign(vacioTes(), f.tes || {});
   if (!Array.isArray(f.tes.hist)) f.tes.hist = [];
+  f.visres = Object.assign({}, f.visres && typeof f.visres === 'object' ? f.visres : {});   // another covenant's vis in stock, by Art (the saga's comes from its movements)
   return normalizaGob(f);
 }
 // what is saved: the rows with something in them, and numbers as numbers where they are
@@ -322,6 +324,7 @@ function limpiaHojas(f) {
       modHist: (Array.isArray(f.fin.modHist) ? f.fin.modHist : []).filter(x => x && numv(x.a)).slice(-200).map(x => fila(x, ['a', 'n', 'k', 'mult', 'solo', 'antes', 'despues'])),
       varios: f.fin.varios.filter(x => t(x.n) || numv(x.libras)).map(x => fila(x, ['n', 'libras'])), ahorro: f.fin.ahorro.filter(x => t(x.n) || numv(x.v)).map(x => fila(x, ['n', 'tipo', 'v', 'cat'])) },
     tes: { hist: f.tes.hist.filter(x => t(x.n) || numv(x.libras)).map(x => fila(x, ['n', 'libras', 'a'])) },
+    visres: Object.fromEntries(ARTS.map(a => [a, numv(f.visres[a]) || 0]).filter(([, v]) => v > 0)),
     gob: limpiaGob(f)
   };
 }
@@ -398,7 +401,7 @@ function generar(f, vt, que) {
   const out = [];
   if (que.hab) {
     const ya = new Set(f.hab.personas.map(p => k2(p.n)));
-    const pjs = Object.keys(S.pj).map(id => S.pj[id]).filter(p => p && p.nombre && p.publicado !== false);
+    const pjs = Object.keys(DS().pj).map(id => DS().pj[id]).filter(p => p && p.nombre && p.publicado !== false);
     const donDe = p => { const v = (p.virtudes || []).map(x => k2(x.n)).join(' | '); return /don silencioso/.test(v) ? 'Silencioso' : /don estridente/.test(v) ? 'Estridente' : 'Estándar'; };
     const nac = p => parseInt(p.nacimiento, 10) || '';
     const gen = p => (p.genero === 'f' || p.genero === 'mujer' ? 'Mujer' : p.genero === 'm' || p.genero === 'hombre' ? 'Hombre' : '');
@@ -456,7 +459,7 @@ function generar(f, vt, que) {
       }
     }
     // the magi's labs in the web
-    Object.keys(S.lab || {}).forEach(id => { if (!f.fin.labs.some(l => l.id === id)) f.fin.labs.push({ id: id, n: S.lab[id].n || id, uso: 1 }); });
+    Object.keys(DS().lab || {}).forEach(id => { if (!f.fin.labs.some(l => l.id === id)) f.fin.labs.push({ id: id, n: DS().lab[id].n || id, uso: 1 }); });
     // the grogs: standard weapon and partial armour each
     if (!Object.keys(f.fin.armas).length) { const g = f.hab.personas.filter(p => p.g === 'turba').length; if (g) f.fin.armas = { arma: [0, g, 0], parcial: [0, g, 0] }; }
     if (ids.has('guerreros-veteranos-v1') || ids.has('ballesteros-v1')) out.push('recuerda la paga de los soldados');
@@ -522,7 +525,7 @@ function viewHabitantes(content, f, can, editar) {
 }
 function viewAura(content, f) {
   const a = f.aura;
-  content.appendChild(R.stats({ items: [{ l: 'Nivel', v: String(sagaAura()), s: 'el aura de la saga' }, { l: 'Área', v: a.area || '—' }, { l: 'Regio', v: a.regio || '—' }] }));
+  content.appendChild(R.stats({ items: [{ l: 'Nivel', v: String(sagaAura()), s: esAjena() ? 'el aura de la alianza' : 'el aura de la saga' }, { l: 'Área', v: a.area || '—' }, { l: 'Regio', v: a.regio || '—' }] }));
   if (!a.hist.length) { content.appendChild(h('p', { class: 'note', text: 'Sin historia del aura todavía.' })); return; }
   const H = a.hist.slice().sort((x, y) => numv(x.a) - numv(y.a));
   content.appendChild(R.chart({ kind: 'step', x: H.map(x => String(x.a)), series: [{ n: 'Nivel actual', v: H.map(x => numv(x.act !== '' && x.act != null ? x.act : x.base)) }], y: 'Nivel del aura', cap: 'Evolución del aura', ymin: 0 }));
@@ -551,7 +554,7 @@ const marca = box => box.querySelectorAll('.cont-modo').forEach(l => l.classList
 /* how much vis the saga has («Alianzas», pág. 98), in «Opciones» (master.js), beside the accounting: the master's (saga/estado
    visNivel; also chosen on creating the saga, js/cuenta.js). It gives the pawns of the covenant's vis sources that have none written */
 function visSec() {
-  const cur = visNivel(((S.estado && S.estado.ficha) || {}).fin);
+  const cur = visNivel((fichaCruda() || {}).fin);
   const sec = h('section', { class: 'm-sec', 'aria-labelledby': 'm-vis-h' }, [h('h2', { class: 'm-h', id: 'm-vis-h', text: 'Vis de la saga' }),
     h('p', { class: 'doc-blurb', text: '«Alianzas» (pág. 98) deja al grupo decidir cuánto vis hay en la saga. Junto con lo productiva que sea cada fuente de vis de la ficha de la alianza, decide cuántos peones da al año la que no los tiene escritos. La reserva, las fuentes y los movimientos están en la hoja «Vis» de la ficha de la alianza.' })]);
   const box = h('div', { class: 'cont-modos', role: 'radiogroup', 'aria-labelledby': 'm-vis-h' });
@@ -627,7 +630,7 @@ function viewFinanzas(content, f, vt, guarda) {
   ed('ahorro', 'Ahorro de costes');
   if (c.ahorro.length) content.appendChild(grid(['Concepto', 'Regla', 'Ahorro'], c.ahorro.map(a => [a[0], a[1], '−' + libras(a[2])]).concat([['Total', '', '−' + libras(c.ahorrado)]]), 'total'));
   else content.appendChild(h('p', { class: 'note', text: 'Sin ahorro: los jornaleros y los artesanos del censo, y los objetos y rituales mágicos, lo dan.' }));
-  const labs = labsFin(f.fin).map(l => { const p = labPts(l); return [l.n || (S.lab[l.id] || {}).n || 'Laboratorio', p.m != null ? (p.m > 0 ? '+' : '') + p.m : '', num(p.pts), String(numv(l.uso) || 1), num(p.pts * (numv(l.uso) || 1))]; });
+  const labs = labsFin(f.fin).map(l => { const p = labPts(l); return [l.n || (DS().lab[l.id] || {}).n || 'Laboratorio', p.m != null ? (p.m > 0 ? '+' : '') + p.m : '', num(p.pts), String(numv(l.uso) || 1), num(p.pts * (numv(l.uso) || 1))]; });
   const armas = ARMAS.map(([k, n, cs]) => [n].concat([0, 1, 2].map(i => (cs[i] == null ? '—' : String(numv((f.fin.armas[k] || [])[i]) || 0) + ' × ' + cs[i]))).concat([String(cs.reduce((t, v, i) => t + (v ? v * (numv((f.fin.armas[k] || [])[i]) || 0) : 0), 0))]));
   if (guarda && canWrite()) content.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => editFinanzas(f, guarda, vt, 'labs') }, 'Editar los laboratorios'), h('button', { type: 'button', class: 'btn ghost', onclick: () => editFinanzas(f, guarda, vt, 'armas') }, 'Editar las armas y armaduras')]));
   content.appendChild(R.cols({ items: [[{ t: 'h3', x: 'Puntos de laboratorio' }, labs.length ? { t: 'grid', head: ['Laboratorio', 'Mantenimiento', 'Puntos', 'Uso', 'Total'], body: labs.concat([['Total', '', '', '', num(c.plab)]]), cls: 'narrow total' } : { t: 'p', x: 'Sin laboratorios.' }],
@@ -650,7 +653,7 @@ function graficasFin(content, f, c) {
 /* the very complex accounting: this year's movements by category, to the penny, against what the year was expected to cost */
 function cuentasDelAnio(content, c) {
   const [ca] = curSeason();
-  const L = Object.keys(S.tes).map(id => Object.assign({ _id: id }, S.tes[id])).filter(m => Number(m.anio) === ca).sort((x, y) => skey(x.anio, x.est) - skey(y.anio, y.est));
+  const L = Object.keys(DS().tes).map(id => Object.assign({ _id: id }, DS().tes[id])).filter(m => Number(m.anio) === ca).sort((x, y) => skey(x.anio, x.est) - skey(y.anio, y.est));
   content.appendChild(h('h3', { text: 'Cuentas de ' + ca }));
   if (canWrite()) { const [, ce] = curSeason(); content.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', onclick: () => openTesEditor(null, ca, ce) }, 'Apuntar un gasto o un ingreso'))); }
   if (!L.length) { content.appendChild(h('p', { class: 'note', text: 'Nada apuntado este año. Cada gasto e ingreso va con su categoría, en libras, chelines y peniques.' })); return; }
@@ -674,11 +677,19 @@ function fuentesVis(content, f, guarda) {
   content.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => openVisLibro(f.fin.visf, guarda && canWrite() ? async filas => { f.fin.visf.push(...filas); return guarda(f, 'Fuente de vis añadida: ' + filas.map(x => x.n).join(', ')); } : null) }, 'Las fuentes de vis del libro'),
     h('button', { type: 'button', class: 'btn ghost', title: 'El Registro de la Vis de «Alianzas», con estas fuentes y las reservas por Arte, en una pestaña nueva', onclick: () => import('./hojasimp.js').then(m => m.imprimirVis()) }, 'Imprimir el registro de la vis')]));
 }
-function viewTesoreria(content, f) {
+function viewTesoreria(content, f, can, guarda) {
   const L = movimientos(f), saldo = (L.slice(-1)[0] || { saldo: 0 }).saldo;
-  const webN = Object.keys(S.tes).length;
+  const webN = Object.keys(DS().tes).length;
   content.appendChild(R.stats({ items: [{ l: 'Saldo actual', v: libras(saldo), s: unidad('libras de plata') || 'de plata' }, { l: 'Movimientos', v: String(L.length), s: webN ? webN + ' de la web' : '' }] }));
   const [ca, ce] = curSeason();
+  // another covenant's treasury is kept by hand, in its sheet: the saga's comes from the movements of the web
+  if (esAjena()) {
+    if (can && guarda) content.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn', onclick: () => editTesoreriaAjena(f, guarda) }, 'Editar los movimientos')));
+    if (!L.length) { content.appendChild(h('p', { class: 'note', text: 'Sin movimientos todavía.' })); return; }
+    if (L.length > 1) content.appendChild(R.chart({ kind: 'line', x: L.map(m => String(m.anio || '')), series: [{ n: 'Saldo acumulado', v: L.map(m => m.saldo) }], y: 'Libras', cap: 'Saldo tras cada movimiento', zero: true }));
+    content.appendChild(grid(['Movimiento', 'Libras', 'Año', 'Saldo'], L.map(m => [m.concepto || '', libras(m.libras), String(m.anio || ''), libras(m.saldo)])));
+    return;
+  }
   content.appendChild(h('div', { class: 'actions' }, [canWrite() ? h('button', { type: 'button', class: 'btn ghost', onclick: () => openTesEditor(null, ca, ce) }, 'Añadir movimiento de tesorería') : null,
     canWrite() ? h('button', { type: 'button', class: 'btn ghost', onclick: () => import('./seasons.js').then(m => m.openVisPlata(ca, ce)) }, 'Vender o comprar vis por plata') : null,
     h('button', { type: 'button', class: 'btn ghost', onclick: () => import('./precios.js').then(m => m.openPrecios()) }, 'Lista de precios')]));
@@ -695,6 +706,7 @@ function viewTesoreria(content, f) {
 /* ---------- «Vis»: the covenant's vis. The stock by Art: the one of the saga's archive (its old spreadsheet of the vis, when it has
    one) and every movement put in the web; the vis of the saga, the sources of Finanzas and every movement, with their filters */
 function viewVis(content, f, vt, guarda) {
+  if (esAjena()) { viewVisAjena(content, f, vt, guarda); return; }
   const V = reservaVis(), A = V.archivo, anual = f.fin.visf.reduce((t, x) => t + visAnual(x, f.fin), 0);
   content.appendChild(R.stats({ items: [{ l: 'Vis en reserva', v: String(V.total), s: 'peones' }, { l: 'Técnicas', v: String(V.tec) }, { l: 'Formas', v: String(V.forma) },
     { l: 'Fuentes de vis', v: String(anual), s: 'peones al año' }] }));
@@ -715,6 +727,29 @@ function viewVis(content, f, vt, guarda) {
   // the archive's ledger, which the web's movements follow, or only the web's
   content.appendChild(R.visledger(A && A.ledger ? Object.assign({}, A.ledger, { live: true }) : { id: 'vis-alianza', live: true, rows: [] }));
   if (A) content.appendChild(h('p', { class: 'fh' }, ['La hoja del archivo: ', h('a', { href: '#' + A.doc.id + '--' + A.sheet.id, text: A.doc.title + ' · ' + A.sheet.title }), '.']));
+}
+
+/* another covenant's vis: the stock by Art is written by hand (f.visres) and its sources are the ones of its Finanzas */
+function viewVisAjena(content, f, vt, guarda) {
+  const arte = {}; ARTS.forEach(a => { arte[a] = numv(f.visres[a]); });
+  const total = ARTS.reduce((t, a) => t + arte[a], 0), tec = ARTS_T.reduce((t, a) => t + arte[a], 0), anual = f.fin.visf.reduce((t, x) => t + visAnual(x, f.fin), 0);
+  content.appendChild(R.stats({ items: [{ l: 'Vis en reserva', v: String(total), s: 'peones' }, { l: 'Técnicas', v: String(tec) }, { l: 'Formas', v: String(total - tec) }, { l: 'Fuentes de vis', v: String(anual), s: 'peones al año' }] }));
+  if (canWrite() && guarda) content.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn', onclick: () => editVisAjena(f, guarda) }, 'Editar la reserva'),
+    h('button', { type: 'button', class: 'btn ghost', onclick: () => editFinanzas(f, guarda, vt, 'visf') }, 'Editar las fuentes de vis')]));
+  content.appendChild(h('h3', { text: 'Reserva por Arte' }));
+  content.appendChild(R.artstock({ v: arte }));
+  content.appendChild(h('h3', { text: 'Fuentes de vis' }));
+  fuentesVis(content, f, guarda);
+}
+function editVisAjena(f, guarda) {
+  const body = [h('p', { class: 'fh', text: 'Los peones de vis que tiene guardados, por Arte.' }), h('div', { class: 'fld-row tri' }, ARTS.map(a => field(a, inp(f.visres[a] || '', v => { f.visres[a] = v; }, { type: 'number', min: '0', inputmode: 'numeric' }))))];
+  modal('Reserva de vis', body, () => guarda(f, 'Reserva de vis guardada'));
+}
+function editTesoreriaAjena(f, guarda) {
+  const rows = f.tes.hist;
+  const body = [h('p', { class: 'fh', text: 'Cada movimiento de la tesorería de esta alianza, en libras (negativo si es un gasto), con el año.' }),
+    tabla(rows, [['n', 'Movimiento', { cls: 'fa-w' }], ['libras', 'Libras', { n: true, cls: 'fa-n' }], ['a', 'Año', { n: true, cls: 'fa-n' }]], () => ({ n: '', libras: '', a: String(curSeason()[0]) }), 'Añadir un movimiento')];
+  modal('Tesorería', body, () => guarda(f, 'Tesorería guardada'));
 }
 
 /* ---------- the editors */
@@ -745,7 +780,7 @@ const GEN = [['', '—'], 'Hombre', 'Mujer'];
 const TXT_OBJ = 'Una tarea con «lo hace un objeto encantado» la hace un objeto de la armería en lugar de un habitante (como los de «Alianzas», págs. 71–75). Es solo una nota: los puntos de habitante, la lealtad y las cuentas no cambian; si ya no hace falta esa persona, quítala del censo. Un objeto que hace de sirviente o transportista se apunta en «Objetos que hacen de sirvientes o transportistas», y baja cuántos hacen falta.';
 // [value, label] of the armería's enchanted items, and the ones the rows already name
 function objetosArmeria(L) {
-  const ns = Object.keys(S.arm || {}).map(id => S.arm[id]).filter(a => a && a.n && (a.tipo === 'Objeto mágico' || numv(a.nivel) > 0)).map(a => String(a.n));
+  const ns = Object.keys(DS().arm || {}).map(id => DS().arm[id]).filter(a => a && a.n && (a.tipo === 'Objeto mágico' || numv(a.nivel) > 0)).map(a => String(a.n));
   (L || []).forEach(p => { if (p.obj && !ns.includes(p.obj)) ns.push(p.obj); });
   return [['', '—']].concat([...new Set(ns)].sort((a, b) => a.localeCompare(b, 'es')).map(n => [n, n]));
 }
@@ -783,21 +818,21 @@ function editHabitantes(f, guarda) {
   if (!Array.isArray(hb.objSirv)) hb.objSirv = [];
   const objBox = h('div');
   const drawObj = () => {
-    const arm = Object.keys(S.arm || {}).map(id => S.arm[id]).filter(a => a && a.n && (a.tipo === 'Objeto mágico' || numv(a.nivel) > 0)).sort((a, b) => String(a.n).localeCompare(String(b.n), 'es'));
+    const arm = Object.keys(DS().arm || {}).map(id => DS().arm[id]).filter(a => a && a.n && (a.tipo === 'Objeto mágico' || numv(a.nivel) > 0)).sort((a, b) => String(a.n).localeCompare(String(b.n), 'es'));
     const aSel = arm.length ? sel([['', 'Uno de la armería…']].concat(arm.map((a, i) => [String(i), a.n + (numv(a.nivel) ? ' (nivel ' + numv(a.nivel) + ')' : '')])), '', () => {}, { 'aria-label': 'Objeto de la armería' }) : null;
     objBox.replaceChildren(tabla(hb.objSirv, [['n', 'Objeto'], ['mag', 'Magnitudes', { cls: 'fa-n', n: true, ph: 'nivel/5' }], ['para', 'Hace de', { o: [['sirvientes', 'Sirvientes'], ['transportistas', 'Transportistas']] }]], () => ({ n: '', mag: '', para: 'sirvientes' }), 'Añadir un objeto'),
       aSel ? h('div', { class: 'actions' }, [aSel, h('button', { type: 'button', class: 'btn ghost', onclick: () => { const a = arm[Number(aSel.value)]; if (!aSel.value || !a) { toast('Elige primero el objeto.'); return; } hb.objSirv.push({ n: a.n, mag: Math.ceil(numv(a.nivel) / 5) || 1, para: 'sirvientes' }); drawObj(); } }, 'Añadirlo')]) : null);
   };
   drawObj();
   const espBox = h('div');
-  const pjs = Object.keys(S.pj || {}).filter(id => S.pj[id] && S.pj[id].nombre && S.pj[id].activo !== false).sort((a, b) => String(S.pj[a].nombre).localeCompare(String(S.pj[b].nombre), 'es'));
+  const pjs = Object.keys(DS().pj || {}).filter(id => DS().pj[id] && DS().pj[id].nombre && DS().pj[id].activo !== false).sort((a, b) => String(DS().pj[a].nombre).localeCompare(String(DS().pj[b].nombre), 'es'));
   const drawEsp = () => {
     const repe = (m.otros || []).some(o => /capit[aá]n|mayoral|chambel[aá]n|aut[oó]crata|especialista/i.test(String(o.n || '')));
     espBox.replaceChildren(...ESP.map(([k, n, habN]) => {
       const r = hb.esp[k] || (hb.esp[k] = {});
       const x = r.pj ? habDePj(r.pj, habN) : null;
       const fila = h('div', { class: 'fld-row tri' }, [
-        field(n, sel([['', '— Nadie o a mano —']].concat(pjs.map(id => [id, S.pj[id].nombre])), r.pj || '', v => { r.pj = v; drawEsp(); }, {}), x ? x.n + ': Presencia ' + x.pre + ' + ' + x.deHab + ' ' + x.hab + ' = ' + (x.pre + x.hab) : 'De un personaje de la saga, o a mano'),
+        field(n, sel([['', '— Nadie o a mano —']].concat(pjs.map(id => [id, DS().pj[id].nombre])), r.pj || '', v => { r.pj = v; drawEsp(); }, {}), x ? x.n + ': Presencia ' + x.pre + ' + ' + x.deHab + ' ' + x.hab + ' = ' + (x.pre + x.hab) : 'De un personaje de la saga, o a mano'),
         r.pj ? null : field('Nombre', inp(r.n, v => { r.n = v; }, { placeholder: n })),
         r.pj ? null : h('div', { class: 'fld-row' }, [field('Presencia', inp(r.pre, v => { r.pre = v; }, { type: 'number', inputmode: 'numeric', class: 'fa-n' })), field(habN, inp(r.hab, v => { r.hab = v; }, { type: 'number', inputmode: 'numeric', class: 'fa-n' }))])]);
       if (r.pj || !S.db || !canWrite()) return fila;
@@ -850,7 +885,7 @@ function editFinanzas(f, guarda, vt, parte) {
   const labsBox = h('div');
   const drawLabs = () => {
     labsBox.replaceChildren(tabla(fin.labs, [['n', 'Laboratorio'], ['pts', 'Puntos', { cls: 'fa-n', n: true, ph: 'por Mant.' }], ['uso', 'Uso', { o: USOS }]], () => ({ n: '', pts: '', uso: '1' }), 'Añadir un laboratorio'),
-      webLabs().length ? h('button', { type: 'button', class: 'lnk', onclick: () => { webLabs().forEach(id => fin.labs.push({ id: id, n: S.lab[id].n || id, uso: '1' })); drawLabs(); } }, 'Añadir los laboratorios de la web (' + webLabs().length + ')') : null);
+      webLabs().length ? h('button', { type: 'button', class: 'lnk', onclick: () => { webLabs().forEach(id => fin.labs.push({ id: id, n: DS().lab[id].n || id, uso: '1' })); drawLabs(); } }, 'Añadir los laboratorios de la web (' + webLabs().length + ')') : null);
   };
   drawLabs();
   const P = {};
@@ -1020,6 +1055,8 @@ function openGenerar(f, vt, guarda) {
   });
 }
 
+const HOJAS_AJENA = ['ficha', 'habitantes', 'aura', 'finanzas', 'tesoreria', 'vis', 'gobierno'];   // the resumen and the concilio need the saga's play: the saga's covenant only
+const hojasDe = () => (esAjena() ? HOJAS.filter(x => HOJAS_AJENA.includes(x[0])) : HOJAS);
 const HOJAS = [['ficha', 'Ficha'], ['habitantes', 'Habitantes'], ['aura', 'Aura'], ['finanzas', 'Finanzas'], ['tesoreria', 'Tesorería'], ['vis', 'Vis'], ['resumen', 'Resumen anual'], ['gobierno', 'Gobierno'], ['concilio', 'Concilio']];
 
 /* ---------- «Resumen anual» («Alianzas», apéndice VI, «Hoja del Resumen Anual»): a year of the covenant, from what the web keeps:
@@ -1041,11 +1078,11 @@ function resumenDe(f, a) {
   const ini = r2(antes.reduce((t, m) => t + m.libras, 0)), mov = r2(del.reduce((t, m) => t + m.libras, 0));
   const entra = del.filter(m => m.libras > 0).reduce((t, m) => t + m.libras, 0), sale = del.filter(m => m.libras < 0).reduce((t, m) => t - m.libras, 0);
   const V = {};
-  Object.values(S.vis || {}).filter(x => x && numv(x.anio) === a).forEach(x => Object.entries(x.v || {}).forEach(([art, n]) => { const o = V[art] || (V[art] = [0, 0]); if (numv(n) > 0) o[0] += numv(n); else o[1] -= numv(n); }));
-  const cro = Object.values(S.cro || {}).filter(x => x && numv(x.anio) === a).sort((x, y) => numv(x.est) - numv(y.est));
-  const pjs = Object.keys(S.pj || {}).map(id => Object.assign({ _id: id }, S.pj[id])).filter(p => p.nombre && [1, 2, 3, 4].some(e => S.av[p._id + '--' + a + '-' + e]))
+  Object.values(DS().vis || {}).filter(x => x && numv(x.anio) === a).forEach(x => Object.entries(x.v || {}).forEach(([art, n]) => { const o = V[art] || (V[art] = [0, 0]); if (numv(n) > 0) o[0] += numv(n); else o[1] -= numv(n); }));
+  const cro = Object.values(DS().cro || {}).filter(x => x && numv(x.anio) === a).sort((x, y) => numv(x.est) - numv(y.est));
+  const pjs = Object.keys(DS().pj || {}).map(id => Object.assign({ _id: id }, DS().pj[id])).filter(p => p.nombre && [1, 2, 3, 4].some(e => DS().av[p._id + '--' + a + '-' + e]))
     .sort((x, y) => String(x.nombre).localeCompare(String(y.nombre), 'es'));
-  const act = pjs.map(p => [p.nombre].concat([1, 2, 3, 4].map(e => { const x = S.av[p._id + '--' + a + '-' + e]; return x ? String(x.actividad || x.tipo || '—') : ''; })));
+  const act = pjs.map(p => [p.nombre].concat([1, 2, 3, 4].map(e => { const x = DS().av[p._id + '--' + a + '-' + e]; return x ? String(x.actividad || x.tipo || '—') : ''; })));
   return { a: a, actual: a === ca, hab: hab, nacen: nacen, cambios: cambios, ganados: ganados, perdidos: perdidos, familiaridad: familiaridad, fiesta: fiesta,
     ini: ini, mov: mov, entra: entra, sale: sale, del: del.slice().sort((x, y) => (numv(x.est) || 0) - (numv(y.est) || 0)), V: V, cro: cro, act: act,
     mods: (f.fin.modHist || []).filter(x => numv(x.a) === a), inflacion: numv(f.fin.inflAnio) === a || a === ca ? numv(f.fin.inflacion) || 0 : null };
@@ -1053,7 +1090,7 @@ function resumenDe(f, a) {
 function viewResumen(content, f, vt) {
   const [ca] = curSeason();
   const anios = new Set([ca]);
-  [S.av, S.vis, S.cro, S.tes].forEach(col => Object.values(col || {}).forEach(x => { if (x && numv(x.anio) > 0) anios.add(numv(x.anio)); }));
+  [DS().av, DS().vis, DS().cro, DS().tes].forEach(col => Object.values(col || {}).forEach(x => { if (x && numv(x.anio) > 0) anios.add(numv(x.anio)); }));
   f.tes.hist.forEach(x => { if (numv(x.a) > 0) anios.add(numv(x.a)); });
   (f.vtHist || []).forEach(x => { if (numv(x.a) > 0) anios.add(numv(x.a)); });
   const L = [...anios].sort((a, b) => b - a);
@@ -1099,16 +1136,16 @@ function viewHoja(tab, content, f, can, vt, guarda) {
   const acts = [];
   if (tab === 'habitantes') { if (can) { acts.push(['Editar habitantes', () => editHabitantes(f, guarda)]); acts.push(['Sucesos de la lealtad', () => editSucesos(f, guarda)]); } }
   if (tab === 'aura') { if (can) { acts.push(['Calcular el año', () => openCalculoAura(f, guarda, sagaAura)]); acts.push(['Editar el aura', () => editAura(f, guarda)]); } }
-  if (can && tab !== 'resumen' && tab !== 'gobierno' && tab !== 'concilio' && tab !== 'vis') acts.push(['Generar desde la creación', () => openGenerar(f, vt, guarda)]);
+  if (can && !esAjena() && tab !== 'resumen' && tab !== 'gobierno' && tab !== 'concilio' && tab !== 'vis') acts.push(['Generar desde la creación', () => openGenerar(f, vt, guarda)]);
   if (acts.length) content.appendChild(h('div', { class: 'actions' }, acts.map(([t, fn], i) => h('button', { type: 'button', class: i ? 'btn ghost' : 'btn', onclick: fn }, t))));
   if (tab === 'habitantes') viewHabitantes(content, f, can);
   else if (tab === 'aura') viewAura(content, f);
   else if (tab === 'finanzas') viewFinanzas(content, f, vt, guarda);
-  else if (tab === 'tesoreria') viewTesoreria(content, f);
+  else if (tab === 'tesoreria') viewTesoreria(content, f, can, guarda);
   else if (tab === 'vis') viewVis(content, f, vt, guarda);
   else if (tab === 'resumen') viewResumen(content, f, vt);
   else if (tab === 'gobierno') viewGobierno(content, f, can, vt, guarda);
   else if (tab === 'concilio') viewConcilio(content, f, can);
 }
 
-export { ARMAS, CALIDAD, DONES, GRUPOS, movimientos, resumenDe, nivelVida, ptsDe, vidaDePj, calcFin, calcHab, contabilidadSec, generar, visSec, HOJAS, hojasDesdeArchivo, limpiaHojas, normalizaHojas, viewHoja };
+export { hojasDe, ARMAS, CALIDAD, DONES, GRUPOS, movimientos, resumenDe, nivelVida, ptsDe, vidaDePj, calcFin, calcHab, contabilidadSec, generar, visSec, HOJAS, hojasDesdeArchivo, limpiaHojas, normalizaHojas, viewHoja };
