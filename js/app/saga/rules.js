@@ -304,7 +304,9 @@ const manaHab = (c, n) => (c.fx && c.fx.mana.hab[tkey(n)]) || 0;
 const manaArt = (c, a) => (c.fx && c.fx.mana.art[a]) || 0;
 const sgn = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v);
 /* an Ability's score with its Puissant bonus (0 when the character lacks it) */
-function habLevel(c, name) { const hb = c.hab.find(x => tkey(x.n) === tkey(name)); return (hb ? abLvl(hb.xp) : 0) + manaHab(c, name); }
+/* the sheets abbreviate some names (ABIL_STD: «Sab. Enigmática», «Con. mágico»): the same Ability under its long name */
+const HAB_ALIAS = { 'sabiduria-enigmatica': 'sab-enigmatica', 'sab-enigmatica': 'sabiduria-enigmatica', 'conocimiento-magico': 'con-magico', 'con-magico': 'conocimiento-magico' };
+function habLevel(c, name) { const k = tkey(name), hb = c.hab.find(x => tkey(x.n) === k) || c.hab.find(x => HAB_ALIAS[k] && tkey(x.n) === HAB_ALIAS[k]); return (hb ? abLvl(hb.xp) : 0) + manaHab(c, name); }
 /* Lab Total (ArM5 p. 102): Technique + Form (with their Puissant Art) + Intelligence + Magic Theory + the covenant's aura.
    From another magus' lab text, Adept Laboratory Student adds 6 and Weak Scholar takes 6; inventing without a text,
    Creative Block takes 3 (ArM5 p. 73, 52 and 61). mod: what the player adds (lab, familiar, specialty, similar spells…).
