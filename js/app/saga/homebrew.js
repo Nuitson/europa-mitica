@@ -13,6 +13,9 @@ const CAST_CAR = { Creo: 'Comunicación', Muto: 'Destreza', Intellego: 'Percepci
 const HOMEBREW = [
   { k: 'lanzamiento-atributos', n: 'Lanzamiento con atributos afines',
     desc: 'Al lanzar hechizos (formulaicos, espontáneos, ceremoniales y rituales) no se suma Vitalidad, sino la Característica afín a la Técnica: Creo, Comunicación; Muto, Destreza; Intellego, Percepción; Rego, Presencia; Perdo, Fuerza. El laboratorio no cambia.',
+    fuente: 'Homebrew de la saga' },
+  { k: 'aprender-artes-menores', n: 'Aprender hechizos de distintas Artes',
+    desc: 'En una estación se pueden aprender de textos de laboratorio hechizos de distintas Técnicas y Formas. Todos los niveles se suman contra un solo Total de Laboratorio: el de la Técnica más baja y la Forma más baja de entre los textos elegidos (sin esta regla, solo se aprende una Técnica y Forma por estación). No cambia lo que se aprende de un maestro.',
     fuente: 'Homebrew de la saga' }
 ];
 

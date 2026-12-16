@@ -33,6 +33,9 @@ function loadDraft() {
 function draftHasContent(d) {
   return !!(String(d.nombre || '').trim() || (d.hab || []).length || (d.defectos || []).some(x => String(x.n || '').trim()) || (d.virtudes || []).some(x => String(x.n || '').trim() && vdFx(x, 'virtud') !== 'don') || (d.hechizos || []).length || String(d.concepto || '').trim());
 }
+// a noble virtue or flaw (Noble Menor, Noble Hacendado, Gran Noble, Caballero, Bastardo, in any gender): it has a noble house
+const NOBLE_RE = /^(noble-menor|noble-hacendad|gran-noble|caballer|bastard)/;
+const esNoble = d => (d.virtudes || []).concat(d.defectos || []).some(x => NOBLE_RE.test(tkey(x.n || '')));
 const cleanVd = l => (l || []).filter(x => x && String(x.n || '').trim()).map(x => { const o = Object.assign({}, x); delete o._otra; o.n = String(o.n).trim(); if (!String(o.obj || '').trim()) delete o.obj; if (!String(o.obj2 || '').trim()) delete o.obj2; if (!(o.sinOtorgar || []).length) delete o.sinOtorgar; if (!String(o.detalle || '').trim()) delete o.detalle; else o.detalle = String(o.detalle).trim(); if (!o.por) { delete o.por; delete o.og; } return o; });
 /* opts.pnj: a new non-player character, from the PNJ section (it starts blank, saved as pnj and unpublished). A new one comes from the
    window of «Nuevo personaje» / «Nuevo PNJ» (saga/nuevo.js) with its type; reached without it (a link), that window opens first */
@@ -90,7 +93,10 @@ function viewEditor(id, override, opts) {
   if (!orig && esPnj) import('../saga/partidas.js').then(m => {
     const par = m.partidaDelPnj();
     if (!par || !f.isConnected) return;
-    const nota = h('p', { class: 'note' }, ['Al guardarlo, entra en «Personajes no jugadores» de la partida «' + (S.par[par].n || 'Sin título') + '». ',
+    // the sheet of a PNJ the game already had by its name: that name goes in (also over a template's empty one)
+    const suNombre = m.nombreDelPnj();
+    if (suNombre && !String(d.nombre || '').trim()) { d.nombre = suNombre; const ni = f.querySelector('#pj-nombre'); if (ni) ni.value = suNombre; }
+    const nota = h('p', { class: 'note' }, [(suNombre ? 'Es la ficha de «' + suNombre + '»: al guardarla, queda unida a él' : 'Al guardarlo, entra') + ' en «Personajes no jugadores» de la partida «' + (S.par[par].n || 'Sin título') + '». ',
       h('button', { type: 'button', class: 'lnk', onclick: () => { m.olvidaPnjPartida(); nota.remove(); } }, 'No añadirlo a la partida')]);
     f.before(nota);
   });
@@ -98,7 +104,7 @@ function viewEditor(id, override, opts) {
   const sec = (t, kids, key) => { const m = key ? h('span', { class: 'sec-meta', id: 'sm-' + key }) : null; if (m) meta[key] = m; return h('section', { class: 'fs', id: key ? 'fs-' + key : null }, [h('h3', null, [document.createTextNode(t), m])].concat(kids)); };
   // datos
   const casaDl = datalist('dl-casas', CASAS);
-  let artSec = null, eaField = null, anioField = null, syncAnio = () => {};
+  let artSec = null, eaField = null, anioField = null, syncAnio = () => {}, syncCasa = () => {};
   const ageNote = h('span', { class: 'fh' });
   const drawAge = () => { const a = ageOf(d); ageNote.textContent = a != null ? a + ' años en ' + ca : ''; };
   drawAge();
@@ -123,6 +129,20 @@ function viewEditor(id, override, opts) {
   };
   linSel.addEventListener('change', () => { d.linaje = linSel.value; ensureHouse(d); drawLin(); drawVd(); drawHab(); });
   drawLin();
+  // the House: a magus's or an apprentice's Hermetic House; a companion or a grog has none, unless a noble virtue or flaw
+  // (Noble Menor, Noble Hacendado, Gran Noble, Caballero, Bastardo): then it is the noble house he belongs to
+  const casaIn = inp(d.casa, v => { d.casa = v; const ch = ensureHouse(d); drawLin(); if (ch) { drawVd(); drawHab(); } }, { list: casaDl, autocomplete: 'off', id: 'pj-casa' });
+  const casaFld = field('Casa', casaIn, 'Un mago recibe gratis la virtud de su casa.');
+  syncCasa = () => {
+    const herm = ['Magus', 'Aprendiz'].includes(d.tipo), noble = !herm && esNoble(d);
+    casaFld.hidden = !herm && !noble;
+    const fl = casaFld.querySelector('.fl'), fh = casaFld.querySelector('.fh');
+    if (fl) fl.textContent = herm ? 'Casa' : 'Casa nobiliaria';
+    if (fh) fh.textContent = herm ? 'Un mago recibe gratis la virtud de su casa.' : 'Su linaje o casa noble, por su virtud o defecto de nobleza.';
+    if (herm) casaIn.setAttribute('list', 'dl-casas'); else casaIn.removeAttribute('list');
+    casaIn.placeholder = herm ? '' : 'Los Abarca, la casa de Urgel…';
+  };
+  syncCasa();
   // «Alianzas», pág. 58: a grog of the covenant that any player may take (Personajes de Reserva, ArM5 pág. 320)
   const resFld = field('De reserva', h('span', { class: 'chk' }, [h('input', { type: 'checkbox', id: 'pj-reserva', checked: d.reserva ? true : null, onchange: ev => { if (ev.target.checked) d.reserva = true; else delete d.reserva; } }), h('span', { text: 'Grog de reserva: lo puede llevar cualquier jugador' })]), 'Personajes de Reserva (ArM5, pág. 320; «Alianzas», pág. 58). «Jugador» queda como quien suele llevarlo.');
   resFld.title = TXT_RESERVA;
@@ -130,10 +150,10 @@ function viewEditor(id, override, opts) {
   f.appendChild(sec('Datos', [h('div', { class: 'fgrid' }, [
     field('Nombre', inp(d.nombre, v => { d.nombre = v; }, { required: true, placeholder: 'Nombre ex Casa', id: 'pj-nombre', autocomplete: 'off' }), null, 'w2'),
     field('Epíteto o apodo', inp(d.sub, v => { d.sub = v; }, { placeholder: 'fili de…' })),
-    field('Tipo', sel(TIPOS, d.tipo, v => { d.tipo = v; resFld.hidden = v !== 'Grog'; ensureGift(d); syncAnio(); drawLin(); drawVd(); drawHab(); if (artSec) artSec.hidden = !showArts(); if (eaField) eaField.hidden = !isMagic(CLASE[d.tipo]); }, { id: 'pj-tipo' })),
+    field('Tipo', sel(TIPOS, d.tipo, v => { d.tipo = v; resFld.hidden = v !== 'Grog'; syncCasa(); ensureGift(d); syncAnio(); drawLin(); drawVd(); drawHab(); if (artSec) artSec.hidden = !showArts(); if (eaField) eaField.hidden = !isMagic(CLASE[d.tipo]); }, { id: 'pj-tipo' })),
     // the gender of the names of the virtues and flaws on the sheet: «Compasivo», «Compasiva», «Compasive»
     field('Género', sel(GENERO, d.genero || 'm', v => { d.genero = v; drawVd(); }, { id: 'pj-genero' }), 'Para los nombres de virtudes y defectos; el neutro, en -e.'),
-    field('Casa', inp(d.casa, v => { d.casa = v; const ch = ensureHouse(d); drawLin(); if (ch) { drawVd(); drawHab(); } }, { list: casaDl, autocomplete: 'off' }), 'Un mago recibe gratis la virtud de su casa.'),
+    casaFld,
     linFld,
     field('Jugador', inp(d.jugador, v => { d.jugador = v; })),
     resFld,
@@ -150,6 +170,8 @@ function viewEditor(id, override, opts) {
     const tieIn = inp(cr.tierra, () => {}, { placeholder: 'Sobrarbe, Ribagorza, Jaca…', id: 'cr-tierra' });
     tieIn.addEventListener('change', () => { renameSlot(d, 'tierra', cr.tierra, tieIn.value.trim()); cr.tierra = tieIn.value.trim(); drawHab(); });
     const preSel = sel([['', '— Ninguno —']].concat(presets.map(p => [p.n, p.n + ' · ' + p.resumen])), cr.infancia, v => { applyPreset(d, v); drawHab(); }, { id: 'cr-infancia' });
+    // one made from a template already has its childhood in its abilities: no childhood package
+    if (cr.plantilla) { preSel.disabled = true; preSel.title = 'Hecho desde una plantilla: no lleva paquete de infancia'; }
     eaField = field('Edad al empezar el aprendizaje', inp(cr.edadAprendizaje, v => { cr.edadAprendizaje = parseInt(v, 10) || 10; syncAnio(); refresh(); }, { type: 'number', min: '5', max: '30', inputmode: 'numeric', id: 'cr-ea' }), 'Magos y aprendices; el aprendizaje dura 15 años.');
     eaField.hidden = !isMagic(CLASE[d.tipo]);
     // an apprentice: the year of the apprenticeship he is in; his px are those of the years completed, and his age follows
@@ -176,17 +198,45 @@ function viewEditor(id, override, opts) {
     syncAnio();
     f.appendChild(sec('Creación', [
       h('div', { class: 'fgrid' }, [field('Lengua materna', lenIn, 'Se empieza con ella a 5; sus 75 px van aparte.'), field('Tierra natal', tieIn, 'Su conocimiento de área.'),
-        field('Paquete de infancia', preSel, 'Los de tu Excel de creación: reparten la infancia (y la lengua materna).', 'w2'), eaField, anioField]),
+        field('Paquete de infancia', preSel, cr.plantilla ? 'Hecho desde la plantilla «' + cr.plantilla + '»: su infancia ya está en sus Habilidades, así que no lleva paquete de infancia.' : 'Los de tu Excel de creación: reparten la infancia (y la lengua materna).', 'w2'), eaField, anioField]),
       panel], 'cr'));
   }
   // portrait
   const prev = h('div', { class: 'ret-prev' });
-  const drawPrev = () => { prev.innerHTML = ''; prev.appendChild(monogram(d, 'pj-portrait')); };
+  // the framing: drag the picture (or the two sliders) to choose which part of it shows; it is kept in retratoPos {x, y}
+  const posDe = () => (d.retratoPos && Number.isFinite(+d.retratoPos.x) ? { x: +d.retratoPos.x, y: +d.retratoPos.y } : { x: 50, y: 20 });
+  const rango = (label, k) => { const r = h('input', { type: 'range', min: '0', max: '100', step: '1', 'aria-label': label }); r.addEventListener('input', () => { const p = posDe(); p[k] = Number(r.value); ponPos(p); }); return r; };
+  const rx = rango('Encuadre horizontal del retrato', 'x'), ry = rango('Encuadre vertical del retrato', 'y');
+  const encuadre = h('div', { class: 'ret-encuadre' }, [h('span', { class: 'fl', text: 'Encuadre' }), h('label', { class: 'fh' }, ['Izquierda – derecha ', rx]), h('label', { class: 'fh' }, ['Arriba – abajo ', ry]),
+    h('button', { type: 'button', class: 'lnk', onclick: () => ponPos({ x: 50, y: 50 }) }, 'Centrar'),
+    h('span', { class: 'fh', text: 'También puedes arrastrar la foto.' })]);
+  function ponPos(p) {
+    d.retratoPos = { x: Math.max(0, Math.min(100, Math.round(p.x))), y: Math.max(0, Math.min(100, Math.round(p.y))) };
+    const img = prev.querySelector('img');
+    if (img) img.style.objectPosition = d.retratoPos.x + '% ' + d.retratoPos.y + '%';
+    rx.value = String(d.retratoPos.x); ry.value = String(d.retratoPos.y);
+    refresh();
+  }
+  // dragging moves the picture under the frame: dragging right shows more of its left side
+  let arrastre = null;
+  prev.addEventListener('pointerdown', ev => { if (!prev.querySelector('img')) return; ev.preventDefault(); arrastre = { x: ev.clientX, y: ev.clientY, p: posDe() }; prev.setPointerCapture(ev.pointerId); });
+  prev.addEventListener('pointermove', ev => {
+    if (!arrastre) return;
+    const r = prev.getBoundingClientRect();
+    ponPos({ x: arrastre.p.x - (ev.clientX - arrastre.x) / Math.max(1, r.width) * 100, y: arrastre.p.y - (ev.clientY - arrastre.y) / Math.max(1, r.height) * 100 });
+  });
+  ['pointerup', 'pointercancel'].forEach(t => prev.addEventListener(t, () => { arrastre = null; }));
+  const drawPrev = () => {
+    prev.innerHTML = ''; prev.appendChild(monogram(d, 'pj-portrait'));
+    const hay = !!prev.querySelector('img');
+    prev.classList.toggle('ret-mueve', hay); encuadre.hidden = !hay;
+    const p = posDe(); rx.value = String(p.x); ry.value = String(p.y);
+  };
   drawPrev();
-  const retKids = [prev];
+  const retKids = [prev, encuadre];
   if (S.assets) {
     const fi = h('input', { type: 'file', accept: 'image/*', id: 'pj-retrato' });
-    const rm = h('button', { type: 'button', class: 'lnk', hidden: !(d.retrato || d.retratoStatic), onclick: () => { delete d.retrato; delete d.retratoStatic; delete d._retUrl; rm.hidden = true; drawPrev(); refresh(); } }, 'Quitar retrato');
+    const rm = h('button', { type: 'button', class: 'lnk', hidden: !(d.retrato || d.retratoStatic), onclick: () => { delete d.retrato; delete d.retratoStatic; delete d._retUrl; delete d.retratoPos; rm.hidden = true; drawPrev(); refresh(); } }, 'Quitar retrato');
     fi.addEventListener('change', async () => {
       const file = fi.files && fi.files[0];
       if (!file) return;
@@ -196,7 +246,7 @@ function viewEditor(id, override, opts) {
       try {
         let r;
         try { r = await up(); } catch (e) { if (e && e.code === 'store_unavailable') r = await up(); else throw e; }
-        d.retrato = { id: r.id }; d._retUrl = r.url; delete d.retratoStatic; rm.hidden = false; drawPrev(); refresh();
+        d.retrato = { id: r.id }; d._retUrl = r.url; delete d.retratoStatic; delete d.retratoPos; rm.hidden = false; drawPrev(); refresh();
         toast('Retrato subido. Guarda la ficha para conservarlo.');
       } catch (e) { toast(e && (e.code === 'unsupported_type' || e.code === 'invalid_request') ? 'Ese formato de imagen no se admite; prueba con JPG o PNG.' : 'No se ha podido subir la imagen.'); }
       fi.value = '';
@@ -803,6 +853,7 @@ function viewEditor(id, override, opts) {
   function refresh() { clearTimeout(rt); rt = setTimeout(doRefresh, 90); }
   function doRefresh() {
     if (!f.isConnected) return;
+    syncCasa();
     if (!orig && !esPnj) { try { const o = clone(d); delete o._retUrl; store(DRAFT_KEY, JSON.stringify(o)); } catch (e) { /* storage unavailable */ } }
     if (!showRules) return;
     const r = creationCheck(d);
@@ -873,7 +924,7 @@ function viewEditor(id, override, opts) {
       // a PNJ asked for from a game goes into it, and the master goes back to the game (saga/partidas.js)
       if (!orig && esPnj) {
         const m = await import('../saga/partidas.js'), par = m.partidaDelPnj();
-        if (par && await m.pnjEnPartida(par, pid, out)) { location.hash = '#master--galeria--' + par; return; }
+        if (par && await m.pnjEnPartida(par, pid, out, true)) { location.hash = '#master--galeria--' + par; return; }
       }
       location.hash = '#pj--' + pid;
     }

@@ -4,13 +4,11 @@
    {n, tipo, tema, nivel, calidad, autor, idioma, nota}; con las reglas extendidas de la Calidad («Alianzas», págs. 118–120), ext y sus partes:
    com, virt, bajo, esc/enc/ilu (artesanos expertos), res (1 comprados, 2 de relatos) y escl ('curso' desde el año esclA, o 'hecho') */
 import { ARTS, ARTS_F, ARTS_T, artOf, h } from '../base.js';
-import { page } from '../views.js';
 import { ABIL_STD, S, SEASONS, tkey } from './state.js';
-import { confirmButton, datalist, dbWrite, field, inp, localDel, localPut, openModal, pjsSorted, sagaCrumbs, seasonPicker, sel, stamp, statusNote, toast } from './core.js';
+import { confirmButton, datalist, dbWrite, field, inp, localDel, localPut, openModal, pjsSorted, seasonPicker, sel, stamp, toast } from './core.js';
 import { calc, canWrite, curSeason, entriesOf, habLevel, numv, pjCar, sagaAura, sgn } from './rules.js';
 import { estres } from './combate.js';
-import { ALTERNATIVAS_TXT, CALIDAD_INTRO, CONOCIMIENTO_TXT, COMPONENTES, EDICIONES_TXT, OBRAS_TXT, INVESTIGACION_TXT, OPUS_INTRO, OPUS_TXT, PRECIOS_TXT, REALIA_TXT, RESONANCIAS, TABLETAS, RESUMEN_BASICAS, RESUMEN_EXTENDIDAS } from './bibliotecalibro.js';
-import { openGenerarLibros } from './generadores.js';
+import { ALTERNATIVAS_TXT, CALIDAD_INTRO, COMPONENTES, EDICIONES_TXT, OBRAS_TXT, INVESTIGACION_TXT, OPUS_INTRO, OPUS_TXT, PRECIOS_TXT, REALIA_TXT, RESONANCIAS, TABLETAS, RESUMEN_BASICAS, RESUMEN_EXTENDIDAS } from './bibliotecalibro.js';
 
 // a collection of realia and a lot of pictorial works («Alianzas», págs. 123 y 137–138) live in the library too
 const LIBRO_TIPOS = [['Summa', 'Summa'], ['Tractatus', 'Tractatus'], ['Tableta', 'Tableta de lanzamiento'], ['Realia', 'Colección de realia'], ['Pictóricas', 'Obras pictóricas']];
@@ -270,6 +268,15 @@ function libroCampos(d, onChange) {
 const libroVacio = () => ({ n: '', tipo: 'Summa', tema: '', nivel: '', calidad: '', autor: '', idioma: 'Latín', nota: '' });
 /* the clean document of a book, or { error } */
 function libroDoc(d) {
+  const r0 = libroDoc0(d);
+  if (r0.error) return r0;
+  // the library's own fields («Biblioteca»): a mundane book, its owner, who has used it up, the sheet it came from
+  if (d.mundano && (r0.tipo === 'Summa' || r0.tipo === 'Tractatus')) r0.mundano = true;
+  ['prop', 'agotado'].forEach(k => { const v = String(d[k] == null ? '' : Array.isArray(d[k]) ? d[k].join(', ') : d[k]).trim(); if (v) r0[k] = v; });
+  if (d.hoja) r0.hoja = String(d.hoja);
+  return r0;
+}
+function libroDoc0(d) {
   const tipo = TIPOS_OK.includes(d.tipo) ? d.tipo : 'Summa', tema = String(d.tema || '').trim();
   const n = String(d.n || '').trim() || (LIBRO_TIPOS.find(x => x[0] === tipo) || ['', 'Libro'])[1] + ' de ' + tema;
   const out = { n: n, tipo: tipo, tema: artOf(tema) || tema, calidad: Math.round(numv(d.cal0 != null && d.cal0 !== '' ? d.cal0 : d.calidad)), autor: String(d.autor || '').trim(),
@@ -330,7 +337,11 @@ function openLibroEditor(id, pre, onSaved) {
   const d = Object.assign(libroVacio(), ex || pre || {});
   const info = h('p', { class: 'fh lib-pts', 'aria-live': 'polite' });
   const upd = () => { const p = libroProblemas(d); info.textContent = libroPts(d) + ' Puntos de Construcción' + (p.length ? ' · ' + p[0] : ''); info.classList.toggle('bad', !!p.length); };
-  const body = libroCampos(d, upd).concat([info]);
+  const body = libroCampos(d, upd).concat([
+    h('div', { class: 'fld-row' }, [field('Propietario', inp(d.prop || '', v => { d.prop = v; }, { placeholder: 'Alianza de Arazas, un mago…' })),
+      field('Agotado por', inp(Array.isArray(d.agotado) ? d.agotado.join(', ') : d.agotado || '', v => { d.agotado = v; }, { placeholder: 'Nombres separados por comas' }), 'Quien ya lo ha leído y no saca más de él (un tractatus solo se aprovecha una vez).')]),
+    h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: d.mundano ? true : null, onchange: ev => { d.mundano = ev.target.checked; } }), h('span', { text: 'Libro mundano: de una Habilidad que no es mágica (sale en la pestaña «Libros mundanos»)' })]),
+    info]);
   upd();
   const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
   const actions = [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')];
@@ -413,7 +424,7 @@ function openPrecioLibro() {
     buy.disabled = true;
     const ok = await dbWrite(() => { const b = S.db.batch(); b.set('libros/' + rl.id, lib); b.set((mundano ? 'tesoreria/' : 'vis/') + rp.id, pago); return b.commit(); }, txt + ': en la biblioteca y apuntado en ' + (mundano ? 'la tesorería' : 'la vis'));
     buy.disabled = false;
-    if (ok) { localPut('li', rl.id, lib); localPut(mundano ? 'tes' : 'vis', rp.id, pago); close(); if (location.hash === '#libros') viewLibros(); }
+    if (ok) { localPut('li', rl.id, lib); localPut(mundano ? 'tes' : 'vis', rp.id, pago); close(); }
   });
 }
 
@@ -472,36 +483,5 @@ function openInvestigacion() {
   const close = openModal('Investigar en la biblioteca', body, [roll, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')]);
 }
 
-function viewLibros() {
-  page.innerHTML = '';
-  page.appendChild(sagaCrumbs([['Alianza', null], ['Libros', null]]));
-  page.appendChild(h('h1', { class: 'doc-title', text: 'Libros' }));
-  document.title = 'Libros — Europa Mítica';
-  page.appendChild(h('p', { class: 'doc-blurb', text: 'Las summae y los tractatus de la alianza. Los de la ficha de la alianza (Puntos de Construcción) salen de aquí, y los personajes los estudian en las estaciones.' }));
-  page.appendChild(h('details', { class: 'lib-con' }, [h('summary', { text: 'Bibliotecas de conocimiento: las que enseñan («Alianzas», pág. 139)' })].concat(CONOCIMIENTO_TXT.map(t => h('p', { class: 'fh', text: t })),
-    [h('p', { class: 'fh', text: 'En la web, quien enseña así (un fantasma, un espíritu, un familiar…) se apunta como un personaje o un PNJ y se estudia con él como «Enseñanza» en el reparto de PX de la estación.' })])));
-  if (canWrite()) page.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn', onclick: () => openLibroEditor(null) }, 'Añadir un libro'),
-    h('button', { type: 'button', class: 'btn ghost', onclick: () => openPrecioLibro() }, 'Precio de un libro'),
-    h('button', { type: 'button', class: 'btn ghost', onclick: () => openInvestigacion() }, 'Investigar en la biblioteca'),
-    h('button', { type: 'button', class: 'btn ghost', onclick: () => openGenerarLibros() }, 'Generar libros'),
-    h('button', { type: 'button', class: 'btn ghost', title: 'Los autores de Iberia y sus obras, de «El Tribunal de Iberia»', onclick: () => import('./bibliotecaiberia.js').then(m => m.openLibrosIberia()) }, 'Libros de Iberia')]));
-  page.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', title: 'Las tres hojas de la Biblioteca de «Alianzas» (libros mágicos, textos de laboratorio y libros mundanos), rellenas, en una pestaña nueva', onclick: () => import('./hojasimp.js').then(m => m.imprimirBiblioteca()) }, 'Imprimir la biblioteca')));
-  const content = h('div', { class: 'content', style: 'margin-top:18px' });
-  const note = statusNote(); if (note) content.appendChild(note);
-  const L = libros();
-  if (!L.length) content.appendChild(h('p', { class: 'note', text: 'La biblioteca no tiene libros todavía. Se añaden aquí o desde «Puntos de construcción» en la ficha de la alianza.' }));
-  else {
-    const tb = h('tbody');
-    L.forEach(x => tb.appendChild(h('tr', { 'data-k': 'li.' + x._id }, [
-      h('td', null, [h('b', { text: x.n }), x.nota ? h('div', { class: 'note', text: x.nota }) : null]),
-      h('td', { text: [(LIBRO_TIPOS.find(t => t[0] === x.tipo) || [0, x.tipo || ''])[1], x.obra ? 'Obra Maestra' : '', x.alt ? 'en ' + x.alt.charAt(0).toLowerCase() + x.alt.slice(1) : '', x.ed ? (EDICIONES.find(e => e[0] === x.ed) || ['', ''])[1].replace(/ \(.*\)$/, '').toLowerCase() : ''].filter(Boolean).join(' · ') }), h('td', { text: x.tema || '' }), h('td', { class: 'num', text: x.tipo !== 'Summa' && x.tipo !== 'Tableta' ? '—' : String(x.nivel || '') }),
-      h('td', { class: 'num', text: String(x.calidad || '') + (x.cal0 != null && x.cal0 !== x.calidad ? ' (texto ' + x.cal0 + ')' : '') }), h('td', { text: [x.autor, x.idioma].filter(Boolean).join(' · ') }), h('td', { class: 'num', text: String(libroPts(x)) }),
-      canWrite() ? h('td', { class: 'act' }, h('button', { type: 'button', class: 'lnk', onclick: () => openLibroEditor(x._id) }, 'Editar')) : null])));
-    content.appendChild(h('div', { class: 'tw' }, h('table', { class: 'mini' }, [
-      h('thead', null, h('tr', null, ['Libro', 'Tipo', 'Tema', 'Nivel', 'Calidad', 'Autor e idioma', 'Puntos'].concat(canWrite() ? [''] : []).map(t => h('th', { scope: 'col', text: t })))), tb])));
-    content.appendChild(h('p', { class: 'fh', text: L.length + (L.length === 1 ? ' libro' : ' libros') + ' · ' + L.reduce((s, x) => s + libroPts(x), 0) + ' Puntos de Construcción en total' }));
-  }
-  page.appendChild(content);
-}
 
-export { calidadDe, calidadExt, crearLibro, openInvestigacion, openPrecioLibro, precioLibro, EDICIONES, LIBRO_TIPOS, OPUS, realiaCal, IDIOMAS, libroCampos, libroDoc, libroLabel, libroPts, libroProblemas, libros, libroVacio, openLibroEditor, viewLibros };
+export { calidadDe, calidadExt, crearLibro, openInvestigacion, openPrecioLibro, precioLibro, EDICIONES, LIBRO_TIPOS, OPUS, realiaCal, IDIOMAS, libroCampos, libroDoc, libroLabel, libroPts, libroProblemas, libros, libroVacio, openLibroEditor };

@@ -11,7 +11,7 @@
 import { h } from '../base.js';
 import { destello } from '../efectos.js';
 import { CHARS, S } from './state.js';
-import { dbWrite, field, inp, localDel, localPut, openModal, pjLink, pjsSorted, sel, stamp, toast } from './core.js';
+import { datalist, dbWrite, field, inp, localDel, localPut, openModal, pjLink, pjsSorted, sel, stamp, toast } from './core.js';
 import { abLvl, abCost, calc, canWrite, entriesOf, numv, tiempoTxt, traitLevel } from './rules.js';
 import { vidaDePj } from './alianzahojas.js';
 import { efectosDe } from './virtudesjuego.js';
@@ -243,7 +243,7 @@ function openEnvejecimiento(anio) {
       // the ritual written here is part of the roll
       const r0 = String(rit.value).trim(), prev = envDe(p).rit ? numv(envDe(p).rit.mod) : null;
       let pj2 = p;
-      if (r0 !== '' && numv(r0) !== prev) { if (!(await guardaPj(id, { env: Object.assign({}, envDe(p), { rit: { mod: numv(r0) } }) }, 'Ritual de Longevidad apuntado'))) return; pj2 = S.pj[id]; }
+      if (r0 !== '' && numv(r0) !== prev) { if (!(await guardaPj(id, { env: Object.assign({}, envDe(p), { rit: Object.assign({}, envDe(p).rit, { mod: numv(r0) }) }) }, 'Ritual de Longevidad apuntado'))) return; pj2 = S.pj[id]; }
       if (r0 === '' && prev != null) { if (!(await guardaPj(id, { env: Object.assign({}, envDe(p), { rit: null }) }))) return; pj2 = S.pj[id]; }
       const t = tira(Object.assign({ _id: id }, pj2), anio, dadoIn.value === '' ? null : dadoIn.value);
       muestra(t, pj2);
@@ -289,10 +289,15 @@ function openRitual(id) {
     out.textContent = 'Total ' + numv(t) + ' ÷ ' + (para === 'mundano' ? 10 : 5) + ', redondeando hacia arriba: resta ' + mod.value + '.' + (numv(t) < 30 ? ' Para hacérselo a otro, quien lo hace necesita un Total de Creo Corpus de 30 por lo menos.' : '');
   };
   const tot = inp('', calcula, { type: 'number', inputmode: 'numeric', min: '0', 'aria-label': 'Total de Laboratorio de Creo Corpus de quien lo hace', style: 'width:6em' });
+  // who casts it (efectosmagicos.js shows it). Its Warping is fixed: a Hermetic longevity ritual is a constant effect, 1 point a year
+  // (informidad.js proposes it each winter), and not a powerful one, so nothing when it is cast
+  const lanIn = inp(rit && rit.lanzador ? rit.lanzador : '', () => {}, { placeholder: 'Quién lo hace', maxlength: '120', 'aria-label': 'Lanzador',
+    list: datalist('ef-magos', pjsSorted(true).filter(p => /^(Magus|Maga|Aprendiz)$/.test(p.tipo || '')).map(p => p.nombre)) });
   const paraSel = sel([['sobrenatural', 'un magus o un personaje con Habilidades sobrenaturales: uno por cada 5'], ['mundano', 'un mundano: uno por cada 10']], para, v => { para = v; calcula(); }, { 'aria-label': 'Quién lo recibe' });
   const body = [
     h('p', { class: 'fh', text: 'Mientras dura, resta a la tirada de envejecimiento de cada invierno (y con él se tira aunque tenga menos de 35 años: hasta entonces solo le hace parecer más joven). Cuando llega una crisis por la edad, el ritual se agota y hay que volver a hacerlo.' }),
     field('Lo que resta a las tiradas de envejecimiento', mod),
+    field('Lanzador', lanIn, 'Informidad: 1 punto al año, por ser un efecto místico constante (se propone al pasar el invierno); al lanzarlo, ninguno, porque no cuenta como efecto poderoso.'),
     h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'O calcúlalo' }), h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Total de Laboratorio de Creo Corpus de quien lo hace ', tot]), h('label', { class: 'fh' }, ['para ', paraSel])]), out])];
   if (pj.tipo === 'Magus') body.push(h('p', { class: 'fh' }, ['Si se lo hace él mismo, también puedes calcularlo con su laboratorio: ',
     h('button', { type: 'button', class: 'lnk', onclick: () => { close(); import('./labasist.js').then(m => m.openLabAsist(id, 'long')); } }, 'Asistentes de laboratorio → Longevidad'), '.']));
@@ -301,7 +306,8 @@ function openRitual(id) {
     const v = String(mod.value).trim();
     if (v === '' || !(numv(v) > 0)) { toast('Pon lo que resta (1 o más), o quita el ritual.'); return; }
     guardar.disabled = true;
-    if (await guardaPj(id, { env: Object.assign({}, envDe(S.pj[id]), { rit: { mod: numv(v) } }) }, 'Ritual de Longevidad: −' + numv(v) + ' al envejecer')) close(); else guardar.disabled = false;
+    const nuevo = Object.assign({}, envDe(S.pj[id]).rit, { mod: numv(v), lanzador: lanIn.value.trim() });
+    if (await guardaPj(id, { env: Object.assign({}, envDe(S.pj[id]), { rit: nuevo }) }, 'Ritual de Longevidad: −' + numv(v) + ' al envejecer')) close(); else guardar.disabled = false;
   });
   const quitar = rit ? h('button', { type: 'button', class: 'btn ghost' }, 'Quitar el ritual') : null;
   if (quitar) quitar.addEventListener('click', async () => { quitar.disabled = true; if (await guardaPj(id, { env: Object.assign({}, envDe(S.pj[id]), { rit: null }) }, 'Ritual de Longevidad quitado')) close(); else quitar.disabled = false; });

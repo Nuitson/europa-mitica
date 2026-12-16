@@ -82,7 +82,7 @@ function applySagaChange() {
   }
   // never clobber a form being filled in (a character's, or a creature's creation page: saga/criaturaasist.js)
   if (/^pn?j-nuevo(--|$)/.test(raw) || /--(editar|reglas--\w+)$/.test(raw)) { if (!page.querySelector('form.pj-form')) route(true); return; }
-  if (/^(master|hb|hbal)(--|$)/.test(raw) || /^(estaciones|personajes|pnj$|armeria|libros$|cronica|alianza--|pj--|presentacion$)/.test(raw)) { if (!typing()) route(true); return; }
+  if (/^(master|hb|hbal)(--|$)/.test(raw) || /^(estaciones|personajes|pnj$|armeria|libros(--|$)|cronica|alianza--|pj--|presentacion$)/.test(raw)) { if (!typing()) route(true); return; }
   const box = document.getElementById('home-saga');
   if (box) box.replaceWith(homeSaga());
   document.querySelectorAll('.glance').forEach(el => { if (el._g) el.replaceWith(glanceNode(el._g)); });
@@ -214,12 +214,21 @@ function portraitSrc(pj) {
   if (pj.retratoStatic && DATA.portraits && IMG[DATA.portraits[pj.retratoStatic]]) return IMG[DATA.portraits[pj.retratoStatic]];
   return null;
 }
+/* the framing of a portrait (retratoPos: {x, y}, 0–100, chosen in the editor): its CSS object-position, or '' for the default */
+function retratoPos(pj) {
+  const p = pj && pj.retratoPos;
+  if (!p || !Number.isFinite(+p.x) || !Number.isFinite(+p.y)) return '';
+  const c = v => Math.max(0, Math.min(100, Math.round(+v)));
+  return c(p.x) + '% ' + c(p.y) + '%';
+}
 function monogram(pj, cls) {
   const ini = String((pj && pj.nombre) || '?').split(/\s+/).filter(w => w && /^\p{L}/u.test(w) && !/^(ex|de|del|la|el)$/i.test(w)).slice(0, 2).map(w => w[0]).join('').toUpperCase() || '?';
   const fallback = () => h('span', { class: cls + ' ini', 'aria-hidden': 'true', text: ini });
   const src = portraitSrc(pj);
   if (!src) return fallback();
   const img = h('img', { class: cls, src: src, alt: '' });
+  const pos = retratoPos(pj);
+  if (pos) img.style.objectPosition = pos;
   img.addEventListener('error', () => { if (img.isConnected) img.replaceWith(fallback()); });
   return img;
 }
@@ -273,4 +282,4 @@ function pjsSorted(includeInactive) {
     .sort((a, b) => (TIPOS.indexOf(a.tipo) + 9) % 9 - (TIPOS.indexOf(b.tipo) + 9) % 9 || String(a.nombre).localeCompare(String(b.nombre), 'es'));
 }
 
-export { allSeen, cell, confirmButton, datalist, dbWrite, field, inp, localDel, localPut, monogram, openModal, pjLink, pjsSorted, repChips, sagaChanged, sagaCrumbs, sagaInit, seasonPicker, sel, shrinkImage, stamp, statusNote, sumRep, toast };
+export { allSeen, cell, confirmButton, datalist, dbWrite, field, inp, localDel, localPut, monogram, openModal, retratoPos, pjLink, pjsSorted, repChips, sagaChanged, sagaCrumbs, sagaInit, seasonPicker, sel, shrinkImage, stamp, statusNote, sumRep, toast };

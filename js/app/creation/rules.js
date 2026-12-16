@@ -470,18 +470,47 @@ function vdLabel(x, g) {
   const vals = [o, o2];
   let i = 0, used = 0;
   const b = n.replace(/\(([^)]+)\)/g, (m, w) => { if (!SLOT_KIND[tkey(w)]) return m; const v = vals[i++]; if (!v) return m; used++; return v; });
-  if (used) return b;
+  if (used) return b.replace(/\bdel Magia\b/g, 'de la Magia');
   if (!o) return n;
   const r = n.replace(/\b(habilidad|arte)\b/i, o);
   return r !== n ? r : n + ' (' + o + ')';
 }
-/* «Afinidad con Vim» (Excel) → the compendium's «Afinidad con Arte» applied to Vim */
+/* the book's templates name the choice inside the name: «Inteligencia Notable», «Erudito del Reino Divino», «Deficiencia en
+   Ignem», «Voto de Celibato»… → [pattern, the compendium's original name, what it applies to] */
+const CAR_RE = '(' + CHARS.join('|') + ')';
+const REINO_DE = { magico: 'Magia', 'magica': 'Magia', divino: 'Dominio', feerico: 'Feérico', infernal: 'Infernal' };
+const LIBRO_VD = [
+  [new RegExp('^' + CAR_RE + ' notable$', 'i'), 'Great (Characteristic)', m => CHARS.find(c => tkey(c) === tkey(m[1]))],
+  [new RegExp('^' + CAR_RE + ' mediocre$', 'i'), 'Poor (Characteristic)', m => CHARS.find(c => tkey(c) === tkey(m[1]))],
+  [/^erudit[oa] del reino (m[aá]gic[oa]|divino|fe[eé]rico|infernal)$/i, 'Student of (Realm)', m => REINO_DE[tkey(m[1])]],
+  [/^enemigos?$/i, 'Enemies', () => ''],
+  [/^negad[oa] con (?!\()(.+)$/i, 'Ability Block', m => m[1]],
+  [/^atormentad[oa] por (.+)$/i, 'Plagued by Supernatural Entity', m => m[1].replace(/^(un|una)\s+/i, '')],
+  [/^voto de (.+)$/i, 'Vow', m => m[1]],
+  [/^sabidur[ií]a de (?!\()(.+)$/i, 'Ways of the (Land)', m => m[1]],
+  [/^deficiencia en (\w+)$/i, m => (ARTS_T.includes(artOf(m[1])) ? 'Deficient Technique' : 'Deficient Form'), m => artOf(m[1]) || ''],
+  [/^(\w+) depurad[oa]$/i, m => (ARTS_T.includes(artOf(m[1])) ? 'Deft Technique' : 'Deft Form'), m => artOf(m[1]) || ''],
+  [/^magia c[ií]clica \((positiva|negativa)\)\s*[–-]?\s*(.*)$/i, m => (/^p/i.test(m[1]) ? 'Cyclic Magic (positive)' : 'Cyclic Magic (negative)'), m => m[2].trim()]
+];
+/* «Afinidad con Vim» (Excel) → the compendium's «Afinidad con Arte» applied to Vim; and the book's names above */
 function vdNormalize(x) {
-  if (!x || typeof x !== 'object' || x.obj || !String(x.n || '').trim() || vdEntry(x, 'virtud')) return x;
+  if (!x || typeof x !== 'object' || x.obj || !String(x.n || '').trim() || vdEntry(x, 'virtud') || vdEntry(x, 'defecto')) return x;
   const L = legacyObj(x.n);
   const e = L && vdFind(FX_GENERIC[L.fx], 'virtud');
-  if (!e) return x;
-  return Object.assign({}, x, { n: e.n, en: e.en, cat: e.cat, valor: x.valor || e.valor, obj: L.obj });
+  if (e) return Object.assign({}, x, { n: e.n, en: e.en, cat: e.cat, valor: x.valor || e.valor, obj: L.obj });
+  const n = String(x.n).trim();
+  for (const [re, en, objOf] of LIBRO_VD) {
+    const m = re.exec(n);
+    if (!m) continue;
+    const nombre = typeof en === 'function' ? en(m) : en;
+    const f = vdFind(nombre, 'virtud', x.valor) || vdFind(nombre, 'defecto', x.valor);
+    if (!f) continue;
+    const o = Object.assign({}, x, { n: f.n, en: f.en, cat: f.cat, valor: x.valor || f.valor });
+    const obj = objOf(m);
+    if (obj) o.obj = obj;
+    return o;
+  }
+  return x;
 }
 const valorOf = (x, clase) => x.valor || (vdEntry(x, clase) || {}).valor || '';
 const catOf = (x, clase) => x.cat || (vdEntry(x, clase) || {}).cat || '';

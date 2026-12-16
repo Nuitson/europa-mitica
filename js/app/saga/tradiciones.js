@@ -236,4 +236,4 @@ function viewTradiciones(k) {
   }).catch(() => { area.replaceChildren(h('p', { class: 'warn', text: 'No se pudo cargar el texto de las tradiciones (data/tradiciones.json).' })); });
 }
 
-export { calc, dec, linea, sg, tablaDe, viewTradiciones };
+export { calc, dec, linea, sg, tablaDe, texto, viewTradiciones };

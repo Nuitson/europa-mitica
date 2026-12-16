@@ -134,7 +134,7 @@ h1.doc-title { font: 400 clamp(34px, 4.6vw, 52px)/1.2 var(--f-head); color: var(
   position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--paper);
   margin: 22px 0 26px; border-bottom: 1px solid var(--rule-2);
 }
-.tabs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: thin; padding-top: 6px; }
+.tabs { display: flex; gap: 2px; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; padding-top: 6px; }
 /* faded edges where a sideways row has more (scrollHint in js/app/base.js) */
 .tabs.more-r, .cc-chips.more-r { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent); }
 .tabs.more-l, .cc-chips.more-l { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 44px), transparent); }
@@ -675,6 +675,41 @@ table.mini .note { font-size: 14.5px; }
 .fgrid.chars-in { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 760px; }
 .ret-row { display: flex; flex-wrap: wrap; gap: 16px 22px; align-items: center; }
 .ret-ctl { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+/* the Equipo tab, on top: wounds and fatigue on the left, what is in use in the middle, the combat virtues and flaws on the
+   right; below, what they carry (saga/equipo.js) */
+.eq-top { display: grid; grid-template-columns: minmax(250px, 1fr) minmax(0, 1.7fr) minmax(220px, 1fr); gap: 22px; align-items: start; }
+.eq-top.sin-her { grid-template-columns: minmax(0, 1.7fr) minmax(220px, 1fr); }
+.eq-top .eq-sec, .eq-top .sh-sec { margin: 0; }
+.eq-top .her-grid { grid-template-columns: minmax(0, 1fr); }
+.eq-col-uso .eq-pj-in { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 1180px) { .eq-top { grid-template-columns: minmax(250px, 1fr) minmax(0, 1.7fr); } .eq-col-vd { grid-column: 1 / -1; } }
+@media (max-width: 760px) { .eq-top, .eq-top.sin-her { grid-template-columns: 1fr; } }
+.her-dano { display: grid; gap: 4px; margin: 10px 0 4px; }
+.her-dano > label { font: 600 11px/1.2 var(--f-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.her-dano-in { display: flex; gap: 8px; align-items: center; }
+.her-dano-in input { width: 6em; }
+.her-dano-r { margin: 0; }
+/* the calendar of a game (saga/calendario.js) */
+.par-cal .cal-cab { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 8px 0; }
+.par-cal .cal-mes { font: 400 22px/1.2 var(--f-head); color: var(--blood-ink); min-width: 12ch; text-align: center; }
+.cal-rej { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; max-width: 640px; }
+.cal-sem { font: 500 11px/1.2 var(--f-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); text-align: center; padding: 2px 0; }
+.cal-dia { display: flex; flex-direction: column; align-items: center; gap: 1px; min-height: 62px; padding: 4px 2px; border: 1px solid var(--rule); border-radius: 8px; background: var(--card); color: var(--ink); cursor: pointer; font: inherit; }
+.cal-dia:hover { border-color: var(--rule-2); }
+.cal-dia.fase { background: var(--paper-2); }
+.cal-dia.partida { border: 2px solid var(--blood-ink); }
+.cal-dia.sel { box-shadow: 0 0 0 3px rgb(160 40 30 / .25); }
+.cal-n { font: 600 13px/1 var(--f-ui); align-self: flex-start; }
+.cal-luna { font-size: 20px; line-height: 1.1; }
+.cal-m { font-size: 12px; letter-spacing: 1px; color: var(--blood-ink); }
+.cal-ley { margin-top: 6px; }
+.cal-det { margin-top: 14px; }
+.ret-mueve { cursor: grab; touch-action: none; user-select: none; }
+.ret-mueve:active { cursor: grabbing; }
+.ret-mueve img { pointer-events: none; }
+.ret-encuadre { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.ret-encuadre label { display: flex; align-items: center; gap: 6px; }
+.ret-encuadre input[type=range] { width: 120px; }
 .rowlist { display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
 .rowlist > .lnk { align-self: flex-start; margin-top: 2px; }
 .lrow { display: grid; gap: 8px; align-items: center; }
@@ -881,7 +916,7 @@ table.mini .note { font-size: 14.5px; }
 .m-fold-btn[aria-expanded="false"]::after { transform: translateY(1px) rotate(-135deg); }
 .m-sec.folded .m-sec-h h2.m-h { margin-bottom: 0; }
 /* the session's gallery is for the table, not for paper */
-@media print { .m-gal { display: none !important; } }
+@media print { .m-gal, .par-sec { display: none !important; } }
 @media (max-width: 1100px) { .m-duo { grid-template-columns: minmax(0, 1fr); } }
 .hb-list { display: flex; flex-direction: column; gap: 10px; }
 .hb-rule { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1px solid var(--rule-2); border-radius: 6px; }
@@ -1223,6 +1258,13 @@ table.mx { width: 100%; table-layout: fixed; border-collapse: separate; border-s
 /* the tab for choosing Virtues and Flaws (creation/vdtab.js): the whole screen, the filters held at the top,
    one card per entry with its small selection box */
 .modal.vd-tab { padding: 0; }
+/* the season's activity (saga/seasons.js): the whole screen too */
+.modal.pleno { padding: 0; }
+.modal.pleno .modal-card { width: 100%; height: 100%; max-height: none; border-radius: 0; border: 0; }
+.modal.pleno .modal-b { flex: 1 1 auto; padding-left: max(20px, calc((100% - 980px) / 2)); padding-right: max(20px, calc((100% - 980px) / 2)); }
+.av-box p { margin: 4px 0; }
+.av-box .chk { align-self: flex-start; }
+.av-box .fld .chk input[type=radio] { flex: none; width: 18px; height: 18px; min-height: 0; margin: 0; }
 .modal.vd-tab .modal-card { width: 100%; height: 100%; max-height: none; border-radius: 0; border: 0; }
 .modal.vd-tab .modal-b { padding-top: 0; flex: 1 1 auto; } /* the bar with «Listo» stays at the foot even when a page is short */
 .modal.vd-tab [hidden] { display: none !important; } /* the form of a virtue of the saga takes the place of the list */
@@ -1494,8 +1536,6 @@ button.eq-cell:hover { border-color: var(--gold); }
 .gal-mas { position: relative; overflow: hidden; cursor: pointer; }
 .gal-mas input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 /* the games inside the session gallery (saga/partidas.js): cards, and each game with its parts */
-.par-sec { display: grid; gap: 8px; margin: 6px 0 22px; }
-.par-sec h3 { margin: 0; }
 .par-cards { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 12px; }
 .par-card { position: relative; display: grid; gap: 4px; align-content: start; height: 100%; padding: 0 0 12px; border: 1px solid var(--rule-2); border-radius: 12px;
   background: var(--card); color: inherit; text-decoration: none; overflow: hidden; font: inherit; text-align: left; cursor: pointer; }
@@ -1513,7 +1553,7 @@ button.eq-cell:hover { border-color: var(--gold); }
 .par-nueva { place-content: center; justify-items: center; min-height: 200px; padding: 12px; border-style: dashed; background: transparent; color: var(--ink-2); }
 .par-mas { font: 300 40px/1 var(--f-display); color: var(--gold); }
 .par-back { display: inline-block; margin-bottom: 10px; }
-.par-head { display: grid; gap: 8px; margin-bottom: 14px; }
+.par-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-bottom: 14px; }
 .par-tin { font: 600 26px/1.2 var(--f-display) !important; padding: 6px 10px; }
 .par-head textarea { width: 100%; }
 .par-head-r { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; }
@@ -1582,7 +1622,60 @@ button.eq-cell:hover { border-color: var(--gold); }
 .gf-tab.nuevo::after { content: 'Nuevo'; padding: 3px 7px; border-radius: 99px; background: var(--gold); color: #1a1208; }
 @keyframes gf-aviso { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--gold) 45%, transparent); } }
 @media (prefers-reduced-motion: reduce) { .gf-tab.nuevo { animation: none; } }
-@media print { .gf-root { display: none !important; } }
+/* «Ver la partida» in a character's sheet: with it, the window's folded tab is not needed */
+.gf-abrir[hidden] { display: none !important; }
+body:has(#page .gf-abrir:not([hidden])) .gf-tab { display: none !important; }
+.gf-abrir.nuevo { animation: gf-aviso 1.4s ease-in-out infinite; }
+.gf-abrir.nuevo::after { content: 'Nuevo'; margin-left: 8px; padding: 2px 7px; border-radius: 99px; background: var(--gold); color: #1a1208; }
+@media (prefers-reduced-motion: reduce) { .gf-abrir.nuevo { animation: none; } }
+@media print { .gf-root, .gf-abrir { display: none !important; } }
+/* all the rules, a tab of a game (saga/reglas.js) */
+.par-tabs { margin-bottom: 14px; }
+.rg-sec { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.rg-box { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.rg-grupo { border: 1px solid var(--rule-2); border-radius: 10px; background: var(--card); padding: 0 14px; }
+.rg-grupo > summary { padding: 11px 0; cursor: pointer; font: 600 16.5px/1.3 var(--f-body); }
+.rg-grupo > summary small { margin-left: 8px; font: 500 12px/1 var(--f-ui); color: var(--ink-3); }
+.rg-l { list-style: none; margin: 0 0 8px; padding: 0; }
+.rg-i { display: grid; gap: 3px; padding: 8px 0; border-top: 1px solid var(--rule-2); overflow-wrap: anywhere; }
+.rg-a { justify-self: start; color: var(--ink); text-decoration: none; }
+.rg-a b, .rg-d summary b { font-weight: 600; }
+.rg-a b { color: var(--blood-ink); text-decoration: underline; text-underline-offset: 3px; }
+.rg-d summary { cursor: pointer; }
+.rg-d p { margin: 6px 0; font-size: 14.5px; }
+.rg-sub { margin-left: 8px; font: 500 11.5px/1.3 var(--f-ui); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); }
+.rg-formula { font-size: 14.5px; color: var(--ink-2); }
+.rg-frag { font-size: 13.5px; line-height: 1.35; color: var(--ink-2); }
+/* scenes of a game (saga/escenas.js) */
+.esc-sec { margin: 0 0 18px; }
+.esc-bar { align-items: center; }
+.esc-dia { font: 500 13px/1.3 var(--f-ui); letter-spacing: .04em; color: var(--ink-2); }
+.esc-cards { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 12px; }
+.esc-card { display: grid; gap: 5px; align-content: start; width: 100%; height: 100%; padding: 12px 14px; text-align: left; background: var(--card); border: 1px solid var(--rule-2); border-radius: 12px; color: var(--ink); cursor: pointer; }
+.esc-card:hover, .esc-card:focus-visible { border-color: var(--blood); outline: none; }
+.esc-card b { font: 600 17px/1.25 var(--f-body); }
+.esc-res { color: var(--ink-2); font: 400 14px/1.35 var(--f-body); }
+.esc-meta { font: 500 11.5px/1.3 var(--f-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+/* the list that opens at a sign (saga/menciones.js) */
+.men-caja { position: relative; }
+.men-caja textarea { display: block; width: 100%; }
+.men-lista { position: absolute; z-index: 5; list-style: none; margin: 0; padding: 4px; width: min(300px, 100%); max-height: 240px; overflow-y: auto;
+  background: var(--card); border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 8px 26px rgb(0 0 0 / .22); }
+.men-lista[hidden] { display: none; }
+.men-op { display: grid; gap: 2px; padding: 8px 10px; border-radius: 7px; cursor: pointer; }
+.men-op b { font: 600 15px/1.25 var(--f-body); overflow-wrap: anywhere; }
+.men-op small { font: 500 11px/1.3 var(--f-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.men-op:hover, .men-op[aria-selected="true"] { background: color-mix(in srgb, var(--blood) 10%, transparent); }
+.men-op.nuevo small { color: var(--blood-ink); }
+.men-vacio { padding: 8px 10px; font-size: 13.5px; color: var(--ink-3); }
+.esc-refs { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.esc-refs li { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border: 1px solid var(--rule-2); border-radius: 99px; font-size: 13.5px; }
+.esc-falta { justify-self: start; }
+.prem-lista { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 10px; }
+.prem-pj { padding: 10px 12px; border: 1px solid var(--rule-2); border-radius: 10px; }
+.prem-cuerpo { display: grid; gap: 6px; margin-top: 6px; }
+.prem-pj .prem-cuerpo input[type=number] { width: 6em; }
+.prem-rasgos { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 2px 10px; }
 /* the presentation mode (saga/presentacion.js): the screen the players look at, their characters on the right */
 .pres-sec { display: grid; gap: 8px; margin: 0 0 20px; padding: 14px 16px; border: 1px solid var(--rule-2); border-radius: 10px; background: var(--card); max-width: 900px; }
 .pres-sec h3 { margin: 0; }
@@ -1992,28 +2085,73 @@ body.gate-on > .topbar, body.gate-on > .shell, body.gate-on > .scrim, body.gate-
 .cro-e p { margin: 0; }
 /* the chronicle as a timeline (saga/cronica.js): the bar with a point for each entry, and the line down the entries */
 .crg { margin: 0 0 22px; }
-.crg-bar { position: relative; height: 58px; margin: 0 14px; }
-.crg-l { position: absolute; left: 0; right: 0; top: 34px; height: 2px; background: var(--rule-2); }
-.crg-y { position: absolute; top: 44px; transform: translateX(-50%); font: 500 11px/1 var(--f-ui); letter-spacing: .06em; color: var(--ink-3); white-space: nowrap; }
-.crg-p { position: absolute; top: calc(28px - var(--n, 0) * 12px); width: 14px; height: 14px; margin-left: -7px; padding: 0; border-radius: 50%; border: 2px solid var(--card);
-  background: var(--blood); box-shadow: 0 0 0 1px var(--blood); cursor: pointer; }
-.crg-p.img { background: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
-.crg-p:hover, .crg-p:focus-visible { transform: scale(1.3); outline: none; box-shadow: 0 0 0 2px var(--focus); }
+.crg-sc { overflow-x: auto; padding: 0 14px 2px; }
+.crg-bar { position: relative; height: calc(58px + var(--alto, 0px)); min-width: calc(var(--n-ev, 1) * 18px); }
+.crg-l { position: absolute; left: 0; right: 0; top: calc(34px + var(--alto, 0px)); height: 2px; background: var(--rule-2); }
+.crg-y { position: absolute; top: calc(44px + var(--alto, 0px)); transform: translateX(-50%); font: 500 11px/1 var(--f-ui); letter-spacing: .06em; color: var(--ink-3); white-space: nowrap; }
 .crg-txt { margin: 2px 0 0; }
 .cro-tl { position: relative; display: flex; flex-direction: column; gap: 14px; max-width: 80ch; padding-left: 26px; }
 .cro-tl::before { content: ''; position: absolute; left: 8px; top: 6px; bottom: 6px; width: 2px; background: var(--rule-2); }
 .cro-tl .cro-y { position: relative; }
-.cro-tl .cro-y::before { content: ''; position: absolute; left: -24px; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: var(--blood); }
+.cro-tl .cro-y::before { content: ''; position: absolute; left: -24px; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 3px; background: var(--card); border: 2px solid var(--rule-2); box-sizing: border-box; }
 .cro-tl .cro-e { position: relative; scroll-margin-top: 70px; }
-.cro-tl .cro-e::before { content: ''; position: absolute; left: -22px; top: 20px; width: 10px; height: 10px; border-radius: 50%; background: var(--card); border: 2px solid var(--blood); }
 .cro-tl .cro-e:focus { outline: 2px solid var(--focus); outline-offset: 2px; }
 .cro-b { display: flow-root; }
 .cro-b p + p { margin-top: 8px; }
 .cro-img { float: right; width: min(42%, 300px); margin: 2px 0 8px 16px; }
 .cro-img img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--rule); }
-@media (max-width: 560px) { .cro-img { float: none; width: 100%; margin: 0 0 10px; } .cro-tl { padding-left: 20px; } .cro-tl::before { left: 5px; } .cro-tl .cro-y::before { left: -21px; } .cro-tl .cro-e::before { left: -19px; } }
+@media (max-width: 560px) { .cro-img { float: none; width: 100%; margin: 0 0 10px; } .cro-tl { padding-left: 20px; } .cro-tl::before { left: 5px; } .cro-tl .cro-y::before { left: -21px; } .cro-tl .crn-ev > .crn-dot { left: -21px; } .cro-tl .cro-e > .crn-dot { left: -22px; } }
+/* the Crónica's three filters, the House picker, a dot for each event (the colour of its House, of the historical events, of the
+   whole Order or of the saga: saga/casas.js), the box over a dot and the book's paragraph in the window */
+.crn-f { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 14px 0 0; }
+.crn-c { margin-top: 16px; }
+.crn-sw { display: inline-block; flex: none; width: 10px; height: 10px; margin-right: 7px; border-radius: 50%; background: var(--c); vertical-align: 0; }
+.crn-tipo { display: inline-flex; align-items: center; }
+.crn-tipo[aria-pressed="false"] .crn-sw { background: transparent; box-shadow: inset 0 0 0 2px var(--c); }
+.crn-tipo[aria-pressed="true"] { background: var(--c); border-color: var(--c); color: var(--card); }
+.crn-tipo[aria-pressed="true"] .crn-sw { background: var(--card); }
+.crn-casa-sel { font: 500 14px/1.2 var(--f-ui); padding: 6px 8px; border: 1px solid var(--rule-2); border-radius: 8px; background: var(--card); color: var(--ink); }
+.crn-dot { width: 14px; height: 14px; padding: 0; border-radius: 50%; border: 2px solid var(--card); background: var(--c); box-shadow: 0 0 0 1px var(--rule-2); cursor: pointer; }
+.crn-dot:hover, .crn-dot:focus-visible { transform: scale(1.35); outline: none; box-shadow: 0 0 0 2px var(--focus); }
+.crg .crn-dot { position: absolute; top: calc(27px + var(--alto, 0px) - var(--piso, 0px)); margin-left: -7px; }
+.cro-tl .crn-dot { position: absolute; z-index: 1; }
+.cro-tl .cro-e > .crn-dot { left: -25px; top: 18px; }
+.crn-ev { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; scroll-margin-top: 70px; }
+.cro-tl .crn-ev > .crn-dot { left: -24px; top: 3px; }
+.crn-a { font: 600 13px/1.4 var(--f-ui); color: var(--ink-2); min-width: 5ch; }
+.crn-casa { font: 500 11px/1 var(--f-ui); letter-spacing: .06em; text-transform: uppercase; padding: 3px 7px; border-radius: 99px; border: 1px solid var(--c); color: var(--ink-2); }
+.crn-tr { font: 500 11px/1 var(--f-ui); letter-spacing: .06em; text-transform: uppercase; padding: 3px 7px; border-radius: 99px; border: 1px dashed var(--rule-2); color: var(--ink-3); }
+.crn-t { flex: 1 1 30ch; }
+.crn-pop { position: absolute; z-index: 60; width: max-content; max-width: min(320px, calc(100vw - 16px)); padding: 10px 12px; background: var(--card); color: var(--ink);
+  border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 6px 24px rgba(0, 0, 0, .18); pointer-events: none; font-size: 14.5px; line-height: 1.4; }
+.crn-pop img { display: block; width: 100%; max-height: 170px; object-fit: cover; border-radius: 6px; margin-bottom: 8px; }
+.crn-pop b { display: block; font: 400 17px/1.25 var(--f-head); }
+.crn-pop p { margin: 4px 0 0; }
+.crn-pop small { display: block; margin-top: 6px; color: var(--ink-3); }
+.crn-pop-k { display: flex; align-items: center; margin: 0 0 4px; font: 500 11px/1.3 var(--f-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.crn-cita { margin: 10px 0; padding: 4px 0 4px 14px; border-left: 3px solid var(--c); }
+.crn-cita p { margin: 0; }
+.crn-cita mark { background: var(--lav); color: inherit; padding: 0 2px; border-radius: 3px; }
+.casa-cro .btn .crn-sw { margin-right: 8px; }
 img.zoom { cursor: zoom-in; }
 img.zoom:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+/* a character's «Reglas varias» tab (saga/characters.js, sheetReglas) */
+.reglas-sec { margin-top: 18px; }
+.reglas-h { margin: 0 0 4px; font: 500 13px/1.3 var(--f-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.reglas-sec .reglas-b { min-height: 44px; padding: 10px 14px; }
+.reglas-l { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+.reglas-b { width: 100%; min-height: 56px; text-align: left; padding: 12px 16px; font: 500 16px/1.3 var(--f-body); color: var(--ink); background: var(--card); border: 1px solid var(--rule-2); border-radius: 10px; cursor: pointer; }
+.reglas-b:hover { border-color: var(--gold); }
+/* the covenant's library (saga/biblioteca.js): its photo and name, then the counts */
+.bib-hero { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 22px; align-items: center; margin-bottom: 18px; }
+@media (max-width: 700px) { .bib-hero { grid-template-columns: 1fr; } }
+.bib-foto { margin: 0; }
+.bib-foto img { display: block; width: 100%; max-height: 280px; object-fit: cover; border-radius: 12px; border: 1px solid var(--rule-2); }
+.bib-sinfoto { display: grid; place-items: center; min-height: 180px; border: 1px dashed var(--rule-2); border-radius: 12px; color: var(--ink-3); font-style: italic; padding: 12px; text-align: center; }
+.bib-hero-t { display: grid; gap: 8px; justify-items: start; }
+.bib .stats { margin-bottom: 18px; }
+.bib-otros { margin: 6px 0 0; padding-left: 18px; }
+.bib-imp { border: 1px solid color-mix(in srgb, var(--gold) 45%, var(--rule)); border-radius: 12px; padding: 12px 16px; background: color-mix(in srgb, var(--gold) 6%, var(--card)); margin-bottom: 18px; }
 .cro-prev img { display: block; max-width: 260px; max-height: 200px; border-radius: 8px; border: 1px solid var(--rule); margin: 4px 0 6px; }
 .cro-imgc { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .cro-imp-l { display: grid; gap: 14px; }
@@ -2165,10 +2303,12 @@ img.zoom:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .pc-bar { height: 8px; border-radius: 99px; background: var(--rule-2); overflow: hidden; margin: 4px 0 12px; }
 .pc-bar i { display: block; height: 100%; background: var(--blood-ink); }
 .hoja-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.hoja-3.n4 { grid-template-columns: repeat(4, 1fr); }
 .hoja-res { display: block; text-decoration: none; color: inherit; padding: 8px 0; border-top: 1px solid var(--rule-2); }
 .hoja-res b { display: block; font: 400 24px/1.25 var(--f-head); }
 .hoja-res:hover b { color: var(--blood-ink); }
-@media (max-width: 760px) { .hoja-3 { grid-template-columns: 1fr; } }
+@media (max-width: 1100px) { .hoja-3.n4 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 760px) { .hoja-3, .hoja-3.n4 { grid-template-columns: 1fr; } }
 /* the covenant's calendar: a column per season, the current one marked (saga/alianza.js) */
 .cal-alz { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
 .cal-alz ul { margin: 4px 0 0; padding-left: 18px; }
@@ -2356,3 +2496,62 @@ body.gate-on > .fx-fijo, body.pres-on .fx-fijo { display: none !important; }
 .conc-voto { align-items: center; gap: .4rem; }
 .conc-ok { font-weight: 600; color: var(--pos); }
 .conc-no { font-weight: 600; color: var(--neg); }
+
+/* Magia no hermética (saga/nohermetica.js): a tab and a shield per Tribunal */
+.nh-emb { display: inline-flex; flex: none; }
+.nh-emb svg, .nh-emb img { width: 20px; height: 24px; }
+.nh-tab { display: inline-flex; align-items: center; gap: 8px; }
+.nh-head { display: flex; align-items: center; gap: 14px; margin: 18px 0 8px; }
+.nh-head h2, .nh-head p { margin: 0; }
+.nh-head .nh-emb svg, .nh-head .nh-emb img { width: 132px; height: 156px; }
+@media (max-width: 480px) { .nh-tab { padding-inline: 5px; gap: 4px; letter-spacing: 0; } .nh-head .nh-emb svg, .nh-head .nh-emb img { width: 96px; height: 113px; } }
+.bs-creacion { display: grid; gap: 6px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--rule-2); }
+.bs-creacion[hidden] { display: none; }
+.bs-creacion .fh { margin: 0; }
+/* «Mis creaciones» (js/cuenta.js): each section with its button to show or hide it, and deleting a saga */
+.crea-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.crea-sec { display: flex; flex-direction: column; gap: 8px; }
+.crea-sec[hidden], .crea-del[hidden], .glink[hidden] { display: none; }
+.crea-saga { display: flex; flex-direction: column; gap: 8px; }
+.crea-del { display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border: 1px solid var(--neg); border-radius: 8px; background: var(--paper); }
+.glink.danger { color: var(--neg); }
+.gbtn.danger { background: var(--neg); border-color: var(--neg); }
+
+/* the lab matrix and the bar of levels inside a season's activity (saga/matrizlab.js) */
+.mx-lab-frame { margin: 10px 0; }
+.mx-lab-frame > .fl { margin: 4px 0 2px; }
+.mx-lab td { height: 40px; }
+.mx-lab td.mx-go { cursor: pointer; }
+.mx-lab td.mx-go:hover { outline: 2px solid color-mix(in srgb, var(--ink) 35%, transparent); outline-offset: -2px; }
+.mx-lab td.mx-uso { background: color-mix(in srgb, var(--gold) 28%, transparent); }
+.mx-lab td.mx-mal { background: color-mix(in srgb, var(--blood) 30%, transparent); }
+.mx-lab .mx-tot { display: block; font-size: 15px; color: var(--ink-3); text-decoration: line-through; }
+.mx-lab .mx-rest { display: block; font: 600 15px/1.1 var(--f-body); color: var(--ink); }
+.mx-lab td.mx-mal .mx-rest { color: var(--blood); }
+.lv-bar { margin: 10px 0 6px; }
+.lv-bar-t { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font: 500 13px/1.3 var(--f-ui); color: var(--ink-2); margin-bottom: 4px; }
+.lv-bar-f { height: 12px; border-radius: 6px; background: var(--rule); overflow: hidden; }
+.lv-bar-f > span { display: block; height: 100%; border-radius: 6px; background: var(--gold); transition: width .25s; }
+.lv-bar.mal .lv-bar-f > span { background: var(--blood); }
+.lv-bar.mal .lv-bar-t b { color: var(--blood); }
+.lv-lista { margin: 4px 0 8px; padding-left: 20px; font-size: 14px; }
+.lv-lista li.mal { color: var(--blood); }
+.crep-f { margin: 0 0 10px; padding-left: 18px; font-size: 14.5px; }
+.crep-f li { margin: 2px 0; }
+/* the «Efectos mágicos» tab (saga/efectosmagicos.js) */
+.ef-lista { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 10px; }
+.ef-item { border: 1px solid var(--line, rgba(0,0,0,.15)); border-radius: 8px; padding: 10px 14px; }
+.ef-item p { margin: 4px 0 0; }
+.ef-h { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.ef-acc { display: flex; gap: 6px; }
+.ef-mod { font-weight: 600; }
+.ef-mods { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 6px 12px; }
+.ef-barra { height: 6px; border-radius: 3px; background: var(--line, rgba(0,0,0,.12)); overflow: hidden; margin-top: 6px; }
+.ef-barra > span { display: block; height: 100%; background: var(--acc, #8a5a2b); }
+.ef-quedan { margin: 4px 0 0; font-weight: 600; }
+/* the character's description with the personality on its right (characters.js, viewPj) */
+.pj-desc.con-pers { display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 280px); gap: 6px 36px; align-items: start; margin-top: 12px; }
+.pj-desc.con-pers > .doc-blurb { margin-top: 0; }
+.pj-desc .s-pers .sh-h { font: 400 22px/1.15 var(--f-head); color: var(--blood-ink); margin: 0 0 6px; }
+.pj-desc .s-pers .sh-ledger li { font-size: 16px; padding: 5px 0 4px; }
+@media (max-width: 720px) { .pj-desc.con-pers { grid-template-columns: minmax(0, 1fr); } }

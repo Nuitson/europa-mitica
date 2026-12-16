@@ -11,9 +11,10 @@ import { GENERO_TXT } from './creation/rules.js';
 import { masterTribunales } from './saga/covenant.js';
 import { borrarPj } from './saga/pjfile.js';
 import { cargarAstro, cargarIberia, cielo, coordsDe, coordsTxt, cuando, fechaError, hora, iberiaDia, lugarDe, MESES, sucesos } from './astro.js';
-import { contabilidadSec } from './saga/alianzahojas.js';
+import { contabilidadSec, visSec } from './saga/alianzahojas.js';
 import { seresSec } from './saga/nuevo.js';
 import { viewGaleria } from './saga/galeria.js';
+import { viewPartidas } from './saga/partidas.js';
 import { ritualesSec } from './saga/rituales.js';
 import { auraReferencia } from './saga/auras.js';
 import { masterTablas } from './saga/tablas.js';
@@ -69,12 +70,14 @@ function viewMaster(tab, sub) {
   if (cur === 'tribunales') { content.appendChild(masterTribunales()); return; }
   if (cur === 'formulas') { content.appendChild(masterFormulas()); return; }
   if (cur === 'tablas') { content.appendChild(masterTablas()); return; }
-  content.appendChild(h('p', { class: 'doc-blurb', text: 'La sesión de juego en una página: arriba, el aura de la escena (al aplicarla cambian los totales de lanzamiento de todas las fichas) y la fecha con su cielo; luego, la galería de la sesión, con las partidas y lo que ven los jugadores; y debajo, cualquier personaje con sus rasgos de personalidad, virtudes y defectos.' }));
+  content.appendChild(h('p', { class: 'doc-blurb', text: 'La sesión de juego en una página: arriba, las partidas; después, el aura de la escena (al aplicarla cambian los totales de lanzamiento de todas las fichas) y la fecha con su cielo; luego, la galería de la sesión, con lo que ven los jugadores; y debajo, cualquier personaje con sus rasgos de personalidad, virtudes y defectos.' }));
   content.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => window.print() }, 'Imprimir la pantalla'),
     canWrite() ? h('button', { type: 'button', class: 'btn ghost', onclick: () => openSesionConfianza() }, 'Puntos de Confianza de la sesión') : null]));
+  // the games, the first section (saga/partidas.js)
+  foldable(viewPartidas(content), 'partidas');
   // the scene's aura on the left, the day and its sky on the right; each folds away
   content.appendChild(h('div', { class: 'm-duo' }, [foldable(masterAura(), 'aura'), foldable(masterFecha(), 'fecha')]));
-  // the session's gallery: what the players see, the presentation and the games (saga/galeria.js)
+  // the session's gallery: what the players see and the presentation (saga/galeria.js)
   const galSec = h('section', { class: 'm-sec m-gal', 'aria-labelledby': 'm-gal-h' }, [h('h2', { class: 'm-h', id: 'm-gal-h', text: 'Galería de la sesión' })]);
   viewGaleria(galSec);
   content.appendChild(foldable(galSec, 'galeria'));
@@ -95,7 +98,7 @@ function viewMaster(tab, sub) {
 
 /* ---------- OPCIONES: lo que se ajusta de la saga y casi nunca cambia (solo el máster): sus miembros, la invitación y las copias de
    seguridad, la contabilidad de la alianza y las reglas caseras con el material de blogs */
-const O_TABS = [['saga', 'Miembros y copias'], ['contabilidad', 'Contabilidad'], ['homebrew', 'Homebrew']];
+const O_TABS = [['saga', 'Miembros y copias'], ['contabilidad', 'Contabilidad y vis'], ['homebrew', 'Homebrew']];
 function viewOpciones(tab) {
   page.innerHTML = '';
   page.appendChild(sagaCrumbs([['Opciones', null]]));
@@ -117,7 +120,7 @@ function viewOpciones(tab) {
     return;
   }
   if (cur === 'saga') { content.appendChild(seresSec()); content.appendChild(masterWeb()); }   // seresSec: which beings the players may create
-  else if (cur === 'contabilidad') content.appendChild(contabilidadSec());
+  else if (cur === 'contabilidad') { content.appendChild(contabilidadSec()); content.appendChild(visSec()); }   // visSec: how much vis the saga has
   else { content.appendChild(masterHomebrew()); content.appendChild(masterHbContent()); }
 }
 
@@ -629,9 +632,10 @@ function masterCard(p, compact) {
   if (sp.length) {
     // the aura as this magus's magic takes it (Magia Sagrada, Verdadera Comprensión de los Reinos)
     const ma = magiaAura(p, c, { tipo: MST.tipo, nivel: MST.nivel }), m = ma.mod, cer = ceremonialOn() && canCeremony(c);
+    const muerto = estadoFisico(p).muerto;
     const rows = sp.map(x => {
-      const tot = spellTotal(p, c, x, m, cer), lv = toNum(x.nivel);
-      return { x: x, r: [x.n, [x.tec, x.forma].filter(Boolean).map(a => ABBR[artOf(a)] || a).join(''), x.nivel != null ? String(x.nivel) : '', tot == null ? '' : String(tot),
+      const tot = muerto ? null : spellTotal(p, c, x, m, cer), lv = toNum(x.nivel);
+      return { x: x, r: [x.n, [x.tec, x.forma].filter(Boolean).map(a => ABBR[artOf(a)] || a).join(''), x.nivel != null ? String(x.nivel) : '', muerto ? '—' : tot == null ? '' : String(tot),
         tot == null || !isFinite(lv) ? '' : sgn(tot - lv)] };
     }).sort((a, b) => { // highest total first; spells without a total (unknown Art) last
       const x = toNum(a.r[3]), y = toNum(b.r[3]), fx = isFinite(x), fy = isFinite(y);
@@ -808,7 +812,7 @@ function masterWeb() {
 /* what the saga holds, by class of document (the first part of its path in the database) */
 const CLASES = { personajes: ['personaje', 'personajes'], avance: ['reparto de estación', 'repartos de estación'], vis: ['movimiento de vis', 'movimientos de vis'], tesoreria: ['movimiento de tesorería', 'movimientos de tesorería'],
   retratos: ['retrato e imagen', 'retratos e imágenes'], virtudes: ['virtud o defecto propio', 'virtudes y defectos propios'], textos: ['texto de la biblioteca', 'textos de la biblioteca'], libros: ['libro', 'libros'], armeria: ['objeto de la armería', 'objetos de la armería'],
-  cronica: ['entrada de la crónica', 'entradas de la crónica'], alianzas: ['alianza', 'alianzas'], laboratorios: ['laboratorio', 'laboratorios'], partidas: ['partida de la galería', 'partidas de la galería'], pnotas: ['nota de jugador', 'notas de jugadores'], plantillas: ['plantilla', 'plantillas'],
+  cronica: ['entrada de la crónica', 'entradas de la crónica'], alianzas: ['alianza', 'alianzas'], laboratorios: ['laboratorio', 'laboratorios'], partidas: ['partida de la galería', 'partidas de la galería'], pnotas: ['nota de jugador', 'notas de jugadores'], plantillas: ['plantilla', 'plantillas'], lugares: ['lugar guardado', 'lugares guardados'],
   saga: ['estado de la saga (estación, aura, ficha de la alianza, homebrew y galería)', 'estado de la saga']};
 async function eliminarSaga(W, s) {
   let r;
@@ -830,4 +834,4 @@ async function eliminarSaga(W, s) {
   });
 }
 
-export { viewMaster, viewOpciones };
+export { astroView, viewMaster, viewOpciones };

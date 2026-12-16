@@ -78,10 +78,28 @@ function tiraLanzamiento(o) {
 }
 
 /* =================================================================== el hub */
+const ctxDe = (pjId, op) => ({ id: pjId, pj: S.pj[pjId], c: calc(S.pj[pjId], entriesOf(pjId)), can: canWrite(), op: op || {} });
+const PIE_TXT = 'Resumen propio de «Ars Magica» 5.ª edición, cap. VII «Magia Hermética» (Atlas Games; edición española de Holocubierta), licencia CC BY-SA 4.0.';
+/* the rules of Hermetic magic one by one, in sections, for the buttons of «Reglas varias» (characters.js): [section, [[key, title]]] */
+const MAGIA_SECC = [
+  ['Lanzar hechizos', [['conc', 'Concentración'], ['rap', 'Lanzamiento rápido y apuntar'], ['tab', 'Tableta de lanzamiento'], ['pifias', 'Pifias de hechizo'], ['dominado', 'Habilidad del hechizo dominado'], ['forma', 'Bono por Forma']]],
+  ['El magus y los demás', [['crep', 'Crepúsculo'], ['cert', 'Certamen'], ['don', 'El Don'], ['impronta', 'Impronta y voto sigil']]],
+  ['Vis y laboratorio', [['vis', 'Vis en bruto'], ['manu', 'Manufactura con Rego']]],
+  ['Teoría y misterios', [['limites', 'Los Límites de la Magia Hermética'], ['misterios', 'Misterios de las Casas']]]];
+/* one rule of Hermetic magic in its own window: a panel of the hub (crep, cert…) or a part of «Consulta» (forma, limites…) */
+function openReglaMagia(pjId, k) {
+  const pj = S.pj[pjId];
+  if (!pj) return;
+  const ctx = ctxDe(pjId), P = PANEL_FN[k], R = REF.find(x => x[0] === k);
+  if (!P && !R) return;
+  const titulo = (MAGIA_SECC.flatMap(x => x[1]).find(x => x[0] === k) || [k, R ? R[1] : k])[1];
+  const cuerpo = P ? P(ctx) : h('div', { class: 'mg-ref' }, R[2](ctx));
+  const close = openModal(titulo + ' · ' + pj.nombre, [h('div', { class: 'mg-panel' }, cuerpo), h('p', { class: 'fh', text: PIE_TXT })], [h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')]);
+}
 function openMagia(pjId, panel, op) {
   const pj = S.pj[pjId];
   if (!pj) return;
-  const ctx = { id: pjId, pj: pj, c: calc(pj, entriesOf(pjId)), can: canWrite(), op: op || {} };
+  const ctx = ctxDe(pjId, op);
   const PANELES = [['crep', 'Crepúsculo', pCrep], ['cert', 'Certamen', pCert], ['conc', 'Concentración', pConc], ['rap', 'Lanzamiento rápido y apuntar', pRapido], ['don', 'El Don', pDon], ['manu', 'Manufactura con Rego', pManu], ['tab', 'Tableta de lanzamiento', pTableta], ['ref', 'Consulta', pRef]];
   const area = h('div', { class: 'mg-panel' });
   const tabs = h('div', { class: 'cg-tools', role: 'group', 'aria-label': 'Asistente de Magia Hermética' });
@@ -90,7 +108,7 @@ function openMagia(pjId, panel, op) {
     area.replaceChildren((PANELES.find(p => p[0] === k) || PANELES[0])[2](ctx));
   }
   PANELES.forEach(p => tabs.appendChild(h('button', { type: 'button', class: 'seg', 'data-k': p[0], onclick: () => show(p[0]) }, p[1])));
-  const pie = h('p', { class: 'fh', text: 'Resumen propio de «Ars Magica» 5.ª edición, cap. VII «Magia Hermética» (Atlas Games; edición española de Holocubierta), licencia CC BY-SA 4.0.' });
+  const pie = h('p', { class: 'fh', text: PIE_TXT });
   const close = openModal('Magia Hermética · ' + pj.nombre, [tabs, area, pie], [h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')]);
   show(PANELES.some(p => p[0] === panel) ? panel : 'crep');
 }
@@ -100,7 +118,12 @@ function pCrep(ctx) {
   const { pj, c, id } = ctx, car = cars(pj), op = ctx.op || {};
   const st = { inf: abLvl(c.inf), pts: op.pts || 2, aura: numv(auraNow().nivel), sab: habLevel(c, 'Sabiduría Enigmática'), vit: numv(car.Vitalidad), conc: habLevel(c, 'Concentración'), vim: M.bonoForma(arteDe(c, 'Vim')), int: numv(car.Inteligencia), entra: false, res: null };
   const root = h('div', { class: 'mg-crep' }), tiradas = h('div'), efectos = h('div');
-  root.appendChild(nota('Cuando un magus gana 2 o más Puntos de Informidad de golpe (una pifia con varios ceros, un efecto místico enorme…), tira para evitar el Crepúsculo. Los puntos de la pifia se suman a su Informidad antes de la tirada.'));
+  // only the formulas: when (2+ points of Warping at once), avoiding it and understanding it
+  root.appendChild(h('ul', { class: 'crep-f' }, [
+    h('li', null, [h('b', { text: 'Cuándo: ' }), '2 o más Puntos de Informidad de golpe (se suman antes de tirar).']),
+    h('li', null, [h('b', { text: 'Evitarlo: ' }), 'dado de estrés + Vitalidad + Concentración + bono de Vim ≥ Informidad + puntos ganados + Sabiduría Enigmática + aura + dado de estrés.']),
+    h('li', null, [h('b', { text: 'Comprenderlo: ' }), 'dado de estrés (1 + puntos ganados dados de pifia) + Inteligencia + Sabiduría Enigmática ≥ Informidad + dado de estrés.']),
+    h('li', null, [h('b', { text: 'Después: ' }), '+ dado simple Puntos de Informidad; tiempo según la Informidad (−1 escalón por cada punto de sobra al comprenderlo, +1 por cada cero de pifia al no comprenderlo).'])]));
   const campos = [['Puntuación de Informidad', 'inf'], ['Puntos ganados ahora', 'pts'], ['Aura local', 'aura'], ['Sabiduría Enigmática', 'sab'], ['Vitalidad', 'vit'], ['Concentración', 'conc'], ['Bono de Vim', 'vim'], ['Inteligencia', 'int']];
   root.appendChild(h('div', { class: 'fld-row' }, campos.map(([l, k]) => num(l, st[k], v => { st[k] = numv(v); }).el)));
   const b1 = h('button', { type: 'button', class: 'btn' }, 'Tirar para evitarlo'), b2 = h('button', { type: 'button', class: 'btn ghost' }, 'No resistir: entra en Crepúsculo'), b3 = h('button', { type: 'button', class: 'btn' }, 'Comprender el Crepúsculo');
@@ -110,31 +133,29 @@ function pCrep(ctx) {
     const mia = estres(1), d2 = dadoEstres();
     const mio = mia.pifia ? 0 : mia.v + st.vit + st.conc + st.vim, df = st.inf + st.pts + st.sab + st.aura + d2.v;
     const ok = !mia.pifia && mio >= df;
-    o1.textContent = 'Evitarlo: dado ' + mia.txt + ' + Vitalidad ' + sgn(st.vit) + ' + Concentración ' + st.conc + ' + Vim ' + sgn(st.vim) + ' = ' + mio + ' contra Informidad ' + st.inf + ' + ' + st.pts + ' ganados + Sabiduría Enigmática ' + st.sab + ' + aura ' + st.aura + ' + dado ' + d2.caras.join(' → ') + ' = ' + df + '. '
-      + (ok ? 'Lo consigue: pasa 2 minutos (un Diámetro) dominando su magia, sin más consecuencias.' : mia.pifia ? 'Pifia: entra en el Crepúsculo y será incapaz de comprender la experiencia.' : 'Falla: entra en el Crepúsculo de los Magi.');
+    o1.textContent = 'Evitarlo: ' + mio + ' (dado ' + mia.txt + ', Vit ' + st.vit + ', Conc ' + st.conc + ', Vim ' + st.vim + ') contra ' + df + ' (Inf ' + st.inf + ', ganados ' + st.pts + ', SE ' + st.sab + ', aura ' + st.aura + ', dado ' + d2.caras.join('→') + ') → '
+      + (ok ? 'lo evita (2 minutos).' : mia.pifia ? 'pifia: entra y no podrá comprenderlo.' : 'entra en Crepúsculo.');
     st.entra = !ok; st.noComp = mia.pifia; b3.hidden = ok; efectos.replaceChildren(); o2.textContent = '';
   });
-  b2.addEventListener('click', () => { o1.textContent = 'Decide no resistirse: entra en el Crepúsculo sin tirar (por ejemplo, en pleno combate, para comprenderlo y salir cuanto antes).'; st.entra = true; st.noComp = false; b3.hidden = false; efectos.replaceChildren(); o2.textContent = ''; });
+  b2.addEventListener('click', () => { o1.textContent = 'No se resiste → entra en Crepúsculo.'; st.entra = true; st.noComp = false; b3.hidden = false; efectos.replaceChildren(); o2.textContent = ''; });
   b3.addEventListener('click', () => {
     const nd = 1 + st.pts, mia = estres(nd), riv = estres(nd);
     const mio = mia.pifia ? 0 : mia.v + st.int + st.sab, rival = riv.pifia ? 0 : riv.v + st.inf;
     const comprende = !st.noComp && mio >= rival, z = ceros(mia), sobra = Math.max(0, mio - st.sab - rival);
     const t = M.crepTiempo(st.inf, comprende, sobra, z), extra = simple(), pts = st.pts + extra;
     st.res = { comprende: comprende, pts: pts, extra: extra };
-    o2.textContent = 'Comprensión: dado ' + mia.txt + ' + Inteligencia ' + sgn(st.int) + ' + Sabiduría Enigmática ' + st.sab + ' = ' + mio + ' contra Informidad ' + st.inf + ' + dado ' + riv.txt + ' = ' + rival + (riv.pifia ? ' (pifia del Crepúsculo: solo tiene que superar 0)' : '') + '. '
-      + (comprende ? 'Lo comprende' + (sobra ? ' y supera al Crepúsculo en ' + sobra + ' tras restar su Sabiduría Enigmática' : '') : 'No lo comprende' + (z ? ' (' + z + (z === 1 ? ' cero de pifia' : ' ceros de pifia') + ': el tiempo sube ' + (z === 1 ? 'un escalón' : z + ' escalones') + ')' : '')) + '. Pasa ' + t.txt + ' en Crepúsculo. '
-      + 'Marca de un dado simple: ' + extra + ' Puntos de Informidad más (' + pts + ' en total en este suceso).';
-    efectos.replaceChildren(h('p', { class: 'fl', text: comprende ? 'Efectos buenos (los elige el narrador, además de la cicatriz)' : 'Efectos malos (los elige el narrador, además de la cicatriz)' }),
-      h('ul', { class: 'ef-list' }, M.crepEfectos(comprende, pts).map(e => h('li', { class: e.no ? 'fh' : '' }, [h('b', { text: e.n + ': ' }), e.t]))));
+    o2.textContent = 'Comprenderlo: ' + mio + ' (dado ' + mia.txt + ', Int ' + st.int + ', SE ' + st.sab + ') contra ' + rival + ' (Inf ' + st.inf + ', dado ' + riv.txt + (riv.pifia ? ', pifia: 0' : '') + ') → '
+      + (comprende ? 'lo comprende' + (sobra ? ' (sobra ' + sobra + ')' : '') : 'no lo comprende' + (z ? ' (' + z + (z === 1 ? ' cero' : ' ceros') + ')' : '')) + '. Tiempo: ' + t.txt + '. Informidad: +' + extra + ' (' + pts + ' en total).';
+    efectos.replaceChildren(h('p', { class: 'fl', text: comprende ? 'Efectos buenos (+ cicatriz)' : 'Efectos malos (+ cicatriz)' }),
+      h('ul', { class: 'ef-list' }, M.crepEfectos(comprende, pts).map(e => h('li', { class: e.no ? 'fh' : '', title: e.t }, h('b', { text: e.n })))));
     if (ctx.can && id) {
       const solo = op.ya ? extra : pts, b = h('button', { type: 'button', class: 'btn ghost' }, 'Anotar ' + solo + (solo === 1 ? ' punto' : ' puntos') + ' de Informidad' + (op.ya ? ' (los de la pifia ya están)' : ''));
       b.addEventListener('click', async () => { b.disabled = true; if (!(await anotaInformidad(id, solo, 'Crepúsculo: ' + (comprende ? 'lo comprende' : 'no lo comprende')))) b.disabled = false; });
       efectos.appendChild(h('div', { class: 'actions' }, b));
     }
-    efectos.appendChild(nota('Mientras está en Crepúsculo, su cuerpo (si sigue en el mundo) es inmune a la magia, al daño, al envejecimiento y al hambre, pero no puede hacer magia. Al salir, el tiempo del Crepúsculo transcurre aparte del mundo real.'));
   });
   root.append(h('div', { class: 'actions' }, [b1, b2]), o1, h('div', { class: 'actions' }, b3), o2, efectos, tiradas);
-  root.appendChild(h('details', { class: 'vdr' }, [h('summary', { text: 'Tiempo base en Crepúsculo según la Informidad' }), h('ol', null, M.CREP_TIEMPO.map((t, i) => h('li', { text: 'Informidad ' + (i + 1) + (i === 9 ? ' o más' : '') + ': ' + t })))]));
+  root.appendChild(h('details', { class: 'vdr' }, [h('summary', { text: 'Tiempo según la Informidad' }), h('ol', null, M.CREP_TIEMPO.map((t, i) => h('li', { text: 'Informidad ' + (i + 1) + (i === 9 ? ' o más' : '') + ': ' + t })))]));
   return root;
 }
 
@@ -358,7 +379,7 @@ function pTableta(ctx) {
     const t = tabletas.find(x => x._id === v); if (!t) return;
     st.tec = t.tec || st.tec; st.forma = t.forma || st.forma; st.nivel = numv(t.nivel) || st.nivel; st.n = t.n || '';
     tecS.value = st.tec; forS.value = st.forma; nivI.i.value = String(st.nivel); pinta();
-  }, { 'aria-label': 'Tableta de la biblioteca' })]) : nota('La biblioteca no tiene tabletas de lanzamiento: se añaden en «Libros» (tipo «Tableta de lanzamiento»). Aquí se puede lanzar una escribiendo su Técnica, su Forma y su nivel.');
+  }, { 'aria-label': 'Tableta de la biblioteca' })]) : nota('La biblioteca no tiene tabletas de lanzamiento: se añaden en «Biblioteca» (tipo «Tableta de lanzamiento»). Aquí se puede lanzar una escribiendo su Técnica, su Forma y su nivel.');
   root.append(nota('Quien lanza con una tableta no entiende el hechizo: no puede cambiar lo que decidió su autor (Alcance, Duración, Objetivo, vis, Conexión Arcana ni Penetración). El Total de Lanzamiento menos el nivel del hechizo se mira en la tabla del libro.'),
     elige, h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Técnica ', tecS]), h('label', { class: 'fh' }, ['Forma ', forS]), nivI.el]),
     h('div', { class: 'fld-row' }, [num('Aura', st.aura, v => { st.aura = numv(v); pinta(); }).el, num('Virtudes, Defectos y requisitos', 0, v => { st.mod = numv(v); pinta(); }).el]), totalTxt);
@@ -397,20 +418,13 @@ function pTableta(ctx) {
 }
 
 /* =================================================================== Consulta */
-function pRef(ctx) {
-  const { pj, c, id } = ctx, root = h('div', { class: 'mg-ref' });
-  const det = (t, ...cuerpo) => h('details', { class: 'vdr' }, [h('summary', { text: t })].concat(cuerpo));
-  const bf = [].concat(ARTS_F).map(a => [a, arteDe(c, a)]).filter(x => x[1] > 0);
-  root.append(det('Bono por Forma: aguante y tiradas contra lo de cada Forma',
-    nota('Un quinto de la puntuación en la Forma, redondeando hacia arriba. No se acumulan: si valen dos Formas, la mejor.'),
-    bf.length ? h('ul', null, bf.map(([a, p]) => h('li', { text: a + ' ' + p + ': +' + M.bonoForma(p) + ' a ' + M.FORMA_BONO[a] + '.' }))) : nota('Sin puntuación en ninguna Forma.')));
-  root.append(det('Los Límites de la Magia Hermética', h('ul', null, M.LIMITES.map(l => h('li', null, [h('b', { text: l.n + ': ' }), l.t])))));
-  root.append(det('Vis en bruto', nota(M.VIS_TXT)));
-  const imp = { impronta: pj.impronta || '', sigil: pj.sigil || '' };
-  const dIm = h('details', { class: 'vdr' }, [h('summary', { text: 'Impronta y voto sigil' }),
-    nota('Todo magus tiene una impronta: algo que sus hechizos y objetos tienen en común (olor a azahar, un escalofrío, chispas en el pelo, todo en blanco…). Nunca da bonos ni problemas y permite a un investigador saber quién lanzó un hechizo. El voto sigil es un objeto pequeño que lo identifica en el Tribunal.'),
+/* the parts of «Consulta», each also on its own (the buttons of «Reglas varias»): [key, title, ctx → [its nodes]] */
+const det = (t, ...cuerpo) => h('details', { class: 'vdr' }, [h('summary', { text: t })].concat(cuerpo));
+function impronta(ctx) {
+  const { pj, id } = ctx, imp = { impronta: pj.impronta || '', sigil: pj.sigil || '' };
+  const out = [nota('Todo magus tiene una impronta: algo que sus hechizos y objetos tienen en común (olor a azahar, un escalofrío, chispas en el pelo, todo en blanco…). Nunca da bonos ni problemas y permite a un investigador saber quién lanzó un hechizo. El voto sigil es un objeto pequeño que lo identifica en el Tribunal.'),
     h('label', { class: 'fld' }, [h('span', { class: 'fl', text: 'Impronta' }), inp(imp.impronta, v => { imp.impronta = v; }, { disabled: !ctx.can })]),
-    h('label', { class: 'fld' }, [h('span', { class: 'fl', text: 'Voto sigil' }), inp(imp.sigil, v => { imp.sigil = v; }, { disabled: !ctx.can })])]);
+    h('label', { class: 'fld' }, [h('span', { class: 'fl', text: 'Voto sigil' }), inp(imp.sigil, v => { imp.sigil = v; }, { disabled: !ctx.can })])];
   if (ctx.can && id) {
     const b = h('button', { type: 'button', class: 'btn ghost' }, 'Guardar');
     b.addEventListener('click', async () => {
@@ -420,15 +434,26 @@ function pRef(ctx) {
       if (ok) localPut('pj', id, Object.assign({}, S.pj[id], patch)); else toast('No se pudo guardar.');
       b.disabled = false;
     });
-    dIm.appendChild(b);
+    out.push(b);
   }
-  root.append(dIm);
-  root.append(det('Pifias de hechizo: sugerencias', nota('Una pifia deja el total de lanzamiento en 0 y el narrador decide qué pasa; cuanto más poderoso el hechizo y más ceros, peor. Cada cero de los dados de pifia, salvo el primero, es 1 Punto de Informidad.'), h('ul', null, M.PIFIAS.map(t => h('li', { text: t })))));
-  root.append(det('Habilidad del hechizo dominado',
-    nota('Se suma a la puntuación de lanzamiento y se resta a los dados de pifia (puede quedar ninguno). Siempre se lanza con dado de estrés; con calma no hay dados de pifia. Por cada nivel, una habilidad especial de ese hechizo:'),
-    h('ul', null, M.ESPECIALES.map(e => h('li', null, [h('b', { text: e.n + ': ' }), e.t]))), nota('Se marcan en la ficha, al editar el hechizo. Un libro sobre un hechizo dominado lo estudia quien tiene el mismo hechizo (mismas Artes, nivel, alcance, duración, objetivo y efecto), y puede escoger otras habilidades que las del autor.')));
-  root.append(det('Misterios de las Casas (nivel exterior)', h('ul', null, M.MISTERIOS.map(l => h('li', null, [h('b', { text: l.n + ': ' }), l.t])))));
-  return root;
+  return out;
+}
+const REF = [
+  ['forma', 'Bono por Forma: aguante y tiradas contra lo de cada Forma', ctx => { const bf = [].concat(ARTS_F).map(a => [a, arteDe(ctx.c, a)]).filter(x => x[1] > 0);
+    return [nota('Un quinto de la puntuación en la Forma, redondeando hacia arriba. No se acumulan: si valen dos Formas, la mejor.'),
+      bf.length ? h('ul', null, bf.map(([a, p]) => h('li', { text: a + ' ' + p + ': +' + M.bonoForma(p) + ' a ' + M.FORMA_BONO[a] + '.' }))) : nota('Sin puntuación en ninguna Forma.')]; }],
+  ['limites', 'Los Límites de la Magia Hermética', () => [h('ul', null, M.LIMITES.map(l => h('li', null, [h('b', { text: l.n + ': ' }), l.t])))]],
+  ['vis', 'Vis en bruto', () => [nota(M.VIS_TXT)]],
+  ['impronta', 'Impronta y voto sigil', impronta],
+  ['pifias', 'Pifias de hechizo: sugerencias', () => [nota('Una pifia deja el total de lanzamiento en 0 y el narrador decide qué pasa; cuanto más poderoso el hechizo y más ceros, peor. Cada cero de los dados de pifia, salvo el primero, es 1 Punto de Informidad.'), h('ul', null, M.PIFIAS.map(t => h('li', { text: t })))]],
+  ['dominado', 'Habilidad del hechizo dominado', () => [nota('Se suma a la puntuación de lanzamiento y se resta a los dados de pifia (puede quedar ninguno). Siempre se lanza con dado de estrés; con calma no hay dados de pifia. Por cada nivel, una habilidad especial de ese hechizo:'),
+    h('ul', null, M.ESPECIALES.map(e => h('li', null, [h('b', { text: e.n + ': ' }), e.t]))), nota('Se marcan en la ficha, al editar el hechizo. Un libro sobre un hechizo dominado lo estudia quien tiene el mismo hechizo (mismas Artes, nivel, alcance, duración, objetivo y efecto), y puede escoger otras habilidades que las del autor.')]],
+  ['misterios', 'Misterios de las Casas (nivel exterior)', () => [h('ul', null, M.MISTERIOS.map(l => h('li', null, [h('b', { text: l.n + ': ' }), l.t])))]]
+];
+function pRef(ctx) {
+  return h('div', { class: 'mg-ref' }, REF.map(([, t, f]) => det(t, ...f(ctx))));
 }
 
-export { openMagia, tiraLanzamiento };
+const PANEL_FN = { crep: pCrep, cert: pCert, conc: pConc, rap: pRapido, don: pDon, manu: pManu, tab: pTableta };
+
+export { MAGIA_SECC, openMagia, openReglaMagia, tiraLanzamiento };

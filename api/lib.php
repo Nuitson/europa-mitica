@@ -14,7 +14,7 @@ const MAX_SAGAS = 5;
 const DIAS_SESION = 120;
 const MAX_DOC = 2500000;        // un retrato reducido cabe de sobra
 const MAX_AVATAR = 200000;      // caracteres del avatar (la web lo reduce a 256 px)
-const RUTA_OK = '#^(personajes|avance|vis|tesoreria|retratos|virtudes|textos|libros|armeria|cronica|alianzas|laboratorios|partidas|pnotas|plantillas|secretos|concilio|votos)/[A-Za-z0-9_.\-]{1,120}$|^saga/estado$#';
+const RUTA_OK = '#^(personajes|avance|vis|tesoreria|retratos|virtudes|textos|libros|armeria|cronica|alianzas|laboratorios|partidas|pnotas|plantillas|lugares|secretos|concilio|votos)/[A-Za-z0-9_.\-]{1,120}$|^saga/estado$#';
 const JSON_OUT = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRESERVE_ZERO_FRACTION;
 
 /* ============================================================== utilidades */
@@ -462,13 +462,13 @@ function idDe(string $nombre): string {
 }
 
 /* crea la saga con su estado inicial y su primer máster; la usan «crear» y las herramientas de línea de órdenes */
-function nuevaSaga(string $nombre, string $alianza, int $anio, int $est, int $aura, string $masterId, string $tribunal = ''): array {
-    return transaccion(function () use ($nombre, $alianza, $anio, $est, $aura, $masterId, $tribunal) {
+function nuevaSaga(string $nombre, string $alianza, int $anio, int $est, int $aura, string $masterId, string $tribunal = '', string $vis = ''): array {
+    return transaccion(function () use ($nombre, $alianza, $anio, $est, $aura, $masterId, $tribunal, $vis) {
         $id = idDe($nombre);
         consulta('INSERT INTO sagas (id, nombre, alianza, anio, est, aura, rev, invitacion, creada) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
             [$id, $nombre, $alianza, $anio, $est, $aura, (string) ahora(), nuevoCodigoInvitacion(), ahora()]);
         consulta('INSERT INTO miembros (saga, usuario, rol, desde) VALUES (?, ?, \'master\', ?)', [$id, $masterId, ahora()]);
-        guardarDoc($id, 'saga/estado', json_encode(array_merge(['anio' => $anio, 'est' => $est, 'aura' => $aura], $tribunal !== '' ? ['tribunal' => $tribunal] : [], ['actualizado' => ahora()]), JSON_OUT), ahora(), $masterId);
+        guardarDoc($id, 'saga/estado', json_encode(array_merge(['anio' => $anio, 'est' => $est, 'aura' => $aura], $tribunal !== '' ? ['tribunal' => $tribunal] : [], $vis !== '' ? ['visNivel' => $vis] : [], ['actualizado' => ahora()]), JSON_OUT), ahora(), $masterId);
         return sagaPorId($id);
     });
 }
@@ -485,7 +485,10 @@ function crear(array $u, array $p): array {
     $est = min(4, max(1, (int) ($p['est'] ?? 0) ?: 1));
     $tribunal = (string) ($p['tribunal'] ?? '');
     if (!in_array($tribunal, TRIBUNALES, true)) $tribunal = '';
-    $saga = nuevaSaga($nombre, $alianza, $anio, $est, (int) ($p['aura'] ?? 0), $u['id'], $tribunal);
+    // how much vis the saga has («Alianzas», pág. 98): the productivity of the covenant's vis sources (js/app/saga/rules.js, VIS_PROD)
+    $vis = (string) ($p['vis'] ?? '');
+    if (!in_array($vis, ['poca', 'moderada', 'mucha'], true)) $vis = '';
+    $saga = nuevaSaga($nombre, $alianza, $anio, $est, (int) ($p['aura'] ?? 0), $u['id'], $tribunal, $vis);
     return ['saga' => publica($saga), 'rol' => 'master', 'perfil' => perfil(usuarioPorId($u['id']))];
 }
 
@@ -681,6 +684,15 @@ function secretosOcultos(string $saga, string $rol, string $uid): array {
     return $o;
 }
 
+/* los lugares de la saga (lugares/{id}): los que los másteres guardan de sus partidas para volver a usarlos. Solo los ven los
+   másteres: los jugadores ven lo que se les muestra en la galería */
+function lugaresOcultos(string $saga, string $rol): array {
+    if ($rol === 'master') return [];
+    $o = [];
+    foreach (consulta("SELECT ruta FROM docs WHERE saga = ? AND ruta LIKE 'lugares/%'", [$saga]) as $f) $o[$f['ruta']] = true;
+    return $o;
+}
+
 /* los votos secretos de las reuniones del concilio (votos/, con secreto): solo los ven los másteres y quien los emitió */
 function votosOcultos(string $saga, string $rol, string $uid): array {
     if ($rol === 'master') return [];
@@ -722,7 +734,7 @@ function leer(array $saga, array $p, string $rol = 'master', string $uid = ''): 
     $t = ahora();
     $desde = (int) ($p['desde'] ?? 0);
     $ocultos = ocultosPara($saga['id'], $rol, $uid);
-    $ocultas = partidasOcultas($saga['id'], $rol, $uid) + secretosOcultos($saga['id'], $rol, $uid) + votosOcultos($saga['id'], $rol, $uid);
+    $ocultas = partidasOcultas($saga['id'], $rol, $uid) + secretosOcultos($saga['id'], $rol, $uid) + votosOcultos($saga['id'], $rol, $uid) + lugaresOcultos($saga['id'], $rol);
     $trozos = [];
     $rutas = null;
     if ($desde) {
@@ -764,6 +776,8 @@ function escribir(array $saga, array $u, $ops, string $rol = 'master'): array {
                 }
             } elseif (str_starts_with($ruta, 'plantillas/') && $rol !== 'master') {
                 throw new Fallo('permiso', 'Solo los másteres suben plantillas.');
+            } elseif (str_starts_with($ruta, 'lugares/') && $rol !== 'master') {
+                throw new Fallo('permiso', 'Solo los másteres guardan lugares.');
             } elseif (str_starts_with($ruta, 'secretos/') && $rol !== 'master') {
                 // the player it is for may fill it in (the Unknown Hook is chosen by its player), but not hand it to anyone else nor delete it
                 $actual = consulta('SELECT datos FROM docs WHERE saga = ? AND ruta = ?', [$saga['id'], $ruta])->fetchColumn();

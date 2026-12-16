@@ -41,11 +41,9 @@ function cipherOf(t) {
 const ownNotes = (pj, t) => !!t.cifra && first(t.cifra) === first(pj && pj.nombre);
 const hasUsed = (pj, t) => (t.agotado || []).some(n => first(n) === first(pj && pj.nombre));
 
-/* every text, with what the seasons did (in their order); skip: an entry to leave out (the one being edited) */
-function txList(skip) {
-  const out = [], byId = new Map();
-  const put = t => { t.cifra = cipherOf(t); out.push(t); byId.set(t._id, t); };
-  const L = libSheet();
+/* the rows of the library sheet as texts, with the id each one has always had ('a:' + name-level-author) */
+function hojaRows() {
+  const L = libSheet(), out = [];
   if (L) {
     const b = L.block, ix = {};
     Object.keys(COL).forEach(k => { ix[k] = b.cols.indexOf(COL[k]); });
@@ -60,12 +58,24 @@ function txList(skip) {
       const k = 'a:' + tkey(t.n) + '-' + t.nivel + '-' + first(t.autor);
       seen[k] = (seen[k] || 0) + 1;
       t._id = seen[k] > 1 ? k + '~' + seen[k] : k;
-      put(t);
+      out.push(t);
     });
   }
+  return out;
+}
+/* the enchantment texts (textos/{id} with clase 'enc', «Biblioteca» → Encantamientos): not spells to learn */
+const esEnc = d => !!d && d.clase === 'enc';
+/* every text, with what the seasons did (in their order); skip: an entry to leave out (the one being edited) */
+function txList(skip) {
+  const out = [], byId = new Map();
+  const put = t => { t.cifra = cipherOf(t); out.push(t); byId.set(t._id, t); };
+  // a text brought from the sheet into the web (hoja: its row's id) keeps that id, so what the seasons say of it still holds
+  const traidos = new Set(Object.values(S.tx).map(d => d && d.hoja).filter(Boolean));
+  hojaRows().forEach(t => { if (!traidos.has(t._id)) put(t); });
   Object.keys(S.tx).forEach(id => {
     const d = S.tx[id];
-    put(Object.assign({}, d, { _id: 'tx:' + id, doc: id, src: 'web', nivel: numv(d.nivel), agotado: names(d.agotado) }));
+    if (esEnc(d)) return;
+    put(Object.assign({}, d, { _id: d.hoja || 'tx:' + id, doc: id, src: 'web', nivel: numv(d.nivel), agotado: names(d.agotado) }));
   });
   // the seasons, oldest first: inventions add their text, learning marks it used, translations put it in Latin
   Object.keys(S.av).filter(id => id !== skip && S.av[id].lab).map(id => Object.assign({ _id: id }, S.av[id]))
@@ -189,7 +199,7 @@ function openTextEditor(id) {
     if (!(nivel > 0)) { toast('Indica el nivel del hechizo.'); return; }
     const out = { n: n, tec: artOf(d.tec), forma: artOf(d.forma), nivel: nivel, alc: String(d.alc || '').trim(), dur: String(d.dur || '').trim(), obj: String(d.obj || '').trim(),
       idioma: String(d.idioma || '').trim() || 'Latín', autor: String(d.autor || '').trim(), prop: String(d.prop || '').trim(), nota: String(d.nota || '').trim() };
-    ['cat', 'ritual', 'agotado', 'errores'].forEach(k => { if (d[k]) out[k] = d[k]; });
+    ['cat', 'ritual', 'agotado', 'errores', 'hoja', 'pag', 'req'].forEach(k => { if (d[k]) out[k] = d[k]; });
     if (ex && ex.creado) out.creado = ex.creado;
     const ref = ex ? S.db.doc('textos/' + id) : S.db.collection('textos').doc();
     save.disabled = true;
@@ -199,4 +209,4 @@ function openTextEditor(id) {
   });
 }
 
-export { cifrasDe, first, hasUsed, IDIOMAS, labSummary, libSheet, ownNotes, tefo, txLabel, txList, txProblems };
+export { cifrasDe, esEnc, first, hasUsed, hojaRows, IDIOMAS, labSummary, libSheet, names, openTextEditor, ownNotes, tefo, txLabel, txList, txProblems };

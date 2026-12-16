@@ -1,5 +1,5 @@
 /* Los libros de Iberia: la «Biblioteca mundana» de «El Tribunal de Iberia» (Apéndice I, pp. 315-324), los autores de Iberia por
-   periodos con sus obras, y cada obra con sus summae y tractatus (tema, nivel y calidad). Desde «Libros» de la alianza se abre
+   periodos con sus obras, y cada obra con sus summae y tractatus (tema, nivel y calidad). Desde «Biblioteca» de la alianza se abre
    esta ventana y cada libro se añade a la biblioteca con la ventana de siempre, ya rellena (título, tipo, tema, nivel, calidad,
    autor e idioma), para cambiar lo que haga falta antes de guardarlo. Los datos, en data/biblioteca-iberia.json (los saca del PDF
    herramientas/biblioteca_iberia.py). Texto de «El Tribunal de Iberia» (Holocubierta Ediciones), con licencia CC BY-SA 4.0. */

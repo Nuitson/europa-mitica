@@ -1,0 +1,291 @@
+/* La biblioteca de la alianza (#libros; antes «Libros»), en pestañas:
+   - Inicio (#libros): su nombre y su foto (los pone el máster; se guardan en saga/estado → biblioteca, y la foto, como las de
+     la crónica), cuántas summae, tractatus, textos de laboratorio (hechizos y encantamientos) y libros mundanos tiene, las
+     herramientas (añadir, precio, investigar, generar, Iberia, imprimir) y, si el archivo de la saga trae una hoja de biblioteca
+     (en Arazas, la Biblioteca de Duxmollis) que aún no se ha traído, el botón que la pasa a la web.
+   - Summas, Tractatus y Libros mundanos (#libros--summas…): los libros de libros/{id} (saga/libros.js); los mundanos llevan
+     mundano: true.
+   - Encantamientos (#libros--encantamientos): textos de laboratorio de objetos encantados (textos/{id} con clase 'enc').
+   - Hechizos (#libros--hechizos): los textos de laboratorio de hechizos, con lo que hacen las estaciones (saga/library.js).
+   Lo que se trae de la hoja guarda en hoja el id que tenía cada fila, para que lo que dicen las estaciones de ella siga valiendo. */
+import { ARTS_F, ARTS_T, artOf, DOCS, h, IMG, R, scrollHint } from '../base.js';
+import { page } from '../views.js';
+import { S } from './state.js';
+import { confirmButton, datalist, dbWrite, field, inp, localDel, localPut, openModal, sagaCrumbs, sagaChanged, sel, shrinkImage, stamp, statusNote, toast } from './core.js';
+import { canWrite, numv } from './rules.js';
+import { writeEstado } from './seasons.js';
+import { CONOCIMIENTO_TXT } from './bibliotecalibro.js';
+import { openGenerarLibros } from './generadores.js';
+import { LIBRO_TIPOS, libroPts, libros, openInvestigacion, openLibroEditor, openPrecioLibro } from './libros.js';
+import { esEnc, hojaRows, names, openTextEditor, txList } from './library.js';
+
+const TABS = [['inicio', 'Inicio'], ['summas', 'Summas'], ['tractatus', 'Tractatus'], ['encantamientos', 'Encantamientos'], ['hechizos', 'Hechizos'], ['mundanos', 'Libros mundanos']];
+const IMG_MAX = 1600;
+const SUBIDAS = {};
+const conf = () => (S.estado && S.estado.biblioteca) || {};
+const nombreDe = () => String(conf().n || '').trim() || 'Biblioteca de ' + ((window.EM_WEB.saga && window.EM_WEB.saga.alianza) || 'la alianza');
+const fotoDe = () => { const c = conf(); return c.img && c.img.id ? SUBIDAS[c.img.id] || window.EM_WEB.blobUrl(c.img.id) || null : null; };
+const lista = v => (Array.isArray(v) ? v.join(', ') : String(v || ''));
+// the saga archive's library sheet (kind «biblioteca»), if it has one
+const hojaBib = () => Object.values(DOCS).find(d => d && d.saga && d.kind === 'biblioteca') || null;
+
+/* ---------- what there is */
+const summas = () => libros().filter(l => l.tipo === 'Summa' && !l.mundano);
+const tractatus = () => libros().filter(l => l.tipo === 'Tractatus' && !l.mundano);
+const mundanos = () => libros().filter(l => l.mundano);
+const otros = () => libros().filter(l => !['Summa', 'Tractatus'].includes(l.tipo));
+const encantamientos = () => Object.keys(S.tx || {}).filter(id => esEnc(S.tx[id])).map(id => Object.assign({ _id: id }, S.tx[id]))
+  .sort((a, b) => String(a.n || '').localeCompare(String(b.n || ''), 'es'));
+const hechizos = () => txList();
+
+/* ---------- the page */
+function viewBiblioteca(tab) {
+  const cur = TABS.some(t => t[0] === tab) ? tab : 'inicio';
+  page.innerHTML = '';
+  const nom = nombreDe();
+  page.appendChild(sagaCrumbs([['Alianza', null], ['Biblioteca', cur === 'inicio' ? null : '#libros']].concat(cur === 'inicio' ? [] : [[TABS.find(t => t[0] === cur)[1], null]])));
+  page.appendChild(h('h1', { class: 'doc-title', text: nom }));
+  document.title = (cur === 'inicio' ? nom : TABS.find(t => t[0] === cur)[1] + ' · ' + nom) + ' — Europa Mítica';
+  const n = { summas: summas().length, tractatus: tractatus().length, encantamientos: encantamientos().length, hechizos: hechizos().length, mundanos: mundanos().length };
+  const tabs = h('div', { class: 'tabs', role: 'navigation', 'aria-label': 'Pestañas de la biblioteca' }, TABS.map(([k, t]) => h('a', { class: 'tab', href: k === 'inicio' ? '#libros' : '#libros--' + k,
+    'aria-current': k === cur ? 'page' : null, text: t + (n[k] ? ' · ' + n[k] : '') })));
+  page.appendChild(h('div', { class: 'tabs-wrap' }, tabs));
+  scrollHint(tabs, tabs.querySelector('[aria-current="page"]'));
+  const content = h('div', { class: 'content bib', style: 'margin-top:18px' });
+  const note = statusNote(); if (note) content.appendChild(note);
+  if (cur === 'inicio') inicio(content, n);
+  else if (cur === 'summas') tablaLibros(content, summas(), 'summas');
+  else if (cur === 'tractatus') tablaLibros(content, tractatus(), 'tractatus');
+  else if (cur === 'mundanos') tablaLibros(content, mundanos(), 'mundanos');
+  else if (cur === 'encantamientos') tablaEnc(content);
+  else tablaHech(content);
+  page.appendChild(content);
+}
+
+/* ---------- Inicio */
+function inicio(content, n) {
+  const c = conf(), foto = fotoDe(), master = S.owner === true;
+  const fig = foto ? h('img', { src: foto, alt: 'La biblioteca' }) : h('div', { class: 'bib-sinfoto', text: master ? 'Sin foto: ponla con «Nombre y foto»' : 'Sin foto' });
+  content.appendChild(h('section', { class: 'bib-hero' }, [h('figure', { class: 'bib-foto' }, fig), h('div', { class: 'bib-hero-t' }, [
+    h('h2', { class: 'sh-h', text: nombreDe() }), c.d ? h('p', { class: 'doc-blurb', text: c.d }) : null,
+    master ? h('button', { type: 'button', class: 'btn ghost', onclick: () => openConf() }, 'Nombre y foto') : null].filter(Boolean))]));
+  content.appendChild(R.stats({ items: [
+    { l: 'Summas', v: String(n.summas) },
+    { l: 'Tractatus', v: String(n.tractatus) },
+    { l: 'Textos de laboratorio', v: String(n.hechizos + n.encantamientos), s: n.hechizos + (n.hechizos === 1 ? ' hechizo' : ' hechizos') + ' · ' + n.encantamientos + (n.encantamientos === 1 ? ' encantamiento' : ' encantamientos') },
+    { l: 'Libros mundanos', v: String(n.mundanos) }] }));
+  // the archive's sheet, brought into the web once
+  const hb = hojaBib();
+  if (hb && master && c.importada !== hb.id) content.appendChild(cajaImportar(hb));
+  // tablets, realia and pictorial works, which have no tab of their own
+  const ot = otros();
+  if (ot.length) content.appendChild(h('section', { class: 'eq-sec' }, [h('h3', { class: 'sh-h', text: 'Otros fondos' }),
+    h('ul', { class: 'bib-otros' }, ot.map(x => h('li', null, [canWrite() ? h('button', { type: 'button', class: 'lnk', onclick: () => openLibroEditor(x._id) }, x.n) : h('b', { text: x.n }),
+      ' · ' + (LIBRO_TIPOS.find(t => t[0] === x.tipo) || [0, x.tipo])[1] + (x.tema ? ' de ' + x.tema : '')])))]));
+  if (canWrite()) content.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn', onclick: () => openLibroEditor(null) }, 'Añadir un libro'),
+    h('button', { type: 'button', class: 'btn ghost', onclick: () => openPrecioLibro() }, 'Precio de un libro'),
+    h('button', { type: 'button', class: 'btn ghost', onclick: () => openInvestigacion() }, 'Investigar en la biblioteca'),
+    h('button', { type: 'button', class: 'btn ghost', onclick: () => openGenerarLibros() }, 'Generar libros'),
+    h('button', { type: 'button', class: 'btn ghost', title: 'Los autores de Iberia y sus obras, de «El Tribunal de Iberia»', onclick: () => import('./bibliotecaiberia.js').then(m => m.openLibrosIberia()) }, 'Libros de Iberia')]));
+  content.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', title: 'Las tres hojas de la Biblioteca de «Alianzas» (libros mágicos, textos de laboratorio y libros mundanos), rellenas, en una pestaña nueva', onclick: () => import('./hojasimp.js').then(m => m.imprimirBiblioteca()) }, 'Imprimir la biblioteca')));
+  content.appendChild(h('details', { class: 'lib-con' }, [h('summary', { text: 'Bibliotecas de conocimiento: las que enseñan («Alianzas», pág. 139)' })].concat(CONOCIMIENTO_TXT.map(t => h('p', { class: 'fh', text: t })),
+    [h('p', { class: 'fh', text: 'En la web, quien enseña así (un fantasma, un espíritu, un familiar…) se apunta como un personaje o un PNJ y se estudia con él como «Enseñanza» en el reparto de PX de la estación.' })])));
+}
+
+/* the name and the photo, by the master */
+function openConf() {
+  const c = conf(), d = { n: c.n || nombreDe(), d: c.d || '', file: null, quitar: false };
+  const prev = h('div', { class: 'cro-prev' }), fi = h('input', { type: 'file', accept: 'image/*' }), quitar = h('button', { type: 'button', class: 'lnk' }, 'Quitar la foto');
+  let url = null;
+  const draw = () => {
+    prev.innerHTML = '';
+    if (url) { URL.revokeObjectURL(url); url = null; }
+    const src = d.file ? (url = URL.createObjectURL(d.file)) : d.quitar ? null : fotoDe();
+    if (src) prev.appendChild(h('img', { src: src, alt: '' }));
+    quitar.hidden = !src;
+  };
+  fi.addEventListener('change', () => { const f = fi.files && fi.files[0]; if (f) { d.file = f; d.quitar = false; } fi.value = ''; draw(); });
+  quitar.addEventListener('click', () => { d.file = null; d.quitar = true; draw(); });
+  draw();
+  const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
+  const close = openModal('La biblioteca', [field('Nombre', inp(d.n, v => { d.n = v; }, { maxlength: '80' })),
+    field('Descripción', inp(d.d, v => { d.d = v; }, { maxlength: '200', placeholder: 'Dónde está, cómo es…' })),
+    h('div', { class: 'fld cro-imgf' }, [h('span', { class: 'fl', text: 'Foto' }), prev, h('div', { class: 'cro-imgc' }, [fi, quitar]), h('span', { class: 'fh', text: 'JPG o PNG; se reduce a ' + IMG_MAX + ' píxeles.' })])],
+  [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
+  save.addEventListener('click', async () => {
+    save.disabled = true;
+    try {
+      const out = Object.assign({}, conf(), { n: String(d.n || '').trim(), d: String(d.d || '').trim() });
+      if (d.file) { toast('Subiendo la foto…'); out.img = await subir(d.file); } else if (d.quitar) delete out.img;
+      if (await writeEstado({ biblioteca: out }, 'Biblioteca guardada')) close();
+    } catch (e) { toast('No se ha podido subir la foto.'); }
+    save.disabled = false;
+  });
+}
+async function subir(file) {
+  const small = await shrinkImage(file, IMG_MAX);
+  const up = () => (small ? S.assets.upload(small, { type: 'image/jpeg' }) : S.assets.upload(file));
+  let r;
+  try { r = await up(); } catch (e) { if (e && e.code === 'store_unavailable') r = await up(); else throw e; }
+  SUBIDAS[r.id] = r.url;
+  return { id: r.id };
+}
+
+/* ---------- the tabs of books */
+const COLS_L = {
+  summas: [['Libro', x => x.n], ['Autor', x => x.autor], ['Idioma', x => x.idioma], ['Arte o Habilidad', x => x.tema], ['Nivel', x => String(x.nivel || '')], ['Calidad', x => String(x.calidad || '')], ['Propietario', x => x.prop], ['Agotado por', x => lista(x.agotado)], ['Notas', x => x.nota]],
+  tractatus: [['Libro', x => x.n], ['Autor', x => x.autor], ['Idioma', x => x.idioma], ['Arte o Habilidad', x => x.tema], ['Calidad', x => String(x.calidad || '')], ['Propietario', x => x.prop], ['Agotado por', x => lista(x.agotado)], ['Notas', x => x.nota]],
+  mundanos: [['Libro', x => x.n], ['Tipo', x => x.tipo], ['Autor', x => x.autor], ['Idioma', x => x.idioma], ['Habilidad', x => x.tema], ['Nivel', x => x.tipo === 'Summa' ? String(x.nivel || '') : ''], ['Calidad', x => String(x.calidad || '')], ['Propietario', x => x.prop], ['Agotado por', x => lista(x.agotado)], ['Notas', x => x.nota]]
+};
+const VACIO = { summas: 'No hay summae todavía.', tractatus: 'No hay tractatus todavía.', mundanos: 'No hay libros mundanos todavía.' };
+const NUEVO = { summas: ['Añadir una summa', { tipo: 'Summa' }], tractatus: ['Añadir un tractatus', { tipo: 'Tractatus' }], mundanos: ['Añadir un libro mundano', { tipo: 'Summa', mundano: true }] };
+function tablaLibros(content, L, k) {
+  if (canWrite()) content.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn', onclick: () => openLibroEditor(null, Object.assign({}, NUEVO[k][1])) }, NUEVO[k][0])));
+  if (!L.length) { content.appendChild(h('p', { class: 'note', text: VACIO[k] })); return; }
+  const C = COLS_L[k], ci = n => C.findIndex(c => c[0] === n);
+  const rows = L.map(x => C.map(c => String(c[1](x) == null ? '' : c[1](x))));
+  content.appendChild(R.table({ id: 'bib-' + k, _k: 'bib' + k, cols: C.map(c => c[0]), rows: rows, filters: [ci('Arte o Habilidad'), ci('Habilidad'), ci('Tipo'), ci('Idioma')].filter(i => i >= 0),
+    num: [ci('Nivel'), ci('Calidad')].filter(i => i >= 0), art: k === 'mundanos' ? [] : [ci('Arte o Habilidad')], long: [ci('Notas')], search: true,
+    info: canWrite() ? i => openLibroEditor(L[i]._id) : null }));
+  content.appendChild(h('p', { class: 'fh', text: L.length + (L.length === 1 ? ' libro' : ' libros') + (canWrite() ? '. Pulsa el título para editarlo.' : '.') + (k === 'mundanos' ? '' : ' ' + L.reduce((s, x) => s + libroPts(x), 0) + ' Puntos de Construcción si se cuentan en la ficha de la alianza.') }));
+}
+
+/* ---------- Hechizos: the lab texts of spells */
+function tablaHech(content) {
+  const L = hechizos();
+  if (canWrite()) content.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn', onclick: () => openTextEditor(null) }, 'Añadir un texto de hechizo')));
+  if (!L.length) { content.appendChild(h('p', { class: 'note', text: 'No hay textos de laboratorio de hechizos todavía.' })); return; }
+  const rows = L.map(t => [t.n || '', t.tec || '', t.forma || '', String(t.nivel || ''), t.alc || '', t.dur || '', t.obj || '', t.idioma || '', t.autor || '', t.prop || '', lista(t.agotado), t.ritual ? 'Sí' : '', t.pag || '', t.nota || t.traducido && 'Traducido en ' + t.traducido || '']);
+  content.appendChild(R.table({ id: 'bib-hech', _k: 'bibhech', cols: ['Efecto', 'Técnica', 'Forma', 'Nivel', 'Alcance', 'Duración', 'Objetivo', 'Idioma', 'Autor', 'Propietario', 'Agotado por', 'Ritual', 'Página', 'Notas'],
+    rows: rows, filters: [1, 2, 7, 11], num: [3], art: [1, 2], long: [13], search: true,
+    info: i => { const t = L[i]; if (t.doc && canWrite()) openTextEditor(t.doc); else toast(t.src === 'estacion' ? 'Es un hechizo inventado en una estación: se cambia desde esa estación.' : t.src === 'hoja' ? 'Viene de la hoja de la biblioteca del archivo de la saga.' : 'Solo quien puede editar la saga cambia los textos.'); } }));
+  const niv = L.reduce((s, t) => s + numv(t.nivel), 0);
+  content.appendChild(h('p', { class: 'fh', text: L.length + (L.length === 1 ? ' texto' : ' textos') + ', ' + niv + ' niveles en total. Las estaciones de la web añaden quién agota cada texto, los que se traducen al latín y los hechizos inventados.' }));
+}
+
+/* ---------- Encantamientos: lab texts of enchanted items (textos/{id}, clase 'enc') */
+const ENC_TIPOS = ['Encantamiento Menor', 'Encantamiento Mayor', 'Objeto con Cargas', 'Poción o ungüento', 'Talismán', 'Familiar'];
+function tablaEnc(content) {
+  const L = encantamientos();
+  if (canWrite()) content.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn', onclick: () => openEncEditor(null) }, 'Añadir un encantamiento')));
+  if (!L.length) { content.appendChild(h('p', { class: 'note', text: 'No hay textos de encantamientos todavía.' })); return; }
+  const rows = L.map(t => [t.n || '', t.tipo || '', t.tec || '', t.forma || '', String(t.base || ''), t.alc || '', t.dur || '', t.obj || '', t.extra || '', t.usos || '', String(t.nivel || ''), t.autor || '', t.prop || '', t.nota || '']);
+  content.appendChild(R.table({ id: 'bib-enc', _k: 'bibenc', cols: ['Efecto', 'Tipo', 'Técnica', 'Forma', 'Base', 'Alcance', 'Duración', 'Objetivo', 'Extra', 'Usos al día', 'Nivel', 'Autor', 'Propietario', 'Notas'],
+    rows: rows, filters: [1, 2, 3], num: [4, 10], art: [2, 3], long: [13], search: true, info: canWrite() ? i => openEncEditor(L[i]._id) : null }));
+  content.appendChild(h('p', { class: 'fh', text: L.length + (L.length === 1 ? ' texto' : ' textos') + ' de objetos encantados.' }));
+}
+function openEncEditor(id) {
+  const ex = id ? S.tx[id] : null;
+  const d = Object.assign({ n: '', tipo: 'Encantamiento Menor', tec: '', forma: '', base: '', alc: '', dur: '', obj: '', extra: '', usos: '', nivel: '', autor: '', prop: 'Alianza', nota: '' }, ex || {});
+  const f = (k, l, o) => field(l, inp(d[k] == null ? '' : String(d[k]), v => { d[k] = v; }, o || {}));
+  const body = [f('n', 'Efecto', { placeholder: 'El nombre del objeto o del efecto' }),
+    h('div', { class: 'fld-row tri' }, [f('tipo', 'Tipo', { list: datalist('dl-enc-tipo', ENC_TIPOS), autocomplete: 'off' }),
+      field('Técnica', sel([['', '—']].concat(ARTS_T), d.tec, v => { d.tec = v; })), field('Forma', sel([['', '—']].concat(ARTS_F), d.forma, v => { d.forma = v; }))]),
+    h('div', { class: 'fld-row tri' }, [f('base', 'Base', { type: 'number', inputmode: 'numeric' }), f('nivel', 'Nivel', { type: 'number', inputmode: 'numeric' }), f('usos', 'Usos al día', { placeholder: '1, 24, Ilimitado…' })]),
+    h('div', { class: 'fld-row tri' }, [f('alc', 'Alcance'), f('dur', 'Duración'), f('obj', 'Objetivo')]),
+    f('extra', 'Extra', { placeholder: 'Penetración, control de objeto, efecto ambiental…' }),
+    h('div', { class: 'fld-row' }, [f('autor', 'Autor o escriba'), f('prop', 'Propietario')]), f('nota', 'Notas')];
+  const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
+  const actions = [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')];
+  if (ex) actions.push(confirmButton('Borrar', 'Pulsa otra vez para borrar', async () => { if (await dbWrite(() => S.db.doc('textos/' + id).delete(), 'Texto borrado')) { localDel('tx', id); close(); } }));
+  const close = openModal(ex ? 'Encantamiento' : 'Nuevo encantamiento', body, actions);
+  save.addEventListener('click', async () => {
+    const n = String(d.n || '').trim();
+    if (!n) { toast('Escribe el efecto.'); return; }
+    const out = { clase: 'enc', n: n };
+    ['tipo', 'alc', 'dur', 'obj', 'extra', 'usos', 'autor', 'prop', 'nota', 'hoja'].forEach(k => { const v = String(d[k] == null ? '' : d[k]).trim(); if (v) out[k] = v; });
+    if (artOf(d.tec)) out.tec = artOf(d.tec);
+    if (artOf(d.forma)) out.forma = artOf(d.forma);
+    ['base', 'nivel'].forEach(k => { if (String(d[k] == null ? '' : d[k]).trim() !== '') out[k] = numv(d[k]); });
+    if (ex && ex.creado) out.creado = ex.creado;
+    const ref = ex ? S.db.doc('textos/' + id) : S.db.collection('textos').doc();
+    save.disabled = true;
+    const ok = await dbWrite(() => ref.set(stamp(out, !ex)), 'Encantamiento guardado');
+    save.disabled = false;
+    if (ok) { localPut('tx', ref.id, out); close(); }
+  });
+}
+
+/* ---------- bringing the archive's library sheet into the web */
+const tablaDe = (doc, re) => { const sh = doc.sheets.find(s => re.test(s.title || s.id || '')); return sh ? sh.blocks.find(b => b.t === 'table' && Array.isArray(b.cols)) || null : null; };
+const celda = (b, r, ...ns) => { for (const n of ns) { const i = b.cols.indexOf(n); if (i >= 0) return String(r[i] == null ? '' : r[i]).trim(); } return ''; };
+const entero = v => { const x = parseInt(String(v).replace(/[^\d-]/g, ''), 10); return isFinite(x) ? x : 0; };
+const limpio = o => { Object.keys(o).forEach(k => { if (o[k] === '' || o[k] == null) delete o[k]; }); return o; };
+/* the documents the sheet gives: [[ruta, datos]] */
+function desdeHoja(doc) {
+  const out = [], origen = doc.id;
+  const libro = (b, r, base) => limpio(Object.assign({ n: celda(b, r, 'Libro'), autor: celda(b, r, 'Autor/Escriba'), idioma: celda(b, r, 'Idioma'), tema: artOf(celda(b, r, 'Arte/Habilidad', 'Habilidad')) || celda(b, r, 'Arte/Habilidad', 'Habilidad'),
+    prop: celda(b, r, 'Propietario'), agotado: celda(b, r, 'Agotado por'), nota: celda(b, r, 'Notas'), hoja: origen }, base));
+  const bs = tablaDe(doc, /summa/i), bt = tablaDe(doc, /tractat/i), bm = tablaDe(doc, /mundan/i), be = tablaDe(doc, /encant/i);
+  if (bs) bs.rows.forEach((r, i) => { if (celda(bs, r, 'Libro')) out.push(['libros/' + origen + '-s' + i, libro(bs, r, { tipo: 'Summa', nivel: entero(celda(bs, r, 'Nivel')), calidad: entero(celda(bs, r, 'Calidad')) })]); });
+  if (bt) bt.rows.forEach((r, i) => {
+    if (!celda(bt, r, 'Libro')) return;
+    const cal = celda(bt, r, 'Calidad'), x = libro(bt, r, { tipo: 'Tractatus', calidad: entero(cal) });
+    if (!/\d/.test(cal)) x.nota = [x.nota, 'La hoja no da su calidad.'].filter(Boolean).join(' ');
+    out.push(['libros/' + origen + '-t' + i, x]);
+  });
+  if (bm) bm.rows.forEach((r, i) => {
+    if (!celda(bm, r, 'Libro')) return;
+    const nv = celda(bm, r, 'Nivel'), summa = /\d/.test(nv) && !/tractat/i.test(nv);
+    out.push(['libros/' + origen + '-m' + i, libro(bm, r, summa ? { tipo: 'Summa', nivel: entero(nv), calidad: entero(celda(bm, r, 'Calidad')), mundano: true } : { tipo: 'Tractatus', calidad: entero(celda(bm, r, 'Calidad')), mundano: true })]);
+  });
+  if (be) be.rows.forEach((r, i) => {
+    const n = celda(be, r, 'Efecto');
+    if (!n) return;
+    const x = limpio({ clase: 'enc', n: n, autor: celda(be, r, 'Autor/Escriba'), tipo: celda(be, r, 'Tipo'), tec: artOf(celda(be, r, 'Técnica')) || '', forma: artOf(celda(be, r, 'Forma')) || '',
+      alc: celda(be, r, 'Alcance'), dur: celda(be, r, 'Duración'), obj: celda(be, r, 'Objetivo'), extra: celda(be, r, 'Extra'), usos: celda(be, r, 'Usos/día'), prop: celda(be, r, 'Propietario'), nota: celda(be, r, 'Notas'), hoja: origen });
+    if (/\d/.test(celda(be, r, 'Base'))) x.base = entero(celda(be, r, 'Base'));
+    if (/\d/.test(celda(be, r, 'Nivel'))) x.nivel = entero(celda(be, r, 'Nivel'));
+    out.push(['textos/' + origen + '-e' + i, x]);
+  });
+  // the lab texts of spells: the same rows the web already reads (saga/library.js), each with the id it had
+  hojaRows().forEach((t, i) => out.push(['textos/' + origen + '-h' + i, limpio({ n: t.n, tec: artOf(t.tec) || t.tec, forma: artOf(t.forma) || t.forma, nivel: numv(t.nivel), alc: t.alc, dur: t.dur, obj: t.obj,
+    idioma: t.idioma, autor: t.autor, prop: t.prop, pag: t.pag, agotado: names(t.agotado).join(', '), ritual: t.ritual || '', req: t.req, hoja: t._id })]));
+  return out;
+}
+function cajaImportar(doc) {
+  const ops = desdeHoja(doc);
+  const cuenta = re => ops.filter(([r, x]) => re(r, x)).length;
+  const ns = cuenta((r, x) => r.startsWith('libros/') && x.tipo === 'Summa' && !x.mundano), nt = cuenta((r, x) => r.startsWith('libros/') && x.tipo === 'Tractatus' && !x.mundano),
+    nm = cuenta((r, x) => x.mundano), ne = cuenta((r, x) => x.clase === 'enc'), nh = cuenta((r, x) => r.startsWith('textos/') && x.clase !== 'enc');
+  const btn = h('button', { type: 'button', class: 'btn' }, 'Pasar a esta biblioteca');
+  btn.addEventListener('click', async () => {
+    if (!btn.dataset.ok) { btn.dataset.ok = '1'; btn.textContent = 'Pulsa otra vez para pasar ' + ops.length + ' libros y textos'; return; }
+    btn.disabled = true;
+    const ok = await importar(doc, ops);
+    btn.disabled = false;
+    if (ok) toast('Biblioteca pasada: ' + ops.length + ' libros y textos.');
+  });
+  return h('section', { class: 'eq-sec bib-imp' }, [h('h3', { class: 'sh-h', text: 'Traer «' + doc.title + '»' }),
+    h('p', null, 'El archivo de la saga tiene la hoja «' + doc.title + '». Se puede pasar aquí: ' + ns + ' summas, ' + nt + ' tractatus, ' + nh + ' textos de hechizos, ' + ne + ' encantamientos y ' + nm + ' libros mundanos, con su nombre y su foto. Después se editan desde estas pestañas; la hoja del archivo no cambia.'),
+    h('div', { class: 'actions' }, btn)]);
+}
+// a picture of the archive (a data: URL) as a Blob: the page's rules do not let fetch() read data: URLs
+function dataBlob(src) {
+  const m = /^data:([^;,]+)(;base64)?,(.*)$/.exec(String(src));
+  if (!m) throw new Error('no es una imagen');
+  const raw = m[2] ? atob(m[3]) : decodeURIComponent(m[3]), u = new Uint8Array(raw.length);
+  for (let i = 0; i < raw.length; i++) u[i] = raw.charCodeAt(i);
+  return new Blob([u], { type: m[1] });
+}
+async function importar(doc, ops) {
+  if (S.owner !== true) { toast('Solo el máster puede pasar la biblioteca.'); return false; }
+  for (let i = 0; i < ops.length; i += 200) {
+    const parte = ops.slice(i, i + 200).map(([r, x]) => [r, stamp(Object.assign({}, x), true)]);
+    toast('Pasando la biblioteca… ' + Math.min(ops.length, i + 200) + ' de ' + ops.length);
+    const ok = await dbWrite(() => { const b = S.db.batch(); parte.forEach(([r, x]) => b.set(r, x)); return b.commit(); }, null);
+    if (!ok) return false;
+    parte.forEach(([r, x]) => { const [col, id] = r.split('/'); S[col === 'libros' ? 'li' : 'tx'] = Object.assign({}, S[col === 'libros' ? 'li' : 'tx'], { [id]: x }); });
+    sagaChanged();
+  }
+  // its name, its description and its picture (the sheet's cover), unless the master has already set them
+  const hero = ((doc.sheets[0] || {}).blocks || []).find(b => b.t === 'hero') || {};
+  const out = Object.assign({}, conf(), { importada: doc.id });
+  if (!out.n) out.n = hero.title || doc.title;
+  if (!out.d && hero.sub) out.d = hero.sub;
+  const src = IMG[hero.src || doc.cover];
+  if (!out.img && src) { try { out.img = await subir(dataBlob(src)); } catch (e) { /* without the picture */ } }
+  return writeEstado({ biblioteca: out }, null);
+}
+
+export { viewBiblioteca };

@@ -8,7 +8,7 @@
 import { ARTS_F, fmt, h } from '../base.js';
 import { ABIL_CATS, CAT_OF, CHARS, S, tkey } from './state.js';
 import { dbWrite, field, inp, localPut, openModal, sel, stamp, toast } from './core.js';
-import { auraNow, auraTxt, canWrite, newId, numv, realmMod, saveHurt, sgn } from './rules.js';
+import { auraNow, auraTxt, canWrite, estadoFisico, newId, numv, realmMod, saveHurt, sgn } from './rules.js';
 import { resistencias } from './resistencia.js';
 import { destello } from '../efectos.js';
 import { confianzaDe, FEROCIDAD } from './bestiarioregla.js';
@@ -187,10 +187,14 @@ function pjCriatura(content, pj, id, ayuda) {
       .map(x => h('div', null, [h('span', null, [x.n, x.esp ? h('em', { text: ' (' + x.esp + ')' }) : null].filter(Boolean)), h('span', { class: 'ab-r' }, h('b', { text: String(numv(x.v)) }))]))))))]));
   }
   // combat
-  const cb = [];
+  // the wounds and fatigue take their malus off Initiative, Attack and Defence (not off Damage nor Soak)
+  const est = estadoFisico(pj), cb = [], mal = est.total || 0;
+  const fig = (a, k) => (est.muerto ? '—' : a[k] == null || a[k] === 'n/a' ? 'n/a' : /^[-+−]?\d+$/.test(String(a[k]).trim()) ? sgn(numv(String(a[k]).replace('−', '-')) + (k === 'dan' ? 0 : mal)) : String(a[k]));
   if (c.ataques.length) cb.push(h('div', { class: 'tw' }, h('table', { class: 'mini' }, [h('thead', null, h('tr', null, ['Ataque', 'Ini', 'Atq', 'Def', 'Daño'].map(t => h('th', { scope: 'col', text: t })))),
-    h('tbody', null, c.ataques.map(a => h('tr', null, [h('td', { text: a.n }), ...['ini', 'ata', 'def', 'dan'].map(k => h('td', { class: 'num', text: a[k] == null || a[k] === 'n/a' ? 'n/a' : /^[-+−]?\d+$/.test(String(a[k]).trim()) ? sgn(numv(a[k])) : String(a[k]) }))])))])));
-  cb.push(ledger('sh-com', [{ l: 'Aguante', v: sgn(numv(c.aguante)) }].concat(c.fatiga ? [{ l: 'Fatiga', s: c.fatiga }] : []).concat(c.carga ? [{ l: 'Carga', v: String(c.carga) }] : [])));
+    h('tbody', null, c.ataques.map(a => h('tr', null, [h('td', { text: a.n }), ...['ini', 'ata', 'def', 'dan'].map(k => h('td', { class: 'num' + (mal && k !== 'dan' ? ' neg' : ''), text: fig(a, k) }))])))])));
+  if (est.muerto) cb.push(h('p', { class: 'sh-aside', text: 'Muerto: sus totales ya no cuentan.' }));
+  else if (mal && c.ataques.length) cb.push(h('p', { class: 'sh-aside', text: 'Iniciativa, Ataque y Defensa llevan ya el malus de ' + sgn(mal) + ' por heridas y fatiga.' }));
+  cb.push(ledger('sh-com', [{ l: 'Aguante', v: est.muerto ? '—' : sgn(numv(c.aguante)) }].concat(c.fatiga ? [{ l: 'Fatiga', s: c.fatiga }] : []).concat(c.carga ? [{ l: 'Carga', v: String(c.carga) }] : [])));
   cb.push(h('p', { class: 'sh-aside', text: 'Heridas con Tamaño ' + sgn(tam) + ': ' + heridasTxt(tam) }));
   main.appendChild(sec('sh-com', 's-com', 'Combate', cb));
   const extra = [['Reputaciones', c.reputaciones], ['Equipo', c.equipo], ['Vis', c.vis], ['Apariencia', c.apariencia]].filter(x => String(x[1] || '').trim());
@@ -327,7 +331,7 @@ function openCriatura(id, base, opts) {
     if (!String(d.nombre || '').trim()) { toast('Ponle un nombre.'); return; }
     save.disabled = true;
     const pid = await guardaCriatura(id, d, c, opts);
-    if (pid) { close(); if (!id) location.hash = '#pj--' + pid; } else save.disabled = false;
+    if (pid) { close(); if (!id) location.hash = trasCrear(pid); } else save.disabled = false;
   });
   const close = openModal(id ? 'Editar criatura' : opts.pnj ? 'Nuevo PNJ: ' + (opts.ser === 'animal' ? 'animal' : 'criatura') : opts.ser === 'animal' ? 'Nuevo animal' : 'Nueva criatura', body, [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
   const card = document.querySelector('.modal-card'); if (card) card.classList.add('env-card');
@@ -350,7 +354,16 @@ async function guardaCriatura(id, d, c, opts) {
   const ok = await dbWrite(() => S.db.doc('personajes/' + pid).set(stamp(doc, !orig)), id ? 'Criatura guardada' : opts.pnj ? 'PNJ creado: solo lo ves tú hasta que lo publiques' : 'Criatura creada');
   if (!ok) return null;
   localPut('pj', pid, doc);
+  // a PNJ asked for from a game goes into it, as the editor's do (saga/partidas.js)
+  TRAS[pid] = null;
+  if (!orig && opts.pnj) {
+    const m = await import('./partidas.js'), par = m.partidaDelPnj();
+    if (par && await m.pnjEnPartida(par, pid, doc, true)) TRAS[pid] = '#master--galeria--' + par;
+  }
   return pid;
 }
+/* where to go once a new one is saved: its sheet, or the game it went into */
+const TRAS = {};
+const trasCrear = pid => TRAS[pid] || '#pj--' + pid;
 
-export { criaturasSorted, datosDe, esCriatura, guardaCriatura, heridasTxt, openCriatura, pjCriatura, pjCriaturaPoderes, poderDe, recupera, reservaDe };
+export { criaturasSorted, datosDe, esCriatura, guardaCriatura, heridasTxt, openCriatura, pjCriatura, trasCrear, pjCriaturaPoderes, poderDe, recupera, reservaDe };

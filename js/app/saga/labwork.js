@@ -10,6 +10,7 @@ import { clone, entriesOf, habLevel, labTotal, labTxt, numv } from './rules.js';
 import { datalist, field, inp, localPut, sel, stamp } from './core.js';
 import { cifrasDe, first, hasUsed, ownNotes, tefo, txLabel, txList, txProblems } from './library.js';
 import { hechCat } from '../info.js';
+import { MEZCLA_TXT, artesMenores, barraNiveles, clave, matrizLab, mezclaArtes } from './matrizlab.js';
 
 const LAB_KIND = { 'Laboratorio: aprender de textos': 'aprender', 'Laboratorio: inventar un hechizo': 'inventar', 'Laboratorio: descifrar un texto': 'descifrar', 'Traducir textos de laboratorio': 'traducir' };
 const POR_LATIN = 20; // levels of lab text translated per point of Latin in a season (ArM5 p. 161)
@@ -88,10 +89,11 @@ function labPanel(pjId, pj, base, origId, pre) {
       sum.innerHTML = '';
       const chosen = w.textos.map(id => byId.get(id)).filter(Boolean);
       if (!chosen.length) { sum.appendChild(h('p', { class: 'fh', text: 'Marca los textos de los que aprende esta estación.' })); return; }
-      const t0 = chosen[0];
+      // with the house rule, several Techniques and Forms against the Lab Total of the lowest ones
+      const men = artesMenores(base, chosen), t0 = men || chosen[0];
       const LT = labTotal(pj, base, t0.tec, t0.forma, { ajeno: chosen.some(ajeno), mod: w.mod, rut: rx.bono, horas: rx.horas, pjId: pjId, act: ['Hechizos', 'Textos'] });
       const niv = chosen.reduce((s, t) => s + numv(t.nivel), 0), av = [];
-      if (chosen.some(t => t.tec !== t0.tec || t.forma !== t0.forma)) av.push('En una estación solo se aprenden textos de la misma Técnica y Forma.');
+      if (!mezclaArtes() && chosen.some(t => t.tec !== t0.tec || t.forma !== t0.forma)) av.push('En una estación solo se aprenden textos de la misma Técnica y Forma (salvo con la regla casera «Aprender hechizos de distintas Artes»).');
       if (niv > LT.total) av.push('Los niveles suman ' + niv + ' y el Total de Laboratorio es ' + LT.total + ': no le da para todos.');
       chosen.forEach(t => {
         const p = problems(t);
@@ -99,7 +101,13 @@ function labPanel(pjId, pj, base, origId, pre) {
         if (t.errores) av.push(t.n + ': es una copia con errores deliberados sin corregir; si falla una tirada de Inteligencia + Teoría Mágica contra 12, tira como si hubiera pifiado una experimentación («Laboratorio» → «Textos con errores»).');
         if (known(t)) av.push(t.n + ': ya lo conoce.');
       });
-      sum.appendChild(h('p', { class: 'fh', text: 'Total de Laboratorio de ' + tefo(t0) + ': ' + labTxt(LT) + '. Niveles de esta estación: ' + niv + '.' }));
+      sum.appendChild(h('p', { class: 'fh', text: 'Total de Laboratorio de ' + tefo(t0) + (men ? ', ' + MEZCLA_TXT : '') + ': ' + labTxt(LT) + '. Niveles de esta estación: ' + niv + '.' }));
+      // what each text takes from the Lab Total, one after the other
+      let resto = LT.total;
+      sum.appendChild(barraNiveles(niv, LT.total, 'Niveles aprendidos sobre el Total de Laboratorio de ' + tefo(t0)));
+      sum.appendChild(h('ul', { class: 'lv-lista' }, chosen.map(t => { resto -= numv(t.nivel); return h('li', { class: resto < 0 ? 'mal' : null, text: txLabel(t) + ': −' + numv(t.nivel) + ' → quedan ' + resto }); })));
+      const usado = new Map(); chosen.forEach(t => { const k = clave(t.tec, t.forma); usado.set(k, (usado.get(k) || 0) + numv(t.nivel)); });
+      sum.appendChild(matrizLab(pj, base, pjId, { opts: { ajeno: chosen.some(ajeno), mod: w.mod, rut: rx.bono, horas: rx.horas, act: ['Hechizos', 'Textos'] }, usado: usado, marca: new Set(usado.keys()), titulo: 'Matriz de laboratorio de ' + pj.nombre }));
       sum.appendChild(warnList(av) || okLine('Aprende ' + chosen.map(t => t.n).join(', ') + ': pasa' + (chosen.length > 1 ? 'n' : '') + ' a la ficha y a «Agotado por» al guardar.'));
     };
   }
@@ -154,13 +162,18 @@ function labPanel(pjId, pj, base, origId, pre) {
     upd = () => {
       sum.innerHTML = '';
       const x = cur ? cur.hechizo : w.hechizo, nivel = numv(x.nivel);
-      if (!artOf(x.tec) || !artOf(x.forma) || !nivel) { sum.appendChild(h('p', { class: 'fh', text: 'Elige el hechizo, su Técnica, su Forma y su nivel.' })); return; }
+      // the matrix: pick the Technique and Form in it while the spell is not started
+      const mx = (u) => matrizLab(pj, base, pjId, { opts: { inventar: true, mod: w.mod, rut: rx.bono, horas: rx.horas, act: ['Hechizos'] }, usado: u, marca: artOf(x.tec) && artOf(x.forma) ? new Set([clave(artOf(x.tec), artOf(x.forma))]) : new Set(),
+        titulo: 'Matriz de laboratorio de ' + pj.nombre + (cur ? '' : ' (pulsa una casilla para elegir Técnica y Forma)'), pick: cur ? null : (t, f) => { x.tec = t; x.forma = f; draw(kind); } });
+      if (!artOf(x.tec) || !artOf(x.forma) || !nivel) { sum.appendChild(h('p', { class: 'fh', text: 'Elige el hechizo, su Técnica, su Forma y su nivel.' })); sum.appendChild(mx(new Map())); return; }
       const LT = labTotal(pj, base, x.tec, x.forma, { inventar: true, mod: w.mod, rut: rx.bono, horas: rx.horas, pjId: pjId, act: ['Hechizos'] });
       const pts = Math.max(0, LT.total - nivel), acc = (cur ? cur.acc : 0) + pts, av = [];
       if (LT.total <= nivel) av.push('El Total de Laboratorio (' + LT.total + ') tiene que superar el nivel del hechizo (' + nivel + ').');
       if (spells.has(tkey(x.n))) av.push((x.n || 'Ese hechizo') + ': ya lo conoce.');
       sum.appendChild(h('p', { class: 'fh', text: 'Total de Laboratorio de ' + tefo(x) + ': ' + labTxt(LT) + '. Esta estación suma ' + pts + ' puntos' + (cur ? ' (lleva ' + cur.acc + ')' : '') + ': ' + acc + ' de ' + nivel + '.' }));
       const rest = nivel - acc, more = pts ? Math.ceil(rest / pts) : 0;
+      sum.appendChild(barraNiveles(Math.min(acc, nivel), nivel, 'Puntos del hechizo (' + (cur ? cur.acc + ' antes + ' : '') + pts + ' esta estación)'));
+      sum.appendChild(mx(new Map([[clave(artOf(x.tec), artOf(x.forma)), nivel]])));
       sum.appendChild(warnList(av) || okLine(rest <= 0 ? 'Lo termina esta estación: pasa a la ficha, y su texto, en sus notas cifradas, a la biblioteca.'
         : 'Faltan ' + rest + ' puntos' + (!pts ? '.' : more === 1 ? ': una estación más a este ritmo.' : ': unas ' + more + ' estaciones más a este ritmo.')));
     };
@@ -228,7 +241,7 @@ function labPanel(pjId, pj, base, origId, pre) {
     if (kind === 'aprender') {
       const chosen = w.textos.map(id => byId.get(id)).filter(Boolean);
       if (!chosen.length) return { error: 'Marca al menos un texto del que aprende.' };
-      const t0 = chosen[0], LT = labTotal(pj, base, t0.tec, t0.forma, { ajeno: chosen.some(ajeno), mod: w.mod, rut: rx.bono, horas: rx.horas, pjId: pjId, act: ['Hechizos', 'Textos'] });
+      const t0 = artesMenores(base, chosen) || chosen[0], LT = labTotal(pj, base, t0.tec, t0.forma, { ajeno: chosen.some(ajeno), mod: w.mod, rut: rx.bono, horas: rx.horas, pjId: pjId, act: ['Hechizos', 'Textos'] });
       return { lab: { tipo: kind, textos: chosen.map(t => t._id), hechizos: chosen.map(txLabel), tec: t0.tec, forma: t0.forma, total: LT.total, mod: numv(w.mod) || 0 },
         add: chosen.filter(t => !spells.has(tkey(t.n))).map(spellOf) };
     }

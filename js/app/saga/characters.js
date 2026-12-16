@@ -3,27 +3,30 @@ import { ABBR, artOf, ARTS, ARTS_F, ARTS_T, artVar, DOCS, esc, fmt, h, load, R, 
 import { page } from '../views.js';
 import { zoomImg } from '../blocks.js';
 import { ABIL_CATS, CHAR_DESC, CHARS, S, SEASONS, TIPOS, TIPOS_PL, tkey } from './state.js';
-import { allSeen, dbWrite, field, inp, localPut, monogram, openModal, pjsSorted, sagaCrumbs, sel, stamp, statusNote, sumRep, toast } from './core.js';
+import { botonGaleria } from './galeria.js';
+import { allSeen, confirmButton, dbWrite, field, inp, localPut, monogram, openModal, pjsSorted, sagaCrumbs, sel, stamp, statusNote, sumRep, toast } from './core.js';
 import { edadTxt, abCost, abLvl, academic, artLvl, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, curSeason, entriesOf, estadoFisico, formaActiva, formaBlock, formaButtons, formasOf, HER, isRitual, magnitude, labBonos, labDe, malusOf, manaArt, manaHab, numv, pjCar, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, realmMod, refocusCer, sagaAura, saveHurt, sgn, sname, spellTotal, vdCards, esReserva, TXT_RESERVA } from './rules.js';
 import { vidaDePj } from './alianzahojas.js';
 import { envDe, openRitual } from './envejecimiento.js';
 import { objetivoTxt, pjObjetivos } from './objetivos.js';
 import { openInformidad } from './informidad.js';
 import { filasFicha, openResistencia } from './resistencia.js';
-import { openMagia, tiraLanzamiento } from './magiaasist.js';
+import { MAGIA_SECC, openMagia, openReglaMagia, tiraLanzamiento } from './magiaasist.js';
 import { openHechizoAsist } from './hechizoasist.js';
 import { openPasoAsist } from './pasoasist.js';
 import { openReinos } from './reinosasist.js';
 import { danoDe } from './hechizoregla.js';
 import { ESPECIALES, vozGestosEsp } from './magiaregla.js';
-import { openDano, openFatiga, openRecuperacion } from './combate.js';
+import { nivelHerida, openDano, openFatiga, openRecuperacion } from './combate.js';
 import { criaturasSorted, openCriatura, pjCriatura, pjCriaturaPoderes, poderDe } from './criaturas.js';
+import { pjCriaturaVirtudes, tieneVD } from './criaturavd.js';
+import { pjEfectos } from './efectosmagicos.js';
 import { openNuevo } from './nuevo.js';
 import { viewCreacion } from './criaturaasist.js';
 import { conConfianza, openConfianza, puntosDe } from './confianza.js';
 import { openTiradasPers } from './tiradas.js';
 import { openXpEditor, viewSeasons } from './seasons.js';
-import { exportPj, importButton } from './pjfile.js';
+import { borrarPj, exportPj, importButton } from './pjfile.js';
 import { imprimirHoja } from './hojapdf.js';
 import { viewEquipo } from './equipo.js';
 import { botones as ritBotones } from './rituales.js';
@@ -34,7 +37,7 @@ import { pjLab } from './laboratory.js';
 import { viewAlianza, viewArmeria } from './covenant.js';
 import { viewCronica } from './cronica.js';
 import { viewMaster, viewOpciones } from '../master.js';
-import { viewLibros } from './libros.js';
+import { viewBiblioteca } from './biblioteca.js';
 import { viewCov, viewHb } from './hbview.js';
 import { castCar, castCarTxt } from './homebrew.js';
 import { addSpell, spellCat, spellDiseno, spellInfo, vdInfo } from '../info.js';
@@ -155,12 +158,16 @@ function viewPj(id, tab) {
   const fa = formaActiva(pj);
   if (fa) meta.appendChild(h('span', { class: 'badge-cur forma-on', text: 'En forma de ' + fa.n.toLowerCase() }));
   hi.appendChild(meta);
-  if (pj.concepto) hi.appendChild(h('p', { class: 'doc-blurb', text: pj.concepto }));
-  const acts = [];
+  // the description and, on its right, the personality (narrow screens: one under the other)
+  const persHead = sheetPers(pj);
+  if (pj.concepto || persHead) hi.appendChild(h('div', { class: 'pj-desc' + (persHead ? ' con-pers' : '') }, [pj.concepto ? h('p', { class: 'doc-blurb', text: pj.concepto }) : h('div'), persHead].filter(Boolean)));
+  const acts = [botonGaleria()];
+  // a game in course (saga/partidas.js → saga/estado.enCurso): what the master shows on the screen, in its own window
+  if (S.estado && S.estado.enCurso && S.estado.enCurso.par) acts.push(h('a', { class: 'btn', href: '#presentacion', target: '_blank', rel: 'opener', title: 'La pantalla de la partida «' + (S.estado.enCurso.n || '') + '»: lo que el máster muestra', text: 'Ver la presentación' }));
   if (canWrite()) {
     const has = S.av[id + '--' + ca + '-' + ce];
     if (pj.tipo === 'Criatura') acts.push(h('button', { type: 'button', class: 'btn', onclick: () => openCriatura(id) }, 'Editar criatura'));
-    else acts.push(h('button', { type: 'button', class: 'btn', onclick: () => openXpEditor(id, ca, ce) }, (has ? 'Editar PX de ' : 'Repartir PX de ') + sname(ca, ce)),
+    else acts.push(h('button', { type: 'button', class: 'btn', onclick: () => openXpEditor(id, ca, ce) }, (has ? 'Editar la actividad de ' : 'Elegir actividad de ') + sname(ca, ce)),
       h('a', { class: 'btn ghost', href: '#pj--' + id + '--editar', text: 'Editar ficha' }), ...formaButtons(id, pj));
   }
   // on paper: the Ars Magica character sheet, filled in and still editable, in a new tab ready to print (saga/hojapdf.js).
@@ -168,6 +175,13 @@ function viewPj(id, tab) {
   acts.push(h('button', { type: 'button', class: 'btn ghost', title: 'La hoja de personaje de Ars Magica, rellena con esta ficha y editable, en PDF', onclick: () => imprimirHoja(id) }, 'Imprimir ficha'));
   // a file with the sheet, its seasons and the portrait, to keep or to import into this saga or another one
   acts.push(h('button', { type: 'button', class: 'btn ghost', onclick: () => exportPj(id) }, 'Exportar'));
+  // a PNJ (a creature too) is deleted from its sheet by the master, with its seasons and its portrait (pjfile.js), and the page goes back to PNJ
+  if (pj.pnj && S.owner === true && canWrite()) {
+    const n = entries.length;
+    acts.push(confirmButton('Borrar PNJ', n ? 'Pulsa otra vez: se borra con ' + (n === 1 ? 'su estación' : 'sus ' + n + ' estaciones') : 'Pulsa otra vez para borrarlo', async () => {
+      if (await borrarPj(id)) location.hash = '#pnj';
+    }));
+  }
   hi.appendChild(h('div', { class: 'actions' }, acts));
   // not published yet: only its player and the master see it (a player only receives it if it is theirs: api/lib.php, leer)
   if (pj.publicado === false) {
@@ -185,12 +199,14 @@ function viewPj(id, tab) {
   // the objectives are in Avance (an old link to their tab lands there, on them)
   const aObjetivos = tab === 'objetivos';
   if (aObjetivos) tab = 'avance';
-  const TABS = [['ficha', 'Ficha'], ['poderes', 'Poderes'], ['avance', 'Avance'], ['hechizos', 'Hechizos'], ['laboratorio', 'Laboratorio'], ['virtudes', 'Virtudes y defectos'], ['equipo', 'Equipo'], ['notas', 'Notas']]
+  const TABS = [['ficha', 'Ficha'], ['poderes', 'Poderes'], ['avance', 'Avance'], ['hechizos', 'Hechizos'], ['laboratorio', 'Laboratorio'], ['virtudes', 'Virtudes y defectos'], ['efectos', 'Efectos mágicos'], ['equipo', 'Equipo'], ['varias', 'Reglas varias'], ['notas', 'Notas']]
     .filter(t => t[0] !== 'hechizos' || (pj.hechizos || []).length || /^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '') || tab === 'hechizos')
     .filter(t => t[0] !== 'laboratorio' || /^(Magus|Maga)$/.test(pj.tipo || '') || labDe(id) || tab === 'laboratorio')
     // a creature: its sheet, its powers (with the Might it loses), its equipment and notes
     .filter(t => t[0] !== 'poderes' || pj.tipo === 'Criatura')
-    .filter(t => pj.tipo !== 'Criatura' || ['ficha', 'poderes', 'equipo', 'notas'].includes(t[0]));
+    // its Virtues and Qualities, read from its sheet, when it has any
+    .filter(t => pj.tipo !== 'Criatura' || ['ficha', 'poderes', 'equipo', 'notas'].includes(t[0]) || (t[0] === 'virtudes' && tieneVD(pj.criatura)))
+    .map(t => (t[0] === 'virtudes' && pj.tipo === 'Criatura' ? ['virtudes', 'Virtudes y cualidades'] : t));
   const cur = TABS.some(t => t[0] === tab) ? tab : 'ficha';
   const tabs = h('div', { class: 'tabs', role: 'navigation', 'aria-label': 'Pestañas de ' + pj.nombre }, TABS.map(([k, t]) => h('a', { class: 'tab', href: '#pj--' + id + '--' + k, 'aria-current': k === cur ? 'page' : null, text: t + (k === 'avance' && entries.length ? ' · ' + entries.length : k === 'hechizos' && (pj.hechizos || []).length ? ' · ' + pj.hechizos.length : '') })));
   page.appendChild(h('div', { class: 'tabs-wrap' }, tabs));
@@ -222,6 +238,7 @@ function viewPj(id, tab) {
       // voice and gestures add to every spell; the vis only to the spell it is spent on (spellCasting)
       const cast = spellCasting(id, pj, c, hz, aura, cer, () => drawTabla());
       const drawTabla = () => {
+        const muertoH = estadoFisico(pj).muerto;
         const rows = hz.map((s, i) => {
           const m = ms(s);
           const tot = spellTotal(pj, c, s, aura, cer);
@@ -233,7 +250,7 @@ function viewPj(id, tab) {
             dz.base == null ? '—' : (dz.comp ? sgn(dz.comp) : '0') + (dz.compTxt ? ' (' + dz.compTxt + ')' : ''),
             dz.mags != null ? String(dz.mags) : '—',
             nv + (dz.nivel != null && nv && Number(nv) !== dz.nivel ? ' (la suma da ' + dz.nivel + ')' : !nv && dz.nivel != null ? String(dz.nivel) : ''),
-            tot == null ? '' : String(tot + cast.extra(i)), [s.nota || '', slow, espTxt(s)].filter(Boolean).join(' · ')];
+            tot == null ? '' : muertoH ? '—' : String(tot + cast.extra(i)), [s.nota || '', slow, espTxt(s)].filter(Boolean).join(' · ')];
           if (anyM) r.splice(10, 0, m ? String(m) : '');
           return r;
         });
@@ -251,6 +268,10 @@ function viewPj(id, tab) {
       canWrite() ? h('button', { type: 'button', class: 'btn', onclick: () => abreGenerador(id, pj, c) }, 'Diseñar un hechizo') : null,
       h('a', { class: 'btn ghost', href: '#guias-hechizos', text: 'Guías de hechizos' }),
       canWrite() ? h('a', { class: 'btn ghost', href: '#pj--' + id + '--editar', text: 'Añadir o cambiar hechizos' }) : null]));
+  } else if (cur === 'efectos') {
+    pjEfectos(content, pj, id);
+  } else if (cur === 'virtudes' && pj.tipo === 'Criatura') {
+    pjCriaturaVirtudes(content, pj);
   } else if (cur === 'virtudes') {
     const pts = l => l.reduce((s, x) => s + (x.valor === 'Mayor' ? 3 : x.valor === 'Menor' ? 1 : 0), 0);
     const V = pj.virtudes || [], D = pj.defectos || [];
@@ -268,14 +289,16 @@ function viewPj(id, tab) {
       content.appendChild(h('h3', { text: 'Del ' + fa.n.toLowerCase() + ', mientras está transformado' }));
       content.appendChild(vdCards((fa.virtudes || []).concat(fa.defectos || []), x => (fa.defectos || []).includes(x) ? 'defecto' : 'virtud', pj.genero));
     }
+  } else if (cur === 'varias') {
+    content.appendChild(sheetReglas(pj, c, id));
   } else if (cur === 'equipo') {
     // what they carry: weapons, shield, armour, clothing, backpack and purse (saga/equipo.js)
     // a creature: its own Abilities (by level, in its sheet) count for the weapons it carries; what its sheet says it carries, above
     if (pj.tipo === 'Criatura') {
       const k = pj.criatura || {};
       if (String(k.equipo || '').trim()) content.appendChild(h('p', { class: 'note', text: 'De su ficha: ' + String(k.equipo).trim() }));
-      viewEquipo(content, Object.assign({}, pj, { hab: (k.habilidades || []).filter(x => x && x.n).map(x => ({ n: x.n, esp: x.esp || '', base: abCost(numv(x.v)) })) }), id, { editVis: () => openVisPj(id) });
-    } else viewEquipo(content, pj, id, { editVis: () => openVisPj(id) });
+      viewEquipo(content, Object.assign({}, pj, { hab: (k.habilidades || []).filter(x => x && x.n).map(x => ({ n: x.n, esp: x.esp || '', base: abCost(numv(x.v)) })) }), id, { editVis: () => openVisPj(id), hurt: sheetHurt });
+    } else viewEquipo(content, pj, id, { editVis: () => openVisPj(id), hurt: sheetHurt });
   } else {
     if (pj.notas) String(pj.notas).split(/\n+/).forEach(p => content.appendChild(h('p', { text: p })));
     else content.appendChild(h('p', { class: 'note', text: 'Sin notas.' }));
@@ -297,8 +320,7 @@ function pjFicha(content, pj, c, id) {
   rail.appendChild(sheetHurt(pj, id));
   const efs = panelEfectos(pj, id);
   if (efs) rail.appendChild(efs);
-  const pers = sheetPers(pj);
-  if (pers) rail.appendChild(pers);
+  // the personality is in the header, beside the description (viewPj)
   if (String(pj.cicatrices || '').trim()) rail.appendChild(h('section', { class: 'sh-sec s-cic', 'aria-label': 'Cicatrices del Crepúsculo' }, [shHead('sh-cic', 'Cicatrices del Crepúsculo'), h('p', { text: String(pj.cicatrices).trim() })]));
   rail.appendChild(sheetVd(pj, id));
   if (fa) main.appendChild(formaBlock(pj, c, fa));
@@ -333,16 +355,25 @@ function sheetState(pj, c, id) {
   const sec = h('section', { class: 'sh-sec s-est', 'aria-label': 'Confianza, informidad y experiencia' });
   sec.appendChild(ledger('sh-est', [
     { l: 'Confianza', n: conConfianza(pj) ? puntosDe(pj) + (puntosDe(pj) === 1 ? ' Punto' : ' Puntos') : '', v: String(numv(pj.confianza)) },
-    { l: 'Informidad', n: fmt(c.inf) + ' puntos', v: String(abLvl(c.inf)) },
-    { l: 'Experiencia anotada', v: fmt(c.total), u: 'px' }].concat(filasFicha(pj, c))));
-  if (id) sec.appendChild(h('button', { type: 'button', class: 'lnk', onclick: () => openTiradasPers(id) }, 'Tiradas de personalidad y reputación'));
-  if (id && conConfianza(pj)) sec.appendChild(h('button', { type: 'button', class: 'lnk', onclick: () => openConfianza(id) }, 'Puntos de Confianza'));
-  if (id) sec.appendChild(h('button', { type: 'button', class: 'lnk', onclick: () => openInformidad(id) }, 'Exposición mística e Informidad'));
-  if (id) sec.appendChild(h('button', { type: 'button', class: 'lnk', onclick: () => openResistencia(id) }, 'Resistencia Mágica y Penetración'));
-  if (id && (/^(Magus|Maga)$/.test(pj.tipo || '') || Object.keys(c.arts || {}).some(a => c.arts[a] > 0))) sec.append(h('button', { type: 'button', class: 'lnk', onclick: () => openMagia(id) }, 'Magia Hermética: Crepúsculo, Certamen, Concentración…'), h('button', { type: 'button', class: 'lnk', onclick: () => openHechizoAsist(id) }, 'Asistente de hechizos: variantes, tamaño, sentidos y duraciones'), h('button', { type: 'button', class: 'lnk', onclick: () => openPasoAsist(id) }, 'Libros y enseñanza: escribir una summa, enseñar a varios'), h('button', { type: 'button', class: 'lnk', onclick: () => openReinos(id) }, 'Reinos: regiones, Fe Verdadera y fuentes de vis'));
+    { l: 'Informidad', n: fmt(c.inf) + ' puntos', v: String(abLvl(c.inf)) }].concat(filasFicha(pj, c))));   // the experience written down is in Avance
   return sec;
 }
-function sheetHurt(pj, id) {
+/* the «Reglas varias» tab: the rules windows that work out of this character's sheet, in sections; Hermetic magic, rule by rule */
+function sheetReglas(pj, c, id) {
+  const magia = /^(Magus|Maga)$/.test(pj.tipo || '') || Object.keys(c.arts || {}).some(a => c.arts[a] > 0);
+  const SECC = [
+    ['El personaje', [['Tiradas de personalidad y reputación', () => openTiradasPers(id)], conConfianza(pj) ? ['Puntos de Confianza', () => openConfianza(id)] : null]],
+    ['Lo sobrenatural', [['Exposición mística e Informidad', () => openInformidad(id)], ['Resistencia Mágica y Penetración', () => openResistencia(id)],
+      magia ? ['Reinos: regiones, Fe Verdadera y fuentes de vis', () => openReinos(id)] : null]]
+  ].concat(magia ? MAGIA_SECC.map(([t, L]) => ['Magia Hermética · ' + t, L.map(([k, n]) => [n, () => openReglaMagia(id, k)])]) : [])
+    .concat(magia ? [['Hechizos y libros', [['Asistente de hechizos: variantes, tamaño, sentidos y duraciones', () => openHechizoAsist(id)], ['Libros y enseñanza: escribir una summa, enseñar a varios', () => openPasoAsist(id)],
+      ['Magia Hermética: todas las reglas en una ventana', () => openMagia(id)]]]] : []);
+  return h('section', { class: 'sh-reglas', 'aria-label': 'Reglas varias' }, [h('p', { class: 'fh', text: 'Las ventanas de reglas que se calculan con la ficha de ' + pj.nombre + '.' })]
+    .concat(SECC.map(([t, L]) => h('div', { class: 'reglas-sec' }, [h('h3', { class: 'reglas-h', text: t }),
+      h('ul', { class: 'reglas-l' }, L.filter(Boolean).map(([n, f]) => h('li', null, h('button', { type: 'button', class: 'reglas-b', onclick: id ? f : null, disabled: id ? null : true }, n))))]))));
+}
+/* o.soak (the Equipo tab): a box for the damage received, whose excess over the Soak becomes the wound */
+function sheetHurt(pj, id, o) {
   const fa = formaActiva(pj), tam = fa ? numv(fa.tam) : tamEf(pj), r = Math.max(1, 5 + tam);
   const can = canWrite() && !!id;
   let e = estadoFisico(pj);
@@ -357,6 +388,32 @@ function sheetHurt(pj, id) {
       h('small', { text: e.total ? [e.her ? 'heridas ' + sgn(e.her) : '', e.fat ? 'fatiga ' + sgn(e.fat) : ''].filter(Boolean).join(', ') + '; no se aplica a la absorción' : 'Sin heridas ni cansancio que resten' })]));
   };
   paint();
+  const ins = {};
+  // the damage received: minus the Soak, by ranges of 5 + Size (Tabla de Daño), it adds the wound it makes
+  if (can && o && o.soak != null) {
+    const soak = numv(o.soak);
+    const dIn = h('input', { type: 'number', min: '0', step: '1', inputmode: 'numeric', class: 'her-in', id: 'her-dano-' + id, placeholder: '0' });
+    const dOut = h('p', { class: 'fh her-dano-r', 'aria-live': 'polite', text: 'Se le resta la Absorción (' + sgn(soak) + '); cada ' + r + ' puntos de más, la herida es un nivel más grave.' });
+    const aplicar = () => {
+      if (dIn.value === '') { dIn.focus(); return; }
+      const dn = Math.round(numv(dIn.value)), ex = dn - soak, k = nivelHerida(ex, tam);
+      if (!k) { dOut.textContent = 'Daño ' + dn + ' contra Absorción ' + soak + ': no la supera, sin herida.'; return; }
+      const hw = {};
+      HER.forEach(([kk]) => { hw[kk] = Math.max(0, Math.round(numv(ins[kk] ? ins[kk].value : e.n(kk)))); });
+      hw[k] += 1;
+      const nom = (HER.find(x => x[0] === k) || [])[1];
+      dOut.textContent = 'Daño ' + dn + ' − Absorción ' + soak + ' = ' + ex + ': herida ' + nom.toLowerCase() + ' anotada.';
+      dIn.value = '';
+      if (ins[k]) ins[k].value = String(hw[k]);
+      e = estadoFisico(Object.assign({}, S.pj[id] || pj, { heridas: hw }));
+      paint();
+      saveHurt(id, { heridas: hw });
+      toast((pj.nombre || 'Personaje') + ': herida ' + nom.toLowerCase() + '.');
+    };
+    dIn.addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); aplicar(); } });
+    sec.appendChild(h('div', { class: 'her-dano' }, [h('label', { for: 'her-dano-' + id, text: 'Daño recibido' }),
+      h('div', { class: 'her-dano-in' }, [dIn, h('button', { type: 'button', class: 'btn', onclick: aplicar }, 'Aplicar herida')]), dOut]));
+  }
   // wounds: one count per range
   const span = (a, b) => b == null ? a + '+' : a === b ? String(a) : a + '–' + b;
   const rng = [span(1, r), span(r + 1, 2 * r), span(2 * r + 1, 3 * r), span(3 * r + 1, 4 * r), span(4 * r + 1)];
@@ -366,7 +423,6 @@ function sheetHurt(pj, id) {
   const colF = h('div', { class: 'her-col' }, [h('h4', { class: 'sh-rub', text: 'Fatiga' })]);
   grid.appendChild(colW); grid.appendChild(colF);
   const ul = h('ul', { class: 'sh-ledger her-list fx' });
-  const ins = {};
   HER.forEach(([k, n, pen], i) => {
     const inp = h('input', { type: 'number', min: '0', step: '1', inputmode: 'numeric', class: 'her-in', value: String(e.n(k)), 'aria-label': 'Heridas: ' + n.toLowerCase(), disabled: can ? null : true });
     ins[k] = inp;
@@ -535,7 +591,8 @@ function spellCasting(id, pj, c, hz, aura, cer, onChange) {
     if (x) {
       const nombre = '«' + (x.n || 'Sin nombre') + '»', tot = spellTotal(pj, c, x, aura, cer), lv = Number(x.nivel);
       if (v.bonus) parts.push('vis +' + v.bonus + ' (' + gastados + ')');
-      if (tot != null) {
+      if (tot != null && estadoFisico(pj).muerto) txt = nombre + ': lanzamiento —. Está muerto.';
+      else if (tot != null) {
         const t = tot + extra(Number(ESP.hz));
         txt = nombre + ': lanzamiento ' + t + (x.nivel !== '' && x.nivel != null && isFinite(lv) ? ' contra nivel ' + lv + ' (margen ' + sgn(t - lv) + ')' : '') + (parts.length ? ', con ' + parts.join(' + ') : '') + '.';
       } else txt = nombre + ' no tiene Técnica y Forma: edítalo para calcularlo.';
@@ -572,6 +629,7 @@ function spellCasting(id, pj, c, hz, aura, cer, onChange) {
     const xr = reqSel.value ? Object.assign({}, x, { req: (Array.isArray(x.req) ? x.req : []).concat([reqSel.value]) }) : x;
     const tot = spellTotal(pj, c, xr, aura, cer);
     if (tot == null) { lanzado.replaceChildren(h('p', { class: 'note', text: 'El hechizo no tiene Técnica y Forma.' })); return; }
+    if (estadoFisico(pj).muerto) { lanzado.replaceChildren(h('p', { class: 'note', text: 'Está muerto: no puede lanzar.' })); return; }
     lanzado.replaceChildren(tiraLanzamiento({ pj: pj, id: id, c: c, x: x, punt: tot + extra(Number(ESP.hz)) + (talSel && talSel.value !== '' ? numv(sint[Number(talSel.value)] && sint[Number(talSel.value)].b) : 0), ritual: isRitual(x), calma: calma.checked, vis: cuenta().n, regioExtrana: regioX.checked, visInfernal: visInf.checked }));
     const dn = danoDe(x.desc, x.nota, (spellCat(x) || {}).desc);
     if (dn != null) {
@@ -713,7 +771,7 @@ function sheetArts(pj, c, id) {
     ARTS_F.forEach((f, i) => tb.appendChild(h('tr', null, [artTh(f, 'row', 'mx-f')].concat(vals[i].map((v, j) => {
       const k = max > min ? (v - min) / (max - min) : 0;
       const expr = parts(ARTS_T[j], f), pt = postTxt(ARTS_T[j], f);
-      const td = h('td', { class: lab ? null : 'mx-go', style: '--k:' + Math.round(4 + k * 24) + '%', title: (esp ? '(' + expr + ') ÷ ' + (ESP.fat ? 2 : 5) : expr) + (pt ? ' + ' + pt : '') + ' = ' + decs(v) + (lab ? '' : '. Pulsa para ver qué efectos llegan.'), text: decs(v) });
+      const td = h('td', { class: lab ? null : 'mx-go', style: '--k:' + (est.muerto ? 4 : Math.round(4 + k * 24)) + '%', title: est.muerto ? 'Muerto' : (esp ? '(' + expr + ') ÷ ' + (ESP.fat ? 2 : 5) : expr) + (pt ? ' + ' + pt : '') + ' = ' + decs(v) + (lab ? '' : '. Pulsa para ver qué efectos llegan.'), text: est.muerto ? '—' : decs(v) });
       if (!lab) td.addEventListener('click', () => guiaDeCasilla(ARTS_T[j], f, v, esp, pj, c, id));
       return td;
     })))));
@@ -808,7 +866,7 @@ function sheetAbil(c, id, pj, fa) {
       + ': nivel + característica' + (e.total ? ' + malus' : '') + ', sin el dado.' + (e.fuera ? ' ' + e.fuera + '.' : '')
       + (anySob ? ' Las sobrenaturales suman además el aura según su reino (' + (an.escena && an.lugar ? an.lugar + ', ' : '') + 'aura ' + auraTxt(an.tipo, an.nivel) + ').' : '')
       + ' Pulsa ' + CAR_INI[habCar] + ' otra vez para ver solo los niveles.';
-    block.replaceChildren(abilBlock(c, habCar ? cv + e.total : null, sob, espCtl(id), x => botonInfo(x, ctxHab)));
+    block.replaceChildren(abilBlock(c, habCar ? cv + e.total : null, sob, espCtl(id), x => botonInfo(x, ctxHab), e.muerto));
     bar.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.car === habCar)));
   };
   CHARS.forEach(n => bar.appendChild(h('button', { type: 'button', class: 'hab-car', 'data-car': n, title: n + ' ' + sgn(numv(car[n])), 'aria-label': 'Sumar ' + n + ' (' + sgn(numv(car[n])) + ')',
@@ -897,7 +955,7 @@ function vdTabla(pj, id, l, col) {
   return h('div', { class: 'tw' }, h('table', { class: 'grid vd-tabla' }, [h('thead', null, h('tr', null, ['Nombre', 'Tipo', 'Valor', 'Nota'].concat(can ? [''] : []).map(t => h('th', { scope: 'col', text: t })))), tb]));
 }
 
-function abilBlock(c, mod, sob, ctl, info) {
+function abilBlock(c, mod, sob, ctl, info, muerto) {
   const groups = {};
   c.hab.forEach(x => { if (habLv(c, x) >= 1) (groups[x.cat || 'Otras'] = groups[x.cat || 'Otras'] || []).push(x); });
   const order = ABIL_CATS.filter(g => groups[g]).concat(Object.keys(groups).filter(g => !ABIL_CATS.includes(g)));
@@ -907,11 +965,12 @@ function abilBlock(c, mod, sob, ctl, info) {
     const tags = [b ? 'Maña ' + sgn(b) : '', x.af ? 'Afinidad' : '', so ? REINO_POW_TXT[so.reino] + (mod == null ? '' : ' · aura ' + sgn(so.aura)) : ''].filter(Boolean);
     return h('div', { 'data-base': String(L), title: fmt(x.xp) + ' px · faltan ' + fmt(need) + ' para el nivel ' + (L + 1) + (b ? ' · ' + L + ' + ' + b + ' de Maña' : '') + (so ? ' · reino ' + REINO_POW_TXT[so.reino] + ': el aura le da ' + sgn(so.aura) : '') }, [
       h('span', null, [h('span', { html: esc(x.n) + (x.esp ? ' <em>(' + esc(x.esp) + ')</em>' : '') + tags.map(t => ' <small class="vtag">' + esc(t) + '</small>').join('') }), ctl ? ctl(x) : null, info ? info(x) : null]),
-      h('span', { class: 'ab-r' }, [h('small', { text: roll == null ? fmt(x.xp) + ' px' : 'nivel ' + lv }), h('b', { class: roll != null && roll < 0 ? 'neg' : null, text: roll == null ? String(lv) : sgn(roll) })])]);
+      h('span', { class: 'ab-r' }, [h('small', { text: roll == null ? fmt(x.xp) + ' px' : 'nivel ' + lv }), h('b', { class: roll != null && roll < 0 && !muerto ? 'neg' : null, text: roll == null ? String(lv) : muerto ? '—' : sgn(roll) })])]);
   })))));
 }
 function pjAvance(content, id, entries, c) {
-  const total = entries.reduce((s, e) => s + sumRep(e.reparto), 0);
+  // the experience written down in its seasons (calc: the Informidad points are not experience)
+  const total = c ? c.total : entries.reduce((s, e) => s + sumRep(e.reparto), 0);
   // what the winter's ageing roll takes from this character (saga/envejecimiento.js): the living conditions of its group in the
   // covenant (and, for a magus, half the Health of his laboratory) and the longevity ritual, with the familiar's bronze cord
   const pj = S.pj[id] || {}, vida = vidaDePj(Object.assign({ _id: id }, pj)), rit = envDe(pj).rit, ritMod = rit ? numv(rit.mod) : 0;
@@ -919,7 +978,7 @@ function pjAvance(content, id, entries, c) {
   const sg = n => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n);
   content.appendChild(R.stats({ items: [
     { l: 'Estaciones registradas', v: String(entries.length), s: entries.length ? sname(entries[0].anio, entries[0].est) + ' – ' + sname(entries[entries.length - 1].anio, entries[entries.length - 1].est) : '' },
-    { l: 'Experiencia anotada', v: fmt(total), s: 'px' },
+    { l: 'Experiencia anotada', v: fmt(total), s: 'px en total' },
     { l: 'Condiciones de vida', v: vida ? sg(vida.mod) : '—', s: vida ? vida.grupo + (vida.lab ? ': ' + sg(vida.base) + ' de la alianza y ' + sg(vida.lab) + ' de la Salubridad del laboratorio' : ', de la hoja de Finanzas de la alianza') + '; se resta al envejecer' : 'Falta la hoja de Finanzas de la alianza' },
     { l: 'Ritual de longevidad', v: rit ? '−' + ritMod : 'No', s: rit ? 'a las tiradas de envejecimiento' + (bronce ? '; el lazo de bronce del familiar resta ' + bronce + ' más' : '') : bronce ? 'el lazo de bronce del familiar resta ' + bronce + ' al envejecer' : 'No tiene ritual de longevidad' }] }));
   // the ritual is set here, for anyone (saga/envejecimiento.js)
@@ -928,7 +987,7 @@ function pjAvance(content, id, entries, c) {
     const [ca, ce] = curSeason();
     const oa = h('input', { type: 'number', value: String(ca), min: '1000', max: '1500', inputmode: 'numeric', 'aria-label': 'Año' });
     const oe = h('select', { 'aria-label': 'Estación' }, SEASONS.map((s, i) => h('option', { value: i + 1, selected: i + 1 === ce ? true : null }, s)));
-    content.appendChild(h('div', { class: 'actions fx' }, [h('button', { type: 'button', class: 'btn', onclick: () => openXpEditor(id, ca, ce) }, 'Repartir PX de ' + sname(ca, ce)),
+    content.appendChild(h('div', { class: 'actions fx' }, [h('button', { type: 'button', class: 'btn', onclick: () => openXpEditor(id, ca, ce) }, 'Elegir actividad de ' + sname(ca, ce)),
       h('span', { class: 'other-season' }, [h('span', { class: 'fh', text: 'u otra estación:' }), oe, oa,
         h('button', { type: 'button', class: 'btn ghost', onclick: () => openXpEditor(id, parseInt(oa.value, 10) || ca, Number(oe.value)) }, 'Abrir')])]));
   }
@@ -982,8 +1041,8 @@ function sagaRoute(raw) {
   if (raw === 'estaciones' || raw.startsWith('estaciones--')) { viewSeasons(raw.split('--')[1]); return true; }
   if (raw === 'personajes') { viewCharacters(); return true; }
   if (raw === 'armeria') { viewArmeria(); return true; }
-  if (raw === 'libros') { viewLibros(); return true; }
-  if (raw === 'cronica') { viewCronica(); return true; }
+  if (raw === 'libros' || raw.startsWith('libros--')) { viewBiblioteca(raw.split('--')[1]); return true; }
+  if (raw === 'cronica' || raw.startsWith('cronica--')) { viewCronica(raw.slice(9)); return true; }
   if (raw.startsWith('alianza--')) { const p = raw.split('--'); viewAlianza(p[1], p[2]); return true; }
   if (raw === 'opciones' || raw.startsWith('opciones--')) { viewOpciones(raw.split('--')[1]); return true; }
   // the old tabs of the master's screen moved to the options

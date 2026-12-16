@@ -15,6 +15,8 @@ import { contabilidad, writeEstado } from './seasons.js';
 import { pendientes } from './envejecimiento.js';
 import { propuestasPnj } from './agencia.js';
 import { propuestasInf } from './informidad.js';
+import { aventurasDe } from './escenas.js';
+import { conexionesPendientes } from './actividades.js';
 
 const r2 = x => Math.round(x * 100) / 100;
 const CAT_GASTO = { 'Armas y armaduras': 'Armas y armaduras', 'Consumibles': 'Consumibles', 'Edificios': 'Edificios', 'Laboratorios': 'Laboratorios', 'Materiales de escritura': 'Materiales de escritura', 'Provisiones': 'Provisiones', 'Salarios': 'Salarios' };
@@ -60,7 +62,9 @@ function propuestas(na, ne) {
 function pendientesDe(a, e) {
   const k = '--' + a + '-' + e, out = [];
   const sinReparto = pjsSorted(false).filter(p => !S.av[p._id + k]);
-  if (sinReparto.length) out.push({ txt: 'Sin reparto de experiencia en esta estación', pjs: sinReparto });
+  if (sinReparto.length) out.push({ txt: 'Sin actividad elegida en esta estación', pjs: sinReparto });
+  const conAventura = sinReparto.filter(p => aventurasDe(p, a, e).length);
+  if (conAventura.length) out.push({ txt: 'De ellos, con una aventura que elegir', pjs: conAventura });
   if (e === 4) {
     const env = pendientes(a);
     if (env.length) out.push({ txt: 'Sin tirada de envejecimiento de este invierno', pjs: env });
@@ -71,6 +75,8 @@ function pendientesDe(a, e) {
 /* the window of «Pasar a …»: the pending and the proposed movements, with a tick each */
 function openPasar(a, e) {
   const [na, ne] = snext(a, e), prop = propuestas(na, ne), pend = pendientesDe(a, e), pnj = (S.owner === true ? propuestasPnj(a, e) : []).concat(propuestasInf(a, e));
+  // the Arcane Connections fixed this season go into the armoury when it ends (actividades.js)
+  conexionesPendientes(a, e).forEach(c => pnj.push({ tag: 'Armería', txt: c.txt, run: async () => { const doc = stamp(c.doc, true); if (!(await dbWrite(() => S.db.doc('armeria/' + c.id).set(doc), null))) return false; localPut('arm', c.id, doc); return true; } }));
   const body = [];
   if (pend.length) {
     body.push(h('p', { class: 'note warn', text: 'Queda esto por hacer en ' + sname(a, e) + ' (puedes pasar igualmente):' }));

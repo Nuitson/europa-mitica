@@ -17,11 +17,15 @@ import { DIVINO, DIVINO_LIBRO, DIVINO_SECS } from './bestiariodivino.js';
 import { INFERNAL, INFERNAL_LIBRO, INFERNAL_SECS } from './bestiarioinfernal.js';
 import { CULTOS, CULTOS_LIBRO, CULTOS_SECS, MAGOS, MAGOS_SECS } from './bestiariocultos.js';
 import { IBERIA, IBERIA_LIBRO, IBERIA_SECS, IBERIA_MAGOS } from './bestiarioiberia.js';
+import { PROVENZA, PROVENZA_LIBRO, PROVENZA_SECS } from './bestiarioprovenza.js';
 import { CASTAS, CASTAS_CRI_SECS, CASTAS_LIBRO, CASTAS_MAGOS, CASTAS_SECS } from './bestiariocastas.js';
 import { TYTALUS, TYTALUS_CRI_SECS } from './bestiariotytalus.js';
 import { EXMISC, EXMISC_CRI_SECS } from './bestiarioexmiscellanea.js';
 import { HABITAT, HABITATS } from './bestiariohabitat.js';
 import { aBorrador } from './plantillas.js';
+import { equipoDeLibro } from './equipo.js';
+import { partes, vdDeCualidades } from './criaturavd.js';
+import { elegirPartida, pnjEnPartida } from './partidas.js';
 import { TRIBUNALES } from '../tribunales.js';
 
 const nota = t => h('p', { class: 'fh', text: t });
@@ -40,7 +44,7 @@ const costeTxt = c => { const t = String(c == null ? '' : c).trim(), n = numv(t)
 const POD_NOM = { magica: 'Mágico', feerica: 'Feérico', divina: 'Divino', infernal: 'Infernal' };
 const poderTxt = e => (e.c.poder ? 'Poder ' + POD_NOM[e.reino] + ' ' + e.c.poder + (e.c.forma ? ' (' + e.c.forma + ')' : '') : 'Sin Poder ' + POD_NOM[e.reino]);
 /* the books of «Reinos de Poder» whose sheets are in the Bestiary */
-const LIBRO_DE = e => (e.id.startsWith('rpf-') ? '«Reinos de Poder: Feérico»' : e.id.startsWith('rpd-') ? '«Realms of Power: The Divine»' : e.id.startsWith('rpi-') ? '«Realms of Power: The Infernal»' : e.id.startsWith('hmc-') ? '«Casas de Hermes: Cultos Mistéricos»' : e.id.startsWith('htl-') ? '«Casas de Hermes: Castas»' : e.id.startsWith('tdi-') ? '«El Tribunal de Iberia: Finis Terrae»' : '«Reinos de Poder: La Magia»');
+const LIBRO_DE = e => (e.id.startsWith('rpf-') ? '«Reinos de Poder: Feérico»' : e.id.startsWith('rpd-') ? '«Realms of Power: The Divine»' : e.id.startsWith('rpi-') ? '«Realms of Power: The Infernal»' : e.id.startsWith('hmc-') ? '«Casas de Hermes: Cultos Mistéricos»' : e.id.startsWith('htl-') ? '«Casas de Hermes: Castas»' : e.id.startsWith('tdi-') ? '«El Tribunal de Iberia: Finis Terrae»' : e.id.startsWith('ff-') ? '«Faith & Flame: The Provençal Tribunal»' : '«Reinos de Poder: La Magia»');
 const carTxt = (car, animal) => CHARS.map(k => (k === 'Inteligencia' ? (animal ? 'Ast' : 'Int') : ABR[k]) + ' ' + sgn(numv((car || {})[k]))).join(', ');
 const ataqueTxt = a => a.n + ': Ini ' + dato(a.ini) + ', Ataq ' + dato(a.ata) + ', Def ' + dato(a.def) + ', Daño ' + dato(a.dan);
 
@@ -50,10 +54,40 @@ function deSaga(id) {
   const p = S.pj[id];
   return { id: 'saga-' + id, nombre: p.nombre, concepto: p.concepto || '', tam: numv(p.tam), car: copia(p.car || {}), c: copia(p.criatura || {}), saga: true };
 }
+/* a book's person (no Might, no Form, not an animal, with «Virtudes y Defectos:»): a character like the templates', not a creature,
+   so its Virtues and Flaws, Abilities and equipment are the sheet's own and not text */
+const esPersona = e => !numv(e.c.poder) && !e.c.forma && !e.c.animal && /^\s*Virtudes y Defectos:/i.test(e.c.cualidades || '');
+const rasgosDe = t => partes(t, ',;').map(x => /^(.+?)\s*([+\-−–]\s*\d+)$/.exec(x)).filter(Boolean).map(m => ({ n: m[1].trim(), v: numv(m[2].replace(/[−–]/, '-').replace(/\s/g, '')) }));
+const repsDe = t => (/^\s*ningun[oa]s?\.?\s*$/i.test(t || '') ? [] : partes(t, ',;').map(x => /^(.+?)\s+(\d+)\s*(?:\((.*)\))?\.?$/.exec(x)).filter(Boolean)
+  .map(m => ({ n: m[1].trim(), v: numv(m[2]), tipo: (m[3] || '').trim() })));
+async function añadePersona(e, opts) {
+  const c = e.c, { vd, resto } = vdDeCualidades(c.cualidades), nombre = opts.nombre || e.nombre;
+  const grog = vd.some(x => /habitante de la alianza|^grog/i.test(x.n));
+  const d = aBorrador({ n: e.nombre, grupo: grog ? 'grog' : 'companero', nombre: e.concepto || e.nombre, edad: numv((/\d+/.exec(c.edad || '') || [25])[0]) || 25,
+    car: Object.assign({}, e.car), tam: numv(e.tam), vd: vd, hab: (c.habilidades || []).map(x => ({ n: x.n, v: numv(x.v), esp: x.esp || '' })),
+    rep: repsDe(c.reputaciones), pers: rasgosDe(c.rasgos) });
+  // a Flaw by the book's order stays a Flaw, also when the compendium knows it by a name that sounds like a Virtue
+  const def = new Set(vd.filter(x => x.tipo === 'defecto').map(x => x.n)), todas = d.virtudes.concat(d.defectos);
+  const esDef = o => def.has(o.n) || d.defectos.includes(o);
+  d.virtudes = todas.filter(o => !esDef(o));
+  d.defectos = todas.filter(esDef);
+  const combate = (/Combate:\s*([\s\S]*)$/.exec(resto) || [])[1] || '';
+  d.equipo = equipoDeLibro(c.equipo, (c.ataques || []).map(a => a.n).concat(combate.split(/\.\s+/).map(x => x.split(':')[0])));
+  d.nombre = nombre;
+  d.publicado = opts.pnj ? false : S.owner === true;
+  if (opts.pnj) d.pnj = true;
+  d.notas = ['Ficha de ' + LIBRO_DE(e) + (e.pag ? ', página ' + e.pag : '') + ' (Bestiario).', resto, c.equipo && !/^\s*ningun/i.test(c.equipo) ? 'Equipo: ' + c.equipo : '',
+    c.vis ? 'Vis: ' + c.vis : '', c.apariencia ? 'Apariencia: ' + c.apariencia : '', c.notas ? 'Notas: ' + c.notas : ''].filter(Boolean).join('\n');
+  const pid = newId(nombre);
+  const ok = await dbWrite(() => S.db.doc('personajes/' + pid).set(stamp(d, true)), opts.pnj ? 'PNJ creado: ' + nombre + ' (solo lo ves tú hasta que lo publiques)' : 'Personaje añadido: ' + nombre);
+  if (ok) { localPut('pj', pid, d); return pid; }
+  return false;
+}
 async function añade(e, opts) {
   opts = opts || {};
   if (!canWrite()) { toast('Tu perfil no puede escribir en esta saga.'); return false; }
   if (opts.pnj && S.owner !== true) { toast('Solo el máster de la saga puede crear PNJ.'); return false; }
+  if (esPersona(e) && !opts.delta) return añadePersona(e, opts);
   const c = copia(e.c), nombre = opts.nombre || e.nombre, notas = c.notas;
   delete c.notas;
   const base = { nombre: e.nombre, car: e.car, tam: e.tam, ataques: c.ataques };
@@ -81,20 +115,25 @@ function viewBestiario(k) {
   const PAN = REINOS_PAG.map(([id, t, reino]) => [id, t, reino ? ctx => pReino(reino, ctx) : pMundano]).concat([['magos', 'Magos', pMagos]], UTILES);
   const area = h('div', { class: 'mg-panel', style: 'margin-top:14px' });
   const grupo = (l, label) => h('div', { class: 'cg-tools', role: 'group', 'aria-label': label }, l.map(p => h('button', { type: 'button', class: 'seg', 'data-k': p[0], onclick: () => show(p[0]) }, p[1])));
-  const reinos = grupo(PAN.slice(0, REINOS_PAG.length + 1), 'Reinos y magos'), utiles = grupo(UTILES, 'Herramientas del Bestiario');
+  // the realms, the magi and «Creación», which holds the tools to make and change creatures (UTILES), each a tab of its own
+  const reinos = grupo(PAN.slice(0, REINOS_PAG.length + 1).concat([['creacion', 'Creación']]), 'Reinos, magos y creación'), utiles = grupo(UTILES, 'Creación de criaturas');
+  const creacion = h('div', { class: 'bs-creacion' }, [h('p', { class: 'fh', text: 'Herramientas para crear y cambiar criaturas:' }), utiles]);
   const ctx = { ir: k => show(k), can: canWrite(), master: S.owner === true && canWrite(), cerrar: () => {} };
   const show = (k, inicio) => {
-    [reinos, utiles].forEach(g => g.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k ? 'true' : 'false')));
+    if (k === 'creacion') k = UTILES[0][0];
+    const crea = UTILES.some(u => u[0] === k);
+    creacion.hidden = !crea;
+    [reinos, utiles].forEach(g => g.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k || (crea && b.dataset.k === 'creacion') ? 'true' : 'false')));
     area.replaceChildren((PAN.find(p => p[0] === k) || PAN[0])[2](ctx));
     if (!inicio) history.replaceState(null, '', '#bestiario--' + k);
   };
   page.append(h('h1', { class: 'doc-title', text: 'Bestiario' }),
-    h('p', { class: 'doc-blurb', text: 'Las criaturas del libro básico (cap. XIII), de «Reinos de Poder», de «Casas de Hermes: Cultos Mistéricos» y de «El Tribunal de Iberia», por reinos. Las que no tienen Poder están en «El reino mundano», con los animales; los magi de los libros, en «Magos». Cada ficha se añade a la saga como Criatura o, si eres el máster, como PNJ.' }),
+    h('p', { class: 'doc-blurb', text: 'Las criaturas del libro básico (cap. XIII), de «Reinos de Poder», de «Casas de Hermes: Cultos Mistéricos», de «El Tribunal de Iberia» y de «Faith & Flame» (Provenza), por reinos. Las que no tienen Poder están en «El reino mundano», con los animales; los magi de los libros, en «Magos». Cada ficha se añade a la saga como Criatura o, si eres el máster, como PNJ.' }),
     h('details', { class: 'cr-card' }, [h('summary', null, h('b', { text: 'Introducción del capítulo XIII' })), ...notas(G.LIBRO.intro)]),
     h('p', { class: 'fh' }, ['Las reglas de las criaturas del reino mágico (animales, espíritus, humanos, inánimes, vis y elementales) están en ', h('a', { href: '#reino-magico' }, 'El Reino del Poder Mágico'), '.']),
-    reinos, h('p', { class: 'fh', text: 'Herramientas para crear y cambiar criaturas:' }), utiles, area,
-    h('p', { class: 'fh', text: 'Texto de «Ars Magica» 5.ª edición, cap. XIII «Bestiario» (Atlas Games; edición española de Holocubierta), de ' + MAGIA_LIBRO + ', de ' + FEERICO_LIBRO + ', de ' + DIVINO_LIBRO + ', de ' + INFERNAL_LIBRO + ', de ' + CULTOS_LIBRO + ', de ' + IBERIA_LIBRO + ' y de ' + CASTAS_LIBRO + '.' }));
-  show(PAN.some(p => p[0] === k) ? k : 'magico', true);
+    reinos, creacion, area,
+    h('p', { class: 'fh', text: 'Texto de «Ars Magica» 5.ª edición, cap. XIII «Bestiario» (Atlas Games; edición española de Holocubierta), de ' + MAGIA_LIBRO + ', de ' + FEERICO_LIBRO + ', de ' + DIVINO_LIBRO + ', de ' + INFERNAL_LIBRO + ', de ' + CULTOS_LIBRO + ', de ' + IBERIA_LIBRO + ', de ' + PROVENZA_LIBRO + ' y de ' + CASTAS_LIBRO + '.' }));
+  show(PAN.some(p => p[0] === k) || k === 'creacion' ? k : 'magico', true);
 }
 
 /* «Empezar desde una plantilla» of a new creature (criaturas.js): the book's creatures, by realm, and its beasts; the chosen one goes to
@@ -150,6 +189,14 @@ function botonPnj(dameE, ctx, extra, listo, crea) {
   });
   return b;
 }
+/* «Añadir a partida»: the games in preparation in a window; the chosen one gets a PNJ of the sheet (master only) */
+function botonPartida(e, ctx, crea) {
+  return h('button', { type: 'button', class: 'btn ghost', disabled: ctx.master ? null : true,
+    onclick: () => elegirPartida(e.nombre, async pid => {
+      const r = await (crea || añade)(e, { pnj: true });
+      return !!r && pnjEnPartida(pid, r, S.pj[r]);
+    }) }, 'Añadir a partida');
+}
 /* each sheet is a card (bst-card): its name and, below it, its Form and Might (or what it is, when it has none); then a short summary and,
    at the foot, its book. A click opens the whole sheet in a window, with «Añadir a la saga» and «Añadir como PNJ» */
 const BASICO = new Set(CRIATURAS.concat(ANIMALES).map(e => e.id));
@@ -182,18 +229,18 @@ function ventana(titulo, sub, det, botones) {
 /* where it lives (bestiariohabitat.js; only the sheets with Might have it) */
 const habitatDe = e => HABITAT[e.id] || [];
 const habitatTxt = e => habitatDe(e).map(k => HABITATS.find(x => x[0] === k)[1].replace(/:.*/, '')).join(', ');
-function tarjeta(e, ctx) {
-  const etiq = etiquetas(e), hab = habitatTxt(e);
+function tarjeta(e, ctx, etqs) {
+  const etiq = etqs || etiquetas(e), hab = habitatTxt(e);
   return cartaBase(e.nombre, etiq, resumenDe(e), libroDe(e), () => ventana(e.nombre, etiq.join(' · ') + ' · ' + libroDe(e) + (hab ? ' · Hábitat: ' + hab : ''), detalle(e), cierra => {
     const boton = h('button', { type: 'button', class: 'btn', disabled: !ctx.can ? true : null }, 'Añadir a la saga');
     boton.addEventListener('click', async () => { boton.disabled = true; const r = await añade(e); boton.disabled = !ctx.can; if (r) boton.textContent = 'Añadida otra vez'; });
-    return [boton, botonPnj(() => e, Object.assign({}, ctx, { cerrar: cierra }))];
+    return [boton, botonPnj(() => e, Object.assign({}, ctx, { cerrar: cierra })), botonPartida(e, ctx)];
   }));
 }
-const rejilla = (l, f) => h('div', { class: 'bst-grid' }, l.map(f));
+const rejilla = (l, f) => h('div', { class: 'bst-grid' }, l.map(x => f(x)));
 
 /* =================================================================== the realms */
-const LIBROS = [['«Reinos de Poder: La Magia»', MAGIA, MAGIA_SECS], ['«Reinos de Poder: Feérico»', FEERICO, FEERICO_SECS], ['«Realms of Power: The Divine»', DIVINO, DIVINO_SECS], ['«Realms of Power: The Infernal»', INFERNAL, INFERNAL_SECS], ['«Casas de Hermes: Cultos Mistéricos»', CULTOS, CULTOS_SECS], ['«El Tribunal de Iberia: Finis Terrae»', IBERIA, IBERIA_SECS], ['«Casas de Hermes: Castas»', CASTAS, CASTAS_CRI_SECS], ['«Casas de Hermes: Societates»', TYTALUS.concat(EXMISC), TYTALUS_CRI_SECS.concat(EXMISC_CRI_SECS)]];
+const LIBROS = [['«Reinos de Poder: La Magia»', MAGIA, MAGIA_SECS], ['«Reinos de Poder: Feérico»', FEERICO, FEERICO_SECS], ['«Realms of Power: The Divine»', DIVINO, DIVINO_SECS], ['«Realms of Power: The Infernal»', INFERNAL, INFERNAL_SECS], ['«Casas de Hermes: Cultos Mistéricos»', CULTOS, CULTOS_SECS], ['«El Tribunal de Iberia: Finis Terrae»', IBERIA, IBERIA_SECS], ['«Faith & Flame: The Provençal Tribunal»', PROVENZA, PROVENZA_SECS], ['«Casas de Hermes: Castas»', CASTAS, CASTAS_CRI_SECS], ['«Casas de Hermes: Societates»', TYTALUS.concat(EXMISC), TYTALUS_CRI_SECS.concat(EXMISC_CRI_SECS)]];
 const conPoder = e => numv(e.c.poder) > 0;
 /* a list with filters: a button for each group (grupos: [{ k, t, sub, txt, l }]; «Todas» shows every group, each under its title) and
    drop-downs (selects: [{ n, opts: [[valor, texto]], f: (e, valor) => bool }]; '' is «all»). carta(e) makes each card. Without
@@ -230,7 +277,7 @@ function finPanel(root, ctx) {
   return root;
 }
 /* the groups of a realm, its filter buttons: the core book's creatures, then each book's sections (those of «El Tribunal de Iberia»
-   are its kingdoms, so its sheets go in one group) */
+   are its kingdoms and those of «Faith & Flame» its regions, so each of the two goes in one group) */
 function gruposReino(reino) {
   const G = [], cri = CRIATURAS.filter(e => e.reino === reino && conPoder(e));
   const base = cri.filter(e => !e.libro);
@@ -240,6 +287,7 @@ function gruposReino(reino) {
   LIBROS.forEach(([titulo, L, SECS], i) => {
     const l = L.filter(e => e.reino === reino && conPoder(e));
     if (L === IBERIA) { if (l.length) G.push({ k: 'iberia', t: 'El Tribunal de Iberia', sub: titulo, l }); return; }
+    if (L === PROVENZA) { if (l.length) G.push({ k: 'provenza', t: 'El Tribunal de Provenza', sub: titulo, l }); return; }
     SECS.forEach(([k, t, txt]) => { const s = l.filter(e => e.sec === k); if (s.length) G.push({ k: i + '-' + k, t, sub: titulo, txt, l: s }); });
   });
   return G;
@@ -257,7 +305,7 @@ function pReino(reino, ctx) {
 }
 /* the mundane realm: the core book's beasts and every sheet with no Might */
 function pMundano(ctx) {
-  const root = h('div'), todas = ANIMALES.concat(CRIATURAS.filter(e => !conPoder(e)), ...LIBROS.map(([, L]) => L.filter(e => !conPoder(e))));
+  const root = h('div'), todas = ANIMALES.concat(CRIATURAS.filter(e => !conPoder(e)), ...LIBROS.map(([, L]) => L.filter(e => !conPoder(e) && !e.mago)));
   root.append(h('details', { class: 'cr-card' }, [h('summary', null, h('b', { text: 'Los animales mundanos en el libro básico' })),
     h('p', { class: 'fl', text: 'Animales Mundanos' }), ...notas(G.LIBRO.animales), h('p', { class: 'fl', text: 'Estadísticas de los Animales' }), ...notas(G.LIBRO.estadisticas)]));
   // a button for each class and a drop-down with the books that have some
@@ -326,20 +374,22 @@ function detalleMago(m) {
    in Salama, in León; Ḏū al-ʿAynayn in Barzaj; Urgen in Crintera and Handri, in the Rhine; Muscaria, in the Great Alps; Conundrum, in
    Hibernia, where he was born and trained; Lana and Stouritus, in Thebes) */
 const TRIB_MAGO = { 'hmc-caronglo': 'iberia', 'hmc-urgen': 'rin', 'hmc-wallada': 'iberia', 'hmc-muscaria': 'alpes', 'hmc-conundrum': 'hibernia', 'hmc-handri': 'rin', 'hmc-lana': 'tebas', 'hmc-stouritus': 'tebas', 'htl-glaucon': 'alpes' };
-const tribMago = m => (m.id.startsWith('tdi-') ? 'iberia' : TRIB_MAGO[m.id] || '');
+const tribMago = m => (m.id.startsWith('tdi-') ? 'iberia' : m.id.startsWith('ff-') ? 'provenza' : TRIB_MAGO[m.id] || '');
 const tribNom = k => { const t = TRIBUNALES.find(x => x[0] === k); return t ? t[1].charAt(0).toUpperCase() + t[1].slice(1) : ''; };
 const etiquetasMago = m => ['Casa ' + m.casa, tribMago(m) ? 'Tribunal: ' + tribNom(tribMago(m)) : '', m.grupo === 'aprendiz' ? 'Aprendiz' : ''].filter(Boolean);
 function tarjetaMago(m, ctx) {
+  // the ones with no Arts (mago: true) keep their character sheet, with its buttons
+  if (m.mago) return tarjeta(m, ctx, etiquetasMago(m));
   const etiq = etiquetasMago(m), pie = LIBRO_DE(m).replace(/[«»]/g, '') + ', p. ' + m.pag;
   return cartaBase(m.nombre, etiq, [m.concepto, frase(m.apariencia)].filter(Boolean).join('. '), pie,
-    () => ventana(m.nombre, etiq.join(' · ') + ' · ' + pie, detalleMago(m), cierra => [botonPnj(() => m, Object.assign({}, ctx, { cerrar: cierra }), null, undefined, añadeMago)]));
+    () => ventana(m.nombre, etiq.join(' · ') + ' · ' + pie, detalleMago(m), cierra => [botonPnj(() => m, Object.assign({}, ctx, { cerrar: cierra }), null, undefined, añadeMago), botonPartida(m, ctx, añadeMago)]));
 }
 /* the magi of the books, by their sections (the Houses in «Cultos Mistéricos», the kingdoms in «El Tribunal de Iberia») */
-const LIBROS_MAGOS = [['«Casas de Hermes: Cultos Mistéricos»', MAGOS, MAGOS_SECS], ['«El Tribunal de Iberia: Finis Terrae»', IBERIA_MAGOS, IBERIA_SECS], ['«Casas de Hermes: Castas»', CASTAS_MAGOS, CASTAS_SECS]];
+const LIBROS_MAGOS = [['«Casas de Hermes: Cultos Mistéricos»', MAGOS, MAGOS_SECS], ['«El Tribunal de Iberia: Finis Terrae»', IBERIA_MAGOS.concat(IBERIA.filter(e => e.mago)), IBERIA_SECS], ['«Faith & Flame: The Provençal Tribunal»', PROVENZA.filter(e => e.mago), PROVENZA_SECS], ['«Casas de Hermes: Castas»', CASTAS_MAGOS, CASTAS_SECS]];
 function pMagos(ctx) {
   const todos = LIBROS_MAGOS.reduce((a, [, L]) => a.concat(L), []);
   const root = h('div');
-  root.append(nota('Magi Herméticos ya hechos, con sus Artes, Habilidades, Virtudes y Defectos y hechizos. «Añadir como PNJ» (solo el máster) crea un PNJ de tipo Magus (o Aprendiz) con todo eso rellenado: sale en la página de PNJ, sin publicar (solo lo ve el máster hasta que lo publique), y luego se edita como cualquier ficha.'));
+  root.append(nota('Magi Herméticos ya hechos, con sus Artes, Habilidades, Virtudes y Defectos y hechizos. «Añadir como PNJ» (solo el máster) crea un PNJ de tipo Magus (o Aprendiz) con todo eso rellenado: sale en la página de PNJ, sin publicar (solo lo ve el máster hasta que lo publique), y luego se edita como cualquier ficha. Yubal (Boina Roja) y Rebecca (sorgina) no tienen Artes: su ficha es la de personaje, sin ellas.'));
   // their sections are the titles (no buttons); two drop-downs, the Tribunal and the House
   const grupos = [];
   LIBROS_MAGOS.forEach(([titulo, L, SECS]) => SECS.forEach(([k, t, txt]) => { const l = L.filter(m => m.sec === k); if (l.length) grupos.push({ k: titulo + k, t, sub: titulo, txt, l }); }));
@@ -432,11 +482,11 @@ function pCrear(ctx) {
 function pTamano(ctx) {
   const root = h('div'), out = h('div', { 'aria-live': 'polite' });
   const entradas = () => {
-    const l = ANIMALES.concat(CRIATURAS).map(e => [e.id, e.nombre + (e.lat ? ' (' + e.lat + ')' : ' · libro')]).concat(MAGIA.map(e => [e.id, e.nombre + ' · La Magia']), FEERICO.map(e => [e.id, e.nombre + ' · Feérico']), DIVINO.map(e => [e.id, e.nombre + ' · Divino']), INFERNAL.map(e => [e.id, e.nombre + ' · Infernal']), CULTOS.map(e => [e.id, e.nombre + ' · Cultos Mistéricos']), IBERIA.map(e => [e.id, e.nombre + ' · Iberia']), CASTAS.map(e => [e.id, e.nombre + ' · Castas']), TYTALUS.concat(EXMISC).map(e => [e.id, e.nombre + ' · Societates']));
+    const l = ANIMALES.concat(CRIATURAS).map(e => [e.id, e.nombre + (e.lat ? ' (' + e.lat + ')' : ' · libro')]).concat(MAGIA.map(e => [e.id, e.nombre + ' · La Magia']), FEERICO.map(e => [e.id, e.nombre + ' · Feérico']), DIVINO.map(e => [e.id, e.nombre + ' · Divino']), INFERNAL.map(e => [e.id, e.nombre + ' · Infernal']), CULTOS.map(e => [e.id, e.nombre + ' · Cultos Mistéricos']), IBERIA.map(e => [e.id, e.nombre + ' · Iberia']), PROVENZA.map(e => [e.id, e.nombre + ' · Provenza']), CASTAS.map(e => [e.id, e.nombre + ' · Castas']), TYTALUS.concat(EXMISC).map(e => [e.id, e.nombre + ' · Societates']));
     Object.keys(S.pj).filter(id => S.pj[id].tipo === 'Criatura').forEach(id => l.push(['saga-' + id, S.pj[id].nombre + ' · en la saga']));
     return l;
   };
-  const busca = id => (id.startsWith('saga-') ? (S.pj[id.slice(5)] ? deSaga(id.slice(5)) : null) : ANIMALES.concat(CRIATURAS, MAGIA, FEERICO, DIVINO, INFERNAL, CULTOS, IBERIA, CASTAS, TYTALUS, EXMISC).find(e => e.id === id));
+  const busca = id => (id.startsWith('saga-') ? (S.pj[id.slice(5)] ? deSaga(id.slice(5)) : null) : ANIMALES.concat(CRIATURAS, MAGIA, FEERICO, DIVINO, INFERNAL, CULTOS, IBERIA, PROVENZA, CASTAS, TYTALUS, EXMISC).find(e => e.id === id));
   const st = { id: ANIMALES[0].id, delta: 0 };
   function dibuja() {
     const e = busca(st.id);

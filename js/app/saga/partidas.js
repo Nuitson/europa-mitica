@@ -15,12 +15,16 @@
      fichas y los efectos de luz); la escena recuerda la partida y el lugar (par, ref) y sigue al aura si se cambia.
    - Al terminarla, pasa al cronograma de la crónica (cronica/{id}) con su resumen y la imagen que se elija. */
 import { h } from '../base.js';
+import { fechaError, MESES } from '../astro.js';
 import { zoomImg } from '../blocks.js';
 import { S } from './state.js';
-import { confirmButton, dbWrite, field, localDel, localPut, openModal, seasonPicker, stamp, toast } from './core.js';
+import { confirmButton, dbWrite, field, localDel, localPut, openModal, retratoPos, seasonPicker, stamp, toast } from './core.js';
 import { AURA_TIPOS, AURA_X, auraTxt, curSeason, newId, sagaAura, sname } from './rules.js';
 import { writeEstado } from './seasons.js';
 import { botonesPantalla, fotoSrc, galeria, guarda, nuevoId, presAcciones, subirFotos } from './galeria.js';
+import { openPremios, porRellenar, seccionEscenas, temporada } from './escenas.js';
+import { viewReglas } from './reglas.js';
+import { viewCalendario } from './calendario.js';
 
 const ESTADOS = [['preparacion', 'En preparación'], ['curso', 'En curso'], ['terminada', 'Terminada']];
 const ESTADO_TXT = Object.fromEntries(ESTADOS);
@@ -38,7 +42,13 @@ function partidaDe(x) {
     ver: Array.isArray(x.ver) ? x.ver.map(String) : [], resumen: txt(x.resumen), notas: txt(x.notas), cro: txt(x.cro), creado: x.creado || 0, actualizado: x.actualizado || 0 };
   SECC.forEach(([k]) => { o[k] = (Array.isArray(x[k]) ? x[k] : []).filter(e => e && e.id).map(e => Object.assign({ id: e.id, n: txt(e.n) || 'Sin nombre', sub: txt(e.sub), d: txt(e.d),
     fotos: (e.fotos || []).filter(f => f && f.id).map(f => ({ id: f.id })) }, k === 'pnj' && txt(e.pj) ? { pj: txt(e.pj) } : {},
-    k === 'lugares' && AURA_X[e.tipo] ? { tipo: e.tipo, nivel: nivelDe(e.nivel) } : {})); });
+    k === 'lugares' && AURA_X[e.tipo] ? { tipo: e.tipo, nivel: nivelDe(e.nivel) } : {}, k === 'lugares' && txt(e.lug) ? { lug: txt(e.lug) } : {})); });
+  o.escenas = (Array.isArray(x.escenas) ? x.escenas : []).filter(e => e && e.id).map(e => ({ id: e.id, t: txt(e.t) || 'Sin título', texto: txt(e.texto),
+    refs: (Array.isArray(e.refs) ? e.refs : []).filter(r => r && r.k && r.id).map(r => ({ k: r.k, id: r.id })), fecha: e.fecha || null }));
+  if (x.fecha && x.fecha.y) o.fecha = { y: x.fecha.y, m: x.fecha.m, d: x.fecha.d };
+  // the day it began (the first «fecha»): with the day it has reached, how long the adventure lasts (escenas.js, diasDe)
+  if (x.inicio && x.inicio.y) o.inicio = { y: x.inicio.y, m: x.inicio.m, d: x.inicio.d };
+  o.premiados = x.premiados && typeof x.premiados === 'object' ? Object.assign({}, x.premiados) : {};
   return o;
 }
 const nivelDe = v => Math.max(0, Math.min(10, Math.round(Number(v) || 0)));
@@ -51,19 +61,36 @@ const mia = p => !p.autor || p.autor === S.uid;
 // its picture on the card: the first image, else the first photo of anything
 const portada = p => { for (const k of ['imagenes', 'lugares', 'pnj', 'mapas']) for (const e of p[k]) if (e.fotos[0]) return fotoSrc(e.fotos[0].id); return null; };
 async function guardaPar(id, p, msg, nueva) {
+  // every place of the game is kept among the saga's places too (lugares/{lug}), to use it again in another game
+  (p.lugares || []).forEach(e => { if (!e.lug) e.lug = newId('lugar ' + e.n); });
   const o = Object.assign({}, p);
   delete o._id;
   const datos = stamp(o, !!nueva);
   if (!nueva && S.par[id] && S.par[id].creado) datos.creado = S.par[id].creado;
   const ok = await dbWrite(() => S.db.doc('partidas/' + id).set(datos), msg);
-  if (ok) { localPut('par', id, datos); sincroniza(id, datos); }
+  if (ok) { localPut('par', id, datos); sincroniza(id, datos); guardaLugares(datos.lugares); }
   return ok;
 }
+
+/* ---------- the saga's places (lugares/{id}): what a game's place is, without the game. They are kept up to date with the game's
+   copy, and a new game takes one of them from «Un lugar guardado» */
+const lugarDe = e => Object.assign({ n: txt(e.n) || 'Sin nombre', sub: txt(e.sub), d: txt(e.d), fotos: (e.fotos || []).filter(f => f && f.id).map(f => ({ id: f.id })) },
+  AURA_X[e.tipo] ? { tipo: e.tipo, nivel: nivelDe(e.nivel) } : {});
+const mismoLugar = (a, b) => !!a && !!b && JSON.stringify(lugarDe(a)) === JSON.stringify(lugarDe(b));
+function guardaLugares(lugares) {
+  const ops = (lugares || []).filter(e => e.lug && !mismoLugar(e, S.lug && S.lug[e.lug])).map(e => [e.lug, stamp(lugarDe(e), !(S.lug && S.lug[e.lug]))]);
+  if (!ops.length) return;
+  dbWrite(() => { const b = S.db.batch(); ops.forEach(([lid, d]) => b.set('lugares/' + lid, d)); return b.commit(); }, null)
+    .then(ok => { if (ok) ops.forEach(([lid, d]) => localPut('lug', lid, d)); });
+}
+const lugaresGuardados = () => Object.entries(S.lug || {}).filter(([, x]) => x && x.n).map(([lid, x]) => Object.assign({ _id: lid }, x))
+  .sort((a, b) => String(a.n).localeCompare(String(b.n), 'es'));
 // a photo nothing else uses (another part, the gallery, the chronicle, a portrait) goes away with it
 function fotoUsada(fid) {
   if (galeria().items.some(x => (x.fotos || []).some(f => f.id === fid))) return true;
   if (Object.values(S.cro || {}).some(c => c && c.img && c.img.id === fid)) return true;
   if (Object.values(S.pj || {}).some(p => p && p.retrato && p.retrato.id === fid)) return true;
+  if (Object.values(S.lug || {}).some(x => x && (x.fotos || []).some(f => f && f.id === fid))) return true;
   return Object.values(S.par || {}).some(x => SECC.some(([k]) => (Array.isArray(x[k]) ? x[k] : []).some(e => (e.fotos || []).some(f => f && f.id === fid))));
 }
 const borraFotos = fotos => fotos.forEach(f => { if (!fotoUsada(f.id)) dbWrite(() => S.db.doc(f.id).delete(), null); });
@@ -100,18 +127,42 @@ function sincroniza(pid, p) {
 /* ---------- a PNJ made for a game: «Crear un PNJ» and «Elegir una plantilla» leave the game in this tab and open the PNJ
    editor (#pnj-nuevo), which puts the new sheet in the game when it is saved (creation/editor.js). It lasts a few hours */
 const PNJ_PAR = 'em-pnj-partida';
-function pnjParaPartida(pid) { try { sessionStorage.setItem(PNJ_PAR, JSON.stringify({ id: pid, t: Date.now() })); } catch (e) { /* then a PNJ of the saga, without the game */ } }
+/* ref, n: the game's PNJ that had only its name, and gets its sheet now (it keeps its name, its photos and its notes) */
+function pnjParaPartida(pid, ref, n) { try { sessionStorage.setItem(PNJ_PAR, JSON.stringify(Object.assign({ id: pid, t: Date.now() }, ref ? { ref: ref, n: n || '' } : {}))); } catch (e) { /* then a PNJ of the saga, without the game */ } }
 function olvidaPnjPartida() { try { sessionStorage.removeItem(PNJ_PAR); } catch (e) { /* nothing kept */ } }
-function partidaDelPnj() {
-  try { const o = JSON.parse(sessionStorage.getItem(PNJ_PAR) || 'null'); return o && o.id && S.par && S.par[o.id] && Date.now() - o.t < 6 * 3600e3 ? o.id : null; } catch (e) { return null; }
+function pnjPendiente() {
+  try { const o = JSON.parse(sessionStorage.getItem(PNJ_PAR) || 'null'); return o && o.id && S.par && S.par[o.id] && Date.now() - o.t < 6 * 3600e3 ? o : null; } catch (e) { return null; }
 }
-/* the PNJ just created (personajes/{pjId}) into the game's «Personajes no jugadores» */
-async function pnjEnPartida(pid, pjId, pj) {
+function partidaDelPnj() { const o = pnjPendiente(); return o ? o.id : null; }
+// the name of the game's PNJ that gets its sheet (the editor writes it in, also over a template)
+function nombreDelPnj() { const o = pnjPendiente(); return o && o.ref ? o.n || '' : ''; }
+/* the PNJ just created (personajes/{pjId}) into the game's «Personajes no jugadores»; suya: it was asked for from the game, and if it
+   was for one the game had by its name, it becomes that one's sheet */
+async function pnjEnPartida(pid, pjId, pj, suya) {
+  const o = suya ? pnjPendiente() : null, ref = o && o.id === pid ? o.ref : null;
   olvidaPnjPartida();
   if (!S.par || !S.par[pid]) return false;
   const p = partidaDe(S.par[pid]);
-  if (!p.pnj.some(e => e.pj === pjId)) p.pnj.push({ id: nuevoId(), n: txt(pj.nombre) || 'Sin nombre', sub: txt(pj.concepto) || txt(pj.tipo), d: '', fotos: [], pj: pjId });
-  return guardaPar(pid, p, (txt(pj.nombre) || 'El PNJ') + ' en la partida «' + p.n + '»');
+  const suyo = ref && p.pnj.find(e => e.id === ref && !e.pj);
+  if (suyo) { suyo.pj = pjId; if (!suyo.sub) suyo.sub = txt(pj.concepto) || txt(pj.tipo); }
+  else if (!p.pnj.some(e => e.pj === pjId)) p.pnj.push({ id: nuevoId(), n: txt(pj.nombre) || 'Sin nombre', sub: txt(pj.concepto) || txt(pj.tipo), d: '', fotos: [], pj: pjId });
+  return guardaPar(pid, p, (txt(pj.nombre) || 'El PNJ') + (suyo ? ' ya tiene ficha en' : ' en') + ' la partida «' + p.n + '»');
+}
+
+/* ---------- «Añadir a partida» (the Bestiary): a window with the games in preparation; mete(pid) puts the character in the
+   chosen one. A game that has one of that name already says so */
+function elegirPartida(nombre, mete) {
+  const L = lista().filter(p => p.estado === 'preparacion');
+  let close = () => {};
+  const filas = L.map(p => {
+    const ya = p.pnj.some(e => e.n === nombre);
+    const b = h('button', { type: 'button', class: 'btn ghost', disabled: ya ? true : null }, p.n + (ya ? ' · ya está' : ''));
+    b.addEventListener('click', async () => { b.disabled = true; if (await mete(p._id)) close(); else b.disabled = false; });
+    return b;
+  });
+  close = openModal('Añadir a partida', filas.length ? [h('p', { class: 'fh', text: nombre + ' entra como PNJ, sin publicar, en la partida que elijas.' }), h('div', { class: 'actions' }, filas)]
+    : [h('p', { class: 'note', text: 'No hay ninguna partida en preparación.' }), h('a', { class: 'lnk', href: '#master', text: 'Ir a las partidas' })],
+    [h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
 }
 
 /* ---------- the players in a place of a game: the saga's scene aura, with the place's name, realm and level (without a realm,
@@ -121,6 +172,13 @@ const auraLugarTxt = e => (AURA_X[e.tipo] ? 'aura ' + auraTxt(e.tipo, e.nivel) :
 function situar(pid, e) {
   const a = AURA_X[e.tipo] ? { tipo: e.tipo, nivel: e.nivel } : { tipo: 'magica', nivel: 0 };
   return writeEstado({ escena: { tipo: a.tipo, nivel: a.nivel, lugar: e.n, par: pid, ref: e.id } }, 'Los jugadores, en ' + e.n + ': ' + auraLugarTxt(e));
+}
+/* the game being played (saga/estado → enCurso: {par, n}): every character sheet shows «Ver la presentación» while it lasts */
+const enCursoId = () => (S.estado && S.estado.enCurso && S.estado.enCurso.par) || '';
+function marcaEnCurso(pid, p) {
+  if (p.estado === 'curso') return writeEstado({ enCurso: { par: pid, n: p.n, t: Date.now() } }, null);
+  if (enCursoId() === pid) return writeEstado({ enCurso: null }, null);
+  return true;
 }
 const volverAlianza = () => writeEstado({ escena: null }, 'De vuelta en la alianza: aura ' + auraTxt('magica', sagaAura()));
 const auraSel = (tipo, label) => h('select', { 'aria-label': label }, [['', 'Sin aura']].concat(AURA_TIPOS).map(([v, t]) => h('option', { value: v, selected: v === (tipo || '') ? true : null }, t)));
@@ -162,7 +220,7 @@ function openNotas(item) {
 /* ---------- the cards */
 function viewPartidas(content) {
   const L = lista(), can = esMaster();
-  const sec = h('section', { class: 'par-sec', 'aria-labelledby': 'par-h' }, [h('h3', { id: 'par-h', text: 'Partidas' }),
+  const sec = h('section', { class: 'm-sec par-sec', 'aria-labelledby': 'par-h' }, [h('h2', { class: 'm-h', id: 'par-h', text: 'Partidas' }),
     h('p', { class: 'fh', text: 'Cada máster ve sus partidas y las que otro le deja ver. Dentro preparas los personajes no jugadores, los lugares, las imágenes, los mapas y el resumen; lo que muestres sale a los jugadores en la ventana flotante, y al terminarla pasa al cronograma de la crónica.' })]);
   const cards = L.map(p => {
     const src = portada(p), n = SECC.map(([k, , una]) => p[k].length ? p[k].length + ' ' + (p[k].length === 1 ? una : k === 'pnj' ? 'personajes' : k) : '').filter(Boolean);
@@ -176,26 +234,57 @@ function viewPartidas(content) {
   if (!cards.length) sec.appendChild(h('p', { class: 'note', text: 'Todavía no hay partidas.' }));
   else sec.appendChild(h('ul', { class: 'par-cards' }, cards));
   content.appendChild(sec);
+  return sec;
 }
 function openNueva() {
   const nIn = h('input', { type: 'text', maxlength: '120', 'aria-label': 'Título', placeholder: 'El asedio de Jaca, la feria de Monzón…' });
   const dIn = h('textarea', { rows: 3, maxlength: '600', 'aria-label': 'Descripción breve', placeholder: 'De qué va, en un par de líneas' });
+  // the day it is played, in the saga's calendar: day and month are chosen, the year starts at the saga's
+  const dia = h('input', { type: 'number', min: '1', max: '31', step: '1', inputmode: 'numeric', 'aria-label': 'Día' });
+  const mes = h('select', { 'aria-label': 'Mes' }, [h('option', { value: '' }, '—')].concat(MESES.map((n, i) => h('option', { value: String(i + 1) }, n))));
+  const anio = h('input', { type: 'number', min: '900', max: '1600', step: '1', inputmode: 'numeric', 'aria-label': 'Año', value: String(curSeason()[0]) });
+  const cae = h('p', { class: 'fh', 'aria-live': 'polite' });
+  const fecha = () => ({ y: parseInt(anio.value, 10), m: parseInt(mes.value, 10), d: parseInt(dia.value, 10) });
+  const mal = () => { const f = fecha(); return fechaError(f.y, f.m, f.d); };
+  const pinta = () => {
+    if (!dia.value || !mes.value || !anio.value) { cae.textContent = 'Es el día de la partida en la saga: su estación es la de la aventura.'; return; }
+    const err = mal(), t = err ? null : temporada(fecha());
+    cae.textContent = err || 'Cae en ' + sname(t[0], t[1]).toLowerCase() + '.';
+  };
+  [dia, anio].forEach(x => x.addEventListener('input', pinta));
+  mes.addEventListener('change', pinta);
+  pinta();
   const go = h('button', { type: 'button', class: 'btn' }, 'Crear la partida');
-  const close = openModal('Nueva partida', [field('Título', nIn), field('Descripción breve', dIn, 'Es lo que sale en su tarjeta.')], [go, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
+  const close = openModal('Nueva partida', [field('Título', nIn), h('div', { class: 'fld-row tri' }, [field('Día', dia), field('Mes', mes), field('Año', anio)]), cae,
+    field('Descripción breve', dIn, 'Es lo que sale en su tarjeta.')], [go, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
   go.addEventListener('click', async () => {
     const n = nIn.value.trim();
     if (!n) { nIn.focus(); return; }
+    if (!dia.value || !mes.value || !anio.value) { toast('Elige la fecha en la que se juega.'); (!dia.value ? dia : !mes.value ? mes : anio).focus(); return; }
+    if (mal()) { toast(mal()); dia.focus(); return; }
     const id = newId(n);
-    const p = partidaDe({ n: n, desc: dIn.value.trim(), estado: 'preparacion', autor: S.uid, autorN: (W().user && W().user.nombre) || yo(), ver: [] });
+    const p = partidaDe({ n: n, desc: dIn.value.trim(), fecha: fecha(), inicio: fecha(), estado: 'preparacion', autor: S.uid, autorN: (W().user && W().user.nombre) || yo(), ver: [] });
     go.disabled = true;
     if (await guardaPar(id, p, 'Partida creada', true)) { close(); location.hash = '#master--galeria--' + id; } else go.disabled = false;
   });
   setTimeout(() => nIn.focus(), 30);
 }
 
+// Confidence and experience for a finished game (saga/escenas.js); who has had them stays in the game
+function repartir(id) {
+  if (!S.par || !S.par[id]) return;
+  openPremios(id, partidaDe(S.par[id]), async hechos => {
+    const p = partidaDe(S.par[id]);
+    p.premiados = hechos;
+    return guardaPar(id, p, null);
+  });
+}
+
 /* ---------- one game */
-function viewPartida(content, id) {
-  const back = h('a', { class: 'lnk par-back', href: '#master--galeria', text: '← Todas las partidas' });
+// sub: the game's id, or {id}--reglas for its tab with all the rules (saga/reglas.js), or {id}--calendario for its calendar (saga/calendario.js)
+function viewPartida(content, sub) {
+  const tab = (/--(reglas|calendario)$/.exec(sub) || [])[1] || '', enReglas = tab === 'reglas', id = tab ? sub.slice(0, -(tab.length + 2)) : sub;
+  const back = h('a', { class: 'lnk par-back', href: '#master', text: '← Todas las partidas' });
   if (!S.par || !S.par[id]) {
     content.appendChild(back);
     content.appendChild(h('p', { class: 'note', text: S.status === 'ready' ? 'Esta partida no existe o no tienes permiso para verla.' : 'Cargando…' }));
@@ -204,26 +293,38 @@ function viewPartida(content, id) {
   const p = partidaDe(S.par[id]), can = esMaster(), autor = mia(p);
   const save = msg => guardaPar(id, p, msg);
   content.appendChild(back);
+  content.appendChild(h('div', { class: 'tabs-wrap par-tabs' }, h('div', { class: 'tabs', role: 'navigation', 'aria-label': 'Pestañas de la partida' },
+    [['', 'Partida'], ['reglas', 'Reglas'], ['calendario', 'Calendario']].map(([k, t]) => h('a', { class: 'tab', href: '#master--galeria--' + id + (k ? '--' + k : ''), 'aria-current': k === tab ? 'page' : null, text: t })))));
+  if (enReglas) { content.appendChild(h('h2', { class: 'm-h', text: p.n })); viewReglas(content); return; }
+  if (tab === 'calendario') { content.appendChild(h('h2', { class: 'm-h', text: p.n })); viewCalendario(content, p); return; }
   // the head: title, short description, state; who prepared it
   const tIn = h('input', { type: 'text', class: 'par-tin', value: p.n, maxlength: '120', 'aria-label': 'Título de la partida', disabled: can ? null : true });
   tIn.addEventListener('change', () => { p.n = tIn.value.trim() || p.n; save('Título guardado'); });
   const dIn = h('textarea', { rows: 2, maxlength: '600', 'aria-label': 'Descripción breve', placeholder: 'De qué va, en un par de líneas', disabled: can ? null : true }, p.desc);
   dIn.addEventListener('change', () => { p.desc = dIn.value.trim(); save('Descripción guardada'); });
   const eSel = h('select', { 'aria-label': 'Estado', disabled: can ? null : true }, ESTADOS.map(([k, t]) => h('option', { value: k, selected: k === p.estado ? true : null }, t)));
-  eSel.addEventListener('change', () => { p.estado = eSel.value; save(ESTADO_TXT[p.estado]); });
+  eSel.addEventListener('change', async () => {
+    const antes = p.estado;
+    p.estado = eSel.value;
+    if (!(await save(ESTADO_TXT[p.estado]))) return;
+    if (p.estado !== antes) await marcaEnCurso(id, p);
+    if (p.estado === 'terminada' && antes !== 'terminada') repartir(id);
+  });
   const acts = [];
   if (can) acts.push(p.cro && S.cro && S.cro[p.cro] ? h('a', { class: 'btn ghost', href: '#cronica', text: 'Ver en la crónica' }) : null,
     h('button', { type: 'button', class: 'btn', onclick: () => openTerminar(id) }, p.cro ? 'Rehacer su entrada en la crónica' : 'Terminar la partida'));
+  if (can && p.estado === 'terminada') acts.push(h('button', { type: 'button', class: 'btn', onclick: () => repartir(id) }, 'Repartir Confianza y PX'));
   if (can && autor) acts.push(confirmButton('Borrar la partida', 'Pulsa otra vez para borrarla', async () => {
     const fotos = SECC.flatMap(([k]) => p[k].flatMap(e => e.fotos));
     const g = galeria(), antes = g.items.length;
     g.items = g.items.filter(x => x.par !== id);
     if (g.items.length !== antes) await guarda(g, null);
-    if (await dbWrite(() => S.db.doc('partidas/' + id).delete(), 'Partida borrada')) { localDel('par', id); location.hash = '#master--galeria'; setTimeout(() => borraFotos(fotos), 500); }
+    if (await dbWrite(() => S.db.doc('partidas/' + id).delete(), 'Partida borrada')) { localDel('par', id); if (enCursoId() === id) writeEstado({ enCurso: null }, null); location.hash = '#master'; setTimeout(() => borraFotos(fotos), 500); }
   }));
   content.appendChild(h('header', { class: 'par-head' }, [tIn, dIn, h('div', { class: 'par-head-r' }, [field('Estado', eSel),
     h('small', { class: 'fh', text: autor ? 'La has preparado tú.' : 'La ha preparado ' + (p.autorN || 'otro máster') + ': puedes verla y cambiarla.' })]),
     h('div', { class: 'actions' }, acts.filter(Boolean))]));
+  content.appendChild(seccionEscenas(p, can, save));
   // who else may see it (its author decides): the saga's other masters
   if (can && autor) content.appendChild(permisos(id, p));
   // the screen of the presentation: each part goes on it with its «Imagen» and «Nombre»
@@ -259,6 +360,55 @@ function permisos(id, p) {
   }, () => box.replaceChildren(h('p', { class: 'note', text: 'No se han podido cargar los miembros.' })));
   return sec;
 }
+/* the saga's places kept from other games: one goes into this game as it was left (name, notes, photos, aura); «Olvidar» takes it
+   out of the list (the games that have it keep it) */
+function guardados(id, p) {
+  const ya = new Set(p.lugares.map(e => e.lug).filter(Boolean));
+  const L = lugaresGuardados().filter(x => !ya.has(x._id));
+  if (!L.length) return h('p', { class: 'fh', text: ya.size ? 'Los lugares que añadas se guardan en la saga para usarlos en otras partidas.' : 'Cada lugar que añadas se guarda en la saga: en otra partida lo eliges en «Un lugar guardado».' });
+  const opt = x => h('option', { value: x._id, text: x.n + (x.sub ? ' · ' + x.sub : '') + (AURA_X[x.tipo] ? ' · aura ' + auraTxt(x.tipo, x.nivel) : '') });
+  const lSel = h('select', { 'aria-label': 'Un lugar guardado' }, [h('option', { value: '', text: 'Un lugar guardado…' })].concat(L.map(opt)));
+  const elegido = () => lSel.value && S.lug[lSel.value];
+  const add = h('button', { type: 'button', class: 'btn ghost', onclick: async () => {
+    const x = elegido();
+    if (!x) { lSel.focus(); return; }
+    add.disabled = true;
+    p.lugares.push(Object.assign({ id: nuevoId(), lug: lSel.value }, lugarDe(x)));
+    if (!(await guardaPar(id, p, x.n + ' añadido'))) add.disabled = false;
+  } }, 'Añadirlo');
+  const olvidar = confirmButton('Olvidar', 'Pulsa otra vez para olvidarlo', async () => {
+    const lid = lSel.value, x = elegido();
+    if (!x) { lSel.focus(); return; }
+    if (await dbWrite(() => S.db.doc('lugares/' + lid).delete(), x.n + ': ya no está entre los lugares guardados')) {
+      localDel('lug', lid);
+      setTimeout(() => borraFotos(x.fotos || []), 500);
+    }
+  });
+  return h('div', { class: 'gal-row par-guardados' }, [field('Lugares de otras partidas', lSel), add, olvidar]);
+}
+/* a PNJ of the game with only its name (or whose sheet is gone): a sheet for it, blank, from a template or one the saga has */
+function darFicha(id, p, e) {
+  const usados = new Set(p.pnj.map(x => x.pj).filter(Boolean));
+  const otros = Object.keys(S.pj || {}).filter(pj => S.pj[pj] && (S.pj[pj].pnj || S.pj[pj].tipo === 'Criatura') && !usados.has(pj))
+    .sort((a, b) => String(S.pj[a].nombre || '').localeCompare(String(S.pj[b].nombre || ''), 'es'));
+  const fila = [h('span', { class: 'fl', text: 'Darle ficha' }),
+    h('button', { type: 'button', class: 'btn ghost', onclick: () => { pnjParaPartida(id, e.id, e.n); location.hash = '#pnj-nuevo'; } }, 'Crear su ficha'),
+    h('button', { type: 'button', class: 'btn ghost', onclick: () => import('./plantillas.js').then(m => m.openPlantillas({ destino: '#pnj-nuevo', alElegir: () => pnjParaPartida(id, e.id, e.n) })) }, 'Desde una plantilla')];
+  if (otros.length) {
+    const pSel = h('select', { 'aria-label': 'Un PNJ de la saga para ' + e.n }, [h('option', { value: '', text: 'O uno de la saga…' })]
+      .concat(otros.map(pj => h('option', { value: pj, text: (S.pj[pj].nombre || 'Sin nombre') + (S.pj[pj].tipo ? ' · ' + S.pj[pj].tipo : '') }))));
+    pSel.addEventListener('change', async () => {
+      const pj = S.pj[pSel.value];
+      if (!pj) return;
+      pSel.disabled = true;
+      e.pj = pSel.value;
+      if (!e.sub) e.sub = txt(pj.concepto) || txt(pj.tipo);
+      if (!(await guardaPar(id, p, e.n + ': su ficha es la de ' + (txt(pj.nombre) || 'ese PNJ')))) { delete e.pj; pSel.disabled = false; }
+    });
+    fila.push(pSel);
+  }
+  return h('div', { class: 'gal-row par-darficha' }, fila);
+}
 function seccion(id, p, k, titulo, una, can) {
   const L = p[k];
   const sec = h('section', { class: 'par-parte', 'aria-labelledby': 'par-' + k }, [h('h3', { id: 'par-' + k, text: titulo + (L.length ? ' · ' + L.length : '') })]);
@@ -275,7 +425,7 @@ function seccion(id, p, k, titulo, una, can) {
     });
     // the portrait of its sheet goes first (it is changed in the sheet)
     const ret = retratoDe(e);
-    if (ret) propias.unshift(h('span', { class: 'gal-f' }, zoomImg(h('img', { src: ret, alt: 'Retrato de ' + e.n, loading: 'lazy' }), ret)));
+    if (ret) propias.unshift(h('span', { class: 'gal-f' }, zoomImg(h('img', { src: ret, alt: 'Retrato de ' + e.n, loading: 'lazy', style: retratoPos(S.pj[e.pj]) ? 'object-position:' + retratoPos(S.pj[e.pj]) : null }), ret)));
     const fotos = h('div', { class: 'par-fotos' }, propias.length ? propias : [h('span', { class: 'gal-sin', text: 'Sin fotos' })]);
     const nIn = h('input', { type: 'text', value: e.n, maxlength: '100', 'aria-label': 'Nombre', class: 'gal-n', disabled: can ? null : true });
     const sIn = h('input', { type: 'text', value: e.sub, maxlength: '140', 'aria-label': 'Quién es o qué es', placeholder: k === 'pnj' ? 'Quién es' : 'Qué es', class: 'gal-sub', disabled: can ? null : true });
@@ -304,8 +454,10 @@ function seccion(id, p, k, titulo, una, can) {
         aqui ? h('span', { class: 'badge-cur par-aqui', text: 'Los jugadores están aquí' }) : boton('Situar aquí a los jugadores', 'btn', () => situar(id, e)),
         aqui ? boton('Volver a la alianza', 'btn ghost', volverAlianza) : null]);
     } else if (k === 'lugares') aura = h('p', { class: 'fh', text: (AURA_X[e.tipo] ? 'Aura ' + auraTxt(e.tipo, e.nivel) : 'Sin aura') + (aqui ? ' · los jugadores están aquí' : '') });
+    if (porRellenar(p, k, e)) fotos.appendChild(h('small', { class: 'badge-cur esc-falta', text: 'Por rellenar' }));
     ul.appendChild(h('li', { class: 'par-ent' + (gal ? ' visible' : '') + (pantalla ? ' en-pantalla' : '') + (aqui ? ' aqui' : '') }, [fotos, h('div', { class: 'gal-b' }, [nIn, sIn, dIn,
       e.pj ? (S.pj[e.pj] ? h('a', { class: 'lnk par-ficha', href: '#pj--' + e.pj, text: 'Ver su ficha' }) : h('small', { class: 'fh', text: 'Su ficha ya no está en la saga.' })) : null,
+      k === 'pnj' && can && (!e.pj || !S.pj[e.pj]) ? darFicha(id, p, e) : null,
       aura,
       can ? botonesPantalla(enGal, { par: id, ref: e.id, n: e.n, sub: e.sub, fotos: e.fotos, pj: e.pj }) : null,
       can ? h('div', { class: 'gal-ctl' }, [
@@ -359,6 +511,7 @@ function seccion(id, p, k, titulo, una, can) {
       if (!(await guardaPar(id, p, nn + ' añadido'))) add.disabled = false;
     } }, 'Añadir');
     sec.appendChild(h('div', { class: 'gal-row par-add' }, [n, s].concat(rNew ? [field('Reino del aura', rNew), field('Nivel', nNew)] : [], [f, add])));
+    if (k === 'lugares') sec.appendChild(guardados(id, p));
   } else if (!L.length) sec.appendChild(h('p', { class: 'note', text: 'Nada todavía.' }));
   return sec;
 }
@@ -392,9 +545,12 @@ function openTerminar(id) {
     localPut('cro', croId, ent);
     const p2 = partidaDe(S.par[id]);
     p2.estado = 'terminada'; p2.cro = croId; if (!p2.resumen) p2.resumen = texto;
-    await guardaPar(id, p2, null);
+    const acababa = p2.estado === 'terminada' && p.estado !== 'terminada';
+    const bien = await guardaPar(id, p2, null);
+    if (bien && enCursoId() === id) await writeEstado({ enCurso: null }, null);
     close();
+    if (bien && acababa) setTimeout(() => repartir(id), 60);
   });
 }
 
-export { fotoUsada, notasDe, olvidaPnjPartida, openNotas, partidaDelPnj, pnjEnPartida, viewPartida, viewPartidas };
+export { elegirPartida, fotoUsada, nombreDelPnj, notasDe, olvidaPnjPartida, openNotas, partidaDelPnj, pnjEnPartida, viewPartida, viewPartidas };

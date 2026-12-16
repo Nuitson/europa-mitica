@@ -154,6 +154,9 @@ function crear(ctx) {
     const estado = el('p', { class: 'gate-hint', role: 'status' });   // los avisos de «Mi perfil»: sobreviven a repintar el panel
     const dice = t => { estado.textContent = t; };
     const TABS = [['sagas', 'Mis sagas'], ['creaciones', 'Mis creaciones'], ['perfil', 'Mi perfil']];
+    // «Mis creaciones», by section; the hidden ones are remembered in this browser
+    const SEC_CREA = [['sagas', 'Sagas de las que eres máster'], ['personajes', 'Personajes'], ['hechizos', 'Hechizos'], ['libros', 'Libros estudiados'], ['estaciones', 'Actividades de estación'], ['dinero', 'Vis y tesorería']];
+    const K_OCULTOS = 'em:crea-ocultos';
 
     function pintaCab() {
       const p = ses.perfil;
@@ -219,6 +222,16 @@ function crear(ctx) {
       const sit = el('select', { id: 's-sit' }, [el('option', { value: '', text: 'Ninguna: la crearé yo' })].concat(SITS.map((n, i) => el('option', { value: String(i), text: n }))));
       const niv = el('select', { id: 's-niv', 'aria-label': 'Recursos de la alianza' }, [['debil', 'Débil (200 puntos)'], ['media', 'Media (800 puntos)'], ['poderosa', 'Poderosa (2000 puntos)'], ['', 'Sin recursos']]
         .map(([v, t]) => el('option', { value: v, text: t })));
+      // how much vis the saga has («Alianzas», pág. 98; js/app/saga/rules.js, VIS_NIVELES and VIS_NIVEL_TXT): the master changes it later in «Opciones»
+      const VIS = [['poca', 'Poca vis', 'El vis escasea y vale mucho: cada fuente de vis da la mitad que en una saga normal (1, 2 o 4 peones al año, según lo productiva que sea).'],
+        ['moderada', 'Vis moderada', 'Lo habitual: cada fuente de vis da 2, 4 u 8 peones al año, según lo productiva que sea.'],
+        ['mucha', 'Mucha vis', 'El vis abunda: cada fuente de vis da el doble que en una saga normal (4, 8 o 16 peones al año, según lo productiva que sea).']];
+      const vis = el('select', { id: 's-vis' }, VIS.map(([v, t]) => el('option', { value: v, text: t })));
+      vis.value = 'moderada';
+      const visTxt = el('span', { class: 'gate-hint' });
+      const pintaVis = () => { visTxt.textContent = VIS.find(x => x[0] === vis.value)[2] + ' Se cambia luego en «Opciones».'; };
+      vis.addEventListener('change', pintaVis);
+      pintaVis();
       // the tribunal of the covenant, with its description and its place on a sketch of Europe
       const trib = el('select', { id: 's-trib', 'aria-label': 'Tribunal' }, TRIBUNALES.map(([k, n]) => el('option', { value: k, text: n.replace(/^(el|los) /, '').replace(/^./, c => c.toUpperCase()) })));
       trib.value = 'iberia';
@@ -252,6 +265,7 @@ function crear(ctx) {
         el('div', { class: 'gate-row' }, [
           el('div', { class: 'gate-fld' }, [el('span', { class: 'gate-lab', text: 'Primera estación' }), el('div', { class: 'gate-pair' }, [est, anio])]),
           fld('s-aura', 'Aura de la alianza', aura)]),
+        el('div', { class: 'gate-fld' }, [el('label', { for: 's-vis', class: 'gate-lab', text: 'Vis de la saga' }), vis, visTxt]),
         fld('s-trib', 'Tribunal de la alianza', trib), el('div', { class: 'trib-box' }, [mapa.el, tribTxt]),
         el('div', { class: 'gate-row' }, [fld('s-sit', 'Alianza pregenerada', sit), fld('s-niv', 'Recursos', niv)]),
         sitDet,
@@ -259,7 +273,7 @@ function crear(ctx) {
         err, el('div', { class: 'gate-act' }, [go, back])]);
       enviar(form, go, err, 'Creando…', async () => {
         if (nombre.value.trim().length < 3) { nombre.focus(); throw new Error('Ponle un nombre a la saga.'); }
-        const r = await api('crear', { token: ses.token, nombre: nombre.value, alianza: alianza.value, est: Number(est.value), anio: Number(anio.value), aura: Number(aura.value), tribunal: trib.value });
+        const r = await api('crear', { token: ses.token, nombre: nombre.value, alianza: alianza.value, est: Number(est.value), anio: Number(anio.value), aura: Number(aura.value), tribunal: trib.value, vis: vis.value });
         ses.perfil = r.perfil;
         if (sit.value !== '' || niv.value) {
           try { sessionStorage.setItem('em:pregen', JSON.stringify({ saga: r.saga.id, sit: sit.value, nivel: niv.value, estacion: SEASONS[Number(est.value) - 1] })); } catch (e) { /* without storage it is made from its sheet */ }
@@ -285,10 +299,59 @@ function crear(ctx) {
       const abrirItem = (it, hash) => { location.hash = hash || ''; ctx.openSaga(ses, it.saga); };
       const nombrePj = (it, id) => { const m = creaciones.find(x => x.saga === it.saga && x.ruta === 'personajes/' + id); return m && m.datos && m.datos.nombre ? m.datos.nombre : id; };
       const est = d => (d.est ? SEASONS[Number(d.est) - 1] + ' de ' + d.anio : '');
+      const ocultos = () => String(lsGet(K_OCULTOS) || '').split(',').filter(Boolean);
+      const guardaOcultos = l => lsSet(K_OCULTOS, l.length ? l.join(',') : null);
+      const todas = el('button', { type: 'button', class: 'glink', onclick: () => {
+        guardaOcultos(SEC_CREA.every(([k]) => ocultos().includes(k)) ? [] : SEC_CREA.map(([k]) => k));
+        pintaLista();
+      } });
+      /* a saga you are master of: enter it, or delete it for ever after writing ELIMINAR */
+      function filaSaga(x) {
+        const sg = x.saga, fila = el('div', { class: 'crea-row' });
+        const caja = el('div', { class: 'crea-del', hidden: true });
+        const abre = () => {
+          caja.hidden = false; borrar.hidden = true;
+          caja.replaceChildren(el('p', { class: 'gate-busy', role: 'status', text: 'Mirando lo que contiene…' }));
+          api('resumenSaga', { token: ses.token, saga: sg.id }).then(r => {
+            const docs = r.docs || {}, n = Object.values(docs).reduce((a, b) => a + b, 0), pj = docs.personajes || 0;
+            const err = errBox();
+            const nom = campo('del-' + sg.id, 'text', { placeholder: 'ELIMINAR', autocapitalize: 'characters' });
+            const go = el('button', { type: 'button', class: 'gbtn danger', text: 'Eliminar para siempre', disabled: true });
+            nom.addEventListener('input', () => { go.disabled = nom.value.trim() !== 'ELIMINAR'; });
+            go.addEventListener('click', async () => {
+              go.disabled = true; showErr(err, '');
+              try {
+                await api('eliminarSaga', { token: ses.token, saga: sg.id });
+                ses.perfil = (await api('perfil', { token: ses.token })).perfil;
+                creaciones = creaciones.filter(it => it.saga !== sg.id);
+                if (filtro === sg.id) filtro = '';
+                dice('La ' + sg.nombre + ' se ha eliminado.');
+                pinta();
+              } catch (e) { showErr(err, e.message || 'No se ha podido eliminar la saga.'); go.disabled = false; }
+            });
+            caja.replaceChildren(
+              el('p', { class: 'gate-err', text: 'El borrado es permanente y no se puede deshacer: ni tú ni nadie podrá recuperarla desde la web.' }),
+              el('p', { class: 'gate-hint', text: 'Se borra todo lo que tiene: ' + pj + (pj === 1 ? ' personaje' : ' personajes') + ' y ' + (n - pj) + ' documentos más (estaciones, vis, tesorería, crónica, partidas…)' +
+                (r.hojas ? ', ' + r.hojas + (r.hojas === 1 ? ' hoja de cálculo' : ' hojas de cálculo') : '') + ' y la pertenencia de ' + r.miembros + (r.miembros === 1 ? ' persona' : ' personas') +
+                ' (sus cuentas no se borran). Si quieres conservar algo, entra antes y descarga una copia en la pantalla del máster.' }),
+              fld('del-' + sg.id, 'Para confirmar, escribe ELIMINAR', nom), err,
+              el('div', { class: 'gate-act' }, [go, el('button', { type: 'button', class: 'glink', text: 'Cancelar', onclick: () => { caja.hidden = true; borrar.hidden = false; } })]));
+            nom.focus();
+          }, e => { caja.replaceChildren(el('p', { class: 'gate-err', role: 'alert', text: e.message })); borrar.hidden = false; });
+        };
+        const borrar = el('button', { type: 'button', class: 'glink danger', text: 'Eliminar', onclick: abre });
+        fila.append(el('div', { class: 'crea-t' }, [el('b', { text: x.titulo }), x.detalle ? el('small', { text: x.detalle }) : null]),
+          el('span', { class: 'chip chip-master', text: 'Máster' }),
+          el('button', { type: 'button', class: 'glink', text: 'Entrar', onclick: () => ctx.openSaga(ses, sg.id) }), borrar);
+        return el('div', { class: 'crea-saga' }, [fila, caja]);
+      }
       function pintaLista() {
         lista.innerHTML = '';
         const its = creaciones.filter(it => !filtro || it.saga === filtro);
-        const grupos = { personajes: [], hechizos: [], libros: [], estaciones: [], dinero: [] };
+        const grupos = { sagas: [], personajes: [], hechizos: [], libros: [], estaciones: [], dinero: [] };
+        // the sagas you are master of: the only ones you can delete
+        ses.perfil.sagas.filter(sg => sg.rol === 'master' && (!filtro || sg.id === filtro)).forEach(sg => grupos.sagas.push({ saga: sg, titulo: sg.nombre,
+          detalle: sg.alianza ? 'Alianza ' + sg.alianza : '' }));
         its.forEach(it => {
           const d = it.datos || {}, id = it.ruta.split('/')[1];
           if (it.ruta.startsWith('personajes/')) {
@@ -305,26 +368,33 @@ function crear(ctx) {
             grupos.dinero.push({ it, titulo: d.concepto || 'Movimiento', detalle: [est(d), d.libras != null ? d.libras + ' libras' : ''].filter(Boolean).join(' · '), hash: '#estaciones' });
           }
         });
-        const SEC = [['personajes', 'Personajes'], ['hechizos', 'Hechizos'], ['libros', 'Libros estudiados'], ['estaciones', 'Actividades de estación'], ['dinero', 'Vis y tesorería']];
         let total = 0;
-        SEC.forEach(([k, t]) => {
+        SEC_CREA.forEach(([k, t]) => {
           const g = grupos[k];
           if (!g.length) return;
           total += g.length;
-          lista.appendChild(el('h3', { class: 'gate-h2', text: t + ' (' + g.length + ')' }));
-          g.forEach(x => lista.appendChild(el('div', { class: 'crea-row' }, [
+          // each section shows or hides with its button; what is hidden is remembered in this browser
+          const oculto = ocultos().includes(k);
+          const caja = el('div', { class: 'crea-sec', id: 'crea-' + k, hidden: oculto ? true : null });
+          lista.appendChild(el('div', { class: 'crea-h' }, [el('h3', { class: 'gate-h2', text: t + ' (' + g.length + ')' }),
+            el('button', { type: 'button', class: 'glink', 'aria-expanded': String(!oculto), 'aria-controls': caja.id, text: oculto ? 'Mostrar' : 'Ocultar',
+              onclick: () => { const o = ocultos().filter(x => x !== k); if (!oculto) o.push(k); guardaOcultos(o); pintaLista(); } })]));
+          lista.appendChild(caja);
+          g.forEach(x => caja.appendChild(x.saga ? filaSaga(x) : el('div', { class: 'crea-row' }, [
             el('div', { class: 'crea-t' }, [el('b', { text: x.titulo }), x.detalle ? el('small', { text: x.detalle }) : null]),
             el('span', { class: 'chip', text: sagaDe[x.it.saga] || x.it.sagaNombre }),
             el('button', { type: 'button', class: 'glink', text: 'Abrir', onclick: () => abrirItem(x.it, x.hash) })])));
         });
+        todas.textContent = SEC_CREA.every(([k]) => ocultos().includes(k)) ? 'Mostrar todos los apartados' : 'Ocultar todos los apartados';
         if (!total) lista.appendChild(el('p', { class: 'gate-hint', text: creaciones.length ? 'No hay nada de esa saga.' : 'Todavía no has creado nada. Lo que escribas en una saga (personajes, estaciones, movimientos de vis y de tesorería) aparecerá aquí, con la saga a la que pertenece.' }));
       }
       if (ses.perfil.sagas.length > 1) {
         const sel = el('select', { id: 'z-filtro', 'aria-label': 'Filtrar por saga' }, [el('option', { value: '', text: 'Todas mis sagas' })].concat(ses.perfil.sagas.map(s => el('option', { value: s.id, text: s.nombre }))));
         sel.addEventListener('change', () => { filtro = sel.value; pintaLista(); });
-        panel.appendChild(el('div', { class: 'gate-act' }, [sel, el('button', { type: 'button', class: 'glink', text: 'Actualizar', onclick: () => { creaciones = null; pinta(); } })]));
-      } else panel.appendChild(el('div', { class: 'gate-act' }, [el('button', { type: 'button', class: 'glink', text: 'Actualizar', onclick: () => { creaciones = null; pinta(); } })]));
+        panel.appendChild(el('div', { class: 'gate-act' }, [sel, el('button', { type: 'button', class: 'glink', text: 'Actualizar', onclick: () => { creaciones = null; pinta(); } }), todas]));
+      } else panel.appendChild(el('div', { class: 'gate-act' }, [el('button', { type: 'button', class: 'glink', text: 'Actualizar', onclick: () => { creaciones = null; pinta(); } }), todas]));
       panel.appendChild(lista);
+      panel.appendChild(estado);
       pintaLista();
     }
 

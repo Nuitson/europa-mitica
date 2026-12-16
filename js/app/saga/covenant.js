@@ -44,7 +44,7 @@ function covenantsOf(k) {
 }
 
 /* ---------- armoury */
-const ARM_TIPOS = ['Arma', 'Armadura', 'Escudo', 'Munición', 'Objeto mágico', 'Equipo', 'Otro'];
+const ARM_TIPOS = ['Arma', 'Armadura', 'Escudo', 'Munición', 'Objeto mágico', 'Conexión Arcana', 'Equipo', 'Otro'];
 // how many there are: 0 is kept (spent, lost or lent), a missing figure counts as one
 const cantOf = x => x.cant === '' || x.cant == null ? 1 : numv(x.cant);
 function viewArmeria() {
@@ -86,7 +86,7 @@ function openArmEditor(id) {
     const n = String(d.n || '').trim();
     if (!n) { toast('Escribe qué es.'); return null; }
     return Object.assign({ n: n, tipo: d.tipo, cant: d.cant === '' || d.cant == null ? 1 : Math.max(0, parseInt(d.cant, 10) || 0), donde: String(d.donde || '').trim(), nota: String(d.nota || '').trim() },
-      ex && ex.nivel ? { nivel: ex.nivel } : {});   // the level of the effects of a magic item, when the covenant's sheet put it there (saga/pcedit.js)
+      ex && ex.nivel ? { nivel: ex.nivel } : {}, ex && ex.auto ? { auto: ex.auto } : {});   // the level of the effects of a magic item, when the covenant's sheet put it there (saga/pcedit.js)
   });
 }
 
