@@ -7,6 +7,7 @@
 import { ABBR, artVar, h } from '../base.js';
 import { ARTS_F, ARTS_T } from '../base.js';
 import { artLvl, labTotal, manaArt } from './rules.js';
+import { homebrewOn } from './homebrew.js';
 
 const clave = (t, f) => t + '|' + f;
 
@@ -40,4 +41,17 @@ function barraNiveles(usado, total, txt) {
     h('div', { class: 'lv-bar-f' }, h('span', { style: 'width:' + pct + '%' }))]);
 }
 
-export { barraNiveles, clave, matrizLab };
+/* the house rule «Aprender hechizos de distintas Artes» (homebrew.js): spells of several Techniques and Forms learnt in one season go
+   against one Lab Total, the one of the lowest Technique and the lowest Form among them (by the character's score, with its Mañas).
+   L: the spells ({ tec, forma }); null when the rule is off or all share one Technique and Form */
+const ARTES_MEZCLA = 'aprender-artes-menores';
+const mezclaArtes = () => homebrewOn(ARTES_MEZCLA);
+function artesMenores(c, L) {
+  const tecs = [...new Set(L.map(x => x.tec).filter(Boolean))], formas = [...new Set(L.map(x => x.forma).filter(Boolean))];
+  if (!mezclaArtes() || (tecs.length < 2 && formas.length < 2)) return null;
+  const pt = a => artLvl((c.arts || {})[a]) + manaArt(c, a), menor = l => l.reduce((m, a) => (pt(a) < pt(m) ? a : m), l[0]);
+  return { tec: menor(tecs), forma: menor(formas) };
+}
+const MEZCLA_TXT = 'la Técnica y la Forma más bajas de los hechizos (regla casera)';
+
+export { MEZCLA_TXT, artesMenores, barraNiveles, clave, matrizLab, mezclaArtes };
