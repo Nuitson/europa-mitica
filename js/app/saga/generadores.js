@@ -11,7 +11,7 @@
 import { ARTS, ARTS_F, ARTS_T, ABBR, artOf, h } from '../base.js';
 import { S } from './state.js';
 import { dbWrite, field, inp, localPut, openModal, sel, stamp, toast } from './core.js';
-import { artLvl, calc, canWrite, entriesOf, numv } from './rules.js';
+import { artLvl, calc, canWrite, curSeason, entriesOf, numv } from './rules.js';
 import { libroPts, libroProblemas } from './libros.js';
 import { cargarNombres, habilidadesLibro, nombraLibro } from './librosnombres.js';
 import { efectivo, labCalc, labData, openLabEditor, opciones, PTS } from './laboratory.js';
@@ -40,7 +40,7 @@ function generaLibros(o) {
   const pesos = temas.map(peso), suma = pesos.reduce((a, b) => a + b, 0);
   const eligeTema = () => { let r = Math.random() * suma; for (let i = 0; i < temas.length; i++) { r -= pesos[i]; if (r <= 0) return temas[i]; } return temas[0]; };
   const nivelTipico = t => { const L = o.magos.map(m => nivMago(m, t)); return L.length ? Math.round(L.reduce((a, b) => a + b, 0) / L.length) : (t.arte ? 6 : 2); };
-  const libros = [], titulos = new Set();
+  const libros = [], titulos = new Set(), anio = Number(curSeason()[0]) || 0;
   let resto = o.puntos, intentos = 0;
   while (resto >= 4 && intentos++ < 200) {
     const t = eligeTema();
@@ -65,8 +65,8 @@ function generaLibros(o) {
       l = { tipo: 'Summa', tema: t.t, nivel: n, calidad: Math.max(1, Math.min(maxQ, rnd(6, 12))) };
     }
     if (libroProblemas(l).length || libroPts(l) > resto) continue;
-    const nm = nombraLibro(t.t, titulos);
-    Object.assign(l, { n: nm.n, autor: nm.autor, idioma: nm.idioma, nota: 'Generado para la biblioteca.' }, nm.mundano ? { mundano: true } : {});
+    const nm = nombraLibro(t.t, titulos, anio);
+    Object.assign(l, { n: nm.n, autor: nm.autor, idioma: nm.idioma, nota: 'Generado para la biblioteca.' + (nm.obra ? ' ' + nm.obra : '') }, nm.mundano ? { mundano: true } : {});
     libros.push(l);
     resto -= libroPts(l);
   }
