@@ -1,11 +1,11 @@
 /* Estaciones: reparto de experiencia, vis y tesorería. */
-import { ABBR, artOf, ARTS, artVar, DOCS, esc, fmt, h, R, signed, toNum } from '../base.js';
+import { ABBR, artOf, ARTS, ARTS_F, ARTS_T, artVar, DOCS, esc, fmt, h, R, signed, toNum } from '../base.js';
 import { efectosDe, estudioTxt } from './virtudesjuego.js';
 import { ESTUDIO_TXT, OPUS_TXT, SIGNIFICATOS_TXT } from './bibliotecalibro.js';
 import { page } from '../views.js';
 import { ABIL_STD, ACT_OCULTOS, ACT_TIPOS, S, SEASONS, tkey } from './state.js';
 import { allSeen, confirmButton, datalist, dbWrite, field, inp, localDel, localPut, monogram, openModal, pjLink, pjsSorted, repChips, sagaChanged, sagaCrumbs, seasonPicker, sel, stamp, statusNote, sumRep, toast } from './core.js';
-import { abLvl, artLvl, calc, canWrite, clone, curSeason, entriesOf, numv, sagaAura, skey, sname, snext, sprev, tiempoTxt, traitLevel, calendarioAlianza } from './rules.js';
+import { abCost, abLvl, artCost, artLvl, calc, canWrite, clone, curSeason, entriesOf, numv, sagaAura, skey, sname, snext, sprev, tiempoTxt, traitLevel, calendarioAlianza } from './rules.js';
 import { applyLocal, LAB_KIND, labOps, labPanel } from './labwork.js';
 import { rutGuarda, rutinaBox, rutTxt } from './rutinas.js';
 import { mejOps, mejoraBox, mejTxt } from './mejoralab.js';
@@ -221,6 +221,36 @@ function tesMiniTable(rows, withSeason) {
     canWrite() ? h('td', { class: 'act' }, h('button', { type: 'button', class: 'lnk', onclick: () => openTesEditor(v._id) }, 'Editar')) : null])));
   t.appendChild(tb);
   return h('div', { class: 'tw' }, t);
+}
+
+/* la tabla de todo lo que sube con experiencia: Artes y Habilidades, su nivel, sus px y cuántos faltan para el siguiente nivel.
+   extra: los px de este reparto por rasgo (Map clave → px), que se cuentan como ganados («tras este reparto») */
+function openTablaPx(pj, base, extra, cuando) {
+  const ext = n => { const a = artOf(n); return numv(extra.get(a || tkey(n))); };
+  const fila = (nombre, art, xp, nuevo) => {
+    const x = xp + ext(nombre), lv = art ? artLvl(x) : abLvl(x), sig = (art ? artCost : abCost)(lv + 1), falta = sig - x, mas = ext(nombre);
+    return h('tr', { class: mas ? 'tpx-mas' : '' }, [h('td', { text: nombre }), h('td', { class: 'num', text: String(lv) }), h('td', { class: 'num', text: fmt(x) + (mas ? ' (+' + fmt(mas) + ')' : '') }),
+      h('td', { class: 'num', text: fmt(falta) + ' para el ' + (lv + 1) }), nuevo ? h('td', { class: 'fh', text: 'aún sin experiencia' }) : h('td')]);
+  };
+  const tabla = (titulo, filas) => h('div', null, [h('h3', { class: 'bal-sh', text: titulo }), h('div', { class: 'tw' }, h('table', { class: 'mini' }, [h('thead', null, h('tr', null,
+    ['Rasgo', 'Nivel', 'PX', 'Faltan', ''].map(t => h('th', { scope: 'col', text: t })))), h('tbody', null, filas)]))]);
+  const caja = h('div'), todas = h('input', { type: 'checkbox' });
+  const dibuja = () => {
+    const A = a => fila(a, true, numv(base.arts[a]));
+    const propias = new Map(base.hab.map(x => [tkey(x.n), x]));
+    const nombres = base.hab.map(x => ({ n: x.n, cat: x.cat || 'Otras', xp: numv(x.xp), nuevo: false }));
+    if (todas.checked) Object.entries(ABIL_STD).forEach(([cat, l]) => l.forEach(n => { if (!propias.has(tkey(n))) nombres.push({ n: n, cat: cat, xp: 0, nuevo: true }); }));
+    const cats = [...new Set(nombres.map(x => x.cat))];
+    const sobran = [...extra.keys()].filter(k => !artOf(k) && ![...nombres].some(x => tkey(x.n) === k) && k !== 'informidad' && numv(extra.get(k)));
+    caja.replaceChildren(tabla('Técnicas', ARTS_T.map(A)), tabla('Formas', ARTS_F.map(A)),
+      ...cats.map(c => tabla('Habilidades · ' + c, nombres.filter(x => x.cat === c).sort((a, b) => a.n.localeCompare(b.n, 'es')).map(x => fila(x.n, false, x.xp, x.nuevo)))),
+      ...(sobran.length ? [h('p', { class: 'fh', text: 'Con experiencia en este reparto pero sin ficha todavía: ' + sobran.join(', ') + '.' })] : []));
+  };
+  todas.addEventListener('change', dibuja);
+  dibuja();
+  const close = openModal('Experiencia de ' + pj.nombre + (cuando ? ' · ' + cuando : ''), [
+    h('p', { class: 'fh', text: 'Nivel, puntos de experiencia y los que faltan para subir al siguiente nivel (Artes: n(n+1)/2; Habilidades: 5 × n(n+1)/2). Cuenta lo que llevas ahora en este reparto, marcado entre paréntesis.' }),
+    h('label', { class: 'fh chk' }, [todas, ' Mostrar también las Habilidades que aún no tiene']), caja], [h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')]);
 }
 
 /* ---------- XP editor */
@@ -446,7 +476,12 @@ function openXpEditor(pjId, anio, est, pre) {
     field('Actividad', actI),
     field('Meses perdidos por distracciones', mesesSel = sel([[0, 'Ninguno'], [1, 'Uno (un tercio menos)'], [2, 'Dos (solo un tercio)'], [3, 'Tres (nada)']], d.meses || 0, v => { d.meses = Number(v) || 0; drawRows(); act.draw(d.tipo); }), 'Una aventura de la estación los pone sola: un mes por cada treinta días.'),
     h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Reparto de experiencia' }), rows, aviso,
-      h('div', { class: 'rep-foot' }, [h('button', { type: 'button', class: 'lnk', onclick: () => { d.reparto.push({ r: '', px: '', _in: '', _raw: true }); drawRows(true); } }, '+ Añadir arte o habilidad'), total])]),
+      h('div', { class: 'rep-foot' }, [h('button', { type: 'button', class: 'lnk', onclick: () => { d.reparto.push({ r: '', px: '', _in: '', _raw: true }); drawRows(true); } }, '+ Añadir arte o habilidad'),
+        h('button', { type: 'button', class: 'lnk', onclick: () => {
+          const extra = new Map();
+          d.reparto.forEach(r => { const n = String(r.r || '').trim(); if (n) { const k = artOf(n) || tkey(n); extra.set(k, numv(extra.get(k)) + effPx(r)); } });
+          openTablaPx(pj, base, extra, sname(d.anio, d.est));
+        } }, 'Ver la tabla de experiencia'), total])]),
     field('Nota', h('textarea', { rows: 2, oninput: ev => { d.nota = ev.target.value; } }, d.nota || ''))];
   setHint();
   drawEstudio();
