@@ -1,0 +1,1634 @@
+{
+ "fuente": "«Reinos de Poder: La Magia» (Holocubierta Ediciones; © Trident, Inc. d/b/a Atlas Games)",
+ "sec": [
+  {
+   "id": "a-intro",
+   "n": "Introducción",
+   "pags": "5-6",
+   "bloques": [
+    {
+     "p": "El libro que tienes entre las manos podría ser descrito por los magi de la Europa Mítica como un gran compendio de sabiduría y conocimiento sobrenatural; un libro que habla de la verdadera naturaleza del reino Mágico y que describe por primera vez muchos de los conceptos fundamentales del mundo de Ars Magica. Estas páginas guardan aquello que te hará experimentar toda la majestuosidad del ambiente medieval en sus más altos ideales, ya que la Magia hace que todas las cosas se conviertan en lo que podrían llegar a ser; o en lo que deberían ser. En este lugar, la Magia convierte a la humilde serpiente en un temible dragón, transforma un apacible claro en un lugar de belleza impresionante y transforma a una persona normal y corriente en un poderoso hechicero."
+    },
+    {
+     "p": "Este libro está dividido en dos partes. La primera, Lugares Mágicos, cubre todo aquello relacionado con la vinculación de la Magia a lugares físicos, incluyendo auras, regiones, vis y el propio Reino Mágico. Este tipo de Magia es la que las personas de la Europa Mítica suelen experimentar con más frecuencia. La segunda parte del libro, Seres Mágicos, describe cómo los jugadores pueden incorporar el reino Mágico en sus personajes a través de la influencia de la magia, nuevas Virtudes y Defectos, Habilidades Mágicas e incluso la forma de jugar seres mágicos como personajes. Aquí hay ejemplos de personajes que han sido transformados por la Magia, o que han abandonado el Reino Mágico y han llegado a manifestarse en el mundo más allá de sus fronteras."
+    },
+    {
+     "h": "¿Qué es la Magia?"
+    },
+    {
+     "p": "De todos los reinos sobrenaturales de poder en Ars Magica, es probable que el Mágico sea aquel con el que los personajes se encuentren con mayor frecuencia, ya que las alianzas suelen ubicarse dentro de auras Mágicas y todos los magi Herméticos están alineados con el reino Mágico. Sin embargo, a diferencia del poder Divino e Infernal, la Magia no está asociada con lo que hace la gente, sino que forma parte de lo que son. En teoría, cualquier persona puede llegar a ser más Divina o Infernal únicamente mediante un comportamiento más o menos virtuoso, sin embargo, para llegar a ser Mágico, la esencia del personaje debe cambiar. La Magia está en la sangre, por así decirlo; es parte de la naturaleza fundamental del personaje."
+    },
+    {
+     "p": "Los seres mágicos son mejores que los seres mundanos; y en este caso “mejores que” significa “versiones idealizadas de”. Los seres Mágicos están cerca de la perfección. Esto no siempre significa superioridad o ha de considerarse como algo deseable, ya que las cosas pueden ser un perfecto fracaso o un perfecto desastre. Sin embargo, para medir cuán mágico es algo, lo mejor es examinarlo para dirimir hasta qué punto se ajusta a su ideal. Por ejemplo, un lobo mágico está mucho más cerca de su ideal que un lobo mundano, ya que tiene cualidades que lo hacen mejor siendo lo que es e inferioridades que dificultan que sea otra cosa distinta de un lobo."
+    },
+    {
+     "p": "Para ayudar a los jugadores a describir aquello que forma parte, en mayor o menor medida, del reino Mágico, a continuación se facilitan tres hechos sobre la Magia. Ten en cuenta que estos hechos no tienen por qué ser conocidos por todos los personajes que estén alineados de algún modo con la Magia (incluyendo los magi); solo aquellos que tengan al menos algunas nociones rudimentarias de Conocimiento Mágico serán capaces de identificarlos. Estos hechos se refieren de nuevo a las formas ideales de la Magia, así será más sencillo encontrar los medios por los que el poder mágico se puede manifestar."
+    },
+    {
+     "p": "La Magia es objetiva. El reino Mágico no cambia en función del observador, su influencia actúa de forma constante y mensurable. En el Reino Mágico la realidad es invariable y las cosas son lo que son, aunque según el poder del reino puedan llegar a ser algo mejores o peores. Sin embargo, la Magia no puede cambiar lo que son las cosas a su nivel más fundamental; la Magia no puede modificar su esencia natural. En su forma más ideal, un ser Mágico no es más que sus cualidades esenciales; por lo que en este sentido, el Reino Mágico puede ser visto como un gran modelo sobre el que se basan todas las cosas más comunes y menos perfectas del reino mundano."
+    },
+    {
+     "p": "La Magia es antigua. Cuanto más tiempo ha pasado algo siendo mágico, más poderoso es. Por lo tanto, los seres mágicos más poderosos llevan existiendo miles de años. Esto no significa que las cosas nuevas no puedan ser mágicas, o que no puedan ser tan poderosas como aquellas más antiguas, tan solo significa que a medida que pasa el tiempo, la Magia hace que las cosas sean más mágicas. En cierto sentido, el tiempo es una fuerza idealizadora de la Magia, por lo que las cosas más mágicas suelen ser las versiones más antiguas de dichas entidades. Las auras Mágicas y el Reino Mágico encarnan esta cualidad de la Magia especialmente bien, como una fuerza de cambio sobre las cosas mundanas y un registro sobrenatural de su existencia."
+    },
+    {
+     "p": "La Magia es misteriosa. Al igual que el destino, la muerte, el amor o el tiempo que va a hacer mañana, la Magia es impredecible y extraña. A diferencia del poder Divino e Infernal, no parece haber ninguna mano que guíe los caminos de la Magia, sino más bien una multitud de espíritus y seres mágicos independientes que actúan sobre el mundo terrenal y lo transforman de acuerdo a sus propios fines. De la misma forma que nadie sabe qué hace que El Don o una Virtud en particular se manifieste, nadie conoce el verdadero propósito del reino Mágico; y cuanta menos gente lo sepa, más poderoso se vuelve. Es por esta razón por la que los seres Mágicos suelen preferir vivir escondidos y apartados."
+    },
+    {
+     "p": "De acuerdo con estas definiciones, los seres eminentemente mágicos no tendrán más que cualidades esenciales, serán tan antiguos como la creación y vivirán en general apartados de la sociedad mundana."
+    },
+    {
+     "h": "La Magia y Otros Reinos"
+    },
+    {
+     "p": "Principalmente, la Magia influye en el reino mundano haciéndolo más mágico. Es decir, lo acerca a su ideal, ya sea haciendo esenciales ciertas cualidades y eliminando aquellas que no lo son, o bien preservando la magia de los lugares y seres ancestrales o haciendo que estos se alejen y se recluyan cada vez más. La Magia mejora de manera constante la naturaleza, como una fuerza sobrenatural de cambio. Es poderosa y tenaz. Sin embargo, cuando la Magia actúa sobre otros reinos, o cuando los seres de otros reinos interaccionan con el reino Mágico, los resultados son mucho menos predecibles."
+    },
+    {
+     "c": "El Reino Mágico y el Reino Divino"
+    },
+    {
+     "p": "La mayoría de los personajes santos y seres Divinos no reconocen la Magia como un reino sobrenatural separado, sino que lo consideran como una expresión de los dones de Dios si se utiliza virtuosamente o como una herramienta del Diablo cuando se utiliza de forma pecaminosa. Los seres Mágicos son vistos como parte de la naturaleza y se califican como criaturas benditas si sirven a la voluntad de Dios o como bestias corruptas si actúan en su contra. El poder Mágico se ve reducido en el Dominio y muchos magi creen que se debe a que el poder Divino es incluso más perfecto que el Mágico."
+    },
+    {
+     "c": "El Reino Mágico y el Reino Infernal"
+    },
+    {
+     "p": "La Magia se integra fácilmente con los poderes Infernales, aunque a los personajes mágicos les gustaría que no fuera así, ya que el reino Infernal puede consumir y corromper cualquier cosa que toca. El poder de la naturaleza puede utilizarse con fines oscuros de la misma forma que puede ser usado para hacer el bien. Los demonios suelen disfrazarse de seres mágicos, en particular de fantasmas y espíritus. Aunque muchos personajes mágicos no sirven al reino Divino, sí que suelen estar en contra del reino Infernal. Sin embargo, cuando la Magia se enfrenta al poder de este reino es menos potente; por suerte, los demonios también se ven obstaculizados en lugares Mágicos."
+    },
+    {
+     "c": "El Reino Mágico y el Reino Feérico"
+    },
+    {
+     "p": "Estos dos reinos se complementan y repelen entre sí. La Magia se asocia generalmente con la realidad objetiva, mientras que el reino Feérico suele centrarse en la realidad subjetiva. La Magia entierra sus raíces en el pasado y evoluciona con el tiempo, en su fin por alcanzar la perfección, mientras que el reino Feérico está cambiando casi todo el tiempo y rara vez alcanza su madurez. Mientras que la Magia prefiere que la sociedad la deje tranquila y se emboza hasta ocultarse, el reino Feérico busca interaccionar con la humanidad y siempre prefiere la compañía. El reino Mágico y Feérico son opuestos, ya que lo que desean del mundo es completamente distinto."
+    },
+    {
+     "p": "Por otro lado, los dos reinos suelen estar relacionados con la naturaleza y están centrados en la esencia de las cosas y no en su funcionalidad. Son muchos los que han teorizado acerca de que las criaturas mágicas y feéricas podrían tener una relación más directa; quizás en el pasado fuera más sencillo pasar de un reino a otro, o tal vez ambos formaran parte de un solo reino de poder que se dividió en dos. Por ejemplo, muchas razas del reino Mágico también se pueden encontrar en el reino Feérico. Por consiguiente, aunque la Magia y el reino Feérico a menudo se opongan, también suelen tener más cosas en común entre ellos que entre cualquiera de los otros reinos sobrenaturales."
+    }
+   ]
+  },
+  {
+   "id": "a-anclajes",
+   "n": "Auras mágicas y anclajes",
+   "pags": "8-11",
+   "bloques": [
+    {
+     "p": "Un lugar con un aura Mágica es un lugar donde las cosas son de alguna manera mejores que sus contrapartidas mundanas, o más reales, tal y como se describe en la página 270 de ArM5. Estas diferencias dependen de la fuerza del aura e incluso a pequeños niveles pueden no ser evidentes a primera vista. Por lo general, el aire es más límpido, los colores son más vivos, los sonidos más penetrantes y la vegetación más exuberante. Todas las auras Mágicas afectan de alguna forma al uso de la magia Hermética, así como al resto de actuaciones de poderes sobrenaturales, de acuerdo con las reglas descritas en las páginas 268-269 de ArM5. Además, las auras iguales o superiores al nivel seis causan Informidad, según las reglas que aparecen en las páginas 248 a 250 de ArM5."
+    },
+    {
+     "p": "Los magi han debatido durante mucho tiempo la naturaleza exacta de las auras Mágicas en las que se encuentran sus alianzas. La mayoría coincide en que, en tales lugares, la barrera entre el mundo terrenal y el Reino Mágico es más débil, lo que permite que una cierta parte de la energía mágica de dicho reino de pureza se filtre a través de la misma, haciendo que la zona quede bajo la influencia del aura. Casi todo el mundo está de acuerdo en que esta parte constituyente de la energía mágica adopta la forma de “vis fluida”, aunque las opiniones difieren en cuanto a la naturaleza exacta de este fenómeno. Si bien esta vis fluida está presente en todas partes, converge en las zonas mágicas al ser atraída por ellas, almacenándose y concentrándose allí, formando auras de poder."
+    },
+    {
+     "h": "Anclajes"
+    },
+    {
+     "p": "Un anclaje es un objeto en particular o una circunstancia de significado mágico que actúa como un imán para la vis fluida, haciendo que se concentre y acumule a su alrededor para formar un aura mágica. Casi todas las auras Mágicas cuentan con un anclaje como base y centro."
+    },
+    {
+     "p": "Los anclajes pueden ser tanto naturales (basados en las características terrenales o astrológicas inherentes de un lugar, como la cumbre de una montaña o la alineación de los astros), como preternaturales (erigidos por hechiceros o construidos por otras entidades mágicas). Los anclajes naturales tienen una puntuación de 1 o 2, mientras que los anclajes preternaturales pueden tener puntuaciones de entre 1 (para los más débiles) y 5 (para los más fuertes)."
+    },
+    {
+     "p": "Si hay un anclaje presente, entonces la puntuación base del aura es igual a la puntuación del anclaje. Si hay varios anclajes presentes, la puntuación base del aura se determina sumando la puntuación del aura natural y la puntuación del aura preternatural. La puntuación del aura natural es igual a la suma de todos los anclajes naturales y no puede ser mayor que 5. La puntuación del aura preternatural es igual al anclaje preternatural más poderoso, más uno por cada anclaje preternatural adicional. De la misma forma, tampoco puede ser mayor que 5. Por lo tanto, una puntuación base del aura mayor que 5 siempre resulta de una combinación de anclajes naturales y preternaturales. La mayoría de estas auras son legendarias y las más poderosas son peligrosas y extremadamente difíciles de alcanzar. Si no hay anclajes, la puntuación base del aura es de 0."
+    },
+    {
+     "p": "Sin la presencia de otras influencias, los anclajes normalmente generan un aura Mágica del mismo poder que la puntuación base del aura. Sin embargo, las acciones de los magi y la influencia de otras auras pueden hacer que la puntuación actual del aura varíe en un momento dado con respecto a su puntuación base (ver las Reglas de Variación de las Auras, más adelante)."
+    },
+    {
+     "f": "PUNTUACIÓN BASE DEL AURA = puntuación del aura natural + puntuación del aura preternatural"
+    },
+    {
+     "f": "PUNTUACIÓN DEL AURA NATURAL (máximo de 5) = la suma de todos los anclajes naturales"
+    },
+    {
+     "f": "PUNTUACIÓN DEL AURA PRETERNATURAL (máximo de 5) = anclaje preternatural más poderoso + 1 por cada anclaje preternatural adicional"
+    },
+    {
+     "h": "Anclajes Naturales"
+    },
+    {
+     "p": "Los aspectos naturales especialmente perfectos o magníficos suelen estar relacionados con auras Mágicas de poco nivel y son los anclajes más frecuentes. Otros aspectos del entorno natural que pueden crear o incrementar las auras Mágicas son las alineaciones solares o astrológicas, las condiciones climáticas preponderantes o perpetuas, las formas perfectas, o las herencias naturales del mundo antiguo."
+    },
+    {
+     "p": "Los magi han llevado a cabo investigaciones para tratar de discernir si son las auras las que producen los paisajes perfectos o, si por el contrario, son los aspectos de la naturaleza los que crean las auras; ninguno de los resultados obtenidos ha sido concluyente al respecto. Las auras más poderosas se alzan cuando se combinan anclajes naturales; por ejemplo, un paraje natural de belleza sobrecogedora que también es astrológicamente favorable."
+    },
+    {
+     "p": "Los ejemplos siguientes solo hablan de lugares con puntuaciones máximas de aura de 2, ya que, de manera individual, los aspectos naturales nunca han demostrado tener auras más poderosas. Como se señaló con anterioridad, las combinaciones de estas características pueden producir auras de hasta nivel 5 (échale un vistazo al recuadro sobre los ejemplos con múltiples anclajes). Algunas de las auras más poderosas podrían estar alineadas con las Artes (ver más adelante). A continuación solo se muestran algunos ejemplos; lo cierto es que también existen auras centradas en otras características naturales especiales. Entre las múltiples posibilidades están los valles, acantilados, quebradas, macizos, desiertos, oasis, manantiales, colinas, islas, etc."
+    },
+    {
+     "c": "Agua"
+    },
+    {
+     "p": "Anclaje 1: Una suave lluvia cae casi de manera constante, salvo cuando hay niebla. Es muy poca la superficie que no está cubierta de agua. Una cascada especialmente hermosa o imponente."
+    },
+    {
+     "p": "Anclaje 2: La lluvia cae sin cesar, a menudo diluvia, o todo está inmerso en una espesa niebla. Podemos estar dentro de una gran cascada o en las profundidades de un lago."
+    },
+    {
+     "p": "Como resultado de la Informidad, los habitantes se han adaptado a ver con claridad a través de la niebla y no les molesta la lluvia. Algunos Defectos Menores apropiados serían Sensibilidad Ocular (ver la Sección 4: Personajes Mágicos, Defectos Nuevos y Modificados), Debilidad por las masas de agua naturales y Desfigurado debido a las membranas interdigitales o a la piel, que está agrietada y escamosa, o siempre está húmeda. Las Virtudes que podrían encajar serían Zahorí o Inmunidad Mayor: Ahogamiento."
+    },
+    {
+     "c": "Bosques"
+    },
+    {
+     "p": "Anclaje 1: Una antigua arboleda con unos cuantos árboles de más de setecientos años de antigüedad. Un apropiados serían Sensibilidad Auditiva o Sensibilidad Olfativa (ver la Sección 4: Personajes Mágicos, Defectos Nuevos y Modificados), o la capacidad de tener Visiones inspiradas en las formas de las nubes."
+    },
+    {
+     "c": "Volcanes"
+    },
+    {
+     "p": "Anclaje 1: Un cono volcánico perfecto y humeante que emite de forma periódica la suficiente ceniza y lava como para ser espectacular, sin llegar a ser catastrófico salvo en raras ocasiones. Un extenso paraje de barro hirviendo y manantiales sulfurosos."
+    },
+    {
+     "p": "Anclaje 2: Un volcán enérgico y peligroso que muestra mayor actividad en el cambio estacional. Un poderoso géiser abrasador que erupciona cada siete horas."
+    },
+    {
+     "p": "Como resultado de la Informidad, los habitantes se vuelven inmunes al azufre que hay en el aire y en el agua y pueden soportar altas temperaturas. Algunos Defectos Menores apropiados serían Gusto Atrofiado u Olfato Atrofiado y Sensibilidad al Frío (ver Sección 4: Personajes Mágicos, Defectos Nuevos y Modificados). Obviamente, la Virtud Menor adecuada sería una Inmunidad Menor que pueda adaptarse a estos ambientes."
+    },
+    {
+     "h": "Anclajes Preternaturales"
+    },
+    {
+     "p": "Un anclaje preternatural es aquel que no tiene un origen natural, sino que ha sido causado por mortales, seres mágicos o vis. Un único anclaje puede tener una puntuación máxima de 5, y combinados pueden producir una puntuación de un aura preternatural de hasta 5, tal y como se dijo con anterioridad. Estos anclajes suelen corresponderse con uno de los siguientes tipos: monumentos mágicos, residuos mágicos, seres mágicos o fuentes de vis."
+    },
+    {
+     "c": "Monumentos mágicos"
+    },
+    {
+     "p": "Los edificios o construcciones antiguas que están estrechamente relacionadas con la Magia pueden constituir un anclaje. Algunos ejemplos podrían ser templos, menhires, círculos de piedra, pirámides, cuevas con pinturas rupestres y partes de antiguas alianzas. Como regla general, estos lugares pueden tener una puntuación de anclaje de uno por cada siglo completo que han estado en uso. Por ejemplo, la piedra megalítica de Durenmar, que ha sido utilizada durante más de cuatro siglos, tiene un anclaje con una puntuación de 4."
+    },
+    {
+     "c": "Residuos mágicos"
+    },
+    {
+     "p": "Los lugares que han sido testigos de magia extremadamente poderosa o legendaria pueden desarrollar un anclaje, siempre que sus efectos hayan dejado una huella permanente. Estos sitios suelen estar asociados con un suceso en particular. Se recomienda que estos lugares tengan un anclaje con una puntuación igual al [nivel del hechizo Ritual o magia equivalente – 40] / 10, redondeando hacia abajo. Por ejemplo, el lugar que contempló el lanzamiento del hechizo de nivel 75, La Sombra de la Vida, podría tener un anclaje con una puntuación de 3."
+    },
+    {
+     "c": "Seres mágicos"
+    },
+    {
+     "p": "Algunos tipos de seres mágicos, como pueden ser animales, plantas, fantasmas, elementales, etc., pueden constituir anclajes. Los lugares que habitan y los que han habitado durante al menos un año tienen un anclaje con una puntuación de [Poder de la criatura / 10], redondeando hacia abajo. Por ejemplo, una cueva habitada por un dragón con una puntuación de Poder de 40 tiene un anclaje con una puntuación de 4. Si estas criaturas se marchan o se destruyen, la puntuación del anclaje se reduce un punto por año hasta desaparecer. El lugar donde ha muerto o se ha enterrado un ser mágico, o donde está pasando al menos la mitad de su vida, tiene un anclaje permanente igual al [Poder de la criatura / 20], redondeando hacia abajo. Aunque otros tipos de seres mágicos no generan un aura, suelen depender de alguna otra aura Mágica (como la que crean los monumentos) para establecer su morada."
+    },
+    {
+     "c": "Fuentes de vis"
+    },
+    {
+     "p": "Los lugares donde la vis en bruto se manifiesta también pueden generar un aura Mágica a partir de un anclaje, especialmente si son fuentes abundantes. Que sea el aura la causante de que la vis se manifieste, o viceversa, es un tema a debate, aunque la mayoría de los magi piensa que las fuentes de vis son el resultado de las auras, y no al revés. Como regla general, una fuente de vis que no está en presencia de un anclaje, puede producir un anclaje con una puntuación igual a [peones recolectados al año / 3], redondeando hacia abajo. Por ejemplo, una fuente de vis que produce seis peones puede tener un anclaje con una puntuación de 2."
+    },
+    {
+     "caja": "Ejemplos de Auras con Múltiples Anclajes",
+     "p": [
+      "viejo bosque donde no hay casi rastro de las acciones de los hombres y la vegetación es exuberante; las flores, frutas y setas son más grandes de lo normal; de la misma forma, los insectos, pájaros y los demás animales son también un poco más grandes y más vistosos.",
+      "Anclaje 2: Un bosque antiguo, verde y virgen, donde las flores, las frutas y las setas son variedades perfectas de su especie y los animales son notablemente más grandes de lo habitual.",
+      "Como resultado de la Informidad, los habitantes acaban estando en sintonía con el ambiente. Algunos Defectos Menores apropiados serían Miedo a los espacios abiertos o Susceptible al daño de la flora; también se puede escoger Compañero Animal como Defecto.",
+      "Algunas Virtudes adecuadas serían Empatía Animal o Conexión con la Naturaleza.",
+      "Cuevas Anclaje 1: Una magnífica caverna plagada de columnas de roca, estalagmitas, estalactitas y demás formaciones asombrosas. Una cueva cuyas paredes y techos están repletos de cristales incrustados.",
+      "Anclaje 2: Un grupo de impresionantes cavernas unidas por arcos, túneles y pozos. Extensas galerías con algunos túneles que descienden de manera interminable hasta el centro de la tierra.",
+      "Como resultado de la Informidad, los habitantes se acostumbran a los espacios cerrados y a la falta de luz. Algunos Defectos Menores apropiados serían Sensibilidad Ocular (ver la Sección 4: Personajes Mágicos, Defectos Nuevos y Modificados), Miedo a los espacios abiertos, o Desfigurado debido a una piel anormalmente pálida o a unos ojos extraños acostumbrados a la escasa iluminación.",
+      "Hielo Anclaje 1: Un pico montañoso con la forma de una pirámide perfecta donde la nieve y el hielo solo retroceden durante uno o dos meses en verano. Un valle helado y perdido rodeado por desnudas cumbres rocosas.",
+      "Anclaje 2: Una cueva cristalina de un glaciar que fluye desde el pico angular e inmaculado de la montaña.",
+      "Un paisaje hecho en su totalidad de hielo que nunca se derrite, cuyas formas han sido esculpidas de manera extraordinaria por la naturaleza.",
+      "Como resultado de la Informidad, sus pobladores se han habituado a las bajas temperaturas y al brillo del sol sobre la nieve. Algunos Defectos Menores apropiados serían Sensibilidad al Calor y Vista Atrofiada (ver Sección 4: Personajes Mágicos, Defectos Nuevos y Modificados), o posiblemente Miedo a los colores vivos.",
+      "Estas auras también pueden encontrarse entre las masas de hielo flotante del lejano norte, si es que se pueden creer las historias que se cuentan.",
+      "Viento Anclaje 1: El viento sopla sin cesar, nunca decae por debajo de una brisa agitada, sin importar el tiempo que haga en las inmediaciones; el cielo está surcado de nubes con hermosas o curiosas formas. El viento se arremolina constantemente formando un pequeño e imperecedero tornado; las nubes se retuercen en espiral a su alrededor.",
+      "Anclaje 2: Un vendaval sopla la mayor parte del tiempo, a menudo arrojando imponentes nubes negras; en su parte más alta, la tormenta ruge con furia.",
+      "Como resultado de la Informidad, los habitantes se han acostumbrado a los vientos constantes y están adaptados a captar sonidos y olores incluso cuando están contra el viento. Algunos Defectos Menores Puntuación Base del Aura Igual a 3: Una cascada muy alta que se deshilacha en numerosas trenzas blancas al chocar contra las rocas en su caída, llenando el aire de rocío y vapor de agua (anclaje natural 1), donde siempre quedan atrapados los rayos de sol de la mañana y se dibujan hermosos arcoíris (anclaje natural 1) antes de caer con un rugido atronador en un profundo lago (anclaje natural 1).",
+      "Puntuación Base del Aura Igual a 3: Un lugar bajo el agua atravesado por poderosas corrientes (anclaje natural 1), donde viven elementales de agua (anclaje preternatural 2). Es probable que esta aura esté alineada con Aquam.",
+      "Puntuación Base del Aura Igual a 5: Un complejo laberíntico de cavernas (anclaje natural 2) donde los dragones u otras criaturas mágicas se han guarecido durante milenios (anclaje preternatural 1). Al menos un dragón sigue considerando el lugar como su casa (anclaje preternatural 2). Es probable que esta aura esté alineada con Terram.",
+      "Puntuación Base del Aura Igual a 5: Una selva virgen que no ha sido pisada por el hombre (anclaje natural 2), donde algunos árboles tienen una cierta consciencia y se mueven (anclaje preternatural 2), y los que no, son cuidados por dríadas (anclaje preternatural 2); no es para nada un lugar seguro ni tranquilo. Es probable que esta aura esté alineada con Herbam o Animal.",
+      "Puntuación Base del Aura Igual a 6: Una zona térmicamente activa (anclaje natural 1) sobre un lugar en cuyas entrañas moran elementales de fuego (anclaje preternatural 2) y dragones que exhalan fuego (anclaje preternatural 4). Es probable que esta aura esté alineada con Ignem.",
+      "Puntuación Base del Aura Igual a 6: La alianza de Durenmar (domus magna de la Casa Bonisagus), está ubicada en un valle pintoresco (anclaje natural 1) y tiene numerosos anclajes preternaturales de gran poder derivados de sus monumentos y residuos mágicos (para una máxima puntuación de aura preternatural de 5). Actualmente, el aura de Durenmar tiene una puntuación de 7 y lleva siendo así durante muchos años, debido a las actividades mágicas que llevan a cabo sus magi con regularidad.",
+      "Puntuación Base del Aura Igual a 7: Un pico montañoso perfectamente esculpido (anclaje natural 1), donde el sol al amanecer y al anochecer de los solsticios dibuja las crestas de algunas de sus aristas (anclaje natural 2), donde el hielo cristalino y la blanca nieve permanecen durante todo el año (anclaje natural 2); donde viven los gigantes de hielo (anclaje preternatural 2). Es probable que esta aura esté alineada con Ignem o Aquam.",
+      "Puntuación Base del Aura Igual a 7: Un cúmulo de nubes que adquiere más o menos la forma de un palacio (anclaje natural 2), es hecho pedazos cada cierto tiempo por un huracán, tras lo cual, vuelve a conformarse de otra manera (anclaje natural 2); los elementales de aire viven aquí (anclaje preternatural 2) y los vientos son especialmente fuertes durante los equinoccios (anclaje natural 1). Es probable que esta aura esté alineada con Auram."
+     ]
+    },
+    {
+     "caja": "Teorías acerca de las Auras Mágicas",
+     "p": [
+      "Las auras de poder sobrenatural son competencia del Arte Hermético de Vim, aunque lo cierto es que la teoría Hermética no alcanza a comprenderlas del todo. Muchos hechizos de Intellego Vim funcionan bastante bien con respecto a las auras, sin embargo, la magia que intenta transformarlas o hacer que cambien de algún modo suele ser ineficaz o impredecible. Algunos magi incluso han muerto o han entrado en su Crepúsculo Final al intentar aumentar el aura de sus alianzas. Esta falta de integridad en la teoría se debe en parte a la falta de un acuerdo entre los magi. Hay dos temas principales donde las opiniones difieren. En primer lugar, está la cuestión filosófica de qué es la “vis fluida” de manera precisa y dónde, o qué, la origina. En segundo lugar, está la cuestión, algo más práctica, acerca de cómo influyen exactamente las actividades de los magi en las auras Mágicas.",
+      "Sobre la primera cuestión, algunos magi prefieren denominar la energía mágica como “vis radiante”, lo que en términos generales equivale al quinto elemento de Aristóteles, el “éter”, el fuego celestial que existe más allá de la Esfera Lunar. Todavía hay algunos que prefieren llamarla “vis telúrica”, lo que implica que la tierra misma es la fuente de la magia. Sea cual sea la denominación elegida, parece claro que la vis fluida es el “combustible” necesario para poder lanzar magia; a más vis fluida presente, más poderosa es la magia. Según esta teoría, la vis en bruto no es más que la manifestación de una elevada concentración de vis fluida en un medio físico. Cuando se gasta en el lanzamiento de hechizos, por ejemplo, la vis fluida se libera. Como han señalado algunos magi, esta teoría no es del todo perfecta, ya que la fluidez (como una cualidad de humedad) es la antítesis de la rigidez de todo lo que está seco, de acuerdo con la teoría elemental aristotélica†.",
+      "Se ha observado que algunas fuentes de vis que se encuentran en auras Mágicas no siempre producen el mismo número de peones de vis. Algunos teóricos Herméticos reconocen que la cuantía de lo que se puede recoger puede ser un reflejo de la salud del aura; la vis fluida alimenta la producción de vis de la misma forma que los nutrientes alimentan a las plantas.",
+      "Sobre la segunda cuestión, la mayoría de los magi cree (quizás con arrogancia), que el uso que hacen de su magia, como el trabajo de laboratorio, tiene un efecto beneficioso sobre las auras Mágicas, especulando con que el mero uso de la magia de forma reiterada en un mismo lugar, hará que la vis fluida acabe acumulándose (la mayoría de los magi cree que su fortalecimiento es algo beneficioso, ya que por lo general prefieren las auras Mágicas poderosas). Algunos sostienen que con solo contemplar la magia (como por ejemplo, durante el estudio) se mejora la fuerza latente de un aura. La mayoría cree que los accidentes mágicos de cierta envergadura tienden a fortalecer las auras Mágicas, y no les falta razón, ya que han sido varios los momentos en la historia de la Orden (sobre todo durante la Guerra del Cisma), en los que se ha observado este fenómeno. Sin embargo, hay al menos un caso registrado de una pifia con Perdo Vim que impidió el desarrollo de un aura. Solo hay una actividad mágica que casi todo el mundo considera capaz de debilitar las auras de este reino: la extracción de vis, ya que supuestamente elimina, convierte y concentra parte de la vis fluida y la deja como vis en bruto. Una teoría opuesta, que asemeja el agua de un estanque con la vis fluida de un aura, postula que en realidad la extracción de vis es algo beneficioso, ya que de la misma forma que el dragado de un río hace que este sea más profundo, el “estanque” de vis también será cada vez más hondo.",
+      "Casi ningún magus suele ser consciente del impacto que tienen sus actividades en el aura Mágica de la alianza, aunque aquellos que están versados en el Arte de Vim y que han estudiado acerca de este tema comprenden, aunque sea en parte, estos procesos. Huelga decir que el funcionamiento de las auras es un terreno fértil para la investigación. Lo más seguro es que cualquier efecto que intente manipular de manera fiable un aura Mágica, requiera al menos de un Avance Mayor o de la Iniciación a un Misterio.",
+      "Las reglas para la variación de las auras de esta sección presuponen que las teorías más extendidas son las correctas (como por ejemplo, que la extracción de vis tiene un efecto perjudicial en las auras). Lo más probable es que quieras cambiar algunos números si las auras Mágicas se comportan de forma distinta en tu saga."
+     ]
+    },
+    {
+     "n": "† N. del T.: Los cuatro elementos terrestres de la Edad Media (aire, fuego, agua y tierra) podían cambiar (a diferencia del éter que era inmutable) y transformarse en otro elemento con el que compartieran sus propiedades. El agua era fría y húmeda; el aire caliente y húmedo; el fuego era caliente y seco; y la tierra fría y seca (ver Sección 8: Inánimes Mágicos, Elementales para más información)."
+    }
+   ]
+  },
+  {
+   "id": "a-variacion",
+   "n": "Variación del aura",
+   "pags": "11-15",
+   "bloques": [
+    {
+     "h": "Reglas de Variación de las Auras"
+    },
+    {
+     "p": "La fuerza de un aura Mágica no es siempre la misma que la puntuación base del aura; en particular, las auras Mágicas débiles pueden incluso surgir sin anclajes, aunque suelen ser bastante raras y por lo general no son muy longevas. Las acciones de los magi (y de otros hechiceros) y la presencia de un aura extraña que invada el aura local, puede hacer que su puntuación fluctúe por encima o por debajo de la puntuación base del aura."
+    },
+    {
+     "p": "La mayoría de los diferentes tipos de actividades mágicas tienden a sumarse a las reservas de vis fluida y, por lo tanto, fortalecen las auras, a excepción de la extracción de vis, que elimina la vis fluida de las reservas del aura y, en consecuencia, tiende a debilitarlas. Gastar vis en bruto en un aura hace que se convierta en vis fluida, por lo que se suma al aura. Por ejemplo, el lanzamiento de hechizos Rituales como el Aegis de la Alianza (ReVi Gen), el uso de vis en certamen y el estudio de vis contribuyen a aumentar la reserva de vis fluida. Sin embargo, el uso de vis para encantar un objeto, vincular un familiar, o crear un Ritual de Longevidad, no; en estos casos no se libera la vis, sino que se concentra en una entidad que puede moverse de sitio (un objeto, una bestia, o una persona, respectivamente) y que no está conectada al aura, por lo que puede abandonarla."
+    },
+    {
+     "p": "La invasión de auras extrañas afecta a las auras Mágicas según la interacción entre reinos (ver la tabla de Interacción de Reinos de ArM5, página 269). Es decir, las auras Mágicas y Feéricas tienen un efecto beneficioso, mientras que las auras Divinas e Infernales tienen efectos perjudiciales. Un aura “invasora” puede ser tanto una que ocupa un mismo espacio, como otra que linda y roza con el aura Mágica."
+    },
+    {
+     "p": "Con el fin de determinar los posibles cambios de las auras Mágicas, puedes calcular el modificador anual del aura (ver recuadro). Este número es distinto de la puntuación del aura y no debe confundirse con esta. Si el modificador anual del aura está entre -3 y +3, no pasa nada; en este caso no hay efectos poderosos que prevalezcan sobre el aura y permanece estable. Si el modificador anual del aura es igual o mayor que +4, consulta la Tabla de Fortalecimiento del Aura (ver recuadro); si es de -4 o menos, consulta la Tabla de Debilitamiento del Aura (ver recuadro). El número base de dados de pifia en las tiradas para ambas tablas es cero. Sin embargo, cada tirada que se haga en cualquiera de las tablas cuyo resultado sea 9 o más, hará que el número de dados de pifia en tiradas sucesivas aumente en uno; el año en el que no se haga ninguna tirada hará que los dados de pifia disminuyan en uno. Estos efectos son acumulativos. Por ejemplo, después de cuatro años consecutivos obteniendo un fortalecimiento del aura, el número de dados de pifia es cuatro. Tras un año normal y corriente con un modificador anual del aura, pongamos por caso, de 0, el número de dados de pifia baja a tres. Las fluctuaciones repetidas y la inestabilidad de las auras hacen que sea más probable que acaben fragmentándose en una regio (que es lo que ocurre con el resultado de una pifia)."
+    },
+    {
+     "p": "Una pifia mágica extremadamente poderosa también puede desencadenar en ese momento una tirada en cualquiera de las Tablas de Fortalecimiento o Debilitamiento de las Auras. Las pifias mágicas de cierta gravedad, en las que se ganan 2 o más Puntos de Informidad, afectarán al modificador anual del aura de forma impredecible. Aunque la mayoría de estas pifias alimentan la reserva de vis fluida y por tanto son beneficiosas para las auras, algunas (en general aquellas relacionadas con el Arte de Perdo) destruyen de forma accidental la vis fluida y acaban siendo perjudiciales."
+    },
+    {
+     "p": "Puede que quieras hacer un seguimiento del aura de la alianza de los jugadores, así como de cualquier otra aura que los personajes visiten con frecuencia y que tenga una cierta importancia. Probablemente no quieras llevar un seguimiento del resto de auras Mágicas de la saga, como las de otras alianzas. Lo normal es que el aura de la alianza permanezca estable la mayor parte del tiempo, con un modificador anual del aura entre -3 y +3. Mientras esto sea así, no hace falta calcular el modificador. Incluso aunque haya modificadores anuales del aura anómalos, solo causarán un cambio ocasional en la fuerza del aura, por lo general como consecuencia de un gran acontecimiento dentro de la saga o quizás debido a los esfuerzos deliberados de los magi."
+    },
+    {
+     "p": "Durante el transcurso normal de los acontecimientos, las actividades que benefician a las auras se ven anuladas en su mayor parte por la extracción de vis. Sin embargo, puede que las alianzas que extraigan vis de forma ávida e incesante se encuentren con que la fuerza del aura desciende de manera temporal, y que las alianzas ricas en vis que no reparen en el uso de magia Ritual, vean medrar con el tiempo el poder de su aura. Algunas antiguas alianzas de Otoño han conseguido concentrar auras Mágicas bastante poderosas únicamente a partir de las actividades de sus magi, partiendo de anclajes débiles."
+    },
+    {
+     "caja": "",
+     "p": [
+      "Al final de cada año, el modificador anual del aura es la suma de todos los efectos aplicables de la tabla de abajo. No puede ser mayor que +9 o menor que -9.",
+      "Si el aura Mágica fluctúa en función del tiempo (por ejemplo, su fuerza varía entre el día y la noche o entre estaciones), considera como la puntuación base del aura aquella que prevalezca durante más tiempo y utiliza este valor para los cálculos. Si los dos valores se producen a partes iguales a lo largo del tiempo, toma el menor de ambos. Si hay una regio, la puntuación del aura es la fuerza del aura de nivel superior."
+     ]
+    },
+    {
+     "tabla": {
+      "t": "Modificador Anual del Aura",
+      "cab": [
+       "Efecto",
+       "Añadir al modificador"
+      ],
+      "filas": [
+       [
+        "La puntuación actual del aura difiere de la puntuación base del aura",
+        "+3 x (puntuación base del aura – puntuación actual del aura)"
+       ],
+       [
+        "El aura se ve invadida por un aura Mágica extraña más poderosa",
+        "+2"
+       ],
+       [
+        "El aura se ve invadida por un aura Feérica extraña más poderosa",
+        "+1"
+       ],
+       [
+        "El aura se ve invadida por un aura Divina extraña más poderosa",
+        "-6"
+       ],
+       [
+        "El aura se ve invadida por un aura Infernal extraña más poderosa",
+        "-2"
+       ],
+       [
+        "Actividad mágica (trabajo de laboratorio y lanzamiento de hechizos no Rituales) de una alianza típica de Primavera",
+        "+1"
+       ],
+       [
+        "Actividad mágica (trabajo de laboratorio y lanzamiento de hechizos no Rituales) de una alianza típica de Verano",
+        "+2"
+       ],
+       [
+        "Actividad mágica (trabajo de laboratorio y lanzamiento de hechizos no Rituales) de una alianza típica de Otoño o Invierno",
+        "+3"
+       ],
+       [
+        "Pifia mágica beneficiosa (con una ganancia de 2 o más Puntos de Informidad)",
+        "+1"
+       ],
+       [
+        "Pifia mágica perjudicial (con una ganancia de 2 o más Puntos de Informidad)",
+        "-1"
+       ],
+       [
+        "Gasto de vis (3 o más peones) en el estudio, el lanzamiento de hechizos o en certamen",
+        "+1 por cada caso"
+       ],
+       [
+        "Extracción de vis del aura",
+        "-1 por cada caso (un magus en una estación)"
+       ]
+      ]
+     }
+    },
+    {
+     "caja": "",
+     "p": [
+      "Tira un dado de estrés y suma el modificador anual del aura, o elige cualquier resultado que sea adecuado. A menos que se indique lo contrario, los resultados son temporales y duran un año como máximo. Si hay una regio, los incrementos en la fuerza del aura solo se aplican al nivel superior."
+     ]
+    },
+    {
+     "tabla": {
+      "t": "Tabla de Fortalecimiento del Aura",
+      "cab": [
+       "Total",
+       "Efecto"
+      ],
+      "filas": [
+       [
+        "Pifia",
+        "Aparece un nivel de una regio: La zona en la que se encuentra el aura se convierte en una regio, si es que no la había antes, con un nivel mundano y un nivel por encima cuya aura es la misma que la puntuación global del aura. Si ya existe una regio, aparece un nuevo nivel. Todos los que están dentro del aura reciben 3 Puntos de Informidad. Las regiones pueden aparecer de forma no traumática o de forma problemática (ver más abajo)."
+       ],
+       [
+        "0–6",
+        "El aura no cambia."
+       ],
+       [
+        "7+",
+        "Los síntomas del fortalecimiento del aura se hacen patentes: Échale un vistazo al recuadro para coger algunas ideas."
+       ],
+       [
+        "9",
+        "Fortalecimiento latente del aura: Suma 3 al modificador anual del aura del año siguiente."
+       ],
+       [
+        "10",
+        "Efectos mágicos espontáneos: Aparecen efectos mágicos aleatorios menores de forma espontánea; cualquier persona afectada por dichos efectos gana un Punto de Informidad. Los totales de lanzamiento con magia espontánea reciben un bono de hasta +3."
+       ],
+       [
+        "11",
+        "Aumento temporal del aura: La puntuación del aura incrementa en 1 durante una estación."
+       ],
+       [
+        "12",
+        "Creación de vis: De forma espontánea, se manifiestan en el aura de 1 a 3 peones de vis. Puede verse afectada la producción de una fuente de vis existente, o puede que la vis aparezca en cualquier otro lugar, normalmente germinando o concrecionando de cierta manera, pudiendo pasar inadvertida. Aunque este efecto es temporal, la vis que se consigue es real y permanente."
+       ],
+       [
+        "13",
+        "Zonas más poderosas dentro del aura: La fuerza de una parte del aura aumenta en 1, como puede ser una habitación dentro del laboratorio, o quizás el centro del aura. Cualquier mundano que resida en esta zona del aura gana un Punto de Informidad."
+       ],
+       [
+        "14",
+        "Expansión del aura (permanente): El aura se expande varios metros, de forma que cubre más espacio físico."
+       ],
+       [
+        "15–20",
+        "La puntuación actual del aura aumenta en 1 punto (permanente)."
+       ],
+       [
+        "21+",
+        "Tira dos veces en esta tabla y considera cualquier total de 21+ como si fuera de 20."
+       ]
+      ]
+     }
+    },
+    {
+     "caja": "",
+     "p": [
+      "Tira un dado de estrés y suma el modificador anual del aura (ignorando el signo negativo), o elige cualquier resultado que sea adecuado. A menos que se indique lo contrario, los resultados son temporales y duran un año como máximo. Si hay una regio, las reducciones de la fuerza del aura solo se aplican al nivel superior."
+     ]
+    },
+    {
+     "tabla": {
+      "t": "Tabla de Debilitamiento del Aura",
+      "cab": [
+       "Total",
+       "Efecto"
+      ],
+      "filas": [
+       [
+        "Pifia",
+        "Desaparece uno de los niveles de la regio: Si hay una regio presente, desaparece uno de sus niveles (ver más adelante). Todos los que están en ese nivel reciben 3 Puntos de Informidad. Si no hay ninguna regio aparece una nueva, pero todos los edificios y habitantes de la zona son absorbidos por el nivel mágico, dejando el nivel mundano desierto y desprovisto de cualquier evidencia mágica. Todos los que están en el aura reciben 3 Puntos de Informidad."
+       ],
+       [
+        "0–6",
+        "El aura no cambia."
+       ],
+       [
+        "7+",
+        "Los síntomas del debilitamiento del aura se hacen patentes: Échale un vistazo al recuadro para coger algunas ideas."
+       ],
+       [
+        "9",
+        "Debilitamiento latente del aura: Resta 3 al modificador anual del aura del año siguiente."
+       ],
+       [
+        "10",
+        "Supresiones mágicas espontáneas: Los totales de lanzamiento con magia espontánea reciben una penalización de hasta -3."
+       ],
+       [
+        "11",
+        "Disminución temporal del aura: La puntuación del aura disminuye en 1 durante una estación."
+       ],
+       [
+        "12",
+        "Destrucción de vis: Se extinguen entre 1 y 3 peones de vis, perdiendo su poder mágico. Puede verse reducida la producción de una fuente de vis existente, o puede que la vis almacenada en cualquier otro lugar muera, por ejemplo, pudriéndose, marchitándose o agostándose, sin que tenga que ser advertido por los personajes. Aunque este efecto es temporal, la pérdida de vis es real y permanente."
+       ],
+       [
+        "13",
+        "Zonas más débiles dentro del aura: La fuerza de una parte del aura disminuye en 1, como puede ser una habitación dentro del laboratorio, o quizás los límites del aura."
+       ],
+       [
+        "14",
+        "Contracción del aura (permanente): El aura se contrae varios metros, de forma que cubre menos espacio físico."
+       ],
+       [
+        "15–20",
+        "La puntuación actual del aura disminuye en 1 punto (permanente)."
+       ],
+       [
+        "21+",
+        "Tira dos veces en esta tabla y considera cualquier total de 21+ como si fuera de 20."
+       ]
+      ]
+     }
+    },
+    {
+     "h": "Indicadores de las Variaciones del Aura"
+    },
+    {
+     "p": "En este apartado se muestra una serie de fenómenos que pueden ser influenciados de forma sutil por las auras Mágicas, aunque no son los únicos. Los cambios de estos factores pueden ser reflejo de un cambio en la fuerza del aura. Estos efectos también se pueden utilizar como ideas para historias, ya sea como conductores principales dentro de un relato o como indicios que señalen hacia otros eventos."
+    },
+    {
+     "c": "Habitantes mágicos"
+    },
+    {
+     "p": "Si un aura Mágica se fortalece, puede que las criaturas mágicas que vivan en ella prosperen. Si no existen tales criaturas, entonces empezarán a llegar. Si el aura se debilita, puede que estas criaturas sufran o se debiliten o decidan marcharse."
+    },
+    {
+     "c": "Animales, plantas y minerales"
+    },
+    {
+     "p": "La abundancia y estado de la flora y fauna en los alrededores del aura pueden reflejar su fuerza. El tamaño de los rebaños y las cosechas puede aumentar si el aura se fortalece y los animales y las plantas pueden ser más perfectos. Cualquier otro recurso natural dentro del aura (como el agua de un manantial o de un pozo, o las piedras preciosas de una mina) también puede aumentar de tamaño, crecer en número o ser más perfecto. Esta prosperidad se puede invertir en el caso de que el aura se debilite."
+    },
+    {
+     "c": "Clima y aire"
+    },
+    {
+     "p": "Con auras más poderosas el clima tiende a ser más extremo y el aire suele ser más puro y fresco; el ambiente huele a limpio y la caricia del viento suele arrancar escalofríos. En auras más débiles, el clima puede ser más sombrío y mundano y el aire suele estar más viciado."
+    },
+    {
+     "c": "Estado anímico"
+    },
+    {
+     "p": "Las auras Mágicas más poderosas tienden a mejorar la genialidad y creatividad de sus habitantes; por ejemplo, los artistas pueden sentirse más inspirados en su interior. En las auras más débiles, los habitantes pueden sentirse más deprimidos o verse incapaces de tener nuevas ideas."
+    },
+    {
+     "c": "Consciencia"
+    },
+    {
+     "p": "Si un aura Mágica se hace más fuerte, las que anteriormente fueran criaturas y objetos impasibles, pueden llegar a desarrollar consciencia, inteligencia o la capacidad de hablar. Sin embargo, si el aura disminuye, estas entidades pueden ver como se nubla su ingenio, o pueden acabar perdiendo todo su raciocinio."
+    },
+    {
+     "c": "Señales Y Habilidades Sobrenaturales"
+    },
+    {
+     "p": "El fortalecimiento de un aura Mágica puede verse reflejado por un aumento en los augurios, visiones y sueños experimentados y observados por sus habitantes, o por el desarrollo de novedosas y extrañas habilidades. Si un aura se debilita, estos hechos se hacen menos frecuentes, las señales son menos evidentes y los talentos sobrenaturales se pierden. Como regla general, por cada punto que aumenta la puntuación del aura, uno de los habitantes puede ganar (sin ser consciente de ello) una nueva Virtud Sobrenatural o recibir 20 puntos de experiencia en una Habilidad Sobrenatural que ya tenga. Lo mejor es elegir un personaje que haya conseguido hace poco una Puntuación de Informidad de 5, ya que tiene que escoger una Virtud Menor nueva. El proceso se puede revertir si el aura se debilita; los personajes con Habilidades Sobrenaturales pierden 20 puntos de Experiencia en una de ellas. Si esto hace que la puntuación de la Habilidad llegue a cero, el personaje ya no podrá utilizarla."
+    },
+    {
+     "caja": "Ideas para Relatos: Variaciones del Aura",
+     "p": [
+      "Acomódate",
+      "El fortalecimiento del aura atrae a una criatura mágica poderosa, cuya presencia será de gran ayuda para la alianza. Sin embargo, tendrá que disponer de su propia guarida y traerá consigo ciertos hábitos desagradables, lo que podrá conturbar a los habitantes.",
+      "Recursos perdidos",
+      "El debilitamiento del aura de la alianza hace que una criatura mágica, cuya presencia es bienvenida debido a la vis que produce, se marche en busca de un aura Mágica más poderosa. A menos que los magi puedan persuadirla para que se quede o restauren el aura, perderán una fuente de vis.",
+      "El peso de la realidad",
+      "Entre los habitantes de la alianza se nota el mal humor y las pocas ganas de trabajar. Aunque los magi sospechen que se trata de alguna influencia maligna, la verdadera causa (la cual han pasado por alto) se debe al lento debilitamiento del aura y al resultante aumento de la naturaleza mundana.",
+      "La suerte del hechicero",
+      "La calidad de uno de los recursos naturales de la alianza aumenta de tal manera que adquiere mucho más valor, convirtiéndose en una fuente viable de ingresos monetarios.",
+      "Aire infecto",
+      "Un brote de peste producido en las inmediaciones es el causante de la corrupción del aire. A la alianza llega un nutrido grupo de campesinos que vive en los valles afectados para escapar de estos efluvios; han oído que el aire es mucho más agradable en la alianza.",
+      "El secreto de la estatua",
+      "Una antigua estatua de la alianza comienza a hablar como resultado del fortalecimiento del aura, revelando un secreto olvidado acerca de la historia del lugar.",
+      "El tomo profético",
+      "El diario, de apariencia mundana, de uno de los sirvientes letrados de la alianza resulta ser extrañamente preciso en sus predicciones, haciendo que los magi comiencen a clamar con entusiasmo que se trata de un “libro profético”."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-regiones",
+   "n": "Regiones mágicas y alianzas",
+   "pags": "14-19",
+   "bloques": [
+    {
+     "p": "Las regiones (ver ArM5, página 275) se encuentran dentro de algunas auras Mágicas y algunas alianzas. Por lo general, las regiones en las alianzas proporcionan una serie de beneficios, como facilitar la vigilancia contra las intrusiones en los lugares mágicos, separar a los magi de los habitantes de la alianza, o sencillamente procurar más espacio. Sin embargo, las regiones pueden ser un arma de doble filo y su aparición suele causar problemas. Hay varias maneras de que una regio se produzca dentro de un aura Mágica."
+    },
+    {
+     "p": "La causa más habitual de la aparición de una regio Mágica es un accidente o evento mágico poderoso. Las auras Mágicas son lugares en los que el mundo terrenal ha comenzado a solaparse con el reino Mágico. Cuando los cambios en las auras Mágicas suceden demasiado rápido o son potentes en exceso, el tejido de la realidad se ve sometido a mucha presión y se rasga, haciendo que el aura se fragmente en uno o varios niveles de una regio. Irencillia, la domus magna de la Casa Merinita, es un ejemplo de una regio surgida de esta forma (aunque su aura sea Feérica, y no Mágica). Los magi Criamon suelen ver dichas regiones como un tipo de adulteración. Los magi Herméticos todavía no han descubierto una forma fiable y segura de crear una regio Mágica de esta forma."
+    },
+    {
+     "p": "Como se señaló más arriba, en las reglas de variaciones de las auras, las fluctuaciones rápidas y reiteradas en un aura, reflejadas en el número de dados de pifia de las tiradas para el Fortalecimiento y Debilitamiento de las Auras, aumentan la probabilidad de que surja una regio. Si esto sucede (es decir, si la tirada pifia), la nueva regio tiene dos niveles, un nivel mundano (aura 0) y un nivel con un aura igual a la puntuación total del aura. Todos los que están en el aura reciben 3 Puntos de Informidad (lo que significa que todos los personajes magi tienen que tirar para controlar el Crepúsculo). Si ya existe una regio, entonces surge un nivel intermedio; el aura de este nuevo nivel se determina al azar. Sin embargo, una regio no puede tener más niveles que la puntuación del aura más uno. La fuerza del aura de cada nivel tiene que ser diferente y no puede superar la puntuación total del aura (que siempre tiene la misma fuerza que el aura del nivel superior). Si se produce una pifia doble o peor, todos los Puntos de Informidad que se ganan se duplican, y la fragmentación del aura se produce de una forma inadecuada o peligrosa. Por ejemplo, tras la fragmentación, los sancta de los magi acaban en el nivel mundano y las habitaciones de invitados y barracones en el último nivel, o bien, puede ser imposible encontrar la forma de viajar entre los diferentes niveles. Si la pifia no es tan grave, se puede suponer que la mayor parte de lo que está contenido en el aura (es decir, los edificios, si el aura es la de una alianza) acaba en el último nivel. Además, se puede viajar entre los niveles sin necesidad de magia, aunque lo normal es que se requiera de una ruta o método especial que tenga que ser descubierto y puesto en práctica. Los niveles inferiores pueden mostrarse como versiones ruinosas o vacías del último nivel, o como una copia exacta o parecida del mismo. En el primer caso, la fragmentación del aura de la alianza podría hacer que los observadores ajenos a la misma creyeran que ha sido destruida o abandonada, lo que probablemente requeriría de una buena coartada."
+    },
+    {
+     "p": "Es raro que la aparición de una nueva regio en estas condiciones sea una experiencia positiva. Todos los personajes sufren Informidad, por lo que alguno de los magi puede experimentar un Crepúsculo. Para los habitantes de la alianza, la aparición de un nuevo nivel existencial genera confusión y caos, a raíz de ello se pueden producir accidentes e incluso muertes. En el caso de una pifia doble (o peor), la experiencia debería ser particularmente nefasta. En cualquier caso, la creación de una regio siempre es un buen punto de partida para un relato y es el narrador quien debe determinar lo que sucede exactamente."
+    },
+    {
+     "p": "La aparición de nuevos niveles en una regio Mágica existente es algo menos problemática que la creación de una nueva regio. Los habitantes sufren menos, aunque se sigue ganando Informidad."
+    },
+    {
+     "p": "Las regiones Mágicas también pueden surgir debido a la invasión de un aura extraña más poderosa, si bien esto es significativamente menos frecuente, al menos para las alianzas. El aura extraña comprime tanto el área del aura Mágica, que la Magia parece desvanecerse. De hecho, el aura suele desaparecer, aunque a veces lo que hace es transmutarse en una regio, dejando el nivel inferior en contacto con el aura extraña."
+    },
+    {
+     "p": "Es muy poco lo que se sabe acerca de los demás mecanismos para la creación de regiones Mágicas. Algunos magi han especulado con el hecho de que los secretos de la realización de tales hazañas están en manos de los practicantes de algún Culto Mistérico, quizás el Culto de Mercurio. Otros magi, que suelen ser los que han visitado el Reino Mágico y tienen experiencia con el Crepúsculo, afirman que el proceso de creación de una regio es más sencillo y más estable si se hace desde el propio Reino Mágico."
+    },
+    {
+     "p": "Si la puntuación del aura de una regio disminuye, lo normal es que la fuerza del aura del nivel superior también disminuya. La única excepción es que si ya existe un nivel cuya fuerza es igual a la puntuación del nuevo nivel inferior del aura, entonces la fuerza de los niveles no cambia, sino que el nivel superior de la regio desaparece. Cuando un nivel de una regio desaparece, se vuelve inaccesible por completo y todos los seres vivos que lo habitaban caen al nivel inmediatamente inferior ganando 3 Puntos de Informidad. Esto puede hacer que los magi pierdan el acceso a sus sancta y posesiones. Aunque no se sabe a ciencia cierta si estos niveles desaparecidos están destruidos o simplemente permanecen ocultos, hay al menos un caso documentado de un nivel “perdido” de una regio que volvió a aparecer intacto después de haber estado desaparecido muchos años."
+    },
+    {
+     "p": "Si la puntuación del aura de una regio aumenta, lo normal es que la fuerza del nivel superior de la regio también aumente. Este hecho no genera nuevos niveles dentro de la regio. Sin embargo, hay una excepción, ya que, si existe un nivel desaparecido u oculto de la misma fuerza que la nueva puntuación más alta del aura, entonces, el nivel latente puede volver a ser accesible."
+    },
+    {
+     "h": "Ventajas y Trabas para Alianzas"
+    },
+    {
+     "p": "Al diseñar una alianza, el grupo puede elegir entre las siguientes Ventajas y Trabas, junto con las que aparecen en la Sección 6 de ArM5, y la Sección 2 de Alianzas. Las auras solo pueden tener un alineamiento, pero este puede suponer tanto una Ventaja como una Traba."
+    },
+    {
+     "c": "Ventaja mayor de localización"
+    },
+    {
+     "p": "Aura Anuente: El aura Mágica de la alianza tiene un alineamiento que beneficia a la mayoría de los que están en su interior. Por ejemplo, a todos los acompaña la “suerte” o es favorable para la curación."
+    },
+    {
+     "c": "Ventaja menor de localización"
+    },
+    {
+     "p": "Aura Favorable: El aura Mágica de la alianza tiene un alineamiento que favorece una actividad en particular. Por ejemplo, está alineada con una de las Artes, o con un rasgo que suele ser beneficioso, como por ejemplo “atento” o “respetuoso”."
+    },
+    {
+     "c": "Traba menor de localización"
+    },
+    {
+     "p": "Aura Conflictiva: El aura Mágica de la alianza tiene un alineamiento que hace complicadas las cosas que de otra forma serían sencillas, por lo que provoca relatos. Un aura alineada con Perdo es un ejemplo, ya que podría estar alineada con la “imprudencia” o la “descortesía”."
+    }
+   ]
+  },
+  {
+   "id": "a-alineadas",
+   "n": "Auras alineadas",
+   "pags": "16-19",
+   "bloques": [
+    {
+     "h": "Auras Alineadas"
+    },
+    {
+     "p": "La mayoría de las auras Mágicas no están alineadas de ninguna manera en especial y son muy pocos los magi que son conscientes de la existencia de estas auras tan inusuales. Ningún aura tiene más de un rasgo especial; a continuación se describen algunos ejemplos. Si más de uno de ellos es aplicable, como por ejemplo, un aura sustentada por un anclaje natural de nivel 5 (alineado con Auram), que sirve de hogar para una criatura Mágica lo suficientemente poderosa como para generar un anclaje de nivel 2 (alineada con la Avaricia), entonces, el nivel del aura se beneficia de ambos, pero solo es apreciable la alineación con Auram, ya que es la más fuerte. Aunque se puede utilizar un hechizo de Intellego Vim similar a Percibir el Poder Mágico (ArM5, página 235) para determinar si el aura pertenece a uno de los siguientes tipos especiales, hay que lanzar un hechizo distinto para determinar si el aura es Mágica y el hechizo se tiene que modificar para comprobar cada una de las variaciones posibles. Por ejemplo, se puede lanzar un hechizo de Intellego Vim para preguntar dentro del aura: “¿está alineada con el hambre?”; se necesita un hechizo ligeramente distinto para preguntar: “¿está alineada con la sed?”; y otro para comprobar si “está alineada con Mentem”."
+    },
+    {
+     "p": "Las auras de este tipo de nivel 5 o menos suelen ser seguras para aquellos que las habitan. En niveles superiores, los que viven allí sin tener una habilidad mística Mágica (por ejemplo, El Don), sufren Informidad de forma permanente y se van mimetizando poco a poco con el entorno; incluso los visitantes pueden verse afectados de forma temporal. En el peor de los casos, los habitantes están tan adecuados a las necesidades del lugar que les resulta muy difícil abandonarlo."
+    },
+    {
+     "c": "Auras que Potencian las Emociones"
+    },
+    {
+     "p": "Hay algunas auras Mágicas que pueden tener un efecto directo sobre las emociones y el comportamiento de los que se aventuran en ellas. Esto no afecta a los personajes que tienen alguna habilidad sobrenatural derivada del reino Mágico (como por ejemplo, El Don), pero sí a los que no las tienen, adquiriendo nuevos Rasgos de Personalidad o modificando los que ya poseen. De forma excepcional, los Rasgos Esenciales (ver Sección 4: Personajes Mágicos) no pueden verse alterados. Después de pasar unos minutos en estas auras, los personajes ganan un nuevo Rasgo de Personalidad temporal o modifican uno que ya tienen (siempre que sea acorde o que se oponga a la naturaleza del aura), de acuerdo con la Tabla de los Efectos del Aura. Los efectos temporales desaparecen en cuestión de minutos una vez que el personaje abandona el aura, aunque los Puntos de Informidad conseguidos son permanentes."
+    },
+    {
+     "p": "Los personajes que atienden a los detalles pueden percibir a su alrededor la naturaleza del aura. En niveles de aura bajos, las cosas que permanecen la totalidad del tiempo, o su mayor parte, dentro del aura, muestran cambios sutiles en consonancia con la naturaleza del aura. En los niveles altos, los efectos son más potentes y se hacen más evidentes en las cosas que están temporalmente bajo su influencia. En los niveles más poderosos, las mejoras son muy obvias y las criaturas que los habitan son los arquetipos de los Rasgos o sentimientos que encarnan."
+    },
+    {
+     "p": "A continuación se presentan algunos ejemplos de auras que potencian las emociones:"
+    },
+    {
+     "p": "Agresivas: Las hojas son lanceoladas y tienen los bordes afilados, son muchas las plantas que poseen espinas grandes y puntiagudas; las flores desprenden un polen irritante; los olores son desagradables. Los insectos y los animales son más agresivos de lo normal y cuentan con todo tipo de mecanismos de defensa (cuernos y garras enormes, aguijones prominentes, dientes afilados, etc.); en los niveles más altos, algunas criaturas adquieren armas naturales nunca antes vistas en su especie. Las armas naturales cortantes crecen mucho más afiladas. La gente se vuelve más agresiva, de forma que es fácil que surjan todo tipo de disputas sin previo aviso."
+    },
+    {
+     "p": "Despreocupadas: Las criaturas muestran menos cautela que de costumbre; la gente se relaja y, en las auras más poderosas, se pierde el interés por hacer otra cosa más que tratar de desprenderse de cualquier otra preocupación."
+    },
+    {
+     "p": "Comunicativas: Las plantas gesticulan. Los animales son muy sonoros en niveles bajos; a medida que aumenta la fuerza del aura, los sonidos que emiten se asemejan a alguien que intenta hablar; en los niveles superiores pueden llegar a hacerlo. Las piedras, e incluso el paisaje, se amoldan para tratar de transmitir cierta información (por lo general, sobre sí mismos). La gente se vuelve más locuaz y quizás sean incapaces de guardar un secreto."
+    },
+    {
+     "p": "Respetuosas: A la gente le preocupa cómo se sienten y cómo están los demás; primero se interesan por las personas y luego por los animales y las plantas; en las auras más poderosas, llegan a reverenciar tanto la vida que no pueden caminar ni por la hierba."
+    },
+    {
+     "caja": "Ejemplo: Aura Alineada",
+     "p": [
+      "Dos de los grogs de la alianza están escoltando a Bernard, un joven novicio, de vuelta al convento donde vive. Aunque tienen que atravesar el bosque, el muchacho les asegura que conoce el camino. Sin embargo, al poco se pierden y entran en una zona bajo la influencia de un antiguo monolito. Como ha empezado a oscurecer, deciden acampar para pasar la noche. Bernard percibe que le acechan peligros y, aunque está inquieto, se entrega a la oración sin decir nada mientras trata de calmarse para intentar dormir.",
+      "Han acampado en un lugar con un aura Mágica de nivel 3 que induce miedo. Los grogs, Paul (que suele ser Valiente +3) e Ignatio (normalmente Aguerrido +2), están empezando a perder el valor al verse rodeados por los extraños ruidos que visten la noche. Sus Rasgos de Personalidad (Valiente y Aguerrido) están ajustados por Miedoso +1 y ahora tienen valores de +2 y +1, respectivamente. Bernard suele tener un Rasgo de Cobarde +2, pero el aura lo ha subido a +3, por lo que no tardará demasiado en suplicarles a los grogs que saquen sus espadas para que lo protejan de los animales salvajes que, está seguro, vendrán a devorarlo."
+     ]
+    },
+    {
+     "tabla": {
+      "t": "Tabla de los Efectos del Aura",
+      "cab": [
+       "Nivel del aura",
+       "Ajuste al Rasgo de Personalidad"
+      ],
+      "filas": [
+       [
+        "1 – 3",
+        "+1"
+       ],
+       [
+        "4 – 6",
+        "+2"
+       ],
+       [
+        "7 – 10",
+        "+3"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "Auras Alineadas con un Arte"
+    },
+    {
+     "p": "En raras ocasiones, las auras promueven actividades de tal forma que los magi interpretan que están alineadas con un Arte."
+    },
+    {
+     "p": "A veces, dichas auras se encuentran donde se practicó un tipo particular de magia durante mucho tiempo. A menudo, el folclore relaciona estos lugares con actividades o cultos paganos de una magia antigua. Algunos en la Orden dicen que el estudio de estos lugares fue un componente clave en el desarrollo de la Teoría Mágica."
+    },
+    {
+     "p": "En el mundo hay criaturas Mágicas poderosas estrechamente alineadas con una Forma. El hecho de que una de estas criaturas resida de manera permanente en un lugar, hace que, de manera gradual, vaya adquiriendo un aura Mágica y a veces se impregna con la naturaleza de esta entidad."
+    },
+    {
+     "p": "Algunas auras poderosas desarrolladas en torno a características naturales están alineadas de manera similar con una de las Formas de la magia Hermética (ver más arriba). A discreción del narrador, en lugar de los efectos producidos por la Informidad sugeridos anteriormente, lo que puede ocurrir es que las Formas se manifiesten (ver más abajo)."
+    },
+    {
+     "p": "Debido a que las auras de este tipo se comportan como si estuvieran alineadas con las Técnicas y las Formas, proporcionan un bono igual al nivel del aura que se suma a la Puntuación de Lanzamiento de todos los hechizos que utilicen las Artes apropiadas y que se lancen bajo su influencia. Por lo tanto, el modificador del aura se aplica dos veces cuando se calcula la Puntuación de Lanzamiento. De la misma forma, la fuerza del aura proporciona un bono a las actividades de laboratorio pertinentes, por lo que se suma dos veces cuando se calcula el Total de Laboratorio. Los beneficios también se aplican a cualquier efecto, similar al de un hechizo, producido por otros medios (como por ejemplo, magia no Hermética). Una criatura con Poder del mismo tipo que el alineamiento del aura, gasta 1 punto menos de lo normal para utilizar sus Poderes, siempre que tengan un coste mayor que 0. Estas auras no penalizan el uso de Artes “opuestas”; es decir, un alineamiento con Perdo no lastra el uso de Creo y otro que sea con Aquam no penaliza el Arte de Ignem."
+    },
+    {
+     "p": "A continuación se presentan algunos ejemplos de auras alineadas con las Artes:"
+    },
+    {
+     "p": "Animal: Los habitantes van adquiriendo poco a poco las características (ya sean físicas, conductuales o de ambos tipos) de un animal apropiado. Puede que la elección venga determinada de forma obvia por la naturaleza del personaje, o que sea dictaminada por el narrador."
+    },
+    {
+     "p": "Aquam: La piel de los habitantes se agrieta si no se mantiene húmeda. Los personajes con una Puntuación de Informidad de más de 8 puede que vean fluidificar su materia."
+    },
+    {
+     "p": "Auram: Los habitantes no se ven afectados por el clima. Una Puntuación de Informidad de 8+ puede hacer que los personajes pierdan solidez, pasando al estado gaseoso."
+    },
+    {
+     "p": "Corpus: Los habitantes son menos propensos a sufrir enfermedades leves y los rasguños se curan rápidamente. Esto no es lo suficientemente potente como para afectar a la recuperación de las heridas y enfermedades hasta que no se alcanza una Puntuación de Informidad de 6, momento en el que el personaje gana un bono a los Totales de Recuperación en base a la fuerza del aura."
+    },
+    {
+     "caja": "Ideas para Relatos: Uniformidad",
+     "p": [
+      "Hay un pergamino en Harco que habla acerca del aura Mágica de un lugar, posiblemente único, que antaño fue visitado por una Boina Roja. En sus líneas describe el camino que sigue a través de una regio, en la que descubre que al principio la zona es reflejo del lugar por el que está viajando, mientras que a medida que avanza, el entorno es cada vez más uniforme; llega un momento en que resulta imposible identificar ningún punto de referencia. Al ser el paraje idéntico en todas las direcciones, la narradora comienza a sentirse desorientada y empieza a temer que está perdida en la monotonía del paisaje. Al final, encuentra el camino de salida, o algún habitante del anodino paraje la ayuda a salir, sin embargo, no puede decir con seguridad dónde ha estado."
+     ]
+    },
+    {
+     "p": "Creo: Todo está más sano, crece con más fuerza y abundancia y es más grande de lo que sería normal para un aura Mágica; en los niveles más altos del aura, con hablar de las cosas aparecen. Un ejemplo de esto serían los lugares donde se realizan los ritos de fertilidad."
+    },
+    {
+     "p": "Herbam: A los habitantes les crece hierba en lugar de pelo o tienen uñas de madera. Con Puntuaciones de Informidad de 6+ la piel se convierte en corteza y el movimiento se ralentiza de forma significativa."
+    },
+    {
+     "p": "Ignem: Los habitantes tienen una temperatura corporal por encima o por debajo de lo normal, o puede que su piel empiece a brillar sutilmente."
+    },
+    {
+     "p": "Imaginem: Los habitantes con una Puntuación de Informidad de 6+ son percibidos con mucha más intensidad por un único sentido; pueden ser claramente visibles pero apenas audibles, o quizás sean invisibles pero fáciles de escuchar u oler."
+    },
+    {
+     "p": "Intellego: El aire está muy limpio; los sonidos se propagan claramente; en los niveles más altos, se tiene una gran intuición. Por ejemplo, un lugar donde se estudiaron las estrellas para vislumbrar el presente y el futuro."
+    },
+    {
+     "p": "Mentem: Los habitantes adquieren un cierto grado de telepatía o una afinidad con los fantasmas."
+    },
+    {
+     "p": "Muto: En los niveles inferiores de las auras, cuando vuelves a mirar cualquier cosa, ya no se parece a lo que era antes; en los niveles superiores, los cambios son tan evidentes que es peligroso permanecer allí (los grogs se convierten en cerdos, las espadas en flores, etc.). Un ejemplo de estas auras es la caverna de Circe¹."
+    },
+    {
+     "p": "Perdo: En los niveles inferiores de las auras, las cosas se deterioran y se descomponen más rápido de lo normal; en los niveles superiores, los posibles daños llegan a ser peligrosos. Por ejemplo, un lugar de ritos funerarios o donde se realizan rituales de destrucción."
+    },
+    {
+     "p": "Rego: En los niveles medios de las auras, el paisaje está ordenado de forma regular, como puede ser la distancia entre los árboles y cosas por el estilo. Un ejemplo de esta aura podría ser un lugar donde la magia se utilizó para ejercer algún tipo de control."
+    },
+    {
+     "n": "¹ N. del T.: Según la mitología griega, Circe fue una diosa de la magia (a veces una ninfa, una bruja o una hechicera), hija de Helios y Perseis. Era conocida por su extensa sabiduría en pociones y hierbas y utilizaba su magia para convertir a sus enemigos en animales. En la Odisea, transforma a parte de la tripulación de Odiseo en cerdos, de ahí el hechizo La Maldición de Circe (MuCo(An)), ArM5, página 201."
+    },
+    {
+     "p": "Terram: Los habitantes desarrollan uñas de piedra o manchas en la piel de acuerdo a la pigmentación de las rocas de la zona; en cualquier caso, todas las reacciones se ralentizan."
+    },
+    {
+     "p": "Vim: Los habitantes desarrollan cualquier tipo de rareza en consenso por el grupo. Con Puntuaciones de Informidad de 6, los personajes sin El Don suelen adquirir el Defecto Aire Mágico."
+    },
+    {
+     "h": "Otras Auras Alineadas"
+    },
+    {
+     "p": "Hay muy pocas auras con alineamientos que demuestran que no son parte de un Arte. Dichas auras tienen unos efectos apropiados con respecto a lo que sucede en su interior, en función de la fuerza del aura. A continuación se exponen algunos ejemplos:"
+    },
+    {
+     "p": "Curación: Suma la mitad de la fuerza del aura (redondeando hacia arriba) al Total de Recuperación para las heridas o las enfermedades."
+    },
+    {
+     "p": "Suerte: A discreción del narrador, todos los personajes dentro del aura (incluso los que ya tienen la Virtud Menor, Suerte) suman un bono de +1, +2 (para un aura con una fuerza de 5 a 8) o +3 a las tiradas donde la suerte es un factor a tener en cuenta a la hora de determinar el resultado."
+    },
+    {
+     "p": "Distracción: Los personajes sueñan despiertos o están dispersos. Las tiradas de concentración se tienen que hacer más a menudo; en los niveles del aura de 5+ es difícil mantener la concentración (los Factores de Dificultad están 3 puntos por encima de lo normal)."
+    },
+    {
+     "caja": "Alinear un Aura",
+     "p": [
+      "La biblioteca de Durenmar contiene varios experimentos que hablan sobre la imposición de una alineación determinada a un aura Mágica existente. Un investigador utilizó de forma reiterada durante un largo periodo de tiempo un objeto encantado con efectos de Creo Ignem con la esperanza de alinear un aura con Ignem, sin embargo, no tuvo éxito. Hubo otro que pretendió alinear un aura con un sentimiento de jovialidad haciendo que los grogs contaran chistes y entonaran canciones jocosas. Hasta ahora, no se ha descubierto ninguna forma de imponer un alineamiento, aunque lo cierto es que ha habido pifias desastrosas que sí que han producido alineamientos nocivos en más de una ocasión."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-reino",
+   "n": "El Reino Mágico: teorías y reglas",
+   "pags": "21-26",
+   "bloques": [
+    {
+     "p": "El Reino Mágico es uno de los mayores misterios de la Europa Mítica. Muchos magi confían en que este lugar equiparable al Cielo, al Infierno y a Arcadia exista, porque los pocos que han viajado allí y han vuelto han podido relatar sus descubrimientos. Sin embargo, lo que cuentan difiere tanto de una historia a otra que nadie puede hacerse una idea de cuáles son las reglas de este lugar o qué es lo que guarda. Lo cierto es que está considerado un lugar extremadamente peligroso y apartado, su exploración y conquista supone un gran desafío para los magi más experimentados. Los magi ni siquiera se ponen de acuerdo sobre cómo nombrarlo; hay tantas palabras para describirlo como ideas acerca de su naturaleza, por lo que el único término que casi todo el mundo utiliza y acepta es “El Reino Mágico” (en este libro, “Reino” se pone en mayúsculas para distinguir el lugar de las referencias que se hacen de forma más genérica al reino de la Magia)."
+    },
+    {
+     "p": "Nadie en la Europa Mítica comprende del todo el Reino Mágico; es difícil de alcanzar, y aunque se pudiera estudiar a placer, también sería difícil de entender. Por lo tanto, aunque esta sección incluye algunas descripciones e ideas para relatos que pueden utilizarse para narrar las aventuras en esta tierra de misterio y majestad, su propósito principal es presentar las reglas relacionadas con los viajes, la magia y los acontecimientos que puedan desarrollarse a lo largo del tiempo en el Reino Mágico. Además, también muestra tres posibles puntos de vista diferenciados acerca de lo que realmente creen sobre este asunto algunos magi y otros eruditos del reino de la Magia."
+    },
+    {
+     "h": "Los Puntos de Vista de la Magia"
+    },
+    {
+     "p": "A lo largo de la historia muchos magi, y otras personas alineadas con el reino de la Magia, han entrado en el Reino Mágico, pero son muy pocos los que han regresado, y los que lo han hecho aportan versiones contradictorias acerca de lo que han visto. No hay nadie que sepa lo suficiente sobre este lugar como para describirlo de forma certera, solo un erudito en Conocimiento Mágico sería capaz de teorizar sobre sus propiedades. Una visita al Reino Mágico dentro de cualquier saga tiene que plantearse como una experiencia completamente nueva para los involucrados, ya que los personajes tienen que descubrir cómo funciona el Reino y con el tiempo tendrán que adaptarse a él."
+    },
+    {
+     "p": "Básicamente, el Reino Mágico está dividido en dos partes. La primera es el Reino en sí, del que se cree que está compuesto por un número infinito de lugares mágicos conectados por fronteras mágicas, que pueden albergar seres mágicos u objetos, y que suelen estar repletos de objetos semi-ilusorios e imágenes llamadas vestigios. Muchos de estos lugares están alineados con una de las Formas Herméticas y las cosas que se encuentran aquí tienden a ser especialmente representativas de los ideales de dicha Forma. A la segunda parte se la conoce como el Vacío Crepuscular y generalmente se cree que es algo escaso, oscuro y profético, repleto de presagios y augurios, hogar de seres antiguos y poderosos a los que sería sensato no perturbar."
+    },
+    {
+     "p": "El Vacío Crepuscular se describe con más detalle a continuación. Para el resto del Reino Mágico hay tres teorías distintas que hablan acerca de lo que te puedes encontrar en él; todas están basadas en las interpretaciones de las reglas que rigen el Reino Mágico (ver las Reglas del Reino, a continuación). Por supuesto, los personajes que han estudiado o visitado el Reino Mágico pueden llegar a sus propias conclusiones y pueden ser completamente distintas de las que aquí se presentan. Cada interpretación está diseñada para servir como punto de partida para narradores que están interesados en el desarrollo de un relato en el Reino Mágico; de esta forma, cada teoría está acompañada de una idea que puede ser utilizada para introducir un relato en una saga."
+    },
+    {
+     "c": "Mundos Contenidos en Mundos"
+    },
+    {
+     "p": "Muchos viajeros imaginan el Reino Mágico como una colección de mundos individuales, contenidos, cada uno de ellos, en una única cosa. Por ejemplo, algunos magi filósofos dicen que un solo árbol puede albergar todo un bosque en su interior. Se cree que el Reino Mágico es el bosque que se puede encontrar dentro de cada árbol. Cada uno de los lugares que un viajero puede visitar en el Reino Mágico es otro mundo, donde, de alguna forma, todo está conectado con otras cosas. Cada uno de estos mundos se llama cosm y ocupan distintos lugares en el Reino Mágico."
+    },
+    {
+     "p": "Un cosm puede ser mayor que aquello a lo que está conectado. Por ejemplo, un guijarro del camino puede contener todo un país en su interior. Esto se conoce como un microcosmos; un mundo pequeño dentro de otro más grande. O bien, un cosm puede encarnar un aspecto de algo mayor. Por ejemplo, todos los lobos de Inglaterra podrían formar parte del dominio del Rey de los Lobos, cuya madriguera podría estar en el Reino Mágico. Esto se conoce como un macrocosmos; un mundo que es mayor que sus partes."
+    },
+    {
+     "p": "Los cambios en un cosm suelen reflejarse sobre los mundos conectados. Imagina que un hombre gravemente herido entra en el microcosmos de su propio cuerpo, donde todas sus funciones fisiológicas se representan como si fueran una parte de un gran castillo. En este escenario, hay una gran brecha en la muralla y el hombre se esfuerza por repararla con las piedras y el mortero que encuentra cerca. Cuando regresa al mundo, una vez fuera del Reino Mágico, descubre que sus heridas más graves están mejorando y han comenzado a cerrarse."
+    },
+    {
+     "p": "Los cosms suelen estar relacionados con cosas del reino mundano, aunque no siempre es así. Se piensa que un microcosmos puede contener otro microcosmos en su interior, o incluso formar parte de un macrocosmos situado en cualquier otra parte del Reino Mágico. Cuenta la leyenda que un artista pintó un paisaje de forma tan realista que pudo adentrarse en él, y cuando volvió la vista atrás, vio el rostro de una mujer admirando su obra; entonces supo que era su amor verdadero. Sin más dilación esbozó un retrato de ella y de tan real que resultó, cobró vida. Poco después la mujer murió de una misteriosa enfermedad; la dama en el mundo real había languidecido de amor, ya que, aunque podía ver dentro del cuadro al hombre por el que suspiraba, no había llegado a estrecharlo nunca entre sus brazos."
+    },
+    {
+     "p": "Aunque los cosms suelen asemejarse de forma superficial al mundo terrenal, hay muchas leyes naturales que se ven suspendidas, especialmente las relativas a la geografía y a la tendencia natural que tienen los objetos a caer (lo que la gente de hoy día entiende como la gravedad). Por ejemplo, el microcosmos de una piedra preciosa podría ser un elaborado sistema de túneles lisos y pulidos que no hace más que doblarse sobre sí mismo, llegando incluso a superponerse en el espacio. Un viajero puede descender por una de las galerías para llegar de nuevo a la parte más alta y, si por alguna razón dejara caer algo, eso descendería sin fin, volviendo a pasar a su lado cada pocas horas."
+    },
+    {
+     "caja": "Ideas para Relatos: El Verano Obstinado",
+     "p": [
+      "Una alianza próspera tiene un problema poco común: el verano no ha dado paso al otoño y no parece que vaya a haber invierno. La temperatura de toda la región ha sido cálida y se ha mantenido constante durante toda la estación de otoño; no parece que vayan a bajar las temperaturas en invierno. Lo más seguro es que el próximo año se produzcan sequías y escaseen los alimentos. Es entonces cuando uno de los habitantes de la alianza tiene una visión: con la ayuda de un extranjero humano, el señor del verano ha capturada a la dama del invierno y la mantiene presa en su bosque mágico. Esto ha hecho que el clima de la región se desequilibre, ya que, según el orden natural de las cosas, el verano cede su poder al invierno cada otoño y el invierno cede su poder al verano durante la primavera.",
+      "La razón por la que el señor ha conseguido doblegar a la dama es porque ha recibido la ayuda de un juglar humano que la pudo fascinar con sus canciones. Aunque el señor del verano recompensó al trovador con la promesa de la vida eterna, ahora es tan prisionero como la dama, ya que teme tener que volver a necesitar de sus canciones si la dama intenta escapar.",
+      "El bosque del verano se encuentra dentro de un cosm, que está conectado a todos los árboles caducifolios de la región. En el bosque, bajo el sol ardiente del verano, hay un castillo enorme donde vive el señor, hecho de madera dura como la piedra y rodeado por impresionantes robles. El paraje se asemeja a la región que hay en rededor de la alianza y la geografía parece tener sentido (quizás el castillo aparenta estar localizado en las profundidades de un gran bosque cercano a la alianza), pero cuando los viajeros intentan alejarse del lugar, acaban por girar sobre sí mismos y en unas pocas horas vuelven a darse de bruces con el castillo.",
+      "Se dice que el señor del verano y la dama del invierno pueden visitar el mundo mortal y celebrar audiencia en sus palacios cada estación junto a sus súbditos. Si hay algún árbol mágico en la región, se les puede convencer para que un representante de la alianza pueda acompañarlos a estos encuentros. O, si los personajes encuentran la forma de llamar la atención del señor o la dama, como por ejemplo, alterando el clima mediante magia, puede que la dama los convoque para pedirles ayuda, o que el señor los reclame para que rindan cuentas por desafiar su autoridad.",
+      "Los miembros de la alianza podrían arreglar las cosas si ayudan a escapar a la dama y la llevan de vuelta a su palacio. También podrían secuestrarla, pidiéndole al señor algo de gran valor a cambio de su liberación, como por ejemplo, ponerse al servicio de su causa. En cualquier caso, lo más probable es que esto haga estallar la guerra entre los dos nobles, ya que se ha de vencer al verano para obligarlo a renunciar a su dominio sobre el invierno. Otra posibilidad es el matrimonio; si el verano y el invierno se casan, sus tierras serán de ambos y podrá restaurarse el orden.",
+      "Nota: Aunque este relato se parezca a un cuento de hadas, todos los actores sobrenaturales son parte del reino Mágico, ya que se basan en el mundo natural y no se preocupan especialmente de los hombres que viven dentro de su heredad. Puesto que las personas de la Europa Mítica no tienen por qué diferenciar el reino Feérico del Mágico, podrían tildar perfectamente a estos seres sobrenaturales de “hadas”."
+     ]
+    },
+    {
+     "c": "El Archipiélago Mágico"
+    },
+    {
+     "p": "Algunos viajeros se imaginan el Reino Mágico como un lugar físico que forma parte de la esfera terrenal y que está conectada de alguna forma con el resto de la Europa Mítica. Este lugar cubre el mundo como si fuera una regio gigante, como una esfera de magia ubicada justo debajo de la esfera lunar; o se encuentra bajo el mismo, como un posible inframundo en el centro de la tierra; o incluso podría estar a su lado, en el otro extremo del globo. Cada lugar en el Reino Mágico se puede describir como una isla dentro de un gran mar, o como un país distante separado del resto por ríos caudalosos. De acuerdo a este paradigma, el Reino Mágico es una enorme cadena formada por estas islas metafóricas llamadas insulae (insula en singular)."
+    },
+    {
+     "p": "Las insulae suelen aparecer en el mundo material formando lugares, aunque sobrecargados con poder mágico, de forma que suelen tener auras Mágicas muy poderosas o regiones con niveles altos. Algunos viajeros con experiencia en las insulae teorizan que el Reino Mágico no es más que una serie de regiones Mágicas de mucho nivel donde el aura y sus límites superan el nivel 10, donde los habitantes son criaturas mágicas que, no obstante, viven como seres humanos normales, trabajando, orando y guerreando, como el resto de la gente del medievo."
+    },
+    {
+     "p": "Algunos viajeros pueden navegar las “aguas” entre las insulae, pueden moverse y llevar a otros de una isla a otra y transportarse entre la magia y los mundos terrenales. Al igual que los viajes por mar del mundo real, estos viajes mágicos son peligrosos, ya que, según cuentan, el Vacío Crepuscular está habitado por extrañas criaturas; para aquellos que están dispuestos a arriesgar su vida en lo desconocido, pueden surgir todo tipo de obstáculos y dificultades. Los que viven en el Reino Mágico suelen respetar mucho a estos “Barqueros”, que es como nombran a dichos viajeros."
+    },
+    {
+     "p": "La cultura de esta versión del Reino Mágico es muy exótica. Una ciudad insular puede parecer realmente extraña, con una arquitectura del todo peculiar, animales raros y gente comportándose de forma extravagante. Otras islas pueden parecer aisladas y despobladas, salpicadas de edificios construidos con materiales reciclados, donde la gente que se ha quedado allí varada o que se ha transformado por el poder de la Magia, no puede vivir sin ella."
+    },
+    {
+     "c": "Las Páginas de la Historia"
+    },
+    {
+     "p": "Una idea que puede resultar especialmente atractiva a los personajes más académicos es que el Reino Mágico es una especie de registro del mundo terrenal; viajar al Reino Mágico sería como viajar a través de los recuerdos del pasado. De acuerdo con este paradigma, cada lugar del Reino Mágico se corresponde con un momento específico de la historia, llamado tempus (tempora en plural). A medida que los viajeros se alejan del reino mundano, descubren registros cada vez más y más antiguos, de forma que los lugares mágicos y las cosas más poderosas son aquellas que tienen más edad. Esta idea es especialmente popular entre los magi Criamon, ya que son muchos los que piensan que el Crepúsculo es un lugar ajeno al círculo del tiempo, desde donde se puede alterar el pasado con las acciones realizadas en el presente."
+    },
+    {
+     "p": "Por explicar este concepto mediante una analogía, los viajeros podrían describir el Reino Mágico como si fuera el Libro de San Pedro, en el que todas las acciones y pensamientos de las personas quedan registradas para el Día del Juicio Final. Cada instante en la vida de un hombre ocupa una página del libro y, pasándolas, San Pedro puede ir de un momento a otro en la vida de esa persona para poder juzgar mejor cómo ha vivido su vida. De la misma forma, los que se aventuran en el Reino Mágico pueden pasar de un tempus a otro, visitando diferentes momentos de la historia."
+    },
+    {
+     "p": "En un tempus, el tiempo puede comportarse de forma extraña; quizás se haya detenido en un lugar y no haga más que repetir sin cesar uno o varios sucesos, o tal vez vaya hacia atrás en lugar de hacia adelante. Los seres mágicos que viven en estos lugares suelen creer que son parte de ese lugar y de ese tiempo, por lo que si los viajeros encuentran un famoso campo de batalla podrán hablar con el sujeto que juega el papel del comandante, como si fuera él mismo. Para los partidarios de este punto de vista, estas recreaciones históricas son escrupulosamente precisas, siempre y cuando no hayan sido manipuladas por intrusos que vengan de otro tiempo o lugar."
+    },
+    {
+     "caja": "Ideas para Relatos: Al Sur del Sol",
+     "p": [
+      "Si el Reino Mágico se corresponde directamente con el mundo terrenal, entonces se puede viajar allí directamente; para ello no habría más que explorar los confines de la Europa Mítica, al menos, según la teoría de algunos eruditos del Conocimiento Mágico.",
+      "Citando cuentos fabulosos de antiguas historias y deseoso de ver las tierras que en ellos se describen, un anciano magus contrata una flota de barcos para navegar hacia el sur, más allá del ecuador y bordear el finis Africae (el punto más meridional de África) para llegar a la India y al reino mágico del Preste Juan†. Para que sus descubrimientos no caigan en el olvido, les ha pedido a magi más jóvenes que le acompañen en su viaje y así puedan contar lo acontecido una vez hayan regresado.",
+      "Los magi que acepten recibirán un objeto imbuido con el Regreso al Hogar (ReCo 35) y el estatus de miembro en pruebas en la alianza del anciano magus, que pasará a ser efectivo una vez lleguen al Reino Mágico. Cada barco tiene dos laboratorios que pueden utilizar los magi jóvenes, y durante la primera parte del viaje pueden transportarse de los barcos a sus alianzas de origen y viceversa, con total libertad. Después de que la expedición haya pasado las Columnas de Hércules, se adentrarán en el Reino Mágico, donde los personajes tendrán que afrontar una serie de desafíos de lo más interesantes.",
+      "El agua se espesa y coagula hasta que los barcos se quedan encallados. El ambiente árido hace que el aire sea seco y los remos que se sumergen en el océano quedan atrapados (los marineros llaman a este fenómeno el Mar de Hígado).",
+      "Los barcos son atacados por un enorme monstruo marino que trata de sumergir a los expedicionarios bajo la superficie del agua para arrastrarlos al Vacío Crepuscular.",
+      "Los magi atracan en un extraño puerto para preguntar acerca de posibles rutas y conseguir suministros; los hombres tienen cabezas de animales en lugar de rostros y solo ayudarán a aquellos que les ganen en una pelea.",
+      "Las aguas se vuelven completamente transparentes, de forma que los marineros y los magi pueden divisar el fondo del océano, donde descubren los restos de una antigua civilización.",
+      "Los personajes rescatan a un grupo de marineros que llevan varados cientos de años en una isla. El aislamiento les ha hecho perder la cabeza.",
+      "Una sirena intenta seducir a los marineros. Primero los hechiza con su canción y luego convoca una tormenta terrible para que se estrellen contra las rocas.",
+      "Los mares del Reino Mágico son resplandecientes y su brisa es agradable, en ellos parece que los personajes navegan muy cerca de un sol que nunca se pone. Si los viajeros se sumergen en el agua pueden verse arrastrados por el Vacío Crepuscular, donde serán capaces de traspasar las fronteras que rodean las diferentes islas y contemplar otras características de los océanos del sur.",
+      "Suponiendo que los personajes consigan encontrar el reino del Preste Juan y él acepte como súbdito al anciano magus, los personajes tendrán que volver a casa donde podrán reclamar su premio. Por desgracia, descubrirán que sus hechizos del Regreso al Hogar ya no funcionan, pues han perdido sus Conexiones Arcanas con el mundo terrenal. Tendrán que regresar por donde vinieron o encontrar otro camino que los lleve de vuelta a casa.",
+      "† N. del T.: Legendario Patriarca y rey Cristiano de una nación de oriente perdida, aislada entre musulmanes y paganos. Descendiente de uno de los Tres Reyes Magos, se decía que era un gobernante generoso y un hombre de virtud, rector de un reino lleno de maravillas, riquezas y criaturas extrañas."
+     ]
+    },
+    {
+     "h": "Hechos y Teorías"
+    },
+    {
+     "p": "Aunque estas tres teorías son muy distintas, por el momento no se ha podido probar cuál de ellas es cierta, si es que hay alguna que lo sea. Esto se debe a que no todos los lugares del Reino Mágico pueden ser explicados del todo por una única teoría."
+    },
+    {
+     "p": "Para los magi que creen que el Reino Mágico está compuesto de cosms, las insulae no son más que cosms especialmente alegóricos, mientras que los lugares que parecen ser tempora, son cosms que capturan un momento determinado de tiempo que, por alguna razón, es particularmente importante, aunque la razón en sí misma no lo sea. El Vacío Crepuscular es el espacio que queda entre cosms."
+    },
+    {
+     "p": "A los Barqueros les resulta mucho más fácil explicar los lugares; no hay nada que impida que una insula se parezca a un cosm o a un tempus. Sin embargo, les resulta más complicado explicar por qué los cambios en algunas insulae influyen en el mundo material; sin embargo, según dicen, esto no es una verdad universal, por lo que la teoría de los cosms no estaría en lo cierto. Por otro lado, los teóricos de los cosms aceptan que no todos los cambios del Reino Mágico se reflejan en el mundo terrenal, ya que no todos los cambios de los cosms afectan a la esencia de aquello a lo que están conectados."
+    },
+    {
+     "p": "Los que ven el Reino Mágico como páginas de la historia reconocen que las criaturas mágicas que viven dentro de un tempus pueden cambiarlo. Según ellos, los reinos que no se parecen a la historia, antaño sí que se parecieron, lo que resulta especialmente complicado de refutar. Para estos magi, el Vacío Crepuscular es el tiempo entre tiempos, lo que explica por qué parece haber incluso menos tiempo allí que en el resto del Reino Mágico. Estos magi dicen que hay secuencias de tempora que representan la historia; los magi partidarios de otras teorías no suelen tenerlos en cuenta, por lo que siguen sin estar convencidos. Por otro lado, los magi que apoyan las teorías temporales desprecian las secuencias de tempora que muestran cosas que no han sucedido nunca."
+    },
+    {
+     "p": "Si un grupo de magi se dedicara a explorar el Reino Mágico durante un periodo de tiempo considerable, podría conseguir que alguna de estas teorías se tambaleara. Aunque nunca se ha dado el caso, podría suceder en tu saga; si fuera así, el narrador tendría que decidir cuál es la verdad sobre la que se sustenta el Reino Mágico y proporcionar las pruebas necesarias que lo demuestren."
+    },
+    {
+     "h": "Las Reglas del Reino"
+    },
+    {
+     "p": "Quizás el principio más básico del Reino Mágico es que sus habitantes no se desarrollan ni maduran; mientras están en él, son inmortales, ideales y están representados por su esencia. Esto no significa que no puedan hacer cosas o transformarse a sí mismos o a su entorno, sino que mientras están en el Reino Mágico, no se desarrollan ni mejoran como personajes; es como si el tiempo se detuviera mientras exploran el Reino. En su ausencia, los acontecimientos del reino mundano siguen su curso temporal normal, aunque eso sí, el tiempo les da alcance tan pronto como regresan."
+    },
+    {
+     "p": "Para representar este concepto en términos de juego, los personajes no consiguen puntos de experiencia mientras están en el Reino Mágico. En su lugar, pueden recolectar vis. De forma casi literal, el conocimiento es poder en el Reino Mágico. A lo largo de una estación, el jugador elige un tipo de vis y esta se manifiesta en el interior de su personaje; el número de peones que aparece es igual al número de puntos de experiencia que habría ganado durante esa estación. Esta vis podría formar callosidades de coloraciones extrañas en la piel, se podría concentrar en pelos incandescentes de la barba, o en partes de objetos mundanos que se lleven durante el viaje. Las estaciones parciales que se pasan en el Reino Mágico se tratan como si el estudio del personaje se hubiera interrumpido, repartiendo los puntos entre la vis conseguida durante el tiempo que se ha pasado en el Reino Mágico y la experiencia conseguida durante el tiempo pasado en el reino mundano."
+    },
+    {
+     "p": "Debido a esta cualidad atemporal, los personajes no tienen que hacer tiradas de Envejecimiento mientras están en el Reino Mágico. No obstante, sigue pasando el tiempo y sus edades reales aumentan por cada año que pasan en el mismo. Las heridas, el Poder y la Fatiga se recuperan de forma normal. Sin embargo, las duraciones mágicas superiores a Momentáneo no terminan una vez ha transcurrido su duración: Diámetro, Solar y Lunar perduran hasta el final de la estación en curso; Anual se considera permanente siempre que el objetivo permanezca en el Reino Mágico."
+    },
+    {
+     "p": "Las Conexiones Arcanas de fuera del Reino Mágico se interrumpen cuando se introducen en el mismo, aunque se restablecen cuando vuelven al reino mundano. Las Conexiones Arcanas no se deterioran mientras están en el Reino Mágico (salvo cuando se llevan a través de fronteras o vestigios, tal y como se describe más adelante), por lo que cualquier cosa que toque una persona en el Reino Mágico estará conectada mágicamente a ella mientras permanezca en esa zona."
+    },
+    {
+     "p": "Todo el Reino Mágico tiene un aura Mágica de 10."
+    },
+    {
+     "caja": "En ocasiones Empédocles tenía razón",
+     "p": [
+      "Muchos magi Criamon enseñan que el tiempo es un gran círculo, fuera del cual existen partes del Reino Mágico que denominan Crepúsculo; estas ideas proceden de un antiguo filósofo llamado Empédocles. Al entrar en el Reino Mágico, creen que pueden romper las cadenas que los atan al mundo material, escapando del bucle sin fin que es la historia, y donde sus actos determinan aquello que encuentran, para bien o para mal.",
+      "Ninguna de estas creencias se ha demostrado como falsa, pero fuera de la Casa Criamon son muy pocos los magi que les dan cierto crédito. Sin embargo, hay muchas cosas en el Reino Mágico que parecen apoyar este punto de vista. Por ejemplo, los viajeros no envejecen allí, un hecho que los magi podrían tomar como una señal de que el reino existe, al menos en parte, fuera del tiempo. Estén o no estos magi en lo cierto acerca de las razones de este fenómeno, o de la naturaleza del propio Reino, la verdad es que no hay forma de llegar a una conclusión objetiva."
+     ]
+    },
+    {
+     "h": "En el Reino Mágico"
+    },
+    {
+     "p": "Encontrar una entrada al Reino Mágico desde el reino mundano es en sí mismo un gran descubrimiento, ya que solo existen tres maneras de que los viajeros puedan pasar de uno a otro. Con estos métodos también se puede viajar dentro del Reino Mágico, y a veces permiten transportar mágicamente a los viajeros entre regiones y otros lugares asociados con la Magia en el reino mundano, haciendo que las personas atraviesen el Reino Mágico durante un instante."
+    },
+    {
+     "c": "Regiones Mágicas"
+    },
+    {
+     "p": "En ocasiones, al cruzar la frontera de una regio Mágica, los viajeros pueden entrar en el Reino Mágico. El mecanismo es el mismo que el que se utiliza para los viajeros que atraviesan una frontera de una regio para acceder a otro nivel, es decir, hay que seguir un ritual en particular o utilizar un poder o una Habilidad sobrenatural que les permita ver a través de la frontera. Se sabe de la existencia de muy pocos de estos portales dentro del Reino Mágico y cuenta la leyenda que siempre están custodiados por feroces criaturas en el otro lado. También se dice que es raro que la frontera de una regio esté abierta en ambos sentidos; la mayoría de las que aparecen en los mitos y leyendas permiten el acceso al Reino Mágico, pero no así abandonarlo."
+    },
+    {
+     "p": "Algunos dicen que, en otras ocasiones, el paso al Reino Mágico se puede encontrar en el “lado exterior” de las regiones de mucho nivel, lo que significa que los viajeros pueden rebasar el límite de una regio, pero no desplazarse por ella hacia los niveles inferiores. A medida que uno se aleja de la frontera, el entorno empieza a cambiar, y una vez que se abandona el área definida por el aura más grande de la regio, se accede al Reino Mágico. Sin embargo, esto no tiene por qué ser siempre así; a veces el viajero vuelve de forma inconsciente al nivel de la regio que abandonó, o sencillamente regresa al nivel mundano."
+    },
+    {
+     "c": "Poderes Mágicos"
+    },
+    {
+     "p": "Hay algunas criaturas mágicas que tienen poderes para viajar del reino mundano al Reino Mágico, y cuentan con la capacidad de llevarse a otros con ellos. También pueden utilizar estos mismos poderes para volver al reino mundano, aunque por lo general se cree que esto es más complicado. Los magi que han sido transformados en seres mágicos pueden inventar hechizos para reproducir estos poderes. Esto significa que pueden entrar en el Reino Mágico a voluntad, asumiendo que puedan manejar sus efectos; ver La Magia del Reino Mágico, a continuación, para más detalles."
+    },
+    {
+     "p": "Hay algunas cosas en el reino mundano que tienen una conexión especial con otras en el Reino Mágico. Todos los personajes con una Puntuación de Poder Mágico pueden acceder al Reino Mágico a través de estas conexiones, siempre que el objeto que utilicen para pasar de un lado a otro esté asociado con la misma Forma que su Poder Mágico. Este proceso se describe más detalladamente a continuación; ver Fronteras y Vestigios para saber el tipo de cosas que tienen una conexión con el reino mundano y Viajes Mágicos para conocer las reglas para el uso de este poder."
+    },
+    {
+     "c": "Desastres Mágicos"
+    },
+    {
+     "p": "Cuando el poder bruto de la Magia sobrepasa a su poseedor, puede tener efectos imprevisibles y desastrosos. Uno de estos efectos es el transporte inmediato del portador, o de las cosas que haya a su alrededor, al Reino Mágico. Aunque los magi están bastante familiarizados con una de las versiones de este fenómeno (el Crepúsculo de los Magi), muchos de ellos no se dan cuenta de que también puede afectar a otras cosas alineadas con la Magia, como objetos inanimados e incluso toda una región en la que ha sucedido un desastre mágico."
+    },
+    {
+     "p": "Los desastres mágicos son la forma más peligrosa de entrar al Reino Mágico, ya que pueden dejar al viajero en cualquier parte, hasta el punto de llevarlo a un lugar tan alejado que le resulte imposible encontrar una salida. Entre los más doctos del Conocimiento Mágico se suele decir que esto es lo que le ocurrió a la Atlántida de Platón; y la búsqueda de esta civilización perdida ha conducido y consumido a muchos exploradores del Reino Mágico."
+    },
+    {
+     "p": "Los personajes afectados por un desastre mágico pueden intentar evitarlo exactamente de la misma forma que los magi evitan el Crepúsculo, es decir, haciendo una tirada para Evitar el Crepúsculo (ArM5, páginas 141-142) y sustituyendo el número de pifias en la tirada del desastre mágico por el número de Puntos de Informidad ganados. Si se consigue, los personajes aún pueden sufrir las consecuencias de que su alrededor se vea afectado; como por ejemplo, si una tromba de agua llena el espacio donde antes estaba su isla."
+    },
+    {
+     "p": "Algunos desastres mágicos se consideran actos de Dios; nadie sabe exactamente por qué ocurren, pero todo el mundo entiende que suceden por una buena razón. Cuando un personaje se descubre en el Reino Mágico y no sabe cómo ha llegado hasta allí, lo más probable es que se deba a este tipo de desastres."
+    },
+    {
+     "caja": "Ideas para Relatos: Sobre las Huellas del Crimen",
+     "p": [
+      "Un magus recibe el mensaje de alguien de quien nunca ha oído hablar; un hombre increíblemente viejo que solicita una audiencia privada con él. Este hombre le informa de que ha sido acusado de un delito por algo que hizo hace muchos años, cuando creía que nadie le estaba viendo. El hombre se identifica como su abogado defensor en el tribunal Mágico donde se ha presentado la denuncia contra él. No se trata de un delito Hermético, sino uno mundano, como un asesinato o un robo, y el abogado narra un testimonio del suceso que es sobrecogedoramente preciso. De hecho, por un módico precio (quizás diez peones de vis), el abogado puede llevar al magus a un tempus del Reino Mágico que demuestra la totalidad de los hechos, un lugar donde con todo lujo de detalles los dos podrán revivir el crimen como si hubieran estado presentes en el momento en el que se cometió. Una vez allí, los dos pueden investigar los hechos y preparar el caso.",
+      "Si la culpabilidad del magus resulta evidente, el abogado le sugiere que intente llevar a cabo alguna compensación por sus actos en las estaciones que quedan. Si hay circunstancias especiales que apoyen su inocencia, reunirá tantas pruebas como le sea posible. Después de esto, el abogado devuelve al magus al reino mundano y le promete volver en un año para acompañarlo al juicio. También advierte al magus de que otros en el tribunal estarán observándole y sabrán lo que está haciendo, por lo que le recomienda que no huya y que no cometa más delitos.",
+      "Después de un año, el abogado no aparece y no hay señal alguna del supuesto tribunal Mágico. ¿Han engañado al magus?, ¿le ha pasado algo al abogado? Quizás el tribunal ha desestimado el caso o, como no ha aparecido, le han declarado culpable. Puede que le toque al magus encontrar la forma de llegar al tribunal y defenderse a sí mismo, en lugar de esperar a que el abogado vaya a buscarlo."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-fronteras",
+   "n": "Fronteras y vestigios",
+   "pags": "26-27",
+   "bloques": [
+    {
+     "p": "El Reino Mágico es una serie aparentemente infinita de lugares interconectados que los viajeros conocen por muchos nombres; siendo los más populares, cosms, insulae y tempora. Todos ellos están unidos entre sí, no solo por su proximidad o similitudes, sino también por otras dos características únicas del entorno mágico, generalmente conocidas por los eruditos del Conocimiento Mágico como fronteras y vestigios."
+    },
+    {
+     "p": "Casi todos los lugares del Reino Mágico están delimitados por fronteras del reino. Estas separaciones son similares a las que existen entre los diferentes niveles de una regio Mágica, aunque en este caso se denominan fronteras de la regio."
+    },
+    {
+     "p": "Las fronteras del reino tienen un nivel que oscila entre 0 y 10, como las regiones. Este nivel se suma como un bono a todas las actividades mágicas dentro del área, como las auras Mágicas (esto se añade al bono que reciben los personajes por el aura Mágica constante de 10). Por lo tanto, un lugar con una frontera de nivel 1 daría un bono de +11 a las actividades mágicas, mientras que otro lugar con una frontera de nivel 10, daría un bono de +20. Las actividades sobrenaturales de otros reinos no reciben el bono."
+    },
+    {
+     "p": "Al igual que las criaturas con Poder, todas las fronteras están alineadas de alguna manera a una de las Formas de la magia, como Animal, Auram, Aquam, etc. Como con las auras alineadas (ver Sección 2: Auras Mágicas), esto hace que los efectos asociados a dichas Formas sean más poderosos, doblando el bono de la frontera. Así, dentro de una frontera de Corpus de nivel 4, los efectos de Corpus reciben un bono de +18 (4 x 2 por la frontera, +10 por el aura). Sin embargo, como las regiones, las fronteras conllevan un mayor riesgo y, suman, a cada tirada que se beneficia del aura Mágica, un número de dados de pifia igual al nivel de la frontera."
+    },
+    {
+     "p": "Las fronteras también producen un número de peones de vis igual al nivel modificado del aura dividido entre 10, redondeando hacia arriba. La vis puede aparecer en cualquier lugar que esté en el interior de la frontera y se produce cada estación. Lo normal es que crezca en objetos no mágicos que han sido traídos al Reino desde el exterior. Esta vis suele ser del mismo tipo que la frontera y se desvanece en una estación si no se recolecta. Por lo tanto, en el interior de una frontera de Terram de nivel 4 siempre habrá disponibles dos peones de vis Terram."
+    },
+    {
+     "p": "Las fronteras permiten a las criaturas mágicas viajar a través del Reino Mágico; no tienen más que atravesarlas como si fueran regiones para moverse por el mismo. El área circunscrita por las fronteras implica que los viajeros tienen que franquearlas para ir a otro lugar, aunque si las fronteras no impiden el paso, entonces los viajeros pueden cruzarlas y desplazarse a otro sitio que suele tener una frontera con el mismo nivel o que está alineada con la misma Forma. La conexión entre estos lugares no tiene por qué resultar evidente, es más, pueden no ser coherentes; por ejemplo, de un lugar que parece ser una cueva subterránea, un viajero puede atravesar un túnel y salir por una arcada (que no tiene nada que ver con un túnel) de una ciudad en ruinas sobre una colina."
+    },
+    {
+     "p": "El Reino Mágico también contiene lo que los viajeros ilustrados denominan vestigios. Los vestigios son una especie de ilusiones perfectas; imágenes fantasmales alineadas con una Forma en particular que, aunque afectan a los cinco sentidos, son insustanciales para todos salvo para las criaturas de la misma Forma. Un viajero puede pasar a través de los vestigios con dificultad, como si estuviera caminando por el barro o buceando por el agua. Su solidez depende de su tamaño; el vestigio de un ratón no supondrá ningún obstáculo para una persona, mientras que el vestigio de un castillo será imposible de atravesar incluso para un gigante. En términos generales, si el viajero era capaz de mover el objeto representado por el vestigio en el reino mundano, entonces puede atravesarlo en el Reino Mágico. Los vestigios no tienen la suficiente sustancia como para asfixiar a una persona, por lo que un viajero que se sumerja en un lago vestigial podrá atragantarse y boquear ante la sensación de estar rodeado de agua, pero nunca podrá ahogarse."
+    },
+    {
+     "p": "Algunos vestigios están animados y otros no. Se dice que hay lugares en el Reino Mágico que están atrapados en un instante de tiempo, y que parecen una pintura viviente donde las frutas maduras penden en el aire en una caída eterna y la gente mira sin pestañear hacia el horizonte. Los vestigios pueden estar asociados con Formas inusuales, como un castillo de Corpus construido con huesos en lugar de piedras, o “animales” de Aquam hechos de agua en lugar de carne. Los vestigios pueden incluso mostrarse sólidos a múltiples Formas o comportarse de manera antinatural o extraña, como una persona que se quita la cabeza de los hombros para observar mejor a los viajeros o un fuego que arde frío y oscuro, dejando tras de sí agua en lugar de cenizas."
+    },
+    {
+     "p": "Todo vestigio está conectado con algo en el mundo terrenal, aunque la naturaleza exacta de esta relación está sometida a un gran debate. Algunos dicen que los vestigios son reflejos del reino mundano, mientras que otros dicen que son los vestigios los que se reflejan. Estas conexiones se pueden crear entre objetos similares, como un árbol y el vestigio de ese árbol; o pueden ser relaciones entre pares pequeños y grandes, como un árbol que es el vestigio de todo un bosque, o un bosque que es el vestigio de un solo árbol. Aquello que no encaja perfectamente en las Formas Herméticas se puede representar con los vestigios, como el vestigio de la propiedad de las tierras de lord Teobaldo o el vestigio del primer día de invierno en los Alpes."
+    },
+    {
+     "p": "A veces, los cambios que afectan a uno se transmiten al otro; si un viajero destruye el vestigio de un árbol mundano, por ejemplo, ese mismo árbol enfermará y morirá en el reino mundano. Si Teobaldo pierde popularidad, el vestigio de sus tierras en el Reino Mágico cambiará como reflejo de estas circunstancias. En el caso de que una criatura mágica capture al invierno alpino y lo esclavice, la primavera no llegará a los Alpes hasta que no sea liberado. Algunos magi dicen que esto es la norma, aunque la conexión de un vestigio con el reino mundano no siempre es obvia. Por ejemplo, un árbol vestigial puede estar conectado a una hoja mundana, de modo que la destrucción del árbol vestigial solo hará que la hoja caiga."
+    },
+    {
+     "p": "Aquello con Poder Mágico no forma vestigios en el Reino Mágico, aunque puede verse afectado por los vestigios de los conceptos que abarca. Por ejemplo, imagina un dragón dormido que vive debajo de una alianza. Además, esta alianza tiene un vestigio en el Reino Mágico que se parece al dragón dormido. Si un viajero mata al dragón vestigial, el dragón real no será asesinado. Sin embargo, quizás las consecuencias de matar al dragón sean que el aura de la alianza se desvanezca por completo, lo que hará que el dragón despierte de su letargo."
+    },
+    {
+     "p": "Del mismo modo que las fronteras están interconectadas en el Reino Mágico, los vestigios también lo están. Todos los vestigios que están asociados con una misma entidad en el reino mundano están conectados entre sí, y los poderes mágicos permiten a los viajeros pasar entre ellos de la misma forma que pueden pasar a través de las fronteras, moviéndose de un vestigio a otro. Al igual que las fronteras, los vestigios tienen un nivel que representa la fuerza de la conexión con el resto del Reino Mágico, que varía de 0 a 10. Un vestigio extremadamente poderoso podría ser de nivel 8 y un vestigio moderado tendría un nivel de 4. Un vestigio de nivel 0 no está conectado con nada y no se puede utilizar para viajar."
+    },
+    {
+     "p": "No todo en el Reino Mágico es un vestigio; parece que la proporción de vestigios que hay en cada lugar varía bastante. Aunque algunos magi han reportado que hay lugares sin vestigios, son pocos los que en el Reino Mágico se han entretenido en explorarlos de forma exhaustiva como para estar del todo seguros. Por otro lado, algunos lugares no tienen más que vestigios; los territorios que representan momentos congelados de la historia parecen ser particularmente comunes, y son una de las principales pruebas que esgrimen los que argumentan que el Reino Mágico está constituido de tempora."
+    }
+   ]
+  },
+  {
+   "id": "a-viajar",
+   "n": "Viajar y el Vacío Crepuscular",
+   "pags": "27-32",
+   "bloques": [
+    {
+     "h": "Viajes Mágicos"
+    },
+    {
+     "p": "Viajar a través de las fronteras y los vestigios es muy parecido a atravesar los niveles de una regio. Primero, el personaje intenta avistar el destino que quiere alcanzar mirando a través de la frontera o el vestigio y después se adentra en él y viaja más allá. Esto solo lo pueden hacer los personajes que tienen Poder Mágico o habilidades especiales como Clarividencia o Sensibilidad a la Magia, aunque si es así, pueden llevar a otros con ellos. Para ello hay que hacer una tirada donde no se suma el bono del aura, pero sí que se añade el bono por la Forma correspondiente a la frontera o vestigio. Por ejemplo, un magus con Clarividencia podría añadir a la tirada su puntuación de Herbam entre cinco para ver a través del vestigio de un árbol o de una frontera de Herbam. Cuanto más poderosa es la frontera o el vestigio, más fácil es viajar a través de él."
+    },
+    {
+     "f": "VIAJAR A TRAVÉS DE UNA FRONTERA: [dado de estrés + Percepción + Habilidad apropiada + bono por Forma] contra [((10 – nivel actual de la frontera del reino) x 3) – modificador por Familiaridad]"
+    },
+    {
+     "f": "VIAJAR A TRAVÉS DE UN VESTIGIO: [dado de estrés + Percepción + Habilidad apropiada + bono por Forma] contra [((10 – nivel del vestigio) x 3) – modificador por Familiaridad]"
+    },
+    {
+     "p": "El modificador por Familiaridad se basa en lo bien que el personaje conoce su destino de llegada, y reduce el Factor de Dificultad para ver a través de una frontera o vestigio tal y como se muestra en la siguiente tabla. En caso de poder beneficiarse de más de un modificador de Familiaridad, solo se aplica el más elevado. Si el personaje nunca ha estado en el lugar al que quiere llegar, pero está buscando algo específico o simplemente quiere explorar sin tener un destino en mente, su modificador de Familiaridad es de 0. También tienes que tener en cuenta la cantidad por la cual la tirada supera la dificultad, ya que será el modificador de Velocidad inicial del personaje (ver más adelante)."
+    },
+    {
+     "tabla": {
+      "t": "Modificador por Familiaridad",
+      "cab": [
+       "Familiaridad",
+       "Modificador por Familiaridad"
+      ],
+      "filas": [
+       [
+        "Sabiduría Enigmática",
+        "puntuación"
+       ],
+       [
+        "Conocimiento Mágico",
+        "puntuación"
+       ],
+       [
+        "Conocimiento del Reino Mágico",
+        "(puntuación x 3)"
+       ],
+       [
+        "Conocer el nombre o la descripción del lugar de destino",
+        "1"
+       ],
+       [
+        "Haber visto el lugar de destino anteriormente",
+        "3"
+       ],
+       [
+        "Haber visitado el lugar de destino anteriormente",
+        "6"
+       ],
+       [
+        "Tener una Conexión Arcana con el lugar de destino",
+        "15"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Los vestigios y las fronteras que están conectadas a una ubicación específica cuentan como Conexiones Arcanas de dicho lugar, aunque hay que tener en cuenta que las demás Conexiones Arcanas con lugares en el Reino Mágico se degradan más rápido cuando se viaja a través del Vacío Crepuscular (ver más abajo)."
+    },
+    {
+     "p": "El lugar de destino tiene que estar conectado a la frontera o vestigio de origen, o bien debe tener una frontera o vestigio de al menos nivel 1, ya que si no es así no habrá nada de donde puedan emerger los personajes. Se puede volver al reino mundano a través de una frontera o vestigio, pero solo si el lugar de destino está conectado con la frontera o vestigio, puesto que los lugares en el reino mundano no tienen niveles de fronteras ni vestigios."
+    },
+    {
+     "p": "Si se consigue, el viajero y sus acompañantes pasan a estar en el extraño paisaje mágico denominado Vacío Crepuscular. Una vez allí, los personajes son conducidos a su lugar de destino a una velocidad constante (como si fueran transportados por un río), cuya duración se determina de acuerdo al Nivel de Velocidad inicial del personaje que dictamina la siguiente tabla."
+    },
+    {
+     "tabla": {
+      "t": "Duración del viaje",
+      "cab": [
+       "Nivel de velocidad",
+       "Duración del viaje"
+      ],
+      "filas": [
+       [
+        "-1 o menos",
+        "eterno"
+       ],
+       [
+        "0",
+        "siete años más un dado de estrés (sin pifia)"
+       ],
+       [
+        "3",
+        "siete años"
+       ],
+       [
+        "6",
+        "Anual"
+       ],
+       [
+        "9",
+        "una estación"
+       ],
+       [
+        "12",
+        "Lunar"
+       ],
+       [
+        "15",
+        "un día (24 horas)"
+       ],
+       [
+        "18",
+        "Solar"
+       ],
+       [
+        "21",
+        "dos horas"
+       ],
+       [
+        "24",
+        "Diámetro (2 minutos)"
+       ],
+       [
+        "27",
+        "un minuto"
+       ],
+       [
+        "30+",
+        "Momentáneo"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "El personaje que lidera la expedición es consciente de la distancia que hay que recorrer, ya que puede percibir su destino (si no tenía ningún lugar de destino en mente, entonces su destino es su lugar de partida). Cada categoría de tiempo listada en esta tabla es el máximo que se puede estar en el Vacío Crepuscular, este valor es una constante; no importa lo que hagan, los viajeros alcanzarán su destino una vez haya transcurrido este periodo de tiempo."
+    },
+    {
+     "p": "El personaje que lidera la expedición a través de la frontera o vestigio puede intentar acelerar el viaje concentrándose: considera el resultado de la siguiente fórmula como el nuevo Nivel de Velocidad del grupo mientras el personaje que los guía se concentra. Como el Vacío Crepuscular es esencialmente atemporal, el personaje puede mantener la concentración de forma indefinida, aunque no puede hacer otra cosa durante el viaje. Si deja de concentrarse, el valor de la velocidad vuelve a ser el inicial."
+    },
+    {
+     "p": "Del mismo modo que el total inicial del viaje, esta tirada no incluye un bono por el aura, aunque si el personaje tiene un bono por Forma, el jugador puede aplicar dicho bono en función del tipo de vestigio o frontera que está atravesando. Por ejemplo, cuando se viaja a través de una frontera de Terram, el magus puede aplicar su puntuación de Terram entre cinco."
+    },
+    {
+     "f": "VIAJE POR EL VACÍO CREPUSCULAR: dado de estrés + Vitalidad + Concentración + bono por Forma"
+    },
+    {
+     "p": "Una pifia en cualquiera de estas tiradas para viajar implica que el personaje que lidera la expedición y su grupo se retrasan. Por cada dado que pifia, reduce en un escalón de la tabla el Nivel de Velocidad, de forma que dos pifias retrasan un viaje de duración Solar a Lunar. Si esto reduce el Nivel de Velocidad por debajo de 0, el líder pierde su conexión con la frontera o vestigio del que proceden y el grupo se queda varado en el Vacío Crepuscular."
+    },
+    {
+     "p": "Es evidente que viajar a través del Vacío Crepuscular es muy peligroso. Algunos magi nunca han regresado tras cruzar esa puerta. No es muy difícil atravesar un vestigio o frontera, especialmente si es de mucho nivel, al igual que no resulta complicado que un magus acabe arrojándose al Crepúsculo. Sin embargo, una vez atravesada dicha frontera o vestigio, puede que tarde mucho tiempo en llegar a su destino, tanto, que el personaje podría no volver a jugar. A menos que este viaje sea de suma importancia para la saga, deberías advertir a los jugadores sobre el peligro que implica entrar alegremente en el Vacío Crepuscular, ya que sus personajes podrían no volver a jugar nunca."
+    },
+    {
+     "p": "La duración de todos los efectos sobrenaturales expira nada más se introducen o abandonan el Vacío, incluso aquellas duraciones inusuales como “Hasta que [Condición]”. Esto incluye la Parma Magica (los magi tienen que realizar el ritual de nuevo cada vez que atraviesan una frontera o vestigio), pero no los Rituales de Longevidad u otros encantamientos de laboratorio como talismanes o vínculos de familiares que no tienen la Duración de los hechizos."
+    },
+    {
+     "p": "Además, al adentrarse en el Vacío Crepuscular (pero no al abandonarlo), todas las Conexiones Arcanas que tiene el personaje (o las Conexiones Arcanas que otros tienen de él) se degradan un nivel (ver la tabla de la página 136 de ArM5), por lo que una Conexión Arcana con una duración de Meses pasaría a tener una duración de Semanas, otra que dure Décadas pasaría a durar Años. Esto no afecta a las Conexiones Arcanas con duración Indefinida, aunque hay que tener en cuenta que las conexiones se interrumpen cuando una de sus partes está en el Vacío Crepuscular."
+    },
+    {
+     "h": "El Vacío Crepuscular"
+    },
+    {
+     "p": "El Vacío Crepuscular es una parte del Reino Mágico que es radicalmente distinta del resto. Se suele describir como un lugar que conecta otros lugares; muchos expertos piensan que es el momento entre los momentos, lo que muchos magi Criamon llaman Crepúsculo o el reino de su Fundador fuera del tiempo. Otros lo llaman reino espiritual o “machina mundi²”, el mecanismo subyacente a la naturaleza. Los clasicistas consideran que es la encarnación del Reino Platónico de las Formas, el lugar donde nacen todas las cosas. Es un lugar misterioso y fantasmal que solo se puede alcanzar (sin contar los desastres mágicos) atravesando una frontera o vestigio."
+    },
+    {
+     "p": "Hay por lo menos diez versiones distintas del Vacío Crepuscular: una por cada Forma asociada al Poder Mágico (Animal, Aquam, Auram, etc.), denominadas provincias. Cuando un viajero se encuentra en una región del Vacío Crepuscular asociada con los animales, se dice que está en la provincia de Animal; cuando se encuentra en una parte relacionada con el agua y demás líquidos, está en la provincia de Aquam (los magi y otros viajeros que hablan latín las denominan de acuerdo a esta lengua, es decir, Provincia Animalis y Provincia Aquae, en estos dos casos)."
+    },
+    {
+     "p": "Cuando los viajeros atraviesan el Vacío pueden reconocer las imágenes fantasmales de los lugares que conforman el resto del Reino Mágico, pero solo de aquellas cosas asociadas con la provincia por la que viajan. Por ejemplo, en la provincia de Herbam, el viajero podría percibir las plantas, los árboles y el resto de vegetación que hay en un bosque, pero no percibiría los animales. En lugar de eso, las formas animales podrían aparecer como sombras interpuestas entre los árboles. Ninguna roca sería visible, a menos que el musgo las cubriera, y no se escucharía ni el viento ni el agua, salvo por los crujidos y susurros producidos por su paso a través de los árboles. Incluso el cielo se mostraría oscuro y vacío, no habría nubes, estrellas, ni luz del sol."
+    },
+    {
+     "p": "Todas estas imágenes son insustanciales, como los vestigios en el Reino Mágico. No pueden afectar a los viajeros en el Vacío y ellos tampoco pueden afectarlas. Aunque en el Vacío hay algunas cosas sustanciales (lo normal es que alguien las haya llevado al Vacío desde el mundo exterior), es poco frecuente, y lo normal es que estén custodiadas con celo por los nativos que las guardan. Estos seres son Démones, criaturas mágicas poderosas que viven en el Vacío, pero que no pueden abandonarlo sin modelar un Aspecto (ver la Sección 6: Espíritus Mágicos)."
+    },
+    {
+     "n": "² N. del T.: Idea propuesta por Juan de Sacrobosco, inglés erudito, monje y astrónomo del s.XIII, quien fue profesor en la universidad de París. Propuso y divulgó la esfericidad de la tierra y habló del universo como la machina mundi, sugiriendo que el eclipse solar durante la crucifixión de Jesús fue una perturbación en el funcionamiento de esta maquinaria."
+    },
+    {
+     "caja": "¿Se Trata del Crepúsculo?",
+     "p": [
+      "Aunque muchos magi llaman al Vacío Crepuscular por este nombre, no está del todo claro que sea el lugar donde van a parar los magi cuando están en Crepúsculo. En particular, los viajeros que creen haberse encontrado con magi en el Vacío Crepuscular, no han podido confirmar que dichos magi estuvieran en Crepúsculo en el momento en el que se los encontraron, y los magi que han entrado en Crepúsculo y se han encontrado con expedicionarios durante su experiencia, no pueden estar seguros de que dichos viajeros no sean más que apariciones o productos de su imaginación.",
+      "Por otro lado, el Vacío Crepuscular es muy grande y, de todos los magi capaces de viajar allí, son muy pocos los que lo han hecho específicamente para buscar a otros magi e investigar este fenómeno. Los argumentos a favor son circunstanciales: los magi en el Vacío Crepuscular no resultan afectados por el reino mundano ni por el tiempo, al igual que los magi en el Crepúsculo, y no hay otros lugares que sean candidatos obvios y que sirvan como este destino para los magi. Sin embargo, hay muchos Criamon que no creen que el Vacío Crepuscular sea el lugar donde van a parar los magi en su Crepúsculo Final, ya que no parece estar completamente fuera del tiempo."
+     ]
+    },
+    {
+     "p": "Los viajeros en el Vacío son inmunes a las necesidades fisiológicas: no tienen que comer, beber ni respirar. No envejecen en absoluto y no sufren Aclimatación (ver Sección 4: Personajes Mágicos). Sus heridas no sanan ni empeoran por causas naturales mientras están en el Vacío y no se recuperan de la Fatiga por agotamiento. Para los personajes sin Puntuaciones de Poder, o con Puntuaciones de Poder que no están alineadas con la provincia por la que viajan, el Vacío Crepuscular es exactamente como estar en Crepúsculo. Son insustanciales y no se ven afectados por su entorno."
+    },
+    {
+     "p": "Los personajes en el Vacío no consiguen puntos de experiencia y tampoco acumulan vis como lo hacen en el resto del Reino Mágico. Esencialmente no resultan afectados por el paso del tiempo dentro de las provincias, de tal forma que los viajeros pueden atravesar el Vacío sin interactuar lo más mínimo con su entorno. Sin embargo, algunos viajeros también pueden optar por explorar el Vacío; estas aventuras pueden conllevar otras recompensas, siempre que el viajero logre encontrar alguna lógica en su entorno y pueda viajar a través de él con éxito."
+    },
+    {
+     "p": "Al desviarse del camino en busca de un objetivo concreto, para determinar lo bien que un viajero realiza su tránsito a través del entorno mágico, el jugador tiene que hacer una tirada de Comprensión del Crepúsculo (ArM5, página 142), sustituyendo, para los personajes mágicos, la Puntuación de Informidad por su Puntuación de Poder entre cinco."
+    },
+    {
+     "f": "COMPRENSIÓN DEL CREPÚSCULO: [Inteligencia + Sabiduría Enigmática + Dado de Estrés] contra [Puntuación de Informidad o (Puntuación de Poder / 5) + Dado de Estrés]"
+    },
+    {
+     "p": "Si se tiene éxito, significa que la experiencia del personaje resulta ser positiva. Esto también puede acelerar el viaje de vuelta al Reino Mágico del personaje: resta la Sabiduría Enigmática del total de Comprensión del personaje, y si esto supera el Nivel de Velocidad del personaje, utiliza esta puntuación en su lugar. Si se falla, significa que el personaje tiene una mala experiencia. Si el personaje pifia, puede que su viaje se prolongue, quizás quede varado en el Vacío para siempre. Por cada pifia, reduce la velocidad del personaje en un escalón en la tabla de Duración del Viaje de más arriba."
+    },
+    {
+     "p": "Al igual que cuando un magus comprende el Crepúsculo, una experiencia positiva en el Vacío Crepuscular tiene resultados beneficiosos. El personaje obtiene un Rasgo Esencial (ver más adelante) apropiado a +1, o incrementa un Rasgo Esencial que resulte adecuado en 1. Si el personaje no comprende la experiencia, el resultado es malo: el personaje gana un Rasgo Esencial apropiado a -1, o disminuye un Rasgo Esencial que resulte adecuado en 1. Después, tira un dado simple. El personaje gana o pierde el doble de esa cantidad de puntos de experiencia en un Arte o Habilidad que sea apropiada y, al igual que los demás puntos de experiencia ganados en el Reino Mágico, esta experiencia se puede manifestar como vis si el jugador quiere. Entonces, si el personaje no tiene Puntuación de Poder, también gana esta cantidad de Puntos de Informidad."
+    },
+    {
+     "p": "Durante este proceso, el personaje suele experimentar el Vacío como una serie de elecciones. Se dice que cada cosa en el Vacío está conectada a todo lo demás, por lo que cada elección sirve para reducir a una las miles de posibilidades de lo que el viajero busca. A modo de ejemplo, supongamos que un magus está buscando a una amiga suya en la provincia de Corpus, una joven maga Criamon que creía perdida. Cuando abandona el camino por el que se adentra en el Vacío se encuentra con dos figuras, una es la de un hombre y la otra una mujer. El magus le habla a la mujer, que se hace a un lado para dejarle pasar. Entonces ve a una anciana y una niña; cuando toca el hombro de la chica, esta le señala el pasaje que hay a su espalda. Las siguientes opciones decidirán el color de sus rasgos, su temperamento, el momento en el que vivió, dónde vivió, etc."
+    },
+    {
+     "p": "Puede que el viajero no sea consciente de las consecuencias de sus decisiones o de las cualidades que está destacando de todo el conjunto de posibilidades, por lo que la experiencia no es fácil de comprender. Además, cuanto más sobrenatural es el viajero, más difícil le resulta entender esto, ya que al tener un mayor efecto sobre el entorno, encontrar otra cosa que no sea él mismo le resultará mucho más complicado."
+    },
+    {
+     "caja": "Rasgos Positivos y Negativos",
+     "p": [
+      "Los personajes pueden llegar a ser más mágicos explorando y comprendiendo el Vacío Crepuscular. Lo normal es que esto se manifieste con Cicatrices del Crepúsculo y Rasgos Esenciales (se describen en la Sección 4: Personajes Mágicos, Rasgos Esenciales). Estos suelen estar asociados con la provincia por la que viajan los personajes, tal y como indican los siguientes ejemplos para posibles efectos.",
+      "Animal: Rasgos que describen cómo responde el personaje ante los animales, o Rasgos que describen la forma en el que el personaje habitó en el Reino Mágico o que le hacen parecerse a un animal en particular.",
+      "Aquam: Rasgos que tienen que ver con las cualidades físicas del agua, como estar frío al tacto o verse afectado por la luna, o Rasgos que describen la Inteligencia, Astucia o Vitalidad del personaje.",
+      "Auram: Rasgos que tienen que ver con las cualidades del aire y del clima, como chisporrotear con la electricidad, o ser temperamental y luminoso, o Rasgos que describen la Percepción o Comunicación del personaje.",
+      "Corpus: Rasgos referentes a la edad aparente del personaje, o Rasgos antropomórficos que hacen que el personaje parezca más humano o se parezca a una persona en particular, o bien, cualquier Rasgo físico.",
+      "Herbam: Rasgos que describen el color y la textura del personaje o que implican resistencia y paciencia, o Rasgos que le dan al personaje las propiedades de un árbol o cualquier otra planta.",
+      "Ignem: Rasgos que tienen que ver con las cualidades del fuego y del calor, como ser de juicio rápido, apasionado, o emisor de luz, o Rasgos que describen la Rapidez o Presencia del personaje.",
+      "Imaginem: Rasgos que afectan al timbre o al tono de voz del personaje o a la intensidad de su apariencia, o Rasgos asociados con colores específicos o estímulos encontrados en el Reino Mágico.",
+      "Mentem: Rasgos que afectan a lo que percibe el personaje o que influencian la Personalidad del personaje de una forma en particular o para asemejarse a una persona determinada, o bien, cualquier tipo de Rasgo mental.",
+      "Terram: Rasgos que tienen que ver con cualidades de la tierra y de las piedras, como ser seguro, pesado o frío, o Rasgos que describen la Destreza o Fuerza del personaje.",
+      "Vim: Rasgos que describen el focus mágico del personaje o que hacen que se parezca a un ser mágico, o Rasgos que afectan a cómo el personaje interactúa con seres mágicos o cómo practica su influencia mágica."
+     ]
+    },
+    {
+     "caja": "Los Sentidos en el Vacío",
+     "p": [
+      "Los viajeros en el Vacío Crepuscular solo perciben las species asociadas con la provincia por la que viajan. Los siguientes ejemplos te pueden dar algunas ideas al respecto.",
+      "Animal: Dentro de la provincia de Animal, los viajeros perciben olorosos perfumes almizcleños y los animales que se muestran brillan con intensidad contra la oscuridad. Los que se esconden tras los arbustos o detrás de las rocas se ven oscurecidos, aunque se pueden llegar a detectar con cierta dificultad. Los sonidos de los animales y de las criaturas con Astucia (como reclamos y respiraciones) se magnifican y sus pensamientos (tal y como son) se transmiten de forma inteligible para los personajes alineados. Los productos de origen animal se ven con facilidad, por lo que se podría identificar la figura de un hombre (de otra forma invisible) por su indumentaria flotante, como su par de botas de piel de cordero, sus polainas de lana, su hauberk de cuero y su sombrero de piel, por ejemplo.",
+      "Aquam: El agua y los demás líquidos brillan en la oscuridad; la humedad y la temperatura se pueden percibir mediante el sentido del tacto, por lo que un ser aquejado de escalofríos sentirá el frío de forma más evidente. Muchas cosas que pertenecen más propiamente a las provincias de Auram y Terram pueden reconocerse fácilmente por las causas anteriores, como la lluvia húmeda o las piedras frías. Los viajeros pueden moverse a través del agua como si se desplazaran por el aire y pueden ver sombras que evidencian la presencia de peces, plantas, barcos u objetos sumergidos. Si lo desean, pueden incluso caminar sobre la superficie de los líquidos como si fueran sólidos. Aunque la visibilidad bajo el agua se ve reducida, la sensibilidad a las corrientes de agua aumenta radicalmente.",
+      "Auram: El mundo de la provincia de Auram es brumoso y eléctrico, está cargado de energía. Se puede sentir, e incluso oler, la humedad y el calor en el aire; el sonido del viento y de los fenómenos meteorológicos es tan fuerte que los viajeros pueden seguir la brisa simplemente escuchando con atención. Las nubes y el humo brillan con un blanco intenso contra el negro cielo, los viajeros alineados pueden atravesar estos fenómenos de forma normal, o pueden caminar sobre ellos como si fueran sólidos, trepando como si se tratara de cerros en el aire. Como se ha dicho antes, se puede percibir al tacto el calor y la humedad, al igual que en las provincias de Ignem y Aquam, cualquier movimiento se puede sentir en el aire como una brisa que choca contra los viajeros cercanos.",
+      "Corpus: El oscuro paisaje de la provincia de Corpus está salpicado de resplandecientes cadáveres y esqueletos, así como de figuras humanas envueltas en prendas, por lo que de un monje con capa y capucha solo se verán un par de manos, una nariz y una barbilla unidas a un cuerpo envuelto en sombras. La salud y la edad son visiblemente reconocibles; las heridas y las enfermedades oscurecen la imagen de las personas, de modo que un joven, saludable y sin heridas, brilla con más intensidad a través de la oscuridad que un anciano débil y con achaques. A diferencia de la provincia de Mentem, donde la gente tiene una apariencia fantasmal y traslúcida, los hombres aquí se muestran en estado sólido y claramente coloreados en una noche que parece eterna.",
+      "Herbam: En la provincia de Herbam todo parece estar lleno de vida, como tocado por el poder de la naturaleza. Aquí son visibles todos los productos vegetales. Las plantas sanas brillan más que las enfermas y los colores cambian dependiendo de las estaciones: verde en primavera, amarillo en verano, rojo en otoño y marrón en invierno. La madera muerta y otros productos vegetales sin vida son prácticamente incoloros. Las estructuras de madera se entremezclan con la naturaleza, de forma que una aldea sobre una colina podría parecerse al bosque que la rodea, y las herramientas y armas de madera se perciben más poderosas y pesadas. El ambiente está impregnado de un aroma intenso y se puede encontrar una planta o árbol en concreto simplemente por su olor.",
+      "Ignem: La provincia de Ignem es un lugar casi monocromático de luces y sombras, de calor y frío. Las cosas más brillantes se muestran de un blanco puro, en contraposición a las que están más apagadas, que son de una negrura absoluta; aquello que está a mayor temperatura se muestra con un color rojo fuego, en contrapunto de lo que está más frío, que se muestra de un color gris plata. Una habitación podría parecer rojiza y cerrada al estar iluminada por antorchas, abierta y luminosa cuando está bañada por la luz amarillenta del sol. Los seres vivos emiten calor, por lo que pueden ser reconocidos por el color de su contorno cuando están en ambientes más fríos. La sensación térmica también se ve incrementada, por lo que los viajeros pueden percibir el movimiento del aire en unos metros a su alrededor por los cambios de temperatura.",
+      "Imaginem: Los estímulos saturan los sentidos en la provincia de Imaginem: los colores son más vivos, los sonidos son más fuertes y los olores más intensos. Las species viajan mucho más lejos en esta provincia que en el reino mundano, por lo que se podría escuchar de forma subrepticia cualquier conversación que se esté produciendo en un lugar a distancia Visual. Los estímulos sensoriales del ambiente suelen mostrar los acontecimientos de un momento en particular; esto puede crear una cierta confusión por la repetición de los hechos y la sensación de que el tiempo está desfasado; por ejemplo, el mismo eco del gorjeo de los pájaros podría repetirse sin cesar en lontananza, o las mismas figuras podrían recorrer el mismo tramo de un camino una y otra vez.",
+      "Mentem: La provincia de Mentem está conformada por emociones, pensamientos y mentes, algo que es perceptible para cualquier persona que esté alineada con esta Forma. Esto significa que los viajeros pueden comprender fácilmente todas las lenguas. Los contornos físicos de los seres inteligentes aparecen delineados de forma fantasmal, su solidez depende de la intensidad de sus estados de ánimo y su coloración tiene más o menos un tono u otro en función de las emociones que están experimentando; rojo para la ira, verde para la envidia, azul para la tristeza, etc. También pueden aparecer otros objetos si tienen algún vínculo emocional con un ser inteligente que se encuentre presente (como sus ropas u otras posesiones).",
+      "Terram: En la provincia de Terram, el entorno del viajero es más luminoso a medida que va siendo más sólido. Los objetos más llamativos son las gemas y los metales nobles, que brillan como el sol en medio de la oscuridad. El resto de metales y piedras brillan menos, la tierra compactada brilla aún menos y el polvo apenas se puede ver. Los viajeros pueden ver colores a través de materiales no compactados, por lo que es fácil detectar tesoros enterrados. Aunque los objetos sólidos hechos de materiales orgánicos también emiten una luz tenue, al igual que la tierra suelta o el barro, no hay manera de distinguir unos de otros. A través de las vibraciones del suelo, los viajeros pueden detectar movimientos más allá de su rango normal de audición.",
+      "Vim: La provincia de Vim suele combinar las propiedades de las otras esferas en una extraña mezcla sobrenatural. Los que están alineados con Vim pueden ver cualquier cosa que sea mágica. Aunque la intensidad del brillo de los objetos mágicos es directamente proporcional a su magnitud, muchas de las reglas que parecen seguir los lugares del Reino Mágico no siempre se aplican en esta esfera. Los hechizos y los efectos mágicos suelen tener las características de la esfera apropiada a su Forma, al igual que los seres mágicos. Los poderes o los seres Divinos, Feéricos e Infernales son invisibles a menos que estén alineados de alguna forma con la Magia (como los poderes infernales que aparentan ser mágicos, o los hechizos feéricos lanzados con Magia Feérica de la Casa Merinita)."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-avance",
+   "n": "Avance y Aprehensión",
+   "pags": "32-34",
+   "bloques": [
+    {
+     "h": "Avance"
+    },
+    {
+     "p": "Como se ha explicado antes, los personajes acumulan vis en lugar de experiencia mientras están en el Reino Mágico. Antes de regresar al mundo terrenal, esta vis se puede utilizar para transformar a un personaje que no tiene Puntuación de Poder; esto le permitirá conseguir nuevas Virtudes y Defectos o cambiar las Virtudes y Defectos que ya tiene."
+    },
+    {
+     "p": "Por lo general, para tales efectos, solo se tienen en cuenta las Virtudes y Defectos Herméticos, Sobrenaturales o Generales, y tienen que ser apropiados a las experiencias vividas por los personajes en el Reino Mágico. Por ejemplo, un personaje que haya viajado a este Reino para aprender de una antigua maga Criamon podría ganar Sabiduría Enigmática, y un personaje que haya ido en busca de la bendición del rey de los lobos podría recibir a cambio una piel que le permita transformarse en lobo (Cambiapieles)."
+    },
+    {
+     "p": "Los personajes no pueden experimentar más de una de estas transformaciones por estación, aunque no tengan que utilizar toda la vis que tienen. Puede que las nuevas Virtudes y Defectos tarden un poco en manifestarse una vez que el personaje regrese del Reino Mágico. Durante este tiempo el personaje podrá adaptarse a su nuevo y mejorado yo. Si una Virtud o Defecto se transforma en otra distinta, las dos deben estar relacionadas de alguna manera, además, los personajes no pueden transformar Virtudes o Defectos que hayan intervenido en la creación del personaje, como una Afinidad con (Habilidad) o Maestro Experimentado."
+    },
+    {
+     "tabla": {
+      "t": "Avance: la vis y lo que transforma",
+      "cab": [
+       "Vis",
+       "Transformación"
+      ],
+      "filas": [
+       [
+        "0",
+        "Transforma una Virtud Menor en otra Virtud Menor, un Defecto Menor en otro Defecto Menor, una Virtud Mayor en otra Virtud Mayor, o un Defecto Mayor en otro Defecto Mayor."
+       ],
+       [
+        "5",
+        "Gana una Virtud Menor y un Defecto Menor."
+       ],
+       [
+        "10",
+        "Gana una Virtud Menor."
+       ],
+       [
+        "15",
+        "Gana una Virtud Mayor y un Defecto Mayor."
+       ],
+       [
+        "20",
+        "Transforma una Virtud Menor en una Virtud Mayor, un Defecto Menor en una Virtud Menor, o un Defecto Mayor en un Defecto Menor."
+       ],
+       [
+        "25",
+        "Gana una Virtud Mayor y un Defecto Menor."
+       ],
+       [
+        "30",
+        "Gana una Virtud Mayor."
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Una de las Virtudes Mayores que se suele ganar tras la transformación es (Ser) Transformado, que le otorga Puntuación de Poder Mágico al personaje y se describe con más detalle en la Sección 4: Personajes Mágicos."
+    },
+    {
+     "h": "La Magia del Reino Mágico"
+    },
+    {
+     "p": "La magia Hermética funciona bien en el Reino Mágico, y los magi suelen disfrutar con el aumento de poder derivado de un aura mágica efectiva de más de diez. Los hechizos de una Forma en particular afectan a todo lo relacionado con esta Forma, por lo que los hechizos de Rego Corpus, por ejemplo, afectan a los restos de Corpus, a cuerpos de apariencia humana, o a criaturas mágicas asociadas con Corpus, sin importar lo que parezcan."
+    },
+    {
+     "p": "Sin embargo, la magia Hermética estándar no puede afectar a las características únicas del Reino Mágico, como a las fronteras y a los vestigios. No hay ninguna razón profunda para esto; se trata simplemente de que ni Bonisagus ni el resto de Fundadores llegó a desarrollar ningún hechizo que hiciera algo parecido, por lo que las Técnicas no fueron incorporadas durante la creación de la magia Hermética."
+    },
+    {
+     "p": "No obstante, aun en este caso no es muy difícil extender la magia Hermética para abarcar este vacío. Todas las guías que se dan en este epígrafe están disponibles como resultado de un Avance Menor que requiere 30 puntos de Avance (ver Casas de Hermes: Castas, página 29). Sin embargo, los magi no pueden empezar a investigar dicho Avance si no han visitado antes el Reino Mágico y no han tratado con vestigios o fronteras (aunque no tienen por qué haberlo hecho necesariamente con su magia)."
+    },
+    {
+     "p": "Un magus que acumula vis en lugar de experiencia en el Reino Mágico también puede optar por convertir los puntos de vis en una Aprehensión (ver más abajo) sobre la manipulación mágica del Reino Mágico. Por cada peón de vis que convierte en una Aprehensión, el efecto asociado tiene una magnitud. Esta Aprehensión le permite al magus crear un único efecto de acuerdo a las guías que se muestran más abajo; los detalles del efecto deberían reflejar las experiencias del magus en el Reino Mágico. Un magus solo puede ganar una Aprehensión por estación."
+    },
+    {
+     "p": "Dado que esto es un Avance Menor, los magi también pueden acceder a las guías si inventan un hechizo a partir del Texto de Laboratorio de un magus que ya haya completado su investigación (los Textos de Laboratorio de los efectos creados durante el proceso de investigación no sirven para esto). Aunque lo más probable sea que este Avance ya se haya conseguido en la historia de la Orden, lo más seguro es que no se haya difundido; la mayoría de los magi no están especialmente interesados en el Reino de la Magia."
+    },
+    {
+     "p": "Estos nuevos efectos pueden hacer que los viajes en el Reino Mágico sean más fáciles y cómodos mediante la manipulación de los vestigios y las fronteras, o incluso mediante el transporte de los viajeros desde (o hacia) el reino mundano. Sin embargo, estos efectos se basan en las propiedades Mágicas especiales del Reino Mágico, por lo que solo funcionan en este Reino o a través de vínculos entre el Reino Mágico y el reino mundano. Se considera que los personajes con Poder Mágico tienen un vínculo con el Reino Mágico de la Forma asociada a su Puntuación de Poder."
+    },
+    {
+     "p": "Ten en cuenta que las únicas Conexiones Arcanas entre el reino mundano y el Reino Mágico son los vestigios y las fronteras, ya que todas las demás dejan de ser funcionales una vez salen del mundo terrenal y se introducen en el Reino Mágico. Recuerda también que en el Reino Mágico todas las Duraciones ambientales menores que Anual permanecen durante una estación, y que los rituales con duración Anual se consideran permanentes. Una vez que estos efectos abandonan el Reino Mágico recuperan su duración original, y si ya han expirado, terminan en ese mismo instante."
+    },
+    {
+     "p": "Aunque los hechizos del siguiente recuadro utilizan una amplia variedad de Formas como ejemplos, las guías son las mismas para cualquier objetivo. También puedes utilizar estas guías para diseñar poderes para criaturas mágicas."
+    },
+    {
+     "h": "Aprehensión"
+    },
+    {
+     "p": "Cada Aprehensión adquirida por el magus le permite producir un efecto según las siguientes guías, incorporando algunos aspectos de esa magia dentro de sus hechizos. A medida que produce más de estos efectos, adquiere una mayor comprensión para incorporar estos aspectos dentro de la Teoría Hermética."
+    },
+    {
+     "p": "El magus no elige el efecto del que recibe la Aprehensión; como el nivel del efecto está prefijado en función del número de peones de vis convertidos (ten en cuenta que el magus no puede convertir una parte de los peones de vis conseguidos), la Aprehensión puede conllevar la creación de un efecto que el magus todavía no puede inventar. Por ejemplo, el efecto podría ser de nivel 40 y el magus tener un Total de Laboratorio de 32. En este caso, el magus tendrá que incrementar su Total de Laboratorio antes de poder crear el efecto."
+    },
+    {
+     "p": "El magus tiene que inventar exactamente el efecto inspirado por la Aprehensión. No puede variar el Alcance, la Duración, el Objetivo, ni cualquier otro parámetro. Como el magus debe experimentar mientras inventa el efecto, el resultado puede ser ligeramente distinto en función de la tirada que saque en la Tabla de Resultados Extraordinarios (ver ArM5, página 172)."
+    },
+    {
+     "p": "El hechizo se lanza como un hechizo formulaico normal y los personajes con Magia Formulaica Flexible pueden variarlo a la hora de lanzarlo como es habitual. El hechizo también se puede dominar de forma normal."
+    },
+    {
+     "p": "Si consigue crear el efecto con éxito, el magus gana un número de puntos de Avance igual a la magnitud del efecto. Esto se aplica incluso si el efecto final se ha visto modificado o tiene efectos secundarios. Estos puntos se acumulan a su total para lograr el Avance menor. Los puntos de Avance conseguidos de este modo se acumulan a los que se consiguen a través de la investigación original (ver Casas de Hermes: Castas, página 29) para determinar si se ha conseguido el Avance."
+    },
+    {
+     "p": "El efecto resultante puede ser reproducido por otros magi Herméticos. Sin embargo, para ello habrán de tener un Texto de Laboratorio que recoja dicho efecto y no podrán variar sus parámetros en absoluto; debe ser reproducido exactamente igual a como fue creado. Reproducir el efecto de esta forma no otorga puntos de Avance."
+    }
+   ]
+  },
+  {
+   "id": "a-hechizos",
+   "n": "Hechizos y guías nuevos",
+   "pags": "16 y 33-35",
+   "bloques": [
+    {
+     "h": "Nuevos Hechizos y Guías para Auras"
+    },
+    {
+     "c": "Nuevas guías de Creo Vim"
+    },
+    {
+     "p": "General: Fortalece potencialmente un aura Mágica; tira en la Tabla de Fortalecimiento del Aura con un modificador igual a la magnitud de este hechizo; el modificador tiene que ser igual o mayor que 0, por lo que el nivel base mínimo es 4 (Ritual)."
+    },
+    {
+     "c": "Nuevos hechizos de Creo Vim"
+    },
+    {
+     "c": "Alimentar las raíces de la Alianza"
+    },
+    {
+     "f": "CrVi General"
+    },
+    {
+     "f": "A: Toque, D: Momentáneo, O: Límite, Ritual"
+    },
+    {
+     "p": "Nada más lanzar este hechizo dentro de un aura Mágica, hay que hacer una tirada en la Tabla de Fortalecimiento del Aura con un modificador igual a la magnitud del hechizo menos cinco. Además, este hechizo suma uno al número de dados de pifia para esta tirada y para las tiradas anuales subsiguientes. El modificador tiene que ser igual o mayor que 0, por lo que el nivel mínimo posible para este hechizo es 25. El modificador anual del aura (incluyendo el bono de +1 por el lanzamiento de este hechizo) no se suma a la tirada. Si se pifia el lanzamiento de este hechizo, se puede seguir haciendo la misma tirada que antes, pero en la Tabla de Debilitamiento del Aura, o se puede hacer que la tirada pifie automáticamente, lo que conlleva la aparición de una regio."
+    },
+    {
+     "n": "(Efecto base, +1 Toque, +4 Límite)"
+    },
+    {
+     "c": "Estratificar las realidades etéreas"
+    },
+    {
+     "f": "CrVi General"
+    },
+    {
+     "f": "A: Toque, D: Momentáneo, O: Límite, Ritual"
+    },
+    {
+     "f": "Requisito: Muto"
+    },
+    {
+     "p": "Este hechizo es una variante de Alimentar las Raíces de la Alianza y fuerza, de igual manera, una tirada inmediata en la Tabla de Fortalecimiento del Aura para el aura Mágica en la que se está lanzando, con un modificador igual a la magnitud del hechizo menos 6. Al lanzar este hechizo, una tirada de 2 se considera 0, y se suman cinco dados de pifia en esta tirada y en las tiradas anuales subsiguientes, por lo que resulta más probable que aparezca una regio (o nuevos niveles). El modificador tiene que ser mayor o igual que 0, por lo que el nivel mínimo posible de este hechizo es 30."
+    },
+    {
+     "n": "(Efecto base, +1 Toque, +4 Límite, +1 requisito Muto)"
+    },
+    {
+     "c": "Nuevas guías de Intellego Vim"
+    },
+    {
+     "p": "Nivel 4: Discierne el alineamiento de un aura."
+    },
+    {
+     "c": "Nuevas guías de Perdo Vim"
+    },
+    {
+     "p": "General: Debilita potencialmente un aura Mágica; tira en la Tabla de Debilitamiento del Aura con un modificador igual a la magnitud de este hechizo; el modificador tiene que ser igual o mayor que 0, por lo que el nivel base mínimo es 4 (Ritual)."
+    },
+    {
+     "c": "Nuevos hechizos de Perdo Vim"
+    },
+    {
+     "c": "Desvestir las realidades etéreas"
+    },
+    {
+     "f": "PeVi 30"
+    },
+    {
+     "f": "A: Toque, D: Momentáneo, O: Límite, Ritual"
+    },
+    {
+     "f": "Requisito: Muto"
+    },
+    {
+     "p": "Como variante opuesta a Estratificar las Realidades Etéreas, este hechizo fuerza una tirada inmediata en la Tabla de Debilitamiento del Aura para la regio Mágica en la que se está lanzando, con un modificador igual a 0 y considerando las tiradas de 2 como si fueran 0. Además, este hechizo suma cinco dados de pifia en esta tirada y en las tiradas anuales subsiguientes. Si el resultado es una pifia, entonces se produce el efecto deseado: el nivel de la regio en la que se ha lanzado queda destruido. Aunque este hechizo no elimine de inmediato el nivel de la regio objetivo, los dados extra de pifia de las tiradas de los años siguientes podrían hacer que llegara a desvanecerse más tarde. Dependiendo del resultado de la tirada, lo más seguro es que este hechizo pueda acarrear en su lugar un efecto secundario no deseado como es el debilitamiento del aura. Si se pifia el lanzamiento de este hechizo, se puede seguir haciendo la misma tirada que antes, pero en la Tabla de Fortalecimiento del Aura, o bien se puede destruir inconscientemente un nivel equivocado de la regio, o se puede corromper de cualquier otra forma la estructura de la regio."
+    },
+    {
+     "n": "(Base 4, +1 Toque, +4 Límite, +1 requisito Muto)"
+    },
+    {
+     "h": "Nuevos Hechizos y Guías del Reino Mágico"
+    },
+    {
+     "c": "Nuevas guías de Creo"
+    },
+    {
+     "p": "El Arte de Creo permite a los magi crear vestigios en el Reino Mágico. Incorporando una Conexión Arcana al efecto se pueden crear vestigios vinculados a estos lugares mientras dura el hechizo, permitiendo que el personaje viaje a través de ellos."
+    },
+    {
+     "p": "Con Creo los magi también pueden crear fronteras en el Reino Mágico, o incrementar la fuerza de fronteras existentes. Estas fronteras están mágicamente conectadas a otras fronteras y, aunque los personajes pueden viajar a través de ellas, es imposible predecir con exactitud dónde conducen estas sendas dentro del Reino Mágico. Si el lanzador tiene una Conexión Arcana con otro lugar del Reino, puede conectarla a una frontera recién creada."
+    },
+    {
+     "p": "General: Crea una frontera en una parte del Reino Mágico carente de fronteras, con una puntuación igual a la magnitud del efecto -4, es decir, un hechizo de Nivel Base 25 crea una frontera de nivel 1. La frontera está asociada con la Forma de este hechizo y debe utilizar O: Límite."
+    },
+    {
+     "p": "Nivel 10: Incrementa en 1 (hasta un máximo de 2) la puntuación de una frontera del Reino Mágico asociada con la Forma de este efecto. Cada magnitud adicional aumenta la puntuación máxima o la cantidad por la que se ve incrementado el nivel de la frontera."
+    },
+    {
+     "p": "Nivel 15: Crea un vestigio mágico tangible para las criaturas de la Forma asociada. Si el lanzador tiene una Conexión Arcana con cualquier cosa del Reino Mágico (incluyendo otro vestigio), puede conectarla a este vestigio."
+    },
+    {
+     "c": "Nuevos hechizos de Creo"
+    },
+    {
+     "c": "La ubicación del literato"
+    },
+    {
+     "f": "CrIm 20"
+    },
+    {
+     "f": "A: Toque, D: Momentáneo, O: Individuo, Ritual"
+    },
+    {
+     "p": "Con este hechizo, el lanzador crea un vestigio, representado por un plano del lugar donde se encuentra, que ilumina la página de un libro que lleva consigo. Si se lanza este hechizo en varios lugares, el lanzador crea un mapa que puede utilizar con hechizos de InIm para viajar más fácilmente por el Reino Mágico."
+    },
+    {
+     "n": "(Base 15, +1 Toque)"
+    },
+    {
+     "c": "Idolatrar la isla mágica"
+    },
+    {
+     "f": "CrAq 50"
+    },
+    {
+     "f": "A: Toque, D: Momentáneo, O: Límite, Ritual"
+    },
+    {
+     "p": "Este Ritual incrementa permanentemente en uno la fuerza de una frontera de Aquam del Reino Mágico, hasta un máximo de 5. Esto aumenta el aura en la región en 1, o en 2 cuando se lanzan efectos de Aquam."
+    },
+    {
+     "n": "(Base 10, +1 Toque, +4 Límite, +3 nivel máximo)"
+    },
+    {
+     "c": "Nuevas guías de intellego"
+    },
+    {
+     "p": "Intellego permite a los magi reconocer las conexiones entre los vestigios y las fronteras, de forma que pueden ver más fácilmente a través de ellas cuando su intención es viajar por el Vacío Crepuscular. Una vez allí, este Arte también hace posible percibir vestigios que no están asociados con la provincia por la que viajan."
+    },
+    {
+     "p": "Nivel 3: Detecta un vestigio o frontera asociada con la Forma del efecto. Si se lanza con objetivo Visión, este efecto le proporciona al lanzador la información suficiente como para atravesarlo (ver las reglas descritas anteriormente para los Viajes Mágicos)."
+    },
+    {
+     "p": "Nivel 4: Percibe el Vacío Crepuscular a través de un vestigio o frontera objetivo. Esto le da al lanzador un bono de +3 a su tirada para el Viaje y cada magnitud adicional incrementa en 3 este bono, por lo que un hechizo de base 15 otorgará un bono de +12."
+    },
+    {
+     "c": "Nuevos hechizos de Intellego"
+    },
+    {
+     "c": "Vislumbrar el camino en el vacío"
+    },
+    {
+     "f": "InAu 20"
+    },
+    {
+     "f": "A: Personal, D: Concentración, O: Visión"
+    },
+    {
+     "p": "Este hechizo le permite al lanzador reconocer el nivel de todas las fronteras y vestigios asociados con Auram que pueda ver. Si quiere, también puede pasar a través de ellos para llegar al Vacío Crepuscular."
+    },
+    {
+     "n": "(Base 3, +1 Concentración, +4 Visión)"
+    },
+    {
+     "c": "Comprender el portal místico"
+    },
+    {
+     "f": "InHe 30"
+    },
+    {
+     "f": "A: Toque, D: Momentáneo, O: Estructura"
+    },
+    {
+     "p": "El lanzador puede avistar el Vacío Crepuscular a través del vestigio de una estructura de madera que esté en el Reino Mágico. Además, puede guiar a otros a través de la misma con un bono de +9 a su total del viaje a través del vestigio."
+    },
+    {
+     "n": "(Base 10, +1 Toque, +3 Estructura)"
+    },
+    {
+     "c": "Nuevas guías de Muto"
+    },
+    {
+     "p": "Los magi utilizan el Arte de Muto para cambiar el cómo interactúan las cosas con la naturaleza esencial del Reino Mágico."
+    },
+    {
+     "p": "Nivel 5: Cambia la Forma de una frontera o vestigio. (Requisito)"
+    },
+    {
+     "p": "Nivel 10: Asocia un objetivo con el Reino Mágico, como si tuviera Poder Mágico de la misma Forma que este efecto. Esto significa que puede afectar cualquier cosa de esta Forma con otros efectos del Reino Mágico."
+    },
+    {
+     "p": "Nivel 15: Hace que un objetivo en el Reino Mágico sea perceptible como un vestigio para los viajeros en el Vacío Crepuscular. Casi todos los elementos del Reino Mágico (aunque no todos) tienen esta propiedad de forma natural. Hace que un objetivo en el Vacío Crepuscular se vuelva visible como un vestigio en el Reino Mágico."
+    },
+    {
+     "c": "Nuevos hechizos de Muto"
+    },
+    {
+     "c": "La antorcha a través de los reinos"
+    },
+    {
+     "f": "MuIg 25"
+    },
+    {
+     "f": "A: Toque, D: Solar, O: Individuo"
+    },
+    {
+     "p": "Mientras dure el hechizo, el objetivo puede afectar a los objetos que arden en el reino mundano con Magia del Reino Mágico, como si tuviera Poder Mágico asociado con Ignem. Por ejemplo, podría utilizar un efecto de Intellego Ignem para vislumbrar el Reino Mágico a través de una llama, y pasar a través de ella para adentrarse en su microcosmos."
+    },
+    {
+     "n": "(Base 10, +1 Toque, +2 Solar)"
+    },
+    {
+     "c": "Visiones del olimpo"
+    },
+    {
+     "f": "MuMe 35"
+    },
+    {
+     "f": "A: Toque, D: Diámetro, O: Grupo"
+    },
+    {
+     "p": "Este hechizo hace que un grupo de seres inteligentes de la provincia de Mentem del Vacío Crepuscular sean perceptibles para otros fuera del Vacío. Por ejemplo, un viajero en el Vacío Crepuscular podría encontrar el camino hacia la guarida de una criatura en particular con la que quisiera hablar. Este efecto hace que la criatura pueda ver y escuchar al lanzador y a sus acompañantes mientras dure el hechizo, como si fueran vestigios del lugar donde vive la criatura."
+    },
+    {
+     "n": "(Base 15, +1 Toque, +1 Diámetro, +2 Grupo)"
+    },
+    {
+     "c": "Nuevas guías de Perdo"
+    },
+    {
+     "p": "Con Perdo, los magi pueden destruir vestigios y otras cosas del Reino Mágico temporalmente, desterrándolas al Vacío Crepuscular durante un tiempo. Mientras dura el efecto, el objetivo es invisible e insustancial y está atrapado en la parte del Vacío que se corresponde con su ubicación actual. El objetivo no suele recordar este intervalo de tiempo, que pasa como si hubiera estado dormido o completamente apartado del mundo. Algunos magi especulan que esto es exactamente lo que pasa cuando un magus entra en Crepúsculo."
+    },
+    {
+     "p": "La Magia Hermética también puede reducir la fuerza de una frontera en el Reino Mágico, e incluso puede llegar a destruirla por completo, aunque para ello siempre hace falta un Ritual. Los lugares sin fronteras ni vestigios están prácticamente aislados del resto del Reino Mágico, ya que es imposible viajar a ellos sin una Conexión Arcana."
+    },
+    {
+     "p": "Nivel 5: Destruye un vestigio mientras dura el efecto. Los vestigios destruidos no se pueden utilizar para viajar, ni desde ellos, ni hacia ellos."
+    },
+    {
+     "p": "Nivel 10: Destierra un objetivo al Vacío Crepuscular mientras dura el efecto, siempre y cuando se encuentre en el Reino Mágico o el lanzador tenga Poder Mágico asociado con la Forma del efecto."
+    },
+    {
+     "p": "Nivel 15: Reduce permanentemente en un nivel la puntuación de una frontera del Reino Mágico (no puede ser de más de Nivel 1). Cada magnitud adicional aumenta en uno la cantidad por la que se reduce, o incrementa el nivel máximo que debe tener la frontera para poder ser destruida."
+    },
+    {
+     "c": "Nuevos hechizos de Perdo"
+    },
+    {
+     "c": "El parpadeo de fortuna"
+    },
+    {
+     "f": "PeCo 10"
+    },
+    {
+     "f": "A: Personal, D: Momentáneo, O: Individuo"
+    },
+    {
+     "p": "El magus desaparece del Reino Mágico por un instante, el tiempo suficiente como para evitar un golpe mortal, una ráfaga de llamas o cualquier otra amenaza que implique un peligro inminente. Si el peligro es algo físico, como una roca enorme que cae sobre el magus, cuando este vuelve a aparecer o bien lo hace a su lado o encima del objeto en cuestión, pero nunca debajo o en su interior."
+    },
+    {
+     "p": "Aunque este efecto pueda ser adecuado para situaciones desesperadas, no es del todo conveniente para los magi, ya que su desaparición cancela el ritual de Parma Magica. En cambio, resulta útil para personajes con Resistencia Mágica innata."
+    },
+    {
+     "n": "(Base 10)"
+    },
+    {
+     "c": "El descanso del momento eterno"
+    },
+    {
+     "f": "PeCo 35"
+    },
+    {
+     "f": "A: Toque, D: Anual, O: Individuo, Ritual"
+    },
+    {
+     "p": "Este ritual, que debe lanzarse en el Reino Mágico o por un personaje con Poder de Corpus, hace que el objetivo desaparezca en el Vacío Crepuscular. Durante la duración del hechizo, es como si no existiera; a su regreso (si es que regresa), el objetivo no recordará nada de este periodo de tiempo. Ten en cuenta que cuando el efecto se lanza en el Reino Mágico, su duración es a todos los efectos permanente. Un magus decidido a no envejecer más, podría utilizar este efecto en su persona, creando antes un vestigio de sí mismo que se pudiera utilizar como un vínculo para traerlo de vuelta."
+    },
+    {
+     "n": "(Base 10, +1 Toque, +4 Anual)"
+    },
+    {
+     "c": "Nuevas guías de Rego"
+    },
+    {
+     "p": "Al igual que en el reino mundano, Rego otorga un mayor control sobre el entorno del Reino Mágico y permite a los magi incrementar la velocidad de desplazamiento a través de los vestigios o las fronteras. Además, permite viajar de una provincia a otra en el Vacío Crepuscular. Cuando se viaja a través de los vestigios o fronteras, el viajero lo experimenta como si estuviera atravesando el vestigio o frontera de forma normal, aunque puede que el efecto sea demasiado rápido para él como para reconocer algunos de los detalles que intervienen."
+    },
+    {
+     "p": "Nivel 5: Transporta un objetivo de una provincia a otra. (Requisito)"
+    },
+    {
+     "p": "Nivel 10: Reduce la duración del viaje de un objetivo a través del Vacío Crepuscular en un escalón. Cada magnitud adicional reduce el viaje un escalón más."
+    },
+    {
+     "p": "Nivel 35: Transporta un objetivo al instante a través de un vestigio o frontera, siempre y cuando el objetivo esté en el Reino Mágico o el lanzador tenga un Poder Mágico asociado con la Forma de este hechizo."
+    },
+    {
+     "c": "Nuevos hechizos de Rego"
+    },
+    {
+     "c": "La madriguera del tejón nocturno"
+    },
+    {
+     "f": "ReAn(Te) 20"
+    },
+    {
+     "f": "A: Toque, D: Momentáneo, O: Grupo"
+    },
+    {
+     "p": "Transporta al objetivo de la provincia de Animal a la provincia de Terram en el Vacío Crepuscular. Esto le permite abandonar el Vacío a través de un vestigio o una frontera de Terram."
+    },
+    {
+     "n": "(Base 5, +1 Toque, +2 Grupo)"
+    },
+    {
+     "c": "Las raudas alas de los días atemporales"
+    },
+    {
+     "f": "ReVi 20"
+    },
+    {
+     "f": "A: Personal, D: Momentáneo, O: Individuo"
+    },
+    {
+     "p": "Este hechizo disminuye la duración del viaje del lanzador a través del Vacío Crepuscular, reduciendo en tres escalones su Nivel de Velocidad inicial. Con un Nivel de Velocidad inicial de 6 el lanzador regresaría al Reino Mágico después de un año; con este hechizo se incrementaría su Nivel de Velocidad a 15, por lo que emergería tras pasar solo un día."
+    },
+    {
+     "n": "(Base 20)"
+    }
+   ]
+  }
+ ]
+}

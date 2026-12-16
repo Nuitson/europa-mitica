@@ -1,0 +1,1425 @@
+{
+ "fuente": "«Reinos de Poder: La Magia» (Holocubierta Ediciones; © Trident, Inc. d/b/a Atlas Games)",
+ "sec": [
+  {
+   "id": "e-vis-ext",
+   "n": "Vis extraordinaria",
+   "pags": "147-149",
+   "bloques": [
+    {
+     "p": "El poder de la magia toca de la misma forma a los objetos inanimados que a los seres vivos. A veces, ese poder se concentra como vis en bruto. Aunque toda la vis en bruto es valiosa para los magi, alguna especie extraña tiene poderes adicionales, haciéndola mucho más deseable. Algunos de estos objetos no llegan a ser vis y, sin embargo, están imbuidos con el poder del reino de la Magia; hablamos de Hierbas y Objetos de Virtud. Los objetos y las plantas también pueden ser despertados, otorgándoles una cierta consciencia, aunque generalmente sin una puntuación de Poder."
+    },
+    {
+     "p": "Por último, el poder de la Magia puede animar totalmente las sustancias puras, creando a los elementales."
+    },
+    {
+     "h": "Vis"
+    },
+    {
+     "p": "La vis es la encarnación física de la magia, el poder esencial de la magia en bruto. En la vis, la magia existe en su forma más concentrada; como tal, la vis es capaz de producir efectos mágicos de gran poder al utilizarse con hechizos o de forma individual. Además, la vis es el alma de la Orden de Hermes. Potencia los hechizos de los magi, sirve como moneda de cambio y es la fuente de muchos de sus conflictos. La vis está tan íntimamente ligada a la vida Hermética, que la mayoría de los magi dan por sentada su existencia y solo se detienen a considerar dónde pueden conseguir más. Además de su búsqueda constante, la vis por sí misma proporciona una importante fuente de aventuras y trabas para los personajes."
+    },
+    {
+     "h": "Vis Extraordinaria"
+    },
+    {
+     "p": "En algunos lugares muy especiales de gran poder mágico, la vis puede adquirir los atributos de la magia que la produce, otorgándole poderes más allá de sus usos Herméticos habituales. Generalmente, esta vis suele encontrarse en los niveles superiores de las regiones poderosas, en auras muy potentes o entre los restos de grandes criaturas mágicas."
+    },
+    {
+     "p": "La vis extraordinaria puede emular un objeto mágico o replicar un hechizo. Los efectos mágicos de la vis extraordinaria y de cualquier ritual que sea necesario para activarla no siempre son evidentes. La existencia de los poderes especiales de la vis extraordinaria se puede evidenciar con El Color de la Magia (InVi 5). Cuando se lanza el hechizo, en lugar de ver únicamente las auras correspondientes para la identificación de la vis, el magus atisba algo más. Las señales visuales adicionales siempre están relacionadas con el tipo específico de poder que encarna la vis extraordinaria. Estas señales visuales pueden ser destellos de luz, chispas o nubes de humo. Para conocer plenamente las capacidades de la vis extraordinaria, el personaje debe investigar la vis extraordinaria que emula un encantamiento menor como si fuera un objeto mágico del mismo nivel de poder. La vis que replica un hechizo también se investiga en el laboratorio; el Total de Laboratorio para descubrir el poder de la vis y los mecanismos de activación es igual a la mitad del nivel del hechizo emulado."
+    },
+    {
+     "p": "La vis extraordinaria existe de forma natural en el Reino Mágico. No se trata de la creación de un magus destinada a su propio uso o al de los demás. Por lo tanto, la vis extraordinaria tiene la misma probabilidad de poseer poderes inherentes inadecuados o nocivos para los magi, que de poseer poderes beneficiosos. Debido a que la vis extraordinaria existe con independencia del mundo de los hombres, nunca tiene poderes que requieran de la concentración de su usuario, y sus efectos mágicos suelen tener Alcance Personal o Toque. La transferencia de la vis extraordinaria de su forma nativa a otra forma siempre destruye cualquier poder especial que posea. La vis extraordinaria suele adoptar la forma de un objeto que contiene varios peones de vis. Una guía razonable es de 1 peón por cada 10 niveles del efecto mágico producido por la vis extraordinaria."
+    },
+    {
+     "h": "Vis Extraordinaria Que Emula Encantamientos Menores"
+    },
+    {
+     "p": "Esta forma de vis extraordinaria replica los efectos de un encantamiento menor, cuyo efecto suele ser de nivel 30 o menos. A menos que se indique lo contrario, el uso del efecto mágico de la vis ni la consume ni la merma. Además, el magus puede emplear la vis en cualquier momento para darle cualquiera de sus usos normales. El efecto mágico de la vis se diseña como un encantamiento menor normal; sin embargo, la vis y sus efectos no tienen por qué ceñirse a las limitaciones impuestas por el material y el tamaño a los objetos Herméticos (ver ArM5, página 154). Como se dijo anteriormente, si se transfiere la vis extraordinaria a otro objeto físico, sus poderes especiales son destruidos."
+    },
+    {
+     "p": "En general, los efectos mágicos de la vis extraordinaria perduran hasta que la vis deja de estar intacta o es utilizada para propósitos Herméticos. No obstante, tu grupo de juego quizás quiera establecer un número de usos determinado o darle un tiempo de vida útil."
+    },
+    {
+     "p": "Esto es especialmente apropiado para la vis que tiene que ser “consumida” para ser activada. Por ejemplo, un peón de vis Imaginem con forma de granos de pimienta que hace que cualquier comida sobre la que se triture tenga un sabor delicioso no debería durar para siempre."
+    },
+    {
+     "c": "El espejo de vis intellego"
+    },
+    {
+     "f": "InIm Nivel 14 · Penetración 0, efecto constante · A: Toque, D: Solar, O: Sala"
+    },
+    {
+     "p": "Esta vis Intellego tiene la forma de un pequeño cristal de vidrio. Si el vidrio se mantiene contra la pared, el personaje puede ver a través del cristal como si fuera una ventana en la habitación. El vidrio no proporciona ningún tipo de iluminación ni permite que el personaje vea las cosas que quedan obstaculizadas por los objetos de la sala."
+    },
+    {
+     "n": "(Efecto: Base 1, +1 Toque, +2 Solar, +2 Sala; +1 dos usos al día, +3 mecanismo de activación ambiental)"
+    },
+    {
+     "c": "El témpano de vis perdo"
+    },
+    {
+     "f": "PeIg Nivel 25 · Penetración +12, efecto constante · A: Toque, D: Solar, O: Individuo"
+    },
+    {
+     "p": "Este témpano de vis Perdo nunca se derrite. Al contacto, hace perder un nivel de Fatiga. Si se almacenan varios peones de vis en el mismo lugar, la temperatura del ambiente desciende varios grados. Si en una habitación se almacena una torre o más de vis, todo el que entra pierde un nivel de Fatiga por cada Diámetro que esté en la habitación a menos que vaya abrigado con ropa de invierno."
+    },
+    {
+     "n": "(Efecto: Base 4, +1 Toque, +2 Solar; +1 dos usos al día, +3 mecanismo de activación ambiental, +6 Penetración)"
+    },
+    {
+     "c": "La esfera de luz de vis ignem"
+    },
+    {
+     "f": "CrIg Nivel 14 · Penetración 0, efecto constante · A: Personal, D: Solar, O: Individuo"
+    },
+    {
+     "p": "Este peón de vis Ignem tiene la forma de una bola de luz. Brilla intensamente y proporciona una iluminación equivalente a un día nublado en un área de unos diez metros de radio a partir de la vis. Todo lo que hay alrededor de la vis queda iluminado a menos que se encierre en un contenedor opaco."
+    },
+    {
+     "n": "(Efecto: Base 4, +2 Solar; +1 dos usos al día, +3 mecanismo de activación ambiental)"
+    },
+    {
+     "c": "El torbellino de vis auram"
+    },
+    {
+     "f": "CrAu Nivel 9 · Penetración 0, efecto constante · A: Toque, D: Solar, O: Individuo"
+    },
+    {
+     "p": "Este pequeño torbellino de vis Auram proporciona una brisa constante de aire fresco que mantiene el aire limpio y respirable incluso en una habitación cerrada."
+    },
+    {
+     "p": "La vis Auram solo puede ser transportada con magia o en un recipiente herméticamente cerrado."
+    },
+    {
+     "n": "(Efecto: Base 1, +1 Toque, +2 Solar, +1 antinatural; +1 dos usos al día, +3 mecanismo de activación ambiental)"
+    },
+    {
+     "c": "El muérdago de vis herbam"
+    },
+    {
+     "f": "InHe Nivel 14 · Penetración 0, efecto constante · A: Toque, D: Solar, O: Grupo"
+    },
+    {
+     "p": "El muérdago crece en el árbol más viejo del bosque."
+    },
+    {
+     "p": "Si se recolecta adecuadamente contiene vis Herbam."
+    },
+    {
+     "p": "Quien lleve el ramillete de muérdago gana una comprensión intuitiva del bosque en el que crece. Esto otorga un +3 a todas las tiradas relacionadas con la naturaleza cuando el personaje está en el bosque."
+    },
+    {
+     "n": "(Efecto: Base 1, +1 Toque, +2 Solar, +2 Grupo; +1 dos usos al día, +3 mecanismo de activación ambiental)"
+    },
+    {
+     "c": "La risa de vis mentem"
+    },
+    {
+     "f": "ReMe Nivel 30 · Penetración 0, efecto constante · A: Toque, D: Solar, O: Individuo"
+    },
+    {
+     "p": "Si se captura esta vis, cualquiera que escuche su risa se contagia de una alegría abrumadora. El que la oye se olvida de todas sus preocupaciones terrenales y se ve colmado de felicidad. Los Rasgos de Personalidad apropiados tiene un modificador de +5 y los que la escuchan sufren una penalización de -2 en todas las tiradas que requieran de concentración o de algún tipo de pensamiento. La risa es muy débil y solo es perceptible cuando se sostiene el objeto que contiene la vis."
+    },
+    {
+     "n": "(Efecto: Base 4, +1 Toque, +2 Solar, +1 efecto complejo; +10 usos ilimitados)"
+    },
+    {
+     "c": "El azufre de vis vim"
+    },
+    {
+     "f": "CrVi Nivel 25 · Penetración +10, efecto constante · A: Toque, D: Momentáneo, O: Individuo"
+    },
+    {
+     "p": "Esta vis Vim está contenida en un pedazo de azufre que emana un fuerte olor a sulfuro. Cuando alguien entra en contacto con la vis recibe una ráfaga de magia que le hace ganar un Punto de Informidad."
+    },
+    {
+     "n": "(Efecto: Base 5, +1 Toque; +10 usos ilimitados, +5 Penetración)"
+    },
+    {
+     "caja": "Ideas para Relatos: Vis Extraordinaria que Emula Encantamientos Menores",
+     "p": [
+      "El secreto de la culpa",
+      "El fisgón de la alianza se entera de las propiedades del Espejo extraordinario de vis Intellego y lo “toma prestado” para ver a lo que se dedican el resto de miembros de la alianza. El fisgón es testigo de un delito y se debate entre denunciar al criminal (y por tanto evidenciar su robo) o dejar que el crimen quede impune. Si el fisgón identifica al criminal ante los jueces sin presentar sus propias faltas, su versión de la historia sonará falsa; no superará el interrogatorio de El Gélido Aliento de la Mentira (InMe 20) y pasará a ser sospechoso del delito.",
+      "Un descubrimiento helado",
+      "Un noble local ha descubierto la fuente del Témpano extraordinario de vis Perdo y tiene varios peones de vis en su bodega, que mantienen a bajo cero la temperatura de una pequeña habitación. El noble presume ante sus visitantes sirviéndoles bebidas frescas en los días más calurosos del verano. ¿Intentarán los magi regatear por la vis (teniendo en cuenta que el noble no la cederá a bajo precio)? ¿Se decidirán a robarla?",
+      "La iluminación mal concebida",
+      "Un sacerdote local sin escrúpulos ha descubierto la Esfera de Luz extraordinaria de vis Ignem y la está utilizando para mostrar “milagros” que mejoren la venta de sus falsos artefactos. Un amigo de la alianza se entera de las actividades del sacerdote y pide que investiguen los hechos.",
+      "Brisas de primavera",
+      "La primera brisa de primavera en un valle mágico produce varios peones del Torbellino extraordinario de vis Auram. Si alguien recolectara toda la vis, la primavera no llegaría al valle; las plantas no florecerían, los animales no procrearían y el verano no llegaría hasta que el valle no volviera a tener, al menos, un peón de esta vis.",
+      "Instinto no natural",
+      "Un salteador de caminos descubre una fuente de Muérdago extraordinario de vis Herbam, así como sus poderes. Con ella equipa a su banda de forajidos, que utilizan los poderes para controlar el bosque cercano y evitar ser capturados. Los bandidos impiden que los personajes reciban visitas y asaltan a quienes se aventuran en el bosque de los ladrones.",
+      "Risas y alegría",
+      "En un pueblo cercano, donde todavía se respetan las viejas costumbres, las parejas locales se casan en una arboleda muy especial. La primera risa de alegría de los novios después de jurar los votos matrimoniales contiene Risa extraordinaria de vis Mentem. ¿Cómo podrían conseguir unos extraños con dudosas habilidades sociales ser invitados cada año? Y aun consiguiéndolo, ¿será capaz la pareja de reír alegremente estando presentes aquellos que tienen El Don?",
+      "El hechicero informe",
+      "Un magus con elevada Parma Magica descubre varios peones de Azufre extraordinario de vis Vim y se los intercambia a un magus más joven con menos Parma. Al recibirlos, el joven entra en Crepúsculo. Cuando consigue sobreponerse, presenta cargos contra el otro magus en el siguiente Tribunal."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e-vis-hech",
+   "n": "Vis que emula hechizos",
+   "pags": "150-151",
+   "bloques": [
+    {
+     "h": "Vis Extraordinaria Que Emula Hechizos"
+    },
+    {
+     "p": "Alguna vis extraordinaria produce efectos mágicos que replican hechizos de alta magnitud, por lo general de nivel 60 o menos. A diferencia de la vis que emula encantamientos menores, esta otra vis que replica los efectos de hechizos no puede producir efectos mágicos continuamente, ya que se consume completamente cuando termina el efecto. La activación de la vis puede requerir que sea consumida por el destinatario del efecto, o si no, puede marchitarse y descomponerse de alguna otra forma evidente al expirar la magia. En cualquier caso, al activar el efecto mágico, la vis se agota por completo. Este efecto suele requerir de algún mecanismo de activación específico o de la ocurrencia de alguna circunstancia para ser liberado."
+    },
+    {
+     "c": "Semillas de vis creo"
+    },
+    {
+     "f": "CrHe Nivel 40 · A: Personal, D: Momentáneo, O: Individuo, Ritual"
+    },
+    {
+     "p": "Esta vis Creo tiene la forma de una semilla de un árbol frutal. Cuando se planta, la semilla germina e instantáneamente crece de ella un árbol no mágico cargado de la fruta a la que pertenece la semilla. Este grano no tiene que plantarse a gran profundidad en el suelo; crece hasta alcanzar la madurez simplemente con cubrirla con un puñado de tierra. Sin embargo, el árbol solo sobrevivirá si se planta en un lugar adecuado y bajo un clima propicio."
+    },
+    {
+     "n": "(Base 40)"
+    },
+    {
+     "c": "Rama de fresno de vis muto"
+    },
+    {
+     "f": "MuCo Nivel Combinado 35 · A: Toque, D: Solar, O: Individuo"
+    },
+    {
+     "p": "Esta vis Muto está contenida en una rama de fresno. El fresno se conoce como el Árbol de Odín y algunos creen que concede la victoria en la batalla."
+    },
+    {
+     "p": "Si el portador de esta vis Muto hace una tirada de Ataque en combate, gana las Virtudes Reservas de Fuerza y Duro hasta el siguiente orto u ocaso (lo que suceda antes)."
+    },
+    {
+     "n": "(Base 2, +1 Toque, +2 Solar; y La Fortaleza del Oso (MuCo 25), +1 Toque)"
+    },
+    {
+     "c": "Ramillete de romero de vis rego"
+    },
+    {
+     "f": "ReHe Nivel 56 · A: Toque, D: Lunar, O: Estructura, Ritual"
+    },
+    {
+     "p": "Esta vis Rego tiene la forma de una ramita de romero. Si la vis se cuelga en el dintel de la entrada principal de una casa, protege de las criaturas feéricas de los bosques, de Poder 10 o menos, a todos los que estén en el interior de la vivienda. Colgar el romero de esta forma agota toda su vis. El efecto tiene un Total de Penetración de 11."
+    },
+    {
+     "n": "(Base 10, +1 Toque, +3 Lunar, +3 Estructura; +11 Penetración)"
+    },
+    {
+     "c": "Huevo de vis animal"
+    },
+    {
+     "f": "CrAn Nivel 30 · A: Toque, D: Momentáneo, O: Grupo, Ritual"
+    },
+    {
+     "p": "Esta vis Animal está contenida en el huevo de una serpiente (cuya cáscara no es rígida, sino que se comporta como una membrana). Si el huevo se calienta durante una hora hasta alcanzar la temperatura de un día de primavera caluroso, de su interior salen serpientes venenosas adultas. Para determinar cuántas de ellas salen, tira un dado simple + 14."
+    },
+    {
+     "n": "(Base 10, +1 Toque, +2 Grupo, +1 Tamaño)"
+    },
+    {
+     "c": "Gota de agua de manantial de vis aquam"
+    },
+    {
+     "f": "CrAq Nivel 20 · A: Toque, D: Momentáneo, O: Individuo, Ritual"
+    },
+    {
+     "p": "Esta vis Aquam tiene la forma de una gota de agua de un manantial mágico. Si en algún momento la gota entra en contacto con la tierra desnuda, un caudaloso manantial brota en el acto. Si la gota toca el suelo de una construcción, el manantial no se formará, pero brotará al tocar cualquier sustrato natural, aunque sea rocoso."
+    },
+    {
+     "n": "(Base 5, +1 Toque)"
+    },
+    {
+     "c": "Milenrama de vis corpus"
+    },
+    {
+     "f": "CrCo Nivel 40 · A: Toque, D: Momentáneo, O: Individuo, Ritual"
+    },
+    {
+     "p": "Esta vis Corpus tiene la forma de la planta milenrama, también conocida como hierba del soldado. Cuando las hojas se trituran y se aplican sobre las heridas de un personaje, este se cura por completo. La planta solo cura las heridas producidas por agentes físicos, no cura aquellas producidas por las enfermedades ni por los venenos, además, tampoco restaura los miembros amputados."
+    },
+    {
+     "n": "(Base 35, +1 Toque)"
+    },
+    {
+     "c": "Cristal de vis imaginem"
+    },
+    {
+     "f": "PeIm Nivel 20 · A: Toque, D: Solar, O: Individuo"
+    },
+    {
+     "p": "Esta vis Imaginem adopta la forma de un cristal de roca. Si un personaje se tapa el ojo con el cristal cuando le está bañando la luz del sol, se vuelve invisible (con el mismo efecto que Manto de Invisibilidad, PeIm 20)."
+    },
+    {
+     "p": "El personaje permanece invisible hasta que la magia expira."
+    },
+    {
+     "n": "(Como Manto de Invisibilidad, ArM5, página 220)"
+    },
+    {
+     "c": "Moneda de plata de vis terram"
+    },
+    {
+     "f": "MuCo(Te) Nivel 45 · A: Personal, D: Lunar, O: Individuo"
+    },
+    {
+     "p": "Esta vis Terram, que pertenece a una pequeña hada, tiene la forma de una moneda de plata. Si un personaje coge la moneda sin el permiso del hada, la próxima vez que reciba la luz del sol del mediodía, se convertirá en piedra (la transformación tiene Duración Lunar)."
+    },
+    {
+     "p": "Los efectos de ser una estatua se detallan en la descripción del hechizo El Espía Silencioso, MuCo(Te) 45 (ver ArM5, página 202). El personaje no puede elegir terminar con el efecto antes de que concluya por completo su Duración."
+    },
+    {
+     "n": "(Base 25, +3 Lunar, +1 efecto especial)"
+    },
+    {
+     "caja": "Ideas para Relatos: Vis Extraordinaria que Emula Hechizos",
+     "p": [
+      "Las manzanas enigmáticas",
+      "Un manzano muy viejo crece en el corazón de un bosque milenario. Cada otoño, la primera manzana que cae de forma natural del árbol contiene Semillas de vis Creo (si la manzana se coge del árbol no contiene ninguna vis). Si los personajes llegan con el otoño muy avanzado, el suelo estará cubierto de manzanas del árbol mágico, aunque como las manzanas están deliciosas, los animales del bosque podrían comérselas antes de que lleguen los personajes.",
+      "El pendenciero y la rama",
+      "Un aprendiz testarudo recibe el encargo de recolectar la Rama de Fresno de vis Muto, sin embargo, el maestro no le explica sus poderes especiales y solo le dice que evite meterse en problemas a toda costa. A pesar de todo, el aprendiz no le hace caso y cuando llega a la alianza le piden explicaciones, ya que ha agotado toda la vis.",
+      "Changeling",
+      "Una Dama Feérica envía a sus secuaces cada Equinoccio Vernal para que recojan a un bebé y lo reemplacen por un changeling. Los aldeanos están al corriente de esta costumbre y utilizan el Ramillete de Romero de vis Rego para proteger a sus hijos, por lo que los personajes no pueden recolectar la vis sin hacer algo por los aldeanos. Si la Dama Feérica se entera de que los personajes quieren frustrar sus intentos por raptar bebés, se mostrará muy descontenta con ellos.",
+      "Vis venenosa",
+      "Un magus especialista en Animal recolecta varios peones de Huevos de vis Animal, sin embargo, nunca ha llegado a investigar sus propiedades especiales. En un día especialmente tórrido, el laboratorio del magus se llena de serpientes venenosas. Si alguna de ellas escapara, la alianza podría verse infestada de serpientes durante la siguiente primavera.",
+      "La sequía mortal",
+      "La sequía golpea a la región, los cultivos están muriendo y los ríos no son más que delgados hilos. Si la alianza ayuda a un pueblo con la Gota de Agua de Manantial de vis Aquam, el resto acudirá también suplicando su ayuda. ¿Dejarán los personajes que los aldeanos se enfrenten a la hambruna y la muerte o invertirán sus escasos recursos para ayudarles, a sabiendas de que con casi total seguridad no podrán darles nada a cambio?",
+      "El poder de la curación",
+      "Un consejero de un señor local ha descubierto la fuente de vis Corpus de la Milenrama y la ha utilizado para hacerle creer a su señor que posee grandes poderes curativos. Si los personajes recolectan la vis, el consejero les seguirá hasta la alianza y denunciará el robo a su señor.",
+      "El muerto viviente",
+      "Un campesino encuentra el Cristal de vis Imaginem y se hace invisible sin querer. Cuando vuelve a casa, los aldeanos creen que ha muerto y que están siendo visitados por su espíritu. Cuando se vuelve a hacer visible, los vecinos le echan de sus casas. El campesino cree que se ha convertido en un muerto viviente y viaja hasta la alianza para servir a sus “señores oscuros”, a cambio de que le dejen descansar una vez completados sus servicios.",
+      "El boina roja paralizado",
+      "Un comerciante codicioso intenta engañar a un hada poco poderosa. El hada le deja varias monedas, incluida la Moneda de Plata de vis Terram, y le dice que se cobre lo que le debe. Pero en lugar de coger dicha moneda, el comerciante hace venir al Boina Roja de la alianza para cobrarlas como pago por su deuda con los magi. Los personajes están esperando la importante visita del ahora inmóvil Boina Roja y se ven obligados a encontrarlo y liberarlo. En el caso de que los personajes le sigan la pista a la moneda de plata, llegarán hasta el hada y podrá ayudar a los personajes a eliminar la maldición, pero solo a cambio de que castiguen al comerciante."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e-vis-ded",
+   "n": "Vis dedicada",
+   "pags": "150-151",
+   "bloques": [
+    {
+     "h": "Vis Dedicada"
+    },
+    {
+     "p": "La vis dedicada es un tipo de vis que se puede utilizar en la magia Hermética para conseguir mayores efectos que con la vis normal. La vis dedicada es rara y muy codiciada por los magi. Esta vis mejora estas tres categorías: el uso de hechizos, el estudio y la creación de encantamientos. Cada peón de vis dedicada tiene una combinación específica de Técnica y Forma; los efectos mejorados de la vis solo se aplican cuando se utiliza con dicha combinación."
+    },
+    {
+     "p": "Cuando un magus lanza El Color de la Magia (InVi 5) sobre vis dedicada, los colores que ve son una combinación jaspeada de la Técnica y Forma apropiada. Aunque en casi todos los casos la vis dedicada se trata como si fueran 2 peones de vis (uno de la Técnica y el otro de la Forma), la vis no se puede disgregar en peones separados. Del mismo modo, si se transfiere la vis dedicada desde su forma nativa a otro contenedor, pierde todos sus poderes especiales."
+    },
+    {
+     "c": "Uso con hechizos"
+    },
+    {
+     "p": "Cuando se utiliza vis dedicada para potenciar un hechizo (siempre con la combinación adecuada de las Artes), la vis se trata como si duplicara su efectividad. En otras palabras, un magus utilizando vis dedicada se beneficia de un bono de +4 por cada peón utilizado. La vis dedicada también se puede utilizar para potenciar un hechizo que solo utiliza una de las Artes (o bien la Técnica o bien la Forma), sin embargo, si se utiliza de este modo, la vis dedicada no proporciona ningún beneficio más allá del que otorga la vis normal. Del mismo modo, cuando la vis dedicada se utiliza en una actividad que comparte la misma combinación de Técnica y Forma, ya sea lanzando un hechizo Ritual o creando un objeto mágico, la vis es el doble de efectiva. Un solo peón de vis dedicada cuenta como si fueran 2 cuando se lanza un Ritual o cuando se crea un objeto mágico; en ambos casos se ha de utilizar una combinación adecuada de las Artes. Por último, en cualquier situación en la que el magus tenga que hacer una tirada de pifia, la vis dedicada también cuenta por dos."
+    },
+    {
+     "c": "Uso en el estudio"
+    },
+    {
+     "p": "Los magi que estudian vis dedicada pueden ganar experiencia en cada una de las Artes de la vis dedicada. Cada peón de vis dedicada se considera doble a la hora de determinar el número mínimo de peones de vis necesarios de acuerdo al total del Arte del magus. Para determinar la Calidad de la Fuente de la vis, el jugador primero tiene que tirar un dado de estrés, sumarle el bono del aura (en caso de que haya) y luego dividir el total entre 2 (redondeando hacia arriba); el número resultante es la Calidad de la Fuente para la Técnica y la Forma de la vis dedicada. Si el dado de estrés ocasiona una pifia doble, el magus entra en Crepúsculo. El número de dados de pifia es igual al doble de los peones estudiados de vis dedicada."
+    },
+    {
+     "p": "Los magi pueden estudiar a la vez vis dedicada y vis normal, pero para ello deben utilizar al menos un peón de vis dedicada por cada peón de vis normal que quieran estudiar. La Calidad de la Fuente se calcula de forma normal y el total se divide entre 2 (redondeando hacia arriba). De hecho, los magi pueden estudiar dos Artes a la vez, pero al hacerlo de esta forma solo consiguen la mitad de efectividad que si las estudian por separado."
+    },
+    {
+     "c": "Uso para encantamientos"
+    },
+    {
+     "p": "La vis dedicada también otorga mejores bonos por Forma y Material a la hora de crear objetos mágicos. Si la forma física de la vis dedicada se encanta para crear un objeto mágico, otorga el doble de la bonificación normal por Forma y Material. Aunque el bono por Forma y Material sin modificar no puede superar la puntuación en Teoría Mágica del magus, el bono modificado sí que puede. Por ejemplo, 2 peones de vis Corpus con la forma de un hueso humano otorgarían el doble de sus bonos por Forma y Material para cualquier encantamiento relacionado con dichos bonos (es decir, +6 para destruir la mente humana y +8 para destruir el cuerpo humano)."
+    },
+    {
+     "p": "Además, la vis dedicada embebida en los receptáculos físicos se tiene en cuenta a la hora de abrir el encantamiento en dichos objetos. En otras palabras, un magus puede reducir la cantidad de vis necesaria para abrir el encantamiento en dicho objeto o añadir esos peones a la capacidad máxima del mismo. Por ejemplo, para abrir un hueso pequeño normal se necesitan 6 peones (ver ArM5, página 155), sin embargo, un magus con un hueso pequeño de vis dedicada (con 2 peones de Corpus), podría elegir abrir el objeto para ser encantado con 4 peones de vis adicionales (y por tanto el objeto tendría una capacidad de 6 peones), o abrirlo con 6 peones y así darle una capacidad de 8. Tal y como se dijo antes, si se transfiere la vis dedicada desde su forma nativa a otro contenedor, pierde todos sus efectos especiales."
+    }
+   ]
+  },
+  {
+   "id": "e-vis-alm",
+   "n": "Almacenar vis",
+   "pags": "151-152",
+   "bloques": [
+    {
+     "h": "Almacenar Vis"
+    },
+    {
+     "p": "A discreción del narrador, si se almacena en un mismo sitio una gran cantidad de vis de una sola Arte, pueden producirse hechizos espontáneos de dicha Arte."
+    },
+    {
+     "p": "Este hecho complica el almacenaje o el transporte de grandes cantidades de vis. La cantidad mínima de vis necesaria para generar estos hechizos espontáneos dependerá del tipo de saga que estés jugando. En sagas con Poca Vis, con una torre o dos será suficiente (10 a 20 peones), mientras que en sagas con Mucha Vis, al menos se necesitará una reina (100 peones) para que se produzcan estos efectos."
+    },
+    {
+     "p": "Como la vis es la manifestación física de la magia, si se encuentra en grandes cantidades, el tejido mágico de los alrededores se deforma, sufriendo Informidad. Esto genera hechizos espontáneos (del Arte apropiada) alrededor de la vis, dentro de lo que sería el Alcance Voz para un magus. La magnitud de los hechizos viene determinada por la cantidad de vis almacenada en un mismo sitio. Si se almacena la mínima cantidad de vis necesaria para crear efectos espontáneos, únicamente se producen hechizos de primera magnitud."
+    },
+    {
+     "p": "Por cada múltiplo por encima del mínimo, se añade una magnitud más a los niveles de los hechizos generados de forma espontánea. De esta forma, en una saga con Mucha Vis, si la alianza almacenara 4 reinas de vis Perdo en un mismo sitio, se producirían al azar hechizos espontáneos de Perdo de hasta nivel 20 cerca de la vis. Cuando se almacena una gran cantidad de vis en un área, el narrador tiene que determinar la Forma o Técnica de los hechizos espontáneos o elegir al azar entre las Formas y las Técnicas presentes. Una vez determinado el Arte, tendrá que elegir un efecto utilizando las guías de hechizos de la Quinta Edición de Ars Magica."
+    },
+    {
+     "p": "Si esta regla opcional hace que sea tedioso llevar la contabilidad de la alianza, el narrador puede ignorarla si quiere. Como solución alternativa, el narrador puede elegir un efecto interesante (que sea básicamente inofensivo o inútil) para que se produzca al almacenar grandes cantidades de vis de un Arte específico en un mismo lugar. A continuación tienes algunos efectos posibles:"
+    },
+    {
+     "l": [
+      "Vis Animal: Aparecen de forma espontánea pequeños animales, insectos y bichos; los animales desarrollan órganos o extremidades de otros animales, como por ejemplo, a las ratas les crecen alas; todos los bichos y alimañas del lugar mueren inmediatamente.",
+      "Vis Aquam: El lugar está siempre húmedo y todo está cubierto de rocío; desaparecen todas las impurezas del agua en esa área, haciéndola excepcionalmente pura y deliciosa.",
+      "Vis Auram: El lugar está envuelto en niebla y de vez en cuando llueve en la habitación; los vientos se suceden al azar, desde brisas suaves a ráfagas de aire.",
+      "Vis Corpus: Los cardenales, rasguños y pequeños cortes sanan al instante y también desaparecen las cicatrices pequeñas; el vello corporal crece a una velocidad excepcional, del orden de varios centímetros al día.",
+      "Vis Herbam: La madera de los utensilios y muebles echa ramas y hojas; en las grietas del suelo, o donde hay tierra presente, crecen flores y maleza.",
+      "Vis Ignem: La habitación se llena de un humo nebuloso; los objetos muy inflamables estallan en llamas; en el lugar donde se almacena la vis hace tanto calor como en un día de verano.",
+      "Vis Imaginem: Todo sabe y huele mejor en esa zona; los colores son más brillantes, los sonidos más vivos y se puede escuchar un mero susurro desde el otro lado de la habitación.",
+      "Vis Mentem: Las emociones se potencian en este lugar (los que están tristes se sumen en una profunda depresión y a los felices les colma la alegría); los pensamientos subconscientes de la gente son audibles para todos los presentes en esa zona.",
+      "Vis Terram: La cerámica agrietada se arregla; las cuchillas oxidadas se afilan de nuevo.",
+      "Vis Vim: Los objetos en ese lugar se comportan como si alguien hubiera echado el hechizo Vaina de Falsedad (CrVi Gen) sobre ellos (calcula el nivel del efecto de acuerdo a la vis que haya alrededor) y las criaturas sufren los efectos de El Falso Don (CrVi 15) si pasan aquí mucho tiempo.",
+      "Vis Creo: Los objetos viejos o desgastados se renuevan dentro del área; la comida dura más y los alimentos podridos vuelven a ser comestibles.",
+      "Vis Intellego: Todas las tiradas de Percepción reciben un +3 en este lugar.",
+      "Vis Muto: Los objetos adyacentes cambian de color constantemente; el tono y el timbre de los sonidos cambia aleatoriamente.",
+      "Vis Perdo: Los objetos cercanos a la vis envejecen o se deterioran rápidamente (la madera se pudre, la comida se echa a perder y los metales se oxidan).",
+      "Vis Rego: La habilidad de los personajes para resistir Rasgos de Personalidad se incrementa en +1."
+     ]
+    },
+    {
+     "h": "Costes para la creación de la alianza"
+    },
+    {
+     "p": "La vis de la que se ha hablado en esta sección es más valiosa que la que suelen encontrar los personajes. Una fuente de vis que proporciona vis extraordinaria o dedicada rara vez debería producir más que unos pocos de estos peones al año. En las transacciones en las que se trata con estos tipos especiales de vis, su valor es proporcionalmente mayor que el de la vis normal. Para determinar el valor de la vis extraordinaria o dedicada en cualquier tipo de intercambio, divide entre cinco su coste de Puntos de Construcción, de esta forma podrás obtener el valor proporcional con respecto a la vis normal. Es decir, si un peón de vis extraordinaria costara 20 Puntos de Construcción, valdría cuatro veces más que uno de vis normal, que solo cuesta 5 Puntos de Construcción (ver página 116 de ArM5)."
+    },
+    {
+     "caja": "",
+     "p": [
+      "COSTE DE LA FUENTE DE VIS EXTRAORDINARIA QUE EMULA ENCANTAMIENTOS MENORES: 5 Puntos de Construcción + de 0 a 2 Puntos de Construcción por magnitud del efecto mágico de la vis por peón al año",
+      "COSTE DE LA FUENTE DE VIS EXTRAORDINARIA QUE EMULA HECHIZOS: 5 Puntos de Construcción + de 1 a 3 Puntos de Construcción por magnitud del efecto mágico de la vis por peón al año",
+      "COSTE DE LA FUENTE DE VIS DEDICADA: 7,5 Puntos de Construcción por peón de vis al año",
+      "COSTE DE LAS RESERVAS DE VIS ESPECIAL: Coste en Puntos de Construcción de la Fuente de Vis dividido entre 5 por 5 peones de vis"
+     ]
+    },
+    {
+     "p": "Los Puntos de Construcción de la vis extraordinaria varían en función de sus poderes especiales. La vis que emula hechizos Rituales es más valiosa que la que simplemente replica los efectos de un hechizo normal. La vis que aporta efectos meramente estéticos o molestos debería costar lo mismo, o poco más, que la vis normal."
+    },
+    {
+     "h": "Vis insustancial"
+    },
+    {
+     "p": "Transferir vis especial dedicada, o única de su forma nativa a otro contenedor destruye todos los poderes especiales de la vis. Debido a esto, los magi se ven obligados a llevar las formas insustanciales de vis en recipientes especiales. La vis Auram podría estar contenida en una brisa, un olor o en la niebla; todas estas formas insustanciales podrían trasladarse en un vial de vidrio sellado con un corcho o con cera. En este caso, el magus tendría que romper el vial o aquello que lo sella para utilizar la vis. Del mismo modo, la vis a menudo está contenida en el sonido o en la luz; por supuesto, esta vis es más difícil de transportar. Por lo tanto, los magi tienen que crear objetos mágicos para poder transportar y almacenar esta vis insustancial."
+    },
+    {
+     "c": "Recipiente de vis efímera"
+    },
+    {
+     "f": "ReVi Nivel 24 · Penetración 0, 12 usos al día · A: Voz, D: Momentáneo, O: Individuo"
+    },
+    {
+     "p": "Este objeto es una concha encantada. El portador puede utilizarla para capturar o liberar vis insustancial auditiva 12 veces al día. Si la concha contiene vis insustancial y uno se la acerca al oído, se puede escuchar el sonido de la vis. También se puede encantar el mismo efecto en un cristal para almacenar vis lumínica. Cuanta más vis tenga el objeto, más brillará o más alto sonará."
+    },
+    {
+     "n": "(Base 10, +2 Voz, +4 por 12 usos al día)"
+    }
+   ]
+  },
+  {
+   "id": "e-enriq",
+   "n": "Hierbas y Objetos de Virtud: Enriquecer",
+   "pags": "153-154",
+   "bloques": [
+    {
+     "h": "Hierbas y Objetos de Virtud"
+    },
+    {
+     "p": "Muchos objetos inanimados están sintonizados con aspectos particulares del reino Mágico; este es el origen de los Bonos por Forma y Material que utilizan los magi para mejorar sus encantamientos. Algunos objetos están tan embebidos de poder Mágico que trascienden estos bonos y los brujos experimentados los pueden utilizar para conseguir de ellos poderes tangibles."
+    },
+    {
+     "p": "Al igual que las Bestias de Virtud, resulta complicado predecir qué fuerzas son las que crean los Inánimes de Virtud (es decir, Hierbas u Objetos de Virtud). La mayoría de las veces, se encuentran en el interior de auras Mágicas, aunque no todas las plantas que haya dentro serán Hierbas de Virtud. Las que sí que lo son se pueden identificar por su perfecta simetría, su ausencia de defectos y sus vivos tonos. Del mismo modo, todas las Gemas de Virtud están libres de imperfecciones, pero no todas las piedras preciosas sin defectos son Virtuosas. Quizás, la única fuente fiable de Objetos de Virtud sean los cadáveres de las Bestias de Virtud; en algunas de estas criaturas la vis se concentra en una parte determinada de su cuerpo y manifiesta un poder especial después de que un brujo la haya tratado de forma adecuada. Por ejemplo, la lengua de una Serpiente de Virtud puede conferir una habilidad mágica para mentir de manera convincente, y la melena de un León de Virtud le hace a uno tan valiente como a su propietario original."
+    },
+    {
+     "c": "Enriquecer Un Inánime De Virtud"
+    },
+    {
+     "p": "Una Hierba o un Objeto de Virtud suele contener 1 ó 2 peones de vis. Si no se Enriquecen, las únicas características de estos objetos son su contenido de vis y cualquier Bono de Forma y Material que puedan dar. Cualquiera con la Habilidad Conocimiento Mágico puede Enriquecer un Inánime de Virtud, activando sus poderes ocultos; esta Habilidad cubre los conocimientos necesarios para saber los poderes que puede poseer un Inánime de Virtud. Para determinar los poderes de un Inánime de Virtud, haz una tirada de Inteligencia + Conocimiento Mágico contra un Factor de Dificultad de 9. Si lo consigues, el personaje conoce los poderes mágicos que el Inánime de Virtud puede conceder y sabe cómo Enriquecerlo. Algunos Inánimes de Virtud pueden poseer más una Virtud; cuando se Enriquecen estos objetos, el hechicero debe decidir qué poder quiere activar. Una vez Enriquecido, no se puede volver atrás y tomar otra decisión."
+    },
+    {
+     "p": "Aunque no hace falta tener un laboratorio para Enriquecer un objeto, sí que es necesario llevar a cabo un procedimiento mágico; échale un vistazo a las descripciones de más abajo para ver algunos Enriquecimientos de ejemplo. No se puede Enriquecer toda la vis, sino solo aquella derivada de los Animales, las Hierbas o los Objetos de Virtud. El proceso de Enriquecimiento encanta la vis en bruto del objeto, por lo que una vez Enriquecida no se puede utilizar como vis ni se puede extraer del objeto. Este proceso requiere de una estación de trabajo mágico ininterrumpido y de un Total de Enriquecimiento lo suficientemente alto:"
+    },
+    {
+     "f": "TOTAL DE ENRIQUECIMIENTO: Inteligencia + Conocimiento Mágico + aura"
+    },
+    {
+     "f": "NIVEL DE ENRIQUECIMIENTO: 9"
+    },
+    {
+     "p": "Cualquiera que porte un Inánime de Virtud adquiere una Virtud por su magia, siempre y cuando el personaje no tenga Resistencia Mágica. Los Inánimes de Virtud se pueden llevar a través de protecciones mágicas, pero sus poderes resultan anulados por el Aegis de la Alianza, independientemente de su nivel. El objeto debe permanecer intacto y en buen estado para conferir su Virtud."
+    },
+    {
+     "p": "Las Hierbas de Virtud suelen perder su poder con el tiempo; duran un año por cada peón de vis contenido en el objeto original, aunque suelen conferir Virtudes Mayores. El resto de Inánimes de Virtud suelen ser más duraderos y, a menos que suceda algo, su poder no se desvanece con el tiempo, aunque solo suelen conferir Virtudes Menores. Las Virtudes conferidas no pueden afectar al origen del personaje, tampoco a los elementos de su historia ni a la ganancia de puntos de experiencia (como las Afinidades); sin embargo, sí que pueden conferir otras Virtudes fuera de estas categorías, incluyendo las Virtudes nuevas de la Sección 4: Personajes Mágicos. Las Habilidades Sobrenaturales adquiridas de esta forma tienen una puntuación de 3 y no se pueden aumentar con puntos de experiencia. Cuando se utiliza un Inánime de Virtud Enriquecido, es como si su portador tuviera dicha Virtud; así, por ejemplo, los Poderes Mayores y Menores se pueden diseñar con Alcance Personal. Cualquier poder o Habilidad Sobrenatural otorgado por un Inánime de Virtud Enriquecido puede tener una Penetración distinta de cero, sin embargo, esto afecta a la Habilidad o al poder utilizado, no a la capacidad que tiene el objeto de otorgar el poder a su portador. El Total de Penetración se calcula de la forma habitual, como si el personaje tuviera la Virtud o el poder en cuestión (ver ArM5, página 269 para consultar el Total de Penetración de las Habilidades Sobrenaturales; y la Sección 4: Personajes Mágicos, Virtudes Nuevas y Modificadas para consultar el Total de Penetración de las Virtudes Poder Mayor y Menor)."
+    },
+    {
+     "p": "Enriquecer Inánimes de Virtud tiene sus inconvenientes. En primer lugar, los Inánimes de Virtud que confieren Virtudes Mayores también confieren Defectos Menores y aunque las Virtudes Menores no tienen por qué conllevar Defectos, a veces sí que los acarrean."
+    },
+    {
+     "p": "Los Defectos Herméticos Mayores como Restricción y Condición Necesaria se pueden coger como Defectos Menores que afectan únicamente al poder otorgado por el Inánime de Virtud. De esta forma, una Hierba que confiera una Inmunidad Mayor a la Enfermedad también podría otorgar una Restricción que bloqueara dicha inmunidad si el portador se cortara el pelo o estuviera peinado. En segundo lugar, un Inánime de Virtud Enriquecido otorga puntos de Informidad como si fuera un Efecto Constante Leve (ver ArM5, página 250)."
+    },
+    {
+     "caja": "Brujos e Inánimes de Virtud Enriquecidos",
+     "p": [
+      "El Enriquecimiento de Inánimes de Virtud permite que personajes sin El Don puedan adquirir poderes mágicos menores. Tales personajes pueden buscar de forma activa Hierbas u Objetos para llevar a cabo su magia. Sin embargo, nunca supondrán una amenaza para un magus Hermético, por lo que la Orden de Hermes suele ignorarlos. La arquetípica sabia de un pueblo podría recolectar Hierba Doncella de Virtud (que otorga la Virtud Bendición de Venus) para utilizarla como un filtro de amor o emplear la Verbena de Virtud (que otorga Constitución Resistente) y el Pensamiento Salvaje de Virtud (que otorga Toque Curativo Menor: Fiebre del Parto) para ayudar en los partos.",
+      "Del mismo modo, un hechicero naturalista podría Enriquecer un Topacio de Virtud para otorgar la Virtud Alentador a su señor, o un Zafiro de Virtud (que otorga Intuición) para darle tintes de predicción a sus cálculos astrológicos. Los puntos de Informidad conseguidos por estos efectos irán desfigurando gradualmente a la mujer sabia o volverán loco al hechicero naturalista a través de los Defectos adquiridos."
+     ]
+    },
+    {
+     "caja": "Magi Herméticos e Inánimes de Virtud Enriquecidos",
+     "p": [
+      "Por lo general, los magi no pueden beneficiarse de los Inánimes de Virtud Enriquecidos: incluso sin Parma Magica, sus Formas les proporcionan una Resistencia Mágica de al menos cero. Además, son pocos los magi que tienen el suficiente conocimiento en magia no Hermética (es decir, en la Habilidad Conocimiento Mágico) como para poder realizar un Enriquecimiento. Sin embargo, algunos magi le han encontrado utilidad a los Inánimes de Virtud Enriquecidos.",
+      "Los magi pueden incluir estos Inánimes en sus objetos encantados de la forma habitual; por lo tanto, un Topacio de Virtud Enriquecido (ver más abajo) incluido en un objeto imbuido le otorga al portador la Virtud Maña en Liderazgo además de cualquier encantamiento Hermético que tenga, siempre y cuando el portador no tenga Resistencia Mágica. Enriquecer un Inánime de Virtud no afecta a sus bonos por Forma y Material, sin embargo, su vis inherente no puede contribuir al encantamiento ya que fue utilizada previamente para Enriquecerlo. Un objeto imbuido hecho de un Inánime de Virtud Enriquecido solo se puede convertir en un talismán si lo Enriquece el propio magus. Como talismán, el Inánime de Virtud ignora la Resistencia Mágica del propietario, por lo que esta es la única forma que tiene un magus de conseguir dicha Virtud. Un Inánime de Virtud utilizado como un talismán no otorga Informidad a su creador."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e-hierbas",
+   "n": "Hierbas de Virtud",
+   "pags": "154-155",
+   "bloques": [
+    {
+     "h": "Hierbas de Virtud"
+    },
+    {
+     "p": "A continuación se presentan algunos ejemplos de Hierbas de Virtud, junto con los beneficios que ofrecen una vez Enriquecidas."
+    },
+    {
+     "c": "Centaura"
+    },
+    {
+     "p": "La Centaura de Virtud la utilizan las brujas para poder volar (como un Poder Mayor). Las hojas deben secarse a la luz de la luna y luego hay que dejarlas infusionar en un licor fuerte durante una estación. Pasado este tiempo, hay que ingerir el brebaje en grandes cantidades hasta que resulte complicado estar de pie (la intoxicación es una Condición Necesaria de este poder). Llegados a este punto, los que han bebido hasta estar borrachos (hasta 13 personas), pueden alzar el vuelo. Todos los que vuelan deben permanecer cerca y deben viajar en la misma dirección. Todos los participantes que han tomado la infusión de esta hierba pierden un nivel de Fatiga."
+    },
+    {
+     "p": "Si no se Enriquece, la Centaura de Virtud contiene 2 peones de vis Rego."
+    },
+    {
+     "p": "ReCo 30 (Base 15, +1 Concentración, +2 Grupo): Poder Mayor (30 niveles, -1 al coste de (Fatiga) Poder)"
+    },
+    {
+     "c": "Cincoenrama"
+    },
+    {
+     "p": "Esta preciosa flor amarilla de la familia de las rosáceas tiene cinco pétalos. La Cincoenrama de Virtud (quinquefolium en latín) contiene 1 peón de vis Mentem."
+    },
+    {
+     "p": "Se puede Enriquecer si se aplasta entre dos láminas finas de mica y luego se entierra en una caja de estaño durante una estación. Pasado este tiempo, el que se la coloque debajo de lengua se volverá muy elocuente y ganará la Virtud Alentador."
+    },
+    {
+     "c": "Hierba doncella"
+    },
+    {
+     "p": "La Hierba Doncella de Virtud, de un intenso azul, otorga la Bendición de Venus. El enamorado debe encontrar suficientes flores perfectas, entre aquellas pisoteadas por los ciervos en celo, para formar una guirnalda que ha de poner alrededor del cuello del ciervo dominante. Después de noventa días, la última flor que queda en la guirnalda se ha Enriquecido. La guirnalda también otorga la impetuosidad del amor juvenil, que no se inhibe a la hora de conseguir sus objetivos (es decir, el Defecto Temerario). Si no se Enriquece, la Hierba Doncella de Virtud contiene 1 peón de vis Mentem."
+    },
+    {
+     "c": "Hinojo"
+    },
+    {
+     "p": "El Hinojo de Virtud tiene un bulbo carnoso y tallos rectos y altos con flores que albergan semillas aromáticas. Contiene 2 peones de vis Vim. Para Enriquecerlo, se debe arrancar el hinojo en el día consagrado a San Miguel (o a cualquier otro espíritu poderoso de carácter bélico), después hay que envolverlo en lana de oveja y piel de serpiente y guardarlo en la vaina de una espada durante una estación. El tallo del hinojo se volverá duro como la madera y al esgrimirlo como una varita ahuyentará a los malos espíritus (se trata de un Poder Mayor). Cualquier criatura con un Poder Infernal de 25 o menos pierde 5 puntos de Poder, aunque con cada uno de estos ataques, el portador pierde un nivel de Fatiga. El portador debe permanecer Casto (como si tuviera el Defecto) o su poder se desvanecerá."
+    },
+    {
+     "p": "PeVi (Base 5, +1 Toque): Poder Mayor (10 niveles, +35 Penetración, -1 al coste de (Fatiga) Poder)"
+    },
+    {
+     "c": "Muérdago"
+    },
+    {
+     "p": "El Muérdago parasitario de Virtud otorga el poder de la profecía. Se debe cortar de un manzano cuyas hojas no hayan tocado el suelo. A continuación hay que poner el extremo cortado en contacto con la piel, sobre el pecho izquierdo, y dejarlo así tapado durante una estación. Si se ha Enriquecido con éxito, la hierba habrá enraizado en la carne del portador. El huésped de la planta adquiere la Habilidad Sobrenatural Adivinación y Augurio. El método de adivinación concedido es único del Muérdago de Virtud; el adivino consume las bayas y tiene visiones místicas que otorgan bonos ceremoniales: Sueños +2, Herbam +5 e Intenciones +1. La hierba se alimenta directamente de la sangre del corazón del portador, otorgándole el Defecto Constitución Frágil. Tras dos años, la planta se marchita y muere. Si no se Enriquece, el Muérdago contiene 2 peones de vis Intellego."
+    },
+    {
+     "c": "Poleo"
+    },
+    {
+     "p": "El poleo es una planta herbácea similar a la menta, con racimos de pequeñas flores de color púrpura. El Poleo de Virtud contiene 1 peón de vis Corpus. Esta hierba también se conoce como “Cura Todo” y el cuerpo celeste que domina el firmamento cuando se Enriquece determina la dolencia que cura: Marte protege contra la disentería; Venus contra la viruela; Mercurio contra los cálculos renales; Júpiter contra la fiebre; Saturno contra la epilepsia. La hierba se debe pintar meticulosamente con la más clara de las resinas de un pino golpeado por un rayo; cada semana, a lo largo de una estación, hay que añadir una nueva capa de resina. Con un simple roce de la hierba sobre el corazón o la frente, actúa como un Toque Curativo Mayor. Sin embargo, que el sanador tenga cuidado, ya que los demonios intentarán deshacer el trabajo que ha hecho con esta hierba (es decir, el Defecto Fantasía)."
+    },
+    {
+     "tabla": {
+      "t": "Bonos por Forma y Material de las Hierbas de Virtud",
+      "cab": [
+       "Hierba de Virtud",
+       "Bono"
+      ],
+      "filas": [
+       [
+        "Centaura",
+        "+3 volar"
+       ],
+       [
+        "Cincoenrama",
+        "+3 liderazgo, +1 Rego Mentem"
+       ],
+       [
+        "Hierba Doncella",
+        "+3 amor, +1 lealtad o afecto"
+       ],
+       [
+        "Hinojo",
+        "+5 repeler fantasmas, +5 repeler espíritus malignos, +2 sueños"
+       ],
+       [
+        "Muérdago",
+        "+7 adivinación"
+       ],
+       [
+        "Poleo",
+        "+3 curación"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "e-objetos",
+   "n": "Objetos de Virtud",
+   "pags": "155-157",
+   "bloques": [
+    {
+     "h": "Objetos de Virtud"
+    },
+    {
+     "p": "Las Virtudes de muchos Objetos de Virtud pueden venir inspiradas a partir de los Bonos por Forma y Materia, centrándose en los materiales más que en las formas. Cualquier objeto que contenga vis y que otorgue un bono por Forma y Material a un Arte determinada, puede ser Enriquecido para conferir una Maña con (Arte), sin embargo, los magi no suelen utilizar Objetos de Virtud, por su Penetración de cero y por la Informidad que causan."
+    },
+    {
+     "c": "Amatista"
+    },
+    {
+     "p": "Las Amatistas de Virtud contienen 1 peón de vis Mentem y, si se Enriquecen adecuadamente, confieren la Virtud Sobrenatural Menor Inmunidad Menor: borrachera (ver ArM5, página 80). Para obtener este beneficio, la piedra debe estar en contacto con la piel del bebedor, por lo que es habitual engarzarla y llevarla como un complemento de joyería. El ritual de Enriquecimiento implica la preparación de un brebaje sin alcohol a partir de la bebida fermentada más fuerte que haya. Una vez que el hechicero ha verificado que l a bebida es inocua (probablemente tras tener que beberla en grandes cantidades), se debe sumergir la piedra en ella durante un mes. El proceso de preparar la bebida, probarla y sumergir la piedra lleva alrededor de una estación."
+    },
+    {
+     "c": "Azabache"
+    },
+    {
+     "p": "Una piedra de Azabache de Virtud Enriquecido confiere la Virtud General Menor Maña con Sigilo (ArM5, página 82). El proceso de Enriquecimiento consiste en esconderlo durante una estación en un lugar donde la gente se reúna con frecuencia y cambiar el escondite una vez al mes. La Virtud se pierde si alguien que no sea el propietario ve el azabache. Antes de ser Enriquecido, el Azabache de Virtud contiene 1 peón de vis Perdo."
+    },
+    {
+     "c": "Bufonites"
+    },
+    {
+     "p": "Las Piedras de Sapo (o Bufonites) de Virtud son de color gris mate y contienen 2 peones de vis Intellego."
+    },
+    {
+     "p": "Cuando se Enriquecen tienen un Poder Menor para detectar venenos, con cuyo contacto se vuelven de color rosa o rojo mate."
+    },
+    {
+     "p": "Para Enriquecerlas hay que extirpar la piedra de la cabeza de un Sapo de Virtud vivo. Después debe permanecer en un paño rojo hasta que se engarza en un artículo de joyería o en una vasija o fuente. Todo este proceso lleva en torno a una estación."
+    },
+    {
+     "p": "InAq 15 (Base 3, +2 Solar, +1 Toque (Objetivo), +1 efecto constante): Poder Menor (15 niveles, -2 al coste de (Fatiga) Poder)"
+    },
+    {
+     "c": "Concha de almeja"
+    },
+    {
+     "p": "Si se Enriquece, la Concha de Almeja de Virtud otorga la Virtud General Menor Duro (ArM5, página 77)."
+    },
+    {
+     "p": "Para poder beneficiarse de este efecto, el propietario debe llevar encima la concha. El proceso de Enriquecimiento implica poner la concha bajo el torrente de una caudalosa cascada durante una estación. Si la concha sobrevive a los embates, resulta Enriquecida. Si no se Enriquece, contiene 1 peón de vis Terram."
+    },
+    {
+     "c": "Esmeralda"
+    },
+    {
+     "p": "Si se deja la Esmeralda de Virtud en el nido de una serpiente durante tres meses y al volver uno encuentra tanto a la joya como a la serpiente, entonces se habrá Enriquecido. A partir de ese momento, la Esmeralda de Virtud otorga al portador la Virtud Sobrenatural Menor Empatía Animal (ArM5, página 77), que únicamente puede aplicar a las serpientes. Antes de Enriquecerla, la gema contiene 2 peones de vis Animal."
+    },
+    {
+     "c": "Hematites"
+    },
+    {
+     "p": "Una Hematites de Virtud correctamente Enriquecida otorga a su portador la Virtud General Menor, Curación Rápida (ArM5, página 77), siempre y cuando esté en contacto con ella y guarde reposo en cama, evitando cualquier esfuerzo mental o físico. Para Enriquecerla hay que cubrir la piedra durante un mes con un barro recogido en alguna localidad conocida por sus poderes curativos; después, hay que lavarla repetidas veces con agua recolectada de un manantial cuyos poderes curativos hayan sido demostrados. Antes de Enriquecerla, la piedra contiene 1 peón de vis Creo. Todo el proceso llevado a cabo (encontrar el barro adecuado, recolectar el agua y enterrar y lavar la piedra) ocupa alrededor de una estación."
+    },
+    {
+     "c": "Ópalo"
+    },
+    {
+     "p": "El Ópalo de Virtud contiene 2 peones de vis Terram."
+    },
+    {
+     "p": "Si se Enriquece de la forma adecuada, otorga la Virtud Heroica Menor Viajero Infalible (ver Casas de Hermes:"
+    },
+    {
+     "p": "Castas, página 114), aunque también otorga un Defecto de Personalidad. El Defecto tiene que ser elegido por el narrador (aunque lo puede consultar con el jugador si lo considera apropiado) y debería estar relacionado con algo que irrite a los compañeros de viaje. Para Enriquecerlo hay que llevar el ópalo al punto más alto de los alrededores (donde el hechicero pueda ver claramente en todas direcciones) y dejarlo allí durante una estación."
+    },
+    {
+     "c": "Topacio"
+    },
+    {
+     "p": "Los Topacios de Virtud, una vez Enriquecidos, otorgan la Virtud General Menor Maña con Liderazgo (ArM5, página 82). Para Enriquecerlos hay que conseguir la piel, las plumas o los dientes de un animal que sea el líder de una manada o rebaño. Después, hay que atarlos a la piedra utilizando un alambre o hilo dorado y dejar el bulto en un lugar alto durante una estación."
+    },
+    {
+     "p": "Antes de Enriquecerlos, los Topacios de Virtud contienen 1 peón de vis Mentem."
+    },
+    {
+     "c": "Zafiro"
+    },
+    {
+     "p": "El Zafiro de Virtud contiene 1 peón de vis Intellego y puede ser Enriquecido para otorgar la Virtud General Menor Intuición (ArM5, página 80). Para poder efectuar y mantener el Enriquecimiento tiene que exponerse a la luz de las lunas llenas que haya durante una estación y mantenerse envuelto, el resto del tiempo, en un trozo de tela teñido de violeta. El portador tiene que mirar la gema para ganar la Intuición, por lo que normalmente se engarza en un anillo para mayor comodidad."
+    },
+    {
+     "h": "Formas Petrificadas"
+    },
+    {
+     "p": "Algunos denominan a estas piedras con formas extrañas lusus naturae (del latín, caprichos de la naturaleza) y dicen que se forman en el suelo por la fuerza creativa de la vis plastica. Otros dicen que las piedras con formas son el resultado de ciertas conjunciones astrales, que son las que abonan el suelo y las rocas con vis formativa. Luego están los que dicen que surgen por la condensación de los vapores liberados por la fermentación producida en las profundidades de la tierra. Y los hay que arguyen que no son más que antiguos errores de la creación."
+    },
+    {
+     "c": "Clach crubain"
+    },
+    {
+     "p": "Hay una de estas piedras que está doblada, como un cuerpo inmovilizado por los dolores de la artritis. Se la denomina Clach Crubain de Virtud y contiene 1 peón de vis Perdo. Cuando es Enriquecida, aquel que la lleva consigo obtiene la Virtud Sobrenatural Menor Inmunidad Menor: artritis (ver ArM5, página 80)."
+    },
+    {
+     "p": "El proceso de Enriquecimiento requiere la obtención de aceite puro, probablemente triturando aceitunas recién recogidas (siempre que no tengan ningún desperfecto) o aplastando nueces ricas en aceite. Alternativamente, se pueden utilizar aceites animales si son lo suficientemente especiales. Una vez conseguido, se debe untar el aceite por toda la piedra y dejarla secar a la luz del sol, siempre y cuando sea lo bastante intensa como para calentar la piedra. El proceso ha de repetirse tres veces, espaciado a lo largo de una estación."
+    },
+    {
+     "c": "Cornu ammonis"
+    },
+    {
+     "p": "Un Cuerno de Ammon o Cornu Ammonis de Virtud es una piedra enrollada que tiene la apariencia de un gusano petrificado y que contiene cristales o granos de color amarillo que parecen oro. La piedra contiene 2 peones de vis Intellego. Según Plinio, puede provocar visiones proféticas durante el sueño. Después de Enriquecerla adecuadamente, otorga el Defecto Sobrenatural Menor Visiones (ver ArM5, página 101) a cualquiera que duerma con ella debajo de la cabeza (como bajo una almohada o un poco de paja). Las visiones vienen como sueños."
+    },
+    {
+     "p": "Para Enriquecerla hay que consumir una mezcla de hongos o hierbas alucinógenas; mientras se está bajo sus efectos, el consumidor tiene la certeza de dónde se encuentra hibernando un animal (como por ejemplo un lirón). Para activar su poder, la piedra se debe dejar en la madriguera de dicho animal durante el invierno."
+    },
+    {
+     "c": "Glossopetrae"
+    },
+    {
+     "p": "La Lengua de Serpiente Pétrea o Glossopetrae de Virtud contiene 1 peón de vis Aquam y se puede Enriquecer para conseguir un antídoto para venenos líquidos; el personaje envenenado pierde un nivel de Fatiga en lugar de una herida. Para que surta efecto, se tiene que sumergir en el líquido del que se sospecha que es un veneno y dejar reposar durante al menos dos Diámetros. Para Enriquecerla hay que capturar una serpiente venenosa y extraerle el veneno. Después, hay que empapar la piedra con dicho veneno durante un mes y, a lo largo de otro mes, lavarla todas las noches en agua de lluvia fresca y clara, que ha de recogerse en un recipiente especial. La piedra debe conservarse en una piel de serpiente."
+    },
+    {
+     "p": "PeAq 20 (Base 10, +1 Toque, +1 Parte): Poder Menor (20 niveles, -1 al coste de (Fatiga) Poder)"
+    },
+    {
+     "c": "Ovum anguinum"
+    },
+    {
+     "p": "Un Huevo de Serpiente u Ovum Anguinum de Virtud es una piedra pálida, casi esférica, con unas pequeñas protuberancias en su superficie. Esta piedra confiere protección contra el veneno y la enfermedad a través de la Virtud General Menor, Características Mejoradas: +2 Vitalidad (ver ArM5, página 75). Alternativamente, una variación en el proceso de Enriquecimiento puede conferir una Comunicación Mejorada (+2) para ayudar al portador a ganar disputas legales y demás. Otra variante otorga la Virtud General Menor Duro: +3 al Aguante (ver ArM5, página 77). Antes de ser Enriquecida, la piedra contiene 2 peones de vis Creo."
+    },
+    {
+     "p": "El proceso de Enriquecimiento requiere que uno vaya a mediados de verano a un lugar donde se reúnan y se entrelacen las serpientes. Mientras los ofidios se retuercen, se crea una bola de espumarajos que se eleva en el aire. Si se consigue saltar y atraparla en un trapo antes de que caiga al suelo, y la piedra, embebida en la bola de espumarajos, se deja durante un mes en un río donde las serpientes no puedan nadar, se habrá completado el Enriquecimiento. Encontrar el lugar adecuado y llevar a cabo todo el proceso conlleva alrededor de una estación."
+    },
+    {
+     "c": "Panes de hadas"
+    },
+    {
+     "p": "Estas piedras denominadas Panes de Hadas de Virtud tienen la forma de panecillos redondos aplanados y contienen 1 peón de vis Muto cada uno. Si se guarda una de estas piedras Enriquecidas allí donde se almacena la leche, la mantiene fresca (Poder Menor). Para Enriquecerlas hay que visitar un aura Feérica o llevar a cabo una negociación con un hada menor, lo que conlleva aproximadamente una estación completa."
+    },
+    {
+     "p": "MuAq 15 (Base 2, +2 Solar, +2 Sala, +1 efecto constante): Poder Menor (15 niveles, -2 al coste de (Fatiga) Poder)"
+    },
+    {
+     "c": "Piedra de rayo"
+    },
+    {
+     "p": "Ciertas piedras puntiagudas llamadas Piedras de Rayo de Virtud caen del cielo como dardos durante las tormentas más violentas. Estas piedras contienen 1 peón de vis Auram. Si se Enriquecen, la persona que las porta consigue una Protección contra Demonios del Aire (Poder Mayor), manteniendo alejadas a las criaturas de este tipo de Poder 10 o menos. Para que la piedra funcione, el portador debe llevarla en la mano (Condición Necesaria)."
+    },
+    {
+     "p": "El proceso de Enriquecimiento consiste en atarla a una rama en lo alto de un árbol que haya sido golpeado por un rayo y dejarla allí durante tres tormentas. Al menos debe estar tres meses, aunque si las tormentas son poco frecuentes, tendrá que estar más tiempo."
+    },
+    {
+     "p": "ReAu 20 (Base 4, +1 Toque, +2 Solar, +1 efecto constante): Poder Mayor (20 niveles, +20 Penetración, -2 al coste de (Fatiga) Poder)"
+    },
+    {
+     "n": "VI N. del T.: Hablamos de equinodermos fósiles."
+    },
+    {
+     "tabla": {
+      "t": "Bonos por Forma y Material de los Objetos de Virtud",
+      "cab": [
+       "Objeto de Virtud",
+       "Bono"
+      ],
+      "filas": [
+       [
+        "Bufonites",
+        "+3 detectar veneno"
+       ],
+       [
+        "Clach Crubain",
+        "+2 artritis"
+       ],
+       [
+        "Cornu Ammonis",
+        "+3 afectar visiones y sueños"
+       ],
+       [
+        "Glossopetrae",
+        "+5 resistir veneno de serpientes"
+       ],
+       [
+        "Ovum Anguinum",
+        "+2 contra infecciones y veneno, +2 argumentos legales, +2 resistir lesiones"
+       ],
+       [
+        "Panes de Hadas",
+        "+4 mantener la leche fresca"
+       ],
+       [
+        "Piedra de Rayo",
+        "+3 rayos, +2 Auram, +4 protección contra demonios"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "e-arboles",
+   "n": "Árboles, objetos con consciencia y el kelpie",
+   "pags": "157-163",
+   "bloques": [
+    {
+     "h": "Árboles con Consciencia"
+    },
+    {
+     "p": "Tal y como se habló en la Sección 2: Auras Mágicas, todo aquello dentro de un aura Mágica es un ejemplar superior de su género. Aunque todas las plantas y árboles mundanos están vivos, aquellos que crecen dentro de las auras Mágicas parecen estarlo más. Tal y como se indica en la descripción del hechizo El Despertar de los Árboles (MuHe(Me) 25, ver ArM5, página 209), la mayoría de los árboles en auras Mágicas tienen consciencia (se percatan de su entorno y tienen una capacidad de movimiento limitado). Cuanto más fuerte es el aura, los árboles están más alerta y son más activos. En un aura de nivel 6 o más, los árboles están completamente “despiertos” y pueden ver y escuchar tal y como lo hacen los humanos."
+    },
+    {
+     "p": "Los árboles con consciencia no tienen puntuación de Poder y no son particularmente propensos a contener vis. Además, tienen Astucia en lugar de Inteligencia. Si se transplanta un árbol mundano a un aura Mágica lo suficientemente poderosa, acabará Transformándose con el tiempo. Por otro lado, los árboles con consciencia se aletargan cuando disminuye el aura Mágica de su entorno."
+    },
+    {
+     "p": "La personalidad de los árboles varía en función de su especie. Los robles son estables y majestuosos, mientras que los árboles más flexibles, como el sauce o el abedul, son más nerviosos y volubles. Los árboles con consciencia pueden hablar entre sí mediante el susurro de sus hojas, lanzando las noticias al viento."
+    },
+    {
+     "c": "Árboles Animados"
+    },
+    {
+     "p": "Algunos hechizos o efectos mágicos pueden hacer que un árbol alcance una mayor consciencia y se mueva como un animal (aunque sea lentamente)."
+    },
+    {
+     "p": "Los hechizos Herméticos como El Gigante de Madera (ReHe 25) o Convocar el Concilio de los Bosques (Re(In)He 45) tienen estos efectos, así como los poderes no Herméticos de muchos espíritus de la naturaleza (generalmente a través del poder Moldeador de Herbam; ver Sección 4: Personajes Mágicos, Poderes Mágicos Habituales). Los árboles también pueden resultar animados con el poder de Manifestación de los espíritus (ver Sección 6: Espíritus Mágicos, Poderes de los Espíritus) para así habitarlo. Los árboles animados por hechizos o efectos no tienen puntuación de Poder, sin embargo, los animados por el poder de Manifestación, ganan temporalmente un Poder igual al coste de activación del poder."
+    },
+    {
+     "c": "Árboles de Virtud"
+    },
+    {
+     "p": "Los Árboles de Virtud suelen tener consciencia, aunque no tienen puntuación de Poder. Suelen ser más propensos a estar atendidos por Espíritus Etéreos (ver Sección 6: Espíritus Mágicos, Florae y Fauni) que el resto de árboles."
+    },
+    {
+     "p": "El Arte de la vis de los Árboles de Virtud está relacionada con los poderes mágicos inherentes del árbol y la cantidad suele variar entre 1 y 3 peones. Al igual que las hierbas, los Árboles de Virtud se pueden Enriquecer para manufacturar amuletos u objetos mágicos que otorguen Virtudes. A diferencia de las hierbas, solo se necesita una pequeña porción del árbol para hacer estos amuletos: la parte en la que se concentra todo su poder inherente. Al Enriquecer o al recolectar la vis del árbol, se agotan todos sus poderes mágicos."
+    },
+    {
+     "p": "A veces, los Árboles de Virtud pueden recuperar este poder con el tiempo; si no lo hacen, dejan de ser mágicos permanentemente (la decisión de si un Árbol de Virtud tiene la capacidad de renovarse o no, debe tomarla el narrador, siempre en base a las necesidades de la saga)."
+    },
+    {
+     "p": "Los árboles que producen vis son distintos de los Árboles de Virtud, ya que no manifiestan sus propiedades mágicas con la intensidad necesaria como para poder ser Enriquecidos. Estos árboles pueden producir vis de las mismas Artes que los Árboles de Virtud de la misma especie, o producir simplemente vis Herbam. Estos árboles suelen (aunque no siempre) reponer la vis después de su recolección, por lo que normalmente acaban siendo fuentes de vis para las alianzas."
+    },
+    {
+     "c": "Avellano"
+    },
+    {
+     "p": "El Avellano de Virtud tiene una rama flexible con forma de horquilla que es perfectamente simétrica. Un hechicero puede Enriquecer esta rama, convirtiéndola en una varita que otorga la Virtud Zahorí (ver ArM5, página 110). Para ello, la rama se debe tallar con la forma de una varita bifurcada y después hay que enterrarla y desenterrarla siete veces, cada vez en un lugar místico distinto (como una encrucijada, al lado de un antiguo megalito, un manantial con poderes curativos, etc.). La varita debe permanecer enterrada en cada sitio al menos siete días. Antes de ser Enriquecida, la rama simétrica contiene 1 peón de vis Intellego."
+    },
+    {
+     "caja": "Opción: Habilidad de Pelea para Árboles Animados",
+     "p": [
+      "Para simplificar, los grupos de juego pueden asignar una puntuación de Pelea de 3 (con la especialización de “rama”) a todos los árboles animados. Una alternativa más compleja es asignar diferentes puntuaciones de Pelea a cada árbol y recalcular sus estadísticas de combate en consecuencia.",
+      "Utilizando esta regla, los árboles animados por hechizos tienen una Habilidad de Pelea igual a la Precisión del lanzador; aquellos animados por espíritus (utilizando el poder de Manifestación) tienen la misma puntuación de Pelea que el espíritu y utilizan la Destreza y Características mentales del espíritu (aunque la Fuerza, Vitalidad y Rapidez serán las del árbol)."
+     ]
+    },
+    {
+     "caja": "Ideas para Relatos: La Guerra de los Árboles",
+     "p": [
+      "A medida que la alianza recolecta demasiada vis de un bosque mágico, los árboles y espíritus del bosque perciben un ligero debilitamiento del aura local y empiezan a oponerse a las actividades de los magi. Los árboles empiezan a despertar y comienzan a dificultar el paso de los viajeros de diversas formas: descendiendo sus ramas para bloquear los caminos, enraizándose en aquellos lugares donde puedan tropezar con ellas, etc. Si los magi escalan el conflicto utilizando hachas o fuego, los Florae o los genii loci que protegen el bosque animarán a los árboles para defenderse."
+     ]
+    },
+    {
+     "caja": "Guía para Personajes: Árbol Animado (la ficha está en el Bestiario)",
+     "p": [
+      "Estas son las estadísticas que hay que utilizar para los árboles afectados por hechizos como El Gigante de Madera (ReHe 25) o Convocar el Concilio de los Bosques (Re(In)He 45), o aquellos animados por espíritus. Generalmente, los árboles animados no tienen puntuación de Poder.",
+      "Los árboles animados pueden mover sus ramas y raíces, también podrán desenraizarse y desplazarse si la descripción del hechizo así lo dice. Con relación a esto, trata el poder Manifestación como si fuera equivalente al hechizo El Árbol Errante (ver ArM5, página 212)."
+     ]
+    },
+    {
+     "caja": "Guía para Personajes: Raíz de Mandrágora de Virtud (la ficha está en el Bestiario)",
+     "p": [
+      "La Mandrágora de Virtud se puede encontrar bajo los árboles de los ahorcados (siempre que el árbol esté dentro de un aura Mágica, o al menos, fuera del Dominio). Cuando se ahorca un hombre, libera su semen y se derrama sobre la tierra. En ocasiones, de esa semilla brota la Mandrágora de Virtud.",
+      "Los brujos pueden Enriquecer la raíz de la mandrágora para convertirla así en un Inánime de Virtud. Esto implica enterrarla bajo un montón de estiércol de caballo durante una estación, desenterrándola frecuentemente para alimentarla con sangre, leche y miel. Tras este proceso, la raíz resulta medio animada y es capaz de arrastrarse lentamente (unos treinta centímetros por minuto). Sus espasmos y sus movimientos retorcidos se pueden interpretar para predecir el futuro. Trata esto como la Virtud Premoniciones (la raíz Enriquecida otorga la Habilidad Premoniciones a 3). La raíz de mandrágora Enriquecida se debe alimentar con sangre para poder utilizar este poder (se trata de una Condición Necesaria), aunque la sangre no tiene por qué ser humana.",
+      "La mandrágora tiene muchos otros usos. Se puede utilizar para destilar un potente afrodisiaco y ofrece cura para muchas dolencias físicas. Algunos brujos conocen el secreto para poder convertir la raíz de mandrágora en un tipo de homúnculo, que lo utilizan como los magi Herméticos utilizan los familiares. Aunque este conocimiento es muy obscuro, no es del todo desconocido dentro de la Orden. Conseguir el proceso mágico correcto podría requerir de un relato o, si el narrador lo prefiere, podría permitir que los magi vincularan las raíces de mandrágora como si fueran animales. Al final de proceso de vinculación, la raíz de mandrágora tiene la apariencia de un hombrecillo de unos quince centímetros de alto. Algunos hechiceros incluso les proporcionan a sus mandrágoras pequeñas prendas de ropa.",
+      "La raíz de mandrágora grita cuando se la desentierra; su grito es mortal para todos aquellos que lo escuchan. Los brujos suelen utilizar el siguiente truco para desenterrarlas: primero atan el tallo de la mandrágora al cuello de un perro hambriento. Cuando el perro se duerme, colocan un pedazo de carne más allá del recorrido de la cuerda y se marchan rápidamente, de forma que cuando el animal se despierta y se abalanza sobre la carne, del tirón, desentierra la mandrágora. Los hechiceros más versados, incluyendo a la mayoría de los magi Herméticos, utilizan servidores sordos para recolectar las raíces de mandrágora. Los magi, por supuesto, pueden utilizar hechizos para causar sorderas temporales.",
+      "Una raíz de mandrágora Enriquecida (aunque no aquellas que se han vinculado como homúnculos) no demostrará lealtad alguna y tratará de causar todo tipo de daños cuando le sea posible."
+     ]
+    },
+    {
+     "caja": "Ideas para Relatos: El Grito de la Mandrágora",
+     "p": [
+      "Hay un árbol de los ahorcados cerca de la alianza, en una encrucijada que se encuentra en un aura Mágica débil. De vez en cuando, se pueden encontrar Mandrágoras de Virtud creciendo a su sombra. El médico de la corte de un noble enfermo ha recogido la mandrágora para curar a su señor, pero desgraciadamente, el curioso hijo del noble siguió a escondidas al médico y se quedó observándole muy cerca; como resultado, acabó muerto por el grito de la mandrágora. Quizás se les pida a los personajes que investiguen la desaparición del muchacho, o tal vez sea el médico el que acuda a ellos en busca de ayuda."
+     ]
+    },
+    {
+     "c": "Endrino"
+    },
+    {
+     "p": "El endrino florece a finales de invierno o principios de primavera, incluso antes de que broten las hojas."
+    },
+    {
+     "p": "Bajo la luna nueva, mientras el árbol está en flor, un hechicero con los conocimientos adecuados puede Enriquecer las espinas del Endrino de Virtud. El brujo debe encontrar las 13 espinas más largas y puntiagudas del árbol. Después, cuando todavía están en el árbol, tiene que ungirlas con una gota de sangre humana (se suele pinchar el dedo, el suyo o el de un ayudante, con cada una de las espinas) en varias noches distintas y bajo diferentes fases lunares, mientras recita los conjuros adecuados."
+    },
+    {
+     "p": "Una vez hecho esto, las espinas se pueden utilizar para infligir maldiciones, pero con dos limitaciones."
+    },
+    {
+     "p": "En primer lugar, el portador de la espina solo puede maldecir a una víctima de la que tenga una Conexión Arcana: para ello debe modelar una figura de cera del objetivo y perforarla con la espina Enriquecida. En segundo lugar, cada una de las 13 espinas solo se puede utilizar una vez (estas dos limitaciones constituyen una Restricción). Ten en cuenta que el poder de Maleficio que otorga el Endrino de Virtud está alineado con el Reino Mágico, no con el Infernal."
+    },
+    {
+     "p": "Si no se Enriquece, se pueden recolectar 2 peones de vis Perdo del Endrino de Virtud."
+    },
+    {
+     "c": "Roble"
+    },
+    {
+     "p": "El roble está relacionado con las tormentas y los rayos. La madera del duramen de un Roble de Virtud se puede tallar y Enriquecer para crear un objeto que otorgue la Virtud Inmunidad Menor al rayo. El proceso de Enriquecimiento consiste en curar la madera mientras se expone al incienso y al humo producido por la quema de hierbas durante una estación. Al menos una vez durante este proceso, la madera debe exponerse en el exterior para que la ilumine la luz parpadeante de un relámpago. El objeto final Enriquecido se puede tallar con cualquier forma o tamaño (limitado únicamente por el tamaño del árbol original). Si el objeto final se puede llevar encima, otorga la Inmunidad Menor a su poseedor. Si se utiliza como parte de la estructura de un barco o de otra construcción semejante, otorga la Inmunidad a todo el conjunto."
+    },
+    {
+     "p": "Antes del Enriquecimiento, el duramen de un Roble de Virtud contiene 2 peones de vis Auram."
+    },
+    {
+     "c": "Serbal"
+    },
+    {
+     "p": "Los hechiceros pueden hacer amuletos de protección a partir de un Serbal de Virtud. Las bayas rojas de los serbales están marcadas con una estrella de cinco puntas; para poder Enriquecerlas correctamente hay que elegir solo aquellas que tengan una estrella perfecta. Después, el hechicero tiene que aplastar algunas de estas bayas junto con ciertas hierbas (como albahaca y ruda, entre otras) y agua de lluvia pura, en este preparado hay que dejar en infusión dos ramitas del mismo árbol del que procedieron las bayas. Desde el día en que cambia una estación (sea solsticio o equinoccio) hasta el siguiente (es decir, durante toda una estación), hay que añadir cada día más bayas frescas (solo aquellas con estrellas perfectas) y hierbas. Una vez terminado este proceso, hay que atar con hilo rojo las dos ramitas teñidas de bermellón para formar una cruz de brazos iguales."
+    },
+    {
+     "p": "El amuleto terminado otorga la Virtud Poder Menor (ver Sección 4: Personajes Mágicos, Virtudes Nuevas y Modificadas). Su efecto es idéntico a la protección Hermética de Rego Vim (ver ArM5, página 240) de Nivel 10 y Penetración 10, con Objetivo: Individuo en lugar de Círculo, que protege a su portador contra las criaturas de un Reino sobrenatural (Mágico, Infernal o Feérico, pero no Divino; el hechicero tiene que elegir el Reino al terminar el amuleto). El amuleto pierde sus poderes después de siete años."
+    },
+    {
+     "h": "Objetos con Consciencia"
+    },
+    {
+     "p": "En ocasiones, los objetos mágicos pueden llegar a convertirse en Inánimes Mágicos, ya sea por un accidente de laboratorio o por resultar expuestos al Reino Mágico. A continuación encontrarás un ejemplo de un objeto encantado cuya consciencia ha sido despertada por la magia."
+    },
+    {
+     "caja": "Amiculum, la capa mágica (la ficha está en el Bestiario)",
+     "p": [
+      "Amiculum fue encantado como un talismán por su amo, un magus Hermético conocido por su interés en la caballería y el amor cortés. Cuando entró en Crepúsculo, su talismán fue con él y regresó de dicha experiencia siendo un ser mágico independiente. Debido a esta conexión, puede afectar a su amo con sus poderes como si fuera a sí mismo, sin necesidad de Penetrar su Parma Magica. Como capa, su máxima preocupación es permanecer limpia e impoluta y proteger a su amo del peligro. Aunque entiende perfectamente el latín de su amo y podría hablar con él, prefiere permanecer en silencio por vergüenza. Del mismo modo, sabe mantenerse en su lugar y no le gusta demostrar sus habilidades para moverse y trasladar objetos."
+     ]
+    },
+    {
+     "h": "Kelpie"
+    },
+    {
+     "p": "Los kelpies son criaturas mágicas carnívoras que viven en el fondo de profundos lagos de agua dulce."
+    },
+    {
+     "p": "En su forma natural se muestran como una masa retorcida de tentáculos negros y aceitosos, con afilados picos córneos capaces de perforar las armaduras más gruesas; sin embargo, los kelpies también poseen la curiosa habilidad de transformarse en lustrosos caballos negros. En esta forma, este semental exuda un magnetismo almizcleño que le permite hacerse amigo de otros caballos; una vez engañados, los lleva a la orilla del lago donde son devorados con rapacidad. Otra técnica favorita de caza de los kelpies que viven cerca de los caminos es buscar viajeros cansados, a los cuales atrae para que monten a caballo. Una vez que el viajero se ha montado, el kelpie se lanza de cabeza al lago, ahogando y devorando al jinete."
+    },
+    {
+     "p": "Se puede domesticar y entrenar a un kelpie para que sirva como una temible montura (o incluso como una bestia de carga) y algunos magi así lo han hecho. Un kelpie sirviendo como montura tiene su propia Resistencia Mágica, no se cansa fácilmente, es muy rápido y tiene una apariencia majestuosa, sin llegar a parecer descaradamente mágico (al menos en su forma de semental)."
+    },
+    {
+     "p": "Un kelpie entrenado entiende órdenes verbales sencillas, incluso cuando cambia de forma, y también puede ser cabalgado en su forma de semental, utilizando la Habilidad Montar. Los Kelpies son Inánimes Mágicos, por lo que deben descansar en auras Mágicas (normalmente en lagos o manantiales) para poder recuperar su Reserva de Poder."
+    },
+    {
+     "p": "El kelpie aquí descrito es una criatura mágica asociada con los lagos profundos. Sin embargo, pueden existir criaturas feéricas parecidas."
+    },
+    {
+     "caja": "Ideas para Relatos: Domesticar un Kelpie",
+     "p": [
+      "Uno de los jefes de un clan de las Highlands escocesas se presenta en la alianza con el deseo de encargar la creación de una brida mágica que le permita capturar y domesticar a un kelpie del lugar (esto se podría lograr con un efecto de ReAn). El jefe tiene la intención de utilizar al kelpie para transportar grandes piedras al lugar donde quiere construir su nueva fortaleza. La rápida construcción de la fortaleza, con la ayuda del kelpie, podría inclinar la balanza hacia el lado de uno de los clanes de las Highlands (hay que tener en cuenta que la ayuda prestada al jefe del clan podría tipificarse como una posible relación con mundanos y por tanto podría considerarse una violación del Código Periférico)."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e-elem",
+   "n": "Elementales",
+   "pags": "163-167",
+   "bloques": [
+    {
+     "h": "Elementales"
+    },
+    {
+     "p": "Los elementales son criaturas mágicas constituidas por materia elemental muy pura. No están vivos realmente, por lo que no pueden crecer ni reproducirse."
+    },
+    {
+     "p": "En lugar de ello, se generan a partir de materia pura a consecuencia de algún estímulo mágico, como puede ser un aura Mágica. Los elementales no pueden surgir a partir de materia orgánica, esté viva o no, ni a partir de materia que no se encuentre en su estado puro, por haber sido trasladada, cortada o manipulada de algún modo por un ser vivo."
+    },
+    {
+     "p": "El proceso de formación de un elemental se denomina rarefacción. Este proceso hace que los átomos de la materia adquieran pseudo vida propia, liberándose de los átomos de otros elementos y conformándose a sí mismos como un elemental. Por lo general, solo se forma un elemental, cuyo tamaño máximo viene determinado por la cantidad de materia presente. Los magi de la Orden conocen hechizos que pueden catalizar este proceso, aunque el uso negligente de la magia elemental también puede crear elementales por accidente (ver más abajo para saber más). Además, la materia pura elemental con una Puntuación de Informidad de 5, puede rarefacerse espontáneamente generando un elemental; por ejemplo, un lago natural dentro de un aura Mágica de 6 podría generar un elemental de agua al cabo de 75 años. Sin embargo, no toda la materia Informe desarrolla elementales, de hecho, ni siquiera aquellos que han estudiado este proceso llegan a comprenderlo del todo."
+    },
+    {
+     "p": "Una vez rarefacido, el elemental existe hasta que es destruido; los elementales no envejecen, no tienen necesidades fisiológicas y no sufren enfermedades. Se mueven por impulsos, que los llevan a tomar determinadas acciones en función de su naturaleza; en ningún caso tienen capacidad de pensamiento en sentido estricto."
+    },
+    {
+     "c": "Magia y Elementales"
+    },
+    {
+     "p": "Los magi expertos en magia elemental suelen crear y atar elementales para que los obedezcan, aunque la consciencia primitiva de estos seres, junto con la dificultad de obtener las materias primas adecuadas y la vis requerida, hace que el resto de magi ni siquiera se moleste en intentarlo. Hay hechizos rituales de Creo que pueden generar elementales, y estos se pueden controlar con magia de Rego. En el recuadro “Nuevos Hechizos Elementales y Guías para Hechizos” se facilitan nuevas guías para conseguir estos efectos. Además, las guías normales de Rego también pueden crear protecciones (o prisiones) para elementales, siempre con hechizos que afecten a criaturas del Reino Mágico; los hechizos de Perdo Vim también pueden destruir el Poder Mágico que anima sus cuerpos."
+    },
+    {
+     "p": "Si se lanzan sobre una materia lo suficientemente pura y con cierta Informidad (como la que se puede encontrar dentro de las auras Mágicas), los hechizos que utilizan Formas elementales pueden rarefacer un elemental de forma accidental. Potencialmente, los elementales pueden generarse como consecuencia de una pifia al lanzar un hechizo o como resultado de una actividad de laboratorio pifiada al manipular Formas elementales en un aura Mágica. Del mismo modo, la magia utilizada para purificar un elemento puede tener un efecto parecido; más de un magus Flambeau ha intentado que sus llamas sean más ardientes, rarefaciendo accidentalmente un elemental de fuego."
+    },
+    {
+     "c": "Diseñar Elementales"
+    },
+    {
+     "p": "Los elementales son seres simples y sus estadísticas de juego son igualmente sencillas. El método que se muestra a continuación está dirigido principalmente a la creación de elementales tal y como se describen en esta sección (entidades sin consciencia que se rarefacen a partir de materia elemental pura bajo la influencia de la magia). Sin embargo, se pueden aplicar los principios generales como punto de partida para crear un elemental como personaje mágico. Si este es tu caso, sigue el procedimiento que se detalla en la Sección 4: Personajes Mágicos, Inánimes Mágicos, y utiliza los detalles que aparecen a continuación como guía. Como alternativa, las guías para personajes que aparecen en esta sección se pueden modificar fácilmente para elementales de otros tamaños (mayores o menores) con unos pocos cambios."
+    },
+    {
+     "p": "Virtudes Heredadas: Inánime Mágico, Sabiduría de (Tipo de Terreno)."
+    },
+    {
+     "p": "Defectos Heredados: Déficit de Atención, Olvidadizo, Simplón."
+    },
+    {
+     "caja": "Nuevos Hechizos Elementales y Guías para Hechizos",
+     "p": [
+      "Creo (forma elemental)",
+      "Nivel 25: Crea un elemental a partir de una cantidad base de materia elemental (Ritual)",
+      "Muto (forma elemental)",
+      "General: Convierte parte del cuerpo de un elemental en otro tipo de estado material del mismo elemento (suelo en polvo, viento en humo, etc.), reduciendo la reserva de Poder del elemental en tantos puntos como el nivel de este hechizo +10. Si el elemental no resulta destruido por este efecto, al finalizar la duración del hechizo podrá recuperar su Poder reabsorbiendo la materia.",
+      "Perdo (forma elemental)",
+      "General: Destruye suficiente materia como para reducir la Puntuación de Poder de un elemental en tantos puntos como el nivel de este hechizo +10.",
+      "Rego (forma elemental)",
+      "Nivel 5: Controla por completo a un elemental.",
+      "Nuevos hechizos elementales",
+      "Rarefacer el agua cruda",
+      "CrAq 30 · A: Toque, D: Momentáneo, O: Individuo, Ritual",
+      "Este hechizo ritual rareface una cantidad base de agua (hasta un manantial de 5 metros de diámetro y 2 metros de profundidad) para crear un elemental de agua. En su tamaño máximo, el elemental tiene Poder 15 y Tamaño 0, aunque los cuerpos de agua más pequeños generarán elementales también de menor tamaño. La guía para personajes que aparece más adelante describe los elementales tipo que puede crear este hechizo. Para elementales más grandes (y por tanto más poderosos), este hechizo tiene que inventarse con un modificador al Tamaño para el Objetivo (cada uno de estos modificadores otorga un +3 al Tamaño). Puesto que el Tamaño determina el Poder (ver más adelante), una magnitud de Tamaño adicional otorga Poder 20 (Tamaño +3) a un elemental, dos magnitudes Poder 25 (Tamaño +6), etc. Este hechizo no tiene que Penetrar el Poder del elemental, ya que hasta la finalización del hechizo el elemental no existe.",
+      "(Base 25, +1 Toque)",
+      "Doblegar al fuego vivo",
+      "ReIg 20 · A: Voz, D: Concentración, O: Individuo",
+      "Este hechizo le permite al lanzador controlar las acciones de un elemental de fuego de hasta Tamaño 0, si el Total de Penetración supera el Poder Mágico del elemental. Para elementales más grandes hay que utilizar versiones del hechizo con modificadores al Tamaño para el Objetivo. Si un elemental ya está bajo algún tipo de control sobrenatural, el último hechizo o poder utilizado es el que lo gobierna.",
+      "(Base 5, +2 Voz, +1 Concentración)"
+     ]
+    },
+    {
+     "c": "Concepto"
+    },
+    {
+     "p": "Un elemental es un Inánime Mágico más que una criatura; es un agregado de materia elemental pura animada por la magia. La cantidad de materia elemental que forma al elemental determina su Tamaño y el tipo de materia elemental determina sus Características. La Sequedad está relacionada con la Destreza y la Rapidez, el Frío con la Fuerza y la Vitalidad, la Humedad con la Astucia y la Percepción, el Calor con la Presencia y la Comunicación."
+    },
+    {
+     "p": "Por lo tanto, los elementales de Tierra, que son secos y fríos, son los más sólidos de los elementales, mientras que los elementales del aire son los más efímeros, siendo principalmente húmedos y cálidos. Los elementales son seres sin consciencia; su capacidad para llevar a cabo sus necesidades e impulsos básicos está en función de su puntuación en Astucia. La Comunicación de un elemental representa su disposición para transmitir la información que ha recopilado, a pesar de que sigue siendo necesaria la magia para poder entenderlo (utilizando hechizos como Los Susurros de las Llamas, InIg 35 y La Voz del Lago, InAq 25). Los elementales cálidos hablarán sin parar de todo lo que perciben, mientras que los elementales fríos se mostrarán taciturnos y silenciosos. Los elementales no tienen sentidos como los de los seres vivos, pero pueden detectar las perturbaciones de su propio elemento. Por lo tanto, un elemental de fuego puede percibir el calor de los seres vivos y un elemental de agua puede sentir el líquido que contienen, al igual que un elemental de tierra puede captar las vibraciones de sus pasos. Un elemental de aire, el más perceptivo de todos, detecta los remolinos de aire que se generan cada vez que una criatura se mueve e interpreta los sonidos con exactitud."
+    },
+    {
+     "p": "Al igual que otros personajes, los elementales tienen 7 puntos para gastar en sus Características; sin embargo, por lo general tienen una gran cantidad de Cualidades Mágicas que afectan a las puntuaciones de sus Características. La mayoría de los elementales tiene una Característica muy elevada, otra que es medianamente alta, otra moderadamente baja y, por último, una excepcionalmente baja. Las puntuaciones de estas Características están relacionadas con el Poder; los valores típicos para las ocho Características se han tabulado entre diferentes rangos de puntuaciones de Poder. Las puntuaciones positivas se adquieren con Cualidades Mágicas, que se corresponden exactamente con las Inferioridades Mágicas para las puntuaciones negativas, por lo que el coste neto es cero."
+    },
+    {
+     "p": "Las puntuaciones se pueden asignar a las Características según se quiera, salvo porque cada tipo de elemental tiene algunas Características que no pueden ser negativas:"
+    },
+    {
+     "tabla": {
+      "t": "Elemento y Característica no negativa",
+      "cab": [
+       "Elemento",
+       "Característica no negativa"
+      ],
+      "filas": [
+       [
+        "Tierra",
+        "Fue, Vit, Des, Rap"
+       ],
+       [
+        "Agua",
+        "Fue, Vit, Ast, Per"
+       ],
+       [
+        "Aire",
+        "Ast, Per, Pre, Com"
+       ],
+       [
+        "Fuego",
+        "Pre, Com, Des, Rap"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Después de determinar las Características, realiza el ajuste habitual por Tamaño, restándolo a la Rapidez y sumándolo dos veces a la Fuerza."
+    },
+    {
+     "p": "Todos los elementales tienen una comprensión intuitiva del entorno que les engendró, recogida por la Virtud Sabiduría de (Tipo de Terreno). Puesto que no están vivos, ni tienen una consciencia verdadera, también poseen los Defectos Déficit de Atención, Olvidadizo y Simplón."
+    },
+    {
+     "caja": "Una Digresión Acerca de la Física",
+     "p": [
+      "El universo está compuesto de partículas elementales llamadas átomos (de atomas, que significa “indivisible”). Hay cuatro variedades de átomos y cada una de ellas posee dos cualidades que rigen su naturaleza: la tierra es fría y seca; el agua es fría y húmeda; el aire es cálido y húmedo; y el fuego es cálido y seco. Los corpúsculos de los átomos son los bloques básicos que constituyen toda la materia y tienen tamaño, forma y color. Los corpúsculos de la tierra son cubos, los del agua son icosaedros (como los dados de 20 caras), los corpúsculos del aire son octaedros (como los dados de 8 caras) y los del fuego son tetraedros (como los dados de 4 caras). El tamaño de los corpúsculos determina el tipo de materia que conforma. Los pequeños corpúsculos tetraédricos forman el delgado fuego azul que le da al cielo su color; mientras que las grandes llamaradas humeantes se conforman con los corpúsculos de fuego más grandes. El aire claro y puro se forma a partir de pequeños octaedros; mientras que la niebla se constituye a partir de octaedros más grandes y densos. El aceite recibe su viscosidad de sus grandes corpúsculos de agua; sin embargo, los átomos más pequeños forman los líquidos volátiles como el licor del vino. Las rocas están hechas a partir de corpúsculos grandes y pesados; mientras que la arena está constituida de cubos más pequeños.",
+      "La cualidad húmeda hace que la materia se adapte a su ambiente, mientras que la sequedad la permite definir su propia forma y contornos. Como consecuencia de ello, las cosas húmedas tienden a ser volátiles y expansivas, ya que pueden llenar el espacio de su entorno, mientras que las cosas secas son inamovibles y estructuradas. El calor hace que la materia se separe y busque a los de su misma clase, mientras que el frío promueve la mezcla de la materia y la coagulación. El mundo está formado de cuatro regiones de materia elemental, con los elementos secos formando la capa más interna de la tierra y la capa más externa del fuego. Los dos elementos fríos se hunden en el centro de la tierra, mientras que los dos más calientes buscan separarse y elevarse, conformando el orden final: desde el centro, la tierra, el agua, el aire y el fuego. Más allá de la región del fuego está la Esfera Lunar, que separa el reino material del celestial."
+     ]
+    },
+    {
+     "c": "Estación y habilidades"
+    },
+    {
+     "p": "Los elementales son casi siempre personajes de Primavera, ingenuos en un mundo donde acaban de nacer. Todos los elementales tienen Pelea y Atletismo (o Nadar, en el caso de los elementales de agua) y deben comprar una puntuación igual a la magnitud de su Poder con sus puntos de experiencia iniciales. Si el elemental no tiene los suficientes puntos de experiencia para alcanzar dicha puntuación en estas Habilidades, el personaje tiene que adquirir tantas veces como sea necesaria la Cualidad Mágica Menor, Habilidades Mejoradas. Aunque hay pocas Habilidades adecuadas para los elementales, suelen tener también puntuaciones en Atención, Cazar, Conocimiento de (Área) y Penetración."
+    },
+    {
+     "c": "Poder y cualidades"
+    },
+    {
+     "p": "El Poder de un elemental viene determinado únicamente por el tamaño de la concreción de la materia elemental pura de la que se forma. Uno formado a partir de una montaña tendrá una puntuación de Poder inmensa, mientras que otro que provenga de una llama será extremadamente débil. Un elemental con Poder 1 no es más que un puñado de átomos de Tamaño -18: la llama de una vela, una gota de agua, una bocanada de aire o un canto. Cada magnitud que aumenta el Poder (como si fuera un hechizo, hasta el nivel 5 las magnitudes aumentan de uno en uno) aumenta tres al Tamaño."
+    },
+    {
+     "p": "Así, un elemental de Poder 2 tiene Tamaño -15, uno de Poder 5 tiene Tamaño -6 y uno de Poder 15 tiene Tamaño 0. Los elementales poderosos se hacen grandes muy rápidamente: ¡un elemental con Poder Mágico 30 es más grande que una ballena! Una vez decidido el Poder del personaje, el Tamaño se deriva de la tabla del recuadro “Tamaño, Poder y Características de los Elementales”; los personajes elementales no tienen que comprar Cualidades o Inferioridades Mágicas para lograr el Tamaño deseado. Todos los elementales tienen la Cualidad Mágica Sin Fatiga y la Inferioridad Mágica Poder Temporal, como el resto de Inánimes Mágicos, aunque estas no cuentan a la hora de elegir las Cualidades e Inferioridades."
+    },
+    {
+     "p": "Todos los elementales tienen un Poder Mayor obligatorio (Aplastar, Ahogar, Asfixiar o Quemar, para los elementales de Tierra, Agua, Aire y Fuego, respectivamente). Los elementales no pueden utilizar armas ni armadura y sus ataques naturales no tienen modificadores a sus totales de ataque a menos que se hayan adquirido Cualidades Mágicas."
+    },
+    {
+     "caja": "Tamaño, Poder y Características de los Elementales",
+     "p": [
+      "Al igual que otros Inánimes Mágicos (ver Sección 4: Personajes Mágicos), el Tamaño de un elemental depende de su Poder y no se adquiere con Cualidades ni con Inferioridades Mágicas.",
+      "El Poder de un elemental también determina sus Características. La siguiente tabla indica los valores de las ocho Características en función de la puntuación de Poder. Cada uno de estos conjuntos de Características se ha adquirido con Cualidades e Inferioridades Mágicas que se compensan entre sí, dando como resultado un coste total de cero."
+     ]
+    },
+    {
+     "tabla": {
+      "t": "Tamaño, Poder y Características de los Elementales",
+      "cab": [
+       "Poder",
+       "Tamaño",
+       "Características"
+      ],
+      "filas": [
+       [
+        "1",
+        "-18",
+        "+2, +2, +1, +1, +1, 0, -1, -1"
+       ],
+       [
+        "5",
+        "-6",
+        "+3, +2, +1, +1, 0, 0, -1, -2"
+       ],
+       [
+        "10",
+        "-3",
+        "+3, +3, +1, +1, 0, 0, -1, -3"
+       ],
+       [
+        "15",
+        "0",
+        "+4, +3, +2, +1, 0, 0, -2, -4"
+       ],
+       [
+        "20",
+        "+3",
+        "+6, +5, +2, +2, +1, 0, -5, -6"
+       ],
+       [
+        "25",
+        "+6",
+        "+7, +6, +2, +2, +1, 0, -6, -7"
+       ],
+       [
+        "30",
+        "+9",
+        "+8, +6, +2, +2, +1, 0, -6, -8"
+       ],
+       [
+        "35",
+        "+12",
+        "+9, +7, +2, +2, +1, 0, -7, -9"
+       ],
+       [
+        "40",
+        "+15",
+        "+10, +8, +2, +2, +1, 0, -8, -10"
+       ],
+       [
+        "45",
+        "+18",
+        "+11, +9, +2, +2, +1, 0, -9, -11"
+       ],
+       [
+        "50",
+        "+21",
+        "+12, +9, +2, +2, +1, 0, -9, -12"
+       ]
+      ]
+     }
+    },
+    {
+     "c": "Combate elemental"
+    },
+    {
+     "p": "Los elementales no están vivos, por lo que no pueden sufrir heridas; en su lugar, cada golpe arranca parte de la materia que anima la magia. En la práctica, es exactamente igual que infligir heridas a un ser vivo, pero cada herida también reduce la Reserva de Poder del elemental en un número de puntos igual a la Penalización de la Herida. Una Herida Incapacitado elimina 5 puntos de Poder, como las Heridas Graves. La puntuación de Poder del elemental no cambia, por lo que no hace falta recalcular el Tamaño después de cada herida."
+    },
+    {
+     "p": "Los elementales cuya Reserva de Poder se haya visto reducida a cero sufren los efectos normales de dicho estado (ver Sección 4: Personajes Mágicos, Poderes Mágicos Habituales). Sin embargo, los elementales pierden además su fuerza animadora y quedan inanimados. En este estado se pueden confundir fácilmente con vis en bruto. Tan pronto como el elemental regenera un punto de la Reserva de Poder, puede volver a moverse, pero como todos los elementales tienen la Inferioridad Poder Temporal, les cuesta recuperar Poder. Un elemental podría permanecer latente durante muchos años antes de que la presencia de la vis adecuada le traiga de vuelta a la pseudo vida."
+    },
+    {
+     "p": "Los pedazos del cuerpo del elemental separados durante la batalla cuerpo a cuerpo contienen vis; echa un vistazo a la Sección 4: Personajes Mágicos, Inferioridades Mágicas, Poder Temporal para saber cómo funciona exactamente. Para los elementales de agua y de tierra, esta vis se puede recolectar de forma sencilla, sin embargo, para los elementales de fuego y aire es algo más complicado. Los magi pueden utilizar esta vis para potenciar sus hechizos antes de que el elemental sea destruido, aunque a menudo resultará complicado andar recolectando vis en mitad de un combate. Además, instintivamente, el elemental intentará volver a reunir los pedazos perdidos y podría reabsorber la vis, recuperando así su Reserva de Poder. Sin embargo, si un elemental resulta dañado por la destrucción de su materia (utilizando hechizos de Perdo (Forma) o Perdo Vim o utilizando agua contra un elemental de fuego, por ejemplo), la vis también se destruye."
+    },
+    {
+     "c": "Poderes elementales"
+    },
+    {
+     "p": "Todos los elementales tienen un poder que resulta de la materia elemental de la que están hechos sus cuerpos y un poder que describe su método natural de ataque."
+    },
+    {
+     "p": "La Resistencia Mágica puede evitar que un elemental llegue a tocar a su oponente, pero el elemental no necesita gastar puntos de Poder para su ataque. La mayoría de los elementales tienen al menos otro poder. Este poder tiene que estar estrechamente relacionado con el tipo y origen de la entidad mágica. Los poderes típicos se enumeran en las descripciones de los elementales."
+    },
+    {
+     "caja": "Ideas para Relatos: Elementales",
+     "p": [
+      "El niño olvidado",
+      "Un magus utiliza La Saeta de Júpiter, CrAu 35 (o un hechizo similar de sexta magnitud o mayor), en un aura Mágica, infligiendo el último punto de Informidad necesario para rarefacer un elemental. Sin percatarse de lo que ha hecho, sigue su camino. El elemental que ha creado sin querer, causa un sinfín de problemas a los habitantes de los alrededores. Finalmente, el magus descubre su error y debe enmendar el daño que ha ocasionado.",
+      "El mar inclemente",
+      "Preocupados por un magus del que no han oído hablar desde hace algún tiempo, los magi jugadores deciden averiguar si le ha sucedido algo malo. Este magus (que era experto en Aquam) descubrió la forma de incrementar el Poder (y el Tamaño) de su elemental de agua, transfiriendo vis Aquam en bruto a una cierta cantidad de materia elemental pura (ver ArM5, página 150). A continuación, el elemental absorbió el agua mientras el magus lanzaba un hechizo de Creo Aquam (con requisito Vim) de su propia invención. Por desgracia para el magus, el elemental se hizo demasiado poderoso como para poder controlarlo y desde ese momento está atrapado en su sanctum. Alternativamente, los personajes pueden llegar una vez su laboratorio está destrozado y encontrar sus textos de laboratorio, sin darse cuenta del peligro que implicaría volver a reproducir sus descubrimientos.",
+      "Es la hora de comer en el almacén de vis",
+      "Los personajes descubren unos peones de vis Terram en un afloramiento de arcilla en un lugar sin aura mística. Contentos, se los llevan a su alianza y los depositan en sus almacenes de vis. Al estar en un aura mágica, el elemental puede empezar a recuperar su Reserva de Poder y devora la otra vis Terram de los magi para hacerse más grande. Cuando los personajes vuelvan a visitar sus reservas se llevarán una buena sorpresa."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e-elem-tipos",
+   "n": "Los cuatro tipos de elementales",
+   "pags": "167-172",
+   "bloques": [
+    {
+     "h": "Elementales de Tierra"
+    },
+    {
+     "p": "Los elementales de tierra son conocidos por la Orden como genomi (singular genomus, que significa “tierra viviente”), pero también se los conoce por otros nombres como gnomos (derivado de su nombre Hermético), pygmatei y telluri. Pueden rarefacerse a partir de cualquier concreción de tierra (de cualquier tamaño) que no haya sido manipulada por los hombres, como suelo sin labrar, afloramientos naturales de roca, filones o pepitas metálicas. Cuesta lo mismo rarefacer un genomus a partir de suelo que de metal, pero la cantidad de materia prima disponible limita el Tamaño del elemental creado (una pepita de oro de Tamaño -10 solo puede producir un elemental con Poder 3). Los genomi son extraordinariamente longevos y son tan duraderos como la sustancia de la que están formados. Son depredadores pacientes, impulsados por una sed insaciable hacia la deliciosa humedad de los seres vivos. Son territoriales con ferocidad y atacan a cualquier ser que atraviese los límites de sus dominios; eso hace de los genomi unos excelentes guardianes (¡la mayoría de los ataques de los genomi son por haber permanecido encima de ellos!)."
+    },
+    {
+     "p": "Los elementales de tierra son prácticamente idénticos al resto de objetos de tierra o roca, salvo por sus afiladas aristas cuadradas que forman corpúsculos cúbicos de diferentes tamaños. Los elementales de tierra se mueven deslizando entre sí estos componentes cúbicos en ciclos sin fin; en los genomi de cuerpos rígidos esta cinética parece brusca y complicada, mientras que en aquellos que están constituidos de arena o tierra puede resultar hipnóticamente delicada. Los genomi son excepcionalmente fuertes y rápidos. Un elemental de tierra constituido por materia sólida compacta ataca golpeando a su presa con sus miembros de piedra. Los genomi menos compactos, aquellos de arena y tierra, engullirán a su objetivo envolviéndolo con un ataque de presa, para después poder aplastarlo una vez esté dentro de sus cuerpos."
+    },
+    {
+     "p": "Un elemental de tierra de Tamaño 0 es una roca de cerca de un metro de diámetro. Un genomus de Tamaño +9 es tan alto como un pequeño acantilado; mientras que uno de Tamaño +15 es del tamaño de una colina. El cuerpo del elemental está compuesto enteramente de tierra, arena o roca."
+    },
+    {
+     "p": "Puede igualar el paso de un hombre andando y superar a un caballo corriendo si rueda cuesta abajo. Solo las armas contundentes, como los martillos, mazas o hachas pueden dañar a los elementales de tierra; las armas cortantes o penetradoras se hundirán en el cuerpo de un elemental de arena o rebotarán en el de uno de roca. Las palas y picos también son armas efectivas."
+    },
+    {
+     "c": "Poderes de ejemplo"
+    },
+    {
+     "p": "Todos los elementales de tierra tienen este poder:"
+    },
+    {
+     "c": "Aplastar"
+    },
+    {
+     "f": "0 puntos, Ini (Rap – 2), Terram · A: Toque, D: Solar, O: Individuo"
+    },
+    {
+     "p": "El elemental golpea a un oponente con sus pesadas extremidades utilizando un ataque cuerpo a cuerpo normal. Si el Tamaño del elemental es al menos igual que el de su oponente, un ataque de Aplastar con éxito puede inmovilizarlo en el suelo y el elemental suma su Poder / 5 (redondeando hacia arriba) a su Fuerza de la Presa para evitar que su víctima escape (ver ArM5, página 258). Si el elemental apresa con éxito, todo el equipo de su oponente resulta dañado; los objetos frágiles se hacen añicos, los resistentes se rompen (acaban haciéndose pedazos si se vuelven a ver afectados por este poder) y los objetos metálicos resultan dañados (acaban rompiéndose si se vuelven a ver afectados por este poder)."
+    },
+    {
+     "p": "Re(Pe)Te 30 (Base 3, +1 Toque, +2 Solar, +2 afectar piedra, +1 requisito, +1 efecto constante): Poder Mayor (30 niveles, -3 al coste de Poder, +1 Iniciativa)"
+    },
+    {
+     "p": "Algunos elementales de tierra tienen los siguientes poderes. Hay otros poderes que imitan los hechizos de Terram, en especial los de Rego Terram."
+    },
+    {
+     "c": "Huella roja"
+    },
+    {
+     "f": "0 puntos, Ini (Rap + 6), Terram · A: Toque, D: Momentáneo, O: Individuo"
+    },
+    {
+     "p": "El contacto del elemental puede oxidar el metal; cada vez que un objeto metálico le golpea en combate o ataca con éxito a un objetivo con armadura de metal, puede oxidarlo por completo, lo que hace que se desmorone en polvo."
+    },
+    {
+     "p": "PeTe 10 (Base 3, +1 Toque, +2 afectar metal): Poder Mayor (10 niveles, -1 al coste de Poder, +7 Iniciativa)"
+    },
+    {
+     "c": "Saciar la sed"
+    },
+    {
+     "f": "1 punto, Ini (Rap + 4), Aquam · A: Toque, D: Momentáneo, O: Parte"
+    },
+    {
+     "p": "Los elementales de tierra están siempre sedientos y el contacto directo con el elemental elimina agua del objetivo, haciendo que pierda un Nivel de Fatiga. Una vez perdidos todos los Niveles de Fatiga, cada golpe sucesivo (o asaltos en contacto sucesivos) inflige un Herida Leve, después una Herida Media, luego una Herida Grave y así sucesivamente. Los Niveles de Fatiga se pueden recuperar bebiendo al menos un litro de agua (para un individuo de Tamaño 0), mientras que las heridas se curan de la forma habitual."
+    },
+    {
+     "p": "PeAq 15 (Base 5, +1 Toque, +1 Parte): Poder Mayor (15 niveles, -1 al coste de Poder, +6 Iniciativa)"
+    },
+    {
+     "h": "Elementales de Agua"
+    },
+    {
+     "p": "Las lymphae (“agua pura”, en singular lympha), también se denominan ondinas, undinas u ondines (todos ellos de la palabra latina unda, que significa “onda”), así como aquacolae (“habitantes del agua”), ninfas (término también aplicado a ciertas hadas) y alcíones. Solo los líquidos de origen natural pueden producir elementales, por lo general, de agua dulce o salada. El agua separada de su fuente no se puede rarefacer en una lympha, así como tampoco el líquido extraído de su fuente por la acción de los hombres. Las lymphae, estando relajadas, se hunden hasta formar una delgada lámina de agua, quizás incluso infiltrándose en el sustrato. Si quieren, pueden elevarse formando domos simétricos facetados con unidades triangulares (sus corpúsculos son icosaédricos por naturaleza). El líquido que las conforma es siempre de la máxima pureza, a menudo claro y brillante."
+    },
+    {
+     "p": "Las lymphae tienen las mejores capacidades de todos los elementales a la hora de aprender y comprender nuevos conceptos y son excepcionalmente resistentes al daño. Sin embargo, sus movimientos lentos y lánguidos hacen que sean inadecuados como protectores."
+    },
+    {
+     "p": "Su naturaleza les impulsa a recolectar y mezclar sustancias entre sí, sus guaridas suelen estar plagadas de colecciones eclécticas de basura acumulada. Lo normal es que al atacar intenten tirar al suelo a sus oponentes para luego ahogarlos; una vez derrotados, se dedicarán a separar y recombinar sus efectos personales con un interés obsesivo."
+    },
+    {
+     "p": "Una lympha de Tamaño 0 es una masa de agua de poco más de un metro de ancho y medio metro de profundidad. Con Tamaño +3, el elemental es tan grande como un pequeño estanque o arroyo; con Tamaño +6 puede tener la envergadura de un lago pequeño; con Tamaño +12 es igual que un lago, una ensenada o un río de tamaño considerable. El cuerpo de un elemental de agua está compuesto en su totalidad por agua. Puede desplazarse por el suelo, ya sea lentamente si deriva de un cuerpo de agua estanca o como un torrente si proviene de un río o arroyo. La velocidad del elemental se reduce a la mitad si se mueve en contra de la pendiente, aunque esta sea mínima. La mayoría de las armas son del todo inútiles contra las lymphae; aunque las armas de filo y con punta no hacen más que atravesar sus cuerpos acuosos sin dañarlos, las armas contundentes sí que resultan efectivas. Los ataques de un elemental de agua solo infligen daño por Refriega (ver ArM5, página 258); suelen intentar desarmar, derribar o quitar objetos con su Ventaja de Ataque en lugar de infligir daño."
+    },
+    {
+     "p": "Los fuegos que hacen menos daño que el Poder del elemental se extinguen al contacto, sin embargo, las llamas más poderosas evaporarán el cuerpo del elemental, infligiendo “heridas” de la forma habitual. Los ataques de fuego exitosos destruyen cualquier vis Aquam que pudiera haber estado presente en la materia evaporada."
+    },
+    {
+     "c": "Poderes de ejemplo"
+    },
+    {
+     "p": "Todos los elementales de agua tienen este poder:"
+    },
+    {
+     "c": "Ahogar"
+    },
+    {
+     "f": "0 puntos, Ini (Rap – 2), Aquam · A: Toque, D: Solar, O: Individuo"
+    },
+    {
+     "p": "Tras un golpe en un combate cuerpo a cuerpo con éxito, el elemental puede engullir al objetivo si su Tamaño es menor que el suyo para así intentar ahogarlo, obligándolo a hacer una tirada por la carencia de aire (ver ArM5, página 265). La víctima puede intentar escapar cada asalto utilizando las reglas de Presa (ver ArM5, página 258)."
+    },
+    {
+     "p": "ReAq(Co) 30 (Base 5, +1 Toque, +2 Solar, +1 requisito, +1 efecto constante): Poder Mayor (30 niveles, -3 al coste de Poder, +1 Iniciativa)"
+    },
+    {
+     "p": "Algunos elementales de agua tienen los siguientes poderes. Hay otros poderes que imitan los hechizos de Aquam, en especial los de Rego Aquam."
+    },
+    {
+     "c": "Toque helado"
+    },
+    {
+     "f": "1 punto, Ini (Rap + 4), Ignem · A: Toque, D: Momentáneo, O: Individuo"
+    },
+    {
+     "p": "El toque de la lympha absorbe el calor del objetivo, que recibe +10 de daño. Este daño se Aguanta sin tener en cuenta la protección de la armadura, ya que el cuerpo acuoso del elemental se filtra a través de cualquier protección."
+    },
+    {
+     "p": "PeIg 15 (Base 10, +1 Toque): Poder Mayor (15 niveles, -1 al coste de Poder, +6 Iniciativa)"
+    },
+    {
+     "c": "Los ojos del río"
+    },
+    {
+     "f": "2 puntos, Ini (Rap – 1), Imaginem · A: Conexión Arcana, D: Concentración, O: Sala"
+    },
+    {
+     "p": "El elemental puede ver cualquier lugar con el que esté comunicado (la masa de agua no puede interrumpirse ni romperse a lo largo del recorrido) a través de un cuerpo de agua, independientemente de la distancia implicada. Por lo tanto, puede ver cualquier cosa que esté en su mismo río, que esté en la costa opuesta de su mar, o incluso que se apoye en la tierra a través de la humedad del suelo. Sin embargo, los que estén de pie sobre una superficie de piedra o madera, serán invisibles para él. Cualquier persona que pueda compartir sus sentidos con el elemental podrá ver lo mismo que él."
+    },
+    {
+     "p": "InIm 20 (Base 1, +4 Conexión Arcana, +1 Concentración, +2 Sala): Poder Menor (20 niveles, +1 Iniciativa)"
+    },
+    {
+     "h": "Elementales de Aire"
+    },
+    {
+     "p": "Zephyrus es el nombre que los miembros de la Orden de Hermes utilizan para los elementales de aire, aunque también son conocidos como silvestres, silfos, aeoliae (elementales de viento), nenuphas (elementales de las nubes) y brontes (elementales de los truenos y los relámpagos). El aire a cielo abierto o cualquier fenómeno meteorológico natural pueden producir zephyri."
+    },
+    {
+     "p": "Un zephyrus está compuesto de cadenas de corpúsculos octaédricos: en los elementales de viento, estas cadenas forman cuerdas; en los elementales de las nubes forman bucles entrelazados; y en los elementales de los relámpagos son cadenas ramificadas de energía centelleante."
+    },
+    {
+     "p": "Los zephyri están moviéndose constantemente; no pueden estar quietos ni un momento. Son viajeros, se mueven de un lado a otro del mundo por el cielo, a menos que estén atados mediante magia. Aunque rara vez descienden de las alturas, de vez en cuando muestran curiosidad por lo que pasa debajo de ellos. Son muy perceptivos y saben perfectamente lo que sucede alrededor de sus moradas. Son capaces de percibir el más mínimo movimiento de aire en cualquier dirección, por lo que es imposible cogerlos por sorpresa. Anhelan la destrucción de las barreras y de la rigidez y muchos son capaces de disolver la materia estructurada."
+    },
+    {
+     "p": "Un jirón de niebla constituye un elemental de Tamaño 0; un zephyrus de Tamaño +4 es un viento con la fuerza suficiente como para derribar a un hombre o como para disolver una nube pequeña; un elemental de aire con la forma de una gran nube tiene Tamaño +6; con Tamaño +9 es un relámpago que cubre el terreno de las nubes a la tierra; con Tamaño +12 es una tormenta de tamaño medio."
+    },
+    {
+     "p": "El cuerpo del zephyrus está compuesto en su totalidad por aire; puede moverse por dicho medio sin que otros objetos le obstaculicen y puede entrar en cualquier lugar que no esté sellado herméticamente. Su velocidad de movimiento varía según el tipo de elemental: un elemental de la niebla puede desplazarse a la velocidad de un hombre caminando, mientras que un elemental del rayo alcanza literalmente la velocidad del rayo. Las armas carecen de sentido contra estas criaturas, las atraviesan sin dejar rastro. Sin embargo, estos elementales no tienen armas naturales, por lo que tienen que utilizar sus poderes."
+    },
+    {
+     "c": "Poderes de ejemplo"
+    },
+    {
+     "p": "Todos los elementales de aire tienen este poder:"
+    },
+    {
+     "c": "Asfixiar"
+    },
+    {
+     "f": "0 puntos, Ini (Rap – 2), Auram · A: Toque, D: Solar, O: Individuo"
+    },
+    {
+     "p": "El elemental rodea a su oponente y entra en sus pulmones, obligándolo a hacer una tirada por la carencia de aire (ver ArM5, página 265). Para expulsar al elemental, la víctima tiene que conseguir librarse de él; su cuerpo gaseoso puede ser exhalado y dejado atrás, aunque el elemental suele perseguir a su víctima. Para saber quién gana en la persecución hay que comparar las tiradas de Rap + Atletismo de la víctima y del elemental (el Atletismo del elemental es igual a su Poder / 5); la tirada más alta gana. Intentar escapar requiere de una tirada de Fatiga por ser una acción extenuante."
+    },
+    {
+     "p": "PeAu(Co) 30 (Base 5, +1 Toque, +2 Solar, +1 requisito, +1 efecto constante): Poder Mayor (30 niveles, -3 al coste de Poder, +1 Iniciativa)"
+    },
+    {
+     "p": "Algunos elementales de aire tienen los siguientes poderes. Hay otros poderes que imitan los hechizos de Auram, en especial los de Rego Auram."
+    },
+    {
+     "c": "Disolución"
+    },
+    {
+     "f": "1 punto, Ini (Rap), Animal, Corpus o Terram · A: Voz, D: Momentáneo, O: Individuo"
+    },
+    {
+     "p": "La cohesión de un Individuo base de Terram se pierde, lo que hace que se derrita como si estuviera expuesto a un calor abrasador, aunque el poder no aporta temperatura alguna al objetivo. Las armaduras se derriten, goteando sobre su portador, las espadas se deforman como manteca al sol, etc. Al final del asalto, la materia vuelve a solidificarse con su nueva forma. Si el objeto está encantado, la Penetración del elemental tiene que superar 5 veces los peones totales de vis imbuida. La humedad de los seres vivos impide que sufran un efecto tan devastador; sin embargo, el pelo, las uñas, los dientes, las garras y los huesos se ven afectados, por lo que el poder inflige +15 de daño e ignora la protección de las armaduras."
+    },
+    {
+     "p": "MuTe(Aq, Co, An) 25 (Base 3, +2 Voz, +2 afectar metal, +2 afectar humanos y animales): Poder Mayor (25 niveles, -2 al coste de Poder, +3 Iniciativa)"
+    },
+    {
+     "c": "El toque de júpiter"
+    },
+    {
+     "f": "1 punto, Ini (Rap – 1), Auram · A: Toque, D: Momentáneo, O: Individuo"
+    },
+    {
+     "p": "Al contacto, el elemental crea un relámpago fulgurante que inflige +30 de daño. Este poder es adecuado para los elementales de los rayos o de las tormentas."
+    },
+    {
+     "p": "CrAu 30 (Base 5, +1 Toque, +4 antinatural): Poder Mayor (30 niveles, -2 al coste de Poder, +2 Iniciativa)"
+    },
+    {
+     "h": "Elementales de Fuego"
+    },
+    {
+     "p": "Los elementales de fuego, o phlegethi (en singular phlegethus, que significa “quemador”), también son conocidos por otros nombres, como ignigena (del latín, “nacido del fuego”), vulcanos, rolamandri, salamandras (no debe confundirse con las Bestias de Virtud) y aethnici (este término también se utiliza para los demonios de fuego). Su presencia en la tierra es poco frecuente, pues solo se rarefacen a partir de fuegos de origen natural, lo que generalmente se debe a los rayos, aunque de vez en cuando es porque la tierra arde, porque se producen ciertas reacciones alquímicas o por el fuego de las capas superiores de la atmósfera. Alimentar un fuego de origen natural con combustible no evita la rarefacción y, una vez creado, el elemental de fuego puede consumir cualquier tipo de combustible. Los elementales de fuego suelen tener una vida breve, supeditada al combustible disponible, y son propensos a movimientos bruscos de gran velocidad. La fascinación del hombre por el fuego suele acrecentarse cuando se contempla un elemental de fuego, haciendo que les resulte fácil engañar a los que se quedan embelesados con su belleza."
+    },
+    {
+     "p": "Un phlegethus tiene el aspecto de un conjunto de llamas que se mueve de forma antinatural. Cada llama es en realidad un tetraedro; a veces, estas pirámides se estiran, alargándose y estrechándose, mientras que otras veces se aplastan, encogiéndose y aplanándose."
+    },
+    {
+     "p": "Las motivaciones y los instintos de los elementales de fuego son básicos: desean quemar, devorar el frío para sustituirlo por calor, y escapar de cualquier tipo de reclusión."
+    },
+    {
+     "p": "Un phlegethus de Tamaño 0 es tan grande como una hoguera típica. El fuego generado por la caída de un rayo en un árbol genera un elemental de fuego de Tamaño +6; un volcán es capaz de engendrar al más grande de los phlegethi, de hasta Tamaño +21."
+    },
+    {
+     "p": "El cuerpo de los elementales de fuego está compuesto enteramente por llamas. El elemental solo puede atravesar superficies constituidas por materiales potencialmente inflamables; cuanto más inflamables, más rápido se puede mover. Un elemental de fuego puede moverse a la velocidad de un hombre corriendo cuando se abre camino a través de la vegetación típica que puede haber en un clima templado. También puede saltar para evitar superficies ignífugas (como la roca desnuda); la longitud que puede salvar es igual a 30 centímetros por magnitud de su Poder."
+    },
+    {
+     "p": "Las armas no afectan a los phlegethi, simplemente los atraviesan, e incluso pueden llegar a incendiarse. Las fuentes de agua más pequeñas que el Tamaño del elemental se evaporan al contacto. Las masas de agua más grandes que el elemental sofocan su cuerpo, infligiendo “heridas” como si se tratara de daño por fuego; lo normal es que inflijan de +5 a +10 de daño, aunque podría ser más en función de la cantidad. Los ataques de agua realizados con éxito destruyen la vis Ignem que de otra forma podría haber estado presente en la materia evaporada."
+    },
+    {
+     "c": "Poderes de ejemplo"
+    },
+    {
+     "p": "Todos los elementales de fuego tienen este poder:"
+    },
+    {
+     "c": "Quemar"
+    },
+    {
+     "f": "0 puntos, Ini (Rap – 2), Ignem · A: Toque, D: Solar, O: Individuo"
+    },
+    {
+     "p": "Cualquiera que toque o sea tocado por un elemental de fuego recibe una cantidad de daño igual a un dado de estrés más la Reserva de Poder actual del elemental. Este es el ataque cuerpo a cuerpo habitual del phlegetus. Cualquier material inflamable se incendia al contacto; por norma general, la ropa inflige +10 de daño por asalto a su portador hasta la extinción de las llamas. Cualquier metal que entre en contacto con el cuerpo del elemental durante más de un asalto se calentará; aplica el efecto descrito en el hechizo El Calor de la Forja (CrIg 10), sin embargo, las armas que intentan golpearlo durante un combate no se ven afectadas por esto."
+    },
+    {
+     "p": "Cr(Re)Ig 30 (Base 5, +1 Toque, +2 Solar, +1 requisito, +1 efecto constante): Poder Mayor (30 niveles, -3 al coste de Poder, +1 Iniciativa)"
+    },
+    {
+     "p": "Algunos elementales de fuego tienen los siguientes poderes. Hay otros poderes que imitan los hechizos de Ignem, en especial los de Rego Ignem."
+    },
+    {
+     "c": "Embelesar"
+    },
+    {
+     "f": "1 punto, Ini (Rap + 4), Mentem · A: Ocular, D: Solar, O: Individuo"
+    },
+    {
+     "p": "Los colores danzantes de las llamas del elemental pueden llegar a fascinar a aquellos que los miran. Los que fallen una tirada de Inteligencia contra un Factor de Dificultad de 9 se quedarán mirando boquiabiertos al elemental, sin poder hacer nada más. Esta tirada se puede hacer una vez por asalto."
+    },
+    {
+     "p": "ReMe 15 (Base 4, +1 Ocular, +2 Solar): Poder Mayor (15 niveles, -1 al coste de Poder, +6 Iniciativa)"
+    },
+    {
+     "c": "El calor de la forja"
+    },
+    {
+     "f": "0 puntos, Ini (Rap + 6), Ignem · A: Voz, D: Momentáneo, O: Individuo"
+    },
+    {
+     "p": "Como el hechizo de Creo Ignem del mismo nombre. Ten en cuenta que este poder funciona a distancia, mientras que el poder Quemar solo afecta a los objetos que toca el elemental."
+    },
+    {
+     "p": "CrIg 10 (Base 4, +2 Voz): Poder Mayor (10 niveles, -1 al coste de Poder, +7 Iniciativa)"
+    }
+   ]
+  }
+ ]
+}

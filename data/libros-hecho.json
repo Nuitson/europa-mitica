@@ -81,13 +81,13 @@
   ["Virtudes y Defectos", "si", "Los 98 del libro, en el compendio, con su texto.", "#virtudes-defectos"]
  ]},
  {"ab": "RoP:M", "caps": [
-  ["II. Auras Mágicas", "parcial", "Las auras mágicas habituales, en la referencia de auras. Falta: los tipos de aura y sus efectos."],
-  ["III. El Reino Mágico", "no", "Falta."],
-  ["IV. Personajes Mágicos", "si", "Crear una criatura mágica (Poder, Cualidades e Inferioridades, poderes) y sus Virtudes y Defectos (44) en el compendio."],
-  ["V. Animales Mágicos", "si", "Sus fichas, en el Bestiario (reino mágico).", "#bestiario--magico"],
-  ["VI. Espíritus Mágicos", "si", "Sus fichas, en el Bestiario (reino mágico).", "#bestiario--magico"],
-  ["VII. Humanos Mágicos", "si", "Sus fichas, en el Bestiario (reino mágico).", "#bestiario--magico"],
-  ["VIII. Inánimes Mágicos", "si", "Sus fichas, en el Bestiario (reino mágico).", "#bestiario--magico"]
+  ["II. Auras Mágicas", "si", "Su página, «El Reino del Poder Mágico», con los anclajes, la variación del aura, las auras alineadas, las regiones y las Ventajas y Trabas de alianza, con el texto del libro y calculadoras; las auras habituales siguen en la referencia de auras.", "#reino-magico--a-anclajes"],
+  ["III. El Reino Mágico", "si", "Su página, «El Reino del Poder Mágico»: las tres teorías, las reglas del Reino, fronteras y vestigios, viajar y el Vacío Crepuscular, avance y Aprehensión, con calculadoras; 13 hechizos y sus guías de Artes.", "#reino-magico--a-reino"],
+  ["IV. Personajes Mágicos", "si", "Crear una criatura mágica (asistente) y sus Virtudes y Defectos en el compendio; y en «El Reino del Poder Mágico» el texto y las tablas, con calculadoras (recuperación de Poder, Penetración, Avance, Transformación, Aclimatación).", "#reino-magico--b-creacion"],
+  ["V. Animales Mágicos", "si", "Sus fichas, en el Bestiario (reino mágico); y en «El Reino del Poder Mágico» las bestias, los bestiarios, Nefelococigia, los gatos, los dragones, los animales transformados y Entrenar Criaturas.", "#reino-magico--d-bestias"],
+  ["VI. Espíritus Mágicos", "si", "Sus fichas, en el Bestiario (reino mágico); y en «El Reino del Poder Mágico» los tipos de espíritus, sus poderes, el Nombre Verdadero, la magia hermética y los fantasmas.", "#reino-magico--c-esp"],
+  ["VII. Humanos Mágicos", "si", "Sus fichas, en el Bestiario (reino mágico); y en «El Reino del Poder Mágico» los gigantes, los Devotos de los Espíritus, las diez Estirpes y los humanos transformados.", "#reino-magico--c-gigantes"],
+  ["VIII. Inánimes Mágicos", "si", "Sus fichas, en el Bestiario (reino mágico); y en «El Reino del Poder Mágico» la vis extraordinaria, dedicada y almacenada, las Hierbas y Objetos de Virtud, los árboles y los elementales.", "#reino-magico--e-vis-ext"]
  ]},
  {"ab": "RoP:F", "nota": "El PDF en castellano no tiene marcadores: los capítulos son los de la edición en inglés.", "caps": [
   ["1. La naturaleza de lo feérico", "no", "Falta."],

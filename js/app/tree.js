@@ -52,6 +52,7 @@ const abreTremere = k => conCasa('Tremere', import('./saga/tremere.js').then(m =
 /* #cronologia, the old page of the Castas' timeline, now opens the Crónica (saga/casas.js abreCronologia); each House page has a button
    to its history there (conCasa) */
 /* the House Flambeau chapter of «Casas de Hermes: Societates» (saga/flambeau.js): a page too, #flambeau (#flambeau--<topic>), reached from the Order page */
+const abreReinoMagico = k => import('./saga/reino-magico.js').then(m => m.viewReinoMagico(k));
 const abreFlambeau = k => conCasa('Flambeau', import('./saga/flambeau.js').then(m => m.viewFlambeau(k)));
 /* the Mystery Cults book (saga/misterios.js, bjornaer.js, criamon.js, merinita.js, verditius.js): pages too, #misterios, #bjornaer, #criamon, #merinita, #verditius */
 const abreMisterios = k => import('./saga/misterios.js').then(m => m.viewMisterios(k));
@@ -101,4 +102,4 @@ function renderTree() {
   root.appendChild(ul(DATA.tree.filter(n => !n.saga), []));
 }
 
-export { abreBestiario, abreBonisagus, abreCronologia, abreFlambeau, abreMisterios, abreBjornaer, abreCriamon, abreMerinita, abreVerditius, abreJerbiton, abreTytalus, abreExMiscellanea, abreAgencias, abreNoHermetica, abreOrden, abreGuernicus, abreMercere, abreTremere, abreTradiciones, abreMagiaProvenza, foldLi, folderLabel, PATH, renderTree };
+export { abreReinoMagico, abreBestiario, abreBonisagus, abreCronologia, abreFlambeau, abreMisterios, abreBjornaer, abreCriamon, abreMerinita, abreVerditius, abreJerbiton, abreTytalus, abreExMiscellanea, abreAgencias, abreNoHermetica, abreOrden, abreGuernicus, abreMercere, abreTremere, abreTradiciones, abreMagiaProvenza, foldLi, folderLabel, PATH, renderTree };
