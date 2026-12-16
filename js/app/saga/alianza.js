@@ -1063,4 +1063,4 @@ async function fichaImprimir() {
   return { f: f, niv: nivelDe(f), vt: vt, vtE: f.vt.map(vtDe), pc: pc };
 }
 
-export { desdeArchivo, fichaDe, fichaImprimir, finDeAlianza, PREGEN_KEY, viewFicha };
+export { desdeArchivo, fichaDe, fichaImprimir, finDeAlianza, PAQUETES, PREGEN_KEY, viewFicha };

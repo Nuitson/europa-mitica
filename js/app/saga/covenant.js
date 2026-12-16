@@ -11,6 +11,7 @@ import { writeEstado } from './seasons.js';
 import { openCombate, openPeligros } from './combate.js';
 import { viewFicha } from './alianza.js';
 import { TRIBUNALES } from '../tribunales.js';
+import { PESTANAS_RECURSOS, viewRecursos } from './alianzarecursos.js';
 
 const tribName = k => { const t = TRIBUNALES.find(x => x[0] === k); return t ? t[1] : k; };
 const tribTitle = k => { const n = tribName(k); return 'Tribunal ' + (/^(el|los) /.test(n) ? n.replace(/^el /, 'del ').replace(/^los /, 'de los ') : 'de ' + n); };
@@ -104,13 +105,25 @@ function viewAlianza(id, tab) {
     page.appendChild(content);
     return;
   }
+  const hojas = [['notas', 'Notas']].concat(PESTANAS_RECURSOS);
+  const cur = hojas.some(x => x[0] === tab) ? tab : 'notas', curT = hojas.find(x => x[0] === cur)[1];
   page.appendChild(h('h1', { class: 'doc-title', text: a.n }));
-  document.title = a.n + ' — Europa Mítica';
+  document.title = a.n + (cur !== 'notas' ? ' · ' + curT : '') + ' — Europa Mítica';
   page.appendChild(h('div', { class: 'doc-meta' }, [h('span', { text: tribTitle(a.tribunal) }), a.fundada ? h('span', { text: 'Fundada en ' + a.fundada }) : null, a.estacion ? h('span', { text: 'Estación de ' + a.estacion.toLowerCase() }) : null]));
   const b = bookOf(a.n);
   const acts = [canWrite() && S.owner === true ? h('button', { type: 'button', class: 'btn ghost', onclick: () => openAlEditor(id) }, 'Editar') : null,
     b ? h('a', { class: 'btn ghost', href: '#alianza--l-' + b.id, text: 'La alianza en ' + libroTit(b.ab) }) : null].filter(Boolean);
   if (acts.length) page.appendChild(h('div', { class: 'actions' }, acts));
+  const tabs = h('div', { class: 'tabs', role: 'navigation', 'aria-label': 'Pestañas de ' + a.n },
+    hojas.map(([k, t]) => h('a', { class: 'tab', href: '#alianza--' + id + (k === 'notas' ? '' : '--' + k), 'aria-current': k === cur ? 'page' : null, text: t })));
+  page.appendChild(h('div', { class: 'tabs-wrap' }, tabs));
+  scrollHint(tabs, tabs.querySelector('[aria-current="page"]'));
+  if (cur !== 'notas') {
+    content.appendChild(h('h2', { class: 'sheet-h', text: curT }));
+    viewRecursos(content, cur, { id: id, n: a.n, trib: a.tribunal });
+    page.appendChild(content);
+    return;
+  }
   String(a.notas || '').split(/\n{2,}/).filter(p => p.trim()).forEach(p => content.appendChild(h('p', { text: p.trim() })));
   if (!String(a.notas || '').trim()) content.appendChild(h('p', { class: 'note', text: b ? 'Sin notas de la saga todavía: su ficha, su descripción y sus magi, en el libro (el botón de arriba).' : 'Sin notas todavía.' }));
   page.appendChild(content);
@@ -155,7 +168,7 @@ function viewBookCov(id, tab) {
     page.appendChild(content);
     return;
   }
-  const sheets = [['ficha', 'Ficha'], ['descripcion', 'Descripción']].concat(b.magos.length ? [['magi', 'Magi · ' + b.magos.length]] : []);
+  const sheets = [['ficha', 'Ficha'], ['descripcion', 'Descripción']].concat(b.magos.length ? [['magi', 'Magi · ' + b.magos.length]] : [], PESTANAS_RECURSOS);
   const cur = sheets.some(s => s[0] === tab) ? tab : 'ficha';
   const curT = sheets.find(s => s[0] === cur)[1];
   page.appendChild(h('h1', { class: 'doc-title', text: b.n }));
@@ -167,6 +180,8 @@ function viewBookCov(id, tab) {
   scrollHint(tabs, tabs.querySelector('[aria-current="page"]'));
   page.appendChild(content);
   content.appendChild(h('h2', { class: 'sheet-h', text: curT.replace(/ · \d+$/, '') }));
+  // its library and Build Points, kept by the saga in a document with its name (alianzarecursos.js)
+  if (PESTANAS_RECURSOS.some(x => x[0] === cur)) { viewRecursos(content, cur, { n: b.n, trib: b.trib }); return; }
   const T = bookTexts(b.ab), t = T && T[b.id];
   const fuente = ['De ', h('i', { text: libroTit(b.ab) }), ', ', bookRef(b.ab, b.p, paginas(b) + ' del PDF'), '.'];
   if (cur === 'ficha') {
@@ -213,7 +228,8 @@ function openAlEditor(id, trib) {
   saveModal(ex ? 'Alianza' : 'Nueva alianza', 'alianzas', 'al', id, ex, body, () => {
     const n = String(d.n || '').trim();
     if (!n) { toast('Escribe el nombre de la alianza.'); return null; }
-    return { n: n, tribunal: d.tribunal, fundada: parseInt(d.fundada, 10) || '', estacion: d.estacion || '', notas: String(d.notas || '').trim() };
+    // its library and Build Points (alianzarecursos.js) stay
+    return Object.assign({ n: n, tribunal: d.tribunal, fundada: parseInt(d.fundada, 10) || '', estacion: d.estacion || '', notas: String(d.notas || '').trim() }, ex && ex.rec ? { rec: ex.rec } : {});
   });
 }
 
