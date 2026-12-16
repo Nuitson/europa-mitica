@@ -4,7 +4,7 @@
    una estación. Los puntos gastados no se recuperan. El narrador reparte puntos al acabar la sesión. La Puntuación solo sube por
    acontecimientos largos. Se guarda en la ficha: pj.confianza (Puntuación) y pj.confPts (Puntos; sin guardar, 3). */
 import { h } from '../base.js';
-import { S } from './state.js';
+import { S, tkey } from './state.js';
 import { dbWrite, field, inp, localPut, openModal, pjsSorted, stamp, toast } from './core.js';
 import { canWrite, numv } from './rules.js';
 
@@ -16,9 +16,23 @@ const SESION = [
   ['juego', 'Jugó bien y de forma amena (interpretó bien y ayudó a la mesa)'],
   ['bono', 'Bono: algo que merece premio y no entra en lo anterior (solo uno por sesión)']
 ];
-const conConfianza = pj => !!pj && pj.tipo !== 'Grog' && pj.tipo !== 'Criatura';
-const puntosDe = pj => (pj && pj.confPts != null && pj.confPts !== '' ? Math.max(0, numv(pj.confPts)) : INICIAL);
-const punt = pj => Math.max(0, numv(pj && pj.confianza));
+/* the Virtues and Flaws that change it (the compendium): Determinación (Self-Confident) and Personalidad Heroica, Confidence 2;
+   Poca Determinación (Low Self-Worth), none; Ferocidad gives a grog Confidence, only when its animal ferocity springs up */
+const vdKeys = pj => (pj && pj.virtudes || []).concat(pj && pj.defectos || []).filter(x => x && typeof x === 'object').map(x => tkey((x.n || '') + ' ' + (x.en || '')));
+const tiene = (pj, re) => vdKeys(pj).some(k => re.test(k));
+const RE_DOS = /^(determinacion|self-confident|personalidad-heroica|heroic-personality)\b/;
+const RE_CERO = /^(poca-determinacion|low-self-worth|low-self-confidence)\b/;
+const RE_FERO = /^(ferocidad|ferocity)\b/;
+const conConfianza = pj => !!pj && pj.tipo !== 'Criatura' && (pj.tipo !== 'Grog' || tiene(pj, RE_FERO));
+// the score: what the sheet says, at least 2 with Determinación or Personalidad Heroica, 0 with Poca Determinación
+function puntuacion(pj) {
+  const base = Math.max(0, numv(pj && pj.confianza));
+  if (tiene(pj, RE_CERO)) return { v: 0, por: 'Poca Determinación' };
+  if (tiene(pj, RE_DOS) && base < 2) return { v: 2, por: vdKeys(pj).some(k => /^(personalidad-heroica|heroic)/.test(k)) ? 'Personalidad Heroica' : 'Determinación' };
+  return { v: base, por: '' };
+}
+const punt = pj => puntuacion(pj).v;
+const puntosDe = pj => (pj && pj.confPts != null && pj.confPts !== '' ? Math.max(0, numv(pj.confPts)) : tiene(pj, RE_CERO) ? 0 : tiene(pj, RE_DOS) ? 5 : INICIAL);
 
 async function guarda(id, patch, ok) {
   const datos = stamp(patch, false);
@@ -27,35 +41,41 @@ async function guarda(id, patch, ok) {
   return bien;
 }
 
-/* one character: spend, gain, raise the score */
+/* one character: spend (a button for each number of Points that can go at once: as many as the score), gain, raise the score */
 function openConfianza(id) {
   const pj = S.pj[id];
   if (!pj) return;
   const can = canWrite();
-  const estado = h('p', { class: 'note', 'aria-live': 'polite' });
-  const dibuja = () => { const p = S.pj[id]; estado.textContent = 'Puntuación de Confianza ' + punt(p) + ' · ' + puntosDe(p) + (puntosDe(p) === 1 ? ' Punto' : ' Puntos') + ' de Confianza.'; };
+  const estado = h('p', { class: 'note', 'aria-live': 'polite' }), botones = h('div', { class: 'cf-gastar' });
+  const dibuja = () => {
+    const p = S.pj[id], pu = puntuacion(p), tengo = puntosDe(p), tope = Math.min(pu.v, tengo);
+    estado.textContent = 'Puntuación de Confianza ' + pu.v + (pu.por ? ' (por ' + pu.por + ')' : '') + ' · ' + tengo + (tengo === 1 ? ' Punto' : ' Puntos') + ' de Confianza.'
+      + (pu.v > 1 ? ' De una vez puede gastar hasta ' + pu.v + '.' : pu.v === 1 ? ' De una vez, 1 (con Determinación o Personalidad Heroica, hasta 2).' : '');
+    if (!can) return;
+    botones.replaceChildren(...(tope ? Array.from({ length: tope }, (_, i) => i + 1).map(k => {
+      const b = h('button', { type: 'button', class: k === 1 ? 'btn' : 'btn ghost' }, 'Gastar ' + k + ' (+' + 3 * k + ')');
+      b.addEventListener('click', async () => {
+        const t = puntosDe(S.pj[id]);
+        botones.querySelectorAll('button').forEach(x => { x.disabled = true; });
+        if (await guarda(id, { confPts: t - k }, 'Confianza: +' + 3 * k + ' a la tirada, ' + (t - k === 1 ? 'queda 1' : 'quedan ' + (t - k)))) dibuja();
+        else botones.querySelectorAll('button').forEach(x => { x.disabled = false; });
+      });
+      return b;
+    }) : [h('p', { class: 'fh', text: pu.v ? 'No le quedan Puntos de Confianza.' : 'Con Puntuación 0 no se puede gastar Confianza.' }) ]));
+  };
   dibuja();
-  const n = inp('1', () => {}, { type: 'number', inputmode: 'numeric', min: '1', style: 'width:5em', 'aria-label': 'Puntos a gastar' });
-  const body = [estado, h('p', { class: 'fh', text: 'Cada Punto gastado da +3 al total de la tirada, y se pueden gastar de una vez tantos como la Puntuación. Se gasta después de tirar, salvo si se pifia (con un cero que no llega a pifia, sí). No sirve en las tiradas de estudio de una estación. Lo gastado no se recupera.' })];
+  const body = [estado, h('p', { class: 'fh', text: 'Cada Punto gastado da +3 al total de la tirada, y se pueden gastar de una vez tantos como la Puntuación. Se gasta después de tirar, salvo si se pifia (con un cero que no llega a pifia, sí). No sirve en las tiradas de estudio de una estación. Lo gastado no se recupera.'
+    + (pj.tipo === 'Grog' ? ' Por Ferocidad, solo cuando su ferocidad animal salte de forma natural.' : '') })];
   if (can) {
-    const gasta = h('button', { type: 'button', class: 'btn' }, 'Gastar');
-    gasta.addEventListener('click', async () => {
-      const p = S.pj[id], k = Math.max(1, Math.round(numv(n.value))), tope = punt(p), tengo = puntosDe(p);
-      if (!tope) { toast('Con Puntuación 0 no se puede gastar Confianza.'); return; }
-      if (k > tope) { toast('De una vez solo se pueden gastar ' + tope + ' (la Puntuación de Confianza).'); return; }
-      if (k > tengo) { toast('Solo quedan ' + tengo + ' Puntos.'); return; }
-      gasta.disabled = true;
-      if (await guarda(id, { confPts: tengo - k }, 'Confianza: +' + 3 * k + ' a la tirada, quedan ' + (tengo - k))) dibuja();
-      gasta.disabled = false;
-    });
     const gana = h('button', { type: 'button', class: 'btn ghost' }, 'Ganar 1 Punto');
     gana.addEventListener('click', async () => { gana.disabled = true; if (await guarda(id, { confPts: puntosDe(S.pj[id]) + 1 }, 'Un Punto de Confianza más')) dibuja(); gana.disabled = false; });
     const sube = h('button', { type: 'button', class: 'btn ghost' }, 'Subir la Puntuación');
     sube.addEventListener('click', async () => {
       if (!window.confirm('La Puntuación de Confianza solo sube por acontecimientos de larga duración que aumentan la autoestima (por ejemplo, quince años de aprendizaje de un Tytalus). ¿Subirla en uno?')) return;
-      sube.disabled = true; if (await guarda(id, { confianza: punt(S.pj[id]) + 1 }, 'Puntuación de Confianza: ' + (punt(S.pj[id]) + 1))) dibuja(); sube.disabled = false;
+      const nueva = punt(S.pj[id]) + 1;
+      sube.disabled = true; if (await guarda(id, { confianza: nueva }, 'Puntuación de Confianza: ' + nueva)) dibuja(); sube.disabled = false;
     });
-    body.push(h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Gastar ', n, ' ' ]), gasta]), h('div', { class: 'actions' }, [gana, sube]));
+    body.push(botones, h('div', { class: 'actions' }, [gana, sube]));
   }
   const close = openModal('Confianza · ' + pj.nombre, body, [h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')]);
 }
@@ -85,4 +105,4 @@ function openSesionConfianza() {
   });
   const close = openModal('Puntos de Confianza de la sesión', body, [lista.length ? ok : null, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')].filter(Boolean));
 }
-export { conConfianza, INICIAL, openConfianza, openSesionConfianza, puntosDe, SESION };
+export { conConfianza, INICIAL, openConfianza, openSesionConfianza, puntosDe, puntuacion, SESION };
