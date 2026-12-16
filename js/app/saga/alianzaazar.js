@@ -12,7 +12,7 @@
 import { ARTS, artOf } from '../base.js';
 import { S } from './state.js';
 import { dbWrite, localPut, stamp } from './core.js';
-import { newId } from './rules.js';
+import { curSeason, newId } from './rules.js';
 import { hechCat } from '../info.js';
 import { libroPts } from './libros.js';
 import { cargarNombres, habilidadesLibro, nombraLibro } from './librosnombres.js';
@@ -60,12 +60,12 @@ function hechizos(total, tope) {
 /* makes them and changes f.pc; returns { libros, textos } made, or null if it could not write them */
 async function librosAlAzar(f) {
   try { await cargarNombres(); } catch (e) { return null; }
-  const p = plan(f.pc || []), usados = new Set();
+  const p = plan(f.pc || []), usados = new Set(), anio = Number(curSeason()[0]) || 0;
   if (!p.libros.length && !p.textos.length) return { libros: 0, textos: 0 };
   const ops = [], filas = [];
   p.libros.forEach(l => {
-    const nm = nombraLibro(l.tema, usados);
-    const doc = { n: nm.n, tipo: l.tipo, tema: l.tema, calidad: l.calidad, autor: nm.autor, idioma: nm.idioma, nota: 'Puntos de Construcción de la alianza (al azar)', prop: 'Alianza' };
+    const nm = nombraLibro(l.tema, usados, anio);
+    const doc = { n: nm.n, tipo: l.tipo, tema: l.tema, calidad: l.calidad, autor: nm.autor, idioma: nm.idioma, nota: 'Puntos de Construcción de la alianza (al azar).' + (nm.obra ? ' ' + nm.obra : ''), prop: 'Alianza' };
     if (l.tipo === 'Summa') doc.nivel = l.nivel;
     if (nm.mundano) doc.mundano = true;
     const id = newId('libro ' + l.tema);
