@@ -20,6 +20,7 @@ import { ESPECIALES, vozGestosEsp } from './magiaregla.js';
 import { nivelHerida, openDano, openFatiga, openRecuperacion } from './combate.js';
 import { criaturasSorted, openCriatura, pjCriatura, pjCriaturaPoderes, poderDe } from './criaturas.js';
 import { pjCriaturaVirtudes, tieneVD } from './criaturavd.js';
+import { pjEfectos } from './efectosmagicos.js';
 import { openNuevo } from './nuevo.js';
 import { viewCreacion } from './criaturaasist.js';
 import { conConfianza, openConfianza, puntosDe } from './confianza.js';
@@ -189,7 +190,7 @@ function viewPj(id, tab) {
   // the objectives are in Avance (an old link to their tab lands there, on them)
   const aObjetivos = tab === 'objetivos';
   if (aObjetivos) tab = 'avance';
-  const TABS = [['ficha', 'Ficha'], ['poderes', 'Poderes'], ['avance', 'Avance'], ['hechizos', 'Hechizos'], ['laboratorio', 'Laboratorio'], ['virtudes', 'Virtudes y defectos'], ['equipo', 'Equipo'], ['varias', 'Reglas varias'], ['notas', 'Notas']]
+  const TABS = [['ficha', 'Ficha'], ['poderes', 'Poderes'], ['avance', 'Avance'], ['hechizos', 'Hechizos'], ['laboratorio', 'Laboratorio'], ['virtudes', 'Virtudes y defectos'], ['efectos', 'Efectos mágicos'], ['equipo', 'Equipo'], ['varias', 'Reglas varias'], ['notas', 'Notas']]
     .filter(t => t[0] !== 'hechizos' || (pj.hechizos || []).length || /^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '') || tab === 'hechizos')
     .filter(t => t[0] !== 'laboratorio' || /^(Magus|Maga)$/.test(pj.tipo || '') || labDe(id) || tab === 'laboratorio')
     // a creature: its sheet, its powers (with the Might it loses), its equipment and notes
@@ -258,6 +259,8 @@ function viewPj(id, tab) {
       canWrite() ? h('button', { type: 'button', class: 'btn', onclick: () => abreGenerador(id, pj, c) }, 'Diseñar un hechizo') : null,
       h('a', { class: 'btn ghost', href: '#guias-hechizos', text: 'Guías de hechizos' }),
       canWrite() ? h('a', { class: 'btn ghost', href: '#pj--' + id + '--editar', text: 'Añadir o cambiar hechizos' }) : null]));
+  } else if (cur === 'efectos') {
+    pjEfectos(content, pj, id);
   } else if (cur === 'virtudes' && pj.tipo === 'Criatura') {
     pjCriaturaVirtudes(content, pj);
   } else if (cur === 'virtudes') {

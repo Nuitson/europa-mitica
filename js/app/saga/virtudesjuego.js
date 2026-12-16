@@ -76,6 +76,29 @@ const clave = x => [tkey(x.n || ''), tkey(x.en || '')].filter(Boolean);
 const NUM = ['ag', 'ini', 'ata', 'def', 'dan', 'iniLanz', 'libro', 'libroCond', 'visDado', 'escribe', 'alumnos', 'ense', 'labTexto'];
 
 /* all the effects of a sheet: { it: [{ n, clase, t, cond, acc }], ag, ini, ata, def, dan, tam, iniLanz, lanz, … } */
+/* the magical effects on a character (pj.efectos, the «Efectos mágicos» tab: efectosmagicos.js) and what they change while they last */
+const EF_COMBATE = [['ag', 'Aguante'], ['ini', 'Iniciativa'], ['ata', 'Ataque'], ['def', 'Defensa'], ['dan', 'Daño']];
+const nEf = v => { const n = Number(v); return isFinite(n) ? n : 0; };
+const sgEf = n => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n);
+const efectosOf = pj => (Array.isArray(pj && pj.efectos) ? pj.efectos : []).filter(x => x && String(x.n || '').trim());
+// «Fuerza +2, Aguante +3»
+function modsTxt(m) {
+  m = m || {};
+  const car = Object.keys(m.car || {}).filter(k => nEf(m.car[k])).map(k => k + ' ' + sgEf(nEf(m.car[k])));
+  return car.concat(EF_COMBATE.filter(([k]) => nEf(m[k])).map(([k, l]) => l + ' ' + sgEf(nEf(m[k])))).join(', ');
+}
+function modsEfectos(pj) {
+  const out = { car: {}, ag: 0, ini: 0, ata: 0, def: 0, dan: 0, it: [] };
+  efectosOf(pj).forEach(x => {
+    const m = x.mods || {}, txt = modsTxt(m);
+    if (!txt) return;
+    Object.keys(m.car || {}).forEach(k => { if (nEf(m.car[k])) out.car[k] = (out.car[k] || 0) + nEf(m.car[k]); });
+    EF_COMBATE.forEach(([k]) => { out[k] += nEf(m[k]); });
+    const neto = Object.values(m.car || {}).reduce((s, v) => s + nEf(v), 0) + EF_COMBATE.reduce((s, [k]) => s + nEf(m[k]), 0);
+    out.it.push({ n: 'Efecto mágico: ' + x.n, clase: neto < 0 ? 'defecto' : 'virtud', t: txt + (x.dur ? ' (' + x.dur + ')' : '') + '.', cond: '', acc: '', bono: 0 });
+  });
+  return out;
+}
 function efectosDe(pj) {
   const r = { it: [], tam: null, car: {}, penDiv: 1, resiste: false, sinVejez: false, rapido: false, reflejos: false, furia: false, tieneFuria: false, lanz: 0 };
   NUM.forEach(k => { r[k] = 0; });
@@ -112,6 +135,11 @@ function efectosDe(pj) {
     if (fl.bronce > 0) { r.ag += Number(fl.bronce); r.it.push({ n: 'Familiar: lazo de bronce +' + fl.bronce + nf, clase: 'virtud', t: 'Suma ' + fl.bronce + ' al Aguante, a la curación y al envejecimiento.', cond: '', acc: '', bono: 0 }); }
   }
   if (r.lanz < 0 && r.it.some(x => /^magia silenciosa/i.test(x.n))) r.lanz = 0; // Magia Silenciosa cancels the penalty of the mute
+  // the magical effects it has on now (the «Efectos mágicos» tab), as long as they last
+  const mf = modsEfectos(pj);
+  EF_COMBATE.forEach(([k]) => { r[k] += mf[k]; });
+  Object.keys(mf.car).forEach(k => { r.car[k] = (r.car[k] || 0) + mf.car[k]; });
+  r.it.push(...mf.it);
   return r;
 }
 /* the size: what is written on the sheet plus what its Virtues and Flaws of size give (Grande +1, Enano −2…) */
@@ -164,4 +192,4 @@ function avanceLibro(pj, px) {
   if (e.libro < 0) v = Math.max(1, v + e.libro);
   return v;
 }
-export { avanceEnsenado, avanceLibro, ajustaMalus, carEf, efectosDe, estudioTxt, hay, tamEf };
+export { EF_COMBATE, avanceEnsenado, avanceLibro, ajustaMalus, carEf, efectosDe, efectosOf, estudioTxt, hay, modsEfectos, modsTxt, tamEf };
