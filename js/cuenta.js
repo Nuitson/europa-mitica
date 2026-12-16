@@ -215,13 +215,9 @@ function crear(ctx) {
       const est = el('select', { id: 's-est', 'aria-label': 'Estación' }, SEASONS.map((s, i) => el('option', { value: String(i + 1), text: s })));
       const anio = el('input', { id: 's-anio', type: 'number', min: '600', max: '1600', value: '1220', inputmode: 'numeric', 'aria-label': 'Año' });
       const aura = el('input', { id: 's-aura', type: 'number', min: '0', max: '10', value: '3', inputmode: 'numeric' });
-      // a ready-made covenant: one of the example situations of «Alianzas» (in the order of data/alianza.json) and the core
-      // book's resources; it is made the first time the master opens the covenant's sheet (saga/alianza.js)
-      const SITS = ['Agentes Quaesitoriales', 'Alianza Itinerante', 'Aventurera', 'Campamento Militar', 'Dedicada', 'Eclesiástica', 'Expedicionaria', 'Localización Poderosa',
-        'Lugar de Adoración', 'Mercado Hermético', 'Pleno Verano', 'Poder Otoñal', 'Primavera en la Arboleda', 'Reliquia Romana', 'Ruinas Invernales', 'Señor Mundano', 'Superviviente', 'Urbana'];
-      const sit = el('select', { id: 's-sit' }, [el('option', { value: '', text: 'Ninguna: la crearé yo' })].concat(SITS.map((n, i) => el('option', { value: String(i), text: n }))));
-      const niv = el('select', { id: 's-niv', 'aria-label': 'Recursos de la alianza' }, [['debil', 'Débil (200 puntos)'], ['media', 'Media (800 puntos)'], ['poderosa', 'Poderosa (2000 puntos)'], ['', 'Sin recursos']]
-        .map(([v, t]) => el('option', { value: v, text: t })));
+      // the covenant's template, resources and data are chosen with the one creator of covenants (js/app/saga/creadoralianza.js), which opens
+      // the first time the master enters the saga
+      const crear = el('input', { id: 's-crear', type: 'checkbox', checked: true });
       // how much vis the saga has («Alianzas», pág. 98; js/app/saga/rules.js, VIS_NIVELES and VIS_NIVEL_TXT): the master changes it later in «Opciones»
       const VIS = [['poca', 'Poca vis', 'El vis escasea y vale mucho: cada fuente de vis da la mitad que en una saga normal (1, 2 o 4 peones al año, según lo productiva que sea).'],
         ['moderada', 'Vis moderada', 'Lo habitual: cada fuente de vis da 2, 4 u 8 peones al año, según lo productiva que sea.'],
@@ -240,28 +236,6 @@ function crear(ctx) {
       function pintaTrib() { tribTxt.textContent = TRIB_INFO[trib.value][0]; mapa.set(trib.value); }
       trib.addEventListener('change', pintaTrib);
       pintaTrib();
-      // what the chosen situation and resources bring, before choosing: its description, its Advantages and Hindrances and their points
-      const sitDet = el('div', { class: 'sit-box', 'aria-live': 'polite' });
-      let alianzaDat = null;
-      async function pintaSit() {
-        sitDet.innerHTML = '';
-        const rec = el('p', { class: 'fh', text: RECURSOS[niv.value] || RECURSOS[''] });
-        if (sit.value === '') { sitDet.appendChild(detalleSituacion(null)); sitDet.appendChild(rec); return; }
-        try {
-          if (!alianzaDat) alianzaDat = await (await fetch('data/alianza.json')).json();
-          sitDet.innerHTML = '';
-          sitDet.appendChild(detalleSituacion(alianzaDat.situaciones[Number(sit.value)], alianzaDat));
-        } catch (e) { sitDet.appendChild(el('p', { class: 'fh', text: 'No se han podido cargar los detalles de la situación.' })); }
-        sitDet.appendChild(rec);
-      }
-      // with resources: whether the master makes the books and spells or they come at random (js/app/saga/alianzaazar.js)
-      const lib = el('select', { id: 's-lib', 'aria-label': 'Libros y hechizos' }, [['', '— Elige —'], ['crear', 'Los creo yo'], ['azar', 'Al azar']].map(([v, t]) => el('option', { value: v, text: t })));
-      const libTxt = el('p', { class: 'gate-hint', text: 'Los creo yo: quedan las filas de los recursos para crear o elegir cada libro y cada texto en la ficha de la alianza. Al azar: la web crea los libros con Artes y Habilidades al azar y elige hechizos del catálogo hasta sumar los niveles.' });
-      const libBox = el('div', null, [fld('s-lib', 'Libros y hechizos', lib), libTxt]);
-      const pintaLib = () => { libBox.hidden = !niv.value; };
-      niv.addEventListener('change', pintaLib); pintaLib();
-      sit.addEventListener('change', pintaSit); niv.addEventListener('change', pintaSit);
-      pintaSit();
       const go = el('button', { type: 'submit', class: 'gbtn', text: 'Crear la saga' });
       const back = el('button', { type: 'button', class: 'glink', text: 'Volver', onclick: pinta });
       const form = el('form', { class: 'gate-form gate-plain', novalidate: true }, [
@@ -273,17 +247,15 @@ function crear(ctx) {
           fld('s-aura', 'Aura de la alianza', aura)]),
         el('div', { class: 'gate-fld' }, [el('label', { for: 's-vis', class: 'gate-lab', text: 'Vis de la saga' }), vis, visTxt]),
         fld('s-trib', 'Tribunal de la alianza', trib), el('div', { class: 'trib-box' }, [mapa.el, tribTxt]),
-        el('div', { class: 'gate-row' }, [fld('s-sit', 'Alianza pregenerada', sit), fld('s-niv', 'Recursos', niv)]),
-        libBox, sitDet,
-        el('p', { class: 'gate-hint', text: 'Si eliges una, la alianza empieza con las Ventajas y Trabas de esa situación de «Alianzas» y los recursos del libro básico, y luego la cambias a tu gusto en su ficha.' }),
+        el('label', { class: 'gate-chk', for: 's-crear' }, [crear, el('span', { text: ' Al entrar, elegir la plantilla, los recursos y los datos de la alianza' })]),
+        el('p', { class: 'gate-hint', text: 'Se abre el creador de alianzas: un ejemplo del libro básico, una situación de «Alianzas» con sus Ventajas y Trabas, y los recursos de partida. Es opcional y se puede hacer más tarde desde la ficha.' }),
         err, el('div', { class: 'gate-act' }, [go, back])]);
       enviar(form, go, err, 'Creando…', async () => {
         if (nombre.value.trim().length < 3) { nombre.focus(); throw new Error('Ponle un nombre a la saga.'); }
-        if (niv.value && !lib.value) { lib.focus(); throw new Error('Elige si creas tú los libros y los hechizos o te los da la web al azar.'); }
         const r = await api('crear', { token: ses.token, nombre: nombre.value, alianza: alianza.value, est: Number(est.value), anio: Number(anio.value), aura: Number(aura.value), tribunal: trib.value, vis: vis.value });
         ses.perfil = r.perfil;
-        if (sit.value !== '' || niv.value) {
-          try { sessionStorage.setItem('em:pregen', JSON.stringify({ saga: r.saga.id, sit: sit.value, nivel: niv.value, libros: niv.value ? lib.value : '', estacion: SEASONS[Number(est.value) - 1] })); } catch (e) { /* without storage it is made from its sheet */ }
+        if (crear.checked) {
+          try { sessionStorage.setItem('em:crear', JSON.stringify({ saga: r.saga.id, estacion: SEASONS[Number(est.value) - 1] })); } catch (e) { /* without storage the creator is opened from the sheet */ }
           location.hash = '#alianza--propia';
         }
         ctx.openSaga(ses, r.saga.id);

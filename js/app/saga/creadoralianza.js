@@ -1,0 +1,230 @@
+/* El creador y editor de alianzas, uno solo: la de la saga (saga/estado → ficha) y las demás (alianzas/{id}), crear y editar.
+   Una ventana con secciones plegables: «Empezar desde» una plantilla (ejemplos del libro básico, situaciones de «Alianzas»,
+   homebrew o una alianza de un libro de Tribunal), «Lo esencial» (nombre, Tribunal, relación con la saga), «Datos» (fundación,
+   lugar, aura, magi, reputaciones, tierras, notas), «Poder y recursos» (nivel de poder, Puntos de Construcción y biblioteca,
+   Ventajas y Trabas) y las notas del máster. Los editores grandes (Ventajas y Trabas, Puntos de construcción, cambio en juego,
+   calendario) se abren encima, ya sobre la alianza que se edita (alianzactx.js). */
+import { h, norm } from '../base.js';
+import { S } from './state.js';
+import { canWrite, curSeason, numv } from './rules.js';
+import { confirmButton, dbWrite, field, inp, localDel, localPut, openModal, sel, stamp, toast } from './core.js';
+import { detalleSituacion } from '../situacion.js';
+import { usaAjena } from './alianzactx.js';
+import { bookCovs, covenantsOf, sagaCov, sagaTrib, TRIBUNALES, tribName } from './covenant.js';
+import { aplicaPregen, balance, cargar, cargarHb, coordsFld, datos, EJEMPLOS, ESTADOS_AL, fichaDe, fichaVacia, filas, guarda, hbAlianzas, hbAlianzasOn, LIBROS_OP, nivelDe,
+  openCalendario, openCambio, openPC, openVT, PAQUETES, PODER, puntoPartida, RELACIONES, situacion, TXT_LIBROS_OP } from './alianza.js';
+
+const ESTACIONES = ['Primavera', 'Verano', 'Otoño', 'Invierno'];
+const sec = (titulo, abierta, nodos) => h('details', { class: 'vdr cov-sec', open: abierta ? true : null }, [h('summary', { text: titulo }), h('div', { class: 'cov-sec-b' }, nodos.filter(Boolean))]);
+const tribCorto = k => tribName(k).replace(/^(el|los) /, '').replace(/^./, m => m.toUpperCase());
+const sinTilde = s => norm(String(s || '')).replace(/[^a-z0-9]+/g, ' ').trim();
+
+/* the covenants of the Tribunal books, for «Empezar desde» and for the warning of a name that is already there */
+const deLibros = () => bookCovs().slice().sort((a, b) => String(a.n).localeCompare(String(b.n), 'es'));
+// what a book's box says of a covenant, for the form: the Tribunal, the aura, the year and the season, when it gives them
+function datosDeLibro(b) {
+  const ficha = Object.fromEntries((b.ficha || []).map(([k, v]) => [sinTilde(k), String(v)]));
+  const num = v => { const m = /\d+/.exec(v || ''); return m ? Number(m[0]) : ''; };
+  const est = ESTACIONES.find(e => new RegExp(e, 'i').test(Object.entries(ficha).filter(([k]) => /estacion|fundacion/.test(k)).map(x => x[1]).join(' '))) || '';
+  const fund = Object.entries(ficha).filter(([k]) => /fundacion|fundada|ano/.test(k)).map(([, v]) => num(v.replace(/(Primavera|Verano|Otoño|Invierno)/i, ''))).find(Boolean) || '';
+  return { n: b.n, trib: b.trib, aura: num(ficha.aura), fundada: fund, estacion: est, ruinas: !!b.estado };
+}
+
+/* opts: id = 'propia' (the saga's covenant), the id of another one (to edit it) or none (a new one); trib: the Tribunal a new one
+   starts with; onSaved(id): what to do with a new one (the lists of «Otras alianzas» add it) */
+async function abrirCreador(opts) {
+  opts = opts || {};
+  if (S.owner !== true || !canWrite()) { toast('Solo el máster puede crear y cambiar alianzas.'); return; }
+  const propia = opts.id === 'propia', nueva = !opts.id, id = propia || nueva ? null : opts.id;
+  if (id && !S.al[id]) { toast('Esta alianza ya no está en la saga.'); return; }
+  try { await cargar(); } catch (e) { toast('No se han podido cargar los datos de «Alianzas»: salen solo los campos básicos.'); }
+  if (hbAlianzasOn()) try { await cargarHb(); } catch (e) { /* only the book's */ }
+  for (let i = 0; i < 15 && !bookCovs().length; i++) await new Promise(r => setTimeout(r, 100));   // the books of the Tribunals load the first time
+  usaAjena(id);
+  const D = datos(), hbL = hbAlianzas(), anio = Number(curSeason()[0]) || 0;
+  // the working copies: the sheet and the data of the covenant that are not in the sheet
+  const f = nueva ? fichaVacia() : fichaDe();
+  const ex = id ? S.al[id] : {};
+  const d = Object.assign({ n: propia ? sagaCov().n : '', tribunal: propia ? sagaTrib() : (opts.trib || sagaTrib()), relacion: '', porque: '', estadoAl: 'activa', etiquetas: [], nmagi: '', magi: [], notasM: '', aura: '' }, ex);
+  d.magi = (d.magi || []).map(m => [m[0] || '', m[1] || '']); d.etiquetas = (d.etiquetas || []).slice();
+  const tpl = { origen: '', sit: '', nivel: '', estacion: '', libros: '', desdeLibro: null };
+  const guard = () => '';
+  const body = [];
+
+  // ----- Empezar desde
+  const detTpl = h('div', { class: 'sit-box', 'aria-live': 'polite' }), notaTpl = h('p', { class: 'fh', 'aria-live': 'polite' });
+  const libFld = field('Libros y hechizos', sel(LIBROS_OP, tpl.libros, v => { tpl.libros = v; }, { 'aria-label': 'Libros y hechizos' }), TXT_LIBROS_OP);
+  const nivSel = sel([['', '— Sin recursos —']].concat(Object.entries(PAQUETES).map(([k, p]) => [k, p.n])), tpl.nivel, v => { tpl.nivel = v; pintaTpl(); });
+  const estSel = sel([['', '—']].concat(ESTACIONES), f.estacion || '', v => { f.estacion = v; tpl.estacion = v; });
+  const fundIn = inp(f.fundada, v => { f.fundada = v; avisoPoder(); }, { type: 'number', inputmode: 'numeric' });
+  const auraIn = inp(d.aura, v => { d.aura = v; }, { type: 'number', min: '0', inputmode: 'numeric', placeholder: '3' });
+  const nameIn = inp(d.n, v => { d.n = v; avisoDup(); }, { placeholder: 'Jaferia, Barcelona…', maxlength: '80', disabled: propia ? true : null });
+  const tribSel = sel(TRIBUNALES, d.tribunal, v => { d.tribunal = v; });
+  function pintaTpl() {
+    libFld.style.display = !propia || !PAQUETES[tpl.nivel] ? 'none' : '';   // (not «hidden»: the field's own display rule would win)
+    const s = situacion(tpl.sit);
+    detTpl.innerHTML = '';
+    if (s && D) detTpl.appendChild(detalleSituacion(s, D));
+    notaTpl.textContent = (tpl.origen ? (tpl.sit ? (s && s.vt.length ? 'Trae sus Ventajas y Trabas, compensadas. ' : 'No trae Ventajas ni Trabas: se quedan las que tenga. ') : '') + (PAQUETES[tpl.nivel] ? 'Recursos del libro básico: ' + PAQUETES[tpl.nivel].n.toLowerCase() + '.' : 'Sin recursos: no se cambia el reparto.') : '');
+  }
+  const origenSel = h('select', { 'aria-label': 'Empezar desde' }, [h('option', { value: '' }, '— En blanco —'),
+    h('optgroup', { label: 'Alianzas de ejemplo del libro básico' }, EJEMPLOS.map((x, i) => h('option', { value: 'ej:' + i }, x.n))),
+    D ? h('optgroup', { label: 'Situaciones de «Alianzas»' }, D.situaciones.map((x, i) => h('option', { value: 'sit:' + i }, x.n))) : null,
+    hbL.length ? h('optgroup', { label: 'Homebrew de blogs (activado por el máster)' }, hbL.map(a => h('option', { value: 'hb:' + a.k }, '✦ ' + a.n))) : null,
+    !propia ? h('optgroup', { label: 'Una alianza de los libros de Tribunal (copia sus datos)' }, deLibros().map(b => h('option', { value: 'libro:' + b.id }, b.n + ' · ' + b.ab))) : null].filter(Boolean));
+  origenSel.addEventListener('change', () => {
+    const [k, v] = origenSel.value.split(/:(.*)/);
+    Object.assign(tpl, { origen: origenSel.value, sit: '', nivel: '', desdeLibro: null });
+    if (k === 'ej') {
+      const x = EJEMPLOS[Number(v)], i = D ? D.situaciones.findIndex(s => s.n === x.sit) : -1;
+      tpl.sit = i >= 0 ? String(i) : ''; tpl.nivel = x.nivel; f.estacion = x.est; estSel.value = x.est;
+    } else if (k === 'sit') {
+      tpl.sit = v; const s = situacion(v); if (s && s.estacion) { f.estacion = s.estacion; estSel.value = s.estacion; }
+    } else if (k === 'hb') {
+      tpl.sit = 'hb:' + v; const s = situacion(tpl.sit);
+      if (s) { if (s.estacion) { f.estacion = s.estacion; estSel.value = s.estacion; } if (s.fundada && !f.fundada) { f.fundada = s.fundada; fundIn.value = s.fundada; } if (s.lugar && !f.lugar) f.lugar = s.lugar; }
+    } else if (k === 'libro') {
+      const b = deLibros().find(x => x.id === v), x = b && datosDeLibro(b);
+      if (x) {
+        tpl.desdeLibro = b;
+        d.n = x.n; nameIn.value = x.n; d.tribunal = x.trib; tribSel.value = x.trib;
+        if (x.estacion) { f.estacion = x.estacion; estSel.value = x.estacion; }
+        if (x.fundada) { f.fundada = x.fundada; fundIn.value = x.fundada; }
+        if (x.aura !== '') { d.aura = x.aura; auraIn.value = x.aura; }
+        if (x.ruinas) { d.estadoAl = 'ruinas'; estadoSel.value = 'ruinas'; }
+        if (!String(d.porque || '').trim()) { d.porque = 'Del libro «' + b.ab + '».'; porqueIn.value = d.porque; }
+      }
+    }
+    nivSel.value = tpl.nivel; pintaTpl(); avisoDup();
+  });
+  const yaRec = id && ex.rec;
+  const avisos = [propia && S.estado && S.estado.ficha ? h('p', { class: 'note warn', text: 'La ficha ya tiene Ventajas y Trabas o reparto: lo que traiga la plantilla los sustituye. Lo demás se queda.' }) : null,
+    yaRec ? h('p', { class: 'note warn', text: 'Ya tiene recursos: si eliges unos, se cambian por los nuevos.' }) : null,
+    id && !propia && S.al[id].ficha && (S.al[id].ficha.vt || []).length ? h('p', { class: 'note warn', text: 'Ya tiene Ventajas y Trabas: lo que traiga la plantilla las sustituye.' }) : null];
+  body.push(sec(nueva ? 'Empezar desde' : 'Plantilla y recursos', nueva, [h('p', { class: 'fh', text: 'Una alianza hecha: un ejemplo del libro básico, una situación de «Alianzas» (con sus Ventajas y Trabas, compensadas), una homebrew o, para otras alianzas, una de los libros de Tribunal; y los recursos de partida del libro básico (libros, textos de laboratorio, vis y objetos encantados). Todo es opcional.' }),
+    field('Plantilla', origenSel), detTpl, field('Recursos de partida', nivSel, 'Débil 200 puntos, media 800, poderosa 2000. Los libros y los textos salen al azar, con títulos de la base de datos de libros.'), libFld, notaTpl].concat(avisos, [puntoPartida()])));
+
+  // ----- Lo esencial
+  const dupBox = h('div', { 'aria-live': 'polite' });
+  let forzar = false;
+  function avisoDup() {
+    dupBox.innerHTML = '';
+    if (propia || id || forzar || !String(d.n || '').trim() || tpl.desdeLibro) return;
+    const dup = TRIBUNALES.flatMap(([k]) => covenantsOf(k)).find(c => c.libro && sinTilde(c.n) === sinTilde(d.n));
+    if (!dup) return;
+    const usar = h('button', { type: 'button', class: 'btn' }, 'Usar la del libro');
+    usar.addEventListener('click', () => { cierra(); if (opts.onSaved) opts.onSaved(dup._id); else location.hash = dup.href; });
+    dupBox.appendChild(h('div', { class: 'note warn' }, [h('p', { text: '«' + dup.n + '» ya está en «' + dup.libro + '», con su ficha y sus magi.' }),
+      h('div', { class: 'actions' }, [usar, h('button', { type: 'button', class: 'btn ghost', onclick: () => { forzar = true; avisoDup(); } }, 'Crear otra de todas formas')])]));
+  }
+  const relSel = sel(RELACIONES, d.relacion, v => { d.relacion = v; });
+  const estadoSel = sel(ESTADOS_AL, d.estadoAl || 'activa', v => { d.estadoAl = v; });
+  const porqueIn = h('textarea', { rows: 2, maxlength: '300', placeholder: 'Por qué importa a la saga: su favor, su amenaza, su vis…', 'aria-label': 'Por qué importa', oninput: ev => { d.porque = ev.target.value; } }, d.porque || '');
+  body.push(sec('Lo esencial', true, [
+    propia ? field('Alianza', nameIn, 'El nombre de la alianza de la saga se cambia al crear la saga.') : field('Nombre', nameIn), dupBox,
+    h('div', { class: 'fld-row' }, [field('Tribunal', tribSel), propia ? null : field('Estado', estadoSel)].filter(Boolean)),
+    propia ? null : h('div', { class: 'fld-row' }, [field('Relación con la saga', relSel)]),
+    propia ? null : field('Por qué importa', porqueIn, 'Una línea: sale en la ficha y ayuda a recordarlo en la mesa.')]));
+
+  // ----- Datos
+  const lugarIn = inp(f.lugar, v => { f.lugar = v; }, { placeholder: 'Al pie de las Tres Sorores…' });
+  const etiquetasIn = inp(d.etiquetas.join(', '), v => { d.etiquetas = v.split(',').map(x => x.trim()).filter(Boolean); }, { placeholder: 'comercio, vis, parentesco…' });
+  const rows = (arr, cols, add) => h('div', { class: 'fld' }, [filas(arr, cols, add)]);
+  body.push(sec('Datos de la alianza', false, [
+    h('div', { class: 'fld-row tri' }, [field('Fundada en', fundIn), field('Estación', estSel), propia ? null : field('Aura', auraIn, 'Nivel del aura mágica. Sin decir: 3, como en «Alianzas».')].filter(Boolean)),
+    h('div', { class: 'fld-row' }, [field('Lugar', lugarIn), coordsFld(f)]),
+    h('div', { class: 'fld-row' }, [field('Aegis de la Alianza', inp(f.aegis, v => { f.aegis = v; }, { placeholder: 'Nivel 40' })),
+      field('Enlace de Google Maps (opcional)', inp(f.mapa, v => { f.mapa = v; }, { placeholder: 'https://maps.app.goo.gl/…', maxlength: '300', autocomplete: 'off' }))]),
+    propia ? null : h('div', { class: 'fld-row' }, [field('Magi (más o menos)', inp(d.nmagi, v => { d.nmagi = v; }, { type: 'number', min: '0', inputmode: 'numeric' })), field('Etiquetas', etiquetasIn, 'Separadas por comas.')]),
+    propia ? null : h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Magi que importan' }), filas(d.magi, [['Magus', 'Nombre'], ['Casa', 'Flambeau…']], 'Añadir un magus')]),
+    h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Reputaciones' }), filas(f.reputaciones, [['Reputación', 'Hechiceros…'], ['Nivel', '1', 'fa-n']], 'Añadir una reputación')]),
+    h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Tierras y posesiones' }), filas(f.tierras, [['Tierra', 'Valle de Ordesa…'], ['Área', '4,5 km²', 'fa-m'], ['Habitantes', '70', 'fa-n'], ['Notas', 'Notas']], 'Añadir una tierra')]),
+    field('Notas', h('textarea', { rows: 5, oninput: ev => { f.notas = ev.target.value; } }, f.notas || ''), 'Su historia, sus vecinos… Una línea en blanco separa los párrafos.')]));
+
+  // ----- Poder y recursos
+  const avisoP = h('p', { class: 'note warn', 'aria-live': 'polite', hidden: true });
+  function avisoPoder() {
+    const n = PODER.find(x => x[0] === f.poder), edad = anio && numv(f.fundada) ? anio - numv(f.fundada) : null;
+    const falta = n && n[3] && edad != null && edad < n[3];
+    avisoP.hidden = !(falta || (numv(f.fundada) > anio && anio));
+    avisoP.textContent = numv(f.fundada) > anio && anio ? 'Fundada en ' + f.fundada + ': la saga va por ' + anio + '.' : falta ? 'Un nivel de poder ' + n[0].toLowerCase() + ' pide una alianza de al menos ' + n[3] + ' años (el libro básico) y esta tiene ' + edad + '.' : '';
+  }
+  const resumenVT = h('p', { class: 'fh', 'aria-live': 'polite' });
+  const pintaVT = () => { const ff = id || propia ? fichaDe() : f, n = ff.vt.length, b = balance(ff.vt); resumenVT.textContent = !n ? 'Sin Ventajas ni Trabas.' : n + (n === 1 ? ' elegida' : ' elegidas') + ': Ventajas ' + b.v + ' · Trabas ' + b.t + (propia && b.v !== b.t ? ' (sin compensar)' : '') + '.'; };
+  const abre = fn => async () => { usaAjena(id); await fn(); pintaVT(); };
+  const botVT = (txt, fn, tip) => h('button', { type: 'button', class: 'btn ghost', title: tip, disabled: nueva ? true : null, onclick: abre(fn) }, txt);
+  const poderSel = sel([['', 'Según los puntos repartidos']].concat(PODER.map(n => [n[0], n[0]])), f.poder, v => { f.poder = v; avisoPoder(); });
+  body.push(sec('Poder y recursos', false, [
+    field('Nivel de poder', poderSel, 'Lo que tienen a mano los personajes. Sin edad mínima el Bajo; Medio pide 10 años, Alto 50 y Legendario 100.'), avisoP,
+    h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Ventajas y Trabas' }), resumenVT,
+      h('div', { class: 'actions' }, [botVT('Ventajas y Trabas…', openVT, nueva ? 'Se abre al guardar la alianza' : null),
+        propia ? botVT('Puntos de construcción…', openPC) : null, propia ? botVT('Cambio en juego…', openCambio) : null, propia ? botVT('Calendario…', openCalendario) : null].filter(Boolean)),
+      nueva ? h('p', { class: 'fh', text: 'Para elegirlas a mano, guarda la alianza y vuelve a abrir «Editar»; con una plantilla ya vienen elegidas.' }) : null].filter(Boolean))].filter(Boolean)));
+  pintaVT(); avisoPoder(); pintaTpl();
+
+  // ----- Notas del máster
+  if (!propia) body.push(sec('Notas del máster', false, [field('Solo las ves tú en la web', h('textarea', { rows: 4, oninput: ev => { d.notasM = ev.target.value; } }, d.notasM || ''),
+    'Secretos, planes, lo que sabe cada uno. La web no las enseña a los jugadores (no son un secreto de servidor: viajan con el documento de la alianza).')]));
+
+  // ----- Save
+  const save = h('button', { type: 'button', class: 'btn' }, nueva ? 'Crear la alianza' : 'Guardar');
+  const actions = [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => cierra.ask() }, 'Cancelar')];
+  if (id) actions.push(confirmButton('Borrar', 'Pulsa otra vez para borrar', async () => { if (await dbWrite(() => S.db.doc('alianzas/' + id).delete(), 'Alianza borrada')) { localDel('al', id); cierra(); if (opts.onDeleted) opts.onDeleted(id); } }));
+  const cierra = (() => { const c = openModal(propia ? 'Ficha de ' + sagaCov().n : nueva ? 'Nueva alianza' : d.n || 'Alianza', body, actions, guard); const f2 = () => c(); f2.ask = c.ask; return f2; })();
+  avisoDup();
+  save.addEventListener('click', async () => {
+    const nombre = String(d.n || '').trim();
+    if (!propia && !nombre) { toast('Escribe el nombre de la alianza.'); return; }
+    if (numv(f.fundada) > anio && anio) { toast('Fundada en ' + f.fundada + ': la saga va por ' + anio + '.'); return; }
+    save.disabled = true;
+    try {
+      const ok = propia ? await guardaPropia() : await guardaAjena(nombre);
+      if (ok) cierra();
+    } finally { save.disabled = false; }
+  });
+
+  // the sheet's own fields of the form go over the sheet as it is saved now (the big editors save theirs apart)
+  const copiaForm = (g, soloLlenos) => {
+    const p = (k, v) => { if (!soloLlenos || String(v == null ? '' : v).trim() !== '') g[k] = v; };
+    ['lugar', 'coords', 'mapa', 'aegis', 'fundada', 'estacion', 'notas'].forEach(k => p(k, f[k]));
+    g.reputaciones = f.reputaciones; g.tierras = f.tierras;
+    if (!propia || !soloLlenos) g.poder = f.poder || g.poder;
+    return g;
+  };
+  async function aplicaPlantilla() {
+    if (!(tpl.sit || tpl.nivel)) return true;
+    if (propia && PAQUETES[tpl.nivel] && !tpl.libros) { toast('Elige si creas tú los libros y los hechizos o te los da la web al azar.'); return false; }
+    return aplicaPregen({ sit: tpl.sit, nivel: tpl.nivel, estacion: f.estacion || '', libros: propia ? tpl.libros : '' });
+  }
+  async function guardaPropia() {
+    usaAjena(null);
+    if (!(await aplicaPlantilla())) return false;
+    const g = copiaForm(fichaDe(), !!(tpl.sit || tpl.nivel));
+    return guarda(g, { tribunal: d.tribunal }, 'Ficha de la alianza guardada');
+  }
+  async function guardaAjena(nombre) {
+    const doc = { n: nombre, tribunal: d.tribunal, relacion: d.relacion || '', porque: String(d.porque || '').trim(), estadoAl: d.estadoAl || 'activa', ruinas: d.estadoAl === 'ruinas' || d.estadoAl === 'desaparecida',
+      etiquetas: d.etiquetas, nmagi: parseInt(d.nmagi, 10) || '', magi: d.magi.filter(m => String(m[0]).trim()).map(m => [String(m[0]).trim(), String(m[1]).trim()]), notasM: String(d.notasM || '').trim(),
+      aura: d.aura === '' || d.aura == null ? '' : Math.max(0, parseInt(d.aura, 10) || 0), fundada: parseInt(f.fundada, 10) || '', estacion: f.estacion || '', notas: String(f.notas || '').trim() };
+    let nid = id;
+    if (nueva) {
+      const ref = S.db.collection('alianzas').doc();
+      if (!await dbWrite(() => ref.set(stamp(doc, true)), 'Alianza creada: ' + nombre)) return false;
+      localPut('al', ref.id, doc); nid = ref.id;
+    } else {
+      const antes = S.al[id];
+      if (!await dbWrite(() => S.db.doc('alianzas/' + id).update(stamp(doc)), 'Alianza guardada: ' + nombre)) return false;
+      localPut('al', id, Object.assign({}, antes, doc));
+    }
+    usaAjena(nid);
+    if (tpl.sit || tpl.nivel) await aplicaPregen({ sit: tpl.sit, nivel: tpl.nivel, estacion: f.estacion || '', libros: '' });
+    if (!await guarda(copiaForm(fichaDe(), !!(tpl.sit || tpl.nivel)), {}, 'Ficha de ' + nombre + ' guardada')) return false;
+    // its library and Build Points, at random (alianzarecursos.js)
+    const rec = tpl.nivel || '';
+    if (rec) { const m = await import('./alianzarecursos.js'); await m.generarRecursos({ id: nid, n: nombre, trib: d.tribunal }, rec); }
+    if (nueva) { if (opts.onSaved) opts.onSaved(nid); else location.hash = '#alianza--' + nid; }
+    return true;
+  }
+}
+
+export { abrirCreador };

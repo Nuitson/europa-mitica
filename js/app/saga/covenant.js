@@ -44,13 +44,98 @@ function covenantsOf(k) {
   return (sagaTrib() === k ? [sagaCov()] : []).concat(L);
 }
 
+/* ---------- other covenants relevant to the saga: «Otras alianzas» (the master picks them from the ones in the web or creates one;
+   saga/estado → otrasAlianzas, a list of covenant ids: «l-…» for a book's, the document's id for the master's) */
+const otrasIds = () => (S.estado && Array.isArray(S.estado.otrasAlianzas)) ? S.estado.otrasAlianzas : [];
+// the master can hide each one from the players (saga/estado → otrasOcultas, a list of ids)
+const otrasOcultas = () => new Set((S.estado && Array.isArray(S.estado.otrasOcultas)) ? S.estado.otrasOcultas : []);
+function allCovs() {
+  const out = [];
+  TRIBUNALES.forEach(([k]) => covenantsOf(k).filter(c => !c.propia).forEach(c => out.push(Object.assign({ trib: k }, c))));
+  return out;
+}
+// the saga's other covenants; a player gets only the ones the master has not hidden
+function otrasList() {
+  const todas = allCovs(), oc = otrasOcultas(), dueno = S.owner === true;
+  return otrasIds().map(id => todas.find(c => c._id === id)).filter(Boolean).map(c => Object.assign({}, c, { oculta: oc.has(c._id) })).filter(c => dueno || !c.oculta);
+}
+function visToggle(c) {
+  const on = !c.oculta;
+  const b = h('button', { type: 'button', class: 'hb-tog', 'aria-pressed': on ? 'true' : 'false', title: on ? 'Los jugadores la ven. Pulsa para ocultarla.' : 'Los jugadores no la ven. Pulsa para mostrarla.' },
+    [h('span', { class: 'hb-tog-i', 'aria-hidden': 'true', text: on ? '✓' : '+' }), h('b', { text: on ? 'La ven' : 'Oculta' })]);
+  b.addEventListener('click', async () => {
+    b.disabled = true;
+    const next = otrasOcultas();
+    if (on) next.add(c._id); else next.delete(c._id);
+    if (!await writeEstado({ otrasOcultas: [...next] }, 'Otras alianzas: ' + c.n + (on ? ' oculta a los jugadores' : ' visible para los jugadores'))) b.disabled = false;
+  });
+  return b;
+}
+const PICK = { open: false, q: '', trib: '' };   // the picker of «Otras alianzas» keeps its state while the page is redrawn
+function viewOtras() {
+  page.innerHTML = '';
+  page.appendChild(sagaCrumbs([['Otras alianzas', null]]));
+  page.appendChild(h('h1', { class: 'doc-title', text: 'Otras alianzas' }));
+  document.title = 'Otras alianzas — Europa Mítica';
+  page.appendChild(h('p', { class: 'doc-blurb', text: 'Las alianzas que importan para la saga, además de la propia. Cada una se abre con su ficha, sus magi y sus notas.' }));
+  const content = h('div', { class: 'content', style: 'margin-top:18px' });
+  const note = statusNote(); if (note) content.appendChild(note);
+  const can = canWrite() && S.owner === true;
+  const L = otrasList();
+  const guardar = (ids, msg) => writeEstado({ otrasAlianzas: ids }, msg);
+  if (can) {
+    const panel = h('div', { class: 'otras-pick' });
+    const toggle = h('button', { type: 'button', class: 'btn', 'aria-expanded': String(PICK.open) }, PICK.open ? 'Cerrar el buscador' : 'Añadir una alianza que ya existe');
+    toggle.addEventListener('click', () => { PICK.open = !PICK.open; viewOtras(); });
+    content.appendChild(h('div', { class: 'actions' }, [toggle,
+      h('button', { type: 'button', class: 'btn ghost', onclick: () => openAlEditor(null, null, id => guardar(otrasIds().concat(id), 'Otras alianzas: alianza nueva')) }, 'Crear una alianza nueva')]));
+    if (PICK.open) {
+      const res = h('ul', { class: 'otras-res', style: 'list-style:none;margin:10px 0 0;padding:0;max-height:340px;overflow:auto;border:1px solid var(--line, #3a312b);border-radius:8px' });
+      const nota = h('p', { class: 'fh' });
+      const pinta = () => {
+        const q = normName(PICK.q), ya = new Set(otrasIds());
+        const L2 = allCovs().filter(c => !ya.has(c._id) && (!PICK.trib || c.trib === PICK.trib) && (!q || normName(c.n).includes(q)));
+        res.innerHTML = '';
+        L2.slice(0, 80).forEach(c => {
+          const b = h('button', { type: 'button', class: 'btn ghost', style: 'flex:none' }, 'Añadir');
+          b.addEventListener('click', async () => { b.disabled = true; if (!await guardar(otrasIds().concat(c._id), 'Otras alianzas: añadida ' + c.n)) b.disabled = false; });
+          res.appendChild(h('li', { style: 'display:flex;align-items:center;gap:12px;padding:8px 12px;border-bottom:1px solid var(--line, #3a312b)' }, [
+            h('div', { style: 'flex:1;min-width:0' }, [h('b', { text: c.n }), h('div', { class: 'note', text: tribName(c.trib).replace(/^(el|los) /, '').replace(/^./, m => m.toUpperCase()) + (c.libro ? ' · ' + c.libro : '') + (c.ruinas ? ' · en ruinas' : '') })]), b]));
+        });
+        nota.textContent = L2.length ? (L2.length > 80 ? 'Mostrando 80 de ' + L2.length + ': escribe para afinar.' : L2.length + (L2.length === 1 ? ' alianza' : ' alianzas')) : 'Ninguna coincide.';
+      };
+      const q = h('input', { type: 'search', class: 'inp', placeholder: 'Buscar por nombre…', value: PICK.q, 'aria-label': 'Buscar alianza', style: 'flex:1;min-width:180px' });
+      q.addEventListener('input', () => { PICK.q = q.value; pinta(); });
+      const tr = h('select', { class: 'inp', 'aria-label': 'Filtrar por Tribunal' }, [h('option', { value: '', text: 'Todos los Tribunales' })].concat(TRIBUNALES.map(([k, n]) => h('option', { value: k, text: n.replace(/^(el|los) /, '').replace(/^./, m => m.toUpperCase()) }))));
+      tr.value = PICK.trib;
+      tr.addEventListener('change', () => { PICK.trib = tr.value; pinta(); });
+      panel.appendChild(h('div', { style: 'display:flex;gap:10px;flex-wrap:wrap;margin-top:12px' }, [q, tr]));
+      panel.appendChild(nota); panel.appendChild(res);
+      pinta();
+      content.appendChild(panel);
+    }
+  }
+  if (!L.length) content.appendChild(h('p', { class: 'note', text: can ? 'Todavía no hay ninguna. Añade una de las que ya existen o crea una nueva.' : 'El máster todavía no ha añadido ninguna.' }));
+  else {
+    const tb = h('tbody');
+    L.forEach(c => tb.appendChild(h('tr', null, [
+      h('td', null, h('a', { class: 'lnk', href: c.href, text: c.n })),
+      h('td', { text: tribTitle(c.trib) + (c.libro ? ' · ' + c.libro : '') }),
+      can ? h('td', null, visToggle(c)) : null,
+      can ? h('td', { class: 'act' }, [c.libro ? null : h('button', { type: 'button', class: 'lnk', onclick: () => openAlEditor(c._id) }, 'Editar '), h('button', { type: 'button', class: 'lnk', onclick: () => writeEstado({ otrasAlianzas: otrasIds().filter(x => x !== c._id), otrasOcultas: [...otrasOcultas()].filter(x => x !== c._id) }, 'Otras alianzas: quitada ' + c.n) }, 'Quitar')]) : null])));
+    content.appendChild(h('div', { class: 'tw' }, h('table', { class: 'mini' }, [
+      h('thead', null, h('tr', null, ['Alianza', 'Tribunal'].concat(can ? ['Jugadores', ''] : []).map(t => h('th', { scope: 'col', text: t })))), tb])));
+  }
+  page.appendChild(content);
+}
+
 /* ---------- armoury */
 const ARM_TIPOS = ['Arma', 'Armadura', 'Escudo', 'Munición', 'Objeto mágico', 'Conexión Arcana', 'Equipo', 'Otro'];
 // how many there are: 0 is kept (spent, lost or lent), a missing figure counts as one
 const cantOf = x => x.cant === '' || x.cant == null ? 1 : numv(x.cant);
 function viewArmeria() {
   page.innerHTML = '';
-  page.appendChild(sagaCrumbs([['Alianza', null], ['Armería', null]]));
+  page.appendChild(sagaCrumbs([['Alianza Principal', null], ['Armería', null]]));
   page.appendChild(h('h1', { class: 'doc-title', text: 'Armería' }));
   document.title = 'Armería — Europa Mítica';
   page.appendChild(h('p', { class: 'doc-blurb', text: 'Las armas, armaduras y el equipo de la alianza, y quién los lleva.' }));
@@ -97,36 +182,14 @@ function viewAlianza(id, tab) {
   if (id === 'propia') { viewFicha(tab); return; }
   if (String(id).startsWith('l-')) { viewBookCov(id.slice(2), tab); return; }
   const a = S.al[id];
-  page.appendChild(sagaCrumbs([['Alianzas', canWrite() && S.owner === true ? '#master--tribunales' : null], [a ? a.n : 'Alianza', null]]));
-  const content = h('div', { class: 'content' });
-  if (!a) {
-    page.appendChild(h('h1', { class: 'doc-title', text: 'Alianza' }));
-    content.appendChild(statusNote() || h('p', { class: 'note', text: 'Esta alianza ya no está en la saga.' }));
-    page.appendChild(content);
+  if (a) {
+    // another covenant: the same sheet as the saga's (alianza.js), with its library and Build Points after the sheets
+    viewFicha(tab, id, { tabs: PESTANAS_RECURSOS, render: (content, k) => viewRecursos(content, k, { id: id, n: a.n, trib: a.tribunal }) });
     return;
   }
-  const hojas = [['notas', 'Notas']].concat(PESTANAS_RECURSOS);
-  const cur = hojas.some(x => x[0] === tab) ? tab : 'notas', curT = hojas.find(x => x[0] === cur)[1];
-  page.appendChild(h('h1', { class: 'doc-title', text: a.n }));
-  document.title = a.n + (cur !== 'notas' ? ' · ' + curT : '') + ' — Europa Mítica';
-  page.appendChild(h('div', { class: 'doc-meta' }, [h('span', { text: tribTitle(a.tribunal) }), a.fundada ? h('span', { text: 'Fundada en ' + a.fundada }) : null, a.estacion ? h('span', { text: 'Estación de ' + a.estacion.toLowerCase() }) : null]));
-  const b = bookOf(a.n);
-  const acts = [canWrite() && S.owner === true ? h('button', { type: 'button', class: 'btn ghost', onclick: () => openAlEditor(id) }, 'Editar') : null,
-    b ? h('a', { class: 'btn ghost', href: '#alianza--l-' + b.id, text: 'La alianza en ' + libroTit(b.ab) }) : null].filter(Boolean);
-  if (acts.length) page.appendChild(h('div', { class: 'actions' }, acts));
-  const tabs = h('div', { class: 'tabs', role: 'navigation', 'aria-label': 'Pestañas de ' + a.n },
-    hojas.map(([k, t]) => h('a', { class: 'tab', href: '#alianza--' + id + (k === 'notas' ? '' : '--' + k), 'aria-current': k === cur ? 'page' : null, text: t })));
-  page.appendChild(h('div', { class: 'tabs-wrap' }, tabs));
-  scrollHint(tabs, tabs.querySelector('[aria-current="page"]'));
-  if (cur !== 'notas') {
-    content.appendChild(h('h2', { class: 'sheet-h', text: curT }));
-    viewRecursos(content, cur, { id: id, n: a.n, trib: a.tribunal });
-    page.appendChild(content);
-    return;
-  }
-  String(a.notas || '').split(/\n{2,}/).filter(p => p.trim()).forEach(p => content.appendChild(h('p', { text: p.trim() })));
-  if (!String(a.notas || '').trim()) content.appendChild(h('p', { class: 'note', text: b ? 'Sin notas de la saga todavía: su ficha, su descripción y sus magi, en el libro (el botón de arriba).' : 'Sin notas todavía.' }));
-  page.appendChild(content);
+  page.appendChild(sagaCrumbs([['Otras alianzas', '#otras-alianzas'], ['Alianza', null]]));
+  page.appendChild(h('h1', { class: 'doc-title', text: 'Alianza' }));
+  page.appendChild(h('div', { class: 'content' }, statusNote() || h('p', { class: 'note', text: 'Esta alianza ya no está en la saga.' })));
 }
 
 /* a covenant of a Tribunal book (data/alianzas.json): the tabs Ficha (what the book says of it: its box in Iberia and Rome, what its
@@ -217,24 +280,11 @@ function viewBookCov(id, tab) {
     content.appendChild(sec);
   });
 }
-function openAlEditor(id, trib) {
-  const ex = id ? S.al[id] : null;
-  const d = Object.assign({ n: '', tribunal: trib || sagaTrib(), fundada: '', estacion: '', notas: '' }, ex || {});
-  const body = [field('Nombre', inp(d.n, v => { d.n = v; }, { placeholder: 'Jaferia, Barcelona…' })),
-    h('div', { class: 'fld-row tri' }, [field('Tribunal', sel(TRIBUNALES, d.tribunal, v => { d.tribunal = v; })),
-      field('Fundada en', inp(d.fundada, v => { d.fundada = v; }, { type: 'number', inputmode: 'numeric' })),
-      field('Estación', sel([['', '—'], 'Primavera', 'Verano', 'Otoño', 'Invierno'], d.estacion, v => { d.estacion = v; }))]),
-    field('Notas', h('textarea', { rows: 8, oninput: ev => { d.notas = ev.target.value; } }, d.notas || ''), 'Sus magi, su relación con la alianza, rumores… Una línea en blanco separa los párrafos.')];
-  saveModal(ex ? 'Alianza' : 'Nueva alianza', 'alianzas', 'al', id, ex, body, () => {
-    const n = String(d.n || '').trim();
-    if (!n) { toast('Escribe el nombre de la alianza.'); return null; }
-    // its library and Build Points (alianzarecursos.js) stay
-    return Object.assign({ n: n, tribunal: d.tribunal, fundada: parseInt(d.fundada, 10) || '', estacion: d.estacion || '', notas: String(d.notas || '').trim() }, ex && ex.rec ? { rec: ex.rec } : {});
-  });
-}
+// create or edit a covenant of the Tribunals: the one creator of alianzas (creadoralianza.js)
+function openAlEditor(id, trib, onSaved) { import('./creadoralianza.js').then(m => m.abrirCreador({ id: id || null, trib: trib, onSaved: onSaved })); }
 
 /* a modal that saves one document of a collection: col (server path), key (in S), build() → the document or null */
-function saveModal(title, col, key, id, ex, body, build) {
+function saveModal(title, col, key, id, ex, body, build, onSaved) {
   const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
   const actions = [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')];
   if (ex) actions.push(confirmButton('Borrar', 'Pulsa otra vez para borrar', async () => { if (await dbWrite(() => S.db.doc(col + '/' + id).delete(), 'Borrado')) { localDel(key, id); close(); } }));
@@ -247,7 +297,7 @@ function saveModal(title, col, key, id, ex, body, build) {
     save.disabled = true;
     const ok = await dbWrite(() => ref.set(stamp(out, !ex)), 'Guardado');
     save.disabled = false;
-    if (ok) { localPut(key, ref.id, out); close(); }
+    if (ok) { localPut(key, ref.id, out); close(); if (onSaved) onSaved(ref.id); }
   });
 }
 
@@ -288,4 +338,4 @@ function masterTribunales() {
   return sec;
 }
 
-export { covenantsOf, fichaArchivo, masterTribunales, sagaCov, sagaTrib, TRIBUNALES, tribHidden, tribName, tribTitle, viewAlianza, viewArmeria };
+export { bookCovs, covenantsOf, fichaArchivo, masterTribunales, sagaCov, sagaTrib, TRIBUNALES, tribHidden, tribName, tribTitle, viewAlianza, viewArmeria, otrasList, viewOtras };
