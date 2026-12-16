@@ -91,6 +91,7 @@ function viewBestiario(k) {
   page.append(h('h1', { class: 'doc-title', text: 'Bestiario' }),
     h('p', { class: 'doc-blurb', text: 'Las criaturas del libro básico (cap. XIII), de «Reinos de Poder», de «Casas de Hermes: Cultos Mistéricos» y de «El Tribunal de Iberia», por reinos. Las que no tienen Poder están en «El reino mundano», con los animales; los magi de los libros, en «Magos». Cada ficha se añade a la saga como Criatura o, si eres el máster, como PNJ.' }),
     h('details', { class: 'cr-card' }, [h('summary', null, h('b', { text: 'Introducción del capítulo XIII' })), ...notas(G.LIBRO.intro)]),
+    h('p', { class: 'fh' }, ['Las reglas de las criaturas del reino mágico (animales, espíritus, humanos, inánimes, vis y elementales) están en ', h('a', { href: '#reino-magico' }, 'El Reino del Poder Mágico'), '.']),
     reinos, h('p', { class: 'fh', text: 'Herramientas para crear y cambiar criaturas:' }), utiles, area,
     h('p', { class: 'fh', text: 'Texto de «Ars Magica» 5.ª edición, cap. XIII «Bestiario» (Atlas Games; edición española de Holocubierta), de ' + MAGIA_LIBRO + ', de ' + FEERICO_LIBRO + ', de ' + DIVINO_LIBRO + ', de ' + INFERNAL_LIBRO + ', de ' + CULTOS_LIBRO + ', de ' + IBERIA_LIBRO + ' y de ' + CASTAS_LIBRO + '.' }));
   show(PAN.some(p => p[0] === k) ? k : 'magico', true);

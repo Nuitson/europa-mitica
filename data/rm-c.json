@@ -1,0 +1,1979 @@
+{
+ "fuente": "«Reinos de Poder: La Magia» (Holocubierta Ediciones; © Trident, Inc. d/b/a Atlas Games)",
+ "sec": [
+  {
+   "id": "c-esp",
+   "n": "Los espíritus como personajes",
+   "pags": "103-107",
+   "bloques": [
+    {
+     "p": "Los espíritus constituyen una parte importante del mundo mágico, tanto como nativos del Reino Mágico como habitantes invisibles de la tierra. Sin embargo, como los espíritus son por naturaleza insensibles a la mayoría de los seres físicos y su capacidad para interactuar con ellos está limitada, los habitantes de la Europa Mítica, magi incluidos, los ignoran en gran medida. De los pocos magi Herméticos interesados en el mundo espiritual, muchos descienden de las tradiciones de la antigua Grecia, por lo que gran parte de la terminología referida al mundo de los espíritus deriva del griego. Sin embargo, tanto los magi como el resto de hechiceros de la Europa Mítica son conscientes del Mundo Invisible y utilizan su magia para apaciguar, coaccionar o explotar a los espíritus."
+    },
+    {
+     "h": "Espíritus como Personajes"
+    },
+    {
+     "p": "El cuerpo de un espíritu es su forma pura, no envuelve materia alguna. Si no utilizan sus poderes sobrenaturales, los espíritus no pueden afectar a la materia; sin ayuda mágica, un ser material no puede percibir o interactuar con los espíritus. Los espíritus ignoran las restricciones del mundo físico, como el daño y las carencias, y no se ven obligados a caminar sobre la superficie del mundo; pueden flotar por el aire y atravesar objetos sólidos sin ninguna dificultad. Además, son inmortales, por lo que no envejecen ni se ven aquejados por enfermedades."
+    },
+    {
+     "p": "Al carecer de una existencia física, los espíritus también carecen de las características de la materia, como el color, el peso y el tamaño, y por lo tanto no producen species sensoriales (ver ArM5, página 128). Cuando se utiliza la magia para detectar la presencia de un espíritu (aquí se incluye el uso de la Habilidad Sobrenatural Clarividencia), la imaginación del espectador añade los detalles a las incompresibles species que proporciona la magia, por lo que la percepción de los espíritus varía de un personaje a otro. Como criaturas que se basan fundamentalmente en el sentido de la vista, los humanos suelen “ver” a los espíritus bajo la influencia de dicha magia, sin embargo, los invidentes también pueden percibirlos si cuentan con la magia adecuada."
+    },
+    {
+     "p": "A falta de un término mejor, la comunicación entre un espíritu y un ser físico se denomina Habla Silenciosa, ya que dichos impulsos se suelen percibir como species auditivas, aunque también podrían interpretarse como olores o sensaciones en la piel y aun así entenderse sin dificultad."
+    },
+    {
+     "f": "Virtud Heredada: Espíritu Mágico"
+    },
+    {
+     "c": "Concepto"
+    },
+    {
+     "p": "Al igual que el resto de criaturas, los espíritus tienen puntuaciones en las ocho Características, determinadas de igual forma que para el resto de personajes. Los espíritus con forma humana tienen las Características de los humanos, los espíritus de animales tienen las Características de estos, etc. Para las plantas y los espíritus de los objetos inertes, se asume que todas las Características empiezan a cero y se aplican los 7 puntos habituales. Ten en cuenta que las Características físicas de los espíritus solo se utilizan al interactuar con otras criaturas incorpóreas; los espíritus deben poseer el poder Vestir el Velo Corpóreo (ver más abajo) para interactuar con seres materiales."
+    },
+    {
+     "p": "Los espíritus no ocupan espacio físico y no pesan; por lo tanto, su Tamaño carece de sentido. Aquellos que son capaces de percibir un espíritu, lo hacen de acuerdo a su forma natural, que puede tener cualquier tamaño aparente (aunque los que tienen mayor Presencia a menudo parecen más grandes que aquellos que tienen una puntuación baja en esta Característica). Los espíritus que adoptan una forma física se ven dotados de Tamaño y de Características Físicas (ver el poder Vestir el Velo Corpóreo)."
+    },
+    {
+     "p": "Tal y como se indicó en la Sección 4: Personajes Mágicos, todos los espíritus tienen el Defecto Aire Mágico."
+    },
+    {
+     "p": "Además, en su forma natural pueden percibir a otros espíritus sin necesidad de la Virtud Clarividencia."
+    },
+    {
+     "c": "Estación y habilidades"
+    },
+    {
+     "p": "Los espíritus simples de las cosas materiales, como las plantas o los elementos, suelen ser personajes de Primavera, ya que sus fantasmas todavía no han asumido su muerte. Los espíritus más complejos y la mayor parte de los fantasmas con consciencia son personajes de Verano. Los Démones nunca son personajes de Primavera, sino más bien de Otoño o Invierno. Los Theoi (aquellos espíritus a los que se adoraba como a dioses), suelen ser personajes de Invierno."
+    },
+    {
+     "p": "Los espíritus tienen poca necesidad de poseer Habilidades relacionadas con cualquier tipo de actividad física y rara vez tienen la oportunidad de aprender Habilidades Académicas o Arcanas, por lo que suelen tener la Inferioridad Habilidades Mermadas. Los espíritus que tienen la capacidad de materializarse pueden utilizar cualquier Habilidad que posean en dicha forma."
+    },
+    {
+     "c": "Poder y cualidades"
+    },
+    {
+     "p": "Las puntuaciones típicas de Poder de los diferentes tipos de espíritus se muestran en las siguientes secciones. La mayoría de las categorías de los espíritus tienen un gran abanico de puntuaciones de Poder, por lo que pueden desempeñar cualquier papel en una saga."
+    },
+    {
+     "p": "La forma incorpórea, inmortal e infatigable de un espíritu no tiene que adquirirse como una Cualidad Mágica. Los espíritus no pueden ser vistos por los humanos ordinarios sin adquirir Poderes tales como Eidolon, y no pueden afectar al mundo material sin Poderes como Toque Fantasmal o Vestir el Velo Corpóreo. Estos Poderes son prácticamente imprescindibles para los espíritus que sean personajes jugadores. Lo normal es que la mayoría de las Cualidades de los espíritus se gasten en Poderes."
+    },
+    {
+     "h": "Poderes de los Espíritus"
+    },
+    {
+     "p": "Los espíritus suelen tener de uno a cinco poderes sobrenaturales; esta sección detalla aquellos que son más frecuentes. Las guías generales para los poderes se encuentran en la Sección 4: Personajes Mágicos. Estos poderes también se pueden utilizar para otras criaturas, además de los espíritus. Naturalmente, cualquier poder que afecta a otro ser debe penetrar su Resistencia Mágica. Los poderes que son similares a los hechizos Rituales reducen permanentemente la puntuación de Poder del espíritu, así como su reserva de Poder; la puntuación de Poder se puede recuperar de acuerdo a los mecanismos detallados en la Sección 4: Personajes Mágicos."
+    },
+    {
+     "c": "Áncora material"
+    },
+    {
+     "n": "1, 2, 3 o 4 puntos, Ini (Rap – 2 x coste de Poder), Vim A: Toque, D: Momentáneo, O: Individuo, Ritual"
+    },
+    {
+     "p": "Este poder ritual crea una Conexión Arcana con una persona o lugar en particular, o transforma un objeto en una Conexión Arcana con el propio espíritu. Si la Conexión dura horas o días, solo cuesta 1 punto; si dura semanas o meses, cuesta 2 puntos; si dura años o décadas, cuesta 3 puntos; mientras que las Conexiones Arcanas indefinidas cuestan 4 puntos. El espíritu debe estar en el mismo lugar físico que el objeto que está transformando en una Conexión Arcana y debe penetrar cualquier tipo de Resistencia Mágica como de costumbre."
+    },
+    {
+     "n": "Sin equivalente Hermético: Poder Ritual"
+    },
+    {
+     "c": "Controlar humanos"
+    },
+    {
+     "n": "2 puntos, Ini (Rap), Mentem A: Toque, D: Concentración, O: Individuo"
+    },
+    {
+     "p": "Si este poder penetra, el espíritu puede ejercer un control directo sobre el objetivo. Puede dar órdenes que el objetivo llevará a cabo en la medida de sus posibilidades; sin embargo, el objetivo podrá intentar romper el control del espíritu cada vez que se le pida que haga algo complejo (es decir, algo que implique el uso de una Habilidad, hechizo o poder mágico), algo peligroso o algo que vaya en contra de su naturaleza. Para liberarse, el objetivo tiene que hacer una tirada de Inteligencia contra un Factor de Dificultad de 9 + la magnitud del Poder del espíritu. Esta tirada resulta modificada por cualquier Rasgo de Personalidad relevante del objetivo. Por ejemplo, un personaje al que se le ordene luchar será penalizado por su Rasgo de Personalidad Agresivo, y bonificado por su Rasgo de Personalidad Cobarde. Si se pueden aplicar varios Rasgos, utiliza el que otorgue el mayor modificador, tanto si es positivo como negativo. Si se falla la tirada de Inteligencia, el objetivo tiene que obedecer al espíritu, aunque recibe un bono acumulativo de +1 a su siguiente tirada para intentar liberarse del control del espíritu."
+    },
+    {
+     "n": "ReMe 30 (Base 20, +1 Toque, +1 Concentración): Poder Mayor (30 niveles, -1 al coste de Poder, +3 Iniciativa)"
+    },
+    {
+     "c": "Eidolon"
+    },
+    {
+     "n": "0 puntos, Ini (Rap), Imaginem A: Toque, D: Concentración, O: Individuo"
+    },
+    {
+     "p": "Crea una figura o forma ilusoria que es visible y audible para los seres materiales. El espíritu puede crear una forma distinta por cada versión que posea de este poder. La imagen se puede mover y hablar bajo las órdenes del espíritu y puede durar hasta que el espíritu no le encuentre más utilidad."
+    },
+    {
+     "n": "CrIm 15 (Base 2, +1 Toque, +1 Concentración, +2 movimiento por órdenes, +1 complejidad): Poder Mayor (15 niveles, -2 al coste de Poder, +2 Iniciativa; sobran 15 niveles)"
+    },
+    {
+     "c": "Éxtasis"
+    },
+    {
+     "n": "10 puntos, Ini (Rap – 20), Vim A: Toque, D: Momentáneo, O: Límite, Ritual"
+    },
+    {
+     "p": "El espíritu puede hacer que una zona claramente definida con un aura Mágica (como una cueva, un claro o el nivel de una regio) llegue a estar tan aislada y cerrada al mundo exterior que el propio paso del tiempo se vea alterado. Los residentes mortales que vivan en este lugar siguen haciendo las tiradas de Envejecimiento habituales, pero utilizan la fuerza del Aura como modificador a las Condiciones de Vida. Sin embargo, los puntos de Envejecimiento que gana el personaje (en caso de ganarlos) se aplican como puntos de Informidad. Los resultados de Envejecimiento que impliquen una Crisis o que conlleven el número suficiente de puntos como para alcanzar el siguiente nivel de Decrepitud, se traducen en el número de puntos de Informidad necesarios para alcanzar el siguiente nivel de su Puntuación de Informidad. Si como resultado de este Envejecimiento los magi ganan 2 o más puntos de Informidad, deben tirar para evitar el Crepúsculo."
+    },
+    {
+     "p": "Poco a poco, la percepción del paso del tiempo del personaje y los recuerdos de su vida anterior se van volviendo más difusos. En este lugar hay que llevar un registro del número total de puntos de Informidad ganados por el Envejecimiento (y no de los ganados por otras fuentes); si se consiguen de esta forma 50 o más (los equivalentes a Decrepitud 4), el personaje no puede abandonar el aura Mágica sin perecer por la acumulación repentina de los años perdidos; sin embargo, podrá salir del lugar protegido siempre y cuando permanezca dentro de un aura Mágica. Con este poder podrían sobrevivir figuras legendarias de hace siglos, escondidas en las profundidades de un lugar recóndito y protegidas por un espíritu poderoso."
+    },
+    {
+     "p": "Los puntos de Poder gastados en este poder Ritual se eliminan permanentemente de la Puntuación de Poder del espíritu, así como de su reserva de Poder."
+    },
+    {
+     "n": "Sin equivalente Hermético: Poder Ritual x 2"
+    },
+    {
+     "c": "Manifestación"
+    },
+    {
+     "n": "4 o más puntos, Ini (Rap – puntos de Poder gastados), Animal o Herbam A: Toque, D: Concentración, O: Individuo o Grupo"
+    },
+    {
+     "p": "El espíritu puede manifestar su consciencia entre los animales o plantas vivas que toque, concediéndoles temporalmente una puntuación de Poder igual a los puntos de Poder gastados, y controlando sus acciones. Para controlar una planta de un metro de diámetro, el efecto es un Rego Herbam de Nivel 20 (que cuesta 4 puntos de Poder); para controlar una criatura de Tamaño +1, el efecto es un Rego Animal de Nivel 25 (que cuesta 5 puntos de Poder)."
+    },
+    {
+     "p": "Por 2 puntos más de Poder se puede controlar un grupo de diez de esas criaturas o plantas (o su equivalente en masa). Por cada 2 puntos adicionales de Poder gastados, la masa de las criaturas o plantas controladas se multiplica por 10. El espíritu puede gastar tantos puntos de Poder en estos efectos, como magnitudes tenga su Poder Mágico. Las plantas pueden ser animadas (ver Sección 8: Inánimes Mágicos, Hierbas de Virtud) o se las puede hacer crecer a una velocidad antinatural. Por ejemplo, la maleza puede crecer en un rodal durante una noche, mientras que un árbol tardará un mes en crecer después de la siembra. Este poder no puede controlar humanos y demás seres conscientes. Este poder es especialmente adecuado para los genii loci, quienes están en contacto con las plantas y animales dentro de sus dominios."
+    },
+    {
+     "n": "ReHe 20 o más (Base 10, +1 Toque, +1 Concentración) o ReAn 25 o más (Base 15, +1 Toque, +1 Concentración): Poder Focalizado x 2"
+    },
+    {
+     "c": "Presencia"
+    },
+    {
+     "n": "0 puntos, Constante, Imaginem A: Conexión Arcana, D: Solar, O: Individuo"
+    },
+    {
+     "p": "El espíritu es consciente de todo lo que pasa dentro de los límites de un dominio determinado de su elección. En esencia, el espíritu converge con las características de su dominio asociado, por lo que está presente en todas partes al mismo tiempo dentro de sus límites. El Poder de un espíritu con este poder se dobla a la hora de calcular la puntuación del Anclaje (ver Sección 2: Auras Mágicas, Anclajes). La puntuación de Poder del espíritu determina el tamaño de las áreas posibles: Sala (de 5 a 10 de Poder), Estructura (de 15 a 25 de Poder), Límite (30+ de Poder). Para los Démones, cada 5 puntos de Poder por encima de 30 suman 1 al modificador de tamaño del Límite base; los Espíritus Etéreos o las animi solo pueden controlar el Límite base, independientemente de su Poder. El área controlada por el espíritu puede producir un número de peones de vis anuales de la Forma apropiada igual a su Poder entre 10; estos peones se manifiestan como objetos físicos dentro de la zona controlada. La recolección de esta vis no erosiona el Poder del espíritu. Todos los genii loci y la mayoría de los fantasmas poseen este poder."
+    },
+    {
+     "n": "InIm 30 (Base 2, +4 Conexión Arcana, +2 Solar, +1 efecto constante, +1 efectos no Herméticos): Poder Mayor (30 niveles, -3 al coste de Poder; sobran 5 niveles)"
+    },
+    {
+     "c": "Regio"
+    },
+    {
+     "n": "15 puntos, Ini (Rap – 30), Vim A: Toque, D: Momentáneo, O: Límite, Ritual"
+    },
+    {
+     "p": "Este poder solo es adecuado para espíritus con el poder Presencia. Al utilizar este poder, se forma una regio Mágica en una parte de la zona que habita el espíritu. La regio solo tiene un nivel, con un aura Mágica 1 punto por encima del aura Mágica de la zona de la que proviene (si no existe un aura Mágica o si la que hay es Divina, Feérica o Infernal, se crea un aura de 1). Este poder se puede utilizar más de una vez para crear más niveles en la regio; el nivel del aura de cada nivel adicional tiene 2 puntos más de poder que el nivel anterior, hasta un máximo de 10. El espíritu determina el contenido de cada nivel, aunque siempre tiene que estar estrechamente relacionado con su naturaleza. El espíritu controla el acceso a los diferentes niveles de la regio y puede hacer una trampa o un escondite retirándose a la capa superior y sellando la anterior por completo. Los puntos de Poder gastados en este poder Ritual se eliminan permanentemente de la Puntuación de Poder del espíritu, así como de su reserva de Poder."
+    },
+    {
+     "n": "Sin equivalente Hermético: Poder Ritual x 3"
+    },
+    {
+     "c": "Toque fantasmal"
+    },
+    {
+     "n": "Coste variable, Ini (Rap – puntos de Poder gastados), Terram A: variable, D: variable, O: variable"
+    },
+    {
+     "p": "El espíritu puede mover objetos que no estén sujetos o anclados. Por cada punto de Poder, se pueden mover un máximo de 2,25 kg; cada punto adicional de Poder dobla esta cantidad. Si el espíritu tiene la Habilidad Arma Arrojadiza y lanza el objeto con fuerza, puede infligir +5 de daño por cada punto de Poder gastado. Si el espíritu tiene alguna Habilidad Marcial cuerpo a cuerpo, puede entrar en combate con el objeto que esté manipulando con este poder (la mayoría de las armas pesan menos de 4,5 kg), utilizando sus Características de forma normal para calcular los Totales de Combate. Todos los ataques físicos realizados con este poder tienen que penetrar la Resistencia Mágica. El poder dura hasta que el espíritu libera al objeto."
+    },
+    {
+     "n": "ReTe 25: Poder Focalizado"
+    },
+    {
+     "c": "Vestir el velo corpóreo"
+    },
+    {
+     "n": "5 puntos, Ini (Rap – 3), Forma apropiada (Poder Menor) o 0 puntos, Ini (Rap – 1), Forma apropiada (Poder Mayor) A: Toque, D: Solar, O: Individuo"
+    },
+    {
+     "p": "Este poder produce y anima un cuerpo de carne, madera o materia elemental. Un espíritu con este poder puede adoptar una única forma corpórea; sin embargo, algunos espíritus tienen este poder más de una vez y por lo tanto pueden adoptar más de una forma física, aunque solo pueden utilizar un cuerpo a la vez. El cuerpo creado con este poder tiene las mismas estadísticas físicas que el espíritu y está limitado a un Tamaño máximo de +1. Crear un cuerpo más grande requiere de una magnitud extra por cada 3 puntos adicionales de Tamaño, por lo que hay que adquirir otra Cualidad Mágica (ya sea un Poder Mayor o Menor) para poder emplear de esta forma los niveles adicionales."
+    },
+    {
+     "p": "El espíritu puede mantener el cuerpo indefinidamente, recreándolo cada vez que la duración expira, sin embargo, está sujeto al envejecimiento, las enfermedades y las carencias (aunque no a la fatiga), al igual que un ser vivo. El cuerpo dura hasta que se le mata o hasta que el espíritu decide disolverlo. Si se le mata en su forma material, el espíritu (o Aspecto) también es destruido, y el cuerpo contiene tantos peones de vis como su contrapartida espiritual. Si un espíritu tiene un cuerpo que está extremadamente herido, lo normal es que lo disuelva para evitar su propia muerte. El cuerpo modelado con este poder puede tener poderes intrínsecos; por ejemplo, un cuerpo creado con fuego tiene las mismas características que el poder Quemar de los elementales de fuego (ver Sección 8: Inánimes Mágicos, Elementales)."
+    },
+    {
+     "n": "Cr(Re)Forma 25 (Base 5, +1 Toque, +2 Solar, +1 requisito): Poder Menor (25 niveles) o"
+    },
+    {
+     "n": "Cr(Re)Forma 25 (Base 5, +1 Toque, +2 Solar, +1 requisito): Poder Mayor (25 niveles, -3 al coste de Poder, +2 Iniciativa)"
+    }
+   ]
+  },
+  {
+   "id": "c-tipos",
+   "n": "Tipos de espíritus",
+   "pags": "104-113",
+   "bloques": [
+    {
+     "caja": "Taxonomía del Mundo Invisible",
+     "p": [
+      "La palabra espíritu (del latín spiritus, que significa “aliento”) es un término general que se utiliza para describir un ser que carece de existencia material. Sin embargo, el término confunde dos fenómenos muy distintos. Existen los espíritus que fueron creados como tales y los espíritus que fueron creados como humanos pero que han dejado de ser criaturas materiales. Para diferenciarlos, se utilizan dos palabras en latín: genius (genii en plural) para los primeros, y animus (animi en plural) para los segundos. En este libro, cuando nos referimos a los “espíritus”, hablamos tanto de genii como de animi; sin embargo, cuando las reglas se aplican únicamente a uno de estos seres, se utiliza su término de forma específica.",
+      "Técnicamente, los genii incluyen todo aquello que nunca ha tenido una existencia física; sin embargo, los ángeles y los demonios se suelen consideran aparte de los genii. En la región sublunar existen algunos genii (los demonios y los genii propiamente dichos) y también en el Cielo (los ángeles). Los genii que habitan en el Reino Mágico son poderosos seres llamados Démones, o Espíritus con Nombre; mientras que aquellos que habitan en la tierra son mucho menos poderosos y se llaman Espíritus Etéreos."
+     ]
+    },
+    {
+     "caja": "Los Espíritus como Fuentes de Vis",
+     "p": [
+      "Los cuerpos intangibles de los espíritus contienen vis en bruto, normalmente 1 peón de una Forma apropiada por cada magnitud de su Poder, aunque los espíritus con un Poder menor que 5 no tienen la suficiente energía como para albergar ni un solo peón. Si se acaba con el espíritu mientras está en su forma inmaterial, la vis se puede destilar automáticamente a un receptáculo físico; por norma general, esto ocurre únicamente si el espíritu está muy vinculado al mundo material, como puede ser un fantasma, un espíritu de un elemento o un genius loci. Sin embargo, muchos espíritus no tienen estos vínculos y después de morir la vis que dejan es inmaterial, por lo que debe convertirse a su forma física (se puede utilizar una variante del hechizo Aprehender la Esencia de la Magia, ReVi 15) para que pueda ser utilizada por un ser material. Si se destruye el Aspecto de un Demon, puede elegir si desea o no recuperar el cuerpo inmaterial; la vis solo permanece si lo hace el cuerpo. Utilizar magia que destruye el Poder de un espíritu también reduce la cantidad de vis que posee (de acuerdo a la proporción dicha anteriormente), por lo que si se destruye un espíritu de esta forma no deja ni rastro de vis.",
+      "El poder Vestir el Velo Corpóreo (ver más abajo) crea un cuerpo físico, que si se acaba con él contiene la vis física normal. El poder Presencia (ver más abajo) produce una acumulación de vis en el lugar dónde mora el espíritu y su recolección no le produce ningún daño (aunque podría molestarlo)."
+     ]
+    },
+    {
+     "caja": "Démones",
+     "p": [
+      "Los Démones, o Espíritus con Nombre, encarnan los elementos de la creación, desde los poderosos Protogoni y las Inteligencias de los Cuerpos Planetarios, hasta los espíritus de los bosques sagrados. Los Magi Ascendidos y los Héroes de la Antigüedad también se consideran Démones.",
+      "Aunque se les conozca como a los Espíritus con Nombre, esto no quiere decir que otros espíritus no tengan nombres propios, este apelativo hace referencia a la compleja serie de sílabas y gestos rituales que conforman un Nombre Verdadero (ver Espíritus y Magia más abajo).",
+      "Nueva Virtud: Demon Gratuita, Estatus Social (solo para espíritus) Esta Virtud gratuita la poseen todos los Démones, y todos ellos tienen una Puntuación de Confianza de al menos 1. Un Demon es un residente permanente del Reino Mágico y no puede entrar en el mundo material; en su lugar, crea un Aspecto para actuar como su agente en la tierra. Los Aspectos se pueden crear y destruir solo con pensarlo, esto no conlleva el gasto de ningún punto de Poder. Cada Aspecto es como un espíritu independiente, con algunas o todas las características y poderes del espíritu original, pero con su propia puntuación de Poder (por lo general una mera fracción del de su creador) y su propia reserva de puntos de Poder. Un Aspecto no puede recuperar los puntos de Poder perdidos; se disipa cuando se le han agotado y se le puede reemplazar (si fuera necesario) por otro Aspecto. Derrotar o destruir un Aspecto no tiene ningún impacto sobre el Demon originario, excepto tal vez en su predisposición hacia los autores de estos actos. No se puede realizar ningún cambio permanente en los Aspectos, ya que estos tampoco lo son. Solo se puede atrapar o vincular con magia a los Aspectos, el Demon puede escapar descartándolos. Un Aspecto no puede aparecer a menos de varios kilómetros de otro Aspecto del mismo Demon y ningún Aspecto puede regresar a un mismo sitio (si lo determina el narrador) el mismo día en el que lo ha abandonado. No todos los Aspectos creados por un mismo Demon tienen que ser idénticos; si se diseñan para llevar a cabo distintas funciones, pueden tener poderes y un Poder distinto.",
+      "Un Aspecto es una Conexión Arcana constante de duración indefinida que está en contacto mental con su Demon. Aunque los Aspectos se pueden utilizar como Objetivo Conexión Arcana para afectar a su creador, pocos magi tienen el suficiente poder como para penetrar con dichos hechizos el imponente Poder del Demon. ¡Un intento fallido de este tipo podría poner en peligro al impertinente magus!"
+     ]
+    },
+    {
+     "h": "Espíritus Etéreos"
+    },
+    {
+     "p": "Los Espíritus Etéreos son nativos del mundo material, a diferencia de los Démones que residen en el Reino Mágico. Aunque es posible encontrarlos en cualquier parte, estos espíritus se agrupan y arremolinan en el aire de las auras Mágicas (de ahí su nombre), aunque como no les interesa demasiado lo que hacen los seres materiales, por lo general su presencia pasa desapercibida. En las auras Mágicas o regiones, los Espíritus Etéreos pueden estar presentes en varios o en todos los objetos, de la misma forma que los ángeles lo están en el Dominio y son los responsables de los pequeños detalles de cada una de las cosas que lo habitan. Pueden ser responsables de los efectos que estos lugares tienen sobre los humanos: la intensidad de los colores, la permeabilidad de una emoción en particular y el realce de la experiencia en general. Individualmente, los Espíritus Etéreos son incapaces de causar estos efectos (muchos tienen un Poder menor que 5) y suelen pasar desapercibidos debido a su incapacidad para interactuar con el mundo material sin hacer gasto de su poder. Aun así, su presencia se puede sentir de una forma inexplicable y contribuye al asombro que genera el Reino de la Magia."
+    },
+    {
+     "p": "Algunos eruditos sostienen que el acto de convocar a un Espíritu Etéreo equivale a la creación del mismo, ya que no existe antes de ser invocado. El argumento contrario dice que los Espíritus Etéreos son el resultado natural de la encarnación espiritual de las cosas materiales. Por supuesto, es imposible demostrar la verdad de cualquiera de estas tesis, ya que el mero hecho de percibir un espíritu bajo el segundo punto de vista implica su creación de acuerdo al primer argumento."
+    },
+    {
+     "c": "Florae y Fauni"
+    },
+    {
+     "n": "Poder Mágico: 1–25 (Herbam o Animal)"
+    },
+    {
+     "n": "Poderes Habituales: Guía, Maestro de (Forma), Manifestación, Vestir el Velo Corpóreo"
+    },
+    {
+     "p": "Los Espíritus Etéreos que se ocupan de los seres vivos se denominan fauni (para las criaturas, en singular faunus) o florae (para las plantas, en singular flora). Los fauni a veces se llaman satyroi (comparten nombre con un tipo de hadas) y, cuando aquellos con Clarividencia los ven, la mayoría de las veces tienen la forma de un animal macho o de un híbrido de animal y hombre."
+    },
+    {
+     "p": "Las florae también se llaman nymphae (como antes, este nombre también se utiliza para ciertas hadas) y aparecen como mujeres con marcados rasgos vegetales. Estas formas no son más que el reflejo de su espectador, por lo que un observador masculino podría ver una flora como una versión femenina de su propio rostro y un faunus como una versión animal de sí mismo."
+    },
+    {
+     "p": "Cada uno representa a un ser vivo; por lo que podría ser el espíritu de un árbol del bosque, de un ciervo, o incluso de un lobo de una determinada manada. Se desconoce el propósito o función de estos espíritus (si es que existen antes de ser detectados por la magia). Es posible que todas las criaturas vivas tengan uno de estos espíritus en su interior; algunos creen que cumplen la función del animus en estos seres. La mayoría de los fauni y florae tienen Astucia en lugar de Inteligencia."
+    },
+    {
+     "c": "Espíritus de los Elementos"
+    },
+    {
+     "n": "Poder Mágico: 1–25 (Forma elemental apropiada)"
+    },
+    {
+     "n": "Poderes Habituales: Moldeador de (Forma), Señor de (Forma), Vestir el Velo Corpóreo"
+    },
+    {
+     "p": "A menudo confundidos con los elementales (ver Sección 8: Inánimes Mágicos, Elementales), los espíritus de los elementos representan objetos inertes individuales. Por lo tanto, el fuego de la chimenea de un gran salón podría tener su propio espíritu, así como los adoquines, el agua del pozo, etc. Los espíritus de los elementos pueden estar presentes en cualquier objeto material que todavía guarda su forma natural: la piedra labrada todavía albergará un espíritu, pero el metal extraído de la mena y manufacturado como un anillo no."
+    },
+    {
+     "p": "Además, los espíritus de los elementos residen en objetos individuales: una muralla no tiene un espíritu, pero cada una de las piedras que la conforma podría tenerlo."
+    },
+    {
+     "p": "Por lo tanto, los espíritus de los elementos son mucho más comunes que los elementales, ya que no requieren la misma pureza en sus materias primas."
+    },
+    {
+     "p": "El Poder de un espíritu está estrechamente ligado al tamaño e importancia del objeto al que está atado; un megalito de un círculo de piedras, o el espíritu del fuego sagrado que arde sobre un altar pagano tendrá puntuaciones de Poder Mágico mucho más altas que una simple piedra o la llama de una vela. Los magi pueden utilizar los hechizos que les permiten hablar con objetos materiales (como La Voz de la Roca, InTe 30), para comunicarse en su lugar con los Espíritus Etéreos de dichos objetos (siempre y cuando la Penetración supere el Poder del espíritu). Las conversaciones que los magi tienen con estos espíritus son mucho más variopintas, debido a su forma inusual de ver el mundo."
+    },
+    {
+     "p": "Los espíritus vinculados al Arte de Terram constituyen la mayor parte de estos espíritus; suelen estar interesados en la dureza, la rigidez y la permanencia."
+    },
+    {
+     "p": "Ignoran con facilidad aquello que es blando y temporal, como los humanos, aunque no perderán detalle de la composición y forma exacta de sus armas y armaduras."
+    },
+    {
+     "p": "Los espíritus vinculados al Arte de Aquam están interesados en la coagulación y mezcla de cada una de las partes que conforman el todo, por lo que pueden pasar por alto a cada uno de los individuos de un grupo y fijarse en cambio en todo el conjunto. Para estos espíritus, un grupo de hombres armados significa claramente guerra, aunque no puedan reconocer que está compuesto por individuos."
+    },
+    {
+     "p": "Los espíritus ligados al Arte de Auram se preocupan por la flexibilidad y maleabilidad y están fascinados con el cambio. Reconocen la fugacidad de las cosas, están profundamente vinculados a la percepción del cambio y del tiempo. Podrían describir un perro como “aquello que fue un cachorro pero que todavía no es pasto de los gusanos”."
+    },
+    {
+     "p": "Los espíritus asociados al Arte de Ignem están interesados en la disociación y en el mantenimiento de la identidad del individuo. Son buenos reconociendo objetos individuales específicos, lo que para una persona podría ser idéntico, para estos espíritus es algo distinto. Con frecuencia hablan de acuerdo a los componentes que conforman un objeto, en lugar de considerarlo como un todo. Por ejemplo, un animal es una colección de huesos, órganos, humores y carne."
+    },
+    {
+     "c": "Imagines, Espíritus de las Sensaciones"
+    },
+    {
+     "n": "Poder Mágico: 1–20 (Imaginem)"
+    },
+    {
+     "n": "Poderes Habituales: Maestro de (un tipo determinado de species), Moldeador de Imaginem, Señor de Imaginem"
+    },
+    {
+     "p": "Estos espíritus inusuales (en singular imago, que significa “semblante”) son la encarnación de las species sensoriales. Por lo tanto, las species visuales producen el espíritu rojizo de una manzana, el espíritu del brillo de la plata pulida, etc. Las species auditivas tienen imagines para cada una de las notas musicales, así como espíritus de sonidos más generales como para los aullidos o los golpes. Los espíritus del gusto representan la dulzura, la salazón, la acidez, el gusto de la carne y demás cosas similares. Hay espíritus para cada uno de los olores (por ejemplo, para las prímulas, para la tierra tras la lluvia, para el hedor de la carne podrida, etc.) y de las texturas (para las superficies rugosas, peludas o afiladas, por ejemplo). El más débil de estos espíritus representa cuestiones específicas de las species, mientras que los de Poder 10 o más representan cualidades más generales. Según se mire, los Espíritus Etéreos se crean cada vez que las species empiezan a existir (y por lo tanto se destruyen al mismo tiempo) o resultan atraídos por la presencia de dichas species."
+    },
+    {
+     "p": "Los espíritus de las sensaciones suelen tener Poderes que replican un efecto específico de las species sensoriales a las que representan: es decir, un espíritu del olor a carne podrida podría poseer el poder El Hedor de la Muerte (CrAu 10), por ejemplo."
+    },
+    {
+     "c": "Eidola, Espíritus de las Emociones"
+    },
+    {
+     "n": "Poder Mágico: 5–30 (Mentem)"
+    },
+    {
+     "n": "Poderes Habituales: Controlar Humanos, Maestro de (una emoción determinada)"
+    },
+    {
+     "p": "A veces, los humanos que han sido expuestos a magia poderosa crean de forma inconsciente espíritus que encarnan sus emociones o recuerdos. Algunos magi han descubierto que las personas que experimentan emociones fuertes, o bien guardan recuerdos muy vívidos y emocionalmente importantes, pueden servir como Conexiones Arcanas a un eidolon de dicha emoción. Estas Conexiones se pueden utilizar para convocar y hacer que dichos espíritus sirvan a los magi (ver Espíritus y Magia más adelante). Además, las personas que visitan el Reino Mágico, en particular la Esfera de Mentem, pueden dejar atrás estos eidola y en ocasiones estos espíritus pueden regresar a la tierra."
+    },
+    {
+     "p": "Un Defecto Mayor de Personalidad puede generar un espíritu con un Poder Mágico de 30. Los Defectos Menores de Personalidad atraen espíritus de Poder 20."
+    },
+    {
+     "p": "En el resto de casos, el espíritu tiene un Poder igual a (5 x el Rasgo de Personalidad). Los Rasgos de Personalidad negativos no se pueden utilizar para invocar espíritus de esa emoción, pero sí que pueden convocar espíritus de la emoción opuesta. Ten en cuenta que el espíritu de la ira será un Demon muy poderoso; los eidola más comunes son los espíritus de la ira de una persona, más que el espíritu tutelar de la emoción en su conjunto. Los que pueden ver a los espíritus dicen que los eidola tienen forma humana, como una imagen del espíritu de su “propietario”, pero con los rasgos de su emoción desfigurándole el rostro."
+    },
+    {
+     "c": "Ideas para Relatos: Espíritus Etéreos"
+    },
+    {
+     "f": "Marabunta"
+    },
+    {
+     "p": "Los Espíritus Etéreos de las criaturas y las plantas son relativamente débiles, pero ¿qué pasaría si se congregaran con un mismo propósito muchos de ellos? Un magus decide probar esta idea y comienza a recolectar florae y fauni por toda la región. Sin embargo, no pasa demasiado tiempo hasta que los aldeanos locales empiezan a percibir como la viveza de la atmósfera se atenúa, como si un manto gris cubriera la tierra. Por otro lado, ¿cuánto tiempo pueden sobrevivir los espíritus cautivos lejos de su hábitat natural? ¿Y qué es lo que el magus quiere hacer con ellos?"
+    },
+    {
+     "f": "¡Atrapados!"
+    },
+    {
+     "p": "Un aprendiz y uno de los grogs son enviados a recolectar vis de una fuente relativamente segura situada en un complejo de cavernas cercanas a la alianza. Una vez dentro, empiezan a escuchar extrañas súplicas anegadas en llanto que gritan sus nombres; lo que no saben es que el que crea los sonidos es un imago zwergenstimme aburrido que solo quiere “jugar” con ellos. Al intentar seguir las voces acaban perdiéndose mientras los ecos les hacen adentrarse más y más en el laberinto de cavernas. Cuando intentan regresar, parte del techo se derrumba, quedando atrapados en una cámara aislada."
+    },
+    {
+     "f": "El espíritu vanidoso"
+    },
+    {
+     "p": "Un magus especialmente arrogante con el Defecto Identidad Confundida ha generado, sin saberlo, un espíritu de la emoción; derivado de su propia prepotencia. El eidolon cree que está mejorando el destino de su “gemelo” al interferir en sus asuntos y al darle más notoriedad, aunque en realidad no hace más que ganarse la enemistad de sus aliados debido a su arrogancia."
+    },
+    {
+     "f": "Las desgracias del mundo"
+    },
+    {
+     "p": "Porphyrion de Tytalus dice haber encontrado el ánfora de Pandora en Roma, bajo el Senado. ¿El poder de Roma derivó del control sobre las lugra? Suponiendo que el ánfora sea la auténtica, ¿qué piensa hacer Porphyrion (a quién se le vio por última vez en París) con el ánfora?"
+    },
+    {
+     "c": "Genii Loci, Espíritus de los Lugares"
+    },
+    {
+     "n": "Poder Mágico: 15–45 (Aquam, Herbam, Terram; con menor frecuencia Auram). Aquellos con una puntuación de Poder mayor suelen ser Démones."
+    },
+    {
+     "n": "Poderes Habituales: Creador de (Plantas, Agua o Tierra), Guía, Manifestación, Presencia, Señor de (las Plantas, las Aguas o la Tierra). Además, todos los genii loci tienen la Virtud Sabiduría de (Tipo de Terreno)."
+    },
+    {
+     "p": "Los genii loci son los espíritus de los aspectos de la naturaleza y se cuentan entre los más poderosos de todos los Espíritus Etéreos. Algunos alcanzan el estatus de Demon encarnando algún aspecto del entorno que tiene una resonancia individual en particular. Una colina entre muchas podría tener asociado un Espíritu Etéreo, pero si esa colina destaca de alguna forma entre todas las demás (por su forma o ubicación), entonces bien podría ser un Demon. En la antigua Grecia, los genii loci recibían diferentes nombres según el tipo de entorno que habitaban: las Oceánides y los Potamoi habitaban los mares y ríos, las Oréades las colinas y montañas, las Dríades vivían en los bosques y los Anemoi eran los espíritus de los vientos. En otras tierras recibieron otros nombres; en Alemania los genii loci se llaman Landwichten (espíritus de la tierra), mientras que en Noruega se denominan Landvaettir."
+    },
+    {
+     "p": "A primera vista, los genii loci se parecen a los espíritus de los elementos o las plantas, sin embargo, hay una gran diferencia. Los genii loci no son los espíritus de un objeto en particular, sino del lugar donde ese objeto descansa, su locus. En realidad, el espíritu habita su locus utilizando el poder de Presencia. Una flora podría residir en un árbol, mientras que un genius loci podría estar presente de forma simultánea en todos los árboles del bosque. Un genius loci puede alejarse de su locus tanto como una persona de su piel; los dos están inextricablemente unidos. El genius loci es un fiero protector de su locus, así como de las plantas y criaturas que lo habitan, por lo que utilizará sus poderes para asegurarse de que el locus no resulta dañado."
+    },
+    {
+     "p": "Algunos, especialmente los Démones, también son los protectores de las personas que viven en su locus y pueden tener el poder Conceder (Virtud Mayor/Menor) para otorgar poder a sus elegidos. En función de su naturaleza, los genii loci pueden considerar a los espíritus de los objetos y los seres vivos dentro de su locus como si fueran sus hijos o súbditos; por el contrario, podría expulsarlos o encarcelarlos, hasta ser el único ocupante espiritual del locus."
+    },
+    {
+     "c": "Jinn"
+    },
+    {
+     "n": "Poder Mágico, Feérico o Infernal: 10–40 (Aquam, Herbam o Terram)."
+    },
+    {
+     "n": "Poderes Habituales: los de otros genii loci, así como Vestir el Velo Corpóreo (lo suelen tener más de una vez, tanto para formas humanas como animales)."
+    },
+    {
+     "p": "Los jinn (singular jinni) son una variedad de genii loci nativos de las tierras quemadas de Persia, de Tierra Santa, del norte de África y de Iberia. Cada jinni está asociado con un aspecto determinado del entorno, como una duna de arena, un manantial de agua, un palmeral, etc."
+    },
+    {
+     "p": "Los jinn pueden estar alineados con el Reino Mágico, Feérico e Infernal; los jinn Feéricos están más relacionados con el pueblo árabe. Estos espíritus han aceptado la fe del Islam y defienden sus principios ofreciendo su ayuda a los musulmanes devotos en sus paraísos desérticos. Los jinn infernales solo quieren llevar a la ruina y destruir a la humanidad; son espíritus malvados que moran en los lugares salvajes de la tierra. Los jinn mágicos, conocidos como “paganos” por los hombres, en realidad no muestran ningún interés por los humanos ni por sus religiones."
+    },
+    {
+     "p": "Cada jinni, independientemente del Reino al que está afiliado, comparte el mismo Maleficio Mayor; cuando entra de forma voluntaria en una negociación, está atado a los términos acordados a menos que su socio los rompa primero. Los jinn mágicos acceden a este tipo de negociaciones para poder ver el mundo; los jinn son los únicos genii loci que pueden transferir temporalmente su locus a aquel con el que negocian y dejar atrás el aspecto de su entorno. Sin embargo, cuando el negocio termina, regresan al locus y deben permanecer allí hasta poder realizar otro intercambio."
+    },
+    {
+     "c": "Lugra, Espíritus de la Adversidad"
+    },
+    {
+     "n": "Poder Mágico: 5–20 (Vim)."
+    },
+    {
+     "n": "Poderes Habituales: Controlar Humanos, Maestro de (una adversidad específica)."
+    },
+    {
+     "p": "Las lugra (que significa “desgracias”), o kakodémones, son los espíritus de las adversidades que sufre la humanidad a lo largo de la vida. Aunque se las suele confundir con los demonios, a las lugra no les satisfacen sus actos y no fijan objetivos atendiendo a ninguna razón."
+    },
+    {
+     "p": "Estos espíritus tienen una existencia parasitaria, marcan con sus miserias a unos huéspedes elegidos al azar para después seguir atormentando a otros. Las leyendas griegas recuerdan como las bondadosas y dadivosas contrapartidas de las lugra fueron convocadas al Monte Olimpo por los dioses, razón por la que estos seres son más sabios, hermosos y longevos que los hombres. Algunos magi cristianos creen que las lugra fueron creadas cuando Dios maldijo a Adán y lo expulsó del Edén. Independientemente de su procedencia, las lugra son los espíritus de la vejez y la enfermedad, de la polémica y el engaño, del trabajo duro y el esfuerzo fútil."
+    },
+    {
+     "caja": "Espíritus de Hechizos",
+     "p": [
+      "Los iniciados en el Misterio de la Teúrgia Hermética, pueden convocar espíritus cuyo único poder es el de duplicar los efectos de un hechizo determinado o de una Forma en particular. El espíritu de un hechizo tiene un Poder de al menos el nivel del hechizo y la duración del hechizo de invocación determina el tiempo que el espíritu ayuda al teúrgo, preparado para utilizar sus poderes según lo que ordene. Que estos espíritus formen una clase propia o sean una variante de los otros grupos de Espíritus Etéreos es un punto controvertido, sin embargo, solo los Teúrgos muestran interés por semejantes detalles de la taxonomía espiritual."
+     ]
+    },
+    {
+     "h": "Los Espíritus con Nombre"
+    },
+    {
+     "p": "Las Espíritus con Nombre son los genii que poseen la Virtud Demon; se les considera una clase distinta de los Espíritus Etéreos. Los Démones consiguen el poder a partir de sus Nombres Verdaderos (ver más abajo el recuadro, Conexiones Arcanas, Nombres Verdaderos y Synthemata), e interactúan con el mundo material a través de los Aspectos. Todas las estadísticas de los espíritus en este apartado hacen referencia a los Aspectos, más que al propio Demon (este tendrá generalmente un Poder mucho más alto)."
+    },
+    {
+     "p": "Los Démones moran en el Reino Mágico; solo envían a la tierra Aspectos de sí mismos. Cada Demon es el reflejo espiritual de un aspecto del mundo terrenal de cómo se muestran en el Reino Mágico. Por ejemplo, el Demon de un río específico del Reino Mágico está constituido principalmente por su aspecto de Aquam, pero también están involucrados elementos de Animal (por los animales que viven en su curso), Herbam (por las plantas que crecen en su lecho) y Terram (por sus riberas y fondo)."
+    },
+    {
+     "p": "En su conjunto, el Demon es el reflejo más perfecto de la unión de los elementos mundanos que conforman un río."
+    },
+    {
+     "p": "Un aspecto del Demon se puede manifestar dentro del río mundano, para reforzar la conexión."
+    },
+    {
+     "caja": "La Jarra de Pandora",
+     "p": [
+      "La detestable Eris (Discordia) alumbró a la penosa Ponos (Fatiga), a Lete (Olvido), a Limos (Hambre), a las Algea (Dolor y Pena), a las Hisminas (Luchas), a los Makhai (Batallas), a los Fonos (Asesinatos), a las Androktasiai (Masacres de Hombres), a los Neikea (Riñas), a los Pseudologoi (Mentiras), a las Anfilogías (Disputas), a Disnomia (Desorden de la Ley), a Ate (Ruina), que comparte la naturaleza de otro, y a Horco (Juramento), que es el que más daño inflige a los hombres de la tierra, cuando alguien de forma voluntaria comete perjurio.",
+      "Los hijos de Eris fueron encarcelados en una jarra para proteger a la humanidad, pero la funesta y curiosa Pandora destapó la jarra, liberando a las lugra en la tierra. Solo Elpis (“Esperanza”) permaneció en la jarra, por lo que la humanidad quedó privada de los dones de este ser. Muchos magi y hechiceros han buscado la infame jarra de Pandora, pues creen que con ella se puede someter a las lugra a la voluntad de su poseedor; o, desde un punto de vista más altruista, otros piensan que pueden ser capturadas para librar a la humanidad de sus pesares."
+     ]
+    },
+    {
+     "p": "Crea cada Aspecto de un Demon como si fuera un espíritu independiente, con su propia puntuación de Poder (que puede ser igual o inferior a la del Demon), sus propias Virtudes y Defectos, Cualidades e Inferioridades Mágicas y Habilidades."
+    },
+    {
+     "c": "Theoi"
+    },
+    {
+     "n": "Poder Mágico: 30–50 (Vim)."
+    },
+    {
+     "n": "Poderes Habituales: Cualquiera."
+    },
+    {
+     "p": "Theoi (“dioses” en griego, en singular Theos) es un título informal que se les otorga a los Démones más poderosos. Este grupo rara vez se incluye entre las deidades más populares de los panteones; en su lugar, desempeñan papeles auxiliares, como aspectos de la naturaleza, dispensadores de justicia y la encarnación de facetas culturales. Siempre han estado alejados tanto de los dioses Feéricos como de la humanidad. En esencia, a los espíritus Mágicos no les importa si tienen o no adoradores, por lo que rara vez han sido el centro de un culto pagano. Por ejemplo, los mitos de la antigua Grecia son poco recordados en la Europa Mítica, aunque la mayoría de los eruditos tienen unas nociones básicas de los personajes principales."
+    },
+    {
+     "p": "Sin embargo, son los personajes menores (como Helios, Prometeo y Palas) los que engrosan las filas de los Theoi, no Zeus ni sus hermanos o hijos. Entre los Theoi también están aquellos espíritus que han generado un culto por representar un ideal; algunos magi Flambeau consideran a Mitra (el dios guerrero de las legiones romanas) el Theos que representa el honor y la lealtad; el soldado perfecto."
+    },
+    {
+     "c": "Astra Planeta"
+    },
+    {
+     "n": "Poder Mágico: 40 (Vim)."
+    },
+    {
+     "n": "Poderes Habituales: Áncora Material, Eidolon, Guía, varias versiones de Maestro de (Forma), Proyectar los Sentidos."
+    },
+    {
+     "p": "Entre los Espíritus con Nombre más poderosos se encuentran los Astra Planeta, o espíritus planetarios. Las esferas celestes que soportan los siete planetas están vinculadas al Reino de la Magia a través de estos espíritus, aunque todo lo que se encuentra más allá de la esfera de las estrellas inmóviles es puramente Divino. Estos siete espíritus no solo gobiernan los planetas físicos y su movimiento, sino también los efectos que producen en el reino sublunar. Los griegos, que aprendieron la ciencia de la astrología de la antigua Babilonia, conocían y estudiaban a los espíritus planetarios, al igual que ahora los conocen bien los hechiceros que viven en tierras árabes. Los siete Astra Planeta son:"
+    },
+    {
+     "p": "Selene o Al-Qamar (la luna): Gobierna sobre los plebeyos, la fertilidad, la fecundidad, la lluvia, los marineros, la brujería y la energía femenina."
+    },
+    {
+     "p": "Helios o Al-Shams (el sol): Gobierna sobre las sequías, los padres, la curación, la energía masculina, el calor y la realeza."
+    },
+    {
+     "p": "Stilbon o Utarid (Mercurio): Gobierna sobre las mentiras, los jardines, los escribas, los animales pequeños, el conocimiento, los viajeros y los relatos."
+    },
+    {
+     "p": "Eosophoros o Al-Zuhara (Venus): Gobierna sobre la diversión, la caballerosidad, la danza, las joyas, los poetas y el romance."
+    },
+    {
+     "p": "Pyroeis o Al-Mirrikh (Marte): Gobierna sobre los accidentes, los animales peligrosos, los monstruos, las espadas y las armaduras, la caza, el fuego y la guerra."
+    },
+    {
+     "p": "Phaeton o Al-Mushtari (Júpiter): Gobierna sobre el clero, los monasterios, la ley, la peregrinación, la ciencia y el tesoro."
+    },
+    {
+     "p": "Phainon o Zuhal (Saturno): Gobierna sobre la oscuridad, la muerte, los enemigos, las pérdidas, los criminales, los secretos, las prisiones y la tristeza."
+    },
+    {
+     "c": "Magia interplanetaria"
+    },
+    {
+     "p": "Entre los teúrgos se rumorea que, durante conjunciones celestiales especialmente providenciales, cuando un determinado planeta está en ascenso, el Aspecto de su espíritu correspondiente puede realizar proezas mágicas de un poder solo comparable al Divino. Según ellos, los Astra Planeta forman un puente entre el mundo material y los cuerpos celestiales a través del Límite de la Esfera Lunar (ver ArM5, página 129). Se dice que en este periodo Helios podría devolver la vida a los muertos, o que Pyroeis podría despedazar la Parma con una lluvia de fuego. Hay cuentos que dicen que los brujos islámicos utilizaron estos poderes contra los magi Herméticos en el pasado y, que por temor a que volvieran a usarlos, la Orden buscó la paz con estos hechiceros."
+    },
+    {
+     "caja": "Genii, Dioses y Cultos",
+     "p": [
+      "La mayoría de los dioses son poderes Feéricos y no Mágicos. Algunas hadas anhelan ser adoradas por los humanos; su existencia bien puede depender de ello. Esta tremenda fascinación por el mundo de los mortales las hace mucho más propensas a estar en el centro de un culto pagano, tanto pasado como presente. Algunos teúrgos dicen que los espíritus Mágicos controlan el cosmos, organizándolo y gestionándolo de acuerdo al plan Divino. Se dice que hace mucho tiempo, algunos de estos espíritus (las primeras hadas), descubrieron que la adoración de la humanidad podía otorgarles poder más allá del tiempo que se les había dado y así se convirtieron en los primeros dioses. En un conflicto llamado Titanomaquia (“La Guerra de los Titanes”), los dioses Feéricos dieron un golpe de estado y expulsaron a los distantes y frívolos espíritus Mágicos de los tronos del mundo. Zeus y sus hermanos encadenaron a los Titanes en el inframundo; Odín y sus hermanos modelaron el mundo a partir de los cuerpos del difunto Jotun; y los hijos de Dana condujeron a los Fomorianos al inframundo más allá de la Novena Ola. El gobierno de la creación todavía fluía a través de los espíritus encarcelados, pero fue dirigido por los nuevos dioses, que lo utilizaron para beneficiar a sus adoradores.",
+      "A pesar de la Titanomaquia, algunos Démones han tenido cultos o religiones mortales y algunas de ellas todavía perduran en la Europa Mítica. A los genii, el hombre les resulta indiferente; si un ser humano descubre un espíritu y le ofrece culto, raras veces se preocupará lo suficiente como para rechazarlo. Con el tiempo, incluso puede que descubra los beneficios que supone tener un culto mortal y llegue a ofrecer dádivas a sus seguidores más devotos, empezando así una religión. El mayor beneficio de tener fieles, al menos para las clases más bajas de los espíritus, es que la devoción humana puede otorgarles un nombre, elevándolos a la categoría de Demon. Aunque la formación de un nuevo culto a un espíritu Mágico es algo poco corriente en estos días (debido a la extensión del Dominio sobre la faz de la tierra), no es un hecho imposible. Ten en cuenta que, así como hay dioses paganos Feéricos y Mágicos, también hay demonios que se hacen pasar por dioses para corromper a sus seguidores mediante la idolatría."
+     ]
+    },
+    {
+     "c": "Los Leti"
+    },
+    {
+     "n": "Poder Mágico: 20–30 (Vim)."
+    },
+    {
+     "n": "Poderes Habituales: Áncora Material, Maestro del Dolor, Proyectar los Sentidos, Señor de la Carne, El Toque de la Muerte (como El Último Latido PeCo 40, pero A: Toque, coste 6 puntos de Poder)."
+    },
+    {
+     "p": "Un Letum es un espíritu de la muerte y existen múltiples variedades de los mismos, cada uno con su líder epónimo. Las Keres (lideradas por Ker) son los espíritus de la muerte violenta; personifican la muerte en combate o por accidente. Los Thanathoi (liderados por Thanatos) representan la muerte apacible y su caricia es suave. Las Akylides (lideradas por Akhlys) son las funestas hijas verdes del veneno y la enfermedad. Los Moroi (liderados por Moros) guían a los condenados a muerte. Para aquellos que los pueden ver, los Leti se muestran como seres humanos alados con serpientes enroscadas en sus cuerpos; aquellos que son violentos aparecen cubiertos de sangre y en lugar de pies muestran terribles garras, mientras que los Thanathoi y Moroi suelen tener una apariencia agradable, aunque con el semblante triste."
+    },
+    {
+     "p": "Quizás, los más famosos entre los Leti sean las Erinias, espíritus ctónicos que vengan con la muerte los crímenes contra el orden natural y moral. Estos espíritus utilizan el poder Áncora Material para marcar a sus presas y luego las acosan y atormentan con sus otros poderes antes de darles una muerte terrible."
+    },
+    {
+     "c": "Otros Démones"
+    },
+    {
+     "p": "Teletarka, o “Maestro de la Perfección”, es un término general utilizado por los teúrgos para describir poderosas encarnaciones de conceptos o fenómenos que no llegan a ser “dioses”. Algunos Teletarkas fueron Espíritus Etéreos (o incluso humanos) que se forjaron un nombre y ascendieron hasta alcanzar este estatus dentro del Reino Mágico. Otros simbolizan conceptos terribles que han estado siempre en conocimiento de los hombres, pero que han procurado evitar para no atraer su atención."
+    },
+    {
+     "p": "Algunos Démones fueron humanos. Un animus puede convertirse en un Demon mediante un proceso denominado apoteosis; el fin último de muchos cultos mistéricos es la elevación de un ser a este estado cercano a la divinidad."
+    },
+    {
+     "p": "Los fantasmas son otro ejemplo de seres espirituales que antes fueron humanos. Estrictamente hablando, los fantasmas y demás humanos transformados no son Démones (a menos que hayan sufrido la apoteosis), pero tampoco son Espíritus Etéreos, ya que sus identidades son únicas. Para saber más acerca de estos seres, consulta los Fantasmas, más adelante en esta sección."
+    },
+    {
+     "c": "Espíritus Primigenios"
+    },
+    {
+     "n": "Poder Mágico: Kosmokrátores 50–75 (normalmente Vim); Protogonoi 75–100 (Vim)."
+    },
+    {
+     "n": "Poderes Habituales: Cualquiera, aunque podrían tenerlos todos."
+    },
+    {
+     "p": "Los Protogonoi son los espíritus más primitivos que gobiernan sobre conceptos inmensos, tales como el cielo, las aguas, el amor, el abismo y la tierra. Se dice que son los ecos de las Palabras de la Creación, reflejos espirituales puros del mundo recién creado, grabados en el registro atemporal del Reino Mágico y manifestados como espíritus. Estas son las criaturas mágicas más poderosas y no muestran el más mínimo interés ni desean participar en la vida de los mortales. Ningún hechicero ha conseguido jamás convocar o establecer un canal con ninguno de estos “primeros nacidos”."
+    },
+    {
+     "p": "Los Kosmokrátores son los que gobiernan el Reino Mágico, las contrapartidas activas de los pasivos Protogonoi; por ejemplo, el dominio del Protogonos del Día pasa a manos del Protogonos de la Noche auspiciados por el Kosmokrátor del Tiempo. Aunque estas entidades se pueden considerar espíritus, sus poderes son tan vastos que trascienden cualquier tipo de clasificación."
+    },
+    {
+     "p": "Hay relatos que cuentan que en los días de antaño los Kosmokrátores hollaron la tierra materializados en inmensas figuras; los Griegos los llamaron Titanes, los Celtas Fomorianos (ver Sección 7: Humanos Mágicos, Gigantes Mágicos). Las leyendas teúrgicas dicen que los Kosmokrátores fueron depuestos y encarcelados por los dioses Feéricos (ver el recuadro de más arriba, Genii, Dioses y Cultos) y ahora su poder se canaliza a través de los advenedizos que usurparon sus tronos. Hay algunos magi valientes (y poderosos) que han logrado ponerse en contacto con estos espíritus en el inframundo que ahora habitan, y los han encontrado con ganas de escapar de su prisión y caminar una vez más sobre la tierra. Algunos de estos espíritus dicen haber creado el mundo y todo lo que lo habita, aunque pocos creen dichas historias."
+    },
+    {
+     "c": "Ideas para Relatos: Apoteosis Feérica"
+    },
+    {
+     "p": "Ledea de la Casa Merinita inició un culto de curación en torno al manantial de un Espíritu Etéreo y actualmente cuenta con un cierto número de devotos, en su mayoría parteras y mujeres embarazadas. Desde entonces y gracias a este culto, el espíritu se ha convertido en un Demon, y ahora disfruta del servicio que le ofrecen sus seguidores. Sin embargo, el clero local se opone a que las mujeres de la región se adhieran al paganismo, aunque esto también se debe en parte a la instigación de Ledea. Confía en que si la Iglesia empieza a quemar “brujas”, el espíritu comenzará a preocuparse de verdad por sus devotas y así intervendrá en el mundo, lo que según Ledea podría convertir al espíritu Mágico en un ser Feérico. Las sirvientas de los personajes podrían convertirse en las víctimas de las maquinaciones de Ledea, o podrían tener la clave del misterio para verlo todo claro al conseguir llevar su plan a buen término."
+    }
+   ]
+  },
+  {
+   "id": "c-magia",
+   "n": "Espíritus y magia",
+   "pags": "113-115",
+   "bloques": [
+    {
+     "h": "Espíritus y Magia"
+    },
+    {
+     "p": "Esta sección resume el funcionamiento de la magia espiritual."
+    },
+    {
+     "h": "Espíritus y Magia Hermética"
+    },
+    {
+     "p": "Todos los magi pueden convocar y controlar Espíritus Etéreos utilizando el Arte de Rego como parte de la Teoría Hermética estándar. Aunque estos hechizos requieren de una Conexión Arcana, debido a la naturaleza de los Espíritus Etéreos, suele ser fácil de conseguir."
+    },
+    {
+     "p": "Los hechizos para convocar Espíritus Etéreos requieren únicamente una Duración Momentánea. Algunos magi han preservado los secretos de la magia espiritual de sus raíces no Herméticas; una vez Iniciados en el Misterio de la Magia Hermética Espiritual, los magi pueden utilizar el Poder de cualquier Espíritu Etéreo para mantener la duración de un hechizo de forma indefinida, o drenar la esencia del espíritu para hacer más poderosos los efectos rituales de los objetos mágicos."
+    },
+    {
+     "p": "La magia Hermética no es tan competente a la hora de convocar el Aspecto de un Demon. Aunque todos los magi Herméticos pueden inventar un hechizo ritual para invocar un Aspecto específico de un Demon, solo pueden hacerlo si tienen un Texto de Laboratorio o si tienen acceso a un maestro que ya conozca el hechizo. Además, los hechizos de los que no son teúrgos deben tener un nivel base igual al Poder del Demon multiplicado por dos. Aquellos que no son teúrgos generalmente tienen que utilizar la Comunión Entre Magi (MuVi Gen) para que el hechizo logre Penetrar a su objetivo. Los que han sido Iniciados en el Misterio de la Teúrgia Hermética pueden inventar estos hechizos sin necesidad de un maestro ni de un Texto de Laboratorio."
+    },
+    {
+     "p": "Además, los Teúrgos Herméticos pueden prescindir de estos poderosos hechizos, ya que pueden lanzar una y otra vez un hechizo ritual de bajo nivel (y por tanto con mayor Penetración) y tener éxito mediante la perseverancia y no a través de la fuerza bruta. Los Teúrgos Herméticos también pueden investigar y utilizar los synthemata para mejorar los totales de Penetración."
+    },
+    {
+     "h": "Espíritus y Magia No Hermética"
+    },
+    {
+     "p": "Las Artes Goéticas son la base de la magia no Hermética que se utiliza para invocar y controlar a los espíritus de cualquiera de los tres Reinos terrenales. Hay cuatro Artes Goéticas (concretamente, Invocación, Ablación, Vinculación y Mando); todas ellas son Virtudes Sobrenaturales Mayores y progresan como las Artes."
+    },
+    {
+     "p": "El Arte Goética de Invocación puede estar alineada con el Reino Mágico, Feérico o Infernal y se utiliza para convocar espíritus allí donde se encuentra el hechicero."
+    },
+    {
+     "p": "Las Artes de Ablación, Vinculación y Mando están alineadas con el Reino Infernal. Los practicantes de esta magia no tienen por qué ser malvados, pero la naturaleza de estas Artes contamina todo aquello que se realiza con ellas. Estas Artes roban el poder a los espíritus, los atan a la fuerza a objetos o seres y exigen la obediencia del espíritu, respectivamente."
+    },
+    {
+     "p": "En el futuro aparecerán otros suplementos para la Quinta Edición de Ars Magica con información sobre estas y otras tradiciones de hechiceros capaces de controlar espíritus."
+    },
+    {
+     "caja": "Conexiones Arcanas, Nombres Verdaderos y Synthemata",
+     "p": [
+      "A primera vista, podría parecer que los espíritus no crean Conexiones Arcanas al no tener cuerpos materiales con los que generarlas. Sin embargo, cualquier representación mundana de un Espíritu Etéreo actúa como una Conexión Arcana con dicho espíritu. Por ejemplo, un fuego funciona como una Conexión Arcana con el Espíritu Etéreo de dicho fuego; una pareja enamorada podría utilizarse como una Conexión Arcana con el espíritu nacido de su amor, etc. La localización física de un genius loci es una Conexión Arcana con dicho espíritu, independientemente de si se trata de un Espíritu Etéreo o un Demon. Los espíritus que utilizan el poder Áncora Material pueden crear intencionadamente Conexiones Arcanas. El nombre de los Espíritus Etéreos sirve como una Conexión Arcana de duración indefinida con dichos espíritus; sin embargo, el nombre de los Démones, no (para ello hay que investigar acerca de su Nombre Verdadero). En general, los Démones son más resistentes a la formación de Conexiones Arcanas y solo se producen en escasas y determinadas circunstancias, como con el uso del poder Áncora Material.",
+      "Un Nombre Verdadero es un nombre secreto que expresa la esencia espiritual de una entidad; una fórmula especial de extraños ensalmos y gestos que puede recitarse en unos instantes, pero que es difícil de aprender. Un Nombre Verdadero es una Conexión Arcana de duración indefinida y suele ser la única Conexión Arcana posible con un Demon.",
+      "Solo las criaturas con puntuación de Poder tienen Nombres Verdaderos, pero no todas las que poseen puntuación de Poder lo tienen. Todos los demonios, ángeles y démones tienen Nombres Verdaderos, al igual que otras entidades inteligentes con una personalidad única; el narrador siempre tiene la última palabra acerca de cuáles son las criaturas que tienen Nombres Verdaderos y cuales no. Cada Nombre Verdadero es una habilidad, parecida a un hechizo, que se apunta en la ficha de personaje como “Nombre Verdadero de (Ser)” y cuesta 5 puntos de experiencia aprenderla.",
+      "Estos puntos pueden provenir de la Práctica, la Exposición o las Aventuras o de un Total de Avance dedicado al Conocimiento del (Reino) apropiado. Cada vez que un personaje aprende por completo un Nombre Verdadero, recibe un punto de experiencia gratuito en el Conocimiento del (Reino) apropiado.",
+      "Los synthemata son signos, símbolos o códigos que vinculan a un hechicero con una criatura sobrenatural; cualquier ser con puntuación de Poder tiene synthemata, independientemente de que también tenga un Nombre Verdadero. Los hechizos teúrgicos contienen estas palabras mágicas en las fórmulas del encantamiento; aunque no otorgan ningún poder real, son necesarias para que esta magia funcione correctamente y guardan los secretos de esta disciplina. Algunos magi y brujos son capaces de incorporar en su magia los synthemata correctos, de esta forma consiguen abrir un poderoso e intenso canal con un espíritu y pueden controlarlo a través del mismo. Conocer el Nombre Verdadero de una criatura suma 5 a todos los Totales de Laboratorio para investigar los synthemata de dicho ser."
+     ]
+    },
+    {
+     "c": "Nuevas Guías y Hechizos Espirituales"
+    },
+    {
+     "p": "Todos los hechizos para invocar, percibir o controlar espíritus tienen que penetrar su Poder Mágico para que surtan efecto. Aunque el Aspecto de un Demon se puede controlar, normalmente los Démones lo disolverán ante cualquier intento de este tipo por parte de un magus."
+    },
+    {
+     "f": "Nuevas guías de intellego (forma)"
+    },
+    {
+     "p": "Nota: ningún demonio puede ser detectado con estos hechizos."
+    },
+    {
+     "p": "Nivel 1: Percibe una criatura sobrenatural de Poder 50 o superior, cuyo Poder esté asociado con la Forma del hechizo."
+    },
+    {
+     "p": "Nivel 2: Percibe una criatura sobrenatural de Poder 40 o superior, cuyo Poder esté asociado con la Forma del hechizo."
+    },
+    {
+     "p": "Nivel 3: Percibe una criatura sobrenatural de Poder 30 o superior, cuyo Poder esté asociado con la Forma del hechizo."
+    },
+    {
+     "p": "Nivel 4: Percibe una criatura sobrenatural de Poder 15 o superior, cuyo Poder esté asociado con la Forma del hechizo."
+    },
+    {
+     "p": "Nivel 5: Percibe cualquier criatura sobrenatural, cuyo Poder esté asociado con la Forma del hechizo."
+    },
+    {
+     "f": "Nuevo hechizo de intellego"
+    },
+    {
+     "c": "Percibir al caminante de las llamas"
+    },
+    {
+     "n": "InIg 30 A: Personal, D: Concentración, O: Vista"
+    },
+    {
+     "p": "A ojos del lanzador, todas las criaturas cuyo Poder está alineado con Ignem (y aquellas cuyo Poder es menor que el Total de Penetración del lanzador), arrojan un brillo rojizo."
+    },
+    {
+     "p": "Este hechizo permite al lanzador, por ejemplo, distinguir un elemental de fuego de un fuego normal o una Salamandra de Virtud de un anfibio ordinario, así como ver a los espíritus de fuego que normalmente son invisibles y a las criaturas de otros Reinos asociadas con el fuego, siempre a excepción de los demonios."
+    },
+    {
+     "p": "(Base 5, +1 Concentración, +4 Vista)"
+    },
+    {
+     "f": "Nuevas guías de rego (forma)"
+    },
+    {
+     "p": "Los hechizos de una Forma específica pueden subyugar a cualquier espíritu vinculado a esa Forma. Por ejemplo, Ignem puede controlar a cualquier espíritu ardiente. Para invocar un espíritu siempre se necesita una Conexión Arcana."
+    },
+    {
+     "p": "Nivel 5: Controla un Espíritu Etéreo de (Forma)."
+    },
+    {
+     "p": "Nivel 15: Invoca un Espíritu Etéreo de (Forma)."
+    },
+    {
+     "f": "Nuevas guías de rego vim"
+    },
+    {
+     "p": "General: Invoca el Aspecto de un Demon si el nivel de este hechizo + 4 magnitudes iguala o supera el doble de su Poder. (Ritual) Nivel 5: Controla un Espíritu Etéreo de un Reino específico."
+    },
+    {
+     "p": "Nivel 15: Invoca un Espíritu Etéreo de un Reino específico."
+    }
+   ]
+  },
+  {
+   "id": "c-lugares",
+   "n": "Espíritus de lugares",
+   "pags": "115-119",
+   "bloques": [
+    {
+     "h": "Ejemplos de Espíritus de Lugares"
+    },
+    {
+     "p": "Este apartado muestra varios ejemplos de espíritus de lugares (genii loci), junto con sugerencias para los personajes tocados por la magia que puedan habitarlos. Los personajes que han estado expuestos a estos espíritus mágicos durante un periodo de tiempo prolongado pueden adquirir poderes mágicos de varias maneras. Una persona puede nacer en un lugar infundido con el espíritu de un genius loci y por tanto desarrollar un vínculo místico con él; en este caso, el personaje puede generarse con las Virtudes y Defectos apropiados. A otra persona el espíritu podría otorgarle efectos beneficiosos o perjudiciales utilizando los poderes Conceder (Virtud) o Lastrar con (Defecto); podría complacerlo o irritarlo, o quizás acabar siendo poseído por él. Alternativamente, podría haber llegado a un acuerdo con el espíritu a cambio de poder, tal vez ofreciéndole su servidumbre. Aquellos acuerdos de cierta importancia podrían constituir un pacto (otorgando la Virtud Pacto Espiritual); de hecho, los genii loci fuerzan este tipo de tratos con su poder La Palabra Juramentada. Los magi incluso podrían llegar a participar en una profunda comunión mística con dicho espíritu para conseguir Iniciarse en Virtudes Mistéricas. Los personajes que han estado bajo la influencia de un espíritu durante mucho tiempo pueden conseguir Informidad y, por tanto, pueden adquirir uno o varios Defectos así como Virtudes místicas, tal y como se detalla en ArM5, página 250. Muchos genii loci, aunque no todos, suelen mostrar cierta aversión a la intrusión de los humanos en sus dominios."
+    },
+    {
+     "p": "Cada uno de los genii loci listados es un lugar específico de la Europa Mítica. Sin embargo, sirven de igual forma como ejemplos de tipos de puntos geográficos que pueden estar presentes en cualquier parte, por lo que si quieres, se pueden adaptar fácilmente a otros lugares. Retrocede a la Sección 4: Personajes Mágicos, Poderes Mágicos Habituales, para conocer todos los detalles de los poderes que tienen estos espíritus. Los personajes que aparecen en cada uno de los ejemplos se pueden utilizar como ideas para relatos."
+    },
+    {
+     "p": "En la Caverna de las Sombras Danzantes (la domus magna de la Casa Criamon, ubicada en el Tribunal de los Grandes Alpes) existe un poderoso genius locii."
+    },
+    {
+     "c": "El Etna"
+    },
+    {
+     "p": "Un poderoso y violento espíritu de fuego, Adranus, dormita bajo una montaña de la isla de Sicilia, en el mar mediterráneo. Con el tiempo, ha alimentado cierta animadversión hacia los pueblos aledaños, ya que hace mucho que dejaron de adorarlo como a un dios."
+    },
+    {
+     "p": "No obstante, se siente satisfecho cuando los mortales se mantienen alejados de sus laderas y viven en un estado de respetuoso temor, aunque si se muestran demasiado atrevidos, irrespetuosos u olvidadizos, el genius loci se ofende y su sueño resulta perturbado. Su ira crece gradualmente hasta que la necesidad de liberar su furia es abrumadora, momento en el que el volcán entra en erupción con una fuerza espectacular y devastadora."
+    },
+    {
+     "p": "Dicen que los pocos que se han aventurado a adentrarse en las desoladas y rocosas laderas de la montaña se han vuelto locos."
+    },
+    {
+     "p": "En la antigüedad, Adranus era adorado por los primitivos habitantes de Sicilia como un dios del fuego."
+    },
+    {
+     "p": "Con la llegada y hegemonía de los romanos, fue expulsado por Vulcano, el dios del fuego y de la forja, pero desde entonces ha regresado y de vez en cuando estalla de forma violenta y espectacular como retribución a aquellos que no le honran o no le temen. Los hombres de la antigüedad creían que bajo el Etna había un portal hacia el Inframundo. Cuando utiliza el poder de Manifestación, Adranus suele poseer a una o varias águilas sicilianas (las únicas criaturas que desafían la altura de la montaña). El volcán entró en erupción por última vez en 1194; si tu saga se basa en la cronología real, la próxima erupción será en 1222."
+    },
+    {
+     "c": "Las Cataratas del Rin"
+    },
+    {
+     "p": "El paso a lo largo del cauce alto del Rin, uno de los ríos más grandes de Europa, está interrumpido por una caudalosa catarata, hogar del genius loci del río. Hace mucho tiempo, el Rin era caudaloso e innavegable, hasta que las antiguas razas de los enanos y gigantes lo domeñaron. En ese momento, un grupo de gigantes lanzó una roca impresionante al río, inmovilizando al espíritu. Así, el río fue domesticado, haciéndolo seguro para la navegación. Desde entonces, el espíritu del río solo ha podido ejercer por completo su poder en las cataratas, donde únicamente los barqueros más temerarios se atreven a pasar. Sin embargo, el espíritu del río puede percibir cualquier cosa en toda su extensión y le ofenden aquellos que se atreven a navegarlo aguas arriba y abajo sin prestarle la más mínima atención. Anhela ser liberado de las cataratas para poder ejercer plenamente su poder a lo largo y ancho de sus dominios. El espíritu se puede aplacar sacrificando, es decir arrojando, objetos mundanos valiosos a las aguas. Se dice que hay un impresionante tesoro en el lecho del río (el Oro del Rin), en algún lugar del curso bajo de sus aguas."
+    },
+    {
+     "c": "El Desierto de al-Meraya"
+    },
+    {
+     "p": "El espíritu de un desierto de las secas y cálidas tierras del sur de Iberia tiene una sed de agua insoportable, succiona hasta secar todas las lluvias y aguas que fluyen hasta él. También desea expandirse, invadiendo las tierras cercanas y abrasándolas hasta secarlas. Los intentos de los habitantes de las cercanías por domeñarlo o destruirlo mediante el riego, sin embargo, le molestan, succionará con avidez cualquier agua que acabe en sus dominios. Los moros locales suelen ignorar esta región deshabitada, salvo por algunos locos y místicos que rara vez vuelven después de haberse aventurado en sus fronteras. Los ciudadanos de al-Meraya se ven obligados a ganarse la vida con el comercio, ya que la influencia abrasadora del desierto suele agostar casi toda la agricultura de sus tierras. El espíritu se puede manifestar adoptando la forma de cualquier criatura del desierto."
+    },
+    {
+     "c": "Ideas para Relatos: Espíritus de Lugares"
+    },
+    {
+     "f": "Fuego e ira"
+    },
+    {
+     "p": "María, una joven que vive en un pueblo no muy lejos del Etna, siente una extraña empatía por el fuego y puede predecir la actividad del volcán cuando sueña (tiene el Defecto Visiones). Cuando su madre estaba embarazada de ella, fue la única superviviente después de que el volcán destruyera el pueblo durante su última erupción, hace una generación; fue la única que hizo caso a las advertencias y consiguió escapar de forma milagrosa. María, nacida con el mismo talento que su madre, hace predicciones terribles acerca de una erupción inminente y les suplica a los aldeanos que aplaquen al espíritu del fuego para así evitarlo. Sin embargo, ellos se burlan de sus balbuceos paganos, por lo que parece que sin duda el espíritu del fuego volverá para vengarse."
+    },
+    {
+     "f": "El torrente liberado"
+    },
+    {
+     "p": "Schwall, un anciano y solitario magus, muy versado en Aquam, ha trabado amistad con el espíritu del Rin y ha establecido su sanctum en la regio de las cataratas. Antes había pertenecido a la alianza del Rin de Rheinstein, pero desde su destrucción no ha vuelto a saber nada de ella."
+    },
+    {
+     "p": "Schwall teme su Crepúsculo Final (los efectos mágicos poderosos y la influencia del espíritu le han hecho obtener muchos puntos de Informidad y Cicatrices del Crepúsculo) y busca alcanzar la inmortalidad fusionando místicamente su consciencia con la del espíritu, transformándose en agua. También espera conseguir liberar al espíritu de las cataratas, lo que seguramente arruinaría el comercio y devastaría los asentamientos que hay a lo largo de sus orillas, ya que el espíritu se deleitará con grandes torrentes e inundaciones."
+    },
+    {
+     "f": "Solo en el desierto"
+    },
+    {
+     "p": "Un anciano ermitaño, Ismail, ha vivido en el desierto de al-Meraya desde que se tiene memoria. No parece importarle el calor sofocante ni el reseco paisaje y tiene la habilidad de estar en comunión con el espíritu. Puede encontrar agua en el desierto (gracias a la Virtud Zahorí que ganó por la Informidad) y posee la extraña maña de predecir la llegada de las lluvias. Si hay una sequía local, la gente suele buscarle para pedirle ayuda. También permite que el espíritu del desierto lo posea para que pueda comunicarse con el mundo exterior."
+    },
+    {
+     "f": "El pescador privilegiado"
+    },
+    {
+     "p": "Wecelo es un pescador experto capaz de navegar el lago Brienz mejor que nadie según recuerdan los aldeanos."
+    },
+    {
+     "p": "Cuando era joven, estaba entre un grupo de barqueros perdidos en una tormenta en el lago. Quizás atrajo la atención del espíritu del lago o le dio lástima, el caso es que fue el único que se salvó cuando el resto de sus compañeros se ahogaron. Desde entonces, ha sentido un gran deseo por permanecer junto al lago. Lo más seguro es que aquellos que desean cruzar o adentrarse en las aguas del lago, o estén interesados en sus moradores, en la pesca o cualquier otra cosa relacionada con el lago, busquen a Wecelo."
+    },
+    {
+     "f": "La cueva de las maravillas"
+    },
+    {
+     "p": "Ciaran, un niño salvaje, vive en la cueva de Aillwee y roba cosas de un pueblo cercano en nombre del espíritu. A cambio, la cueva le proporciona refugio y alimento. Cuando era un bebé, fue abandonado allí y se le dio por muerto. Sin embargo, el genius loci se encargó de que sobreviviera y lo adoptó. Ciaran puede ser encontrado intentando robar a los viajeros de las cercanías, la búsqueda de aquello que ha sustraído puede llevarlos a la cueva y a sus riquezas ocultas."
+    },
+    {
+     "c": "El Lago Brienz"
+    },
+    {
+     "p": "Un espíritu reservado y enigmático encarna un lago alpino encajado entre las laderas empinadas de una montaña. Es profundo, oscuro y suele estar envuelto en niebla. Tan antiguo como las montañas, nadie conoce la ancestral sabiduría o el misterio que se ocultan en sus profundidades. Por el momento, el espíritu se muestra benevolente hacia los hombres, ya que los peces del lago le causan picor (algunos de los cuales son mágicos) y por lo tanto está contento de que los pescadores se los quiten de en medio. Sin embargo, si a los habitantes de los alrededores les diera por emplazar una curtiduría en sus orillas, seguramente se enfadaría."
+    },
+    {
+     "c": "La Cueva de Aillwee"
+    },
+    {
+     "p": "Un espíritu subterráneo de la vacuidad adopta la forma de un complejo laberíntico de cuevas subterráneas. Codicia las cosas brillantes y está en contra de aquellos mortales que presumen de robar sus preciosos minerales y cristales. Mediante el uso de sus poderes para controlar la piedra, el espíritu puede cambiar la distribución de la red de cámaras, cerrando o desviando los túneles; se sabe de personas que, por este motivo, han quedado atrapadas dentro."
+    }
+   ]
+  },
+  {
+   "id": "c-fantasmas",
+   "n": "Fantasmas",
+   "pags": "120-123",
+   "bloques": [
+    {
+     "h": "Fantasmas"
+    },
+    {
+     "p": "Al igual que el día pertenece a los vivos, la noche es para los muertos."
+    },
+    {
+     "n": "—Tietmaro de Merseburgo Obispo de Utrecht"
+    },
+    {
+     "p": "No todos los fantasmas pertenecen al reino Mágico; también hay fantasmas Infernales y Feéricos. Los fantasmas mágicos están atados al mundo por una emoción abrumadora o una necesidad personal. Si su conexión se resuelve de alguna forma, el fantasma abandona el mundo para no regresar jamás."
+    },
+    {
+     "p": "Cada fantasma es único. Algunos son racionales y plenamente conscientes de su entorno, mientras que otros están locos o trastornados de forma evidente. Debido a la variedad de los estados mentales de los fantasmas, algunos magi dicen que hay distintos tipos de fantasmas, o que ciertos fantasmas son en realidad otro tipo de espíritus (como Espíritus Etéreos) que han sido mal identificados."
+    },
+    {
+     "p": "Los fantasmas que suelen aparecer en los relatos medievales dicen ser personas muertas que han regresado de la otra vida. Los magi los llaman apariciones."
+    },
+    {
+     "p": "Algunas apariciones son fantasmas Infernales; los que son Mágicos tienen algún poderoso vínculo emocional que les ata al mundo de los vivos y es algo que quieren resolver desesperadamente. Las apariciones se parecen y se comportan de la misma forma que como lo hicieron en vida; recuerdan por completo los episodios de sus vidas y tienen una clara consciencia de su entorno."
+    },
+    {
+     "p": "Las apariciones mágicas saben que están muertas y buscan la ayuda de los vivos para poder trascender de este mundo; pueden explicar lo que las vincula al mundo de los vivos y cómo se las puede ayudar."
+    },
+    {
+     "p": "Por lo general, conseguir que una aparición alcance su descanso requiere de la realización de algún servicio importante a petición del fantasma. Este ruego puede implicar cualquier cosa, desde ajusticiar al asesino del fantasma o cuidar a un ser querido al que se ha dejado atrás, como reparar el daño que el fantasma le hizo en vida a alguien."
+    },
+    {
+     "p": "Podría interpretarse que las apariciones, que acostumbran a parecer calmadas y racionales, son los mejores fantasmas con los que uno puede tratar. Sin embargo, esta percepción puede ser errónea. Las apariciones están completamente obsesionadas con resolver sus ataduras mundanas. Podrían no conformarse con pedir ayuda y recurrir en su lugar al engaño o a la fuerza. Incluso una aparición bienintencionada podría montar en cólera si los personajes se oponen a sus objetivos."
+    },
+    {
+     "caja": "Los Muertos sin Descanso en las Leyendas Medievales",
+     "p": [
+      "Los cuentos medievales y las ilustraciones de los muertos sin descanso los retratan de diversas formas. Con las reglas de este libro, puedes diseñar tus propios fantasmas para añadirle color medieval a tus historias de aparecidos.",
+      "En algunas leyendas medievales, los fantasmas son invisibles. El emperador Carlos IV (s. XIV) dejó escrito que su castillo de Praga estaba encantado. En mitad de la noche, con el fuego encendido, fue despertado por el sonido de unos pasos; sin embargo, su criado seguía durmiendo en la cama de al lado.",
+      "Todas las puertas y ventanas estaban cerradas. El emperador ordenó a su criado que encendiera más velas y le sirviera una copa de vino. Nada más dejar la copa en la mesa, salió por los aires y se estrelló contra la pared, arrojada por una mano invisible.",
+      "Las historias medievales suelen describir a los fantasmas como si fueran “espíritus”, pero les atribuyen una cierta naturaleza corpórea. En uno de los cuentos del condado de Yorkshire, Inglaterra, un joven luchaba contra un fantasma y conseguía inmovilizarlo contra la puerta de una iglesia. En otro relato de la misma región, un sastre llamado Snowball era atacado y herido por un fantasma al derribarlo de su caballo. El poder espiritual Vestir el Velo Corpóreo es muy apropiado para estos fantasmas de corte medieval.",
+      "En algunas historias medievales, los fantasmas pueden cambiar de forma. El fantasma que atacó a Snowball tenía la forma de un cuervo cuando le hirió; también adoptó la forma de un perro, una cabra y un hombre. Cuando un fantasma puede adoptar formas no humanas, dichas formas pueden dar ciertas ideas abstractas acerca de la naturaleza del fantasma. Por ejemplo, la forma de un perro puede ser un indicio de lealtad."
+     ]
+    },
+    {
+     "p": "Las apariciones suelen retener todos los recuerdos y Habilidades que tenían en vida. Para poder resolver sus ataduras mortales tienen que poder comunicarse con los vivos. Para ello, lo más normal es que utilicen poderes como Eidolon y Vestir el Velo Corpóreo (ver Poderes de los Espíritus, al principio de esta sección) o que se les aparezcan en sus sueños."
+    },
+    {
+     "p": "La mayoría del resto de fantasmas son menos lúcidos que las apariciones. Otra amplia categoría de fantasmas, a los que los magi denominan sombras, se asemejan a los reflejos distorsionados de aquellas personas que antaño estuvieron vivas. Al igual que las apariciones, las sombras están conectadas al mundo de los vivos a través de algún vínculo emocional abrumador; pero a diferencia de las apariciones, están tan influenciadas por dicha conexión, que domina su existencia por completo. Se convierten en una especie de caricatura mental de lo que fueron, remodeladas por sus pasiones y por el trauma que les supuso la muerte. Aunque las sombras pueden razonar, su existencia está dominada perpetuamente por una intensa emoción que nubla y domina su pensamiento."
+    },
+    {
+     "p": "Los recuerdos de las sombras están completos solo en aquellos asuntos relacionados con sus ataduras mundanas. El resto de recuerdos son confusos y están fragmentados. Por ejemplo, la sombra de un hombre que murió en una plaga, habiendo también perdido a su amada esposa e hijos, recordará todos los detalles de su familia, pero solo recordará vagamente a sus vecinos y habrá olvidado por completo su infancia. El sentido del tiempo de las sombras tiende a distorsionare, ya que a menudo está limitado a la vivencia recurrente de los pocos días, e incluso horas, que precedieron a su muerte. Suelen delirar y pueden confundir a las personas y entornos que no conocen por aquellos otros que les eran familiares en vida. Tienen problemas para recordar a las personas vivas que han conocido después de haber muerto, lo que hace complicado que se establezca cualquier nueva relación con ellas."
+    },
+    {
+     "p": "Los Guardianes Espectrales, como el que aparece en la página 280 de ArM5, son sombras, con una conexión emocional volcada hacia el cuidado de otro personaje (alguien que conoció en vida)."
+    },
+    {
+     "p": "Otra gran categoría de fantasmas son los espectros, espíritus que tenazmente continúan representando el papel que tenían en vida. Algunos ejemplos de espectros serían los fantasmas de unos mineros que murieron en un derrumbe, los marineros fantasmales cuya nave frecuenta las aguas donde se hundió o los soldados fantasmales que aparecen ciertas noches para volver a representar su última batalla. Se diferencian de las apariciones y de las sombras en que sus ataduras con el mundo son menos personales y están más relacionadas con sus profesiones u ocupaciones. Como sus lazos mundanos son más bien abstractos, puede que resulte complicado otorgarles el descanso mediante la resolución de los mismos."
+    },
+    {
+     "p": "Los espectros a menudo parecen meras sombras de seres vivos, ya que han olvidado lo que era la vida. Solo conservan aquellas Habilidades relacionadas con las funciones que realizaban cuando estaban vivos. Por ejemplo, el espectro de un cazador recordaría Habilidades tales como Cazar, Montar, Supervivencia y aquellas Marciales que utilizara, y habría olvidado otras, como por ejemplo Conocimiento de (Área), Don de Gentes y Socializar."
+    },
+    {
+     "p": "Algunos eclesiásticos creen que los espectros son almas castigadas por haber tenido conductas impías, mientras que los magi se muestran más inclinados a pensar que son una especie de sombra de la mente humana, creada por la combinación de una muerte traumática y un fenómeno místico desconocido. Algunos magi creen que no son en absoluto fantasmas, sino un tipo de Espíritu Etéreo. Los soldados fantasmales del ejército de la Casa Tremere son espectros (ver Casas de Hermes: Castas, páginas 134-135)."
+    },
+    {
+     "c": "Personajes Fantasmas"
+    },
+    {
+     "p": "Los fantasmas de la Quinta Edición de Ars Magica son espíritus sin una forma material verdadera y deben tener la Virtud Especial Espíritu Mágico (ver Sección 4:"
+    },
+    {
+     "p": "Personajes Mágicos, Virtudes Nuevas y Modificadas)."
+    },
+    {
+     "p": "Aunque los fantasmas de las leyendas medievales fueran retratados a menudo como seres materiales (ver recuadro), la habilidad de materializarse se considera un poder sobrenatural. Por lo que no todos los fantasmas pueden materializarse."
+    },
+    {
+     "c": "Concepto"
+    },
+    {
+     "p": "El punto de partida para el diseño de un fantasma es identificar su conexión con el mundo. Una buena fuente de ideas son los Defectos listados en las páginas 71-72 de ArM5. La mayoría de los Defectos Mayores de Personalidad y algunos Defectos de Historia proporcionan una buena base para esta conexión mundana. La mayoría de los fantasmas deben tener uno de estos Defectos para definir sus ataduras mortales."
+    },
+    {
+     "p": "Las personalidades de los fantasmas son tan variadas como las de las personas. Algunos son seres trágicos que solo buscan enmendar los errores más importantes de su vida, mientras que otros son espíritus odiosos que se deleitan en aterrorizar a los vivos. Esfuérzate por hacer único y memorable cada uno de los fantasmas de tus relatos."
+    },
+    {
+     "p": "Genera las Características de un fantasma como si fueran las de un personaje humano. Las Características físicas del fantasma se utilizan cuando adopta una forma corpórea o cuando interactúa con otros fantasmas o espíritus."
+    },
+    {
+     "p": "Todos los fantasmas deben tener la Virtud Especial, Espíritu Mágico (ver Sección 4: Personajes Mágicos, Virtudes Nuevas y Modificadas)."
+    },
+    {
+     "p": "Cuando un humano se convierte en un fantasma, su antigua Virtud o Defecto de Estatus Social deja de tener sentido. Todos los fantasmas deben tener una de las Siguientes Virtudes o Defectos de Estatus Social: Amigo Mágico, Campeón Mágico, Habitante de la Alianza Mágico, Maestro Mágico o Monstruo Mágico. Si el jugador quiere, puede elegir un segundo Estatus Social para representar el estatus del personaje cuando estaba vivo."
+    },
+    {
+     "p": "Las Virtudes de Estatus Social adquiridas de esta forma se deben equilibrar con Defectos; sin embargo, los Defectos de Estatus Social elegidos así no otorgan puntos adicionales de Virtudes (solo es necesario elegir una segunda Virtud o Defecto de Estatus Social si así puede escoger Habilidades que de otra forma no podría coger y que son necesarias para el concepto del fantasma)."
+    },
+    {
+     "p": "No todas las Virtudes y Defectos son aplicables para los fantasmas. Por ejemplo, la muerte libera a los personajes de sus Juramentos de Lealtad y hace irrelevantes los rasgos físicos como Constitución Frágil. Los jugadores y el narrador deberían ignorar cualquier Virtud o Defecto que carezca de sentido para un fantasma."
+    },
+    {
+     "p": "La mayoría de los fantasmas debe tener un Defecto Mayor de Personalidad o de Historia para representar sus ataduras mundanas."
+    },
+    {
+     "c": "Estación y habilidades"
+    },
+    {
+     "p": "Los fantasmas se pueden diseñar de cualquier Estación. Al igual que los humanos, no pueden elegir todas las Habilidades disponibles, a menos que tengan una Virtud o Defecto que se lo permita (como las Académicas, Marciales o Arcanas)."
+    },
+    {
+     "p": "Las apariciones, que son las que mejor recuerdan sus antiguas Habilidades, generalmente se diseñan como personajes de Otoño."
+    },
+    {
+     "p": "Las sombras, que han olvidado parte de sus conocimientos y Habilidades, encajan mejor como personajes de Verano, aunque también pueden ser de Otoño y Primavera."
+    },
+    {
+     "p": "Los espectros, que han perdido la mayor parte de sus conocimientos y Habilidades, deberían ser personajes de Primavera (u ocasionalmente de Verano)."
+    },
+    {
+     "caja": "¿De Dónde Vienen los Fantasmas?",
+     "p": [
+      "Algunos fantasmas son de origen Infernal: almas torturadas enviadas para acosar o corromper a los vivos. También hay fantasmas Feéricos. Los fantasmas Mágicos provienen del reino Mágico (esto se puede probar con hechizos de Intellego Vim), aunque este simple hecho no explica del todo su existencia.",
+      "En la Europa Mítica, la Iglesia de occidente acepta el concepto del Purgatorio; una especie de antecámara del Cielo, donde las almas de los muertos sufren los castigos necesarios para purificar los pecados cometidos en vida.",
+      "Los fantasmas de la gente que siguió (en vida) la fe cristiana, suelen decir visitar el mundo de los vivos desde el Purgatorio y, de hecho, pueden dar todo tipo de detalles morbosos sobre los tormentos que sufren allí.",
+      "La Iglesia dice que las prácticas religiosas específicas (oraciones, misas y limosnas en nombre del difunto) pueden acelerar el paso de un alma por el Purgatorio para ir al Cielo. Algunos fantasmas (en concreto las apariciones) solicitan precisamente estos favores de los vivos. Sin embargo, en beneficio de los relatos, puede ser interesante que un fantasma pida una forma más activa de ayuda, como completar una misión en su nombre.",
+      "Los eruditos de la Iglesia no se ponen de acuerdo en cuanto a la ubicación del Purgatorio con respecto a la tierra, el Cielo y el Infierno. Según una hipótesis popular, las almas de los muertos pasan el día en el Purgatorio, en el centro de la tierra, y vuelven a visitar por la noche los lugares terrenales donde cometieron sus pecados. Algunos magi sugieren que, por razones misteriosas, los fantasmas pueden llegar a la tierra al atravesar el Reino Mágico.",
+      "Los propios fantasmas no siempre comprenden su situación; de hecho, algunos ni siquiera se dan cuenta de que están muertos. La muerte no imbuye el espíritu de las personas con ningún conocimiento o percepción especial. Los fantasmas mágicos pueden sacar sus propias conclusiones sobre la extraña y desconcertante experiencia que supone el hecho de convertirse en un espíritu sin descanso. No es de extrañar que generalmente describan su nueva condición en términos de sus creencias religiosas. Por lo tanto, el fantasma de un ciudadano romano fallecido tiempo ha dirá que ha estado vagando por el Inframundo, mientras que el de un campesino cristiano dirá que está sufriendo en el Purgatorio.",
+      "Lo que no está claro es si las conclusiones de los fantasmas son realmente correctas. Aunque alguno de ellos cree de verdad experimentar la otra vida de forma cotidiana, podría no ser más que un delirio elaborado. Algunos magi dicen que el trauma de la muerte podría hacer que los espíritus de las personas se refugien en una especie de mundo de ensueño particular, hecho tangible (para los fantasmas) en el Reino Mágico.",
+      "La mayoría de los otros credos, incluido el Judaísmo, el Islam y la Iglesia de Oriente, no aceptan el concepto del Purgatorio. Los fantasmas que (en vida) pertenecieron a estas religiones nunca dicen venir del Purgatorio, aunque sí que pueden decir que vienen del limbo o de algún otro lugar.",
+      "Los magi no se ponen de acuerdo sobre el significado de este hecho. Algunos (generalmente los que no pertenecen a la Iglesia de Occidente) dicen que es porque el Purgatorio no existe en realidad. Otros dicen que el Purgatorio existe, pero que solo acuden a él aquellos que creen en la religión “verdadera”. Los hay incluso que dicen que el estudio de los fantasmas en la tierra nunca puede ser concluyente, ya que no hay forma de saber si los fantasmas deliran. Un punto de vista mucho más radical dice que algunos fantasmas, o incluso todos, son en realidad demonios disfrazados que no hacen más que inventar mentiras para que la gente dude de las doctrinas de su religión.",
+      "Lo que está claro es que cuando un fantasma pide oraciones o misas y le son concedidas, generalmente trasciende a cualquiera que sea su destino eterno. El hecho de que esto funcione por sí mismo, o porque el fantasma crea en ello, carece de importancia.",
+      "Desde el punto de vista de la Quinta Edición de Ars Magica, los poderes, la personalidad y el papel de los fantasmas dentro de la historia son más importantes que su condición metafísica. Quizás sea mejor que lo que sucede con el espíritu de una persona después de la muerte continúe siendo un misterio. Cabe señalar que las tradiciones populares referidas a los fantasmas no coinciden precisamente con las doctrinas teológicas. ¿Quién podría decir si los escritos académicos de un obispo están más cerca de la verdad que los cuentos de la anciana de un pueblo?"
+     ]
+    },
+    {
+     "c": "Ideas para Relatos: Contrición"
+    },
+    {
+     "p": "El espíritu de un caballero local, muerto hace años en combate, sigue vagando por sus antiguas tierras, aterrorizando a la población en un intento de obligar a los vivos a que le den descanso y pongan fin a lo que, según él, son los tormentos del purgatorio. Sir Giles cree que su gran pecado fue asesinar a otro caballero en un torneo. Su afán por conseguir más gloria era tan grande que mató a su oponente brutalmente. Según piensa, las puertas del Cielo se le abrirán si consigue que la viuda de su víctima disponga de todos los cuidados necesarios. Sin embargo, está completamente equivocado. Su verdadero pecado es el orgullo que le llevó a matar a su oponente y que incluso ahora le impide arrepentirse. Solo cuando comprenda el obstáculo que le supone su orgullo en el camino de la redención, y como por él sufrieron los demás, trascenderá y podrá descansar en paz."
+    }
+   ]
+  },
+  {
+   "id": "c-gigantes",
+   "n": "Gigantes mágicos",
+   "pags": "124-130",
+   "bloques": [
+    {
+     "p": "El reino de la Magia puede afectar a los humanos, o al menos a las criaturas con forma humana, con la misma facilidad que a las criaturas con otras formas. Hay un acalorado debate en la Orden y entre los eclesiásticos sobre si estos seres tienen alma y sobre su destino tras la muerte. Como muchos humanos mágicos viven en las alianzas, los magi que creen que carecen de alma se muestran, por lo general, prudentes al respecto."
+    },
+    {
+     "p": "Esta sección abarca cuatro grandes grupos de seres Humanos Mágicos. Primero, los gigantes, que son mucho más grandes que los humanos normales. Segundo, los Devotos de los Espíritus, que son humanos que han aceptado estar vinculados con los espíritus para conseguir su poder. Tercero, las Estirpes Mágicas, que incluyen linajes de criaturas casi humanas tocadas por el reino Mágico. Y, por último, los humanos que han estado demasiado cerca del poder de la magia y esta les ha transformado de alguna forma, incluyendo los muertos vivientes."
+    },
+    {
+     "h": "Gigantes Mágicos"
+    },
+    {
+     "p": "Entre [los gigantes] había un monstruo detestable llamado Goëmagot, de doce codos de estatura y de fuerza tan prodigiosa que con una sacudida podía arrancar un roble como si de una rama de avellano se tratara. Cierto día, […] este gigante, junto con veinte de sus compañeros, atacó a los britanos, llevando a cabo una terrible carnicería."
+    },
+    {
+     "n": "—Godofredo de Monmouth, Historia de los Reyes de Bretaña"
+    },
+    {
+     "p": "Aunque hay gigantes que pertenecen al Reino Divino o al Infernal (los Nephilim), la gran mayoría de ellos son Mágicos o Feéricos. Algunos de estos gigantes no son más que seres humanos con Sangre de Gigantes (ver ArM5, página 87) y carecen por completo de puntuación de Poder; de hecho, no se puede decir que pertenezcan a ningún Reino."
+    },
+    {
+     "p": "El gigante típico tiene la apariencia de un humano enorme, cuyo Tamaño varía de +2 a +6. Estos gigantes se pueden encontrar por toda la Europa Mítica, especialmente en zonas montañosas o islas escarpadas. Son muy frecuentes en las Islas Británicas. Según el historiador Godofredo de Monmouth (1100 – 1154), los gigantes eran los habitantes autóctonos de Britania antes de que fuera poblada por los humanos de la Europa continental. Los huesos de los gigantes se pueden ver incrustados en las rocas de muchos lugares y, por lo general, los eruditos de la Europa Mítica creen que son los restos de los gigantes que se ahogaron en el diluvio universal del que habla la Biblia."
+    },
+    {
+     "p": "Algunos pueblos creen que los gigantes son los descendientes malditos de Caín. Los magi son más propensos a pensar que son los herederos lejanos de los gigantes primigenios, cuyo tamaño y Poder ha disminuido a lo largo de generaciones de mestizaje con los humanos. O es posible que algunos gigantes sean un linaje encantado de la raza humana. Sus antepasados podrían haber sido transformados por los imparables efectos de la Informidad o al haber sido sometidos a algún poderoso ritual olvidado tiempo ha."
+    },
+    {
+     "p": "Los gigantes suelen establecer su morada lejos de los hombres. Evitan el contacto prolongado con el Dominio; razón por la cual a los sacerdotes rurales les gusta decir que hoy en día son menos frecuentes que antaño, durante los tiempos paganos. Suelen instalarse en cuevas o castillos en ruinas, aunque a veces también construyen casas enormes. Pueden subsistir de la caza y el forrajeo, de la crianza del ganado, del pillaje y del saqueo o de cualquier combinación de estas tres posibilidades. Algunos gigantes son solitarios, aunque es igualmente frecuente que vivan en grupos."
+    },
+    {
+     "p": "Como regla general, los gigantes son groseros, violentos y crueles. La apariencia y actitud, tanto de los machos como de las hembras, es igual de desagradable."
+    },
+    {
+     "p": "Casi siempre son feos y a veces deformes. Los gigantes masculinos tienden a ser arrogantes y jactanciosos; su orgullo les hace caer rápidamente en la provocación y en la violencia. Muchos gigantes también tienen por vicio la gula o la embriaguez. Son criaturas obtusas, aunque también pueden mostrar una cierta astucia. Si bien puede haber una mínima parte de ellos que se muestren pacíficos e incluso amables, la mayoría son feroces y malvados."
+    },
+    {
+     "p": "Casi todos los gigantes resultan afectados por las Formas de Corpus y Mentem. Por lo general, cuentan con un repertorio escaso de poderes mágicos, que casi siempre está limitado a su prodigioso tamaño."
+    },
+    {
+     "h": "Diseñar Gigantes"
+    },
+    {
+     "p": "Técnicamente, cualquier ser humanoide más grande que un humano, podría considerarse un gigante. Esta sección trata principalmente de los seres gigantescos que no caen en ninguna otra categoría: gigantes de apariencia humana que no son grandes elementales ni nada parecido. Los gigantes reciben su enorme Tamaño de la Cualidad Gigantesco (ver Sección 4: Personajes Mágico, Cualidades Mágicas Mayores)."
+    },
+    {
+     "c": "Concepto"
+    },
+    {
+     "p": "Los gigantes pueden ser dignos adversarios en el combate para los compañeros o magi con habilidades marciales. Con un poco de imaginación, se pueden plantear otras posibles actuaciones de los gigantes en tu saga. Por ejemplo, quizás los personajes tengan que construir en poco tiempo un puente o alguna otra infraestructura y se les ocurra la idea de contratar a un gigante para que les ayude en las obras. Un gigante sabio podría ser utilizado por el narrador como fuente de antiguas leyendas, como guía de una regio Mágica o como un practicante de magia rúnica."
+    },
+    {
+     "p": "Es poco probable que los gigantes de Tamaño superior a +2 sean buenos personajes jugadores; piénsalo bien antes de utilizarlos como tales. Decimos esto porque los gigantes son formidables en el combate, así que los narradores tendrán dificultades para diseñar oponentes que sean lo suficientemente poderosos como para desafiarles y a la vez resultar suficientemente débiles como para no sobrepasar al resto de los personajes jugadores."
+    },
+    {
+     "p": "Además, el sentimiento de terror que cundirá entre los mundanos al ver a un gigante de 3 metros de alto podría desvirtuar en gran medida la mayoría de las sagas."
+    },
+    {
+     "p": "A la mayoría de los gigantes les afecta la magia de Corpus; hay algunos que están íntimamente relacionados con una de las Formas elementales y por tanto resultan afectados por ellas (por lo general, Terram)."
+    },
+    {
+     "p": "Los gigantes se tienen que diseñar según las reglas que aparecen en la Sección 4 para los Humanos Mágicos. Ten en cuenta que los gigantes tienen la Cualidad Gigantesco, que aumenta su Fuerza y reduce su Rapidez. Aplica los efectos de esta Cualidad después de terminar de repartir las Características."
+    },
+    {
+     "caja": "Gigantes Primigenios",
+     "p": [
+      "Los gigantes primigenios son criaturas inmensas que aparecen en la mitología de muchas culturas. Se suelen considerar los hijos de los Protogonoi (ver Sección 6: Espíritus Mágicos, Espíritus Primigenios) y los antepasados de los Dioses y Démones. Los teúrgos clasifican a estos gigantes primigenios como los kosmokrátores (creadores del universo) y los consideran entidades espirituales, teniendo en cuenta que semejantes criaturas no pueden ser categorizadas en absoluto.",
+      "En la mitología griega, los Titanes son los hijos de los Protogonoi Urano y Gea. Los seis Titanes masculinos son los encargados de controlar el tiempo en el reino Mágico. Hiperión establece el día y la noche, Crío ordena las constelaciones celestes, Ceo gobierna el eje del cielo, Jápeto es el titán de la mortalidad, Cronos gobierna el tiempo que todo lo consume y Océano regula las mareas.",
+      "Sus esposas controlan las fuerzas naturales del reino Mágico: Tea es el cielo rutilante, Euribia la señora del clima, Febe la tierra profética, Clímene la caverna que hay bajo el mundo, Rea la fecundidad de la naturaleza y Tetis es el poder de las aguas que bullen bajo la tierra.",
+      "Ymir fue el Protogonos de las tierras nórdicas, el progenitor de dos razas de gigantes kosmokrátores. Su primera progenie fueron seres deformes y horrendos, hostiles al hombre debido a los elementos salvajes a los que representaban: Logi como el salvaje y devastador fuego; Gymir como los vientos helados del invierno; y Aegir como el azote del mar tempestuoso. La segunda progenie fue más pacífica y se mostró más amistosa hacia el hombre: Mímir era el sabio consejero de los dioses; Urd la Tejedora que representaba el tiempo y el destino; y su hija Natt, la noche que todo lo cubre.",
+      "Los Fomorianos fueron los primeros habitantes de las tierras celtas. Eran los hijos de Domnu, el titán ctónico de la oscuridad y la fertilidad. Entre ellos está Balar, el que todo lo ve, con su ojo maléfico, Indech el rey, Cichol el que no tiene pies, la profética Eithne y el horrible ogro Lot.",
+      "Los gigantes primigenios se deben crear como espíritus kosmokrátores (ver Sección 6: Espíritus Mágicos, Espíritus Primigenios), ya que las reglas para los gigantes que se presentan a continuación no sirven para criaturas que son tan grandes como toda una cordillera (o incluso más grandes; son varios los mitos que dicen que el mundo fue creado a partir del cuerpo de un gigante primordial muerto). Estos gigantes están entre las criaturas más poderosas de la Europa Mítica y, en cuanto a poder, están a la altura de los Arcángeles."
+     ]
+    },
+    {
+     "caja": "Los Gigantes en los Romances Medievales",
+     "p": [
+      "A veces, los gigantes aparecen en los romances medievales (como en los poemas épicos de Chrétien de Troyes que hablan de los Caballeros de la Mesa Redonda). En estos relatos, los gigantes son, casi siempre, malvados y toscos. Con la utilización de las reglas de esta sección, podrás diseñar este tipo de antagonista para los héroes de tus relatos.",
+      "Normalmente, los gigantes de los romances viven en castillos: ya sean ruinas abandonadas o las antiguas viviendas de sus víctimas, donde se dedican a robar y aterrorizar a los habitantes de los alrededores. Los gigantes son retratados en los romances como oponentes poderosos que suelen alardear del número de caballeros que han matado. Son maleducados y crueles, a diferencia de sus caballerosos oponentes.",
+      "Aunque los romances no suelen dejar claro cuánto miden los gigantes, no pueden ser muy grandes. Sir Ywain fue capaz de golpear al gigante Harpin de la Montaña en la cara con su espada, aunque lo hiciera mientras iba montado. Por lo tanto, Harpin probablemente tuviera un Tamaño de +3 o menos. En los romances, los gigantes siempre van armados con clavas y suelen llevar pesadas pieles para protegerse; no suelen manifestar ningún poder mágico.",
+      "El gigante que aparece como ejemplo en esta sección, Barcas, se basa en Ferragús, el gigante que luchó contra el héroe Roldán en el romance Historia de la Vida de Carlomagno y Roldán, también conocido como el pseudo-Turpín."
+     ]
+    },
+    {
+     "p": "Los gigantes no tienen más Virtudes ni Defectos obligatorios, aunque pueden elegir las Virtudes o Defectos que quieran (salvo los Defectos claramente opuestos a su naturaleza como Pequeño o Enano) dentro de lo que es normal para los personajes. A continuación os damos algunas sugerencias:"
+    },
+    {
+     "p": "Virtudes: Inmunidad Mayor, Sabiduría de (Tipo de Terreno); Berserker, Conexión con la Naturaleza, Duro, Empatía Animal, Guerrero, Maña (Habilidad Marcial), Oído Fino, Reservas de Fuerza. No elijas la Virtud Sangre de Gigantes para un gigante verdadero; utiliza la Cualidad Gigantesco en su lugar)."
+    },
+    {
+     "p": "Defectos: Defecto Mayor de Personalidad (Avaricia, Compasivo, Gula o Soberbia, dependiendo del papel que tenga en la historia), Ansia Viajera, Forajido, Furia, Maleficio Mayor; Criado entre Fieras, Debilidad, Defecto en el Habla, Infame, Inseguro, Inteligencia Mediocre, Jorobado, Maleficio Menor, Simplón."
+    },
+    {
+     "c": "Estación y habilidades"
+    },
+    {
+     "p": "Los gigantes se pueden diseñar de cualquier Estación. Un gigante de Primavera es físicamente inmaduro y tiene penalizaciones a sus Características como si fuera un niño; ver ArM5, página 59 (el narrador tendrá que determinar la penalización exacta)."
+    },
+    {
+     "p": "En la mayoría de los casos los gigantes deberían poder hablar al menos un idioma cogiendo la Habilidad de Lenguaje apropiada. Esta Habilidad se debe adquirir utilizando los puntos de experiencia que gana el gigante por su Estación; a diferencia de los personajes jugadores humanos, los gigantes no consiguen “gratis” una puntuación inicial en un idioma. Los gigantes están sujetos a las restricciones normales a la hora de elegir desde un principio Habilidades Académicas, Arcanas o Marciales, a menos que posean una Virtud que les permita escogerlas (como excepción, el narrador puede elegir que el gigante hable una lengua muerta de acuerdo con su trasfondo; por ejemplo, una giganta que lleve atrapada desde hace mucho tiempo en una regio podría hablar Latín como lenguaje materno)."
+    },
+    {
+     "c": "Poder y cualidades"
+    },
+    {
+     "p": "Todos los gigantes deben tener la Cualidad Mayor, Gigantesco; los gigantes cuyo Tamaño sea mayor que +2, tienen que escogerla más de una vez. Los gigantes han de diseñarse con la puntuación de Poder suficiente como para tener el número de Cualidades necesarias para alcanzar el Tamaño deseado (escoger varias veces la Cualidad Gigantesco puede llegar a ser muy costoso)."
+    },
+    {
+     "c": "¿Cuánto miden los gigantes?"
+    },
+    {
+     "p": "La siguiente tabla muestra las alturas y pesos aproximados para una morfología de proporciones humanas, suponiendo que la densidad corporal se mantenga constante con independencia del Tamaño. Los Tamaños inferiores a +1 se muestran de forma comparativa. Los rangos de alturas y pesos se muestran únicamente como guías. En la Quinta Edición de Ars Magica, la altura y el peso de los personajes vienen determinadas por su Característica de Tamaño y no al revés: un grog que pesa 90 Kg no puede incrementar su Tamaño a +1 simplemente aumentando su peso 10 Kg (a menos que, a discreción del narrador, el personaje pase a ser Obeso). Un personaje especialmente alto y delgado puede ser un poco más alto de lo normal para su Tamaño, o uno corpulento puede pesar algo más de lo que muestra la siguiente tabla."
+    },
+    {
+     "tabla": {
+      "t": "Altura y peso por Tamaño",
+      "cab": [
+       "Tamaño",
+       "Altura",
+       "Peso"
+      ],
+      "filas": [
+       [
+        "−2",
+        "0,85 – 1,15 m",
+        "10 – 21 Kg"
+       ],
+       [
+        "−1",
+        "1,15 – 1,45 m",
+        "21 – 45 Kg"
+       ],
+       [
+        "0",
+        "1,45 – 1,85 m",
+        "45 – 95 Kg"
+       ],
+       [
+        "+1",
+        "1,85 – 2,4 m",
+        "95 – 210 Kg"
+       ],
+       [
+        "+2",
+        "2,4 – 3 m",
+        "210 – 455 Kg"
+       ],
+       [
+        "+3",
+        "3 – 4 m",
+        "455 – 975 Kg"
+       ],
+       [
+        "+4",
+        "4 – 5,2 m",
+        "975 – 2090 Kg"
+       ],
+       [
+        "+5",
+        "5,2 – 6,7 m",
+        "2090 Kg – 5 Tn"
+       ],
+       [
+        "+6",
+        "6,7 – 8,5 m",
+        "5 – 10 Tn"
+       ],
+       [
+        "+7",
+        "8,5 – 11,3 m",
+        "10 – 23 Tn"
+       ],
+       [
+        "+8",
+        "11,3 – 14,3 m",
+        "23 – 50 Tn"
+       ],
+       [
+        "+9",
+        "14,3 – 18,6 m",
+        "50 – 107 Tn"
+       ],
+       [
+        "+10",
+        "18,6 – 24 m",
+        "107 – 230 Tn"
+       ],
+       [
+        "+15",
+        "67 – 85 m",
+        "5.000 – 10.800 Tn"
+       ],
+       [
+        "+20",
+        "245 – 305 m",
+        "230.000 – 500.000 Tn"
+       ]
+      ],
+      "nota": ""
+     }
+    },
+    {
+     "p": "El gigante más famoso de la Europa Mítica, Goliat de Gat (de la Biblia), medía 2,9 metros: Tamaño +2. Los Nephilim miden 152 metros de alto, Tamaño +18, y pesan cerca de 60.000 toneladas."
+    },
+    {
+     "c": "Los gigantes en el combate"
+    },
+    {
+     "p": "Las reglas de combate de la Quinta Edición de Ars Magica, están diseñadas para personajes de tamaño humano. Por ello, hay que tener en cuenta algunas consideraciones especiales cuando luchan entre sí gigantes y humanos. Tal y como se explica en la página 279 de ArM5, una diferencia de tres puntos en el Tamaño hace que la masa varíe aproximadamente diez veces; su mayor peso les otorga ciertas ventajas durante el combate. Por ejemplo, ¡no parece posible que un hombre de 80 Kg pueda agarrar e inmovilizar a un gigante de 800 Kg!"
+    },
+    {
+     "p": "Para no complicarse, el narrador puede decretar que cualquier intento de golpear, apresar o desarmar a un gigante sea en vano. Si quieres algo menos sencillo y a la vez menos arbitrario, utiliza la siguiente regla general: el gigante gana un bono especial a la defensa igual al doble de la diferencia entre su Tamaño y el de un oponente más pequeño. Esto se puede aplicar a las tiradas de Defensa contra las presas y las refriegas, los intentos de ser desarmado, etc. Este bono no se aplica contra los ataques normales cuerpo a cuerpo ni de proyectiles."
+    },
+    {
+     "p": "Los gigantes de Tamaño +4 o más se tienen que agachar para poder alcanzar con sus manos a los humanos de Tamaño 0. En tales situaciones, los gigantes suelen preferir arrear patadas o utilizar algún tipo de arma."
+    },
+    {
+     "p": "Aunque los gigantes resulten afectados por hechizos de Corpus, el Objetivo Individuo base para este Arte es una persona de Tamaño +1 o menos."
+    },
+    {
+     "p": "La mayoría de los hechizos de Corpus no están diseñados para afectar algo tan grande como un gigante."
+    },
+    {
+     "p": "Otras Cualidades frecuentes para los gigantes incluyen Virtudes que otorgan fuerza o resistencia, aquellas que mejoran las estadísticas de combate (especialmente el Aguante) y, ocasionalmente, poderes relacionados con la tierra y la piedra."
+    },
+    {
+     "c": "Toques finales"
+    },
+    {
+     "p": "Las armas tradicionales para los gigantes en los relatos medievales son las clavas y los garrotes. Calcula las estadísticas de combate de forma normal, teniendo en cuenta los efectos que tiene la Cualidad Gigantesco sobre su Fuerza y Rapidez."
+    },
+    {
+     "p": "Los Rasgos de Personalidad de los gigantes son una buena forma de reflejar su hosca naturaleza. Como posibles opciones ten en cuenta los Rasgos Cruel, Zafio, Borracho, Colérico, Soberbio o Crédulo."
+    },
+    {
+     "h": "Gigantes Nórdicos y Trolls"
+    },
+    {
+     "p": "La mitología nórdica habla de varias razas de gigantes engendrados por el gigante primigenio Ymir, aquel que fue asesinado hace eones por los dioses y con cuyo cadáver se modeló el mundo. Ymir era tan grande que con una de sus cejas crearon todo Midgard. El nombre nórdico para los gigantes es Jotunnar (singular, Jotunn). Los mitos hablan de gigantes de hielo, gigantes de la montaña, gigantes del mar, gigantes de la tormenta y gigantes de fuego. La tierra de los gigantes se llama Jotunheim, aunque los gigantes de fuego viven en otro lugar, en la prisión de fuego de Muspelheim. Estos dominios podrían ser lugares dentro del Reino Mágico."
+    },
+    {
+     "p": "A diferencia de los gigantes comunes, los gigantes nórdicos están alineados con las Formas elementales en lugar de con la Forma de Corpus (Terram para los gigantes de las montañas, Aquam para los gigantes de hielo y del mar, etc.). Sin embargo, su mente se sigue viendo afectada por el Arte de Mentem."
+    },
+    {
+     "p": "Todos los gigantes nórdicos tienen poderes mágicos."
+    },
+    {
+     "p": "A continuación se muestran algunos ejemplos:"
+    },
+    {
+     "l": [
+      "Algunos gigantes nórdicos son hechiceros no Herméticos de pleno derecho (utilizando la magia rúnica). Alternativamente, el narrador puede darle al gigante hechicero una serie de Cualidades que le otorguen poderes que sean como hechizos.",
+      "Unos pocos gigantes sabios poseen los poderes de Adivinación y Augurio.",
+      "Los gigantes de hielo tienen la Virtud Inmunidad Mayor (Frío).",
+      "Los gigantes de fuego tienen la Virtud Inmunidad Mayor (Fuego).",
+      "Los gigantes del mar pueden respirar bajo el agua (un Poder Menor que funciona constantemente).",
+      "Los gigantes de la montaña tienen Resistencia a Terram (ver Sección 4: Personajes Mágicos, Cualidades Mágicas Menores).",
+      "Los gigantes de la tormenta tienen Resistencia a Auram e Inmunidad Menor (Rayo).",
+      "Algunos gigantes nórdicos pueden adoptar la forma de otras cosas también enormes: utiliza las Virtudes Cambiaformas y Cambiapieles para representar este poder.",
+      "Unos pocos gigantes nórdicos son capaces de cambiar de tamaño. Diséñalos según el máximo Tamaño que puedan tener y otórgales un Poder Menor que les permita reducir su estatura. Cuando el gigante reduce su Tamaño, su Fuerza disminuye en 2 y su Rapidez aumenta en 1 por cada punto de Tamaño reducido."
+     ]
+    },
+    {
+     "p": "Los mitos nórdicos hablan de gigantes tan grandes como montañas. O bien estos relatos se han exagerado a través de generaciones de transmisión oral, o estos seres colosales moran permanentemente en el Reino Mágico y rara vez han sido vistos por mortales. La mayoría de los Jotunnar de la Europa Mítica tienen un Tamaño comprendido entre +2 y +9."
+    },
+    {
+     "p": "Con los Jotunnar se relacionan una raza de trolls escandinavos. El término “troll” es ambiguo y se refiere de manera genérica a un humanoide Mágico o Feérico con poderes sobrenaturales. Los trolls escandinavos tienen la apariencia de gigantes extremadamente feos o deformes. Suelen ser pequeños dentro del rango de los gigantes (Tamaño +2 a +4) y pueden tener rasgos monstruosos como garras o colmillos."
+    },
+    {
+     "h": "Gigantes No Humanos"
+    },
+    {
+     "p": "Para diseñar elementales de gran tamaño, espíritus con una forma material gigantesca o incluso animales gigantes, utiliza las reglas para diseñar criaturas de cada uno de estos tipos (para los primeros acude a la Sección 8: Inánimes Mágicos, Elementales; para los espíritus ve a la Sección 6: Espíritus Mágicos; y para los animales acude a la sección trece de ArM5, página 288) y elige la Cualidad Gigantesco."
+    },
+    {
+     "c": "Ideas para Relatos: Gigantes"
+    },
+    {
+     "f": "Enjaulado en la caverna"
+    },
+    {
+     "p": "Un gigante llamado Morag ha sido expulsado de su hogar, en las profundidades de las montañas, por un grupo de diabolistas. Ha acabado deambulando en los alrededores de la alianza, donde ha empezado a hacer lo que es común entre los suyos: robar. Su primera actuación ha sido emboscar y capturar a un caballero de la zona, al que tiene como rehén en una cueva (la entrada está sellada con una piedra tan pesada, que incluso Morag necesita de una robusta palanca para desplazarla). Si lo único que hacen los personajes es matar al gigante, puede que nunca sean capaces de liberar a su cautivo. Por otro lado, Morag desea vengarse de los diabolistas y se le podría convencer para que ayude a los personajes a acabar con ellos."
+    },
+    {
+     "p": "Utiliza la Guía para Personajes, “Un Gigante Típico”, para las estadísticas de Morag."
+    },
+    {
+     "f": "Una sed insaciable"
+    },
+    {
+     "p": "Hace poco, unos humanos de las inmediaciones le robaron una oveja a Barcas y, después de castigar a los malhechores, descubrió su odre de vino y probó el alcohol."
+    },
+    {
+     "p": "Ahora Barcas está robando y saqueando en su camino hacia la civilización, engullendo todo el vino y la cerveza que encuentra. Quizás la alianza esté en su ruta o los mundanos de la zona vayan a pedirle ayuda a los magi. Si se consigue atiborrar a Barcas con cerveza y sigue siendo capaz de articular palabra (es decir, sigue fanfarroneando), al final se le escapará que tiene una “pequeña” debilidad. Alternativamente, Barcas puede ser humillado para que se vaya si un personaje consigue derrotarle en un combate de lucha libre."
+    },
+    {
+     "f": "Mares tempestuosos"
+    },
+    {
+     "p": "El capitán de un determinado barco que navega los mares del norte ha pactado con Rok. El gigante viaja a bordo del barco del capitán (parte de la bodega está acondicionada para que sea su camarote) y convoca tormentas contra los barcos mercantes rivales. Además de llenar generosamente las bolsas del capitán (y las del gigante), sus actos están comenzando a perturbar en buena medida la navegación en esos mares. Dado que los culpables están constantemente en movimiento, sería complicado rastrear las misteriosas tormentas hasta su origen, sobre todo si hay magi de distintas alianzas y Tribunales que llegan a diferentes conclusiones acerca del tema. Una vez descubierto, Rok puede ser derrotado en combate, o se le puede comprar si se le ofrece un suculento soborno."
+    }
+   ]
+  },
+  {
+   "id": "c-devotos",
+   "n": "Devotos de los espíritus",
+   "pags": "130-132",
+   "bloques": [
+    {
+     "h": "Devotos de los Espíritus"
+    },
+    {
+     "p": "Un devoto de los espíritus es un ferviente adorador de un espíritu mágico. En días anteriores al cristianismo, estos individuos eran sumos sacerdotes y sacerdotisas que formaban un culto para venerar a los espíritus; entre un número considerable de diferentes culturas se pueden encontrar poderes similares. Hoy, un devoto de los espíritus suele ser una figura solitaria que clama contra la superioridad manifiesta del Dominio de Dios."
+    },
+    {
+     "c": "Nuevas Virtudes"
+    },
+    {
+     "c": "Devoto de los espíritus"
+    },
+    {
+     "n": "Gratuita, Sobrenatural"
+    },
+    {
+     "p": "Si escoges esta Virtud durante la creación del personaje, este se convierte en un Compañero Mítico (un tipo especial de personaje jugador cuyo papel tiene el mismo peso en la saga que el de un magus). Esta Virtud otorga de forma gratuita la Virtud Clarividencia y permite al personaje tener dos puntos de Virtudes por cada punto que tenga de Defectos (para más información sobre los Compañeros Míticos, ver Sangre de Héroes en Casas de Hermes: Castas, página 111)."
+    },
+    {
+     "p": "Es obligatorio ser un Devoto de los Espíritus y tener tres Virtudes Sobrenaturales Menores o una Virtud Sobrenatural Mayor para poder escoger la Virtud Mayor Pacto Espiritual (ver más abajo). Estas Virtudes representan los dones espirituales del espíritu. Para compensar estos 6 puntos de Virtudes, el personaje ha de poseer el Defecto Mayor Pagano (ver Casas de Hermes: Castas, página 115). El personaje puede escoger hasta 7 puntos más de Defectos y cada punto que elija le otorga 2 puntos para gastar en Virtudes. No todos los personajes con la Virtud Pacto Espiritual son Devotos de los Espíritus, aunque los que sí lo son tienen un gran poder."
+    },
+    {
+     "c": "Pacto espiritual"
+    },
+    {
+     "n": "Mayor, Sobrenatural"
+    },
+    {
+     "p": "El personaje ha realizado un pacto o ha llegado a un acuerdo con un espíritu Mágico poderoso, a cambio de su lealtad y de sus servicios, puede acceder al poder de dicho espíritu. Al personaje, el pacto le sirve como una Conexión Arcana de duración indefinida, que el espíritu puede utilizar para saber dónde se encuentra actualmente su siervo y determinar su estado de salud."
+    },
+    {
+     "p": "El personaje puede canalizar el poder del espíritu gastando un Punto de Confianza. Para conocer la Reserva de Poder Mágico que el personaje adquiere de su maestro espiritual hay que hacer una tirada de estrés de Presencia + Conocimiento Mágico. Ten en cuenta que los puntos de Poder adquiridos siempre son menores que los puntos de Poder actuales del espíritu, independientemente del resultado de la tirada. Si se pifia la tirada, el personaje pierde todos sus Puntos de Confianza."
+    },
+    {
+     "p": "Esta acción es equivalente al lanzamiento de un hechizo con respecto a la concentración requerida. El personaje puede gastar estos puntos de Poder en cualquiera de los poderes del espíritu. La Penetración se calcula de la misma forma que para las criaturas mágicas, utilizando la Reserva de Poder inicial en lugar del Poder Mágico e incluyendo la Habilidad de Penetración del personaje, si es que la tiene."
+    },
+    {
+     "p": "El personaje que utiliza estos efectos no tiene una puntuación de Poder, solo cuenta con una Reserva de Poder. Por lo tanto, no consigue ninguna Resistencia Mágica utilizando este poder, ni deja tras de sí vis cuando es asesinado. Además, no puede ser afectado por hechizos de Vim (o magia similar) que tengan como objetivo la puntuación de Poder de las criaturas sobrenaturales. Sin puntuación de Poder, la reserva no se recupera; una vez que el personaje ha gastado todos sus puntos de Poder, finaliza este poder. La duración de todos los poderes utilizados termina cuando el personaje utiliza el último punto de su Reserva de Poder. Si se vuelve a evocar este poder cuando el personaje todavía tiene puntos en su Reserva de Poder, los nuevos puntos ganados sustituyen a los que le quedaban; en ningún caso se suman las dos reservas. Los puntos adquiridos por el personaje son sustraídos de la Reserva de Poder del espíritu, por lo que el personaje no puede devolvérselos, aunque el espíritu regenera los puntos gastados con normalidad."
+    },
+    {
+     "p": "Mientras la conexión con el espíritu está activa, este se manifiesta de forma visible, lo que deja claro que algún efecto sobrenatural se está produciendo. Por ejemplo, si se está en contacto con un espíritu de la fertilidad, podrían surgir frutos y semillas alrededor de las pisadas del personaje; mientras que si se está en contacto con un espíritu de la guerra, podría parecer que el personaje lleva puesta una armadura fantasmal. Cuando el personaje está canalizando el poder del espíritu de forma activa, actúa como una Conexión Arcana con el espíritu de duración indefinida, aunque dicha conexión termina cuando la Reserva de Poder se acaba."
+    },
+    {
+     "p": "El narrador debería determinar los poderes del espíritu. Si el grupo de juego está de acuerdo, esta Virtud se podría utilizar para canalizar el poder de un espíritu de un Reino Sobrenatural distinto, o de un grupo de espíritus estrechamente relacionados, como un pequeño panteón de “dioses” paganos. Sin embargo, ten cuidado, no vayas a darle demasiada flexibilidad al personaje con esta Virtud. Un personaje solo puede tener un pacto."
+    },
+    {
+     "c": "Ideas para Relatos: Venganza"
+    },
+    {
+     "p": "Tras haber acumulado poder y conocimiento de su mentor espiritual, Lise está preparada para abandonar la regio que la ha protegido y la ha hecho ganar Informidad; ahora puede llevar a cabo su objetivo de librar al mundo de la Iglesia, sacerdote por sacerdote. Lise ha perdido la cabeza, ha alimentado su odio hacia toda la Iglesia en base a la desafortunada experiencia que tuvo con un sacerdote corrupto. Debido a que su vida se ha prolongado gracias al poder Éxtasis de su mentor (ver Sección 6: Espíritus Mágicos, Poderes de los Espíritus), no puede abandonar el aura Mágica sin envejecer drásticamente. Por lo tanto, su primera tarea es extender el aura Mágica de su genius loci hasta engullir al pueblo; una vez la iglesia esté dentro, podrá volver al pueblo y cobrarse su venganza."
+    }
+   ]
+  },
+  {
+   "id": "c-estirpes",
+   "n": "Estirpes mágicas",
+   "pags": "133-141",
+   "bloques": [
+    {
+     "h": "Estirpes Mágicas"
+    },
+    {
+     "p": "A veces, el poder de la Magia produce familias de personajes alineados con la Magia que comparten muchas cualidades esenciales y poderes mágicos. Se suele decir que son parte de una estirpe mágica, lo que implícitamente viene a sugerir que sus poderes se transmiten en su linaje mágico. Sin embargo, también hay estirpes mágicas que reciben sus habilidades especiales de seres que no viven ni se reproducen como los hombres, por lo que deben legar sus cualidades esenciales de alguna otra forma, como a través de transformaciones mágicas o mediante Cultos Mistéricos."
+    },
+    {
+     "p": "A continuación se muestran los ejemplos de diez tipos distintos de estirpes mágicas. Los jugadores pueden desarrollarlas para crear relatos a partir de ellas con las ideas que se aportan o, si quieren, pueden utilizarlas como plantillas para personajes, ya sean mágicos o alineados con la Magia. Cada estirpe tiene varias “Virtudes Heredadas” y “Defectos Heredados”; todos los personajes diseñados para pertenecer a esas familias deberían considerar seriamente el cogerlos durante la creación del personaje."
+    },
+    {
+     "c": "Atlantes"
+    },
+    {
+     "n": "Virtudes Heredadas: Forma de la Superficie (es una versión de Cambiapieles), Poder Mayor: El Decreto del Atlante, Poder Mayor: Susurros de las Profundidades, La Voz del Océano."
+    },
+    {
+     "n": "Defectos Heredados: Atlante Exiliado, Defecto de Personalidad asociado con su exilio (por ejemplo, Depresivo)."
+    },
+    {
+     "p": "Los Atlantes son criaturas Mágicas que viven en las profundidades del océano y tienen poco o ningún contacto con los hombres. Sin embargo, a veces uno de ellos queda atrapado en las redes que los pescadores utilizan para cazar arenques (que están en aguas profundas), trayéndolo así a la superficie. La mayoría de los Atlantes tienen forma de pez, por lo que no sobreviven mucho tiempo fuera del agua. Sin embargo, algunos pueden cambiar de forma y sí que pueden vivir fuera del agua. Por desgracia, la aislada sociedad Atlante no permite regresar a los que han sido “contaminados” por estar en contacto con el mundo de la superficie, de forma que aquellos que intentan regresar viven en el exilio de forma indefinida."
+    },
+    {
+     "p": "Algunos eruditos Herméticos dicen que los Atlantes son los descendientes de aquellos que sobrevivieron al hundimiento de la Atlántida (de ahí su nombre) y que desde entonces han colonizado el lecho del océano, creando un reino de ciudades submarinas. Otros estudiosos sostienen que los Atlantes son criaturas del Reino Mágico que no tienen nada que ver con la histórica ciudad de Atlantis. Algunos magi Merinita, que han estudiado las hadas del mar, han llegado a la conclusión de que las historias sobre las sirenas vienen de las habladurías de marineros sobre los Atlantes."
+    },
+    {
+     "p": "Los personajes Atlantes se pueden crear con poderes que utilizan un Alcance especial: Curso de Agua, una Duración especial: Tormenta y un Objetivo especial: Cuerpo de Agua (ver Sección 4: Personajes Mágicos, Virtudes Nuevas y Modificadas, Magia Atlante)."
+    },
+    {
+     "c": "El decreto del atlante"
+    },
+    {
+     "n": "1 Punto, Ini (Rap + 1), Animal A: Curso de Agua, D: Concentración, O: Individuo"
+    },
+    {
+     "p": "El personaje puede invocar una criatura acuática dentro del mismo curso de agua (ver Sección 4: Personajes Mágicos, Virtudes Nuevas y Modificadas, Magia Atlante) y obligarla a realizar alguna tarea. Los delfines se muestran especialmente solícitos hacia los Atlantes y siempre intentan obedecer cuando se les invoca, incluso aunque tengan que asumir grandes riesgos. El resto de criaturas acuáticas solo obedecerán al ser invocadas si el Atlante supera una tirada de Presencia + Liderazgo contra un Factor de Dificultad de 6 + el Tamaño de la criatura. Además, el poder también debe Penetrar la Resistencia Mágica de las criaturas Mágicas para tener efecto. El personaje puede intentar convocar tanto a un individuo determinado como a un tipo de criatura, en cuyo caso acudirá la criatura más cercana de ese tipo."
+    },
+    {
+     "p": "Ten en cuenta que, si la criatura acuática está lejos, podría tardar bastante en llegar nadando hasta donde se encuentre el personaje."
+    },
+    {
+     "n": "ReAn 10 (Base 2, +3 Curso de Agua, +1 Concentración): Poder Mayor (10 niveles, 30 puntos de experiencia en Penetración, +2 Iniciativa)"
+    },
+    {
+     "c": "Susurros de las profundidades"
+    },
+    {
+     "n": "0 puntos, Ini (Rap + 1), Imaginem A: Curso de Agua, D: Concentración, O: Individuo"
+    },
+    {
+     "p": "El personaje puede escuchar a cualquier objetivo que esté en su mismo Curso de Agua (ver Sección 4: Personajes Mágicos, Virtudes Nuevas y Modificadas, Magia Atlante)."
+    },
+    {
+     "n": "InIm 5 (Base 1, +3 Curso de Agua, +1 Concentración): Poder Mayor (5 niveles, -1 al coste de Poder, 15 puntos de experiencia en Penetración, 15 puntos de experiencia en Concentración, +2 Iniciativa)"
+    },
+    {
+     "c": "Hombres nacidos de atlantes"
+    },
+    {
+     "p": "A veces los Atlantes exiliados tienen hijos."
+    },
+    {
+     "p": "Estos personajes se pueden representar por la Virtud Menor Sobrenatural: Sangre Mágica (ver Sección 4: Personajes Mágicos)."
+    },
+    {
+     "p": "Algunos magi han estudiado la magia de los Atlantes exiliados; los magi con esta herencia tienen la Virtud Hermética Menor: Magia Atlante (ver Sección 4: Personajes Mágicos). Una forma de utilizar esta Virtud en una saga es introducirla como la base de un Culto Mistérico Hermético."
+    },
+    {
+     "c": "Ideas para Relatos: La Mujer de la Atlántida"
+    },
+    {
+     "p": "A la alianza llegan los rumores de que una noble ha sido hallada en el océano por unos pescadores de la zona. La mujer se muestra muy hosca y reservada; todavía no ha dicho que es Pavania, una princesa de la Atlántida, y que los simples pescadores tienen un estatus menor que el suyo. Pavania sabe lo que es El Don, aunque no ha oído hablar de la Orden de Hermes, si se entera de los poderes de los magi, les pedirá que le extirpen “la huella del mundo de la superficie”. A cambio, Pavania guiará a los magi a su hogar, la ciudad sumergida de la Atlántida, donde serán recompensados en abundancia por su agradecido padre, el Rey de la Atlántida."
+    },
+    {
+     "p": "¿Creerán los magi a Pavania? ¿Cómo podrán eliminar “la huella del mundo de la superficie”? Aunque Pavania esté diciendo la verdad, ¿quién (o qué) es el Rey de la Atlántida y qué puede considerar “una recompensa”?"
+    },
+    {
+     "c": "Caminantes Arbóreos"
+    },
+    {
+     "n": "Virtudes Heredadas: Poder Personal: De la Colina al Valle, Poder Personal (x2): Unirse al Bosque, o Poder Personal (x2): Unirse a los Hombres, Poder Mayor: Caminar Entre los Antiguos."
+    },
+    {
+     "n": "Defectos Heredados: Circunstancias Funestas (debe estar enraizado en la tierra), Defecto Esencial (Menor): Antisocial (Presencia), Miedo (fuego), Secreto Oscuro (Caminante Arbóreo)."
+    },
+    {
+     "p": "El antiguo poder de los árboles es conocido por muchos de los que estudian el reino de la Magia, y se suele creer que todos los árboles de un bosque están conectados a través de una especie de mente colmena mágica. En cierto sentido es verdad, ya que la mayoría de los árboles están uno de otro dentro del Alcance Voz; si pudieran hablar, tal y como se cree que pueden hacer en áreas Mágicas poderosas, podrían dispersar rápidamente las noticias entre ellos. En las auras Mágicas y en el Reino Mágico, a veces, los árboles despiertan como seres mágicos (ver Sección 8: Inánimes Mágicos)."
+    },
+    {
+     "p": "Según se cuenta, una vez por generación uno de estos espíritus arbóreos nace con forma humana o adquiere el poder de adoptarla, asumiendo el deber de actuar como representante de los árboles en el mundo."
+    },
+    {
+     "p": "A estos seres se les llama Caminantes Arbóreos. Estas criaturas utilizan sus poderes para mezclarse con las sociedades humanas y cuidar de los intereses de los bosques. Por ello, son más frecuentes en las partes del mundo donde hay grandes y vastos bosques y en las tierras salvajes que están cubiertas de árboles, especialmente en las tierras de los Tribunales del Rin y de Novgorod."
+    },
+    {
+     "p": "La identidad de los Caminantes Arbóreos es un gran secreto, no es algo que la mayoría de ellos crea sensato compartir con los demás. En vez de eso, simulan pertenecer a otras congregaciones interesadas por la naturaleza, o se unen a cualquier organización que esté abierta a todo el mundo para guiar a sus miembros y así poder tomar decisiones que beneficien a sus propios intereses. Un ejemplo de este tipo sería el grupo de Boinas Rojas conocido como “las Ramas Rotas” (Ash pertenece a este grupo, ver La Alianza Rota de Calebais, página 14), que están unidos por el amor y el respeto que profesan hacia la naturaleza. Su fundador fue un Caminante Arbóreo que logró convertirse en un Boina Roja de la Orden de Hermes; por ello, los nuevos Caminantes Arbóreos interesados en los magi suelen ir en busca de esta Casa."
+    },
+    {
+     "p": "Los Caminantes Arbóreos suelen ser tímidos y antisociales, por lo general pasan varios años de su crecimiento acostumbrándose a los seres humanos antes de unirse a ellos. Uno de los métodos que utilizan para ello es acudir a lugares que están cerca de los hombres (como por ejemplo en el lindero de los campos de un pueblo) y transformarse en árbol. De esta forma, pueden observar a los hombres y aprender de ellos, hasta que se sienten listos para entremezclarse con ellos. Esto puede llevarles muchos años."
+    },
+    {
+     "c": "De la colina al valle"
+    },
+    {
+     "n": "0 puntos, Ini (Rap - 2), Corpus A: Personal, D: Momentáneo, O: Individuo"
+    },
+    {
+     "p": "El personaje se puede mover instantáneamente de un árbol a otro, siempre y cuando pueda ver el siguiente árbol al que saltar y no se encuentre a más de 50 metros."
+    },
+    {
+     "n": "ReCo(He) 15 (Base 15): Poder Personal (15 niveles, -2 al coste de Poder)"
+    },
+    {
+     "c": "Unirse al bosque"
+    },
+    {
+     "n": "1 punto, Ini (Rap - 4), Herbam A: Personal, D: Solar, O: Individuo"
+    },
+    {
+     "p": "El personaje se transforma en árbol hasta el siguiente orto u ocaso (ver ArM5, página 201)."
+    },
+    {
+     "n": "MuCo(He) 35 (Base 25, +2 Solar): Poder Personal x2 (35 niveles, -3 al coste de Poder)"
+    },
+    {
+     "c": "Unirse a los hombres"
+    },
+    {
+     "n": "0 puntos, Ini (Rap – 1), Corpus A: Personal, D: Solar, O: Individuo"
+    },
+    {
+     "p": "El personaje se transforma en un ser humano hasta el siguiente orto u ocaso (este poder es para Caminantes Arbóreos diseñados como personajes mágicos cuya forma verdadera sea un árbol)."
+    },
+    {
+     "n": "MuHe(Co) 25 (Base 5, +2 Solar, +2 Tamaño): Poder Personal x2 (25 niveles, -3 al coste de Poder, +2 Iniciativa)"
+    },
+    {
+     "c": "Caminar entre los antiguos"
+    },
+    {
+     "n": "1 punto, Ini (Rap - 4), Herbam A: Personal, D: Momentáneo, O: Individuo"
+    },
+    {
+     "p": "El personaje puede avistar la provincia de Herbam del Vacío Crepuscular a través del vestigio de un árbol para guiar a otros a algún lugar, otorgándole un bono de +18 para Viajar a Través de un Vestigio."
+    },
+    {
+     "n": "InHe 35 (Base 25, +2 Tamaño): Poder Mayor (35 niveles, -3 al coste de Poder)"
+    },
+    {
+     "c": "Ideas para Relatos: Los Árboles Conspiran Contra Nosotros"
+    },
+    {
+     "p": "Cuando un miembro famoso de la Orden de Hermes muere repentinamente (por ejemplo, Vinaria, la antigua Prima de la Casa Merinita), su cuerpo se transforma en un árbol. En su testamento admite ser una Caminante Arbórea y proporciona algunas explicaciones. Sus palabras dan a entender que hay otros Caminantes Arbóreos en la Orden; con ellas lanza una advertencia al resto de magi para que enmienden la senda que recorren. El asunto se lleva a un Tribunal extraordinario para obligar al resto de los de su especie ocultos en la Orden a mostrarse. Un Boina Roja de confianza y conocido por los personajes (quizás Ash, de La Alianza Rota de Calebais) confiesa a los personajes que es otro de estos árboles con forma humana y les pide ayuda para que le refugien de otros magi más poderosos que le extorsionarían para obligarle a revelar sus secretos."
+    },
+    {
+     "c": "Danzarines del Fuego"
+    },
+    {
+     "n": "Virtudes Heredadas: Poder Mayor: Deja que Arda la Hoguera, Poder Personal: La Resistencia del Danzarín del Fuego."
+    },
+    {
+     "n": "Defectos Heredados: Compulsión (algo que tenga que ver con el fuego), Envejecimiento Rápido."
+    },
+    {
+     "p": "Algunas personas nacen con fuego mágico en la sangre, esto es especialmente cierto en aquellos conocidos como Danzarines del Fuego (hombres y mujeres poseídos por el poder del fuego). Hay quien dice que están dominados por espíritus de fuego, mientras que otros creen que la fiebre los arrasó o que han perdido la cordura, los menos piensan que no son más que hedonistas que se deleitan con la pasión y el placer. Sea como fuere, los Danzarines del Fuego representan el fuego insuflando vida en el cuerpo humano."
+    },
+    {
+     "p": "Generalmente, a los Danzarines del Fuego les gustan dos cosas: el fuego y la carne. Estos son los pilares fundamentales en los encuentros de los Danzarines del Fuego, ya sea formando un grupo para celebrar algún evento o en solitario, animando a otras personas para que disfruten por sí mismos. No pueden resistirse a una buena hoguera una vez es de noche y, tan pronto como la materia prima prende, suelen tener la necesidad de danzar alrededor del fuego. Mientras están bailando de esta forma, nunca se cansan. Aunque los Danzarines del Fuego a veces tienen otras compulsiones, siempre las llevan a cabo con fuego; las llamas forman parte de su naturaleza. Si tienen que tocar música, lo hacen mientras el fuego vomita pavesas. Si deben beber, beben junto a una chimenea crepitante. Si se ven obligados a luchar, luchan con fuego. Estas actividades están íntimamente ligadas a ellos, por lo que no pueden hacer una cosa sin hacer la otra."
+    },
+    {
+     "c": "Deja que arda la hoguera"
+    },
+    {
+     "n": "0 puntos (+20 Penetración), Ini (Rap - 3), Ignem A: Toque, D: Momentáneo, O: Individuo"
+    },
+    {
+     "p": "El personaje puede prenderle fuego a un objetivo individuo ligeramente inflamable (como la madera húmeda), de hasta el tamaño de una casa."
+    },
+    {
+     "n": "CrIg 20 (Base 5, +1 Toque, +2 Tamaño): Poder Mayor (20 niveles, -2 al coste de Poder, 20 puntos de experiencia en Penetración)"
+    },
+    {
+     "c": "La resistencia del danzarín del fuego"
+    },
+    {
+     "n": "1 punto, Ini (Rap - 2), Corpus A: Personal, D: Solar, O: Individuo"
+    },
+    {
+     "p": "El personaje actúa como si estuviera ileso y no tuviera fatiga hasta el orto u ocaso (ver La Resistencia de los Berserker, ReCo 15, ArM5 página 205)."
+    },
+    {
+     "n": "ReCo 20 (Base 10, +2 Solar): Poder Personal (20 niveles, -1 al coste de Poder)"
+    },
+    {
+     "c": "Ideas para Relatos: Combustible para las Llamas"
+    },
+    {
+     "p": "En la alianza se presenta un escriba que ofrece sus servicios para copiar e iluminar libros a cambio de alojamiento y comida. Según cuenta, tuvo que salir corriendo de la iglesia en la que estaba trabajando al incendiarse. Aunque no lo sabe, el hombre es un Danzarín del Fuego. Intenta sobreponerse a lo que considera su naturaleza más primaria, pero sus pasiones se encienden cada vez que lee libros que hablan de mujeres lascivas o lujuriosas. Algunos pasajes de la Biblia incendiaron su deseo, y como resultado prendió fuego al edificio de manera accidental. El escriba no admitirá su debilidad si puede evitarlo, ya que lo considera un castigo muy personal de Dios por sus pecados; sin embargo, los magi solo podrán contar con sus servicios con una cierta seguridad si se aseguran de que no lee nada provocativo, de lo contrario, será su biblioteca la que corra peligro."
+    },
+    {
+     "c": "Dioses Olvidados"
+    },
+    {
+     "n": "Virtudes Heredadas: Poder Mayor o Poder Focalizado (algo relacionado con la influencia mágica del personaje, como por ejemplo Comunión Entre Magi, MuVi Gen)."
+    },
+    {
+     "n": "Defectos Heredados: Pagano (ver Casas de Hermes: Castas, página 115) o Soberbia (Mayor)."
+    },
+    {
+     "p": "A medida que el Dominio comenzó a extenderse por toda la Europa Mítica, muchas de las bestias y espíritus más poderosos, antaño adorados como dioses o temidos como monstruos, empezaron a retirarse a las auras Mágicas y al Reino Mágico. Con el tiempo, muchos de ellos fueron olvidados y sus lugares fueron tomados por los ángeles, las hadas y los demonios asociados con los aspectos sobrenaturales del mundo que una vez fue mágico. Al final, dejaron de existir por completo en el mundo. En el siglo XIII, puede que algunos de estos Dioses Olvidados sigan ocultos en las profundidades del Reino Mágico, durmiendo a través de las eras hasta que llegue de nuevo su hora."
+    },
+    {
+     "p": "Otra forma que tienen los Dioses Olvidados de sobrevivir dentro del cada vez más extenso reino Divino es reencarnarse en un ser vivo, convirtiéndose en humanos, animales o cualquier otro ser que pueda interactuar con el mundo. Desde su nuevo cascarón, esta fuerza mágica de la naturaleza puede seguir influyendo en el mundo como antes y experimentar la vida fuera de las limitaciones naturales impuestas por la Magia."
+    },
+    {
+     "p": "Muchos miembros del Culto de Mercurio creen que Mercere era el dios Mercurio renacido; aunque incluso entre ellos hay desavenencias con respecto a su verdadera naturaleza: algunos piensan que Mercere fue un hombre por cuyas venas corría la sangre de los dioses, lo que le convertía en una especie de semidiós Mercurial; mientras que otros creen que era un avatar con forma humana del dios Mercurio. La primera aseveración coincide con las creencias del Culto de los Héroes, mientras que la segunda sugiere que era un Dios Olvidado. Huelga decir que nadie sabe a ciencia cierta cuál de estas leyendas es cierta, o si tan siquiera alguna de ellas lo es."
+    },
+    {
+     "p": "Los Dioses Olvidados suelen tener algún tipo de foco; un tipo de magia o una parte del mundo natural sobre la que tienen influencia. Como personajes, deben escoger un Poder Mayor o un Poder Focalizado que describa esta influencia. Por ejemplo, si una diosa está relacionada con los gatos, podría tener un poder que le permitiera convocarlos u obligarlos a cumplir sus órdenes."
+    },
+    {
+     "c": "Comunión entre magi"
+    },
+    {
+     "n": "variable, Ini (Rap - 5), Vim A: Voz, D: Momentáneo, O: Individuo"
+    },
+    {
+     "p": "Como el hechizo homónimo de la página 236 de la Quinta Edición de Ars Magica, el personaje puede contribuir con 10 niveles a un hechizo lanzado en Comunión gastando un nivel de Fatiga."
+    },
+    {
+     "n": "MuVi General (Efecto base, +2 Voz): Poder Focalizado (10 niveles, 5 puntos de experiencia en Penetración)"
+    },
+    {
+     "p": "Ten en cuenta que esta es la versión del poder que se escoge como una Virtud; una que se escoja como una Cualidad Mágica dependerá del Poder del personaje."
+    },
+    {
+     "c": "Ideas para Relatos: No Hay Dioses Anteriores a Mí"
+    },
+    {
+     "p": "Durante su estancia en un monasterio cercano, los personajes escuchan de uno de los hermanos la historia de un recién iniciado que ha pasado los últimos 30 días en la celda del penitente, y que parece sufrir una demencia extraña."
+    },
+    {
+     "p": "El novicio dice ser Júpiter, el antiguo dios del cielo; o al menos, lo era. De lo que son capaces de distinguir, entre sus violentos arrebatos y sollozos, sacan en claro que estaba hambriento y tenía sed, fue a una iglesia donde se le ofreció comulgar. Después de aceptar, fue despojado de todos sus grandes poderes. Considera que ha sido traicionado por Dios, pero también siente Su amor y misericordia. Los monjes creen que si pudiera superar su orgullo por creerse un dios, podría llegar a ser un gran hombre santo. Si los personajes acuden a él, descubrirán que este Dios Olvidado se cree en la verdad y, si bien tiene poderes Mágicos, también tiene Fe Verdadera. ¿Se involucrarán los personajes en este relato?"
+    },
+    {
+     "c": "Guardianes del Misterio"
+    },
+    {
+     "n": "Virtudes Heredadas: Poder Mayor: Percibir la Verdad Distante."
+    },
+    {
+     "n": "Defectos Heredados: Entrometido."
+    },
+    {
+     "p": "Este tipo de linaje mágico se podría considerar más bien una sociedad, que acoge a cualquiera que demuestre tener interés por la historia. Ceremonialmente, se llaman a sí mismos los Guardianes del Misterio, aunque individualmente son Auditores u “oyentes”, un título que según dicen se remonta a la época anterior de la caída de Roma. Su símbolo es una olla y un clavo, separados entre sí: la olla representa el recipiente del Reino Mágico y los misterios que guarda; el clavo representa la historia, con la punta afilada para fijar los objetos en su lugar."
+    },
+    {
+     "p": "Los Auditores creen que la magia va menguando a medida que se difunde su conocimiento y que aquello que la ensalza y la hace más poderosa es su inherente misterio. Su deber es garantizar que la magia se mantenga en secreto y que los seres que la utilicen permanezcan ocultos a la sociedad en general. Para ellos, las demostraciones públicas de magia son crímenes contra la naturaleza."
+    },
+    {
+     "p": "Según dicen, el origen de los Guardianes del Misterio se remonta a los escribas mágicos y eruditos del mundo clásico, aquellos primeros cronistas que descubrieron el reino de la Magia y que comenzaron a registrar los sucesos mágicos para la posteridad. Al hacerlo, descubrieron que aquello que registraban dejaba de ser mágico. Se les unieron peregrinos y diplomáticos, quienes buscaban desentrañar lo que tenían que proteger y los que negociaban con criaturas mágicas para ayudar a paliar el daño causado a la Magia como un todo. Algunos Auditores tienen un sentido de la moral muy acentuado y desean que se haga justicia; estos individuos se han propuesto castigar a los que abusan del poder de la magia y enderezar sus múltiples errores."
+    },
+    {
+     "c": "Percibir la verdad distante"
+    },
+    {
+     "n": "0 puntos, Ini (Rap – 3), Imaginem A: Conexión Arcana, D: Concentración, O: Sala"
+    },
+    {
+     "p": "El personaje puede ver y oír lo que sucede en cualquier lugar del que tenga una Conexión Arcana, percibiendo las imágenes y los sucesos desde la perspectiva del objetivo."
+    },
+    {
+     "n": "InIm 30 (Base 3, +4 Conexión Arcana, +1 Concentración, +2 Sala): Poder Mayor (30 niveles, -3 al coste de Poder, 5 puntos de experiencia en Penetración)"
+    },
+    {
+     "c": "Ideas para Relatos: Gloria Robada"
+    },
+    {
+     "p": "Después de un suceso especialmente fantástico en el que los personajes han tenido que utilizar la magia para resolver un problema, empieza a difundirse por la región una canción pegadiza que atribuye el éxito del suceso a un noble de la zona en lugar de a los personajes. Aunque puedan aparecer en alguna estrofa, cumplirán papeles secundarios, como el de adivinos o consejeros del señor. Además, hay partes que son completamente falsas o relatan los sucesos de forma errónea, todos los elementos sobrenaturales podrían estar atribuidos a la voluntad de Dios o a la obra del diablo. Aunque los personajes no lo sepan, su historia ha sido alterada por un Guardián del Misterio, ya que según sus creencias, con ello limitará el daño causado al reino de la Magia. Mientras tanto, los magi tendrán que investigar quién está intentando usurparles la gloria."
+    },
+    {
+     "c": "Hombres del Lago"
+    },
+    {
+     "n": "Virtudes Heredadas: Poder Mayor: Ahogar (ver página 169), Poder Personal: Forma Simulada, Poder Ritual: Dominar las Aguas, Poder Focalizado: El Recuerdo de las Aguas, Red de Regiones del Lago."
+    },
+    {
+     "n": "Defectos Heredados: Infame (reputación Hermética)."
+    },
+    {
+     "p": "Los elementales son la encarnación de las fuerzas elementales en estado puro (ver Sección 8: Inánimes Mágicos). Sin embargo, se sabe que en algunos lagos dispersos por toda la Europa Mítica viven criaturas parecidas a los elementales del agua pero con capacidades cognitivas. Estas criaturas se llaman a sí mismos Hombres del Lago, y en ocasiones abandonan sus hogares acuáticos, adquiriendo forma humana, para viajar por el mundo de la superficie. Los Hombres del Lago suelen ser tranquilos y tienden a viajar solos. Según dicen, sus viajes son meramente académicos y lo único que quieren es recopilar información sobre el mundo de la superficie. No está del todo claro si los Hombres del Lago únicamente tienen un parecido superficial a los elementales, o si son de hecho elementales que de alguna forma han adquirido intelecto."
+    },
+    {
+     "p": "Los lagos en los viven estas criaturas (entre los que están el Lago Balatón, cerca de Budapest, el Lago Dee, en Escocia, y el Lago de Constanza, en Alemania) albergan regiones Mágicas bajo la superficie del agua. Se ha especulado con la posibilidad de que todos los lagos estén conectados a través de una combinación de túneles subacuáticos y portales mágicos. La verdad es que los magi sí que han observado que cuando una de estas criaturas se entera de un hecho en particular, como por ejemplo la construcción de una alianza, la información se propaga rápidamente entre sus pares por todos los lagos de la Europa Mítica. Se cree que durante la Guerra del Cisma, algunos de los miembros de la Casa Diedne utilizaron esta red para desplazarse rápidamente por toda la Europa Mítica, utilizándola como alternativa a la red de Portales Mercere (ver Casas de Hermes: Castas, página 87). Por esta razón, la mayoría de los magi recela de los Hombres del Lago y hay incluso quien dice que estos siguen albergando a refugiados Diedne. Por su parte, los Hombres del Lago no aportan ningún tipo de información con respecto a la supuesta red que conecta los lagos o acerca de su supuesta relación con la Casa Diedne (si se les presiona, alegarán no comprender la política Hermética), y la Orden de Hermes no está segura de la verdadera magnitud de los poderes de los Hombres del Lago. Sin embargo, los magi más sabios son precavidos al respecto y lanzan como advertencia el recuerdo del asalto que hicieron cinco magi de la Casa Tremere al Lago Balatón durante los últimos años de la Guerra del Cisma. Aunque no se sabe con certeza lo que ocurrió, lo cierto es que ni los Tremere ni sus compañeros regresaron a la superficie."
+    },
+    {
+     "p": "La sociedad de los Hombres del Lago se divide de forma estricta en estamentos estacionales. Los personajes de primavera viven dentro de las regiones del lago y rara vez se aventuran a ir más allá. A medida que llegan al verano, comienzan a hacer incursiones en el mundo de la superficie. Cuando son de otoño se unen a una societas formada con fines específicos y dedicada a algún interés en particular, que siguen con entusiasmo. Por ejemplo, una de estas sociedades podría estar dedicada al estudio de los árboles, de las montañas o de la ciudad de París. Cuando llegan al invierno, el personaje regresa a la regio del lago. A partir de ese momento, no se sabe con exactitud lo que les pasa a los Hombres del Lago; incluso aquellos de otras estaciones se muestran vagos en los detalles con respecto a los que han llegado al invierno. Sin embargo, según parece, los Hombres del Lago de invierno descienden a un nivel profundo de la regio del lago, donde transmiten el conocimiento sobre lo que se han interesado como si fueran una gran biblioteca viviente, y donde también mantienen y regulan de alguna forma la red que conecta las regiones de los lagos. Es posible que también los Hombres del Lago de invierno acaben renaciendo como criaturas de primavera. Con todo, la Orden de Hermes desconoce por completo cómo se organiza la sociedad de los Hombres del Lago."
+    },
+    {
+     "c": "Forma simulada"
+    },
+    {
+     "n": "1 punto, Constante, Aquam A: Personal, D: Especial, O: Individuo"
+    },
+    {
+     "p": "El personaje puede adquirir la forma física de cualquier cosa que toque; trasforma su cuerpo en una copia transparente y acuosa del objetivo. Como se trata de un efecto constante, el personaje puede transformarse sin tener que activar el poder. Sin embargo, se necesita un asalto completo para llevar a cabo la transformación, durante el cual, el personaje debe estar en contacto con su objetivo. La copia del objetivo estará constituida por agua de manera visible y se diferenciará claramente del objetivo original, incluso aunque se inspeccione por encima con medios mundanos; por supuesto, también se puede distinguir del original con magia Hermética. El personaje solo puede adquirir formas que se diferencien en un punto de su Tamaño original (es decir, un personaje de Tamaño 0 podrá adquirir formas de Tamaño +1 y -1). El cambio es principalmente estético, ya que el personaje solo adopta la forma del objetivo, es decir, no gana ninguna Habilidad ni poder adicional y mantiene la puntuación de sus Características. Sin embargo, si el objetivo puede andar o hablar, la forma simulada también podrá hacerlo (aunque solo podrá utilizar los idiomas que ya sepa)."
+    },
+    {
+     "n": "MuAq 20 (Base 5, +2 Solar, +1 efecto constante): Poder Personal (20 niveles, -1 al coste de Poder)"
+    },
+    {
+     "c": "Dominar las aguas"
+    },
+    {
+     "n": "6 puntos, Ini (Rap - 16), Aquam A: Visual, D: Momentáneo, O: Individuo, Ritual"
+    },
+    {
+     "p": "El personaje transforma un cuerpo acuoso que pueda ver en un elemental del agua. Esto tiene el mismo efecto que el hechizo Rarefacer el Agua Cruda (ver Sección 8: Inánimes Mágicos, Elementales), pero con Alcance Visual."
+    },
+    {
+     "n": "CrAq 40 (Base 25, +3 Visual): Poder Ritual x2 (40 niveles, -2 al coste de Poder)"
+    },
+    {
+     "c": "El recuerdo de las aguas"
+    },
+    {
+     "n": "2-5 puntos, Ini (Rap - 5), Aquam A: Toque, D: Concentración, O: Individuo"
+    },
+    {
+     "p": "El personaje atisba mentalmente un fragmento del pasado de un cuerpo de agua que toque. Dicho fragmento se prolonga a lo largo de la concentración del hechizo y puede incluir los lugares por los que el agua fluye (si hablamos de un río) o las personas que entraron en una habitación donde el agua está contenida en un ánfora. El coste de puntos depende de la lejanía cronológica de los recuerdos recuperados. Un recuerdo de hasta un Diámetro de antigüedad cuesta 2 Puntos de Poder, uno hasta Solar 3 Puntos, uno de hasta antigüedad Lunar 4 Puntos de Poder y uno hasta Anual 5 Puntos de Poder. No se pueden recuperar recuerdos más antiguos."
+    },
+    {
+     "n": "InAq 35 (Base 3, +1 Toque, +1 Concentración, +4 efecto especial): Poder Focalizado (25 niveles)"
+    },
+    {
+     "c": "Ideas para Relatos: ¿Hombres o Creaciones?"
+    },
+    {
+     "p": "Una de las magae se hace amiga de un Hombre del Lago cuyos intereses coinciden con los puntos fuertes de la maga y poco a poco este le va desvelando los detalles de la organización de su sociedad. Cuando le habla acerca de las “bibliotecas” encarnadas por los Hombres del Lago de invierno, ella se ve impulsada a visitar la regio subacuática de las cercanías. Sin embargo, también se pregunta por qué la sociedad de los Hombres del Lago se estructura, al menos en apariencia, de forma tan artificial; quizás los Hombres del Lago no sean criaturas naturales sino algún tipo de creación mágica."
+    },
+    {
+     "c": "Nacidos Huérfanos"
+    },
+    {
+     "n": "Virtudes Heredadas: Poder Mayor: Forma Incorpórea, Poder Personal: Forma Material / Forma Fantasmal, Clarividencia."
+    },
+    {
+     "n": "Defectos Heredados: Aire Mágico, Compañero Fantasmal Mágico, Sangre Monstruosa (espíritu)."
+    },
+    {
+     "p": "Los Nacidos Huérfanos son un fenómeno extraño en la Europa Mítica, es más, muchos dicen que son un hecho imposible. Uno, o ambos, de los padres que los han engendrado han muerto hace tiempo y nacen más allá del velo que separa el mundo material del mundo espiritual. De ahí el término “Nacidos Huérfanos”; son huérfanos en el momento de la concepción. Sin embargo, son humanos y por lo general son devueltos al mundo de los vivos para que vivan en lugares donde puedan ser atendidos. La mayoría crece en monasterios o conventos hasta la mayoría de edad, o se desarrolla en otras instituciones caritativas dispuestas a acoger niños cuyos padres han muerto."
+    },
+    {
+     "p": "Los niños Nacidos Huérfanos suelen manifestar poderes extraños muy pronto, tales como la capacidad de ver espíritus e interactuar con ellos o como el poder de desaparecer y reaparecer donde desean."
+    },
+    {
+     "p": "A medida que van creciendo se vuelven casi transparentes, por lo que no arrojan sombra y asustan fácilmente a los animales. Además, los padres de los Nacidos Huérfanos rara vez los dejan en paz, suelen interferir en sus vidas aunque no recuerden la relación que tenían con el niño. Los padres fantasmales están totalmente abstraídos del mundo, por lo que suelen tener problemas a la hora de recordar, incluso si tenían hijos. Al igual que un Guardián Espectral, pueden cuidar del personaje, pero de forma imprevisible, ya que todavía aspiran a sus propias metas y deseos."
+    },
+    {
+     "c": "Forma incorpórea"
+    },
+    {
+     "n": "1 punto, Ini (Rap - 4), Mentem A: Personal, D: Concentración, O: Individuo"
+    },
+    {
+     "p": "El personaje se vuelve incorpóreo, como un fantasma, y puede atravesar objetos sólidos e ignorar el daño físico."
+    },
+    {
+     "n": "MuCo(Me) 35 (Base 30, +1 Concentración): Poder Mayor (35 niveles, -3 al coste de Poder)"
+    },
+    {
+     "c": "Forma material / forma fantasmal"
+    },
+    {
+     "n": "0 puntos, Constante, Mentem A: Personal, D: Solar, O: Individuo"
+    },
+    {
+     "p": "El personaje puede interactuar con seres fantasmales como si fuera un fantasma o con seres corpóreos como si también fuera corpóreo."
+    },
+    {
+     "n": "ReMe(Co) 15 (Base 3, +2 Solar, +1 efecto constante, +1 requisito): Poder Personal (15 niveles, -2 al coste de Poder)"
+    },
+    {
+     "c": "Ideas para Relatos: El Aprendiz Fantasmal"
+    },
+    {
+     "p": "Un magus que busca un aprendiz se entera de que hay un niño, que vive en una lejana abadía, que asusta a los caballos y que parecer tener poderes sobrenaturales. Cuando se marcha a investigar, descubre que el muchacho no tiene El Don, sino algo aún más raro: se trata de un Nacido Huérfano."
+    },
+    {
+     "c": "Niños Perdidos"
+    },
+    {
+     "n": "Virtudes Heredadas: Poder Ritual: Cerrar las Heridas de la Juventud Impetuosa, Resistente a la Edad."
+    },
+    {
+     "n": "Defectos Heredados: Maleficio Mayor (no puede crecer, por lo que conserva el Tamaño y las penalizaciones a las Características propias de la infancia), Hándicap Social (actúa como un niño)."
+    },
+    {
+     "p": "Algunos niños de la Europa Mítica nacen en el seno de familias que o bien no pueden cuidar de ellos, no los pueden reconocer o simplemente no son queridos."
+    },
+    {
+     "p": "Para librarse de su descendencia, es común que los padres abandonen al niño en medio del bosque, lejos de la civilización y de su casa, de forma que no pueda encontrar el medio para regresar. En general esto suele ser muy eficaz, porque muy pocos de ellos vuelven."
+    },
+    {
+     "p": "Sin embargo, cuando a estos niños se les abandona en un aura Mágica, a veces encuentran su camino en el Reino Mágico o consiguen poderes a través de otros medios. Entonces dejan de ser meramente humanos y se convierten en niños astutos y Mágicos, que no crecen ni cambian y, por tanto, conservan la misma edad eternamente."
+    },
+    {
+     "p": "Un Niño Perdido suele aparentar tener entre 5 y 15 años, por lo que tendrás que diseñarlo con el Tamaño y las penalizaciones a las Características propias de los niños (ver la Quinta Edición de Ars Magica, página 59). Además, si no va a ser un personaje jugador, podría ser apropiado diseñarlo con Astucia en lugar de Inteligencia."
+    },
+    {
+     "c": "Cerrar las heridas de la juventud impetuosa"
+    },
+    {
+     "n": "3 puntos, Ini (Rap - 8), Corpus A: Toque, D: Momentáneo, O: Individuo"
+    },
+    {
+     "p": "El personaje cura de forma permanente una herida Leve."
+    },
+    {
+     "n": "CrCo 20 (Base 15, +1 Toque): Poder Ritual (20 niveles, -1 al coste de Poder)"
+    },
+    {
+     "c": "Ideas para Relatos: ¡Raptado!"
+    },
+    {
+     "p": "Al cruzar un bosque cercano, uno de los personajes jugadores llama la atención de un Niño Perdido sin percatarse. Este adolescente se enamora del personaje y empieza a seguir al grupo de cerca. Como es un ser mágico, el niño no está interesado en las sutilezas del cortejo o la seducción, por lo que maquina un secuestro nocturno para llevarse al personaje del que está enamorado. Cuando el resto de personajes despierta, descubre que ha desaparecido uno de sus compañeros, por lo que tendrá que seguir su rastro en el bosque para poder encontrarlo."
+    },
+    {
+     "c": "Los Piel de Piedra"
+    },
+    {
+     "n": "Virtudes Heredadas: Poder Personal: Cuerpo de Piedra, Poder Personal: Piel de Piedra, Poder Variable (edad o Poder)."
+    },
+    {
+     "n": "Defectos Heredados: Artritis, Maleficio Mayor (si la luz del sol roza su piel se convierten en un bloque de piedra inmóvil hasta que el sol se pone), Nocturno."
+    },
+    {
+     "p": "Son muchas las leyendas que hablan acerca de hombres de barro y tierra que se convierten en humanos, así como de estatuas de animales y personas que han cobrado vida por la voluntad de los dioses. Otras historias hablan de grandes gigantes de piedra y hielo cuyos numerosos descendientes tienen formas de tamaño humano. Quizás sean estas criaturas las que han dado lugar a la raza mágica conocida como los Piel de Piedra; hombres y animales que están tan vinculados a la esfera de Terram que se han convertido en criaturas de roca, como estatuas vivientes que pueden moverse a voluntad."
+    },
+    {
+     "p": "El poder de los Piel de Piedra está ligado a la edad del personaje, es decir, a mayor edad, se vuelven más sólidos. Cuando son niños, lo único que tienen de piedra son las uñas de las manos y los pies. Cuando se desarrollan y cambian, su piel se vuelve fría y seca, especialmente en las articulaciones, y empiezan a adquirir un color gris mortecino. En la edad adulta, su piel se endurece, adquiriendo la textura y el peso de la roca, poco a poco empiezan a perder el pelo de la cabeza y el cuerpo. Sus rasgos se vuelven menos distintivos y después de esta etapa, si permanecen quietos, no parecen más que un extraño afloramiento rocoso."
+    },
+    {
+     "p": "Según dicen, son grogs excelentes para alianzas ubicadas en puertos de montaña o en colinas rocosas, ya que son guardianes pacientes y son difíciles de dañar."
+    },
+    {
+     "p": "Siempre y cuando no estén en el exterior al amanecer; debido a su sangre mágica, la luz del día los convierte en pilares de piedra inmóviles, aunque solo de forma temporal."
+    },
+    {
+     "c": "Cuerpo de piedra"
+    },
+    {
+     "n": "0 puntos, Constante, Terram A: Personal, D: Solar, O: Individuo"
+    },
+    {
+     "p": "El personaje adquiere mejoras en las estadísticas de pelea, aunque no puede hacer daño no letal. Estas estadísticas son: Ini +X, Ataq +2X, Def +X, Daño +2X, donde X es la Puntuación de Poder del personaje entre 5, o la edad del personaje entre 10."
+    },
+    {
+     "n": "MuCo(Te) 15 (Base 3, +2 Solar, +1 efecto constante, +1 requisito): Poder Personal (15 niveles, -2 al coste de Poder, Poder Variable)"
+    },
+    {
+     "c": "Piel de piedra"
+    },
+    {
+     "n": "0 puntos, Constante, Terram A: Personal, D: Solar, O: Individuo"
+    },
+    {
+     "p": "El personaje se vuelve más resistente al daño, ganando un bono de +1 al Aguante y un -1 a la Iniciativa por cada 10 años que tenga el personaje, o por cada magnitud que tenga en su Puntuación de Poder."
+    },
+    {
+     "n": "MuCo 15 (Base 4, +2 Solar, +1 efecto constante): Poder Personal (15 niveles, -2 al coste de Poder, Poder Variable)"
+    },
+    {
+     "c": "Ideas para Relatos: El Monolito"
+    },
+    {
+     "p": "Al pasar por una aldea en las montañas, los personajes se enteran de que los habitantes fueron atacados la pasada noche por un grupo de bandidos salvajes en apariencia; hombres fuertes y recios, que doblaban las espadas y quebraban las flechas que les golpeaban y que, sin embargo, huyeron con la cercanía del amanecer. Los aldeanos lograron capturar con el cepo de un cazador a uno de los más jóvenes cuando huía. Sin embargo, ahora las cuerdas con las que le ataron rodean a una gran piedra, exactamente en el mismo punto del claro donde dejaron al chico; no queda ni rastro del muchacho. Quizás los personajes puedan resolver el misterio de lo que le pasó a su prisionero y tal vez quieran derrotar a los bandidos Piel de Piedra o reclutarlos para que sirvan a la alianza."
+    },
+    {
+     "c": "El Pueblo de las Nubes"
+    },
+    {
+     "n": "Virtudes Heredadas: Poder Mayor: Navegar los Vientos."
+    },
+    {
+     "n": "Defectos Heredados: Ansia Viajera."
+    },
+    {
+     "p": "Muy por encima de las nubes hay un gran mar de cielo, una regio mágica que conecta el mundo de los hombres con el Reino Mágico, donde según dicen, los barcos pueden flotar en el aire y navegar por todas las grandes ciudades del mundo, sin los impedimentos geográficos que hay en la tierra. Estos barcos están manejados por marineros que han pasado toda su vida en la cubierta de dichas embarcaciones. La magia del aire está en la sangre o al menos es lo que se piensa, por lo que los hijos de estos marineros mágicos suelen heredar los poderes que tienen sobre el viento y los cielos, así como su pasión por viajar; tal es su sentimiento que no pueden soportar estar en un mismo sitio más de una estación."
+    },
+    {
+     "p": "Los integrantes del Pueblo de las Nubes son humanos, o como mínimo se parecen a ellos, aunque podría haber otras criaturas con poderes similares a los suyos. De acuerdo a su tradición oral, sus antepasados fueron marineros que quedaron atrapados en una gran tempestad en el mar; tal era su violencia que atrapó la nave y la lanzó por los aires."
+    },
+    {
+     "p": "Al recuperarse descubrieron que estaban en el interior de una gran nube negra; allí solo podían ver al resto de sus compañeros, ni siquiera veían la cubierta sobre la que se apoyaban. Sin embargo, el barco no parecía haber sufrido daño alguno por semejante caída. Navegaron durante casi un año por la nube, hasta que una mañana, al despertar, vieron sobre sus cabezas el azul del cielo; el barco flotaba inmóvil en el aire, muy por encima de la distante agua de los océanos. No tardaron mucho en descubrir que habían conseguido extraños poderes sobre el viento durante su odisea y saltaron todos por la borda, a sabiendas de que el aire los atraparía. Sin embargo, apenas llevaban un rato buceando en el aire, cuando el barco comenzó a caer. Juntos consiguieron atraparlo y ya en la cubierta insuflaron aire a las velas y navegaron hacia su destino."
+    },
+    {
+     "p": "Se supone que este linaje mágico también tiene otros poderes, como la capacidad de recolectar vis de la cima de las nubes o la habilidad de andar sobre su superficie como si de arena se tratara. Se dice que los marineros con estas capacidades anclan sus barcos a las nubes, de esta forma evitan que se caigan mientras aquellos que los gobiernan están descansando y por tanto no pueden concentrarse. Los personajes en la esfera de Auram del Reino Mágico podrían ver estos barcos por encima de sus cabezas, colgando de las nubes y balanceándose como un péndulo."
+    },
+    {
+     "c": "Navegar los vientos"
+    },
+    {
+     "n": "0 puntos, Ini (Rap – 2), Auram A: Toque, D: Concentración, O: Individuo"
+    },
+    {
+     "p": "El personaje puede originar vientos con la suficiente fuerza como para elevarlo del suelo y hacerlo volar por los aires. Si este poder lo tiene más de un personaje, pueden elevar un pequeño bote y navegar en el aire con él, o incluso un barco, si son tres o más."
+    },
+    {
+     "n": "Cr(Re)Au 30 (Base 5, +1 Toque, +1 Concentración, +2 antinatural, +1 requisito): Poder Mayor (30 niveles, -3 al coste de Poder, +1 Iniciativa)"
+    },
+    {
+     "c": "Ideas para Relatos: Navega como el Viento"
+    },
+    {
+     "p": "En un momento en el que los personajes tengan prisa por llegar a algún lugar rápidamente, podrían encontrarse con el capitán de un barco que se ofrezca a llevarlos allí en un cuarto del tiempo que tardarían normalmente; sin embargo, el precio es muy elevado. Es decir, si sospecha que el grupo incluye un magus, podría pedir un objeto mágico a cambio. Aunque es poco preciso en los detalles, promete que su barco puede hacer el viaje a la velocidad acordada. Si aceptan, les aconsejará que permanezcan en sus camarotes durante el viaje, aunque si alguno de ellos sale, debido a los fuertes vientos que escucha, descubrirá con asombro que están volando varias leguas por encima de la tierra en un barco del Pueblo de las Nubes."
+    }
+   ]
+  },
+  {
+   "id": "c-transformados",
+   "n": "Humanos transformados",
+   "pags": "140-145",
+   "bloques": [
+    {
+     "h": "Humanos Transformados"
+    },
+    {
+     "p": "A veces, los humanos se ven transformados por la Magia y se convierten en parte del Reino Mágico, perdiendo su humanidad en el proceso."
+    },
+    {
+     "p": "Los magi pueden, aunque no de forma sencilla, convertirse en un ser Mágico. A veces, es la culminación de la búsqueda de toda una vida dedicada al conocimiento místico. Otras veces, ocurre accidentalmente."
+    },
+    {
+     "c": "Ideas para Relatos: El Farero"
+    },
+    {
+     "p": "La isla de Geita se encuentra entre un reducido grupo de pequeños archipiélagos de rocas afiladas a la entrada del Fiordo Vilnes. A lo largo de los siglos, muchos barcos habrían acabado estrellándose y haciéndose pedazos contra los irregulares farallones de la isla si no hubiera sido por el faro que la habita. El solitario farero tiene fama de haber vivido en la isla durante varios siglos y, para los magi curiosos, podría ser una valiosa fuente de conocimientos sobre los alrededores de la zona."
+    },
+    {
+     "p": "El farero se llama Thorstar y su padre fue un jefe vikingo. En 912, el padre de Thorstar (frustrado por una serie de pérdidas bastante molestas de barcos, hombres y botín) construyó una casa en la isla y dejó a Thorstar allí, con la obligación de mantener vivo el fuego del faro para evitar que los barcos se acercaran a las rocas. Durante muchos meses, cumplió diligentemente con su tarea, pero una noche abandonó la isla para acudir a los brazos de su amada en la costa. Esa noche, el fiordo fue azotado por una violenta tormenta, el fuego se apagó y el barco del padre de Thorstar (cargado hasta los topes con el botín conseguido de las incursiones a diversos monasterios) se estrelló contra la isla y se hundió, acabando con la vida de todos sus tripulantes."
+    },
+    {
+     "p": "Desesperado, Thorstar se arrojó desde la isla con la intención de acabar aplastado contra las rocas, sin embargo, un enorme pez mágico lo salvó. El pez vivía en una regio mágica debajo de la isla y estaba harto de que los fantasmas de los marineros ahogados le molestaran. Así que el pez obligó a Thorstar a llevar a cabo la tarea que le asignó su padre: debía seguir manteniendo vivo el fuego del faro y, a cambio, el pez les devolvería la vida a ambos. Aunque el padre de Thorstar volvió a darse al pillaje (hasta que fue asesinado por uno de sus rivales en una discusión por una mujer), Thorstar siguió en la isla cuidando del fuego, tal y como prometió al pez, y todavía hoy sigue allí."
+    },
+    {
+     "h": "Hombres Ahogados"
+    },
+    {
+     "p": "En ocasiones, cuando un marinero se ahoga en el mar, su cuerpo trasciende a una regio mágica para acabar regresando al mundo de los vivos; quizás arrastrado a una costa extraña, inconsciente, pero vivo. No está del todo claro si estos marineros se han ahogado en realidad y luego han vuelto a la vida, o si por el contrario han sido rescatados por alguna fuerza mágica en el último momento antes de expirar. En cualquier caso, los Hombres Ahogados resultan alterados de forma irremisible por la experiencia y se convierten en criaturas mágicas."
+    },
+    {
+     "c": "Personajes hombres ahogados"
+    },
+    {
+     "p": "Los Hombres Ahogados deben tener la Virtud Sobrenatural Mayor: (Ser) Transformado (ver Sección 4:"
+    },
+    {
+     "p": "Personajes Mágicos). A menudo, los Hombres Ahogados desarrollan Defectos de Personalidad relacionados con el mar (por ejemplo, Obsesión, Miedo, Compulsión o Voto), aunque no son obligatorios. También suelen tener la Virtud Sobrenatural Mayor: Inmunidad Mayor (ahogamiento) (ver ArM5, página 80) y el Defecto Mayor de Historia: Siervo del Océano (ver Sección 4: Personajes Mágicos)."
+    },
+    {
+     "c": "Planificar el ahogamiento"
+    },
+    {
+     "p": "Aunque es poco probable que los personajes que se ahoguen en el mar regresen al mundo de los vivos, los personajes pueden aumentar sus probabilidades de ser Hombres Ahogados en lugar de hombres muertos. Sin embargo, es algo complejo, ya que requiere de un tiempo significativo y no suele poder completarse mientras el personaje se encuentra en proceso para ser ahogado. El primer paso es contactar con una entidad mágica del agua de Poder significativo (es decir, con un Poder Mágico (Aquam) mayor de 35). El segundo paso es negociar con dicha criatura; normalmente, la criatura pedirá que se realice una búsqueda o que se le de como pago algún tesoro. En tercer lugar, el personaje debe entregarse al agua, confiando en que la criatura mágica le devuelva al mundo de los vivos."
+    },
+    {
+     "p": "Para ponerse en contacto con una poderosa criatura mágica del agua, los personajes tienen que llamar su atención. Dentro de las muchas posibilidades que puedan existir, esto se puede lograr haciendo una ofrenda en un momento y lugar determinado, lanzando un hechizo espectacular de mucha magnitud dentro del hábitat de la criatura o mediante la negociación de una presentación a través de una criatura menor. Para determinar si un personaje sabe cómo contactar con una criatura adecuada, hay que realizar una tirada de estrés de Inteligencia + Conocimiento Mágico y superar un Factor de Dificultad de 12."
+    },
+    {
+     "f": "DETERMINAR EL MÉTODO DE CONTACTO: Int + Conocimiento Mágico + dado de estrés contra Factor de Dificultad de 12"
+    },
+    {
+     "p": "Una vez se ha contactado con una entidad del agua adecuada, el personaje tiene que negociar con ella y convencerla para que le otorgue poder; casi todas las criaturas del agua poderosas tienen la habilidad de salvar a los hombres del ahogamiento si lo desean, y las pocas que no cuentan con dicha habilidad, pueden conseguir que sean otras las criaturas que los rescaten, si es que quieren. Lo ideal sería que se jugara la negociación entre el personaje y la criatura, aunque si el grupo lo prefiere, se puede resolver con tiradas: el personaje tiene que tirar Inteligencia + Regatear contra un Factor de Dificultad de 6 + el Poder de la criatura entre 5. Las criaturas mágicas no suelen tener ninguna razón para ofrecer su poder, por lo que puede que le pidan al personaje que haga algo a cambio. Por ejemplo, evitar que los pescadores acaben con la fauna del lago de la criatura, matar a algún enemigo o recuperar una posesión robada de una isla remota. Alternativamente, la criatura podría pedir un sacrificio recíproco de poder; que se representaría por la elección de un Defecto por parte del personaje. Por supuesto, la actitud de la criatura a la hora de negociar se verá influencia (de forma positiva o negativa) por el método que se haya utilizado para comunicarse con ella."
+    },
+    {
+     "f": "NEGOCIACIÓN PARA LA ADQUISICIÓN DE PODER: Int + Regatear + dado de estrés contra Factor de Dificultad de 6 + Poder / 5"
+    },
+    {
+     "p": "Tras una negociación exitosa, el último paso que le queda al personaje es ahogarse; confiando en lo acordado con la criatura marina. Es poco probable que la criatura se deje engañar, para ella será un gran insulto si el personaje se “ahoga” bajo los efectos de magia de protección (por ejemplo, Los Pulmones del Pez; ArM5, página 189). Si la criatura salva al personaje, este se transforma y adquiere la Virtud Sobrenatural Mayor: (Ser) Transformado. Es posible que el ahogamiento y rescate del personaje puedan preceder a la finalización del acuerdo pactado con la criatura. En todo caso, esto dependerá de lo que hayan negociado el magus y la criatura."
+    },
+    {
+     "h": "Hombres quemados y enterrados"
+    },
+    {
+     "p": "Las personas también pueden ser salvadas de la inmolación (por una criatura mágica de Ignem) o de ser enterrados vivos (por una criatura mágica de Terram) y así adquirir Virtudes parecidas a las de los Hombres Ahogados. Lo cierto es que se han registrado muchos menos de estos casos; tal vez sea simplemente porque es más frecuente que los hombres se ahoguen que no que se incineren o sean enterrados vivos. Los eruditos Herméticos también especulan con la posibilidad de ser salvados de la muerte por entidades que representen otras Formas, aunque todavía no se ha encontrado ningún ejemplo de este tipo."
+    },
+    {
+     "h": "Renacidos, los Muertos que Caminan"
+    },
+    {
+     "p": "No pasó mucho tiempo hasta que los hombres se percataron de que Glam no reposaba en su tumba. Fueron muchos los hombres que resultaron heridos; de los que lo vieron, algunos perdieron el conocimiento y otros el juicio. En poco tiempo, los hombres creyeron haberlo visto en las inmediaciones de sus casas. Cundió el pánico y fueron muchos los que abandonaron el pueblo. Después, empezó a subirse a los tejados de las casas por las noches para prácticamente hacerlas pedazos. Iba de un lado a otro sin parar y la gente apenas se aventuraba a ir al valle, a pesar de la necesidad de sus negocios. La región se encontraba en graves apuros."
+    },
+    {
+     "n": "—La Saga de Grettir el Fuerte"
+    },
+    {
+     "p": "Aunque los fantasmas sean los espíritus incorpóreos de los muertos, las historias medievales también hablan de muertos que siguen ocupando sus cuerpos."
+    },
+    {
+     "p": "Hablamos de renacidos, o “muertos vivientes”, que se diferencian de los fantasmas por tener un cuerpo material y animado."
+    },
+    {
+     "p": "Aunque los renacidos están vinculados a un cuerpo físico, la fuerza que los anima es espiritual. Algunos magi consideran que son una subclase especial de fantasmas (ver Sección 6: Espíritus Mágicos, Fantasmas)."
+    },
+    {
+     "p": "Al igual que los fantasmas, los renacidos Mágicos están conectados al mundo de los vivos por una necesidad personal abrumadora. Sus motivaciones y personalidades son tan variadas como las de los fantasmas."
+    },
+    {
+     "p": "Las estadísticas físicas de los renacidos también se pueden utilizar para los cadáveres que han sido animados por hechizos como El Muerto Andante (ArM5, página 206). Estos autómatas no son seres sobrenaturales y no tienen puntuación de Poder (por tanto, tampoco Resistencia Mágica)."
+    },
+    {
+     "c": "Diseñar renacidos"
+    },
+    {
+     "p": "Los muertos vivientes suelen perder la mayor parte de sus recuerdos, incluyendo sus Habilidades. Por lo tanto, casi todos son personajes de Primavera o Verano. Sin embargo, tienden a mantener aquellas Habilidades relacionadas con sus vínculos mortales. Diséñalos de acuerdo a las reglas para los Humanos Mágicos dadas en la Sección 4: Personajes Mágicos."
+    },
+    {
+     "p": "Los renacidos son oponentes incansables e implacables. Son inmunes a la fatiga y al dolor; al no estar supeditados a la sangre ni a los órganos vitales, pueden ignorar las heridas que de otra forma serían fatales para los vivos. Las Cualidades Sin Fatiga y Aguante Mejorado (ver Sección 4: Personajes Mágicos, Cualidades e Inferioridades) representan esta resistencia sobrenatural. Además, algunos renacidos son más fuertes que los hombres."
+    },
+    {
+     "p": "Cuando los muertos vivientes recurren a la violencia, suelen prescindir de las armas, aunque pueden utilizar armas y armaduras si el narrador quiere que sean más peligrosos."
+    },
+    {
+     "c": "Luchar contra los muertos vivientes"
+    },
+    {
+     "p": "La magia puede afectar tanto al cuerpo de los renacidos (mediante la Forma de Corpus), como al espíritu que los anima (normalmente con Mentem o Vim)."
+    },
+    {
+     "p": "La destrucción del cuerpo no daña el espíritu, aunque puede que el espíritu carezca de los poderes necesarios para afectar al mundo físico una vez han destruido su cuerpo."
+    },
+    {
+     "p": "El Descanso del Espíritu Errante (PeMe Gen), puede afectar al espíritu que los anima, siempre y cuando esté sujeto a la Forma de Mentem. La magia puede obligar al espíritu a salir del cuerpo, si esto sucede (o si el cuerpo es destruido), el espíritu no podrá volver a entrar en el cadáver o poseer otro a menos que tenga algún poder que le permita hacerlo."
+    },
+    {
+     "p": "Es complicado herir a los renacidos con armas. En particular, no pueden resultar Incapacitados; en su lugar, trata las heridas Incapacitado como si fueran heridas Graves."
+    },
+    {
+     "p": "Los hechizos de Perdo Corpus diseñados para afectar a los vivos no suelen afectar a los renacidos; sus cuerpos ya están muertos. Los hechizos que rompen huesos o destruyen miembros no les obstaculizan como a los vivos, aunque a discreción del narrador podrían conllevar Penalizaciones por Heridas. Por ejemplo, una pierna rota podría afectar a un renacido como si fuera una Herida Leve. Por supuesto, los hechizos de Perdo Corpus pueden ser diseñados específicamente para afectar a los muertos vivientes."
+    },
+    {
+     "p": "Existen varias leyendas que hablan acerca de métodos que los héroes pueden utilizar para destruir muertos vivientes. En ciertas sagas islandesas, la forma de destruir a un draugr (un renacido) es cortándole la cabeza y colocándosela entre los muslos. En un relato del condado de Yorkshire, los renacidos se pueden derrotar si se les atraviesa el corazón con una estaca."
+    },
+    {
+     "p": "Los personajes que conozcan el método correcto para destruir a un renacido, no tienen más que realizar un ataque normal. Si el ataque causara una herida Letal o Incapacitado (sin tener en cuenta la Cualidad Aguante Mejorado del renacido) y se hace con el arma adecuada (por ejemplo, una estaca de madera, si fuera el arma correcta para destruir a ese renacido en particular), entonces el espíritu que anima al renacido es destruido y deja en su cadáver cualquier vis que pueda tener. Conocer el método para destruir un renacido podría ser motivo de un relato, o si el narrador lo prefiere, puede aplicar una tirada de Inteligencia + Conocimiento Mágico contra un Factor de Dificultad de 9."
+    },
+    {
+     "p": "Los cuentos e ilustraciones medievales muestran tanto cadáveres andantes como esqueletos animados."
+    },
+    {
+     "p": "La palabra “zombi” viene del nuevo mundo (Haití), por lo que los personajes no deberían utilizarla en la Europa Mítica."
+    },
+    {
+     "caja": "Opción: Resistencia a las Armas de Penetración",
+     "p": [
+      "Las armas de penetración, como las lanzas y las flechas, son eficaces contras los seres vivos, pero su potencial se ve reducido contra los muertos vivientes. Es poco probable que dichas armas puedan romper huesos o cortar extremidades. El grupo de juego podría querer otorgar a los renacidos un bono adicional de +10 al Aguante contra dichas armas, o determinar que son inútiles contra ellos.",
+      "La Quinta Edición de Ars Magica no diferencia formalmente las armas en categorías y por tanto no distingue aquellas que sean “de penetración”, por lo que si el grupo de juego utiliza esta opción, en ocasiones tendrá que juzgar si un arma se corresponde o no con esta categoría."
+     ]
+    },
+    {
+     "c": "Animar cadáveres con magia"
+    },
+    {
+     "p": "Los magi pueden animar cadáveres utilizando hechizos de Rego Corpus (u otros poderes no Herméticos). Estos cadáveres utilizan las mismas estadísticas que los renacidos, con las siguientes salvedades:"
+    },
+    {
+     "p": "Tienen las Cualidades Sin Fatiga y Aguante Mejorado que aparecen en la Guía para Personaje, pero no tienen ninguna otra Cualidad, Virtud ni poderes propios."
+    },
+    {
+     "p": "Los cadáveres animados por hechizos no tienen puntuación de Poder ni Puntuación de Confianza."
+    },
+    {
+     "p": "Su Habilidad de Pelea es nominalmente de 3, aunque como regla opcional, el grupo podría querer asignarle una puntuación de Pelea igual a la Precisión del lanzador."
+    },
+    {
+     "p": "Un cadáver animado por una posesión infernal o por el poder de Manifestación de un espíritu Mágico tiene una puntuación de Poder igual al coste de dicho poder. Además, utiliza la Puntuación de Confianza del espíritu que lo posee, en el caso de que tenga. El espíritu controlador debe ser capaz de utilizar sus poderes a través del cadáver poseído (en función de la descripción del poder de posesión)."
+    },
+    {
+     "p": "Independientemente de cómo se anime el cadáver, sus ataques sin armas pueden ser bloqueados por cualquier Resistencia Mágica."
+    },
+    {
+     "h": "Démones y Héroes"
+    },
+    {
+     "p": "Hay leyendas que hablan de hechiceros humanos que han desentrañado el secreto de la inmortalidad y han alcanzado el Salón de los Héroes, convirtiéndose en Démones del Reino Mágico (ver Sección 6: Espíritus Mágicos). Para convertirse en un espíritu inmortal hay que seguir un proceso denominado apoteosis; para muchos cultos mistéricos, este es su fin último."
+    },
+    {
+     "h": "Fantasmas Vivientes"
+    },
+    {
+     "p": "Los teúrgos dicen que, mediante magia, los hechiceros humanos deberían poder vincular sus espíritus a un lugar físico, convirtiéndose en algo así como un fantasma, pero conservando sus voluntades humanas (y sus poderes mágicos). Hay rumores que hablan de cultos mistéricos dedicados a la búsqueda de este secreto."
+    },
+    {
+     "h": "Magi en el Crepúsculo Final"
+    },
+    {
+     "p": "Los magi que entran en su Crepúsculo Final suelen desaparecer del mundo sin que se vuelva a saber de ellos. Sin embargo, en algunos casos, pueden acabar transformándose por fuerzas misteriosas en algo completamente inhumano. Por ejemplo, los magi Bjornaer adoptan permanentemente las formas de sus Bestias Interiores y se pueden convertir en Grandes Bestias mágicas. Por la Orden corren rumores (en principio infundados) que hablan de poderosos magi de más allá del Crepúsculo capaces de contactar con los vivos a través de sueños o visiones."
+    },
+    {
+     "p": "En raras ocasiones, y a discreción del narrador, un magus que entra en el Crepúsculo Final se puede transformar en una criatura o espíritu Mágico. Dicho magus se convierte literalmente en un ser Mágico con puntuación de Poder, aunque pierde la capacidad de utilizar la magia Hermética. La transformación puede estar vinculada a las especialidades mágicas del magus: como sus Virtudes (y Defectos) Herméticas o sus mejores Artes."
+    },
+    {
+     "p": "Por ejemplo, un magus que tiene un Focus Mágico con las tormentas podría (bajo las circunstancias místicas adecuadas) entrar en el Crepúsculo Final y convertirse en un espíritu elemental del aire."
+    },
+    {
+     "p": "Por lo general, la Puntuación de Poder de un magus Transformado por el Crepúsculo debería estar entre 20 y 40. Dependiendo de la naturaleza de la transformación, podría ser adecuado determinar la puntuación de Poder de la siguiente forma: 5 por la puntuación de una Habilidad o Arte que sea relevante. Por ejemplo, las Grandes Bestias Bjornaer tienen una puntuación de Poder igual a 5 x su puntuación en Bestia Interior. Las Artes o Habilidades relevantes tendrán que decidirse en función del tipo de transformación."
+    }
+   ]
+  }
+ ]
+}

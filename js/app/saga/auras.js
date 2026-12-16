@@ -67,6 +67,7 @@ function aurasIberia(onUse) {
 function auraReferencia(onUse) {
   const box = h('details', { class: 'aura-ref' }, [h('summary', { text: 'Referencia: auras habituales y tabla de reinos' })]);
   box.appendChild(h('p', { class: 'fh', text: 'La mayoría de las auras tienen una puntuación entre el 1 y el 5, pero las auras muy intensas pueden tener una fuerza de 6 a 9. Un aura con una puntuación de 10 normalmente es un pórtico al reino afín. La puntuación del aura de un área dada normalmente actúa como un modificador a las actividades sobrenaturales que tienen lugar en ella. Muchas zonas del mundo no tienen alineación con ningún reino y, por tanto, tampoco tienen aura. Estos lugares son mundanos.' }));
+  box.appendChild(h('p', { class: 'fh' }, ['Los anclajes que dan el aura, las auras alineadas, las regiones y el Reino Mágico están en ', h('a', { href: '#reino-magico--a-anclajes' }, 'El Reino del Poder Mágico'), '.']));
   AURA_TIPOS.forEach(([k, t]) => {
     box.appendChild(h('h4', { text: 'Aura ' + t.toLowerCase() }));
     box.appendChild(h('p', { class: 'fh', text: NOTAS[k] }));

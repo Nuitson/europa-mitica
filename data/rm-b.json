@@ -1,0 +1,1113 @@
+{
+ "fuente": "«Reinos de Poder: La Magia» (Holocubierta Ediciones; © Trident, Inc. d/b/a Atlas Games)",
+ "sec": [
+  {
+   "id": "b-creacion",
+   "n": "Creación y concepto",
+   "pags": "38-42",
+   "bloques": [
+    {
+     "h": "Creación de Personajes Mágicos"
+    },
+    {
+     "p": "Estas reglas describen cómo diseñar personajes con Poder Mágico para poder así utilizarlos como compañeros, familiares, guardianes espectrales, antagonistas de un relato relacionado con el reino de la Magia, o para dar vida a otros personajes de una saga que ya esté en curso, como sirvientes mágicos, contactos, aliados, enemigos o recursos de una alianza. Estas reglas son para personajes que comienzan el juego con Poder Mágico, no importa si su poder es de nacimiento o si la magia los ha transformado posteriormente; los personajes que no tienen Poder Mágico también pueden ganarlo después de empezar el juego, pero estos personajes deberían ser diseñados siguiendo las reglas estándar y luego darles la Virtud apropiada más adelante en la saga."
+    },
+    {
+     "c": "Concepto"
+    },
+    {
+     "p": "El primer paso para hacer un personaje mágico es determinar sus cualidades y forma esenciales; lo que suele denominarse su “forma verdadera”. Esto es básicamente lo que el personaje sería si no fuera mágico, aunque también podría tener ventajas naturales que lo hicieran especialmente adecuado para el reino de la Magia. La forma verdadera determina muchas de las cosas de un personaje, incluida su apariencia y su comportamiento instintivo; también determina las puntuaciones iniciales de las Características del personaje y su Tamaño inicial."
+    },
+    {
+     "p": "Una vez has decidido la forma verdadera del personaje, tienes que determinar sus Características de base. Como con el resto de personajes, empiezas con las ocho puntuaciones a 0 y tienes 7 puntos para distribuir entre ellas; los puntos negativos en una Característica otorgan puntos positivos en otra, aunque en este momento ninguna puede superar +3 o ser inferior a -3. Asigna los puntos según te parezca apropiado, independientemente de si la forma del personaje es capaz o no de utilizar esas puntuaciones (por ejemplo, si el personaje es un objeto inanimado o incluso un producto de la imaginación). También tienes que decidir si el personaje es inteligente o no. Muchos seres mágicos poseen inteligencia humana, ya que el poder del reino Mágico suele afectar a los personajes tanto mentalmente como físicamente, aunque es poco frecuente en animales y extremadamente raro en seres mágicos como los elementales. Si bien es posible jugar de forma habitual un personaje que no razone como lo hacen los humanos, no suele ser lo más recomendable (ver más abajo el recuadro de Personajes con Astucia)."
+    },
+    {
+     "p": "Durante este paso, también tienes que elegir las Virtudes y Defectos del personaje, que representan las ventajas y desventajas naturales asociadas a su forma verdadera. En primer lugar, tienes que elegir una de las cuatro Virtudes Especiales que describen el tipo de ser mágico que estás jugando (ver a continuación): Animal Mágico, Espíritu Mágico, Humano Mágico e Inánime Mágico (también hay una Virtud llamada (Ser) Transformado que le otorga al personaje una Puntuación de Poder Mágico, aunque esta Virtud está diseñada para ser ganada en el juego por personajes estándar, no para utilizarse con estas reglas)."
+    },
+    {
+     "p": "También tienes que asignarle al personaje una de las cinco Virtudes y Defectos de Estatus Social que describen a grandes rasgos cómo interactúa con la sociedad humana y cómo le tratarán los demás en la saga. Estas son Maestro Mágico (Virtud Mayor), Campeón Mágico (Virtud Menor), Habitante de la Alianza Mágico (Virtud Gratuita), Amigo Mágico (Defecto Menor), y Monstruo Mágico (Defecto Mayor). Todas ellas se describen con más detalle a continuación, bajo el epígrafe de Habilidades, Virtudes y Defectos."
+    },
+    {
+     "p": "En este punto puedes escoger más puntos en Defectos, hasta llegar al límite permitido para el personaje, y compensarlos con sus correspondientes puntos en Virtudes. Si el concepto de tu personaje requiere de alguna Virtud o Defecto, debes escogerla antes de elegir otras. Puedes escoger más tarde las Virtudes y Defectos asociados con la naturaleza mágica del personaje (se denominan Cualidades e Inferioridades Mágicas), por lo que deberían ser ventajas y desventajas naturales que describan al personaje en sus aspectos más fundamentales. Una vez hayas elegido todas las Virtudes y Defectos, determina el Tamaño del personaje y modifica su Fuerza y Rapidez; para ello, suma a la Fuerza dos veces el Tamaño y resta el Tamaño a la Rapidez (si el Tamaño es negativo, tendrás que restar dos veces ese valor a la Fuerza y sumarlo a la Rapidez). El Tamaño también se puede aumentar o disminuir más adelante durante el proceso de creación del personaje, por lo que en este momento lo mejor es que elijas el Tamaño de acuerdo a cómo sería el personaje si no fuera mágico."
+    },
+    {
+     "caja": "Resumen de la Creación de Personajes Mágicos",
+     "p": [
+      "1. Elige el concepto del personaje Elige la forma verdadera del personaje (animal, humana, espiritual o inanimada) y determina sus Características, Virtudes y Defectos, y Tamaño. Características: 7 puntos a asignar como en la Creación Detallada de Personajes estándar (ver ArM5 página 58). Ninguna Característica puede superar +3 o ser menor de -3. Virtudes y Defectos: Asigna las Virtudes y Defectos del personaje de la misma forma que en la Creación Detallada de Personajes estándar, incluyendo una Virtud o Defecto de Estatus Social. Tamaño: Determina un Tamaño, sabiendo que el 0 se corresponde con el Tamaño medio de un humano adulto. Suma dos veces este valor a la Fuerza del personaje y resta una vez su valor a la Rapidez.",
+      "2. Determina la estación y asigna habilidades La estación determina los puntos iniciales de experiencia del personaje mágico, utilizados para asignar las puntuaciones de las Habilidades que puede aprender, según sus Virtudes y Defectos. Un personaje de primavera recibe 120 puntos de experiencia, uno de verano 360, uno de otoño 720 y un personaje de invierno 1200.",
+      "3. Determina la puntuación de poder mágico y elige las cualidades e inferioridades La Puntuación de Poder Mágico depende del nivel de poder de la saga y del papel del personaje dentro de ella (échale un vistazo a la tabla que hay bajo el epígrafe de Poder Mágico, más adelante). Una vez determinada, elige las Cualidades Mágicas, poderes y demás ventajas; el número de puntos de Cualidad que un personaje puede escoger es igual a su Puntuación de Poder. Las Inferioridades Mágicas le dan al personaje puntos adicionales para gastar en Cualidades Mágicas; al igual que las Virtudes y Defectos, las Cualidades e Inferioridades Menores valen 1 punto y las Cualidades e Inferioridades Mayores valen 3 puntos. Los personajes grogs no pueden tener Cualidades ni Inferioridades Mayores.",
+      "4. Toques finales Elige el equipo adecuado, calcula las puntuaciones de combate, determina la Confianza (si es aplicable) y la vis inherente. Elige al menos tres Rasgos de Personalidad que describan el comportamiento del personaje, y un Rasgo Esencial que describa su forma verdadera (ver más adelante)."
+     ]
+    },
+    {
+     "caja": "Guía para Personajes",
+     "p": [
+      "Para describir rápidamente un personaje mágico diseñado para cumplir un papel secundario en una aventura, o un personaje que no se relacione muy a menudo con la otra alianza del personaje, el narrador puede utilizar la guía para personajes en lugar de una hoja de personaje completa. Esta guía es un resumen de los requisitos necesarios para diseñar personajes mágicos que se ajusten a un tipo en particular o a un propósito específico de la saga, como las especies de un animal mágico o una raza de seres humanos mágicos. La guía especifica lo que el personaje debe tener para poder jugar esa partida, e ignora otros aspectos del personaje que tienen poca probabilidad de intervenir durante el juego.",
+      "Las guías para personajes suelen tener lo siguiente:",
+      "Poder Mágico: Especifica la Puntuación de Poder del personaje y la Forma asociada a su naturaleza mágica. Se suele utilizar un rango de valores para dar cabida a personajes similares diseñados para representar diferentes papeles en la saga.",
+      "Características y Tamaño: Estas puntuaciones son los valores mínimos que debe tener el personaje después de haber asignado todos los puntos de Características, incluidas las modificaciones por Virtudes y otros aspectos del personaje.",
+      "Virtudes y Defectos: Son las Virtudes y Defectos requeridas para el personaje, aunque no se tienen que compensar como les pasa a los personajes recién creados. Si la guía para el personaje requiere de más Virtudes y Defectos de los que el personaje puede tener, todas las elecciones del personaje se tienen que hacer en base a este listado. Por conveniencia, las Cualidades e Inferioridades requeridas (ver más adelante) también se pueden listar aquí, con un asterisco para distinguirlas de las Virtudes y Defectos.",
+      "Rasgos de Personalidad: Cualquier Rasgo de Personalidad listado aquí es obligatorio, y los que aparecen con asteriscos son Rasgos Esenciales (ver Rasgos Esenciales más adelante).",
+      "Habilidades y Puntuaciones de Combate: Estos son los valores mínimos que el personaje debe tener en sus Habilidades; las puntuaciones de combate están calculadas en base a estos valores. El personaje no puede gastar puntos de experiencia en ningún otro aspecto del personaje hasta que todas sus puntuaciones hayan alcanzado estos niveles.",
+      "Poderes: Si el personaje tiene algún poder se describe aquí.",
+      "Los personajes mágicos que aparecen en la sección del Bestiario de ArM5 (páginas 280-281) se pueden utilizar como guías para personajes, así como los animales de esa misma sección, o los que puedas crear utilizando las reglas allí descritas."
+     ]
+    },
+    {
+     "n": "La «Guía para Personajes: el Perro Mágico» (p. 40) y la ficha de Aeolus (p. 44) están en el Bestiario, en el reino mágico."
+    },
+    {
+     "c": "Animales mágicos"
+    },
+    {
+     "p": "Los animales mágicos son el tipo más común de personajes mágicos. Su forma verdadera es una bestia. Son prácticamente iguales que los animales mundanos en los que se basan, aunque pueden ser más grandes, salvajes o extraños que ellos. Para generar personajes que sean animales mágicos, puedes utilizar las estadísticas de los animales mundanos como guía (ver el recuadro Guía para Personajes). Para ello, cógelos de la sección del Bestiario del libro básico de ArM5 (puedes generar nuevas bestias mundanas de acuerdo a las reglas descritas en las páginas 288 a 290 de ArM5; ten en cuenta que los animales creados según estas reglas tienen Cualidades gratuitas que se utilizan para determinar sus Características de partida y otros rasgos de su naturaleza, sin embargo, estas Cualidades son distintas de las Cualidades Mágicas que se describen más adelante)."
+    },
+    {
+     "p": "Todos los animales mágicos tienen sus equivalentes innatos a los Defectos Sin Manos y Mudo. Además, los animales mundanos suelen tener varias puntuaciones mínimas en sus Habilidades y Virtudes y Defectos obligatorios, que también son necesarios para los personajes animales mágicos basados en ellos, salvo los Defectos de Personalidad, que son opcionales; en lugar de eso, los jugadores pueden elegirlos como Rasgos de Personalidad. Muchos animales mágicos también escogen la Virtud Indiferente al Don (ver Virtudes Nuevas y Modificadas, más adelante)."
+    },
+    {
+     "p": "Durante la elección del Poder Mágico, en la creación del personaje, tienes que restar el Tamaño del personaje a su Puntuación de Poder, o sumarlo si es negativo (esto no varía el número de Cualidades Mágicas que recibe el personaje, tal y como se describe más adelante)."
+    },
+    {
+     "c": "Espíritus mágicos"
+    },
+    {
+     "p": "Muchos tipos de personajes mágicos tienen forma insustancial: fantasmas, ilusiones animadas o Démones (ver Sección 6: Espíritus Mágicos). La forma verdadera de estos personajes no es física y generalmente no pueden percibirse ni verse afectados por otros personajes mágicos que no tengan la misma forma. Sin el poder de manifestarse, son invisibles y pueden atravesar objetos sólidos fácilmente; pero cuando interactúan con otros espíritus, son tan vulnerables como si fueran de carne y hueso."
+    },
+    {
+     "p": "Los fantasmas jugados como personajes son siempre conscientes de su naturaleza incorpórea, por lo tanto, reconocen sus limitaciones mágicas (no pueden asumir inconscientemente una forma corpórea, por ejemplo) y son conocedores de las ventajas y desventajas de su forma espectral (ver Sección 6: Espíritus Mágicos)."
+    },
+    {
+     "p": "Para diseñar un espíritu como personaje mágico, empieza con las Características que tendría su ser físico: un humano, un animal o incluso un objeto inanimado. Por ejemplo, un espíritu de Imaginem basado en el sonido del ladrido de un perro podría parecerse a un perro, mientras que el fantasma de un humano podría parecerse a la susodicha persona en el momento de su muerte. Un espíritu del fuego podría ser como una columna de humo y llamas. En el Reino Mágico, o entre otros seres con el mismo tipo de Poder, esta sería la forma verdadera del personaje."
+    },
+    {
+     "p": "Los espíritus suelen considerarse inmortales, aunque si la forma verdadera de un espíritu mágico es destruida o desterrada de alguna manera, deja de existir como personaje. Aunque pueda volver a aparecer más tarde y ser exactamente igual que antes, a efectos del juego este nuevo espíritu es en esencia un ser distinto. Los magi familiarizados con los secretos de la teúrgia mágica podrían denominar a cada manifestación como un “Aspecto” del original."
+    },
+    {
+     "p": "Los espíritus mágicos siempre tienen un Aire Mágico innato que les es imposible doblegar. Incluso los espíritus de los magi que poseyeron en vida el Don Silencioso incomodan tremendamente con su presencia a otros."
+    },
+    {
+     "c": "Humanos mágicos"
+    },
+    {
+     "p": "Los humanos mágicos suelen estar asociados con Corpus, a menos que hayan sido transformados por el Reino Mágico de tal modo que no puedan seguir pasando por humanos en su forma natural. Quizás sean el tipo de personaje más fácil de diseñar, ya que se crean casi totalmente como el resto de personajes humanos. Sin embargo, todos los humanos mágicos tienen una apariencia monstruosa, lo que les otorga un -6 a todas las interacciones sociales con humanos mundanos y animales (ver las Inferioridades Mayores, más adelante). Esto no significa necesariamente que el personaje sea feo, sino que su aspecto sobrenatural se muestra de forma obvia: podría brillar con un halo de luz dorada, por ejemplo, o parecer increíblemente flaco o viejo."
+    },
+    {
+     "p": "Aunque los personajes mágicos que tienen El Don existen, es complicado diseñar este tipo de personajes como magi utilizando estas reglas, ya que los personajes mágicos aprenden Habilidades y Artes de forma distinta (y no muy compatible) a como lo hacen los aprendices Herméticos. Es mejor diseñar el magus como un personaje normal y luego permitir que se coja la Virtud Humano Transformado (ver más adelante, (Ser) Transformado) tras haber completado su aprendizaje."
+    },
+    {
+     "p": "Sin embargo, ten en cuenta que muchos magi no consideran humanos a los seres mágicos y podrían llegar a pensar que el personaje no es un verdadero magus una vez que su naturaleza mágica se haya dado a conocer."
+    },
+    {
+     "c": "Inánimes mágicos"
+    },
+    {
+     "p": "Hay algunos personajes mágicos constituidos por materia inánime (que puede ser de cualquier Forma) que está animada por el poder en bruto de la naturaleza y la influencia del Reino Mágico. Entre ellos puede haber objetos vivientes como árboles mágicos, estatuas de animales hechas de carne o seres inanimados creados a partir de materias primas cohesionadas mediante magia. En cualquier caso, su Poder Mágico depende de su Tamaño; para conseguir más Poder, su forma verdadera debería ser de algún modo más grande. La siguiente tabla muestra el Tamaño mínimo requerido para cada nivel de Puntuación de Poder:"
+    },
+    {
+     "tabla": {
+      "t": "Tamaño mínimo de un inánime según su Puntuación de Poder",
+      "cab": [
+       "Puntuación de poder",
+       "Tamaño mínimo"
+      ],
+      "filas": [
+       [
+        "0",
+        "-21"
+       ],
+       [
+        "1",
+        "-18"
+       ],
+       [
+        "2",
+        "-15"
+       ],
+       [
+        "3",
+        "-12"
+       ],
+       [
+        "4",
+        "-9"
+       ],
+       [
+        "5",
+        "-6"
+       ],
+       [
+        "10",
+        "-3"
+       ],
+       [
+        "15",
+        "0"
+       ],
+       [
+        "(+5)",
+        "(+3)"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Un inánime mágico puede llegar a ser más grande, ya sea físicamente (absorbiendo parte de su entorno) o metafóricamente (formando parte de algo más mágico que él). Esta relación depende de que el inánime mágico esté en constante contacto con la entidad más grande; si se separan, la Puntuación de Poder del personaje se reduce inmediatamente hasta que ambas partes vuelvan a estar en contacto. Por ejemplo, una espada mágica podría incrementar su Poder al conseguir un humano que la porte, aunque si la dejara de lado o se extraviara, entonces perdería todo el poder que ha imbuido en esa persona por extensión de su naturaleza mágica hasta que volvieran a estar juntos."
+    },
+    {
+     "p": "Aunque los inánimes mágicos no tienen por qué tener manos con las que poder asir, o pies con los que poder andar, pueden moverse por sí solos, aunque lo hagan muy lentamente. Pueden coger objetos más pequeños que ellos y transportarlos siempre que puedan tocarlos. En la mayoría de los casos, contemplar esto resulta espeluznante y extraño, ya que puede parecer que en realidad quien lleva los objetos en volandas o arrastras por el suelo es un espíritu invisible. Aunque los inánimes mágicos pueden hablar y emitir otros sonidos adecuados a sus formas, son pocos los que lo hacen. Muchos de estos personajes tendrán los Defectos Lisiado, Mudo o Sin Manos (o si son grogs, Movimiento Reducido, Habla Limitada o Gestos Limitados; ver las Inferioridades Menores, más adelante)."
+    },
+    {
+     "p": "Al igual que las garras de un animal mágico, o los puños de una persona mágica, la Resistencia Mágica no bloquea a los inánimes mágicos a menos que estén siendo el objetivo de un efecto sobrenatural activo. Como tienen Poder, las protecciones contra los inánimes mágicos deben penetrar su Resistencia Mágica."
+    },
+    {
+     "p": "Los magi pueden encantar inánimes mágicos como si fueran objetos imbuidos, al igual que cualquier otro objeto; se dice que hay sendas secretas de conocimiento que permiten a los magi aprovecharse de la Puntuación de Poder de los inánimes mágicos. Aunque la mayoría de los magi solo puede tener familiares animales, hay misterios que vinculan espíritus, y puede haber variaciones de estas Virtudes que permitan realizar vínculos con inánimes mágicos en su lugar."
+    },
+    {
+     "p": "Los inánimes mágicos siempre tienen Poder Temporal (ver las Inferioridades Mayores, más adelante), lo que significa que la recuperación de sus Puntos de Poder gastados no es sencilla ni rápida, sus heridas están ligadas a su Puntuación de Poder, de modo que cada herida sufrida por el personaje reduce su Reserva de Poder y se manifiesta como vis. Todos los personajes inánimes mágicos reciben la Cualidad Sin Fatiga de forma gratuita."
+    },
+    {
+     "caja": "Ejemplo: Aeolus",
+     "p": [
+      "El personaje de Roberto en Semita Errabunda, Victor de Mercere, monta un caballo mágico llamado Aeolus (producto de su Defecto Compañero Animal Mágico) y Jose decide diseñarlo como un personaje mágico para él o para que otro de los jugadores lo utilice en la saga. Roberto ya ha descrito casi todos los poderes y la personalidad del personaje, por lo que Jose se limitará a traducir sus ideas a partir de las reglas. Jose mira las estadísticas del caballo en la sección del Bestiario de ArM5 y decide que Aeolus es un corcel (un caballo ligero de batalla). Como referencia, copia las Características del corcel (Ast -2, Per 0, Pre 0, Com -4, Fue +4, Vit +3, Des -2, Rap +2). Estas puntuaciones le dan a Jose una idea de las puntuaciones finales de Aeolus. Empieza asignando puntos a sus Características, y termina con las siguientes puntuaciones: Int -2, Per 0, Pre 0, Com +1, Fue 0, Vit +3, Des -2 y Rap +3 (el Tamaño +2 del caballo incrementará la Fuerza en 4 y disminuirá la Rapidez en 2).",
+      "Mirando las Virtudes y Defectos, Jose ve que tiene que asignarle a Aeolus las siguientes: Vigoroso, Características Mejoradas y Rapidez Notable. Con Características Mejoradas incrementa su Presencia a +2. También tiene que elegir un Estatus Social, así que escoge el Defecto Menor Amigo Mágico para describir su relación con la alianza y con Victor. Después elige dos Defectos Menores de Personalidad: Soberbia (como todos los corceles, Aeolus es bastante egocéntrico) y Lujuria (Aeolus es un experto en la cría de animales, por así decirlo). También debe elegir Caballo a +3 como un Rasgo Esencial.",
+      "Aeolus tiene Tamaño +2. A continuación lo que hace es aplicarlo a sus Características modificadas, quedando unas puntuaciones finales de: Int -2, Per 0, Pre +2, Com +1, Fue +4, Vit +3, Des -2 y Rap +2."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-estacion",
+   "n": "Estación y Poder",
+   "pags": "42-46",
+   "bloques": [
+    {
+     "h": "Estación"
+    },
+    {
+     "p": "El siguiente paso en la creación de un personaje mágico es determinar la experiencia que tiene del mundo en el que vive. En Ars Magica, el número de puntos de experiencia iniciales que recibe un personaje viene determinado por su edad, puesto que los personajes suelen ganar experiencia con el transcurso de los años. Los personajes mágicos pueden seguir ganando experiencia y desarrollarse como otros personajes, pero resulta más difícil y no es algo que puedan hacer todos los años. Un personaje muy antiguo no tiene por qué tener más experiencia que otro que solo lleve existiendo un rato, ya que puede no haber avanzado tanto o tan a menudo durante ese tiempo."
+    },
+    {
+     "p": "La Estación es una nueva estadística que reemplaza la edad en los personajes mágicos, e indica cuán experimentado es el personaje en comparación con otros. Al igual que los magi utilizan este concepto para explicar el desarrollo de sus alianzas, la Estación divide la existencia de los personajes mágicos en cuatro etapas diferenciadas: primavera, verano, otoño e invierno."
+    },
+    {
+     "p": "Los personajes de Primavera están poco desarrollados, como niños que todavía se están adaptando a sus formas. Hace poco que existen y tienen poca experiencia tanto con el Reino Mágico como con el mundano. Un humano de primavera tendría unos cinco años. Aunque tienen poca experiencia, tienden a buscar nuevos conocimientos e ideas."
+    },
+    {
+     "p": "Los personajes de Verano se parecen más a los jóvenes en su actitud y madurez, sería el equivalente a un ser humano de unos veinte años. Mientras que las criaturas de primavera desean explorar el mundo, los personajes de verano suelen buscar formar parte del mismo, estableciendo comunidades y trabando amistades con otros de su especie con los que embarcarse en aventuras."
+    },
+    {
+     "p": "Los personajes de Otoño son criaturas más maduras; para un ser humano, sería como una persona de aproximadamente 35 años. Su experiencia tiende a centrarse en dos o tres áreas particulares de conocimiento (para alcanzar la maestría en aquello a lo que se dedica) y su relación con el mundo está más limitada, circunscrita a los pocos que son dignos de llamar su atención. A menudo adoptan el papel de mentores de otros personajes."
+    },
+    {
+     "p": "Los personajes de Invierno son los seres más ancianos; son antiguas criaturas con incontables años de experiencia. Un humano mundano en la estación de invierno no tendría menos de 50 años. Son considerados extremadamente sabios y poderosos, pero también distantes e indiferentes, rara vez se involucran en los acontecimientos del mundo exterior. Estas criaturas suelen retirarse al Reino Mágico para evitar ser molestadas."
+    },
+    {
+     "p": "La Estación determinará los puntos de experiencia iniciales del personaje. Elige la Estación que mejor defina al personaje y consulta la tabla siguiente. Estos puntos se pueden gastar como lo harías con cualquier otro personaje en sus comienzos; debes tener una Virtud o Defecto apropiado para poder elegir Habilidades que no sean Generales. Si el concepto de tu personaje incluye Habilidades innatas (como sucede con muchos animales) tendrás que gastar tus puntos iniciales en esas puntuaciones primero."
+    },
+    {
+     "tabla": {
+      "t": "Estación y puntos de experiencia iniciales",
+      "cab": [
+       "Estación del personaje",
+       "Puntos de experiencia iniciales"
+      ],
+      "filas": [
+       [
+        "Primavera",
+        "120"
+       ],
+       [
+        "Verano",
+        "360"
+       ],
+       [
+        "Otoño",
+        "720"
+       ],
+       [
+        "Invierno",
+        "1200"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Aunque lo más seguro es que estos puntos de experiencia se queden cortos para definir adecuadamente al personaje, podrás ganar experiencia adicional en el siguiente paso de este proceso, como parte de la naturaleza mágica del personaje."
+    },
+    {
+     "caja": "Ejemplo: Aeolus",
+     "p": [
+      "A la hora de elegir la Estación, Jose decide que Aeolus es un personaje de Verano. Esto le da 360 puntos de experiencia para gastar. Como es un caballo, debe tener Atención 3, Atletismo 4, Pelea 2 y Supervivencia 3 como Habilidades innatas. Con esto a Jose le quedan 235 puntos por gastar, así que incrementa la Pelea a 4 y escoge Conocimiento de (Área) 5, Don de Gentes 2, Encanto 3, (Lenguaje) 4, Profesión: Montura 2 y Sigilo 2, asignando una especialidad adecuada para cada Habilidad."
+     ]
+    },
+    {
+     "caja": "Personajes con Astucia",
+     "p": [
+      "Los personajes con inteligencia animal no suelen ser tan divertidos de jugar como aquellos que tienen intelecto humano, ya que la Astucia limita bastante lo que el personaje sabe. Los personajes sin inteligencia se preocupan principalmente de su próxima comida, o de lo que van a hacer ese día, pero rara vez hacen planes a largo plazo. No aprenden ni estudian a menos que sean entrenados por alguien con inteligencia, por lo que rara vez consiguen puntos de experiencia de otra fuente que no sea la Exposición, y no pueden incrementar Habilidades que no posean por naturaleza. No pueden utilizar Puntos de Confianza a menos que tengan la Virtud Ferocidad. Pueden seguir instrucciones, pero si se encuentran en una situación que requiere de una decisión o de su juicio, son incapaces de seguir adelante; o bien abandonan la tarea, o regresan a su amo a por más instrucciones. Aunque parezca que tienen personalidad, no interactúan con humanos o con otros de su especie más que a un nivel superficial y previsible, ya que solo están motivados por su instinto natural como respuesta a los estímulos.",
+      "Como el poder del reino Mágico tiende a mejorar a los personajes con el tiempo, cuando un personaje sin inteligencia se ve alterado de forma significativa por el reino de la Magia, quizás ganando una Virtud o un Defecto por la Informidad o por su exposición al Reino Mágico, su jugador puede elegir cambiar su puntuación en Astucia por Inteligencia: La mayoría de los personajes asiduos de los jugares son inteligentes, ya que las reglas no aportan ningún beneficio a los personajes sin inteligencia."
+     ]
+    },
+    {
+     "h": "Poder Mágico"
+    },
+    {
+     "p": "Tienes que elegir la Puntuación de Poder Mágico del personaje y la Forma mágica asociada al Poder del personaje (normalmente está relacionada con la forma verdadera del personaje). El Poder Mágico determina la fuerza sobrenatural del personaje y debería variar en función del nivel de poder de la saga y del papel que el personaje desempeñe en ella. Posiblemente, esta puntuación sea la más importante de la ficha del personaje, ya que todos los poderes del personaje y todo lo relacionado con su naturaleza mágica derivan de ella. Como consecuencia, a continuación te damos algunas pautas para ayudarte a elegir un valor inicial que sea apropiado."
+    },
+    {
+     "tabla": {
+      "t": "Puntuación de Poder inicial según el nivel de poder de la saga y el papel del personaje",
+      "cab": [
+       "Nivel de poder",
+       "Grog",
+       "Compañero",
+       "Magus"
+      ],
+      "filas": [
+       [
+        "Bajo",
+        "0",
+        "5",
+        "10"
+       ],
+       [
+        "Medio",
+        "3",
+        "10",
+        "20"
+       ],
+       [
+        "Alto",
+        "5",
+        "15",
+        "30"
+       ],
+       [
+        "Legendario",
+        "10",
+        "25",
+        "50"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "En esta tabla, los personajes con la categoría de grogs tienen aproximadamente el mismo nivel de poder que un grog, aunque no tienen por qué proteger la alianza o actuar como el guardaespaldas de otro personaje. Este papel está especialmente diseñado para personajes que van a ser compartidos por varios jugadores del grupo, o que van a ser jugados como una extensión directa de otro personaje; suelen ser una buena opción para familiares o para un Guardián Espectral."
+    },
+    {
+     "p": "Los personajes con la categoría de compañeros tienen un estatus especial en la alianza y por lo general son interpretados por un único jugador dentro del grupo. Para muchos familiares, esta es la categoría más apropiada, especialmente si la criatura es particularmente independiente o especialmente poderosa; en estos casos, el jugador que interpreta al magus es distinto del que juega con su compañero. La mayoría de los personajes asociados al Defecto Compañero Animal Mágico caen dentro de esta categoría."
+    },
+    {
+     "p": "Los personajes mágicos con la categoría de magi son personajes que se juegan en lugar de un magus, o que están diseñados para tener aproximadamente el mismo nivel de poder que un magus. Un magus también se puede transformar en un ser mágico, aunque lo mejor para hacer esto es mediante la Virtud Humano Transformado (ver Virtudes Nuevas y Modificadas, más adelante), o por medio de otros métodos a describir en futuros suplementos."
+    },
+    {
+     "p": "Aunque la intención de estos valores es producir personajes de un poder similar a otros en la saga, huelga decir que los narradores pueden asignar a los personajes cualquier Puntuación de Poder que consideren adecuada según las circunstancias. Por ejemplo, si un magus consigue encantar como su familiar a una bestia con Poder Mágico 42, deberías diseñar al personaje de acuerdo a su puntuación, aunque este valor no aparezca en la tabla de más arriba (también podrías diseñarlo con Poder 30 e incrementarlo con Cualidades Mágicas). Gracias al Poder Mágico los personajes tienen poderes, pero a su vez es este Poder el que limita su desarrollo, tal y como se describe bajo el epígrafe de Avance más adelante. Tienes que restar la Puntuación de Poder del personaje de todos los Totales de Avance, incluyendo las fuentes por exposición, aventuras y otras formas de estudio. Esto significa que es poco probable que un personaje con una Puntuación de Poder de 10 o más pueda aumentar alguna vez cualquiera de sus Habilidades mediante las reglas de avance normales."
+    },
+    {
+     "p": "Una vez que has determinado la Puntuación de Poder del personaje, recibes tantos puntos como dicha Puntuación de Poder para comprar Cualidades Mágicas. Las Cualidades son aspectos sobrenaturales del personaje que le otorgan ventajas especiales. Las Cualidades Menores cuestan 1 punto y las Mayores 3. También puedes optar por escoger Inferioridades, que son desventajas sobrenaturales que permiten elegir un número correspondiente de Cualidades adicionales, de la misma forma que los Defectos permiten seleccionar más Virtudes. También se parecen a las Virtudes y Defectos en que los personajes grogs no pueden elegir Cualidades ni Inferioridades Mayores. Échale un vistazo a las Cualidades e Inferioridades de más abajo para ver cómo puedes gastar estos puntos."
+    },
+    {
+     "caja": "PJs y PNJs",
+     "p": [
+      "Como en Ars Magica todos los personajes mágicos se diseñan igual, sin importar el papel que desempeñan en la saga, en la práctica no hay diferencia entre un “personaje jugador” y un “personaje no jugador”. Dicho esto, a veces es útil crear un personaje con más o menos poder que el resto, quizás como antagonista en un conflicto o como aliado temporal de otros personajes en la saga; como narrador, siéntete libre de otorgar a estos personajes cualquier Puntuación de Poder que consideres apropiada para tal fin, sin tener en cuenta su papel en la saga, y no dudes en concederles cualquier Virtud o Cualidad que quieras: no hace falta compensarlas con Defectos o Inferioridades. También puedes utilizar la guía para personajes (ver el recuadro de más arriba) para que te sea más sencillo utilizar las estadísticas; si el personaje pasa a tener un mayor peso en la saga, desarróllalo por completo."
+     ]
+    },
+    {
+     "caja": "Ejemplo: Aeolus",
+     "p": [
+      "Para el Poder Mágico, un valor inicial de 10 parece adecuado para el papel de Aeolus en la alianza (es una saga de poder medio y Jose lo juega como un compañero), y su Poder está claramente asociado con Animal. Como es un animal mágico su Puntuación de Poder se ve ajustada por su Tamaño, por lo que se queda con una puntuación de 8. Además, tiene 10 puntos para gastar en Cualidades Mágicas.",
+      "Jose elige un Poder Menor que permite a Aeolus cambiar de apariencia (un efecto de nivel 15) y convierte los 10 niveles de conjuros que le quedan en 2 puntos de maestría, reduciendo el coste de lanzamiento de 2 Puntos de Poder a 1. Después elige el El Don de la Palabra, ya que Aeolus es un caballo que habla. También le da a Aeolus tres Virtudes Menores más: Bendición de Venus, Indiferente al Don y Características Mejoradas (para subir su Inteligencia a 0). El resto de puntos los gasta en Habilidades Mejoradas, ya que Aeolus ha pasado mucho tiempo con Victor en el mundo de los mortales, otorgándole 300 puntos de experiencia adicionales para gastar. Jose no ve ninguna Inferioridad especialmente apropiada para el personaje, por lo que decide terminar con la asignación de Cualidades. Sería posible hacer de Aeolus un grog en lugar de un compañero, ya que todas sus Virtudes, Defectos y Cualidades son Menores. Para una saga de poder medio, debería tener una Puntuación de Poder de 1 y solo 3 puntos para gastar en Cualidades, aunque podría escoger Inferioridades para compensar la diferencia."
+     ]
+    },
+    {
+     "h": "Toques Finales"
+    },
+    {
+     "p": "Los personajes mágicos se terminan igual que los personajes normales: asegúrate de que tiene al menos tres Rasgos de Personalidad y de que se describe cualquier Reputación que pueda tener. Si el personaje es inteligente, no es un grog y no tiene el Defecto Poca Determinación, o si el personaje tiene la Virtud Ferocidad, dale una Puntuación de Confianza de 1 y 3 Puntos de Confianza para empezar. Todos los personajes mágicos tienen un Rasgo de Personalidad especial, normalmente a +3, que describe su forma verdadera. Suele ser algo sencillo como “Cuervo”, “Persona” o “Árbol”, y se distingue del resto de Rasgos de Personalidad porque lleva un asterisco (*). Se denomina Rasgo Esencial (ver Rasgos Esenciales más adelante) y ayuda a garantizar que el personaje no va en contra de su naturaleza fundamental; el personaje no puede actuar en contra de este Rasgo y la magia no puede forzar al personaje a traicionarlo."
+    },
+    {
+     "p": "Calcula todas las puntuaciones de combate del personaje, incluido su Aguante y los intervalos de Heridas, y otórgale un equipo que pueda mantener y que creas que haya conseguido de forma razonable, teniendo siempre presente la fuerza del personaje y la carga. Por último, calcula la vis inherente al personaje, elige su tipo, su ubicación y la cantidad (suele ser igual a la Puntuación de Poder dividida entre 5, redondeando hacia arriba)."
+    }
+   ]
+  },
+  {
+   "id": "b-poderes",
+   "n": "Poderes Mágicos",
+   "pags": "45-46",
+   "bloques": [
+    {
+     "h": "Poderes Mágicos"
+    },
+    {
+     "p": "Hay cuatro Cualidades Mágicas que otorgan poderes mágicos a los personajes, estos poderes se diseñan como efectos Herméticos de cuatro tipos distintos. Cada Cualidad incluye un número de niveles de hechizos, un coste de Poder y una puntuación de Iniciativa, y todo ello varía en función del tipo de poder. Estos tipos de poder se resumen a continuación para ver sus diferencias más fácilmente. Ten en cuenta que todos los tipos, menos el Poder Menor y el Poder Personal, son Cualidades Mayores. También hay Virtudes equivalentes para personajes que no tienen una Puntuación de Poder (ver Virtudes Nuevas y Modificadas, más adelante)."
+    },
+    {
+     "p": "Como los hechizos Rituales, los Poderes Rituales son como poco de Nivel 20, y todos los poderes con efectos de Nivel 50 o más, se tienen que diseñar como Poderes Rituales. Los efectos que requieren de un hechizo Ritual (como aquellos que tienen Objetivo Límite o Duración Anual) también requieren de un Poder Ritual."
+    },
+    {
+     "p": "Los Poderes Mayores, Menores o Personales pueden ser constantes, activándose automáticamente al amanecer y al anochecer de forma perenne, siempre y cuando el personaje tenga una Puntuación de Poder y cuente con los Puntos de Poder necesarios para activarlos. El efecto se tiene que diseñar con duración Solar y su coste se ve incrementado una magnitud más por encima del coste final. Si el poder tiene un coste de Poder, se resta de la Reserva de Poder del personaje cada orto y ocaso, tanto si el personaje es consciente de ello como si no. Si el personaje no tiene suficientes Puntos de Poder, el poder se ve interrumpido temporalmente hasta la siguiente activación. Por otro lado, los personajes pueden gastar un Punto de Confianza para evitar la activación de un poder constante."
+    },
+    {
+     "tabla": {
+      "t": "Poderes Mágicos",
+      "cab": [
+       "Cualidad",
+       "Niveles de hechizos",
+       "Tipo de efecto",
+       "Coste de Poder",
+       "Iniciativa"
+      ],
+      "filas": [
+       [
+        "Poder Focalizado",
+        "25",
+        "Espontáneo",
+        "magnitud",
+        "Rap – magnitud"
+       ],
+       [
+        "Poder Menor",
+        "25",
+        "Formulaico",
+        "magnitud",
+        "Rap – (magnitud x 2)"
+       ],
+       [
+        "Poder Mayor",
+        "50",
+        "Formulaico",
+        "(magnitud /2)",
+        "Rap – (magnitud /2)"
+       ],
+       [
+        "Poder Ritual",
+        "25",
+        "Ritual",
+        "magnitud",
+        "Rap – (magnitud x 2)"
+       ],
+       [
+        "Poder Personal",
+        "25",
+        "Limitado",
+        "(magnitud /2)",
+        "Rap – (magnitud /2)"
+       ]
+      ]
+     }
+    },
+    {
+     "n": "Los 16 Poderes Mágicos Habituales (pp. 48-49) están en el asistente de criaturas y su texto, en la referencia de poderes de la creación de criaturas mágicas."
+    }
+   ]
+  },
+  {
+   "id": "b-cualidades",
+   "n": "Cualidades e Inferioridades",
+   "pags": "46-52",
+   "bloques": [
+    {
+     "h": "Cualidades e Inferioridades"
+    },
+    {
+     "p": "Al igual que todos los personajes tienen Virtudes y Defectos y las alianzas tienen Ventajas y Trabas, los seres mágicos diseñados como personajes tienen Cualidades e Inferioridades. Estas representan las transformaciones que han sufrido los personajes debido al reino de la Magia. Se clasifican como Mayores y Menores, al igual que las Virtudes y Defectos, aunque se diferencian de ellas en que solo las pueden coger los personajes que tienen Puntuaciones de Poder, y en que no tienen que estar compensadas durante la creación del personaje."
+    },
+    {
+     "p": "Los personajes empiezan con un número determinado de puntos de Cualidades que es igual a su Puntuación de Poder y, si bien es cierto que al elegir Inferioridades el jugador consigue más puntos, no es necesario elegir ninguna Inferioridad si no se quiere. Como las Virtudes y los Defectos, el jugador gasta un punto para las Cualidades Menores y tres puntos para las Mayores."
+    },
+    {
+     "p": "Las Cualidades e Inferioridades son importantes para los personajes con Puntuaciones de Poder, porque pueden ganar más fácilmente nuevas Cualidades e Inferioridades durante el juego que Virtudes y Defectos, y también pueden perderlas con el tiempo si se alejan del poder del reino (lo cierto es que para los personajes que no son asiduos o recurrentes en la saga, esta apreciación no es necesaria; las Cualidades e Inferioridades se pueden considerar Virtudes y Defectos Sobrenaturales cuando no haga falta equilibrar las estadísticas del personaje con otros personajes)."
+    },
+    {
+     "p": "La mayoría de las Cualidades e Inferioridades se pueden elegir más de una vez, aunque los personajes que vayan a tener un papel de grog en la saga no podrán coger Cualidades o Inferioridades Mayores, al igual que no podrán coger Virtudes ni Defectos Mayores."
+    },
+    {
+     "p": "El término Cualidades también se utiliza para designar las ventajas naturales que determinan las Características de los animales mundanos (ver ArM5, página 288). Los personajes mágicos no necesitan estas “Cualidades mundanas” y para evitar cualquier tipo de confusión no se deberían mostrar en la ficha del personaje. Sin embargo, son especialmente útiles para determinar las puntuaciones necesarias de un personaje que sea un animal mágico (ver el recuadro de más arriba de Guía para Personajes). Los personajes humanos con Poder Mágico pueden elegir Virtudes y Defectos Heroicos (ver Casas de Hermes: Castas, páginas 111 a 115) como Cualidades e Inferioridades Mágicas."
+    },
+    {
+     "c": "Las Cualidades e Inferioridades del libro"
+    },
+    {
+     "n": "El texto de cada Cualidad e Inferioridad (pp. 46-52) está en el asistente de creación de criaturas mágicas (Cualidades e Inferioridades) y, sus Virtudes y Defectos, en el compendio: #virtudes-defectos. Aquí van solo sus nombres y las reglas de Tamaño con sus tablas."
+    },
+    {
+     "f": "Cualidades Mágicas Mayores (3 puntos)"
+    },
+    {
+     "l": [
+      "Aire Apacible",
+      "Apariencia Natural",
+      "(Característica) Mejorada",
+      "Dotado",
+      "Gigantesco",
+      "Maestría de la Fatiga",
+      "Maestría de la Vis",
+      "Meditación Mágica",
+      "Poder Focalizado",
+      "Poder Mayor",
+      "Poder Ritual",
+      "Sin Fatiga",
+      "Virtud Mayor"
+     ]
+    },
+    {
+     "f": "Cualidades Mágicas Menores (1 punto)"
+    },
+    {
+     "l": [
+      "Aguante Mejorado",
+      "Ataque Mejorado",
+      "Confianza Mejorada",
+      "Daño Mejorado",
+      "Defensa Mejorada",
+      "El Don de la Palabra",
+      "Fatiga Mejorada",
+      "Habilidades Mejoradas",
+      "Iniciativa Mejorada",
+      "Poder Aumentado",
+      "Poder Menor",
+      "Poder Personal",
+      "Poderes Mejorados",
+      "Recuperación Mejorada",
+      "Resistencia a (Forma)",
+      "Virtud Menor"
+     ]
+    },
+    {
+     "f": "Inferioridades Mágicas Mayores (dan 3 puntos)"
+    },
+    {
+     "l": [
+      "Apariencia Monstruosa",
+      "(Característica) Reducida",
+      "Defecto Mayor",
+      "Minúsculo",
+      "Poder Temporal",
+      "Tendencia a la Aclimatación"
+     ]
+    },
+    {
+     "f": "Inferioridades Mágicas Menores (dan 1 punto)"
+    },
+    {
+     "l": [
+      "Aguante Reducido",
+      "Ataque Reducido",
+      "Daño Reducido",
+      "Defensa Reducida",
+      "Iniciativa Reducida",
+      "Defecto Menor",
+      "Fatiga Reducida",
+      "Gestos Limitados",
+      "Habilidades Mermadas",
+      "Habla Limitada",
+      "Movimiento Reducido",
+      "Poder Reducido",
+      "Poderes Mermados",
+      "Vulnerable a las Carencias"
+     ]
+    },
+    {
+     "c": "Gigantesco"
+    },
+    {
+     "p": "Gigantesco: El Tamaño del personaje se ve incrementado debido a la magia, esto hace que parezca superior a las criaturas mundanas. Además, el personaje es proporcionalmente más fuerte y más lento en sus reacciones. Consulta la siguiente tabla para determinar cómo ajustar el Tamaño, Fuerza y Rapidez del personaje. Ten en cuenta que esta Cualidad no cambia la forma relativa ni la edad aparente del personaje, por lo que un niño humano Gigantesco (Tamaño -2) tendrá el tamaño de un adulto muy alto (Tamaño +1), pero seguiría conservando las proporciones y rasgos de un niño."
+    },
+    {
+     "tabla": {
+      "t": "Gigantesco",
+      "cab": [
+       "Tamaño",
+       "Incremento al Tamaño",
+       "Bono a la Fuerza",
+       "Penalización a la Rapidez"
+      ],
+      "filas": [
+       [
+        "-11 o menos",
+        "+5",
+        "+10",
+        "-5"
+       ],
+       [
+        "-6 a -10",
+        "+4",
+        "+8",
+        "-4"
+       ],
+       [
+        "-2 a -5",
+        "+3",
+        "+6",
+        "-3"
+       ],
+       [
+        "+1 a -1",
+        "+2",
+        "+4",
+        "-2"
+       ],
+       [
+        "+2 o más",
+        "+1",
+        "+2",
+        "-1"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Si el personaje tiene otras Virtudes, Defectos, Cualidades o Inferioridades que modifiquen su Tamaño, aplícalas en el siguiente orden: primero los Defectos, luego las Inferioridades, a continuación las Virtudes y por último las Cualidades. Ten en cuenta que lo primero que tienes que hacer es determinar las Características para poder aplicar correctamente sus modificadores."
+    },
+    {
+     "p": "Por ejemplo, un personaje con un Tamaño base de 0, con Fue 0, Rap 0, Características Mejoradas, Pequeño y Gigantesco, aplicaría en primer lugar los puntos de la Virtud Características Mejoradas para aumentar su Fue a +2; luego tendría en cuenta el Defecto Pequeño, que reduciría su Tamaño a -1; y por último, consideraría la Cualidad de Gigantesco para incrementar en +2 su Tamaño, en +4 su Fue y disminuir su Rap en -2, para unas estadísticas finales de Tamaño +1, Fue +6 y Rap -2."
+    },
+    {
+     "p": "Esta Cualidad se puede escoger más de una vez. Si es así, aplica los efectos de uno en uno y utiliza como Tamaño base aquel previamente aumentado por esta Cualidad. Es decir, un personaje de Tamaño base 0 que elige Gigantesco dos veces, incrementará en +2 su Tamaño la primera vez y después, como ya tiene Tamaño +2, lo incrementará en +1, consiguiendo un Tamaño final de +3."
+    },
+    {
+     "c": "Minúsculo"
+    },
+    {
+     "p": "Minúsculo: El tamaño del personaje se ha visto reducido mágicamente, por lo que es más pequeño, más difícil de atrapar y mucho más débil que el resto de los de su especie. Por lo demás es exactamente igual, pero a pequeña escala. Esto reduce el Tamaño y la Fuerza del personaje, e incrementa su Rapidez, tal y como se muestra en la siguiente tabla."
+    },
+    {
+     "tabla": {
+      "t": "Minúsculo",
+      "cab": [
+       "Tamaño",
+       "Reducción al Tamaño",
+       "Penalización a la Fuerza",
+       "Bono a la Rapidez"
+      ],
+      "filas": [
+       [
+        "-10 o menos",
+        "-5",
+        "-10",
+        "+5"
+       ],
+       [
+        "-5 a -9",
+        "-4",
+        "-8",
+        "+4"
+       ],
+       [
+        "-1 a -4",
+        "-3",
+        "-6",
+        "+3"
+       ],
+       [
+        "+2 a 0",
+        "-2",
+        "-4",
+        "+2"
+       ],
+       [
+        "+3 o más",
+        "-1",
+        "-2",
+        "+1"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Si el personaje tiene otras Virtudes o Defectos que modifiquen su Tamaño, u otras Cualidades o Inferioridades que tengan un efecto parecido, lo primero que tienes que hacer es determinar las Características y después aplicar los cambios al Tamaño en el siguiente orden: primero los Defectos, luego las Inferioridades, a continuación las Virtudes y por último las Cualidades."
+    },
+    {
+     "p": "Por ejemplo, un personaje con un Tamaño base de 0, con Fue 0, Características Mejoradas, Grande y Minúsculo, aplicaría en primer lugar los puntos de la Virtud Características Mejoradas para aumentar su Fue a +2; luego tendría en cuenta la Inferioridad Minúsculo, que reduciría su Tamaño a -2 y su Fue a -2; por último, consideraría la Virtud Grande para unas estadísticas finales de Tamaño -1 y Fue -2."
+    },
+    {
+     "p": "Esta Inferioridad se puede escoger más de una vez."
+    },
+    {
+     "p": "Si es así, aplica los efectos de uno en uno y utiliza como Tamaño base aquel previamente reducido por esta Inferioridad. Es decir, un personaje de Tamaño base 0 que elige Minúsculo dos veces, reducirá su Tamaño a -2 la primera vez, y después, como ya tiene Tamaño -2, lo reducirá en -3, consiguiendo un Tamaño final de -5."
+    },
+    {
+     "c": "Temperaturas Ambientales"
+    },
+    {
+     "n": "Recuadro de los Defectos Sensibilidad al Frío y Sensibilidad al Calor (p. 63): la escala va del calor al frío. Las descripciones se colocan en el orden del recuadro del libro."
+    },
+    {
+     "tabla": {
+      "t": "Temperaturas Ambientales",
+      "cab": [
+       "Paso",
+       "Nombre",
+       "Descripción"
+      ],
+      "filas": [
+       [
+        "1",
+        "Calor antinatural.",
+        "Tan caliente como estar al lado de un fuego abrasador o junto a lava o hierro fundido."
+       ],
+       [
+        "2",
+        "Calor de un mediodía en el trópico.",
+        ""
+       ],
+       [
+        "3",
+        "",
+        "Tan cálido como un precioso día estival en el sur de Europa."
+       ],
+       [
+        "4",
+        "Confortable.",
+        "Confortable para un residente habitual de los Tribunales de Normandía, Rin, Stonehenge e Hibernia."
+       ],
+       [
+        "5",
+        "",
+        "Tan frío como un gélido día de invierno en el oeste de Europa."
+       ],
+       [
+        "6",
+        "Invierno ártico.",
+        ""
+       ],
+       [
+        "7",
+        "Frío antinatural.",
+        ""
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "b-habilidades",
+   "n": "Habilidades nuevas",
+   "pags": "63-65",
+   "bloques": [
+    {
+     "h": "Habilidades nuevas y modificadas"
+    },
+    {
+     "c": "Manejo de animales"
+    },
+    {
+     "p": "Además de ser capaz de adiestrar y cuidar animales (tal y como se describe en ArM5, página 107), puedes aplicar los mismos principios cuando trates con otros seres que tengan Astucia en lugar de Inteligencia. Por ejemplo, con esta Habilidad puedes manejar y adiestrar elementales, árboles animados o espíritus animales. Especialidades: seres mágicos asociados con una Forma en particular, un tipo de ser mágico (espíritus mágicos, inánimes mágicos), un tipo específico de manejo (adiestrar Habilidades, inspirar lealtad). (General)"
+    },
+    {
+     "c": "Meditación mágica*"
+    },
+    {
+     "p": "Esta Habilidad solo la pueden tener personajes con una Puntuación de Poder Mágico."
+    },
+    {
+     "p": "Concentrándose, el personaje entra en un estado de trance en el que puede absorber magia de su entorno a un ritmo elevado. Esto tiene dos efectos."
+    },
+    {
+     "l": [
+      "Mientras está concentrado, el personaje recupera 1 Punto de Poder por cada nivel del aura Mágica en el transcurso de unos diez minutos. De esta forma, cuando un personaje con esta Habilidad se concentra en un aura Mágica de nivel 5, recupera 30 Puntos de Poder cada hora.",
+      "Concentrándose en un aura Mágica, el personaje puede evitar la Aclimatación, ralentizándola a la mitad de su avance normal. Por ejemplo, un personaje con Poder 30 podría prevenir la Aclimatación como si tuviera una Puntuación de Poder de 15."
+     ]
+    },
+    {
+     "p": "Mientras está concentrado, parece que el personaje duerme. Durante este trance, los seres mágicos con formas inertes pueden pasar por objetos completamente inanimados para los que no los conozcan. Si se le interrumpe, el personaje debe tirar en la tabla de Concentración (ArM5, página 133), pero utilizando esta Habilidad en lugar de Concentración. Si falla, desperdicia todo el esfuerzo dedicado durante ese tiempo."
+    },
+    {
+     "p": "Especialidades: recuperar Puntos de Poder, prevenir la Aclimatación, mantener la concentración. (Sobrenatural)"
+    },
+    {
+     "c": "Resistencia a (Forma)*"
+    },
+    {
+     "p": "Esta Habilidad solo la pueden tener personajes con una Puntuación de Poder Mágico."
+    },
+    {
+     "p": "Mediante la exposición a una Forma mágica en particular, el personaje ha desarrollado una resistencia natural a aquello asociado con dicha Forma, de la misma manera que los magi se vuelven más resistentes con el estudio de las Formas Herméticas. Puedes sumar la puntuación del personaje en esta Habilidad como un bono a la hora de resistir daño de las fuentes derivadas de esta Forma (tal y como se describe en los ejemplos de las páginas 127- 128 de ArM5). Por ejemplo, puedes sumar tu puntuación en Resistencia a Vim a tus totales de Aguante contra el daño infligido por tus poderes mágicos."
+    },
+    {
+     "p": "Como el bono por Forma de los magi, esto también aumenta la Resistencia Mágica del personaje contra los hechizos de dicha Forma, aunque solo es compatible con el Poder Mágico; no se suma a la Parma Magica."
+    },
+    {
+     "p": "Especialidades: una única fuente de daño infligido por esta Forma. (Sobrenatural)"
+    },
+    {
+     "caja": "Habilidades Sociales y Seres Mágicos",
+     "p": [
+      "Cuando una persona se convierte en un ser mágico, deja de ser humano, por lo que algunas de sus Habilidades sociales dejan de ser de utilidad para describir su comportamiento o motivaciones. Se aplica el mismo principio para las capacidades sociales relacionadas con el adiestramiento de animales y demás seres sin inteligencia, ya que cuando se produce esta transformación lo normal es que también se vuelvan inteligentes (ver Sección 5: Animales Mágicos, Entrenar Criaturas).",
+      "A continuación se muestra cómo se pueden utilizar las siguientes Habilidades con los seres mágicos.",
+      "Conocimiento Mágico: Se puede utilizar como Don de Gentes cuando se intentan comprender las motivaciones y personalidades de los seres mágicos.",
+      "Don de Gentes: Aunque esta Habilidad solo se puede utilizar para comprender a los seres humanos, también puede dar algunas ideas acerca de las motivaciones de los seres de apariencia humana o de los personajes mágicos que fueron humanos con anterioridad.",
+      "Embaucar: Se puede utilizar con cualquier ser inteligente.",
+      "Empatía Animal: Esta Habilidad Sobrenatural permite la comunicación con cualquier animal, mágico o mundano, pero no afecta a otros tipos de seres. Aparte de eso, no proporciona ninguna comprensión especial acerca de la mente del animal.",
+      "Encanto: Se puede utilizar con cualquier ser inteligente.",
+      "Enseñanza: Se puede utilizar con cualquier ser inteligente.",
+      "Etiqueta: Se puede utilizar con cualquier ser inteligente.",
+      "Intriga: Se puede utilizar con cualquier ser inteligente.",
+      "(Lenguaje): Todos los seres inteligentes pueden aprender a hablar cualquier idioma; sin una lengua común deben intentar comunicarse por otros medios.",
+      "Liderazgo: Se puede utilizar con cualquier ser inteligente.",
+      "Manejo de Animales: Esta Habilidad es útil para saber cómo cuidar de un ser con forma animal, pero no para llevar a cabo interacciones sociales con animales inteligentes. Para prever cómo va a reaccionar o comportarse un animal, utiliza Conocimiento Mágico. Como se explicó más arriba, esta Habilidad también se puede utilizar para manejar a otros seres sin inteligencia.",
+      "Regatear: Se puede utilizar con cualquier ser inteligente.",
+      "Socializar: Se puede utilizar con cualquier ser inteligente.",
+      "Por último, tal y como se indica en ArM5 (página 165), las criaturas mágicas vinculadas como familiares a los magi Herméticos aprenden de la misma forma que los humanos y conservan estas Habilidades aunque el vínculo se rompa."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-avance",
+   "n": "Avance y Transformación",
+   "pags": "64-66",
+   "bloques": [
+    {
+     "h": "Avance"
+    },
+    {
+     "p": "Para los personajes mágicos, el avance es el proceso místico que les hace ser más mágicos. Representa el esfuerzo por alcanzar la encarnación plena del concepto que define al personaje, mejorando y concentrando su naturaleza esencial. De esta manera, el personaje puede llegar a más: siendo más poderoso, más sabio, más importante o más misterioso. El proceso por el cuál puede llegar a conseguirlo se denomina Transformación. Los personajes mágicos también necesitan magia para sobrevivir, pues tienen que alimentar una parte de ellos que se sustenta de magia. Si pasan mucho tiempo sin sofocar esta sed mágica, pierden algunas de sus Cualidades mágicas. El proceso de la pérdida de magia a lo largo del tiempo se denomina Aclimatación."
+    },
+    {
+     "p": "Al ser enteramente parte del reino de la Magia, estos personajes no se preocupan de las cosas mundanas. Viven encerrados en un estado de perfección y con el tiempo dejan de crecer o cambiar. Por esta razón los personajes mágicos no avanzan como el resto de personajes; no ganan puntos de experiencia cada estación ni mejoran sus conocimientos y habilidades practicando o investigando. Al convertirse en un ser mágico, cesa todo el posible aprendizaje no mágico y el personaje se convierte en aquello que representa a un nivel fundamental: perpetuo, eterno e inmortal, como un recuerdo o un ideal."
+    },
+    {
+     "p": "Esto no quiere decir que un personaje mágico no pueda avanzar. En realidad sí que puede, pero es mucho más difícil. Los personajes mágicos pueden acumular y gastar puntos de experiencia al igual que los personajes humanos normales, salvo por una importante limitación: la Puntuación de Poder del personaje siempre se resta a su Total de Avance. Por ejemplo, un personaje con un Poder Mágico de 10 que gana 15 puntos de experiencia, tiene que restar a dicha cantidad los 10 puntos de su Poder, por lo que solo le quedan 5 puntos para gastar. Para la mayoría de los personajes mágicos, esta penalización es lo suficientemente significativa como para que nunca puedan llegar a mejorar sus puntuaciones por encima de los valores iniciales obtenidos en la creación del personaje, y no es raro que seres poderosos con Puntuaciones de Poder de 20 o más vivan durante cientos de años sin cambiar prácticamente nada de forma significativa."
+    },
+    {
+     "p": "Sin embargo, el personaje puede eludir esta limitación de forma relativamente sencilla. Si el personaje consume un peón de vis mágica de cualquier tipo, puede reducir en 2 la penalización impuesta a su Total de Avance. Por ejemplo, si el personaje del ejemplo anterior consumiera 5 peones de vis, podría asignar los 15 puntos de experiencia de su Total de Avance. Si este mismo personaje consumiera 4 peones, tendría 13 puntos para gastar (ten en cuenta que esta vis reduce la penalización, en ningún caso aumenta el Total de Avance)."
+    },
+    {
+     "p": "Los personajes con la Cualidad Dotado pueden aprender Habilidades Sobrenaturales como los que tienen El Don, pero además de restar su Puntuación de Poder, tienen que restar la suma de las puntuaciones que tengan en el resto de Habilidades Sobrenaturales. Pueden gastar vis de la forma normal para compensar esta penalización, aunque el número de peones que pueden utilizar por estación tiene que ser igual o menor que su Puntuación de Poder. Los personajes mágicos Dotados también se pueden iniciar en nuevas Virtudes y Defectos a través de un Culto Mistérico, de forma idéntica a como lo hacen los magi."
+    },
+    {
+     "h": "Transformación"
+    },
+    {
+     "p": "Este es el término que se utiliza para definir el logro de mejoras permanentes en la forma de un personaje mágico, haciéndolo más mágico sin llegar a alterar su esencia. Por esta razón, estas mejoras no pueden ir en contra de la naturaleza esencial del personaje; un perro mágico tiene que seguir siendo un perro mágico, aunque se vuelva aún más mágico ganando el poder de volar, de exhalar fuego o la capacidad de transformarse en humano. Cada vez que un personaje experimenta el proceso de transformación, el grupo de juego debe estar de acuerdo en que el cambio no entra en conflicto, a un nivel fundamental, con su forma verdadera, de lo contrario la transformación no puede producirse de esa manera."
+    },
+    {
+     "p": "El mecanismo básico para la transformación utiliza los puntos de experiencia. Los personajes mágicos pueden ganar nuevas Cualidades e Inferioridades dedicando experiencia para su estudio. Estos puntos de experiencia se pueden ganar mediante práctica, aventuras o a través de un profesor que tenga la Cualidad deseada (practicar una Cualidad que ya se posee con la intención de mejorarla genera un Total de Avance de 5). No obstante, tienes que restarle al total de avance la Puntuación de Poder del personaje, tal y como se ha explicado antes, aunque el personaje puede compensar esta penalización consumiendo vis, como viene siendo habitual. El número de puntos de experiencia necesarios para cada tipo de Cualidad se muestra a continuación."
+    },
+    {
+     "tabla": {
+      "t": "Puntos de experiencia necesarios para cada tipo de Cualidad",
+      "cab": [
+       "Puntos de experiencia",
+       "Resultado"
+      ],
+      "filas": [
+       [
+        "0",
+        "Transforma una Virtud en una Cualidad Mágica del mismo tipo (Mayor o menor), un Defecto en una Inferioridad Mágica del mismo tipo, una Cualidad Mágica en otra Cualidad distinta del mismo tipo, o una Inferioridad Mágica en otra Inferioridad del mismo tipo."
+       ],
+       [
+        "5",
+        "Gana una Cualidad Mágica Menor y una Inferioridad Mágica Menor."
+       ],
+       [
+        "10",
+        "Gana una Cualidad Mágica Menor."
+       ],
+       [
+        "15",
+        "Gana una Cualidad Mágica Mayor y una Inferioridad Mágica Mayor."
+       ],
+       [
+        "20",
+        "Transforma una Cualidad Mágica Menor en una Cualidad Mágica Mayor, una Inferioridad Mágica Menor en una Cualidad Mágica Menor, o una Inferioridad Mágica Mayor en una Inferioridad Mágica Menor."
+       ],
+       [
+        "25",
+        "Gana una Cualidad Mágica Mayor y una Inferioridad Mágica Menor."
+       ],
+       [
+        "30",
+        "Gana una Cualidad Mágica Mayor."
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Los personajes mágicos también pueden consumir vis como fuente de estudio de transformación, y pueden gastar los puntos de experiencia para ganar nuevas Cualidades e Inferioridades, sin restar sus Puntuaciones de Poder de sus Totales de Avance. El personaje tiene que utilizar un número de peones de cualquier tipo de vis igual a su Puntuación de Poder. Después, tiene que tirar un dado de estrés y sumar el bono del aura en la que está estudiando. El resultado final es el número de puntos de experiencia que gana. Si sacas un 0, tienes que tirar un dado de pifia por cada 5 peones de vis que haya consumido el personaje y cada pifia le otorga al personaje una Inferioridad Menor, o una Inferioridad Mayor por cada tres pifias."
+    },
+    {
+     "caja": "Cualidades Mágicas y Guiones de Iniciación",
+     "p": [
+      "Se pueden enseñar Cualidades Mágicas nuevas a otros seres mágicos si se escribe un libro sobre ellas. Sin embargo, es raro que esto llegue a suceder, ya que son pocos los personajes mágicos que saben leer y escribir. Estos libros podrían asemejarse a un Guion de Iniciación para un Culto Mistérico esotérico en particular; si el grupo quiere, podrían ser adaptados por un Mistagogo para la iniciación de una Virtud apropiada. Los libros acerca de otras materias místicas (como Conocimiento Mágico o Conocimiento de Organización de un Culto Mistérico), que recopilan Guiones de Iniciación, también se pueden considerar fuentes de estudio de transformación si son particularmente aplicables a la Cualidad Mágica en cuestión, de nuevo, con la aprobación de tu grupo de juego."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b-aclimatacion",
+   "n": "Aclimatación",
+   "pags": "65-67",
+   "bloques": [
+    {
+     "h": "Aclimatación"
+    },
+    {
+     "p": "Los personajes mágicos se nutren del poder de la Magia y dependen de ella para sobrevivir. Con el tiempo, los personajes mágicos que no mantienen una conexión con el reino de la Magia van perdiendo poco a poco su poder mágico. Este proceso se denomina Aclimatación: el personaje se vuelve menos mágico, se va acondicionando al reino mundano y se va distanciando del Reino Mágico."
+    },
+    {
+     "p": "La Aclimatación funciona de la siguiente manera: al final de cada año, cuando el resto de personajes tienen que hacer las tiradas de Envejecimiento, los personajes mágicos pueden perder una Cualidad Mágica o reducir su Puntuación de Poder en 1; el jugador del personaje puede elegir qué perder, eso sí, la pérdida es permanente. Si el personaje no puede perder ninguna de estas dos cosas, deja de ser un personaje mágico y pierde la Virtud que le hacía serlo, convirtiéndose en un ser mundano en consonancia con su forma verdadera."
+    },
+    {
+     "p": "Hay tres maneras de proteger de este efecto a los personajes mágicos y todos ellos deberían asegurarse de cumplir con al menos una de ellas cada año. Estas son: vivir en un aura Mágica poderosa; afectar o ser afectado por otros con magia; consumir la suficiente cantidad de vis mágica."
+    },
+    {
+     "p": "El método a elegir para evitar la Aclimatación depende sobre todo de la Puntuación de Poder del personaje mágico y también de su personalidad. Los personajes mágicos con un Poder bajo suelen depender del aura Mágica donde viven. Los personajes mágicos inteligentes con Puntuaciones de Poder bajas suelen buscar un refugio o un maestro con el que puedan atarse. Los personajes mágicos más poderosos podrían buscar personas y cosas alineadas con la Magia a las que poder proteger o cazar de forma selectiva durante todo el año, o bien retirarse al Reino Mágico y así no tener que preocuparse en absoluto de la Aclimatación. Cualquier tipo de personaje mágico sin inteligencia suele verse impulsado a buscar vis y a consumirla, asegurándose de esa forma tanto evitar la Aclimatación como hacerse más mágico con el tiempo."
+    },
+    {
+     "c": "Auras"
+    },
+    {
+     "p": "Si un personaje mágico vive en un aura Mágica o tiene una Puntuación de Poder baja y pasa mucho tiempo allí, puede evitar la Aclimatación. La fuerza del aura requerida depende del Poder del personaje (redondeando hacia arriba), tal y como se muestra en la siguiente tabla:"
+    },
+    {
+     "tabla": {
+      "t": "Fuerza mínima del aura para evitar la Aclimatación",
+      "cab": [
+       "Puntuación de Poder",
+       "Siempre dentro",
+       "La mitad del tiempo",
+       "Visitas frecuentes"
+      ],
+      "filas": [
+       [
+        "0",
+        "1",
+        "5",
+        "8"
+       ],
+       [
+        "1-5",
+        "1",
+        "6",
+        "9"
+       ],
+       [
+        "6-10",
+        "2",
+        "7",
+        "10"
+       ],
+       [
+        "11-15",
+        "3",
+        "8",
+        "-"
+       ],
+       [
+        "16-20",
+        "4",
+        "9",
+        "-"
+       ],
+       [
+        "21-25",
+        "5",
+        "10",
+        "-"
+       ],
+       [
+        "26-30",
+        "6",
+        "-",
+        "-"
+       ],
+       [
+        "31-35",
+        "7",
+        "-",
+        "-"
+       ],
+       [
+        "36-40",
+        "8",
+        "-",
+        "-"
+       ],
+       [
+        "41-45",
+        "9",
+        "-",
+        "-"
+       ],
+       [
+        "46-50",
+        "10",
+        "-",
+        "-"
+       ],
+       [
+        "51+",
+        "-",
+        "-",
+        "-"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Para poder considerarse “siempre dentro” de un aura, el personaje tiene que pasar casi todo el tiempo en ella, aunque se le pueden permitir incursiones ocasionales fuera de la misma. Sin embargo, si se está ausente más de 40 días, el aura no prevendrá la Aclimatación ese año. Del mismo modo, para que pueda considerarse “la mitad del tiempo” dentro del aura, el personaje debería como mínimo residir dentro del aura, quizás yendo allí cuando el resto de personajes se va a dormir, o en su defecto pasando dos estaciones al año en su interior. Las “visitas frecuentes” ocupan una cuarta parte de la vida del personaje, o toda una estación en su interior al año."
+    },
+    {
+     "p": "Tal y como se muestra en la tabla, los personajes mágicos con una Puntuación de Poder de más de 50 no pueden evitar la Aclimatación viviendo en un aura Mágica. Los personajes mágicos más poderosos y solitarios suelen vivir en el Vacío Crepuscular (esa parte del Reino Mágico donde nunca sufren Aclimatación), manifestándose en el reino mundano solo de forma ocasional."
+    },
+    {
+     "p": "Para los personajes que visitan el Reino Mágico pero que no permanecen allí todo el año, se considera un aura de 10 y se divide la Puntuación de Poder del personaje entre dos. Por ejemplo, un personaje con Poder 20 podría evitar la Aclimatación pasando una estación al año en el Reino Mágico."
+    },
+    {
+     "c": "Efectos"
+    },
+    {
+     "p": "Los personajes mágicos también pueden protegerse contra la Aclimatación siendo objetivos de efectos Mágicos poderosos que no hayan sido creados por criaturas con Poder, o utilizando sus propios poderes para afectar periódicamente a individuos alineados con el reino Mágico que no tengan una Puntuación de Poder. Esto crea un vínculo sobrenatural entre los dos que sustenta al personaje mágico a lo largo de su duración."
+    },
+    {
+     "p": "Quizás lo que mejor ejemplifique esto sea el vínculo creado entre el magus y su familiar, en el que el familiar se va vinculando mágicamente al magus a través de unos lazos mágicos que le ayudan a resistir la Aclimatación; esto explica el por qué muchas criaturas mágicas inteligentes están dispuestas a someterse a estas ataduras, ya que con ellas nunca volverán a sufrir de Aclimatación. Otro ejemplo sería la adopción del papel de custodio por algunos seres mágicos, ya que utilizando sus poderes para proteger y aconsejar a los que están a su cargo a lo largo de los años aseguran su propia supervivencia."
+    },
+    {
+     "p": "La tabla de abajo muestra el número de estaciones al año que el personaje debe afectar a su homólogo con sus poderes (en base a su Puntuación de Poder), o debe ser afectado por la magia de su homólogo (en base al nivel del efecto), para poder evitar la Aclimatación. La primera columna muestra cuántas estaciones de efectos constantes se necesitan; mientras que la segunda muestra las estaciones necesarias para efectos aplicados con regularidad (aproximadamente una vez al día); la última muestra las estaciones para efectos que se aplican solo de vez en cuando (aproximadamente una vez a la semana). Por ejemplo, un personaje mágico con Poder 15 necesitaría afectar constantemente a un personaje mundano durante tres estaciones al año y un efecto de nivel 30 lanzado por un personaje sin una Puntuación de Poder protegería a un personaje mágico si funcionara constantemente durante dos de cada cuatro estaciones."
+    },
+    {
+     "tabla": {
+      "t": "Estaciones al año",
+      "cab": [
+       "Nivel del efecto o puntuación de poder",
+       "Efecto constante",
+       "Efecto habitual",
+       "Efecto ocasional"
+      ],
+      "filas": [
+       [
+        "0",
+        "-",
+        "-",
+        "-"
+       ],
+       [
+        "1-10",
+        "4",
+        "-",
+        "-"
+       ],
+       [
+        "11-20",
+        "3",
+        "-",
+        "-"
+       ],
+       [
+        "21-30",
+        "2",
+        "4",
+        "-"
+       ],
+       [
+        "31-40",
+        "1",
+        "2",
+        "4"
+       ],
+       [
+        "41-50",
+        "1",
+        "1",
+        "2"
+       ],
+       [
+        "51+",
+        "1",
+        "1",
+        "1"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Al final de cada año, el narrador debe determinar si el personaje mágico afectó a su compañero o fue afectado por él lo suficiente como para evitar la Aclimatación (los personajes mágicos que estén relacionados de alguna forma con una alianza deberían ser capaces de cumplir con este requisito)."
+    },
+    {
+     "c": "Vis"
+    },
+    {
+     "p": "Los personajes mágicos pueden consumir vis para asegurarse de no sufrir Aclimatación. Siempre que un personaje consuma un número de peones de vis de cualquier tipo igual a su Puntuación de Poder Mágico entre dos (redondeando hacia arriba), estará a salvo. Por ejemplo, un personaje con Poder Mágico 15 necesitaría consumir 8 peones de vis al año. Así es como sobreviven en la naturaleza muchas criaturas mágicas, cazando vis y alimentándose de ella. Con preparación, los personajes mágicos que tienen acceso a grandes cantidades de vis pueden sobrevivir durante mucho tiempo lejos de la Magia."
+    },
+    {
+     "p": "Cuando un personaje mágico evita la Aclimatación consumiendo vis, el jugador tiene que hacer una tirada en la tabla de Consumo de Vis. Esto determina cómo le puede afectar al personaje esta exposición a la vis con el tiempo, ya que subsistir con vis puede tener interesantes efectos secundarios y siempre conlleva riesgos sobrenaturales de algún tipo."
+    },
+    {
+     "c": "Consumo de Vis"
+    },
+    {
+     "p": "Cuando un personaje mágico evita la Aclimatación consumiendo vis, tira un dado de estrés y consulta la siguiente tabla. El número de dados de pifia es igual al número de peones de vis consumidos."
+    },
+    {
+     "tabla": {
+      "t": "Consumo de Vis",
+      "cab": [
+       "Tirada",
+       "Resultado"
+      ],
+      "filas": [
+       [
+        "0",
+        "Tira para ver si pifias, por lo demás, no hay efectos secundarios"
+       ],
+       [
+        "2-4",
+        "Sin efecto"
+       ],
+       [
+        "5-6",
+        "Efecto secundario (negativo)"
+       ],
+       [
+        "7-8",
+        "Efecto secundario (positivo)"
+       ],
+       [
+        "9",
+        "Especial o relato"
+       ],
+       [
+        "10+",
+        "Transformación"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Pifia: El personaje gana una Inferioridad Menor por cada pifia, o una Inferioridad Mayor por cada tres pifias, aunque también pueden suceder otros efectos negativos que resulten apropiados dadas las circunstancias, como heridas, pérdida de Fatiga o el fracaso de un proyecto dado."
+    },
+    {
+     "p": "Efecto Secundario: El personaje (o algo muy cerca de él) se ve afectado por un efecto mágico secundario, positivo o negativo, que resulte apropiado dadas las circunstancias y de acuerdo al tipo de vis consumida. Por ejemplo, el personaje podría generar espontáneamente un efecto mágico, ganar o perder de forma temporal Puntos de Poder o quizás aumentar o disminuir un Rasgo Esencial adecuado (ver Rasgos Esenciales más adelante)."
+    },
+    {
+     "p": "Especial o Relato: Esto suele ser algo que involucra a todo el grupo de juego, o que ocurre sin que el personaje sea consciente de ello. También puede ser un efecto que contribuya a la historia o que no se haya contemplado antes. Por ejemplo, el personaje podría quedarse embarazado, experimentar una visión del pasado o del futuro, o quizás podría llamar la atención de un ser mágico mucho más poderoso."
+    },
+    {
+     "p": "Transformación: El personaje mejora mediante una transformación mágica y consigue un número de puntos de experiencia igual al resultado de la tirada. Estos puntos los puede gastar en nuevas Cualidades (ver el apartado Transformación, más arriba) o en nuevas Habilidades que resulten apropiadas. El personaje no tiene que restar su Puntuación de Poder de su Total de Avance a menos que el personaje tenga la Cualidad Dotado y quiera aprender una nueva Habilidad Sobrenatural."
+    }
+   ]
+  },
+  {
+   "id": "b-rasgos",
+   "n": "Rasgos Esenciales",
+   "pags": "67",
+   "bloques": [
+    {
+     "h": "Rasgos Esenciales"
+    },
+    {
+     "p": "Parte del poder del reino Mágico está consagrado a la búsqueda de ideales inmutables, a elevar las cosas por encima de lo que son en su esencia más fundamental y, debido a esto, los personajes con una Puntuación de Poder Mágico no pueden desarrollar fácilmente nuevos Rasgos de Personalidad, ni aumentar o disminuir los que ya tienen. Sus Rasgos de Personalidad se convierten en Esenciales, lo que significa que son una parte inmutable de la naturaleza del personaje. Sin embargo, estos Rasgos Esenciales también definen el comportamiento de los personajes mágicos, así que se convierten en una especie de protección mágica; los efectos mágicos que obligarían a un personaje a actuar en contra de sus Rasgos Esenciales siempre fallan de forma misteriosa."
+    },
+    {
+     "p": "Muchos Rasgos Esenciales describen una especialidad de una de las Características del personaje (estos se denominan Rasgos de Carácter, para distinguirlos de los Rasgos de Personalidad, aunque se pueden escribir junto con los Rasgos de Personalidad en la ficha de personaje). Por ejemplo, un personaje podría ser de Paso seguro (Destreza) +2, o especialmente Tímido (Presencia) +3. Estos Rasgos Esenciales modifican las Características apropiadas en aquellas circunstancias en las que se puede aplicar su especialidad y lo hacen del siguiente modo: si la Característica es positiva y el Rasgo es beneficioso, utiliza la mayor puntuación de las dos; si la Característica es negativa y el Rasgo es perjudicial, utiliza la menor puntuación de las dos; para el resto de casos, suma el Rasgo a la Característica."
+    },
+    {
+     "p": "Los personajes suelen desarrollar Rasgos Esenciales tras regresar del Reino Mágico, de la misma forma que los magi ganan Cicatrices del Crepúsculo (para los magi las Cicatrices del Crepúsculo son básicamente Rasgos Esenciales). También se pueden obtener a partir de Virtudes y Defectos (ver Virtud y Defecto Esencial, más arriba) y todos los Defectos de Personalidad también vienen con su correspondiente Rasgo Esencial. Para distinguir fácilmente los Rasgos de Personalidad de los Rasgos Esenciales, lo mejor es que los marques con un asterisco en la ficha de personaje."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1488 @@
+{
+ "fuente": "«Reinos de Poder: La Magia» (Holocubierta Ediciones; © Trident, Inc. d/b/a Atlas Games)",
+ "sec": [
+  {
+   "id": "d-bestias",
+   "n": "Bestias de Virtud",
+   "pags": "69-81",
+   "bloques": [
+    {
+     "n": "Las estadísticas y los poderes de cada bestia están en su ficha del Bestiario (reino mágico); aquí va el texto del libro."
+    },
+    {
+     "h": "Bestias de Virtud"
+    },
+    {
+     "p": "Las Bestias de Virtud son muy buscadas por los magi Herméticos, ya que son muy adecuadas como familiares. Sin embargo, son raras: en los hábitats que tienen un tamaño razonable (como un bosque, un lago, etc.) puede que solamente haya una Bestia de Virtud. Además, no se distinguen a simple vista de sus homólogos mundanos, por lo que para diferenciarlos hay que utilizar magia; aunque sean las criaturas más perfectas de su especie, no siempre resulta evidente. Las Bestias de Virtud personifican todos los rasgos de su especie, a menudo hasta un grado sobrenatural. Las cualidades míticas atribuidas a los animales en el Physiologus y en los Bestiarios son las que poseen en realidad las Bestias de Virtud y no sus homólogos mundanos, y solo tienen poderes relacionados con la perfección de sus propiedades míticas. Aunque existen bestias mágicas con otros poderes, se trata de Bestias Transformadas (ver más abajo), no de Bestias de Virtud."
+    },
+    {
+     "p": "Ningún experimento Hermético destinado a crear Bestias de Virtud ha tenido éxito; si las criaturas lograban sobrevivir al proceso de experimentación y a la Informidad, en todos los casos se obtenía siempre el mismo resultado: Bestias Transformadas. Muchos magi comparan a las Bestias de Virtud con los humanos con El Don y entonces en su arrogancia se consideran el epítome de la especie humana."
+    },
+    {
+     "n": "III N. del. T.: Este manuscrito griego (escrito por un autor anónimo en un momento indeterminado entre los s.I – IV dC), contiene la descripción de animales, pájaros y criaturas fantásticas. A cada descripción se le suma una anécdota, de la que se extraen las cualidades morales y simbólicas del animal, y a veces va acompañada de un dibujo. Se tradujo al latín en el 700 aproximadamente y fue el predecesor de los bestiarios."
+    },
+    {
+     "p": "El cadáver de una Bestia de Virtud suele contener 1 peón de vis por cada 5 puntos (o fracción) de Poder que tuviera; muchas veces, la parte del cuerpo que contiene esta vis puede ser transformada en un Objeto de Virtud por un brujo (ver Sección 8: Inánimes Mágicos)."
+    },
+    {
+     "h": "Diseñar Bestias de Virtud"
+    },
+    {
+     "p": "Las Bestias de Virtud se han de diseñar de acuerdo a las reglas de la Sección 4: Personajes Mágicos. Los siguientes apartados proporcionan las guías necesarias para poder utilizar estas reglas a la hora de crear Bestias de Virtud. Los aspectos principales que hacen de un animal mágico una Bestia de Virtud son las siguientes Virtudes y Defectos Heredados, así como la ausencia de Defectos que representen taras físicas."
+    },
+    {
+     "l": [
+      "Virtudes Heredadas: Animal Mágico;",
+      "Virtud Esencial (Mayor o Menor).",
+      "Defectos Heredados: Cualquier Defecto de Personalidad (Mayor o Menor)."
+     ]
+    },
+    {
+     "c": "Concepto"
+    },
+    {
+     "p": "Tienes 7 puntos para gastar en Características, al igual que el resto de personajes. Todas las criaturas mundanas que aparecen en la Sección del Bestiario de ArM5 (página 278) tienen 7 puntos en sus cuatro Características físicas, y en sus cuatro Características mentales tienen puntuaciones predeterminadas en base a cada tipo de animal. Puedes optar por aceptar las Características mentales tal y como vienen (esto puede resultar adecuado para los personajes del narrador), o determinarlas de la manera habitual. Las Bestias de Virtud rara vez tienen Inteligencia en lugar de Astucia; sin embargo, las que se juegan como personajes suelen ser excepciones a esta norma (no es divertido jugar una criatura sin inteligencia; ver la Sección 4: Personajes Mágicos, Personajes con Astucia)."
+    },
+    {
+     "p": "Todas las Bestias de Virtud poseen la Virtud Especial, Animal Mágico. Además, deben escoger una Virtud Esencial (ya sea como una Virtud Mayor o Menor) para representar las áreas en las que destacan. Esta Virtud Esencial siempre simboliza la especie a la que pertenece el personaje; una Víbora de Virtud podría tener Embustera como Virtud Esencial, pero no podría elegir Amable u Oído Agudo. Tu narrador también te indicará si hay alguna Virtud o Defecto intrínseco a la especie a la que pertenece tu personaje y tendrás que comprarlas de acuerdo a la asignación normal de Virtudes y Defectos que tengas. A continuación puedes gastar en Virtudes cualquier punto que no hayas utilizado de tus Defectos y escoger más Defectos para adquirir nuevas Virtudes hasta el límite establecido que marque el tipo de personaje que hayas elegido (3 puntos de Defectos para un personaje con la categoría de un grog, 10 puntos para el resto). No puedes escoger ningún Defecto que haga que tu personaje sea un peor ejemplar de la criatura de la que parte; ni Virtudes que le impidan ser el epítome de su especie. De ahí que las Bestias de Virtud nunca estén Tullidas o Ciegas. La mayoría de las Bestias de Virtud tienen el Defecto de Estatus Social Monstruo Mágico."
+    },
+    {
+     "p": "Entre las Virtudes y Defectos más frecuentes están los siguientes:"
+    },
+    {
+     "p": "Inmunidad Mayor, Sabiduría de (Tipo de Terreno); Clarividencia, Conexión con la Naturaleza, Duro, Ferocidad**, Grande***, Indiferente al Don*, Inmunidad Menor, Intuición, Maña con (Habilidad), Premoniciones, Reservas de Fuerza, Sensibilidad a la Magia, Voluntad de Hierro; Ansia Viajera*, Defecto Esencial (Mayor)*, Maleficio Mayor; Aire Mágico, Defecto Esencial (Menor)*, Maleficio Menor; cualquier Defecto de Personalidad; Virtudes y Defectos Heroicos del suplemento Casas de Hermes: Castas, páginas 111 a 115."
+    },
+    {
+     "n": "* Ver Sección 4: Personajes Mágicos, Virtudes Nuevas y Modificadas, y Defectos Nuevos y Modificados."
+    },
+    {
+     "n": "** La Virtud Ferocidad se describe en la página 290 de ArM5."
+    },
+    {
+     "n": "*** Una criatura con la Virtud Grande tiene 1 punto menos de Rapidez y 2 puntos más de Fuerza en sus estadísticas iniciales."
+    },
+    {
+     "c": "Estación y habilidades"
+    },
+    {
+     "p": "Las Bestias de Virtud suelen crecer a la velocidad de los animales mundanos, por lo que los personajes de Primavera suelen haber alcanzado la flor de la vida para los miembros de su especie en unos cinco años. Como personajes de Verano, las Bestias de Virtud han superado la esperanza de vida natural de las criaturas de su especie. Son muy pocas las Bestias de Virtud que llegan a ser personajes de Otoño o Invierno. Tienes que gastar parte de tus puntos de experiencia en Habilidades que posean las criaturas de tu especie, hasta conseguir las puntuaciones que tengan normalmente. Puedes gastar el resto de puntos de experiencia en tus Habilidades como mejor te parezca, pero lo normal es que no puedas invertir puntos en lenguajes humanos o Habilidades sociales humanas a menos que hayas tenido un trato considerable con los hombres."
+    },
+    {
+     "c": "Poder y cualidades"
+    },
+    {
+     "p": "Una vez que hayas decidido el papel que va a jugar la Bestia de Virtud en tu saga, determina su Poder y gasta esos puntos en Cualidades Mágicas y, si quieres más puntos, escoge las Inferioridades Mágicas que desees."
+    },
+    {
+     "p": "Las Bestias de Virtud tienen Cualidades Mágicas que confieren poderes mágicos (suelen ser más frecuentes los Poderes Menores, Personales o Mayores que los Poderes Focalizados o Rituales), teniendo en cuenta que no pueden escoger poderes que no estén relacionados con su rol como epítome de su especie. Por lo tanto, un Perro de Virtud no puede tener el Poder de exhalar fuego, pero sí puede tener una capacidad sobrenatural mejorada para seguir rastros. Puedes inspirarte de las descripciones que vienen en los bestiarios medievales para diseñar nuevos poderes para tus Bestias de Virtud."
+    },
+    {
+     "c": "Toques finales"
+    },
+    {
+     "p": "Los animales suelen tener armas naturales como dientes, garras o cuernos; y pueden tener una puntuación de Protección debido a su gruesa piel, a su pelaje o a sus escamas. Además, algunos animales tienen bonificaciones a ciertos tipos de tiradas; las cabras son buenas escaladoras, los gatos son buenos saltando, etc. En la sección del Bestiario de ArM5 (páginas 288 a 290) a estos aspectos se les denomina Cualidades y se corresponden con las capacidades naturales de los animales más que con las Cualidades Mágicas de las que se habló en la Sección 4. Lo mejor es que consultes con tu narrador todos los detalles de estos toques finales."
+    },
+    {
+     "p": "Recuerda que tienes que restar el Tamaño de las Bestias de Virtud a la puntuación inicial de Poder para obtener así su puntuación final. Los puntos disponibles para poder adquirir Cualidades Mágicas no resultan afectados por esta operación."
+    },
+    {
+     "caja": "Sugerencia de Familiares según las Artes",
+     "p": [
+      "Las Artes utilizadas para vincular a un familiar se deben corresponder con el animal en sí o con sus poderes (ver ArM5, página 164). En la siguiente lista se amplían las sugerencias que aparecen en el manual básico de ArM5 para animales que pueden ser adecuados a las distintas Artes.",
+      "Creo: águila, castor, comadreja, lagarto, pelícano y cualquier animal que pueda revitalizarse a sí mismo.",
+      "Intellego: cabra, cuervo, gato (con un pelaje carey), grajo, pájaro carpintero, sapo o cualquier animal con sentidos agudos o con el que se pueda predecir el futuro.",
+      "Muto: gato (blanco o carey), liebre, polillas y mariposas, sapo u otros anfibios, zorro.",
+      "Perdo: áspid, comadreja, erizo, musaraña, salamandra o cualquier animal venenoso.",
+      "Rego: búho, gallo, gato (negro), león, lobo, perro, tejón o cualquier líder de manada o que sea un animal dominante similar.",
+      "Animal: cualquier animal.",
+      "Aquam: cisne, fúlica, martín pescador, nutria, pato, rana o cualquier animal parcialmente acuático o anfibio.",
+      "Auram: araña, cuervo, martín pescador o cualquier ave o murciélago.",
+      "Corpus: caladrius, ganso, gato, mandrágora (ver Sección 8: Inánimes Mágicos, Hierbas de Virtud), perro.",
+      "Herbam: ardilla, castor, mandrágora (ver Sección 8: Inánimes Mágicos, Hierbas de Virtud), mono, pájaro carpintero.",
+      "Ignem: águila, hercinia (ver Criaturas de los Bestiarios, más adelante), salamandra, scitalis (ver Dragones) o dragones muy pequeños.",
+      "Imaginem: camaleón (lagarto), grillo, pavo real, perdiz, urraca, scitalis (ver Dragones).",
+      "Mentem: búho, gato (negro o carey), simio, zorro o cualquier animal que posea una puntuación en Inteligencia (antes del vínculo).",
+      "Terram: erizo, hurón, rana, ratón, tejón, topo, zorro.",
+      "Vim: abubilla o cualquier animal mágico."
+     ]
+    },
+    {
+     "h": "Bestias de Virtud de Ejemplo"
+    },
+    {
+     "c": "El jabalí negro de la ciénaga"
+    },
+    {
+     "p": "El Jabalí Negro protege una zona pantanosa de un bosque enorme plagado de árboles retorcidos. El denso follaje de la foresta genera desconfianza y recelo, pero en realidad está lleno de vida. Esta parte del bosque es un refugio para los herbívoros, ya que el Jabalí Negro la guarda celosamente, atacando a todos los grandes depredadores y hombres que entran en ella, independientemente de las intenciones que tengan para con sus habitantes. Aunque el Jabalí Negro sea una criatura solitaria, no duda en poner bajo su protección a los habitantes de su hábitat que están siendo atacados."
+    },
+    {
+     "p": "Los colmillos del Jabalí se pueden Enriquecer (ver Sección 8: Inánimes Mágicos, Inánimes de Virtud) sumergiéndolos en su propia sangre durante un mes, utilizándolos después para asestar el último golpe a un depredador que esté cazando en la zona donde vivía el Jabalí. Si se hace esto, cualquier personaje que lleve los colmillos en combate conseguirá la Virtud Berserker."
+    },
+    {
+     "c": "El perro negro del páramo"
+    },
+    {
+     "p": "El Perro Negro del Páramo domina a todos los cánidos del lugar y considera su deber proteger a perros, lobos y chacales. Luchará con cualquier cánido que desafíe la autoridad de su territorio, aunque solo matará cuando no haya los suficientes alimentos como para sustentar a la población canina local. El Perro Negro del Páramo suele mostrarse indiferente a las actividades de los seres humanos, aunque en aquellos lugares en los que se cazan lobos o chacales se involucrará más, acechando o matando a los cazadores para disuadirlos de cazar allí."
+    },
+    {
+     "p": "El Perro Negro del Páramo es un ejemplo de un tipo de criatura denominada Perro Negro. Estos se conocen con distintos nombres en el norte de Europa; en Irlanda se los conoce como Coinn Iotair, en Gales como Cŵn Annwn, en Inglaterra como Gytrash, en la Isla de Man como Mauthe Dhoog, en Francia se les llama Rongeur D’os y en Bretaña Perros de Youdic. Los Perros Negros son solitarios y sus hábitats están bien delimitados. Suelen merodear por páramos, pantanos o castillos abandonados."
+    },
+    {
+     "p": "Alguna gente cree que estos perros son agentes del Infierno, pero esta opinión se basa sobre todo en el miedo a lo desconocido y en los hábitos que tienen estos perros de merodear sus territorios por la noche. Los Perros Negros harán valer el dominio sobre su territorio siguiendo de cerca o persiguiendo a los viajeros nocturnos. Estos animales nunca atacan a menos que sus presas ataquen primero, solo entonces las abaten y desaparecen para siempre."
+    },
+    {
+     "p": "La piel de los Perros Negros se puede Enriquecer si se curte en la más absoluta oscuridad. Después se tiene que enterrar una noche de luna nueva y no se puede desenterrar hasta pasado un mes. Con la piel resultante se puede manufacturar una capucha que otorga al portador la Virtud Maña con Sigilo."
+    },
+    {
+     "c": "Caladrius"
+    },
+    {
+     "p": "El caladrius es un pájaro místico muy deseado por las familias reales. Puede determinar si una persona enferma va a vivir o a morir. Si el paciente va a morir, el caladrius aparta de él la mirada con tristeza, pero si va a vivir, le mira fijamente a los ojos y extrae la enfermedad para contraerla él mismo. Acto seguido, echa a volar hacia el sol, ascendiendo tanto que los rayos de sol queman la enfermedad (pero sin que el caladrius resulte herido)."
+    },
+    {
+     "p": "El caladrius no absorberá ninguna enfermedad terminal (su Inmunidad Menor no le protegería), pero curará gustosamente cualquier otra dolencia menor. Puede sanar tanto enfermedades espontáneas, resultantes de las crisis por envejecimiento (ver ArM5, página 251), como enfermedades debidas a agentes externos (ArM5, página 264). Mientras la crisis no sea terminal y la enfermedad no cause una Herida Letal, el caladrius podrá curarlas."
+    },
+    {
+     "p": "Recuerda que solo puede curar heridas causadas por enfermedades, por lo que las heridas producidas por venenos, las ocasionadas en combate, etc. no podrá curarlas. Además, no puede eliminar la Decrepitud."
+    },
+    {
+     "p": "Los ojos del caladrius se pueden Enriquecer si se muelen hasta formar una pasta con la que rellenar uno de los huesos huecos de sus alas. Una vez hecho esto, debe impregnarse durante todo un mes con la orina de una muchacha virgen. Tras este tiempo, su portador recibe la Virtud Maña con Medicina."
+    },
+    {
+     "c": "El gallo de virtud"
+    },
+    {
+     "p": "El Gallo de Virtud beneficia a los agricultores con su cacareo, ya que ahuyenta a los espíritus malignos. Los gallos mundanos suelen cantar para anunciar un nuevo día, por lo que el canto del Gallo de Virtud aterroriza a los espíritus de la noche a través de la Ley de la Simpatía."
+    },
+    {
+     "p": "Los gallos luchan entre sí para establecer su dominio. El ganador se muestra soberbio ante los demás y se pavonea majestuosamente por todo el corral, mientras que el perdedor se retira alicaído (ganando temporalmente el Defecto de Personalidad, Depresivo) y deja de cantar."
+    },
+    {
+     "p": "La cresta de los Gallos de Virtud se puede Enriquecer si se estira a lo largo de un collar de cuentas de ámbar y se deja descansar sobre tierra consagrada durante al menos 12 domingos. Cuando el portador lleva el collar alrededor del cuello, gana Clarividencia con una puntuación de Habilidad de 3."
+    },
+    {
+     "c": "El gran semental de la Camarga"
+    },
+    {
+     "p": "La Camarga es un extenso humedal en el delta del río Ródano. En las marismas viven los caballos mágicos y salvajes de la Camarga. Su manada puede correr más rápido y saltar más alto que cualquier caballo mundano. Son casi imposibles de capturar, ya que están liderados por el Gran Semental de la Camarga. El Semental conoce muy bien la Camarga y posee habilidades mágicas que le permiten presentir cualquier posible trampa. Siempre que le sea posible, el Semental conducirá al rebaño lejos del peligro. Aunque el Gran Semental de la Camarga no se puede domar sin magia, puede honrar a un guerrero especialmente valiente u honorable con el privilegio de montarle durante un breve periodo de tiempo."
+    },
+    {
+     "p": "El Semental lidera una manada de Caballos de Virtud. Los caballos son muy parecidos al Gran Semental, salvo porque tienen un Poder Mágico de 10 y no poseen el poder Sentir los Pasos en la Tierra, la Virtud Sabiduría de las Marismas ni la Cualidad Habilidades Mejoradas, que hace que su Conocimiento de (Área) (Camarga) sea solo de 3."
+    },
+    {
+     "p": "Los cascos del Semental se pueden Enriquecer si se tallan para formar parte de varios pertrechos para equipar a un caballo, como la embocadura, la brida y la silla de montar. El cuero que se ha de utilizar para manufacturar estos arreos debe ser de la mejor calidad y se ha de ungir con una infusión de aceite en el que se han dejado reposar una docena de hojas de fárfara (conocidas como uñas de caballo) recolectadas bajo la luna llena. El jinete que utilice los aperos resultantes gana la Virtud Maña con Montar."
+    },
+    {
+     "c": "Pentele, un león de virtud"
+    },
+    {
+     "p": "Literalmente, Pentele es el Rey de las Bestias. El resto de animales se postra ante su majestuosidad; salvo el gallo, que se pavonea de forma tan orgullosa que incluso Pentele resulta intimidado. Pentele gobierna el reino animal de algún lugar remoto de la Europa Mítica (en las profundidades de un entorno salvaje o quizás en una regio o en un aura Mágica poderosa). De la misma forma que las tierras de los hombres están divididas en muchas naciones y están dirigidas por numerosos gobernantes, los diferentes reinos animales están gobernados por diversos Leones de Virtud. Como cualquier dirigente, a Pentele le asisten nobles, cortesanos, guardias y lacayos; un séquito de Bestias de Virtud de muchas especies."
+    },
+    {
+     "p": "Si durante sus viajes, el León de Virtud capta el olor de los humanos, borra sus huellas (batiendo la tierra que deja a su espalda) con la cola. Está siempre en alerta ante posibles cazadores o enemigos y duerme con los ojos abiertos para que nadie le coja por sorpresa."
+    },
+    {
+     "p": "Aunque se trata de una criatura poderosa e indómita, los Leones de Virtud son misericordiosos por naturaleza. En sus escritos, Pierre de Beauvais relata que el león perdona la vida a los animales pequeños o indefensos y que evita atacar a mujeres, niños y hombres desarmados. Aquellos que se postren en señal de sumisión ante el León de Virtud serán objeto de su clemencia."
+    },
+    {
+     "p": "Los Leones de Virtud tienen miedo del sonido que producen las ruedas de los carros en movimiento y, como la mayoría de los animales, le tiene respeto al fuego. Además, es un enemigo natural de los dragones."
+    },
+    {
+     "p": "Para Enriquecer la melena de un León de Virtud se deben arrancar los pelos de uno en uno e hilarlos, para luego tejerlos con hilo de oro y así manufacturar un collar que debe llevar su creador. Una vez al día, el portador puede establecer contacto ocular con un animal y emular los efectos del hechizo Controlar la Bestia Indómita (ReAn 25, ArM5, página 186) como si fuera un Poder Mayor con un Total de Penetración de 5. Sin embargo, el portador del collar no puede mostrar miedo cuando ordena al animal; si el animal le está amenazando, debe hacer una tirada de Valiente (contra un Factor de Dificultad determinado por la fiereza del animal en cuestión). Si se asusta mientras intenta controlar al animal, el poder falla de manera automática."
+    },
+    {
+     "p": "Alternativamente, la melena se puede Enriquecer curando su piel con potasa y ungiéndola con aceite de plantas de salvia cada tres días durante el mediodía. Si se manufactura un cinturón con ella, le otorga a su portador Inmunidad Menor al Miedo."
+    },
+    {
+     "c": "La pantera de virtud"
+    },
+    {
+     "p": "La Pantera de Virtud se alimenta principalmente de animales débiles; no es valiente y huye si encuentra un cierto grado de resistencia. Cuando se lanza al ataque desde su escondite, gana automáticamente la Iniciativa en el primer asalto de combate y gana un +3 a su Total de Ataque, aplicable solo durante el primer asalto. Plinio el Viejo escribió que las panteras fueron llevadas desde África hasta Italia para utilizarlas en los circos romanos. Algunas podrían haber escapado y sobrevivido en la Europa Mítica, quizás en lugares salvajes remotos o tal vez en alguna regio."
+    },
+    {
+     "p": "La lengua de las Panteras de Virtud puede otorgar la Habilidad Fascinación a 3. Para ello primero ha de ser Enriquecida recubriéndola con delgadas láminas de plata cada semana durante una estación, para después inscribir en ella con un esmalte azul las palabras SA- PHAT ELONAI METHIAX. Por último, para que pueda otorgar esta Habilidad, el personaje debe introducírsela en la boca (se trata de una Condición Necesaria)."
+    },
+    {
+     "c": "El cuervo de virtud"
+    },
+    {
+     "p": "El Cuervo de Virtud es un pájaro de mal agüero. Puede prever muchas calamidades y aparecerse intencionadamente ante los hombres para darles una enigmática señal. No lo hace para ayudarles, sino porque disfruta con su ansiedad y consternación."
+    },
+    {
+     "p": "Los cuervos comen carroña, así como insectos y pequeños animales. Cuando encuentran un cadáver, lo primero que se comen son sus ojos. Solo alimentan a sus crías una vez que sus plumas se vuelven negras; antes de ese momento, los polluelos del cuervo tienen que subsistir del rocío. Una vez sus plumas se han desarrollado, sus padres los reconocen como suyos y los crían con cuidado y atención."
+    },
+    {
+     "p": "La vis de los Cuervos de Virtud se puede Enriquecer si se le sacan las entrañas al volver del revés su pellejo; acto seguido, hay que envolver la carne sanguinolenta entre las hojas de una planta llamada eufrasia y colgarlo de las ramas más altas de un fresno durante una estación. Una vez pasado ese tiempo, aquel que porte las garras del cuervo gana la Virtud Vista Aguda. Si en lugar de colgarlo se entierra en las raíces de un sauce y después se manufactura un anillo con los huesos del cráneo, el portador obtiene la Virtud Intuición."
+    },
+    {
+     "c": "La salamandra de virtud"
+    },
+    {
+     "p": "La palabra “salamandra” proviene del griego. Los magi utilizan esta palabra de forma genérica para diversos seres asociados con la Forma de Ignem. El término “Salamandra de Virtud” se refiere específicamente a un pequeño lagarto con unos poderes extraordinarios sobre el fuego. Por naturaleza, las Salamandras de Virtud son muy frías y buscan cualquier tipo de fuente de calor: fuegos o incluso criaturas de sangre caliente. Cuando encuentran un fuego, las Salamandras de Virtud se adentran en el mismo con impaciencia y lo sofocan."
+    },
+    {
+     "p": "Si el cuerpo de las Salamandras de Virtud se ahuma hasta desecarse sobre brasas de madera de aliso, se convierte en un Inánime de Virtud Enriquecido. Después de tocarlo con las manos y de ponérselo en el corazón y en la frente (Condición Necesaria), otorga al portador Inmunidad al Fuego mientras esté en contacto con él."
+    },
+    {
+     "c": "El ciervo de virtud"
+    },
+    {
+     "p": "El Ciervo de Virtud es un gran enemigo de las serpientes y siempre que puede intenta acabar con ellas. Para ello llena su boca de agua y la escupe en la madriguera de la serpiente; cuando la criatura emerge para evitar morir ahogada, el Ciervo de Virtud la pisotea hasta la muerte."
+    },
+    {
+     "p": "El Ciervo de Virtud goza de una salud de hierro y puede vivir mucho tiempo (de hecho, al igual que el resto de Bestias de Virtud, puede vivir eternamente). Para mantenerse joven y saludable, se traga una serpiente venenosa con vida. Luego bebe mucha agua para neutralizar el veneno. Después de hacer esto, se le cae la cornamenta y su vigor se restaura. Los expertos Herméticos coinciden en que el Ciervo de Virtud devora serpientes Mágicas y si no puede comérselas se debilita y envejece (como le sucede durante el invierno). El Ciervo de Virtud solo vive en lugares donde hay serpientes Mágicas."
+    },
+    {
+     "p": "El asta derecha del Ciervo de Virtud tiene poderes curativos y es codiciada tanto por brujos como por magi. El Ciervo siempre entierra sus astas una vez se le han desprendido. Cualquier persona que consuma la carne del Ciervo de Virtud obtendrá con duración Lunar una Inmunidad Menor a las fiebres. De hecho, el Ciervo es inmune a las fiebres y la carne del venado transfiere su inmunidad a través de la Ley del Contagio."
+    },
+    {
+     "p": "El asta derecha del Ciervo de Virtud se puede Enriquecer si se talla con ella una copa y se llena todos los días durante una estación con la sangre y el cráneo molido de una víbora. Una vez hecho esto, si se llena con el agua cristalina de un manantial y se le añade una hoja de díctamo (se trata de una Condición Necesaria), la copa neutraliza cualquier veneno (Toque Curativo Mayor, Veneno)."
+    },
+    {
+     "c": "El ciervo blanco del bosque"
+    },
+    {
+     "p": "El Ciervo Blanco del Bosque es un poderoso alce mágico que gobierna sobre un gran bosque. El Ciervo evita que los depredadores cacen por demás en el bosque y mantiene la población de los animales por debajo de la cantidad disponible de alimentos. El Ciervo elige a los animales más débiles cuando tiene que reducir los rebaños y ataca al líder de la manada cuando los depredadores dan caza sin tregua a sus presas."
+    },
+    {
+     "p": "Aunque los campesinos locales cuentan historias del Ciervo y verlo se considera una señal de buena suerte, el Ciervo Blanco solo se interesa de los hombres cuando cazan en su bosque. En casi toda la Europa Mítica, los únicos que pueden cazar ciervos son los nobles. Cuando el Ciervo se encuentra con un noble que caza de forma violenta, el Ciervo se deja ver y se mofa dejándose perseguir. Mientras el noble trata de dar caza inútilmente al Ciervo Blanco, el resto del rebaño permanece a salvo. Si esto no protege a los venados, el Ciervo tratará al noble como al resto de depredadores."
+    },
+    {
+     "p": "La cornamenta del Ciervo Blanco se puede Enriquecer si se envuelve con la piel del Ciervo bajo la luz de la luna llena. El envoltorio debe quedar a la luz de la luna durante una semana y no puede tocar el suelo. Una vez transcurrido este tiempo, cualquiera que sostenga las dos astas obtendrá la Virtud Conexión con la Naturaleza con una puntuación de 3 en dicha Habilidad."
+    },
+    {
+     "c": "El búho sabio del bosque"
+    },
+    {
+     "p": "El Búho puede volar en silencio y tiene unos sentidos excepcionales. Puede ver igual de bien tanto de noche como de día. El Búho conoce el bosque muy bien y controla de cerca las actividades que se llevan a cabo dentro del mismo. El Búho interroga a los animales del bosque y comparte la información que recopila, aunque a la mayoría de los animales mundanos no les interesan demasiado sus noticias."
+    },
+    {
+     "p": "El Búho entiende el lenguaje de los hombres."
+    },
+    {
+     "p": "Por lo general evita el contacto directo con los humanos, pero al ser tan curioso, no dejará de vigilarlos cuando entren en su bosque. Como el Búho solo puede conversar con otros animales inteligentes, suele estar aburrido y ávido de palabras. De vez en cuando habla con los magi que entran en el bosque, ya que se muestran más receptivos que otros humanos a la hora conversar con búhos parlantes."
+    },
+    {
+     "p": "El cráneo del Búho se puede Enriquecer si se hierve en agua con aceite crudo y salvia hasta que se desprenda toda la carne del hueso. Después se tiene que dejar, durante una estación, en la última rama del árbol más alto del bosque donde vivía. Una vez pasado ese tiempo, mientras el personaje lleve el cráneo atado al cuello, obtendrá la Virtud Don de Lenguas."
+    },
+    {
+     "h": "Ideas para Relatos: Bestias de Virtud"
+    },
+    {
+     "c": "La locura de un noble"
+    },
+    {
+     "p": "El hijo de un noble de la zona se obsesiona con las historias de un jabalí negro monstruoso al que no se puede abatir. El heredero muere dando caza al Jabalí Negro de la Ciénaga y el noble jura vengar su muerte. El consejero del noble va a rogar a los personajes para que le ayuden a acabar con el jabalí. Los magi se dan cuenta de que el consejero les está ocultando algo. La verdad es que el consejero creía que el heredero era incapaz de gobernar, por lo que le convenció para que fuera a cazar a la bestia, a sabiendas de que probablemente muriese. Ahora el consejero teme que su señor corra el mismo destino, o aún peor, que se desenmascare su implicación en la muerte del heredero."
+    },
+    {
+     "c": "A la caza del perro negro"
+    },
+    {
+     "p": "Un noble de la zona muele a palos a sus sabuesos cuando no se consiguen los objetivos de la cacería. Después de que un Perro Negro del Páramo sea testigo de este hecho, ataca al noble y libera a los perros. Mientras el noble está cazando al Perro Negro, interfiere con la recolección de vis de la alianza y hostiga a las hadas de la zona, convirtiéndose en una molestia. Al final, el noble exige la ayuda de la alianza para dar caza a la bestia mágica. El problema surge cuando los personajes descubren que una poderosa maga se ha aliado con el Perro Negro, del cual se sirve para poder rastrear a sus enemigos Expulsados. La maga anima al Perro Negro para que acabe con el noble, cuyas tierras están lejos de la alianza a la que pertenece. En esta situación, los personajes se verán forzados a mediar entre ambas partes."
+    },
+    {
+     "c": "El caladrius enjaulado"
+    },
+    {
+     "p": "Los poderes curativos del caladrius son apreciados tanto por los reyes como por los magi. Un personaje con este poder o rango ha capturado un caladrius y planea mantenerlo cautivo hasta sufrir su siguiente crisis por envejecimiento. El bondadoso pájaro solo quiere ser libre para poder ayudar a otros con sus poderes. Tal vez encuentre la forma de pedir auxilio a los personajes, o quizás consiga escapar por su cuenta, haciendo que los personajes sean acusados de robarlo."
+    },
+    {
+     "c": "El cacareo del gallo"
+    },
+    {
+     "p": "Un pueblo se ha visto amenazado durante años por demonios invisibles (en su forma espiritual) y el único que los ha mantenido a raya ha sido un Gallo de Virtud. Hace poco, el gallo mágico perdió una pelea con un pájaro mundano y ha dejado de cantar, por lo que ahora los demonios pueden campar a sus anchas y aterrorizar a los habitantes del pueblo. Puede que los personajes quieran enfrentarse a los espíritus o traten de buscar la forma de que el gallo recupere la confianza en sí mismo."
+    },
+    {
+     "c": "La guía del semental"
+    },
+    {
+     "p": "Los personajes tienen que localizar a alguien o algo en la Camarga. El Gran Semental de la Camarga conoce mejor que nadie la zona. ¿Cómo conseguir acercase para pedirle ayuda? El Semental y su manada huyen de todos los seres humanos. Una vez que los personajes consigan comunicarse con el Semental, ¿qué podrían ofrecerle a cambio de la información que buscan?"
+    },
+    {
+     "c": "Bajo la protección de Pentele"
+    },
+    {
+     "p": "Los magi persiguen historias acerca de un jardín de maravilla, un lugar mágico habitado por muchas Bestias de Virtud. Sin embargo, todos estos animales están bajo la protección de Pentele. Si encuentran la forma de hacerse entender, puede que Pentele esté dispuesto a dejar que los personajes exploren su reino e incluso cacen en él, siempre que le hagan algún favor a cambio (como expulsar al pequeño dragón que vive en las inmediaciones)."
+    },
+    {
+     "c": "El señuelo de la pantera"
+    },
+    {
+     "p": "La alianza o sus vecinos están sufriendo misteriosas desapariciones de animales. Robar ganado se considera un delito grave en casi todos los lugares de la Europa Mítica; en muchos sitios se castiga con la muerte. Aunque los magi sean los principales sospechosos, en realidad la culpable es una Pantera de Virtud. Puede que los personajes incautos que investiguen los hechos acaben siendo víctimas del señuelo de la Pantera."
+    },
+    {
+     "c": "Un mal augurio"
+    },
+    {
+     "p": "Los Cuervos de Virtud pueden ser una forma innovadora, aunque algo burda, de iniciar un relato en la que algo malo le sucede a la alianza. Como lo más seguro es que el Aegis de la Alianza evite que se produzca intramuros, el cuervo tendrá que entregar su presagio a los grogs o a los habitantes de la alianza que realicen su actividad diaria fuera de sus muros."
+    },
+    {
+     "c": "Un intruso de sangre fría"
+    },
+    {
+     "p": "Una Salamandra de Virtud consigue adentrarse en la alianza; su Poder es lo suficientemente alto como para atravesar los Aegis de la Alianza débiles. En su búsqueda infinita de fuentes de calor apaga los fuegos de la cocina, sofoca la forja del herrero y, finalmente, su deambular le lleva hasta los laboratorios de los magi. La criatura es tan pequeña que puede pasar con facilidad por las rendijas de debajo de las puertas u ocultarse entre los juncos que alfombran el suelo. Aunque sea bastante fácil acabar con ella de forma mundana (siempre que consigan encontrarla), lo más seguro es que los grogs y los habitantes de la alianza estén aterrorizados por la Salamandra de Virtud, ya que es venenosa. Un magus ambicioso podría querer a la Salamandra de Virtud como familiar, pero a la criatura le agradan poco los humanos y es complicado ganarse su amistad."
+    },
+    {
+     "c": "La cacería mágica"
+    },
+    {
+     "p": "Los personajes necesitan de los poderes curativos de la cornamenta de un Ciervo de Virtud para sanar a un amigo enfermo. Pueden cazar el ciervo o tratar de encontrar una de sus cornamentas enterradas. En muchas partes de la Europa Mítica, la caza mayor es un privilegio reservado a la nobleza. Los personajes podrían ser acusados de caza furtiva, o podrían descubrir que el noble de la zona está intentando cazar al Ciervo de Virtud para sí mismo. Como el Ciervo tiene la Virtud Sabiduría de los Bosques y una puntuación de Atletismo impresionante, lo más seguro es que sea una cacería complicada."
+    },
+    {
+     "c": "El guardián blanco"
+    },
+    {
+     "p": "Los grogs están intentando dar caza al Ciervo Blanco del Bosque a espaldas de los magi. Esto no solo puede ocasionar problemas con la nobleza local, que ahorca a los cazadores furtivos, sino que también hace que el Ciervo Blanco se sienta amenazado. El Ciervo ataca a cualquier grog que entra en el bosque. Si los magi empiezan a acompañar a sus grogs, el Ciervo se apoderará o devorará tantas fuentes de vis de la alianza como pueda localizar. Los magi se deben ganar la confianza del Ciervo para mediar una tregua o tendrán que acabar con él. Si los personajes matan al Ciervo Blanco, la población de ciervos se verá reducida rápidamente y una manada de lobos infernales tomará el control del bosque."
+    },
+    {
+     "c": "Lo que ha visto el búho"
+    },
+    {
+     "p": "El Búho Sabio del Bosque atestigua una acción de los personajes que querían mantener en secreto. Un Quaesitor descubre el delito menor y los inculpa en el siguiente Tribunal. Los personajes se preguntan cómo ha podido llegar este hecho al conocimiento del Quaesitor, hasta que, en su viaje de regreso, se encuentran un búho mágico que quiere hablar durante horas. Si los personajes se vengan del Búho, perderán una fuente potencialmente valiosa de información acerca de criaturas mágicas poderosas, fuentes de vis y regiones ocultas en el bosque."
+    }
+   ]
+  },
+  {
+   "id": "d-bestiarios",
+   "n": "Criaturas de los Bestiarios",
+   "pags": "81-83",
+   "bloques": [
+    {
+     "h": "Criaturas de los Bestiarios"
+    },
+    {
+     "p": "Los bestiarios (libros sobre las características y el comportamiento de las bestias) fueron una forma literaria común en la Edad Media. La mayoría de los bestiarios medievales se basan en el Physiologus, un manuscrito griego anónimo del siglo primero. Los escritores medievales atribuían propiedades y poderes extraordinarios a ciertos animales. En la Quinta Edición de Ars Magica, solo los especímenes Mágicos, que son los más raros (es decir, las Bestias de Virtud), son los que tienen estas cualidades mágicas. A continuación se proporcionan unos pequeños ejemplos para ayudar a diseñar Bestias de Virtud a los grupos de juego, para que así puedan utilizarlas en sus propios relatos."
+    },
+    {
+     "p": "Las Abejas de Virtud se generan de forma espontánea en los cadáveres del ganado que se están descomponiendo. Primero aparecen las larvas que después se convertirán en abejas. A pesar de estos humildes orígenes, las abejas se congregan en lo que parece un modelo de sociedad. Trabajan en común, construyendo sus hogares con gran destreza y produciendo cera y miel. Cada colmena está gobernada por un rey (no por una reina)."
+    },
+    {
+     "p": "La Abubilla de Virtud es un pájaro pestilente que construye su nido con todo tipo de inmundicias y habita cerca de los cementerios. Su sangre y corazón son poderosos ingredientes de magia negra (ver Objetos de Virtud en la Sección 8: Inánimes Mágicos)."
+    },
+    {
+     "p": "El Águila de Virtud tiene una vista tan excepcional que nada se oculta a su mirada. Cuando son viejas, sus alas se hacen pesadas y sus ojos se enturbian. Llegado ese momento, alzan su vuelo hacia el sol para quemar las plumas de sus alas y diluir la niebla de sus ojos. Después se sumergen tres veces en una fuente y emergen con vigor renovado. A veces, los nidos de las águilas esconden piedras mágicas (ver Aetitas, Alianzas, página 110)."
+    },
+    {
+     "p": "El Antílope de Virtud es muy indómito. Pierre de Beauvais escribe que ningún cazador se atreve a acercarse a él. Tiene dos cuernos como sierras y, de hecho, puede talar árboles cuando se restriega contra ellos. Sin embargo, a veces sus cuernos se le enganchan en los matorrales, convirtiéndose en una presa fácil."
+    },
+    {
+     "p": "Hay varios tipos de Áspides de Virtud y cada uno se distingue por su veneno: la dipsa mata de sed, la ypnalis sume en el sueño a sus víctimas, la emorrosis hace que sus víctimas suden sangre, y el veneno de la seps destruye el cuerpo y los huesos de aquellos a los que muerde. Todos los áspides son seducidos fácilmente por la música."
+    },
+    {
+     "p": "Cuando un músico intenta encantarlo, el áspid se tapa los oídos, aplastando uno de ellos contra el suelo y metiéndose la cola en el otro. Pierre de Beauvais escribe que el áspid protege un árbol del que rezuma un valioso bálsamo. Otros bestiarios dicen que el áspid tiene en su frente una joya llamada carbunclo."
+    },
+    {
+     "p": "La Ballena de Virtud es aún más grande que las ballenas ordinarias. De sus fauces emana un olor dulce que atrae a los peces pequeños hacia su condena (los peces más grandes reconocen el peligro y se mantienen alejados). Como toman el sol durante meses o años, su lomo se cubre de arena e incluso de pequeñas plantas. Cuando los marineros confunden a la ballena con una isla y desembarcan en su espalda, la criatura despierta y se sumerge en el océano."
+    },
+    {
+     "p": "El Búho de Virtud puede cautivar a otras aves con sus gestos; si es capturado, puede engatusar a sus captores para que lo dejen en libertad. Ver un búho durante el día es considerado por casi todo el mundo como un mal presagio."
+    },
+    {
+     "p": "La indómita Cabra de Virtud es la mejor escaladora de todas las bestias. Su vista es tan aguda que puede distinguir a los cazadores de los viajeros a grandes distancias. El macho cabrío es tan lujurioso que su sangre está lo suficientemente caliente como para disolver diamantes."
+    },
+    {
+     "p": "Los testículos del Castor de Virtud macho tienen propiedades medicinales (y quizás vis Creo). Cuando le están dando caza, el castor se castra y le lanza sus testículos al cazador para poder escapar con vida. El castor es un animal manso, aunque sus dientes son tan duros que pueden cortar árboles; de hecho, así construye sus presas."
+    },
+    {
+     "p": "Según la Biblia, la Comadreja de Virtud es un animal impuro (Levítico 11:29). Su hedor contamina el ambiente entorno a su madriguera. Sin embargo, la comadreja sabe de medicina e incluso puede resucitar a sus crías si las matan. La comadreja es enemiga de las serpientes y es el único animal que puede matar a los basiliscos (aunque como resultado, la comadreja también muere)."
+    },
+    {
+     "p": "Los adivinos dicen que el Cuervo de Virtud conoce las sendas de la traición y puede predecir el futuro."
+    },
+    {
+     "p": "El Delfín de Virtud es el pez más rápido del océano y le encanta nadar junto a los barcos. Los delfines se llevan bien con los hombres y a veces rescatan a los marineros que se están ahogando. Disfrutan de la música y se congregan para escucharla. Cuando juegan y saltan entre las olas significa que se avecina una tormenta."
+    },
+    {
+     "p": "El Elefante de Virtud vive trescientos años y es muy sabio. Se dice que los elefantes nunca olvidan. Son mansos por naturaleza y a veces ayudan a los viajeros perdidos. Los elefantes tienen que comer raíces de mandrágora para poder aparearse (ver la sección de las Hierbas de Virtud de la Sección 8: Inánimes Mágicos)."
+    },
+    {
+     "p": "El Ganso de Virtud es un buen vigilante y puede oler el rastro de los hombres mejor que cualquier otro animal. En la antigüedad, los gansos alertaron a la ciudad de Roma antes de ser atacados por los galos. La grasa de estos animales tiene propiedades medicinales."
+    },
+    {
+     "p": "El Hercinia de Virtud es un ave que habita en los bosques del sur de Alemania. Sus plumas brillan tan intensamente que iluminan por la noche las sendas de los viajeros."
+    },
+    {
+     "p": "Se dice que en Etiopía viven Hormigas de Virtud que tienen el tamaño de un perro. Se dedican a desenterrar oro que luego protegen ferozmente."
+    },
+    {
+     "p": "La Liebre de Virtud tiene los pies ligeros, es rápida y asustadiza. Puede cambiar de sexo, por lo que a veces es macho y otras hembra. Plinio el Viejo escribe que las liebres de los Alpes subsisten gracias a la nieve durante el invierno y esa es la razón por la que son blancas."
+    },
+    {
+     "p": "El Lince de Virtud tiene la vista aguda. Su peculiaridad más extraordinaria es que su orina se endurece en una piedra semipreciosa del color del fuego (llamada lyncurium). El lince siempre entierra estas piedras para esconderlas."
+    },
+    {
+     "p": "El Lobo de Virtud es muy conocido por su voracidad. Aunque puede vivir de cualquier cosa: de las plantas, del barro e incluso del viento, lo que más le gusta, por encima de todo, es la carne. Cuando un lobo mira fijamente a su presa, se queda paralizada y sin palabras. Los lobos blancos de la Casa Tremere (ver Casas de Hermes: Castas, página 136) son muy parecidos a los Lobos de Virtud, salvo porque estos tienen Astucia en lugar de Inteligencia."
+    },
+    {
+     "p": "El Martín Pescador de Virtud se denomina halcyon en latín. Pone sus huevos en la orilla del mar en pleno invierno, en el apogeo de las tormentas. Después, el mar se calma durante dos semanas y los marineros siempre encuentran solaz en estos “días felices”."
+    },
+    {
+     "n": "V N. del T.: En inglés, halcyon significa feliz (referido a un periodo de tiempo). De ahí que los días felices sean los halcyon days; por lo tanto, el juego de palabras se pierde al traducirlo al castellano."
+    },
+    {
+     "p": "Al Mono de Virtud le encanta imitar a los hombres."
+    },
+    {
+     "p": "En Europa solo se pueden encontrar simios en Iberia, cerca del Estrecho de Gibraltar (estamos hablando del mono de Berbería o macaco de Gibraltar, un simio con cola)."
+    },
+    {
+     "p": "Cuando el Pájaro Carpintero de Virtud se posa en un árbol, cualquier clavo o cuña clavada en su tronco se desprende y cae. Los pájaros carpinteros se utilizaron para leer augurios en la antigua Roma."
+    },
+    {
+     "p": "El Pelícano de Virtud puede resucitar a sus crías muertas. Cuando los pequeños empiezan a crecer, picotean a sus padres. Esto hace que los adultos se enfaden y devuelvan el golpe demasiado fuerte, hasta el punto de matar a sus crías. Es entonces cuando el padre se perfora el costado para verter su sangre sobre los polluelos y así traerlos de vuelta a la vida."
+    },
+    {
+     "p": "Hay muchos tipos de Perros de Virtud. Los bestiarios medievales generalmente retratan al perro como un devoto compañero del hombre. De entre todos los animales, los perros son considerados como los más inteligentes, ya que responden a sus nombres. Los perros Mágicos pueden curar heridas lamiéndolas; si se ata un cachorro Mágico al cuerpo del paciente, puede curarle hemorragias internas. Las partes del cuerpo de los Perros de Virtud tienen propiedades mágicas: las fuentes medievales mencionan su utilidad en los hechizos de protección."
+    },
+    {
+     "p": "El Ratón de Virtud, como la rana, puede nacer de forma espontánea del suelo. Plinio el Viejo escribe que algunos ratones roen instintivamente el hierro y que son los animales más prolíficos."
+    },
+    {
+     "p": "La Rémora de Virtud es un pez pequeño, de unos seis centímetros de largo, que puede adherirse a los barcos. Ejerce su presión con tanta fuerza que puede llegar a detenerlos, independientemente de la fuerza del viento."
+    },
+    {
+     "p": "El Zorro de Virtud es ladino. Finge estar muerto para atraer a las aves carroñeras y así poder devorarlas. Nunca camina en línea recta. Cuando nacen, las crías del zorro son una masa de carne amorfa, es su madre la que las moldea con la lengua."
+    },
+    {
+     "caja": "Ideas para Relatos: Bestiario",
+     "p": [
+      "El rey de las Abejas de Virtud se niega a rendir homenaje al León de Virtud. Los dos gobernantes solicitan a los magi que tomen partido en el asunto. Ver también “La Miel de los Reyes”, Alianzas, página 101.",
+      "Un magus malvado utiliza la sangre de una Abubilla de Virtud para flirtear con la magia negra. Puesto que no pueden utilizar la sangre como una Conexión Arcana, localizar al verdadero culpable puede ser una tarea harto complicada.",
+      "Los magi buscan la fuente donde las Águilas de Virtud rejuvenecen; según infieren podría tener propiedades mágicas. Por supuesto, no es tan fácil seguirlas. Además, ¿la magia está en la fuente o en las águilas?",
+      "Algo ha estado talando árboles en un bosque feérico. Aunque las hadas culpan a los humanos que viven cerca (quizás a la alianza), el verdadero responsable es un Antílope de Virtud.",
+      "Los magi quieren el bálsamo del árbol del Áspid de Virtud (o la gema de su frente) y descubren que es vulnerable a la música. ¿Cómo podrán sortear este obstáculo? A los magi les llegan rumores de una pequeña isla en la que crecen plantas mágicas. En realidad se trata de una Ballena de Virtud que surca lentamente los mares y que se muestra en diferentes lugares cada estación. Con el tiempo, la ballena conducirá a los personajes cada vez más lejos de su puerto de origen.",
+      "Un Búho de Virtud sospecha de las intenciones de los magi y envía a otros pájaros para espiarlos.",
+      "Los magi se hacen amigos de una Cabra de Virtud de vista aguda y la convencen para que vigile a los extranjeros que entran en sus territorios. Una alianza rival que suele hacer incursiones ilegales la acusa de espionaje mágico.",
+      "Un Castor de Virtud ha construido una presa gigante aguas abajo de la alianza, haciendo que esta se inunde y que la tierra en la que se asienta se sumerja rápidamente bajo un lago artificial.",
+      "Un personaje enfermo recibe de manos de una Comadreja de Virtud unas hierbas curativas; más tarde, la comadreja le pide ayuda contra las serpientes.",
+      "Los cuervos de un lugar mágico dificultan que los magi puedan cazar otras Bestias de Virtud, ya que no hacen más que advertir a las demás bestias sobre las trampas y los puntos de emboscada de los personajes. Lo que no saben es que en realidad se trata de un Cuervo de Virtud.",
+      "Un barco que transportaba un pasajero importante ha sido destrozado. Algunos de los supervivientes vieron a este pasajero montado a lomos de un delfín. ¿Dónde le habrá llevado el Delfín de Virtud?",
+      "Hace tiempo, un elefante viejo y sabio fue testigo de hechos de gran interés para los magi. Lo primero que tienen que hacer los personajes es encontrar al elefante adecuado. Una vez localizado, el Elefante de Virtud se negará a colaborar hasta que no le den una raíz de mandrágora.",
+      "Los habitantes de la alianza empiezan a criar gansos, pero para disgusto de los magi, uno de ellos (el Ganso de Virtud), no para quieto por las noches. La razón de su comportamiento se debe a que un extraño merodea por la alianza una vez caída la noche.",
+      "Viajando una noche por el bosque, los personajes se encuentran al Hercinia de Virtud. El pájaro, que supone que están perdidos, intenta ayudarles guiándoles a la regio donde vive. ¿Se desviarán para seguirle? Si es así, ¿podrán encontrar el camino de vuelta?",
+      "Un magus avaro ha importado hormigas etíopes para que extraigan oro, pero ahora no puede quitarles lo que han conseguido. Se dirige a la alianza en busca de ayuda, pero hay demasiadas Hormigas de Virtud gigantes como para derrotarlas fácilmente en combate.",
+      "Un magus quiere hacerse con liebres de los Alpes alimentadas a base de nieve, quizás como fuente de vis o para cumplir con sus Requerimientos de Estudio (ArM5, página 98). Su deseo le obliga a realizar una expedición en lo alto de las montañas para llegar donde viven las Liebres de Virtud, teniendo que superar las peligrosas condiciones climatológicas invernales.",
+      "La alianza se encuentra de imprevisto con un puñado de gemas al tener merodeando por los alrededores a un Lince de Virtud. Cuando venden algunas, un magus ajeno a la alianza se hace con una de ellas y la utiliza como una Conexión Arcana para atrapar al lince.",
+      "Un Lobo de Virtud ha comenzado a aterrorizar a los viajeros solitarios cerca de la alianza. Por ahora no han atacado a ningún humano, pero los Boinas Rojas le exigen que se encargue de dicha amenaza.",
+      "El Martín Pescador de Virtud que tradicionalmente anida en las cercanías de un pueblo costero se ha marchado y los aldeanos le piden a los magi que lo traigan de vuelta. Pero lo primero que habría que preguntarse es, ¿qué le hizo marchar?",
+      "Un magus demasiado aficionado a lanzar hechizos en público se echa un admirador no deseado: un Mono de Virtud que empieza a imitar sus gestos mágicos. Al principio no es más que una leve molestia, hasta que el simio empieza a robarle el sombrero, las túnicas, los libros y su Talismán para parecerse más a un hechicero.",
+      "Uno de los magi adopta a un Pájaro Carpintero de Virtud como familiar. Sin embargo, el pájaro tiende a escapar de su jaula y, cuando lo hace, deja un rastro de destrucción, ya que cada vez que se posa en un mueble de madera, este se desmorona. La paciencia de los demás magi se agota cuando, durante una de sus fugas, una de las paredes del interior del edificio principal de la alianza colapsa.",
+      "Un personaje cuyo compañero animal o familiar ha muerto escucha de los poderes del pelícano y busca un Pelícano de Virtud con la esperanza de que pueda resucitar, no solo a sus polluelos, sino a cualquier animal muerto. Un campesino descubre accidentalmente que la lengua de su perro puede curar heridas, de forma que empieza a ayudar con ello a sus vecinos. Después de haberse difundido la existencia de este perro “milagroso”, unos ladrones lo roban e intentan utilizarlo en su propio beneficio. Cuando esta noticia les llega a los magi, quizás quieran devolver el Perro de Virtud a su dueño. Ten en cuenta que el perro seguirá siendo leal a su primer dueño.",
+      "Un personaje atrapado en un calabozo es liberado por un Ratón de Virtud. Tras aparecer mágicamente de la tierra roe los grilletes del prisionero.",
+      "Un brujo ha encontrado la forma de comunicarse con la Rémora de Virtud y ahora colabora con una banda de piratas. El pez detiene los barcos, de forma que los piratas pueden abordarlos.",
+      "Un Zorro de Virtud quiere entrar en la alianza, pero el Aegis le mantiene a raya, de forma que el zorro se hace el muerto, con la esperanza de que alguien lo lleve dentro. Una vez atravesado el Aegis, el animal “revive” para llevar a cabo todo tipo de fechorías."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d-aves",
+   "n": "Aves de Nefelococigia",
+   "pags": "83-85",
+   "bloques": [
+    {
+     "h": "Aves de Nefelococigia"
+    },
+    {
+     "p": "Nefelococigia es una regio mágica (con un aura de nivel 10) que está en las nubes, habitada por pájaros inteligentes. Las aves no son Bestias de Virtud y algunas, como su rey, Tereus, dicen ser hombres transformados mágicamente en pájaros, aunque no está claro si eso es cierto o no. Dentro de Nefelococigia hay una ciudad del mismo nombre con nueve murallas concéntricas. Los muros, hechos de ladrillos de terracota y con abundantes salpicaduras de guano, aumentan en altura a medida que se van acercando al centro de la ciudad, y tienen numerosas oquedades y huecos donde anidan los pájaros. En la ciudad se escucha constantemente el canto cacofónico de las aves, por lo que las tiradas de Concentración tienen una penalización de -3."
+    },
+    {
+     "p": "En el centro de la ciudad hay un obelisco, de 30 metros de alto, en cuya cúspide anida el Rey Tereus (es un epops, un pájaro pariente del martín pescador que tiene cresta, el pico largo y un plumaje pardo rosado con las alas listadas en blanco y negro). El muro exterior de la ciudad tiene un único acceso, cerrado por una gran puerta de madera, que debe ser utilizado por los visitantes no voladores que entran en la regio. El centinela se llama Trochilus y es un pequeño reyezuelo marrón. Es bastante despistado, mientras dialoga con los recién llegados, revolotea de forma nerviosa entre la puerta y el obelisco donde se encuentra su rey. Afortunadamente para Trochilus, es raro que lleguen a la regio visitantes que no pueden volar. Los que sí que vuelan (independientemente de cómo lo hagan), pueden pasar por encima de la puerta y las aves les tratan con mucho más respeto."
+    },
+    {
+     "p": "Para entrar a la regio de Nefelococigia, lo normal es que un pájaro sirva de guía. Todas las Aves de Virtud conocen la ubicación de la regio y la forma de entrar en ella, al igual que las propias Aves de Nefelococigia. Son pocas las aves mundanas que conocen la ubicación de la regio, y aunque muchas han oído hablar de ella, ninguna conoce la forma de entrar. De hecho, la entrada a la regio de Nefelococigia está en movimiento (se mueve con el viento), pero una vez que se ha descubierto, cualquier personaje puede predecir la trayectoria de la regio durante la siguiente estación si supera una tirada de Inteligencia + Conocimiento Mágico contra un Factor de Dificultad de 9. Por lo general, la entrada a la regio se encuentra en el Tribunal de Tebas, pero a veces llega hasta los Alpes e incluso mucho más al oeste de la Europa Mítica. Independientemente de su localización geográfica, la entrada a Nefelococigia siempre está en el cielo, sobre una nube, por lo que para que un personaje pueda entrar tiene que poder volar, o tiene que ser llevado por un compañero o criatura que vuele."
+    },
+    {
+     "p": "Fuera de la regio se pueden encontrar Aves de Nefelococigia de cualquier estación; la mayoría de los personajes de primavera y verano salen de la regio a diario para dar la bienvenida al nuevo día, mientras que las aves de más edad permanecen en la regio durante largos periodos de tiempo. En pleno invierno se celebra una Asamblea a la que deben acudir todas las Aves de Nefelococigia; si algún personaje no asiste, el resto de pájaros lo condena al ostracismo. Por lo general, en la Asamblea se discuten temas de poca importancia, aunque en las semanas previas se interpretan y se critican nuevas canciones. A las Aves de Nefelococigia les lleva toda una estación ensayar nuevos trinos y estudiar los cánticos de los demás (esta es una de las estaciones que normalmente no están disponibles para los personajes con la categoría de compañero). Las Aves de Nefelococigia de invierno suelen tener la Virtud Sobrenatural Mayor: Compositor de Poder."
+    },
+    {
+     "c": "Guía para Personajes: Aves de Nefelococigia"
+    },
+    {
+     "p": "Virtudes Heredadas: Querencia, Reflejos Rápidos, Vista Aguda."
+    },
+    {
+     "p": "Defectos Heredados: El ave debe tener uno o más Defectos de Personalidad (Mayor o Menor, a elección del jugador) en función de la especie; los pinzones tienen Déficit de Atención (ArM5, página 9), las urracas tienen Avaricia (ArM5, página 89), las águilas Soberbia (ArM5, página 100), etc."
+    },
+    {
+     "c": "Poderes de las Aves de Nefelococigia"
+    },
+    {
+     "c": "Ordenar a la bandada"
+    },
+    {
+     "f": "1 Punto, Ini: Rap – 4, Animal A: Voz, D: Solar, O: Grupo"
+    },
+    {
+     "p": "El personaje puede gorjear órdenes a un grupo de hasta 100 aves. Los pájaros intentarán obedecer cualquier orden que puedan entender (las aves mundanas pueden comprender órdenes como los perros), pero no harán nada que les conduzca a un suicidio claro; si tienen Resistencia Mágica, este poder debe Penetrarla. El poder tiene Duración Solar y tras su finalización las aves podrán actuar con iniciativa propia. ReAn 35 (Base 5, +2 Voz, +2 Solar, +2 Grupo): Poder Mayor (35 niveles, -3 al coste de Poder)."
+    },
+    {
+     "c": "El canto del cuervo"
+    },
+    {
+     "f": "2 Puntos, Ini: Rap – 4, Corpus A: Voz, D: Especial, O: Individuo"
+    },
+    {
+     "p": "El personaje le canta esta canción al objetivo y la próxima vez que duerma, debe realizar una tirada de Envejecimiento y sumarle 5, incluso aunque sea demasiado joven como para tener que hacer tiradas de Envejecimiento. Este poder tiene que Penetrar la Resistencia Mágica del objetivo para que haga efecto. PeCo 40 (Base 15, +2 Voz, +3 Duración Especial): Poder Mayor (40 niveles, -2 al coste de Poder)."
+    },
+    {
+     "c": "Tiempo para volar"
+    },
+    {
+     "f": "1 Punto, Ini: Rap – 4, Auram A: Visual, D: Concentración, O: Grupo"
+    },
+    {
+     "p": "Mientras el personaje entone esta canción, el clima en la localidad permanece calmo y templado. Este poder también anulará cualquier efecto climatológico inclemente creado mágicamente, siempre que la magnitud de dicho efecto sea menor que el Poder del personaje entre 5 (redondeando hacia arriba). Este poder tiene duración Concentración. ReAu 35 (Base 5, +3 Visual, +1 Concentración, +2 Grupo): Poder Mayor (35 niveles, -3 al coste de Poder)."
+    },
+    {
+     "c": "Congregar a la bandada"
+    },
+    {
+     "f": "1 Punto, Ini: Rap – 4, Animal A: Especial, D: Diámetro, O: Grupo"
+    },
+    {
+     "p": "Si el personaje está al aire libre, puede cantar una canción para invocar a su alrededor una bandada de aves mundanas. A partir del siguiente asalto, llegarán 10 aves cada asalto e irán llegando de la misma forma durante el próximo Diámetro. El tipo de ave que llegue dependerá del lugar donde se lance este poder; en el mar, los pájaros serán en su mayoría gaviotas, cormoranes y pardelas, por ejemplo. Al llegar, los pájaros se intentan congregar en torno al personaje, atacando a cualquier otro personaje que esté en su camino. Si no se les ordena realizar ninguna tarea, los pájaros se dispersarán lentamente en el transcurso de unas pocas horas. Este poder no le otorga al personaje ninguna otra capacidad para dar órdenes a la bandada convocada. ReAn 35 (Base 2, +2 Alcance especial, +1 Diámetro, +2 Grupo, +2 Tamaño del Grupo): Poder Mayor (35 niveles, -3 al coste de Poder)."
+    },
+    {
+     "c": "Vuelo"
+    },
+    {
+     "p": "Las Aves de Nefelococigia pueden volar. Esto no es ni una Habilidad Sobrenatural ni un Poder: los huesos de los personajes están huecos y son ligeros, sus poderosas alas están emplumadas y tienen una cola caudal. Son pájaros. La capacidad de maniobra se representa como una especialización de la Habilidad de Atletismo (ArM5, página 104). Generalmente, el personaje puede echar a volar sin tener que tirar y, para esta maniobra, tiene una Iniciativa igual a su Rap + Atletismo (volar). En circunstancias extremas, (como por ejemplo, durante una tormenta) es posible que sea necesario realizar una tirada (Destreza + Atletismo (volar) + dado de estrés) para alzar el vuelo."
+    },
+    {
+     "caja": "Ideas para Relatos: Guardianes Divinos",
+     "p": [
+      "Según el dramaturgo griego Aristófanes (Las Aves: tractatus de Conocimiento Mágico, Calidad 5), la ciudad de Nefelococigia se construyó para interceptar las comunicaciones entre la tierra y el cielo; por lo que los pájaros conspiran para infiltrarse como guardianes de la intervención divina. Aunque no está claro si esto ha sido cierto en algún momento, la verdad es que actualmente lo Divino no está mediado por Nefelococigia. A pesar de esto, Philomena (una golondrina que es la cuñada del monarca de las aves, Tereus), afirmó en una entrevista realizada en Durenmar hace más de cien años, que, efectivamente, el obelisco de Tereus contiene los registros de las oraciones realizadas a lo largo de los siglos. Philomena no explicó cómo se consiguieron las oraciones, o cómo se registraron, aunque lo cierto es que los magi podrían estar interesados en conocer las repuestas a estas preguntas. Sin embargo, y según cuentan, antes de los hechos Philomena fue violada por Tereus, quien además, le arrancó la lengua, por lo que en realidad la entrevista no pudo haberse mantenido con ella; por otro lado, quizás la hubieran curado y, como venganza hacia Tereus, contara esta historia."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d-gatos",
+   "n": "Gatos mágicos",
+   "pags": "85-89",
+   "bloques": [
+    {
+     "n": "La plantilla del gato mágico está en su ficha del Bestiario (reino mágico)."
+    },
+    {
+     "h": "Los Gatos Como Ejemplo"
+    },
+    {
+     "p": "Esta sección sobre gatos muestra cómo poder diseñar bestias mágicas. Los narradores que quieran diseñar conjuntos de poderes similares para otras especies, deberían sacar ideas de estas listas y cambiar sus nombres para que se adapten mejor a las especies que están creando. Para crear nuevos poderes, lo mejor es seguir las mismas guías con respecto a la mecánica de juego. Si buscas en Internet sobre los bestiarios medievales y sobre el folclore de cada una de las especies que quieras crear (especialmente en los sitios de crianza), podrás sacar ideas para nuevos poderes. En el caso de los gatos, hay una gran cantidad de información, mucha de la cual ha sido ignorada porque no se conocía o no se practicaba en la Europa de 1220. Por ejemplo, la incineración de los gatos es una práctica muy posterior."
+    },
+    {
+     "h": "Los Linajes Mágicos de los Gatos"
+    },
+    {
+     "p": "Son tres las familias de los gatos que pueden trazar su ascendencia (a través de generaciones de familiares y antepasados inteligentes con Informidad), a los familiares de los Fundadores o de sus primeros aprendices. Cada una de estas familias, llamadas linajes, tienen una historia oral y una cultura única. Tienen muchas características mágicas que casi siempre se heredan, lo que es algo poco común en los animales mágicos."
+    },
+    {
+     "c": "Linaje negro"
+    },
+    {
+     "p": "El Linaje Negro de los gatos desciende del familiar de Jerbiton el Fundador, un príncipe de los gatos egipcios, descendiente de las grandes reinas de la antigua Bubastis. El centro del Linaje Negro es la domus magna de la Casa Jerbiton, Valnastium, en el Tribunal de los Grandes Alpes, donde su monarca electo reina. Sin embargo, los gatos de este linaje han acompañado a sus magi en muchas alianzas y ciudades de Europa. Son gatos distantes y aristocráticos. Los miembros del Linaje Negro asumen su papel como defensores del hogar."
+    },
+    {
+     "p": "Virtudes (o Cualidades) Habituales: Chismoso, Clarividencia, Determinación, Fascinación, Fe Verdadera, Intuición, Mirada Penetrante, Poder Mágico Mayor, Poder Mágico Menor, Protección, Rico (tiene sirvientes humanos, consigue 3 estaciones al año para estudiar), Sensibilidad a la Magia, Suerte, Voluntad de Hierro."
+    },
+    {
+     "p": "Defectos (o Inferioridades) Habituales: Debilidad, Entrometido, Fisgón, Gula, Moderado, Optimista, Protegido (lugar), Soberbia, Susceptible, Visiones."
+    },
+    {
+     "p": "Poderes Mágicos Habituales: Aura de Autoridad, El Miedo del Ratón, Ojos Curiosos, Prisión para Ratones y Aves, La Ronda del Guardián."
+    },
+    {
+     "c": "Linaje blanco"
+    },
+    {
+     "p": "El Linaje Blanco desciende del familiar de Mercere el Fundador y su progenie está dispersa por las alianzas de su Casa. Son gatos cariñosos e indulgentes que asumen el papel de protectores de los hombres. Muchos adoptan a humanos en particular para viajar con ellos."
+    },
+    {
+     "p": "Virtudes (o Cualidades) Habituales: Cambiaformas (en forma bípeda para poder utilizar herramientas), Clarividencia, Contactos Sociales, Curación Rápida, Duro, Ferocidad, Guerrero (consigue más puntos para Pelea o para armas normales si es un Cambiaformas), Poder Mágico Mayor, Poder Mágico Menor, Premoniciones, Reflejos Rápidos, Sentido Común, Trotamundos, Vista Aguda."
+    },
+    {
+     "p": "Defectos (o Inferioridades) Habituales: Alegre, Compulsión (Territorio), Desorejado, Fisgón, Presuntuoso, Protegido (Dueño), Temerario, Tuerto."
+    },
+    {
+     "p": "Poderes Mágicos Habituales: Los Humanos se Pierden Fácilmente, Paso Sin Rastro, La Sombra del Gato, Visión Diáfana."
+    },
+    {
+     "c": "Linaje carey"
+    },
+    {
+     "p": "Este linaje de gatos se ha relacionado con los hechiceros celtas anteriores a la formación de la Orden. Este linaje se dividió en dos dinastías tras la Guerra del Cisma; había un rey de los gatos en Escocia y otro en Renania."
+    },
+    {
+     "p": "Quizás pudo haber tenido algún tipo de vinculación con la Casa Diedne. A este linaje se le conoce sobre todo por sus capacidades a la hora de predecir el futuro. Los machos carey son muy raros y son mágicos con mayor frecuencia que las hembras. Su comportamiento tiende a mezclar actitudes de ambos géneros; aunque los humanos no se dan cuenta de ello, resulta evidente y desagradable para los demás gatos. Si esto jugara un papel importante en la campaña, los machos carey deberían coger el Defecto Travesti."
+    },
+    {
+     "p": "Virtudes (o Cualidades) Habituales: Cambiaformas (humano), Cambiaformas (si el gato también tiene Grande o Gigantesco, puede adoptar dos formas distintas), Clarividencia, Conexión con la Naturaleza, Curación Rápida, Fascinación, Ferocidad, Gigantesco, Grande, Poder Mágico Mayor, Poder Mágico Menor, Premoniciones, Reservas de Fuerza, Sangre Feérica, Sentido Común, Toque Curativo Menor (verrugas), Vigoroso, Vista Aguda, Zahorí (no necesita ninguna vara)."
+    },
+    {
+     "p": "Defectos (o Inferioridades) Habituales: Aire Mágico, Criado Entre Fieras, Incomprendido, Solitario, Travesti (los gatos macho de este color son extremadamente raros y suelen tener un comportamiento femenino)."
+    },
+    {
+     "p": "Poderes Mágicos Habituales: Asfixiar a los Muertos, Maestro de la Maleza, Pasar Inadvertido, Secar la Leche de la Vaca, Susurros Desde el Otro Lado."
+    },
+    {
+     "h": "Poderes Mágicos"
+    },
+    {
+     "p": "Los jugadores que vayan a diseñar un gato tienen que elegir un poder mágico por cada Cualidad de Poder Mágico Mayor o Menor que hayan elegido. Estas Cualidades se pueden adquirir varias veces. Los poderes pueden ser escogidos por cualquier gato, pero algunos son más frecuentes en determinados linajes. La lista de los poderes asociados a cada una de las familias de los gatos está en la descripción de los linajes, más arriba."
+    },
+    {
+     "c": "Poderes Mágicos Mayores o Menores de los Gatos"
+    },
+    {
+     "p": "Todos los Poderes Mayores y Menores de los linajes mágicos de los gatos tienen:"
+    },
+    {
+     "l": [
+      "Un coste de niveles de hechizos para la creación del personaje, que aparece justo antes de la explicación detallada del nivel del hechizo.",
+      "Una puntuación de Penetración = Poder del gato – (5 x el coste del poder) + el Bono de Penetración del gato. Este bono no ha sido calculado para los poderes de ejemplo de más abajo."
+     ]
+    },
+    {
+     "p": "El coste de puntos de Poder que aparece es el de las versiones Menores del poder. Para las versiones Mayores, divídelo entre dos y redondéalo hacia arriba. El Bono a la Iniciativa para los Poderes Menores es igual a la Rapidez del gato – (la Magnitud x 2). Para los Poderes Mayores, la Bono a la Iniciativa es igual a la Rapidez del gato – (la Magnitud/2)."
+    },
+    {
+     "p": "Las estadísticas sin modificar para los gatos aparecen en la sección del Bestiario del libro básico de la Quinta Edición de Ars Magica (página 278). En la mayoría de los casos, todas las Virtudes, Defectos, Habilidades y Cualidades que aparecen allí, deberían adquirirse en primer lugar al crear el personaje. Para hacer una demostración del proceso de creación del personaje, la siguiente plantilla muestra en negrita los añadidos a la ficha estándar debido a la naturaleza mágica del personaje."
+    },
+    {
+     "c": "Adorable en extremo"
+    },
+    {
+     "f": "2 puntos, Mentem A: Toque u Ocular, D: Diámetro, O: Individuo"
+    },
+    {
+     "p": "Este poder, parecido a El Inocente Candor de la Infancia (ArM5, página 225), hace que el gato resulte encantador, hasta el punto de anular la racionalidad de los demás. Algunos gatos tienen una versión Ocular de este poder, mientras que otros lo tienen a Alcance Toque, de forma que se activa al acariciarlo. (10 niveles de hechizos: Base 4, +1 Ocular o Toque, +1 Diámetro)."
+    },
+    {
+     "c": "Alergia menor"
+    },
+    {
+     "f": "2 puntos, Corpus A: Visual, D: Momentáneo, O: Individuo"
+    },
+    {
+     "p": "Se trata de una versión con Alcance Visual de La Pluma Juguetona (ArM5, página 203). (10 niveles de hechizos: Base 3, +3 Visual)."
+    },
+    {
+     "c": "Alzar a los muertos"
+    },
+    {
+     "f": "4 puntos, Corpus A: Toque, D: Concentración, O: Individuo"
+    },
+    {
+     "p": "Algunos gatos pueden animar cadáveres saltando sobre ellos, un poder que es parecido a Levantar a los Muertos (ArM5, página 206), pero con Alcance Toque. Este poder se suele ver con mayor frecuencia en la Europa del este y podría referirse a gatos tocados por lo Infernal. Algunos gatos dicen ser capaces de animar cadáveres con su canto nocturno, aunque bien podría tratarse de una metáfora. (20 niveles de hechizos: Base 10, +1 Toque, +1 Concentración)."
+    },
+    {
+     "c": "Arrullo felino o Mantener a los Hombres al Margen"
+    },
+    {
+     "f": "2 puntos, Mentem A: Voz, D: Momentáneo, O: Individuo"
+    },
+    {
+     "p": "Se trata de una versión de La Llamada de Morfeo (ArM5, página 227). (10 niveles de hechizos: Base 4, +2 Voz)."
+    },
+    {
+     "c": "Asfixiar a los muertos"
+    },
+    {
+     "f": "El coste es igual a la Magnitud / 5, Mentem A: Voz, D: Momentáneo, O: Individuo"
+    },
+    {
+     "p": "Algunos gatos pueden crear un efecto parecido a El Descanso del Espíritu Errante (ArM5, página 225), al sentarse o dormir sobre la tumba de un fantasma. Si varios gatos duermen en la misma tumba, se suman sus puntuaciones de Penetración y se aplica el nivel del efecto más alto, por lo que incluso los fantasmas más poderosos pueden ser destruidos de esta forma, siempre que sean persistentes y cooperen entre sí. Esto no requiere el uso de La Ronda del Guardián, aunque nadie sabe por qué. (Niveles de hechizos variables, según el Efecto base)."
+    },
+    {
+     "c": "Atravesar el portal infranqueable"
+    },
+    {
+     "f": "1 punto, Herbam A: Toque, D: Diámetro, O: Individuo"
+    },
+    {
+     "p": "Esta versión del hechizo homónimo la utilizan los gatos cuando no hay ningún humano que les abra la puerta (ArM5, página 209). (5 niveles de hechizos: Base 3, +1 Toque, +1 Diámetro)."
+    },
+    {
+     "c": "Aura de autoridad"
+    },
+    {
+     "f": "4 puntos, Mentem A: Ocular, D: Solar, O: Individuo"
+    },
+    {
+     "p": "Este efecto se utiliza para anular la conmoción que causa el hecho de que un gato hable. También hace propensos a los hombres a obedecer sus órdenes (ver ArM5, página 227). (20 niveles de hechizo: Base 5, +1 Ocular, +2 Solar)."
+    },
+    {
+     "c": "Cielo aborregado"
+    },
+    {
+     "f": "4 puntos, Auram A: Toque, D: Momentáneo, O: Grupo"
+    },
+    {
+     "p": "Se trata de una versión de La Sabiduría del Pescador (ArM5, página 195). (20 niveles de hechizos: Base 4, +1 Toque, +2 Grupo, +1 tamaño)."
+    },
+    {
+     "c": "Dejar sin aliento"
+    },
+    {
+     "f": "3 puntos, Corpus A: Toque u Ocular, D: Momentáneo, O: Individuo"
+    },
+    {
+     "p": "El gato provoca un ataque de asma que tiene los mismos efectos que El Nudo de la Horca (ArM5, página 204), pero con Alcance Toque u Ocular (se elige durante la creación del gato). (15 niveles de hechizos: Base 10, +1 Toque u Ocular)."
+    },
+    {
+     "c": "Drenar energía"
+    },
+    {
+     "f": "3 puntos, Corpus A: Toque u Ocular, D: Momentáneo, O: Individuo"
+    },
+    {
+     "p": "Este poder, parecido a Dulce Sopor (ArM5, página 203), tiene Alcance Toque u Ocular, en función del gato. (15 niveles de hechizos: Base 10, +1 Toque u Ocular)."
+    },
+    {
+     "c": "El gato de la zarzamora o Inocencia Fingida"
+    },
+    {
+     "f": "5 puntos, Mentem A: Ocular, D: Momentáneo, O: Grupo"
+    },
+    {
+     "p": "Este efecto hace que un Grupo de personas olvide algo que ha hecho el gato, de forma parecida al efecto del hechizo Lagunas en la Memoria (ArM5, página 225). El nombre del poder viene de la creencia de que los gatos nacidos en la temporada de la zarzamora (alrededor de junio) son traviesos. (25 niveles de hechizo: Base 10, +1 Ocular, +2 Grupo)."
+    },
+    {
+     "c": "Los humanos se pierden fácilmente"
+    },
+    {
+     "f": "4 puntos, Corpus A: Conexión Arcana, D: Concentración, O: Individuo"
+    },
+    {
+     "p": "Se trata de una versión de La Búsqueda Implacable (ArM5, página 201). Los mapas que utilizan los gatos son una mezcla de olores y texturas y carecen de sentido alguno para los humanos. Este poder requiere de una Conexión Arcana, por lo que los gatos marcan con su olor a los humanos que quieren volver a ver restregándose contra ellos. (20 niveles de hechizos: Base 3, +4 Conexión Arcana, +1 Concentración)."
+    },
+    {
+     "c": "Maestro de la maleza"
+    },
+    {
+     "f": "2 puntos, Herbam A: Toque, D: Solar, O: Grupo"
+    },
+    {
+     "p": "Se trata de una versión de Hermano del Bosque (ArM5, página 208). (10 niveles de hechizos: Base 1, +1 Toque, +2 Solar, +2 Grupo)."
+    },
+    {
+     "c": "La maldición del reuma"
+    },
+    {
+     "f": "2 puntos, Corpus A: Toque, D: Momentáneo, O: Individuo"
+    },
+    {
+     "p": "Si una persona toca al gato, desarrolla reumatismo en dicha extremidad. Este poder se utiliza tradicionalmente sobre los que dan patadas a los gatos. (10 niveles de hechizos: Base 5, como el efecto de hacer cojear en la tabla de ArM5, página 204, +1 Toque)."
+    },
+    {
+     "c": "El miedo del ratón"
+    },
+    {
+     "f": "3 puntos, Mentem A: Ocular, D: Solar, O: Individuo"
+    },
+    {
+     "p": "Este poder, parecido a Infundir Temor en los Corazones (ArM5, página 222), se suele utilizar para conseguir que los hombres teman al gato. No obstante, son muchos los gatos que tienen efectos emocionales alternativos. (15 niveles de hechizos: Base 4, +1 Ocular, +2 Solar)."
+    },
+    {
+     "c": "Mirada de víbora"
+    },
+    {
+     "f": "3 puntos, Animal A: Ocular, D: Concentración, O: Individuo"
+    },
+    {
+     "p": "Se trata de una variación del hechizo homónimo (ArM5, página 186), utilizado para inmovilizar a sus presas. (15 niveles de hechizos: Base 5, +1 Ocular, +1 Concentración)."
+    },
+    {
+     "c": "Mover objetos con la mente"
+    },
+    {
+     "f": "6 puntos, Terram A: Visual, D: Concentración, O: Individuo"
+    },
+    {
+     "p": "Esta versión con Alcance Visual de Mano Invisible (ArM5, página 232), la utilizan los gatos para poder manipular objetos cuando no hay ningún humano cerca que pueda realizar dicha tarea. (30 niveles de hechizos: Base 2, +3 Visual, +1 Concentración)."
+    },
+    {
+     "c": "Ojos curiosos"
+    },
+    {
+     "f": "1 punto, Imaginem A: Toque, D: Concentración, O: Sala"
+    },
+    {
+     "p": "Este poder se utiliza para observar lo que hay dentro de los edificios y las habitaciones mientras se vigila una casa o ciudad. Ten en cuenta que si el gato toca el techo de una habitación, también puede ver en su interior (ArM5, página 219). (5 niveles de hechizos: Base 1, +1 Toque, +1 Concentración, +2 Sala)."
+    },
+    {
+     "c": "Prisión para ratones y aves"
+    },
+    {
+     "f": "1 punto, Animal A: Toque, D: Anillo, O: Círculo"
+    },
+    {
+     "p": "Se trata de una versión de Círculo de Protección Contra las Bestias (ArM5, página 186). A veces se utiliza junto con el Poder Mágico Mayor que se describe más abajo. (5 niveles de hechizos: Base 2, +1 Toque, +2 Anillo)."
+    },
+    {
+     "c": "La ronda del guardián"
+    },
+    {
+     "f": "El coste es igual a la Magnitud, Vim A: Voz, D: Momentáneo, O: Grupo"
+    },
+    {
+     "p": "Los gatos del Linaje Negro utilizan este poder para combinar sus otros poderes. Esto permite que sus rituales penetren la Resistencia Mágica de otras criaturas. Se trata de una variación de Comunión entre Magi (ArM5, página 236). La utilización de La Ronda del Guardián es peligrosa, ya que la participación de muchos gatos hace más probable una pifia desastrosa, por lo que los gatos utilizan este poder con moderación. (Niveles de hechizos variables, según el Efecto base)."
+    },
+    {
+     "c": "Secar la leche de la vaca"
+    },
+    {
+     "f": "3 puntos, Animal A: Toque, D: Concentración, O: Individuo"
+    },
+    {
+     "p": "Este poder se utiliza para que la vaca produzca leche mientras el gato succiona sus ubres. Los gatos que se están alimentando suelen tener dificultades a la hora de mantener la concentración, por lo que lo normal es encontrar gatos trabajando en grupo para alimentarse de la vaca por turnos. (15 niveles de hechizos: Base 5, +1 Toque, +1 Concentración)."
+    },
+    {
+     "c": "Susurros desde el otro lado"
+    },
+    {
+     "f": "3 puntos Corpus A: Toque, D: Concentración, O: Individuo"
+    },
+    {
+     "p": "La habilidad de hablar con los muertos se encuentra con mayor frecuencia en los gatos carey (ArM5, página 200). (15 niveles de hechizos: Base 5, +1 Toque, +1 Concentración, sin coste por el requisito)."
+    },
+    {
+     "c": "Las Protecciones de los Gatos Negros"
+    },
+    {
+     "p": "Los Gatos Negros que sirven a la Casa Jerbiton tienen una serie de poderes que utilizan para defender una casa, o incluso un pequeño asentamiento, de las hadas y demonios menores. Es probable que cada gato tenga solo una de estas habilidades, por lo que será un grupo de gatos, cada uno con sus propias capacidades, los que recorran los límites de sus asentamientos para levantar diversas barreras de protección. Aunque algunos de estos poderes también se encuentran en los otros linajes, el hábito que tiene el gato Negro de marchar en procesión alrededor del límite de un espacio protegido es único. El Linaje Negro también suele utilizar con mayor frecuencia La Ronda del Guardián, un Poder que permite lograr protecciones de mayor magnitud."
+    },
+    {
+     "p": "Los poderes de protección normalmente permitidos a los gatos del Linaje Negro incluyen variaciones de los siguientes hechizos. Los gatos pueden tener estos poderes con distinta magnitud."
+    },
+    {
+     "c": "Círculo de protección contra demonios"
+    },
+    {
+     "f": "El coste es igual a la Magnitud, Vim A: Toque, D: Anillo, O: Círculo"
+    },
+    {
+     "p": "Acude a la página 241 de ArM5, para ver la descripción completa de este efecto. (Niveles de hechizos variables, según el Efecto base)."
+    },
+    {
+     "c": "Círculo de protección contra espíritus"
+    },
+    {
+     "f": "El coste es igual a la Magnitud, Mentem A: Toque, D: Anillo, O: Círculo"
+    },
+    {
+     "p": "Acude a la página 226 de ArM5, para ver la descripción completa de este efecto. (Niveles de hechizos variables, según el Efecto base)."
+    },
+    {
+     "c": "Círculo de protección contra hadas de los bosques"
+    },
+    {
+     "f": "El coste es igual a la Magnitud, Herbam A: Toque, D: Anillo, O: Círculo"
+    },
+    {
+     "p": "Acude a la página 210 de ArM5, para ver la descripción completa de este efecto. (Niveles de hechizos variables, según el Efecto base)."
+    },
+    {
+     "c": "Protección contra animales míticos"
+    },
+    {
+     "f": "El coste es igual a la Magnitud, Animal A: Toque, D: Anillo, O: Círculo"
+    },
+    {
+     "p": "Acude a la página 186 de ArM5, para ver la descripción completa de este efecto. (Niveles de hechizos variables, según el Efecto base)."
+    },
+    {
+     "p": "También se han visto con frecuencia protecciones de gatos contra el fuego, otras que evitan el mal tiempo y algunas que evitan que los cultivos acaben estropeándose."
+    },
+    {
+     "c": "Poderes Mágicos Personales de los Gatos"
+    },
+    {
+     "p": "Todos los Poderes Personales para los linajes mágicos de los gatos tienen:"
+    },
+    {
+     "l": [
+      "Un bono de Iniciativa igual a la Rapidez del gato – (Magnitud / 2).",
+      "Un coste de niveles de hechizos para la creación del personaje, que aparece justo antes de la explicación detallada del nivel del hechizo.",
+      "Una puntuación de Penetración = Poder del gato – (5 x el coste del poder) + el Bono de Penetración del gato. Este bono no ha sido calculado para los poderes de ejemplo de más abajo."
+     ]
+    },
+    {
+     "c": "Erizarse y bufar"
+    },
+    {
+     "f": "1 punto, Ini: Rap -1, Animal A: Personal, D: Solar, O: Individuo"
+    },
+    {
+     "p": "El gato se agranda para la lucha, consiguiendo un mayor volumen mediante la magia. Se trata de una versión Personal de Bestia de Tamaño Descomunal (ArM5, página 183). (10 niveles de hechizos: Base 4, +2 Solar)."
+    },
+    {
+     "c": "Feliántropo"
+    },
+    {
+     "f": "2 puntos, Ini: Rap -1, Animal A: Personal, D: Solar, O: Individuo"
+    },
+    {
+     "p": "El gato puede adoptar la forma humana. Se trata de una versión Personal de La Bestia Transfigurada (ArM5, página 184). (20 niveles de hechizos: Base 10, +2 Solar, sin coste por el requisito)."
+    },
+    {
+     "c": "Pasar inadvertido"
+    },
+    {
+     "f": "1 punto, Ini: Rap -1, Imaginem A: Personal, D: Solar, O: Individuo"
+    },
+    {
+     "p": "Se trata de una versión Personal de La Invisibilidad de la Figura Estática (ArM5, página 220). (10 niveles de hechizos: Base 4, +2 Solar)."
+    },
+    {
+     "c": "Paso sin rastro"
+    },
+    {
+     "f": "2 puntos, Ini: Rap -1, Terram A: Toque, D: Solar, O: Individuo"
+    },
+    {
+     "p": "Se trata de una versión del hechizo Pasos Sin Huella (ArM5, página 232). (20 niveles de hechizos: Base 4, +1 Toque, +2 Solar, +1 por efecto constante)."
+    },
+    {
+     "c": "Resistencia a las garras"
+    },
+    {
+     "f": "1 punto, Ini: Rap -1, Animal A: Personal, D: Solar, O: Individuo"
+    },
+    {
+     "p": "El pelaje del gato se vuelve resistente al daño. Se trata de una versión Personal de Jubón de Seda Impenetrable (ArM5, página 183). (10 niveles de hechizos: Base 4, +2 Solar)."
+    },
+    {
+     "c": "La sombra del gato"
+    },
+    {
+     "f": "2 puntos, Ini: Rap -1, Imaginem A: Personal, D: Solar, O: Individuo"
+    },
+    {
+     "p": "Una versión Personal de Manto de Invisibilidad (ArM5, página 220). (15 niveles de hechizos: Base 4, +2 Solar, +1 imagen cambiante)."
+    },
+    {
+     "c": "Visión diáfana"
+    },
+    {
+     "f": "2 puntos, Ini: Rap -1, Auram A: Personal, D: Solar, O: Vista"
+    },
+    {
+     "p": "Se trata de una versión del hechizo homónimo (ArM5, página 195). (15 niveles de hechizos: Base 1, +2 Solar, +4 Vista)."
+    }
+   ]
+  },
+  {
+   "id": "d-dragones",
+   "n": "Dragones",
+   "pags": "89-95",
+   "bloques": [
+    {
+     "h": "Dragones y los de su Especie"
+    },
+    {
+     "p": "Los dragones son las criaturas mortales más grandes y temibles. Son conocidos por su astucia, su crueldad y su avidez por los tesoros. Hay una serie de criaturas reptilianas que, aunque están relacionadas con ellos, son menos poderosas: hablamos de sierpes, guivernos y wyrms."
+    },
+    {
+     "p": "Las sierpes son los parientes más lejanos de los dragones, no son más que serpientes ensalzadas. Su mordedura o picadura casi siempre es venenosa. Además, muchas de ellas tienen el poder de encantar a sus víctimas. Los basiliscos son las sierpes más poderosas. Los mundanos utilizan el término “sierpe” indistintamente para referirse tanto a los dragones como a las serpientes; cuando los magi utilizan el término en sentido estricto, se refieren a una criatura sobrenatural con forma de serpiente que no tiene equivalente mundano."
+    },
+    {
+     "p": "Los guivernos son una parodia de los dragones, suelen tener alguna deformidad. Tienden a ser menos inteligentes que los verdaderos dragones, pero pueden tener una cierta astucia depredadora. Todos los guivernos tienen patas (dos o cuatro) y muchos tienen alas, aunque suelen ser demasiado débiles como para permitirles volar. Algunos guivernos tienen varias cabezas y casi todos cuentan con un aliento peligroso, ya sea ardiente, venenoso o portador de enfermedades. Los magi del lejano norte de la Europa Mítica dicen haber visto guivernos de los hielos que exhalan escarcha letal en lugar de fuego. Los guivernos más pequeños no miden más que una gallina, mientras que los más grandes pueden pesar como un elefante."
+    },
+    {
+     "p": "Los wyrms son como sierpes enormes; de hecho, algunos magi creen que las sierpes y los wyrms son dos nombres para un mismo tipo de criatura. Aunque a veces tienen piernas o alas atrofiadas, su principal medio de locomoción consiste en reptar como las serpientes. Generalmente, los wyrms son venenosos y algunos pueden exhalar una nube de gases ponzoñosos o pestilentes; otros, sin embargo, exhalan fuego. Además de morder, la mayoría de ellos son capaces de aplastar o asfixiar a sus víctimas enroscándose alrededor de sus cuerpos."
+    },
+    {
+     "p": "Los dragones verdaderos son oponentes poderosos y astutos. Son inteligentes, a veces más que los magi y, de hecho, esta inteligencia puede llegar a ser su arma más peligrosa contra aquellos mortales que sean lo suficientemente temerarios como para desafiarlos. Los dragones tienen cuatro patas y un par de alas coriáceas, como las de los murciélagos (que pueden, o no, ser funcionales)."
+    },
+    {
+     "p": "Entre los poderes de los dragones están el aliento letal, la mirada de fascinación o el veneno, que comparte con sus parientes de menor poder. Los dragones más poderosos pueden cambiar de forma, crear ilusiones o producir otros efectos mágicos. Los dragones verdaderos más pequeños casi llegan a tener el tamaño de un humano adulto, mientras que los más grandes pueden llegar a tener la envergadura de un castillo. Stellatus (ArM5, página 281), con su Tamaño +8, es un dragón de los pequeños."
+    },
+    {
+     "p": "Matar a un dragón verdadero es una hazaña digna de las leyendas, un desafío apto para toda una alianza de magi experimentados. Los dragones de mayor tamaño son tan poderosos físicamente, que están más allá de cualquier regla que pueda encontrarse en la Quinta Edición de Ars Magica. El tamaño de estas criaturas es tal y su coraza de escamas duras como el hierro tiene semejante blindaje, que ningún arma mortal puede dañarlos. Los personajes tendrán que elaborar un plan innovador para poder derrotar a tan poderoso oponente: quizás tengan que buscar un arma legendaria, o buscar en el Reino Mágico el conocimiento que revele la debilidad oculta del dragón."
+    },
+    {
+     "h": "Personajes Dragones"
+    },
+    {
+     "p": "Aunque los dragones clásicos son demasiado poderosos como para utilizarlos como personajes jugadores, se pueden crear dragones bastante más débiles usando las reglas de la Sección 4: Personajes Mágicos, de forma que resulten adecuados para las categorías de grogs, compañeros o magi; o como un Compañero (Ser) Mágico. Para los dragones que vayan a ser personajes no jugadores, no es necesario seguir al pie de la letra las reglas para la creación de personajes de la Quinta Edición de Ars Magica; por ejemplo, no es necesario equilibrar las potentes Virtudes de un dragón con sus Defectos correspondientes. Se da por supuesto que los dragones tienen que ser poderosos."
+    },
+    {
+     "c": "Concepto"
+    },
+    {
+     "p": "Los dragones y su parentela tienen una puntuación base de 0 para sus Características y cuentan con 7 puntos para poder mejorarlas (como los personajes humanos)."
+    },
+    {
+     "p": "El Tamaño base para todos los dragones y sus semejantes es de al menos 0. Esta puntuación se puede modificar si se eligen las Virtudes o Defectos adecuados, o alguna Inferioridad para aquellos parientes de los dragones que son más pequeños. Además, el Tamaño base puede tener cualquier valor mayor que 0, lo que modifica la Rapidez y la Fuerza tal y como se describe en la Cualidad Gigantesco, aunque el personaje no tiene por qué comprar dicha Cualidad."
+    },
+    {
+     "p": "Todos los dragones, y los de su especie, deben comenzar con la Virtud especial, Animal Mágico."
+    },
+    {
+     "p": "La mayoría de la parentela de los dragones tiene la Cualidad Mágica Menor, El Don de la Palabra."
+    },
+    {
+     "p": "Entre las posibles Virtudes para los dragones destacan las siguientes: Campeón Mágico, (Característica) Notable, Características Mejoradas, Clarividencia, Conocimiento Arcano, Constitución Resistente, Determinación, Fascinación, Inmunidad Mayor (al fuego o al veneno), Maestro Mágico, Maña con (Habilidad), Mirada Penetrante, Premoniciones, Reflejos Rápidos, Resistencia a (Forma), Sensibilidad a la Magia, Voluntad de Hierro."
+    },
+    {
+     "p": "Entre los posibles Defectos están los siguientes: Aire Mágico, Avaricia (Mayor), Circunstancias Funestas, Defecto Esencial, Infame, Monstruo Mágico, Nocturno, Ofensivo para los Animales, Susceptible."
+    },
+    {
+     "c": "Estación y habilidades"
+    },
+    {
+     "p": "Los dragones y su estirpe pueden ser de cualquier Estación. Con respecto al resto, las sierpes suelen ser personajes de Primavera; es más probable que los dragones (y no los demás) sean de Invierno."
+    },
+    {
+     "p": "Si la criatura se diseña como un enemigo al que combatir, es importante que tenga una buena Habilidad de Pelea. No obstante, sus estadísticas de combate se podrán mejorar más adelante eligiendo Cualidades."
+    },
+    {
+     "c": "Puntuación de poder y cualidades"
+    },
+    {
+     "p": "Si el dragón va a ser uno de los personajes jugadores o uno de sus allegados, asígnale una puntuación de Poder de acuerdo con el nivel de poder de la Saga (ver Sección 4: Personajes Mágicos, Creación de Personajes Mágicos)."
+    },
+    {
+     "p": "Las puntuaciones de Poder de todos los dragones deberían estar entre los siguientes intervalos:"
+    },
+    {
+     "tabla": {
+      "t": "Puntuaciones de Poder de los dragones y su parentela",
+      "cab": [
+       "Puntuación de poder",
+       "Descripción"
+      ],
+      "filas": [
+       [
+        "1-10",
+        "Sierpes y guivernos muy débiles"
+       ],
+       [
+        "11-20",
+        "Sierpes poderosas, guivernos y wyrms débiles."
+       ],
+       [
+        "21-30",
+        "Las sierpes más poderosas (los basiliscos tienen un Poder de 30), guivernos y wyrms típicos, dragones débiles."
+       ],
+       [
+        "31-40",
+        "Dragones típicos, guivernos y wyrms poderosos. Los guivernos con un Poder por encima de 40 son muy raros."
+       ],
+       [
+        "41-50",
+        "Dragones poderosos."
+       ],
+       [
+        "51-74",
+        "Dragones de los mitos y leyendas."
+       ],
+       [
+        "75",
+        "Jörmungandr, la Sierpe de Midgard."
+       ]
+      ]
+     }
+    },
+    {
+     "c": "Opción: Ataques por Constricción"
+    },
+    {
+     "p": "Los bestiarios medievales hablan de dragones estrangulando elefantes con sus colas o enroscándose alrededor de sus cuerpos. Muchos dragones, así como sus parientes menos poderosos, pueden constreñir a sus enemigos. Esta habilidad es muy frecuente entre los wyrms y las sierpes grandes. Las siguientes reglas de constricción son opcionales. Si prefieres dejar a un lado las complicaciones en el combate, ignora los ataques por constricción de los dragones que aparecen en esta sección."
+    },
+    {
+     "p": "Un dragón solo puede constreñir víctimas de menor Tamaño que el suyo. La constricción se basa en las reglas para presas (ver “Combate No Letal” en la página 258 de ArM5). El Total de Ataque se calcula utilizando la Habilidad de Pelea y el ataque por constricción tiene las siguientes estadísticas de combate: Ini +0, Ataq +3, Def +0, Daño n/a."
+    },
+    {
+     "p": "Mientras el dragón mantenga la presa, su oponente se ve privado del aire (ver Carencias, ArM5, página 265). La víctima tiene que superar una tirada de Vitalidad cada 30 segundos, es decir, cada cinco asaltos, o sufrir los efectos normales de dicha carencia. La constricción es una forma lenta de matar a un oponente."
+    },
+    {
+     "p": "Una vez que el dragón ha conseguido apresar a su oponente (y ha empezado a constreñirlo), en los asaltos siguientes puede continuar apresándolo y seguir atacando con sus garras o dientes. Estos ataques pueden estar dirigidos al que tiene apresado o a otros oponentes."
+    },
+    {
+     "c": "Garras y Colmillos"
+    },
+    {
+     "p": "Las estadísticas de combate para las garras y el mordisco de los dragones son las siguientes."
+    },
+    {
+     "p": "Los dragones por encima de Tamaño +2 suelen tener colmillos y/o garras grandes."
+    },
+    {
+     "tabla": {
+      "t": "Combate de garras y colmillos de los dragones",
+      "cab": [
+       "Ataque",
+       "Ini",
+       "Ataq",
+       "Def",
+       "Daño"
+      ],
+      "filas": [
+       [
+        "Garras",
+        "-1",
+        "+2",
+        "+3",
+        "+2"
+       ],
+       [
+        "Garras Grandes",
+        "0",
+        "+5",
+        "+3",
+        "+4"
+       ],
+       [
+        "Colmillos/Mordisco",
+        "0",
+        "+3",
+        "+1",
+        "+1"
+       ],
+       [
+        "Colmillos Grandes",
+        "0",
+        "+4",
+        "+1",
+        "+3"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Los dragones tienen que elegir las Cualidades necesarias para sus posibles ataques especiales; la Cualidad Poderes Mejorados también es una buena opción para ayudar a reducir el coste (y aumentar la Penetración) de su aliento o su mirada."
+    },
+    {
+     "p": "Las estadísticas de combate de los dragones se pueden mejorar mediante el uso repetido de las Cualidades Ataque Mejorado, Defensa Mejorada, Daño Mejorado y Aguante Mejorado. Es especialmente importante mejorar las puntuaciones de Defensa de los dragones muy grandes, ya que si no, sus bajas puntuaciones de Rapidez (por efecto de su Tamaño) los harán vulnerables."
+    },
+    {
+     "c": "Guía para Personajes: la Scitalis"
+    },
+    {
+     "p": "La scitalis es una serpiente de movimientos lentos que utiliza su maravillosa apariencia para aturdir a sus presas. La scitalis suele cazar ocultándose cerca de las trochas de caza o donde hay agua. Por lo general se alimenta de animales pequeños, pero si se siente amenazada puede llegar a atacar a los hombres. A diferencia de las serpientes mundanas, la scitalis es de sangre caliente, de manera que puede permanecer activa durante los meses de invierno."
+    },
+    {
+     "p": "Esta guía para personajes se puede utilizar “tal cual está” para encuentros breves, o bien se puede desarrollar para convertirla en un personaje, cogiendo 4 puntos más de Virtudes para equilibrar sus Defectos (además de Virtudes y Defectos adicionales, si se quiere) y gastando 50 Puntos de Experiencia en Habilidades."
+    },
+    {
+     "c": "Varkos, el guiverno de fuego"
+    },
+    {
+     "p": "Varkos es un guiverno de fuego que está desesperado porque le consideren un dragón terrible. Conoce muchos relatos acerca de dragones y hace todo lo posible por actuar como los que aparecen en las leyendas (el tesoro que está acumulando ya es considerable y ocupa lo suficiente como para llenar dos cestos de mano). Varkos vive en una cueva con vistas a un puerto de montaña. Desde allí acosa al ganado y de vez en cuando prende fuego a los pajares. Por lo general intenta ahuyentar a los hombres en lugar de herirlos; los muertos no pueden hablar y Varkos está trabajando duro para forjarse una reputación. Últimamente ha reunido el valor suficiente como para robar sus tesoros a los viajeros y está deseoso de que llegue el día en el que los aldeanos aterrados le entreguen por primera vez, como sacrificio, una virgen (no tiene ni idea de lo que es una virgen, o de lo que hacen los dragones de verdad con ellas). Una de las razones por las que Varkos se empeña tanto en ser aterrador es porque quiere encontrar pareja. Vivir en una cueva en las montañas puede ser solitario y aburrido. Disfruta de sus encuentros con los seres humanos, ya que le dan la oportunidad de hablar con alguien, aunque sea brevemente. Por desgracia, Varkos no es el mejor de los conversadores; lo que más le interesa es escuchar historias sobre dragones. Los personajes se pueden llegar a hacer sus amigos si fingen tenerle miedo, le cuentan algunas historias entretenidas y se comprometen a difundir rumores acerca de su encuentro con “el dragón de las montañas” y de cómo casi no logran salvar la vida."
+    },
+    {
+     "c": "Arkliss, el dragón de las marismas"
+    },
+    {
+     "p": "Aunque Arkliss es un dragón pequeño, es muy fiero. Su cubil está en el fondo de una ciénaga, cerca de un gran pantano. Sobrevive de aves acuáticas y ranas, aunque prefiere la carne roja. Los campesinos de los alrededores intentan aplacarlo ofrendándole ovejas y cabras, aunque lo cierto es que Arkliss prefiere cazar por sí mismo. Arkliss utiliza 1 punto de maestría, de la Cualidad Poderes Mejorados, en el poder Los Pulmones del Pez y otro en Dominación; gasta los 3 puntos restantes para conseguir 15 puntos de experiencia en Penetración."
+    },
+    {
+     "c": "Polymathes, el dragón bibliotecario"
+    },
+    {
+     "p": "Polymathes es algo así como un enano entre los dragones, aunque es muy viejo y poderoso. Descansa en un complejo de túneles de una apartada cordillera, de donde sale cada una o dos décadas para buscar nuevos tesoros. Su cubil está lleno de ilusiones increíbles; allí nada es lo que parece. Uno de sus trucos favoritos es hacer que un montón de escombros parezca una montaña de oro brillante; cuando los ladrones descubren el engaño, suelen acabar pensando que los rumores sobre el tesoro del dragón son un fraude y se dan por vencidos. Cuando a Polymathes le apetece hacer frente personalmente a los intrusos, se hace pasar por una enorme roca y se sitúa de forma que los intrusos tengan que trepar por él para conseguir el “tesoro”."
+    },
+    {
+     "p": "A Polymathes le pierden los tesoros tanto como a cualquiera de los de su especie. Sin embargo, no anhela riquezas monetarias, sino conocimiento. Tiene un magnífico tesoro lleno de libros y pergaminos de gran rareza, algunos de ellos son muy antiguos. También cuenta con unas pocas decenas de miles de monedas de oro, que recolectó en sus días de juventud, cuando no sabía apreciar las cosas buenas de la vida. Polymathes ha organizado cuidadosamente sus tesoros en montones y duerme enroscado entre ellos. De vez en cuando lee los libros que tiene (de ahí sus nociones en Habilidades Académicas), pero sobre todo le interesan por coleccionismo. Está interesado en ampliar su colección sea como sea (sería muy inapropiado mencionar la Gran Biblioteca de Durenmar en su presencia)."
+    },
+    {
+     "c": "Guía para Personajes: el Lindworm"
+    },
+    {
+     "p": "El lindworm es un wyrm sin piernas que aparece en las sagas y cuentos populares de Alemania y Escandinavia (donde se le llama lindorm). Los lindworm viven en ríos, cuevas o túmulos funerarios. Se alimentan de ovejas y ganado, aunque también les gustan los cadáveres humanos; a veces los lindworm cavan túneles en los cementerios para devorar a los muertos recién enterrados."
+    },
+    {
+     "p": "A los lindworm les consume el ansia por las riquezas. Se les suele encontrar custodiando cantidades ingentes de tesoros. A veces recurren a la toma de rehenes para pedir rescates: se aposentan alrededor del salón de un noble rico, devorando a cualquiera que intente salir o entrar, hasta que se paga un gran rescate; o hasta que algún héroe llega para matar al monstruo."
+    },
+    {
+     "p": "Esta guía para personajes se puede utilizar “tal cual está”, o bien se puede cumplimentar con más detalle cogiendo 4 puntos más de Virtudes y Defectos y gastando 175 Puntos de Experiencia en Habilidades. También puedes subirle el Poder y coger más Cualidades para crear un lindworm más poderoso."
+    },
+    {
+     "caja": "Ideas para Relatos: Dragones",
+     "p": [
+      "Una sierpe centelleante. En el camino para visitar a un magus importante o un noble, los personajes se tropiezan con una scitalis, que intenta morderles mientras permanecen hechizados. Lo que no saben es que la scitalis es una advertencia de alguna fuerza amiga, ya que presagia lo que les va a acontecer en su próxima visita: cuando lleguen a su destino, su anfitrión se mostrará hospitalario e intentará impresionarlos con lujosos regalos; mientras tanto, a sus espaldas, intentará aprovecharse de ellos.",
+      "El “dragón” inofensivo. Los personajes son asaltados por Varkos, el guiverno de fuego, para reclamarles todos sus tesoros. Al final terminan conversando con el “dragón” y Varkos acaba tan encantado que se olvida de robarles. Más tarde, los personajes se enteran de que un joven caballero quiere forjarse una reputación matando al “dragón de las montañas”. El caballero tiene en su poder un ungüento mágico que le protege de las llamas, por lo que la batalla promete estar reñida. ¿Evitarán este combate a muerte?",
+      "Un ladrón escurridizo. Como casi todos los dragones, Arkliss está obsesionado con los tesoros, y tiene un plan para robar la hacienda más rica del distrito (que precisamente resulta ser la alianza de los personajes). Arkliss ha enviado a varios campesinos dominados al interior de la alianza, haciéndose pasar por vendedores ambulantes o peregrinos. Arkliss llega a medianoche y utiliza su poder de Dominación para neutralizar a los vigilantes, acto seguido, sus secuaces pueden sustraer del lugar todos los objetos de valor. El dragón no sabe nada acerca de los objetos encantados, aunque si sus secuaces le cuentan el valor que tienen para los magi, se esforzará por robarlos para sus arcas.",
+      "Una criatura codiciosa. Los magi y sus compañeros están disfrutando de la hospitalidad de un noble local, cuando de repente el salón de banquetes se sacude con violencia y un rugido como un trueno inunda el valle. Sin que ellos lo sepan, un lindworm los vio llegar y atisbó un objeto especialmente valioso entre sus pertenencias. La bestia quiere dicho objeto y no liberará a sus rehenes hasta que se lo entreguen.",
+      "La sierpe escriba. Polymathes, el dragón bibliotecario, ha conseguido algunos libros Herméticos a lo largo de los años, y ha decidido que es hora de ampliar su colección. Como experto, solo quiere libros de gran Calidad. Lo cierto es que no está dispuesto a negociar con los ejemplares de su biblioteca, pero sí que permitirá que alguien acuda a su cubil y copie un libro a cambio de un nuevo volumen. Si el copista hace un buen trabajo, Polymathes decidirá emplearlo (de forma indefinida) para copiar y comerciar con más libros Herméticos. Al ser un dragón, no se molestará en plantear esto como una petición."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d-transf",
+   "n": "Animales Transformados",
+   "pags": "95-98",
+   "bloques": [
+    {
+     "h": "Animales Transformados"
+    },
+    {
+     "p": "Los efectos místicos poderosos causan Informidad, tanto a las personas como a las bestias. Los magi Herméticos suelen utilizar el término Animal Transformado para clasificar a las bestias que han ganado Informidad debido a la magia. Los taxonomistas Herméticos subrayan una importante diferencia entre los Animales Transformados y otras bestias con Cualidades Mágicas, como las Bestias de Virtud: las Cualidades Mágicas que desarrollan los Animales Transformados están completamente desvinculadas de las cualidades naturales de la bestia, ya que están íntimamente relacionadas con los eventos mágicos que causaron dicha transformación. Los Animales Transformados tampoco consiguen puntuaciones de Poder Mágico tras su transformación, por lo tanto, no se convierten en criaturas nativas del reino Mágico."
+    },
+    {
+     "caja": "",
+     "p": [
+      "Ya bajó el wyrm reptando hacia el lugar donde saciaba su sed, sacudiendo la tierra a su paso, vomitando veneno...",
+      "—Saga Völsunga"
+     ]
+    },
+    {
+     "c": "Informidad"
+    },
+    {
+     "p": "Los animales ganan puntos de Informidad de la misma forma que las personas (ArM5, páginas 248 a 250). Una vez que los animales consiguen una puntuación de Informidad de 1, adquieren un Defecto Menor, y ganan otro Defecto Menor cuando su puntuación de Informidad llega a 3. Cuando alcanzan una puntuación de 5, consiguen una Virtud Menor y con los subsiguientes aumentos de la Puntuación de Informidad consiguen Defectos Mayores. Ten en cuenta que los animales que consiguen una Virtud Menor (después de haber alcanzado una Puntuación de Informidad de 5) no vuelven a ganar puntos de Informidad por estar expuestos al mismo tipo de aura."
+    },
+    {
+     "c": "Virtudes y defectos derivados de la informidad"
+    },
+    {
+     "p": "Si los puntos de Informidad que tiene un animal se deben principalmente a la Magia (y no vienen de la influencia Divina, Feérica o Infernal), entonces puede conseguir las siguientes Virtudes y Defectos al ir ganando Informidad, cuando llegue a 5 podrá adquirir un Poder Menor. Échale un vistazo a la Sección 4: Personajes Mágicos, para ver los detalles de estas Virtudes y Defectos."
+    },
+    {
+     "l": [
+      "Defecto Menor Sobrenatural: Sentidos Informes",
+      "Defecto Menor Sobrenatural: Monstruosidad de (Forma)",
+      "Virtud Menor Sobrenatural: Poder Menor",
+      "Defecto Mayor Sobrenatural: Sediento de la Magia de (Forma)",
+      "Defecto Mayor Sobrenatural: Atado a la Magia"
+     ]
+    },
+    {
+     "c": "Ejemplos de Animales Informes"
+    },
+    {
+     "p": "A continuación se presentan algunos ejemplos de animales que se han transformado debido a la exposición mágica. Ten en cuenta que hasta que los animales no adquieren una Puntuación de Informidad de 5 solo consiguen Defectos debido a la exposición mágica y muchos animales no son tan longevos como para alcanzar dicha puntuación."
+    },
+    {
+     "c": "El gato-pez (felis aquatica)"
+    },
+    {
+     "p": "El pueblo de pescadores de Champaña cuenta la historia de un gato que vive en un afluente del río Sena. Se dice que el gato es mitad pez (una especie de sirena felina) y es muy audaz, ha llegado incluso a robar los peces del sedal."
+    },
+    {
+     "p": "El magus Bonisagus, Yonnlius, actualmente un Maestro del Tribunal del Rin, dice haber capturado y estudiado al gato hace unos años. Su tesis es que el gato ganó Informidad después de caer en una poderosa regio Mágica del río Sena, al intentar cazar a los peces desde la orilla. Según el registro que hay en Durenmar, no está claro si Yonnlius llegó a encontrar esta regio, aunque lo que sí que especifica es que el gato fue liberado sin recibir daño alguno después de haber finalizado su estudio."
+    },
+    {
+     "caja": "Traba Menor para la Alianza: Ganado Informe",
+     "p": [
+      "La alianza tiene una gran cantidad de animales que ha sufrido Informidad por su contacto reiterado con dicha alianza. Una minoría de los animales tiene poderes inusuales y útiles, aunque la presencia de estos monstruos llama la atención mundana y despierta sospechas sobre la alianza. Si la población de los monstruos es lo suficientemente grande, los animales pueden ser criados para proporcionar una fuente de vis de Muto; esto se representa asignando la correspondiente Ventaja de fuente de vis a la alianza."
+     ]
+    },
+    {
+     "c": "El perro volador (canis volata)"
+    },
+    {
+     "p": "El perro volador es muy asustadizo, teme tanto al resto de animales como a los hombres. Todavía se esconde cerca de la ciudad de Hersfeld y sobrevive rebuscando entre la basura urbana. Antaño, esta criatura fue un perro de caza, se transformó después de verse afectado por una explosión mágica, aunque esto en realidad se produjo muy lejos, en una zona montañosa de la Europa Mítica de la que se fue volando. Puede que, si lo encuentra algún magus, sienta curiosidad por saber dónde se produjo la explosión mágica y sea capaz de recrear el recorrido que hizo planeando."
+    },
+    {
+     "c": "Jaula de transformación"
+    },
+    {
+     "p": "La jaula de transformación es un objeto encantado diseñado para causar Informidad rápidamente a los animales, deformándolos mediante el uso de un efecto similar al hechizo El Don del Enigma (ArM5, página 235). Esto se hace con la esperanza de poder asesinarlos y así recolectar vis Muto. La mayoría de los magi considera de mal gusto el uso de una jaula de transformación y muchos magi Bjornaer y Merinita lo consideran aborrecible."
+    },
+    {
+     "caja": "Jaula de transformación (objeto encantado)",
+     "p": [
+      "CrVi Nivel 30 Penetración +0, 1/día A: Toque, D: Momentáneo, O: Individuo",
+      "La jaula de transformación es una prisión de hierro lo suficientemente grande como para mantener preso a un animal de Tamaño +1. Cuando se activa, la jaula otorga a su prisionero 5 Puntos de Informidad, lo que suele ser suficiente como para otorgarle una Puntuación de Informidad de 1 y adjudicarle un Defecto Menor (ArM5, páginas 250- 251). Lo que se pretende es que el animal consiga el Defecto Menor Sobrenatural, Monstruosidad de (Forma), pero no hay ninguna garantía de que el animal adquiera un Defecto en particular, y otros Defectos pueden hacer que el animal sea difícil de controlar o incluso pueden hacer que sea peligroso. Un magus Hermético atrapado en una versión con Penetración de esta jaula, podría llegar a entrar en el Crepúsculo de los Magi (ArM5, página 141). (Efecto: Base 25, +1 Toque; Modificaciones: Ninguna)"
+     ]
+    },
+    {
+     "c": "Causar Informidad Deliberadamente a los Animales"
+    },
+    {
+     "p": "La ciudad de Hersfeld, en Alemania Central, tiene un campanario desde donde la gente del pueblo vio volar a un perro en el verano de 1217. Incluso los monjes de la abadía benedictina cercana, que lo atribuyeron a un milagro, registraron dicho suceso. Algunos miembros Herméticos suponen que la criatura que se vio es un animal que ha recibido Informidad de los manantiales mágicos que hay en la zona, sin embargo, la expedición que se realizó en 1219 fue incapaz de encontrar evidencias de ningún perro volador."
+    },
+    {
+     "c": "Los ratones que incendiaron el granero (mus flammeus)"
+    },
+    {
+     "p": "Esta familia de ratones se alimentó del residuo mágico que dejó tras de sí una explosión mágica de Ignem lanzada por un Flambeau hoplita mientras se batía contra un caballero feérico. Los monstruosos ratones, exhalan de vez en cuando chispas llameantes. El Flambeau, que estaba distraído en ese momento, no se percató del efecto colateral de su magia, ya que se había lanzado en pos de su enemigo feérico, sin embargo, los ratones han incendiado desde ese momento varios graneros cercanos al intentar anidar entre el heno almacenado. Los agricultores dueños de los graneros aún no saben lo que pasa; sospechan que se trata de algún pirómano y han decidido vigilar el resto de graneros."
+    }
+   ]
+  },
+  {
+   "id": "d-entrenar",
+   "n": "Entrenar criaturas",
+   "pags": "98-101",
+   "bloques": [
+    {
+     "h": "Entrenar Criaturas"
+    },
+    {
+     "p": "Con la aprobación del narrador, cualquier bestia mágica con un intelecto animal, es decir, aquellas que tienen Astucia (Ast), se pueden domesticar para que otros personajes las utilicen como monturas, guardianas o compañeras, según corresponda. Domesticar animales se considera una actividad de laboratorio para los magi, aunque los cuidadores mundanos de animales y algunos personajes mágicos también pueden intentar domesticarlos. Una vez que el animal ha sido domesticado, es susceptible de ser adiestrado y se le pueden enseñar unos cuantos trucos."
+    },
+    {
+     "c": "Animales Domesticados"
+    },
+    {
+     "p": "Independientemente de si el personaje que doma al animal es un magus, un personaje mágico o un adiestrador mundano, la domesticación es una actividad estacional en la que el personaje acumula un número de puntos por estación para llegar a domesticarlo. Esta actividad se completa cuando el total de puntos acumulados supera el Poder de la criatura."
+    },
+    {
+     "p": "Los puntos solo se acumulan durante las estaciones que son consecutivas, por lo que si el personaje hace algo más entre medias, los puntos se pierden. Los puntos para domesticar animales no se pueden transferir de un adiestrador a otro."
+    },
+    {
+     "caja": "Puntos Necesarios para Adiestrar a una Criatura",
+     "p": [
+      "Poder de la Criatura"
+     ]
+    },
+    {
+     "p": "En todos los casos, el domador debe ser capaz de interactuar diariamente con la criatura durante toda la estación. Si la criatura tiene un temperamento violento, puede que el adiestrador necesite algún tipo de protección (mágica o de otra naturaleza)."
+    },
+    {
+     "p": "Si el adiestrador genera los suficientes puntos como para domar a una criatura en una sola estación, puede dividir su total de puntos para adiestrar a varias criaturas de la misma especie, aunque el número de criaturas adicionales no puede superar su puntuación en Manejo de Animales."
+    },
+    {
+     "c": "Adiestrador hermético"
+    },
+    {
+     "p": "Para un magus, domesticar un animal es una actividad de laboratorio, por lo que la criatura se debe alojar en el laboratorio. Esto implica que, si la criatura es muy grande, quizás haya que construir uno nuevo. El número de puntos que el magus acumula cada estación depende de su Total de Laboratorio (incluyendo los bonos, ver recuadro) de Rego (Forma), que se calcula utilizando la Forma Hermética apropiada para la criatura; Aquam para un kelpie (ver Sección 8: Inánimes Mágicos), Ignem para un elemental de fuego, etc."
+    },
+    {
+     "caja": "Puntos de domesticación acumulados cada estación por un adiestrador hermético",
+     "p": [
+      "Total de Laboratorio de Re(Forma) – Poder de la Criatura"
+     ]
+    },
+    {
+     "p": "Por ejemplo, para domesticar un elemental de fuego con un Poder de Ignem de 25, el magus debe acumular 25 puntos. Si el magus tiene 40 en su Total de Laboratorio de Rego Ignem acumulará 15 puntos (40 – 25) cada estación, por tanto, tardará dos estaciones en domar al elemental. Durante el proceso de domesticación de un animal, el magus Hermético produce un Texto de Laboratorio que tiene un nivel igual al Poder de la criatura domada. Los magi pueden utilizar estos Textos de Laboratorio, ya estén escritos por ellos o por otros, para conseguir un bono a su Total de Laboratorio cuando adiestran animales de la misma Forma (ver a continuación). Además, el magus puede pasar una estación replicando las instrucciones de dicho Texto de Laboratorio para domesticar otra criatura de la misma especie, siempre y cuando su Poder no supere el nivel del Texto de Laboratorio. Para poder utilizar de esta manera el Texto de Laboratorio, el magus debe tener un Total de Laboratorio de Re(Forma) igual o mayor que el nivel del Texto de Laboratorio. Obviamente, para que un magus pueda utilizar cualquier Texto de Laboratorio, debe ser capaz de leerlo; por norma general, los Textos de Laboratorio producidos por otros personajes han de ser traducidos (ArM5, página 162)."
+    },
+    {
+     "p": "Los siguientes bonos se pueden aplicar a los Totales de Laboratorio de Re(Forma) de los magi Herméticos para la Domesticación:"
+    },
+    {
+     "l": [
+      "Puntuación de la Habilidad Manejo de Animales.",
+      "Bono por realizar una Experimentación (es decir, los magi pueden utilizar las reglas de Experimentación cuando domestican animales; ArM5, página 170).",
+      "+1 por cada 5 niveles del nivel más alto del Texto de Laboratorio similar que los magi consulten como guía. Los Textos de Laboratorio de domesticación se consideran similares si utilizan la misma Forma Hermética."
+     ]
+    },
+    {
+     "c": "Adiestrador mágico"
+    },
+    {
+     "p": "Los personajes con la Virtud Menor Sobrenatural (ver Sección 4: Personajes Mágicos): Señor de las Criaturas de (Forma) pueden domesticar criaturas que tengan Astucia en sus estadísticas y que sean de dicha Forma. Por cada estación consecutiva invertida, el personaje acumula un número de puntos igual a:"
+    },
+    {
+     "caja": "Puntos de domesticación acumulados cada estación por un maestro de las criaturas",
+     "p": [
+      "Poder del Adiestrador + Manejo de Animales del Adiestrador – Poder de la Criatura"
+     ]
+    },
+    {
+     "p": "Si el adiestrador no tiene Puntuación de Poder, puede sustituirla (para este cálculo) por la Puntuación que tenga en la Habilidad Conocimiento Mágico (un personaje con Poder también puede optar por utilizar en su lugar su Puntuación en Conocimiento Mágico). Si la bestia está conectada a la misma Forma que el adiestrador, la Puntuación de Poder de este se dobla."
+    },
+    {
+     "c": "Adiestrador mundano"
+    },
+    {
+     "p": "Los adiestradores mundanos también pueden domar a las bestias. Dedicándose a ello, cada estación consecutiva generan un número de puntos igual a:"
+    },
+    {
+     "caja": "Puntos de domesticación acumulados cada estación por un adiestrador mundano",
+     "p": [
+      "Int del Adiestrador + Manejo de Animales del Adiestrador – Poder de la Criatura"
+     ]
+    },
+    {
+     "p": "En general, los entrenadores mundanos solo podrán domesticar bestias con Puntuaciones de Poder bajas."
+    },
+    {
+     "c": "Trucos, Proezas y Tareas"
+    },
+    {
+     "p": "Una vez que se domestica un animal, los personajes con Inteligencia (Int) pueden darle órdenes. Cualquier personaje con la Habilidad Manejo de Animales o aquellos a los que el animal les sea leal (ver más abajo), pueden darles órdenes. Independientemente del método utilizado para domesticar al animal, una vez que se ha domado no se considera que esté bajo un efecto místico constante."
+    },
+    {
+     "c": "Lealtad"
+    },
+    {
+     "p": "Una vez que se domestica una criatura, adquiere el Rasgo de Personalidad (Leal +0), hacia el personaje que la domó. Si la criatura ya tiene el Rasgo de Personalidad Leal, entonces no gana un nuevo Rasgo, su antiguo Rasgo se orienta hacia el adiestrador y su nivel no cambia. A veces, hay que hacer una Prueba de Lealtad cuando se le da una orden a un animal. Esta prueba se considera una “interacción social”, por lo que se aplican las penalizaciones de El Don."
+    },
+    {
+     "caja": "Prueba de lealtad",
+     "p": [
+      "[Rasgo de Personalidad Leal + dado de estrés] contra [Factor de Dificultad]"
+     ]
+    },
+    {
+     "p": "Si se quiere, cualquier personaje con la Habilidad Manejo de Animales puede emplear estaciones adicionales con criaturas ya domesticadas para aumentar o depositar en otro su lealtad. Cada estación adicional de entrenamiento aumenta en +1 el rasgo Leal, hasta un máximo de +3. Un personaje solo puede aumentar la lealtad de aquellos animales que le son leales. Sin embargo, durante esta estación de entrenamiento extra, el adiestrador puede elegir depositar la lealtad del animal en otro personaje (que también debe estar presente durante toda la estación), en lugar de incrementar su rasgo de Leal. Aunque el adiestrador no haya domesticado al animal, puede incluso ganarse su lealtad durante esta estación. Un magus que tiene el Texto de Laboratorio de un animal domesticado, también puede transferir o mejorar el rasgo Leal del animal empleando una estación, siempre que su Total de Laboratorio de Re(Forma) sea igual o mayor que el nivel del Texto de Laboratorio."
+    },
+    {
+     "caja": "Domesticar Bestias Mundanas",
+     "p": [
+      "Las bestias mundanas también pueden ser domesticadas y, únicamente para este propósito, tienen un Poder (Animal) efectivo de 1 + 2 veces su Puntuación de Confianza. Ten en cuenta que la domesticación es una actividad social, por lo que las penalizaciones por El Don se aplican al número de puntos acumulados por estación; lo normal es que las criaturas que tengan Poder Mágico no resulten afectadas en este sentido por El Don. Algunos ejemplos de bestias mundanas se describen en la sección del Bestiario (ArM5, página 278)."
+     ]
+    },
+    {
+     "c": "Entrenar habilidades"
+    },
+    {
+     "p": "Cualquier personaje con la Habilidad Manejo de Animales puede adiestrar y por tanto mejorar las Habilidades de un animal domesticado utilizando las reglas de entrenamiento estándar (ArM5, página 246). Como siempre, la puntuación del adiestrador en dicha Habilidad debe ser mayor que la del animal."
+    },
+    {
+     "p": "Por lo general, un animal solo puede ser entrenado en las Habilidades que ya posee, ya que el resto están más allá de sus capacidades. Sin embargo, el grupo de juego puede decidir obviar esta restricción en algunos casos; por ejemplo, para permitir que un caballo aprenda a nadar. Al final de cada estación empleada para entrenar una Habilidad que no poseía el animal, este tendrá que realizar una Prueba de Lealtad contra un Factor de Dificultad de 6. Si falla, el animal no consigue ningún punto de experiencia y la estación no da ningún fruto. Ten en cuenta que no hace falta realizar ninguna Prueba de Lealtad para mejorar aquellas Habilidades que ya posee el animal."
+    },
+    {
+     "c": "Grupos entrenados"
+    },
+    {
+     "p": "Un personaje puede liderar animales domesticados en combate, como si de un grupo entrenado se tratara. El personaje debe haber domesticado a cada uno de los animales o haber empleado al menos una estación de trabajo con cada uno de ellos. En lugar de la puntuación de Liderazgo del personaje, se utiliza la Habilidad de Manejo de Animales para determinar cuántos animales puede liderar a la vez (ver ArM5, página 255). Para los animales, ningún Total de Combate puede variar por más de cinco puntos, sin embargo, el personaje que los lidera no tiene por qué cumplir con este requisito (se trata de una excepción a la norma). Ahora bien, si las puntuaciones del personaje varían por más de cinco puntos, no cuenta como parte del grupo a la hora de calcular sus Totales de Combate. Dependiendo del temperamento de los animales involucrados, luchar como un grupo puede requerir de Pruebas de Lealtad contra un Factor de Dificultad de 6."
+    },
+    {
+     "c": "Ordenar a una criatura"
+    },
+    {
+     "p": "En general, cuando un personaje le da una orden a una criatura domesticada hace una tirada de Presencia + Manejo de Animales contra un Factor de Dificultad determinado por la tabla que viene a continuación. Cuando se utiliza el animal como una montura, se puede sustituir la Habilidad Manejo de Animales por Montar, y no dudes en utilizar el tipo de Habilidad apropiada para otras criaturas más exóticas; la Habilidad Conocimiento Mágico se podría utilizar para dar órdenes a elementales domesticados, por ejemplo. Una pifia puede hacer que el animal huya, se confunda y realice otra orden o ataque a su amo, dependiendo tanto del tipo de orden como de la naturaleza de la bestia."
+    },
+    {
+     "p": "Si varios personajes le dan al animal órdenes contradictorias, se mostrará propenso a obedecer a aquel personaje al que sea leal. Si no se da el caso, obedecerá las órdenes del personaje que tenga el Total más alto de Presencia + Manejo de Animales. Por ejemplo, si un magus domestica a un lobo mágico (es decir, es leal al magus) y le ordena que vigile la puerta de su sanctum, el lobo no obedecerá órdenes contradictorias que le hagan abandonar su puesto."
+    },
+    {
+     "tabla": {
+      "t": "Ordenar a una bestia: Presencia + Manejo de Animales (o Montar o Conocimiento Mágico) + dado de estrés contra Factor de Dificultad",
+      "cab": [
+       "Factor de Dificultad",
+       "Tarea"
+      ],
+      "filas": [
+       [
+        "Éxito automático",
+        "La tarea se realiza con una Habilidad que tiene la criatura y que ya la ha llevado a cabo numerosas veces en el pasado."
+       ],
+       [
+        "6",
+        "El animal no suele hacer esta tarea y/o la situación es estresante para el animal."
+       ],
+       [
+        "9",
+        "La tarea es una compleja serie de tareas subsidiarias, que requieren de la concentración del animal durante un largo periodo de tiempo (al menos varios asaltos); o es una tarea nueva que la criatura no ha realizado nunca con anterioridad."
+       ],
+       [
+        "12",
+        "La criatura teme alguna parte de la tarea. Ten en cuenta que lo importante aquí es la percepción que el animal tiene del miedo. La mayoría de los animales teme a las batallas o al fuego, por ejemplo. Si la criatura no tiene Puntuación de Confianza, también hay que realizar una Prueba de Lealtad contra un Factor de Dificultad de 6 para seguir adelante con la tarea."
+       ]
+      ]
+     }
+    },
+    {
+     "c": "Empatía Animal"
+    },
+    {
+     "p": "Los personajes con Empatía Animal (ArM5, página 77), pueden hablar con los animales, incluyendo algunas bestias mágicas. Estos personajes pueden intentar razonar con cualquier animal (independientemente de si está domesticado o no) utilizando su Habilidad Manejo de Animales y así convencerlos para llevar a cabo alguna tarea."
+    },
+    {
+     "p": "Esto no domestica a los animales, simplemente hace que obedezcan una orden en particular. Aunque la Empatía Animal no ofrece ninguna ventaja durante la domesticación, el personaje puede dar órdenes más complejas a un animal domesticado."
+    },
+    {
+     "p": "Además, aunque el animal no se muestre más propenso a obedecer estas órdenes, el personaje puede utilizarlo mejor como explorador o espía. Hay algo interesante que se puede hacer con esta Habilidad; cuando un animal se opone a realizar una tarea peligrosa, se puede utilizar Empatía Animal para convencerlo de que al fin y al cabo la tarea no es tan peligrosa."
+    }
+   ]
+  }
+ ]
+}
