@@ -14,6 +14,10 @@ import { hechCat } from '../info.js';
 import { anotaAvance } from './informidad.js';
 
 const SAB = 'Sab. Enigmática';
+const CIC_BUENAS = ['Huele a rosas', 'Los ojos le cambian de color según la hora', 'Camina sin hacer ruido sobre cualquier suelo', 'Una mecha de pelo plateada que nunca se despeina', 'Las flores se abren a su paso',
+  'Su sombra baila un instante cuando se alegra', 'Le brilla la piel con la luna llena', 'Habla con un eco armonioso', 'Las velas arden con más fuerza a su lado', 'Le crecen pequeñas hojas en el pelo en primavera'];
+const CIC_MALAS = ['Huele a azufre', 'Su toque deja manchas negras', 'No proyecta sombra', 'Los espejos le devuelven un reflejo tardío', 'Las plantas se marchitan donde se sienta',
+  'Su voz suena a veces con un eco ajeno', 'Siempre tiene las manos heladas', 'Los animales lo evitan', 'Le sangra una lágrima de tinta de vez en cuando', 'Su pelo cambia de color con el humor'];
 const nivelesDe = pts => 5 * Math.max(1, pts);
 
 /* the name the sheet uses for an Ability: the one it has already, or the standard one */
@@ -39,7 +43,10 @@ function openDecideCrep(pjId, o) {
   const body = [h('p', { class: 'fh', text: (bueno ? 'Lo ha comprendido: efectos buenos.' : 'No lo ha comprendido: efectos malos.') + ' Ganó ' + pts + (pts === 1 ? ' punto' : ' puntos') + ' de Informidad. Marca lo que decides para ' + pj.nombre + ' (todo es opcional) y pulsa «Aplicar».' })];
 
   // the scar (always)
-  body.push(field('Cicatriz del Crepúsculo', inp('', v => { D.cic = v; }, { placeholder: bueno ? 'Algo menor, mágico y neutral o beneficioso (huele a rosas…)' : 'Algo menor, mágico y molesto (huele a azufre…)' }), 'Siempre se aplica; se añade a las de la ficha. Déjalo vacío si no quieres anotarla.'));
+  const cicIn = inp('', v => { D.cic = v; }, { placeholder: bueno ? 'Algo menor, mágico y neutral o beneficioso (huele a rosas…)' : 'Algo menor, mágico y molesto (huele a azufre…)' });
+  const sug = h('button', { type: 'button', class: 'btn ghost' }, 'Sugerir una');
+  sug.addEventListener('click', () => { const l = bueno ? CIC_BUENAS : CIC_MALAS; D.cic = l[Math.floor(Math.random() * l.length)]; cicIn.value = D.cic; });
+  body.push(field('Cicatriz del Crepúsculo', h('div', { class: 'fld-row' }, [cicIn, sug]), 'La decide el máster: escríbela, pide una sugerencia o déjalo vacío. Se añade a las de la ficha.'));
 
   // experience
   const lim = h('p', { class: 'fh' });
