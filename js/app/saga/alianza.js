@@ -11,7 +11,7 @@ import { S, SEASONS } from './state.js';
 import { confirmButton, datalist, dbWrite, field, inp, localPut, openModal, sagaChanged, sagaCrumbs, sel, stamp, statusNote, toast } from './core.js';
 import { calendarioAlianza, canWrite, curSeason, ID_TIEMPO, numv, reservaVis, sname, TXT_CALENDARIO, tiempoAlianza, visAnual } from './rules.js';
 import { writeEstado } from './seasons.js';
-import { aliadasBox, fichaArchivo, sagaCov, sagaTrib, TRIBUNALES, tribName, tribTitle } from './covenant.js';
+import { fichaArchivo, sagaCov, sagaTrib, TRIBUNALES, tribName, tribTitle } from './covenant.js';
 import { auraCtx as sagaAura, ctxId, docAjena, esAjena, usaAjena } from './alianzactx.js';
 import { calcFin, calcHab, generar, hojasDe, movimientos, nivelVida, hojasDesdeArchivo, limpiaHojas, normalizaHojas, viewHoja } from './alianzahojas.js';
 import { detalleSituacion } from '../situacion.js';
@@ -471,8 +471,7 @@ function viewFicha(tab, id, ext) {
   const acts = (can ? [h('button', { type: 'button', class: 'btn', onclick: () => import('./creadoralianza.js').then(m => m.abrirCreador({ id: AJ ? id : 'propia' })) }, 'Editar')] : [])
     .concat(!can && !AJ && secreto() && secreto().para && secreto().para === yo() ? [h('button', { type: 'button', class: 'btn', onclick: () => openMiDesc() }, 'Tu Traba Desconocida')] : [])
     .concat(doc ? [h('a', { class: 'btn ghost', href: '#' + doc.id, text: doc.title + ' (archivo)' })] : [])
-    .concat(AJ ? [] : [h('button', { type: 'button', class: 'btn ghost', title: 'Las cuatro hojas de la Ficha de la Alianza de «Alianzas», rellenas, en una pestaña nueva', onclick: () => imprimirFicha() }, 'Imprimir la ficha')])
-    .concat([aliadasBox(AJ ? id : null)]);
+    .concat(AJ ? [] : [h('button', { type: 'button', class: 'btn ghost', title: 'Las cuatro hojas de la Ficha de la Alianza de «Alianzas», rellenas, en una pestaña nueva', onclick: () => imprimirFicha() }, 'Imprimir la ficha')]);
   const content = h('div', { class: 'content' });
   const note = statusNote(); if (note) content.appendChild(note);
   if (doc && !guardada()) content.appendChild(h('p', { class: 'note cov-origen', text: D

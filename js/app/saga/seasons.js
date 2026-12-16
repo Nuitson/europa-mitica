@@ -5,6 +5,7 @@ import { ESTUDIO_TXT, OPUS_TXT, SIGNIFICATOS_TXT } from './bibliotecalibro.js';
 import { page } from '../views.js';
 import { ABIL_CATS, ABIL_STD, ACT_OCULTOS, ACT_TIPOS, S, SEASONS, tkey } from './state.js';
 import { allSeen, confirmButton, datalist, dbWrite, field, inp, localDel, localPut, monogram, openModal, pjLink, pjsSorted, repChips, sagaChanged, sagaCrumbs, seasonPicker, sel, stamp, statusNote, sumRep, toast } from './core.js';
+import { accesoBox, libroAliado, librosAliados } from './bibaliada.js';
 import { abCost, abLvl, artCost, artLvl, calc, canWrite, clone, curSeason, entriesOf, numv, sagaAura, skey, sname, snext, sprev, tiempoTxt, traitLevel, calendarioAlianza, guessCat } from './rules.js';
 import { applyLocal, LAB_KIND, labOps, labPanel } from './labwork.js';
 import { rutGuarda, rutinaBox, rutTxt } from './rutinas.js';
@@ -60,6 +61,8 @@ function viewSeasons(slug) {
     }
     if (actions.firstChild) page.appendChild(actions);
   }
+  // la biblioteca de las alianzas aliadas: el máster da el acceso; los jugadores ven a cuáles
+  page.appendChild(accesoBox(master, (patch, msg) => writeEstado(patch, msg)));
   const content = h('div', { class: 'content', style: 'margin-top:22px' });
   const note = statusNote();
   if (note) content.appendChild(note);
@@ -357,7 +360,7 @@ function openXpEditor(pjId, anio, est, pre) {
     const t = d.tipo || '', kids = [];
     if (/^Estudio: (summa|tractatus)$/.test(t)) {
       const summa = t === 'Estudio: summa';
-      const todos = Object.keys(S.li || {}).map(k => Object.assign({ _id: k }, S.li[k])).filter(x => summa ? x.tipo === 'Summa' : x.tipo === 'Tractatus' || x.tipo === 'Realia');
+      const todos = Object.keys(S.li || {}).map(k => Object.assign({ _id: k }, S.li[k])).concat(librosAliados()).filter(x => summa ? x.tipo === 'Summa' : x.tipo === 'Tractatus' || x.tipo === 'Realia');
       const leidos = summa ? [] : todos.filter(tratadoLeido), L = todos.filter(x => !leidos.includes(x))
         .sort((a, b) => String(a.n).localeCompare(String(b.n), 'es'));
       const res = h('p', { class: 'fh', 'aria-live': 'polite' });
@@ -567,8 +570,8 @@ function openXpEditor(pjId, anio, est, pre) {
       out.reparto.push(row);
     }
     { const m0 = Math.max(0, Math.min(3, Number(d.meses) || 0)); if (m0) out.meses = m0; }
-    if (out.tipo === 'Estudio: tractatus' && d.libro && S.li[d.libro] && tratadoLeido(Object.assign({ _id: d.libro }, S.li[d.libro]))) { toast('«' + S.li[d.libro].n + '» ya lo ha estudiado ' + pj.nombre + ': un tractatus solo se lee una vez por mago.'); return; }
-    if (/^Estudio: (summa|tractatus)$/.test(out.tipo)) { if (d.libro && S.li[d.libro]) out.libro = d.libro; if (numv(d.cond) < 0) out.cond = Math.max(-6, Math.round(numv(d.cond))); if (d.bonoEst) out.bonoEst = true; }
+    if (out.tipo === 'Estudio: tractatus' && d.libro && (S.li[d.libro] || libroAliado(d.libro)) && tratadoLeido(Object.assign({ _id: d.libro }, S.li[d.libro] || libroAliado(d.libro)))) { toast('«' + (S.li[d.libro] || libroAliado(d.libro)).n + '» ya lo ha estudiado ' + pj.nombre + ': un tractatus solo se lee una vez por mago.'); return; }
+    if (/^Estudio: (summa|tractatus)$/.test(out.tipo)) { if (d.libro && (S.li[d.libro] || libroAliado(d.libro))) out.libro = d.libro; if (numv(d.cond) < 0) out.cond = Math.max(-6, Math.round(numv(d.cond))); if (d.bonoEst) out.bonoEst = true; }
     if (out.tipo === 'Estudio: vis' && d.signif) out.signif = { n: String(d.signif.n || '').trim(), poder: Math.max(0, Math.round(numv(d.signif.poder))) };
     if (d.corr) out.corr = true;
     rutGuarda(d, out);
