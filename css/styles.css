@@ -2549,3 +2549,9 @@ body.gate-on > .fx-fijo, body.pres-on .fx-fijo { display: none !important; }
 .ef-barra { height: 6px; border-radius: 3px; background: var(--line, rgba(0,0,0,.12)); overflow: hidden; margin-top: 6px; }
 .ef-barra > span { display: block; height: 100%; background: var(--acc, #8a5a2b); }
 .ef-quedan { margin: 4px 0 0; font-weight: 600; }
+/* the character's description with the personality on its right (characters.js, viewPj) */
+.pj-desc.con-pers { display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 280px); gap: 6px 36px; align-items: start; margin-top: 12px; }
+.pj-desc.con-pers > .doc-blurb { margin-top: 0; }
+.pj-desc .s-pers .sh-h { font: 400 22px/1.15 var(--f-head); color: var(--blood-ink); margin: 0 0 6px; }
+.pj-desc .s-pers .sh-ledger li { font-size: 16px; padding: 5px 0 4px; }
+@media (max-width: 720px) { .pj-desc.con-pers { grid-template-columns: minmax(0, 1fr); } }
