@@ -261,7 +261,7 @@
   ["VI-VII. Señoríos y campesinos (pp. 71-101)", "si", "Unidades de tierra, aldea, cosecha, rentas, tribunal, diezmos, manumisión y el año agrícola mes a mes, con calculadoras.", "#lords-of-men--c-feudo"],
   ["VIII. Combate de masas y asedios (pp. 102-116)", "si", "Simulador de eventos de batalla, planificador de ejército, ficha de castillo y asedio; los 4 hechizos de asedio están en el catálogo y las 3 Habilidades nuevas en la Guía de Habilidades.", "#lords-of-men--d-ejercito"],
   ["IX. Reglas de combate opcionales (pp. 117-135)", "si", "Acciones e interrupciones, movimiento, combate montado, cobertura y ocultación, Bruises, maniobras especiales y grupos (Disciplina, Moral, Reagrupar), con calculadoras.", "#lords-of-men--e-ronda"],
-  ["Armas y armaduras (pp. 136-142)", "parcial", "Tablas de armas y armaduras con calculadoras (calidad, ballestas, rotura, armadura por prendas y por zonas). Falta pasar esas armas y armaduras al Equipo de las fichas (están preparadas en js/app/saga/equipolom.js).", "#lords-of-men--f-reglas"]
+  ["Armas y armaduras (pp. 136-142)", "si", "Tablas de armas y armaduras con calculadoras (calidad, ballestas, rotura, armadura por prendas y por zonas), y en el Equipo de las fichas: las armas y el escudo nuevos (en un grupo «Lords of Men») y la armadura por cuerpo, sobrevesta o grebas y yelmo.", "#lords-of-men--f-reglas"]
  ]},
  {"ab": "LoH", "nota": "Solo hay PDF en inglés.", "caps": [
   ["Virtudes y Defectos", "parcial", "Los 4 del libro están en el compendio; ninguno tiene su texto (columna «Descripción»).", "#virtudes-defectos"],

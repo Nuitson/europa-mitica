@@ -7,6 +7,7 @@ import { S, tkey } from './state.js';
 import { dbWrite, field, localPut, openModal, stamp } from './core.js';
 import { efectosDe } from './virtudesjuego.js';
 import { calc, canWrite, entriesOf, estadoFisico, habLevel, numv, pjCar, sgn } from './rules.js';
+import { ARMAS_LOM, ARMADURAS_LOM, SURCOATS_LOM, YELMOS_LOM } from './equipolom.js';
 
 /* ---------- the tables */
 // [name, Ability, Initiative, Attack, Defence, Damage, range (paces), minimum Strength, load, cost]
@@ -39,6 +40,27 @@ const ESCUDOS = [['Escudo', 2, -1, 2, 'Barato'], ['Escudo cometa', 3, 0, 2, 'Est
 const ARMADURAS = [['Acolchada o pieles', 1, 2, null, null, 'Barato'], ['Cuero endurecido', 2, 3, null, null, 'Barato'],
   ['Cuero reforzado con metal', 2, 2, 4, 4, 'Estándar'], ['Placas de cuero', 3, 3, 5, 5, 'Estándar'],
   ['Escamas de metal', 4, 4, 7, 7, 'Estándar'], ['Cota de malla', 6, 4, 9, 6, 'Caro']];
+/* «Lords of Men» (suplemento «Arms & Armor», pp. 136-142): the weapons and shields whose figures the tables above do not already have (the book's
+   English names, as it gives them), and its armour, which is made of a body (material and garment), a surcoat or greaves and a helmet.
+   ARMAS and the others stay as they were: a saved sheet keeps its figures and the books' sheets are still read by them (equipoDeLibro) */
+// the same figures (the cost label may differ: it does not change the weapon)
+const mismas = (a, b) => a.slice(1, 9).every((v, i) => (v == null ? null : v) === (b[i + 1] == null ? null : b[i + 1]));
+const ARMAS_X = ARMAS_LOM.filter(r => r[2] != null && r[3] != null && r[5] != null && r[8] != null && r[0] !== 'Unarmed' && r[0] !== 'Kick')
+  .map(r => [r[0], r[1] === 'Ballesta' ? 'Arco' : r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8], r[9]])
+  .filter(r => !ARMAS.some(c => mismas(r.slice(0, 10).map((v, i) => (i === 6 ? String(v) : v)), c.map((v, i) => (i === 6 ? String(v) : v)))));
+const ARMAS_TODAS = ARMAS.concat(ARMAS_X);
+const ESCUDOS_X = ARMAS_LOM.filter(r => r[2] == null && r[3] == null && r[5] == null).map(r => [r[0], r[4], r[7], r[8], r[9]])
+  .filter(r => !ESCUDOS.some(c => c[1] === r[1] && c[2] === r[2] && c[3] === r[3]));
+const ESCUDOS_TODOS = ESCUDOS.concat(ESCUDOS_X);
+const TIPO_DANO = { C: 'aplastar', P: 'perforar', S: 'cortar' };
+ARMAS_LOM.forEach(r => { if (r[2] != null && !NOTA_ARMA[r[0]] && ARMAS_X.some(x => x[0] === r[0])) NOTA_ARMA[r[0]] = '«Lords of Men», p. ' + (r[1] === 'Arco' || r[1] === 'Ballesta' || r[1] === 'Arrojadiza' ? '138' : '137')
+  + ': daño ' + String(r[10]).split(',').map(x => TIPO_DANO[x] || x).join(' o ') + '; época: ' + r[11] + (r[12] ? '; ' + r[12] + ' niveles de daño' : '') + '.'
+  + (r[1] === 'Ballesta' ? ' En el libro se dispara con la Habilidad Ballesta (Crossbow); aquí cuenta con Arco. La Fuerza no se suma a su daño.' : ''); });
+// the armours of the book: [name, Protection, load, full (is Completa)]
+const PRENDAS_LOM = ['Cuirass / Jerkin', 'Haubergeon', 'Hauberk', 'Full'];
+const CUERPOS_LOM = [];
+ARMADURAS_LOM.forEach(m => PRENDAS_LOM.forEach((pr, i) => { if (m[1 + 2 * i] != null) CUERPOS_LOM.push([m[0] + ' · ' + pr, m[1 + 2 * i], m[2 + 2 * i], i === 3]); }));
+const arriba = x => Math.ceil(x - 1e-9);
 // Burden from the total load (ArM5, Encumbrance): 1 from a load of 1, 2 from 3, 3 from 6… (the triangular numbers)
 const SOBRE = [0, 1, 3, 6, 10, 15, 21, 28, 36, 45, 55, 66, 78];
 const sobrecarga = peso => Math.max(0, SOBRE.filter(t => peso >= t).length - 1);
@@ -132,12 +154,13 @@ async function marcarArsenal(antes, ahora, quien) {
   if (antes && S.arm[antes] && txt(S.arm[antes].donde) === quien) await put(antes, 'En la armería', S.arm[antes].n + ' vuelve a la armería');
   if (ahora && S.arm[ahora] && enArmeria(S.arm[ahora].donde)) await put(ahora, quien, S.arm[ahora].n + ': en la armería ya pone que lo lleva ' + quien);
 }
-const optList = (list, cur, first) => [h('option', { value: '' }, first)].concat(list.map(r => h('option', { value: r[0], selected: r[0] === cur ? true : null }, r[0])));
+const optList = (list, cur, first, extra) => [h('option', { value: '' }, first)].concat(list.map(r => h('option', { value: r[0], selected: r[0] === cur ? true : null }, r[0])),
+  extra && extra.length ? [h('optgroup', { label: 'Lords of Men (nombres del libro, en inglés)' }, extra.map(r => h('option', { value: r[0], selected: r[0] === cur ? true : null }, r[0])))] : []);
 
 /* a weapon: from the table (which fills its figures) or made by hand; i = null for a new one */
 function openArma(id, eq, i) {
   const w = i == null ? { t: '', n: '', d: '', hab: 'Un arma', ini: 0, ata: 0, def: 0, dan: 0, alc: '', fue: null, peso: 0, coste: '' } : Object.assign({}, eq.armas[i]);
-  const tSel = h('select', { 'aria-label': 'Arma' }, optList(ARMAS, w.t, 'Otra (sus valores a mano)'));
+  const tSel = h('select', { 'aria-label': 'Arma' }, optList(ARMAS, w.t, 'Otra (sus valores a mano)', ARMAS_X));
   const hSel = h('select', { 'aria-label': 'Habilidad' }, HABS.map(x => h('option', { value: x, selected: x === w.hab ? true : null }, x)));
   const I = { ini: nInp(w.ini, 'Iniciativa'), ata: nInp(w.ata, 'Ataque'), def: nInp(w.def, 'Defensa'), dan: nInp(w.dan, 'Daño'),
     alc: tInp(w.alc, 'Alcance', { class: 'eq-n' }), fue: nInp(w.fue, 'Fuerza mínima'), peso: nInp(w.peso, 'Carga', { min: '0' }) };
@@ -151,7 +174,7 @@ function openArma(id, eq, i) {
     if (r) { tSel.value = r[0]; tSel.dispatchEvent(new Event('change')); }
   });
   tSel.addEventListener('change', () => {
-    const r = ARMAS.find(x => x[0] === tSel.value);
+    const r = ARMAS_TODAS.find(x => x[0] === tSel.value);
     if (!r) return;
     hSel.value = r[1]; I.ini.value = r[2]; I.ata.value = r[3]; I.def.value = r[4]; I.dan.value = r[5]; I.alc.value = r[6]; I.fue.value = r[7] == null ? '' : r[7]; I.peso.value = r[8];
     coste.textContent = 'Coste: ' + r[9];
@@ -166,7 +189,7 @@ function openArma(id, eq, i) {
       field('Alcance', I.alc), field('Fuerza', I.fue), field('Carga', I.peso)]), coste, notaT,
     field('Descripción', dIn)], [go, del, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')].filter(Boolean));
   go.addEventListener('click', async () => {
-    const r = ARMAS.find(x => x[0] === tSel.value);
+    const r = ARMAS_TODAS.find(x => x[0] === tSel.value);
     const nw = { t: tSel.value, n: nIn.value.trim(), d: dIn.value.trim(), hab: hSel.value, ini: num(I.ini.value), ata: num(I.ata.value), def: num(I.def.value),
       dan: num(I.dan.value), alc: I.alc.value.trim(), fue: I.fue.value.trim() === '' ? null : num(I.fue.value), peso: Math.max(0, num(I.peso.value)), coste: r ? r[9] : w.coste || '',
       ars: aSel ? aSel.value : w.ars || '' };
@@ -185,10 +208,10 @@ function openArma(id, eq, i) {
 }
 function openEscudo(id, eq) {
   const w = eq.escudo || { t: '', n: '', d: '', def: 0, fue: null, peso: 0, coste: '' };
-  const tSel = h('select', { 'aria-label': 'Escudo' }, optList(ESCUDOS, w.t, 'Otro (sus valores a mano)'));
+  const tSel = h('select', { 'aria-label': 'Escudo' }, optList(ESCUDOS, w.t, 'Otro (sus valores a mano)', ESCUDOS_X));
   const I = { def: nInp(w.def, 'Defensa'), fue: nInp(w.fue, 'Fuerza mínima'), peso: nInp(w.peso, 'Carga', { min: '0' }) };
   const nIn = tInp(w.n, 'Nombre propio'), dIn = h('textarea', { rows: 2, maxlength: '400', 'aria-label': 'Descripción' }, w.d || '');
-  tSel.addEventListener('change', () => { const r = ESCUDOS.find(x => x[0] === tSel.value); if (r) { I.def.value = r[1]; I.fue.value = r[2]; I.peso.value = r[3]; } });
+  tSel.addEventListener('change', () => { const r = ESCUDOS_TODOS.find(x => x[0] === tSel.value); if (r) { I.def.value = r[1]; I.fue.value = r[2]; I.peso.value = r[3]; } });
   const aSel = arsenalSel('escudo', w.ars, x => {
     nIn.value = x.n; if (!dIn.value.trim() && x.nota) dIn.value = x.nota;
     const r = deTabla(ESCUDOS, x.n);
@@ -201,7 +224,7 @@ function openEscudo(id, eq) {
     h('p', { class: 'fh', text: 'Su Defensa se suma con la habilidad Un arma.' }), field('Descripción', dIn)],
   [go, del, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')].filter(Boolean));
   go.addEventListener('click', async () => {
-    const r = ESCUDOS.find(x => x[0] === tSel.value);
+    const r = ESCUDOS_TODOS.find(x => x[0] === tSel.value);
     if (!tSel.value && !nIn.value.trim()) { nIn.focus(); return; }
     const e2 = equipoDe(S.pj[id]);
     e2.escudo = { t: tSel.value, n: nIn.value.trim(), d: dIn.value.trim(), def: num(I.def.value), fue: I.fue.value.trim() === '' ? null : num(I.fue.value), peso: Math.max(0, num(I.peso.value)), coste: r ? r[4] : w.coste || '', ars: aSel ? aSel.value : w.ars || '' };
@@ -224,6 +247,32 @@ function openArmadura(id, eq) {
     I.prot.value = full ? r[3] : r[1]; I.peso.value = full ? r[4] : r[2];
   };
   tSel.addEventListener('change', fill); cSel.addEventListener('change', fill);
+  // the book's armour (Lords of Men): body + surcoat or greaves + helmet; what it gives fills the figures and the description says what it is
+  const optsL = (L, vacio) => [h('option', { value: '' }, vacio)].concat(L.map((r, i) => h('option', { value: String(i) }, r[0])));
+  const lomCuerpo = h('select', { 'aria-label': 'Cuerpo de armadura' }, optsL(CUERPOS_LOM, '— Ninguno (usa la tabla de arriba) —'));
+  const lomSob = h('select', { 'aria-label': 'Sobrevesta o grebas' }, optsL(SURCOATS_LOM, '— Ninguna —'));
+  const lomYel = h('select', { 'aria-label': 'Yelmo' }, optsL(YELMOS_LOM, '— Sin yelmo —'));
+  const lomRes = h('p', { class: 'fh', 'aria-live': 'polite' });
+  const lomFill = () => {
+    if (lomCuerpo.value === '') { lomRes.textContent = ''; return; }
+    const c = CUERPOS_LOM[Number(lomCuerpo.value)], so = lomSob.value === '' ? null : SURCOATS_LOM[Number(lomSob.value)], ye = lomYel.value === '' ? null : YELMOS_LOM[Number(lomYel.value)];
+    const grebas = so && /greaves|jambes/.test(so[0]);
+    let prot = c[1], car = c[2];
+    const partes = [c[0]];
+    if (so && !(c[3] && grebas)) { prot += so[1]; car += so[2]; partes.push(so[0]); }
+    if (ye) { prot += ye[1]; car += ye[2]; partes.push(ye[0]); }
+    tSel.value = ''; cSel.value = c[3] ? 'Completa' : 'Parcial';
+    I.prot.value = arriba(prot); I.peso.value = arriba(car);
+    if (!nIn.value.trim() || nIn.dataset.auto) { nIn.value = partes.join(' + '); nIn.dataset.auto = '1'; }
+    if (!dIn.value.trim() || dIn.dataset.auto) {
+      dIn.value = 'Lords of Men, «Arms & Armor» (pp. 139-142): ' + partes.join(' + ') + '. Protección ' + arriba(prot) + ', Carga ' + arriba(car) + (prot !== arriba(prot) || car !== arriba(car) ? ' (sumadas y redondeadas hacia arriba)' : '') + '.'
+        + (ye && ye[3] ? ' Penalización de Percepción del yelmo: ' + ye[3] + '.' : '') + (ye ? '' : ' Sin yelmo, un dado de pifia extra en las tiradas de Defensa cuerpo a cuerpo y de Evasión (opción de la p. 141).');
+      dIn.dataset.auto = '1';
+    }
+    lomRes.textContent = 'Protección ' + arriba(prot) + ' · Carga ' + arriba(car) + (so && c[3] && grebas ? ' (las grebas ya van en la armadura Full)' : '') + (ye && ye[3] ? ' · Percepción ' + ye[3] : '');
+  };
+  [lomCuerpo, lomSob, lomYel].forEach(x => x.addEventListener('change', lomFill));
+  nIn.addEventListener('input', () => { delete nIn.dataset.auto; }); dIn.addEventListener('input', () => { delete dIn.dataset.auto; });
   const aSel = arsenalSel('armadura', w.ars, x => {
     nIn.value = x.n; if (!dIn.value.trim() && x.nota) dIn.value = x.nota;
     if (/complet/i.test(x.n)) cSel.value = 'Completa'; else if (/parcial/i.test(x.n)) cSel.value = 'Parcial';
@@ -235,6 +284,9 @@ function openArmadura(id, eq) {
   const close = openModal('Armadura', [aSel ? field('Del arsenal de la alianza', aSel) : null, h('div', { class: 'fld-row' }, [field('Armadura', tSel), field('Cobertura', cSel)]),
     h('div', { class: 'eq-stats-in' }, [field('Protección', I.prot), field('Carga', I.peso)]),
     h('p', { class: 'fh', text: 'El acolchado y el cuero endurecido solo existen como armadura parcial.' }),
+    h('details', { class: 'cr-card', open: w.t === '' && /Lords of Men/.test(w.d) ? true : null }, [h('summary', null, h('b', { text: 'Armadura de «Lords of Men»: cuerpo, sobrevesta y yelmo' })),
+      h('p', { class: 'fh', text: 'Pp. 139-142 del suplemento «Arms & Armor»: elige el cuerpo de armadura (material y prenda) y, si los lleva, la sobrevesta o las grebas y el yelmo. Se suman la Protección y la Carga y se redondean hacia arriba; con la armadura Full las grebas ya van incluidas. Si no pones nombre, se lo da.' }),
+      h('div', { class: 'fld-row' }, [field('Cuerpo', lomCuerpo), field('Sobrevesta o grebas', lomSob)]), field('Yelmo', lomYel), lomRes]),
     h('div', { class: 'fld-row' }, [field('Nombre propio', nIn), field('Propiedad mágica', mIn)]), field('Descripción', dIn)],
   [go, del, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')].filter(Boolean));
   go.addEventListener('click', async () => {
