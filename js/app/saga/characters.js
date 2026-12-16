@@ -348,7 +348,7 @@ function sheetChars(pj, fa) {
 /* a ledger: label (with an optional note) on the left, the figure —or a word, for Virtues and Flaws— on the right */
 function ledger(cls, rows) {
   return h('ul', { class: 'sh-ledger ' + (cls || '') }, rows.map(r => h('li', { title: r.title || null }, [
-    h('span', null, [r.info ? h('button', { type: 'button', class: 'info-btn', onclick: r.info }, r.l) : r.l].concat(r.n ? [' ', h('small', { text: r.n })] : [])), ' ',
+    h('span', null, [r.info ? h('button', { type: 'button', class: 'info-btn', onclick: r.info }, r.l) : r.l].concat(r.n ? [' ', h('small', { text: r.n })] : [], r.ctl ? [' ', r.ctl] : [])), ' ',
     r.v != null ? h('b', { class: numv(r.neg) ? 'neg' : null }, [r.v].concat(r.u ? [h('small', { text: ' ' + r.u })] : [])) : h('i', { class: 'sh-val', text: r.s || '' })])));
 }
 function sheetState(pj, c, id) {

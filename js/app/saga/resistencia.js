@@ -58,13 +58,27 @@ const sinAc = t => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLo
 const parmaNota = pj => { const n = efectosDe(pj).it.map(x => sinAc(x.n)); return (n.some(x => x.startsWith('parma magica defectuosa')) ? ' Parma Magica Defectuosa: contra su Forma concreta, solo la mitad.' : '') + (n.some(x => x.startsWith('resistencia magica limitada')) ? ' Resistencia Mágica Limitada: sin el bono de su Forma concreta.' : ''); };
 const penBase = (pj, c) => habLevel(c, 'Penetración') + numv(pj.penBono);
 
-/* a short summary for the sheet: [{ l, n, v }] */
+/* a short summary for the sheet: [{ l, n, v, ctl }]. The Hermetic resistance has a small dropdown of Forms: 5 × Parma Magica plus the
+   score in the Form of the spell resisted (with Parma Condensa, the doubled one against its Form). The Penetration bonus is not shown
+   (it is in «Reglas varias» → Resistencia Mágica y Penetración) */
+const FORMAS = ['Animal', 'Aquam', 'Auram', 'Corpus', 'Herbam', 'Ignem', 'Imaginem', 'Mentem', 'Terram', 'Vim'];
 function filasFicha(pj, c) {
   const aura = auraNow(), rs = resistencias(pj, c, aura), rows = [];
-  const mejor = rs.slice().sort((a, b) => b.total - a.total)[0];
-  if (mejor) rows.push({ l: 'Resistencia Mágica', n: mejor.n + (mejor.mod ? ' · aura ' + auraTxt(aura.tipo, aura.nivel).toLowerCase() + ' ' + sgn(mejor.mod) : ''), v: String(mejor.total) });
-  const pen = penBase(pj, c);
-  if (pen) rows.push({ l: 'Penetración', n: 'bono' + (numv(pj.penBono) ? ' (incluye ' + sgn(numv(pj.penBono)) + ' de otras fuentes)' : ''), v: sgn(pen) });
+  const herm = rs.find(r => r.k === 'hermetica'), mejor = rs.slice().sort((a, b) => b.total - a.total)[0];
+  const auraN = r => (r.mod ? ' · aura ' + auraTxt(aura.tipo, aura.nivel).toLowerCase() + ' ' + sgn(r.mod) : '');
+  if (herm) {
+    const pl = pliegueDe(pj), otras = rs.find(r => r.k === 'hermetica2');
+    const forma = f => artLvl(c.arts[f]) + manaArt(c, f);
+    const val = h('span', { text: String(herm.total) }), nota = h('small', { text: 'Parma Mágica' + auraN(herm) });
+    const pon = f => {
+      const r = pl && pl.k === 'condensa' && f && f !== pl.forma && otras ? otras : herm;
+      val.textContent = String(r.total + (f ? forma(f) : 0));
+      nota.textContent = (f ? 'Parma Mágica + ' + f + ' ' + forma(f) : 'Parma Mágica, sin Forma') + (r === otras ? ' (Condensa: la mitad)' : '') + auraN(r);
+    };
+    const s = sel([['', 'Forma…']].concat(FORMAS.map(f => [f, f + ' ' + forma(f)])), '', pon, { class: 'res-forma', 'aria-label': 'Forma del hechizo que resiste' });
+    pon('');
+    rows.push({ l: 'Resistencia Mágica', ctl: h('span', { class: 'res-forma-w' }, [nota, ' ', s]), v: val });
+  } else if (mejor) rows.push({ l: 'Resistencia Mágica', n: mejor.n + auraN(mejor), v: String(mejor.total) });
   return rows;
 }
 
