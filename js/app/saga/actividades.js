@@ -18,7 +18,7 @@ import { abCost, artCost, calc, clone, curSeason, entriesOf, labTotal, numv, pjC
 import { avanceEnsenado, efectosDe } from './virtudesjuego.js';
 import * as P from './pasoregla.js';
 import { ENS_NOTA, LIB_REQ, LIB_SUMMA, LIB_TRACT } from './pasoasist.js';
-import { MEZCLA_TXT, artesMenores, barraNiveles, clave, matrizLab } from './matrizlab.js';
+import { barraNiveles, clave, matrizLab } from './matrizlab.js';
 
 const TIPO_CA = 'Laboratorio: fijar una Conexión Arcana';
 const TIPO_OBJ = 'Laboratorio: crear un objeto mágico';
@@ -93,22 +93,20 @@ function revisaHechizos(tId, sId, a, e, L) {
   const ltT = x => labTotal(t, ct, x.tec, x.forma, { pjId: tId, act: ['Hechizos'] }).total, ltS = x => labTotal(s, cs, x.tec, x.forma, { pjId: sId, act: ['Hechizos'] }).total;
   const av = [], lin = [], por = new Map();
   L.forEach(x => { const k = tefo(x); por.set(k, (por.get(k) || 0) + numv(x.nivel)); });
-  // with the house rule «Aprender hechizos de distintas Artes», the season's cap is the teacher's Lab Total in the lowest Technique and Form
-  const men = artesMenores(ct, L), topeT = men ? ltT(men) : Math.max(0, ...L.map(ltT)), suma = L.reduce((n, x) => n + numv(x.nivel), 0);
-  const topeTxt = men ? 'su Total de Laboratorio en ' + tefo(men) + ', ' + MEZCLA_TXT : 'su Total de Laboratorio más alto';
+  const topeT = Math.max(0, ...L.map(ltT)), suma = L.reduce((n, x) => n + numv(x.nivel), 0);
   L.forEach(x => {
     const lt = ltS(x);
     lin.push(hechTxt(x) + ': Total de Laboratorio de ' + nombre(sId) + ' ' + lt + ', de ' + nombre(tId) + ' ' + ltT(x) + '.');
     if (numv(x.nivel) > lt) av.push(hechTxt(x) + ': el nivel pasa del Total de Laboratorio de ' + nombre(sId) + ' en ' + tefo(x) + ' (' + lt + ').');
     if ((s.hechizos || []).some(y => tkey(y.n) === tkey(x.n))) av.push(x.n + ': ' + nombre(sId) + ' ya lo conoce.');
   });
-  if (!men) por.forEach((n, k) => { const x = L.find(y => tefo(y) === k), lt = ltT(x); if (n > lt) av.push('En ' + k + ' suman ' + n + ' niveles y el Total de Laboratorio de ' + nombre(tId) + ' es ' + lt + '.'); });
-  if (suma > topeT) av.push('Suman ' + suma + ' niveles y en una estación caben ' + topeT + ' (' + topeTxt.replace(/^su /, 'el ') + ' de ' + nombre(tId) + ').');
+  por.forEach((n, k) => { const x = L.find(y => tefo(y) === k), lt = ltT(x); if (n > lt) av.push('En ' + k + ' suman ' + n + ' niveles y el Total de Laboratorio de ' + nombre(tId) + ' es ' + lt + '.'); });
+  if (suma > topeT) av.push('Suman ' + suma + ' niveles y en una estación caben ' + topeT + ' (el Total de Laboratorio más alto de ' + nombre(tId) + ').');
   // the visual part: how much of the teacher's season is used, spell by spell, and the student's matrix with what each takes
   const vis = h('div');
   if (L.length) {
     let resto = topeT;
-    vis.append(barraNiveles(suma, topeT, 'Niveles que enseña ' + nombre(tId) + ' esta estación (' + topeTxt + ')'),
+    vis.append(barraNiveles(suma, topeT, 'Niveles que enseña ' + nombre(tId) + ' esta estación (su Total de Laboratorio más alto)'),
       h('ul', { class: 'lv-lista' }, L.map(x => { resto -= numv(x.nivel); return h('li', { class: resto < 0 || numv(x.nivel) > ltS(x) ? 'mal' : null, text: hechTxt(x) + ': −' + numv(x.nivel) + ' → quedan ' + resto + ' · su Total en ' + tefo(x) + ': ' + ltS(x) }); })));
     const usado = new Map(); L.forEach(x => { const k = clave(x.tec, x.forma); usado.set(k, (usado.get(k) || 0) + numv(x.nivel)); });
     vis.append(matrizLab(s, cs, sId, { opts: { act: ['Hechizos'] }, usado: usado, marca: new Set(usado.keys()), titulo: 'Matriz de laboratorio de ' + nombre(sId) + ' (quien aprende)' }));
@@ -148,9 +146,9 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
         else if (w.alumno) { const r = revisaHechizos(pjId, w.alumno, a(), e(), L); kids.push(r.vis); kids.push(warn(r.av) || okLine('Puede enseñarle ' + L.map(s => s.n).join(', ') + '.')); }
         else {
           kids.push(fh('Clase abierta: los Totales de Laboratorio del alumno se miran en su ficha cuando la elija. Un hechizo se enseña a un alumno.'));
-          const lt = x => labTotal(pj, base, x.tec, x.forma, { pjId: pjId, act: ['Hechizos'] }).total, men = artesMenores(base, L), tope = men ? lt(men) : Math.max(0, ...L.map(lt)), suma = L.reduce((n, x) => n + numv(x.nivel), 0);
+          const lt = x => labTotal(pj, base, x.tec, x.forma, { pjId: pjId, act: ['Hechizos'] }).total, tope = Math.max(0, ...L.map(lt)), suma = L.reduce((n, x) => n + numv(x.nivel), 0);
           const usado = new Map(); L.forEach(x => { const k = clave(x.tec, x.forma); usado.set(k, (usado.get(k) || 0) + numv(x.nivel)); });
-          kids.push(barraNiveles(suma, tope, 'Niveles que enseña esta estación (' + (men ? 'su Total de Laboratorio en ' + tefo(men) + ', ' + MEZCLA_TXT : 'su Total de Laboratorio más alto') + ')'));
+          kids.push(barraNiveles(suma, tope, 'Niveles que enseña esta estación (su Total de Laboratorio más alto)'));
           kids.push(matrizLab(pj, base, pjId, { opts: { act: ['Hechizos'] }, usado: usado, marca: new Set(usado.keys()), titulo: 'Matriz de laboratorio de ' + pj.nombre + ' (quien enseña)' }));
         }
       }
