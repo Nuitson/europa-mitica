@@ -326,11 +326,15 @@ function openXpEditor(pjId, anio, est, pre) {
      a correspondence cycle (+1 px) and a significato studied as vis */
   const estudio = h('div', { class: 'est-box' });
   const ponerFila = (r, px) => { const i = d.reparto.findIndex(x => !String(x.r || '').trim()); const row = { r: r, px: px, _in: px, _raw: true }; if (i >= 0) d.reparto[i] = row; else d.reparto.unshift(row); drawRows(); };
+  /* un tractatus solo lo lee una vez cada mago (Alianzas, pág. 134): los que ya estudió en otra estación (o por el título en la actividad) */
+  const tratadoLeido = x => Object.keys(S.av).some(id => id !== origId && S.av[id].pj === pjId && S.av[id].tipo === 'Estudio: tractatus'
+    && (S.av[id].libro === x._id || (!S.av[id].libro && x.n && String(S.av[id].actividad || '').toLowerCase().includes(String(x.n).toLowerCase()))));
   const drawEstudio = () => {
     const t = d.tipo || '', kids = [];
     if (/^Estudio: (summa|tractatus)$/.test(t)) {
       const summa = t === 'Estudio: summa';
-      const L = Object.keys(S.li || {}).map(k => Object.assign({ _id: k }, S.li[k])).filter(x => summa ? x.tipo === 'Summa' : x.tipo === 'Tractatus' || x.tipo === 'Realia')
+      const todos = Object.keys(S.li || {}).map(k => Object.assign({ _id: k }, S.li[k])).filter(x => summa ? x.tipo === 'Summa' : x.tipo === 'Tractatus' || x.tipo === 'Realia');
+      const leidos = summa ? [] : todos.filter(tratadoLeido), L = todos.filter(x => !leidos.includes(x))
         .sort((a, b) => String(a.n).localeCompare(String(b.n), 'es'));
       const res = h('p', { class: 'fh', 'aria-live': 'polite' });
       const e = efectosDe(pj);
@@ -343,6 +347,7 @@ function openXpEditor(pjId, anio, est, pre) {
         res.textContent = 'Calidad ' + numv(b.calidad) + (vir ? ' ' + signed(vir) + ' (' + virN + ')' : '') + (bo ? ' +' + bo + ' (Bono de Estudio)' : '') + (cond ? ' ' + cond + ' (malas condiciones)' : '') + ' = ' + px + ' px en ' + (b.tema || '?') + '.' + (summa ? ' La summa no sube ' + (b.tema || 'el rasgo') + ' por encima de su nivel (' + (b.nivel || '?') + ')' + (tope ? ': ya lo tiene a ' + lvl.lv + ', no aprende nada.' : '.') : '');
         return { b, px };
       };
+      if (leidos.length) kids.push(h('p', { class: 'fh', text: 'Cada mago lee un tractatus una sola vez: no salen los que ya ha estudiado (' + leidos.map(x => x.n).join(', ') + ').' }));
       kids.push(h('div', { class: 'fld-row' }, [field(summa ? 'Summa de la biblioteca' : 'Tractatus de la biblioteca', sel([['', '—']].concat(L.map(x => [x._id, x.n + ' (' + (x.tema || '?') + (summa ? ' ' + (x.nivel || '?') : '') + ', Calidad ' + (x.calidad || '?') + ')'])), d.libro || '', v => { d.libro = v; calc2(); }, { 'aria-label': 'Libro que se estudia' }), null, 'w2'),
         field('Condiciones de estudio', sel([[0, 'Buenas'], [-1, 'Algo malas (−1)'], [-2, 'Malas (−2)'], [-3, 'Malas (−3)'], [-4, 'Muy malas (−4)'], [-5, 'Muy malas (−5)'], [-6, 'Pésimas (−6)']], d.cond || 0, v => { d.cond = Number(v) || 0; calc2(); }, { 'aria-label': 'Condiciones de estudio' }), 'Hasta −6 a la Calidad, a discreción del narrador')]),
         e.libroCond ? h('button', { type: 'button', class: 'btn ghost', 'aria-pressed': d.bonoEst ? 'true' : 'false', title: 'Bono de Estudio: +' + e.libroCond + ' a la Calidad de los textos que estudia, si el entorno lo permite',
@@ -541,6 +546,7 @@ function openXpEditor(pjId, anio, est, pre) {
       out.reparto.push(row);
     }
     { const m0 = Math.max(0, Math.min(3, Number(d.meses) || 0)); if (m0) out.meses = m0; }
+    if (out.tipo === 'Estudio: tractatus' && d.libro && S.li[d.libro] && tratadoLeido(Object.assign({ _id: d.libro }, S.li[d.libro]))) { toast('«' + S.li[d.libro].n + '» ya lo ha estudiado ' + pj.nombre + ': un tractatus solo se lee una vez por mago.'); return; }
     if (/^Estudio: (summa|tractatus)$/.test(out.tipo)) { if (d.libro && S.li[d.libro]) out.libro = d.libro; if (numv(d.cond) < 0) out.cond = Math.max(-6, Math.round(numv(d.cond))); if (d.bonoEst) out.bonoEst = true; }
     if (out.tipo === 'Estudio: vis' && d.signif) out.signif = { n: String(d.signif.n || '').trim(), poder: Math.max(0, Math.round(numv(d.signif.poder))) };
     if (d.corr) out.corr = true;
