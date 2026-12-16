@@ -26,7 +26,7 @@ import { viewCreacion } from './criaturaasist.js';
 import { conConfianza, openConfianza, puntosDe, puntuacion } from './confianza.js';
 import { openTiradasPers } from './tiradas.js';
 import { openXpEditor, viewSeasons } from './seasons.js';
-import { borrarPj, exportPj, importButton } from './pjfile.js';
+import { borrarPj, exportPj, importButton, replaceButton } from './pjfile.js';
 import { imprimirHoja } from './hojapdf.js';
 import { viewEquipo } from './equipo.js';
 import { botones as ritBotones } from './rituales.js';
@@ -203,6 +203,8 @@ function viewPj(id, tab) {
       if (await dbWrite(() => S.db.doc('personajes/' + id).update(datos), pj.nombre + ' vuelve a Personajes')) localPut('pj', id, Object.assign({}, S.pj[id] || pj, datos));
     }));
   }
+  // the master can replace the whole character (sheet and seasons) with an exported file
+  if (S.owner === true && canWrite()) acts.push(...replaceButton(id));
   // a PNJ (a creature too) is deleted from its sheet by the master, with its seasons and its portrait (pjfile.js), and the page goes back to PNJ
   if (pj.pnj && S.owner === true && canWrite()) {
     const n = entries.length;
