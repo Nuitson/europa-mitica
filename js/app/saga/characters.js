@@ -355,8 +355,7 @@ function sheetState(pj, c, id) {
   const sec = h('section', { class: 'sh-sec s-est', 'aria-label': 'Confianza, informidad y experiencia' });
   sec.appendChild(ledger('sh-est', [
     { l: 'Confianza', n: conConfianza(pj) ? puntosDe(pj) + (puntosDe(pj) === 1 ? ' Punto' : ' Puntos') : '', v: String(numv(pj.confianza)) },
-    { l: 'Informidad', n: fmt(c.inf) + ' puntos', v: String(abLvl(c.inf)) },
-    { l: 'Experiencia anotada', v: fmt(c.total), u: 'px' }].concat(filasFicha(pj, c))));
+    { l: 'Informidad', n: fmt(c.inf) + ' puntos', v: String(abLvl(c.inf)) }].concat(filasFicha(pj, c))));   // the experience written down is in Avance
   return sec;
 }
 /* the «Reglas varias» tab: the rules windows that work out of this character's sheet, in sections; Hermetic magic, rule by rule */
@@ -970,7 +969,8 @@ function abilBlock(c, mod, sob, ctl, info, muerto) {
   })))));
 }
 function pjAvance(content, id, entries, c) {
-  const total = entries.reduce((s, e) => s + sumRep(e.reparto), 0);
+  // the experience written down in its seasons (calc: the Informidad points are not experience)
+  const total = c ? c.total : entries.reduce((s, e) => s + sumRep(e.reparto), 0);
   // what the winter's ageing roll takes from this character (saga/envejecimiento.js): the living conditions of its group in the
   // covenant (and, for a magus, half the Health of his laboratory) and the longevity ritual, with the familiar's bronze cord
   const pj = S.pj[id] || {}, vida = vidaDePj(Object.assign({ _id: id }, pj)), rit = envDe(pj).rit, ritMod = rit ? numv(rit.mod) : 0;
@@ -978,7 +978,7 @@ function pjAvance(content, id, entries, c) {
   const sg = n => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n);
   content.appendChild(R.stats({ items: [
     { l: 'Estaciones registradas', v: String(entries.length), s: entries.length ? sname(entries[0].anio, entries[0].est) + ' – ' + sname(entries[entries.length - 1].anio, entries[entries.length - 1].est) : '' },
-    { l: 'Experiencia anotada', v: fmt(total), s: 'px' },
+    { l: 'Experiencia anotada', v: fmt(total), s: 'px en total' },
     { l: 'Condiciones de vida', v: vida ? sg(vida.mod) : '—', s: vida ? vida.grupo + (vida.lab ? ': ' + sg(vida.base) + ' de la alianza y ' + sg(vida.lab) + ' de la Salubridad del laboratorio' : ', de la hoja de Finanzas de la alianza') + '; se resta al envejecer' : 'Falta la hoja de Finanzas de la alianza' },
     { l: 'Ritual de longevidad', v: rit ? '−' + ritMod : 'No', s: rit ? 'a las tiradas de envejecimiento' + (bronce ? '; el lazo de bronce del familiar resta ' + bronce + ' más' : '') : bronce ? 'el lazo de bronce del familiar resta ' + bronce + ' al envejecer' : 'No tiene ritual de longevidad' }] }));
   // the ritual is set here, for anyone (saga/envejecimiento.js)
