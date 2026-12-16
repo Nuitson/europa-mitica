@@ -254,6 +254,12 @@ function crear(ctx) {
         } catch (e) { sitDet.appendChild(el('p', { class: 'fh', text: 'No se han podido cargar los detalles de la situación.' })); }
         sitDet.appendChild(rec);
       }
+      // with resources: whether the master makes the books and spells or they come at random (js/app/saga/alianzaazar.js)
+      const lib = el('select', { id: 's-lib', 'aria-label': 'Libros y hechizos' }, [['', '— Elige —'], ['crear', 'Los creo yo'], ['azar', 'Al azar']].map(([v, t]) => el('option', { value: v, text: t })));
+      const libTxt = el('p', { class: 'gate-hint', text: 'Los creo yo: quedan las filas de los recursos para crear o elegir cada libro y cada texto en la ficha de la alianza. Al azar: la web crea los libros con Artes y Habilidades al azar y elige hechizos del catálogo hasta sumar los niveles.' });
+      const libBox = el('div', null, [fld('s-lib', 'Libros y hechizos', lib), libTxt]);
+      const pintaLib = () => { libBox.hidden = !niv.value; };
+      niv.addEventListener('change', pintaLib); pintaLib();
       sit.addEventListener('change', pintaSit); niv.addEventListener('change', pintaSit);
       pintaSit();
       const go = el('button', { type: 'submit', class: 'gbtn', text: 'Crear la saga' });
@@ -268,15 +274,16 @@ function crear(ctx) {
         el('div', { class: 'gate-fld' }, [el('label', { for: 's-vis', class: 'gate-lab', text: 'Vis de la saga' }), vis, visTxt]),
         fld('s-trib', 'Tribunal de la alianza', trib), el('div', { class: 'trib-box' }, [mapa.el, tribTxt]),
         el('div', { class: 'gate-row' }, [fld('s-sit', 'Alianza pregenerada', sit), fld('s-niv', 'Recursos', niv)]),
-        sitDet,
+        libBox, sitDet,
         el('p', { class: 'gate-hint', text: 'Si eliges una, la alianza empieza con las Ventajas y Trabas de esa situación de «Alianzas» y los recursos del libro básico, y luego la cambias a tu gusto en su ficha.' }),
         err, el('div', { class: 'gate-act' }, [go, back])]);
       enviar(form, go, err, 'Creando…', async () => {
         if (nombre.value.trim().length < 3) { nombre.focus(); throw new Error('Ponle un nombre a la saga.'); }
+        if (niv.value && !lib.value) { lib.focus(); throw new Error('Elige si creas tú los libros y los hechizos o te los da la web al azar.'); }
         const r = await api('crear', { token: ses.token, nombre: nombre.value, alianza: alianza.value, est: Number(est.value), anio: Number(anio.value), aura: Number(aura.value), tribunal: trib.value, vis: vis.value });
         ses.perfil = r.perfil;
         if (sit.value !== '' || niv.value) {
-          try { sessionStorage.setItem('em:pregen', JSON.stringify({ saga: r.saga.id, sit: sit.value, nivel: niv.value, estacion: SEASONS[Number(est.value) - 1] })); } catch (e) { /* without storage it is made from its sheet */ }
+          try { sessionStorage.setItem('em:pregen', JSON.stringify({ saga: r.saga.id, sit: sit.value, nivel: niv.value, libros: niv.value ? lib.value : '', estacion: SEASONS[Number(est.value) - 1] })); } catch (e) { /* without storage it is made from its sheet */ }
           location.hash = '#alianza--propia';
         }
         ctx.openSaga(ses, r.saga.id);
