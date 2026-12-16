@@ -2,6 +2,7 @@
    Total y ayuda, vis, experimentación arcana, familiar, ritual de longevidad, investigar un encantamiento, hechizos de un profesor,
    aprendices, talismán y copia de textos. Las reglas y tablas están en labregla.js; los totales salen de rules.js (labTotal), con el
    laboratorio del magus. Lo que se guarda va a la ficha: pj.familiar, pj.talisman, pj.env.rit y pj.hechizos. */
+import { selectorTextos } from './tarjetalibro.js';
 import { h, fmt } from '../base.js';
 import { ARTS_F, ARTS_T } from '../base.js';
 import { S } from './state.js';
@@ -355,7 +356,7 @@ function pErr(ctx) {
     corr.disabled = false;
     if (ok) { localPut('tx', t.doc, out); t.errores = false; }
   });
-  const txSel = web.length ? h('label', { class: 'fh' }, ['Texto ', sel([['', '— Otro texto —']].concat(web.map(t => [t.doc, txLabel(t) + (t.errores ? ' · con errores deliberados' : '')])), st.tx, v => { st.tx = v; }, { 'aria-label': 'Texto de laboratorio' })]) : nota('La biblioteca no tiene textos de laboratorio de la web; la tirada se puede hacer igual.');
+  const txSel = web.length ? h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Texto' }), selectorTextos(web, st.tx || '', v => { st.tx = v; }, { id: t => t.doc, rotulo: 'Elegir un texto', vacio: 'Otro texto: elige uno de la biblioteca para ver su tarjeta.', titulo: 'Elige el texto de laboratorio' })]) : nota('La biblioteca no tiene textos de laboratorio de la web; la tirada se puede hacer igual.');
   root.append(...notas(...ERRORES_TXT), txSel,
     h('div', { class: 'fld-row' }, [num('Aura mágica (dados de pifia)', st.aura, v => { st.aura = Math.max(0, numv(v)); }).el, num('Otros modificadores', 0, v => { st.mod = numv(v); pinta(); }).el]),
     tot, botones(b, ctx.can && web.length ? corr : null), log);

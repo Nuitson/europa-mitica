@@ -9,6 +9,7 @@
      - Para un hechizo: aprenderlo de un texto de la biblioteca o inventarlo; para un objeto o un familiar: trabajo de laboratorio
    El dado lo tira la web al pulsar «Usar esta»; se abre el reparto ya rellenado y el máster lo puede cambiar o repetir.
    Los proyectos de los magos (saga/proyectos.js) son objetivos con el diseño entero (campo hechizo u objeto, proyecto: true). */
+import { selectorTextos } from './tarjetalibro.js';
 import { ARTS, artOf, fmt, h } from '../base.js';
 import { avanceEnsenado, avanceLibro, efectosDe } from './virtudesjuego.js';
 import { ABIL_STD, CAT_OF, S, tkey } from './state.js';
@@ -247,12 +248,12 @@ function openObjetivo(pjId, id) {
         else if (d.hechizo && tkey(d.hechizo.n) !== tkey(nameI.value)) { d.hechizo = null; d.texto = ''; draw(); }
       });
       const L = txList().filter(t => String(t.n || '').trim());
-      const texS = L.length ? sel([['', '— Ninguno —']].concat(L.map(t => [t._id, txLabel(t)])), d.texto || '', v => {
+      const texS = L.length ? selectorTextos(L, d.texto || '', v => {
         d.texto = v;
         const t = L.find(y => y._id === v);
         if (t) { d.hechizo = deTexto(t); d.nombre = t.n; d.nivel = numv(t.nivel) || d.nivel; if (d.via === 'inventar') d.via = 'aprender'; }
         draw();
-      }) : null;
+      }, { rotulo: 'Elegir un texto', vacio: 'Ninguno: elige uno de la biblioteca para ver su tarjeta.', titulo: 'Elige el texto de la biblioteca' }) : null;
       const gen = h('button', { type: 'button', class: 'btn ghost', onclick: () => openGenerador({ master: S.owner === true, quien: pj.nombre, sinProyectos: true, textoAnadir: 'Usar en el objetivo',
         alAnadir: x => { d.hechizo = x; d.nombre = x.n; d.nivel = numv(x.nivel) || d.nivel; d.texto = ''; if (d.via === 'aprender') d.via = 'inventar'; draw(); return true; } }) }, 'Crear el hechizo con el generador');
       const dz = d.hechizo ? h('p', { class: 'fh' }, ['Hechizo: ' + (d.hechizo.n || d.nombre) + ' · ' + hechizoTxt(d.hechizo) + ' ', h('button', { type: 'button', class: 'lnk', onclick: () => { d.hechizo = null; d.texto = ''; draw(); } }, 'Quitar')])
@@ -260,7 +261,7 @@ function openObjetivo(pjId, id) {
       box.appendChild(h('div', { class: 'fx' }, [
         h('div', { class: 'fld-row' }, [field('Hechizo', nameI), field('Nivel', inp(d.nivel, v => { d.nivel = v; }, { type: 'number', min: '1', inputmode: 'numeric' }))]),
         field('Cómo', sel([['aprender', 'Aprenderlo de un texto'], ['inventar', 'Inventarlo'], ['', 'Las dos']], d.via, v => { d.via = v; draw(); })),
-        texS && d.via !== 'inventar' ? field('Texto de la biblioteca', texS) : null,
+        texS && d.via !== 'inventar' ? h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Texto de la biblioteca' }), texS]) : null,
         dz, h('div', { class: 'actions' }, [gen])]));
     }
     else if (d.tipo === 'vis') box.appendChild(h('div', { class: 'fld-row' }, [field('Arte', sel([['', '—']].concat(ARTS), d.arte, v => { d.arte = v; })), field('Peones', inp(d.meta, v => { d.meta = v; }, { type: 'number', min: '1', inputmode: 'numeric' }))]));

@@ -38,6 +38,8 @@ js/app/               la aplicación, en módulos de JavaScript (ES modules):
   saga/actividades.js   actividad de la estación: enseñar, aprender de un maestro, escribir un libro, crear un objeto mágico, fijar una Conexión Arcana
   saga/matrizlab.js     la matriz de Totales de Laboratorio y la barra de niveles de una actividad
   saga/characters.js    personajes y sus fichas
+  saga/imagenlibro.js   la imagen de la tarjeta de un libro: la que se sube o, si no, un libro dibujado con el color del Arte
+  saga/tarjetalibro.js  la tarjeta (horizontal) de un libro o de un texto de laboratorio: en las listas de la biblioteca (con la vista de tarjetas o de tabla), bajo los selectores de libro y, al pulsarla, en una ventana con todos sus datos
   saga/pjfile.js        exportar un personaje a un archivo, importarlo (en esta saga o en otra) o, el máster, reemplazar uno que ya está
   saga/alianza.js       la ficha de la alianza (la de la saga y las demás, `saga/alianzactx.js` dice cuál): datos, Ventajas y Trabas compensadas y Puntos de Construcción
   saga/alianzactx.js    sobre qué alianza trabajan la ficha y sus hojas: la de la saga o una de las demás (sin los datos de juego de la saga)
