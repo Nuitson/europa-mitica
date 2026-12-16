@@ -1,0 +1,2277 @@
+{
+ "fuente": "«Realms of Power: The Infernal» (Atlas Games, 2006; © Trident, Inc. d/b/a Atlas Games)",
+ "sec": [
+  {
+   "id": "e-maleficium",
+   "n": "Los maleficia: fórmula y fallos",
+   "pags": "102-103",
+   "bloques": [
+    {
+     "h": "Chapter Ten: The Maleficia"
+    },
+    {
+     "p": "The evil powers that most infernalists practice are called the maleficia (plural, roughly “evil crafts”). This term refers to Infernal effects that resemble Hermetic spells, which require two Supernatural Abilities to cast: a Method, which describes what the infernalist must do to bring about the effect and also determines which Characteristic applies to his total, and a Power, which describes the sorts of effects that this activity produces. These combine together in a formula very similar to that of Hermetic magic."
+    },
+    {
+     "f": "Maleficium: stress die + Characteristic + Method + Power + aura bonus"
+    },
+    {
+     "p": "When a character wishes to cast a maleficium, he must first describe his intended effect. This includes choosing a Method and a Power, and deciding the effect’s Range, Duration, and Target. Maleficia use the same parameters as Hermetic magic, defaulting to Range Personal, Duration Momentary, and Target Individual, and these are modified in the same way. A given effect is compared to the guidelines that follow to determine the target level, and the player adds up his character’s scores and rolls a stress die. If this total is greater than or equal to the target level, the effect spontaneously manifests as intended."
+    },
+    {
+     "p": "If the total is short of the maleficium’s Target Level — or worse, if the character should botch — very bad things happen. Hell maliciously wreaks its havoc upon the would-be infernalist. Treat a failed roll as one botch for each ten levels or fraction thereof that the infernalist is lacking. This is very similar to botching a Hermetic spell, and the severity of the negative effects varies depending upon the severity of the botch. The character also receives one Warping Point for each botch or ten levels short, and if a character gains two or more Warping Points from this, he must check for Vituperation (see Chapter 9: Infernal Characters: Vituperation)."
+    },
+    {
+     "p": "Characters can mitigate these circumstances somewhat with their Hierarchy Score. The infernalist may substitute his (Hierarchy Score x 10) for his Maleficium Total, but only for the purposes of determining the consequences of failing the roll. For example, suppose an infernalist attempts an effect of level 30, but only rolls a total of 18. Normally, he would gain 2 Warping Points and would have to check for Vituperation, but if he had a Hierarchy Score of 3, he would be safe, suffering no ill effects. If he had a Hierarchy Score of 2, he would gain only 1 Warping Point, and would suffer the penalties of only one botch."
+    },
+    {
+     "p": "After enduring any of these other penalties for failure, an infernalist who actually botched the maleficium roll has one season to secure a soul for Hell. That is, he must see to the death of a person who is in a state of mortal sin, ensuring that she does not repent at the last minute. If he does not manage to achieve this within a season, the Devil takes his due — the infernalist character dies instead, his heart stopping as soon as his time expires. Some infernalists, when faced with this situation, use the time to seek redemption, hoping to escape eternal torment by God’s grace, but very few of them succeed at this, and most of them prefer to continue living and so seek out another to take their place."
+    },
+    {
+     "p": "Selfless acts committed using maleficia come with an inherent punishment for abusing Hell’s power. Treat the infernalist as if he possessed the Vengeful Powers Flaw (see Chapter 9: Infernal Characters); this ensures that whenever the character does something virtuous with his unholy Methods and Powers, there are evil consequences. This is not necessarily the case when the character does something that is not obviously sinful, but acts such as helping holy characters or selflessly serving the greater good always come with a price."
+    },
+    {
+     "p": "Maleficia are evaluated like other Supernatural Powers when they encounter Magic Resistance, and are considered Vim effects for the purposes of Form bonuses. They are affected by auras as the Infernal column on the realm interaction chart, and use the same rules as Hermetic magic for maintaining concentration, targeting, timing, Penetration, and so on. A maleficium does not necessarily take any longer than a Hermetic spell to cast, though some Methods require additional preparation time and are thus impossible to do quickly."
+    }
+   ]
+  },
+  {
+   "id": "e-metodos",
+   "n": "Métodos impíos: Libertinaje y Encantamiento",
+   "pags": "102-104",
+   "bloques": [
+    {
+     "h": "Unholy Methods"
+    },
+    {
+     "p": "The two Methods associated with the maleficia are known as Debauchery and Incantation. These are essentially the “Techniques” of Infernal effects; they describe what the infernalist must do to summon the power of the Infernal realm."
+    },
+    {
+     "c": "Debauchery"
+    },
+    {
+     "p": "Debauchery means that the character must perform an evil ritual to cast the maleficium, requiring her to corrupt her own body, indulging in sinful activity with such passion that she suffers a long-term Fatigue level or Light Wound. This ceremony allows her to summon the necessary power for the effect from within herself, from her passion and desires boosted by the rush of excitement that accompanies committing evil acts. This uses the character’s Stamina with the maleficium roll."
+    },
+    {
+     "p": "This Method is slow when used with fatigue, as it generally takes about two minutes for the infernalist to put herself in the proper frame of mind. The necessary expenditure of energy sometimes comes from performing the activity associated with the sin, but more often it comes from the infernalist’s vehemence and passion; for example, she might concentrate so powerfully on reliving her sins that she tires herself. The infernalist may instead choose to suffer a wound, perhaps cutting herself to summon emotion with sharp pain, and this is a much quicker technique, comparable to the speed of Hermetic magic."
+    },
+    {
+     "p": "As part of this Method, the character may also perform unholy rituals that last longer than usual, potentially increasing the effect total over time, usually several hours, days, or even weeks. When the character has finished the activation ritual, she does not have to roll the die, but may instead begin the ritual again, paying the same costs as before. This allows her to spend additional Confidence Points on the effect — normally, a character can only spend as many Confidence Points on a single action as her Confidence Score. Each time she extends the ritual, treat it as a new action, allowing her to spend additional Confidence Points to boost the effect (though extending the ritual also adds one extra die to the potential botch pool). You only roll the die once for the whole ritual, when you declare that it is finished."
+    },
+    {
+     "p": "In addition, this Method allows her to extend the length of the casting ritual even longer, so that she is performing the maleficium over the course of an entire season. This allows the character to add her Infernal Lore to the total, just as magi add their Magic Theory to their Lab Totals. Like a laboratory activity, this limits what else the character can do during that season, since she must spend most of the time committing the sinful acts necessary for the effect; but when the ceremony is completed you do not roll a die — there is no chance you will botch the roll. If you pay the costs of the ritual multiple times, she may still spend additional Confidence Points during the season."
+    },
+    {
+     "c": "Incantation"
+    },
+    {
+     "p": "The infernalist chants words of power or names of spirits, drawing upon the power of the Infernal realm directly, and uses his Communication for the roll. This costs him a Confidence Point; he must focus his will upon his maleficium to channel the forces of Hell. Alternatively, he may gain a Warping Point, if he commits a sin appropriate to one of his Personality Traits while performing the rite (using the rules for gaining Confidence in Chapter 2: Sin and Redemption, Gaining Confidence through Sin). Note that this cost does not count against the number of Confidence Points he may spend on a particular action — he may spend as many Confidence Points as his Confidence Score on the roll, if he so desires."
+    },
+    {
+     "p": "Incantation also allows him to recognize vis, and make use of vis in his rituals, in much the same way as Hermetic magi use vis to boost their spells. Each pawn of vis he expends while casting the maleficium gives him a +2 bonus to his casting total, so long as the type of vis is somehow appropriate to the effect. The number of pawns he can use in a single maleficium is limited to his (Incantation + Power). Also note that this vis should be infernal in nature; magical or faerie vis is unpredictable when used for these purposes and at the very least contributes twice as many botch dice. Vis associated with the Divine cannot be used at all, unless it has been profaned (as described in Chapter 9: Infernal Characters, Profaning the Holy)."
+    }
+   ]
+  },
+  {
+   "id": "e-parametros",
+   "n": "Alcances, Duraciones y Objetivos infernales (y un ejemplo)",
+   "pags": "103",
+   "bloques": [
+    {
+     "caja": "Infernal Ranges, Durations, and Targets",
+     "p": [
+      "Because of the unusual properties of effects powered by the Infernal realm, there are a few additional spell parameters for maleficia, in addition to those included in the rules for Hermetic magic. These parameters are described below. Any infernalist can incorporate these into a maleficium when designing the effect.",
+      "Crossroads (Range): The Devil is known to favor places where one road crosses another, perhaps because they represent a choice between two paths. This Range allows the character to affect a target that is on a road, from another road that intersects it, and is otherwise like the Faerie Magic Range: Road (ArM5, page 92) save that any number of roads can cross each other with this Range. Note that the Infernal caster cannot affect targets on the same road as him. It is most effective when cast at an intersection, since there it can affect targets on either road. Range Crossroads is considered the same level as Range Voice.",
+      "Cursed (condition) (Duration): Instead of causing an effect to take place immediately, the infernalist can cast it as a conditional effect using this Duration. This ensures that the effect only manifests in response to an uncommon circumstance that is clearly outlined for the victim as part of the spell. For example, a set of curses might specify that a curious maid will suffer horrible pain if she ever tells anyone about a particular ceremony she witnessed, or says the caster’s name, or sets foot in a church. The effect of the curse can also target something other than the person affected by the condition, as long as both targets are within range of the effect when it is cast. For example, a nobleman might be cursed that his daughter will die if he ever confesses his sins. If either the target or the victim has Magic Resistance, the effect must penetrate at the time of casting to have any effect, and it may be dispelled through Powers that undo other Powers before the effect comes to pass. Duration (condition) is the same level as Duration Sun, but also requires a second Duration to describe the triggered effect.",
+      "Forsaken (Duration): The effect comes into being instantly and is essentially permanent, lasting for as long as the target remains tainted with the power of the Infernal. Repentance on the part of the target cancels the effect immediately, and may sometimes make it as if the effect had never happened. Duration Forsaken is the same level as Duration Year, though like a Momentary ritual it cannot be dispelled.",
+      "Passion (Target): An effect with this Target acts on a group of people through their passions, affecting only those inclined towards a particular virtue or vice, which is integrated into the spell. Each character within the targeted area must roll a simple die and add or subtract any appropriate Personality Traits. Anyone with a total of 6 or higher is affected. Target Passion is the same level as Target Group, and is similarly modified by the size of the affected area."
+     ]
+    },
+    {
+     "caja": "Example: Richard of Glastonbury",
+     "p": [
+      "Richard of Glastonbury (see below) intends to grant himself an Infernal blessing, the power to tell good from evil. This will be represented by his gaining the Supernatural Ability of Sense Holiness and Unholiness. This is a base 15 Incantation/Diablerie effect, and he will cast it with Personal Range, Forsaken Duration, and an Individual Target, making it a Level 35 maleficium. Incantation is associated with Communication, and Richard’s score is 5. He will recite corrupted passages of scripture (Incantation 5 + 1 for his specialty) to invoke his Infernal blessing (Diablerie 5 + 1 for his specialty), from within a Level 5 Infernal aura. He must spend a point of Confidence to activate the effect, and may also spend up to two additional points if needed, for a +6 bonus. This gives him a casting total of 22 before rolling, and he needs a 7 or better to succeed.",
+      "Alas, his player rolls a 0, a potential botch. He must roll six dice, one plus five for the aura, and luckily for him none of these dice are botches. However, his casting total is still only 22, which is less than the Target Level – 10. This would cause him to suffer the effects of two botches anyway, giving him 2 Warping Points and forcing him to check for Vituperation. He thus spends a Confidence Point to bring his total up to 25, which is just enough to ensure he suffers only one botch. He gains a Warping Point, and finds he is temporarily Tainted with Evil, as if he had the Minor Flaw."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e-potentes",
+   "n": "Maleficia poderosos y nuevos Métodos y Poderes",
+   "pags": "104",
+   "bloques": [
+    {
+     "caja": "Powerful Maleficia",
+     "p": [
+      "Since the formula for maleficia uses Abilities rather than Arts to generate a casting total, and Ability scores of greater than 5 are rare, infernalists are usually limited to fairly low-level effects. However, there are several things they can do to boost their totals in special circumstances, to give them an edge when it really matters. These include:",
+      "Ceremony: A group of infernalists with a strong leader is a force to be reckoned with, as they can pool their power. All participants contribute their scores in the associated Method to the total, and if they are especially skilled at working as a group, they can also generate additional bonuses.",
+      "Confidence: The ability to extend the length of the ritual and spend more Confidence gives the infernalist the opportunity to accumulate a lot of Confidence Points through sin and then spend them all to boost one powerful effect.",
+      "Hierarchy: Infernalists with great repute or infamy in Hell can aim for relatively high-level effects, relying on their Hierarchy scores to protect them from the consequences should chance fail them.",
+      "Sacrifice: A ritual sacrifice comes with a bonus that ranges from a minor increase to a significant boost, and any infernalist can do this.",
+      "Vis: Vis is just as valuable to infernalists as it is to magi, perhaps even more so, as they can use it to boost their casting totals. This is strong incentive for them to profane holy relics, meddle in the affairs of magi, and even kill demons.",
+      "Multiple: Any or all of these techniques can be combined to allow for truly impressive effects."
+     ]
+    },
+    {
+     "caja": "New Methods and Powers",
+     "p": [
+      "These Methods and Powers are not intended to be the final word on Infernal abilities in Mythic Europe, and storyguides should feel free to design additional Methods and Powers if they wish. For mechanical reasons, each new Method must be associated with at least two Powers, and each new Power must use at least one Method. Methods usually have a minor side benefit, in addition to enabling maleficia, and of course must specify a Characteristic to be used in the total.",
+      "Instead of creating a whole new Method, you might prefer to simply base a new Ability on an existing Method, associating it with a different activity. For example, there might be a form of Incantation that involves chanting dissonant songs in praise of Hell. Instead of costing the infernalists Confidence, it might be that they must perform to a certain level of skill, first succeeding at a Presence + Music roll against an Ease Factor of 9. This Method would otherwise pair with the different Powers as Incantation normally does."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e-consumicion",
+   "n": "Consumición",
+   "pags": "105-106",
+   "bloques": [
+    {
+     "h": "Unholy Powers"
+    },
+    {
+     "p": "There are six unholy Powers, each of which is combined with an unholy Method to describe an effect. They broadly describe the sort of things an infernalist can do with the supernatural force he generates. Included below are guidelines for each Method and Power combination, and sample effects that give ideas of the maleficia that infernalists might cast."
+    },
+    {
+     "h": "Consumption"
+    },
+    {
+     "p": "Infernal powers cannot create anything real, they can only twist, corrupt, and destroy. Consumption is thus the capability to draw upon the life and health of living beings and turn it to evil purposes. Through Debauchery, an infernalist can transform flesh and blood, changing the shape of his body and spirit; Incantation makes it possible for him to steal life from others, healing and restoring himself at their expense."
+    },
+    {
+     "p": "Failure tends to negatively affect the infernalist, as Hell deforms the body and mind. He might find himself trapped in an inferior shape, deformed or mutilated, or he might even suffer Vituperation."
+    },
+    {
+     "c": "These shall give their power and strength unto the beast"
+    },
+    {
+     "n": "Debauchery, Consumption, Level 20 · R: Touch, D: Mom, T: Ind"
+    },
+    {
+     "p": "The infernalist performs a ritual of corrupting the body, involving at least one other person, that permanently increases the target’s Strength score by 1, though to no more than 0, and also permanently decreases the victim’s Strength score by 1, to no less than –1."
+    },
+    {
+     "n": "(Base 5: +1 Touch, +2 victim)"
+    },
+    {
+     "c": "A golden cup, full of abominations"
+    },
+    {
+     "n": "Debauchery, Consumption, Level 25 · R: Voice, D: Mom, T: Ind"
+    },
+    {
+     "p": "Through this insidious effect, often involving a lewd song or dance, the infernalist impregnates a woman with material taken from a man, both of whom must be within range. Whether this seed bears fruit depends on the normal circumstances."
+    },
+    {
+     "n": "(Base 15: +2 Voice)"
+    },
+    {
+     "c": "Break the body, bend the will / One can injure, one can kill"
+    },
+    {
+     "n": "Incantation, Consumption, Level 30 · R: Sight, D: Mom, T: Ind"
+    },
+    {
+     "p": "This maleficium instantly heals a Light Wound of any living thing within range, cursing a person within sight with the same sort of injury. It essentially steals the health of the victim to restore the target. If the victim or target has any sort of Magic Resistance, the infernalist must penetrate its defenses for this to have any effect."
+    },
+    {
+     "n": "(Base 15: +3 Sight)"
+    },
+    {
+     "c": "Cast away your mortal soul / And keep it safe in mortal bowl"
+    },
+    {
+     "n": "Incantation, Consumption, Level 50 · R: Voice, D: Mom, T: Ind"
+    },
+    {
+     "p": "To cast this maleficium, the character must perform an Infernal ritual that corrupts a vessel — an object that contains infernal vis, which must be within range of his voice — and permanently transfers his soul into the object. This causes it to become a fixed Arcane Connection to him, and for as long as it remains whole and undamaged, he cannot die. Any time he would suffer a fatal wound or fail to survive an aging crisis, he gains a Warping Point and automatically experiences Vituperation instead. Afterward, his spirit returns to his body, unless the body has been completely destroyed, in which case he probably becomes a ghost. If the object that hides his soul is ever broken or used for vis, he dies immediately."
+    },
+    {
+     "n": "(Base 40: +2 Voice)"
+    },
+    {
+     "caja": "",
+     "p": [
+      "When these guidelines refer to a victim, they usually mean a second living target within range of the effect. This is usually a person, though it can affect an animal by adding an additional magnitude to the effect, or a plant by adding two magnitudes — plants usually simply wither and die when affected by these powers. The victim can even be the caster, as he is always within range. If the victim has Magic Resistance, the effect must penetrate it to have any effect on the target.",
+      "Effects that give the target a numerical bonus usually manifest as physical changes to the target’s body, making him look stronger, stouter, or healthier. In some cases, these changes may look exceedingly unnatural and cause the target to appear deformed or inhuman."
+     ]
+    },
+    {
+     "h": "Consumption Guidelines"
+    },
+    {
+     "tabla": {
+      "t": "Debauchery/Consumption",
+      "cab": [
+       "Nivel",
+       "Efecto"
+      ],
+      "filas": [
+       [
+        "General",
+        "Add the magnitude of the effect to the target’s Damage and Soak, and also add it to his Load."
+       ],
+       [
+        "",
+        "Subtract the magnitude of the effect from Load, and also from his Damage and Soak."
+       ],
+       [
+        "",
+        "Add the magnitude of the effect to the target’s Initiative, Attack, and Defense, but subtract it from all of his Fatigue rolls."
+       ],
+       [
+        "",
+        "Add the magnitude of the effect to all Fatigue rolls, but subtract it from Initiative, Attack, and Defense."
+       ],
+       [
+        "",
+        "Give a target a bonus to Recovery rolls, and a victim a penalty, equal to ([the magnitude of the effect + 2] x 3)."
+       ],
+       [
+        "1",
+        "Temporarily increase one of a target’s Characteristics by 1, to a maximum of 0, reducing a victim’s score in that same Characteristic by 1, to no less than –1. Additional magnitudes may add 1 to the amount by which you increase and decrease these Characteristics, or increase and decrease the maximum scores by 1 (though this can never exceed +6/–6)."
+       ],
+       [
+        "2",
+        "Give a target a +1 bonus to Recovery rolls, and a victim a –1 penalty."
+       ],
+       [
+        "3",
+        "Give a target a +3 bonus to Recovery rolls, and a victim a –3 penalty."
+       ],
+       [
+        "4",
+        "Give a target a +6 bonus to Recovery rolls, and a victim a –6 penalty."
+       ],
+       [
+        "5",
+        "Permanently increase one of a target’s Characteristics by 1, to a maximum of 0, reducing a victim’s score in that same Characteristic by 1, to no less than –1. Additional magnitudes may add 1 to the amount by which you increase and decrease these Characteristics, or increase and decrease the maximum scores by 1 (though this can never exceed +6/–6)."
+       ],
+       [
+        "10",
+        "Transfer pain to a victim, temporarily giving it the target’s Fatigue and Wound penalties."
+       ],
+       [
+        "",
+        "Exchange a target’s Fatigue levels with a victim."
+       ],
+       [
+        "15",
+        "Cause a target and a victim to temporarily exchange bodies."
+       ],
+       [
+        "",
+        "Cause a woman to become pregnant by a man."
+       ],
+       [
+        "",
+        "Bring a plant to maturity overnight, causing another plant to wither."
+       ],
+       [
+        "20",
+        "Bring an animal to maturity overnight, aging another animal by the same amount."
+       ],
+       [
+        "",
+        "Bring a person to maturity overnight, aging another person by the same number of years."
+       ]
+      ]
+     }
+    },
+    {
+     "tabla": {
+      "t": "Incantation/Consumption",
+      "cab": [
+       "Nivel",
+       "Efecto"
+      ],
+      "filas": [
+       [
+        "General",
+        "Give a target a bonus to rolls for a particular Ability equal to the magnitude of the effect. This also penalizes a victim’s rolls by the same amount."
+       ],
+       [
+        "",
+        "Give a target a bonus and a victim a penalty to Aging rolls equal to (the magnitude of the effect – 5); this must be cast with either Year or Forsaken duration."
+       ],
+       [
+        "5",
+        "Animate a corpse."
+       ],
+       [
+        "",
+        "Permanently restore a target’s Fatigue level by causing a victim to lose a Fatigue level."
+       ],
+       [
+        "10",
+        "Permanently transfer an illness or disease from a target to a victim."
+       ],
+       [
+        "",
+        "Permanently restore a long-term Fatigue level of a target by causing a victim to lose a long-term Fatigue level."
+       ],
+       [
+        "15",
+        "Permanently heal a target’s Light Wound, and cause a Light Wound to a victim."
+       ],
+       [
+        "",
+        "Permanently transfer a minor aging crisis from a target to a victim."
+       ],
+       [
+        "20",
+        "Permanently heal a target’s Medium Wound, and cause a Medium Wound to a victim."
+       ],
+       [
+        "",
+        "Permanently transfer the debilitating aftereffects of a disease, poison, or an injury from a target to a victim."
+       ],
+       [
+        "",
+        "Permanently transfer a serious aging crisis from a target to a victim."
+       ],
+       [
+        "25",
+        "Permanently heal a target’s Heavy Wound, and cause a Heavy Wound to a victim."
+       ],
+       [
+        "",
+        "Permanently replace a target’s lost limb or sense with one from a victim’s body."
+       ],
+       [
+        "",
+        "Permanently transfer a major aging crisis from a target to a victim."
+       ],
+       [
+        "30",
+        "Permanently heal a target’s Incapacitating Wound, and cause an Incapacitating Wound to a victim."
+       ],
+       [
+        "",
+        "Permanently transfer a critical aging crisis from a target to a victim."
+       ],
+       [
+        "35",
+        "Permanently heal all of a target’s wounds, killing a victim."
+       ],
+       [
+        "",
+        "Permanently transfer a terminal aging crisis from a target to a victim."
+       ],
+       [
+        "40",
+        "Permanently transfer a Decrepitude Point from a target to a victim."
+       ],
+       [
+        "",
+        "Permanently transfer the caster’s soul into a specially prepared object within range, protecting him from death."
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "e-diableria",
+   "n": "Diablería",
+   "pags": "106-108",
+   "bloques": [
+    {
+     "h": "Diablerie"
+    },
+    {
+     "p": "Since the earliest days, humanity has sought great power from the supernatural world, and drawn upon the nature of the four realms to fulfill his wishes. Diablerie represents Infernal influence over the supernatural realms, and through it Infernalists may learn to affect demons and other supernatural creatures, summoning and resisting them with Debauchery, and commanding them through Incantation. Unlike the Ars Goetia described in Chapter 11, these effects are limited to beings within range of the maleficium; the infernalist must have an Arcane Connection to affect a creature that he cannot perceive, though some demons answer summonses of their own volition."
+    },
+    {
+     "p": "Diablerie maleficia that grant Powers to the target are usually Forsaken Duration (see the Infernal Range, Duration, and Target sidebar, above), essentially becoming constant effects. In some sense, a little bit of Hell takes residence in the character’s soul, tainting him with evil but giving him a blessing of Infernal power in exchange. These Infernal blessings are lost forever if the infernalist should somehow redeem himself or seek forgiveness from God, and are treated as if the character had the Vengeful Powers Flaw (see above) — using them for anything that is not sinful always carries with it negative consequences."
+    },
+    {
+     "p": "Failure with Diablerie effects might summon the wrong demon, remove the caster’s protection against it, or free a demon from an enchantment to act as it wishes. They might also give the caster appropriate Flaws or take away some of his experience points."
+    },
+    {
+     "c": "And he causeth all to receive a mark"
+    },
+    {
+     "n": "Debauchery/Diablerie, Level 25 · R: Sight, D: Sun, T: Ind"
+    },
+    {
+     "p": "The character causes an object to become a temporary Arcane Connection to any supernatural creature she can see for the duration of this effect. This also taints the object slightly, making it feel unholy to people who can sense the Infernal realm."
+    },
+    {
+     "n": "(Base 4: +3 Sight, +2 Sun)"
+    },
+    {
+     "c": "The image of the beast should speak"
+    },
+    {
+     "n": "Debauchery/Diablerie, Level 35 · R: Arc, D: Conc, T: Ind"
+    },
+    {
+     "p": "During the maleficium casting, the character must draw a circle upon the ground and stand outside of it. When it is finished, she can summon the image of a demon to which she has an Arcane Connection, which can also see, hear, and speak to her if it chooses. This creates a mystic conduit between the two of them that lasts for as long as she concentrates, so that the demon can affect her with its Powers as if it were touching her. If the demon does not wish to be disturbed, the character might anger it with this effect, and possibly suffer its wrath."
+    },
+    {
+     "n": "(Base 10: +4 Arc, +1 Conc)"
+    },
+    {
+     "c": "And the dragon gave him his power"
+    },
+    {
+     "n": "Incantation/Diablerie, Level 40 · R: Touch, D: Forsaken, T: Ind"
+    },
+    {
+     "p": "This maleficium allows the character to draw upon the powers of the Infernal to allow someone she is touching to receive the effects of a Minor Virtue, one with which she is familiar enough that she can describe what it does. This Infernal blessing can potentially last forever, so long as the target does not seek absolution, but only appropriate General or Supernatural Virtues may be given in this way, and then only if they do not somehow depend upon the character’s background. Virtues like Educated or Privileged Upbringing are not acceptable. Furthermore, if the Virtue is supernatural, it is an Infernal Power."
+    },
+    {
+     "n": "(Base 15, +1 Touch, +4 Forsaken)"
+    },
+    {
+     "c": "The cage of every unclean and hateful bird"
+    },
+    {
+     "n": "Incantation/Diablerie, Level 50 · R: Voice, D: Forsaken, T: Ind"
+    },
+    {
+     "p": "The character commands a supernatural creature within the sound of her voice to serve her completely and obey her every command, which it must do for as long as the effect lasts, assuming she overcomes its Magic Resistance. If it ever receives absolution, it is free from her control."
+    },
+    {
+     "n": "(Base 20, +2 Voice, +4 Forsaken)"
+    },
+    {
+     "caja": "",
+     "p": [
+      "When these guidelines refer to a supernatural creature, it means a specific entity with a Magical, Faerie, or Infernal Might score. Diablerie cannot affect the Divine."
+     ]
+    },
+    {
+     "h": "Diablerie Guidelines"
+    },
+    {
+     "tabla": {
+      "t": "Debauchery/Diablerie",
+      "cab": [
+       "Nivel",
+       "Efecto"
+      ],
+      "filas": [
+       [
+        "General",
+        "Dispel magic, infernal, or faerie effects of level less than (this effect level – 10)."
+       ],
+       [
+        "",
+        "Prevent a supernatural creature with Might less than (the level of the effect – 10) from crossing a clearly defined circle or affecting those on the other side of the boundary with its Powers, unless the caster explicitly allows the effect to pass."
+       ],
+       [
+        "",
+        "Protect a target against all supernatural creatures with Might of (the level of the effect – 10) and their Powers."
+       ],
+       [
+        "3",
+        "See through a supernatural creature’s eyes, so long as that creature is within range of the effect."
+       ],
+       [
+        "4",
+        "Make an object a temporary Arcane Connection to a person or thing within range of this effect, including a demon."
+       ],
+       [
+        "5",
+        "Perceive all creatures with Might within range of the effect."
+       ],
+       [
+        "10",
+        "Open a spiritual portal between the character and a supernatural being within range, allowing them to see and hear each other for the duration of the effect."
+       ],
+       [
+        "15",
+        "Release an Infernal being from imprisonment: a demon that has been banished or bound in some way is temporarily freed for the duration."
+       ],
+       [
+        "20",
+        "Create an Infernal aura at level 1. Each additional magnitude increases it by one, to a maximum of 5."
+       ],
+       [
+        "25",
+        "Create an Infernal regio at level 1. Each additional magnitude increases it by one, to a maximum of 5."
+       ]
+      ]
+     }
+    },
+    {
+     "tabla": {
+      "t": "Incantation/Diablerie",
+      "cab": [
+       "Nivel",
+       "Efecto"
+      ],
+      "filas": [
+       [
+        "General",
+        "Give a person, object, or area Magic Resistance equal to the level of the effect + 5, which does not add to other forms of resistance."
+       ],
+       [
+        "",
+        "Restore a demon’s Might Pool by the level of the effect + 10, as long as it penetrates its Magic Resistance."
+       ],
+       [
+        "3",
+        "Force an invisible supernatural creature to become visible."
+       ],
+       [
+        "4",
+        "Bind a supernatural creature to the terms of a contract."
+       ],
+       [
+        "5",
+        "Compel a supernatural creature within range to manifest in the character’s presence."
+       ],
+       [
+        "10",
+        "Compel a supernatural creature to answer a question."
+       ],
+       [
+        "15",
+        "Gain a False Power that duplicates the effects of a Minor Virtue."
+       ],
+       [
+        "",
+        "Compel a supernatural creature to do the caster’s bidding; he may give it one command, which it must follow exactly for the duration of the effect."
+       ],
+       [
+        "",
+        "Move raw vis from one object to another."
+       ],
+       [
+        "20",
+        "Dominate a supernatural creature; it must obey the caster’s every command for the duration of the effect."
+       ],
+       [
+        "",
+        "Permanently taint vis with the power of the Infernal, producing vis infesta."
+       ],
+       [
+        "25",
+        "Permanently taint vis with the power of the Infernal, producing vis sordida."
+       ],
+       [
+        "30",
+        "Permanently taint vis with the power of the Infernal, producing vis prava."
+       ],
+       [
+        "35",
+        "Gain a False Power that duplicates the effects of a Major Virtue."
+       ],
+       [
+        "",
+        "Gain a False Power that duplicates The Gift."
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "e-efusion",
+   "n": "Efusión",
+   "pags": "107-109",
+   "bloques": [
+    {
+     "h": "Effusion"
+    },
+    {
+     "p": "The Infernal realm is believed to have a strong connection to the physical world, so much so that many in Mythic Europe teach that earth is the Devil’s realm, with God presiding over the spirit and the afterlife. Perhaps the Infernal Power of Effusion has evolved from these dark associations. Or, perhaps Effusion is simply an extension of the powers of Hell, the tormenting heat and cold ice that tortures the damned. Regardless of its origins, this Power allows infernalists to affect the elements in an unnatural fashion. Debauchery gives control over unseen forces, the warmer elements of fire and air, while Incantation affects the cold forms of base matter, water, and earth."
+    },
+    {
+     "p": "Effusion cannot produce anything living; it targets base materials or insubstantial forces, but nothing else — though these forces and materials can themselves affect living things. In fact, Effusion cannot actually create anything; it can fan a fire or cause a target to become so hot that it spontaneously combusts, but it doesn’t create flames from nothing. It can summon an object to the infernalist’s hand, but this object must already exist in the world. Infernalists might use these Powers to create winds or gather clouds, but this is done simply by controlling the air that is all around them, and they cannot actually create air."
+    },
+    {
+     "p": "Failures involving Effusion usually involve losing control over the elements, causing them to behave chaotically, with unwanted effects that are detrimental to the caster or maliciously destructive to the infernalist’s belongings."
+    },
+    {
+     "c": "The stone prepared, his gift to grant With foulest craft he does enchant"
+    },
+    {
+     "n": "Incantation/Effusion, General · R: Touch, D: Year, T: Ind"
+    },
+    {
+     "p": "The character casts this spell upon an object or substance, essentially opening it for a form of Infernal enchantment. During this process, he casts a second maleficium, of less than or equal level to this effect, which is absorbed by the object and held for the duration of the effect. If the object is broken or consumed during that year, any maleficia that have been imbued into it are released as if they had been cast by the person who activated it."
+    },
+    {
+     "p": "This maleficium can be performed multiple times, allowing the character to enchant a target with several different “charges,” and each time he does this it refreshes the duration of the enchantment."
+    },
+    {
+     "n": "(Base effect: +1 Touch, +4 Year)"
+    },
+    {
+     "c": "Darkness has power over all things general / Weather and wind and all courses variable"
+    },
+    {
+     "n": "Debauchery/Effusion, Level 20 · R: Sight, D: Conc, T: Ind"
+    },
+    {
+     "p": "This effect gathers severe winds, powerful enough to lift a person through the air and carry him through the sky at high speed. The character must concentrate upon these winds in order to control them, and she cannot do this if they fly out of her sight. Most infernalists cast this effect on themselves, winging through the night to reach their evil gatherings, though it is said that they must not speak the name of Christ while aloft, or they will lose their support and immediately fall to the ground."
+    },
+    {
+     "n": "(Base 4: +3 Sight, +1 Conc)"
+    },
+    {
+     "c": "Roll, you clouds, and thunder cry And strike with flames from empty sky"
+    },
+    {
+     "n": "Debauchery/Effusion, Level 25"
+    },
+    {
+     "p": "The character summons a powerful thunderstorm from a clear sky, with gale-force winds and lightning strikes. It takes only a few minutes to gather while she concentrates. She has no control over the storm, though when she stops concentrating it begins to dissipate, and a few minutes later the weather displays no sign that there ever was a storm."
+    },
+    {
+     "n": "(Base 3: +3 Sight, +1 Conc, +2 Group)"
+    },
+    {
+     "c": "I conjure this, by foul decree In its same likeness unto me"
+    },
+    {
+     "n": "Incantation/Effusion, Level 25 · R: Arc, D: Mom, T: Ind"
+    },
+    {
+     "p": "The character stretches out his hand and summons to it any object he can see or to which he has an Arcane Connection. The item appears instantly in his grasp, so that if it is a weapon or tool, he can immediately put it to use."
+    },
+    {
+     "n": "(Base 5: +4 Arc)"
+    },
+    {
+     "caja": "",
+     "p": [
+      "Unnatural effects, such as phenomena summoned in a form outside their natural context, usually add two additional magnitudes to the level."
+     ]
+    },
+    {
+     "h": "Effusion Guidelines"
+    },
+    {
+     "tabla": {
+      "t": "Debauchery/Effusion",
+      "cab": [
+       "Nivel",
+       "Efecto"
+      ],
+      "filas": [
+       [
+        "General",
+        "Soften an object, giving it a penalty to Damage or Protection equal to the effect’s magnitude."
+       ],
+       [
+        "",
+        "Make flames hotter or smoke more corrosive, adding the level of this effect to its Damage rating."
+       ],
+       [
+        "1",
+        "Ignite something extremely flammable, like oil."
+       ],
+       [
+        "",
+        "Heat an object so that it is warm to the touch."
+       ],
+       [
+        "",
+        "Increase the severity of a natural phenomenon, turning rain clouds into a thunderstorm or mist into fog."
+       ],
+       [
+        "2",
+        "Control minor natural phenomena, such as mist, moonlight, a breeze, or a drizzle."
+       ],
+       [
+        "",
+        "Ignite something very flammable, like dry leaves."
+       ],
+       [
+        "",
+        "Heat an object to be hot to the touch."
+       ],
+       [
+        "3",
+        "Control normal natural phenomena, such as wind, rain, smoke, or fog."
+       ],
+       [
+        "",
+        "Ignite something flammable, like wood."
+       ],
+       [
+        "",
+        "Heat an object enough to boil water."
+       ],
+       [
+        "4",
+        "Control severe natural phenomena, such as thunder, gales, a monsoon, or open flames."
+       ],
+       [
+        "",
+        "Completely dry something wet."
+       ],
+       [
+        "",
+        "Heat an object enough to glow red-hot."
+       ],
+       [
+        "5",
+        "Control very severe natural phenomena, such as lightning, an explosion, a hurricane, or a tornado."
+       ],
+       [
+        "",
+        "Ignite something slightly flammable, like leather."
+       ],
+       [
+        "",
+        "Heat an object enough to melt steel."
+       ],
+       [
+        "",
+        "Ward a target against a single type of natural phenomena (fire, wind, rain, lightning)."
+       ],
+       [
+        "10",
+        "Ignite something barely flammable, like flesh."
+       ],
+       [
+        "15",
+        "Ward a target against all forms of natural phenomena (fire, wind, rain, lightning)."
+       ]
+      ]
+     }
+    },
+    {
+     "tabla": {
+      "t": "Incantation/Effusion",
+      "cab": [
+       "Nivel",
+       "Efecto"
+      ],
+      "filas": [
+       [
+        "General",
+        "Harden an object, giving it a bonus to Damage or Protection equal to the effect’s magnitude."
+       ],
+       [
+        "",
+        "Prepare an object to accept a maleficium of this effect’s level or lower; the infernalist casts the maleficium at the object, and it holds the effect in stasis for the duration, activating it when the object is destroyed."
+       ],
+       [
+        "",
+        "Move an object quickly in any direction the caster pleases, with enough force to cause damage equal to the effect’s level."
+       ],
+       [
+        "1",
+        "Decrease the severity of natural phenomena, causing rain to cease or winds to calm."
+       ],
+       [
+        "2",
+        "Chill an object to be cold to the touch."
+       ],
+       [
+        "",
+        "Control a substance in a natural fashion, or change it into something of similar shape and substance."
+       ],
+       [
+        "3",
+        "Chill an object enough to freeze water."
+       ],
+       [
+        "",
+        "Control a substance in a slightly unnatural fashion, or change it into something of a different but related shape and substance."
+       ],
+       [
+        "",
+        "Move an object slowly in one direction, as long as the surface can support its weight."
+       ],
+       [
+        "4",
+        "Chill an object enough to extinguish flames."
+       ],
+       [
+        "",
+        "Move an object slowly in any direction the caster pleases."
+       ],
+       [
+        "",
+        "Control a substance in a very unnatural fashion, or change it into something of a very different shape and substance."
+       ],
+       [
+        "5",
+        "Chill an object enough to burn flesh (frostbite)."
+       ],
+       [
+        "",
+        "Transport an object to the character’s touch."
+       ],
+       [
+        "",
+        "Ward a target against a single form of natural, non-living material (stone, wood, bone, metal, water)."
+       ],
+       [
+        "10",
+        "Control a substance in a very unnatural fashion."
+       ],
+       [
+        "",
+        "Transport an object instantly to a point up to five paces from the caster."
+       ],
+       [
+        "15",
+        "Move an object quickly any direction the caster pleases."
+       ],
+       [
+        "",
+        "Ward a target against all natural, non-living materials (stone, wood, bone, metal, water)."
+       ],
+       [
+        "",
+        "Transport an object instantly up to 50 paces."
+       ],
+       [
+        "20",
+        "Transport an object instantly up to 500 paces."
+       ],
+       [
+        "25",
+        "Transport an object instantly up to a league."
+       ],
+       [
+        "30",
+        "Transport an object instantly up to seven leagues."
+       ],
+       [
+        "35",
+        "Instantly transport an object to anywhere the caster has been before, or to which he has an Arcane Connection."
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "e-maldicion",
+   "n": "Maldición",
+   "pags": "109-110",
+   "bloques": [
+    {
+     "h": "Malediction"
+    },
+    {
+     "p": "The Devil is said to be an expert at cursing, and his followers might gain some of his expertise by association. Malediction includes general curses, such as those that cause ills to befall the target, and destructive curses that can lay waste to anything within range. The former are called through Incantation, while the latter are based in Debauchery."
+    },
+    {
+     "p": "Some maledictions are almost the opposite of Infernal blessings (described above under Diablerie). These Infernal curses usually have a Forsaken Duration, so that they remain active until the victim can somehow dispel them, usually through a Divine agency or another Infernal Power."
+    },
+    {
+     "p": "When a Malediction effect penalizes a character’s rolls, it manifests as an aura of bad luck and ill feeling around him. All sorts of superficial effects might accompany the maleficium: mirrors break, dogs howl, and flies and vermin appear when the victim passes. These cosmetic side effects may give him some idea of what is happening, and serve to make the effects less mechanical."
+    },
+    {
+     "p": "Malediction failures might damage the caster instead, or harm someone close to him."
+    },
+    {
+     "c": "As the vessels of a potter shall they be broken to shivers"
+    },
+    {
+     "n": "Debauchery/Malediction, Level 15 · R: Voice, D: Mom, T: Ind"
+    },
+    {
+     "p": "The caster concentrates his power upon a target, and causes it a Medium Wound, severe enough to cripple a limb until it is healed."
+    },
+    {
+     "n": "(Base 5, +2 Voice)"
+    },
+    {
+     "c": "The student must be forced to learn / and thus the worm begins to turn"
+    },
+    {
+     "n": "Incantation/Malediction, Level 20 · R: Touch, D: Sun, T: Ind"
+    },
+    {
+     "p": "For the duration of this effect, the target suffers a –1 penalty to all die rolls, and an additional botch die whenever a zero is rolled."
+    },
+    {
+     "n": "(Base effect: +1 Touch, +2 Sun)"
+    },
+    {
+     "c": "Therefore shall all her plagues come in one day"
+    },
+    {
+     "n": "Debauchery/Malediction, Level 30 · R: Voice, D: Cursed/Momentary, T: Ind"
+    },
+    {
+     "p": "The infernalist focuses her will upon a living person and warns him that he will die if he does a specific uncommon thing, such as “if you come within ten feet of me” or “if you eat a pear.” If the effect penetrates his Magic Resistance, he is affected by the malediction and if he should ever disobey her instruction he instantly falls over dead."
+    },
+    {
+     "p": "The infernalist may also cast the effect so that it targets another person within range, perhaps someone very close to the person she is cursing. There can be no doubt in the mind of any witnesses that she is casting an evil curse, and whether it comes to pass or not it clearly identifies her as a witch."
+    },
+    {
+     "n": "(Base 20: +2 Voice, +2 Cursed)"
+    },
+    {
+     "c": "By evening ash and morning dew I send your charms away from you"
+    },
+    {
+     "n": "Incantation/Malediction, Level 50 · R: Voice, D: Sun, T: Ind"
+    },
+    {
+     "p": "The infernalist utters a terrible curse at a victim, and causes him to lose the benefits of one of his Major Virtues for the duration. You can specify the type of Virtue (Hermetic, Supernatural, General) you wish for to affect, otherwise the storyguide chooses an appropriate Virtue. If it is a Supernatural Ability, it is as if the victim has no score in it. If it is another Virtue, it is simply as if the victim does not have it. This curse can even target The Gift, making it impossible for a magus to work magic, but only if he has no other Supernatural Virtues for the curse to affect."
+    },
+    {
+     "n": "(Base 30: +2 Voice, +2 Sun)"
+    },
+    {
+     "h": "Malediction Guidelines"
+    },
+    {
+     "tabla": {
+      "t": "Debauchery/Malediction",
+      "cab": [
+       "Nivel",
+       "Efecto"
+      ],
+      "filas": [
+       [
+        "3",
+        "Hamper targets without actually injuring them, making them walk badly or blurring their senses for the duration."
+       ],
+       [
+        "",
+        "Cause a target the loss of a Fatigue level."
+       ],
+       [
+        "4",
+        "Inflict a Light Wound, also causing great pain."
+       ],
+       [
+        "",
+        "Destroy a single non-living target."
+       ],
+       [
+        "5",
+        "Inflict a Medium Wound, also crippling a limb."
+       ],
+       [
+        "",
+        "Destroy a living but inanimate target, like a plant."
+       ],
+       [
+        "10",
+        "Inflict a Heavy Wound, also destroying a major sense such as sight or hearing."
+       ],
+       [
+        "",
+        "Give a person or animal a major disease."
+       ],
+       [
+        "15",
+        "Inflict an Incapacitating Wound, also causing grievous harm to a body and a Decrepitude Point."
+       ],
+       [
+        "20",
+        "Strike a person or animal dead."
+       ]
+      ]
+     }
+    },
+    {
+     "tabla": {
+      "t": "Incantation/Malediction",
+      "cab": [
+       "Nivel",
+       "Efecto"
+      ],
+      "filas": [
+       [
+        "General",
+        "Give a target a penalty on all die rolls equal to the magnitude of the effect, as well as that many additional botch dice any time the target rolls a 0."
+       ],
+       [
+        "",
+        "Give a target a penalty equal to twice the magnitude of the effect to all rolls of a specific type (an Ability, Aging rolls, Recovery rolls, Personality Traits, etc.), and the same number of additional botch dice whenever the target gets a 0 on that type of roll."
+       ],
+       [
+        "",
+        "Curse an object so that when used, it gives the wielder a penalty to rolls and a number of additional botch dice equal to the magnitude of the effect, –3 maximum."
+       ],
+       [
+        "5",
+        "Decrease one of a target’s Characteristics by 1, to no less than 0. Each additional step of decrease is an additional magnitude, and the maximum penalty may be similarly decreased, but to no less than –6."
+       ],
+       [
+        "10",
+        "Suppress the effects of a Minor Virtue."
+       ],
+       [
+        "15",
+        "Give a target the effects of a Minor Flaw."
+       ],
+       [
+        "30",
+        "Suppress the effects of a Major Virtue."
+       ],
+       [
+        "35",
+        "Give a target the effects of a Major Flaw."
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "e-fantasma",
+   "n": "Fantasma",
+   "pags": "110-111",
+   "bloques": [
+    {
+     "h": "Phantasm"
+    },
+    {
+     "p": "While infernalists cannot create anything real with their Powers, they can create illusions of things that seem so real that it is almost impossible to distinguish them from the truth. Through Debauchery, they can conjure these illusions or change solid things into phantasms, while Incantation allows them to control how they perceive their surroundings, even allowing them to make likely predictions about the future based on Infernal knowledge of the present."
+    },
+    {
+     "p": "Phantasms are easily undone by the Divine and expressions of God’s power. If a phantasm is somehow affected by the Divine, it is immediately dispelled, and phantasms cannot affect Divine things when they are cast. Phantasms cannot survive in the Dominion."
+    },
+    {
+     "p": "In addition, an infernalist’s phantasms are always vulnerable to an additional type of material, chosen when the Phantasm Ability is first learned. See the examples of the sorts of weaknesses demons have (Chapter 4: The Infernal Legions); these are the sorts of flaws to which an infernalist’s phantasms are susceptible. Should a phantasm with this weakness ever come into contact with that material, it is immediately dispelled."
+    },
+    {
+     "p": "Failure might produce the wrong sort of target, or somehow injure the caster. Perhaps the phantasm seems to have a mind of its own, or even behaves aggressively."
+    },
+    {
+     "c": "For they are the spirits of devils, working miracles"
+    },
+    {
+     "n": "Incantation/Phantasm, Level 10 · R: Per, D: Conc, T: Ind"
+    },
+    {
+     "p": "The character can see through Infernal deception for the duration, seeing evil creatures as they truly are in much the same way that characters with Second Sight can see through magical and faerie illusions. This does not protect him from phantasms, though he can recognize them as such. When this effect is cast, note its Penetration, as demons and other creatures with a false appearance may be able to resist it."
+    },
+    {
+     "n": "(Base 5, +1 Conc)"
+    },
+    {
+     "c": "Summon shapes of lustful need And swiftly form a ghostly steed"
+    },
+    {
+     "n": "Debauchery/Phantasm, Level 20 · R: Touch, D: Sun, T: Ind"
+    },
+    {
+     "p": "This simple maleficium conjures a phantasmal horse, complete with tack and harness if you wish, which lasts until sunrise or sunset. It can carry the character’s weight and run as quickly as a real horse, though it cannot enter the Dominion, and is similarly limited in another way, depending upon the infernalist’s weakness. For example, perhaps it cannot cross running water, or cannot touch an innocent."
+    },
+    {
+     "n": "(Base 5: +1 Touch, +2 Sun)"
+    },
+    {
+     "c": "I saw three unclean spirits, like frogs, out of the mouth of the dragon"
+    },
+    {
+     "n": "Incantation/Phantasm, Level 20 · R: Per, D: Mom, T: Ind"
+    },
+    {
+     "p": "The character sits in a meditative state and concentrates his thoughts upon the demonic spirits that watch over the different hours. He should have a question in mind that applies to events of the last or next day (such as “How did this sword get bloodied?” or “What does the weather bode for tomorrow?”). He then receives a vision that cryptically answers the question through dark imagery and malice, in which he might be abused or mocked by spirits that delight in seeing him suffer for the knowledge he seeks."
+    },
+    {
+     "p": "These demons cannot actually see the future, but they do perceive most of what goes on in the world, and can often make very shrewd guesses about events that have not yet happened. If they cannot answer a question, they probably fabricate something and take great pleasure in watching the character try to make sense of their deceit. Thus, very specific questions tend to produce more accurate results than vague ones."
+    },
+    {
+     "n": "(Base 20)"
+    },
+    {
+     "c": "To stir the spirit, heart and fear A shadow phantom hunts in here"
+    },
+    {
+     "n": "Debauchery/Incantation, Level 40 · R: Arc, D: Conc, T: Ind"
+    },
+    {
+     "p": "The infernalist sends a phantasmal creature into the thoughts of a person to whom she has an Arcane Connection. The creature is usually a wild beast or a hobgoblin. The phantasm can behave as she directs, distracting the target’s concentration by making imaginary sounds and so on. The target can see and hear the phantasm inside his mind, or feel it poking his side or sitting on him, and he can interact with it directly by focusing his thoughts upon it. Infernalists often use this effect to send the semblance of a demon into a sleeping person’s dreams."
+    },
+    {
+     "p": "The phantasm is a being of nightmare and imagination, but it has its own identity outside of the person and can leave his mind, though it has no substance. It can take the person with it if he chooses to go, leaving his body behind and traveling with the phantasm in spirit form, usually riding on its back. In this ghostly state, the target can see and hear what goes on around him in the physical world, but cannot interact with it in any way. When the effect ends, he returns immediately to his body, waking as if from a nightmare."
+    },
+    {
+     "n": "(Base 5: +4 Arc, +1 Sun, +2 unusual effect)"
+    },
+    {
+     "caja": "",
+     "p": [
+      "Particularly intricate phantasms, such as those that mimic a recognizable subject, or those with complex sensory components such as clear words or moving parts, add an additional magnitude to the effect. To produce a phantasm that can move or act under the character’s mental direction adds two magnitudes.",
+      "Changing an animate target (something that can move under its own power) into an inanimate object is also more difficult, and requires two additional magnitudes. Over time, however, the target begins to regain its mobility unless the infernalist regularly concentrates on the effect. For example, a person may be changed into a stone, but if ignored for a few days that stone may begin to move and resemble a person, as its essential nature begins to reassert itself over the phantasm.",
+      "The final form of a target changed into a phantasm usually has recognizable properties in common with its true shape. For example, a person transformed into an animal might be extremely expressive and possibly retain other human qualities such as the ability to speak or walk upright. Size modifiers also apply to the effect level if there is a significant difference between the original shape and the new shape."
+     ]
+    },
+    {
+     "h": "Phantasm Guidelines"
+    },
+    {
+     "tabla": {
+      "t": "Debauchery/Phantasm",
+      "cab": [
+       "Nivel",
+       "Efecto"
+      ],
+      "filas": [
+       [
+        "General",
+        "Create a dangerous phantasm, like fire or poison, that does +(base level of the spell) Damage upon contact."
+       ],
+       [
+        "2",
+        "Change a target to give it a minor ability, such as claws or cat’s eyes."
+       ],
+       [
+        "",
+        "Mask the target’s scent or taste."
+       ],
+       [
+        "3",
+        "Change a target to give it a major ability, such as wings or an additional limb."
+       ],
+       [
+        "",
+        "Hide all sounds made by the target."
+       ],
+       [
+        "4",
+        "Change a target to give it a supernatural ability, such as flaming breath or a poisonous touch."
+       ],
+       [
+        "",
+        "Make a target completely invisible."
+       ],
+       [
+        "5",
+        "Create a phantasm, or change a target into a phantasm."
+       ],
+       [
+        "",
+        "Make a target completely undetectable."
+       ],
+       [
+        "10",
+        "Create a phantasm with Infernal Might 5, or change a target into a phantasm with Infernal Might 5. Each 5 points of additional Might increases the effect magnitude by one."
+       ],
+       [
+        "",
+        "Separate a target’s spirit from his body, as if he were in a waking dream."
+       ]
+      ]
+     }
+    },
+    {
+     "tabla": {
+      "t": "Incantation/Phantasm",
+      "cab": [
+       "Nivel",
+       "Efecto"
+      ],
+      "filas": [
+       [
+        "2",
+        "Smell or taste at a distance."
+       ],
+       [
+        "3",
+        "Become able to perceive spirits."
+       ],
+       [
+        "",
+        "Hear sounds at a distance."
+       ],
+       [
+        "4",
+        "See at a distance."
+       ],
+       [
+        "5",
+        "See through Infernal illusions."
+       ],
+       [
+        "20",
+        "Gain an ominous vision of an event that happened within a day in the past, or that is likely to happen within a day in the future."
+       ],
+       [
+        "25",
+        "Gain an ominous vision of an event that happened within a week in the past, or that is likely to happen within a week in the future."
+       ],
+       [
+        "30",
+        "Gain an ominous vision of an event that happened within a month in the past, or that is likely to happen within a month in the future."
+       ],
+       [
+        "35",
+        "Gain an ominous vision of an event that happened within the infernalist’s own lifetime, or that is likely to happen within his remaining lifetime."
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "e-psicomaquia",
+   "n": "Psicomaquia",
+   "pags": "111-112",
+   "bloques": [
+    {
+     "h": "Psychomachia"
+    },
+    {
+     "p": "Psychomachia is the Infernal Power over the mind and emotions, allowing the caster to influence and even control people and other living things. Incantation allows the caster to read and control hearts and minds directly, and with Debauchery the caster can change the target’s personality: not simply making him sin, but making him want to sin."
+    },
+    {
+     "p": "Failure usually leaves the caster muddled, or inflames his own passions rather than those of others. It might also aggravate the target, or otherwise affect it in a way other than how he intended."
+    },
+    {
+     "c": "Babylon the great is fallen, and is become the habitation of devils"
+    },
+    {
+     "n": "Debauchery/Psychomachia, Level 15 · R: Touch, D: Sun, T: Ind"
+    },
+    {
+     "p": "The caster tarnishes an Infernal aura with a trait of your choice at +3."
+    },
+    {
+     "n": "(Base effect: +1 Touch, +2 Sun)"
+    },
+    {
+     "c": "And the men had repented not of their deeds"
+    },
+    {
+     "n": "Incantation/Psychomachia, Level 10 · R: Eye, D: Conc, T: Ind"
+    },
+    {
+     "p": "The caster can recognize whether a person is more evil or good by sensing his most powerful emotion. He looks him in the eye as he casts the maleficium, and becomes aware of his dominant Personality Trait, or another emotion by which he is currently influenced."
+    },
+    {
+     "n": "(Base 4, +1 Eye, +1 Conc)"
+    },
+    {
+     "c": "They shall make the whore desolate and naked, and shall eat her flesh"
+    },
+    {
+     "n": "Debauchery/Psychomachia, Level 45 · R: Voice, D: Sun, T: Group"
+    },
+    {
+     "p": "Everyone in a group of people is seized with a powerful emotion, specified as part of the spell, which is usually sinful in nature. They each gain an appropriate Personality Trait at +3 for the duration of the effect. Until it wears off, these people become much more receptive to sins associated with the trait, and may in fact behave completely out of character in pursuit of their desires."
+    },
+    {
+     "n": "(Base 15: +2 Voice, +2 Sun, +2 Sin)"
+    },
+    {
+     "c": "I will make them of the synagogue of Satan; I will make them worship before thy feet"
+    },
+    {
+     "n": "Incantation/Psychomachia, Level 50 · R: Voice, D: Sun, T: Group"
+    },
+    {
+     "p": "The caster speaks a simple command to a group of people, which they must obey for the duration of the effect. Examples: “Attack anyone who comes through here,” “Journey to the covenant of Semita Errabunda and capture the woman Isabelle who lives there,” or “Bow down and worship this idol until the legate arrives.”"
+    },
+    {
+     "n": "(Base 20: +2 Voice, +2 Sun, +2 Group)"
+    },
+    {
+     "h": "Psychomachia Guidelines"
+    },
+    {
+     "tabla": {
+      "t": "Debauchery/Psychomachia",
+      "cab": [
+       "Nivel",
+       "Efecto"
+      ],
+      "filas": [
+       [
+        "General",
+        "Tarnish an Infernal aura with a value equal to (the magnitude of the effect + 3), +6 maximum."
+       ],
+       [
+        "2",
+        "Make a minor change to a target’s emotions (transforming sadness to despair, for example)."
+       ],
+       [
+        "3",
+        "Make a major change to a target’s emotions (transforming resolve into paranoia, for example)."
+       ],
+       [
+        "4",
+        "Increase or decrease a character’s Personality Trait by one step, to a maximum of +3 or –3."
+       ],
+       [
+        "",
+        "Completely change a target’s emotions (transforming anger into euphoria, for example)."
+       ],
+       [
+        "5",
+        "Increase or decrease a character’s Personality Trait by one step, to a maximum of +4 or –4."
+       ],
+       [
+        "",
+        "Give a target a temporary Personality Trait at +1."
+       ],
+       [
+        "",
+        "Give a target a Warping Point."
+       ],
+       [
+        "10",
+        "Increase or decrease a character’s Personality Trait by one step, to a maximum of +5 or –5."
+       ],
+       [
+        "",
+        "Give a target a temporary Personality Trait at +2."
+       ],
+       [
+        "",
+        "Give a target 2 Warping Points, possibly triggering Vituperation or Twilight."
+       ],
+       [
+        "",
+        "Drive a target insane for the duration of the effect."
+       ],
+       [
+        "15",
+        "Increase or decrease a character’s Personality Trait by one step, to a maximum of +6 or –6."
+       ],
+       [
+        "",
+        "Give a target a temporary Personality Trait at +3."
+       ],
+       [
+        "",
+        "Cause a target to gain a Confidence Point, so long as he has fewer than his (Confidence Score x 5)."
+       ],
+       [
+        "",
+        "Give a target 3 Warping Points."
+       ],
+       [
+        "20",
+        "Give a target 4 Warping Points."
+       ],
+       [
+        "25",
+        "Give a target 5 Warping Points."
+       ]
+      ]
+     }
+    },
+    {
+     "tabla": {
+      "t": "Incantation/Psychomachia",
+      "cab": [
+       "Nivel",
+       "Efecto"
+      ],
+      "filas": [
+       [
+        "2",
+        "Sense whether a supernatural effect is Divine or Infernal, but without distinguishing between them."
+       ],
+       [
+        "3",
+        "Form words in a target’s mind."
+       ],
+       [
+        "",
+        "Sense if an aura is tarnished, and identify it."
+       ],
+       [
+        "4",
+        "Put a thought or desire into a target’s mind."
+       ],
+       [
+        "",
+        "Sense a powerful emotion."
+       ],
+       [
+        "5",
+        "Compel a target to act on his immediate desires."
+       ],
+       [
+        "",
+        "Twist the target’s senses, making them perceive only what the caster directs."
+       ],
+       [
+        "10",
+        "Imbue all of a target’s responses with a particular desire."
+       ],
+       [
+        "",
+        "Compel a target to lie as the caster commands, and to believe it has told the truth."
+       ],
+       [
+        "15",
+        "Control a target’s behavior as long as it is within range."
+       ],
+       [
+        "20",
+        "Give a target a simple command, which it obeys to the best of its ability."
+       ],
+       [
+        "25",
+        "Give a target a complex command, which it obeys to the best of its ability."
+       ],
+       [
+        "30",
+        "Completely control a target’s mind and emotions."
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "e-diabolista",
+   "n": "Compañero mítico: el diabolista",
+   "pags": "112-113",
+   "bloques": [
+    {
+     "h": "Mythic Companion: The Diabolist"
+    },
+    {
+     "p": "Everyone has heard the stories of the man who prays and prays to God for aid, but receives no miracle, and finally in desperation turns to the Devil, who appears before his eyes and promises him his heart’s desire in exchange for his immortal soul. In Mythic Europe this sort of arrangement is quite well known among students of the occult, and many think that such a deal can be struck anywhere, by anyone, for demons are eager to teach the maleficia to those willing to damn themselves in exchange for power. Such is the might of the Infernal realm, that it can make even a lowly peasant into a mythic figure, the rival of magi and the saints."
+    },
+    {
+     "p": "To become a diabolist, a character must only participate in a short ceremony with a demon: he must declare his belief in Satan, formally renounce God, and seal the relationship with an oath. This aligns the character with the power of the Infernal, and essentially transforms him into a Mythic Companion. Over time, he will gain Infernal blessings from the forces of Hell in exchange for his service, and this demonic aid is usually represented by gaining Virtues and losing Flaws. This process can happen through play, but it is also possible to do it during character creation, by taking twice as many points of Virtues as Flaws, as all Mythic Companions do."
+    },
+    {
+     "p": "Required Virtues: A diabolist must take the following Virtue:"
+    },
+    {
+     "l": [
+      "Diabolist (Free, Special Virtue)"
+     ]
+    },
+    {
+     "p": "He must also take one of the following Virtues, which he receives at no cost:"
+    },
+    {
+     "l": [
+      "Arcane Lore (Minor, General)",
+      "Student of (Infernal) (Minor, General)",
+      "Wise One (Minor, Social Status)"
+     ]
+    },
+    {
+     "p": "If the character has taken the Major Supernatural Virtue Demon Blood or the Major Story Flaw Diabolic Past, he may substitute another Minor Virtue in place of this one."
+    },
+    {
+     "p": "This leaves him with ten points of Flaws to spend, which balance out as many as 20 more points of Virtues. Half of these Virtues should be spent on Supernatural Virtues that are granted by the Infernal, as this is how the character gains his Mythic Companion status. These are usually the Methods and Powers associated with the maleficia, or Virtues like Infernal Blessing that come from close association with an infernalist tradition."
+    },
+    {
+     "n": "[Ficha en el Bestiario (reino infernal): Richard de Glastonbury, diabolista, p. 113]"
+    },
+    {
+     "p": "Richard was left on Glastonbury Abbey’s doorstep by someone with remarkably poor judgment. He was raised by diabolist monks, and his exceptional ability to communicate soon came to their notice. He was always questioning the faith, and asking for explanations. The explanations he got were not as the Church would have had them, however. Slowly he was led away from the truth, and allowed to entangle himself in theological nets of his own devising. At length, when his thinking was such as to make it seem permissible, he was introduced to the maleficia. As he believed that there was nothing wrong with controlling the servants of the power of the universe, and that the gifts they brought him were pure, he quickly became a diabolist himself. The sins that he commits are most often sins of blasphemy and idolatry, as he has convinced himself that these are not sins at all."
+    },
+    {
+     "p": "Richard thinks that it is his duty to seek out the truth behind all the mysteries of Heaven and earth, and to bring enlightenment to all those who lack it. He has a great deal of intellectual pride, and is extremely reluctant to consider the possibility that he might be wrong about anything. He is a master of reinterpreting things that he said in the past to be consistent with what now appears to be the case. Richard will talk to anyone, but is quickly dismissive of those he considers stupid. If drawn into conversation on the subject of his theology, he is enthusiastic, and rather less cautious than he should be. This is particularly true if his interlocutor seems to agree with his opinions."
+    },
+    {
+     "p": "All of Richard’s Infernal Blessings are Infernal Powers, which include the following Minor Virtues: Affinity with Artes Liberales, Affinity with Teaching, Affinity with Theology, Great Communication, Great Intelligence (x2), Improved Characteristics (x6), Puissant Artes Liberales, Puissant Teaching, and Puissant Theology. He has been designed with more Story Flaws than are usually allowed, to represent the unique qualities of his upbringing at Glastonbury Abbey, and two additional Minor Flaws, which he has gained through Infernal Warping (Delusion and Corrupted Abilities)."
+    }
+   ]
+  },
+  {
+   "id": "e-goetia",
+   "n": "Ars Goetia: las artes goéticas",
+   "pags": "114",
+   "bloques": [
+    {
+     "h": "Chapter Eleven: Ars Goetia"
+    },
+    {
+     "caja": "",
+     "p": [
+      "When thou art come into the land which the LORD thy God giveth thee, thou shalt not learn to do after the abominations of those nations.",
+      "There shall not be found among you [any one] that maketh his son or his daughter to pass through the fire, [or] that useth divination, [or] an observer of times, or an enchanter, or a witch, Or a charmer, or a consulter with familiar spirits, or a wizard, or a necromancer.",
+      "— Deuteronomy 18:9–11"
+     ]
+    },
+    {
+     "p": "The Ars Goetia (literally, “the howling art”) supposedly originated in the ancient world, and many believe it is derived from the secret arts practiced by Solomon and the Witch of Endor in the Bible. Those who learn the Goetic Arts are usually referred to as sorcerers, a word that has very negative connotations throughout Mythic Europe. For this reason, goetic practitioners might refer to themselves as “summoners” or “thaumaturgists,” terms that are marginally less stigmatized, but this prejudice is difficult to overcome since their Powers tend to be associated with dark spirits of the night and strange, occult forces."
+    },
+    {
+     "c": "The Goetic Arts"
+    },
+    {
+     "p": "The Goetic Arts use a study and spellcasting mechanic similar to the Hermetic magic system, though they are actually Supernatural Powers. There are four Arts that make up the Ars Goetia: Summoning, Ablating, Binding, and Commanding. These may be learned like Supernatural Abilities, though they are opened at 0 instead of 1, and increase as Arts, usually through studying books or learning from a master."
+    },
+    {
+     "p": "Sorcerers also use Penetration with these Arts, and calculate Penetration much like Hermetic magi or other infernalists. That is, they multiply their Penetration score by a modifier that increases depending upon their sympathetic connection to the target. Like other infernalists, a character using the Goetic Arts may incorporate a sacrifice into his ritual to boost the strength of the effect."
+    }
+   ]
+  },
+  {
+   "id": "e-invocar",
+   "n": "Invocar (Summoning)",
+   "pags": "114-115",
+   "bloques": [
+    {
+     "h": "Summoning"
+    },
+    {
+     "p": "Summoning is the Art of drawing a spirit into the infernalist’s presence, transporting it to him so that he may bargain with it or further target it with his Powers. The sorcerer may summon any incorporeal creature with Might using this Art, and may also affect incorporeal beings who have temporarily taken a physical form through some variation of possession, though he does not summon the body when he does so. The exception to this is demons, which have corporeal bodies made of pure spirit, and so can be summoned with this Art."
+    },
+    {
+     "p": "To begin, the character must draw a circle upon the ground. Many sorcerers light candles along the sides of their circles, to make it easier to see if the border is unbroken. Other special preparations, such as incense, ritual chanting, or drawing additional shapes inside the circle (a five-pointed star is common), or words around the perimeter, may help him focus his mind on the effect, reducing the difficulty of maintaining his concentration once he has summoned the spirit. This is usually a bonus of +1 to +3 to his Stamina + Concentration rolls, with the higher bonuses requiring more time and specialized materials."
+    },
+    {
+     "p": "To summon a specific spirit, the sorcerer must have an Arcane Connection to it (for demons, this almost always means that he has memorized its True Name). The Summoning Total is based on his Presence and his score in the Summoning Art, and also incorporates his knowledge of the spirit’s supernatural realm. The Penetration Total is also incorporated into this formula, including the increased Penetration Modifier for having an Arcane Connection."
+    },
+    {
+     "f": "Summoning Total: stress die + Presence + Summoning + (Realm) Lore + aura + (Penetration x Penetration Modifier)"
+    },
+    {
+     "p": "If the sorcerer is summoning a demon, add his (Hierarchy Score x 5) to the Summoning Total, and the storyguide adds the demon’s (Hierarchy Score x 5) to the Target Level."
+    },
+    {
+     "f": "Demon Summoning: Summoning Total + (sorcerer’s Hierarchy Score x 5) vs. Target Level + (demon’s Hierarchy Score x 5)"
+    },
+    {
+     "p": "The character can instead summon a non-specific spirit from the surrounding area, by throwing his sorcery like a net into the ocean and pulling in whatever he catches. This is called scouring. He draws upon his knowledge of the area to call a spirit to him, with very little control over what sort of spirit responds. He usually attracts a spirit affiliated with the same realm as his Summoning Power, with Might approximately equal to half his Summoning Total, though he is more likely to summon a spirit that is nearby than one that is farther away. If used in a supernatural aura, he probably summons a spirit associated with that aura’s realm."
+    },
+    {
+     "p": "Scouring the Dominion or areas with no supernatural aura has a tendency to turn up demons with disturbing frequency, as low-ranking ones are fairly common in these places. They may not necessarily appear as demons, for many of them can hide their true form. Thus, it is usually unwise to scour an area without some idea of what sort of creature will be summoned."
+    },
+    {
+     "f": "Scouring Total: stress die + Presence + Summoning + (Area) Lore + aura + Penetration"
+    },
+    {
+     "p": "The amount of time it takes to make contact with a spirit varies depending upon the distance between it and the sorcerer; if it is in the same general region (the same forest, city, or battlefield, for example) it only takes a few minutes, but it can take hours to reach a spirit that is more than a day’s travel away, and several days or even weeks to contact a spirit in another country. During this time, the sorcerer must maintain his concentration or the summoning fails, and the effort always costs him a Fatigue level."
+    },
+    {
+     "p": "When you have determined the final total, the storyguide should compare it to the spirit’s Might score. If the sorcerer’s total is at least double the Might, the spirit is summoned and appears within the circle where the caster can see it. It can hear him, and he can hear it when it speaks. It must remain there until he dismisses it, sending it back to whence it came and ending the summoning, or until the next midday or midnight, whichever comes first."
+    },
+    {
+     "p": "If the Summoning or Scouring Total is not double the spirit’s Might, but is at least equal to the spirit’s Might, the spirit is summoned, but the sorcerer must maintain concentration on the effect or the spirit is free to remain or depart whenever it likes. It is only perceptible for as long as he concentrates, so that if he breaks his concentration it may become invisible and continue to lurk nearby while seeming to depart."
+    },
+    {
+     "p": "While the spirit remains in the circle, it cannot affect the sorcerer or anything else outside the perimeter with its Powers. Often an angry spirit waits invisibly within a hastily drawn ring until it erodes or collects enough dust to break the line, and then exacts its revenge upon the sorcerer or anyone else nearby upon being freed. The sorcerer can also lower his ward briefly by concentrating, in order to allow an effect through, much in the same way that a magus can allow an effect to pass his Parma Magica."
+    },
+    {
+     "p": "A botch on the Summoning roll might summon a different spirit than the one he intended, or summon a demon pretending to be his target. It could also mean that the circle or summoning ritual is flawed, so that while the spirit is summoned, there is nothing preventing it from attacking. Or, the summoning might simply cause the sorcerer to gain Warping Points and perhaps force a check for Vituperation."
+    },
+    {
+     "f": "Summoning or Scouring Target Level: spirit’s Might x 2"
+    },
+    {
+     "p": "Once he has summoned a spirit, the sorcerer has many interesting options concerning what to do with it. The most common activity is to bargain with it. He offers it something it wants in exchange for its assistance, and it decides whether or not to help him. It is best to roleplay this process, but if a mechanic is needed, a contested Communication + Bargain roll is appropriate, modified by any appropriate Reputations. Spirits may be highly offended if they are disturbed to no worthwhile purpose, so it is wise for a sorcerer to prepare something worthwhile in trade before beginning a summoning."
+    },
+    {
+     "p": "A sorcerer may also use this opportunity to affect the spirit with his other Powers, such as Ablating, Binding, or Commanding, each of which is described below. These Arts are more effective on a spirit that is held in a summoning circle, and if the spirit is free it will probably depart rather than submit to the effect, unless it has agreed to it as part of a bargain or trade."
+    },
+    {
+     "p": "Note that if the Summoning or Scouring Total was not at least double the Target Level, then interacting with the spirit in any way, even simply talking with it, requires a Stamina + Concentration roll to maintain the circle (see the Concentration Table, ArM5 page 82). As stated above, there are trappings the sorcerer can integrate into the effect that make it easier for him to maintain concentration, but it is better not to have to roll, as there is always the chance of a botch."
+    },
+    {
+     "caja": "Summoning and Other Realms",
+     "p": [
+      "The Art of Summoning is not necessarily an Infernal Power (though Ablating, Binding, and Commanding are); like other Supernatural Powers it is often associated with Magic or Faerie, and uses one of those columns on the aura interaction chart. However, because of its sinister associations with spirits and the underworld, Summoning is always tainted — Divine Powers of investigation perceive its use as unholy, even if it is part of another realm. Yet it is still very appropriate for characters who practice necromancy, summon nature spirits, or study the magical mysteries of theurgy and synthemata (see The Mysteries Revised Edition). Future Ars Magica supplements may include other forms of Summoning that are not unholy by association (such as those that call faeries or animals), with related summoning Arts that characters can use to bind them to service."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e-ablacion",
+   "n": "Ablación (Ablating)",
+   "pags": "115-117",
+   "bloques": [
+    {
+     "h": "Ablating"
+    },
+    {
+     "p": "Ablating is the process of tearing at the spirit, grasping at it, and stealing away some of its essence, making the sorcerer stronger and leaving the spirit significantly weaker. This is always an Infernal Power, and it always aggravates the spirit, because it permanently reduces its Might Score, and any time the character uses it he almost certainly gains an enemy for life (and perhaps beyond). Spirits never agree to this sort of effect as part of a bargain."
+    },
+    {
+     "p": "During the ablation, the sorcerer must endure powerful forces as they are drawn into his body, and knowledge of the spirit’s supernatural realm improves his ability to adapt to them. If you botch the stress roll, the character will almost certainly suffer Vituperation."
+    },
+    {
+     "f": "Ablation Total: stress die + Stamina + Ablating + (Realm) Lore + aura + (Penetration x Penetration Multiplier)"
+    },
+    {
+     "p": "To achieve results, the Ablation Total must exceed the spirit’s Might Score if it is held within a summoning circle, or exceed double its Might Score if not. If ablating a demon, you may add the character’s (Hierarchy Score x 5) to the Ablation Total, and the storyguide should also add the demon’s (Hierarchy Score x 5) to the Target Level."
+    },
+    {
+     "f": "Ablation Target Level: spirit’s Might, or spirit’s Might x 2"
+    },
+    {
+     "p": "Note the amount by which the Ablation Total exceeds the Target Level. The storyguide subtracts this amount from the spirit’s Might Score, permanently weakening it, and the character receives a number of Ablation Points equal to this number divided by five, rounded down. If this total is greater than the spirit’s Might Score, use the Might Score instead."
+    },
+    {
+     "f": "Ablation Points: (Ablation Total – Ablation Target Level) / 5, or spirit’s Might / 5"
+    },
+    {
+     "p": "These Ablation Points may be spent on one of the effects that follow, which represent the different ways the sorcerer can channel the spirit’s power and so harness the Might he has drawn from it. Unless stated otherwise, all of these effects are permanent."
+    },
+    {
+     "l": [
+      "Confidence: The sorcerer gains this many Confidence Points, though no more than his (Confidence Score x 5). You can also spend these Ablation Points on his Confidence Score like experience points, increasing it as if it were an Ability.",
+      "Capability: You may spend Ablation Points on appropriate Characteristics, just like the points received during character creation or from the Good Characteristics Virtue. These cannot raise his scores above the spirit’s scores.",
+      "Health: The sorcerer can instantly heal his injuries: 5 points heals a Heavy Wound, 3 points heals a Medium Wound, and 1 point heals a Light Wound. One point can also immediately restore a long-term Fatigue level.",
+      "Immortality: Add this amount as a Longevity bonus to the sorcerer’s Aging rolls (though not those associated with Vituperation). This bonus is not cumulative, and lasts only until he suffers an aging crisis.",
+      "Insight: The sorcerer receives some of the spirit’s thoughts and memories, giving insight into its plans, background, and intentions. The more Might drawn from it, the more the character knows.",
+      "Knowledge: The sorcerer gains five times as many experience points in an appropriate Art or Ability, though this cannot exceed the spirit’s own scores. This supersedes any other study the character may be engaged in during the season, as the new knowledge distracts him from other projects.",
+      "Might: The sorcerer gains this many points of Infernal Might (even if the spirit is actually associated with another realm), though this amount cannot exceed the spirit’s former Might Score or your (Confidence Score x 5). Some characters cannot do this; see Chapter 9: Infernal Characters, Characters with Might Scores for restrictions on which sorts of characters can have Infernal Might.",
+      "Power: The sorcerer gains a Power possessed by the spirit or appropriate to the spirit’s nature. If the sorcerer has Infernal Might, he may activate the Power with it. If he does not have Infernal Might, it manifests as an appropriate Virtue or Flaw instead.",
+      "Vis: The sorcerer extracts this many pawns of vis from the spirit, of an Art appropriate to its nature. This vis is always Infernal, usually vis sordida or vis prava (see Chapter 1: The Infernal Realm, Infernal Vis)."
+     ]
+    },
+    {
+     "p": "The character also increases an appropriate Infernal Reputation by this number of experience points, and gains a Warping Point for experiencing a powerful supernatural effect."
+    },
+    {
+     "p": "After the ablation, if the spirit has not been destroyed, it is immediately returned to the place from which it was originally summoned. If it knows who the sorcerer is or where to find him, he can expect that its revenge will soon follow."
+    },
+    {
+     "p": "This is a very fast way to gain status in Hell, as infamy is just as good as respect among demons. Many characters find the benefits of ablation are powerful enough to tempt them to cross the line separating “kill the demons” from “take their stuff.”"
+    },
+    {
+     "caja": "Bargaining with Demons",
+     "p": [
+      "Knowingly dealing with demons is a very dangerous proposition, for without supernatural safeguards that force compliance they are under no obligation to follow through on their promises and in fact are very likely to betray the sorcerer. The payment they expect in exchange for their services is usually blatantly sinful, consisting of sickening requests like desecrating a church or slaying an innocent. If that weren’t enough, demons often turn the tables and threaten the sorcerer instead, proposing bargains such as “Burn down the village, or I’ll convince everyone in the region that you raped your sisters — even if you don’t have any sisters!” Demons have great power at their disposal, but it is very difficult to get anything from them without performing horrible acts that go beyond the pale in return.",
+      "Some clever demons may be more subtle. They might agree to aid a sorcerer for a relatively low price in order to corrupt him, to make him believe that demons “aren’t so bad,” or to maintain an illusion of belonging to another realm. Of course, doing evil includes its own penalty, for simply allowing himself to be affected by an Infernal Power stains the character’s soul, even if he did not know he was dealing with a demon, and no bargain is bad for the demon if it means the character comes out a sinner. Once it has established a relationship with the sorcerer and made him dependent upon its aid, it is much easier to step up the pressure and lead him into full-scale depravity and corruption."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e-atadura",
+   "n": "Atadura (Binding)",
+   "pags": "117",
+   "bloques": [
+    {
+     "h": "Binding"
+    },
+    {
+     "p": "Binding is the Goetic Art of changing a spirit so that it becomes part of a person or thing. The sorcerer forces the spirit into the target, changing it to conform to its new size, shape, and nature. This requires a cunning mind, and knowledge of the spirit’s realm is also helpful. Botching this sort of effect may damage the spirit, or ruin the target, or perhaps cause the spirit to join with another target instead."
+    },
+    {
+     "f": "Binding Total: stress die + Intelligence + Binding + (Realm) Lore + aura + (Penetration x Penetration Multiplier)"
+    },
+    {
+     "p": "To succeed at binding a spirit within a summoning circle, the sorcerer must exceed its Might Score on his Binding Total, though if the spirit is accommodating and allows the effect without resisting, he must simply avoid botching. If it is not in a summoning circle, he must double its Might Score, or merely exceed its Might if it does not resist. If binding a demon, he may add his (Hierarchy Score x 5) to his Binding Total, and the storyguide should also add the demon’s (Hierarchy Score x 5) to the Target Level."
+    },
+    {
+     "f": "Binding Target Level: spirit’s Might"
+    },
+    {
+     "p": "If the binding is successful, the spirit cannot leave the target, though unlike the effects of a demon’s Possession Power, the spirit may regain Might and activate any of its Powers while it is bound. It is also aware of its surroundings; it can use the binding target’s senses to hear or see what is said in its presence or feel when the target is touched. Most spirits can even communicate with the target; if bound to a person, they can usually spend a Might Point to speak directly into his thoughts. However, they essentially become part of the target, and while there they cannot be detected."
+    },
+    {
+     "p": "There are several inherent benefits of binding a spirit in this way. Most notably, a person with a spirit bound to him, or who is touching an object with a spirit bound into it, can harness the spirit’s Might as Magic Resistance. Any number of spirits may be bound to a single target, but only the strongest Might Score may be used as Magic Resistance, and this value is not cumulative with any other sort."
+    },
+    {
+     "p": "A spirit bound to an object acts as a sort of anchor for other Infernal effects, including maleficia. This is similar to the way Hermetic magi prepare an object as an invested device. The binding can hold a number of spell levels equal to the spirit’s (Might x 5); the sorcerer must devote a season to preparing the spirit for the effect and must then successfully perform the ritual that casts it. Use the laboratory rules (ArM5, pages 95–100) to determine the number of uses per day, whether the spirit maintains concentration, and so on. Hermetic magi may treat a bound spirit as if the object were an invested item already opened for enchantment, with a number of pawns of Vim vis equal to the spirit’s Might."
+    },
+    {
+     "p": "When a spirit is bound to a person, that person may learn to take advantage of its Abilities over time. The character may spend experience points on Abilities he shares with the spirit as if he had an Affinity with that Ability, so long as the spirit has a greater score. Also, if the character can learn a Supernatural Ability possessed by the spirit, when he studies it he may halve the study penalty that is normally applied."
+    },
+    {
+     "p": "In addition, a character with a spirit bound to him may learn to use the spirit’s Powers and Might Points. Each Power is learned like a Supernatural Ability, though there is no learning penalty for having other Powers. Once the Power is gained, the character may spend experience points on it, increasing his score in it like an Ability. When the character has reached a score in the Power equal to the number of Might Points necessary to activate it, he may use it as if he were the spirit, spending the spirit’s Might Points as if they were his own."
+    },
+    {
+     "p": "Except when experiencing Vituperation, a character with a spirit bound to him need not make any Aging rolls, as his life is extended by the spirit’s Might. However, he gains a Warping Point every year for being under a constant supernatural effect. Also, an infernalist who binds a demon to himself usually gains an Infernal Reputation at a rank equal to the bound demon’s Hierarchy Score. Finally, the person must treat the spirit’s Personality Traits as if they were his own, and often finds himself acting in response to the spirit’s suggestions."
+    },
+    {
+     "p": "If the person or thing to which a spirit is bound is destroyed, the spirit is released. For an object, it is usually sufficient to break it into pieces, though crushing it into dust is safer. Animals and people must be more thoroughly destroyed, usually by cremation, because a possessing spirit can take over a body when its original spirit leaves it for any reason, including unconsciousness, Vituperation, and death."
+    },
+    {
+     "p": "Very few spirits agree to a binding; those that do usually expect something of great value in exchange for their sacrifice. Spirits who have been bound for a long time are often very bad-tempered and disoriented when released from their imprisonment and are as likely to attack their liberators as thank them."
+    }
+   ]
+  },
+  {
+   "id": "e-mandar",
+   "n": "Mando (Commanding)",
+   "pags": "117-119",
+   "bloques": [
+    {
+     "h": "Commanding"
+    },
+    {
+     "p": "With the Commanding Art, the sorcerer may issue a command to a spirit, which it must obey. This requires him to draw upon his skill at communicating his desires, and also draws upon his knowledge of the spirit’s realm. If the roll botches, this may release the spirit from his control, anger it, or weaken him."
+    },
+    {
+     "f": "Commanding Total: stress die + Communication + Commanding + (Realm) Lore + aura + (Penetration x Penetration Modifier)"
+    },
+    {
+     "p": "To command a spirit in a summoning circle, the sorcerer must exceed its Might Score on his Commanding Total, although if the spirit has agreed to follow his instructions (perhaps as part of a bargain) and allows the effect to pass through its Magic Resistance, he only has to avoid botching. If the spirit is not within a summoning circle, he must double its Might Score, or only exceed it if it does not resist. If the summoned spirit is a demon, add his (Hierarchy Score x 5) to his Commanding Total, and the storyguide should add the demon’s (Hierarchy Score x 5) to the Target Level."
+    },
+    {
+     "f": "Commanding Target Level: spirit’s Might"
+    },
+    {
+     "p": "The spirit only remains under the sorcerer’s influence until it has completed its task, at which point it is free to return to the place from which it was summoned. However, there is usually a brief window of time before the spirit departs, enough time for the sorcerer to elaborate upon this task if he is present; a command such as “Kill a pig and bring it to me” can be followed up with a related command such as “Roast this pig for me” without releasing the spirit from its service."
+    },
+    {
+     "p": "A command has force for only a short while, however, only until midday or midnight, and all commands must be reissued at those times if the task is not yet finished. Again, there is a short period of a few minutes before the spirit departs in which the sorcerer may reinforce the command if he is present. Thus, open-ended commands such as “Guard this door” only remain in effect for a short while without the sorcerer’s periodic involvement."
+    },
+    {
+     "p": "The most common command is “Follow me.” This instructs the spirit to travel peacefully behind the sorcerer until he issues it another command that discharges it from its obligation. He does not need to renew this command each day, though if he travels to a place where the spirit cannot follow, the spirit is freed. Powerful summoners are often accompanied by great assemblies of such spirits."
+    },
+    {
+     "p": "Other common commands include:"
+    },
+    {
+     "l": [
+      "“Advise me:” Any spirit summoned can be compelled to answer questions truthfully, though it may omit facts or mislead the sorcerer in other ways. Once he has his answer, the spirit is released.",
+      "“Aid me:” The spirit joins with the sorcerer for the duration and increases one of his Characteristics, Abilities, or Arts up to its score.",
+      "“Begone:” The spirit returns to the place from which it was summoned, but in its incorporeal state, and cannot take a physical form for the remaining duration of the command. If the spirit had possessed a person or was bound to an object, this essentially frees it. Some spirits may be grateful for this, others enraged.",
+      "“Commune with me:” The spirit joins with the sorcerer and shares its memories for the duration of the command, allowing him to perceive past events from its point of view. In this way he may also see visions of the future, though this is based upon what the spirit imagines will happen, based on current events, and not any sort of supernatural truth.",
+      "“Glorify me:” The sorcerer gains an Infernal Reputation, at a rank equal to the spirit’s Hierarchy Score, for the duration of the command.",
+      "“Heal me:” The spirit temporarily patches a single wound, though it reopens after the command ends.",
+      "“Journey:” The spirit travels to any place the sorcerer specifies, assuming it has the power to do so and knows how to reach it. Many Infernal spirits can travel to a place instantly if given an Arcane Connection to it, and cover ground much more quickly than a person.",
+      "“Perform for me:” The spirit attempts to use any of its Powers or Abilities as directed, usually to achieve some particular goal.",
+      "“Protect me:” The sorcerer joins with the spirit and gains its Might Score as Magic Resistance. This is very similar to having the spirit bound to him as in Binding, above, except that it is only a temporary effect, and must be renewed twice each day.",
+      "“Return peacefully:” The spirit returns to the place from which it was summoned, and from then on cannot harm the sorcerer directly unless he summons it again.",
+      "“Teach me:” The spirit instructs the sorcerer in an Ability. If the command is renewed twice each day for a season, this experience is Teaching experience, otherwise this instruction may be treated as an Adventure source, though the sorcerer cannot exceed the spirit’s score in the Ability he studies."
+     ]
+    },
+    {
+     "p": "Actions can be combined, as in “Journey to Semita Errabunda and slay Moratamis,” but they must be succinctly stated in one command. Demons are notoriously crafty with words and delight in twisting instructions so that they have unintended consequences. Spirits also retain their discretion, and unless clearly instructed otherwise can carry out the commands as they think best. Thus, an instruction like “Destroy yourself” may not be effective, as the spirit can plan and execute the instruction very slowly, ensuring it does not succeed before the command’s duration expires."
+    },
+    {
+     "p": "Most spirits do not like being commanded without receiving something in return, and usually bear a grudge against the sorcerer if they have been held in service to him for a particularly long time."
+    }
+   ]
+  },
+  {
+   "id": "e-invocador",
+   "n": "Compañero mítico: el invocador",
+   "pags": "119",
+   "bloques": [
+    {
+     "h": "Mythic Companion: The Summoner"
+    },
+    {
+     "p": "The first sorcerers were most likely the Sho’elim ‘ov — literally “spirit borrowers” or “spirit consulters.” They were Jewish summoners and necromancers versed in the occult, who are even mentioned in several chapters of the Bible. The men and woman of this sinister profession dwelt on the perimeters of society, and were often depicted as villains and monsters in Jewish fables, because their ability to contact and speak with the dead was expressly forbidden by the holy laws of the Torah."
+    },
+    {
+     "p": "Their dark arts spread to other cultures, however, and by 1220 a sorcerer is not exclusively a sho’el ‘ov. Characters versed in the secrets of sorcery may be found in many different areas of the world, though they are rarely admired or respected, and are usually considered outsiders and pariahs wherever they go. In most cases they live as hermits, looked after by the many ghostly servants they command, and those who can see spirits might witness these shapes gathering around the master in a sort of spectral pack. They often nurse their envy and pride, scorning the people who do not have their gift or their curse, but they are too proud of their Arts to forgo them."
+    },
+    {
+     "p": "Sometimes children are born with a knack for commanding and summoning spirits that they increase through practice or Infernal tutelage, but most summoners learn from a master, and are usually bound to his service until he dies. Many of these summoners have a ghostly warder that acts as their familiar spirit, though its concern for them is not necessarily mutual. It is often the case that the spirit is bound to the summoner against its will, and in many cases this spirit is the summoner’s former master. In any case, the summoner may often learn additional secrets about the spirit world from this ghostly mentor."
+    },
+    {
+     "p": "Required Virtues: A Summoner must begin with the following Virtues:"
+    },
+    {
+     "l": [
+      "Summoner (Free – Special Virtue)",
+      "Summoning (Major, Goetic Art)"
+     ]
+    },
+    {
+     "p": "In addition, the character receives one of these Minor Virtues at no cost:"
+    },
+    {
+     "l": [
+      "Arcane Lore (Minor, General)",
+      "Student of (Infernal) (Minor, General)",
+      "Wise One (Minor, Social Status)"
+     ]
+    },
+    {
+     "p": "If the character takes the Major Flaw Diabolic Past or the Major Virtue Demon Blood, he may substitute another Minor Virtue in place of this one."
+    },
+    {
+     "n": "[Ficha en el Bestiario (reino infernal): Nicolai, el Invocador, p. 119]"
+    },
+    {
+     "p": "Nicolai grew up in a small Lithuanian village. His parents, like many in their village, followed the old pre-Christian religion of the area. Nicolai shares this faith, but is understandably reticent to discuss the fact. When he was a youth, his village was destroyed by the Christian knights in one of their periodic “crusades” against Baltic pagans. He became a wanderer, seeking knowledge, power, and fortune. While in Kiev he caught the eye of a wandering merchant who was also a summoner. Nicolai traveled with him for many years, finally setting out on his own. He has become a successful merchant, using his skill at driving bargains to his advantage. For a price, he summons spirits and bargains with them, but only when the reward is enough to make it worth his while. His sins are usually associated with greed and avarice, though he is relatively virtuous and does not like associating with Infernal spirits if he can avoid it."
+    }
+   ]
+  },
+  {
+   "id": "e-magianegra",
+   "n": "Magia negra y el Código de Hermes",
+   "pags": "120",
+   "bloques": [
+    {
+     "h": "Chapter Twelve: Black Magic"
+    },
+    {
+     "p": "Magic that is concerned with the Infernal realm is often called nigromancy (sometimes confused with “necromancy”), meaning “black magic.” Hermetic magi usually refer to it as “diabolism,” as it is essentially magic that deals with devils, and “dark magic” is another common title. All of these terms essentially describe magic that deals with demons in some way, though it is important to note that metaphysically, black magic is still part of the Magic realm, even though it is often tainted by the Infernal. That is, it is still Hermetic magic, not an Infernal Power."
+    },
+    {
+     "p": "Dealing with demons is prohibited by the Order of Hermes. Demonstrating any sort of Infernal Power is usually considered evidence that a magus has dealt with demons and thus imperiled his soul, which is expressly forbidden by the Hermetic Oath. Spells that summon or empower demons are also considered reprehensible. As with any Hermetic crimes, close friends might believe in mitigating circumstances, especially if the magus works very hard to only use his evil Powers for good or claims to be innocent of any wrongdoing, but since Infernal Powers are known to allow people to lie easily without possibility of discovery, this is not a very credible defense in any sort of official inquiry. Any magus who knowingly possesses an Infernal Power should take the Dark Secret Flaw, since the Order will almost certainly hunt down and destroy him if that fact becomes generally known."
+    },
+    {
+     "p": "Of course, magi can also practice black magic without any Infernal Powers at all, simply by targeting demons with their Arts. This also breaks the Code, as it is still literally “dealing with demons,” though the Order rarely acts against magi who are merely defending themselves. After the discovery of diabolism within House Tytalus in the early 900s, however, most magi began to limit their demon-targeting spells to Perdo Vim effects that destroy them at Voice Range, and Rego Vim effects that ward them away, as both kinds of spells are clearly intended for self-defense. Three hundred years later, however, other applications have begun to creep back into Vim grimoires, such as Rego effects that hold a demon in place, or others that force a demon to do the will of the magus. Ostensibly these sorts of spells can protect the magus and his companions, by imprisoning the demon or commanding it to leave them alone, but magi with this sort of focus usually arouse the suspicions of the Quaesitores, and tend to be watched very carefully."
+    }
+   ]
+  },
+  {
+   "id": "e-venatores",
+   "n": "Cazadores de demonios y los Venatores",
+   "pags": "120-121",
+   "bloques": [
+    {
+     "h": "Demon-Hunters"
+    },
+    {
+     "p": "Some magi decide to push the boundaries of the Code and seek out demons. They have many different reasons: for sport, for revenge, or perhaps to be the one who strikes first. The Order seems to have no official position on demon-hunters, as there have been Peripheral Code rulings both for and against them, and most Tribunals prefer to evaluate their actions on a case-by-case basis. Generally speaking, it is a Hermetic crime to aggravate demons, though destroying them is considered a laudable act."
+    },
+    {
+     "h": "The Venatores"
+    },
+    {
+     "p": "The Venatores (“Hunters”) are a group of magi who have dedicated themselves to the eradication of demons. They sometimes refer to themselves as Apotropaic Magi, meaning “those who ward off or combat evil.” These magi do not pass on their secrets and techniques in the usual fashion from master to apprentice; instead they seek out magi who are sorely troubled by demons and offer their knowledge to them as an “advanced apprenticeship.” Consequently, the Venatores can be members of any House, are generally at least a decade out of apprenticeship, and are often specialized in Vim. When training a new Venator, the elder mentor typically spends one or more years teaching what he knows about demons and the Art of Vim to his pupil, and then leaves in pursuit of the foe once again. They have no formal contact with each other afterward, and so cannot truly be said to comprise a tradition or societas."
+    },
+    {
+     "p": "These magi have a poor reputation in the Order of Hermes, and any dedicated demon-slayer is likely to gain the title (and Reputation score) of Venator regardless of whether or not he is a member of the group. This negative image comes from two sources. Firstly, the Quaesitores have deep reservations about them, feeling that they delve too deeply into the lore of the Infernal realm, and thus make themselves susceptible to corruption. It is true that some of the spells that they know would be of equal use to diabolists. Secondly, the politicians of the Order are concerned that zealous demon-hunters antagonize Hell, and turn the attention of the Devil more fully towards Hermetic magi. Indeed, one of the most infamous Venatores of all time, Rudolphus of House Bonisagus, was Wizard’s Marched in 1151 A.D. for persecuting demons to such an extent that he endangered the Order when they turned their wrath upon it (see Houses of Hermes: True Lineages, House Quaesitor, Deals with Devils)."
+    },
+    {
+     "p": "Demon-hunters may be disliked by some in the Order, but they are positively loathed by the Infernal. Each demon they defeat increases their poor Reputation among demons, so that Venatores usually have a powerful Hierarchy Score. This often works to their advantage."
+    }
+   ]
+  },
+  {
+   "id": "e-apotropaicos",
+   "n": "Hechizos apotropaicos",
+   "pags": "121-123",
+   "bloques": [
+    {
+     "h": "Apotropaic Spells"
+    },
+    {
+     "p": "There are two spells that are part of every demon-hunter’s repertoire. Demon’s Eternal Oblivion strips a demon of its Might, but it is the rare magus who can destroy a demon with a single casting of this spell, because the high level spells which do the most damage tend to have poor Penetration, and so are unlikely to affect the demon in the first place. Thus, the dedicated demon-hunter knows several versions of this spell at different levels."
+    },
+    {
+     "p": "The second standard spell, Circular Ward Against Demons, has a similar problem, but needs to be of high level to have much effect. This spell can also be used to trap demons within it, although few are so obliging as to stay in one place while the magus traces out the requisite circle. Thus, this spell is often employed most successfully in conjunction with a Watching Ward; the circle can be traced out and ready to go, and once the demon is lured into position, the ward can be activated."
+    },
+    {
+     "p": "Here are some other examples of spells that most magi of the Order of Hermes consider questionable, either because they are too antagonistic to demons, or because they are well-suited to diabolism."
+    },
+    {
+     "h": "Creo Vim"
+    },
+    {
+     "c": "Fanning the Infernal Flames"
+    },
+    {
+     "n": "CrVi Gen · R: Voice, D: Sun, T: Ind"
+    },
+    {
+     "p": "This spell magically restores some of a demon’s Infernal Might, adding (the spell’s level – 10) to the demon’s Might Pool as long as the effect penetrates the demon’s Magic Resistance. These additional Might Points cannot exceed the demon’s Might Score."
+    },
+    {
+     "p": "This spell is known to exist among infernalist magi, and is only mentioned to students of the Infernal so that they may know what to expect."
+    },
+    {
+     "n": "(Base effect, +2 Voice, +2 Sun)"
+    },
+    {
+     "c": "Plucking the Hair from the Billy Goat’s Chin"
+    },
+    {
+     "n": "CrVi 20 · R: Voice, D: Sun, T: Ind"
+    },
+    {
+     "p": "This spell creates a temporary Arcane Connection to a specific demon within range of the caster’s voice, allowing him to penetrate its Magic Resistance more easily with additional spells. This connection is intangible, a sort of conduit rather than a physical object, and so it cannot be fixed in the laboratory and does not itself convey any Penetration bonus. Thus, forcing a demon to teach the magus its True Name is even better."
+    },
+    {
+     "n": "(Base 4, +2 Voice, +2 Sun)"
+    },
+    {
+     "h": "Intellego Vim"
+    },
+    {
+     "c": "Sulfurous Whispers"
+    },
+    {
+     "n": "InVi 30 · R: Arc, D: Conc, T: Ind"
+    },
+    {
+     "p": "The caster may speak with any demon to which he has an Arcane Connection. For the duration of the spell, it may see and hear him as if he were standing before it, just as he can see and hear it. Nothing about the demon’s surroundings, or the caster’s, are transmitted, and each must speak aloud to be heard by the other."
+    },
+    {
+     "n": "(Base 5, +4 Arc, +1 Conc)"
+    },
+    {
+     "caja": "Story Hook: A Dish Served Very Cold",
+     "p": [
+      "The characters come across an ancient circle created by Circular Ward Against Demons, perhaps in a long-abandoned covenant. The circle seems to be empty, and it is possible that the characters do not even see it inscribed on the floor. The circle contains a demon, who is currently in spiritual form, and thus invisible to mortal sight. The demon has been here for a long time, and is eager for escape and revenge."
+     ]
+    },
+    {
+     "h": "Muto Vim"
+    },
+    {
+     "c": "Early Punishment for the Sinful Witch"
+    },
+    {
+     "n": "MuVi(Ig) Gen · R: Voice, D: Mom, T: Ind"
+    },
+    {
+     "p": "This spell destroys an Infernal effect upon an infernalist’s person in a brief flash of white flame, as long as the effect has a level lower than this spell’s level + 5 + a stress die (no botch). The flames inflict points of damage equal to half the level of the destroyed effect. If the Infernal Power does not have a level, then its effective level is (5 x Supernatural Ability score) or (5 x Might Points expended) instead. Infernal Powers with a constant effect that require no Might expenditure cannot be affected by this spell. This is primarily used against infernalists who have woven protective enchantments around themselves with their evil Powers."
+    },
+    {
+     "n": "(Base effect, +2 Voice, +1 requisite)"
+    },
+    {
+     "c": "The Wicked Jar"
+    },
+    {
+     "n": "MuVi Gen · R: Voice, D: Sun, T: Ind"
+    },
+    {
+     "p": "This spell changes a demon with Might no greater than (the level of this spell – 10) so that it is bound to a physical object, usually a hollowed jar or pot made of clay and sealed. The effect is similar to the Goetic Art of Binding: the demon becomes part of the object for as long as the spell is active, and is only released if the object is broken or the effect ends."
+    },
+    {
+     "p": "This effect is usually imbued into a device with a lesser enchantment, designed to operate constantly, so that the effect can theoretically last forever. It is often made with many uses per day, which allows multiple demons to be held at once."
+    },
+    {
+     "n": "(Base effect, +2 Voice, +2 Sun)"
+    },
+    {
+     "h": "Perdo Vim"
+    },
+    {
+     "c": "Bind the Devil’s Hands"
+    },
+    {
+     "n": "PeVi Gen · R: Touch, D: Sun, T: Room"
+    },
+    {
+     "p": "This spell hinders the operation of Infernal Powers in the room it affects. All Casting Totals of maleficia are reduced by (the level of this spell – 15). Other Infernal Powers which rely on a Supernatural Ability are similarly reduced. A demon is required to spend (the magnitude of this spell – 3) extra Might Points to activate any of its Powers, although Powers which normally have no cost are unaffected. This spell is often used to imprison demons or infernalists."
+    },
+    {
+     "n": "(Base effect, +1 Touch, +2 Sun, +2 Room)"
+    },
+    {
+     "c": "Exorcise the Filthy Spirit"
+    },
+    {
+     "n": "PeVi Gen · R: Voice, D: Mom, T: Ind"
+    },
+    {
+     "p": "This spell operates against a demon that is currently possessing a human (see Chapter 4: Infernal Legions, Common Powers). If the spell penetrates the Infernal Might of the demon, it loses a number of points from its Possession Might Pool equal to the level of this spell minus the demon’s Might. If this reduces the Possession Might Pool to zero, the demon abandons its host and the possession ends. If the energumen has its own Magic Resistance, then both resistances must be penetrated for the spell to be effective."
+    },
+    {
+     "n": "(Base effect +2 Voice)"
+    },
+    {
+     "c": "Lash of the Chastened Servant"
+    },
+    {
+     "n": "PeVi 15 · R: Voice, D: Sun, T: Ind"
+    },
+    {
+     "p": "This spell, if it penetrates Magic Resistance, removes 5 Might Points from a demon. This is a painful experience, and can be used to force compliance much as one would when whipping a recalcitrant animal. It is therefore one of the more dangerous spells to be known by a member of the Order, and incurs heavy suspicion of diabolism."
+    },
+    {
+     "n": "(Base effect, +2 Voice)"
+    },
+    {
+     "h": "Rego Vim"
+    },
+    {
+     "c": "Adjuration of the Hell-Sworn Spirit"
+    },
+    {
+     "n": "ReVi Gen · R: Arc, D: Mom, T: Ind"
+    },
+    {
+     "p": "This spell summons a demon with Might no greater than the spell’s level. It creates a magical conduit between the magus and the demon using the demon’s True Name (which is essential for this spell), and the demon is compelled to travel almost instantly to the magus’s location through that conduit. If the magus has prepared an arcane circle, such as in the spell Ward Against Demons, he can force the demon to appear within it."
+    },
+    {
+     "n": "(Base effect, +4 Arcane)"
+    },
+    {
+     "c": "Cleanse the Verminous Vis"
+    },
+    {
+     "n": "ReVi 15 · R: Touch, D: Mom, T: Ind"
+    },
+    {
+     "p": "This spell is used to make vis of Infernal provenance safe for use by a Hermetic magus. It transfers the vis from its original physical form into a item of the magus’s choosing, which is touched to the original vis. This item must be of sufficient shape and material (ArM5, page 97) to be able to contain the vis transferred into it. However, this spell does not operate quite how the Venatores think that it does: vis which is heavily corrupted by the Infernal still contains a measure of its taint. Vis prava becomes vis sordida, vis sordida becomes vis infesta, and only vis infesta becomes normal vis (see Chapter 1: The Infernal Realm, Infernal Vis). Note that casting this spell also incurs the extra botch dice inherent in handling Infernal vis, even though the Infernal vis is not consumed in its casting."
+    },
+    {
+     "n": "(Base 10, +1 Touch)"
+    },
+    {
+     "c": "Command the Vile Spirit"
+    },
+    {
+     "n": "ReVi 20 · R: Voice, D: Conc, T: Ind"
+    },
+    {
+     "p": "The caster may force a demon to obey his commands, through intimidation and the power of his will. If the spell penetrates the creature’s Magic Resistance, make a Communication + Leadership roll, adding the caster’s Hierarchy Score as a bonus. The storyguide subtracts the demon’s Hierarchy Score and uses the total to determine the strength of the effect, though anything other than a botch always produces at least minimal results."
+    },
+    {
+     "n": "(Base 5, +2 Voice, +1 Conc)"
+    },
+    {
+     "h": "Apotropaic Guidelines"
+    },
+    {
+     "tabla": {
+      "t": "Apotropaic Guidelines",
+      "cab": [
+       "Técnica y Forma",
+       "Nivel",
+       "Efecto"
+      ],
+      "filas": [
+       [
+        "Creo Vim",
+        "General",
+        "Restore a demon’s Might Pool by (the level of the spell + 10), as long as the spell penetrates its Magic Resistance."
+       ],
+       [
+        "Creo Vim",
+        "4",
+        "Create a temporary Arcane Connection to a demon within range."
+       ],
+       [
+        "Intellego Vim",
+        "5",
+        "Speak with a demon."
+       ],
+       [
+        "Muto Vim",
+        "General",
+        "Bind a demon with Might equal to (the level of the spell + 10) to a person or object."
+       ],
+       [
+        "Perdo Vim",
+        "General",
+        "Reduce the Casting Total for a specific type of magic (such as Infernal Powers) cast by the target by the (level + 2 magnitudes) of the spell. (Note that Voice Range adds two magnitudes to a spell level, so that this is a penalty equal to spell level for a Voice Range spell.)If two or more such spells affect one target, only the highest has any effect; the penalties do not add. The spell must penetrate the target’s Magic Resistance in order to have any effect."
+       ],
+       [
+        "Perdo Vim",
+        "",
+        "Reduce a target’s Might Pool by (the level of the spell + 10), as long as the spell penetrates the creature’s Magic Resistance."
+       ],
+       [
+        "Rego Vim",
+        "General",
+        "Summon a demon with Infernal Might less than (the level of the spell + 20), as a Ritual effect."
+       ],
+       [
+        "Rego Vim",
+        "5",
+        "Command a demon to do the caster’s will."
+       ]
+      ]
+     }
+    },
+    {
+     "h": "Apotropaic Mastery"
+    },
+    {
+     "p": "This new spell mastery special ability (see ArM5, page 87) is learned by many magi who pursue demons, usually to help destroy demons, or drive them away. However, it is also useful to infernalist magi, and thus it is usually taught in secret to avoid arousing quaesitorial persecution."
+    },
+    {
+     "p": "It allows the caster to add his (Mastery Score x Hierarchy Score) to the level of effect produced by the mastered spell. This may only be taken for spells that affect Infernal Might directly, such as Demon’s Eternal Oblivion or Circular Ward Against Demons. Spells like Aegis of the Hearth that do not specify the type of Might they target are ineligible."
+    },
+    {
+     "tabla": {
+      "t": "Shape and Material Bonuses",
+      "cab": [
+       "Forma o material",
+       "Bonificación",
+       "Efecto"
+      ],
+      "filas": [
+       [
+        "Amulet bearing the sigils of angels*",
+        "+7",
+        "ward against demons"
+       ],
+       [
+        "Amulet bearing the sigils of angels*",
+        "+7",
+        "banish demons"
+       ],
+       [
+        "Brass",
+        "+4",
+        "demons, devils, and angels"
+       ],
+       [
+        "Candle made of goat fat",
+        "+3",
+        "summon demons"
+       ],
+       [
+        "Candle, black",
+        "+2",
+        "summon demons"
+       ],
+       [
+        "Chalk, blue",
+        "+2",
+        "wards against demons"
+       ],
+       [
+        "Cinquefoil",
+        "+3",
+        "drive away demons"
+       ],
+       [
+        "Cross",
+        "+5",
+        "ward away supernatural"
+       ],
+       [
+        "Cross",
+        "+5",
+        "cause damage to Infernal creatures"
+       ],
+       [
+        "Cross",
+        "+5",
+        "banish demons"
+       ],
+       [
+        "Frankincense",
+        "+4",
+        "cleanse a place of Infernal influence"
+       ],
+       [
+        "Frankincense",
+        "+3",
+        "Perdo Vim"
+       ],
+       [
+        "Lead",
+        "+3",
+        "summon or bind spirits"
+       ],
+       [
+        "Phylactery",
+        "+5",
+        "protect wearer"
+       ],
+       [
+        "Sapphire",
+        "+2",
+        "Perdo Vim against spirits"
+       ],
+       [
+        "Silver",
+        "+3",
+        "protect spirits"
+       ],
+       [
+        "Sulphur",
+        "+4",
+        "demons"
+       ],
+       [
+        "Tablet",
+        "+2",
+        "command spirits"
+       ]
+      ],
+      "nota": "*An Intelligence + Infernal or Divine Lore roll against an Ease Factor of 12 is required to make such an amulet, or an Ease Factor of 6 if the character has the Craft Amulets Supernatural Ability (see Realms of Power: The Divine, page 137)."
+     }
+    }
+   ]
+  },
+  {
+   "id": "e-ctonica",
+   "n": "Magia infernal: la magia ctónica",
+   "pags": "123-124",
+   "bloques": [
+    {
+     "h": "Infernal Magic"
+    },
+    {
+     "p": "There are many ways that a magus can find his magic closely aligned with the Infernal realm, voluntarily or involuntarily. It may be that his focus has a mystical sympathy with the Infernal, or that he secretly practices Infernal rituals in pursuit of greater power. He may even practice a corrupted form of magic, one that comes of a tainted upbringing or tragic curse. Three different forms of Infernal magic may be found below, each of which is well suited to both reluctant and enthusiastic infernalist magi."
+    },
+    {
+     "c": "Chthonic Magic"
+    },
+    {
+     "p": "Some magi practice a kind of magic that is peripherally associated with the Infernal realm because of its negativity, though it is not actually diabolic. This low magic, or chthonic magic, is more associated with the gods of the underworld and spirits of the night than the servants of Hell. Such beings are not necessarily evil, but they have a dark reputation and are often conflated with demons in legends. Still, chthonic Powers are only ambiguously Infernal, and thus can be possessed and practiced by more sinister magi without their immediately being charged with diabolism."
+    },
+    {
+     "p": "The chthonic magus becomes attuned to both Magical and Infernal auras, and so gains Warping Points from neither, and the benefits of both. He may also take full advantage of Infernal vis without suffering any of the negative consequences. However, because of this association, his magic becomes tainted, just as if he had the False Power Flaw: his spells appear to be unholy when investigated by Divine or Infernal Powers, though they do not seem Infernal to magical and faerie detection."
+    },
+    {
+     "p": "For demon hunters, spirit summoners, masters of wards, and necromancers, this Virtue is exceptionally useful, for it allows them to make use of the vis they often find in evil places without fear, and ensures that their magic is not penalized in the auras where they are most likely to use it. Many magi already have very evil reputations, even if they are wholly devoted to their magic and have no interest in serving Hell, and thus this penalty is really no penalty at all for them, as long as they avoid the agents of the Divine."
+    },
+    {
+     "p": "This form of magic is primarily represented by a Supernatural Ability: Chthonic Magic. This Ability may be substituted for the character’s score in Magic Theory when performing laboratory work that involves dark or sinister effects, and may be added to his score in Magic Theory or the appropriate Art when determining how many pawns of infernal vis he may use at once. It may be learned by magi who belong to an appropriate lineage, tradition, or societas (see Chapter 13: Infernal Traditions), taken as a Hermetic Virtue during character creation, or initiated as part of an appropriate Mystery Cult (see The Mysteries Revised Edition for rules that may be adapted to this purpose)."
+    },
+    {
+     "p": "There are other benefits to this Virtue, but all of them make the character’s magic a clearly Infernal Power when used, recognizable as such to magical and faerie Powers as well as Divine and Infernal ones, though he still benefits from Magic auras. He can use the special Ranges, Durations, and Targets associated with the maleficia in his spells — that is, he has access to Range Crossroads, Duration Cursed, Duration Forsaken, and Target Passion. If he has unholy Methods or Powers, he may substitute his scores in those Abilities for Philosophiae and Artes Liberales when casting appropriate rituals, so long as he performs the necessary actions associated with them. Use the guidelines for maleficia to determine which Method and Power (and which Technique and Form) are necessary for a particular effect. A chthonic magus may also act as the focus character for a ritual using the Ceremony Ability, adding the other participants’ Characteristic and Method scores to his Casting Total as normal. And, he may bind a demon as his familiar if he so chooses."
+    },
+    {
+     "p": "Finally, a chthonic magus may always add his lowest Art score to his Lab Total or Casting Total twice, much as if he had an applicable magical focus. To activate this, he must perform some kind of sinful act immediately before or during the casting, which influences and becomes part of the spell. This must be something that the caster himself knows to be wicked or evil (though not necessarily a mortal sin) and must be performed deliberately. Often this involves idolatry, sacrilege, profanity, or blasphemy: cursing at the target, invoking dark gods, or an ugly sacrifice. If the character already has his lowest Art score doubled (from a magical focus, for example), this effect triples it instead; that is, a chthonic magus with Diedne Magic would add his lowest Art three times when casting a spontaneous spell with fatigue."
+    }
+   ]
+  },
+  {
+   "id": "e-goetica",
+   "n": "Magia goética",
+   "pags": "124",
+   "bloques": [
+    {
+     "h": "Goetic Magic"
+    },
+    {
+     "p": "Magi who have studied the Ars Goetia may adapt them to Hermetic magic, and this is actually a fairly simple conversion, since the Techniques and Forms already support summoning and controlling spirits with the Arts of Rego and Vim."
+    },
+    {
+     "p": "When performing a summoning or otherwise affecting a spirit summoned with the Goetic Arts, a magus may substitute his score in Rego for his score in Summoning, Ablating, Binding, or Commanding. He may also use his Vim score instead of his score in (Realm) Lore in the formula that uses the Goetic Art. He must actually possess the Goetic Arts in question to do this."
+    },
+    {
+     "p": "In addition, a magus who possesses the Summoning Art may bond with a spirit as his familiar, and may use his score in Summoning or another Goetic Art as the associated Technique, coupled with any appropriate Form, for the Lab Total."
+    },
+    {
+     "p": "Finally, Goetic magi may learn a new type of spell mastery ability for any of their Rego Vim spells that summon spirits, which represents their ability to more skillfully combine their knowledge of Ars Goetia with their Hermetic magic."
+    },
+    {
+     "c": "Goetic Mastery"
+    },
+    {
+     "p": "This special ability may only be taken for spells that target spirits: demons, ghosts, faerie shades, or other incorporeal beings with a Might score."
+    },
+    {
+     "p": "The caster may add one of his scores in Summoning, Commanding, Binding, or Ablating (whichever of these four Arts is most appropriate to the effect of the associated spell) to his Casting Total whenever he casts this spell. He also adds his (Hierarchy Score x 5) to his Penetration Total when he casts this spell on a demon. The storyguide should also subtract the demon’s (Hierarchy Score x 5) from the result in such cases."
+    },
+    {
+     "p": "This ability taints the spell by association with the Goetic Arts, and it always appears to be an Unholy Power when subjected to Divine or Infernal Powers of investigation."
+    }
+   ]
+  },
+  {
+   "id": "e-falsa",
+   "n": "Falsa magia: el Don falso",
+   "pags": "124-125",
+   "bloques": [
+    {
+     "h": "False Magic"
+    },
+    {
+     "p": "The Infernal has the ability to corrupt and impersonate the Powers of other realms, and one of the most insidious applications is for characters who have a version of The Gift that is not like that of other characters, but rather has been thoroughly corrupted by Infernal powers. This “False Gift” includes all the benefits and penalties of the magical version: the character suffers mistrust, suspicion, and envy among the mundane populace, and while he may learn magical Supernatural Abilities, because of his association with the Infernal realm these are actually False Powers that always appear unholy to Divine or Infernal Powers of investigation."
+    },
+    {
+     "p": "When exposed to Warping, instead of experiencing Twilight, a character with the False Gift must undergo Vituperation. If the character should ever confess the nature of his Gift and accept spiritual absolution, allowing his soul to be cleansed of sin and exorcising the Infernal influences that corrupted his very nature, he loses The Gift completely. This also prevents him from using any Supernatural Abilities that he has learned with The Gift, including the Hermetic Arts."
+    },
+    {
+     "p": "False magic is a tragic thing to possess, because once the character realizes the Infernal nature of his powers, he may decide that using them for any reason is a form of infernalism. Yet very few people would choose to give up their powers if placed in a similar position, and perhaps the character can justify the stain of his sins as a sort of unpleasant side effect of his Gift: damned by association with the Infernal realm, but not actually evil. This is a fascinating and tragic journey to roleplay, as the character must slowly accept that the thing that almost entirely defines him as a person in Mythic Europe is a lie."
+    },
+    {
+     "p": "The False Gift has no cost, like its magical counterpart, though it requires the False Power Flaw (see Chapter 9: Infernal Characters). If the character is not a magus, he may also begin with one free Supernatural Ability as normal, but this is automatically another False Power, and he does not take the False Power Flaw again to modify it."
+    },
+    {
+     "n": "[Ficha en el Bestiario (reino infernal): Releganta, maga de magia negra, p. 125]"
+    },
+    {
+     "p": "Releganta grew up in a small Leónese village in the bare, war-torn lands of northwestern Iberia. Her mother was a folk magician skilled in witchcraft, who used her cursing arts sparingly to protect her family and her neighbors from periodic raids, but she still had a poor reputation in the region and was not admired for her efforts. She died while her daughter (then known as Raquel) was still an adolescent, and her father remarried soon after. In the following years, Raquel became known only as a wild and independent strumpet. One night her village was visited by a sinister, middle-aged stranger, a dark and brooding man who seemed to take an interest in Raquel. He seduced her, or perhaps she seduced him, and after he left she found she was still consumed with desire for him. Something had awakened in her during their tryst, a strange aura of power about her that others quickly sensed and loathed, and she fled her village, chasing after the man who would become her master, a magus named Rasus of Flambeau. When she caught up with him, he agreed to take her as his student, to show her how to use her newly manifested Gift. He taught her the Hermetic Arts, and at the same time encouraged her lust."
+    },
+    {
+     "p": "Releganta is an extremely sexual person, and has some very sinful ideas about sex and sexual relations. She does not know how to interact with men in any way other than as potential sex partners, and considers the idea of sex to be an integral part of her magic, fueling her spells with her passion and her fantasies. She knows very little of other women, but assumes that they do not feel the same way she does; she believes her lust is a sort of punishment, a price she pays for the ability to work magic. She knows how to frighten those who threaten her, and is skilled at crafting Arcane Connections into small wax figurines (she calls these “toys”) with which she can punish people who she thinks deserve it. Her Wizard’s Sigil is a feeling of emptiness or vertigo in her victims, represented by the spiraling shape with which she also marks her possessions."
+    },
+    {
+     "p": "Releganta does not know that Rasus is an infernalist, and she does not really know what that means. As far as she has seen, he does not deal with devils, but ghosts and spirits. After she swears her Hermetic Oath at Tribunal, evidence of her former master’s evil deeds may come to light, and if so, he will flee the assembly of magi with the other revealed infernalists of their covenant. She might go with him, or he might leave her behind. If she remains, she will be under great suspicion and watched carefully because of her infamous master, though apart from her magic seeming unholy to those with Divine powers, there is nothing obviously Infernal about her."
+    }
+   ]
+  }
+ ]
+}
