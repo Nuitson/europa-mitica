@@ -248,7 +248,7 @@ function openXpEditor(pjId, anio, est, pre) {
   const effPx = r => { const v0 = numv(r._in), v = r._raw && affOn(r.r) ? Math.ceil(v0 * 1.5) : v0; return perdidos() ? Math.ceil(v * (3 - perdidos()) / 3) : v; };
   // one source of advancement per season (Reglas básicas, «Experiencia y Avance»)
   const avisoFuente = () => {
-    const rs = d.reparto.filter(r => String(r.r || '').trim()), n = rs.filter(r => !r.corr).length, tot = rs.reduce((s, r) => s + effPx(r), 0), t = d.tipo || '';
+    const rs = d.reparto.filter(r => String(r.r || '').trim() && !r.ind), n = rs.filter(r => !r.corr).length, tot = rs.reduce((s, r) => s + effPx(r), 0), t = d.tipo || '';
     if (t === 'Aventura' && rs.some(r => effPx(r) > 5)) return 'Una aventura da un máximo de 5 px en un mismo rasgo; el resto se reparte entre otros.';
     if (t === 'Exposición' && (tot > 2 || n > 2)) return 'La exposición da 2 px, repartibles entre dos rasgos como mucho.';
     if (/^(Estudio|Enseñanza|Entrenamiento|Práctica)/.test(t) && n > 1 && t !== 'Estudio: vis') return 'Esta fuente da experiencia en un solo rasgo; con varios, solo la Práctica y la Aventura se reparten (y solo si no mezcla otra fuente en la misma estación).';
@@ -279,7 +279,7 @@ function openXpEditor(pjId, anio, est, pre) {
         const before = traitLevel(base, r.r);
         const px = effPx(r);
         const after = before.art ? artLvl(before.xp + px) : abLvl(before.xp + px);
-        prev.textContent = (before.nuevo ? 'nueva · ' : '') + before.lv + (after !== before.lv ? ' → ' + after : '') + ' · ' + fmt(before.xp + px) + ' px' +
+        prev.textContent = (r.ind ? 'Estudio Independiente · ' : '') + (before.nuevo ? 'nueva · ' : '') + before.lv + (after !== before.lv ? ' → ' + after : '') + ' · ' + fmt(before.xp + px) + ' px' +
           (r._raw && affOn(r.r) && numv(r._in) ? ' · Afinidad: ' + fmt(numv(r._in)) + ' × 1,5 = ' + fmt(px) : '');
         prev.className = 'rep-prev' + (after > before.lv ? ' up' : '') + (before.nuevo ? ' new' : '');
       };
@@ -373,6 +373,7 @@ function openXpEditor(pjId, anio, est, pre) {
     const dias = av.reduce((s, x) => s + diasAventura(x), 0), m = mesesPerdidos(dias);
     const kids = [h('p', null, h('b', { text: av.length === 1 ? 'Ha participado en una aventura esta estación' : 'Ha participado en ' + av.length + ' aventuras esta estación' }))];
     av.forEach(x => { const dd = diasAventura(x); kids.push(h('p', { class: 'fh', text: premioTxt(x) + (dd ? ' Duró ' + dd + (dd === 1 ? ' día.' : ' días.') : ' No consta cuántos días duró.') })); });
+    if (efectosDe(pj).avent) kids.push(h('p', { class: 'fh', text: 'Estudio Independiente: +' + efectosDe(pj).avent + ' px a los de la aventura, en una fila aparte (puedes cambiarle el rasgo).' }));
     kids.push(h('p', { class: 'fh', text: 'Tiempo perdido para la actividad: ' + (dias ? dias + (dias === 1 ? ' día' : ' días') + ', ' : '') + (m ? m + (m === 1 ? ' mes completo' : ' meses completos') + ' (en «Meses perdidos por distracciones»).' : 'ningún mes completo.') }));
     const ops = [['', 'La actividad']].concat(av.map(x => ['av:' + x.partida, 'La aventura «' + x.n + '» (' + x.px + ' px)']));
     kids.push(h('div', { class: 'fld', role: 'radiogroup', 'aria-label': 'De dónde sale la experiencia de la estación' }, [h('span', { class: 'fl', text: 'La experiencia de la estación sale de' })].concat(ops.map(([v, t]) =>
@@ -388,8 +389,18 @@ function openXpEditor(pjId, anio, est, pre) {
     actI.value = d.actividad;
     // the px of a class are this season's experience only if the adventure's are not
     if (pr) { d.reparto = d.reparto.filter(r => !r.apr); if (!d.reparto.length) d.reparto.push(blank()); }
-    ponAventura(); ponLista(); setHint(); drawRows(); act.draw(d.tipo);
+    ponInd(); ponAventura(); ponLista(); setHint(); drawRows(); act.draw(d.tipo);
   }
+  /* Estudio Independiente (Casas de Hermes: Cultos Mistéricos, pág. 86): +3 px a los de una aventura y +2 a los de la Práctica, en una fila
+     de más (marcada «ind») que el jugador puede poner en otro rasgo o quitar */
+  const indBono = () => { const e = efectosDe(pj); return pr ? e.avent : d.tipo === 'Práctica' ? e.practica : 0; };
+  const ponInd = () => {
+    const n = indBono(), i = d.reparto.findIndex(x => x.ind);
+    if (!n) { if (i >= 0) { d.reparto.splice(i, 1); if (!d.reparto.length) d.reparto.push(blank()); } return; }
+    if (i >= 0) return;
+    const f = d.reparto.find(x => String(x.r || '').trim() && !x.apr);
+    d.reparto.push({ r: f ? f.r : '', px: n, _in: n, _raw: false, ind: true });
+  };
   const ponTipo = () => {
     const tipos = ACT_TIPOS.map(x => x[0]).filter(t => !ACT_OCULTOS.includes(t) || t === d.tipo);
     tipoBox.replaceChildren(field('Tipo de actividad', sel([['', '—']].concat(tipos), d.tipo, elige)));
@@ -398,7 +409,7 @@ function openXpEditor(pjId, anio, est, pre) {
   function elige(v) {
     d.tipo = v;
     if (v !== 'Aprender') { d.reparto = d.reparto.filter(r => !r.apr); if (!d.reparto.length) d.reparto.push(blank()); }
-    ponTipo(); setHint(); drawRows(); lab.draw(LAB_KIND[d.tipo]); drawEstudio(); rutina.draw(); mejora.draw(); act.draw(d.tipo);
+    ponInd(); ponTipo(); setHint(); drawRows(); lab.draw(LAB_KIND[d.tipo]); drawEstudio(); rutina.draw(); mejora.draw(); act.draw(d.tipo);
   }
   // Enseñar, Aprender, Escribir un libro y Fijar una Conexión Arcana (actividades.js); the class's px go in a row of their own
   const act = actividadPanel(d, pj, pjId, base, existing ? origId : null, {
@@ -413,6 +424,7 @@ function openXpEditor(pjId, anio, est, pre) {
     }
   });
   autoMeses();
+  if (!existing || !d.reparto.some(x => x.ind)) { ponInd(); drawRows(); }
   ponTipo();
   const cuando_ = seasonPicker(d);
   // another season, other adventures and other teachers (on «change»: while the year is being typed it is not a season yet)
@@ -474,6 +486,7 @@ function openXpEditor(pjId, anio, est, pre) {
       if (r.corr) row.corr = true;
       if (r.rut) row.rut = r.rut;
       if (r.apr) row.apr = true;
+      if (r.ind) row.ind = true;
       out.reparto.push(row);
     }
     { const m0 = Math.max(0, Math.min(3, Number(d.meses) || 0)); if (m0) out.meses = m0; }
@@ -485,7 +498,7 @@ function openXpEditor(pjId, anio, est, pre) {
     if (pr) {
       const libre = !pr.hab || !pr.hab.length, vale = new Set((pr.hab || []).map(tkey));
       const fuera = out.reparto.filter(r => !libre && !vale.has(tkey(r.r))).map(r => r.r);
-      const suma = out.reparto.reduce((s, r) => s + numv(r.raw != null ? r.raw : r.px), 0);
+      const suma = out.reparto.filter(r => !r.ind).reduce((s, r) => s + numv(r.raw != null ? r.raw : r.px), 0);
       const mal = fuera.length ? 'La partida no deja subir ' + fuera.join(', ') + '.' : suma > numv(pr.px) ? 'La partida da ' + pr.px + ' px y has repartido ' + fmt(suma) + '.' : '';
       // the master may go beyond what the game said; a player may not
       if (mal && S.owner !== true) { toast(mal); return; }

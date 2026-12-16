@@ -70,11 +70,12 @@ const E = [
   [/^estudiante-competente$/, { ense: 5, t: '+5 a su Total de Avance cuando alguien le enseña.' }],
   [/^estudiante-mediocre$/, { ense: -3, libro: -3, t: '−3 a los Totales de Avance de enseñanza y de libros (mínimo 1).' }],
   [/^estudiante-aplicado$/, { labTexto: 6, t: '+6 a los Totales de Laboratorio al trabajar con textos de laboratorio ajenos.' }],
+  [/^(estudio|estudiante)-independiente$|^independent-study$/, { avent: 3, practica: 2, t: '+3 a los PX de las aventuras y +2 a los de la Práctica.' }],
   [/^mal-estudiante$/, { labTexto: -6, t: '−6 a los Totales de Laboratorio al trabajar con textos de laboratorio ajenos.' }]
 ];
 
 const clave = x => [tkey(x.n || ''), tkey(x.en || '')].filter(Boolean);
-const NUM = ['ag', 'ini', 'ata', 'def', 'dan', 'iniLanz', 'libro', 'libroCond', 'visDado', 'escribe', 'alumnos', 'ense', 'labTexto'];
+const NUM = ['ag', 'ini', 'ata', 'def', 'dan', 'iniLanz', 'libro', 'libroCond', 'visDado', 'escribe', 'alumnos', 'ense', 'labTexto', 'avent', 'practica'];
 
 /* all the effects of a sheet: { it: [{ n, clase, t, cond, acc }], ag, ini, ata, def, dan, tam, iniLanz, lanz, … } */
 /* the magical effects on a character (pj.efectos, the «Efectos mágicos» tab: efectosmagicos.js) and what they change while they last */
@@ -171,6 +172,8 @@ function estudioTxt(pj, tipo) {
   } else if (t === 'Enseñanza' || t === 'Entrenamiento' || t === 'Aprender' || t === 'Enseñar') {
     if (e.ense) out.push('como alumno ' + sg(e.ense) + ' a su Total (' + por(/estudiante/).map(x => x.n).join(', ') + ')');
     if (e.alumnos) out.push('como maestro ' + sg(e.alumnos) + ' al Total del alumno (Pedagogo)');
+  } else if (t === 'Práctica') {
+    if (e.practica) out.push('+' + e.practica + ' px a la Práctica (' + por(/independ/).map(x => x.n).join(', ') + ')');
   } else if (/^Laboratorio: aprender/.test(t)) {
     if (e.labTexto) out.push(sg(e.labTexto) + ' al Total de Laboratorio con textos ajenos (' + por(/estudiante-aplicado|mal-estudiante/).map(x => x.n).join(', ') + ')');
   } else if (/^Escribir|^Copiar/.test(t)) {
