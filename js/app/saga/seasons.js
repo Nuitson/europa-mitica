@@ -10,6 +10,7 @@ import { applyLocal, LAB_KIND, labOps, labPanel } from './labwork.js';
 import { rutGuarda, rutinaBox, rutTxt } from './rutinas.js';
 import { mejOps, mejoraBox, mejTxt } from './mejoralab.js';
 import { labSummary } from './library.js';
+import { matrizLab } from './matrizlab.js';
 import { openEnvejecimiento, pendientes } from './envejecimiento.js';
 import { openPasar } from './estacion.js';
 import { panelMaestro } from './objetivos.js';
@@ -439,7 +440,7 @@ function openXpEditor(pjId, anio, est, pre) {
   function elige(v) {
     d.tipo = v;
     if (v !== 'Aprender') { d.reparto = d.reparto.filter(r => !r.apr); if (!d.reparto.length) d.reparto.push(blank()); }
-    ponInd(); ponTipo(); setHint(); drawRows(); lab.draw(LAB_KIND[d.tipo]); drawEstudio(); rutina.draw(); mejora.draw(); act.draw(d.tipo);
+    ponInd(); ponTipo(); setHint(); drawRows(); lab.draw(LAB_KIND[d.tipo]); drawEstudio(); rutina.draw(); mejora.draw(); act.draw(d.tipo); ponMatriz();
   }
   // Enseñar, Aprender, Escribir un libro y Fijar una Conexión Arcana (actividades.js); the class's px go in a row of their own
   const act = actividadPanel(d, pj, pjId, base, existing ? origId : null, {
@@ -462,12 +463,26 @@ function openXpEditor(pjId, anio, est, pre) {
     if (pr && !aventurasDe(pj, d.anio, d.est).some(x => x.partida === pr.partida) && !(existing && existing.premio === pr)) fuente('');
     autoMeses(); ponAventura(); act.draw(d.tipo);
   });
+  /* la matriz de Totales de Laboratorio de base, para cualquier actividad de laboratorio (y traducir textos): se esconde sola si el panel de la
+     actividad (aprender, inventar, objetos mágicos…) ya pinta la suya */
+  const mxBase = h('div', { class: 'mx-base' });
+  const ponMatriz = () => {
+    const t = d.tipo || '', lab_ = /^Laboratorio|^Traducir textos de laboratorio/.test(t);
+    const propia = !!(lab.box.querySelector('.mx-lab-frame') || act.box.querySelector('.mx-lab-frame') || mejora.box.querySelector('.mx-lab-frame'));
+    mxBase.replaceChildren();
+    mxBase.hidden = !lab_ || propia;
+    if (mxBase.hidden) return;
+    mxBase.appendChild(matrizLab(pj, base, pjId, { opts: { act: ['Hechizos'] }, titulo: 'Matriz de laboratorio de ' + pj.nombre }));
+    mxBase.appendChild(h('p', { class: 'fh', text: 'El Total de Laboratorio de cada Técnica y Forma (Técnica + Forma + Inteligencia + Teoría Mágica + aura + bonos del laboratorio y de las Virtudes).' }));
+  };
+  [lab.box, act.box, mejora.box].forEach(b => new MutationObserver(ponMatriz).observe(b, { childList: true, subtree: true }));
   const body = [
     cuando_,
     avisoHeridas,
     tipoBox,
     avisoAv,
     hint,
+    mxBase,
     act.box,
     estudio,
     lab.box,
@@ -484,6 +499,7 @@ function openXpEditor(pjId, anio, est, pre) {
         } }, 'Ver la tabla de experiencia'), total])]),
     field('Nota', h('textarea', { rows: 2, oninput: ev => { d.nota = ev.target.value; } }, d.nota || ''))];
   setHint();
+  ponMatriz();
   drawEstudio();
   lab.draw(LAB_KIND[d.tipo]);
   rutina.draw();
