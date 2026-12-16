@@ -1,5 +1,6 @@
 /* Exportar, importar y borrar personajes: un archivo JSON con la ficha, sus estaciones (avance) y su retrato.
-   Importar crea siempre un personaje nuevo, en esta saga o en otra: nunca toca los que ya hay. */
+   Importar crea siempre un personaje nuevo, en esta saga o en otra: nunca toca los que ya hay.
+   Reemplazar (solo el máster) cambia por completo un personaje que ya está: su ficha y sus estaciones pasan a ser las del archivo. */
 import { h } from '../base.js';
 import { S, SEASONS, tkey } from './state.js';
 import { dbWrite, localDel, localPut, openModal, stamp, toast } from './core.js';
@@ -165,4 +166,84 @@ function importButton() {
   return [h('button', { type: 'button', class: 'btn ghost', onclick: () => file.click() }, 'Importar personaje'), file];
 }
 
-export { borrarPj, exportPj, importButton };
+/* ---------- replace: the character that is here becomes the one in the file (same id, so links and the player stay).
+   Its seasons are the file's: the ones the file lacks are deleted. The portrait is the file's, or stays if the file has none. */
+async function reemplazarPj(id, x) {
+  const viejo = S.pj[id];
+  if (!viejo) { toast('No se encuentra el personaje.'); return false; }
+  const pj = clone(x.p);
+  // what ties the sheet to this saga stays if the file does not say otherwise
+  ['jugador', 'publicado'].forEach(k => { if (!(k in pj) && k in viejo) pj[k] = viejo[k]; });
+  const ops = [];
+  let retViejo = null;
+  if (x.retrato) {
+    const rp = 'retratos/' + rid(16);
+    ops.push(['retratos', rp, { data: x.retrato, tipo: x.retrato.slice(5, x.retrato.indexOf(';')), subido: Date.now() }]);
+    pj.retrato = { id: rp };
+    const r0 = viejo.retrato && viejo.retrato.id;
+    if (r0 && !Object.keys(S.pj).some(k => k !== id && S.pj[k].retrato && S.pj[k].retrato.id === r0)) retViejo = r0;
+  } else if (viejo.retrato) pj.retrato = viejo.retrato;
+  const nuevas = new Set(x.estaciones.map(e => id + '--' + e.anio + '-' + e.est));
+  entriesOf(id).forEach(e => { if (!nuevas.has(e._id)) ops.push(['av', 'avance/' + e._id]); });
+  x.estaciones.forEach(e => ops.push(['av', 'avance/' + id + '--' + e.anio + '-' + e.est, stamp(Object.assign(clone(e), { pj: id }), true)]));
+  if (retViejo) ops.push(['retratos', retViejo]);
+  const sheet = stamp(pj, false);
+  if (viejo.creado) sheet.creado = viejo.creado;
+  ops.push(['pj', 'personajes/' + id, sheet]);   // the sheet last: if a request fails, replacing again finishes it
+  for (let i = 0; i < ops.length; i += MAX_OPS) {
+    const part = ops.slice(i, i + MAX_OPS);
+    const last = i + MAX_OPS >= ops.length;
+    const ok = await dbWrite(() => { const b = S.db.batch(); part.forEach(([, ruta, datos]) => { if (datos) b.set(ruta, datos); else b.delete(ruta); }); return b.commit(); },
+      last ? pj.nombre + ' reemplazado' + (x.estaciones.length ? ' con ' + (x.estaciones.length === 1 ? '1 estación' : x.estaciones.length + ' estaciones') : '') + '.' : null);
+    if (!ok) {
+      if (i) toast('El reemplazo no ha terminado (' + (ops.length - i) + ' cambios sin guardar): vuelve a pulsar «Reemplazar».');
+      return false;
+    }
+    part.forEach(([key, ruta, datos]) => { if (key === 'retratos') return; const k = ruta.slice(ruta.indexOf('/') + 1); if (datos) localPut(key, k, datos); else localDel(key, k); });
+  }
+  return true;
+}
+
+function reemplazarDialog(id, x) {
+  const viejo = S.pj[id], n = x.estaciones.length, antes = entriesOf(id).length;
+  const nuevas = new Set(x.estaciones.map(e => id + '--' + e.anio + '-' + e.est));
+  const sobran = entriesOf(id).filter(e => !nuevas.has(e._id)).length;
+  const body = [
+    h('p', null, [h('b', { text: viejo.nombre }), ' se va a sustituir por «', h('b', { text: x.p.nombre }), '» del archivo.']),
+    h('ul', { class: 'imp-list' }, [
+      h('li', { text: 'Ficha: la del archivo, entera (ahora tiene ' + (viejo.hechizos || []).length + ' hechizos; el archivo, ' + (x.p.hechizos || []).length + ')' }),
+      h('li', { text: 'Estaciones: ' + n + ' del archivo (ahora ' + antes + ')' + (sobran ? '; se borran ' + sobran + ' que el archivo no trae' : '') }),
+      h('li', { text: x.retrato ? 'Retrato: el del archivo' : 'Retrato: se queda el que tiene' })]),
+    h('p', { class: 'note warn', text: 'Lo que hay ahora de este personaje se pierde. Si dudas, pulsa antes «Exportar» para guardarlo.' }),
+    x.malas ? h('p', { class: 'note warn', text: (x.malas === 1 ? 'Una estación' : x.malas + ' estaciones') + ' del archivo no se importan: sin año o estación válidos, o repetidas.' }) : null];
+  const go = h('button', { type: 'button', class: 'btn' }, 'Reemplazar');
+  const close = openModal('Reemplazar personaje', body, [go, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
+  go.addEventListener('click', async () => {
+    go.disabled = true;
+    const ok = await reemplazarPj(id, x);
+    go.disabled = false;
+    if (ok) close();
+  });
+}
+
+/* the «Reemplazar con un archivo» button of a character's page (master only) and its hidden file field */
+function replaceButton(id) {
+  const file = h('input', { type: 'file', accept: 'application/json,.json', hidden: true, 'aria-label': 'Archivo con el personaje que sustituye a este' });
+  file.addEventListener('change', async () => {
+    const f = file.files && file.files[0];
+    file.value = '';
+    if (!f) return;
+    if (!canWrite() || S.owner !== true) { toast('Solo el máster puede reemplazar un personaje.'); return; }
+    if (f.size > MAX_BYTES) { toast('El archivo es demasiado grande para ser un personaje.'); return; }
+    let x;
+    try {
+      let d;
+      try { d = JSON.parse(await f.text()); } catch (e) { throw new Error('Ese archivo no es un personaje exportado.'); }
+      x = leerArchivo(d);
+    } catch (e) { toast(e.message); return; }
+    reemplazarDialog(id, x);
+  });
+  return [h('button', { type: 'button', class: 'btn ghost', title: 'Sustituye por completo este personaje (ficha y estaciones) por el de un archivo exportado', onclick: () => file.click() }, 'Reemplazar con un archivo'), file];
+}
+
+export { borrarPj, exportPj, importButton, replaceButton };
