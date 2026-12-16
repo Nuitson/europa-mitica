@@ -59,6 +59,17 @@ function otrasList() {
   const todas = allCovs(), oc = otrasOcultas(), dueno = S.owner === true;
   return otrasIds().map(id => todas.find(c => c._id === id)).filter(Boolean).map(c => Object.assign({}, c, { oculta: oc.has(c._id) })).filter(c => dueno || !c.oculta);
 }
+/* las alianzas aliadas: de las otras alianzas de la saga, las que tienen la relación «Aliada» (en su documento alianzas/{id}, o el que lleva su nombre si es la de un
+   libro de Tribunal). aliadasBox(excl): un botón a «Otras alianzas» y un desplegable con ellas para ir directo a una (excl: la que se está viendo) */
+const docDeCov = c => S.al[c._id] || Object.values(S.al).find(a => normName(a.n) === normName(c.n)) || null;
+const aliadas = () => otrasList().filter(c => { const d = docDeCov(c); return d && d.relacion === 'aliada'; });
+function aliadasBox(excl) {
+  const L = aliadas().filter(c => c._id !== excl);
+  const ir = h('select', { class: 'cov-aliadas-sel', 'aria-label': 'Alianzas aliadas', disabled: L.length ? null : true,
+    onchange: ev => { if (ev.target.value) location.hash = ev.target.value; } },
+    [h('option', { value: '', text: L.length ? 'Alianzas aliadas (' + L.length + ')…' : 'Sin alianzas aliadas' })].concat(L.map(c => h('option', { value: c.href, text: c.n + (c.oculta ? ' (oculta)' : '') }))));
+  return h('div', { class: 'cov-aliadas' }, [h('a', { class: 'btn ghost', href: '#otras-alianzas', title: 'Las otras alianzas de la saga', text: 'Alianzas aliadas' }), ir]);
+}
 function visToggle(c) {
   const on = !c.oculta;
   const b = h('button', { type: 'button', class: 'hb-tog', 'aria-pressed': on ? 'true' : 'false', title: on ? 'Los jugadores la ven. Pulsa para ocultarla.' : 'Los jugadores no la ven. Pulsa para mostrarla.' },
@@ -338,4 +349,4 @@ function masterTribunales() {
   return sec;
 }
 
-export { bookCovs, covenantsOf, fichaArchivo, masterTribunales, sagaCov, sagaTrib, TRIBUNALES, tribHidden, tribName, tribTitle, viewAlianza, viewArmeria, otrasList, viewOtras };
+export { aliadas, aliadasBox, bookCovs, covenantsOf, fichaArchivo, masterTribunales, sagaCov, sagaTrib, TRIBUNALES, tribHidden, tribName, tribTitle, viewAlianza, viewArmeria, otrasList, viewOtras };
