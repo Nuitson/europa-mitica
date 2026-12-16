@@ -1,8 +1,10 @@
 /* Los libros y los textos de laboratorio de una alianza pregenerada, al azar (alianza.js, aplicaPregen, si el máster lo elige en vez de
    crearlos él). Lee las filas de los recursos del libro básico (PAQUETES):
    - «Summa de un Arte, nivel N, calidad C» (y «3 summae…»): una summa por cada una, de un Arte al azar (sin repetir mientras se pueda);
-   - «Summa de una Habilidad…»: de una Habilidad académica o arcana al azar;
+   - «Summa de una Habilidad…»: de cualquier Habilidad de las que puede haber libros (librosnombres.js), al azar;
    - «Tractatus de calidad C» (y «12 tractatus…»): de un Arte (dos de cada tres) o de una Habilidad, al azar;
+   Los títulos y los autores salen de data/libros-nombres.json (los libros de la Biblioteca de Duxmollis y otros con su estilo); el de
+   una Habilidad mundana (Generales, Marciales, Académicas, lenguas, la Iglesia, las áreas) es un libro mundano.
    - «N niveles de hechizos (ninguno por encima de M)»: hechizos del catálogo de la web, al azar y sin repetir, hasta sumar esos niveles.
    Cada libro va a la biblioteca (libros/{id}) y cada hechizo, a los textos de la biblioteca (textos/{id}); la fila de Puntos de
    Construcción se cambia por una fila enlazada a cada uno (pcedit.js: [categoría, '', puntos, 'libros:id' | 'textos:id', '']).
@@ -13,9 +15,9 @@ import { dbWrite, localPut, stamp } from './core.js';
 import { newId } from './rules.js';
 import { hechCat } from '../info.js';
 import { libroPts } from './libros.js';
+import { cargarNombres, habilidadesLibro, nombraLibro } from './librosnombres.js';
 
 const MAX_OPS = 300;   // the server takes at most 300 changes per request (api/lib.php, escribir)
-const HABS = ['Artes Liberales', 'Filosofía', 'Ley civil y canónica', 'Ley común', 'Medicina', 'Teología', 'Con. divino', 'Con. feérico', 'Con. infernal', 'Con. mágico', 'Derecho Hermético', 'Penetración', 'Teoría Mágica'];
 const azar = n => Math.floor(Math.random() * n);
 const baraja = l => { const a = l.slice(); for (let i = a.length - 1; i > 0; i--) { const j = azar(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 // draws without repeating until the deck runs out, then shuffles it again
@@ -23,7 +25,7 @@ function mazo(l) { let m = []; return () => { if (!m.length) m = baraja(l); retu
 
 /* the books and spells of the rows: { libros: [doc], textos: [doc], resto: [rows that stay] } */
 function plan(pc) {
-  const arte = mazo(ARTS), hab = mazo(HABS), libros = [], textos = [], resto = [];
+  const arte = mazo(ARTS), hab = mazo(habilidadesLibro()), libros = [], textos = [], resto = [];
   pc.forEach(r => {
     const cat = r[0], d = String(r[1] || '');
     let m;
@@ -57,12 +59,15 @@ function hechizos(total, tope) {
 
 /* makes them and changes f.pc; returns { libros, textos } made, or null if it could not write them */
 async function librosAlAzar(f) {
-  const p = plan(f.pc || []);
+  try { await cargarNombres(); } catch (e) { return null; }
+  const p = plan(f.pc || []), usados = new Set();
   if (!p.libros.length && !p.textos.length) return { libros: 0, textos: 0 };
   const ops = [], filas = [];
   p.libros.forEach(l => {
-    const doc = { n: (l.tipo === 'Summa' ? 'Summa' : 'Tractatus') + ' de ' + l.tema, tipo: l.tipo, tema: l.tema, calidad: l.calidad, autor: '', idioma: 'Latín', nota: 'Puntos de Construcción de la alianza (al azar)', prop: 'Alianza' };
+    const nm = nombraLibro(l.tema, usados);
+    const doc = { n: nm.n, tipo: l.tipo, tema: l.tema, calidad: l.calidad, autor: nm.autor, idioma: nm.idioma, nota: 'Puntos de Construcción de la alianza (al azar)', prop: 'Alianza' };
     if (l.tipo === 'Summa') doc.nivel = l.nivel;
+    if (nm.mundano) doc.mundano = true;
     const id = newId('libro ' + l.tema);
     ops.push(['li', 'libros/' + id, doc]);
     filas.push(['Biblioteca', '', String(libroPts(doc)), 'libros:' + id, '']);
