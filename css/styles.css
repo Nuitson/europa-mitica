@@ -2555,3 +2555,6 @@ body.gate-on > .fx-fijo, body.pres-on .fx-fijo { display: none !important; }
 .pj-desc .s-pers .sh-h { font: 400 22px/1.15 var(--f-head); color: var(--blood-ink); margin: 0 0 6px; }
 .pj-desc .s-pers .sh-ledger li { font-size: 16px; padding: 5px 0 4px; }
 @media (max-width: 720px) { .pj-desc.con-pers { grid-template-columns: minmax(0, 1fr); } }
+/* the Form of the spell resisted, in the sheet's Magic Resistance (resistencia.js, filasFicha) */
+.res-forma-w { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+.res-forma { font: 400 14px/1.2 var(--f-body); padding: 1px 4px; max-width: 9.5em; }
