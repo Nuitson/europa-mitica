@@ -2653,14 +2653,31 @@ button.bk-card:focus-visible { outline: 2px solid var(--blood); outline-offset: 
 .bk-sel-slot .fh { margin: 4px 0; }
 .modal-b .bk-grid { grid-template-columns: 1fr; }
 
-/* contador de Puntos de Construcción y chequeo de viabilidad de una alianza */
-.cov-viab { display: grid; gap: 8px; margin: 10px 0 14px; padding: 10px 14px; border: 1px solid var(--rule-2); border-radius: 8px; background: var(--card); }
-.cov-viab-pc { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
-.cov-viab-pc.bad b, .cov-viab-pc.bad span { color: var(--neg); }
-.cov-viab-pc.pend span { color: var(--gold, #b8860b); }
-.cov-viab-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; line-height: 1.4; }
-.cov-viab-l .error { color: var(--neg); }
-.cov-viab-l .ok { color: var(--pos, #2e7d32); }
+/* contador de Puntos de Construcción y chequeo de viabilidad de una alianza (alianzaviabilidad.js) */
+.cov-viab { display: grid; gap: 14px; margin: 10px 0 16px; padding: 14px 16px; border: 1px solid var(--rule-2); border-radius: 10px; background: var(--card); }
+.cv-head { display: grid; gap: 6px; }
+.cv-tit { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.cv-niv { font: 500 13px/1.2 var(--f-ui); color: var(--ink-3); }
+.cv-num b { font: 600 28px/1 var(--f-body); }
+.cv-num span { color: var(--ink-3); }
+.cv-bar { display: flex; height: 8px; border-radius: 99px; overflow: hidden; background: color-mix(in srgb, var(--ink-3) 22%, transparent); }
+.cv-bar-h { background: var(--pos); }
+.cv-bar-p { background: repeating-linear-gradient(45deg, var(--gold) 0 4px, color-mix(in srgb, var(--gold) 45%, transparent) 4px 8px); }
+.cv-bar.bad .cv-bar-h { background: var(--neg); }
+.cv-est { font: 500 14px/1.3 var(--f-ui); color: var(--ink-3); }
+.cv-est.pend { color: var(--gold); } .cv-est.ok { color: var(--pos); } .cv-est.bad { color: var(--neg); }
+.cv-cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px 18px; padding-top: 10px; border-top: 1px solid var(--rule); }
+.cv-cat { display: grid; grid-template-columns: 1fr auto; gap: 3px 8px; align-items: center; font-size: 14px; }
+.cv-cat .cv-bar { grid-column: 1 / -1; height: 5px; order: 3; }
+.cv-cat-v { color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.cv-checks { list-style: none; margin: 0; padding: 10px 0 0; border-top: 1px solid var(--rule); display: grid; gap: 10px; }
+.cv-checks li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; }
+.cv-checks b { display: block; font-size: 15px; line-height: 1.3; }
+.cv-checks p { margin: 2px 0 0; font-size: 14px; line-height: 1.4; color: var(--ink-3); }
+.cv-ico { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font: 700 12px/1 var(--f-ui); color: var(--card); }
+.cv-error .cv-ico { background: var(--neg); } .cv-error b { color: var(--neg); }
+.cv-aviso .cv-ico { background: var(--gold); }
+.cv-ok .cv-ico { background: var(--pos); }
 
 /* asistente de la alianza: los pasos */
 .cov-pasos { display: flex; flex-wrap: wrap; gap: 6px 14px; list-style: none; margin: 0 0 10px; padding: 0; }
@@ -2686,5 +2703,3 @@ button.bk-card:focus-visible { outline: 2px solid var(--blood); outline-offset: 
 .cov-pasos li.mal .lnk { color: var(--neg); opacity: 1; }
 .cov-pasos li.mal .lnk::before { content: '✖ '; }
 .btn-motivo { display: inline-block; flex-basis: 100%; order: 9; font: italic 400 14px/1.35 var(--f-body); color: var(--ink-3); margin: 2px 0; }
-.cov-viab-cats { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 15px; }
-.cov-viab-cats li.pend span { color: var(--gold); }

@@ -25,47 +25,64 @@ function filasDe(f) {
 
 /* { pc: { tot, plan, pres, quedan }, items: [{ n: 'error'|'aviso'|'ok', t }] } */
 function viabilidad(ficha) {
-  const f = normalizaHojas(JSON.parse(JSON.stringify(ficha))), items = [], add = (n, t) => items.push({ n: n, t: t });
+  const f = normalizaHojas(JSON.parse(JSON.stringify(ficha))), items = [], add = (n, tit, t) => items.push({ n: n, tit: tit, t: t });
   const nv = nivelDe(f), pres0 = numv(f.presupuesto), pres = pres0 > 0 ? pres0 : nv.elegido && isFinite(nv.n[1]) ? nv.n[1] : 0, filas = filasDe(f), plan = filas.filter(x => x.plan).reduce((t, x) => t + x.pts, 0), hechos = nv.tot - plan, quedan = pres > 0 ? pres - hechos : null;
   const cats = [];
   filas.forEach(x => { let c = cats.find(y => y.cat === x.cat); if (!c) cats.push(c = { cat: x.cat, hecho: 0, plan: 0 }); c[x.plan ? 'plan' : 'hecho'] += x.pts; });
   const pc = { tot: hechos, plan: plan, cats: cats, pres: pres > 0 ? pres : null, defecto: !(pres0 > 0) && pres > 0, quedan: quedan, nivel: nv.n ? nv.n[0] : '' };
+  // each check: n (error | aviso | ok), a short title and one line that says what to do
   const r = revisa(f);
-  r.errores.forEach(t => add('error', t));
-  r.avisos.forEach(t => add('aviso', t));
-  if (plan > 0) add('aviso', plan + ' Puntos de Construcción están en filas sin concretar (las de la plantilla de recursos, o libros y textos que todavía no existen): genera la biblioteca al azar («Poder y recursos»), enlaza cada fila a su libro, texto u objeto, o reescríbela diciendo qué es (qué fuente de vis, qué especialista…).');
+  r.errores.forEach(t => add('error', 'Contra las reglas', t));
+  // (what the counter already shows, the points not distributed, is not repeated)
+  r.avisos.filter(t => !/sin repartir/.test(t)).forEach(t => add('aviso', 'Por hacer', t));
+  if (plan > 0) add('aviso', pl(plan, 'punto sin concretar', 'puntos sin concretar'), 'Genera la biblioteca al azar (paso «Poder y recursos») o concreta cada fila: enlázala a su libro, texto u objeto, o escribe qué es.');
   const hc = calcHab(f), personas = f.hab.personas.length;
-  if (!personas) add('aviso', 'Todavía no hay habitantes: sin ellos no se pueden calcular los gastos ni saber si hay quien sirva a los magi.');
+  if (!personas) add('aviso', 'Sin habitantes', 'Añádelos en la hoja de Habitantes para calcular los gastos y saber si hay quien sirva a los magi.');
   else {
     const magi = hc.por.consejo.n, grogs = hc.por.turba.n;
-    if (!magi) add('aviso', 'El Consejo no tiene ningún magus.');
-    if (hc.grogReq > grogs) add('error', 'Faltan ' + pl(hc.grogReq - grogs, 'grog', 'grogs') + ': hace falta uno por magus en la turba (hay ' + grogs + ' para ' + pl(magi, 'magus', 'magi') + ').');
-    if (hc.sirvReq > hc.por.sirvientes.n) add('error', 'Faltan ' + pl(hc.sirvReq - hc.por.sirvientes.n, 'sirviente', 'sirvientes') + ' (hay ' + hc.por.sirvientes.n + ' y hacen falta ' + hc.sirvReq + ').');
-    if (hc.transReq > hc.por.transportistas.n) add('error', 'Faltan ' + pl(hc.transReq - hc.por.transportistas.n, 'transportista', 'transportistas') + ' para traer los suministros (hay ' + hc.por.transportistas.n + ' y hacen falta ' + hc.transReq + ').');
+    if (!magi) add('aviso', 'Consejo vacío', 'Añade los magi de la alianza al Consejo, en la hoja de Habitantes.');
+    if (hc.grogReq > grogs) add('error', 'Faltan ' + pl(hc.grogReq - grogs, 'grog', 'grogs'), 'Hace falta uno por magus en la turba: hay ' + grogs + ' para ' + pl(magi, 'magus', 'magi') + '.');
+    if (hc.sirvReq > hc.por.sirvientes.n) add('error', 'Faltan ' + pl(hc.sirvReq - hc.por.sirvientes.n, 'sirviente', 'sirvientes'), 'Hay ' + hc.por.sirvientes.n + ' y hacen falta ' + hc.sirvReq + '.');
+    if (hc.transReq > hc.por.transportistas.n) add('error', 'Faltan ' + pl(hc.transReq - hc.por.transportistas.n, 'transportista', 'transportistas'), 'Para traer los suministros: hay ' + hc.por.transportistas.n + ' y hacen falta ' + hc.transReq + '.');
     const fin = calcFin(f, hc, f.vt);
-    if (!f.fin.fuentes.length && fin.total > 0) add('error', 'No tiene ninguna fuente de ingresos y gasta ' + lib(fin.total) + ' al año.');
-    else if (fin.balance < 0) add('error', 'No se sostiene: ingresa ' + lib(fin.ingresos) + ' y gasta ' + lib(fin.total) + ' al año (le faltan ' + lib(-fin.balance) + ').');
-    else if (fin.total > 0 && fin.balance < fin.total * 0.1) add('aviso', 'Se sostiene por poco: ingresa ' + lib(fin.ingresos) + ', gasta ' + lib(fin.total) + ' y le sobran ' + lib(fin.balance) + '.');
-    else if (fin.total > 0) add('ok', 'Se sostiene: ingresa ' + lib(fin.ingresos) + ', gasta ' + lib(fin.total) + ' y le sobran ' + lib(fin.balance) + ' al año.');
-    if (hc.grogReq <= grogs && hc.sirvReq <= hc.por.sirvientes.n && hc.transReq <= hc.por.transportistas.n && magi) add('ok', 'Hay grogs, sirvientes y transportistas de sobra para ' + pl(magi, 'magus', 'magi') + ' y ' + hc.ph + ' puntos de habitantes.');
+    if (!f.fin.fuentes.length && fin.total > 0) add('error', 'Sin ingresos', 'Gasta ' + lib(fin.total) + ' al año y no tiene ninguna fuente de ingresos: añádelas en Finanzas.');
+    else if (fin.balance < 0) add('error', 'No se sostiene', 'Ingresa ' + lib(fin.ingresos) + ' y gasta ' + lib(fin.total) + ' al año: le faltan ' + lib(-fin.balance) + '.');
+    else if (fin.total > 0 && fin.balance < fin.total * 0.1) add('aviso', 'Se sostiene por poco', 'Ingresa ' + lib(fin.ingresos) + ', gasta ' + lib(fin.total) + ' y le sobran ' + lib(fin.balance) + '.');
+    else if (fin.total > 0) add('ok', 'Se sostiene', 'Ingresa ' + lib(fin.ingresos) + ', gasta ' + lib(fin.total) + ' y le sobran ' + lib(fin.balance) + ' al año.');
+    if (hc.grogReq <= grogs && hc.sirvReq <= hc.por.sirvientes.n && hc.transReq <= hc.por.transportistas.n && magi) add('ok', 'Personal suficiente', 'Grogs, sirvientes y transportistas para ' + pl(magi, 'magus', 'magi') + ' y ' + hc.ph + ' puntos de habitantes.');
   }
+  // errors first, then what is left to do, then what is right
+  const ORD = { error: 0, aviso: 1, ok: 2 };
+  items.sort((a, b) => ORD[a.n] - ORD[b.n]);
   return { pc: pc, items: items };
 }
 
-/* el panel vivo: lee la ficha con get() cada vez que se llama a pinta() */
+/* the live panel: reads the sheet with get() each time pinta() is called.
+   Top: the Build Points as a bar (distributed, not yet real, free) with the numbers; under it, each category; then the checks */
 function panelViabilidad(get) {
   const box = h('div', { class: 'cov-viab', 'aria-live': 'polite' });
+  const barra = (hecho, plan, total, cls) => {
+    const t = Math.max(total, hecho + plan, 1), pct = x => Math.max(0, Math.min(100, x / t * 100)) + '%';
+    return h('div', { class: 'cv-bar' + (cls ? ' ' + cls : ''), role: 'img', 'aria-label': hecho + ' repartidos' + (plan ? ', ' + plan + ' sin concretar' : '') + ' de ' + total },
+      [h('span', { class: 'cv-bar-h', style: 'width:' + pct(hecho) }), h('span', { class: 'cv-bar-p', style: 'width:' + pct(plan) })]);
+  };
   function pinta() {
     let v;
     try { v = viabilidad(get()); } catch (e) { box.replaceChildren(h('p', { class: 'fh', text: 'No se ha podido revisar la alianza todavía.' })); return; }
-    const { pc } = v, cls = pc.quedan == null ? '' : pc.quedan < 0 ? 'bad' : pc.quedan === 0 ? 'ok' : 'pend';
-    const txt = (pc.quedan == null ? 'sin presupuesto indicado' : pc.quedan < 0 ? 'te pasas en ' + -pc.quedan : pc.quedan === 0 ? 'todos repartidos' : 'sin repartir: ' + pc.quedan)
-      + (pc.plan > 0 ? ' (' + pc.plan + ' sin concretar)' : '');
-    box.replaceChildren(
-      h('div', { class: 'cov-viab-pc ' + cls }, [h('b', { text: 'Puntos de Construcción' }), h('span', { text: 'Repartidos ' + pc.tot + (pc.pres ? ' de ' + pc.pres + (pc.defecto ? ' (máximo del nivel)' : '') : '') + ' · ' + txt }), pc.nivel ? h('small', { text: 'Nivel de poder: ' + pc.nivel }) : null]),
-      // by category: what is distributed and what is still a plan
-      pc.cats.length ? h('ul', { class: 'cov-viab-cats' }, pc.cats.map(c => h('li', { class: c.plan ? 'pend' : '' }, [h('b', { text: c.cat + ' ' }), h('span', { text: c.hecho + (c.plan ? ' · ' + c.plan + ' sin concretar' : '') })]))) : null,
-      v.items.length ? h('ul', { class: 'cov-viab-l' }, v.items.map(i => h('li', { class: i.n, text: (i.n === 'error' ? '✖ ' : i.n === 'aviso' ? '⚠ ' : '✔ ') + i.t }))) : null);
+    const { pc } = v, pres = pc.pres || 0;
+    const estado = !pres ? ['', 'Sin presupuesto: indica cuántos tiene la alianza'] : pc.quedan < 0 ? ['bad', 'Te pasas en ' + -pc.quedan]
+      : pc.quedan === 0 ? ['ok', 'Todos repartidos'] : ['pend', pc.quedan + ' por repartir' + (pc.plan ? ' (' + pc.plan + ' sin concretar)' : '')];
+    const cab = h('div', { class: 'cv-head' }, [
+      h('div', { class: 'cv-tit' }, [h('span', { class: 'fl', text: 'Puntos de Construcción' }), pc.nivel ? h('span', { class: 'cv-niv', text: 'Nivel de poder ' + pc.nivel.toLowerCase() }) : null]),
+      h('div', { class: 'cv-num' }, [h('b', { text: String(pc.tot) }), h('span', { text: pres ? ' de ' + pres + (pc.defecto ? ' (máximo del nivel)' : '') + ' repartidos' : ' repartidos' })]),
+      barra(pc.tot, pc.plan, pres, estado[0]),
+      h('div', { class: 'cv-est ' + estado[0], text: estado[1] })]);
+    const cats = pc.cats.length ? h('div', { class: 'cv-cats' }, pc.cats.map(c => h('div', { class: 'cv-cat' }, [
+      h('span', { class: 'cv-cat-n', text: c.cat }), barra(c.hecho, c.plan, c.hecho + c.plan), h('span', { class: 'cv-cat-v', text: c.hecho + ' / ' + (c.hecho + c.plan) })]))) : null;
+    const ICO = { error: '✖', aviso: '!', ok: '✔' };
+    const lista = v.items.length ? h('ul', { class: 'cv-checks' }, v.items.map(i => h('li', { class: 'cv-' + i.n }, [
+      h('span', { class: 'cv-ico', 'aria-hidden': 'true', text: ICO[i.n] }), h('div', null, [h('b', { text: i.tit }), h('p', { text: i.t })])]))) : null;
+    box.replaceChildren(cab, cats, lista);
   }
   pinta();
   return { el: box, pinta: pinta };
