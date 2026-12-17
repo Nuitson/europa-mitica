@@ -784,8 +784,9 @@ function openVisEditor(id, anio, est) {
 }
 /* vis sold or bought for silver («Alianzas», pág. 93, «El precio de la Vis»): the movement of vis and the one of the treasury at
    once; about ten pounds a pawn is the book's rule of thumb */
-function openVisPlata(anio, est) {
-  const d = { anio: anio, est: est, que: 'venta', arte: ARTS[0], peones: '', precio: 10, con: '' };
+/* pre (optional, interacciones.js): { con: who, valida(v): an error or '', despues(v): after saving } with v = { venta, arte, n, lb, anio, est, txt } */
+function openVisPlata(anio, est, pre) {
+  const d = { anio: anio, est: est, que: 'venta', arte: ARTS[0], peones: '', precio: 10, con: (pre && pre.con) || '' };
   const tot = h('p', { class: 'note' });
   const upd = () => { const n = Math.max(0, numv(d.peones)), lb = Math.round(n * numv(d.precio) * 100) / 100; tot.textContent = (d.que === 'venta' ? 'Salen ' : 'Entran ') + n + (n === 1 ? ' peón' : ' peones') + ' de ' + d.arte + ' y ' + (d.que === 'venta' ? 'entran ' : 'salen ') + lb + (lb === 1 ? ' libra' : ' libras') + ' de plata.'; };
   const peIn = inp(d.peones, v => { d.peones = v; upd(); }, { type: 'number', min: '1', step: '1', inputmode: 'numeric' });
@@ -803,6 +804,8 @@ function openVisPlata(anio, est) {
     const n = Math.round(numv(d.peones)), lb = Math.round(n * numv(d.precio) * 100) / 100;
     if (!(n > 0)) { falta(peIn, 'Indica cuántos peones.'); return; }
     const venta = d.que === 'venta', con = String(d.con || '').trim();
+    const err = pre && pre.valida ? pre.valida({ venta: venta, arte: d.arte, n: n }) : '';
+    if (err) { falta(peIn, err); return; }
     const txt = (venta ? 'Venta' : 'Compra') + ' de ' + n + (n === 1 ? ' peón' : ' peones') + ' de vis de ' + d.arte + (con ? (venta ? ' a ' : ' de ') + con : '');
     const vis = stamp({ anio: Number(d.anio), est: Number(d.est), tipo: venta ? 'Venta por plata' : 'Compra por plata', nota: txt + ', por ' + lb + ' libras', v: { [d.arte]: venta ? -n : n } }, true);
     const tes = stamp({ anio: Number(d.anio), est: Number(d.est), concepto: txt, libras: venta ? lb : -lb }, true);
@@ -811,7 +814,7 @@ function openVisPlata(anio, est) {
     save.disabled = true;
     const ok = await dbWrite(() => { const b = S.db.batch(); b.set('vis/' + rv.id, vis); b.set('tesoreria/' + rt.id, tes); return b.commit(); }, txt + ': apuntado en la vis y en la tesorería');
     save.disabled = false;
-    if (ok) { localPut('vis', rv.id, vis); localPut('tes', rt.id, tes); close(); }
+    if (ok) { localPut('vis', rv.id, vis); localPut('tes', rt.id, tes); close(); if (pre && pre.despues) await pre.despues({ venta: venta, arte: d.arte, n: n, lb: lb, anio: Number(d.anio), est: Number(d.est), txt: txt }); }
   });
 }
 // the categories of a detailed account: the book's yearly expenses, the income and the rest

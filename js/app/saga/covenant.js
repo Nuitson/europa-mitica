@@ -13,6 +13,7 @@ import { cargar as cargarVT, cargarLibGen, datos as datosVT, libGen, viewFicha }
 import { detalleSituacion } from '../situacion.js';
 import { TRIBUNALES } from '../tribunales.js';
 import { PESTANAS_RECURSOS, viewRecursos } from './alianzarecursos.js';
+import { viewInteracciones } from './interacciones.js';
 
 const tribName = k => { const t = TRIBUNALES.find(x => x[0] === k); return t ? t[1] : k; };
 const tribTitle = k => { const n = tribName(k); return 'Tribunal ' + (/^(el|los) /.test(n) ? n.replace(/^el /, 'del ').replace(/^los /, 'de los ') : 'de ' + n); };
@@ -201,7 +202,9 @@ function viewAlianza(id, tab) {
   const a = S.al[id];
   if (a) {
     // another covenant: the same sheet as the saga's (alianza.js), with its library and Build Points after the sheets
-    viewFicha(tab, id, { tabs: PESTANAS_RECURSOS, render: (content, k) => viewRecursos(content, k, { id: id, n: a.n, trib: a.tribunal }) });
+    // and «Interacciones»: the players' characters there and «Comerciante» (interacciones.js)
+    viewFicha(tab, id, { tabs: PESTANAS_RECURSOS.concat([['interacciones', 'Interacciones']]), render: (content, k, f, guarda) => (k === 'interacciones'
+      ? viewInteracciones(content, { id: id, n: a.n, trib: a.tribunal }, f, guarda, (sagaCov() || {}).n) : viewRecursos(content, k, { id: id, n: a.n, trib: a.tribunal })) });
     return;
   }
   page.appendChild(sagaCrumbs([['Otras alianzas', '#otras-alianzas'], ['Alianza', null]]));
