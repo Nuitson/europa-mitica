@@ -36,35 +36,36 @@ function viewSeasons(slug) {
   page.innerHTML = '';
   page.appendChild(sagaCrumbs([['Estación actual', '#estaciones'], [sname(a, e), null]]));
   const [pa, pe] = sprev(a, e), [na, ne] = snext(a, e);
-  page.appendChild(h('div', { class: 'season-nav' }, [
-    h('a', { class: 'chip', href: '#estaciones--' + pa + '-' + pe, text: '‹ ' + sname(pa, pe) }),
-    h('a', { class: 'chip', href: '#estaciones--' + na + '-' + ne, text: sname(na, ne) + ' ›' })]));
-  page.appendChild(h('h1', { class: 'doc-title', text: (isCur ? 'Estación actual · ' : '') + sname(a, e) }));
-  const meta = h('div', { class: 'doc-meta' }, [isCur ? h('span', { class: 'badge-cur', text: 'Estación actual' }) : h('span', { text: 'Estación actual: ' + sname(ca, ce) })]);
-  if (!isCur) meta.appendChild(h('a', { href: '#estaciones', text: 'Ir a la actual' }));
-  meta.appendChild(h('span', { text: 'Aura de la alianza ' + sagaAura() }));
-  // the saga's season and the covenant aura are the master's to change
+  // the season large, between the previous and the next one; under it, how many characters have their activity and the button to pass
   const master = canWrite() && S.owner === true;
+  const meta = h('div', { class: 'est-meta' }, [isCur ? h('span', { class: 'badge-cur', text: 'Estación actual' }) : h('a', { class: 'chip', href: '#estaciones', text: 'Ir a la actual: ' + sname(ca, ce) }),
+    h('span', { text: 'Aura de la alianza ' + sagaAura() })]);
+  // the saga's season and the covenant aura are the master's to change
   if (master) meta.appendChild(h('button', { type: 'button', class: 'lnk', onclick: () => { const H = S.estado && S.estado.ficha && S.estado.ficha.aura && S.estado.ficha.aura.hist; if (H && H.length) location.hash = '#alianza--propia--aura'; else editAura(); } }, 'Cambiar aura'));
-  page.appendChild(meta);
-  if (tiempoTxt()) page.appendChild(h('p', { class: 'note', text: tiempoTxt() }));
-  // what the covenant's year brings in this season (the calendar of its sheet)
-  { const ev = calendarioAlianza()[e - 1];
-    if (ev.length) page.appendChild(h('div', { class: 'note' }, [h('b', { text: 'En la alianza, ' + SEASONS[e - 1].toLowerCase() + ': ' }), document.createTextNode(ev.join(' · ') + '. '), h('a', { href: '#alianza--propia', text: 'Calendario de la alianza' })])); }
+  const hechos = pjs.length - pending;
+  const prog = pjs.length ? h('div', { class: 'est-prog' + (pending ? '' : ' ok') }, [
+    h('div', { class: 'est-prog-t' }, [h('b', { text: hechos + ' de ' + pjs.length }), document.createTextNode(pjs.length === 1 ? ' personaje con actividad' : ' personajes con actividad'),
+      h('span', { class: 'est-prog-s', text: pending ? (pending === 1 ? 'falta 1' : 'faltan ' + pending) : 'todos listos' })]),
+    h('div', { class: 'est-bar', role: 'progressbar', 'aria-label': 'Personajes con actividad', 'aria-valuemin': '0', 'aria-valuemax': String(pjs.length), 'aria-valuenow': String(hechos) },
+      h('span', { style: 'width:' + Math.round(100 * hechos / pjs.length) + '%' }))]) : null;
+  const actions = h('div', { class: 'est-acc' });
   if (canWrite()) {
-    const actions = h('div', { class: 'actions' });
-    if (isCur) {
-      if (master) actions.appendChild(h('button', { type: 'button', class: 'btn', onclick: () => openPasar(a, e) }, 'Pasar a ' + sname(na, ne)));
-      if (pending && pjs.length) actions.appendChild(h('span', { class: 'fh', text: pending === 1 ? 'Queda 1 personaje sin actividad en esta estación.' : 'Quedan ' + pending + ' personajes sin actividad en esta estación.' }));
-    } else if (master) actions.appendChild(h('button', { type: 'button', class: 'btn ghost', onclick: () => setCurrent(a, e) }, 'Marcar como estación actual'));
+    if (isCur && master) actions.appendChild(h('button', { type: 'button', class: 'btn est-pasar', onclick: () => openPasar(a, e) }, 'Pasar a ' + sname(na, ne) + ' ›'));
+    else if (!isCur && master) actions.appendChild(h('button', { type: 'button', class: 'btn ghost', onclick: () => setCurrent(a, e) }, 'Marcar como estación actual'));
     if (e === 4) {
       const faltan = pendientes(a).length;
       actions.appendChild(h('button', { type: 'button', class: 'btn ghost', onclick: () => openEnvejecimiento(a) }, 'Envejecimiento' + (faltan ? ' (' + faltan + ' por tirar)' : '')));
     }
-    if (actions.firstChild) page.appendChild(actions);
   }
-  // la biblioteca de las alianzas aliadas: el máster da el acceso; los jugadores ven a cuáles
-  page.appendChild(accesoBox(master, (patch, msg) => writeEstado(patch, msg)));
+  page.appendChild(h('section', { class: 'est-hero est-' + e }, [
+    h('a', { class: 'est-nav', href: '#estaciones--' + pa + '-' + pe, title: sname(pa, pe), 'aria-label': 'Estación anterior: ' + sname(pa, pe), text: '‹' }),
+    h('div', { class: 'est-hero-c' }, [h('div', { class: 'est-kicker', text: SEASONS[e - 1] }), h('h1', { class: 'doc-title est-title', text: sname(a, e) }), meta]),
+    h('a', { class: 'est-nav', href: '#estaciones--' + na + '-' + ne, title: sname(na, ne), 'aria-label': 'Estación siguiente: ' + sname(na, ne), text: '›' }),
+    prog || actions.firstChild ? h('div', { class: 'est-hero-f' }, [prog, actions.firstChild ? actions : null]) : null]));
+  if (tiempoTxt()) page.appendChild(h('p', { class: 'note', text: tiempoTxt() }));
+  // what the covenant's year brings in this season (the calendar of its sheet)
+  { const ev = calendarioAlianza()[e - 1];
+    if (ev.length) page.appendChild(h('div', { class: 'note' }, [h('b', { text: 'En la alianza, ' + SEASONS[e - 1].toLowerCase() + ': ' }), document.createTextNode(ev.join(' · ') + '. '), h('a', { href: '#alianza--propia', text: 'Calendario de la alianza' })])); }
   const content = h('div', { class: 'content', style: 'margin-top:22px' });
   const note = statusNote();
   if (note) content.appendChild(note);
@@ -72,12 +73,11 @@ function viewSeasons(slug) {
   const tesRows = Object.keys(S.tes).map(id => Object.assign({ _id: id }, S.tes[id])).filter(v => Number(v.anio) === a && Number(v.est) === e);
   const pxTotal = pjs.reduce((s, p) => s + sumRep((S.av[p._id + k] || {}).reparto), 0);
   content.appendChild(R.stats({ items: [
-    { l: 'Actividad elegida', v: (pjs.length - pending) + ' / ' + pjs.length, s: 'personajes' },
     { l: 'PX repartidos', v: fmt(pxTotal) },
     { l: 'Vis', v: String(visRows.length), s: visRows.length === 1 ? 'movimiento' : 'movimientos' },
     { l: 'Tesorería', v: String(tesRows.length), s: tesRows.length === 1 ? 'movimiento' : 'movimientos' }] }));
   if (isCur && canWrite() && S.owner === true) { const po = panelMaestro(a, e); if (po) content.appendChild(po); }
-  content.appendChild(h('h3', { text: 'Actividad de la estación' }));
+  content.appendChild(h('h3', { class: 'est-h' }, [document.createTextNode('Actividad de la estación'), pjs.length ? h('small', { text: (pjs.length - pending) + ' / ' + pjs.length }) : null]));
   if (!pjs.length) {
     if (S.status === 'ready' || allSeen()) content.appendChild(h('div', { class: 'empty' }, [h('p', { text: 'Todavía no hay personajes. Crea el primero y aquí aparecerá para elegir su actividad de cada estación.' }),
       canWrite() ? h('a', { class: 'btn', href: '#pj-nuevo', text: 'Nuevo personaje' }) : null]));
@@ -87,7 +87,10 @@ function viewSeasons(slug) {
       const ent = S.av[p._id + k];
       const row = h('div', { class: 'xp-row' + (ent ? '' : ' pending'), 'data-k': 'xp.' + p._id });
       row.appendChild(monogram(p, 'mono'));
-      const info = h('div', { class: 'xi' }, [h('div', { class: 'xn' }, [pjLink(p._id), h('span', { class: 'xt', text: [p.tipo, p.casa].filter(Boolean).join(' · ') })])]);
+      const nc = cartasEn(p._id, a, e).length;
+      const info = h('div', { class: 'xi' }, [h('div', { class: 'xn' }, [pjLink(p._id), h('span', { class: 'xt', text: [p.tipo, p.casa].filter(Boolean).join(' · ') }),
+        h('span', { class: 'xst ' + (ent ? 'ok' : 'pend'), text: ent ? '✓ Hecha' : 'Pendiente' }),
+        nc ? h('span', { class: 'xst corr', title: 'Correspondencia: +1 PX en la actividad de esta estación', text: '✉ ' + nc + (nc === 1 ? ' carta' : ' cartas') }) : null])]);
       if (ent) {
         info.appendChild(h('div', { class: 'xa', text: [ent.tipo, ent.actividad].filter(Boolean).join(' · ') || 'Sin descripción' }));
         if (ent.premio && ent.tipo !== 'Aventura') info.appendChild(h('div', { class: 'xa lab-line', text: 'Aventura «' + ent.premio.n + '»: la experiencia de la estación es la suya.' }));
@@ -118,6 +121,9 @@ function viewSeasons(slug) {
   if (canWrite()) ct.appendChild(h('button', { type: 'button', class: 'btn ghost', onclick: () => openTesEditor(null, a, e) }, 'Añadir movimiento de tesorería'));
   cols.appendChild(cv); cols.appendChild(ct);
   content.appendChild(cols);
+  // la biblioteca de las alianzas aliadas: el máster da el acceso; los jugadores ven a cuáles
+  content.appendChild(h('h4', { text: 'Biblioteca aliada' }));
+  content.appendChild(accesoBox(master, (patch, msg) => writeEstado(patch, msg)));
   const seasons = new Map();
   const addS = (y, s, kind, px) => { const kk = skey(y, s); if (!isFinite(kk) || !Number(y)) return; const o = seasons.get(kk) || { a: Number(y), e: Number(s), pj: 0, px: 0, vis: 0, tes: 0 }; o[kind]++; o.px += px || 0; seasons.set(kk, o); };
   Object.values(S.av).forEach(x => addS(x.anio, x.est, 'pj', sumRep(x.reparto)));
