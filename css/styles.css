@@ -193,6 +193,32 @@ ul.list li::marker { color: var(--blood-ink); }
   border-radius: 4px; padding: 3px 6px;
 }
 
+/* Los símbolos de las Técnicas y las Formas, tal como están en «Ars Magica» 5.ª ed. (pp. 77–79): una máscara que se pinta con el color del Arte */
+.art[class*="art-"]::before { content: ""; flex: none; width: 1.25em; height: 1.25em; background: var(--a); -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
+.art-cr { --ico: url(../img/artes/cr.png); }
+.art-in { --ico: url(../img/artes/in.png); }
+.art-mu { --ico: url(../img/artes/mu.png); }
+.art-pe { --ico: url(../img/artes/pe.png); }
+.art-re { --ico: url(../img/artes/re.png); }
+.art-an { --ico: url(../img/artes/an.png); }
+.art-aq { --ico: url(../img/artes/aq.png); }
+.art-au { --ico: url(../img/artes/au.png); }
+.art-co { --ico: url(../img/artes/co.png); }
+.art-he { --ico: url(../img/artes/he.png); }
+.art-ig { --ico: url(../img/artes/ig.png); }
+.art-im { --ico: url(../img/artes/im.png); }
+.art-me { --ico: url(../img/artes/me.png); }
+.art-te { --ico: url(../img/artes/te.png); }
+.art-vi { --ico: url(../img/artes/vi.png); }
+
+/* el símbolo delante del nombre de un Arte (cabeceras de la tabla de Artes) y en vez del punto de las pestañas de las guías */
+.art-ic::before { content: ""; display: inline-block; width: 1em; height: 1em; margin-right: .3em; vertical-align: -.12em; background: currentColor; -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
+.mx thead .mx-n.art-ic::before { display: block; margin: 0 auto 3px; width: 1.3em; height: 1.3em; }
+.sec .abbr { display: inline-flex; align-items: center; gap: 2px; }
+.sec .abbr .art-ic::before { width: 1.5em; height: 1.5em; margin-right: .15em; }
+table.matrix th.art-ic::before { background: var(--a, currentColor); display: block; margin: 0 auto 3px; width: 1.4em; height: 1.4em; }
+.dot[class*="art-"] { width: 15px; height: 15px; border-radius: 0; -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
+
 /* ---------- tables */
 .tw { overflow-x: auto; border: 1px solid var(--rule); border-radius: 8px; background: var(--card); max-width: 100%; }
 .tw.fit { align-self: flex-start; }

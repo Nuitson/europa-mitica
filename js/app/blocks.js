@@ -48,7 +48,7 @@ R.sec = (b, ctx) => {
   const tech = artOf(b.a), form = artOf(b.b);
   const n = h('div', { class: 'sec', id: 'a-' + b.id });
   n.appendChild(h('h3', { html: esc(b.a) + (b.b ? ' <em>' + esc(b.b) + '</em>' : '') }));
-  if (tech && form) n.appendChild(h('span', { class: 'abbr', text: ABBR[tech] + ABBR[form] }));
+  if (tech && form) n.appendChild(h('span', { class: 'abbr' }, [h('span', { class: 'art-ic art-' + ABBR[tech].toLowerCase(), style: 'color:' + artVar(tech), 'aria-hidden': 'true' }), h('span', { class: 'art-ic art-' + ABBR[form].toLowerCase(), style: 'color:' + artVar(form), 'aria-hidden': 'true' }), ABBR[tech] + ABBR[form]]));
   if (ctx && ctx.doc && /^guias-/.test(ctx.doc.id) && ctx.sheet && ctx.sheet.id !== 'principal') n.appendChild(guiaTools(n, b.a, b.b));
   return n;
 };
@@ -239,10 +239,10 @@ R.details = (b, ctx) => {
 R.matrix = b => {
   const wrap = h('div', { class: 'tw fit' });
   const t = h('table', { class: 'matrix' });
-  t.appendChild(h('thead', null, h('tr', null, [h('th', { scope: 'col', text: 'Forma' })].concat(b.rows.map(tc => h('th', { scope: 'col', text: tc }))))));
+  t.appendChild(h('thead', null, h('tr', null, [h('th', { scope: 'col', text: 'Forma' })].concat(b.rows.map(tc => h('th', { scope: 'col', class: artOf(tc) ? 'art-ic art-' + ABBR[artOf(tc)].toLowerCase() : null, style: artOf(tc) ? '--a:' + artVar(tc) : null, text: tc }))))));
   const tb = h('tbody');
   b.cols.forEach(form => {
-    const tr = h('tr', null, [h('th', { class: 'fcl', scope: 'row' }, h('a', { href: '#' + b.doc + '--' + norm(form), style: '--a:' + artVar(form) + ';display:inline;background:none;border:0;padding:0;font:inherit;color:var(--ink)', text: form }))]);
+    const tr = h('tr', null, [h('th', { class: 'fcl', scope: 'row' }, [artOf(form) ? h('span', { class: 'art-ic art-' + ABBR[artOf(form)].toLowerCase(), style: '--a:' + artVar(form) + ';color:var(--a)', 'aria-hidden': 'true' }) : null, h('a', { href: '#' + b.doc + '--' + norm(form), style: '--a:' + artVar(form) + ';display:inline;background:none;border:0;padding:0;font:inherit;color:var(--ink)', text: form })])]);
     b.rows.forEach(tc => tr.appendChild(h('td', null, h('a', { href: '#' + b.doc + '--' + norm(form) + '--' + norm(tc), style: '--a:' + artVar(form), title: tc + ' ' + form, text: (b.abbr[tc] || tc) + (b.abbr[form] || form) }))));
     tb.appendChild(tr);
   });
@@ -301,7 +301,7 @@ R.castgrid = b => {
     let max = 0, min = Infinity;
     forms.forEach(f => data[f].forEach(v => { const n = toNum(v); if (isFinite(n)) { max = Math.max(max, n); min = Math.min(min, n); } }));
     const t = h('table', { class: 'cg' });
-    t.appendChild(h('thead', null, h('tr', null, [h('th', { scope: 'col', text: cur })].concat(b.techs.map(tc => h('th', { scope: 'col', style: 'text-align:center', html: '<span class="art" style="--a:' + artVar(tc) + '">' + esc(tc) + '</span>' }))))));
+    t.appendChild(h('thead', null, h('tr', null, [h('th', { scope: 'col', text: cur })].concat(b.techs.map(tc => h('th', { scope: 'col', style: 'text-align:center', html: '<span class="art art-' + ABBR[tc].toLowerCase() + '" style="--a:' + artVar(tc) + '">' + esc(tc) + '</span>' }))))));
     const tb = h('tbody');
     forms.forEach(f => {
       const tr = h('tr', null, [h('th', { class: 'fcl', scope: 'row' }, artChip(f))]);
@@ -543,7 +543,7 @@ R.visledger = (b) => {
         if (v == null) return;
         const n = typeof v === 'number' ? v : toNum(v);
         if (isFinite(n)) net += n;
-        vv.appendChild(h('span', { class: 'art', style: '--a:' + artVar(a), title: a, html: '<b>' + esc(typeof v === 'number' ? signed(v) : v) + '</b> ' + ABBR[a] }));
+        vv.appendChild(h('span', { class: 'art art-' + ABBR[a].toLowerCase(), style: '--a:' + artVar(a), title: a, html: '<b>' + esc(typeof v === 'number' ? signed(v) : v) + '</b> ' + ABBR[a] }));
       });
       const what = h('td', { text: r.tp + (r.n ? ' · ' + r.n : '') });
       if (r.web) {

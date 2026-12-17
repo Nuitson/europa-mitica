@@ -1,5 +1,5 @@
 /* Las páginas de los documentos y la de inicio. */
-import { artOf, artVar, DATA, DOCS, esc, h, ICON, IMG, scrollHint } from './base.js';
+import { ABBR, artOf, artVar, DATA, DOCS, esc, h, ICON, IMG, scrollHint } from './base.js';
 import { PATH } from './tree.js';
 import { highlight, search } from './search.js';
 import { renderBlocks } from './blocks.js';
@@ -36,7 +36,7 @@ function viewDoc(doc, sheetId, anchor, keepY) {
     const tabs = h('div', { class: 'tabs', role: 'navigation', 'aria-label': 'Pestañas de ' + doc.title });
     doc.sheets.forEach(s => {
       const a = h('a', { class: 'tab', href: '#' + doc.id + '--' + s.id, 'aria-current': s === sheet ? 'page' : null });
-      if (s.art) a.appendChild(h('span', { class: 'dot', style: '--art:' + artVar(s.art) }));
+      if (s.art) a.appendChild(h('span', { class: 'dot art-' + ABBR[s.art].toLowerCase(), style: '--art:' + artVar(s.art) }));
       a.appendChild(document.createTextNode(s.title));
       tabs.appendChild(a);
     });
@@ -50,7 +50,7 @@ function viewDoc(doc, sheetId, anchor, keepY) {
   if (doc.sheets.length > 1) content.appendChild(h('h2', { class: 'sheet-h', text: sheet.title }));
   const secs = sheet.blocks.filter(b => b.t === 'sec');
   if (secs.length > 1) {
-    content.appendChild(h('nav', { class: 'toc', 'aria-label': 'Secciones' }, secs.map(s => h('a', { class: 'chip', href: '#' + doc.id + '--' + sheet.id + '--' + s.id, html: (artOf(s.a) ? '<span class="dot" style="--art:' + artVar(artOf(s.a)) + '"></span>' : '') + esc(s.a) }))));
+    content.appendChild(h('nav', { class: 'toc', 'aria-label': 'Secciones' }, secs.map(s => h('a', { class: 'chip', href: '#' + doc.id + '--' + sheet.id + '--' + s.id, html: (artOf(s.a) ? '<span class="dot art-' + ABBR[artOf(s.a)].toLowerCase() + '" style="--art:' + artVar(artOf(s.a)) + '"></span>' : '') + esc(s.a) }))));
   }
   content.appendChild(renderBlocks(sheet.blocks, { doc: doc, sheet: sheet }));
   page.appendChild(content);

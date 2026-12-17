@@ -189,7 +189,7 @@ function editAura() {
 function visNet(v) { return ARTS.reduce((s, a) => s + numv(v.v && v.v[a]), 0); }
 function visChips(v) {
   const span = h('span', { class: 'vv' });
-  ARTS.forEach(a => { const n = numv(v.v && v.v[a]); if (n) span.appendChild(h('span', { class: 'art', style: '--a:' + artVar(a), title: a, html: '<b>' + esc(signed(n)) + '</b> ' + ABBR[a] })); });
+  ARTS.forEach(a => { const n = numv(v.v && v.v[a]); if (n) span.appendChild(h('span', { class: 'art art-' + ABBR[a].toLowerCase(), style: '--a:' + artVar(a), title: a, html: '<b>' + esc(signed(n)) + '</b> ' + ABBR[a] })); });
   return span;
 }
 function visMiniTable(rows) {

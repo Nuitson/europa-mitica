@@ -16,7 +16,7 @@ function matrizLab(pj, c, pjId, o) {
   const usado = o.usado || new Map(), marca = o.marca || new Set();
   const lvA = a => artLvl(c.arts[a]) + manaArt(c, a);
   const th = (a, scope, cls) => h('th', { scope: scope, class: cls + ([...marca].some(k => k.split('|').includes(a)) ? ' hl' : ''), style: '--a:' + artVar(a), title: a + ' ' + lvA(a) }, [
-    h('span', { class: 'mx-n' }, [h('span', { class: 'mx-full', text: a }), h('span', { class: 'mx-ab', 'aria-hidden': 'true', text: ABBR[a] })]), h('b', { class: 'mx-lv', text: String(lvA(a)) })]);
+    h('span', { class: 'mx-n art-ic art-' + ABBR[a].toLowerCase() }, [h('span', { class: 'mx-full', text: a }), h('span', { class: 'mx-ab', 'aria-hidden': 'true', text: ABBR[a] })]), h('b', { class: 'mx-lv', text: String(lvA(a)) })]);
   const vals = ARTS_F.map(f => ARTS_T.map(t => labTotal(pj, c, t, f, Object.assign({ pjId: pjId }, o.opts || {})).total));
   const all = [].concat(...vals), max = Math.max(...all), min = Math.min(...all);
   const table = h('table', { class: 'mx mx-lab', 'aria-label': (o.titulo || 'Totales de Laboratorio') + ' por Técnica y Forma' }, [

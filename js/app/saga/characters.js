@@ -790,7 +790,7 @@ function sheetArts(pj, c, id) {
   const artTh = (a, scope, cls) => {
     const x = head(a);
     return h('th', { scope: scope, class: cls, style: '--a:' + artVar(a), 'data-art': a, 'data-base': String(x.L), title: x.title }, [
-      h('span', { class: 'mx-n' }, [h('span', { class: 'mx-full', text: a }), h('span', { class: 'mx-ab', 'aria-hidden': 'true', text: ABBR[a] })]),
+      h('span', { class: 'mx-n art-ic art-' + ABBR[a].toLowerCase() }, [h('span', { class: 'mx-full', text: a }), h('span', { class: 'mx-ab', 'aria-hidden': 'true', text: ABBR[a] })]),
       h('b', { class: 'mx-lv', text: String(x.L + x.b) }), h('small', { class: 'mx-px', text: x.small })]);
   };
   const table = h('table', { class: 'mx' });

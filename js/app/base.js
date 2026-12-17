@@ -53,7 +53,7 @@ function artOf(s) {
 function artVar(a) { return a ? 'var(--' + ABBR[a].toLowerCase() + ')' : 'var(--ink-3)'; }
 function artChip(a, label) {
   const c = artOf(a);
-  return h('span', { class: 'art', style: '--a:' + artVar(c), title: a }, label != null ? label : a);
+  return h('span', { class: 'art' + (c ? ' art-' + ABBR[c].toLowerCase() : ''), style: '--a:' + artVar(c), title: a }, label != null ? label : a);
 }
 function toNum(s) {
   if (s == null || s === '') return NaN;

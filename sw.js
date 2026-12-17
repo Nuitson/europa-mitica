@@ -7,7 +7,7 @@
    version fetches all its files again (cache: 'reload'). When a new version replaces an older one, the open tabs
    reload once, so they stop running the old files.
    Keep FILES in step with the repository: a new module, image or data file goes here too. */
-const CACHE = 'europa-mitica-v330';
+const CACHE = 'europa-mitica-v333';
 const FILES = [
   './',
   'index.html',
@@ -268,6 +268,21 @@ const FILES = [
   'data/libros.json',
   'data/homebrew/index.json', // each group's file is kept the first time it is opened
   // data/astro.json (600 KB, only the master's screen uses it) is kept the first time it is opened
+  'img/artes/cr.png',
+  'img/artes/in.png',
+  'img/artes/mu.png',
+  'img/artes/pe.png',
+  'img/artes/re.png',
+  'img/artes/an.png',
+  'img/artes/aq.png',
+  'img/artes/au.png',
+  'img/artes/co.png',
+  'img/artes/he.png',
+  'img/artes/ig.png',
+  'img/artes/im.png',
+  'img/artes/me.png',
+  'img/artes/te.png',
+  'img/artes/vi.png',
   'img/escudo-iberia.svg',
   'img/escudo-provenza.svg',
   'img/i0.webp',
