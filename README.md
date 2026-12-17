@@ -87,7 +87,7 @@ js/app/               la aplicación, en módulos de JavaScript (ES modules):
   saga/tiradas.js       Tiradas de Personalidad y de Reputación (¿han oído hablar de él?) con las tablas del libro
   saga/nuevo.js         la ventana de «Nuevo personaje» y «Nuevo PNJ» (papel y qué ser es) y el permiso del máster para los seres no humanos
   saga/plantillas.js    «Empezar desde una plantilla», dentro del personaje nuevo y del PNJ nuevo: los 23 personajes hechos del libro (grogs, compañeros y un magus por Casa) y los 18 habitantes de la alianza de «Alianzas» (sección 4, con `libro` y `entorno`; datos en data/plantillas.json), y las plantillas de la saga (plantillas/{id}) que sube el máster
-  saga/virtudesjuego.js Lo que las Virtudes y Defectos hacen en el juego (Aguante, Tamaño, combate, lanzamiento, vejez, estudio…); lógica sin pantalla
+  saga/virtudesjuego.js Lo que las Virtudes y Defectos hacen en el juego (Aguante, Tamaño, combate, lanzamiento, vejez, estudio…); lógica sin pantalla. Grande, Pequeño, Enano, Sangre de Gigantes y Duro se reconocen también por su nombre en inglés, en femenino y en singular; su Tamaño y su Fuerza y Vitalidad (hasta ±6) no se escriben en «Editar ficha», que dice bajo cada casilla lo que quedará en la ficha
   saga/magiaregla.js    Magia Hermética (cap. VII): fatiga al lanzar, Crepúsculo, Certamen, Concentración, multiplicador de Penetración, Don y Límites; solo reglas y tablas
   saga/magiaasist.js    «Magia Hermética» en la ficha de un magus (Crepúsculo, Certamen, Concentración, Lanzamiento rápido y Apuntar, Don, consulta) y la tirada de «Lanzar el hechizo»
   saga/crepusculo.js    la ventana del máster al salir un magus del Crepúsculo: cicatriz, experiencia, Virtud o Defecto, hechizos (magiaasist.js)

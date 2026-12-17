@@ -25,6 +25,7 @@ function panelEfectos(pj, id) {
   if (ef.dan) auto.push('Daño ' + sgn(ef.dan));
   if (ef.iniLanz) auto.push('Iniciativa al lanzar ' + sgn(ef.iniLanz));
   if (ef.tam != null) auto.push('Tamaño ' + sgn(ef.tam));
+  Object.keys(ef.car || {}).filter(k => ef.car[k]).forEach(k => auto.push(k + ' ' + sgn(ef.car[k])));   // Sangre de Gigantes, Enano, magical effects
   if (ef.lanz) auto.push('Lanzamiento ' + sgn(ef.lanz));
   if (ef.resiste) auto.push('un punto menos de malus por heridas y fatiga');
   if (!it.length && !auto.length && !ef.tieneFuria && !ef.reflejos) return null;

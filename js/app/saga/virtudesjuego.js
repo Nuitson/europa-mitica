@@ -13,7 +13,7 @@ const sg = n => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n);
 /* [nombre normalizado (regex), efecto]. Campos: ag, ini, ata, def, dan (combate), tam, iniLanz, lanz (todos los lanzamientos),
    penDiv (divide la Penetración), resiste, sinVejez, rapido, furia {ata, ag, def}, y los textos: t (qué hace), cond (cuándo) */
 const E = [
-  [/^duro$/, { ag: 3, t: 'Aguante +3.' }],
+  [/^(dur[oa]|tough)$/, { ag: 3, t: 'Aguante +3.' }],
   [/^berserker$/, { furia: { ata: 2, ag: 2, def: -2 }, cond: 'En estado berserker: Ataque +2, Aguante +2, Defensa −2; no puede retirarse ni dar cuartel. Entra con dado de estrés + Furioso, 9+ (6+ si lo busca al ser herido o herir a alguien).' }],
   [/^constitucion-resistente$/, { bono: 3, resiste: true, t: 'Una penalización menos por pérdida de Fatiga y por heridas (nunca por debajo de 0).', cond: '+3 a las tiradas para resistir el dolor.' }],
   [/^vigoroso$/, { bono: 3, cond: '+3 a todas las tiradas de Fatiga (no al lanzar hechizos).' }],
@@ -25,10 +25,11 @@ const E = [
   [/^curacion-rapida$/, { bono: 3, cond: '+3 a las tiradas para recuperarse de las heridas.' }],
   [/^constitucion-fragil$/, { bono: -3, cond: '−3 a las tiradas para recuperarse de heridas y enfermedades.' }],
   [/^hechizos-rapidos$/, { iniLanz: 3, t: 'Iniciativa +3 al lanzar hechizos en combate.' }],
-  [/^grande$/, { tam: 1, t: 'Tamaño +1: las heridas suben cada 6 puntos.' }],
-  [/^pequeno$/, { tam: -1, t: 'Tamaño −1: las heridas suben cada 4 puntos.' }],
-  [/^enano$/, { tam: -2, car: { Fuerza: -1, Vitalidad: -1 }, t: 'Tamaño −2: las heridas suben cada 3 puntos. Además −1 en Fuerza y Vitalidad (hasta −6), sumado solo en la ficha.' }],
-  [/^sangre-de-gigantes$/, { tam: 2, car: { Fuerza: 1, Vitalidad: 1 }, t: 'Tamaño +2: las heridas suben cada 7 puntos. Además +1 en Fuerza y Vitalidad (hasta +6), sumado solo en la ficha.' }],
+  // the size and the characteristics: also the English name (x.en) and the feminine of a sheet written by hand
+  [/^(grande|large)$/, { tam: 1, t: 'Tamaño +1: las heridas suben cada 6 puntos.' }],
+  [/^(pequen[oa]|small-frame|small)$/, { tam: -1, t: 'Tamaño −1: las heridas suben cada 4 puntos.' }],
+  [/^(enan[oa]|dwarf)$/, { tam: -2, car: { Fuerza: -1, Vitalidad: -1 }, t: 'Tamaño −2: las heridas suben cada 3 puntos. Además −1 en Fuerza y Vitalidad (hasta −6), sumado solo en la ficha.' }],
+  [/^(sangre-de-(los-)?gigantes?|giant-blood)$/, { tam: 2, car: { Fuerza: 1, Vitalidad: 1 }, t: 'Tamaño +2: las heridas suben cada 7 puntos. Además +1 en Fuerza y Vitalidad (hasta +6), sumado solo en la ficha.' }],
   [/^vista-aguda$/, { bono: 3, cond: '+3 a las tiradas de vista (no a ataques con proyectiles).' }],
   [/^oido-fino$/, { bono: 3, cond: '+3 a las tiradas de oído.' }],
   [/^corto-de-vista$/, { bono: -3, cond: '−3 a las tiradas de vista, ataque y defensa incluidos.' }],
@@ -102,7 +103,7 @@ function modsEfectos(pj) {
   return out;
 }
 function efectosDe(pj) {
-  const r = { it: [], tam: null, car: {}, penDiv: 1, resiste: false, sinVejez: false, rapido: false, reflejos: false, furia: false, tieneFuria: false, lanz: 0 };
+  const r = { it: [], tam: null, car: {}, tamPor: [], carPor: {}, penDiv: 1, resiste: false, sinVejez: false, rapido: false, reflejos: false, furia: false, tieneFuria: false, lanz: 0 };
   NUM.forEach(k => { r[k] = 0; });
   if (!pj) return r;
   const mago = pj.tipo === 'Magus';
@@ -117,8 +118,8 @@ function efectosDe(pj) {
     r.it.push({ n: nombre, clase: clase, t: f.t || '', cond: f.cond || '', acc: f.acc || '', bono: f.bono || 0, vd: x });   // vd: the virtue or flaw, for its tags (virtudesficha.js)
     NUM.forEach(k => { if (f[k]) r[k] += f[k]; });
     if (f.lanzMago && mago) r.lanz += f.lanzMago;
-    if (f.tam != null) r.tam = (r.tam || 0) + f.tam;
-    if (f.car) Object.keys(f.car).forEach(k => { r.car[k] = (r.car[k] || 0) + f.car[k]; });
+    if (f.tam != null) { r.tam = (r.tam || 0) + f.tam; r.tamPor.push(nombre); }
+    if (f.car) Object.keys(f.car).forEach(k => { r.car[k] = (r.car[k] || 0) + f.car[k]; (r.carPor[k] = r.carPor[k] || []).push(nombre); });
     if (f.penDiv) r.penDiv = Math.max(r.penDiv, f.penDiv);
     if (f.resiste) r.resiste = true;
     if (f.sinVejez) r.sinVejez = true;

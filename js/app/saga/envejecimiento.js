@@ -12,7 +12,7 @@ import { h } from '../base.js';
 import { destello } from '../efectos.js';
 import { CHARS, S } from './state.js';
 import { datalist, dbWrite, falta, field, inp, localDel, localPut, openModal, pjLink, pjsSorted, sel, stamp, toast } from './core.js';
-import { abLvl, abCost, calc, canWrite, entriesOf, numv, tiempoTxt, traitLevel } from './rules.js';
+import { abLvl, abCost, calc, canWrite, entriesOf, numv, pjCar, tiempoTxt, traitLevel } from './rules.js';
 import { vidaDePj } from './alianzahojas.js';
 import { efectosDe } from './virtudesjuego.js';
 import { crcoDeCrisis, decrepitudTxt, informidadCrCo } from './pasoregla.js';
@@ -190,13 +190,13 @@ function supervivencia(p, e) {
     let bono = 0, txt = '';
     const m = medicos.find(x => x.p._id === doc.value);
     if (m) {
-      const d = dadoEstres(), t = d.v + numv((m.p.car || {}).Inteligencia) + m.med;
+      const d = dadoEstres(), t = d.v + numv(pjCar(m.p).Inteligencia) + m.med;
       if (pifia.checked) { bono = -3; txt = 'El médico pifió: −3. '; }
       else if (t >= 6) { bono = m.med; txt = 'Médico: ' + d.v + ' + Inteligencia + Medicina = ' + t + ' (6+): suma ' + m.med + '. '; }
       else txt = 'Médico: ' + d.v + ' + Inteligencia + Medicina = ' + t + ' (menos de 6): no ayuda. ';
     }
     if (req.vit == null) { out.textContent = txt + 'Solo se sobrevive con Creo Corpus ' + req.crco + ' (ritual momentáneo).'; return; }
-    const d = dadoEstres(), v = numv((p.car || {}).Vitalidad), t = d.v + v + bono, ok = t >= req.vit;
+    const d = dadoEstres(), v = numv(pjCar(p).Vitalidad), t = d.v + v + bono, ok = t >= req.vit;
     out.textContent = txt + 'Vitalidad: ' + d.v + ' + ' + v + (bono ? ' ' + (bono > 0 ? '+ ' : '− ') + Math.abs(bono) : '') + ' = ' + t + ' contra ' + req.vit + ': ' + (ok ? 'sobrevive' : 'no basta; solo un hechizo de Creo Corpus ' + req.crco + ' lo salva') + '.';
     destello(go, 'dado');
   });

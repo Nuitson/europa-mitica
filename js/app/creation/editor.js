@@ -10,6 +10,7 @@ import { abCost, abLvl, afXp, artCost, artLvl, calc, canWrite, clone, curSeason,
 import { spellCap, pideNota, sobGranted, vdBloqueo, abilityCap, accessOf, ageOf, catOf, CLASE, CLASE_TXT, casaVariantes, creationCheck, DRAFT_KEY, ensureGift, ensureHouse, FX_OBJ, G_HOW, G_RESTR, G_TXT, GENERO, grpOf, isMagic, objOptionsHtml, PRESETS, SLOT_TXT, vdEvolve, vdGen, valorOf, vdEffects, vdEffTxt, REINO_POW, vdReinoFijo, vdSobHab, vdEntry, vdFind, vdFx, vdGrantOf, vdGrantSync, vdIndex, vdLabel, vdNest, vdNormalize, vdNota, vdOptionsHtml, vdRef, vdSlots, vdTarget } from './rules.js';
 import { hechCat, spellCat, spellDiseno } from '../info.js';
 import { openVdTab } from './vdtab.js';
+import { efectosDe } from '../saga/virtudesjuego.js';
 import { openSpellTab } from './sptab.js';
 import { openGenerador } from '../generador.js';
 import { openPlantillas, tomaPlantilla } from '../saga/plantillas.js';
@@ -256,14 +257,23 @@ function viewEditor(id, override, opts) {
   f.appendChild(sec('Retrato', [h('div', { class: 'ret-row' }, retKids)]));
   // characteristics (the value shown is the final one; Característica Notable/Mediocre move it by one and are not paid)
   const carIns = {}, carHints = {};
+  const tamHint = h('span', { class: 'fh car-adj' });
+  /* Grande, Pequeño, Enano and Sangre de Gigantes (saga/virtudesjuego.js) are not written in these boxes: the sheet adds them (Size, and
+     Strength and Stamina up to ±6), so here each box says what it will be */
   const drawCarHints = () => {
-    const adj = vdEffects(d).car;
-    CHARS.forEach(n => { const a = adj[n] || 0; carHints[n].textContent = a ? (a > 0 ? 'Notable' : 'Mediocre') + ' ' + sgn(a) + ' · cuesta como ' + sgn(numv(d.car[n]) - a) : ''; });
+    const adj = vdEffects(d).car, ef = efectosDe({ tipo: d.tipo, virtudes: d.virtudes, defectos: d.defectos });   // only the Virtues and Flaws, not the magical effects
+    CHARS.forEach(n => {
+      const a = adj[n] || 0, v = ef.car[n] || 0, fin = Math.max(-6, Math.min(6, numv(d.car[n]) + v));
+      carHints[n].textContent = [a ? (a > 0 ? 'Notable' : 'Mediocre') + ' ' + sgn(a) + ' · cuesta como ' + sgn(numv(d.car[n]) - a) : '',
+        v ? (ef.carPor[n] || []).join(', ') + ' ' + sgn(v) + ': en la ficha ' + sgn(fin) : ''].filter(Boolean).join(' · ');
+    });
+    const t = ef.tam || 0, tf = (numv(d.tam) || 0) + t;
+    tamHint.textContent = t ? ef.tamPor.join(', ') + ' ' + sgn(t) + ': en la ficha, Tamaño ' + sgn(tf) + ' (heridas de ' + Math.max(1, 5 + tf) + ' en ' + Math.max(1, 5 + tf) + ' puntos).' : '';
   };
   f.appendChild(sec('Características', [
     showRules ? h('p', { class: 'fh', text: '7 puntos: +1 cuesta 1, +2 cuesta 3 y +3 cuesta 6; −1 da 1 punto, −2 da 3 y −3 da 6. Característica Notable y Mediocre suben o bajan un punto más sin coste.' }) : null,
     h('p', { class: 'fh', text: TAM_DESC + ' Pasa el ratón (o mantén pulsado) sobre una Característica para ver qué mide.' }),
-    h('label', { class: 'fld' }, [h('span', { class: 'fl', text: 'Tamaño' }), inp(d.tam != null ? d.tam : 0, v => { d.tam = parseInt(v, 10) || 0; }, { type: 'number', min: '-5', max: '5', inputmode: 'numeric', style: 'width:5em', 'aria-label': 'Tamaño' }), h('span', { class: 'fh', text: 'Normal 0. Se suma al que dan Grande, Pequeño, Enano o Sangre de Gigantes. Las heridas son de 5 + Tamaño.' })]),
+    h('label', { class: 'fld' }, [h('span', { class: 'fl', text: 'Tamaño' }), inp(d.tam != null ? d.tam : 0, v => { d.tam = parseInt(v, 10) || 0; drawCarHints(); }, { type: 'number', min: '-5', max: '5', inputmode: 'numeric', style: 'width:5em', 'aria-label': 'Tamaño' }), h('span', { class: 'fh', text: 'Normal 0. Se suma al que dan Grande, Pequeño, Enano o Sangre de Gigantes. Las heridas son de 5 + Tamaño.' }), tamHint]),
     h('div', { class: 'fgrid chars-in' }, CHARS.map(n => {
       carIns[n] = inp(d.car[n] != null ? d.car[n] : 0, v => { d.car[n] = parseInt(v, 10) || 0; drawCarHints(); }, { type: 'number', min: '-6', max: '6', inputmode: 'numeric', 'data-car': n });
       carHints[n] = h('span', { class: 'fh car-adj' });
@@ -504,6 +514,7 @@ function viewEditor(id, override, opts) {
     // what the virtues and flaws grant comes with them, and goes with them
     const beforeCar = vdEffects(d).car;
     if (vdGrantSync(d)) vdCarSync(beforeCar);
+    drawCarHints();   // a virtue of size or of Strength and Stamina may have come or gone
     vdBox.innerHTML = '';
     const tree = vdNest(d, true);
     [['virtudes', 'Virtudes', 'virtud'], ['defectos', 'Defectos', 'defecto']].forEach(([k, t, clase]) => {
