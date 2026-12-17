@@ -107,7 +107,7 @@ function pcProblemas(pc, pod, ids) {
 function pcEditor(f, onChange, opt) {
   const box = h('div', { class: 'pc-ed' });
   const rows = f.pc, o = opt || {};
-  const ve = r => { const c = String(r[0] || '').trim() || 'Otros'; return !(o.oculta && o.oculta(r)) && (!o.cats || o.cats.includes(c) || (o.otras && !PC_CATS.includes(c))); };
+  const ve = r => { const c = String(r[0] || '').trim() || 'Otros'; return !(o.oculta && o.oculta(r)) && (!o.cats || o.cats.includes(c) || (o.otras && !PC_CATS.includes(c)) || !!(o.mas && o.mas(r))); };
   // the points of a row that is worked out (an object, money, vis) are kept in it; the ones written by hand stay as typed
   const touch = () => { rows.forEach(r => { const x = pcFila(r); if (x.ligado && !x.falta || (/^(Dinero|Vis)$/.test(r[0]) && String(r[4] || '') !== '')) r[2] = String(x.pts); }); if (onChange) onChange(); };
   function draw() {

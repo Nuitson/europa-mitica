@@ -3,7 +3,7 @@
    - Mago: Casa, edad y áreas favoritas (Técnicas, Formas y una Habilidad). Sale de la plantilla de su Casa (data/plantillas.json, a los
      25 años, recién salido del aprendizaje) y cada año más suma 30 PX (ArM5, pág. 31): unas dos terceras partes a sus Artes favoritas y
      el resto a su Habilidad favorita, Teoría Mágica y Penetración.
-   - Compañero y grog: su especialidad (guerrero, erudito, artesano, especialista o social; el grog, guerrero, especialista o trabajador)
+   - Compañero y grog: su especialidad (guerrero, erudito, artesano, especialista o social; el grog, guerrero, sirviente, transportista, jornalero o especialista)
      elige una de las plantillas del libro básico o de «Alianzas» que encajan; cada año por encima de la edad de la plantilla suma 15 PX
      a sus mejores Habilidades.
    - Animal mágico: una bestia con Poder Mágico del Bestiario (libro básico y «Reinos de Poder: La Magia»), con el Poder que se elija.
@@ -39,10 +39,25 @@ const ESP_COMP = [['guerrero', 'Guerrero', ['Caballero', 'Maestro de Armas', 'Ve
 const ESP_GROG = [['guerrero', 'Guerrero', ['Soldado Estándar', 'Tipo Duro', 'Berserker', 'Veterano con Canas', 'Maestro de Armas']],
   ['sirviente', 'Sirviente', ['Lavandera', 'Panadero', 'Criada Espía']],
   ['transportista', 'Transportista', ['Agricultor', 'Tipo Duro', 'Soldado Estándar']],
-  ['especialista', 'Especialista', ['Cazador', 'Especialista', 'Escriba', 'Criada Espía']],
-  ['trabajador', 'Trabajador', ['Herrero', 'Artesano o Artesana', 'Agricultor', 'Panadero', 'Lavandera', 'Soplador de Vidrio']]];
+  ['jornalero', 'Jornalero', ['Agricultor']],
+  ['especialista', 'Especialista (artesano, cazador, escriba…)', ['Herrero', 'Artesano o Artesana', 'Panadero', 'Soplador de Vidrio', 'Cazador', 'Especialista', 'Escriba']]];
 // the role of a grog in the covenant (its group in the sheet of inhabitants), by its speciality
-const ROL_DE = { guerrero: 'turba', sirviente: 'sirvientes', transportista: 'transportistas', especialista: 'especialistas', trabajador: 'artesanos' };
+const ROL_DE = { guerrero: 'turba', sirviente: 'sirvientes', transportista: 'transportistas', jornalero: 'jornaleros', especialista: 'especialistas' };
+// a companion's role, by its speciality (a craftsman is a specialist)
+const ROL_COMP_DE = { especialista: 'especialistas', artesano: 'especialistas' };
+/* what a specialist costs in Build Points (ArM5, p. 115; «Alianzas», p. 6): the Ability it is a specialist in (its trade, Profesión or
+   Manufactura; if it has none, its best one that is not for fighting, a language, Atención or Atletismo); a teacher, Communication +
+   Teaching + that Ability. { pts, hab: 'Profesión (herrero) 5', profesor: the cost as a teacher, when it has Teaching } */
+const NO_ESP = /^(pelea|un arma|arma grande|arco|arrojadiza|atenci[oó]n|atletismo|ense[nñ]anza)$|lengua|lat[ií]n|griego|[áa]rabe|hebreo/i;
+function pcEspecialista(doc) {
+  const hs = (doc.hab || []).filter(x => x && x.cat !== 'Reputaciones' && x.cat !== 'Marciales').map(x => [String(x.n || ''), abLvl(numv(x.base))]).filter(x => x[1] > 0);
+  const top = L => L.sort((a, b) => b[1] - a[1])[0];
+  const mejor = top(hs.filter(x => /^(profesi[oó]n|manufactura|artesan[ií]a|oficio)/i.test(x[0]))) || top(hs.filter(x => !NO_ESP.test(x[0].trim())));
+  if (!mejor) return { pts: 0, hab: '', profesor: 0 };
+  const ens = (hs.find(x => /^ense[nñ]anza$/i.test(x[0].trim())) || [0, 0])[1];
+  return { pts: mejor[1], hab: mejor[0] + ' ' + mejor[1], profesor: ens > 0 ? Math.max(0, numv((doc.car || {}).Comunicación) + ens + mejor[1]) : 0 };
+}
+
 const HAB_MAGO = ['Teoría Mágica', 'Penetración', 'Concentración', 'Parma Mágica', 'Precisión', 'Artes Liberales', 'Philosophiae', 'Derecho Hermético', 'Conocimiento Mágico', 'Medicina', 'Enseñanza', 'Liderazgo', 'Intriga', 'Latín'];
 const PODERES = [['', 'Cualquiera'], ['bajo', 'Bajo (hasta 10)'], ['medio', 'Medio (11 a 25)'], ['alto', 'Alto (más de 25)']];
 
@@ -97,7 +112,7 @@ function humano(T, o) {
     if (extra) notas.push('Suma ' + px + ' PX por sus ' + extra + ' años después del aprendizaje (30 al año): sobre todo a ' + new Intl.ListFormat('es').format(fav) + '. Los hechizos son los de la plantilla: añade los que aprendió después.');
   } else {
     if (extra) { subeHab(d, d.hab.filter(x => x.cat !== 'Reputaciones').sort((a, b) => numv(b.base) - numv(a.base)).slice(0, 3).map(x => x.n), 15 * extra); notas.push('Suma ' + 15 * extra + ' PX a sus mejores Habilidades por tener ' + extra + ' años más que la plantilla (15 al año).'); }
-    const esp = (o.k === 'turba' ? ESP_GROG : ESP_COMP).find(e => e[0] === o.esp)[1];
+    const esp = (o.k === 'turba' ? ESP_GROG : ESP_COMP).find(e => e[0] === o.esp)[1].replace(/ \(.*\)$/, '');
     d.concepto = esp + ': ' + String(t.nombre || t.n).replace(/^(El|La) /, '').toLowerCase();
   }
   d.notas = notas.concat([d.notas || '']).filter(Boolean).join('\n');
@@ -106,12 +121,13 @@ function humano(T, o) {
 }
 
 /* the preview: who comes out, before saving it */
-function vistaHumano(d) {
+function vistaHumano(d, esp) {
   const top = (L, f) => L.slice().sort((a, b) => b[1] - a[1]).filter(x => x[1] > 0).slice(0, f).map(x => x[0] + ' ' + x[1]).join(', ');
   const [ca] = curSeason();
   const filas = [['Concepto', d.concepto], ['Edad', (ca - numv(d.nacimiento)) + ' años'], ['Características', CHARS.map(c => ABR[c] + ' ' + sg(numv(d.car[c]))).join(', ')]];
   if (d.tipo === 'Magus') filas.push(['Artes', top(ARTS.map(a => [a, artLvl(numv(d.artes[a]))]), 6)]);
   filas.push(['Habilidades', top(d.hab.filter(x => x.cat !== 'Reputaciones').map(x => [x.n, abLvl(numv(x.base))]), 6)]);
+  if (esp) { const c = pcEspecialista(d); filas.push(['Puntos de Construcción', c.pts ? c.pts + ' como especialista (su Habilidad de especialista, ' + c.hab + ')' + (c.profesor ? '; ' + c.profesor + ' como profesor (Comunicación + Enseñanza + ' + c.hab + ')' : '') : 'ninguno: no tiene una Habilidad de especialista']); }
   filas.push(['Virtudes', d.virtudes.map(x => x.n).slice(0, 6).join(', ') || '—'], ['Defectos', d.defectos.map(x => x.n).slice(0, 4).join(', ') || '—']);
   return h('dl', { class: 'kv gen-kv' }, [].concat(...filas.map(([k, v]) => [h('dt', { text: k }), h('dd', { text: v })])));
 }
@@ -146,6 +162,7 @@ async function openGenerarPj(k, ctx) {
   }
   // the preview and its name
   let d = null, e = null, espSale = '';
+  const rolDe = esp => (k === 'turba' ? ROL_DE[esp] || 'turba' : k === 'companeros' ? ROL_COMP_DE[esp] || '' : '');
   const nameIn = inp('', v => { if (d) d.nombre = v; else if (e) e.nombre = v; }, { maxlength: '80', 'aria-label': 'Nombre' });
   const vista = h('div', { class: 'gen-vista', 'aria-live': 'polite' });
   function genera() {
@@ -163,7 +180,7 @@ async function openGenerarPj(k, ctx) {
     d = humano(T, oo);
     espSale = oo.esp;
     nameIn.value = d.nombre;
-    vista.replaceChildren(vistaHumano(d));
+    vista.replaceChildren(vistaHumano(d, rolDe(oo.esp) === 'especialistas'));
   }
   const otro = h('button', { type: 'button', class: 'btn ghost', onclick: () => genera() }, 'Otro al azar');
   const otroNombre = h('button', { type: 'button', class: 'btn ghost', onclick: () => { const n = k === 'animales' ? pick(ANIMAL_N) : nombreDe(d.genero, k === 'consejo', (d.concepto.match(/Casa (.+?),/) || [])[1] || ''); nameIn.value = n; if (d) d.nombre = n; else if (e) e.nombre = n; } }, 'Otro nombre');
@@ -192,8 +209,9 @@ async function openGenerarPj(k, ctx) {
     crear.disabled = false;
     if (!pid) return;
     close();
-    await ctx.alCrear(pid, doc, k === 'turba' ? ROL_DE[espSale] || 'turba' : '');
+    const rol = rolDe(espSale);
+    await ctx.alCrear(pid, doc, rol, rol === 'especialistas' && doc ? pcEspecialista(doc).pts : 0);
   });
 }
 
-export { openGenerarPj };
+export { openGenerarPj, pcEspecialista };

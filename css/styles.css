@@ -2772,4 +2772,3 @@ html.embed .main { padding-top: 16px; }
 .cov-pj-l select.cov-rol, .cov-pj-l input.cov-pc { grid-row: 2; width: 100%; min-width: 0; height: auto; min-height: 0; padding: 1px 4px; font-size: 13px; line-height: 1.3; }
 .cov-pj-l select.cov-rol { grid-column: 1; }
 .cov-pj-l input.cov-pc { grid-column: 2; }
-.cov-pj-rep { margin-top: 18px; }

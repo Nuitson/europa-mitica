@@ -24,9 +24,12 @@ const ESTACIONES = ['Primavera', 'Verano', 'Otoño', 'Invierno'];
 const GRUPOS_PJ = [['consejo', 'Magos'], ['companeros', 'Compañeros'], ['turba', 'Grogs'], ['animales', 'Animales mágicos']];
 /* the role of a grog is its group in the sheet of inhabitants (a servant counts with the servants…); a companion keeps its group and
    its role (rol) only counts it with the grogs, servants or carters the covenant needs (calcHab) */
-const ROL_GROG = [['turba', 'Guerrero'], ['sirvientes', 'Sirviente'], ['transportistas', 'Transportista'], ['artesanos', 'Artesano'], ['jornaleros', 'Jornalero'], ['especialistas', 'Especialista']];
-const ES_GROG = new Set(ROL_GROG.map(r => r[0]));
-const ROL_COMP = [['', 'Sin rol']].concat(ROL_GROG.slice(0, 3));
+// (a craftsman is a specialist: the old group «artesanos» of the sheet shows as one)
+const ROL_GROG = [['turba', 'Guerrero'], ['sirvientes', 'Sirviente'], ['transportistas', 'Transportista'], ['jornaleros', 'Jornalero'], ['especialistas', 'Especialista']];
+const ES_GROG = new Set(ROL_GROG.map(r => r[0]).concat(['artesanos']));
+const ROL_COMP = [['', 'Sin rol'], ['turba', 'Guerrero'], ['sirvientes', 'Sirviente'], ['transportistas', 'Transportista'], ['especialistas', 'Especialista']];
+// only a specialist costs Build Points («Alianzas», p. 57: the characters made as grogs or companions are not bought with them)
+const esEsp = p => p.g === 'especialistas' || p.g === 'artesanos' || (p.g === 'companeros' && p.rol === 'especialistas');
 // what the character creator (saga/nuevo.js) starts with for each group: [role, being, the words of the window]; a PNJ for another covenant
 const CREA = { consejo: ['magus', 'humano', 'un mago'], companeros: ['companero', 'humano', 'un compañero'], turba: ['grog', 'humano', 'un grog'], animales: ['companero', 'magica', 'un animal mágico'] };
 // the core book's building, on every covenant from its start (a row of «Tierras y posesiones»; the master deletes it if not)
@@ -249,12 +252,11 @@ async function abrirCreador(opts) {
   const listaPj = h('div', { class: 'cov-pjs', 'aria-live': 'polite' });
   /* the reparto of Build Points goes by parts, each in its tab (pintaReparto); the rows of the characters (Especialistas or Personal, key
      «pj:id» or «hab:name») are written in each one's line of «Personajes» */
-  const REPS = [], rep = (cats, otras, oculta) => { const o = { box: h('div', { class: 'pc-ed rp-ed' }), cats: cats, otras: otras, oculta: oculta }; REPS.push(o); return o.box; };
+  const REPS = [], rep = (cats, otras, oculta, mas) => { const o = { box: h('div', { class: 'pc-ed rp-ed' }), cats: cats, otras: otras, oculta: oculta, mas: mas }; REPS.push(o); return o.box; };
   const esDePj = r => /^(pj|hab):/.test(String(r[3] || ''));
-  const repPj = rep(['Especialistas', 'Personal'], false, esDePj);
   const filasPc = () => (propia ? f.pc : recPc) || [];
   const clavePj = p => (p.pj ? 'pj:' + p.pj : 'hab:' + p.n);
-  const catPj = p => (/^(especialistas|artesanos|companeros)$/.test(p.g) ? 'Especialistas' : 'Personal');
+  const catPj = () => 'Especialistas';
   const filaPj = p => filasPc().find(r => r[3] === clavePj(p));
   function ponPcPj(p, v) {
     const L = filasPc(), r = filaPj(p), n = numv(v);
@@ -276,8 +278,8 @@ async function abrirCreador(opts) {
       return h('div', { class: 'cov-pj' }, [h('h3', null, [t, h('span', { class: 'cov-pj-n', text: String(gente.length) })]),
         gente.length ? h('ul', { class: 'cov-pj-l' }, gente.map(p => h('li', null, [h('span', null, [p.pj && S.pj[p.pj] ? h('a', { href: '#pj--' + p.pj, text: p.n }) : document.createTextNode(p.n),
           p.ocu && !/^(Magus|Compañero|Grog|Animal mágico)$/.test(p.ocu) ? h('span', { class: 'fh', text: ' · ' + String(p.ocu).replace(/^Magus de /, '') }) : null]),
-          k === 'turba' || k === 'companeros' ? sel(k === 'turba' ? ROL_GROG : ROL_COMP, k === 'turba' ? p.g : p.rol || '', v => cambiaRol(p, v), { class: 'cov-rol', 'aria-label': 'Rol de ' + p.n, title: 'Su papel en la alianza: cuenta para los grogs, sirvientes y transportistas que hacen falta' }) : null,
-          k !== 'consejo' && !p.viejo ? inp((filaPj(p) || [])[2] || '', v => ponPcPj(p, v), { type: 'number', min: '0', inputmode: 'numeric', class: 'cov-pc', placeholder: 'PC', 'aria-label': 'Puntos de Construcción de ' + p.n, title: 'Lo que cuesta en Puntos de Construcción (' + catPj(p) + '); vacío, nada. Se guarda con «Guardar».' }) : null,
+          k === 'turba' || k === 'companeros' ? sel(k === 'turba' ? ROL_GROG : ROL_COMP, k === 'turba' ? (p.g === 'artesanos' ? 'especialistas' : p.g) : p.rol || '', v => cambiaRol(p, v), { class: 'cov-rol', 'aria-label': 'Rol de ' + p.n, title: 'Su papel en la alianza: cuenta para los grogs, sirvientes y transportistas que hacen falta' }) : null,
+          esEsp(p) && !p.viejo ? inp((filaPj(p) || [])[2] || '', v => ponPcPj(p, v), { type: 'number', min: '0', inputmode: 'numeric', class: 'cov-pc', placeholder: 'PC', 'aria-label': 'Puntos de Construcción de ' + p.n, title: 'Lo que cuesta como especialista: su Habilidad de especialista (un profesor, Comunicación + Enseñanza + esa Habilidad); vacío, nada. Se guarda con «Guardar».' }) : null,
           h('button', { type: 'button', class: 'x-quita', title: 'Quitar a ' + p.n + ' de la alianza', 'aria-label': 'Quitar a ' + p.n + ' de la alianza', onclick: () => quitaPj(p) }, '×')]))) : h('p', { class: 'fh', text: 'Ninguno todavía.' }),
         h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', title: 'Uno nuevo, con el creador de personajes', onclick: () => crearPj(k) }, 'Crear'),
           h('button', { type: 'button', class: 'btn ghost', title: 'Uno que ya está en la saga', onclick: () => openDeSaga(k, t) }, 'Asignar'),
@@ -287,7 +289,7 @@ async function abrirCreador(opts) {
   // one at random, choosing only what matters (generapj.js): saved as a PNJ (a character of the saga, in the saga's covenant) and added
   async function alAzar(k) {
     const m = await import('./generapj.js');
-    m.openGenerarPj(k, { pnj: !propia, para: d.n || 'la alianza', alCrear: (pid, doc, rol) => anade(k, [[pid, doc]], (doc.nombre || 'El personaje') + ' creado al azar y añadido a ' + (d.n || 'la alianza'), rol) });
+    m.openGenerarPj(k, { pnj: !propia, para: d.n || 'la alianza', alCrear: (pid, doc, rol, pc) => anade(k, [[pid, doc]], (doc.nombre || 'El personaje') + ' creado al azar y añadido a ' + (d.n || 'la alianza'), rol, pc) });
   }
   // the role of a grog (its group) or of a companion, saved at once
   async function cambiaRol(p, v) {
@@ -295,8 +297,10 @@ async function abrirCreador(opts) {
     const g = fichaDe(), x = g.hab.personas.find(q => q.g === p.g && q.n === p.n && (q.pj || '') === (p.pj || ''));
     if (!x) { pintaPjs(); return; }
     if (x.g === 'companeros') { if (v) x.rol = v; else delete x.rol; } else x.g = v;
+    // a specialist costs Build Points (worked out from its sheet, when it has one); out of that role, it costs none
     const fr = filaPj(x);
-    if (fr) { fr[0] = catPj(x); if (!propia) recTocado = true; }
+    if (!esEsp(x)) { if (fr) ponPcPj(x, ''); }
+    else if (!fr && x.pj && S.pj[x.pj]) { const c = (await import('./generapj.js')).pcEspecialista(S.pj[x.pj]); if (c.pts) ponPcPj(x, c.pts); }
     const nom = ((x.g === 'companeros' ? ROL_COMP : ROL_GROG).find(r => r[0] === v) || ['', v])[1];
     if (await guarda(g, null, p.n + ': ' + nom.toLowerCase())) { pintaPjs(); viab.pinta(); }
   }
@@ -313,13 +317,14 @@ async function abrirCreador(opts) {
     if (await guarda(g, null, p.n + ' ya no está en la alianza')) { pintaPjs(); viab.pinta(); }
   }
   // characters of the saga into the covenant; a magus brings, once, his grog, a servant and a craftsman (the core book)
-  async function anade(k, lista, msg, rol) {
+  async function anade(k, lista, msg, rol, pc) {
     usaAjena(id);
     const g = fichaDe();
     lista.forEach(([pid, pj]) => {
       const p = personaDe(k === 'turba' && ES_GROG.has(rol) ? rol : k, pid, pj);
       if (k === 'companeros' && rol) p.rol = rol;
       g.hab.personas.push(p);
+      if (numv(pc) > 0 && esEsp(p)) ponPcPj(p, pc);   // (a specialist at random, with what it costs)
       if (k === 'consejo') gentePorMago(g);
     });
     const ok = await guarda(g, null, msg);
@@ -381,11 +386,8 @@ async function abrirCreador(opts) {
   }
   if (!nueva) {
     const hojas = id ? '#alianza--' + id : '#alianza--propia';
-    body.push(sec('Personajes', false, [h('p', { class: 'fh', text: 'Los magi, compañeros, grogs y animales mágicos de la alianza. «Crear» abre el creador de personajes de la web' + (propia ? '' : ' (como PNJ)') + ' y lo añade a la alianza al guardarlo; «Asignar», uno que ya existe en la saga; «Al azar», uno nuevo eligiendo solo lo que importa. Van a su hoja de Habitantes. El rol de cada grog (guerrero, sirviente, transportista…) y de cada compañero dice para qué cuenta: los grogs, sirvientes y transportistas que necesita la alianza. Cada mago trae su grog, un sirviente y un artesano, como en el libro básico.' }),
-      listaPj, h('div', { class: 'actions' }, [h('a', { class: 'btn ghost', href: hojas + '--habitantes', text: 'Hoja de Habitantes' })]),
-      h('div', { class: 'fld cov-pj-rep' }, [h('span', { class: 'fl', text: 'Especialistas y personal' }),
-        h('p', { class: 'fh', text: 'Sus Puntos de Construcción: lo que cuesta cada personaje se pone en su línea, arriba (casilla «PC»); aquí, lo que no es un personaje de la alianza (un profesor de paso, un equipo de trabajadores…). Se guardan con «Guardar».' }),
-        repPj])]));
+    body.push(sec('Personajes', false, [h('p', { class: 'fh', text: 'Los magi, compañeros, grogs y animales mágicos de la alianza. «Crear» abre el creador de personajes de la web' + (propia ? '' : ' (como PNJ)') + ' y lo añade a la alianza al guardarlo; «Asignar», uno que ya existe en la saga; «Al azar», uno nuevo eligiendo solo lo que importa. Van a su hoja de Habitantes. El rol de cada grog (guerrero, sirviente, transportista, jornalero o especialista) y de cada compañero dice para qué cuenta: los grogs, sirvientes y transportistas que necesita la alianza. Solo los especialistas cuestan Puntos de Construcción (casilla «PC»): la puntuación de su Habilidad de especialista (su oficio); un profesor, Comunicación + Enseñanza + esa Habilidad. Los demás grogs y compañeros no se compran con ellos («Alianzas», pág. 57). Cada mago trae su grog, un sirviente y un artesano, como en el libro básico.' }),
+      listaPj, h('div', { class: 'actions' }, [h('a', { class: 'btn ghost', href: hojas + '--habitantes', text: 'Hoja de Habitantes' })])]));
   }
 
   // ----- Recursos: the chosen Boons and Hooks in sight (the button adds or takes them away) and the reparto of Build Points to change
@@ -408,7 +410,7 @@ async function abrirCreador(opts) {
     if (propia) { o.box.replaceChildren(pcEditor(f, () => viab.pinta(), o)); return; }
     const hay = new Set(((recActual() || {}).libros || []).concat((recActual() || {}).textos || []).map(x => x.k));
     const toca = () => { recTocado = true; viab.pinta(); };
-    const ve = r => { const c = String(r[0] || '').trim() || 'Otros'; return !(o.oculta && o.oculta(r)) && (o.cats.includes(c) || (o.otras && !PC_CATS.includes(c))); };
+    const ve = r => { const c = String(r[0] || '').trim() || 'Otros'; return !(o.oculta && o.oculta(r)) && (o.cats.includes(c) || (o.otras && !PC_CATS.includes(c)) || !!(o.mas && o.mas(r))); };
     o.box.replaceChildren(...recPc.filter(ve).map(r => {
       const lig = !!(r[3] && hay.has(r[3])), cat = String(r[0] || '').trim() || 'Otros';
       return h('div', { class: 'rp-row' }, [
@@ -430,7 +432,7 @@ async function abrirCreador(opts) {
         h('p', { class: 'fh', text: 'No se genera sola: el botón crea al azar los libros y los textos de laboratorio de las filas que no tienen libro (títulos de la base de datos de libros); si no, enlaza cada fila a mano.' }),
         h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => generaBiblioteca() }, 'Generar la biblioteca al azar…')])])]));
     body.push(sec('Vis y objetos encantados', false, [nota('Las fuentes y reservas de vis y los objetos encantados de la alianza.'), rep(['Vis', 'Objetos encantados'])]));
-    body.push(sec('Tesorería', false, [nota('El dinero, la construcción y los demás recursos.'), rep(['Dinero', 'Construcción', 'Otros'], true)]));
+    body.push(sec('Tesorería', false, [nota('El dinero, la construcción y los demás recursos.'), rep(['Dinero', 'Construcción', 'Otros'], true, null, r => /^(Especialistas|Personal)$/.test(String(r[0] || '').trim()) && !esDePj(r))]));
   }
   // the library at random, when the master asks: the saga's covenant, in its library and linked to its rows (alianzaazar.js); another one, in its own resources (alianzarecursos.js)
   async function generaBiblioteca() {
