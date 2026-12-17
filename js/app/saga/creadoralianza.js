@@ -192,7 +192,7 @@ async function abrirCreador(opts) {
       pi = Math.max(0, Math.min(pasos.length - 1, i));
       pasos.forEach((e, k) => { e.hidden = k !== pi; e.open = true; });
       ind.replaceChildren(...pasos.map((e, k) => h('li', { class: k === pi ? 'on' : k < pi ? 'hecho' : '' }, [h('button', { type: 'button', class: 'lnk', onclick: () => ir(k), text: (k + 1) + '. ' + e.querySelector('summary').textContent })])));
-      ant.disabled = pi === 0; sig.disabled = pi === pasos.length - 1;
+      ant.hidden = pi === 0; sig.hidden = pi === pasos.length - 1;   // a button that cannot be pressed is not shown, instead of shown grey with no reason
       viab.el.hidden = nueva;
       viab.pinta();
     };
