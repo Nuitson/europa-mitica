@@ -120,10 +120,11 @@ async function abrirCreador(opts) {
   });
   const yaRec = id && ex.rec;
   const avisos = [propia && S.estado && S.estado.ficha ? h('p', { class: 'note warn', text: 'La ficha ya tiene Ventajas y Trabas o reparto: lo que traiga la plantilla los sustituye. Lo demás se queda.' }) : null,
-    yaRec ? h('p', { class: 'note warn', text: 'Ya tiene recursos: si eliges unos, se cambian por los nuevos.' }) : null,
     id && !propia && S.al[id].ficha && (S.al[id].ficha.vt || []).length ? h('p', { class: 'note warn', text: 'Ya tiene Ventajas y Trabas: lo que traiga la plantilla las sustituye.' }) : null];
-  body.push(sec(nueva ? 'Empezar desde' : 'Plantilla y recursos', nueva, [h('p', { class: 'fh', text: 'Una alianza hecha: un ejemplo del libro básico, una situación de «Alianzas» (con sus Ventajas y Trabas, compensadas), una homebrew o, para otras alianzas, una de los libros de Tribunal; y los recursos de partida del libro básico (libros, textos de laboratorio, vis y objetos encantados). Todo es opcional.' }),
-    field('Plantilla', origenSel), detTpl, field('Recursos de partida', nivSel, 'Débil 200 puntos, media 800, poderosa 2000. Ponen las filas del reparto (summae, tractatus, niveles de hechizos, vis…); la biblioteca no se crea sola: después, en «Poder y recursos», con «Generar la biblioteca al azar…», o enlazando cada fila a un libro a mano.'), presFld, notaTpl].concat(avisos, [puntoPartida()])));
+  /* the Build Points (starting resources and their total) live in one place: the first step of a new covenant; in «Editar», in «Poder y recursos» with the rest of the reparto */
+  const recursosEls = [field('Recursos de partida', nivSel, 'Débil 200 puntos, media 800, poderosa 2000. Ponen las filas del reparto (summae, tractatus, niveles de hechizos, vis…); la biblioteca no se crea sola: ' + (nueva ? 'después, en «Poder y recursos», con «Generar la biblioteca al azar…»' : 'con «Generar la biblioteca al azar…», aquí debajo') + ', o enlazando cada fila a un libro a mano.'), presFld, yaRec ? h('p', { class: 'note warn', text: 'Ya tiene recursos: si eliges unos, se cambian por los nuevos.' }) : null].filter(Boolean);
+  body.push(sec(nueva ? 'Empezar desde' : 'Plantilla', nueva, [h('p', { class: 'fh', text: 'Una alianza hecha: un ejemplo del libro básico, una situación de «Alianzas» (con sus Ventajas y Trabas, compensadas), una homebrew o, para otras alianzas, una de los libros de Tribunal' + (nueva ? '; y los recursos de partida del libro básico (libros, textos de laboratorio, vis y objetos encantados). Todo es opcional salvo los Puntos de Construcción.' : '. Los recursos de partida y los Puntos de Construcción están en «Poder y recursos».') }),
+    field('Plantilla', origenSel), detTpl].concat(nueva ? recursosEls : [], [notaTpl], avisos, [puntoPartida()])));
 
   // ----- Lo esencial
   const dupBox = h('div', { 'aria-live': 'polite' });
@@ -179,12 +180,12 @@ async function abrirCreador(opts) {
     field('Nivel de poder', poderSel, 'Lo que tienen a mano los personajes. Sin edad mínima el Bajo; Medio pide 10 años, Alto 50 y Legendario 100.'), avisoP,
     h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Ventajas y Trabas' }), resumenVT,
       h('div', { class: 'actions' }, [botVT('Ventajas y Trabas…', openVT, nueva ? 'Se abre al guardar la alianza' : null),
-        propia ? botVT('Puntos de construcción…', openPC) : null, propia ? botVT('Cambio en juego…', openCambio) : null, propia ? botVT('Calendario…', openCalendario) : null].filter(Boolean)),
-      nueva ? h('p', { class: 'fh', text: 'Para elegirlas a mano, guarda la alianza y vuelve a abrir «Editar»; con una plantilla ya vienen elegidas.' }) : null].filter(Boolean)),
-    nueva ? null : h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Biblioteca' }),
-      h('p', { class: 'fh', text: 'No se genera sola al crear la alianza. Este botón crea al azar los libros y los textos de laboratorio de las filas del reparto que no tienen libro (títulos de la base de datos de libros); si no, enlaza cada fila a mano.' }),
-      h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => generaBiblioteca() }, 'Generar la biblioteca al azar…'),
-        propia ? null : h('a', { class: 'btn ghost', href: '#alianza--' + id + '--recursos', text: 'Puntos de Construcción' })].filter(Boolean))])].filter(Boolean)));
+        propia ? botVT('Cambio en juego…', openCambio) : null, propia ? botVT('Calendario…', openCalendario) : null].filter(Boolean)),
+      nueva ? h('p', { class: 'fh', text: 'Para elegirlas a mano, guarda la alianza y vuelve a abrir «Editar»; con una plantilla ya vienen elegidas.' }) : null].filter(Boolean))]
+    .concat(nueva ? [] : recursosEls, nueva ? [] : [h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Reparto y biblioteca' }),
+      h('p', { class: 'fh', text: 'El reparto son las filas en que se gastan los Puntos de Construcción. La biblioteca no se genera sola: el botón crea al azar los libros y los textos de laboratorio de las filas que no tienen libro (títulos de la base de datos de libros); si no, enlaza cada fila a mano.' }),
+      h('div', { class: 'actions' }, [propia ? botVT('Editar el reparto…', openPC) : h('a', { class: 'btn ghost', href: '#alianza--' + id + '--recursos', text: 'Ver el reparto' }),
+        h('button', { type: 'button', class: 'btn ghost', onclick: () => generaBiblioteca() }, 'Generar la biblioteca al azar…')])])])));
   // the library at random, when the master asks: the saga's covenant, in its library and linked to its rows (alianzaazar.js); another one, in its own resources (alianzarecursos.js)
   async function generaBiblioteca() {
     if (!propia) { const m = await import('./alianzarecursos.js'); m.openGenerarRecursos({ id: id, n: d.n, trib: d.tribunal }, () => viab.pinta()); return; }
