@@ -1,7 +1,7 @@
 /* Los bloques de las ayudas de juego: texto, tablas, registro de vis y gráficos (R). */
 import { efectosDe } from './guias.js';
 import { openGenerador } from './generador.js';
-import { LIBROS, ABBR, artChip, artOf, ARTS, ARTS_F, ARTS_T, artVar, br, esc, fmt, h, ICON, IMG, inertOthers, load, norm, opify, R, signed, store, toNum } from './base.js';
+import { LIBROS, ABBR, artChip, artHref, artOf, ARTS, ARTS_F, ARTS_T, artVar, br, esc, fmt, h, ICON, IMG, inertOthers, load, norm, opify, R, signed, store, toNum } from './base.js';
 import { cell, field, openModal, sel, toast } from './saga/core.js';
 import { resetIndex } from './search.js';
 import { canWrite } from './saga/rules.js';
@@ -543,7 +543,7 @@ R.visledger = (b) => {
         if (v == null) return;
         const n = typeof v === 'number' ? v : toNum(v);
         if (isFinite(n)) net += n;
-        vv.appendChild(h('span', { class: 'art art-' + ABBR[a].toLowerCase(), style: '--a:' + artVar(a), title: a, html: '<b>' + esc(typeof v === 'number' ? signed(v) : v) + '</b> ' + ABBR[a] }));
+        vv.appendChild(h('a', { class: 'art art-' + ABBR[a].toLowerCase(), style: '--a:' + artVar(a), href: artHref(a), title: a + ': ver en las guías de hechizos', html: '<b>' + esc(typeof v === 'number' ? signed(v) : v) + '</b> ' + ABBR[a] }));
       });
       const what = h('td', { text: r.tp + (r.n ? ' · ' + r.n : '') });
       if (r.web) {

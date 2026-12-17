@@ -1,6 +1,6 @@
 /* Estaciones: reparto de experiencia, vis y tesorería. */
 import { selectorLibros } from './tarjetalibro.js';
-import { ABBR, artOf, ARTS, ARTS_F, ARTS_T, artVar, DOCS, esc, fmt, h, R, signed, toNum } from '../base.js';
+import { ABBR, artHref, artOf, ARTS, ARTS_F, ARTS_T, artVar, DOCS, esc, fmt, h, R, signed, toNum } from '../base.js';
 import { efectosDe, estudioTxt } from './virtudesjuego.js';
 import { ESTUDIO_TXT, OPUS_TXT, SIGNIFICATOS_TXT } from './bibliotecalibro.js';
 import { page } from '../views.js';
@@ -189,7 +189,7 @@ function editAura() {
 function visNet(v) { return ARTS.reduce((s, a) => s + numv(v.v && v.v[a]), 0); }
 function visChips(v) {
   const span = h('span', { class: 'vv' });
-  ARTS.forEach(a => { const n = numv(v.v && v.v[a]); if (n) span.appendChild(h('span', { class: 'art art-' + ABBR[a].toLowerCase(), style: '--a:' + artVar(a), title: a, html: '<b>' + esc(signed(n)) + '</b> ' + ABBR[a] })); });
+  ARTS.forEach(a => { const n = numv(v.v && v.v[a]); if (n) span.appendChild(h('a', { class: 'art art-' + ABBR[a].toLowerCase(), style: '--a:' + artVar(a), href: artHref(a), title: a + ': ver en las guías de hechizos', html: '<b>' + esc(signed(n)) + '</b> ' + ABBR[a] })); });
   return span;
 }
 function visMiniTable(rows) {

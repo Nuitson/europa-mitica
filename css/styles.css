@@ -190,8 +190,9 @@ ul.list li::marker { color: var(--blood-ink); }
   display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
   font: 500 12px/1 var(--f-ui); letter-spacing: .04em; color: var(--a);
   background: color-mix(in srgb, var(--a) 12%, var(--card)); border: 1px solid color-mix(in srgb, var(--a) 30%, transparent);
-  border-radius: 4px; padding: 3px 6px;
+  border-radius: 4px; padding: 3px 6px; text-decoration: none;
 }
+a.art:hover { border-color: var(--a); background: color-mix(in srgb, var(--a) 22%, var(--card)); }
 
 /* Los símbolos de las Técnicas y las Formas, tal como están en «Ars Magica» 5.ª ed. (pp. 77–79): una máscara que se pinta con el color del Arte */
 .art[class*="art-"]::before { content: ""; flex: none; width: 1.25em; height: 1.25em; background: var(--a); -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }

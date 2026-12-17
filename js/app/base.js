@@ -51,9 +51,14 @@ function artOf(s) {
   return null;
 }
 function artVar(a) { return a ? 'var(--' + ABBR[a].toLowerCase() + ')' : 'var(--ink-3)'; }
+/* where the guides explain an Art: its Form has a sheet of its own; a Technique is explained in the combinations, so the guides' main sheet */
+function artHref(a) {
+  const c = artOf(a);
+  return c ? '#guias-hechizos' + (ARTS_F.includes(c) ? '--' + norm(c) : '') : null;
+}
 function artChip(a, label) {
   const c = artOf(a);
-  return h('span', { class: 'art' + (c ? ' art-' + ABBR[c].toLowerCase() : ''), style: '--a:' + artVar(c), title: a }, label != null ? label : a);
+  return h(c ? 'a' : 'span', { class: 'art' + (c ? ' art-' + ABBR[c].toLowerCase() : ''), style: '--a:' + artVar(c), href: c ? artHref(c) : null, title: c ? a + ': ver en las guías de hechizos' : a }, label != null ? label : a);
 }
 function toNum(s) {
   if (s == null || s === '') return NaN;
@@ -99,4 +104,4 @@ function inertOthers(top) {
 /* block renderers by type (R.p, R.table, …): js/app/blocks.js fills most, saga/home.js the live ones */
 const R = {};
 
-export { LIBROS, inertOthers, scrollHint, ABBR, artChip, artOf, ARTS, ARTS_F, ARTS_T, artVar, br, DATA, DOCS, esc, fmt, h, ICON, IMG, load, norm, opify, R, signed, store, toNum };
+export { artHref, LIBROS, inertOthers, scrollHint, ABBR, artChip, artOf, ARTS, ARTS_F, ARTS_T, artVar, br, DATA, DOCS, esc, fmt, h, ICON, IMG, load, norm, opify, R, signed, store, toNum };
