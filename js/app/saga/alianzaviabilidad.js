@@ -5,7 +5,7 @@ import { h } from '../base.js';
 import { numv } from './rules.js';
 import { calcFin, calcHab, normalizaHojas } from './alianzahojas.js';
 import { nivelDe, PAQUETES, revisa } from './alianza.js';
-import { pcFila } from './pcedit.js';
+import { PC_CATS, pcFila } from './pcedit.js';
 
 const lib = n => (Math.round(n * 10) / 10).toLocaleString('es-ES') + ' libras';
 const pl = (n, a, b) => n + ' ' + (n === 1 ? a : b);
@@ -27,15 +27,15 @@ function filasDe(f) {
 function viabilidad(ficha) {
   const f = normalizaHojas(JSON.parse(JSON.stringify(ficha))), items = [], add = (n, tit, t) => items.push({ n: n, tit: tit, t: t });
   const nv = nivelDe(f), pres0 = numv(f.presupuesto), pres = pres0 > 0 ? pres0 : nv.elegido && isFinite(nv.n[1]) ? nv.n[1] : 0, filas = filasDe(f), plan = filas.filter(x => x.plan).reduce((t, x) => t + x.pts, 0), hechos = nv.tot - plan, quedan = pres > 0 ? pres - hechos : null;
-  const cats = [];
-  filas.forEach(x => { let c = cats.find(y => y.cat === x.cat); if (!c) cats.push(c = { cat: x.cat, hecho: 0, plan: 0 }); c[x.plan ? 'plan' : 'hecho'] += x.pts; });
+  // every category of the book, with what is really spent in each (the template's rows are a suggestion, not a target to fill)
+  const cats = PC_CATS.map(c => ({ cat: c, hecho: 0 }));
+  filas.forEach(x => { if (x.plan) return; let c = cats.find(y => y.cat === x.cat); if (!c) cats.push(c = { cat: x.cat, hecho: 0 }); c.hecho += x.pts; });
   const pc = { tot: hechos, plan: plan, cats: cats, pres: pres > 0 ? pres : null, defecto: !(pres0 > 0) && pres > 0, quedan: quedan, nivel: nv.n ? nv.n[0] : '' };
   // each check: n (error | aviso | ok), a short title and one line that says what to do
   const r = revisa(f);
   r.errores.forEach(t => add('error', 'Contra las reglas', t));
   // (what the counter already shows, the points not distributed, is not repeated)
   r.avisos.filter(t => !/sin repartir/.test(t)).forEach(t => add('aviso', 'Por hacer', t));
-  if (plan > 0) add('aviso', pl(plan, 'punto sin concretar', 'puntos sin concretar'), 'Genera la biblioteca al azar (paso «Poder y recursos») o concreta cada fila: enlázala a su libro, texto u objeto, o escribe qué es.');
   const hc = calcHab(f), personas = f.hab.personas.length;
   if (!personas) add('aviso', 'Sin habitantes', 'Añádelos en la hoja de Habitantes para calcular los gastos y saber si hay quien sirva a los magi.');
   else {
@@ -71,14 +71,14 @@ function panelViabilidad(get) {
     try { v = viabilidad(get()); } catch (e) { box.replaceChildren(h('p', { class: 'fh', text: 'No se ha podido revisar la alianza todavía.' })); return; }
     const { pc } = v, pres = pc.pres || 0;
     const estado = !pres ? ['', 'Sin presupuesto: indica cuántos tiene la alianza'] : pc.quedan < 0 ? ['bad', 'Te pasas en ' + -pc.quedan]
-      : pc.quedan === 0 ? ['ok', 'Todos repartidos'] : ['pend', pc.quedan + ' por repartir' + (pc.plan ? ' (' + pc.plan + ' sin concretar)' : '')];
+      : pc.quedan === 0 ? ['ok', 'Todos repartidos'] : ['pend', pc.quedan + ' por repartir'];
     const cab = h('div', { class: 'cv-head' }, [
       h('div', { class: 'cv-tit' }, [h('span', { class: 'fl', text: 'Puntos de Construcción' }), pc.nivel ? h('span', { class: 'cv-niv', text: 'Nivel de poder ' + pc.nivel.toLowerCase() }) : null]),
       h('div', { class: 'cv-num' }, [h('b', { text: String(pc.tot) }), h('span', { text: pres ? ' de ' + pres + (pc.defecto ? ' (máximo del nivel)' : '') + ' repartidos' : ' repartidos' })]),
-      barra(pc.tot, pc.plan, pres, estado[0]),
+      barra(pc.tot, 0, pres, estado[0]),
       h('div', { class: 'cv-est ' + estado[0], text: estado[1] })]);
     const cats = pc.cats.length ? h('div', { class: 'cv-cats' }, pc.cats.map(c => h('div', { class: 'cv-cat' }, [
-      h('span', { class: 'cv-cat-n', text: c.cat }), barra(c.hecho, c.plan, c.hecho + c.plan), h('span', { class: 'cv-cat-v', text: c.hecho + ' / ' + (c.hecho + c.plan) })]))) : null;
+      h('span', { class: 'cv-cat-n', text: c.cat }), barra(c.hecho, 0, Math.max(pres, pc.tot)), h('span', { class: 'cv-cat-v' + (c.hecho ? '' : ' cero'), text: String(c.hecho) })]))) : null;
     const ICO = { error: '✖', aviso: '!', ok: '✔' };
     const lista = v.items.length ? h('ul', { class: 'cv-checks' }, v.items.map(i => h('li', { class: 'cv-' + i.n }, [
       h('span', { class: 'cv-ico', 'aria-hidden': 'true', text: ICO[i.n] }), h('div', null, [h('b', { text: i.tit }), h('p', { text: i.t })])]))) : null;

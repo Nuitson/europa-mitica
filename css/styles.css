@@ -2703,3 +2703,4 @@ button.bk-card:focus-visible { outline: 2px solid var(--blood); outline-offset: 
 .cov-pasos li.mal .lnk { color: var(--neg); opacity: 1; }
 .cov-pasos li.mal .lnk::before { content: '✖ '; }
 .btn-motivo { display: inline-block; flex-basis: 100%; order: 9; font: italic 400 14px/1.35 var(--f-body); color: var(--ink-3); margin: 2px 0; }
+.cv-cat-v.cero { opacity: .55; }
