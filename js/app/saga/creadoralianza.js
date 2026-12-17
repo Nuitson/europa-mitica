@@ -21,6 +21,12 @@ import { aplicaPregen, balance, cargar, cargarHb, cargarLibGen, coordsFld, datos
 
 const ESTACIONES = ['Primavera', 'Verano', 'Otoño', 'Invierno'];
 // the tab «Personajes»: [group of the sheet of inhabitants, title, button]
+// a magus of the old «Magi que importan» or of a Tribunal book, as a row of the sheet of inhabitants; an apprentice (apr: its master) goes to «Aprendices»
+const personaLegado = m => {
+  const n = String(m[0] || '').trim(), casa = String(m[1] || '').trim();
+  if (m.apr != null) return { g: 'aprendices', n: n, ocu: 'Aprendiz' + (m.apr ? ' de ' + m.apr : '') + (casa ? ' (' + casa + ')' : '') };
+  return { g: 'consejo', n: n, ocu: 'Magus' + (casa ? ' de ' + casa : '') };
+};
 const GRUPOS_PJ = [['consejo', 'Magos'], ['companeros', 'Compañeros'], ['turba', 'Grogs'], ['animales', 'Animales mágicos']];
 /* the role of a grog is its group in the sheet of inhabitants (a servant counts with the servants…); a companion keeps its group and
    its role (rol) only counts it with the grogs, servants or carters the covenant needs (calcHab) */
@@ -208,8 +214,14 @@ async function abrirCreador(opts) {
       if (s && s.lib && s.lugar && !String(f.lugar || '').trim()) { f.lugar = s.lugar; lugarIn.value = s.lugar; }
       if (x.reps.length && !f.reputaciones.some(r => String(r[0] || '').trim())) { f.reputaciones.splice(0, f.reputaciones.length, ...x.reps.map(r => r.slice())); pintaReps(); }
       // its magi go into «Personajes» when the covenant is saved, as the old «Magi que importan» (unless one is there already)
-      if (!propia) x.magi.forEach(m => { if (!legado.some(l => sinTilde(l[0]) === sinTilde(m[0]))) { const l = m.slice(); l.deLibro = true; legado.push(l); } });
-      if (!propia && x.magi.length && !String(d.nmagi || '').trim()) { d.nmagi = String(x.magi.length); nmagiIn.value = d.nmagi; }
+      // (and its apprentices, as its text tells them: to the sheet's «Aprendices», with their master; not counted as magi)
+      const aprs = (s && s.lib && s.aprendices) || [], esApr = n => aprs.some(a => sinTilde(a.n) === sinTilde(n));
+      const magiL = x.magi.filter(m => !esApr(m[0]));
+      if (!propia) {
+        magiL.forEach(m => { if (!legado.some(l => sinTilde(l[0]) === sinTilde(m[0]))) { const l = m.slice(); l.deLibro = true; legado.push(l); } });
+        aprs.forEach(a => { if (!legado.some(l => sinTilde(l[0]) === sinTilde(a.n))) { const l = [a.n, a.casa || '']; l.apr = a.maestro || ''; l.deLibro = true; legado.push(l); } });
+      }
+      if (!propia && magiL.length && !String(d.nmagi || '').trim()) { d.nmagi = String(magiL.length); nmagiIn.value = d.nmagi; }
       pintaPjs();
     }
     nivSel.value = tpl.nivel; pintaTpl(); avisoDup();
@@ -326,9 +338,10 @@ async function abrirCreador(opts) {
     if (nueva) return;
     usaAjena(id);
     const P = (fichaDe().hab || {}).personas || [];
-    const viejos = legado.filter(m => !P.some(p => p.g === 'consejo' && sinTilde(p.n) === sinTilde(m[0]))).map(m => ({ g: 'consejo', n: m[0], ocu: m[1] ? 'Magus de ' + m[1] : 'Magus', viejo: m }));
+    const viejos = legado.map(m => Object.assign(personaLegado(m), { viejo: m })).filter(v => !P.some(p => p.g === v.g && sinTilde(p.n) === sinTilde(v.n)));
     listaPj.replaceChildren(...GRUPOS_PJ.map(([k, t]) => {
-      const enGrupo = p => (k === 'turba' ? ES_GROG.has(p.g) : p.g === k);
+      // (the apprentices go with the magi, «Aprendiz de …»)
+      const enGrupo = p => (k === 'turba' ? ES_GROG.has(p.g) : k === 'consejo' ? p.g === 'consejo' || p.g === 'aprendices' : p.g === k);
       const gente = P.concat(k === 'consejo' ? viejos : []).filter(p => p && enGrupo(p) && String(p.n || '').trim() && (k !== 'animales' || esMagico(p)));
       return h('div', { class: 'cov-pj' }, [h('h3', null, [t, h('span', { class: 'cov-pj-n', text: String(gente.length) })]),
         gente.length ? h('ul', { class: 'cov-pj-l' }, gente.map(p => h('li', null, [h('span', null, [p.pj && S.pj[p.pj] ? h('a', { href: '#pj--' + p.pj, text: p.n }) : document.createTextNode(p.n),
@@ -1033,7 +1046,7 @@ async function abrirCreador(opts) {
     // the old «Magi que importan» go into its sheet of inhabitants, with the rest of its characters (the tab «Personajes»)
     const g = copiaForm(fichaDe(), !!(tpl.sit || tpl.nivel));
     if (!tpl.nivel && !nueva) pasaAHojas(g);
-    legado.forEach(m => { if (!g.hab.personas.some(p => p.g === 'consejo' && sinTilde(p.n) === sinTilde(m[0]))) g.hab.personas.push({ g: 'consejo', n: String(m[0]).trim(), ocu: 'Magus' + (String(m[1] || '').trim() ? ' de ' + String(m[1]).trim() : ''), don: 'Estándar' }); });
+    legado.forEach(m => { const v = personaLegado(m); if (!g.hab.personas.some(p => p.g === v.g && sinTilde(p.n) === sinTilde(v.n))) g.hab.personas.push(Object.assign(v, { don: 'Estándar' })); });
     if (!await guarda(g, legado0 ? { magi: [] } : {}, 'Ficha de ' + nombre + ' guardada')) return false;
     // its library and Build Points, at random (alianzarecursos.js)
     const rec = tpl.nivel || '';

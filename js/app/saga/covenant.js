@@ -249,7 +249,8 @@ function fichaGenerador(content, b) {
     return;
   }
   content.appendChild(h('h2', { class: 'sheet-h', text: 'Para el generador de alianzas' }));
-  const dl = h('dl', { class: 'kv' }, [h('dt', { text: 'Lugar' }), h('dd', { text: g.lugar })]);
+  const dl = h('dl', { class: 'kv' }, [h('dt', { text: 'Lugar' }), h('dd', { text: g.lugar })].concat((g.aprendices || []).length ? [h('dt', { text: 'Aprendices' }),
+    h('dd', { text: g.aprendices.map(a => a.n + (a.maestro ? ', de ' + a.maestro : '') + (a.casa ? ' (' + a.casa + ')' : '')).join('; ') })] : []));
   content.appendChild(dl);
   content.appendChild(detalleSituacion(Object.assign({ lib: true }, g), D));
   content.appendChild(h('p', { class: 'note bal-nota', text: 'Sacado de su texto en el libro; las Ventajas y Trabas no están compensadas, son las que cuenta. '
