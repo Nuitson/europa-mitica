@@ -1,8 +1,9 @@
 /* Estaciones: reparto de experiencia, vis y tesorería. */
 import { selectorLibros } from './tarjetalibro.js';
+import { cartasEn } from './correspondencia.js';
 import { ABBR, artHref, artOf, ARTS, ARTS_F, ARTS_T, artVar, DOCS, esc, fmt, h, R, signed, toNum } from '../base.js';
 import { efectosDe, estudioTxt } from './virtudesjuego.js';
-import { ESTUDIO_TXT, OPUS_TXT, SIGNIFICATOS_TXT } from './bibliotecalibro.js';
+import { ESTUDIO_TXT, SIGNIFICATOS_TXT } from './bibliotecalibro.js';
 import { page } from '../views.js';
 import { ABIL_CATS, ABIL_STD, ACT_OCULTOS, ACT_TIPOS, S, SEASONS, tkey } from './state.js';
 import { allSeen, confirmButton, datalist, dbWrite, falta, field, inp, localDel, localPut, monogram, openModal, pjLink, pjsSorted, repChips, sagaChanged, sagaCrumbs, seasonPicker, sel, stamp, statusNote, sumRep, toast } from './core.js';
@@ -299,6 +300,16 @@ function openXpEditor(pjId, anio, est, pre) {
   // Entries written before this (e.g. from the Excel) already hold the final px and are left as they are.
   (d.reparto || []).forEach(r => { r._in = r.raw != null ? r.raw : r.px; r._raw = r.raw != null && !r.corr; });
   if (!d.reparto || !d.reparto.length) d.reparto = [{ r: '', px: '', _in: '', _raw: true }];
+  /* the correspondence (correspondencia.js): with letters in the season, the row «Correspondencia» (+1 px, one a season) goes in by
+     itself, on the first trait of the reparto; an entry that had it from before the envelope keeps it */
+  const legado = !!(existing && existing.corr && !cartasEn(pjId, existing.anio, existing.est).length);
+  const syncCorr = () => {
+    const n = cartasEn(pjId, d.anio, d.est).length, i = d.reparto.findIndex(r => r.corr);
+    if (n && i < 0) { const r0 = d.reparto.find(x => String(x.r || '').trim() && !x.corr); d.reparto.push({ r: r0 ? r0.r : '', px: 1, _in: 1, _raw: false, corr: true }); }
+    else if (!n && i >= 0 && !legado) { d.reparto.splice(i, 1); if (!d.reparto.length) d.reparto.push({ r: '', px: '', _in: '', _raw: true }); }
+    d.corr = d.reparto.some(r => r.corr);
+  };
+  syncCorr();
   // an adventure is no longer a type of activity: it goes below the type, as where the season's experience comes from
   if (d.tipo === 'Aventura' && existing && existing.premio) d.tipo = '';
   const base = calc(pj, entriesOf(pjId), origId);
@@ -363,11 +374,11 @@ function openXpEditor(pjId, anio, est, pre) {
         const before = traitLevel(base, r.r);
         const px = effPx(r);
         const after = before.art ? artLvl(before.xp + px) : abLvl(before.xp + px);
-        prev.textContent = (r.ind ? 'Estudio Independiente · ' : '') + (before.nuevo ? 'nueva · ' : '') + before.lv + (after !== before.lv ? ' → ' + after : '') + ' · ' + fmt(before.xp + px) + ' px' +
+        prev.textContent = (r.corr ? 'Correspondencia' + ((n0 => n0 ? ' (' + n0 + (n0 === 1 ? ' carta)' : ' cartas)') : '')(cartasEn(pjId, d.anio, d.est).length)) + ', +1 · ' : '') + (r.ind ? 'Estudio Independiente · ' : '') + (before.nuevo ? 'nueva · ' : '') + before.lv + (after !== before.lv ? ' → ' + after : '') + ' · ' + fmt(before.xp + px) + ' px' +
           (r._raw && affOn(r.r) && numv(r._in) ? ' · Afinidad: ' + fmt(numv(r._in)) + ' × 1,5 = ' + fmt(px) : '');
         prev.className = 'rep-prev' + (after > before.lv ? ' up' : '') + (before.nuevo ? ' new' : '');
       };
-      const ri = inp(r.r, v => { r.r = v; upd(); }, { list: dl, placeholder: 'Vim, Latin, Teoría Mágica, Maestría: hechizo…', 'aria-label': 'Arte o habilidad', autocomplete: 'off' });
+      const ri = inp(r.r, v => { r.r = v; upd(); }, { list: dl, placeholder: r.corr ? 'Correspondencia, +1: en lo que investiga o lee' : 'Vim, Latin, Teoría Mágica, Maestría: hechizo…', 'aria-label': 'Arte o habilidad', autocomplete: 'off' });
       const pi = inp(r._in, v => { r._in = v === '' ? '' : Number(v); upd(); }, { type: 'number', step: '1', inputmode: 'numeric', placeholder: 'PX', 'aria-label': 'PX' });
       rows.appendChild(h('div', { class: 'rep-row' }, [ri, pi, prev, h('button', { type: 'button', class: 'x', 'aria-label': 'Quitar fila', onclick: () => { d.reparto.splice(i, 1); if (!d.reparto.length) d.reparto.push({ r: '', px: '', _in: '', _raw: true }); drawRows(); } }, '×')]));
       upd();
@@ -375,8 +386,8 @@ function openXpEditor(pjId, anio, est, pre) {
     });
   }
   drawRows();
-  /* studying in the library («Alianzas», págs. 122, 134 y 137): the book and its Quality, poor conditions,
-     a correspondence cycle (+1 px) and a significato studied as vis */
+  /* studying in the library («Alianzas», págs. 134 y 137): the book and its Quality, poor conditions and a significato studied
+     as vis (the correspondence is in the sheet's envelope: correspondencia.js) */
   const estudio = h('div', { class: 'est-box' });
   // al elegir el libro (o cambiar las condiciones), su Arte o Habilidad y los PX que gana pasan solos al reparto
   let actAuto = '';
@@ -431,14 +442,6 @@ function openXpEditor(pjId, anio, est, pre) {
         box, h('details', {}, [h('summary', { text: 'Significatos («Alianzas», pág. 137)' })].concat(SIGNIFICATOS_TXT.map(x => h('p', { class: 'fh', text: x })))));
       calc3();
     }
-    // a correspondence cycle: 1 extra px in any season, on what the magus is researching or reading
-    kids.push(h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: d.corr ? true : null, onchange: ev => {
-      d.corr = ev.target.checked;
-      if (d.corr) { const r0 = d.reparto.find(x => String(x.r || '').trim()); d.reparto.push({ r: r0 ? r0.r : '', px: 1, _in: 1, _raw: false, corr: true }); }
-      else d.reparto = d.reparto.filter(x => !x.corr).concat(d.reparto.every(x => x.corr) ? [{ r: '', px: '', _in: '', _raw: true }] : []);
-      drawRows();
-    } }), h('span', { text: 'Participa en un ciclo de correspondencias útil (+1 px esta estación, en lo que investiga o lee)' })]),
-      h('details', {}, [h('summary', { text: 'Correspondencias («Alianzas», pág. 122)' }), h('p', { class: 'fh', text: OPUS_TXT.correspondencia[0] })]));
     estudio.replaceChildren(...kids);
   };
   // las rutinas poco frecuentes de una estación de laboratorio (rutinas.js): su bono va al Total del panel de laboratorio
@@ -529,6 +532,7 @@ function openXpEditor(pjId, anio, est, pre) {
   cuando_.addEventListener('change', () => {
     if (pr && !aventurasDe(pj, d.anio, d.est).some(x => x.partida === pr.partida) && !(existing && existing.premio === pr)) fuente('');
     autoMeses(); ponAventura(); act.draw(d.tipo);
+    syncCorr(); drawRows();
   });
   /* la matriz de Totales de Laboratorio de base, para cualquier actividad de laboratorio (y traducir textos): se esconde sola si el panel de la
      actividad (aprender, inventar, objetos mágicos…) ya pinta la suya */
@@ -587,6 +591,7 @@ function openXpEditor(pjId, anio, est, pre) {
   // the whole screen
   { const mb = [...document.querySelectorAll('.modal')].pop(); if (mb) mb.classList.add('pleno'); }
   save.addEventListener('click', async () => {
+    { const r0 = d.reparto.find(x => !x.corr && String(x.r || '').trim()); d.reparto.forEach(x => { if (x.corr && !String(x.r || '').trim() && r0) x.r = r0.r; }); }
     const out = { pj: pjId, anio: Number(d.anio), est: Number(d.est), tipo: d.tipo || '', actividad: String(d.actividad || '').trim(), nota: String(d.nota || '').trim(), reparto: [] };
     for (const r of d.reparto) {
       const name = String(r.r || '').trim();

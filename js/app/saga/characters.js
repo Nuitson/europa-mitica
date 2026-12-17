@@ -1,4 +1,5 @@
 /* Personajes y sus fichas; búsqueda y rutas de la saga. */
+import { botonSobre } from './correspondencia.js';
 import { ABBR, artOf, ARTS, ARTS_F, ARTS_T, artVar, DOCS, esc, fmt, h, load, R, scrollHint, signed, store } from '../base.js';
 import { page } from '../views.js';
 import { zoomImg } from '../blocks.js';
@@ -175,7 +176,8 @@ function viewPj(id, tab) {
   // the description and, on its right, the personality (narrow screens: one under the other)
   const persHead = sheetPers(pj);
   if (pj.concepto || persHead) hi.appendChild(h('div', { class: 'pj-desc' + (persHead ? ' con-pers' : '') }, [pj.concepto ? h('p', { class: 'doc-blurb', text: pj.concepto }) : h('div'), persHead].filter(Boolean)));
-  const acts = [botonGaleria()];
+  // the envelope: the character's letters (correspondencia.js); they count in the season in course
+  const acts = [botonGaleria()].concat(pj.tipo === 'Criatura' ? [] : [botonSobre(id)]);
   // a game in course (saga/partidas.js → saga/estado.enCurso): what the master shows on the screen, in its own window
   if (S.estado && S.estado.enCurso && S.estado.enCurso.par) acts.push(h('a', { class: 'btn', href: '#presentacion', target: '_blank', rel: 'opener', title: 'La pantalla de la partida «' + (S.estado.enCurso.n || '') + '»: lo que el máster muestra', text: 'Ver la presentación' }));
   if (canWrite()) {

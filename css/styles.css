@@ -640,6 +640,24 @@ table.mini td.nw { white-space: nowrap; color: var(--ink-2); }
 table.mini td.num.pos { color: var(--pos); } table.mini td.num.neg { color: var(--neg); }
 table.mini .vv { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
 table.mini .note { font-size: 14.5px; }
+/* the envelope of the sheet and its letters (correspondencia.js) */
+.btn.sobre { position: relative; display: inline-flex; align-items: center; justify-content: center; padding-left: 12px; padding-right: 12px; }
+.sobre-i { display: flex; }
+.sobre-n { position: absolute; top: -7px; right: -7px; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 99px; background: var(--blood); color: #fff; font: 600 11px/19px var(--f-ui); text-align: center; }
+.corr-nueva { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border: 1px solid var(--rule); border-radius: 10px; background: var(--paper-2); }
+.corr-nueva textarea { width: 100%; }
+.corr-lista { display: flex; flex-direction: column; gap: 14px; }
+.corr-g { display: flex; flex-direction: column; gap: 8px; }
+.corr-gh { display: flex; align-items: center; gap: 10px; margin: 0; }
+.corr-gh small { font: 400 12px/1 var(--f-ui); color: var(--ink-3); }
+.corr-gh .badge-cur { font: 500 11px/1 var(--f-ui); letter-spacing: .06em; text-transform: uppercase; padding: 4px 8px; }
+.corr-c { padding: 10px 14px; border: 1px solid var(--rule); border-left: 4px solid var(--blood); border-radius: 8px; background: var(--card); }
+.corr-c.rec { border-left-color: var(--gold); }
+.corr-ch { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.corr-ch .btn { margin-left: auto; }
+.corr-dir { font: 600 11px/1 var(--f-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.corr-as { font-style: italic; color: var(--ink-2); margin-top: 4px; }
+.corr-tx { margin: 6px 0 0; white-space: pre-wrap; }
 .season-hist { display: flex; flex-direction: column; gap: 8px; }
 .sh-row { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 10px; align-items: center; }
 .sh-y { font: 400 24px/1 var(--f-head); color: var(--blood-ink); }
