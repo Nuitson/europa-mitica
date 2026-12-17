@@ -69,7 +69,7 @@ async function ponFilas(c, nivel) {
   return guardaRec(c, rec, 'Recursos de ' + c.n + ': ' + paq.n.toLowerCase() + ', sin biblioteca todavía');
 }
 const conLibros = rec => !!(rec && ((rec.libros || []).length || (rec.textos || []).length));
-function openGenerar(c) {
+function openGenerar(c, hecho) {   // hecho(): what to redraw once they are made
   const o = { nivel: (recDe(c) || {}).nivel || 'media' };
   const body = [h('p', { class: 'fh', text: 'Los recursos de partida del libro básico para una alianza débil, media o poderosa. Los libros (summae y tractatus de Artes y Habilidades) y los textos de laboratorio salen al azar, con títulos y autores de la base de datos de libros (solo obras ya escritas en el año de la saga). Se guardan en esta alianza; la biblioteca de la vuestra no cambia.' }),
     field('Recursos', sel(Object.entries(PAQUETES).map(([k, p]) => [k, p.n]), o.nivel, v => { o.nivel = v; }))];
@@ -80,7 +80,7 @@ function openGenerar(c) {
     go.disabled = true;
     const ok = await generar(c, o.nivel);
     go.disabled = false;
-    if (ok) close();
+    if (ok) { close(); if (hecho) hecho(); }
   });
 }
 // a book or a text out of the library, with its row of Build Points

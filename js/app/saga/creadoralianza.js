@@ -59,7 +59,12 @@ async function abrirCreador(opts) {
     usaAjena(id);
     const g = fichaDe(), rec = id && S.al[id] && S.al[id].rec;
     if (f.poder) g.poder = f.poder;
-    if (rec && Array.isArray(rec.pc)) g.pc = rec.pc.map(r => r.slice(0, 3));   // another covenant keeps its rows in its resources (alianzarecursos.js)
+    if (rec && Array.isArray(rec.pc)) {
+      // another covenant keeps its rows in its resources (alianzarecursos.js): a row of a book or text counts once it is made (its key)
+      const hay = new Set((rec.libros || []).concat(rec.textos || []).map(x => x.k));
+      g.pc = rec.pc.map(r => r.slice(0, 3));
+      g._planeados = rec.pc.filter(r => ['Biblioteca', 'Textos de laboratorio'].includes(r[0]) && !hay.has(r[3])).reduce((t, r) => t + (numv(r[2]) || 0), 0);
+    }
     return g;
   });
   body.push(viab.el);
@@ -182,7 +187,7 @@ async function abrirCreador(opts) {
         propia ? null : h('a', { class: 'btn ghost', href: '#alianza--' + id + '--recursos', text: 'Puntos de Construcción' })].filter(Boolean))])].filter(Boolean)));
   // the library at random, when the master asks: the saga's covenant, in its library and linked to its rows (alianzaazar.js); another one, in its own resources (alianzarecursos.js)
   async function generaBiblioteca() {
-    if (!propia) { const m = await import('./alianzarecursos.js'); m.openGenerarRecursos({ id: id, n: d.n, trib: d.tribunal }); return; }
+    if (!propia) { const m = await import('./alianzarecursos.js'); m.openGenerarRecursos({ id: id, n: d.n, trib: d.tribunal }, () => viab.pinta()); return; }
     usaAjena(null);
     const g = fichaDe();
     if (!g.pc.length) { toast('La alianza no tiene filas de Puntos de Construcción: elige unos recursos de partida o reparte los puntos antes.'); return; }
