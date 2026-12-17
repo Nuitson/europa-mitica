@@ -6,14 +6,14 @@
    Especialistas y Personal), «Recursos» (Ventajas y Trabas), «Biblioteca» (summae, tractatus y textos de laboratorio), «Vis y objetos
    encantados», «Tesorería» (dinero, construcción y otros) y las notas del máster: el reparto de los Puntos de Construcción, por partes. Los editores grandes (Ventajas y Trabas, Puntos de construcción, cambio en juego,
    calendario) se abren encima, ya sobre la alianza que se edita (alianzactx.js). */
-import { ABBR, apaga, artOf, ARTS_F, ARTS_T, h, norm } from '../base.js';
+import { ABBR, apaga, artOf, ARTS, ARTS_F, ARTS_T, h, norm } from '../base.js';
 import { S } from './state.js';
 import { canWrite, curSeason, numv } from './rules.js';
 import { confirmButton, confirmar, dbWrite, falta, field, inp, localDel, localPut, openModal, sel, stamp, toast } from './core.js';
 import { detalleSituacion } from '../situacion.js';
 import { usaAjena } from './alianzactx.js';
 import { gentePorMago, personaDe } from './alianzahojas.js';
-import { PC_CATS, pcEditor } from './pcedit.js';
+import { PC_CATS, pcFila } from './pcedit.js';
 import { panelViabilidad } from './alianzaviabilidad.js';
 import { bookCovs, covenantsOf, sagaCov, sagaTrib, TRIBUNALES, tribName } from './covenant.js';
 import { aplicaPregen, balance, cargar, cargarHb, coordsFld, datos, EJEMPLOS, ESTADOS_AL, fichaDe, fichaVacia, filas, guarda, hbAlianzas, hbAlianzasOn, nivelDe,
@@ -403,24 +403,35 @@ async function abrirCreador(opts) {
   // the rows of another covenant, a copy that is saved with «Guardar»; a row of a book or text already made keeps its book (and goes with it)
   const recActual = () => (id && S.al[id] && S.al[id].rec) || null;
   recPc = ((recActual() || {}).pc || []).map(r => r.slice(0, 4));
+  /* the reparto, by parts (one tab each): each row says what it is and what it costs, without its category (the button that made it
+     says it; the counter only needs the points). A row worked out (a book, a text, an item, vis, money, something of the web) is shown
+     as it is; a row written by hand (the template's ones) is edited here. The saga's covenant: f.pc, the sheet's rows (pcedit.js);
+     another covenant: recPc, the rows of its resources ([category, what, points, key]) */
   function pintaReparto() {
     if (nueva) return;
     REPS.forEach(pintaUno);
   }
   function pintaUno(o) {
-    if (propia) { o.box.replaceChildren(pcEditor(f, () => viab.pinta(), o)); return; }
-    const hay = new Set(((recActual() || {}).libros || []).concat((recActual() || {}).textos || [], recNuevos.libros, recNuevos.textos).map(x => x.k));
-    const toca = () => { recTocado = true; viab.pinta(); };
+    const L = filasPc();
+    const toca = () => { if (!propia) recTocado = true; viab.pinta(); };
     const ve = r => { const c = String(r[0] || '').trim() || 'Otros'; return !(o.oculta && o.oculta(r)) && (o.cats.includes(c) || (o.otras && !PC_CATS.includes(c)) || !!(o.mas && o.mas(r))); };
-    o.box.replaceChildren(...recPc.filter(ve).map(r => {
-      const lig = !!(r[3] && hay.has(r[3])), cat = String(r[0] || '').trim() || 'Otros';
-      return h('div', { class: 'rp-row' }, [
-        sel(o.cats.includes(cat) ? o.cats : o.cats.concat([cat]), cat, v => { r[0] = v; toca(); }, { 'aria-label': 'Categoría', disabled: lig ? true : null }),
-        lig ? h('span', { class: 'rp-lig', title: 'Un libro o un texto de su biblioteca: se cambia en su pestaña «Biblioteca».', text: r[1] }) : inp(r[1], v => { r[1] = v; toca(); }, { 'aria-label': 'Qué es', placeholder: o.cats[0] === 'Vis' ? 'Fuente de vis de Herbam: 2 peones al año…' : o.cats[0] === 'Biblioteca' ? 'Summa de Creo, nivel 12, calidad 10…' : 'Qué es' }),
-        inp(r[2], v => { r[2] = v; toca(); }, { type: 'number', min: '0', inputmode: 'numeric', 'aria-label': 'Puntos', placeholder: 'Puntos', class: 'rp-pts', disabled: lig ? true : null }),
-        h('button', { type: 'button', class: 'lnk', title: lig ? 'Se quita también su libro de la biblioteca de la alianza al guardar' : null, onclick: () => { recPc.splice(recPc.indexOf(r), 1); toca(); pintaUno(o); } }, 'Quitar')]);
-    }), o.sinFila ? null : h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => { recPc.push([o.cats[0], '', '']); toca(); pintaUno(o); const l = o.box.querySelectorAll('.rp-row input:not([type=number])'); if (l.length) l[l.length - 1].focus(); } }, 'Añadir una fila')]));
+    const filas = L.filter(ve).map(r => {
+      const cat = String(r[0] || '').trim() || 'Otros';
+      let fijo, texto, pts;
+      if (propia) {
+        const x = pcFila(r), calc = /^(Dinero|Vis)$/.test(cat) && String(r[4] == null ? '' : r[4]) !== '';
+        fijo = !!String(r[3] || '') || calc;
+        texto = x.ligado ? (x.falta ? 'Ya no existe: ' + (r[1] || cat) : x.texto) : calc ? [r[1], x.texto].filter(Boolean).join(' · ') : String(r[1] || '');
+        pts = x.coste != null ? 'no cuesta puntos' : plural(x.pts, 'punto', 'puntos');
+      } else { fijo = !!String(r[3] || ''); texto = String(r[1] || ''); pts = plural(numv(r[2]), 'punto', 'puntos'); }
+      const quitar = h('button', { type: 'button', class: 'lnk', onclick: () => { L.splice(L.indexOf(r), 1); toca(); pintaUno(o); } }, 'Quitar');
+      return h('div', { class: 'rp-row sc' }, fijo ? [h('span', { class: 'rp-lig', text: texto }), h('span', { class: 'rp-ptx', text: pts }), quitar]
+        : [inp(r[1], v => { r[1] = v; toca(); }, { 'aria-label': 'Qué es', placeholder: 'Qué es' }),
+          inp(r[2], v => { r[2] = v; toca(); }, { type: 'number', min: '0', inputmode: 'numeric', 'aria-label': 'Puntos', placeholder: 'Puntos', class: 'rp-pts' }), quitar]);
+    });
+    o.box.replaceChildren(...(filas.length ? filas : [h('p', { class: 'fh', text: 'Nada todavía: añádelo con los botones de abajo.' })]));
   }
+  const plural = (n, a, b) => n + ' ' + (n === 1 ? a : b);
   const nota = t => h('p', { class: 'fh', text: t + ' El total y los recursos de partida están en «Principal»; el panel de arriba cuenta lo repartido. Se guardan con «Guardar».' });
   body.push(sec('Ventajas y Trabas', false, [
     h('div', { class: 'fld' }, [vtBox,
@@ -428,15 +439,24 @@ async function abrirCreador(opts) {
         propia ? botVT('Cambio en juego…', openCambio) : null, propia ? botVT('Calendario…', openCalendario) : null].filter(Boolean)),
       nueva ? h('p', { class: 'fh', text: 'Para elegirlas a mano, guarda la alianza y vuelve a abrir «Editar»; con una plantilla ya vienen elegidas.' }) : null].filter(Boolean))]));
   if (!nueva) {
-    const bot = (t, fn, tip) => h('button', { type: 'button', class: 'btn ghost', title: tip, onclick: fn }, t);
-    body.push(sec('Biblioteca', false, [nota('Las summae, los tractatus y los textos de laboratorio de la alianza y lo que cuestan.'), rep(['Biblioteca', 'Textos de laboratorio'], false, null, null, true),
-      h('div', { class: 'actions' }, [bot('Añadir una summa…', () => nuevoLibro('Summa'), 'Una nueva, escribiendo sus datos'), bot('Añadir un tractatus…', () => nuevoLibro('Tractatus'), 'Uno nuevo, escribiendo sus datos'), bot('Añadir un texto de laboratorio…', () => nuevoTexto(), 'Uno nuevo, escribiendo sus datos')]),
-      h('div', { class: 'actions' }, [bot('Asignar una summa…', () => asignaLibro('Summa'), 'Una que ya está en la biblioteca de la web'), bot('Asignar un tractatus…', () => asignaLibro('Tractatus'), 'Uno que ya está en la biblioteca de la web'), bot('Asignar un texto de laboratorio…', () => asignaTexto(), 'Uno que ya está en los textos de laboratorio de la web')]),
-      h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Generar al azar' }),
-        h('p', { class: 'fh', text: 'No se genera sola: el botón crea al azar los libros y los textos de laboratorio de las filas que no tienen libro (títulos de la base de datos de libros); si no, enlaza cada fila a mano.' }),
+    // the buttons of a tab: [[text, function, hint]…] for «Añadir», «Asignar de la web» and «Al azar»
+    const grupoBot = (t, L) => h('div', { class: 'cov-bots' }, [h('span', { class: 'cov-bots-t', text: t }), h('div', { class: 'actions' }, L.map(([x, fn, tip]) => h('button', { type: 'button', class: 'btn ghost', title: tip, onclick: fn }, x)))]);
+    const botones = (anadir, asignar, alAzar) => [grupoBot('Añadir', anadir), grupoBot('Asignar de la web', asignar), grupoBot('Al azar', alAzar)];
+    body.push(sec('Biblioteca', false, [nota('Las summae, los tractatus y los textos de laboratorio de la alianza y lo que cuestan.'), rep(['Biblioteca', 'Textos de laboratorio']),
+      ...botones([['Summa…', () => nuevoLibro('Summa'), 'Una nueva, escribiendo sus datos'], ['Tractatus…', () => nuevoLibro('Tractatus'), 'Uno nuevo, escribiendo sus datos'], ['Texto de laboratorio…', () => nuevoTexto(), 'Uno nuevo, escribiendo sus datos']],
+        [['Summa…', () => asignaLibro('Summa'), 'Una que ya está en la biblioteca de la web'], ['Tractatus…', () => asignaLibro('Tractatus'), 'Uno que ya está en la biblioteca de la web'], ['Texto de laboratorio…', () => asignaTexto(), 'Uno que ya está en los textos de laboratorio de la web']],
+        [['Summa…', () => azar('summa'), 'De un Arte o una Habilidad, con un título de la base de datos de libros'], ['Tractatus…', () => azar('tractatus'), 'De un Arte o una Habilidad'], ['Texto de laboratorio…', () => azar('texto'), 'Un hechizo del catálogo, hasta el nivel que permite el poder de la alianza']]),
+      h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Toda la biblioteca al azar' }),
+        h('p', { class: 'fh', text: 'Crea al azar los libros y los textos de laboratorio de las filas de la plantilla que no tienen libro (títulos de la base de datos de libros).' }),
         h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => generaBiblioteca() }, 'Generar la biblioteca al azar…')])])]));
-    body.push(sec('Vis y objetos encantados', false, [nota('Las fuentes y reservas de vis y los objetos encantados de la alianza.'), rep(['Vis', 'Objetos encantados'])]));
-    body.push(sec('Tesorería', false, [nota('El dinero, la construcción y los demás recursos.'), rep(['Dinero', 'Construcción', 'Otros'], true, null, r => /^(Especialistas|Personal)$/.test(String(r[0] || '').trim()) && !esDePj(r))]));
+    body.push(sec('Vis y objetos encantados', false, [nota('El vis en bruto, las fuentes de vis y los objetos encantados de la alianza.'), rep(['Vis', 'Objetos encantados']),
+      ...botones([['Vis en bruto…', () => nuevoVis('r'), 'Una reserva: peones de un Arte (1 punto por cada 5)'], ['Fuente de vis…', () => nuevoVis('f'), 'Peones de un Arte cada año (5 puntos por peón)'], ['Objeto encantado…', () => nuevoObjeto(), '2 puntos por cada 5 niveles de efectos']],
+        [['Vis en bruto…', () => asignaVis(), 'El vis que hay en la reserva de la saga'], ['Fuente de vis…', () => asignaFuente(), 'Las fuentes de vis de la hoja de Finanzas'], ['Objeto encantado…', () => asignaObjeto(), 'Los objetos mágicos de la armería']],
+        [['Vis en bruto…', () => azar('vis'), 'De un Arte al azar'], ['Fuente de vis…', () => azar('fuente'), 'De un Arte al azar'], ['Objeto encantado…', () => azar('objeto'), 'Con un efecto del catálogo de hechizos, hasta el nivel que permite el poder de la alianza']])]));
+    body.push(sec('Tesorería', false, [nota('El dinero, la construcción (laboratorios, edificios) y los demás recursos.'), rep(['Dinero', 'Construcción', 'Otros'], true, null, r => /^(Especialistas|Personal)$/.test(String(r[0] || '').trim()) && !esDePj(r)),
+      ...botones([['Dinero…', () => nuevoLibre('Dinero'), 'Libras de plata (1 punto por cada 10)'], ['Construcción…', () => nuevoLibre('Construcción'), 'Un laboratorio más, un edificio…'], ['Otro…', () => nuevoLibre('Otros'), 'Cualquier otro recurso, con sus puntos']],
+        [['Dinero…', () => asignaDinero(), 'Lo que hay en la tesorería de la saga'], ['Construcción…', () => asignaLab(), 'Los laboratorios de la web']],
+        [['Dinero…', () => azar('dinero'), 'Unas libras de plata al azar'], ['Construcción…', () => azar('lab'), 'Un laboratorio más, estándar o más grande']])]));
   }
   // the library at random, when the master asks: the saga's covenant, in its library and linked to its rows (alianzaazar.js); another one, in its own resources (alianzarecursos.js)
   async function generaBiblioteca() {
@@ -455,54 +475,143 @@ async function abrirCreador(opts) {
     if (!r.libros && !r.textos) { toast('Todas las filas del reparto ya tienen su libro o su texto.'); return; }
     if (await guarda(g, null, r.libros + ' libros y ' + r.textos + ' textos de laboratorio al azar')) { f.pc = fichaDe().pc; pintaReparto(); viab.pinta(); }
   }
-  /* the library, a book or a text at a time: a new one written here or one that is already in the web (its library of books and lab
-     texts). The saga's covenant links its row to it (it is in the saga's library); another covenant keeps its own copy in its resources
-     (alianzarecursos.js), saved with «Guardar» */
+  /* what each button adds. The saga's covenant: a row of its sheet (a book, a text or an item of the web is linked: «libros:id»…; the
+     rest keeps its data: [category, name, points, key, data]); another covenant: a row of its resources with what it is and its points,
+     and its own copy of a book or a text (saved with «Guardar»). The key of a row of something of the web says where it came from */
   let clave = 0;
   const nuevaClave = () => 'k' + Date.now().toString(36) + (clave++).toString(36);
   const tefo = t => (ABBR[artOf(t.tec)] || '?') + (ABBR[artOf(t.forma)] || '?');
   const nomLib = { Summa: ['una summa', 'summae'], Tractatus: ['un tractatus', 'tractatus'] };
-  function anadeFila(cat, ref, texto, pts) {
-    if (propia) f.pc.push([cat, '', '', ref, '']);
-    else { recPc.push([cat, texto, String(pts), ref]); recTocado = true; }
+  const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const pick = L => L[Math.floor(Math.random() * L.length)];
+  const COL_REF = /^(libros|textos|armeria):/;
+  // o: { ref, dato, nombre, pts, texto } (texto and pts: another covenant's row when it is not worked out from dato)
+  function ponFila(cat, o) {
+    if (propia) f.pc.push([cat, o.nombre || '', (o.ref && COL_REF.test(o.ref)) || o.dato ? '' : String(o.pts == null ? '' : o.pts), o.ref || '', o.dato || '']);
+    else {
+      const x = o.texto != null ? { texto: o.texto, pts: o.pts } : pcFila([cat, '', String(o.pts == null ? '' : o.pts), '', o.dato || '']);
+      recPc.push([cat, o.texto != null ? o.texto : [o.nombre, x.texto].filter(Boolean).join(' · '), String(x.pts), o.ref || 'fija:' + nuevaClave()]);
+      recTocado = true;
+    }
     pintaReparto(); viab.pinta();
   }
   const filaLibro = (L, b, de) => {
-    if (propia) { anadeFila('Biblioteca', 'libros:' + de); return; }
+    if (propia) { ponFila('Biblioteca', { ref: 'libros:' + de }); return; }
     const k = nuevaClave(), o = Object.assign({ k: k }, b);
     delete o._id;
     if (de) o.de = de;
     recNuevos.libros.push(o);
-    anadeFila('Biblioteca', k, L.libroLabel(o) + ': «' + o.n + '»', L.libroPts(o));
+    ponFila('Biblioteca', { ref: k, texto: L.libroLabel(o) + ': «' + o.n + '»', pts: L.libroPts(o) });
   };
   const filaTexto = (t, de) => {
-    if (propia) { anadeFila('Textos de laboratorio', 'textos:' + de); return; }
+    if (propia) { ponFila('Textos de laboratorio', { ref: 'textos:' + de }); return; }
     const k = nuevaClave(), o = { k: k, n: t.n, tec: artOf(t.tec), forma: artOf(t.forma), nivel: numv(t.nivel), alc: t.alc || '', dur: t.dur || '', obj: t.obj || '' };
     if (de) o.de = de;
     recNuevos.textos.push(o);
-    anadeFila('Textos de laboratorio', k, o.n + ' (' + tefo(o) + ' ' + o.nivel + ')', Math.ceil(o.nivel / 5));
+    ponFila('Textos de laboratorio', { ref: k, texto: o.n + ' (' + tefo(o) + ' ' + o.nivel + ')', pts: Math.ceil(o.nivel / 5) });
   };
-  const dondeVa = propia ? 'Se guarda en la biblioteca de la saga y cuenta en el reparto de la alianza.' : 'Va a la biblioteca de ' + (d.n || 'la alianza') + ' y cuenta en su reparto; se guarda con «Guardar».';
+  const ptsObj = n => 2 * Math.ceil(Math.max(0, numv(n)) / 5);
+  async function filaObjeto(ob, de) {
+    if (propia && !de) {
+      const doc = { n: ob.n, tipo: 'Objeto mágico', cant: 1, donde: 'En la armería', nota: ob.nota || '', nivel: numv(ob.nivel) };
+      const ref = S.db.collection('armeria').doc();
+      if (!await dbWrite(() => ref.set(stamp(doc, true)), 'Objeto guardado en la armería')) return false;
+      localPut('arm', ref.id, doc);
+      de = ref.id;
+    }
+    if (propia) ponFila('Objetos encantados', { ref: 'armeria:' + de, dato: String(numv(ob.nivel)) });
+    else ponFila('Objetos encantados', { ref: de ? 'armeria:' + de : '', texto: ob.n + ' (efectos de nivel ' + numv(ob.nivel) + ')', pts: ptsObj(ob.nivel) });
+    return true;
+  }
+  const dondeVa = propia ? 'Cuenta en el reparto de la alianza (un libro, un texto o un objeto nuevo se guarda en la biblioteca o la armería de la saga).' : 'Va a los recursos de ' + (d.n || 'la alianza') + ' y cuenta en su reparto; se guarda con «Guardar».';
+  // a small window of a form: its fields, and the function that checks them and adds (returns true when done)
+  function ventana(titulo, nodos, anadir) {
+    const ok = h('button', { type: 'button', class: 'btn' }, 'Añadir a la alianza');
+    const close = openModal(titulo, [h('p', { class: 'fh', text: dondeVa })].concat(nodos), [ok, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
+    ok.addEventListener('click', async () => { ok.disabled = true; const hecho = await anadir(); ok.disabled = false; if (hecho) close(); });
+    return close;
+  }
   async function nuevoLibro(tipo) {
     const L = await import('./libros.js');
     const b = L.libroVacio();
     b.tipo = tipo;
     const info = h('p', { class: 'fh lib-pts', 'aria-live': 'polite' });
     const upd = () => { const p = L.libroProblemas(b); info.textContent = L.libroPts(b) + ' Puntos de Construcción' + (p.length ? ' · ' + p[0] : ''); info.classList.toggle('bad', !!p.length); };
-    const ok = h('button', { type: 'button', class: 'btn' }, 'Añadir a la biblioteca');
-    const close = openModal('Añadir ' + nomLib[tipo][0], [h('p', { class: 'fh', text: dondeVa })].concat(L.libroCampos(b, upd), [info]), [ok, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
-    upd();
-    ok.addEventListener('click', async () => {
+    ventana('Añadir ' + nomLib[tipo][0], L.libroCampos(b, upd).concat([info]), async () => {
       const out = L.libroDoc(b);
-      if (out.error) { falta(info, out.error); return; }
-      if (!propia) { filaLibro(L, out, ''); close(); return; }
-      ok.disabled = true;
+      if (out.error) { falta(info, out.error); return false; }
+      if (!propia) { filaLibro(L, out, ''); return true; }
       const lid = await L.crearLibro(b);
-      ok.disabled = false;
-      if (lid) { filaLibro(L, out, lid); close(); }
+      if (lid) filaLibro(L, out, lid);
+      return !!lid;
+    });
+    upd();
+  }
+  function nuevoTexto() {
+    const t = { n: '', tec: '', forma: '', nivel: '' }, info = h('p', { class: 'fh lib-pts', 'aria-live': 'polite' });
+    const upd = () => { info.textContent = Math.ceil(Math.max(0, numv(t.nivel)) / 5) + ' Puntos de Construcción (1 por cada 5 niveles)'; };
+    const nIn = inp('', v => { t.n = v; }, { placeholder: 'Nombre del hechizo', maxlength: '120' }), tecS = sel([['', '—']].concat(ARTS_T), '', v => { t.tec = v; }), forS = sel([['', '—']].concat(ARTS_F), '', v => { t.forma = v; });
+    const nivI = inp('', v => { t.nivel = v; upd(); }, { type: 'number', min: '1', inputmode: 'numeric' });
+    ventana('Añadir un texto de laboratorio', [field('Efecto', nIn, null, 'req'), h('div', { class: 'fld-row tri' }, [field('Técnica', tecS, null, 'req'), field('Forma', forS, null, 'req'), field('Nivel', nivI, null, 'req')]), info], async () => {
+      const n = String(t.n || '').trim(), nivel = parseInt(t.nivel, 10);
+      if (!n) { falta(nIn, 'Escribe el efecto (el nombre del hechizo).'); return false; }
+      if (!artOf(t.tec)) { falta(tecS, 'Elige la Técnica.'); return false; }
+      if (!artOf(t.forma)) { falta(forS, 'Elige la Forma.'); return false; }
+      if (!(nivel > 0)) { falta(nivI, 'Indica el nivel del hechizo.'); return false; }
+      return guardaTexto({ n: n, tec: artOf(t.tec), forma: artOf(t.forma), nivel: nivel });
+    });
+    upd();
+  }
+  async function guardaTexto(out) {
+    if (!propia) { filaTexto(out, ''); return true; }
+    const doc = Object.assign({ alc: '', dur: '', obj: '', idioma: 'Latín', autor: '', prop: 'Alianza', nota: 'Puntos de Construcción de la alianza' }, out);
+    const ref = S.db.collection('textos').doc();
+    if (!await dbWrite(() => ref.set(stamp(doc, true)), 'Texto guardado en la biblioteca')) return false;
+    localPut('tx', ref.id, doc);
+    filaTexto(doc, ref.id);
+    return true;
+  }
+  // vis: «r» a reserve (raw vis) or «f» a source; dato «r12», «f3» (pcedit.js works out its points)
+  function nuevoVis(tipo) {
+    const v = { n: '', arte: '', peones: '' }, info = h('p', { class: 'fh lib-pts', 'aria-live': 'polite' });
+    const upd = () => { const p = Math.max(0, numv(v.peones)); info.textContent = (tipo === 'f' ? 5 * p : Math.ceil(p / 5)) + ' Puntos de Construcción (' + (tipo === 'f' ? '5 por cada peón al año' : '1 por cada 5 peones') + ')'; };
+    const nIn = inp('', x => { v.n = x; }, { placeholder: 'El roble del claro, la fuente helada…', maxlength: '80' });
+    const aS = sel([['', '—']].concat(ARTS), '', x => { v.arte = x; }), pIn = inp('', x => { v.peones = x; upd(); }, { type: 'number', min: '1', inputmode: 'numeric' });
+    ventana(tipo === 'f' ? 'Añadir una fuente de vis' : 'Añadir vis en bruto', [tipo === 'f' ? field('Nombre', nIn, 'Dónde está o de dónde sale.') : null,
+      h('div', { class: 'fld-row' }, [field('Arte', aS, null, 'req'), field(tipo === 'f' ? 'Peones al año' : 'Peones', pIn, null, 'req')]), info].filter(Boolean), () => {
+      const p = Math.round(numv(v.peones));
+      if (!artOf(v.arte)) { falta(aS, 'Elige el Arte del vis.'); return false; }
+      if (!(p > 0)) { falta(pIn, 'Indica cuántos peones.'); return false; }
+      ponFila('Vis', { nombre: [String(v.n || '').trim(), artOf(v.arte)].filter(Boolean).join(', '), dato: tipo + p });
+      return true;
+    });
+    upd();
+  }
+  function nuevoObjeto() {
+    const o = { n: '', nivel: '', nota: '' }, info = h('p', { class: 'fh lib-pts', 'aria-live': 'polite' });
+    const upd = () => { info.textContent = ptsObj(o.nivel) + ' Puntos de Construcción (2 por cada 5 niveles de efectos)'; };
+    const oIn = inp('', x => { o.n = x; }, { placeholder: 'Anillo de…, bastón de…', maxlength: '120' }), nIn = inp('', x => { o.nivel = x; upd(); }, { type: 'number', min: '1', inputmode: 'numeric' });
+    ventana('Añadir un objeto encantado', [field('Objeto', oIn, null, 'req'), field('Nivel de los efectos', nIn, null, 'req'), field('Nota', inp('', x => { o.nota = x; }, { placeholder: 'Qué hace' })), info], () => {
+      if (!String(o.n || '').trim()) { falta(oIn, 'Escribe qué objeto es.'); return false; }
+      if (!(numv(o.nivel) > 0)) { falta(nIn, 'Indica el nivel de los efectos.'); return false; }
+      return filaObjeto({ n: String(o.n).trim(), nivel: Math.round(numv(o.nivel)), nota: String(o.nota || '').trim() }, '');
+    });
+    upd();
+  }
+  // money (its pounds: 1 point for each 10), a building or anything else (its points written by hand)
+  function nuevoLibre(cat) {
+    const o = { n: '', pts: '' }, dinero = cat === 'Dinero';
+    const nIn = inp('', x => { o.n = x; }, { placeholder: dinero ? 'Opcional: el cofre del tesorero…' : cat === 'Construcción' ? 'Un laboratorio más, una torre…' : 'Qué es', maxlength: '120' });
+    const pIn = inp('', x => { o.pts = x; }, { type: 'number', min: '1', inputmode: 'numeric' });
+    ventana('Añadir ' + (dinero ? 'dinero' : cat === 'Construcción' ? 'una construcción' : 'otro recurso'), [field(dinero ? 'Concepto' : 'Qué es', nIn, null, dinero ? '' : 'req'),
+      field(dinero ? 'Libras de plata' : 'Puntos de Construcción', pIn, dinero ? '1 punto por cada 10 libras.' : cat === 'Construcción' ? 'Cada laboratorio más, 50; uno no estándar, 50 + Tamaño × 20 (Virtud Mayor +20, Menor +10; Defecto Mayor −20, Menor −10; nunca menos de 0).' : null, 'req')], () => {
+      if (!dinero && !String(o.n || '').trim()) { falta(nIn, 'Escribe qué es.'); return false; }
+      if (!(numv(o.pts) > 0)) { falta(pIn, dinero ? 'Indica las libras.' : 'Indica los puntos.'); return false; }
+      ponFila(cat, dinero ? { nombre: String(o.n || '').trim(), dato: String(Math.round(numv(o.pts))) } : { nombre: String(o.n).trim(), texto: propia ? null : String(o.n).trim(), pts: Math.round(numv(o.pts)) });
+      return true;
     });
   }
-  // the ones of the web that are not in the covenant yet, to mark
+  // the ones of the web that are not in the covenant yet, to mark: [[key, title, detail]]
   function eligeVarios(titulo, intro, cand, vacio, hecho) {
     const marcados = new Set();
     const grupo = h('div', { class: 'pj-elige', role: 'group', 'aria-label': titulo }, cand.map(([i, t, s]) => h('label', null, [h('input', { type: 'checkbox', onchange: ev => { if (ev.target.checked) marcados.add(i); else marcados.delete(i); } }),
@@ -514,50 +623,121 @@ async function abrirCreador(opts) {
       if (!marcados.size) { falta(grupo, 'Marca al menos uno.'); return; }
       hecho([...marcados]);
       close();
-      toast(marcados.size === 1 ? 'Añadido a la biblioteca de ' + (d.n || 'la alianza') : marcados.size + ' añadidos a la biblioteca de ' + (d.n || 'la alianza'));
+      toast(marcados.size === 1 ? 'Añadido a ' + (d.n || 'la alianza') : marcados.size + ' añadidos a ' + (d.n || 'la alianza'));
     });
   }
-  // (already in the covenant: its row links it, or its copy says where it came from)
-  const yaEsta = (col, i) => (propia ? f.pc.some(r => r[3] === col + ':' + i) : ((recActual() || {})[col] || []).concat(recNuevos[col]).some(x => x.de === i && recPc.some(r => r[3] === x.k)));
+  // (already in the covenant: a row has its key, or the copy of a book or text says where it came from)
+  const tieneRef = ref => filasPc().some(r => r[3] === ref);
+  const yaEsta = (col, i) => (propia ? tieneRef(col + ':' + i) : ((recActual() || {})[col] || []).concat(recNuevos[col]).some(x => x.de === i && recPc.some(r => r[3] === x.k)));
   async function asignaLibro(tipo) {
     const L = await import('./libros.js');
     const cand = L.libros().filter(l => (l.tipo || 'Summa') === tipo && !yaEsta('libros', l._id))
       .map(l => [l._id, l.n || 'Sin título', [L.libroLabel(l), L.libroPts(l) + ' puntos'].join(', ')]);
     eligeVarios('Asignar ' + nomLib[tipo][1] + ' de la web', 'Los ' + (tipo === 'Summa' ? 'libros (summae)' : 'tractatus') + ' de la biblioteca de la web que aún no están en esta alianza.', cand,
-      'No hay ' + nomLib[tipo][1] + ' en la biblioteca de la web que no estén ya en esta alianza: añade ' + (tipo === 'Summa' ? 'una nueva con «Añadir una summa…»' : 'uno nuevo con «Añadir un tractatus…»') + '.',
-      ids => ids.forEach(i => filaLibro(L, S.li[i], i)));
-  }
-  function nuevoTexto() {
-    const t = { n: '', tec: '', forma: '', nivel: '' }, info = h('p', { class: 'fh lib-pts', 'aria-live': 'polite' });
-    const upd = () => { info.textContent = Math.ceil(Math.max(0, numv(t.nivel)) / 5) + ' Puntos de Construcción (1 por cada 5 niveles)'; };
-    const nIn = inp('', v => { t.n = v; }, { placeholder: 'Nombre del hechizo', maxlength: '120' }), tecS = sel([['', '—']].concat(ARTS_T), '', v => { t.tec = v; }), forS = sel([['', '—']].concat(ARTS_F), '', v => { t.forma = v; });
-    const nivI = inp('', v => { t.nivel = v; upd(); }, { type: 'number', min: '1', inputmode: 'numeric' });
-    const ok = h('button', { type: 'button', class: 'btn' }, 'Añadir a la biblioteca');
-    const close = openModal('Añadir un texto de laboratorio', [h('p', { class: 'fh', text: dondeVa }), field('Efecto', nIn, null, 'req'),
-      h('div', { class: 'fld-row tri' }, [field('Técnica', tecS, null, 'req'), field('Forma', forS, null, 'req'), field('Nivel', nivI, null, 'req')]), info],
-      [ok, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
-    upd();
-    ok.addEventListener('click', async () => {
-      const n = String(t.n || '').trim(), nivel = parseInt(t.nivel, 10);
-      if (!n) { falta(nIn, 'Escribe el efecto (el nombre del hechizo).'); return; }
-      if (!artOf(t.tec)) { falta(tecS, 'Elige la Técnica.'); return; }
-      if (!artOf(t.forma)) { falta(forS, 'Elige la Forma.'); return; }
-      if (!(nivel > 0)) { falta(nivI, 'Indica el nivel del hechizo.'); return; }
-      const out = { n: n, tec: artOf(t.tec), forma: artOf(t.forma), nivel: nivel };
-      if (!propia) { filaTexto(out, ''); close(); return; }
-      const doc = Object.assign({ alc: '', dur: '', obj: '', idioma: 'Latín', autor: '', prop: 'Alianza', nota: 'Puntos de Construcción de la alianza' }, out);
-      const ref = S.db.collection('textos').doc();
-      ok.disabled = true;
-      const hecho = await dbWrite(() => ref.set(stamp(doc, true)), 'Texto guardado en la biblioteca');
-      ok.disabled = false;
-      if (hecho) { localPut('tx', ref.id, doc); filaTexto(doc, ref.id); close(); }
-    });
+      'No hay ' + nomLib[tipo][1] + ' en la biblioteca de la web que no estén ya en esta alianza: añade ' + (tipo === 'Summa' ? 'una' : 'uno') + ' con «Añadir».', ids => ids.forEach(i => filaLibro(L, S.li[i], i)));
   }
   function asignaTexto() {
     const cand = Object.keys(S.tx || {}).filter(i => S.tx[i] && !yaEsta('textos', i)).map(i => [i, S.tx[i].n || 'Sin nombre', tefo(S.tx[i]) + ' ' + (S.tx[i].nivel || '?') + ', ' + Math.ceil(numv(S.tx[i].nivel) / 5) + ' puntos'])
       .sort((a, b) => a[2].localeCompare(b[2]) || a[1].localeCompare(b[1], 'es'));
     eligeVarios('Asignar textos de laboratorio de la web', 'Los textos de laboratorio de la web que aún no están en esta alianza.', cand,
-      'No hay textos de laboratorio en la web que no estén ya en esta alianza: añade uno nuevo con «Añadir un texto de laboratorio…».', ids => ids.forEach(i => filaTexto(S.tx[i], i)));
+      'No hay textos de laboratorio en la web que no estén ya en esta alianza: añade uno con «Añadir».', ids => ids.forEach(i => filaTexto(S.tx[i], i)));
+  }
+  // the raw vis of the saga's stock (the movements of vis), by Art
+  function asignaVis() {
+    const hay = {};
+    Object.values(S.vis || {}).forEach(m => Object.entries((m && m.v) || {}).forEach(([a, n]) => { hay[a] = (hay[a] || 0) + numv(n); }));
+    const cand = ARTS.filter(a => hay[a] > 0 && !tieneRef('vis:' + a)).map(a => [a, a, plural(Math.round(hay[a]), 'peón', 'peones') + ', ' + Math.ceil(Math.round(hay[a]) / 5) + ' puntos']);
+    eligeVarios('Asignar vis en bruto de la web', 'El vis que hay en la reserva de la saga, por Arte (todo el de cada Arte que marques).', cand, 'No hay vis en la reserva de la saga que no esté ya en esta alianza.',
+      ids => ids.forEach(a => ponFila('Vis', { ref: 'vis:' + a, nombre: a, dato: 'r' + Math.round(hay[a]) })));
+  }
+  // the vis sources of the sheets of Finanzas (the saga's covenant, and this one)
+  function asignaFuente() {
+    const fuentes = [];
+    const de = (g, quien) => (((g || {}).fin || {}).visf || []).forEach(x => { if (x && String(x.n || '').trim() && numv(x.peones) > 0) fuentes.push([quien + ':' + x.n, x, quien]); });
+    usaAjena(null); de(fichaDe(), 'saga');
+    if (!propia) { usaAjena(id); de(fichaDe(), 'esta'); }
+    usaAjena(id);
+    const cand = fuentes.filter(([k]) => !tieneRef('visf:' + k)).map(([k, x, q]) => [k, x.n, [x.arte, plural(Math.round(numv(x.peones)), 'peón', 'peones') + ' al año', 5 * Math.round(numv(x.peones)) + ' puntos', q === 'saga' && !propia ? 'de la alianza de la saga' : ''].filter(Boolean).join(', ')]);
+    eligeVarios('Asignar fuentes de vis de la web', 'Las fuentes de vis de la hoja de Finanzas con sus peones al año escritos.', cand, 'No hay fuentes de vis con peones en las hojas de Finanzas que no estén ya en esta alianza.',
+      ids => ids.forEach(k => { const x = fuentes.find(y => y[0] === k)[1]; ponFila('Vis', { ref: 'visf:' + k, nombre: [x.n, x.arte].filter(Boolean).join(', '), dato: 'f' + Math.round(numv(x.peones)) }); }));
+  }
+  function asignaObjeto() {
+    const cand = Object.keys(S.arm || {}).filter(i => S.arm[i] && S.arm[i].tipo === 'Objeto mágico' && !tieneRef('armeria:' + i))
+      .map(i => [i, S.arm[i].n || 'Sin nombre', numv(S.arm[i].nivel) ? 'efectos de nivel ' + numv(S.arm[i].nivel) + ', ' + ptsObj(S.arm[i].nivel) + ' puntos' : 'sin nivel de efectos (0 puntos)']);
+    eligeVarios('Asignar objetos encantados de la web', 'Los objetos mágicos de la armería de la web.', cand, 'No hay objetos mágicos en la armería que no estén ya en esta alianza.',
+      ids => ids.forEach(i => filaObjeto({ n: S.arm[i].n, nivel: numv(S.arm[i].nivel) }, i)));
+  }
+  function asignaDinero() {
+    const lb = Math.round(Object.values(S.tes || {}).reduce((t, m) => t + numv((m || {}).libras), 0));
+    const cand = lb > 0 && !tieneRef('tes') ? [['tes', 'La tesorería de la saga', plural(lb, 'libra', 'libras') + ', ' + Math.round(lb / 10) + ' puntos']] : [];
+    eligeVarios('Asignar dinero de la web', 'Las libras que hay en la tesorería de la saga.', cand, lb > 0 ? 'La tesorería de la saga ya está en esta alianza.' : 'La tesorería de la saga está vacía.',
+      () => ponFila('Dinero', { ref: 'tes', nombre: 'Tesorería de la saga', dato: String(lb) }));
+  }
+  const ptsLab = l => 50 + 20 * Math.max(0, Math.round(numv(l.tam)));
+  function asignaLab() {
+    const cand = Object.keys(S.lab || {}).filter(i => S.lab[i] && !tieneRef('lab:' + i)).map(i => [i, S.lab[i].n || 'Laboratorio', (numv(S.lab[i].tam) ? 'Tamaño ' + numv(S.lab[i].tam) + ', ' : '') + ptsLab(S.lab[i]) + ' puntos']);
+    eligeVarios('Asignar laboratorios de la web', 'Los laboratorios de la web, como laboratorios de más (50 puntos; uno más grande, 50 + Tamaño × 20; cada magus ya tiene uno estándar sin coste).', cand,
+      'No hay laboratorios en la web que no estén ya en esta alianza.', ids => ids.forEach(i => { const n = 'Laboratorio «' + (S.lab[i].n || 'sin nombre') + '»'; ponFila('Construcción', { ref: 'lab:' + i, nombre: n, texto: propia ? null : n, pts: ptsLab(S.lab[i]) }); }));
+  }
+  /* one at random: a preview, «Otro al azar» and «Añadir a la alianza». The levels of texts and items, up to the covenant's power */
+  const tope = () => (PODER.find(n => n[0] === f.poder) || [])[2] || 50;
+  const OBJETOS = ['Anillo', 'Bastón', 'Amuleto', 'Espejo', 'Cáliz', 'Capa', 'Daga', 'Broche', 'Vara', 'Talismán', 'Cinturón', 'Yelmo', 'Collar', 'Cuerno', 'Lámpara'];
+  const LUGARES = ['El roble hueco', 'La fuente helada', 'La cueva de los murciélagos', 'El círculo de piedras', 'El nido del águila', 'El prado de las setas', 'El pozo antiguo', 'La cascada', 'El árbol del rayo', 'La ermita en ruinas'];
+  const TIT = { summa: 'una summa', tractatus: 'un tractatus', texto: 'un texto de laboratorio', vis: 'vis en bruto', fuente: 'una fuente de vis', objeto: 'un objeto encantado', dinero: 'dinero', lab: 'una construcción' };
+  async function azar(que) {
+    const libro = que === 'summa' || que === 'tractatus', T = libro || que === 'texto' ? await import('./alianzaazar.js') : null, L = libro ? await import('./libros.js') : null;
+    if (libro) { try { await (await import('./librosnombres.js')).cargarNombres(); } catch (e) { toast('No se han podido cargar los títulos de los libros: prueba otra vez.'); return; } }
+    const spells = que === 'objeto' ? (await import('../info.js')).hechCat().list.filter(s => s && s.n && artOf(s.tec) && artOf(s.forma) && numv(s.nivel) > 0 && numv(s.nivel) <= tope()) : null;
+    const gen = () => {
+      if (que === 'summa') {
+        const arte = Math.random() < 2 / 3, nivel = arte ? rnd(5, 20) : rnd(1, 8), max = Math.min(22, arte ? 11 + (20 - nivel) : 11 + 3 * (8 - nivel));
+        return T.recursosAlAzar([['Biblioteca', 'Summa de ' + (arte ? 'un Arte' : 'una Habilidad') + ', nivel ' + nivel + ', calidad ' + rnd(Math.max(4, max - 8), max), '']], 'Al azar.').libros[0];
+      }
+      if (que === 'tractatus') return T.recursosAlAzar([['Biblioteca', 'Tractatus de calidad ' + rnd(6, 11), '']], 'Al azar.').libros[0];
+      if (que === 'texto') { const t = tope(); return T.recursosAlAzar([['Textos de laboratorio', t + ' niveles de hechizos (ninguno por encima de ' + t + ')', '']], 'Al azar.').textos[0]; }
+      if (que === 'vis') return { arte: pick(ARTS), peones: rnd(3, 30) };
+      if (que === 'fuente') return { n: pick(LUGARES), arte: pick(ARTS), peones: rnd(1, 5) };
+      if (que === 'objeto') { const s = pick(spells); return s ? { n: pick(OBJETOS) + ' de «' + s.n + '»', nivel: numv(s.nivel), nota: s.n + ' (' + tefo(s) + ' ' + numv(s.nivel) + ')' } : null; }
+      if (que === 'dinero') return { libras: rnd(5, 60) * 10 };
+      const tam = pick([0, 0, 1, 2, 3]);
+      return { n: tam ? 'Laboratorio no estándar de Tamaño ' + tam : 'Laboratorio adicional estándar', pts: 50 + 20 * tam };
+    };
+    const vista = x => {
+      if (!x) return 'No ha salido nada: prueba otra vez.';
+      if (libro) return L.libroLabel(x) + ': «' + x.n + '»' + (x.autor ? ', de ' + x.autor : '') + (x.mundano ? ' (libro mundano)' : '') + ' · ' + L.libroPts(x) + ' Puntos de Construcción';
+      if (que === 'texto') return x.n + ' (' + tefo(x) + ' ' + x.nivel + ') · ' + Math.ceil(x.nivel / 5) + ' Puntos de Construcción';
+      if (que === 'vis') return plural(x.peones, 'peón', 'peones') + ' de vis de ' + x.arte + ' · ' + Math.ceil(x.peones / 5) + ' Puntos de Construcción';
+      if (que === 'fuente') return x.n + ': ' + plural(x.peones, 'peón', 'peones') + ' de ' + x.arte + ' al año · ' + 5 * x.peones + ' Puntos de Construcción';
+      if (que === 'objeto') return x.n + ', efectos de nivel ' + x.nivel + ' · ' + ptsObj(x.nivel) + ' Puntos de Construcción';
+      if (que === 'dinero') return x.libras + ' libras de plata · ' + Math.round(x.libras / 10) + ' Puntos de Construcción';
+      return x.n + ' · ' + x.pts + ' Puntos de Construcción';
+    };
+    const anade = async x => {
+      if (libro) {
+        if (!propia) { filaLibro(L, x, ''); return true; }
+        const lid = await L.crearLibro(x);
+        if (lid) filaLibro(L, x, lid);
+        return !!lid;
+      }
+      if (que === 'texto') return guardaTexto(x);
+      if (que === 'vis' || que === 'fuente') { ponFila('Vis', { nombre: [x.n, x.arte].filter(Boolean).join(', '), dato: (que === 'fuente' ? 'f' : 'r') + x.peones }); return true; }
+      if (que === 'objeto') return filaObjeto(x, '');
+      if (que === 'dinero') { ponFila('Dinero', { dato: String(x.libras) }); return true; }
+      ponFila('Construcción', { nombre: x.n, texto: propia ? null : x.n, pts: x.pts });
+      return true;
+    };
+    let x = gen();
+    const caja = h('p', { class: 'gen-vista', 'aria-live': 'polite', text: vista(x) });
+    const otro = h('button', { type: 'button', class: 'btn ghost', onclick: () => { x = gen(); caja.textContent = vista(x); } }, 'Otro al azar');
+    const ok = h('button', { type: 'button', class: 'btn' }, 'Añadir a la alianza');
+    const close = openModal('Añadir ' + TIT[que] + ' al azar', [h('p', { class: 'fh', text: '«Otro al azar» lo vuelve a sacar. ' + dondeVa }), caja], [ok, otro, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
+    ok.addEventListener('click', async () => {
+      if (!x) { falta(otro, 'No ha salido nada: pulsa «Otro al azar».'); return; }
+      ok.disabled = true;
+      const hecho = await anade(x);
+      ok.disabled = false;
+      if (hecho) { close(); toast('Añadido a ' + (d.n || 'la alianza')); }
+    });
   }
   pintaVT(); avisoPoder(); pintaTpl(); pintaPjs(); pintaReparto();
 
