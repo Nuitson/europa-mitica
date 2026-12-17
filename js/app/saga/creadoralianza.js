@@ -254,8 +254,14 @@ async function abrirCreador(opts) {
           p.ocu && !/^(Magus|Compañero|Grog|Animal mágico)$/.test(p.ocu) ? h('span', { class: 'fh', text: ' · ' + String(p.ocu).replace(/^Magus de /, '') }) : null]),
           h('button', { type: 'button', class: 'x-quita', title: 'Quitar a ' + p.n + ' de la alianza', 'aria-label': 'Quitar a ' + p.n + ' de la alianza', onclick: () => quitaPj(p) }, '×')]))) : h('p', { class: 'fh', text: 'Ninguno todavía.' }),
         h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => crearPj(k) }, add),
-          h('button', { type: 'button', class: 'btn ghost', onclick: () => openDeSaga(k, t) }, 'De la saga…')])]);
+          h('button', { type: 'button', class: 'btn ghost', onclick: () => openDeSaga(k, t) }, 'De la saga…'),
+          h('button', { type: 'button', class: 'btn ghost', title: 'Uno al azar, eligiendo solo lo que importa', onclick: () => alAzar(k) }, 'Al azar…')])]);
     }));
+  }
+  // one at random, choosing only what matters (generapj.js): saved as a PNJ (a character of the saga, in the saga's covenant) and added
+  async function alAzar(k) {
+    const m = await import('./generapj.js');
+    m.openGenerarPj(k, { pnj: !propia, para: d.n || 'la alianza', alCrear: (pid, doc) => anade(k, [[pid, doc]], (doc.nombre || 'El personaje') + ' creado al azar y añadido a ' + (d.n || 'la alianza')) });
   }
   // out of the covenant (its sheet of inhabitants); the character's own sheet stays in the saga
   async function quitaPj(p) {
@@ -314,7 +320,9 @@ async function abrirCreador(opts) {
     const fr = h('iframe', { class: 'pj-frame', src: location.pathname + q + (propia ? '#pj-nuevo' : '#pnj-nuevo') + (ser === 'humano' ? '' : '--' + ser), title: 'Crear ' + que });
     const onMsg = async ev => {
       if (!fr.isConnected) { window.removeEventListener('message', onMsg); return; }
-      if (ev.origin !== location.origin || ev.source !== fr.contentWindow || !ev.data || ev.data.em !== 'pj-creado') return;
+      if (ev.origin !== location.origin || ev.source !== fr.contentWindow || !ev.data) return;
+      if (ev.data.em === 'cancelar') { window.removeEventListener('message', onMsg); close(); return; }   // («Cancelar» of the creator)
+      if (ev.data.em !== 'pj-creado') return;
       window.removeEventListener('message', onMsg);
       const pid = ev.data.pid, doc = ev.data.doc || {};
       localPut('pj', pid, doc);

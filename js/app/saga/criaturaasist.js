@@ -12,7 +12,7 @@
    - Animal: el Bestiario del libro básico (cap. XIII), en criaturaasista.js (reglas en bestiarioregla.js).
    Rutas: #pj-nuevo--{reino} y #pnj-nuevo--{reino} (nueva, desde «Nuevo personaje» / «Nuevo PNJ», saga/nuevo.js) y #pj--{id}--reglas--{reino}
    (rehacer la de esa ficha). Se guarda como ficha de criatura (criaturas.js), con la creación (criatura.crea) para poder rehacerla. */
-import { apaga, ARTS_F, h, load, scrollHint, store } from '../base.js';
+import { apaga, ARTS_F, cancelaEmbed, h, load, scrollHint, store } from '../base.js';
 import { page } from '../views.js';
 import { CHARS, S } from './state.js';
 import { allSeen, falta, field, inp, sagaCrumbs, sel, statusNote, toast } from './core.js';
@@ -413,7 +413,7 @@ function viewCreacion(reino, o) {
     if (i === 0) form.appendChild(h('section', { class: 'fs', id: 'fs-cr' }, [h('h3', { text: 'Reglas de creación' }), panelReglas]));
   });
   const save = h('button', { type: 'button', class: 'btn' }, orig ? 'Guardar en la ficha' : esPnj ? 'Crear PNJ' : 'Crear criatura');
-  form.appendChild(h('div', { class: 'form-bar' }, [chips, save, h('a', { class: 'btn ghost', href: orig ? '#pj--' + id : seccion[1], text: 'Cancelar' })]));
+  form.appendChild(h('div', { class: 'form-bar' }, [chips, save, h('a', { class: 'btn ghost', href: orig ? '#pj--' + id : seccion[1], text: 'Cancelar', onclick: ev => { if (cancelaEmbed()) ev.preventDefault(); } })]));
   save.addEventListener('click', async () => {
     if (!limpio(cr.nombre)) { ir(PAN[0][0]); falta(document.querySelector('#fs-' + PAN[0][0] + ' [aria-required]'), 'Ponle un nombre.'); return; }
     const res = def.aFicha();

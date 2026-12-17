@@ -1,5 +1,5 @@
 /* El editor de personajes. */
-import { ARTS, ARTS_F, ARTS_T, artVar, avisaEmbed, fmt, h, load, norm, scrollHint, store } from '../base.js';
+import { ARTS, ARTS_F, ARTS_T, artVar, avisaEmbed, cancelaEmbed, fmt, h, load, norm, scrollHint, store } from '../base.js';
 import { page } from '../views.js';
 import { ABIL_CATS, ABIL_STD, CASAS, CAT_OF, CHARS, S, TIPOS, tkey } from '../saga/state.js';
 import { CHAR_DESC, TAM_DESC } from '../saga/state.js';
@@ -843,7 +843,7 @@ function viewEditor(id, override, opts) {
   // save bar with the live budget
   const chips = scrollHint(h('div', { class: 'cc-chips', 'aria-live': 'polite' }));
   const save = h('button', { type: 'button', class: 'btn', id: 'pj-save' }, orig ? 'Guardar cambios' : 'Crear personaje');
-  const bar = h('div', { class: 'form-bar' }, [showRules ? chips : null, save, h('a', { class: 'btn ghost', href: orig ? '#pj--' + id : seccion[1], text: 'Cancelar' })]);
+  const bar = h('div', { class: 'form-bar' }, [showRules ? chips : null, save, h('a', { class: 'btn ghost', href: orig ? '#pj--' + id : seccion[1], text: 'Cancelar', onclick: ev => { if (cancelaEmbed()) ev.preventDefault(); } })]);
   if (orig) bar.appendChild(confirmButton('Borrar personaje', entries.length ? 'Pulsa otra vez: se borra con sus ' + entries.length + ' estaciones' : 'Pulsa otra vez para borrar', async () => {
     if (await borrarPj(id)) location.hash = '#personajes';
   }));

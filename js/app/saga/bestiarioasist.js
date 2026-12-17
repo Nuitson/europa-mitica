@@ -539,4 +539,4 @@ function pGuia() {
   return root;
 }
 
-export { plantillaCriatura, viewBestiario };
+export { añade as añadeCriatura, plantillaCriatura, viewBestiario };

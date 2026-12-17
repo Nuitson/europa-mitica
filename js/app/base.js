@@ -126,4 +126,10 @@ function avisaEmbed(pid, doc) {
   window.parent.postMessage({ em: 'pj-creado', pid: pid, doc: JSON.parse(JSON.stringify(doc)) }, location.origin);
   return true;
 }
-export { avisaEmbed, apaga, artHref, LIBROS, inertOthers, scrollHint, ABBR, artChip, artOf, ARTS, ARTS_F, ARTS_T, artVar, br, DATA, DOCS, esc, fmt, h, ICON, IMG, load, norm, opify, R, signed, store, toNum };
+// «Cancelar» of the creator in that frame: it tells the window that opened it, which closes the frame (true when it is in it)
+function cancelaEmbed() {
+  if (!/[?&]embed=/.test(location.search) || window.parent === window) return false;
+  window.parent.postMessage({ em: 'cancelar' }, location.origin);
+  return true;
+}
+export { avisaEmbed, cancelaEmbed, apaga, artHref, LIBROS, inertOthers, scrollHint, ABBR, artChip, artOf, ARTS, ARTS_F, ARTS_T, artVar, br, DATA, DOCS, esc, fmt, h, ICON, IMG, load, norm, opify, R, signed, store, toNum };

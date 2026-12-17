@@ -30,7 +30,7 @@ const TXT_ALIANZAS = 'Los personajes de esta sección son para utilizarlos como 
 function aBorrador(t) {
   const [ca] = curSeason();
   const car = Object.assign({}, t.car), artes = {};
-  Object.keys(t.artes || {}).forEach(a => { artes[a] = t.artes[a].v || 0; });
+  Object.keys(t.artes || {}).forEach(a => { const v = Number(t.artes[a].v) || 0; artes[a] = v * (v + 1) / 2; });   // (the book gives levels; the sheet keeps px)
   const virtudes = [], defectos = [], sinResolver = [];
   (t.vd || []).forEach(x => {
     for (let i = 0; i < (x.veces || 1); i++) {
@@ -255,4 +255,4 @@ async function openPlantillas(opts) {
 function tomaPlantilla() {
   try { const s = sessionStorage.getItem('em-plantilla'); if (!s) return null; sessionStorage.removeItem('em-plantilla'); return JSON.parse(s); } catch (e) { return null; }
 }
-export { aBorrador, openPlantillas, tomaPlantilla };
+export { aBorrador, cargar as cargarPlantillas, openPlantillas, tomaPlantilla };

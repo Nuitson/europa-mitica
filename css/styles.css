@@ -2756,3 +2756,13 @@ html.embed .main { padding-top: 16px; }
 .rp-lig { font: 400 15px/1.3 var(--f-body); color: var(--ink-2); }
 @media (max-width: 640px) { .rp-row { grid-template-columns: 1fr 90px; } .rp-row > :nth-child(2) { grid-column: 1 / -1; order: -1; } }
 .cov-vt-ed { display: grid; gap: 10px; margin: 4px 0 8px; }
+/* characters at random (saga/generapj.js) */
+.gen-artes { display: grid; gap: 6px; }
+.gen-artes > div { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.gen-chip { display: inline-flex; gap: 4px; align-items: center; padding: 3px 9px; border: 1px solid var(--rule); border-radius: 99px; font: 400 14.5px/1.3 var(--f-body); cursor: pointer; }
+.gen-chip:has(input:checked) { border-color: var(--blood); background: color-mix(in srgb, var(--blood) 8%, var(--card)); }
+.gen-res { display: grid; gap: 10px; margin-top: 6px; padding: 12px 14px; border: 1px solid var(--rule-2); border-radius: 10px; background: var(--card); }
+.gen-nombre { display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap; }
+.gen-nombre .fld { flex: 1; min-width: 220px; margin: 0; }
+.gen-kv { max-width: none; }
+.cov-pj .actions .btn { padding-inline: 10px; }
