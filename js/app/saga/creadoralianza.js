@@ -976,7 +976,7 @@ async function abrirCreador(opts) {
   const caja = [...document.querySelectorAll('.modal')].pop();
   if (caja) caja.classList.add('cov-ancha');   // a wide window: the editor has a lot to show
   avisoDup();
-  if (nueva && opts.libro && [...origenSel.options].some(o => o.value === 'libro:' + opts.libro)) { origenSel.value = 'libro:' + opts.libro; sinPreguntar = true; origenSel.dispatchEvent(new Event('change')); }
+  if (opts.libro && [...origenSel.options].some(o => o.value === 'libro:' + opts.libro)) { origenSel.value = 'libro:' + opts.libro; sinPreguntar = nueva; origenSel.dispatchEvent(new Event('change')); }
   save.addEventListener('click', async () => {
     const nombre = String(d.n || '').trim();
     for (const t of Object.keys(VALIDA)) {

@@ -110,7 +110,10 @@ function viewOtras() {
           // a covenant of a Tribunal book is made whole: the creator opens with it as its template (its data, its sheet for the generator, its magi)
           b.addEventListener('click', async () => {
             if (c.libro && c._id.startsWith('l-')) { openAlEditor(null, c.trib, nid => guardar(otrasIds().concat(nid), 'Otras alianzas: añadida ' + c.n), c._id.slice(2)); return; }
-            b.disabled = true; if (!await guardar(otrasIds().concat(c._id), 'Otras alianzas: añadida ' + c.n)) b.disabled = false;
+            b.disabled = true; if (!await guardar(otrasIds().concat(c._id), 'Otras alianzas: añadida ' + c.n)) { b.disabled = false; return; }
+            // one of the saga's own, still empty, with the name of a book covenant (made and then taken off the list): the creator opens on it with the book's as template
+            const fi = (S.al[c._id] || {}).ficha, lb = bookCovs().find(x => x.trib === c.trib && normName(x.n) === normName(c.n));
+            if (lb && !(fi && ((fi.vt || []).length || String(fi.notas || '').trim() || String(fi.lugar || '').trim()))) openAlEditor(c._id, c.trib, null, lb.id);
           });
           res.appendChild(h('li', { style: 'display:flex;align-items:center;gap:12px;padding:8px 12px;border-bottom:1px solid var(--line, #3a312b)' }, [
             h('div', { style: 'flex:1;min-width:0' }, [h('b', { text: c.n }), h('div', { class: 'note', text: tribName(c.trib).replace(/^(el|los) /, '').replace(/^./, m => m.toUpperCase()) + (c.libro ? ' · ' + c.libro : '') + (c.ruinas ? ' · en ruinas' : '') })]), b]));
