@@ -9,7 +9,8 @@ import { confirmButton, datalist, dbWrite, falta, field, inp, localDel, localPut
 import { canWrite, numv } from './rules.js';
 import { writeEstado } from './seasons.js';
 import { openCombate, openPeligros } from './combate.js';
-import { viewFicha } from './alianza.js';
+import { cargar as cargarVT, cargarLibGen, datos as datosVT, libGen, viewFicha } from './alianza.js';
+import { detalleSituacion } from '../situacion.js';
 import { TRIBUNALES } from '../tribunales.js';
 import { PESTANAS_RECURSOS, viewRecursos } from './alianzarecursos.js';
 
@@ -231,6 +232,22 @@ function textoLibro(bls) {
   });
   return out;
 }
+/* what the covenant generator takes from the book's text (data/alianzas/gen-<libro>.json, alianza.js): place, summary and Boons and
+   Hooks, under the book's box; each file is fetched the first time and the page is drawn again */
+function fichaGenerador(content, b) {
+  const g = libGen(b.id), D = datosVT();
+  if (!g || !D) {
+    cargarLibGen(libroF(b.ab)).then(d => { if (d && d[b.id] && datosVT()) sagaChanged(); });
+    if (!D) cargarVT().catch(() => null);
+    return;
+  }
+  content.appendChild(h('h2', { class: 'sheet-h', text: 'Para el generador de alianzas' }));
+  const dl = h('dl', { class: 'kv' }, [h('dt', { text: 'Lugar' }), h('dd', { text: g.lugar })]);
+  content.appendChild(dl);
+  content.appendChild(detalleSituacion(Object.assign({ lib: true }, g), D));
+  content.appendChild(h('p', { class: 'note bal-nota', text: 'Sacado de su texto en el libro; las Ventajas y Trabas no están compensadas, son las que cuenta. '
+    + 'Para tenerla en la saga con su ficha entera (habitantes, aura, finanzas…), en «Otras alianzas» → «Crear una alianza nueva» → «Empezar desde» elige esta alianza.' }));
+}
 function viewBookCov(id, tab) {
   bookCovs();
   const b = BOOK && BOOK.alianzas.find(x => x.id === id);
@@ -267,6 +284,7 @@ function viewBookCov(id, tab) {
     content.appendChild(h('p', { class: 'note bal-nota', text: b.ab === 'TdI' ? 'La ficha es el recuadro de la alianza en el libro.'
       : ESCANEADO.has(b.ab) ? 'La ficha es el recuadro de la alianza en el libro (tercera edición, escaneada: puede tener errores de reconocimiento).'
       : 'La estación, el año de fundación, el aura, la domus magna y el espíritu patrón salen del texto del libro cuando lo dice; si falta alguno, el libro no lo da de forma explícita.' }));
+    fichaGenerador(content, b);
     return;
   }
   if (!t) { content.appendChild(h('p', { class: 'note', text: TEXTOS_P[b.ab] ? 'Cargando los textos del libro…' : 'No se han podido cargar los textos del libro.' })); return; }
