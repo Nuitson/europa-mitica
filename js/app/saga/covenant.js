@@ -34,6 +34,10 @@ function bookCovs() {
   return BOOK ? BOOK.alianzas : [];
 }
 const bookOf = n => bookCovs().find(b => normName(b.n) === normName(n)) || null;
+/* the blazon of a covenant: the picture its Tribunal book gives it (img/blasones/{id of data/alianzas.json}.webp, the ones in BLASONES;
+   F&F and ToH:R have none) */
+const BLASONES = new Set(["atd-coeris", "atd-evredika", "atd-histria", "atd-kezdo-valasz", "atd-laniena", "atd-lycaneon", "atd-scholomance", "atd-seuthopolis", "atd-tablinum", "gotf-dankmar", "gotf-durenmar", "gotf-fengheld", "gotf-heorot", "gotf-irencillia", "gotf-roznov", "gotf-triamore", "gotf-waddenzee", "l-l-confluensis", "l-l-cunfin", "l-l-exspectatio", "l-l-fudarus", "l-l-montverte", "l-l-nidi", "l-l-requies-aeterna", "l-l-spiders-palace", "tdi-aedes-saturni-casa-mercer-de-yubal", "tdi-ajabeba", "tdi-al-minzar", "tdi-al-qussas", "tdi-al-zahra", "tdi-alif", "tdi-alma-mater", "tdi-barda", "tdi-barzaj", "tdi-beit-midrash", "tdi-brigantia", "tdi-caium", "tdi-campus-stellae", "tdi-chazair", "tdi-durato", "tdi-duresca", "tdi-harra", "tdi-inverneira", "tdi-issah", "tdi-izaro", "tdi-jusjasun", "tdi-laminium", "tdi-lucis", "tdi-mare-iacum", "tdi-mons-niger", "tdi-olam-wa-ed", "tdi-pallantia-studium-generale", "tdi-pico-sacro", "tdi-porta-pandere", "tdi-posada-de-occelum-durii-casa-mercer", "tdi-praesidium-abditus", "tdi-prima", "tdi-qasr-dar-al-muchaddad", "tdi-salionca", "tdi-secunda", "tdi-serra-da-lousa", "tdi-tertia", "tdi-tremebriga", "tdi-victrix", "tdi-zaloquia", "tse-aegaea", "tse-epidauros", "tse-erebos", "tse-favonius", "tse-gigas", "tse-hedyosmos", "tse-ingasia", "tse-michaels-tabula", "tse-moeros-garden", "tse-oikos-tou-eleous", "tse-polyaigos", "tse-the-covenant-of-alexandria", "tse-xylinites"]);
+const blasonDe = c => { const b = c && bookOf(c.n); return b && BLASONES.has(b.id) ? 'img/blasones/' + b.id + '.webp' : ''; };
 /* the covenants of a Tribunal: the saga's own first, then the master's and the books', by name (one added by the master with a
    book covenant's name is that one, with the book's magi) */
 function covenantsOf(k) {
@@ -343,4 +347,4 @@ function masterTribunales() {
   return sec;
 }
 
-export { aliadas, bookCovs, docDeCov, covenantsOf, fichaArchivo, masterTribunales, sagaCov, sagaTrib, TRIBUNALES, tribHidden, tribName, tribTitle, viewAlianza, viewArmeria, otrasList, viewOtras };
+export { aliadas, blasonDe, bookCovs, docDeCov, covenantsOf, fichaArchivo, masterTribunales, sagaCov, sagaTrib, TRIBUNALES, tribHidden, tribName, tribTitle, viewAlianza, viewArmeria, otrasList, viewOtras };

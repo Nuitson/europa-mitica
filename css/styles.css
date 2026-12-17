@@ -2709,9 +2709,14 @@ button.bk-card:focus-visible { outline: 2px solid var(--blood); outline-offset: 
 .modal-b .bk-grid.tres { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 1000px) { .modal-b .bk-grid.tres { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .modal-b .bk-grid.tres { grid-template-columns: 1fr; } }
+.bk-blason { position: absolute; right: 4px; bottom: 4px; width: 40px; height: 44px; display: grid; place-items: center; pointer-events: none; }
+.bk-blason:not(.img) { background: hsl(var(--h) 45% 32%); color: #fff; border: 1.5px solid #fff; border-radius: 3px 3px 50% 50% / 3px 3px 45% 45%; box-shadow: 0 1px 3px rgba(0,0,0,.35); }
+.bk-blason b { font: 600 13px/1 var(--sans, sans-serif); letter-spacing: .02em; }
+.bk-blason.img img { width: 100%; height: 100%; object-fit: contain; background: #f6efe1; border-radius: 3px; padding: 2px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.45)); }
+.bk-mark.bk-aliada { color: var(--ink); border-color: var(--ink-3); }
 .bk-filtros { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .bk-filtros .bk-buscar { margin: 0; flex: 1 1 16em; }
-.bk-filtros select { flex: 0 1 auto; max-width: 100%; }
+.bk-filtros select { width: auto; flex: 1 1 13em; max-width: 100%; margin: 0; }
 .rep-row.fija input[readonly] { background: var(--paper-2); color: var(--ink-2); }
 
 /* Tabla de experiencia al lado del reparto: el reparto a la izquierda, la tabla a la derecha; cada Arte y Habilidad se pulsa y se sombrea */

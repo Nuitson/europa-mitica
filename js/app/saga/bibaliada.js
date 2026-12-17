@@ -7,7 +7,7 @@
 import { h } from '../base.js';
 import { S } from './state.js';
 import { falta, toast } from './core.js';
-import { aliadas, docDeCov } from './covenant.js';
+import { aliadas, blasonDe, docDeCov } from './covenant.js';
 import { numv } from './rules.js';
 
 const accesoIds = () => (S.estado && Array.isArray(S.estado.bibAliada)) ? S.estado.bibAliada : [];
@@ -19,13 +19,13 @@ const idAl = (doc, k) => 'al:' + doc + ':' + k;
 /* los libros de esas bibliotecas, como los de la saga (con _id propio) */
 function librosAliados() {
   const out = [];
-  conAcceso().forEach(c => { const r = recDe(c); if (r) (r.rec.libros || []).forEach(l => out.push(Object.assign({}, l, { _id: idAl(r.id, l.k), aliada: c.n }))); });
+  conAcceso().forEach(c => { const r = recDe(c); if (r) (r.rec.libros || []).forEach(l => out.push(Object.assign({}, l, { _id: idAl(r.id, l.k), aliada: c.n, blason: blasonDe(c) }))); });
   return out;
 }
 /* los textos de laboratorio, como los de txList */
 function textosAliados() {
   const out = [];
-  conAcceso().forEach(c => { const r = recDe(c); if (r) (r.rec.textos || []).forEach(t => out.push(Object.assign({}, t, { _id: idAl(r.id, t.k), src: 'aliada', nivel: numv(t.nivel), agotado: [], prop: c.n, aliada: c.n, autor: t.autor || c.n }))); });
+  conAcceso().forEach(c => { const r = recDe(c); if (r) (r.rec.textos || []).forEach(t => out.push(Object.assign({}, t, { _id: idAl(r.id, t.k), src: 'aliada', nivel: numv(t.nivel), agotado: [], prop: c.n, aliada: c.n, blason: blasonDe(c), autor: t.autor || c.n }))); });
   return out;
 }
 const libroAliado = id => (String(id).startsWith('al:') ? librosAliados().find(x => x._id === id) || null : null);

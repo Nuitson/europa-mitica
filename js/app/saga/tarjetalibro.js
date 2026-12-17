@@ -24,15 +24,21 @@ const NOMBRE_TIPO = { Tableta: 'Tableta de lanzamiento', Realia: 'Colección de 
 
 const reloj = '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>';
 const icono = () => h('span', { class: 'bk-ico', 'aria-hidden': 'true', html: reloj });
+/* the mark of an allied covenant's book, on its cover: its blazon, or its initials on a shield of a colour of its own */
+const tono = s => [...String(s)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 360, 7);
+const marcaAlianza = (n, blason) => h('span', { class: 'bk-blason' + (blason ? ' img' : ''), title: 'Biblioteca de ' + n, style: blason ? null : '--h:' + tono(n) },
+  [blason ? h('img', { src: blason, alt: '', loading: 'lazy', decoding: 'async' }) : h('b', { text: iniciales(n) })]);
 
 /* the card itself, horizontal: the cover (the picture, or a book drawn in the colour of the Art) on the left; on the right the kind
    of book and its Quality or Level, the title, what it is about, and the author with where it is */
 function tarjeta(d, o) {
   o = o || {};
   const src = urlImagen(d.img);
-  const media = h('div', { class: 'bk-media', style: '--a:' + d.color, 'aria-hidden': 'true' }, [src ? h('img', { class: 'bk-img', src: src, alt: '', loading: 'lazy', decoding: 'async' }) : dibujoLibro(d.color, d.abbr)]);
+  const media = h('div', { class: 'bk-media', style: '--a:' + d.color, 'aria-hidden': 'true' }, [src ? h('img', { class: 'bk-img', src: src, alt: '', loading: 'lazy', decoding: 'async' }) : dibujoLibro(d.color, d.abbr),
+    d.aliada ? marcaAlianza(d.aliada, d.blason) : null]);
   const body = h('div', { class: 'bk-body' }, [
     h('div', { class: 'bk-tags' }, [h('span', { class: 'bk-rank', style: '--a:' + d.color, text: d.insignia }), h('span', { class: 'bk-eye', text: d.eye }),
+      d.aliada ? h('span', { class: 'bk-mark bk-aliada', text: 'Biblioteca de ' + d.aliada }) : null,
       ...(d.marcas || []).map(m => h('span', { class: 'bk-mark' + (m.mal ? ' mal' : ''), text: m.t, title: m.title || null })),
       d.cifra != null && d.cifra !== '' ? h('span', { class: 'bk-q' }, [icono(), d.cifraTxt + ' ' + d.cifra]) : null]),
     h('h3', { class: 'bk-title', text: d.titulo }),
@@ -58,7 +64,7 @@ function datosLibro(l) {
     cifra: tipo === 'Realia' || tipo === 'Pictóricas' ? '' : txt(l.calidad), cifraTxt: 'Calidad',
     marcas: [arte ? null : tema ? { t: 'Habilidad' } : null, mundano ? { t: 'MUNDANO' } : null, agot.length ? { t: 'Leído por ' + agot.length, title: agot.join(', ') } : null, prob.length ? { t: 'Revisar', mal: true, title: prob.join(' ') } : null].filter(Boolean),
     titulo: txt(l.n) || 'Sin título', desc: txt(l.nota) || resumen,
-    autor: txt(l.autor), sub: [txt(l.idioma), txt(l.prop) ? 'de ' + txt(l.prop) : ''].filter(Boolean).join(' · ') || resumen };
+    autor: txt(l.autor), sub: [txt(l.idioma), txt(l.prop) ? 'de ' + txt(l.prop) : ''].filter(Boolean).join(' · ') || resumen, aliada: l.aliada || '', blason: l.blason || '' };
 }
 const libroTarjeta = (l, o) => tarjeta(datosLibro(l), o);
 
@@ -124,16 +130,20 @@ function cuadricula(items, dibuja, o) {
   const tipos = [...new Set(items.map(x => tipoTema(temaDe(x))))].sort((a, b) => a.localeCompare(b, 'es'));
   const selTipo = h('select', { 'aria-label': 'Tipo de Arte o Habilidad' });
   const selTema = h('select', { 'aria-label': 'Arte o Habilidad' });
+  // books from an allied covenant's library too: which library
+  const bibs = [...new Set(items.map(x => x.aliada).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
+  const selBib = h('select', { 'aria-label': 'Biblioteca' }, [h('option', { value: '', text: 'Todas las bibliotecas' }), h('option', { value: '-', text: 'La de nuestra alianza' }), ...bibs.map(n => h('option', { value: n, text: 'La de ' + n }))]);
+  const deBib = x => { const v = selBib.value; return !v || (v === '-' ? !x.aliada : x.aliada === v); };
   const opciones = () => {
     const ti = selTipo.value, te = selTema.value, L = temas.filter(t => !ti || tipoTema(t) === ti);
     selTema.replaceChildren(h('option', { value: '', text: 'Todas las Artes y Habilidades' }), ...L.map(t => h('option', { value: t, text: t, selected: t === te ? true : null })));
   };
   selTipo.append(h('option', { value: '', text: 'Todos los tipos' }), ...tipos.map(t => h('option', { value: t, text: t })));
   const pinta = () => {
-    const q = buscar.value.trim().toLowerCase(), ti = selTipo.value, te = selTema.value;
-    const ok = items.filter(x => (!q || JSON.stringify(x).toLowerCase().includes(q)) && (!ti || tipoTema(temaDe(x)) === ti) && (!te || nombreTema(temaDe(x)) === te));
+    const q = buscar.value.trim().toLowerCase(), ti = selTipo.value, te = selTema.value, bi = selBib.value;
+    const ok = items.filter(x => (!q || JSON.stringify(x).toLowerCase().includes(q)) && (!ti || tipoTema(temaDe(x)) === ti) && (!te || nombreTema(temaDe(x)) === te) && deBib(x));
     grid.replaceChildren(...ok.map(dibuja));
-    const filtra = q || ti || te;
+    const filtra = q || ti || te || bi;
     cuenta.textContent = filtra ? ok.length + ' de ' + items.length : '';
     cuenta.hidden = !filtra;
     if (!ok.length) grid.appendChild(h('p', { class: 'note', text: 'Ninguno coincide con la búsqueda.' }));
@@ -141,10 +151,11 @@ function cuadricula(items, dibuja, o) {
   buscar.addEventListener('input', pinta);
   selTipo.addEventListener('change', () => { opciones(); pinta(); });
   selTema.addEventListener('change', pinta);
+  selBib.addEventListener('change', pinta);
   opciones();
   pinta();
   const conFiltros = o.filtros && items.length > 1;
-  box.append(h('div', { class: 'bk-filtros' }, [...(items.length > 6 || o.buscar ? [buscar] : []), ...(conFiltros ? [selTipo, selTema] : [])]), cuenta, grid);
+  box.append(h('div', { class: 'bk-filtros' }, [...(items.length > 6 || o.buscar ? [buscar] : []), ...(conFiltros && bibs.length ? [selBib] : []), ...(conFiltros ? [selTipo, selTema] : [])]), cuenta, grid);
   return box;
 }
 
