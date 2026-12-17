@@ -119,4 +119,11 @@ function apaga(btn, motivo) {
   if (!btn.parentNode) queueMicrotask(pon);   // (a button that is still being built: once it is in its place)
 }
 
-export { apaga, artHref, LIBROS, inertOthers, scrollHint, ABBR, artChip, artOf, ARTS, ARTS_F, ARTS_T, artVar, br, DATA, DOCS, esc, fmt, h, ICON, IMG, load, norm, opify, R, signed, store, toNum };
+/* a character just created in a frame of the covenant editor (?embed=…, saga/creadoralianza.js): it tells the window that opened
+   it, which adds it to the covenant and closes the frame. True when it is in that frame (the page then does not go anywhere) */
+function avisaEmbed(pid, doc) {
+  if (!/[?&]embed=/.test(location.search) || window.parent === window) return false;
+  window.parent.postMessage({ em: 'pj-creado', pid: pid, doc: JSON.parse(JSON.stringify(doc)) }, location.origin);
+  return true;
+}
+export { avisaEmbed, apaga, artHref, LIBROS, inertOthers, scrollHint, ABBR, artChip, artOf, ARTS, ARTS_F, ARTS_T, artVar, br, DATA, DOCS, esc, fmt, h, ICON, IMG, load, norm, opify, R, signed, store, toNum };

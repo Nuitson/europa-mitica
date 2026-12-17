@@ -3,6 +3,8 @@
    the chosen saga (the server, api/lib.php, says which role that account has in it), loads that saga's own documents
    and hands the page (window.EM_WEB) a database that talks to the server. Only the chosen saga's data ever reach
    this browser. */
+// inside another window's frame (the covenant editor creates a character in one, ?embed=…): the page without its index
+if (/[?&]embed=/.test(location.search)) document.documentElement.classList.add('embed');
 (function () {
 'use strict';
 const CFG = window.EM_CONFIG || {};

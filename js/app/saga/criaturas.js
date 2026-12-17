@@ -5,7 +5,7 @@
    Se sirve de lo que ya hay: las heridas y la fatiga de la ficha, la Resistencia (resistencia.js) y el asistente de combate.
    Una criatura nueva puede hacerse en su página de creación con las reglas de su reino o del Bestiario (criaturaasist.js),
    que quedan en criatura.crea para rehacerla. */
-import { ARTS_F, fmt, h } from '../base.js';
+import { ARTS_F, avisaEmbed, fmt, h } from '../base.js';
 import { ABIL_CATS, CAT_OF, CHARS, S, tkey } from './state.js';
 import { dbWrite, falta, field, inp, localPut, openModal, sel, stamp, toast } from './core.js';
 import { auraNow, auraTxt, canWrite, estadoFisico, newId, numv, realmMod, saveHurt, sgn } from './rules.js';
@@ -355,7 +355,7 @@ async function guardaCriatura(id, d, c, opts) {
   const ok = await dbWrite(() => S.db.doc('personajes/' + pid).set(stamp(doc, !orig)), id ? 'Criatura guardada' : opts.pnj ? 'PNJ creado: solo lo ves tú hasta que lo publiques' : 'Criatura creada');
   if (!ok) return null;
   localPut('pj', pid, doc);
-  if (!orig) await (await import('./alianza.js')).asignaPendiente(pid, doc);   // (created from a covenant's tab «Personajes»)
+  if (!orig) avisaEmbed(pid, doc);   // (created in the covenant editor's frame: it goes into the covenant)
   // a PNJ asked for from a game goes into it, as the editor's do (saga/partidas.js)
   TRAS[pid] = null;
   if (!orig && opts.pnj) {

@@ -12,8 +12,8 @@ import { confirmButton, datalist, dbWrite, falta, field, inp, localPut, openModa
 import { calendarioAlianza, canWrite, curSeason, ID_TIEMPO, numv, reservaVis, sname, TXT_CALENDARIO, tiempoAlianza, visAnual } from './rules.js';
 import { writeEstado } from './seasons.js';
 import { fichaArchivo, sagaCov, sagaTrib, TRIBUNALES, tribName, tribTitle } from './covenant.js';
-import { auraCtx as sagaAura, ctxId, docAjena, esAjena, pendientePj, usaAjena } from './alianzactx.js';
-import { basico, calcFin, calcHab, generar, personaDe, hojasDe, movimientos, nivelVida, hojasDesdeArchivo, limpiaHojas, normalizaHojas, viewHoja } from './alianzahojas.js';
+import { auraCtx as sagaAura, ctxId, docAjena, esAjena, usaAjena } from './alianzactx.js';
+import { basico, calcFin, calcHab, generar, hojasDe, movimientos, nivelVida, hojasDesdeArchivo, limpiaHojas, normalizaHojas, viewHoja } from './alianzahojas.js';
 import { detalleSituacion } from '../situacion.js';
 import { FONDOS, fondoDe, pcCapacidad, pcEditor, pcFila, pcFondos, pcProblemas, pcTotal } from './pcedit.js';
 import { hbActive, hbPregen, hbPregenData } from './homebrew.js';
@@ -510,18 +510,7 @@ function viewFicha(tab, id, ext) {
   if (!D) content.appendChild(h('p', { class: 'note', text: 'Cargando las Ventajas y Trabas de «Alianzas»…' }));
   else if (!f.vt.length) content.appendChild(h('p', { class: 'note', text: can ? 'Sin Ventajas ni Trabas todavía: elígelas con «Ventajas y Trabas».' : 'El máster aún no ha elegido las Ventajas y Trabas de la alianza.' }));
   else {
-    content.appendChild(balanceEl(f.vt));
-    const av = avisos(f.vt);
-    if (av.length) content.appendChild(h('ul', { class: 'cov-av' }, av.map(t => h('li', { text: t }))));
-    const cols = h('div', { class: 'cov-cols' });
-    [['Traba', 'Trabas'], ['Ventaja', 'Ventajas'], ['Gratuita', 'Elecciones gratuitas']].forEach(([x, t]) => {
-      const L = f.vt.filter(p => tipoDe(p) === x);
-      if (!L.length) return;
-      const pts = L.reduce((s, p) => s + ptsDe(p), 0);
-      cols.appendChild(h('div', { class: 'cov-g' }, [h('h3', null, [document.createTextNode(t), x !== 'Gratuita' ? h('small', { text: plural(pts, 'punto', 'puntos') }) : null]),
-        h('ul', { class: 'cov-l' }, L.map(p => h('li', null, itemVista(p))))]));
-    });
-    content.appendChild(cols);
+    vtVista(f).forEach(e => content.appendChild(e));
     content.appendChild(h('p', { class: 'fh', text: 'Pulsa una para leer su resumen y, debajo, el texto completo del libro.' }));
     if (f.enJuego) content.appendChild(h('p', { class: 'fh', text: 'Desde ' + f.enJuego + ' la alianza gana y pierde Ventajas y Trabas con el juego: solo tenían que estar compensadas al crearla.' }));
     const lic = licencia(); if (lic) content.appendChild(lic);
@@ -995,26 +984,26 @@ async function aplicaPregen(o) {
   }
   const vtE = f.vt.map(vtDe);
   const que = { hab: true, aura: true, fin: true, tes: true };
-  const hecho = generar(f, vtE, que);
+  const hecho = generar(f, vtE, que).concat(basico(f));   // (and the core book's start that is missing)
   const extra = que._aura != null && que._aura !== sagaAura() ? { aura: que._aura } : null;
   return guarda(f, extra, 'Alianza pregenerada' + (sit ? ': ' + sit.n : '') + (paq ? ', recursos ' + paq.n.toLowerCase() : '') + (hecho.concat(azarTxt ? [azarTxt] : []).length ? ' (' + hecho.concat(azarTxt ? [azarTxt] : []).join(', ') + ')' : ''));
 }
-/* a character just created from the covenant editor's tab «Personajes» (creation/editor.js, criaturas.js): it goes into that
-   covenant's inhabitants, linked to its sheet; a magus brings the core book's grog, servant and craftsman (basico) */
-async function asignaPendiente(pid, pj) {
-  const p = pendientePj();
-  if (!p || S.owner !== true) return;
-  pendientePj(null);
-  const al = p.al === 'propia' ? null : p.al;
-  if (al && !S.al[al]) return;
-  usaAjena(al);
-  try {
-    const f = fichaDe();
-    if (f.hab.personas.some(x => x.pj === pid)) return;
-    f.hab.personas.push(personaDe(p.g, pid, pj || {}));
-    if (p.g === 'consejo') basico(f);
-    await guarda(f, null, (pj.nombre || 'El personaje') + ' añadido a ' + (al ? S.al[al].n : sagaCov().n));
-  } finally { usaAjena(null); }
+/* the chosen Boons and Hooks as the sheet shows them: the balance, the warnings and the columns (each one opens its summary and the
+   book's text); also the covenant editor's tab «Recursos» */
+function vtVista(f) {
+  const out = [balanceEl(f.vt)];
+  const av = avisos(f.vt);
+  if (av.length) out.push(h('ul', { class: 'cov-av' }, av.map(t => h('li', { text: t }))));
+  const cols = h('div', { class: 'cov-cols' });
+  [['Traba', 'Trabas'], ['Ventaja', 'Ventajas'], ['Gratuita', 'Elecciones gratuitas']].forEach(([x, t]) => {
+    const L = f.vt.filter(p => tipoDe(p) === x);
+    if (!L.length) return;
+    const pts = L.reduce((s, p) => s + ptsDe(p), 0);
+    cols.appendChild(h('div', { class: 'cov-g' }, [h('h3', null, [document.createTextNode(t), x !== 'Gratuita' ? h('small', { text: plural(pts, 'punto', 'puntos') }) : null]),
+      h('ul', { class: 'cov-l' }, L.map(p => h('li', null, itemVista(p))))]));
+  });
+  out.push(cols);
+  return out;
 }
 /* a saga just made (js/cuenta.js, «Saga nueva») asks the master for the covenant's template and resources: the creator opens, once, on the sheet */
 function pregenPendiente() {
@@ -1048,4 +1037,4 @@ function fichaImprimirDe() {
   return { f: f, niv: nivelDe(f), vt: vt, vtE: f.vt.map(vtDe), pc: pc };
 }
 
-export { revisa, aplicaPregen, asignaPendiente, balance, cargar, cargarHb, coordsFld, datos, desdeArchivo, EJEMPLOS, ESTADOS_AL, fichaDe, fichaImprimir, fichaVacia, filas, finDeAlianza, guarda, hbAlianzas, hbAlianzasOn, LIBROS_OP, nivelDe, openCalendario, openCambio, openPC, openVT, PAQUETES, PODER, PREGEN_KEY, puntoPartida, RELACIONES, situacion, TXT_LIBROS_OP, viewFicha };
+export { revisa, aplicaPregen, vtVista, balance, cargar, cargarHb, coordsFld, datos, desdeArchivo, EJEMPLOS, ESTADOS_AL, fichaDe, fichaImprimir, fichaVacia, filas, finDeAlianza, guarda, hbAlianzas, hbAlianzasOn, LIBROS_OP, nivelDe, openCalendario, openCambio, openPC, openVT, PAQUETES, PODER, PREGEN_KEY, puntoPartida, RELACIONES, situacion, TXT_LIBROS_OP, viewFicha };

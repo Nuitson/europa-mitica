@@ -1,5 +1,5 @@
 /* El editor de personajes. */
-import { ARTS, ARTS_F, ARTS_T, artVar, fmt, h, load, norm, scrollHint, store } from '../base.js';
+import { ARTS, ARTS_F, ARTS_T, artVar, avisaEmbed, fmt, h, load, norm, scrollHint, store } from '../base.js';
 import { page } from '../views.js';
 import { ABIL_CATS, ABIL_STD, CASAS, CAT_OF, CHARS, S, TIPOS, tkey } from '../saga/state.js';
 import { CHAR_DESC, TAM_DESC } from '../saga/state.js';
@@ -921,7 +921,7 @@ function viewEditor(id, override, opts) {
     if (ok) {
       if (!orig && !esPnj) store(DRAFT_KEY, null);
       localPut('pj', pid, out);
-      if (!orig) await (await import('../saga/alianza.js')).asignaPendiente(pid, out);   // (created from a covenant's tab «Personajes»)
+      if (!orig && avisaEmbed(pid, out)) return;   // (created in the covenant editor's frame: it goes into the covenant)
       // a PNJ asked for from a game goes into it, and the master goes back to the game (saga/partidas.js)
       if (!orig && esPnj) {
         const m = await import('../saga/partidas.js'), par = m.partidaDelPnj();

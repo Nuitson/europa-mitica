@@ -179,4 +179,4 @@ function viewRecursos(content, k, c) {
   else viewPuntos(content, c);
 }
 
-export { generar as generarRecursos, openGenerar as openGenerarRecursos, ponFilas, PESTANAS as PESTANAS_RECURSOS, viewRecursos };
+export { guardaRec, generar as generarRecursos, openGenerar as openGenerarRecursos, ponFilas, PESTANAS as PESTANAS_RECURSOS, viewRecursos };

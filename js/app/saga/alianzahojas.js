@@ -412,6 +412,13 @@ function basico(f) {
   if (n) out.push(n + (n === 1 ? ' habitante' : ' habitantes'));
   return out;
 }
+/* a magus who joins brings, once, what the core book gives each one: a grog (a warrior), a servant and a craftsman */
+function gentePorMago(f) {
+  const P = f.hab.personas;
+  [['turba', 'Grog', 'Guerrero'], ['sirvientes', 'Sirviente', 'Servicio de la casa'], ['artesanos', 'Artesano', 'Herrero, carpintero…']].forEach(([g, nom, ocu]) => {
+    P.push({ g: g, n: nom + ' ' + (P.filter(p => p.g === g).length + 1), ocu: ocu });
+  });
+}
 /* a character of the saga as an inhabitant of a group (the editor's tab «Personajes»), linked to its sheet */
 function personaDe(g, pid, pj) {
   const v = (pj.virtudes || []).map(x => norm(x.n || '')).join(' | ');
@@ -1175,4 +1182,4 @@ function viewHoja(tab, content, f, can, vt, guarda) {
   else if (tab === 'concilio') viewConcilio(content, f, can);
 }
 
-export { basico, personaDe, hojasDe, ARMAS, CALIDAD, DONES, GRUPOS, movimientos, resumenDe, nivelVida, ptsDe, vidaDePj, calcFin, calcHab, contabilidadSec, generar, visSec, HOJAS, hojasDesdeArchivo, limpiaHojas, normalizaHojas, viewHoja };
+export { basico, gentePorMago, personaDe, hojasDe, ARMAS, CALIDAD, DONES, GRUPOS, movimientos, resumenDe, nivelVida, ptsDe, vidaDePj, calcFin, calcHab, contabilidadSec, generar, visSec, HOJAS, hojasDesdeArchivo, limpiaHojas, normalizaHojas, viewHoja };
