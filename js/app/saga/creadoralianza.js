@@ -10,6 +10,7 @@ import { canWrite, curSeason, numv } from './rules.js';
 import { confirmButton, dbWrite, field, inp, localDel, localPut, openModal, sel, stamp, toast } from './core.js';
 import { detalleSituacion } from '../situacion.js';
 import { usaAjena } from './alianzactx.js';
+import { panelViabilidad } from './alianzaviabilidad.js';
 import { bookCovs, covenantsOf, sagaCov, sagaTrib, TRIBUNALES, tribName } from './covenant.js';
 import { aplicaPregen, balance, cargar, cargarHb, coordsFld, datos, EJEMPLOS, ESTADOS_AL, fichaDe, fichaVacia, filas, guarda, hbAlianzas, hbAlianzasOn, LIBROS_OP, nivelDe,
   openCalendario, openCambio, openPC, openVT, PAQUETES, PODER, puntoPartida, RELACIONES, situacion, TXT_LIBROS_OP } from './alianza.js';
@@ -50,6 +51,10 @@ async function abrirCreador(opts) {
   const tpl = { origen: '', sit: '', nivel: '', estacion: '', libros: '', desdeLibro: null };
   const guard = () => '';
   const body = [];
+
+  // ----- the counter of Build Points and the viability check: on the saved sheet (the big editors save apart) or, for a new one, the draft
+  const viab = panelViabilidad(() => { if (nueva) return f; usaAjena(id); const g = fichaDe(); if (f.poder) g.poder = f.poder; return g; });
+  body.push(viab.el);
 
   // ----- Empezar desde
   const detTpl = h('div', { class: 'sit-box', 'aria-live': 'polite' }), notaTpl = h('p', { class: 'fh', 'aria-live': 'polite' });
@@ -151,14 +156,14 @@ async function abrirCreador(opts) {
   }
   const resumenVT = h('p', { class: 'fh', 'aria-live': 'polite' });
   const pintaVT = () => { const ff = id || propia ? fichaDe() : f, n = ff.vt.length, b = balance(ff.vt); resumenVT.textContent = !n ? 'Sin Ventajas ni Trabas.' : n + (n === 1 ? ' elegida' : ' elegidas') + ': Ventajas ' + b.v + ' · Trabas ' + b.t + (propia && b.v !== b.t ? ' (sin compensar)' : '') + '.'; };
-  const abre = fn => async () => { usaAjena(id); await fn(); pintaVT(); };
+  const abre = fn => async () => { usaAjena(id); await fn(); pintaVT(); viab.pinta(); };
   const botVT = (txt, fn, tip) => h('button', { type: 'button', class: 'btn ghost', title: tip, disabled: nueva ? true : null, onclick: abre(fn) }, txt);
-  const poderSel = sel([['', 'Según los puntos repartidos']].concat(PODER.map(n => [n[0], n[0]])), f.poder, v => { f.poder = v; avisoPoder(); });
+  const poderSel = sel([['', 'Según los puntos repartidos']].concat(PODER.map(n => [n[0], n[0]])), f.poder, v => { f.poder = v; avisoPoder(); viab.pinta(); });
   body.push(sec('Poder y recursos', false, [
     field('Nivel de poder', poderSel, 'Lo que tienen a mano los personajes. Sin edad mínima el Bajo; Medio pide 10 años, Alto 50 y Legendario 100.'), avisoP,
     h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Ventajas y Trabas' }), resumenVT,
       h('div', { class: 'actions' }, [botVT('Ventajas y Trabas…', openVT, nueva ? 'Se abre al guardar la alianza' : null),
-        propia ? botVT('Puntos de construcción…', openPC) : null, propia ? botVT('Cambio en juego…', openCambio) : null, propia ? botVT('Calendario…', openCalendario) : null].filter(Boolean)),
+        nueva ? null : botVT('Puntos de construcción…', openPC), propia ? botVT('Cambio en juego…', openCambio) : null, propia ? botVT('Calendario…', openCalendario) : null].filter(Boolean)),
       nueva ? h('p', { class: 'fh', text: 'Para elegirlas a mano, guarda la alianza y vuelve a abrir «Editar»; con una plantilla ya vienen elegidas.' }) : null].filter(Boolean))].filter(Boolean)));
   pintaVT(); avisoPoder(); pintaTpl();
 

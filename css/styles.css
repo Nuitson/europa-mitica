@@ -2652,3 +2652,12 @@ button.bk-card:focus-visible { outline: 2px solid var(--blood); outline-offset: 
 .bk-sel-b { margin: 0; align-items: center; }
 .bk-sel-slot .fh { margin: 4px 0; }
 .modal-b .bk-grid { grid-template-columns: 1fr; }
+
+/* contador de Puntos de Construcción y chequeo de viabilidad de una alianza */
+.cov-viab { display: grid; gap: 8px; margin: 10px 0 14px; padding: 10px 14px; border: 1px solid var(--rule-2); border-radius: 8px; background: var(--card); }
+.cov-viab-pc { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+.cov-viab-pc.bad b, .cov-viab-pc.bad span { color: var(--neg); }
+.cov-viab-pc.pend span { color: var(--gold, #b8860b); }
+.cov-viab-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; line-height: 1.4; }
+.cov-viab-l .error { color: var(--neg); }
+.cov-viab-l .ok { color: var(--pos, #2e7d32); }
