@@ -4,8 +4,8 @@
    - ponLibro(hueco, l) / ponTexto(hueco, t): la tarjeta, compacta, bajo un selector; sin libro elegido, el hueco se vacía.
    - abreLibro(l) / abreTexto(t): la tarjeta grande con todos sus datos y, para quien puede escribir, el botón de editarlo.
    - cuadricula(items, dibuja, o): la lista de tarjetas con su buscador. */
-import { ABBR, artOf, artVar, h } from '../base.js';
-import { canWrite, numv } from './rules.js';
+import { ABBR, artOf, artVar, ARTS_T, h } from '../base.js';
+import { canWrite, guessCat, numv } from './rules.js';
 import { openModal } from './core.js';
 import { dibujoLibro, urlImagen } from './imagenlibro.js';
 import { libroLabel, libroPts, libroProblemas, openLibroEditor } from './libros.js';
@@ -109,24 +109,42 @@ function abreTexto(t) {
   const close = openModal(txt(t.n) || 'Texto', cuerpo, [edit, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')].filter(Boolean));
 }
 
-/* ---------- a list of cards, with its search box */
+/* the kind of a book's subject: Técnica, Forma or the category of the Ability (Generales, Sobrenaturales…) */
+const temaDe = x => String((x && x.tema) || '').trim();
+const tipoTema = t => { const a = artOf(t); return a ? (ARTS_T.includes(a) ? 'Técnica' : 'Forma') : t ? guessCat(t) : 'Sin tema'; };
+const nombreTema = t => artOf(t) || t;
+/* ---------- a list of cards, with its search box; o.filtros: also a filter by Art or Ability and by its kind (books) */
 function cuadricula(items, dibuja, o) {
   o = o || {};
   const box = h('div', { class: 'bk-lista' });
-  const grid = h('div', { class: 'bk-grid' });
+  const grid = h('div', { class: 'bk-grid' + (o.tres ? ' tres' : '') });
   const cuenta = h('p', { class: 'fh', 'aria-live': 'polite' });
   const buscar = h('input', { type: 'search', class: 'bk-buscar', placeholder: 'Buscar por título, autor, Arte…', 'aria-label': 'Buscar en las tarjetas' });
+  const temas = [...new Set(items.map(temaDe).filter(Boolean).map(nombreTema))].sort((a, b) => a.localeCompare(b, 'es'));
+  const tipos = [...new Set(items.map(x => tipoTema(temaDe(x))))].sort((a, b) => a.localeCompare(b, 'es'));
+  const selTipo = h('select', { 'aria-label': 'Tipo de Arte o Habilidad' });
+  const selTema = h('select', { 'aria-label': 'Arte o Habilidad' });
+  const opciones = () => {
+    const ti = selTipo.value, te = selTema.value, L = temas.filter(t => !ti || tipoTema(t) === ti);
+    selTema.replaceChildren(h('option', { value: '', text: 'Todas las Artes y Habilidades' }), ...L.map(t => h('option', { value: t, text: t, selected: t === te ? true : null })));
+  };
+  selTipo.append(h('option', { value: '', text: 'Todos los tipos' }), ...tipos.map(t => h('option', { value: t, text: t })));
   const pinta = () => {
-    const q = buscar.value.trim().toLowerCase();
-    const ok = items.filter(x => !q || JSON.stringify(x).toLowerCase().includes(q));
+    const q = buscar.value.trim().toLowerCase(), ti = selTipo.value, te = selTema.value;
+    const ok = items.filter(x => (!q || JSON.stringify(x).toLowerCase().includes(q)) && (!ti || tipoTema(temaDe(x)) === ti) && (!te || nombreTema(temaDe(x)) === te));
     grid.replaceChildren(...ok.map(dibuja));
-    cuenta.textContent = q ? ok.length + ' de ' + items.length : '';
-    cuenta.hidden = !q;
+    const filtra = q || ti || te;
+    cuenta.textContent = filtra ? ok.length + ' de ' + items.length : '';
+    cuenta.hidden = !filtra;
     if (!ok.length) grid.appendChild(h('p', { class: 'note', text: 'Ninguno coincide con la búsqueda.' }));
   };
   buscar.addEventListener('input', pinta);
+  selTipo.addEventListener('change', () => { opciones(); pinta(); });
+  selTema.addEventListener('change', pinta);
+  opciones();
   pinta();
-  box.append(...(items.length > 6 || o.buscar ? [buscar] : []), cuenta, grid);
+  const conFiltros = o.filtros && items.length > 1;
+  box.append(h('div', { class: 'bk-filtros' }, [...(items.length > 6 || o.buscar ? [buscar] : []), ...(conFiltros ? [selTipo, selTema] : [])]), cuenta, grid);
   return box;
 }
 
@@ -148,8 +166,10 @@ function selector(items, valor, onChange, o) {
     quitar.hidden = !it || o.obligatorio;
   };
   function abrir() {
-    const lista = cuadricula(items, x => dibuja(x, { onClick: () => { valor = idDe(x); close(); draw(); onChange(valor); } }), { buscar: true });
+    const lista = cuadricula(items, x => dibuja(x, { onClick: () => { valor = idDe(x); close(); draw(); onChange(valor); } }), { buscar: true, filtros: !o.texto, tres: !o.texto });
     const close = openModal(o.titulo || 'Elegir', [lista], [h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
+    // the books, wide: about three cards a row
+    if (!o.texto) { const card = [...document.querySelectorAll('.modal-card')].pop(); if (card) card.classList.add('ancho'); }
   }
   btn.addEventListener('click', abrir);
   quitar.addEventListener('click', () => { valor = ''; draw(); onChange(''); });

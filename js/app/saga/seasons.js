@@ -23,6 +23,17 @@ import { limiteActividad } from './combate.js';
 import { VIS_AVISO, VIS_NOM, VIS_REINOS } from './auras.js';
 import { PLATA_TXT, VIS_TXT } from './finanzaslibro.js';
 
+/* the Source Qualities of practice (ArM5, pág. 245): [key, what, px, explanation] */
+const PRACTICA = [
+  ['normal', 'Práctica normal', 4, 'En la mayoría de los casos la Calidad de la Fuente es 4, según lo útil que sea el entorno.'],
+  ['idioma', 'Un idioma en una comunidad donde se habla', 8, 'Practicar una lengua en una comunidad nativa da 8 hasta que la puntuación en ese idioma llega a 5; desde ahí, 4.'],
+  ['area5', 'Conocimiento de Área: vive o trabaja en la zona', 5, 'Practicar Conocimiento de Área viviendo en la región o recorriéndola da de 5 a 7, según lo a fondo que se explore. Quien vive en una ciudad y trabaja en un mercado puede dedicar una estación de descanso, con 5.'],
+  ['area6', 'Conocimiento de Área: la recorre bastante', 6, 'Entre vivir en la zona (5) y explorarla a fondo (7), a juicio del narrador.'],
+  ['area7', 'Conocimiento de Área: la explora a fondo', 7, 'Quien tiene la estación entera libre para recorrerla, o trabaja de mensajero por ella, practica con 7.'],
+  ['forzado', 'Obligado a trabajar o comerciar en ese entorno', 5, 'Estar forzado a comerciar o trabajar en un entorno que pone en contacto directo con esa actividad (por ejemplo, trabajar en un barco) da 5.'],
+  ['hechizo', 'Dominar un hechizo, lanzándolo una y otra vez', 5, 'Practicar un hechizo para dominarlo, lanzándolo repetidas veces, da 5. Los PX van a la Maestría de ese hechizo.']];
+const PRACTICA_TXT = 'Los PX de la práctica se pueden repartir entre varias Habilidades; si la calidad no es la misma para todas, vale la menor. Las Artes Herméticas no suben con la práctica (su equivalente es estudiar vis). En cualquier otro caso, la calidad es 4.';
+
 /* ---------- ESTACIONES */
 function viewSeasons(slug) {
   let [a, e] = curSeason();
@@ -350,6 +361,7 @@ function openXpEditor(pjId, anio, est, pre) {
   // la tabla de experiencia, dentro del reparto (se muestra u oculta con su botón; se rehace al cambiar el reparto)
   let tpxVisible = () => false;
   const tpx = tablaPx(pj, base, () => { const extra = new Map(); d.reparto.forEach(r => { const n = String(r.r || '').trim(); if (n) { const k = artOf(n) || tkey(n); extra.set(k, numv(extra.get(k)) + effPx(r)); } }); return extra; }, n => {
+    if (filaFija() && d.reparto.some(filaFija())) { toast('Esta actividad da sus PX a un solo rasgo: no se pueden añadir otros.'); return; }
     const k = String(n); const key = x => artOf(x) || tkey(x);
     const i = d.reparto.findIndex(r => String(r.r || '').trim() && !r.ind && !r.corr && key(r.r) === key(k));
     if (i >= 0) { d.reparto.splice(i, 1); if (!d.reparto.length) d.reparto.push({ r: '', px: '', _in: '', _raw: true }); drawRows(); return; }
@@ -369,7 +381,24 @@ function openXpEditor(pjId, anio, est, pre) {
     ev.currentTarget.setAttribute('aria-expanded', tpx.el.hidden ? 'false' : 'true'); ev.currentTarget.textContent = tpx.el.hidden ? 'Ver la tabla de experiencia' : 'Ocultar la tabla de experiencia';
   } }, 'Ver la tabla de experiencia');
   const updTotal = () => { total.textContent = 'Total: ' + fmt(d.reparto.reduce((s, r) => s + (String(r.r || '').trim() ? effPx(r) : 0), 0)) + ' px' + (perdidos() ? ' (tras ' + perdidos() + (perdidos() === 1 ? ' mes perdido' : ' meses perdidos') + ')' : ''); aviso.textContent = avisoFuente(); aviso.hidden = !aviso.textContent; if (tpxVisible()) tpx.draw(); };
+  /* a source that gives its px to one trait (a book studied, a teacher's class): its row is fixed and no other trait can be added
+     (only the rows that come by themselves stay: Correspondencia, Estudio Independiente, the rutinas' Informidad) */
+  const clave = x => artOf(x || '') || tkey(x || '');
+  const filaFija = () => {
+    if (/^Estudio: (summa|tractatus)$/.test(d.tipo || '') && d.libro) {
+      const b = S.li[d.libro] || libroAliado(d.libro), tema = b && String(b.tema || '').trim();
+      return tema ? (x => !x.corr && !x.ind && !x.rut && !x.apr && clave(x.r) === clave(tema)) : null;
+    }
+    if (d.tipo === 'Aprender' && d.reparto.some(x => x.apr)) return x => !!x.apr;
+    return null;
+  };
+  const deSuyo = x => x.corr || x.ind || x.rut;
+  let addBtn = null;
   function drawRows(focusLast) {
+    const fija = filaFija();
+    if (fija && d.reparto.some(fija)) d.reparto = d.reparto.filter(x => fija(x) || deSuyo(x));
+    const fijada = !!(fija && d.reparto.some(fija));
+    if (addBtn) addBtn.hidden = fijada;
     rows.innerHTML = '';
     rows.appendChild(h('div', { class: 'rep-head', 'aria-hidden': 'true' }, [h('span', { text: 'Arte o habilidad' }), h('span', { text: 'PX' }), h('span', { text: 'Nivel' }), h('span')]));
     d.reparto.forEach((r, i) => {
@@ -384,9 +413,10 @@ function openXpEditor(pjId, anio, est, pre) {
           (r._raw && affOn(r.r) && numv(r._in) ? ' · Afinidad: ' + fmt(numv(r._in)) + ' × 1,5 = ' + fmt(px) : '');
         prev.className = 'rep-prev' + (after > before.lv ? ' up' : '') + (before.nuevo ? ' new' : '');
       };
-      const ri = inp(r.r, v => { r.r = v; upd(); }, { list: dl, placeholder: r.corr ? 'Correspondencia, +1: en lo que investiga o lee' : 'Vim, Latin, Teoría Mágica, Maestría: hechizo…', 'aria-label': 'Arte o habilidad', autocomplete: 'off' });
+      const bloq = fijada && fija(r);
+      const ri = inp(r.r, v => { r.r = v; upd(); }, { readonly: bloq ? true : null, title: bloq ? 'La actividad da sus PX a este rasgo' : null, list: dl, placeholder: r.corr ? 'Correspondencia, +1: en lo que investiga o lee' : 'Vim, Latin, Teoría Mágica, Maestría: hechizo…', 'aria-label': 'Arte o habilidad', autocomplete: 'off' });
       const pi = inp(r._in, v => { r._in = v === '' ? '' : Number(v); upd(); }, { type: 'number', step: '1', inputmode: 'numeric', placeholder: 'PX', 'aria-label': 'PX' });
-      rows.appendChild(h('div', { class: 'rep-row' }, [ri, pi, prev, h('button', { type: 'button', class: 'x', 'aria-label': 'Quitar fila', onclick: () => { d.reparto.splice(i, 1); if (!d.reparto.length) d.reparto.push({ r: '', px: '', _in: '', _raw: true }); drawRows(); } }, '×')]));
+      rows.appendChild(h('div', { class: 'rep-row' + (bloq ? ' fija' : '') }, [ri, pi, prev, bloq ? h('span') : h('button', { type: 'button', class: 'x', 'aria-label': 'Quitar fila', onclick: () => { d.reparto.splice(i, 1); if (!d.reparto.length) d.reparto.push({ r: '', px: '', _in: '', _raw: true }); drawRows(); } }, '×')]));
       upd();
       if (focusLast && i === d.reparto.length - 1) setTimeout(() => ri.focus(), 0);
     });
@@ -447,6 +477,39 @@ function openXpEditor(pjId, anio, est, pre) {
       kids.push(h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: d.signif ? true : null, onchange: ev => { d.signif = ev.target.checked ? (d.signif || { n: '', poder: '' }) : null; box.hidden = !d.signif; calc3(); } }), h('span', { text: 'Es un significato: un evento mágico que se estudia como vis' })]),
         box, h('details', {}, [h('summary', { text: 'Significatos («Alianzas», pág. 137)' })].concat(SIGNIFICATOS_TXT.map(x => h('p', { class: 'fh', text: x })))));
       calc3();
+    } else if (t === 'Práctica') {
+      // the Source Qualities of practice (ArM5, pág. 245), and for a magus, mastering one of his spells
+      const mago = /^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '');
+      const hechs = [...new Set((pj.hechizos || []).filter(x => x && String(x.n || '').trim()).map(x => String(x.n).trim()))].sort((a, b) => a.localeCompare(b, 'es'));
+      const ops = PRACTICA.filter(o => o[0] !== 'hechizo' || mago);
+      const res = h('p', { class: 'fh', 'aria-live': 'polite' });
+      const pxDe = o => {
+        if (o[0] !== 'idioma') return o[2];
+        const f = d.reparto.find(x => x._prac) || d.reparto.find(x => String(x.r || '').trim() && !deSuyo(x));
+        return f && traitLevel(base, f.r).lv >= 5 ? 4 : o[2];
+      };
+      const texto = () => { const o = PRACTICA.find(x => x[0] === d.practica); res.textContent = o ? o[3] + ' Calidad de la Fuente: ' + pxDe(o) + '.' : 'Elige qué practica para proponer los PX.'; };
+      const aplica = () => {
+        const o = PRACTICA.find(x => x[0] === d.practica);
+        hBox.hidden = d.practica !== 'hechizo';
+        texto();
+        if (!o) return;
+        const px = pxDe(o), r = o[0] === 'hechizo' ? (d.hechPrac ? 'Maestría: ' + d.hechPrac : '') : null;
+        // reopened, the row it saved is the only one of its own
+        const suyas = d.reparto.filter(x => String(x.r || '').trim() && !deSuyo(x));
+        let f = d.reparto.find(x => x._prac) || (suyas.length === 1 ? suyas[0] : null);
+        if (f) f._prac = true;
+        if (!f) { f = ponerFila(r || '', px); f._prac = true; }
+        else { if (r != null) f.r = r; else if (/^\s*maestr[ií]a\b/i.test(f.r || '')) f.r = ''; f.px = px; f._in = px; f._raw = true; drawRows(); }
+        if (o[0] === 'hechizo' && d.hechPrac && (!String(d.actividad || '').trim() || /^Dominar «/.test(d.actividad))) { d.actividad = 'Dominar «' + d.hechPrac + '»'; actI.value = d.actividad; }
+      };
+      const hBox = h('div', { hidden: d.practica !== 'hechizo' }, [field('Hechizo que domina', hechs.length ? sel([['', '— Elige el hechizo —']].concat(hechs.map(n => [n, n])), d.hechPrac || '', v => { d.hechPrac = v; aplica(); })
+        : h('p', { class: 'fh', text: 'No tiene hechizos en la ficha.' }), 'Los PX van a la Maestría del hechizo («Maestría: hechizo» en el reparto).')]);
+      kids.push(field('Qué practica', sel([['', '— Elige —']].concat(ops.map(o => [o[0], o[1] + ' (' + o[2] + ')'])), d.practica || '', v => { d.practica = v; aplica(); }, { 'aria-label': 'Qué practica' })),
+        hBox, res,
+        h('details', {}, [h('summary', { text: 'Práctica (libro básico, pág. 245)' }), h('ul', null, ops.map(o => h('li', null, [h('b', { text: o[1] + ': ' + o[2] + '. ' }), document.createTextNode(o[3])]))),
+          h('p', { class: 'fh', text: PRACTICA_TXT })]));
+      texto();
     }
     estudio.replaceChildren(...kids);
   };
@@ -516,6 +579,10 @@ function openXpEditor(pjId, anio, est, pre) {
   function elige(v) {
     d.tipo = v;
     if (v !== 'Aprender') { d.reparto = d.reparto.filter(r => !r.apr); if (!d.reparto.length) d.reparto.push(blank()); }
+    // what the book studied or the practice put by itself goes with them
+    if (!/^Estudio: (summa|tractatus)$/.test(v)) { d.reparto = d.reparto.filter(r => !r._auto); if (actAuto && d.actividad === actAuto) { d.actividad = ''; actI.value = ''; actAuto = ''; } }
+    if (v !== 'Práctica') { d.reparto = d.reparto.filter(r => !r._prac); if (/^Dominar «/.test(d.actividad || '')) { d.actividad = ''; actI.value = ''; } }
+    if (!d.reparto.length) d.reparto.push(blank());
     ponInd(); ponTipo(); setHint(); drawRows(); lab.draw(LAB_KIND[d.tipo]); drawEstudio(); rutina.draw(); mejora.draw(); act.draw(d.tipo); ponMatriz();
   }
   // Enseñar, Aprender, Escribir un libro y Fijar una Conexión Arcana (actividades.js); the class's px go in a row of their own
@@ -568,7 +635,7 @@ function openXpEditor(pjId, anio, est, pre) {
     field('Actividad', actI),
     field('Meses perdidos por distracciones', mesesSel = sel([[0, 'Ninguno'], [1, 'Uno (un tercio menos)'], [2, 'Dos (solo un tercio)'], [3, 'Tres (nada)']], d.meses || 0, v => { d.meses = Number(v) || 0; drawRows(); act.draw(d.tipo); }), 'Una aventura de la estación los pone sola: un mes por cada treinta días.'),
     repWrap = h('div', { class: 'fld rep-wrap' }, [h('div', { class: 'rep-izq' }, [h('span', { class: 'fl', text: 'Reparto de experiencia' }), rows, aviso,
-      h('div', { class: 'rep-foot' }, [h('button', { type: 'button', class: 'lnk', onclick: () => { d.reparto.push({ r: '', px: '', _in: '', _raw: true }); drawRows(true); } }, '+ Añadir arte o habilidad'),
+      h('div', { class: 'rep-foot' }, [addBtn = h('button', { type: 'button', class: 'lnk', hidden: filaFija() && d.reparto.some(filaFija()) ? true : null, onclick: () => { d.reparto.push({ r: '', px: '', _in: '', _raw: true }); drawRows(true); } }, '+ Añadir arte o habilidad'),
         verTabla, total])]),
       tpx.el]),
     field('Nota', h('textarea', { rows: 2, oninput: ev => { d.nota = ev.target.value; } }, d.nota || ''))];
@@ -618,6 +685,7 @@ function openXpEditor(pjId, anio, est, pre) {
     { const m0 = Math.max(0, Math.min(3, Number(d.meses) || 0)); if (m0) out.meses = m0; }
     if (out.tipo === 'Estudio: tractatus' && d.libro && (S.li[d.libro] || libroAliado(d.libro)) && tratadoLeido(Object.assign({ _id: d.libro }, S.li[d.libro] || libroAliado(d.libro)))) { toast('«' + (S.li[d.libro] || libroAliado(d.libro)).n + '» ya lo ha estudiado ' + pj.nombre + ': un tractatus solo se lee una vez por mago.'); return; }
     if (/^Estudio: (summa|tractatus)$/.test(out.tipo)) { if (d.libro && (S.li[d.libro] || libroAliado(d.libro))) out.libro = d.libro; if (numv(d.cond) < 0) out.cond = Math.max(-6, Math.round(numv(d.cond))); if (d.bonoEst) out.bonoEst = true; }
+    if (out.tipo === 'Práctica' && d.practica) { out.practica = d.practica; if (d.practica === 'hechizo' && d.hechPrac) out.hechPrac = d.hechPrac; }
     if (out.tipo === 'Estudio: vis' && d.signif) out.signif = { n: String(d.signif.n || '').trim(), poder: Math.max(0, Math.round(numv(d.signif.poder))) };
     if (d.corr) out.corr = true;
     rutGuarda(d, out);

@@ -2706,6 +2706,13 @@ button.bk-card:focus-visible { outline: 2px solid var(--blood); outline-offset: 
 .bk-sel-b { margin: 0; align-items: center; }
 .bk-sel-slot .fh { margin: 4px 0; }
 .modal-b .bk-grid { grid-template-columns: 1fr; }
+.modal-b .bk-grid.tres { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1000px) { .modal-b .bk-grid.tres { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .modal-b .bk-grid.tres { grid-template-columns: 1fr; } }
+.bk-filtros { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.bk-filtros .bk-buscar { margin: 0; flex: 1 1 16em; }
+.bk-filtros select { flex: 0 1 auto; max-width: 100%; }
+.rep-row.fija input[readonly] { background: var(--paper-2); color: var(--ink-2); }
 
 /* Tabla de experiencia al lado del reparto: el reparto a la izquierda, la tabla a la derecha; cada Arte y Habilidad se pulsa y se sombrea */
 .modal-card.ancho { width: min(1280px, 100%); }
