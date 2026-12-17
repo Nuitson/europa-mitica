@@ -230,8 +230,9 @@ function tesMiniTable(rows, withSeason) {
 
 /* la tabla de experiencia dentro del reparto (no en una ventana): las Técnicas y las Formas y todas las Habilidades, con el mismo aspecto que en la creación
    de personajes y en «Editar ficha» (creation/editor.js): nivel, cuántos PX faltan para el siguiente nivel y los PX que lleva (contando lo que se
-   está repartiendo ahora, marcado con +N). getExtra(): Map rasgo → px de este reparto. Devuelve { el, draw } */
-function tablaPx(pj, base, getExtra) {
+   está repartiendo ahora, marcado con +N). getExtra(): Map rasgo → px de este reparto. Cada Arte y Habilidad se puede pulsar: se sombrea y pasa al
+   reparto (pick(nombre)); pulsarla otra vez la quita. isSel(nombre) dice si ya está en el reparto. Devuelve { el, draw } */
+function tablaPx(pj, base, getExtra, pick, isSel) {
   const el = h('div', { class: 'tpx', hidden: true }), todas = h('input', { type: 'checkbox' });
   const caja = h('div');
   const cifras = (nombre, art, xp, extra) => {
@@ -241,12 +242,22 @@ function tablaPx(pj, base, getExtra) {
     const P = h('output', { class: 'hg-fa', 'aria-label': 'PX de ' + nombre, title: fmt(x) + ' px' + (extra ? ' (' + fmt(xp) + ' + ' + fmt(extra) + ' de este reparto)' : '') }, fmt(x));
     return [L, F, P];
   };
+  // una fila que se pulsa (o se activa con Enter o espacio): se sombrea si ya está en el reparto
+  const pulsable = (fila, nombre) => {
+    const on = isSel(nombre);
+    fila.classList.toggle('tpx-sel', on);
+    fila.setAttribute('role', 'button'); fila.tabIndex = 0; fila.setAttribute('aria-pressed', on ? 'true' : 'false');
+    fila.title = on ? 'En el reparto: pulsa para quitarla' : 'Pulsa para ponerla en el reparto de experiencia';
+    fila.addEventListener('click', () => pick(nombre));
+    fila.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pick(nombre); } });
+    return fila;
+  };
   const dibuja = () => {
     const extra = getExtra(), ext = n => numv(extra.get(artOf(n) || tkey(n)));
     const artes = h('div', { class: 'arts-in' });
     [['Técnicas', ARTS_T], ['Formas', ARTS_F]].forEach(([t, list]) => {
       const g = h('div', { class: 'ag' }, [h('h4', { text: t }), h('div', { class: 'arow head', 'aria-hidden': 'true' }, [h('span'), h('span', { text: 'Nivel' }), h('span', { text: 'Faltan' }), h('span', { text: 'PX' })])]);
-      list.forEach(a => { const e = ext(a); g.appendChild(h('div', { class: 'arow' + (e ? ' tpx-mas' : ''), style: '--a:' + artVar(a) }, [h('span', { class: 'an' }, [document.createTextNode(a), e ? h('small', { class: 'vtag', text: '+' + fmt(e), title: 'Se suman en este reparto' }) : null]), ...cifras(a, true, numv(base.arts[a]), e)])); });
+      list.forEach(a => { const e = ext(a); g.appendChild(pulsable(h('div', { class: 'arow' + (e ? ' tpx-mas' : ''), style: '--a:' + artVar(a) }, [h('span', { class: 'an' }, [document.createTextNode(a), e ? h('small', { class: 'vtag', text: '+' + fmt(e), title: 'Se suman en este reparto' }) : null]), ...cifras(a, true, numv(base.arts[a]), e)]), a)); });
       artes.appendChild(g);
     });
     // las Habilidades: la lista de siempre y las del personaje, por categoría (las Sobrenaturales, solo si ya tiene alguna)
@@ -265,12 +276,12 @@ function tablaPx(pj, base, getExtra) {
       hab.appendChild(h('div', { class: 'hg-h' }, [h('span', { class: 'hg-t', text: cat }), h('i', { text: 'Nivel' }), h('i', { text: 'Faltan' }), h('i', { text: 'PX' })]));
       list.sort((a, b) => a.n.localeCompare(b.n, 'es')).forEach(a => {
         const e = ext(a.n), c = cifras(a.n, false, a.xp, e);
-        hab.appendChild(h('div', { class: 'hg-row' + (!a.xp && !e ? ' zero' : '') + (e ? ' tpx-mas' : '') }, [h('span', { class: 'hg-n' }, [h('span', { class: 'hg-nt', text: a.n }), e ? h('small', { class: 'vtag', text: '+' + fmt(e), title: 'Se suman en este reparto' }) : null]), ...c]));
+        hab.appendChild(pulsable(h('div', { class: 'hg-row' + (!a.xp && !e ? ' zero' : '') + (e ? ' tpx-mas' : '') }, [h('span', { class: 'hg-n' }, [h('span', { class: 'hg-nt', text: a.n }), e ? h('small', { class: 'vtag', text: '+' + fmt(e), title: 'Se suman en este reparto' }) : null]), ...c]), a.n));
       });
     });
     caja.replaceChildren(h('h3', { class: 'bal-sh', text: 'Artes' }), artes, h('h3', { class: 'bal-sh', text: 'Habilidades' }), hab);
   };
-  el.append(h('p', { class: 'fh', text: 'Todas las Artes y Habilidades, con su nivel, los PX que faltan para el siguiente nivel (Artes: n(n+1)/2; Habilidades: 5 × n(n+1)/2) y los PX que lleva. Cuenta lo que llevas escrito en este reparto, marcado con +N. Las Habilidades Sobrenaturales salen si ya tiene alguna.' }), caja);
+  el.append(h('p', { class: 'fh', text: 'Todas las Artes y Habilidades, con su nivel, los PX que faltan para el siguiente nivel (Artes: n(n+1)/2; Habilidades: 5 × n(n+1)/2) y los PX que lleva. Pulsa una para ponerla en el reparto (se sombrea; pulsa otra vez para quitarla). Cuenta lo que llevas escrito en el reparto, marcado con +N. Las Habilidades Sobrenaturales salen si ya tiene alguna.' }), caja);
   return { el: el, draw: dibuja };
 }
 
@@ -320,10 +331,23 @@ function openXpEditor(pjId, anio, est, pre) {
   const total = h('div', { class: 'rep-total' });
   // la tabla de experiencia, dentro del reparto (se muestra u oculta con su botón; se rehace al cambiar el reparto)
   let tpxVisible = () => false;
-  const tpx = tablaPx(pj, base, () => { const extra = new Map(); d.reparto.forEach(r => { const n = String(r.r || '').trim(); if (n) { const k = artOf(n) || tkey(n); extra.set(k, numv(extra.get(k)) + effPx(r)); } }); return extra; });
+  const tpx = tablaPx(pj, base, () => { const extra = new Map(); d.reparto.forEach(r => { const n = String(r.r || '').trim(); if (n) { const k = artOf(n) || tkey(n); extra.set(k, numv(extra.get(k)) + effPx(r)); } }); return extra; }, n => {
+    const k = String(n); const key = x => artOf(x) || tkey(x);
+    const i = d.reparto.findIndex(r => String(r.r || '').trim() && !r.ind && !r.corr && key(r.r) === key(k));
+    if (i >= 0) { d.reparto.splice(i, 1); if (!d.reparto.length) d.reparto.push({ r: '', px: '', _in: '', _raw: true }); drawRows(); return; }
+    // la primera fila vacía, o una nueva; el cursor pasa a sus PX
+    let j = d.reparto.findIndex(r => !String(r.r || '').trim() && !r.corr);
+    if (j < 0) { d.reparto.push({ r: '', px: '', _in: '', _raw: true }); j = d.reparto.length - 1; }
+    d.reparto[j].r = k;
+    drawRows();
+    const px = rows.querySelectorAll('.rep-row')[j]; if (px) { const c = px.querySelectorAll('input')[1]; if (c) c.focus(); }
+  }, n => d.reparto.some(r => String(r.r || '').trim() && !r.ind && !r.corr && (artOf(r.r) || tkey(r.r)) === (artOf(n) || tkey(n))));
   tpxVisible = () => !tpx.el.hidden;
+  let repWrap = null;
   const verTabla = h('button', { type: 'button', class: 'lnk', 'aria-expanded': 'false', onclick: ev => {
     tpx.el.hidden = !tpx.el.hidden; if (!tpx.el.hidden) tpx.draw();
+    // con la tabla abierta, el reparto queda a su izquierda y la ventana se ensancha
+    if (repWrap) { repWrap.classList.toggle('rep-dos', !tpx.el.hidden); const card = repWrap.closest('.modal-card'); if (card) card.classList.toggle('ancho', !tpx.el.hidden); }
     ev.currentTarget.setAttribute('aria-expanded', tpx.el.hidden ? 'false' : 'true'); ev.currentTarget.textContent = tpx.el.hidden ? 'Ver la tabla de experiencia' : 'Ocultar la tabla de experiencia';
   } }, 'Ver la tabla de experiencia');
   const updTotal = () => { total.textContent = 'Total: ' + fmt(d.reparto.reduce((s, r) => s + (String(r.r || '').trim() ? effPx(r) : 0), 0)) + ' px' + (perdidos() ? ' (tras ' + perdidos() + (perdidos() === 1 ? ' mes perdido' : ' meses perdidos') + ')' : ''); aviso.textContent = avisoFuente(); aviso.hidden = !aviso.textContent; if (tpxVisible()) tpx.draw(); };
@@ -523,9 +547,9 @@ function openXpEditor(pjId, anio, est, pre) {
     rutina.box,
     field('Actividad', actI),
     field('Meses perdidos por distracciones', mesesSel = sel([[0, 'Ninguno'], [1, 'Uno (un tercio menos)'], [2, 'Dos (solo un tercio)'], [3, 'Tres (nada)']], d.meses || 0, v => { d.meses = Number(v) || 0; drawRows(); act.draw(d.tipo); }), 'Una aventura de la estación los pone sola: un mes por cada treinta días.'),
-    h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Reparto de experiencia' }), rows, aviso,
+    repWrap = h('div', { class: 'fld rep-wrap' }, [h('div', { class: 'rep-izq' }, [h('span', { class: 'fl', text: 'Reparto de experiencia' }), rows, aviso,
       h('div', { class: 'rep-foot' }, [h('button', { type: 'button', class: 'lnk', onclick: () => { d.reparto.push({ r: '', px: '', _in: '', _raw: true }); drawRows(true); } }, '+ Añadir arte o habilidad'),
-        verTabla, total]),
+        verTabla, total])]),
       tpx.el]),
     field('Nota', h('textarea', { rows: 2, oninput: ev => { d.nota = ev.target.value; } }, d.nota || ''))];
   setHint();

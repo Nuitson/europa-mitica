@@ -2652,3 +2652,15 @@ button.bk-card:focus-visible { outline: 2px solid var(--blood); outline-offset: 
 .bk-sel-b { margin: 0; align-items: center; }
 .bk-sel-slot .fh { margin: 4px 0; }
 .modal-b .bk-grid { grid-template-columns: 1fr; }
+
+/* Tabla de experiencia al lado del reparto: el reparto a la izquierda, la tabla a la derecha; cada Arte y Habilidad se pulsa y se sombrea */
+.modal-card.ancho { width: min(1280px, 100%); }
+.rep-wrap.rep-dos { display: grid; grid-template-columns: minmax(360px, 440px) minmax(0, 1fr); gap: 4px 24px; align-items: start; }
+.rep-wrap.rep-dos .rep-izq { position: sticky; top: 0; }
+.rep-wrap.rep-dos .tpx { margin-top: 0; }
+.tpx .arow[role=button], .tpx .hg-row[role=button] { cursor: pointer; border-radius: 6px; }
+.tpx .arow[role=button]:hover, .tpx .hg-row[role=button]:hover { background: color-mix(in srgb, var(--gold, #b8860b) 10%, transparent); }
+.tpx .tpx-sel { background: color-mix(in srgb, var(--gold, #b8860b) 22%, var(--card, #fff)); box-shadow: inset 3px 0 0 var(--gold, #b8860b); }
+@media (max-width: 900px) { .rep-wrap.rep-dos { grid-template-columns: 1fr; } .rep-wrap.rep-dos .rep-izq { position: static; } .modal-card.ancho { width: 100%; } }
+.rep-wrap.rep-dos .tpx .arts-in { grid-template-columns: 1fr; }
+.rep-wrap.rep-dos .tpx .hab-grid { columns: 3 200px; }
