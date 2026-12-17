@@ -452,7 +452,9 @@ function viewFicha(tab, id, ext) {
   const D = datos();
   if (!AJ) pregenPendiente();
   const c = AJ ? { n: dA.n } : sagaCov(), can = canWrite() && S.owner === true, doc = AJ ? null : fichaArchivo(), trib = AJ ? dA.tribunal : sagaTrib();
-  const f = fichaDe(), niv = nivelDe(f);
+  const f = fichaDe();
+  // another covenant keeps its Build Points in its resources (alianzarecursos.js): those are what counts, as in the editor
+  const fR = AJ ? Object.assign({}, f, { pc: ((((S.al[id] || {}).rec) || {}).pc || []).map(r => r.slice(0, 3)) }) : f, niv = nivelDe(fR);
   const HJ = hojasDe().concat((ext && ext.tabs) || []);
   const cur = HJ.some(x => x[0] === tab) ? tab : 'ficha', curT = HJ.find(x => x[0] === cur)[1];
   const tiempoDe = () => (AJ ? f.tiempo : tiempoAlianza());
@@ -460,7 +462,7 @@ function viewFicha(tab, id, ext) {
   page.appendChild(h('h1', { class: 'doc-title', text: c.n }));
   document.title = (cur === 'ficha' ? 'Ficha de ' + c.n : curT + ' de ' + c.n) + ' — Europa Mítica';
   page.appendChild(h('div', { class: 'doc-meta' }, [h('span', { text: tribTitle(trib) }), f.fundada ? h('span', { text: 'Fundada en ' + f.fundada }) : null,
-    f.estacion ? h('span', { text: 'Estación de ' + f.estacion.toLowerCase() }) : null, f.pc.length || f.poder ? h('span', { text: 'Poder ' + niv.n[0].toLowerCase() }) : null]));
+    f.estacion ? h('span', { text: 'Estación de ' + f.estacion.toLowerCase() }) : null, fR.pc.length || f.poder ? h('span', { text: 'Poder ' + niv.n[0].toLowerCase() }) : null]));
   const tabs = h('div', { class: 'tabs', role: 'navigation', 'aria-label': 'Hojas de la ficha de ' + c.n },
     HJ.map(([k, t]) => h('a', { class: 'tab', href: base + (k === 'ficha' ? '' : '--' + k), 'aria-current': k === cur ? 'page' : null, text: t })));
   page.appendChild(h('div', { class: 'tabs-wrap' }, tabs));
@@ -502,7 +504,7 @@ function viewFicha(tab, id, ext) {
     h('div', { class: 'hoja-mods' }, [big('Aura', 'Mágica ' + sagaAura()), big('Regio', f.aura.regio || '—'), big('Aegis', f.aegis || '—')]),
     h('dl', { class: 'hoja-dl' }, [].concat(...dl.map(([x, v]) => [h('dt', { class: 'lab', text: x }), Array.isArray(v) ? h('dd', null, v.filter(Boolean)) : h('dd', { text: v })])))]));
   if (AJ) content.appendChild(datosAjena(dA, can));
-  const rev = revisaEl(revisa(f));
+  const rev = revisaEl(revisa(fR));
   if (rev || acts.length) content.appendChild(h('div', { class: 'hoja-strip' }, [rev, acts.length ? h('div', { class: 'actions' }, acts) : null]));
 
   // Ventajas y Trabas

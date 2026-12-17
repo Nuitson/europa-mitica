@@ -496,11 +496,47 @@ async function abrirCreador(opts) {
      and its own copy of a book or a text (saved with «Guardar»). The key of a row of something of the web says where it came from */
   let clave = 0;
   const nuevaClave = () => 'k' + Date.now().toString(36) + (clave++).toString(36);
+  /* vis and money made here go into the sheets too, when saved (pasaAHojas): a source into Finanzas, raw vis into the stock, money into
+     the treasury. The row's key says what it is («hoja:k…:f3:Creo», «hoja:k…:r12:Ignem», «hoja:k…:d250»), so it is known after
+     reloading, and what it put in the sheets carries it (pc): taking the row away takes that away when saved */
+  const nomHoja = {};
+  const refHoja = (cat, o) => { const k = 'hoja:' + nuevaClave() + ':' + (cat === 'Dinero' ? 'd' + o.dato : o.dato + ':' + (o.arte || '')); nomHoja[k] = String(o.n == null ? o.nombre || '' : o.n).trim(); return k; };
+  const deHoja = k => { const [, , q, arte] = String(k).split(':'); return { t: (q || '')[0], n: Math.round(numv((q || '').slice(1))), arte: arte || '' }; };
+  function pasaAHojas(g) {
+    const hay = new Set(filasPc().map(r => String(r[3] || '')).filter(k => k.startsWith('hoja:'))), mov = [];
+    g.fin.visf = g.fin.visf.filter(x => !x.pc || hay.has(x.pc));
+    g.tes.hist = g.tes.hist.filter(x => !x.pc || hay.has(x.pc));
+    const antes = g.visPc || [];
+    if (!propia) antes.filter(k => !hay.has(k)).forEach(k => { const x = deHoja(k); if (ARTS.includes(x.arte)) g.visres[x.arte] = Math.max(0, numv(g.visres[x.arte]) - x.n); });
+    g.visPc = antes.filter(k => hay.has(k));
+    hay.forEach(k => {
+      const x = deHoja(k), nom = nomHoja[k] || '';
+      if (!(x.n > 0)) return;
+      if (x.t === 'f' && !g.fin.visf.some(y => y.pc === k)) g.fin.visf.push({ n: nom || 'Fuente de vis' + (x.arte ? ' de ' + x.arte : ''), arte: x.arte, peones: x.n, prod: '', est: '', pc: k });
+      else if (x.t === 'd' && !g.tes.hist.some(y => y.pc === k)) g.tes.hist.push({ n: nom || 'Dinero de los Puntos de Construcción', libras: x.n, a: anio || '', pc: k });
+      else if (x.t === 'r' && ARTS.includes(x.arte)) {
+        // the saga's stock is its movements of vis: one for it; another covenant's is written in its sheet
+        if (propia) { if (!Object.values(S.vis || {}).some(m => m && m.pc === k)) mov.push({ k: k, x: x, nom: nom }); }
+        else if (!g.visPc.includes(k)) { g.visres[x.arte] = numv(g.visres[x.arte]) + x.n; g.visPc.push(k); }
+      }
+    });
+    if (propia) Object.keys(S.vis || {}).forEach(i => { const m = S.vis[i]; if (m && String(m.pc || '').startsWith('hoja:') && !hay.has(m.pc)) mov.push({ quita: i }); });
+    return mov;
+  }
+  async function movimientosVis(mov) {
+    const [a, e] = curSeason();
+    for (const m of mov) {
+      if (m.quita) { if (await dbWrite(() => S.db.doc('vis/' + m.quita).delete())) localDel('vis', m.quita); continue; }
+      const ref = S.db.collection('vis').doc(), out = stamp({ anio: Number(a), est: Number(e), tipo: 'Puntos de Construcción', nota: m.nom || 'Vis en bruto de los recursos de la alianza', v: { [m.x.arte]: m.x.n }, pc: m.k }, true);
+      if (await dbWrite(() => ref.set(out))) localPut('vis', ref.id, out);
+    }
+  }
   const tefo = t => (ABBR[artOf(t.tec)] || '?') + (ABBR[artOf(t.forma)] || '?');
   const nomLib = { Summa: ['una summa', 'summae'], Tractatus: ['un tractatus', 'tractatus'] };
   const COL_REF = /^(libros|textos|armeria):/;
   // o: { ref, dato, nombre, pts, texto } (texto and pts: another covenant's row when it is not worked out from dato)
   function ponFila(cat, o) {
+    if (!o.ref && o.dato && (cat === 'Vis' || cat === 'Dinero')) o.ref = refHoja(cat, o);
     if (propia) f.pc.push([cat, o.nombre || '', (o.ref && COL_REF.test(o.ref)) || o.dato ? '' : String(o.pts == null ? '' : o.pts), o.ref || '', o.dato || '']);
     else {
       const x = o.texto != null ? { texto: o.texto, pts: o.pts } : pcFila([cat, '', String(o.pts == null ? '' : o.pts), '', o.dato || '']);
@@ -596,7 +632,7 @@ async function abrirCreador(opts) {
       const p = Math.round(numv(v.peones));
       if (!artOf(v.arte)) { falta(aS, 'Elige el Arte del vis.'); return false; }
       if (!(p > 0)) { falta(pIn, 'Indica cuántos peones.'); return false; }
-      ponFila('Vis', { nombre: [String(v.n || '').trim(), artOf(v.arte)].filter(Boolean).join(', '), dato: tipo + p });
+      ponFila('Vis', { nombre: [String(v.n || '').trim(), artOf(v.arte)].filter(Boolean).join(', '), dato: tipo + p, arte: artOf(v.arte), n: String(v.n || '').trim() });
       return true;
     });
     upd();
@@ -815,7 +851,7 @@ async function abrirCreador(opts) {
         return !!lid;
       }
       if (que === 'texto') return guardaTexto(x);
-      if (que === 'vis' || que === 'fuente') { ponFila('Vis', { nombre: [x.n, x.arte].filter(Boolean).join(', '), dato: (que === 'fuente' ? 'f' : 'r') + x.peones }); return true; }
+      if (que === 'vis' || que === 'fuente') { ponFila('Vis', { nombre: [x.n, x.arte].filter(Boolean).join(', '), dato: (que === 'fuente' ? 'f' : 'r') + x.peones, arte: x.arte, n: x.n || '' }); return true; }
       if (que === 'objeto') return filaObjeto(x, '');
       if (que === 'dinero') { ponFila('Dinero', { dato: String(x.libras) }); return true; }
       ponFila('Construcción', { nombre: x.n, texto: propia ? null : x.n, pts: x.pts });
@@ -951,8 +987,10 @@ async function abrirCreador(opts) {
   async function guardaPropia() {
     usaAjena(null);
     if (!(await aplicaPlantilla())) return false;
-    const g = copiaForm(fichaDe(), !!(tpl.sit || tpl.nivel));
-    return guarda(g, { tribunal: d.tribunal }, 'Ficha de la alianza guardada');
+    const g = copiaForm(fichaDe(), !!(tpl.sit || tpl.nivel)), mov = PAQUETES[tpl.nivel] ? [] : pasaAHojas(g);
+    if (!(await guarda(g, { tribunal: d.tribunal }, 'Ficha de la alianza guardada'))) return false;
+    await movimientosVis(mov);
+    return true;
   }
   async function guardaAjena(nombre) {
     const doc = { n: nombre, tribunal: d.tribunal, relacion: d.relacion || '', porque: String(d.porque || '').trim(), estadoAl: d.estadoAl || 'activa', ruinas: d.estadoAl === 'ruinas' || d.estadoAl === 'desaparecida',
@@ -972,6 +1010,7 @@ async function abrirCreador(opts) {
     if (tpl.sit || tpl.nivel) await aplicaPregen({ sit: tpl.sit, nivel: tpl.nivel, estacion: f.estacion || '', libros: '' });
     // the old «Magi que importan» go into its sheet of inhabitants, with the rest of its characters (the tab «Personajes»)
     const g = copiaForm(fichaDe(), !!(tpl.sit || tpl.nivel));
+    if (!tpl.nivel && !nueva) pasaAHojas(g);
     legado.forEach(m => { if (!g.hab.personas.some(p => p.g === 'consejo' && sinTilde(p.n) === sinTilde(m[0]))) g.hab.personas.push({ g: 'consejo', n: String(m[0]).trim(), ocu: 'Magus' + (String(m[1] || '').trim() ? ' de ' + String(m[1]).trim() : ''), don: 'Estándar' }); });
     if (!await guarda(g, legado0 ? { magi: [] } : {}, 'Ficha de ' + nombre + ' guardada')) return false;
     // its library and Build Points, at random (alianzarecursos.js)
