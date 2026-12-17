@@ -257,6 +257,20 @@ async function abrirCreador(opts) {
     ir(0);
     irA = t => { const i = pasos.findIndex(e => titulo(e) === t); if (i >= 0) { pi = Math.min(pi, i); ir(i); } };
     navBtns.push(ant, sig, pista);
+  } else {
+    // «Editar»: the same parts as tabs, one at a time (the first one shown is the one that used to start open)
+    const secs = body.filter(e => e.matches && e.matches('details.cov-sec'));
+    const titulo = e => e.querySelector('summary').textContent;
+    const tabsEl = h('div', { class: 'tabs cov-tabs', role: 'tablist', 'aria-label': 'Partes de la alianza' });
+    const pon = i => {
+      secs.forEach((e, k) => { e.hidden = k !== i; e.open = true; });
+      tabsEl.replaceChildren(...secs.map((e, k) => h('button', { type: 'button', class: 'tab', role: 'tab', 'aria-selected': String(k === i), 'aria-current': k === i ? 'page' : null, onclick: () => pon(k) }, titulo(e))));
+    };
+    secs.forEach(e => e.classList.add('cov-paso'));
+    const ini = Math.max(0, secs.findIndex(e => e.open));
+    body.length = 0; body.push(h('div', { class: 'tabs-wrap cov-tabs-w' }, [tabsEl]), viab.el, ...secs);
+    pon(ini);
+    irA = t => { const i = secs.findIndex(e => titulo(e) === t); if (i >= 0) pon(i); };
   }
 
   // ----- Save

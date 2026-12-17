@@ -2704,3 +2704,7 @@ button.bk-card:focus-visible { outline: 2px solid var(--blood); outline-offset: 
 .cov-pasos li.mal .lnk::before { content: '✖ '; }
 .btn-motivo { display: inline-block; flex-basis: 100%; order: 9; font: italic 400 14px/1.35 var(--f-body); color: var(--ink-3); margin: 2px 0; }
 .cv-cat-v.cero { opacity: .55; }
+/* el editor de la alianza en pestañas (creadoralianza.js) */
+.cov-tabs-w { position: static; margin: 0 0 14px; background: none; }
+.cov-tabs .tab { background: none; border-top: 0; border-left: 0; border-right: 0; cursor: pointer; }
+.cov-tabs { flex-wrap: wrap; overflow: visible; -webkit-mask-image: none !important; mask-image: none !important; }
