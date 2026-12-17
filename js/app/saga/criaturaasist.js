@@ -12,7 +12,7 @@
    - Animal: el Bestiario del libro básico (cap. XIII), en criaturaasista.js (reglas en bestiarioregla.js).
    Rutas: #pj-nuevo--{reino} y #pnj-nuevo--{reino} (nueva, desde «Nuevo personaje» / «Nuevo PNJ», saga/nuevo.js) y #pj--{id}--reglas--{reino}
    (rehacer la de esa ficha). Se guarda como ficha de criatura (criaturas.js), con la creación (criatura.crea) para poder rehacerla. */
-import { ARTS_F, h, load, scrollHint, store } from '../base.js';
+import { apaga, ARTS_F, h, load, scrollHint, store } from '../base.js';
 import { page } from '../views.js';
 import { CHARS, S } from './state.js';
 import { allSeen, falta, field, inp, sagaCrumbs, sel, statusNote, toast } from './core.js';
@@ -252,7 +252,7 @@ function viewCreacion(reino, o) {
           // la que da una Virtud o un Defecto abre ya la ventana para elegirlo
           if (VD_DE_CUAL.test(q.n)) eligeVdCualidad(x, () => { cambiado = true; dibElegidas(); refresca(); });
         });
-        vivos.push(() => { const d = R.CUAL_M[q.n]; add.disabled = (R.INHERENTES[cr.tipo] || []).includes(q.n) || (!d.rep && cr.cual.some(x => x.k === q.n)) || (cr.papel === 'grog' && (g === 'CM' || g === 'IM')); });
+        vivos.push(() => { const d = R.CUAL_M[q.n]; apaga(add, (R.INHERENTES[cr.tipo] || []).includes(q.n) ? 'Ya la tiene: es inherente a este tipo de criatura.' : !d.rep && cr.cual.some(x => x.k === q.n) ? 'Ya la tiene y no se puede repetir.' : cr.papel === 'grog' && (g === 'CM' || g === 'IM') ? 'Un grog no puede tener Cualidades ni Inferioridades Mayores.' : ''); });
         return h('details', null, [h('summary', null, q.n), ...parrafos(q.t), q.n === 'Gigantesco' ? tablaTam(R.TABLA_GIGANTESCO, true) : q.n === 'Minúsculo' ? tablaTam(R.TABLA_MINUSCULO, false) : null, h('div', { class: 'actions' }, [add])].filter(Boolean));
       })]);
     const papelN = () => (R.PAPELES.find(x => x[0] === cr.papel) || R.PAPELES[1])[1].toLowerCase(), nivelN = () => (R.NIVELES.find(x => x[0] === cr.nivel) || R.NIVELES[1])[1].toLowerCase();

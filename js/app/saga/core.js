@@ -114,24 +114,27 @@ function stamp(o, isNew) { o.actualizado = Date.now(); if (S.uid) o.por = S.uid;
 function localPut(key, id, doc) { S[key] = Object.assign({}, S[key], { [id]: doc }); sagaChanged(); }
 function localDel(key, ids) { const o = Object.assign({}, S[key]); [].concat(ids).forEach(id => { delete o[id]; }); S[key] = o; sagaChanged(); }
 
-function toast(msg) {
+/* the message at the bottom of the screen */
+function flotante(msg) {
   let t = document.getElementById('toast');
   if (!t) { t = h('div', { id: 'toast', class: 'toast', role: 'status', 'aria-live': 'polite' }); document.body.appendChild(t); }
   t.textContent = msg;
   t.classList.add('on');
   clearTimeout(t._tm);
   t._tm = setTimeout(() => t.classList.remove('on'), 4200);
-  // with a window open the message also goes inside it, over its buttons, so that what is wrong is read where the player is looking
+}
+/* a message: with a window open it goes inside it, over its buttons, where the player is looking (and only there: if the window then
+   closes, as after «Guardado», it moves to the bottom of the screen); with none, at the bottom of the screen */
+function toast(msg) {
   const cards = document.querySelectorAll('.modal .modal-card'), card = cards[cards.length - 1];
-  if (card) {
+  if (!card) { flotante(msg); return; }
+  {
     let m = card.querySelector('.modal-msg');
     if (!m) { m = h('div', { class: 'modal-msg', role: 'alert' }); card.insertBefore(m, card.querySelector('.modal-f')); }
-    m.textContent = msg;
+    m.textContent = msg; m._t = Date.now(); m.classList.remove('err');
     clearTimeout(m._tm);
     m._tm = setTimeout(() => m.remove(), 9000);
     card.addEventListener('input', () => m.remove(), { once: true });
-    // the field the form put the cursor on (before or right after the message) gets it written under it too
-    setTimeout(() => { const a = document.activeElement; if (a && card.contains(a) && a.matches(CTL) && !(a.closest('.fld') || {}).classList?.contains('bad')) marcaError(a, msg); }, 0);
   }
 }
 
@@ -164,6 +167,8 @@ function openModal(title, body, actions, guard) {
   }
   function close() {
     if (!box.isConnected) return;
+    const msg = card.querySelector('.modal-msg');
+    if (msg && msg.textContent && Date.now() - msg._t < 2500) setTimeout(() => toast(msg.textContent), 0);   // (to the window underneath, if there is one, or to the screen)
     release(); window.removeEventListener('hashchange', close);
     box.remove(); document.removeEventListener('keydown', onkey); document.body.classList.remove('modal-on'); modalOpen = false;
     if (opener && opener.isConnected) opener.focus();
@@ -201,23 +206,26 @@ function field(label, ctl, hint, cls) {
     hint ? h('span', { class: 'fh', text: hint }) : null]);
 }
 /* the error of one field, written under it (and kept until the player changes it): what is wrong and how to fix it */
+// ctl: the control, or a whole group (a list of choices, a grid of fields, a picker of cards): then the message goes at its end
 function marcaError(ctl, msg) {
   if (!ctl || ctl.nodeType !== 1) return;
-  const c = ctl.matches(CTL) ? ctl : ctl.querySelector(CTL) || ctl, box = c.closest('.fld') || c.parentNode;
+  const grupo = !ctl.matches(CTL), box = grupo ? ctl : ctl.closest('.fld') || ctl.parentNode;
   if (!box) return;
   box.classList.add('bad');
-  c.setAttribute('aria-invalid', 'true');
+  if (grupo) box.classList.add('bad-g'); else ctl.setAttribute('aria-invalid', 'true');
   let e = box.querySelector(':scope > .f-err');
   if (!e) { e = h('span', { class: 'f-err', role: 'alert' }); box.appendChild(e); }
   e.textContent = msg;
-  const quita = () => { box.classList.remove('bad'); c.removeAttribute('aria-invalid'); e.remove(); };
-  c.addEventListener('input', quita, { once: true }); c.addEventListener('change', quita, { once: true });
+  const quita = () => { box.classList.remove('bad', 'bad-g'); if (!grupo) ctl.removeAttribute('aria-invalid'); e.remove(); };
+  const en = grupo ? box : ctl;
+  ['input', 'change'].concat(grupo ? ['click'] : []).forEach(ev => en.addEventListener(ev, function f(x) { if (x.target === e) return; quita(); ['input', 'change', 'click'].forEach(k => en.removeEventListener(k, f)); }));
 }
 /* a required field that is empty or wrong: the message under it and in the window, and the cursor on it */
 function falta(ctl, msg) {
   toast(msg);
+  const ms = document.querySelectorAll('.modal .modal-msg'), m = ms[ms.length - 1]; if (m) m.classList.add('err');   // (an error: in red)
   marcaError(ctl, msg);
-  if (ctl && ctl.focus) { const c = ctl.matches && !ctl.matches(CTL) && ctl.querySelector(CTL) || ctl; try { c.focus(); c.scrollIntoView({ block: 'center' }); } catch (e) { /* not focusable */ } }
+  if (ctl && ctl.focus) { const c = ctl.matches && !ctl.matches(CTL) && ctl.querySelector(CTL + ', button') || ctl; try { c.focus({ preventScroll: true }); (c === ctl ? c : ctl).scrollIntoView({ block: 'center' }); } catch (e) { /* not focusable */ } }
 }
 function cell(label, ctl) { return h('label', { class: 'cell', 'data-l': label }, ctl); }
 function inp(value, on, attrs) {

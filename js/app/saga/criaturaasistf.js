@@ -2,7 +2,7 @@
    Poder y Virtudes, Simulaciones, Poderes y Toques finales. La ventana, la comprobación y los controles los pone criaturaasist.js (ctx);
    las reglas están en criaturareglaf.js, los textos del libro en criaturadatosf.js y el selector de Virtudes y Defectos del compendio
    (los «del libro básico» y los demás), en criaturaelige.js. */
-import { ARTS_F, h } from '../base.js';
+import { apaga, ARTS_F, h } from '../base.js';
 import { CHARS } from './state.js';
 import { field, sel, toast } from './core.js';
 import { sgn } from './rules.js';
@@ -94,7 +94,7 @@ export function reinoF(ctx) {
       ...VD_F.filter(d => d.g === g).map(d => {
         const add = h('button', { type: 'button', class: 'btn ghost' }, 'Añadir');
         add.addEventListener('click', () => { cr.vf.push({ k: d.n, o: '', M: false }); sucio(); dibElegidas(); refresca(); });
-        registra(() => { add.disabled = !F.REPETIBLES_F.includes(d.n) && cr.vf.some(x => x.k === d.n); });
+        registra(() => { apaga(add, !F.REPETIBLES_F.includes(d.n) && cr.vf.some(x => x.k === d.n) ? 'Ya la tiene y no se puede repetir.' : ''); });
         return h('details', null, [h('summary', null, d.n + ' (' + VALOR_TXT(d) + ')'), ...parrafos(d.t), h('div', { class: 'actions' }, [add])]);
       })]);
     const gratisSel = () => sel([['', 'Elige la Virtud gratuita…']].concat(ctx.K().lista.filter(x => x.d === 'V').map(x => [x.n, x.n])), cr.gratisMagus || '', v => { cr.gratisMagus = v; marca(); }, { 'aria-label': 'Virtud gratuita del magus' });

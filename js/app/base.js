@@ -114,7 +114,9 @@ function apaga(btn, motivo) {
   if (!motivo || btn.hidden) { if (m) m.remove(); return; }
   if (!m) { m = btn._motivo = h('span', { class: 'btn-motivo', 'aria-live': 'polite' }); }
   m.textContent = motivo;
-  if (m.previousSibling !== btn && btn.parentNode) btn.after(m);
+  const pon = () => { if (btn._motivo === m && btn.disabled && !btn.hidden && btn.parentNode && m.previousSibling !== btn) btn.after(m); };
+  pon();
+  if (!btn.parentNode) queueMicrotask(pon);   // (a button that is still being built: once it is in its place)
 }
 
 export { apaga, artHref, LIBROS, inertOthers, scrollHint, ABBR, artChip, artOf, ARTS, ARTS_F, ARTS_T, artVar, br, DATA, DOCS, esc, fmt, h, ICON, IMG, load, norm, opify, R, signed, store, toNum };

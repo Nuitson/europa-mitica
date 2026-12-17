@@ -659,7 +659,7 @@ function openVisEditor(id, anio, est) {
   save.addEventListener('click', async () => {
     const v = {};
     ARTS.forEach(a => { const n = numv(d.v[a]); if (n) v[a] = n; });
-    if (!Object.keys(v).length) { toast('Indica los peones de al menos un Arte.'); return; }
+    if (!Object.keys(v).length) { falta(grid, 'Indica los peones de al menos un Arte.'); return; }
     const out = stamp({ anio: Number(d.anio), est: Number(d.est), tipo: String(d.tipo || '').trim() || 'Movimiento', nota: String(d.nota || '').trim(), v: v }, !ex);
     if (VIS_NOM[d.reino]) out.reino = d.reino;
     if (ex && ex.creado) out.creado = ex.creado;

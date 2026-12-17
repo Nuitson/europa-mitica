@@ -2,7 +2,7 @@
    (cap. IV) o una bestia corrupta (cap. VIII), en cinco pasos: Concepto, Características, Rasgos y Virtudes, Poderes y Toques finales.
    La ventana, la comprobación y los controles los pone criaturaasist.js (ctx); las reglas y sus textos están en criaturareglai.js, y el
    selector de Virtudes y Defectos del compendio (demonios y fantasmas), en criaturaelige.js. */
-import { ARTS, ARTS_F, h } from '../base.js';
+import { apaga, ARTS, ARTS_F, h } from '../base.js';
 import { CHARS } from './state.js';
 import { field, sel, toast } from './core.js';
 import { sgn } from './rules.js';
@@ -140,7 +140,7 @@ export function reinoI(ctx) {
         ...I.VF_BESTIA_I.map(d => {
           const add = h('button', { type: 'button', class: 'btn ghost' }, 'Añadir');
           add.addEventListener('click', () => { cr.bvf.push({ k: d.k, o: '' }); sucio(); dibElegidas(); refresca(); });
-          registra(() => { add.disabled = !d.rep && cr.bvf.some(x => x.k === d.k); });
+          registra(() => { apaga(add, !d.rep && cr.bvf.some(x => x.k === d.k) ? 'Ya la tiene y no se puede repetir.' : ''); });
           return h('details', null, [h('summary', null, d.k + ' (' + VALOR_N(d) + ')'), nota(d.t), h('div', { class: 'actions' }, [add])]);
         }),
         pista('Las debilidades de los demonios (para Debilidad demoníaca)', I.DEBILIDADES_I.filter(d => d[0] !== 'orden' && d[0] !== 'compulsion').map(d => d[1] + ': ' + d[3]).join('\n'))]);

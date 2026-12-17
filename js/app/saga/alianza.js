@@ -8,7 +8,7 @@ import { ARTS, h, LIBROS, norm, R, scrollHint } from '../base.js';
 import { page } from '../views.js';
 import { coordsDe, coordsTxt } from '../astro.js';
 import { S, SEASONS } from './state.js';
-import { confirmButton, datalist, dbWrite, field, inp, localPut, openModal, sagaChanged, sagaCrumbs, sel, stamp, statusNote, toast } from './core.js';
+import { confirmButton, datalist, dbWrite, falta, field, inp, localPut, openModal, sagaChanged, sagaCrumbs, sel, stamp, statusNote, toast } from './core.js';
 import { calendarioAlianza, canWrite, curSeason, ID_TIEMPO, numv, reservaVis, sname, TXT_CALENDARIO, tiempoAlianza, visAnual } from './rules.js';
 import { writeEstado } from './seasons.js';
 import { fichaArchivo, sagaCov, sagaTrib, TRIBUNALES, tribName, tribTitle } from './covenant.js';
@@ -949,7 +949,7 @@ async function openMiDesc() {
   const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
   const close = openModal('Tu Traba Desconocida', body, [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
   save.addEventListener('click', async () => {
-    if (!d.id) { toast('Elige una Traba.'); return; }
+    if (!d.id) { falta(ul, 'Elige una Traba de la lista.'); return; }
     const out = { para: yo(), vt: Object.assign({ id: d.id }, String(d.nota).trim() ? { nota: String(d.nota).trim() } : {}) };
     save.disabled = true;
     const ok = await dbWrite(() => S.db.doc('secretos/' + SEC).set(stamp(out)), 'Traba Desconocida guardada');

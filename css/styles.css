@@ -2672,7 +2672,9 @@ button.bk-card:focus-visible { outline: 2px solid var(--blood); outline-offset: 
 .cov-viab[hidden] { display: none; }
 
 /* el mensaje del aviso (toast) dentro de la ventana abierta, sobre sus botones */
-.modal-msg { padding: 10px 18px; border-top: 1px solid var(--neg); background: color-mix(in srgb, var(--neg) 9%, var(--card)); color: var(--neg); font-weight: 600; }
+.modal-msg { padding: 10px 18px; border-top: 1px solid var(--rule-2); background: color-mix(in srgb, var(--gold) 10%, var(--card)); font-weight: 600; }
+.modal-msg.err { border-top-color: var(--neg); background: color-mix(in srgb, var(--neg) 9%, var(--card)); color: var(--neg); }
+.bad-g { outline: 1px solid var(--neg); outline-offset: 4px; border-radius: 6px; }
 .modal-hint { flex-basis: 100%; order: 9; font-style: italic; opacity: .85; }
 
 /* campos obligatorios y errores junto al campo (core.js: field 'req', marcaError, falta) */

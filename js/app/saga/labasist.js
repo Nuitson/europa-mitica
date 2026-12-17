@@ -275,7 +275,7 @@ function pProf(ctx) {
   const pasa = h('button', { type: 'button', class: 'btn' }, 'Añadir los hechizos a su ficha');
   pasa.addEventListener('click', async () => {
     const nuevos = st.filas.filter(r => r.n.trim() && numv(r.nivel) > 0).map(r => ({ n: r.n.trim(), tec: r.tec, forma: r.forma, nivel: String(numv(r.nivel)) }));
-    if (!nuevos.length) { toast('Pon el nombre y el nivel de cada hechizo.'); return; }
+    if (!nuevos.length) { falta(listaE, 'Pon el nombre y el nivel de al menos un hechizo.'); return; }
     pasa.disabled = true;
     if (await guarda(ctx, { hechizos: (pj.hechizos || []).concat(nuevos) }, nuevos.length + (nuevos.length === 1 ? ' hechizo añadido' : ' hechizos añadidos'))) { st.filas = [{ n: '', tec: 'Creo', forma: 'Ignem', nivel: '' }]; draw(); }
     pasa.disabled = false;
@@ -350,7 +350,7 @@ function pErr(ctx) {
   });
   const corr = h('button', { type: 'button', class: 'btn ghost' }, 'Marcar el texto como corregido');
   corr.addEventListener('click', async () => {
-    const t = web.find(x => x.doc === st.tx); if (!t || !S.tx[t.doc]) { toast('Elige un texto de la biblioteca.'); return; }
+    const t = web.find(x => x.doc === st.tx); if (!t || !S.tx[t.doc]) { if (txSel) falta(txSel, 'Elige un texto de la biblioteca.'); else toast('No hay textos de la biblioteca que elegir.'); return; }
     const out = Object.assign({}, S.tx[t.doc]); delete out.errores;
     corr.disabled = true;
     const ok = await dbWrite(() => S.db.doc('textos/' + t.doc).set(stamp(out, false)), 'Texto corregido: ya no tiene errores deliberados');

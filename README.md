@@ -326,7 +326,7 @@ Los módulos se cargan en el orden de sus `import`. Lo que se ejecuta al cargar 
 Todas las ventanas y formularios siguen las mismas normas (helpers de `js/app/saga/core.js`):
 
 - **Obligatorios marcados:** `field(etiqueta, control, ayuda, 'req')` pone «*» en la etiqueta (no en rojo) y `aria-required`; la ventana dice arriba «Los campos con * son obligatorios».
-- **Qué está mal, junto al campo:** `falta(control, mensaje)` escribe el mensaje en rojo debajo del campo, lo repite dentro de la ventana y pone el cursor en él; se quita al cambiarlo. Cualquier aviso (`toast`) con una ventana abierta sale también dentro de ella.
+- **Qué está mal, junto al campo:** `falta(control, mensaje)` escribe el mensaje en rojo debajo del campo, lo repite dentro de la ventana y pone el cursor en él; se quita al cambiarlo. Con una ventana abierta, los avisos (`toast`) salen dentro de ella, sobre sus botones (en rojo si son un error), y no abajo; si la ventana se cierra justo después (como tras «Guardado»), el aviso pasa abajo. `falta` también vale para un grupo entero (una lista de opciones, una rejilla): el mensaje va al final del grupo.
 - **Asistentes:** no pasan de paso ni guardan con un obligatorio vacío o mal; vuelven al paso con el error (marcado con ✖ en la lista de pasos).
 - **Botones apagados, siempre con su motivo** a la vista (una línea bajo los botones y el `title`), nunca grises sin explicación.
 
