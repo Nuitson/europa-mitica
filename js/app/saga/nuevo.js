@@ -27,7 +27,9 @@ const puedeSer = k => k === 'humano' || S.owner === true || !!seresPermitidos()[
 
 /* what was chosen for the editor (humans): it takes it once, when the page opens */
 let ELECCION = null;
-function tomaEleccion(pnj) { const e = ELECCION; ELECCION = null; return e && !!e.pnj === !!pnj ? e : null; }
+// in the covenant editor's frame (?embed=…&papel=…&pnj=1) what was chosen comes in the address
+const deUrl = () => { const q = new URLSearchParams(location.search), p = q.get('papel'); return q.get('embed') && TIPO[p] ? { pnj: q.get('pnj') === '1', papel: p, tipo: TIPO[p] } : null; };
+function tomaEleccion(pnj) { const e = ELECCION || deUrl(); ELECCION = null; return e && !!e.pnj === !!pnj ? e : null; }
 const grupoDe = tipo => (['Magus', 'Aprendiz'].includes(tipo) ? 'magus' : tipo === 'Grog' ? 'grog' : 'companero');
 
 /* opts.pnj: from the PNJ section (what is created is a PNJ, unpublished); opts.papel, opts.ser: what is marked when it opens;

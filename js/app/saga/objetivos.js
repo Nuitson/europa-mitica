@@ -13,7 +13,7 @@ import { selectorTextos } from './tarjetalibro.js';
 import { ARTS, artOf, fmt, h } from '../base.js';
 import { avanceEnsenado, avanceLibro, efectosDe } from './virtudesjuego.js';
 import { ABIL_STD, CAT_OF, S, tkey } from './state.js';
-import { confirmButton, datalist, dbWrite, field, inp, localPut, openModal, pjLink, pjsSorted, sel, stamp, toast } from './core.js';
+import { confirmButton, datalist, dbWrite, falta, field, inp, localPut, openModal, pjLink, pjsSorted, sel, stamp, toast } from './core.js';
 import { abCost, abLvl, artCost, artLvl, calc, canWrite, curSeason, entriesOf, labTotal, newId, numv, pjCar, sagaAura, sname, traitLevel } from './rules.js';
 import { hechizoTxt } from './proyectos.js';
 import { openXpEditor } from './seasons.js';
@@ -235,8 +235,8 @@ function openObjetivo(pjId, id) {
   const box = h('div', { class: 'fx' });
   function draw() {
     box.replaceChildren();
-    if (d.tipo === 'arte') box.appendChild(h('div', { class: 'fld-row' }, [field('Arte', sel([['', '—']].concat(ARTS), d.arte, v => { d.arte = v; })), field('Nivel que quiere alcanzar', inp(d.meta, v => { d.meta = v; }, { type: 'number', min: '1', inputmode: 'numeric' }))]));
-    else if (d.tipo === 'hab') box.appendChild(h('div', { class: 'fld-row' }, [field('Habilidad', inp(d.nombre, v => { d.nombre = v; }, { list: dl, autocomplete: 'off', placeholder: 'Teoría Mágica, Latín…' })), field('Nivel que quiere alcanzar', inp(d.meta, v => { d.meta = v; }, { type: 'number', min: '1', inputmode: 'numeric' }))]));
+    if (d.tipo === 'arte') box.appendChild(h('div', { class: 'fld-row' }, [field('Arte', sel([['', '—']].concat(ARTS), d.arte, v => { d.arte = v; }), null, 'req'), field('Nivel que quiere alcanzar', inp(d.meta, v => { d.meta = v; }, { type: 'number', min: '1', inputmode: 'numeric' }))]));
+    else if (d.tipo === 'hab') box.appendChild(h('div', { class: 'fld-row' }, [field('Habilidad', inp(d.nombre, v => { d.nombre = v; }, { list: dl, autocomplete: 'off', placeholder: 'Teoría Mágica, Latín…' }), null, 'req'), field('Nivel que quiere alcanzar', inp(d.meta, v => { d.meta = v; }, { type: 'number', min: '1', inputmode: 'numeric' }))]));
     else if (d.tipo === 'hechizo') {
       // the spell, chosen (from the catalogue by its name, or a lab text of the library) or created with the generator: its
       // whole design stays in the objective, and the season's laboratory opens with it (labwork.js)
@@ -259,7 +259,7 @@ function openObjetivo(pjId, id) {
       const dz = d.hechizo ? h('p', { class: 'fh' }, ['Hechizo: ' + (d.hechizo.n || d.nombre) + ' · ' + hechizoTxt(d.hechizo) + ' ', h('button', { type: 'button', class: 'lnk', onclick: () => { d.hechizo = null; d.texto = ''; draw(); } }, 'Quitar')])
         : h('p', { class: 'fh', text: 'Elígelo del catálogo (escribe su nombre y elígelo de la lista), de un texto de la biblioteca o créalo con el generador: al usar la propuesta en una estación, el laboratorio se abre con él.' });
       box.appendChild(h('div', { class: 'fx' }, [
-        h('div', { class: 'fld-row' }, [field('Hechizo', nameI), field('Nivel', inp(d.nivel, v => { d.nivel = v; }, { type: 'number', min: '1', inputmode: 'numeric' }))]),
+        h('div', { class: 'fld-row' }, [field('Hechizo', nameI, null, 'req'), field('Nivel', inp(d.nivel, v => { d.nivel = v; }, { type: 'number', min: '1', inputmode: 'numeric' }))]),
         field('Cómo', sel([['aprender', 'Aprenderlo de un texto'], ['inventar', 'Inventarlo'], ['', 'Las dos']], d.via, v => { d.via = v; draw(); })),
         texS && d.via !== 'inventar' ? h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Texto de la biblioteca' }), texS]) : null,
         dz, h('div', { class: 'actions' }, [gen])]));
@@ -275,8 +275,8 @@ function openObjetivo(pjId, id) {
   if (ex) actions.push(confirmButton('Borrar', 'Pulsa otra vez para borrar', async () => { if (await guarda(pjId, lista.filter(x => x.id !== id), 'Objetivo borrado')) close(); }));
   const close = openModal(ex ? 'Objetivo' : 'Nuevo objetivo', [field('Tipo', sel(TIPOS, d.tipo, v => { d.tipo = v; draw(); })), box], actions);
   save.addEventListener('click', async () => {
-    if ((d.tipo === 'arte' && !d.arte) || (d.tipo === 'hab' && !String(d.nombre).trim())) { toast('Indica qué quiere subir.'); return; }
-    if (d.tipo === 'hechizo' && !String(d.nombre || '').trim() && !d.hechizo) { toast('Escribe o elige el hechizo.'); return; }
+    if ((d.tipo === 'arte' && !d.arte) || (d.tipo === 'hab' && !String(d.nombre).trim())) { falta(box.querySelector('input, select'), 'Indica qué quiere subir.'); return; }
+    if (d.tipo === 'hechizo' && !String(d.nombre || '').trim() && !d.hechizo) { falta(box.querySelector('input'), 'Escribe o elige el hechizo.'); return; }
     const o = { id: d.id, tipo: d.tipo, nombre: String(d.nombre || '').trim(), arte: d.arte || '', meta: numv(d.meta) || 0, nivel: numv(d.nivel) || 0, via: d.via || '', nota: String(d.nota || '').trim(), hecho: !!d.hecho, dif: numv(d.dif) || 0, avance: numv(d.avance) || 0, hist: d.hist || [] };
     // a spell keeps the design chosen or created here (and the library text, if it was chosen from one)
     if (d.tipo === 'hechizo') { if (d.hechizo) o.hechizo = Object.assign({}, d.hechizo, { n: o.nombre || d.hechizo.n }); if (d.texto) o.texto = d.texto; }

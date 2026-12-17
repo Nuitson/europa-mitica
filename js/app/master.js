@@ -3,7 +3,7 @@ import { ABBR, artOf, DOCS, esc, h, LIBROS, load, R, scrollHint, store, toNum } 
 import { castCarTxt, HB_KEY, hbActive, hbGroups, hbOn, HOMEBREW, homebrewOf, homebrewOn } from './saga/homebrew.js';
 import { page } from './views.js';
 import { KEYP, S, TIPOS, TIPOS_PL, tkey } from './saga/state.js';
-import { confirmButton, field, monogram, openModal, pjsSorted, sagaCrumbs, statusNote, toast } from './saga/core.js';
+import { confirmButton, falta, field, monogram, openModal, pjsSorted, sagaCrumbs, statusNote, toast } from './saga/core.js';
 import { edadTxt, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, ceremonialOn, ceremonyToggle, curSeason, entriesOf, estadoFisico, estadoTxt, formaActiva, formaButtons, formasOf, isRitual, malusOf, numv, REALM_POW, realmMod, refocusCer, sagaAura, sgn, spellTotal, vdCards, vdTreeCards, impioToggle, magiaAura, magiaAuraTxt } from './saga/rules.js';
 import { writeEstado } from './saga/seasons.js';
 import { spellInfo } from './info.js';
@@ -529,7 +529,7 @@ function masterAura() {
   const keep = h('button', { type: 'button', class: 'btn ghost', id: 'm-keep' }, 'Guardar lugar');
   keep.addEventListener('click', async () => {
     const n = String(MST.lugar || '').trim();
-    if (!n) { toast('Escribe el nombre del lugar para guardarlo.'); lugar.focus(); return; }
+    if (!n) { falta(lugar, 'Escribe el nombre del lugar para guardarlo.'); return; }
     const list = lugaresOf().filter(x => tkey(x.n) !== tkey(n)).concat([Object.assign({ n: n, tipo: MST.tipo, nivel: MST.nivel }, MST.rTipo && MST.rTipo !== MST.tipo ? { rival: { tipo: MST.rTipo, nivel: MST.rNivel, prevalece: MST.prev } } : {})]);
     keep.disabled = true;
     await writeEstado({ lugares: list }, 'Lugar guardado: ' + n);
@@ -696,7 +696,7 @@ function masterWeb() {
   const add = h('button', { type: 'button', class: 'btn' }, 'Añadir a la saga');
   add.addEventListener('click', async () => {
     const u = nuevo.value.trim().replace(/^@/, '');
-    if (!u) { toast('Escribe el usuario de quien quieras añadir.'); return; }
+    if (!u) { falta(nuevo, 'Escribe el usuario de quien quieras añadir.'); return; }
     add.disabled = true;
     try { miembros = (await W.api('anadirMiembro', { usuario: u, rol: nuevoRol.value })).miembros; nuevo.value = ''; toast('Añadido a la saga.'); pintaMiembros(); pintaAsignar(); }
     catch (e) { toast(e.message || 'No se ha podido añadir.'); }
@@ -737,7 +737,7 @@ function masterWeb() {
   pintaInv();
   W.api('invitacion').then(r => { codigo = r.codigo; pintaInv(); }, e => { inv.innerHTML = ''; inv.appendChild(h('p', { class: 'note', text: e.message || 'No se ha podido cargar el código de invitación.' })); });
   sec.appendChild(lista);
-  sec.appendChild(h('div', { class: 'fld-row fx' }, [field('Usuario', nuevo), field('Rol', nuevoRol)]));
+  sec.appendChild(h('div', { class: 'fld-row fx' }, [field('Usuario', nuevo, null, 'req'), field('Rol', nuevoRol)]));
   sec.appendChild(h('div', { class: 'actions' }, [add]));
 
   // characters and their players: whose each character is (it appears in that account's «Mis creaciones»)

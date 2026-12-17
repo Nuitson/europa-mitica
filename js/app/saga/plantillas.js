@@ -7,7 +7,7 @@
 import { ARTS, h } from '../base.js';
 import { CHARS, S, tkey } from './state.js';
 import { canWrite, clone, curSeason, guessCat, newId } from './rules.js';
-import { dbWrite, localDel, localPut, openModal, pjsSorted, stamp, toast } from './core.js';
+import { dbWrite, falta, localDel, localPut, openModal, pjsSorted, stamp, toast } from './core.js';
 import { casaVariantes, ensureHouse, vdEntry, vdNormalize, vdSlots } from '../creation/rules.js';
 import { efectosDe } from './virtudesjuego.js';
 
@@ -30,7 +30,7 @@ const TXT_ALIANZAS = 'Los personajes de esta sección son para utilizarlos como 
 function aBorrador(t) {
   const [ca] = curSeason();
   const car = Object.assign({}, t.car), artes = {};
-  Object.keys(t.artes || {}).forEach(a => { artes[a] = t.artes[a].v || 0; });
+  Object.keys(t.artes || {}).forEach(a => { const v = Number(t.artes[a].v) || 0; artes[a] = v * (v + 1) / 2; });   // (the book gives levels; the sheet keeps px)
   const virtudes = [], defectos = [], sinResolver = [];
   (t.vd || []).forEach(x => {
     for (let i = 0; i < (x.veces || 1); i++) {
@@ -227,7 +227,7 @@ async function openPlantillas(opts) {
       h('p', { class: 'fl', text: 'Añadir plantillas (solo el máster)' }),
       h('div', { class: 'actions' }, [selPj, h('button', { type: 'button', class: 'btn ghost', onclick: async () => {
         const p = selPj.value && S.pj[selPj.value];
-        if (!p) { toast('Elige primero el personaje.'); return; }
+        if (!p) { falta(selPj, 'Elige primero el personaje.'); return; }
         const n = (prompt('Nombre de la plantilla:', p.concepto || p.nombre) || '').trim();
         if (n && await guardar([deFicha(p, n)])) reabrir();
       } }, 'Guardar como plantilla')]),
@@ -255,4 +255,4 @@ async function openPlantillas(opts) {
 function tomaPlantilla() {
   try { const s = sessionStorage.getItem('em-plantilla'); if (!s) return null; sessionStorage.removeItem('em-plantilla'); return JSON.parse(s); } catch (e) { return null; }
 }
-export { aBorrador, openPlantillas, tomaPlantilla };
+export { aBorrador, cargar as cargarPlantillas, openPlantillas, tomaPlantilla };

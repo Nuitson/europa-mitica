@@ -11,7 +11,7 @@
 import { h } from '../base.js';
 import { destello } from '../efectos.js';
 import { CHARS, S } from './state.js';
-import { datalist, dbWrite, field, inp, localDel, localPut, openModal, pjLink, pjsSorted, sel, stamp, toast } from './core.js';
+import { datalist, dbWrite, falta, field, inp, localDel, localPut, openModal, pjLink, pjsSorted, sel, stamp, toast } from './core.js';
 import { abLvl, abCost, calc, canWrite, entriesOf, numv, tiempoTxt, traitLevel } from './rules.js';
 import { vidaDePj } from './alianzahojas.js';
 import { efectosDe } from './virtudesjuego.js';
@@ -296,7 +296,7 @@ function openRitual(id) {
   const paraSel = sel([['sobrenatural', 'un magus o un personaje con Habilidades sobrenaturales: uno por cada 5'], ['mundano', 'un mundano: uno por cada 10']], para, v => { para = v; calcula(); }, { 'aria-label': 'Quién lo recibe' });
   const body = [
     h('p', { class: 'fh', text: 'Mientras dura, resta a la tirada de envejecimiento de cada invierno (y con él se tira aunque tenga menos de 35 años: hasta entonces solo le hace parecer más joven). Cuando llega una crisis por la edad, el ritual se agota y hay que volver a hacerlo.' }),
-    field('Lo que resta a las tiradas de envejecimiento', mod),
+    field('Lo que resta a las tiradas de envejecimiento', mod, null, 'req'),
     field('Lanzador', lanIn, 'Informidad: 1 punto al año, por ser un efecto místico constante (se propone al pasar el invierno); al lanzarlo, ninguno, porque no cuenta como efecto poderoso.'),
     h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'O calcúlalo' }), h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Total de Laboratorio de Creo Corpus de quien lo hace ', tot]), h('label', { class: 'fh' }, ['para ', paraSel])]), out])];
   if (pj.tipo === 'Magus') body.push(h('p', { class: 'fh' }, ['Si se lo hace él mismo, también puedes calcularlo con su laboratorio: ',
@@ -304,7 +304,7 @@ function openRitual(id) {
   const guardar = h('button', { type: 'button', class: 'btn' }, 'Guardar');
   guardar.addEventListener('click', async () => {
     const v = String(mod.value).trim();
-    if (v === '' || !(numv(v) > 0)) { toast('Pon lo que resta (1 o más), o quita el ritual.'); return; }
+    if (v === '' || !(numv(v) > 0)) { falta(mod, 'Pon lo que resta (1 o más), o quita el ritual.'); return; }
     guardar.disabled = true;
     const nuevo = Object.assign({}, envDe(S.pj[id]).rit, { mod: numv(v), lanzador: lanIn.value.trim() });
     if (await guardaPj(id, { env: Object.assign({}, envDe(S.pj[id]), { rit: nuevo }) }, 'Ritual de Longevidad: −' + numv(v) + ' al envejecer')) close(); else guardar.disabled = false;

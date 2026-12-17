@@ -90,7 +90,7 @@ export function reinoA(ctx) {
   function pConcepto() {
     return h('div', null, [
       ...parrafos(G.LIBRO.animales),
-      field('Nombre', texto(() => cr.nombre, v => { cr.nombre = v; }, 'Lobo gris, el perro del molinero…')),
+      field('Nombre', texto(() => cr.nombre, v => { cr.nombre = v; }, 'Lobo gris, el perro del molinero…'), null, 'req'),
       field('En una frase', texto(() => cr.concepto, v => { cr.concepto = v; }, 'Qué animal es y qué papel juega en la saga')),
       pista.papel ? nota('Papel en la saga: ' + (PAPEL_N[pista.papel] || pista.papel) + '. Las reglas de los animales no cambian con el papel; se guarda con la ficha.') : null,
       bloque('Tamaño de su especie', [numero(() => cr.tam, v => { cr.tam = v; }, 'Tamaño de su especie', 4.5), ...parrafos(G.LIBRO.tamano),

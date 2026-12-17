@@ -18,7 +18,7 @@ import { h } from '../base.js';
 import { fechaError, MESES } from '../astro.js';
 import { zoomImg } from '../blocks.js';
 import { S } from './state.js';
-import { confirmButton, dbWrite, field, localDel, localPut, openModal, retratoPos, seasonPicker, stamp, toast } from './core.js';
+import { confirmButton, dbWrite, falta, field, localDel, localPut, openModal, retratoPos, seasonPicker, stamp, toast } from './core.js';
 import { AURA_TIPOS, AURA_X, auraTxt, curSeason, newId, sagaAura, sname } from './rules.js';
 import { writeEstado } from './seasons.js';
 import { botonesPantalla, fotoSrc, galeria, guarda, nuevoId, presAcciones, subirFotos } from './galeria.js';
@@ -255,12 +255,12 @@ function openNueva() {
   mes.addEventListener('change', pinta);
   pinta();
   const go = h('button', { type: 'button', class: 'btn' }, 'Crear la partida');
-  const close = openModal('Nueva partida', [field('Título', nIn), h('div', { class: 'fld-row tri' }, [field('Día', dia), field('Mes', mes), field('Año', anio)]), cae,
+  const close = openModal('Nueva partida', [field('Título', nIn, null, 'req'), h('div', { class: 'fld-row tri' }, [field('Día', dia, null, 'req'), field('Mes', mes, null, 'req'), field('Año', anio, null, 'req')]), cae,
     field('Descripción breve', dIn, 'Es lo que sale en su tarjeta.')], [go, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
   go.addEventListener('click', async () => {
     const n = nIn.value.trim();
-    if (!n) { nIn.focus(); return; }
-    if (!dia.value || !mes.value || !anio.value) { toast('Elige la fecha en la que se juega.'); (!dia.value ? dia : !mes.value ? mes : anio).focus(); return; }
+    if (!n) { falta(nIn, 'Ponle un título a la partida.'); return; }
+    if (!dia.value || !mes.value || !anio.value) { falta(!dia.value ? dia : !mes.value ? mes : anio, 'Elige la fecha en la que se juega.'); return; }
     if (mal()) { toast(mal()); dia.focus(); return; }
     const id = newId(n);
     const p = partidaDe({ n: n, desc: dIn.value.trim(), fecha: fecha(), inicio: fecha(), estado: 'preparacion', autor: S.uid, autorN: (W().user && W().user.nombre) || yo(), ver: [] });
@@ -502,7 +502,7 @@ function seccion(id, p, k, titulo, una, can) {
     if (rNew) rNew.addEventListener('change', () => { nNew.disabled = !rNew.value; });
     const add = h('button', { type: 'button', class: 'btn ghost', onclick: async () => {
       const nn = n.value.trim();
-      if (!nn) { n.focus(); toast('Ponle un nombre.'); return; }
+      if (!nn) { falta(n, 'Ponle un nombre.'); return; }
       add.disabled = true;
       const e = { id: nuevoId(), n: nn, sub: s.value.trim(), d: '', fotos: [] };
       if (rNew && rNew.value) { e.tipo = rNew.value; e.nivel = nivelDe(nNew.value); }
@@ -531,11 +531,11 @@ function openTerminar(id) {
   iSel.addEventListener('change', pintaPrev); pintaPrev();
   const go = h('button', { type: 'button', class: 'btn' }, ex ? 'Guardar en la crónica' : 'Terminar y llevar a la crónica');
   const close = openModal(ex ? 'La partida en la crónica' : 'Terminar la partida', [h('p', { class: 'fh', text: 'Se añade al cronograma de la crónica con su resumen y su imagen, y la partida queda como terminada.' }),
-    seasonPicker(d), field('Título', tIn), field('Resumen', rIn), field('Imagen', iSel, imgs.length ? 'Una de las fotos de la partida.' : 'La partida no tiene fotos: se puede poner después desde la crónica.'), prev],
+    seasonPicker(d), field('Título', tIn), field('Resumen', rIn, null, 'req'), field('Imagen', iSel, imgs.length ? 'Una de las fotos de la partida.' : 'La partida no tiene fotos: se puede poner después desde la crónica.'), prev],
   [go, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
   go.addEventListener('click', async () => {
     const titulo = tIn.value.trim() || p.n, texto = rIn.value.trim();
-    if (!texto) { rIn.focus(); toast('Escribe el resumen.'); return; }
+    if (!texto) { falta(rIn, 'Escribe el resumen.'); return; }
     go.disabled = true;
     const croId = p.cro && S.cro && S.cro[p.cro] ? p.cro : newId('cronica ' + titulo);
     const ent = stamp({ anio: Number(d.anio), est: Number(d.est), titulo: titulo, texto: texto, partida: id }, !ex);

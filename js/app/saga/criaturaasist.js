@@ -12,10 +12,10 @@
    - Animal: el Bestiario del libro básico (cap. XIII), en criaturaasista.js (reglas en bestiarioregla.js).
    Rutas: #pj-nuevo--{reino} y #pnj-nuevo--{reino} (nueva, desde «Nuevo personaje» / «Nuevo PNJ», saga/nuevo.js) y #pj--{id}--reglas--{reino}
    (rehacer la de esa ficha). Se guarda como ficha de criatura (criaturas.js), con la creación (criatura.crea) para poder rehacerla. */
-import { ARTS_F, h, load, scrollHint, store } from '../base.js';
+import { apaga, ARTS_F, cancelaEmbed, h, load, scrollHint, store } from '../base.js';
 import { page } from '../views.js';
 import { CHARS, S } from './state.js';
-import { allSeen, field, inp, sagaCrumbs, sel, statusNote, toast } from './core.js';
+import { allSeen, falta, field, inp, sagaCrumbs, sel, statusNote, toast } from './core.js';
 import { canWrite, sgn } from './rules.js';
 import { DRAFT_KEY } from '../creation/rules.js';
 import { ARMAS_NOMBRES, ataqueNatural, EJEMPLOS_TAMANO } from './bestiarioregla.js';
@@ -181,7 +181,7 @@ function viewCreacion(reino, o) {
   function pConcepto() {
     const tipo = TIPOS_M.find(t => t[0] === cr.tipo) || TIPOS_M[0], est = ESTATUS_M.find(e => e[0] === cr.estatus) || ESTATUS_M[2];
     return h('div', null, [
-      field('Nombre', texto(() => cr.nombre, v => { cr.nombre = v; }, 'Aeolus, el caballo mágico')),
+      field('Nombre', texto(() => cr.nombre, v => { cr.nombre = v; }, 'Aeolus, el caballo mágico'), null, 'req'),
       field('En una frase', texto(() => cr.concepto, v => { cr.concepto = v; }, 'Qué es y qué papel juega')),
       bloque('Tipo de ser mágico (Virtud Especial)', [lista(TIPOS_M.map(t => [t[0], t[1]]), () => cr.tipo, v => { cr.tipo = v; }, 'Tipo de ser mágico', true), ...parrafos(tipo[2]), nota('De forma inherente: ' + R.INHERENTES_TXT[cr.tipo])]),
       casilla('Inteligente (con Inteligencia; si no, Astucia, como un animal)', () => cr.intel, v => { cr.intel = v; }, true),
@@ -252,7 +252,7 @@ function viewCreacion(reino, o) {
           // la que da una Virtud o un Defecto abre ya la ventana para elegirlo
           if (VD_DE_CUAL.test(q.n)) eligeVdCualidad(x, () => { cambiado = true; dibElegidas(); refresca(); });
         });
-        vivos.push(() => { const d = R.CUAL_M[q.n]; add.disabled = (R.INHERENTES[cr.tipo] || []).includes(q.n) || (!d.rep && cr.cual.some(x => x.k === q.n)) || (cr.papel === 'grog' && (g === 'CM' || g === 'IM')); });
+        vivos.push(() => { const d = R.CUAL_M[q.n]; apaga(add, (R.INHERENTES[cr.tipo] || []).includes(q.n) ? 'Ya la tiene: es inherente a este tipo de criatura.' : !d.rep && cr.cual.some(x => x.k === q.n) ? 'Ya la tiene y no se puede repetir.' : cr.papel === 'grog' && (g === 'CM' || g === 'IM') ? 'Un grog no puede tener Cualidades ni Inferioridades Mayores.' : ''); });
         return h('details', null, [h('summary', null, q.n), ...parrafos(q.t), q.n === 'Gigantesco' ? tablaTam(R.TABLA_GIGANTESCO, true) : q.n === 'Minúsculo' ? tablaTam(R.TABLA_MINUSCULO, false) : null, h('div', { class: 'actions' }, [add])].filter(Boolean));
       })]);
     const papelN = () => (R.PAPELES.find(x => x[0] === cr.papel) || R.PAPELES[1])[1].toLowerCase(), nivelN = () => (R.NIVELES.find(x => x[0] === cr.nivel) || R.NIVELES[1])[1].toLowerCase();
@@ -413,9 +413,9 @@ function viewCreacion(reino, o) {
     if (i === 0) form.appendChild(h('section', { class: 'fs', id: 'fs-cr' }, [h('h3', { text: 'Reglas de creación' }), panelReglas]));
   });
   const save = h('button', { type: 'button', class: 'btn' }, orig ? 'Guardar en la ficha' : esPnj ? 'Crear PNJ' : 'Crear criatura');
-  form.appendChild(h('div', { class: 'form-bar' }, [chips, save, h('a', { class: 'btn ghost', href: orig ? '#pj--' + id : seccion[1], text: 'Cancelar' })]));
+  form.appendChild(h('div', { class: 'form-bar' }, [chips, save, h('a', { class: 'btn ghost', href: orig ? '#pj--' + id : seccion[1], text: 'Cancelar', onclick: ev => { if (cancelaEmbed()) ev.preventDefault(); } })]));
   save.addEventListener('click', async () => {
-    if (!limpio(cr.nombre)) { toast('Ponle un nombre.'); ir(PAN[0][0]); return; }
+    if (!limpio(cr.nombre)) { ir(PAN[0][0]); falta(document.querySelector('#fs-' + PAN[0][0] + ' [aria-required]'), 'Ponle un nombre.'); return; }
     const res = def.aFicha();
     // lo que la creación no hace (el equipo, las reputaciones de la ficha…) se queda como estaba
     const c = Object.assign(orig ? datosDe(orig) : datosDe({}), res.c);

@@ -14,7 +14,7 @@
 import { h } from '../base.js';
 import { fechaDe as fechaDeJd, MESES } from '../astro.js';
 import { CHARS, S } from './state.js';
-import { datalist, dbWrite, field, inp, localPut, openModal, pjsSorted, sel, stamp, toast } from './core.js';
+import { datalist, dbWrite, falta, field, inp, localPut, openModal, pjsSorted, sel, stamp, toast } from './core.js';
 import { canWrite, curSeason, numv, sname } from './rules.js';
 import { envDe, openRitual } from './envejecimiento.js';
 import { anotaInformidad } from './informidad.js';
@@ -83,7 +83,7 @@ function openPerpetuo(id, i) {
   const guardar = h('button', { type: 'button', class: 'btn' }, 'Guardar');
   guardar.addEventListener('click', async () => {
     x.n = nIn.value.trim(); x.lanzador = lIn.value.trim(); x.desc = desc.value.trim(); calcInf();
-    if (!x.n) { toast('Escribe el nombre del hechizo.'); nIn.focus(); return; }
+    if (!x.n) { falta(nIn, 'Escribe el nombre del hechizo.'); return; }
     guardar.disabled = true;
     await anotaInf(id, x, 'Efecto perpetuo: ' + x.n);
     const nueva = efectosOf(S.pj[id]).slice();
@@ -92,7 +92,7 @@ function openPerpetuo(id, i) {
   });
   const close = openModal((i == null ? 'Nuevo efecto perpetuo' : 'Efecto perpetuo') + ' · ' + pj.nombre, [
     h('p', { class: 'fh', text: 'Un ritual de Creo lanzado sobre ' + pj.nombre + ': el vis que se gasta hace su efecto permanente.' }),
-    h('div', { class: 'fld-row' }, [field('Hechizo', nIn), field('Nivel', nvIn), field('Lanzador', lIn)]),
+    h('div', { class: 'fld-row' }, [field('Hechizo', nIn, null, 'req'), field('Nivel', nvIn), field('Lanzador', lIn)]),
     field('Beneficio', desc),
     h('div', { class: 'fld-row' }, [field('Vis gastado', vIn, 'Peones (opcional).'), h('label', { class: 'chk' }, [disCk, h('span', { text: 'Diseñado específicamente para ' + pj.nombre })])]),
     infOut,

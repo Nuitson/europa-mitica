@@ -9,7 +9,7 @@
    Volumen Excepcional y el profesor que es un personaje de una Ventaja no cuestan puntos. */
 import { ABBR, ARTS_F, ARTS_T, artOf, h } from '../base.js';
 import { S } from './state.js';
-import { dbWrite, field, inp, localPut, sel, stamp, toast } from './core.js';
+import { dbWrite, falta, field, inp, localPut, sel, stamp, toast } from './core.js';
 import { numv } from './rules.js';
 import { crearLibro, libroCampos, libroLabel, libroPts, libroProblemas, libros, libroVacio } from './libros.js';
 
@@ -44,7 +44,8 @@ function pcFila(r) {
 function pcFila0(r) {
   const cat = String(r[0] || '').trim() || 'Otros', ref = String(r[3] || ''), dato = String(r[4] == null ? '' : r[4]);
   const man = { cat: cat, texto: String(r[1] || ''), pts: numv(r[2]) || 0, ligado: false, falta: false, href: '', nivel: 0, fondo: String(r[5] || '') };
-  if (ref) {
+  // (a row of a character of the covenant, «pj:…» or «hab:…», keeps the points written by hand)
+  if (ref && COL_KEY[ref.split(':')[0]]) {
     const [col, id] = ref.split(':'), o = S[COL_KEY[col]] && S[COL_KEY[col]][id];
     man.ligado = true;
     if (!o) { man.falta = true; return man; }
@@ -101,22 +102,26 @@ function pcProblemas(pc, pod, ids) {
 }
 
 /* ---------- the editor */
-function pcEditor(f, onChange) {
+/* opt: { cats: only the rows of these categories (and new rows of the first one), otras: also those of a category that is not in PC_CATS,
+   oculta: r => true for a row that is edited somewhere else, mas: r => true for another row to show, sinFila: no «Añadir una fila» }
+   (the covenant editor shows the reparto in several tabs) */
+function pcEditor(f, onChange, opt) {
   const box = h('div', { class: 'pc-ed' });
-  const rows = f.pc;
+  const rows = f.pc, o = opt || {};
+  const ve = r => { const c = String(r[0] || '').trim() || 'Otros'; return !(o.oculta && o.oculta(r)) && (!o.cats || o.cats.includes(c) || (o.otras && !PC_CATS.includes(c)) || !!(o.mas && o.mas(r))); };
   // the points of a row that is worked out (an object, money, vis) are kept in it; the ones written by hand stay as typed
   const touch = () => { rows.forEach(r => { const x = pcFila(r); if (x.ligado && !x.falta || (/^(Dinero|Vis)$/.test(r[0]) && String(r[4] || '') !== '')) r[2] = String(x.pts); }); if (onChange) onChange(); };
   function draw() {
     box.replaceChildren();
-    rows.forEach((r, i) => box.appendChild(fila(r, i)));
-    box.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', onclick: () => { rows.push(['Biblioteca', '', '', '', '']); touch(); draw(); } }, 'Añadir una fila')));
+    rows.forEach(r => { if (ve(r)) box.appendChild(fila(r)); });
+    if (!o.sinFila) box.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', onclick: () => { rows.push([o.cats ? o.cats[0] : 'Biblioteca', '', '', '', '']); touch(); draw(); } }, 'Añadir una fila')));
   }
-  function fila(r, i) {
+  function fila(r) {
     while (r.length < 5) r.push('');
     const cat = String(r[0] || '').trim(), lig = LIGADAS[cat], x = pcFila(r);
-    const cats = PC_CATS.includes(cat) || !cat ? PC_CATS : PC_CATS.concat([cat]);
+    const base = o.cats || PC_CATS, cats = base.includes(cat) || !cat ? base : base.concat([cat]);
     const catSel = sel(cats, cat || 'Otros', v => { r[0] = v; r[1] = ''; r[2] = ''; r[3] = ''; r[4] = ''; touch(); draw(); }, { 'aria-label': 'Categoría' });   // the fund (r[5]) stays
-    const quitar = h('button', { type: 'button', class: 'lnk', onclick: () => { rows.splice(i, 1); touch(); draw(); } }, 'Quitar');
+    const quitar = h('button', { type: 'button', class: 'lnk', onclick: () => { rows.splice(rows.indexOf(r), 1); touch(); draw(); } }, 'Quitar');
     const pts = h('span', { class: 'pc-pts', 'aria-live': 'polite', text: x.coste != null ? 'no cuesta puntos' : x.pts ? x.pts + ' puntos' : '' });
     const row = h('div', { class: 'pc-row' }, [h('div', { class: 'pc-head' }, [catSel])]);
     const body = h('div', { class: 'pc-body' });
@@ -182,15 +187,17 @@ function pcEditor(f, onChange) {
     } else if (lig === 'textos') {
       const d = { n: '', tec: '', forma: '', nivel: '' }, info = h('p', { class: 'fh lib-pts' });
       const upd = () => { info.textContent = ptsTexto(d.nivel) + ' Puntos de Construcción (1 por cada 5 niveles)'; };
-      [field('Efecto', inp(d.n, v => { d.n = v; }, { placeholder: 'Nombre del hechizo' })),
-        h('div', { class: 'fld-row tri' }, [field('Técnica', sel([['', '—']].concat(ARTS_T), '', v => { d.tec = v; })), field('Forma', sel([['', '—']].concat(ARTS_F), '', v => { d.forma = v; })),
-          field('Nivel', inp(d.nivel, v => { d.nivel = v; upd(); }, { type: 'number', min: '1', inputmode: 'numeric' }))]), info].forEach(e => nuevo.appendChild(e));
+      const nIn = inp(d.n, v => { d.n = v; }, { placeholder: 'Nombre del hechizo' }), tecS = sel([['', '—']].concat(ARTS_T), '', v => { d.tec = v; }), forS = sel([['', '—']].concat(ARTS_F), '', v => { d.forma = v; });
+      const nivI = inp(d.nivel, v => { d.nivel = v; upd(); }, { type: 'number', min: '1', inputmode: 'numeric' });
+      [field('Efecto', nIn, null, 'req'),
+        h('div', { class: 'fld-row tri' }, [field('Técnica', tecS, null, 'req'), field('Forma', forS, null, 'req'),
+          field('Nivel', nivI, null, 'req')]), info].forEach(e => nuevo.appendChild(e));
       upd();
       guardar.addEventListener('click', async () => {
         const n = String(d.n || '').trim(), nivel = parseInt(d.nivel, 10);
-        if (!n) { toast('Escribe el efecto (el nombre del hechizo).'); return; }
-        if (!artOf(d.tec) || !artOf(d.forma)) { toast('Elige la Técnica y la Forma.'); return; }
-        if (!(nivel > 0)) { toast('Indica el nivel del hechizo.'); return; }
+        if (!n) { falta(nIn, 'Escribe el efecto (el nombre del hechizo).'); return; }
+        if (!artOf(d.tec) || !artOf(d.forma)) { falta(!artOf(d.tec) ? tecS : forS, 'Elige la Técnica y la Forma.'); return; }
+        if (!(nivel > 0)) { falta(nivI, 'Indica el nivel del hechizo.'); return; }
         const out = { n: n, tec: artOf(d.tec), forma: artOf(d.forma), nivel: nivel, alc: '', dur: '', obj: '', idioma: 'Latín', autor: '', prop: 'Alianza', nota: 'Puntos de Construcción de la alianza' };
         const ref = S.db.collection('textos').doc();
         guardar.disabled = true;
@@ -201,13 +208,14 @@ function pcEditor(f, onChange) {
     } else {
       const d = { n: '', nivel: '', nota: '' }, info = h('p', { class: 'fh lib-pts' });
       const upd = () => { info.textContent = ptsObjeto(d.nivel) + ' Puntos de Construcción (2 por cada 5 niveles de efectos)'; };
-      [field('Objeto', inp(d.n, v => { d.n = v; }, { placeholder: 'Anillo de…, bastón de…' })), field('Nivel de los efectos', inp(d.nivel, v => { d.nivel = v; upd(); }, { type: 'number', min: '1', inputmode: 'numeric' })),
+      const oIn = inp(d.n, v => { d.n = v; }, { placeholder: 'Anillo de…, bastón de…' }), oNiv = inp(d.nivel, v => { d.nivel = v; upd(); }, { type: 'number', min: '1', inputmode: 'numeric' });
+      [field('Objeto', oIn, null, 'req'), field('Nivel de los efectos', oNiv, null, 'req'),
         field('Nota', inp(d.nota, v => { d.nota = v; }, { placeholder: 'Qué hace' })), info].forEach(e => nuevo.appendChild(e));
       upd();
       guardar.addEventListener('click', async () => {
         const n = String(d.n || '').trim(), nivel = parseInt(d.nivel, 10);
-        if (!n) { toast('Escribe qué objeto es.'); return; }
-        if (!(nivel > 0)) { toast('Indica el nivel de los efectos.'); return; }
+        if (!n) { falta(oIn, 'Escribe qué objeto es.'); return; }
+        if (!(nivel > 0)) { falta(oNiv, 'Indica el nivel de los efectos.'); return; }
         const out = { n: n, tipo: 'Objeto mágico', cant: 1, donde: 'En la armería', nota: String(d.nota || '').trim(), nivel: nivel };
         const ref = S.db.collection('armeria').doc();
         guardar.disabled = true;

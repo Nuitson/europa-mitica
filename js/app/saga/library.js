@@ -9,7 +9,7 @@ import { campoImagen, dibujoArte, guardaImagen } from './imagenlibro.js';
 import { ABBR, ARTS_F, ARTS_T, artOf, DOCS, h, R } from '../base.js';
 import { S, tkey } from './state.js';
 import { canWrite, numv, sname, skey } from './rules.js';
-import { confirmButton, datalist, dbWrite, field, inp, localDel, localPut, openModal, pjsSorted, sel, stamp, toast } from './core.js';
+import { confirmButton, datalist, dbWrite, falta, field, inp, localDel, localPut, openModal, pjsSorted, sel, stamp, toast } from './core.js';
 import { hechCat } from '../info.js';
 import { textosAliados } from './bibaliada.js';
 import { ERRORES_TXT } from './bibliotecalibro.js';
@@ -184,8 +184,8 @@ function openTextEditor(id) {
     if (e.rit) d.ritual = true;
   });
   const body = [
-    field('Efecto', nameI),
-    h('div', { class: 'fld-row tri' }, [field('Técnica', tecS), field('Forma', forS), field('Nivel', nivI)]),
+    field('Efecto', nameI, null, 'req'),
+    h('div', { class: 'fld-row tri' }, [field('Técnica', tecS, null, 'req'), field('Forma', forS, null, 'req'), field('Nivel', nivI, null, 'req')]),
     h('div', { class: 'fld-row tri' }, [field('Alcance', alcI), field('Duración', durI), field('Objetivo', objI)]),
     h('div', { class: 'fld-row' }, [field('Idioma', inp(d.idioma, v => { d.idioma = v; }, { list: dlI, autocomplete: 'off' }), 'Latín u otro idioma; el nombre de un mago si son sus notas cifradas.'),
       field('Autor o escriba', inp(d.autor, v => { d.autor = v; }, { list: dlA, autocomplete: 'off' }))]),
@@ -199,9 +199,9 @@ function openTextEditor(id) {
   const close = openModal(ex ? 'Texto de laboratorio' : 'Nuevo texto de laboratorio', body, actions);
   save.addEventListener('click', async () => {
     const n = String(d.n || '').trim(), nivel = parseInt(d.nivel, 10);
-    if (!n) { toast('Escribe el efecto (el nombre del hechizo).'); return; }
-    if (!artOf(d.tec) || !artOf(d.forma)) { toast('Elige la Técnica y la Forma.'); return; }
-    if (!(nivel > 0)) { toast('Indica el nivel del hechizo.'); return; }
+    if (!n) { falta(nameI, 'Escribe el efecto (el nombre del hechizo).'); return; }
+    if (!artOf(d.tec) || !artOf(d.forma)) { falta(!artOf(d.tec) ? tecS : forS, 'Elige la Técnica y la Forma.'); return; }
+    if (!(nivel > 0)) { falta(nivI, 'Indica el nivel del hechizo.'); return; }
     save.disabled = true;
     if (!(await guardaImagen(d))) { save.disabled = false; return; }
     const out = { n: n, tec: artOf(d.tec), forma: artOf(d.forma), nivel: nivel, alc: String(d.alc || '').trim(), dur: String(d.dur || '').trim(), obj: String(d.obj || '').trim(),

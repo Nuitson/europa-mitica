@@ -41,7 +41,7 @@ export function reinoD(ctx) {
     const coro = D.coroDe(cr.coro);
     return h('div', null, [
       nota('Solo ángeles: el libro no da reglas para crear otros seres divinos (como Lupersus, una criatura de Dios que no es un ángel); para ellos, la ficha normal o una plantilla del Bestiario. Estas reglas son para el narrador: los ángeles no están pensados como personajes de jugador.'),
-      field('Nombre', texto(() => cr.nombre, v => { cr.nombre = v; }, 'Asuryal, el heraldo de la liberación…')),
+      field('Nombre', texto(() => cr.nombre, v => { cr.nombre = v; }, 'Asuryal, el heraldo de la liberación…'), null, 'req'),
       field('En una frase', texto(() => cr.concepto, v => { cr.concepto = v; }, 'Qué le ha encomendado Dios y cómo se muestra')),
       bloque('Coro', [lista(D.COROS_D.map(c => [c.k, c.n + ' (Poder Divino desde ' + c.min + ')']), () => cr.coro, v => { cr.coro = v; }, 'Coro', true), ...parrafos(coro.t),
         nota('De todo el coro: Rasgos ' + coro.rasgos.map(r => r[0] + ' ' + sgn(r[1])).join(', ') + '; poderes: ' + poderesDe(coro.pod) + '.'),

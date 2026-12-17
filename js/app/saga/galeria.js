@@ -16,7 +16,7 @@
 import { h, load, store } from '../base.js';
 import { lightbox, zoomImg } from '../blocks.js';
 import { KEYP, S } from './state.js';
-import { confirmButton, dbWrite, field, inp, pjsSorted, shrinkImage, toast } from './core.js';
+import { confirmButton, dbWrite, falta, field, inp, pjsSorted, shrinkImage, toast } from './core.js';
 import { canWrite } from './rules.js';
 import { writeEstado } from './seasons.js';
 import { notasDe, openNotas, viewPartida } from './partidas.js';
@@ -189,7 +189,7 @@ function viewGaleria(content, sub) {
   const pjSel = h('select', { 'aria-label': 'Personaje de la saga' }, [h('option', { value: '', text: 'Personaje de la saga…' })].concat(pjs.map(p => h('option', { value: p._id || p.id, text: p.nombre }))));
   const addPj = h('button', { type: 'button', class: 'btn ghost', onclick: async () => {
     const id = pjSel.value, pj = S.pj[id];
-    if (!pj) { pjSel.focus(); return; }
+    if (!pj) { falta(pjSel, 'Elige primero el personaje que quieres añadir.'); return; }
     g.items.push({ id: nuevoId(), n: pj.nombre, pj: id, ver: true, fotos: [] });
     await guarda(g, pj.nombre + ' en la galería');
   } }, 'Añadir');
@@ -198,7 +198,7 @@ function viewGaleria(content, sub) {
   const fotosIn = h('input', { type: 'file', accept: 'image/*', multiple: true, 'aria-label': 'Fotos' });
   const addNuevo = h('button', { type: 'button', class: 'btn', onclick: async () => {
     const n = nIn.value.trim();
-    if (!n) { nIn.focus(); toast('Ponle un nombre.'); return; }
+    if (!n) { falta(nIn, 'Ponle un nombre.'); return; }
     addNuevo.disabled = true;
     const x = { id: nuevoId(), n: n, sub: subIn.value.trim(), ver: true, fotos: [] };
     await subirFotos([...(fotosIn.files || [])], x);

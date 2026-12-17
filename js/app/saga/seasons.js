@@ -5,7 +5,7 @@ import { efectosDe, estudioTxt } from './virtudesjuego.js';
 import { ESTUDIO_TXT, OPUS_TXT, SIGNIFICATOS_TXT } from './bibliotecalibro.js';
 import { page } from '../views.js';
 import { ABIL_CATS, ABIL_STD, ACT_OCULTOS, ACT_TIPOS, S, SEASONS, tkey } from './state.js';
-import { allSeen, confirmButton, datalist, dbWrite, field, inp, localDel, localPut, monogram, openModal, pjLink, pjsSorted, repChips, sagaChanged, sagaCrumbs, seasonPicker, sel, stamp, statusNote, sumRep, toast } from './core.js';
+import { allSeen, confirmButton, datalist, dbWrite, falta, field, inp, localDel, localPut, monogram, openModal, pjLink, pjsSorted, repChips, sagaChanged, sagaCrumbs, seasonPicker, sel, stamp, statusNote, sumRep, toast } from './core.js';
 import { accesoBox, libroAliado, librosAliados } from './bibaliada.js';
 import { abCost, abLvl, artCost, artLvl, calc, canWrite, clone, curSeason, entriesOf, numv, sagaAura, skey, sname, snext, sprev, tiempoTxt, traitLevel, calendarioAlianza, guessCat } from './rules.js';
 import { applyLocal, LAB_KIND, labOps, labPanel } from './labwork.js';
@@ -175,11 +175,12 @@ async function advanceSeason(a, e) { const [na, ne] = snext(a, e); if (await wri
 function editAura() {
   const d = { aura: sagaAura() };
   const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
-  const close = openModal('Aura de la alianza', [field('Nivel del aura', inp(d.aura, v => { d.aura = v; }, { type: 'number', step: '1', inputmode: 'numeric' }), 'Se usa por defecto en los totales de lanzamiento y laboratorio de las fichas.')],
+  const auIn = inp(d.aura, v => { d.aura = v; }, { type: 'number', step: '1', inputmode: 'numeric' });
+  const close = openModal('Aura de la alianza', [field('Nivel del aura', auIn, 'Se usa por defecto en los totales de lanzamiento y laboratorio de las fichas.', 'req')],
     [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
   save.addEventListener('click', async () => {
     const n = toNum(d.aura);
-    if (!isFinite(n)) { toast('Indica el nivel del aura.'); return; }
+    if (!isFinite(n)) { falta(auIn, 'Indica el nivel del aura.'); return; }
     save.disabled = true;
     const ok = await writeEstado({ aura: n }, 'Aura: ' + n);
     save.disabled = false;
@@ -590,7 +591,7 @@ function openXpEditor(pjId, anio, est, pre) {
     for (const r of d.reparto) {
       const name = String(r.r || '').trim();
       if (!name) continue;
-      if (r._in === '' || r._in == null || !isFinite(Number(r._in))) { toast('Faltan los PX de «' + name + '».'); return; }
+      if (r._in === '' || r._in == null || !isFinite(Number(r._in))) { const fila = rows.querySelectorAll('.rep-row')[d.reparto.indexOf(r)]; falta(fila && fila.querySelector('input[aria-label="PX"]'), 'Faltan los PX de «' + name + '».'); return; }
       const px = effPx(Object.assign({}, r, { r: name }));
       if (!px) continue;
       const art = artOf(name);
@@ -624,7 +625,7 @@ function openXpEditor(pjId, anio, est, pre) {
     if (ac.error) { toast(ac.error); return; }
     Object.assign(out, ac.out);
     if (existing && existing.creado) out.creado = existing.creado;
-    if (!out.anio) { toast('Indica el año.'); return; }
+    if (!out.anio) { falta(cuando_.querySelector('input'), 'Indica el año.'); return; }
     const id = pjId + '--' + out.anio + '-' + out.est;
     if (id !== origId && S.av[id]) { toast(pj.nombre + ' ya tiene un reparto en ' + sname(out.anio, out.est) + '.'); return; }
     const lw = lab.collect(id, out.anio, out.est);
@@ -691,7 +692,7 @@ function openVisEditor(id, anio, est) {
   save.addEventListener('click', async () => {
     const v = {};
     ARTS.forEach(a => { const n = numv(d.v[a]); if (n) v[a] = n; });
-    if (!Object.keys(v).length) { toast('Indica los peones de al menos un Arte.'); return; }
+    if (!Object.keys(v).length) { falta(grid, 'Indica los peones de al menos un Arte.'); return; }
     const out = stamp({ anio: Number(d.anio), est: Number(d.est), tipo: String(d.tipo || '').trim() || 'Movimiento', nota: String(d.nota || '').trim(), v: v }, !ex);
     if (VIS_NOM[d.reino]) out.reino = d.reino;
     if (ex && ex.creado) out.creado = ex.creado;
@@ -708,10 +709,11 @@ function openVisPlata(anio, est) {
   const d = { anio: anio, est: est, que: 'venta', arte: ARTS[0], peones: '', precio: 10, con: '' };
   const tot = h('p', { class: 'note' });
   const upd = () => { const n = Math.max(0, numv(d.peones)), lb = Math.round(n * numv(d.precio) * 100) / 100; tot.textContent = (d.que === 'venta' ? 'Salen ' : 'Entran ') + n + (n === 1 ? ' peón' : ' peones') + ' de ' + d.arte + ' y ' + (d.que === 'venta' ? 'entran ' : 'salen ') + lb + (lb === 1 ? ' libra' : ' libras') + ' de plata.'; };
+  const peIn = inp(d.peones, v => { d.peones = v; upd(); }, { type: 'number', min: '1', step: '1', inputmode: 'numeric' });
   const body = [seasonPicker(d),
     h('div', { class: 'fld-row tri' }, [field('Es una', sel([['venta', 'Venta de vis'], ['compra', 'Compra de vis']], d.que, v => { d.que = v; upd(); })),
       field('Arte', sel(ARTS.map(a => [a, a]), d.arte, v => { d.arte = v; upd(); })),
-      field('Peones', inp(d.peones, v => { d.peones = v; upd(); }, { type: 'number', min: '1', step: '1', inputmode: 'numeric' }))]),
+      field('Peones', peIn, null, 'req')]),
     h('div', { class: 'fld-row tri' }, [field('Libras por peón', inp(d.precio, v => { d.precio = v; upd(); }, { type: 'number', min: '0', step: 'any', inputmode: 'decimal' }), 'Unas 10 es la regla general; de un par a cien o más'),
       field('Con quién', inp(d.con, v => { d.con = v; }, { placeholder: 'Un Mercere, la alianza vecina…' }), null, 'w2')]),
     tot, h('details', {}, [h('summary', { text: 'El precio de la Vis («Alianzas», pág. 93)' })].concat(VIS_TXT.map(t => h('p', { class: 'fh', text: t }))))];
@@ -720,7 +722,7 @@ function openVisPlata(anio, est) {
   const close = openModal('Vender o comprar vis por plata', body, [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
   save.addEventListener('click', async () => {
     const n = Math.round(numv(d.peones)), lb = Math.round(n * numv(d.precio) * 100) / 100;
-    if (!(n > 0)) { toast('Indica cuántos peones.'); return; }
+    if (!(n > 0)) { falta(peIn, 'Indica cuántos peones.'); return; }
     const venta = d.que === 'venta', con = String(d.con || '').trim();
     const txt = (venta ? 'Venta' : 'Compra') + ' de ' + n + (n === 1 ? ' peón' : ' peones') + ' de vis de ' + d.arte + (con ? (venta ? ' a ' : ' de ') + con : '');
     const vis = stamp({ anio: Number(d.anio), est: Number(d.est), tipo: venta ? 'Venta por plata' : 'Compra por plata', nota: txt + ', por ' + lb + ' libras', v: { [d.arte]: venta ? -n : n } }, true);
@@ -748,16 +750,17 @@ function openTesEditor(id, anio, est, pre) {
   const d = ex ? clone(ex) : Object.assign({ anio: anio, est: est, concepto: '', libras: '' }, pre || {});
   const body = [seasonPicker(d), field('Movimiento', inp(d.concepto, v => { d.concepto = v; }, { placeholder: 'Balance de la estación, compra de libros…' }))];
   const compleja = contabilidad() === 'compleja';
+  let lbIn = null;   // where the amount is written (the pounds), to point at it when it is missing
   if (compleja) {
     // to the shilling and the penny, as income or expense, with its category
     const v = aLsd(d.libras || 0);
     d._signo = ex ? (v.neg ? '-' : '+') : '-'; d._l = v.l || ''; d._s = v.s || ''; d._d = v.d || '';
     body.push(h('div', { class: 'fld-row tes-lsd' }, [field('Es un', sel([['+', 'Ingreso'], ['-', 'Gasto']], d._signo, x => { d._signo = x; })),
-      field('Libras', inp(d._l, x => { d._l = x; }, { type: 'number', min: '0', inputmode: 'numeric' })),
+      field('Libras', lbIn = inp(d._l, x => { d._l = x; }, { type: 'number', min: '0', inputmode: 'numeric' })),
       field('Chelines', inp(d._s, x => { d._s = x; }, { type: 'number', min: '0', max: '19', inputmode: 'numeric' })),
       field('Peniques', inp(d._d, x => { d._d = x; }, { type: 'number', min: '0', max: '11', inputmode: 'numeric' }))]));
     body.push(field('Categoría', inp(d.cat || '', x => { d.cat = x; }, { list: datalist('dl-tes-cat', TES_CATS), autocomplete: 'off', placeholder: 'Provisiones, Libros…' }), '1 libra = 20 chelines = 240 peniques.'));
-  } else body.push(field('Libras de plata', inp(d.libras, v => { d.libras = v; }, { type: 'number', step: '0.01', inputmode: 'decimal' }), 'En negativo si es un gasto.'));
+  } else body.push(field('Libras de plata', lbIn = inp(d.libras, v => { d.libras = v; }, { type: 'number', step: '0.01', inputmode: 'decimal' }), 'En negativo si es un gasto.', 'req'));
   body.push(h('label', { class: 'chk', title: PLATA_TXT }, [h('input', { type: 'checkbox', checked: d.plata ? true : null, onchange: ev => { d.plata = ev.target.checked; } }), h('span', { text: 'Es plata creada con magia (los Tribunales la limitan a 2 libras por magus al año)' })]));
   const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
   const actions = [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')];
@@ -765,7 +768,7 @@ function openTesEditor(id, anio, est, pre) {
   const close = openModal(ex ? 'Movimiento de tesorería' : 'Nuevo movimiento de tesorería', body, actions);
   save.addEventListener('click', async () => {
     const lb = compleja ? (d._signo === '+' ? 1 : -1) * Math.round((numv(d._l) + numv(d._s) / 20 + numv(d._d) / 240) * 1e6) / 1e6 : toNum(d.libras);
-    if (!isFinite(lb) || !lb) { toast('Indica ' + (compleja ? 'cuánto es' : 'las libras') + ' del movimiento.'); return; }
+    if (!isFinite(lb) || !lb) { falta(lbIn, 'Indica ' + (compleja ? 'cuánto es' : 'las libras') + ' del movimiento.'); return; }
     const out = stamp({ anio: Number(d.anio), est: Number(d.est), concepto: String(d.concepto || '').trim() || 'Movimiento', libras: lb }, !ex);
     const cat = String(compleja ? d.cat || '' : (ex && ex.cat) || '').trim();
     if (cat) out.cat = cat;

@@ -12,7 +12,7 @@ import { campoImagen, dibujoArte, guardaImagen } from './imagenlibro.js';
 import { ARTS_F, ARTS_T, artOf, DOCS, h, IMG, R, scrollHint } from '../base.js';
 import { page } from '../views.js';
 import { S } from './state.js';
-import { confirmButton, datalist, dbWrite, field, inp, localDel, localPut, openModal, sagaCrumbs, sagaChanged, sel, shrinkImage, stamp, statusNote, toast } from './core.js';
+import { confirmButton, datalist, dbWrite, falta, field, inp, localDel, localPut, openModal, sagaCrumbs, sagaChanged, sel, shrinkImage, stamp, statusNote, toast } from './core.js';
 import { canWrite, numv } from './rules.js';
 import { writeEstado } from './seasons.js';
 import { CONOCIMIENTO_TXT } from './bibliotecalibro.js';
@@ -199,8 +199,8 @@ function tablaEnc(content) {
 function openEncEditor(id) {
   const ex = id ? S.tx[id] : null;
   const d = Object.assign({ n: '', tipo: 'Encantamiento Menor', tec: '', forma: '', base: '', alc: '', dur: '', obj: '', extra: '', usos: '', nivel: '', autor: '', prop: 'Alianza', nota: '' }, ex || {});
-  const f = (k, l, o) => field(l, inp(d[k] == null ? '' : String(d[k]), v => { d[k] = v; }, o || {}));
-  const body = [f('n', 'Efecto', { placeholder: 'El nombre del objeto o del efecto' }),
+  const f = (k, l, o, cls) => field(l, inp(d[k] == null ? '' : String(d[k]), v => { d[k] = v; }, o || {}), null, cls);
+  const body = [f('n', 'Efecto', { placeholder: 'El nombre del objeto o del efecto' }, 'req'),
     h('div', { class: 'fld-row tri' }, [f('tipo', 'Tipo', { list: datalist('dl-enc-tipo', ENC_TIPOS), autocomplete: 'off' }),
       field('Técnica', sel([['', '—']].concat(ARTS_T), d.tec, v => { d.tec = v; })), field('Forma', sel([['', '—']].concat(ARTS_F), d.forma, v => { d.forma = v; }))]),
     h('div', { class: 'fld-row tri' }, [f('base', 'Base', { type: 'number', inputmode: 'numeric' }), f('nivel', 'Nivel', { type: 'number', inputmode: 'numeric' }), f('usos', 'Usos al día', { placeholder: '1, 24, Ilimitado…' })]),
@@ -214,7 +214,7 @@ function openEncEditor(id) {
   const close = openModal(ex ? 'Encantamiento' : 'Nuevo encantamiento', body, actions);
   save.addEventListener('click', async () => {
     const n = String(d.n || '').trim();
-    if (!n) { toast('Escribe el efecto.'); return; }
+    if (!n) { falta(body[0], 'Escribe el efecto.'); return; }
     save.disabled = true;
     if (!(await guardaImagen(d))) { save.disabled = false; return; }
     const out = { clase: 'enc', n: n };

@@ -10,7 +10,8 @@
    - Biblioteca: summae, tractatus, libros mundanos y textos de laboratorio; el máster puede quitar uno (y su fila de puntos). */
 import { ABBR, artOf, h } from '../base.js';
 import { S } from './state.js';
-import { confirmButton, dbWrite, field, localPut, openModal, sel, stamp, toast } from './core.js';
+import { confirmButton, dbWrite, falta, field, inp, localPut, openModal, sel, stamp, toast } from './core.js';
+import { esPlan } from './alianzaviabilidad.js';
 import { canWrite, curSeason } from './rules.js';
 import { libroLabel, libroPts } from './libros.js';
 import { cargarNombres } from './librosnombres.js';
@@ -60,18 +61,27 @@ async function generar(c, nivel) {
   const rec = { nivel: nivel, poder: paq.poder, anio: Number(curSeason()[0]) || '', pc: pc, libros: libros, textos: textos };
   return guardaRec(c, rec, 'Recursos de ' + c.n + ': ' + libros.length + ' libros y ' + textos.length + ' textos de laboratorio');
 }
-function openGenerar(c) {
+/* a new covenant with resources: their rows of Build Points as the book gives them, and no books yet (the library is made apart, with
+   «Generar la biblioteca al azar…», when the master wants it) */
+async function ponFilas(c, nivel) {
+  const paq = PAQUETES[nivel];
+  if (!paq) return false;
+  const rec = { nivel: nivel, poder: paq.poder, anio: Number(curSeason()[0]) || '', pc: paq.pc.map(r => r.slice(0, 3)), libros: [], textos: [] };
+  return guardaRec(c, rec, 'Recursos de ' + c.n + ': ' + paq.n.toLowerCase() + ', sin biblioteca todavía');
+}
+const conLibros = rec => !!(rec && ((rec.libros || []).length || (rec.textos || []).length));
+function openGenerar(c, hecho) {   // hecho(): what to redraw once they are made
   const o = { nivel: (recDe(c) || {}).nivel || 'media' };
   const body = [h('p', { class: 'fh', text: 'Los recursos de partida del libro básico para una alianza débil, media o poderosa. Los libros (summae y tractatus de Artes y Habilidades) y los textos de laboratorio salen al azar, con títulos y autores de la base de datos de libros (solo obras ya escritas en el año de la saga). Se guardan en esta alianza; la biblioteca de la vuestra no cambia.' }),
     field('Recursos', sel(Object.entries(PAQUETES).map(([k, p]) => [k, p.n]), o.nivel, v => { o.nivel = v; }))];
-  if (recDe(c)) body.push(h('p', { class: 'note warn', text: 'Ya tiene recursos: se cambian por los nuevos.' }));
+  if (conLibros(recDe(c))) body.push(h('p', { class: 'note warn', text: 'Ya tiene biblioteca: se cambia por la nueva (y sus filas de Puntos de Construcción).' }));
   const go = h('button', { type: 'button', class: 'btn' }, 'Generar');
   const close = openModal('Generar los recursos de ' + c.n, body, [go, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
   go.addEventListener('click', async () => {
     go.disabled = true;
     const ok = await generar(c, o.nivel);
     go.disabled = false;
-    if (ok) close();
+    if (ok) { close(); if (hecho) hecho(); }
   });
 }
 // a book or a text out of the library, with its row of Build Points
@@ -84,7 +94,7 @@ async function quitar(c, que, k) {
 
 const tabla = (cols, filas) => h('div', { class: 'tw' }, h('table', { class: 'mini' }, [h('thead', null, h('tr', null, cols.map(t => h('th', { scope: 'col', text: t })))), h('tbody', null, filas)]));
 function botonGenerar(c, rec) {
-  return esMaster() ? h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn' + (rec ? ' ghost' : ''), onclick: () => openGenerar(c) }, rec ? 'Generar otra vez…' : 'Generar los recursos…')) : null;
+  return esMaster() ? h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn' + (conLibros(rec) ? ' ghost' : ''), onclick: () => openGenerar(c) }, conLibros(rec) ? 'Generar otra vez…' : rec ? 'Generar la biblioteca al azar…' : 'Generar los recursos…')) : null;
 }
 const sinRec = () => h('p', { class: 'note', text: esMaster() ? 'Todavía no tiene recursos: genéralos con el botón (libros, textos de laboratorio, vis y objetos encantados, con los Puntos de Construcción del libro básico).' : 'Todavía no tiene recursos: los genera el máster.' });
 
@@ -122,6 +132,24 @@ function viewBiblioteca(content, c) {
   if (!L.length && !T.length) content.appendChild(h('p', { class: 'note', text: 'La biblioteca está vacía.' }));
 }
 
+/* a row of the template («Fuentes de vis: 4 peones al año») made real: the master writes what it is, and it counts as distributed */
+function openConcretar(c, i) {
+  const rec = recDe(c), r = rec && rec.pc[i];
+  if (!r) return;
+  const o = { t: r[1] };
+  const tIn = inp(o.t, v => { o.t = v; }, { placeholder: 'Fuente de vis del lago helado: 4 peones de Aquam al año…', maxlength: '200' });
+  const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
+  const close = openModal('Concretar: ' + r[0], [h('p', { class: 'fh', text: 'Esta fila es la de la plantilla de recursos (' + r[2] + ' puntos): escribe qué es en esta alianza. Mientras no se concreta, el contador la cuenta como «sin concretar».' }),
+    field('Qué es', tIn, null, 'req')], [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
+  save.addEventListener('click', async () => {
+    const t = String(o.t || '').trim();
+    if (!t || t === String(r[1]).trim()) { falta(tIn, 'Escribe qué es en esta alianza (distinto del texto de la plantilla).'); return; }
+    const pc = rec.pc.map((x, k) => (k === i ? [x[0], t, x[2]].concat(x.slice(3)) : x));
+    save.disabled = true;
+    if (await guardaRec(c, Object.assign({}, rec, { pc: pc }), 'Fila concretada')) close(); else save.disabled = false;
+  });
+}
+
 function viewPuntos(content, c) {
   const rec = recDe(c);
   const top = botonGenerar(c, rec);
@@ -137,7 +165,11 @@ function viewPuntos(content, c) {
   cats.forEach(cat => {
     const F = pc.filter(r => r[0] === cat), sub = F.reduce((s, r) => s + (Number(r[2]) || 0), 0);
     content.appendChild(h('h3', { class: 'bal-sh', text: cat + ' · ' + sub + ' puntos' }));
-    content.appendChild(tabla(['Concepto', 'Puntos'], F.map(r => h('tr', null, [h('td', { text: r[1] }), h('td', { class: 'num', text: String(r[2]) })]))));
+    const hay = new Set((rec.libros || []).concat(rec.textos || []).map(x => x.k));
+    content.appendChild(tabla(['Concepto', 'Puntos'], F.map(r => h('tr', null, [h('td', null, [document.createTextNode(r[1] + ' '),
+      esPlan(r, hay.has(r[3])) ? h('small', { class: 'fh', text: '· sin concretar ' }) : null,
+      esPlan(r, hay.has(r[3])) && esMaster() && !['Biblioteca', 'Textos de laboratorio'].includes(r[0]) ? h('button', { type: 'button', class: 'lnk', onclick: () => openConcretar(c, pc.indexOf(r)) }, 'Concretar…') : null]),
+      h('td', { class: 'num', text: String(r[2]) })]))));
   });
 }
 
@@ -147,4 +179,4 @@ function viewRecursos(content, k, c) {
   else viewPuntos(content, c);
 }
 
-export { generar as generarRecursos, PESTANAS as PESTANAS_RECURSOS, viewRecursos };
+export { guardaRec, generar as generarRecursos, openGenerar as openGenerarRecursos, ponFilas, PESTANAS as PESTANAS_RECURSOS, viewRecursos };

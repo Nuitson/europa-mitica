@@ -5,7 +5,7 @@
    Solo se puede hacer cuando todos los personajes activos han pasado el invierno de ese año. */
 import { ARTS, h } from '../base.js';
 import { S } from './state.js';
-import { field, inp, openModal, pjsSorted, sel, toast } from './core.js';
+import { falta, field, inp, openModal, pjsSorted, sel, toast } from './core.js';
 import { numv } from './rules.js';
 
 const d10 = () => { const b = new Uint32Array(1); crypto.getRandomValues(b); return b[0] % 10; };
@@ -84,9 +84,10 @@ function openCalculoAura(f, guarda, sagaAura) {
   const caja = h('div', { class: 'au-calc' });
   const aviso = h('div', { class: 'au-gate' });
   let rolls = null;   // {rows:[{dado, total, txt}], act, lat, pifia}
+  const anioIn = inp(d.a, v => { d.a = v; vis = visDelAnio(d.a); d.gasto = vis.gasto; d.extrae = vis.extrae; rolls = null; draw(); }, { type: 'number', inputmode: 'numeric' });
   const body = [
     h('p', { class: 'fh', text: 'Se hace una vez al año, cuando todos los personajes activos han pasado el invierno de ese año. Entre −3 y +3 el aura no cambia; fuera de ahí, la web tira en la tabla del libro («Reinos de Poder: Magia») y el máster puede repetir la tirada o corregir el resultado.' }),
-    h('div', { class: 'fld-row tri' }, [field('Año', inp(d.a, v => { d.a = v; vis = visDelAnio(d.a); d.gasto = vis.gasto; d.extrae = vis.extrae; rolls = null; draw(); }, { type: 'number', inputmode: 'numeric' })),
+    h('div', { class: 'fld-row tri' }, [field('Año', anioIn, null, 'req'),
       field('Nivel base', inp(d.base, v => { d.base = v; rolls = null; draw(); }, { type: 'number', inputmode: 'numeric' }), 'El del aura sin alteraciones.'),
       field('Nivel actual', inp(d.act, v => { d.act = v; rolls = null; draw(); }, { type: 'number', inputmode: 'numeric' }), 'El de ahora.')]),
     h('div', { class: 'fld-row' }, [field('Alianza típica de', sel(ETAPAS, d.etapa, v => { d.etapa = v; rolls = null; draw(); }), 'Actividad mágica del año (laboratorio y hechizos no Rituales).'),
@@ -140,7 +141,7 @@ function openCalculoAura(f, guarda, sagaAura) {
   draw();
   save.addEventListener('click', async () => {
     const anio = Math.round(numv(d.a));
-    if (!anio) { toast('Indica el año.'); return; }
+    if (!anio) { falta(anioIn, 'Indica el año.'); return; }
     if (faltan(anio).length) { toast('Faltan personajes por pasar el invierno de ' + anio + '.'); return; }
     if (f.aura.hist.some(x => numv(x.a) === anio) && !confirm('Ya hay una fila del año ' + anio + ' en la historia del aura. ¿Sustituirla?')) return;
     const m = modificador(d), estable = Math.abs(m.mod) <= 3;

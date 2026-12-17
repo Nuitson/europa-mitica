@@ -8,12 +8,12 @@ import { ARTS, h, LIBROS, norm, R, scrollHint } from '../base.js';
 import { page } from '../views.js';
 import { coordsDe, coordsTxt } from '../astro.js';
 import { S, SEASONS } from './state.js';
-import { confirmButton, datalist, dbWrite, field, inp, localPut, openModal, sagaChanged, sagaCrumbs, sel, stamp, statusNote, toast } from './core.js';
+import { confirmButton, datalist, dbWrite, falta, field, inp, localPut, openModal, sagaChanged, sagaCrumbs, sel, stamp, statusNote, toast } from './core.js';
 import { calendarioAlianza, canWrite, curSeason, ID_TIEMPO, numv, reservaVis, sname, TXT_CALENDARIO, tiempoAlianza, visAnual } from './rules.js';
 import { writeEstado } from './seasons.js';
 import { fichaArchivo, sagaCov, sagaTrib, TRIBUNALES, tribName, tribTitle } from './covenant.js';
 import { auraCtx as sagaAura, ctxId, docAjena, esAjena, usaAjena } from './alianzactx.js';
-import { calcFin, calcHab, generar, hojasDe, movimientos, nivelVida, hojasDesdeArchivo, limpiaHojas, normalizaHojas, viewHoja } from './alianzahojas.js';
+import { basico, calcFin, calcHab, generar, hojasDe, movimientos, nivelVida, hojasDesdeArchivo, limpiaHojas, normalizaHojas, viewHoja } from './alianzahojas.js';
 import { detalleSituacion } from '../situacion.js';
 import { FONDOS, fondoDe, pcCapacidad, pcEditor, pcFila, pcFondos, pcProblemas, pcTotal } from './pcedit.js';
 import { hbActive, hbPregen, hbPregenData } from './homebrew.js';
@@ -66,7 +66,11 @@ const PUNTO_PARTIDA = [
   'Es difícil asaltarla, pero no aguantaría un asalto militar a gran escala sin magia.',
   'El modificador por defecto a las Condiciones de Vida de la alianza es 0.'
 ];
-const puntoPartida = () => h('details', { class: 'vdr' }, [h('summary', { text: 'Punto de partida de una alianza (libro básico)' }), h('ul', null, PUNTO_PARTIDA.map(t => h('li', { text: t })))]);
+// (each line of the book with a short title of what it is about)
+const PUNTO_PARTIDA_T = ['Edificio y aura', 'Recursos', 'Habitantes', 'Defensa', 'Condiciones de vida'];
+const puntoPartida = siempre => h('details', { class: 'vdr pp-box' }, [h('summary', { text: siempre ? 'Punto de partida de cualquier alianza (libro básico): se pone siempre, con o sin plantilla' : 'Cómo empieza cualquier alianza (libro básico)' }),
+  h('p', { class: 'fh', text: 'Lo que tiene antes de repartir los Puntos de Construcción y elegir las Ventajas y Trabas:' }),
+  h('ul', { class: 'pp-l' }, PUNTO_PARTIDA.map((t, i) => h('li', null, [h('b', { text: PUNTO_PARTIDA_T[i] || '' }), h('span', { text: t })])))]);
 const PAQUETES = {
   debil: { n: 'Débil (200 puntos)', poder: 'Bajo', pc: [summaA(1, 15, 12), summaA(1, 12, 12), summaA(1, 6, 21), summaH(1, 4, 10), tract(1, 11), tract(2, 10), tract(1, 9),
     ['Textos de laboratorio', '200 niveles de hechizos (ninguno por encima de 25)', '40'], ['Vis', 'Fuentes de vis: 4 peones al año', '20']] },
@@ -336,7 +340,9 @@ function datosAjena(d, can) {
   const est = (ESTADOS_AL.find(x => x[0] === (d.estadoAl || 'activa')) || [])[1];
   const dl = [['Relación con la saga', relTxt(d.relacion)], ['Estado', d.estadoAl && d.estadoAl !== 'activa' ? est : ''], ['Magi', d.nmagi ? 'Unos ' + d.nmagi : ''], ['Etiquetas', (d.etiquetas || []).join(', ')]].filter(x => x[1]);
   if (dl.length) box.appendChild(h('dl', { class: 'kv' }, [].concat(...dl.map(([k, v]) => [h('dt', { text: k }), h('dd', { text: v })]))));
-  const magi = (d.magi || []).filter(m => m && m[0]);
+  // the magi of its sheet of inhabitants (the editor's tab «Personajes») and the old list, without repeating
+  const deHoja = (((d.ficha || {}).hab || {}).personas || []).filter(p => p && p.g === 'consejo' && String(p.n || '').trim()).map(p => [p.n, String(p.ocu || '').replace(/^Magus( de )?/, '')]);
+  const magi = deHoja.concat((d.magi || []).filter(m => m && m[0] && !deHoja.some(x => norm(x[0]) === norm(m[0]))));
   if (magi.length) box.appendChild(h('p', { class: 'fh', text: 'Magi que importan: ' + magi.map(m => m[0] + (m[1] ? ' (' + m[1] + ')' : '')).join(', ') + '.' }));
   if (can && String(d.notasM || '').trim()) box.appendChild(h('div', { class: 'note' }, [h('b', { text: 'Notas del máster (los jugadores no las ven en la web): ' }), document.createTextNode(String(d.notasM).trim())]));
   return box;
@@ -382,7 +388,10 @@ function revisa(f) {
     const pres = numv(f.presupuesto);
     if (pres > 0 && n.tot > pres && S.owner === true) errores.push('Se reparten ' + n.tot + ' Puntos de Construcción y la alianza solo tiene ' + pres + '.');
     else if (pres > 0 && n.tot < pres) pend.push('Quedan ' + plural(pres - n.tot, 'Punto de Construcción', 'Puntos de Construcción') + ' sin repartir (de ' + pres + ').');
-    else if (!(pres > 0) && f.pc.length) pend.push('Indica cuántos Puntos de Construcción tiene la alianza para saber si falta repartir alguno.');
+    else if (!(pres > 0) && n.elegido && isFinite(n.n[1])) {
+      // no budget given: the most the chosen power level allows
+      if (n.tot < n.n[1]) pend.push('Quedan ' + plural(n.n[1] - n.tot, 'Punto de Construcción', 'Puntos de Construcción') + ' sin repartir (de ' + n.n[1] + ', el máximo del nivel ' + n.n[0].toLowerCase() + '). Indica cuántos tiene la alianza si son menos.');
+    } else if (!(pres > 0) && f.pc.length) pend.push('Indica cuántos Puntos de Construcción tiene la alianza (o elige su nivel de poder) para saber si falta repartir alguno.');
   } else if (f.vt.length) pend.push('Todavía no se han repartido los Puntos de Construcción.');
   return { errores: errores, avisos: pend };
 }
@@ -443,7 +452,9 @@ function viewFicha(tab, id, ext) {
   const D = datos();
   if (!AJ) pregenPendiente();
   const c = AJ ? { n: dA.n } : sagaCov(), can = canWrite() && S.owner === true, doc = AJ ? null : fichaArchivo(), trib = AJ ? dA.tribunal : sagaTrib();
-  const f = fichaDe(), niv = nivelDe(f);
+  const f = fichaDe();
+  // another covenant keeps its Build Points in its resources (alianzarecursos.js): those are what counts, as in the editor
+  const fR = AJ ? Object.assign({}, f, { pc: ((((S.al[id] || {}).rec) || {}).pc || []).map(r => r.slice(0, 3)) }) : f, niv = nivelDe(fR);
   const HJ = hojasDe().concat((ext && ext.tabs) || []);
   const cur = HJ.some(x => x[0] === tab) ? tab : 'ficha', curT = HJ.find(x => x[0] === cur)[1];
   const tiempoDe = () => (AJ ? f.tiempo : tiempoAlianza());
@@ -451,7 +462,7 @@ function viewFicha(tab, id, ext) {
   page.appendChild(h('h1', { class: 'doc-title', text: c.n }));
   document.title = (cur === 'ficha' ? 'Ficha de ' + c.n : curT + ' de ' + c.n) + ' — Europa Mítica';
   page.appendChild(h('div', { class: 'doc-meta' }, [h('span', { text: tribTitle(trib) }), f.fundada ? h('span', { text: 'Fundada en ' + f.fundada }) : null,
-    f.estacion ? h('span', { text: 'Estación de ' + f.estacion.toLowerCase() }) : null, f.pc.length || f.poder ? h('span', { text: 'Poder ' + niv.n[0].toLowerCase() }) : null]));
+    f.estacion ? h('span', { text: 'Estación de ' + f.estacion.toLowerCase() }) : null, fR.pc.length || f.poder ? h('span', { text: 'Poder ' + niv.n[0].toLowerCase() }) : null]));
   const tabs = h('div', { class: 'tabs', role: 'navigation', 'aria-label': 'Hojas de la ficha de ' + c.n },
     HJ.map(([k, t]) => h('a', { class: 'tab', href: base + (k === 'ficha' ? '' : '--' + k), 'aria-current': k === cur ? 'page' : null, text: t })));
   page.appendChild(h('div', { class: 'tabs-wrap' }, tabs));
@@ -493,7 +504,7 @@ function viewFicha(tab, id, ext) {
     h('div', { class: 'hoja-mods' }, [big('Aura', 'Mágica ' + sagaAura()), big('Regio', f.aura.regio || '—'), big('Aegis', f.aegis || '—')]),
     h('dl', { class: 'hoja-dl' }, [].concat(...dl.map(([x, v]) => [h('dt', { class: 'lab', text: x }), Array.isArray(v) ? h('dd', null, v.filter(Boolean)) : h('dd', { text: v })])))]));
   if (AJ) content.appendChild(datosAjena(dA, can));
-  const rev = revisaEl(revisa(f));
+  const rev = revisaEl(revisa(fR));
   if (rev || acts.length) content.appendChild(h('div', { class: 'hoja-strip' }, [rev, acts.length ? h('div', { class: 'actions' }, acts) : null]));
 
   // Ventajas y Trabas
@@ -501,18 +512,7 @@ function viewFicha(tab, id, ext) {
   if (!D) content.appendChild(h('p', { class: 'note', text: 'Cargando las Ventajas y Trabas de «Alianzas»…' }));
   else if (!f.vt.length) content.appendChild(h('p', { class: 'note', text: can ? 'Sin Ventajas ni Trabas todavía: elígelas con «Ventajas y Trabas».' : 'El máster aún no ha elegido las Ventajas y Trabas de la alianza.' }));
   else {
-    content.appendChild(balanceEl(f.vt));
-    const av = avisos(f.vt);
-    if (av.length) content.appendChild(h('ul', { class: 'cov-av' }, av.map(t => h('li', { text: t }))));
-    const cols = h('div', { class: 'cov-cols' });
-    [['Traba', 'Trabas'], ['Ventaja', 'Ventajas'], ['Gratuita', 'Elecciones gratuitas']].forEach(([x, t]) => {
-      const L = f.vt.filter(p => tipoDe(p) === x);
-      if (!L.length) return;
-      const pts = L.reduce((s, p) => s + ptsDe(p), 0);
-      cols.appendChild(h('div', { class: 'cov-g' }, [h('h3', null, [document.createTextNode(t), x !== 'Gratuita' ? h('small', { text: plural(pts, 'punto', 'puntos') }) : null]),
-        h('ul', { class: 'cov-l' }, L.map(p => h('li', null, itemVista(p))))]));
-    });
-    content.appendChild(cols);
+    vtVista(f).forEach(e => content.appendChild(e));
     content.appendChild(h('p', { class: 'fh', text: 'Pulsa una para leer su resumen y, debajo, el texto completo del libro.' }));
     if (f.enJuego) content.appendChild(h('p', { class: 'fh', text: 'Desde ' + f.enJuego + ' la alianza gana y pierde Ventajas y Trabas con el juego: solo tenían que estar compensadas al crearla.' }));
     const lic = licencia(); if (lic) content.appendChild(lic);
@@ -946,7 +946,7 @@ async function openMiDesc() {
   const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
   const close = openModal('Tu Traba Desconocida', body, [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
   save.addEventListener('click', async () => {
-    if (!d.id) { toast('Elige una Traba.'); return; }
+    if (!d.id) { falta(ul, 'Elige una Traba de la lista.'); return; }
     const out = { para: yo(), vt: Object.assign({ id: d.id }, String(d.nota).trim() ? { nota: String(d.nota).trim() } : {}) };
     save.disabled = true;
     const ok = await dbWrite(() => S.db.doc('secretos/' + SEC).set(stamp(out)), 'Traba Desconocida guardada');
@@ -986,9 +986,26 @@ async function aplicaPregen(o) {
   }
   const vtE = f.vt.map(vtDe);
   const que = { hab: true, aura: true, fin: true, tes: true };
-  const hecho = generar(f, vtE, que);
+  const hecho = generar(f, vtE, que).concat(basico(f));   // (and the core book's start that is missing)
   const extra = que._aura != null && que._aura !== sagaAura() ? { aura: que._aura } : null;
   return guarda(f, extra, 'Alianza pregenerada' + (sit ? ': ' + sit.n : '') + (paq ? ', recursos ' + paq.n.toLowerCase() : '') + (hecho.concat(azarTxt ? [azarTxt] : []).length ? ' (' + hecho.concat(azarTxt ? [azarTxt] : []).join(', ') + ')' : ''));
+}
+/* the chosen Boons and Hooks as the sheet shows them: the balance, the warnings and the columns (each one opens its summary and the
+   book's text); also the covenant editor's tab «Recursos» */
+function vtVista(f) {
+  const out = [balanceEl(f.vt)];
+  const av = avisos(f.vt);
+  if (av.length) out.push(h('ul', { class: 'cov-av' }, av.map(t => h('li', { text: t }))));
+  const cols = h('div', { class: 'cov-cols' });
+  [['Traba', 'Trabas'], ['Ventaja', 'Ventajas'], ['Gratuita', 'Elecciones gratuitas']].forEach(([x, t]) => {
+    const L = f.vt.filter(p => tipoDe(p) === x);
+    if (!L.length) return;
+    const pts = L.reduce((s, p) => s + ptsDe(p), 0);
+    cols.appendChild(h('div', { class: 'cov-g' }, [h('h3', null, [document.createTextNode(t), x !== 'Gratuita' ? h('small', { text: plural(pts, 'punto', 'puntos') }) : null]),
+      h('ul', { class: 'cov-l' }, L.map(p => h('li', null, itemVista(p))))]));
+  });
+  out.push(cols);
+  return out;
 }
 /* a saga just made (js/cuenta.js, «Saga nueva») asks the master for the covenant's template and resources: the creator opens, once, on the sheet */
 function pregenPendiente() {
@@ -1022,4 +1039,4 @@ function fichaImprimirDe() {
   return { f: f, niv: nivelDe(f), vt: vt, vtE: f.vt.map(vtDe), pc: pc };
 }
 
-export { aplicaPregen, balance, cargar, cargarHb, coordsFld, datos, desdeArchivo, EJEMPLOS, ESTADOS_AL, fichaDe, fichaImprimir, fichaVacia, filas, finDeAlianza, guarda, hbAlianzas, hbAlianzasOn, LIBROS_OP, nivelDe, openCalendario, openCambio, openPC, openVT, PAQUETES, PODER, PREGEN_KEY, puntoPartida, RELACIONES, situacion, TXT_LIBROS_OP, viewFicha };
+export { revisa, aplicaPregen, vtVista, balance, cargar, cargarHb, coordsFld, datos, desdeArchivo, EJEMPLOS, ESTADOS_AL, fichaDe, fichaImprimir, fichaVacia, filas, finDeAlianza, guarda, hbAlianzas, hbAlianzasOn, LIBROS_OP, nivelDe, openCalendario, openCambio, openPC, openVT, PAQUETES, PODER, PREGEN_KEY, puntoPartida, RELACIONES, situacion, TXT_LIBROS_OP, viewFicha };

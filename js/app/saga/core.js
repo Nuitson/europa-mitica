@@ -114,13 +114,28 @@ function stamp(o, isNew) { o.actualizado = Date.now(); if (S.uid) o.por = S.uid;
 function localPut(key, id, doc) { S[key] = Object.assign({}, S[key], { [id]: doc }); sagaChanged(); }
 function localDel(key, ids) { const o = Object.assign({}, S[key]); [].concat(ids).forEach(id => { delete o[id]; }); S[key] = o; sagaChanged(); }
 
-function toast(msg) {
+/* the message at the bottom of the screen */
+function flotante(msg) {
   let t = document.getElementById('toast');
   if (!t) { t = h('div', { id: 'toast', class: 'toast', role: 'status', 'aria-live': 'polite' }); document.body.appendChild(t); }
   t.textContent = msg;
   t.classList.add('on');
   clearTimeout(t._tm);
   t._tm = setTimeout(() => t.classList.remove('on'), 4200);
+}
+/* a message: with a window open it goes inside it, over its buttons, where the player is looking (and only there: if the window then
+   closes, as after «Guardado», it moves to the bottom of the screen); with none, at the bottom of the screen */
+function toast(msg) {
+  const cards = document.querySelectorAll('.modal .modal-card'), card = cards[cards.length - 1];
+  if (!card) { flotante(msg); return; }
+  {
+    let m = card.querySelector('.modal-msg');
+    if (!m) { m = h('div', { class: 'modal-msg', role: 'alert' }); card.insertBefore(m, card.querySelector('.modal-f')); }
+    m.textContent = msg; m._t = Date.now(); m.classList.remove('err');
+    clearTimeout(m._tm);
+    m._tm = setTimeout(() => m.remove(), 9000);
+    card.addEventListener('input', () => m.remove(), { once: true });
+  }
 }
 
 /* ---------- form bits */
@@ -132,7 +147,9 @@ function openModal(title, body, actions, guard) {
   const box = h('div', { class: 'modal' });
   const card = h('div', { class: 'modal-card', role: 'dialog', 'aria-modal': 'true', 'aria-label': title });
   card.appendChild(h('div', { class: 'modal-h' }, [h('h2', { text: title }), h('button', { type: 'button', class: 'x', 'aria-label': 'Cerrar', onclick: () => ask() }, '×')]));
-  card.appendChild(h('div', { class: 'modal-b fx' }, body));
+  const cuerpo = h('div', { class: 'modal-b fx' }, body);
+  if (cuerpo.querySelector('.req-m')) cuerpo.insertBefore(h('p', { class: 'fh req-ley' }, [document.createTextNode('Los campos con '), h('abbr', { class: 'req-m', title: 'Obligatorio' }, '*'), document.createTextNode(' son obligatorios.')]), cuerpo.firstChild);
+  card.appendChild(cuerpo);
   card.appendChild(h('div', { class: 'modal-f' }, actions));
   box.appendChild(card);
   // with one window over another (the spell generator over an objective), Escape closes only the one on top
@@ -150,6 +167,8 @@ function openModal(title, body, actions, guard) {
   }
   function close() {
     if (!box.isConnected) return;
+    const msg = card.querySelector('.modal-msg');
+    if (msg && msg.textContent && Date.now() - msg._t < 2500) setTimeout(() => toast(msg.textContent), 0);   // (to the window underneath, if there is one, or to the screen)
     release(); window.removeEventListener('hashchange', close);
     box.remove(); document.removeEventListener('keydown', onkey); document.body.classList.remove('modal-on'); modalOpen = false;
     if (opener && opener.isConnected) opener.focus();
@@ -168,6 +187,20 @@ function openModal(title, body, actions, guard) {
   close.ask = ask;
   return close;
 }
+/* a window that asks before something that deletes or changes what there is: what would be lost, as a list. It resolves true only
+   with «Sí»; «No», the ×, Escape and a click outside are no */
+function confirmar(titulo, intro, lista, siTxt) {
+  return new Promise(res => {
+    let hecho = false;
+    const fin = v => { if (!hecho) { hecho = true; res(v); } };
+    const si = h('button', { type: 'button', class: 'btn danger' }, siTxt || 'Sí, seguir');
+    const no = h('button', { type: 'button', class: 'btn ghost' }, 'No, dejarlo como está');
+    const c = openModal(titulo, [h('p', { text: intro }), lista && lista.length ? h('ul', { class: 'conf-l' }, lista.map(t => h('li', { text: t }))) : null].filter(Boolean), [si, no], () => { fin(false); return ''; });
+    si.addEventListener('click', () => { fin(true); c(); });
+    no.addEventListener('click', () => { fin(false); c(); });
+    no.focus();
+  });
+}
 function confirmButton(label, confirmLabel, fn) {
   let armed = false, tm = null;
   const b = h('button', { type: 'button', class: 'btn danger' }, label);
@@ -177,8 +210,36 @@ function confirmButton(label, confirmLabel, fn) {
   });
   return b;
 }
+/* cls 'req': a required field. Its label carries a «*» (not red: red is for errors) and its control aria-required; a window with
+   any of them says once, at the top, what the «*» means (openModal) */
+const CTL = 'input, select, textarea';
 function field(label, ctl, hint, cls) {
-  return h('label', { class: 'fld' + (cls ? ' ' + cls : '') }, [h('span', { class: 'fl', text: label }), ctl, hint ? h('span', { class: 'fh', text: hint }) : null]);
+  const req = /(^|\s)req(\s|$)/.test(cls || '');
+  if (req && ctl && ctl.nodeType === 1) { const c = ctl.matches(CTL) ? ctl : ctl.querySelector(CTL); if (c) c.setAttribute('aria-required', 'true'); }
+  return h('label', { class: 'fld' + (cls ? ' ' + cls : '') }, [h('span', { class: 'fl' }, [document.createTextNode(label), req ? h('abbr', { class: 'req-m', title: 'Obligatorio' }, ' *') : null]), ctl,
+    hint ? h('span', { class: 'fh', text: hint }) : null]);
+}
+/* the error of one field, written under it (and kept until the player changes it): what is wrong and how to fix it */
+// ctl: the control, or a whole group (a list of choices, a grid of fields, a picker of cards): then the message goes at its end
+function marcaError(ctl, msg) {
+  if (!ctl || ctl.nodeType !== 1) return;
+  const grupo = !ctl.matches(CTL), box = grupo ? ctl : ctl.closest('.fld') || ctl.parentNode;
+  if (!box) return;
+  box.classList.add('bad');
+  if (grupo) box.classList.add('bad-g'); else ctl.setAttribute('aria-invalid', 'true');
+  let e = box.querySelector(':scope > .f-err');
+  if (!e) { e = h('span', { class: 'f-err', role: 'alert' }); box.appendChild(e); }
+  e.textContent = msg;
+  const quita = () => { box.classList.remove('bad', 'bad-g'); if (!grupo) ctl.removeAttribute('aria-invalid'); e.remove(); };
+  const en = grupo ? box : ctl;
+  ['input', 'change'].concat(grupo ? ['click'] : []).forEach(ev => en.addEventListener(ev, function f(x) { if (x.target === e) return; quita(); ['input', 'change', 'click'].forEach(k => en.removeEventListener(k, f)); }));
+}
+/* a required field that is empty or wrong: the message under it and in the window, and the cursor on it */
+function falta(ctl, msg) {
+  toast(msg);
+  const ms = document.querySelectorAll('.modal .modal-msg'), m = ms[ms.length - 1]; if (m) m.classList.add('err');   // (an error: in red)
+  marcaError(ctl, msg);
+  if (ctl && ctl.focus) { const c = ctl.matches && !ctl.matches(CTL) && ctl.querySelector(CTL + ', button') || ctl; try { c.focus({ preventScroll: true }); (c === ctl ? c : ctl).scrollIntoView({ block: 'center' }); } catch (e) { /* not focusable */ } }
 }
 function cell(label, ctl) { return h('label', { class: 'cell', 'data-l': label }, ctl); }
 function inp(value, on, attrs) {
@@ -282,4 +343,4 @@ function pjsSorted(includeInactive) {
     .sort((a, b) => (TIPOS.indexOf(a.tipo) + 9) % 9 - (TIPOS.indexOf(b.tipo) + 9) % 9 || String(a.nombre).localeCompare(String(b.nombre), 'es'));
 }
 
-export { allSeen, cell, confirmButton, datalist, dbWrite, field, inp, localDel, localPut, monogram, openModal, retratoPos, pjLink, pjsSorted, repChips, sagaChanged, sagaCrumbs, sagaInit, seasonPicker, sel, shrinkImage, stamp, statusNote, sumRep, toast };
+export { allSeen, cell, confirmButton, confirmar, datalist, dbWrite, falta, field, marcaError, inp, localDel, localPut, monogram, openModal, retratoPos, pjLink, pjsSorted, repChips, sagaChanged, sagaCrumbs, sagaInit, seasonPicker, sel, shrinkImage, stamp, statusNote, sumRep, toast };
