@@ -55,7 +55,9 @@ function datosDeLibro(b) {
   // «Magi inferiores (Tribunal de Iberia) 3; Traicioneros (Flambeau de Iberia) 2» → rows [reputation, level]
   const reps = String(ficha.reputaciones || '').split(/;\s*/).map(t => /^(.*\S)\s+(\d+)$/.exec(t.trim())).filter(Boolean).map(m => [m[1], m[2]]);
   const magi = (b.magos || []).filter(m => m && m.n).map(m => [m.n, m.casa || '']);
-  return { n: b.n, trib: b.trib, aura: num(ficha.aura), fundada: fund, estacion: est, ruinas: !!b.estado, reps: reps, magi: magi };
+  // (its sheet for the generator, when it has one, gives what the box does not: the season, the year, or the Magic aura where the box gives another)
+  const g = libGen(b.id) || {};
+  return { n: b.n, trib: b.trib, aura: g.aura != null ? g.aura : num(ficha.aura), fundada: fund || g.fundada || '', estacion: est || g.estacion || '', ruinas: !!b.estado, reps: reps, magi: magi };
 }
 
 /* opts: id = 'propia' (the saga's covenant), the id of another one (to edit it) or none (a new one); trib: the Tribunal a new one
