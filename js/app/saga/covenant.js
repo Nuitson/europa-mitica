@@ -107,7 +107,11 @@ function viewOtras() {
         res.innerHTML = '';
         L2.slice(0, 80).forEach(c => {
           const b = h('button', { type: 'button', class: 'btn ghost', style: 'flex:none' }, 'Añadir');
-          b.addEventListener('click', async () => { b.disabled = true; if (!await guardar(otrasIds().concat(c._id), 'Otras alianzas: añadida ' + c.n)) b.disabled = false; });
+          // a covenant of a Tribunal book is made whole: the creator opens with it as its template (its data, its sheet for the generator, its magi)
+          b.addEventListener('click', async () => {
+            if (c.libro && c._id.startsWith('l-')) { openAlEditor(null, c.trib, nid => guardar(otrasIds().concat(nid), 'Otras alianzas: añadida ' + c.n), c._id.slice(2)); return; }
+            b.disabled = true; if (!await guardar(otrasIds().concat(c._id), 'Otras alianzas: añadida ' + c.n)) b.disabled = false;
+          });
           res.appendChild(h('li', { style: 'display:flex;align-items:center;gap:12px;padding:8px 12px;border-bottom:1px solid var(--line, #3a312b)' }, [
             h('div', { style: 'flex:1;min-width:0' }, [h('b', { text: c.n }), h('div', { class: 'note', text: tribName(c.trib).replace(/^(el|los) /, '').replace(/^./, m => m.toUpperCase()) + (c.libro ? ' · ' + c.libro : '') + (c.ruinas ? ' · en ruinas' : '') })]), b]));
         });
@@ -310,7 +314,7 @@ function viewBookCov(id, tab) {
   });
 }
 // create or edit a covenant of the Tribunals: the one creator of alianzas (creadoralianza.js)
-function openAlEditor(id, trib, onSaved) { import('./creadoralianza.js').then(m => m.abrirCreador({ id: id || null, trib: trib, onSaved: onSaved })); }
+function openAlEditor(id, trib, onSaved, libro) { import('./creadoralianza.js').then(m => m.abrirCreador({ id: id || null, trib: trib, onSaved: onSaved, libro: libro })); }
 
 /* a modal that saves one document of a collection: col (server path), key (in S), build() → the document or null */
 function saveModal(title, col, key, id, ex, body, build, onSaved) {

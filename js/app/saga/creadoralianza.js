@@ -185,10 +185,12 @@ async function abrirCreador(opts) {
     D ? h('optgroup', { label: 'Situaciones de «Alianzas»' }, D.situaciones.map((x, i) => h('option', { value: 'sit:' + i }, x.n))) : null,
     hbL.length ? h('optgroup', { label: 'Homebrew de blogs (activado por el máster)' }, hbL.map(a => h('option', { value: 'hb:' + a.k }, '✦ ' + a.n))) : null,
     !propia ? h('optgroup', { label: 'Una alianza de los libros de Tribunal (copia sus datos)' }, deLibros().map(b => h('option', { value: 'libro:' + b.id }, b.n + ' · ' + b.ab))) : null].filter(Boolean));
+  let sinPreguntar = false;   // (the book covenant chosen in «Otras alianzas»: a new covenant has nothing to lose)
   origenSel.addEventListener('change', async () => {
     if (origenSel.value.startsWith('libro:')) { const b0 = deLibros().find(x => 'libro:' + x.id === origenSel.value); if (b0) await cargarLibGen(libroF(b0.ab)); }
     const p = planDe(origenSel.value);
-    if (!(await preguntaSi(p))) { origenSel.value = tpl.origen; return; }
+    if (!sinPreguntar && !(await preguntaSi(p))) { origenSel.value = tpl.origen; return; }
+    sinPreguntar = false;
     Object.assign(tpl, { origen: p.origen, sit: p.sit, nivel: p.nivel, estacion: p.estacion, desdeLibro: null });
     if (p.estacion) { f.estacion = p.estacion; estSel.value = p.estacion; }
     const s = situacion(p.sit);
@@ -974,6 +976,7 @@ async function abrirCreador(opts) {
   const caja = [...document.querySelectorAll('.modal')].pop();
   if (caja) caja.classList.add('cov-ancha');   // a wide window: the editor has a lot to show
   avisoDup();
+  if (nueva && opts.libro && [...origenSel.options].some(o => o.value === 'libro:' + opts.libro)) { origenSel.value = 'libro:' + opts.libro; sinPreguntar = true; origenSel.dispatchEvent(new Event('change')); }
   save.addEventListener('click', async () => {
     const nombre = String(d.n || '').trim();
     for (const t of Object.keys(VALIDA)) {
