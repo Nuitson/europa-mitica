@@ -187,12 +187,17 @@ async function abrirCreador(opts) {
     if (!nueva) { const dat = por('Datos de la alianza'); if (dat) pasos.unshift(dat); }
     const ind = h('ol', { class: 'cov-pasos', 'aria-label': 'Pasos' });
     let pi = 0;
+    const pista = h('span', { class: 'modal-hint', 'aria-live': 'polite' });
     const ant = h('button', { type: 'button', class: 'btn ghost' }, '← Anterior'), sig = h('button', { type: 'button', class: 'btn ghost' }, 'Siguiente →');
     const ir = i => {
       pi = Math.max(0, Math.min(pasos.length - 1, i));
       pasos.forEach((e, k) => { e.hidden = k !== pi; e.open = true; });
       ind.replaceChildren(...pasos.map((e, k) => h('li', { class: k === pi ? 'on' : k < pi ? 'hecho' : '' }, [h('button', { type: 'button', class: 'lnk', onclick: () => ir(k), text: (k + 1) + '. ' + e.querySelector('summary').textContent })])));
-      ant.hidden = pi === 0; sig.hidden = pi === pasos.length - 1;   // a button that cannot be pressed is not shown, instead of shown grey with no reason
+      ant.disabled = pi === 0; sig.disabled = pi === pasos.length - 1;
+      // a button that is off says why
+      const ult = nueva ? 'Es el último paso: pulsa «Crear y seguir» para guardar la alianza y continuar.' : 'Es el último paso: pulsa «Guardar».';
+      ant.title = pi === 0 ? 'Es el primer paso.' : ''; sig.title = pi === pasos.length - 1 ? ult : '';
+      pista.textContent = pi === pasos.length - 1 ? ult : pi === 0 ? 'Es el primer paso.' : '';
       viab.el.hidden = nueva;
       viab.pinta();
     };
@@ -201,7 +206,7 @@ async function abrirCreador(opts) {
     body.length = 0; body.push(ind, viab.el, ...pasos);
     ir(0);
     irA = t => { const i = pasos.findIndex(e => e.querySelector('summary').textContent === t); if (i >= 0) ir(i); };
-    navBtns.push(ant, sig);
+    navBtns.push(ant, sig, pista);
   }
 
   // ----- Save
