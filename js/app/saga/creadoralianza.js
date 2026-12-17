@@ -15,8 +15,8 @@ import { usaAjena } from './alianzactx.js';
 import { gentePorMago, personaDe } from './alianzahojas.js';
 import { PC_CATS, pcFila } from './pcedit.js';
 import { panelViabilidad } from './alianzaviabilidad.js';
-import { bookCovs, covenantsOf, sagaCov, sagaTrib, TRIBUNALES, tribName } from './covenant.js';
-import { aplicaPregen, balance, cargar, cargarHb, coordsFld, datos, EJEMPLOS, ESTADOS_AL, fichaDe, fichaVacia, filas, guarda, hbAlianzas, hbAlianzasOn, nivelDe,
+import { bookCovs, covenantsOf, libroF, sagaCov, sagaTrib, TRIBUNALES, tribName } from './covenant.js';
+import { aplicaPregen, balance, cargar, cargarHb, cargarLibGen, coordsFld, datos, EJEMPLOS, ESTADOS_AL, fichaDe, fichaVacia, filas, guarda, hbAlianzas, hbAlianzasOn, libGen, nivelDe,
   openCalendario, openCambio, openVT, PAQUETES, PODER, puntoPartida, RELACIONES, situacion, vtVista } from './alianza.js';
 
 const ESTACIONES = ['Primavera', 'Verano', 'Otoño', 'Invierno'];
@@ -46,7 +46,10 @@ function datosDeLibro(b) {
   const num = v => { const m = /\d+/.exec(v || ''); return m ? Number(m[0]) : ''; };
   const est = ESTACIONES.find(e => new RegExp(e, 'i').test(Object.entries(ficha).filter(([k]) => /estacion|fundacion/.test(k)).map(x => x[1]).join(' '))) || '';
   const fund = Object.entries(ficha).filter(([k]) => /fundacion|fundada|ano/.test(k)).map(([, v]) => num(v.replace(/(Primavera|Verano|Otoño|Invierno)/i, ''))).find(Boolean) || '';
-  return { n: b.n, trib: b.trib, aura: num(ficha.aura), fundada: fund, estacion: est, ruinas: !!b.estado };
+  // «Magi inferiores (Tribunal de Iberia) 3; Traicioneros (Flambeau de Iberia) 2» → rows [reputation, level]
+  const reps = String(ficha.reputaciones || '').split(/;\s*/).map(t => /^(.*\S)\s+(\d+)$/.exec(t.trim())).filter(Boolean).map(m => [m[1], m[2]]);
+  const magi = (b.magos || []).filter(m => m && m.n).map(m => [m.n, m.casa || '']);
+  return { n: b.n, trib: b.trib, aura: num(ficha.aura), fundada: fund, estacion: est, ruinas: !!b.estado, reps: reps, magi: magi };
 }
 
 /* opts: id = 'propia' (the saga's covenant), the id of another one (to edit it) or none (a new one); trib: the Tribunal a new one
@@ -116,8 +119,9 @@ async function abrirCreador(opts) {
     const s = situacion(tpl.sit), paq = PAQUETES[tpl.nivel];
     detTpl.replaceChildren(...(s && D ? [detalleSituacion(s, D)] : []));
     const pone = nueva ? ['El punto de partida del libro básico ya está puesto: el edificio de piedra (en «Construcciones»), el aura 3 y Condiciones de Vida 0; cada mago que añadas llega con un grog guerrero, un sirviente y un artesano. Lo que no quieras, bórralo.'] : [];
-    if (tpl.desdeLibro) pone.push('Los datos de «' + tpl.desdeLibro.n + '» en «' + tpl.desdeLibro.ab + '»: nombre, Tribunal, año, estación y aura.');
-    if (tpl.sit) pone.push(s && s.vt.length ? 'Sus Ventajas y Trabas, compensadas, en lugar de las que tenga la alianza.' : 'Ninguna Ventaja ni Traba: se quedan las que tenga la alianza.');
+    if (tpl.desdeLibro) pone.push('Los datos de «' + tpl.desdeLibro.n + '» en «' + tpl.desdeLibro.ab + '»: nombre, Tribunal, año, estación, aura, reputaciones y sus magi'
+      + (s && s.lib ? '; y lo que cuenta su texto: el lugar, un resumen (en «Notas») y sus Ventajas y Trabas, con lo que es cada una.' : ' (este libro aún no tiene su ficha para el generador: las Ventajas y Trabas, a mano).'));
+    if (tpl.sit && !(s && s.lib)) pone.push(s && s.vt.length ? 'Sus Ventajas y Trabas, compensadas, en lugar de las que tenga la alianza.' : 'Ninguna Ventaja ni Traba: se quedan las que tenga la alianza.');
     if (paq) pone.push('Recursos de partida ' + paq.n.toLowerCase() + ': las filas del reparto de Puntos de Construcción y el nivel de poder ' + paq.poder.toLowerCase() + ' (se cambian en «Principal»).');
     else if (tpl.origen) pone.push('Sin recursos de partida: el reparto de Puntos de Construcción no cambia (se eligen en «Principal»).');
     if (tpl.origen && tpl.estacion) pone.push('Estación de fundación: ' + tpl.estacion.toLowerCase() + '.');
@@ -139,6 +143,7 @@ async function abrirCreador(opts) {
     } else if (k === 'libro') {
       p.b = deLibros().find(x => x.id === v) || null; p.libro = p.b && datosDeLibro(p.b);
       if (p.libro && p.libro.estacion) p.estacion = p.libro.estacion;
+      if (p.b && libGen(p.b.id)) p.sit = 'lib:' + p.b.id;   // (its sheet made from the book's text, when there is one)
     }
     return p;
   }
@@ -181,6 +186,7 @@ async function abrirCreador(opts) {
     hbL.length ? h('optgroup', { label: 'Homebrew de blogs (activado por el máster)' }, hbL.map(a => h('option', { value: 'hb:' + a.k }, '✦ ' + a.n))) : null,
     !propia ? h('optgroup', { label: 'Una alianza de los libros de Tribunal (copia sus datos)' }, deLibros().map(b => h('option', { value: 'libro:' + b.id }, b.n + ' · ' + b.ab))) : null].filter(Boolean));
   origenSel.addEventListener('change', async () => {
+    if (origenSel.value.startsWith('libro:')) { const b0 = deLibros().find(x => 'libro:' + x.id === origenSel.value); if (b0) await cargarLibGen(libroF(b0.ab)); }
     const p = planDe(origenSel.value);
     if (!(await preguntaSi(p))) { origenSel.value = tpl.origen; return; }
     Object.assign(tpl, { origen: p.origen, sit: p.sit, nivel: p.nivel, estacion: p.estacion, desdeLibro: null });
@@ -188,6 +194,8 @@ async function abrirCreador(opts) {
     const s = situacion(p.sit);
     if (s && s.hb) { if (s.fundada && !f.fundada) { f.fundada = s.fundada; fundIn.value = s.fundada; } if (s.lugar && !f.lugar) f.lugar = s.lugar; }
     const x = p.libro, b = p.b;
+    // the magi of the book covenant chosen before go away with it
+    for (let i = legado.length - 1; i >= 0; i--) if (legado[i].deLibro) legado.splice(i, 1);
     if (x) {
       tpl.desdeLibro = b;
       d.n = x.n; nameIn.value = x.n; d.tribunal = x.trib; tribSel.value = x.trib;
@@ -195,6 +203,12 @@ async function abrirCreador(opts) {
       if (x.aura !== '') { d.aura = x.aura; auraIn.value = x.aura; }
       if (x.ruinas) { d.estadoAl = 'ruinas'; estadoSel.value = 'ruinas'; }
       if (!String(d.porque || '').trim()) { d.porque = 'Del libro «' + b.ab + '».'; porqueIn.value = d.porque; }
+      if (s && s.lib && s.lugar && !String(f.lugar || '').trim()) { f.lugar = s.lugar; lugarIn.value = s.lugar; }
+      if (x.reps.length && !f.reputaciones.some(r => String(r[0] || '').trim())) { f.reputaciones.splice(0, f.reputaciones.length, ...x.reps.map(r => r.slice())); pintaReps(); }
+      // its magi go into «Personajes» when the covenant is saved, as the old «Magi que importan» (unless one is there already)
+      if (!propia) x.magi.forEach(m => { if (!legado.some(l => sinTilde(l[0]) === sinTilde(m[0]))) { const l = m.slice(); l.deLibro = true; legado.push(l); } });
+      if (!propia && x.magi.length && !String(d.nmagi || '').trim()) { d.nmagi = String(x.magi.length); nmagiIn.value = d.nmagi; }
+      pintaPjs();
     }
     nivSel.value = tpl.nivel; pintaTpl(); avisoDup();
   });
@@ -236,14 +250,19 @@ async function abrirCreador(opts) {
 
   // ----- Datos
   const lugarIn = inp(f.lugar, v => { f.lugar = v; }, { placeholder: 'Al pie de las Tres Sorores…' });
+  const nmagiIn = inp(d.nmagi, v => { d.nmagi = v; }, { type: 'number', min: '0', inputmode: 'numeric' });
+  // the reputations (drawn again when a book covenant brings its own)
+  const repsFld = h('div', { class: 'fld' });
+  function pintaReps() { repsFld.replaceChildren(h('span', { class: 'fl', text: 'Reputaciones' }), filas(f.reputaciones, [['Reputación', 'Hechiceros…'], ['Nivel', '1', 'fa-n']], 'Añadir una reputación')); }
+  pintaReps();
   const etiquetasIn = inp(d.etiquetas.join(', '), v => { d.etiquetas = v.split(',').map(x => x.trim()).filter(Boolean); }, { placeholder: 'comercio, vis, parentesco…' });
   body.push(sec('Datos de la alianza', false, [
     h('div', { class: 'fld-row tri' }, [field('Fundada en', fundIn), field('Estación', estSel), propia ? null : field('Aura', auraIn, 'Nivel del aura mágica. Sin decir: 3, como en «Alianzas».')].filter(Boolean)),
     h('div', { class: 'fld-row' }, [field('Lugar', lugarIn), coordsFld(f)]),
     h('div', { class: 'fld-row' }, [field('Aegis de la Alianza', inp(f.aegis, v => { f.aegis = v; }, { placeholder: 'Nivel 40' })),
       field('Enlace de Google Maps (opcional)', inp(f.mapa, v => { f.mapa = v; }, { placeholder: 'https://maps.app.goo.gl/…', maxlength: '300', autocomplete: 'off' }))]),
-    propia ? null : h('div', { class: 'fld-row' }, [field('Magi (más o menos)', inp(d.nmagi, v => { d.nmagi = v; }, { type: 'number', min: '0', inputmode: 'numeric' }), 'Cuántos hay en total, aunque no tengan nombre en la pestaña «Personajes».'), field('Etiquetas', etiquetasIn, 'Separadas por comas.')]),
-    h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Reputaciones' }), filas(f.reputaciones, [['Reputación', 'Hechiceros…'], ['Nivel', '1', 'fa-n']], 'Añadir una reputación')]),
+    propia ? null : h('div', { class: 'fld-row' }, [field('Magi (más o menos)', nmagiIn, 'Cuántos hay en total, aunque no tengan nombre en la pestaña «Personajes».'), field('Etiquetas', etiquetasIn, 'Separadas por comas.')]),
+    repsFld,
     field('Notas', h('textarea', { rows: 5, oninput: ev => { f.notas = ev.target.value; } }, f.notas || ''), 'Su historia, sus vecinos… Una línea en blanco separa los párrafos.')]));
 
   const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
@@ -1007,7 +1026,7 @@ async function abrirCreador(opts) {
       localPut('al', id, Object.assign({}, antes, doc));
     }
     usaAjena(nid);
-    if (tpl.sit || tpl.nivel) await aplicaPregen({ sit: tpl.sit, nivel: tpl.nivel, estacion: f.estacion || '', libros: '' });
+    if (tpl.sit || tpl.nivel) await aplicaPregen({ sit: tpl.sit, nivel: tpl.nivel, estacion: f.estacion || '', libros: '', aura: d.aura });
     // the old «Magi que importan» go into its sheet of inhabitants, with the rest of its characters (the tab «Personajes»)
     const g = copiaForm(fichaDe(), !!(tpl.sit || tpl.nivel));
     if (!tpl.nivel && !nueva) pasaAHojas(g);

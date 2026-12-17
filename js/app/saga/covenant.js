@@ -213,6 +213,8 @@ function bookTexts(ab) {
   return TEXTOS[ab] || null;
 }
 const libroTit = ab => ((BOOK && BOOK.libros[ab]) || { t: ab }).t;
+// the file name of a book's data (data/alianzas/<f>.json and the generator's sheets, gen-<f>.json)
+const libroF = ab => (BOOK && BOOK.libros[ab] && BOOK.libros[ab].f) || '';
 const ESCANEADO = new Set(['ToH:R']);   // tercera edición, escaneada: el texto tiene errores de reconocimiento
 function bookRef(ab, p, text) {
   const bk = LIBROS.libros[ab], info = (BOOK && BOOK.libros[ab]) || { t: ab, idi: 'en' };
@@ -347,4 +349,4 @@ function masterTribunales() {
   return sec;
 }
 
-export { aliadas, blasonDe, bookCovs, docDeCov, covenantsOf, fichaArchivo, masterTribunales, sagaCov, sagaTrib, TRIBUNALES, tribHidden, tribName, tribTitle, viewAlianza, viewArmeria, otrasList, viewOtras };
+export { aliadas, blasonDe, bookCovs, docDeCov, covenantsOf, fichaArchivo, libroF, masterTribunales, sagaCov, sagaTrib, TRIBUNALES, tribHidden, tribName, tribTitle, viewAlianza, viewArmeria, otrasList, viewOtras };

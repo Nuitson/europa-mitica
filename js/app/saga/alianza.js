@@ -33,8 +33,25 @@ function datos() { if (!DAT) cargar().catch(() => null); return DAT; }
 const cargarHb = hbPregen;
 const hbAlianzasOn = () => hbActive().some(g => g.tipo === 'Alianzas');
 const hbAlianzas = () => { const on = new Set(hbActive().map(g => g.k)); return (hbPregenData() || []).filter(a => (a.hb || []).some(k => on.has(k))); };
-// a situation by its key: the book's by its index, the homebrew ones as «hb:<k>»
-const situacion = k => (k === '' || k == null ? null : String(k).startsWith('hb:') ? hbAlianzas().find(a => 'hb:' + a.k === String(k)) || null : (DAT.situaciones[Number(k)] || null));
+/* the covenants of the Tribunal books as the generator starts them, made from each one's text (data/alianzas/gen-<libro>.json: place,
+   summary and Boons and Hooks with notes), in the format of the situations: «Empezar desde» one of them, as «lib:<id>».
+   One file per book, fetched the first time (a book without one starts with the data of its box only) */
+const LIBG = {}, LIBG_P = {};
+function cargarLibGen(f) {
+  if (!f) return Promise.resolve({});
+  if (!LIBG_P[f]) LIBG_P[f] = fetch('data/alianzas/gen-' + f + '.json').then(r => (r.ok ? r.json() : {})).catch(() => ({}))
+    .then(d => { Object.assign(LIBG, d); return d; });
+  return LIBG_P[f];
+}
+const libGen = id => LIBG[id] || null;
+// a situation by its key: the book's by its index, the homebrew ones as «hb:<k>», a Tribunal book's covenant as «lib:<id>»
+const situacion = k => {
+  if (k === '' || k == null) return null;
+  k = String(k);
+  if (k.startsWith('hb:')) return hbAlianzas().find(a => 'hb:' + a.k === k) || null;
+  if (k.startsWith('lib:')) { const g = libGen(k.slice(4)); return g ? Object.assign({ lib: true }, g) : null; }
+  return (DAT.situaciones[Number(k)] || null);
+};
 
 const PTS = { Mayor: 3, Menor: 1, Gratuita: 0 };
 // the power levels (core book, «Niveles de poder accesibles»): name, most Build Points, highest level of one lab text or of
@@ -969,8 +986,9 @@ async function aplicaPregen(o) {
     f.vt = [];
     sit.vt.forEach(x => { for (let i = 0; i < (x.x || 1); i++) f.vt.push(Object.assign({ id: x.id }, x.nota ? { nota: x.nota } : {}, x.tipo ? { tipo: x.tipo, valor: x.valor } : {})); });
   }
-  if (sit && !String(f.notas || '').trim()) f.notas = (sit.hb ? 'Alianza homebrew: ' + sit.n + ' (' + sit.serie + ', de ' + autoresHb(sit) + '). ' : 'Situación del libro: ' + sit.n + '. ') + sit.d;
-  if (sit && sit.hb) {
+  if (sit && !String(f.notas || '').trim()) f.notas = (sit.hb ? 'Alianza homebrew: ' + sit.n + ' (' + sit.serie + ', de ' + autoresHb(sit) + '). '
+    : sit.lib ? 'De «' + sit.libro + '»' + (sit.p ? ', pág. ' + sit.p : '') + ': ' : 'Situación del libro: ' + sit.n + '. ') + sit.d;
+  if (sit && (sit.hb || sit.lib)) {
     if (!String(f.lugar || '').trim() && sit.lugar) f.lugar = sit.lugar;
     if (!f.fundada && sit.fundada) f.fundada = sit.fundada;
   }
@@ -986,6 +1004,7 @@ async function aplicaPregen(o) {
   }
   const vtE = f.vt.map(vtDe);
   const que = { hab: true, aura: true, fin: true, tes: true };
+  if (sit && sit.lib && o.aura !== '' && o.aura != null && !isNaN(Number(o.aura))) que.base = Number(o.aura);   // (the book's aura)
   const hecho = generar(f, vtE, que).concat(basico(f));   // (and the core book's start that is missing)
   const extra = que._aura != null && que._aura !== sagaAura() ? { aura: que._aura } : null;
   return guarda(f, extra, 'Alianza pregenerada' + (sit ? ': ' + sit.n : '') + (paq ? ', recursos ' + paq.n.toLowerCase() : '') + (hecho.concat(azarTxt ? [azarTxt] : []).length ? ' (' + hecho.concat(azarTxt ? [azarTxt] : []).join(', ') + ')' : ''));
@@ -1039,4 +1058,4 @@ function fichaImprimirDe() {
   return { f: f, niv: nivelDe(f), vt: vt, vtE: f.vt.map(vtDe), pc: pc };
 }
 
-export { revisa, aplicaPregen, vtVista, balance, cargar, cargarHb, coordsFld, datos, desdeArchivo, EJEMPLOS, ESTADOS_AL, fichaDe, fichaImprimir, fichaVacia, filas, finDeAlianza, guarda, hbAlianzas, hbAlianzasOn, LIBROS_OP, nivelDe, openCalendario, openCambio, openPC, openVT, PAQUETES, PODER, PREGEN_KEY, puntoPartida, RELACIONES, situacion, TXT_LIBROS_OP, viewFicha };
+export { revisa, aplicaPregen, vtVista, balance, cargar, cargarHb, cargarLibGen, coordsFld, datos, desdeArchivo, EJEMPLOS, ESTADOS_AL, fichaDe, fichaImprimir, fichaVacia, filas, finDeAlianza, guarda, hbAlianzas, hbAlianzasOn, libGen, LIBROS_OP, nivelDe, openCalendario, openCambio, openPC, openVT, PAQUETES, PODER, PREGEN_KEY, puntoPartida, RELACIONES, situacion, TXT_LIBROS_OP, viewFicha };

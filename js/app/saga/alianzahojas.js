@@ -472,8 +472,8 @@ function generar(f, vt, que) {
     out.push(n + (n === 1 ? ' habitante' : ' habitantes'));
   }
   if (que.aura) {
-    // the start (core book): aura 3, and each Boon or Hook that changes it
-    let nivel = ids.has('sin-aura-t3') ? 0 : 3 + cuenta('aura-v1') - cuenta('aura-debil-t1');
+    // the start (core book): aura 3, and each Boon or Hook that changes it; or the one a Tribunal book gives the covenant (que.base)
+    let nivel = que.base != null ? que.base : ids.has('sin-aura-t3') ? 0 : 3 + cuenta('aura-v1') - cuenta('aura-debil-t1');
     nivel = Math.max(0, nivel);
     if (!f.aura.hist.length) f.aura.hist.push({ a: parseInt(f.fundada, 10) || ca, base: nivel, act: nivel, res: 'Fundación' });
     if (!f.aura.area) f.aura.area = ids.has('aura-inmensa-v1') ? 'Inmensa (hasta unos 8 km)' : 'Normal';
