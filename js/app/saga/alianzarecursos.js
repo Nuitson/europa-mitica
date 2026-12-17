@@ -60,11 +60,20 @@ async function generar(c, nivel) {
   const rec = { nivel: nivel, poder: paq.poder, anio: Number(curSeason()[0]) || '', pc: pc, libros: libros, textos: textos };
   return guardaRec(c, rec, 'Recursos de ' + c.n + ': ' + libros.length + ' libros y ' + textos.length + ' textos de laboratorio');
 }
+/* a new covenant with resources: their rows of Build Points as the book gives them, and no books yet (the library is made apart, with
+   «Generar la biblioteca al azar…», when the master wants it) */
+async function ponFilas(c, nivel) {
+  const paq = PAQUETES[nivel];
+  if (!paq) return false;
+  const rec = { nivel: nivel, poder: paq.poder, anio: Number(curSeason()[0]) || '', pc: paq.pc.map(r => r.slice(0, 3)), libros: [], textos: [] };
+  return guardaRec(c, rec, 'Recursos de ' + c.n + ': ' + paq.n.toLowerCase() + ', sin biblioteca todavía');
+}
+const conLibros = rec => !!(rec && ((rec.libros || []).length || (rec.textos || []).length));
 function openGenerar(c) {
   const o = { nivel: (recDe(c) || {}).nivel || 'media' };
   const body = [h('p', { class: 'fh', text: 'Los recursos de partida del libro básico para una alianza débil, media o poderosa. Los libros (summae y tractatus de Artes y Habilidades) y los textos de laboratorio salen al azar, con títulos y autores de la base de datos de libros (solo obras ya escritas en el año de la saga). Se guardan en esta alianza; la biblioteca de la vuestra no cambia.' }),
     field('Recursos', sel(Object.entries(PAQUETES).map(([k, p]) => [k, p.n]), o.nivel, v => { o.nivel = v; }))];
-  if (recDe(c)) body.push(h('p', { class: 'note warn', text: 'Ya tiene recursos: se cambian por los nuevos.' }));
+  if (conLibros(recDe(c))) body.push(h('p', { class: 'note warn', text: 'Ya tiene biblioteca: se cambia por la nueva (y sus filas de Puntos de Construcción).' }));
   const go = h('button', { type: 'button', class: 'btn' }, 'Generar');
   const close = openModal('Generar los recursos de ' + c.n, body, [go, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
   go.addEventListener('click', async () => {
@@ -84,7 +93,7 @@ async function quitar(c, que, k) {
 
 const tabla = (cols, filas) => h('div', { class: 'tw' }, h('table', { class: 'mini' }, [h('thead', null, h('tr', null, cols.map(t => h('th', { scope: 'col', text: t })))), h('tbody', null, filas)]));
 function botonGenerar(c, rec) {
-  return esMaster() ? h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn' + (rec ? ' ghost' : ''), onclick: () => openGenerar(c) }, rec ? 'Generar otra vez…' : 'Generar los recursos…')) : null;
+  return esMaster() ? h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn' + (conLibros(rec) ? ' ghost' : ''), onclick: () => openGenerar(c) }, conLibros(rec) ? 'Generar otra vez…' : rec ? 'Generar la biblioteca al azar…' : 'Generar los recursos…')) : null;
 }
 const sinRec = () => h('p', { class: 'note', text: esMaster() ? 'Todavía no tiene recursos: genéralos con el botón (libros, textos de laboratorio, vis y objetos encantados, con los Puntos de Construcción del libro básico).' : 'Todavía no tiene recursos: los genera el máster.' });
 
@@ -147,4 +156,4 @@ function viewRecursos(content, k, c) {
   else viewPuntos(content, c);
 }
 
-export { generar as generarRecursos, PESTANAS as PESTANAS_RECURSOS, viewRecursos };
+export { generar as generarRecursos, openGenerar as openGenerarRecursos, ponFilas, PESTANAS as PESTANAS_RECURSOS, viewRecursos };

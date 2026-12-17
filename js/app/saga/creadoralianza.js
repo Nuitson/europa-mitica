@@ -12,8 +12,8 @@ import { detalleSituacion } from '../situacion.js';
 import { usaAjena } from './alianzactx.js';
 import { panelViabilidad } from './alianzaviabilidad.js';
 import { bookCovs, covenantsOf, sagaCov, sagaTrib, TRIBUNALES, tribName } from './covenant.js';
-import { aplicaPregen, balance, cargar, cargarHb, coordsFld, datos, EJEMPLOS, ESTADOS_AL, fichaDe, fichaVacia, filas, guarda, hbAlianzas, hbAlianzasOn, LIBROS_OP, nivelDe,
-  openCalendario, openCambio, openPC, openVT, PAQUETES, PODER, puntoPartida, RELACIONES, situacion, TXT_LIBROS_OP } from './alianza.js';
+import { aplicaPregen, balance, cargar, cargarHb, coordsFld, datos, EJEMPLOS, ESTADOS_AL, fichaDe, fichaVacia, filas, guarda, hbAlianzas, hbAlianzasOn, nivelDe,
+  openCalendario, openCambio, openPC, openVT, PAQUETES, PODER, puntoPartida, RELACIONES, situacion } from './alianza.js';
 
 const ESTACIONES = ['Primavera', 'Verano', 'Otoño', 'Invierno'];
 const sec = (titulo, abierta, nodos) => h('details', { class: 'vdr cov-sec', open: abierta ? true : null }, [h('summary', { text: titulo }), h('div', { class: 'cov-sec-b' }, nodos.filter(Boolean))]);
@@ -48,17 +48,24 @@ async function abrirCreador(opts) {
   const ex = id ? S.al[id] : {};
   const d = Object.assign({ n: propia ? sagaCov().n : '', tribunal: propia ? sagaTrib() : (opts.trib || sagaTrib()), relacion: '', porque: '', estadoAl: 'activa', etiquetas: [], nmagi: '', magi: [], notasM: '', aura: '' }, ex);
   d.magi = (d.magi || []).map(m => [m[0] || '', m[1] || '']); d.etiquetas = (d.etiquetas || []).slice();
-  const tpl = { origen: '', sit: '', nivel: '', estacion: '', libros: '', desdeLibro: null };
+  // (the books and texts of the resources are not made with the covenant: rows to link by hand, or «Generar la biblioteca al azar…» later)
+  const tpl = { origen: '', sit: '', nivel: '', estacion: '', libros: 'crear', desdeLibro: null };
   const guard = () => '';
   const body = [];
 
   // ----- the counter of Build Points and the viability check: on the saved sheet (the big editors save apart) or, for a new one, the draft
-  const viab = panelViabilidad(() => { if (nueva) return f; usaAjena(id); const g = fichaDe(); if (f.poder) g.poder = f.poder; return g; });
+  const viab = panelViabilidad(() => {
+    if (nueva) return f;
+    usaAjena(id);
+    const g = fichaDe(), rec = id && S.al[id] && S.al[id].rec;
+    if (f.poder) g.poder = f.poder;
+    if (rec && Array.isArray(rec.pc)) g.pc = rec.pc.map(r => r.slice(0, 3));   // another covenant keeps its rows in its resources (alianzarecursos.js)
+    return g;
+  });
   body.push(viab.el);
 
   // ----- Empezar desde
   const detTpl = h('div', { class: 'sit-box', 'aria-live': 'polite' }), notaTpl = h('p', { class: 'fh', 'aria-live': 'polite' });
-  const libFld = field('Libros y hechizos', sel(LIBROS_OP, tpl.libros, v => { tpl.libros = v; }, { 'aria-label': 'Libros y hechizos' }), TXT_LIBROS_OP, 'req');
   const nivSel = sel([['', '— Sin recursos —']].concat(Object.entries(PAQUETES).map(([k, p]) => [k, p.n])), tpl.nivel, v => { tpl.nivel = v; pintaTpl(); });
   const estSel = sel([['', '—']].concat(ESTACIONES), f.estacion || '', v => { f.estacion = v; tpl.estacion = v; });
   const fundIn = inp(f.fundada, v => { f.fundada = v; avisoPoder(); }, { type: 'number', inputmode: 'numeric' });
@@ -71,7 +78,6 @@ async function abrirCreador(opts) {
   const presFld = propia ? null : field('Puntos de Construcción', presIn, 'Los que tiene la alianza para repartir. Al elegir unos recursos de partida se ponen solos; si no, escríbelos.', nueva ? 'req' : '');
   function pintaTpl() {
     if (PAQUETES[tpl.nivel] && !propia) { f.presupuesto = totalPaq(tpl.nivel); presIn.value = f.presupuesto; presIn.dispatchEvent(new Event('change')); }
-    libFld.style.display = !propia || !PAQUETES[tpl.nivel] ? 'none' : '';   // (not «hidden»: the field's own display rule would win)
     const s = situacion(tpl.sit);
     detTpl.innerHTML = '';
     if (s && D) detTpl.appendChild(detalleSituacion(s, D));
@@ -112,7 +118,7 @@ async function abrirCreador(opts) {
     yaRec ? h('p', { class: 'note warn', text: 'Ya tiene recursos: si eliges unos, se cambian por los nuevos.' }) : null,
     id && !propia && S.al[id].ficha && (S.al[id].ficha.vt || []).length ? h('p', { class: 'note warn', text: 'Ya tiene Ventajas y Trabas: lo que traiga la plantilla las sustituye.' }) : null];
   body.push(sec(nueva ? 'Empezar desde' : 'Plantilla y recursos', nueva, [h('p', { class: 'fh', text: 'Una alianza hecha: un ejemplo del libro básico, una situación de «Alianzas» (con sus Ventajas y Trabas, compensadas), una homebrew o, para otras alianzas, una de los libros de Tribunal; y los recursos de partida del libro básico (libros, textos de laboratorio, vis y objetos encantados). Todo es opcional.' }),
-    field('Plantilla', origenSel), detTpl, field('Recursos de partida', nivSel, 'Débil 200 puntos, media 800, poderosa 2000. Los libros y los textos salen al azar, con títulos de la base de datos de libros.'), presFld, libFld, notaTpl].concat(avisos, [puntoPartida()])));
+    field('Plantilla', origenSel), detTpl, field('Recursos de partida', nivSel, 'Débil 200 puntos, media 800, poderosa 2000. Ponen las filas del reparto (summae, tractatus, niveles de hechizos, vis…); la biblioteca no se crea sola: después, en «Poder y recursos», con «Generar la biblioteca al azar…», o enlazando cada fila a un libro a mano.'), presFld, notaTpl].concat(avisos, [puntoPartida()])));
 
   // ----- Lo esencial
   const dupBox = h('div', { 'aria-live': 'polite' });
@@ -168,8 +174,23 @@ async function abrirCreador(opts) {
     field('Nivel de poder', poderSel, 'Lo que tienen a mano los personajes. Sin edad mínima el Bajo; Medio pide 10 años, Alto 50 y Legendario 100.'), avisoP,
     h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Ventajas y Trabas' }), resumenVT,
       h('div', { class: 'actions' }, [botVT('Ventajas y Trabas…', openVT, nueva ? 'Se abre al guardar la alianza' : null),
-        nueva ? null : botVT('Puntos de construcción…', openPC), propia ? botVT('Cambio en juego…', openCambio) : null, propia ? botVT('Calendario…', openCalendario) : null].filter(Boolean)),
-      nueva ? h('p', { class: 'fh', text: 'Para elegirlas a mano, guarda la alianza y vuelve a abrir «Editar»; con una plantilla ya vienen elegidas.' }) : null].filter(Boolean))].filter(Boolean)));
+        propia ? botVT('Puntos de construcción…', openPC) : null, propia ? botVT('Cambio en juego…', openCambio) : null, propia ? botVT('Calendario…', openCalendario) : null].filter(Boolean)),
+      nueva ? h('p', { class: 'fh', text: 'Para elegirlas a mano, guarda la alianza y vuelve a abrir «Editar»; con una plantilla ya vienen elegidas.' }) : null].filter(Boolean)),
+    nueva ? null : h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Biblioteca' }),
+      h('p', { class: 'fh', text: 'No se genera sola al crear la alianza. Este botón crea al azar los libros y los textos de laboratorio de las filas del reparto que no tienen libro (títulos de la base de datos de libros); si no, enlaza cada fila a mano.' }),
+      h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => generaBiblioteca() }, 'Generar la biblioteca al azar…'),
+        propia ? null : h('a', { class: 'btn ghost', href: '#alianza--' + id + '--recursos', text: 'Puntos de Construcción' })].filter(Boolean))])].filter(Boolean)));
+  // the library at random, when the master asks: the saga's covenant, in its library and linked to its rows (alianzaazar.js); another one, in its own resources (alianzarecursos.js)
+  async function generaBiblioteca() {
+    if (!propia) { const m = await import('./alianzarecursos.js'); m.openGenerarRecursos({ id: id, n: d.n, trib: d.tribunal }); return; }
+    usaAjena(null);
+    const g = fichaDe();
+    if (!g.pc.length) { toast('La alianza no tiene filas de Puntos de Construcción: elige unos recursos de partida o reparte los puntos antes.'); return; }
+    const r = await (await import('./alianzaazar.js')).librosAlAzar(g);
+    if (!r) { toast('No se han podido crear los libros y los textos al azar: prueba otra vez.'); return; }
+    if (!r.libros && !r.textos) { toast('Todas las filas del reparto ya tienen su libro o su texto.'); return; }
+    if (await guarda(g, null, r.libros + ' libros y ' + r.textos + ' textos de laboratorio al azar')) viab.pinta();
+  }
   pintaVT(); avisoPoder(); pintaTpl();
 
   // ----- Notas del máster
@@ -184,8 +205,7 @@ async function abrirCreador(opts) {
   /* what is missing or wrong in each part of the form: [the control, the message] or null. The steps do not go on and the covenant is
      not saved until it is right */
   const VALIDA = {
-    'Empezar desde': () => (propia && PAQUETES[tpl.nivel] && !tpl.libros ? [libFld.querySelector('select'), 'Elige si creas tú los libros y los hechizos o te los da la web al azar.']
-      : nueva && !(numv(f.presupuesto) > 0) ? [presIn, 'Indica cuántos Puntos de Construcción tiene la alianza: elige unos recursos de partida (débil, media o poderosa) o escribe el número.'] : null),
+    'Empezar desde': () => (nueva && !(numv(f.presupuesto) > 0) ? [presIn, 'Indica cuántos Puntos de Construcción tiene la alianza: elige unos recursos de partida (débil, media o poderosa) o escribe el número.'] : null),
     'Lo esencial': () => (!propia && !String(d.n || '').trim() ? [nameIn, 'Escribe el nombre de la alianza.'] : null),
     'Datos de la alianza': () => (String(f.fundada || '').trim() !== '' && !(numv(f.fundada) > 0) ? [fundIn, 'El año de fundación tiene que ser un número de año, como 1150.']
       : anio && numv(f.fundada) > anio ? [fundIn, 'Fundada en ' + f.fundada + ', pero la saga va por ' + anio + ': pon un año igual o anterior.'] : null)
@@ -266,7 +286,6 @@ async function abrirCreador(opts) {
   };
   async function aplicaPlantilla() {
     if (!(tpl.sit || tpl.nivel)) return true;
-    if (propia && PAQUETES[tpl.nivel] && !tpl.libros) { toast('Elige si creas tú los libros y los hechizos o te los da la web al azar.'); return false; }
     return aplicaPregen({ sit: tpl.sit, nivel: tpl.nivel, estacion: f.estacion || '', libros: propia ? tpl.libros : '' });
   }
   async function guardaPropia() {
@@ -294,7 +313,7 @@ async function abrirCreador(opts) {
     if (!await guarda(copiaForm(fichaDe(), !!(tpl.sit || tpl.nivel)), {}, 'Ficha de ' + nombre + ' guardada')) return false;
     // its library and Build Points, at random (alianzarecursos.js)
     const rec = tpl.nivel || '';
-    if (rec) { const m = await import('./alianzarecursos.js'); await m.generarRecursos({ id: nid, n: nombre, trib: d.tribunal }, rec); }
+    if (rec) { const m = await import('./alianzarecursos.js'); await m.ponFilas({ id: nid, n: nombre, trib: d.tribunal }, rec); }
     if (nueva) {
       if (opts.onSaved) opts.onSaved(nid); else location.hash = '#alianza--' + nid;
       // now it is saved: its steps of Boons and Hooks, Build Points and inhabitants, once the page has settled
