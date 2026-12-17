@@ -2779,3 +2779,5 @@ html.embed .main { padding-top: 16px; }
 .cov-bots-t { font: 600 12px/1.2 var(--f-ui, inherit); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
 @media (max-width: 640px) { .cov-bots { grid-template-columns: 1fr; } }
 @media (max-width: 640px) { .rp-row.sc { grid-template-columns: minmax(0, 1fr) auto auto; } .rp-row.sc > :nth-child(2) { grid-column: auto; order: 0; } }
+.cov-tierras .fa-rows > .btn { display: none; }   /* (the buttons below add them) */
+.gen-lote-l { max-height: 40vh; overflow: auto; margin: 6px 0 0; padding-left: 18px; font-size: 15px; }

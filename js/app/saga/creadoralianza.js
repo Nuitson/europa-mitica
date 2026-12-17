@@ -8,7 +8,7 @@
    calendario) se abren encima, ya sobre la alianza que se edita (alianzactx.js). */
 import { ABBR, apaga, artOf, ARTS, ARTS_F, ARTS_T, h, norm } from '../base.js';
 import { S } from './state.js';
-import { canWrite, curSeason, numv } from './rules.js';
+import { canWrite, curSeason, newId, numv } from './rules.js';
 import { confirmButton, confirmar, dbWrite, falta, field, inp, localDel, localPut, openModal, sel, stamp, toast } from './core.js';
 import { detalleSituacion } from '../situacion.js';
 import { usaAjena } from './alianzactx.js';
@@ -115,7 +115,7 @@ async function abrirCreador(opts) {
     if (PAQUETES[tpl.nivel]) { f.poder = PAQUETES[tpl.nivel].poder; poderSel.value = f.poder; avisoPoder(); }   // (the resources bring their level of power)
     const s = situacion(tpl.sit), paq = PAQUETES[tpl.nivel];
     detTpl.replaceChildren(...(s && D ? [detalleSituacion(s, D)] : []));
-    const pone = nueva ? ['El punto de partida del libro básico ya está puesto: el edificio de piedra (en «Datos de la alianza», Tierras y posesiones), el aura 3 y Condiciones de Vida 0; cada mago que añadas llega con un grog guerrero, un sirviente y un artesano. Lo que no quieras, bórralo.'] : [];
+    const pone = nueva ? ['El punto de partida del libro básico ya está puesto: el edificio de piedra (en «Construcciones»), el aura 3 y Condiciones de Vida 0; cada mago que añadas llega con un grog guerrero, un sirviente y un artesano. Lo que no quieras, bórralo.'] : [];
     if (tpl.desdeLibro) pone.push('Los datos de «' + tpl.desdeLibro.n + '» en «' + tpl.desdeLibro.ab + '»: nombre, Tribunal, año, estación y aura.');
     if (tpl.sit) pone.push(s && s.vt.length ? 'Sus Ventajas y Trabas, compensadas, en lugar de las que tenga la alianza.' : 'Ninguna Ventaja ni Traba: se quedan las que tenga la alianza.');
     if (paq) pone.push('Recursos de partida ' + paq.n.toLowerCase() + ': las filas del reparto de Puntos de Construcción y el nivel de poder ' + paq.poder.toLowerCase() + ' (se cambian en «Principal»).');
@@ -244,8 +244,41 @@ async function abrirCreador(opts) {
       field('Enlace de Google Maps (opcional)', inp(f.mapa, v => { f.mapa = v; }, { placeholder: 'https://maps.app.goo.gl/…', maxlength: '300', autocomplete: 'off' }))]),
     propia ? null : h('div', { class: 'fld-row' }, [field('Magi (más o menos)', inp(d.nmagi, v => { d.nmagi = v; }, { type: 'number', min: '0', inputmode: 'numeric' }), 'Cuántos hay en total, aunque no tengan nombre en la pestaña «Personajes».'), field('Etiquetas', etiquetasIn, 'Separadas por comas.')]),
     h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Reputaciones' }), filas(f.reputaciones, [['Reputación', 'Hechiceros…'], ['Nivel', '1', 'fa-n']], 'Añadir una reputación')]),
-    h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Tierras y posesiones' }), filas(f.tierras, [['Tierra', 'Valle de Ordesa…'], ['Área', '4,5 km²', 'fa-m'], ['Habitantes', '70', 'fa-n'], ['Notas', 'Notas']], 'Añadir una tierra')]),
     field('Notas', h('textarea', { rows: 5, oninput: ev => { f.notas = ev.target.value; } }, f.notas || ''), 'Su historia, sus vecinos… Una línea en blanco separa los párrafos.')]));
+
+  const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const pick = L => L[Math.floor(Math.random() * L.length)];
+  // ----- Construcciones: its lands and possessions (f.tierras: [name, area, inhabitants, notes]), to edit in place or to add with a window or at random
+  const tierrasBox = h('div', { class: 'cov-tierras' });
+  const COLS_T = [['Tierra o posesión', 'Valle de Ordesa, la torre del puente…'], ['Área', '4,5 km², 3 pisos…', 'fa-m'], ['Habitantes', '70', 'fa-n'], ['Notas', 'Notas']];
+  const pintaTierras = () => {
+    tierrasBox.replaceChildren(f.tierras.length ? filas(f.tierras, COLS_T, 'Añadir una fila en blanco') : h('p', { class: 'fh', text: 'Ninguna todavía: añádelas con los botones de abajo.' }));
+  };
+  const T_TIERRAS = [['El valle de', ['Ordesa', 'Añisclo', 'Pineta', 'Tena', 'Hecho', 'Ansó', 'Benasque', 'Broto']], ['El bosque de', ['robles', 'hayas', 'abetos', 'la Peña', 'los lobos', 'San Juan']],
+    ['Los pastos de', ['la sierra', 'Gabardito', 'la Collada', 'Aísa', 'Linza']], ['La vega del río', ['Aragón', 'Gállego', 'Cinca', 'Ara', 'Ésera', 'Isábena']], ['Las tierras de labor de', ['Jaca', 'Sasal', 'Fanlo', 'Bielsa', 'Laspuña']]];
+  const T_POSES = [['La torre de vigía', '3 pisos', '4'], ['El molino', '', '2'], ['La herrería', '', '3'], ['Los establos', 'para 20 caballos', '2'], ['La capilla', '', '1'], ['El puente fortificado', '', '6'],
+    ['La casa de baños', '', '1'], ['El granero', '', ''], ['La muralla exterior', '400 pasos de perímetro', ''], ['Las bodegas excavadas en la roca', '', ''], ['El scriptorium', '', '2'], ['La granja', '', '8']];
+  function nuevaTierra(posesion, alAzar) {
+    const sale = () => (posesion ? (p => [p[0], p[1], p[2], ''])(pick(T_POSES)) : (t => [t[0] + ' ' + pick(t[1]), (rnd(5, 90) / 10).toLocaleString('es-ES') + ' km²', String(pick([0, 0, 10, 20, 35, 60, 90])), ''])(pick(T_TIERRAS)));
+    const r = alAzar ? sale() : ['', '', '', ''];
+    const ins = COLS_T.map(([l, ph], j) => inp(r[j], v => { r[j] = v; }, { placeholder: ph, 'aria-label': l, maxlength: j === 3 ? '400' : '120', type: j === 2 ? 'number' : 'text', min: j === 2 ? '0' : null }));
+    const otra = alAzar ? h('button', { type: 'button', class: 'btn ghost', onclick: () => { sale().forEach((v, j) => { r[j] = v; ins[j].value = v; }); } }, 'Otra al azar') : null;
+    const ok = h('button', { type: 'button', class: 'btn' }, 'Añadir a la alianza');
+    const close = openModal((alAzar ? 'Añadir al azar ' : 'Añadir ') + (posesion ? 'una posesión' : 'una tierra'), [h('p', { class: 'fh', text: (alAzar ? '«Otra al azar» la vuelve a sacar; puedes cambiar lo que quieras. ' : '') + (posesion ? 'Un edificio o una propiedad de la alianza.' : 'Un terreno de la alianza: valle, bosque, pastos, tierras de labor…') + ' Se guarda con «Guardar».' }),
+      field(posesion ? 'Posesión' : 'Tierra', ins[0], null, 'req'), h('div', { class: 'fld-row' }, [field(posesion ? 'Dimensiones o pisos' : 'Área', ins[1]), field('Habitantes', ins[2])]), field('Notas', ins[3])],
+      [ok].concat(otra ? [otra] : [], [h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]));
+    ok.addEventListener('click', () => {
+      if (!String(r[0] || '').trim()) { falta(ins[0], posesion ? 'Escribe qué posesión es.' : 'Escribe el nombre de la tierra.'); return; }
+      f.tierras.push(r.map(v => String(v == null ? '' : v).trim()));
+      pintaTierras(); close();
+      toast((posesion ? 'Posesión' : 'Tierra') + ' añadida: ' + r[0]);
+    });
+  }
+  pintaTierras();
+  const botT = (t, fn, tip) => h('button', { type: 'button', class: 'btn ghost', title: tip, onclick: fn }, t);
+  body.push(sec('Construcciones', false, [h('p', { class: 'fh', text: 'Las tierras y las posesiones de la alianza (su edificio, sus torres, sus campos…). Se cambian aquí mismo y se guardan con «Guardar».' }), tierrasBox,
+    h('div', { class: 'cov-bots' }, [h('span', { class: 'cov-bots-t', text: 'Añadir' }), h('div', { class: 'actions' }, [botT('Tierra…', () => nuevaTierra(false, false), 'Un terreno: valle, bosque, pastos…'), botT('Posesión…', () => nuevaTierra(true, false), 'Un edificio o una propiedad')])]),
+    h('div', { class: 'cov-bots' }, [h('span', { class: 'cov-bots-t', text: 'Al azar' }), h('div', { class: 'actions' }, [botT('Tierra…', () => nuevaTierra(false, true), 'Una tierra del Pirineo al azar'), botT('Posesión…', () => nuevaTierra(true, true), 'Un edificio al azar')])])]));
 
   // ----- Personajes: the covenant's magi, companions, grogs and magical animals, in its sheet of inhabitants (they are saved at once,
   // like the big editors); the old «Magi que importan» of another covenant are shown with them and go into the sheet when it is saved
@@ -447,7 +480,7 @@ async function abrirCreador(opts) {
         [['Summa…', () => asignaLibro('Summa'), 'Una que ya está en la biblioteca de la web'], ['Tractatus…', () => asignaLibro('Tractatus'), 'Uno que ya está en la biblioteca de la web'], ['Texto de laboratorio…', () => asignaTexto(), 'Uno que ya está en los textos de laboratorio de la web']],
         [['Summa…', () => azar('summa'), 'De un Arte o una Habilidad, con un título de la base de datos de libros'], ['Tractatus…', () => azar('tractatus'), 'De un Arte o una Habilidad'], ['Texto de laboratorio…', () => azar('texto'), 'Un hechizo del catálogo, hasta el nivel que permite el poder de la alianza']]),
       h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Toda la biblioteca al azar' }),
-        h('p', { class: 'fh', text: 'Crea al azar los libros y los textos de laboratorio de las filas de la plantilla que no tienen libro (títulos de la base de datos de libros).' }),
+        h('p', { class: 'fh', text: 'Summae, tractatus y textos de laboratorio al azar hasta gastar los Puntos de Construcción que digas (como mucho, los que quedan por repartir).' }),
         h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => generaBiblioteca() }, 'Generar la biblioteca al azar…')])])]));
     body.push(sec('Vis y objetos encantados', false, [nota('El vis en bruto, las fuentes de vis y los objetos encantados de la alianza.'), rep(['Vis', 'Objetos encantados']),
       ...botones([['Vis en bruto…', () => nuevoVis('r'), 'Una reserva: peones de un Arte (1 punto por cada 5)'], ['Fuente de vis…', () => nuevoVis('f'), 'Peones de un Arte cada año (5 puntos por peón)'], ['Objeto encantado…', () => nuevoObjeto(), '2 puntos por cada 5 niveles de efectos']],
@@ -458,23 +491,6 @@ async function abrirCreador(opts) {
         [['Dinero…', () => asignaDinero(), 'Lo que hay en la tesorería de la saga'], ['Construcción…', () => asignaLab(), 'Los laboratorios de la web']],
         [['Dinero…', () => azar('dinero'), 'Unas libras de plata al azar'], ['Construcción…', () => azar('lab'), 'Un laboratorio más, estándar o más grande']])]));
   }
-  // the library at random, when the master asks: the saga's covenant, in its library and linked to its rows (alianzaazar.js); another one, in its own resources (alianzarecursos.js)
-  async function generaBiblioteca() {
-    if (!propia) {
-      if (recTocado && !(await confirmar('¿Generar la biblioteca?', 'Los cambios del reparto que no has guardado se pierden: la biblioteca nueva trae su propio reparto.', [], 'Sí, generarla'))) return;
-      const m = await import('./alianzarecursos.js');
-      m.openGenerarRecursos({ id: id, n: d.n, trib: d.tribunal }, () => { recPc = ((recActual() || {}).pc || []).map(r => r.slice(0, 4)); recNuevos = { libros: [], textos: [] }; recTocado = false; pintaReparto(); viab.pinta(); });
-      return;
-    }
-    usaAjena(null);
-    const g = fichaDe();
-    g.pc = f.pc;   // (the rows as they are in this window)
-    if (!g.pc.length) { toast('La alianza no tiene filas de Puntos de Construcción: elige unos recursos de partida o añade filas al reparto antes.'); return; }
-    const r = await (await import('./alianzaazar.js')).librosAlAzar(g);
-    if (!r) { toast('No se han podido crear los libros y los textos al azar: prueba otra vez.'); return; }
-    if (!r.libros && !r.textos) { toast('Todas las filas del reparto ya tienen su libro o su texto.'); return; }
-    if (await guarda(g, null, r.libros + ' libros y ' + r.textos + ' textos de laboratorio al azar')) { f.pc = fichaDe().pc; pintaReparto(); viab.pinta(); }
-  }
   /* what each button adds. The saga's covenant: a row of its sheet (a book, a text or an item of the web is linked: «libros:id»…; the
      rest keeps its data: [category, name, points, key, data]); another covenant: a row of its resources with what it is and its points,
      and its own copy of a book or a text (saved with «Guardar»). The key of a row of something of the web says where it came from */
@@ -482,8 +498,6 @@ async function abrirCreador(opts) {
   const nuevaClave = () => 'k' + Date.now().toString(36) + (clave++).toString(36);
   const tefo = t => (ABBR[artOf(t.tec)] || '?') + (ABBR[artOf(t.forma)] || '?');
   const nomLib = { Summa: ['una summa', 'summae'], Tractatus: ['un tractatus', 'tractatus'] };
-  const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
-  const pick = L => L[Math.floor(Math.random() * L.length)];
   const COL_REF = /^(libros|textos|armeria):/;
   // o: { ref, dato, nombre, pts, texto } (texto and pts: another covenant's row when it is not worked out from dato)
   function ponFila(cat, o) {
@@ -684,24 +698,105 @@ async function abrirCreador(opts) {
   const OBJETOS = ['Anillo', 'Bastón', 'Amuleto', 'Espejo', 'Cáliz', 'Capa', 'Daga', 'Broche', 'Vara', 'Talismán', 'Cinturón', 'Yelmo', 'Collar', 'Cuerno', 'Lámpara'];
   const LUGARES = ['El roble hueco', 'La fuente helada', 'La cueva de los murciélagos', 'El círculo de piedras', 'El nido del águila', 'El prado de las setas', 'El pozo antiguo', 'La cascada', 'El árbol del rayo', 'La ermita en ruinas'];
   const TIT = { summa: 'una summa', tractatus: 'un tractatus', texto: 'un texto de laboratorio', vis: 'vis en bruto', fuente: 'una fuente de vis', objeto: 'un objeto encantado', dinero: 'dinero', lab: 'una construcción' };
-  async function azar(que) {
-    const libro = que === 'summa' || que === 'tractatus', T = libro || que === 'texto' ? await import('./alianzaazar.js') : null, L = libro ? await import('./libros.js') : null;
-    if (libro) { try { await (await import('./librosnombres.js')).cargarNombres(); } catch (e) { toast('No se han podido cargar los títulos de los libros: prueba otra vez.'); return; } }
-    const spells = que === 'objeto' ? (await import('../info.js')).hechCat().list.filter(s => s && s.n && artOf(s.tec) && artOf(s.forma) && numv(s.nivel) > 0 && numv(s.nivel) <= tope()) : null;
-    const gen = () => {
-      if (que === 'summa') {
-        const arte = Math.random() < 2 / 3, nivel = arte ? rnd(5, 20) : rnd(1, 8), max = Math.min(22, arte ? 11 + (20 - nivel) : 11 + 3 * (8 - nivel));
-        return T.recursosAlAzar([['Biblioteca', 'Summa de ' + (arte ? 'un Arte' : 'una Habilidad') + ', nivel ' + nivel + ', calidad ' + rnd(Math.max(4, max - 8), max), '']], 'Al azar.').libros[0];
+  /* the random ones: the modules they need, loaded once, and one of a kind (cap: the most points it can cost; null when none fits) */
+  const AZ = { T: null, L: null, nombres: false, spells: null };
+  async function cargaAzar(que) {
+    if (!AZ.T) [AZ.T, AZ.L] = await Promise.all([import('./alianzaazar.js'), import('./libros.js')]);
+    if ((que === 'summa' || que === 'tractatus' || que === 'lote') && !AZ.nombres) { await (await import('./librosnombres.js')).cargarNombres(); AZ.nombres = true; }
+    if (que === 'objeto' && !AZ.spells) AZ.spells = (await import('../info.js')).hechCat().list.filter(s => s && s.n && artOf(s.tec) && artOf(s.forma) && numv(s.nivel) > 0);
+  }
+  function genUno(que, cap) {
+    const lim = cap == null ? Infinity : cap, T = AZ.T;
+    if (que === 'summa') {
+      for (let i = 0; i < 25; i++) {
+        const arte = Math.random() < 2 / 3, nivel = arte ? rnd(5, 20) : rnd(1, 8), max = Math.min(22, arte ? 11 + (20 - nivel) : 11 + 3 * (8 - nivel)), cal = rnd(Math.max(4, max - 8), max);
+        if ((arte ? nivel : 3 * nivel) + cal <= lim) return T.recursosAlAzar([['Biblioteca', 'Summa de ' + (arte ? 'un Arte' : 'una Habilidad') + ', nivel ' + nivel + ', calidad ' + cal, '']], 'Al azar.').libros[0];
       }
-      if (que === 'tractatus') return T.recursosAlAzar([['Biblioteca', 'Tractatus de calidad ' + rnd(6, 11), '']], 'Al azar.').libros[0];
-      if (que === 'texto') { const t = tope(); return T.recursosAlAzar([['Textos de laboratorio', t + ' niveles de hechizos (ninguno por encima de ' + t + ')', '']], 'Al azar.').textos[0]; }
-      if (que === 'vis') return { arte: pick(ARTS), peones: rnd(3, 30) };
-      if (que === 'fuente') return { n: pick(LUGARES), arte: pick(ARTS), peones: rnd(1, 5) };
-      if (que === 'objeto') { const s = pick(spells); return s ? { n: pick(OBJETOS) + ' de «' + s.n + '»', nivel: numv(s.nivel), nota: s.n + ' (' + tefo(s) + ' ' + numv(s.nivel) + ')' } : null; }
-      if (que === 'dinero') return { libras: rnd(5, 60) * 10 };
-      const tam = pick([0, 0, 1, 2, 3]);
-      return { n: tam ? 'Laboratorio no estándar de Tamaño ' + tam : 'Laboratorio adicional estándar', pts: 50 + 20 * tam };
+      return null;
+    }
+    if (que === 'tractatus') { const hi = Math.min(11, lim); return hi < 3 ? null : T.recursosAlAzar([['Biblioteca', 'Tractatus de calidad ' + rnd(Math.min(6, hi), hi), '']], 'Al azar.').libros[0]; }
+    if (que === 'texto') { const t = Math.min(tope(), lim * 5); return t < 1 ? null : T.recursosAlAzar([['Textos de laboratorio', t + ' niveles de hechizos (ninguno por encima de ' + t + ')', '']], 'Al azar.').textos[0] || null; }
+    if (que === 'vis') return { arte: pick(ARTS), peones: rnd(3, 30) };
+    if (que === 'fuente') return { n: pick(LUGARES), arte: pick(ARTS), peones: rnd(1, 5) };
+    if (que === 'objeto') { const s = pick(AZ.spells.filter(x => numv(x.nivel) <= tope())); return s ? { n: pick(OBJETOS) + ' de «' + s.n + '»', nivel: numv(s.nivel), nota: s.n + ' (' + tefo(s) + ' ' + numv(s.nivel) + ')' } : null; }
+    if (que === 'dinero') return { libras: rnd(5, 60) * 10 };
+    const tam = pick([0, 0, 1, 2, 3]);
+    return { n: tam ? 'Laboratorio no estándar de Tamaño ' + tam : 'Laboratorio adicional estándar', pts: 50 + 20 * tam };
+  }
+  const costeLib = (q, x) => (q === 'texto' ? Math.ceil(numv(x.nivel) / 5) : AZ.L.libroPts(x));
+  // books and texts at random until the points run out (summae and tractatus more often; the texts fill what is left)
+  function loteAzar(P) {
+    const out = [];
+    let r = P;
+    for (let i = 0; i < 500 && r >= 1; i++) {
+      const u = Math.random(), q = r < 3 ? 'texto' : u < 0.4 ? 'summa' : u < 0.75 ? 'tractatus' : 'texto';
+      const x = genUno(q, r);
+      if (!x) continue;
+      const c = costeLib(q, x);
+      if (!(c >= 1) || c > r) continue;
+      out.push({ q: q, x: x, c: c });
+      r -= c;
+    }
+    return out;
+  }
+  /* the library at random: the master says how many Build Points (at most the ones still to distribute), sees what comes out and adds it */
+  async function generaBiblioteca() {
+    const quedan = viab.datos().pc.quedan;
+    try { await cargaAzar('lote'); } catch (e) { toast('No se han podido cargar los títulos de los libros: prueba otra vez.'); return; }
+    const pIn = inp(quedan > 0 ? String(quedan) : '', () => { lote = []; pinta(); }, { type: 'number', min: '1', max: quedan > 0 ? String(quedan) : null, inputmode: 'numeric' });
+    const caja = h('div', { class: 'gen-lote', 'aria-live': 'polite' });
+    const sacar = h('button', { type: 'button', class: 'btn ghost' }, 'Sacar al azar');
+    const ok = h('button', { type: 'button', class: 'btn' }, 'Añadir a la alianza');
+    let lote = [];
+    const pinta = () => {
+      sacar.textContent = lote.length ? 'Otra al azar' : 'Sacar al azar';
+      if (!lote.length) { caja.replaceChildren(); apaga(ok, 'Primero pulsa «Sacar al azar».'); return; }
+      ok.disabled = false; ok.title = '';
+      const nl = lote.filter(y => y.q !== 'texto').length, nt = lote.length - nl, tot = lote.reduce((t, y) => t + y.c, 0);
+      caja.replaceChildren(h('p', null, h('b', { text: plural(nl, 'libro', 'libros') + ' y ' + plural(nt, 'texto de laboratorio', 'textos de laboratorio') + ': ' + tot + ' de ' + Math.round(numv(pIn.value)) + ' puntos' })),
+        h('ul', { class: 'gen-lote-l' }, lote.map(y => h('li', { text: (y.q === 'texto' ? y.x.n + ' (' + tefo(y.x) + ' ' + y.x.nivel + ')' : AZ.L.libroLabel(y.x) + ': «' + y.x.n + '»' + (y.x.mundano ? ' (mundano)' : '')) + ' · ' + plural(y.c, 'punto', 'puntos') }))));
     };
+    const sinSitio = !(quedan > 0) ? (quedan == null ? (propia ? 'La alianza no tiene Puntos de Construcción: elige su nivel de poder en «Principal» (da los que tiene).' : 'La alianza no tiene Puntos de Construcción: escríbelos en «Principal».') : 'No quedan Puntos de Construcción por repartir.') : '';
+    const close = openModal('Generar la biblioteca al azar', [h('p', { class: 'fh', text: 'Summae, tractatus y textos de laboratorio al azar (títulos de la base de datos de libros; hechizos del catálogo hasta el nivel que permite el poder de la alianza) hasta gastar los puntos que digas. ' + dondeVa }),
+      field('Puntos de Construcción que gastar', pIn, quedan > 0 ? 'Como mucho ' + quedan + ': los que quedan por repartir.' : sinSitio, 'req'), h('div', { class: 'actions' }, [sacar]), caja],
+      [ok, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
+    if (sinSitio) { apaga(sacar, sinSitio); pIn.disabled = true; }
+    pinta();
+    sacar.addEventListener('click', () => {
+      const P = Math.round(numv(pIn.value));
+      if (!(P > 0)) { falta(pIn, 'Indica cuántos Puntos de Construcción gastar.'); return; }
+      if (P > quedan) { falta(pIn, 'Como mucho ' + quedan + ': son los que quedan por repartir.'); return; }
+      lote = loteAzar(P);
+      if (!lote.length) { falta(pIn, 'Con tan pocos puntos no sale nada: prueba con más.'); return; }
+      pinta();
+    });
+    ok.addEventListener('click', async () => {
+      if (!lote.length) { falta(sacar, 'Primero pulsa «Sacar al azar».'); return; }
+      ok.disabled = true;
+      const hecho = await anadeLote(lote);
+      ok.disabled = false;
+      if (hecho) { close(); toast(plural(lote.length, 'libro o texto añadido', 'libros y textos añadidos') + ' a ' + (d.n || 'la alianza')); }
+    });
+  }
+  // the saga's covenant: the books and texts go to the saga's library at once (in batches, like alianzaazar.js); another covenant: its copies
+  async function anadeLote(lote) {
+    if (!propia) { lote.forEach(y => (y.q === 'texto' ? filaTexto(y.x, '') : filaLibro(AZ.L, y.x, ''))); return true; }
+    const ops = lote.map(y => {
+      const doc = y.q === 'texto' ? Object.assign({ idioma: 'Latín', autor: '', prop: 'Alianza' }, y.x) : y.x;
+      return [y.q === 'texto' ? 'tx' : 'li', (y.q === 'texto' ? 'textos/' : 'libros/') + newId((y.q === 'texto' ? 'texto ' : 'libro ') + (doc.tema || doc.n || '')), doc, y.q];
+    });
+    for (let i = 0; i < ops.length; i += 250) {
+      const part = ops.slice(i, i + 250);
+      if (!await dbWrite(() => { const b = S.db.batch(); part.forEach(([, ruta, doc]) => b.set(ruta, stamp(doc, true))); return b.commit(); }, null)) return false;
+      part.forEach(([key, ruta, doc, q]) => { const did = ruta.slice(ruta.indexOf('/') + 1); localPut(key, did, doc); f.pc.push(q === 'texto' ? ['Textos de laboratorio', '', '', 'textos:' + did, ''] : ['Biblioteca', '', '', 'libros:' + did, '']); });
+    }
+    pintaReparto(); viab.pinta();
+    return true;
+  }
+  async function azar(que) {
+    const libro = que === 'summa' || que === 'tractatus', L = libro ? (await import('./libros.js')) : null;
+    try { await cargaAzar(que); } catch (e) { toast('No se han podido cargar los títulos de los libros: prueba otra vez.'); return; }
+    const gen = () => genUno(que, null);
     const vista = x => {
       if (!x) return 'No ha salido nada: prueba otra vez.';
       if (libro) return L.libroLabel(x) + ': «' + x.n + '»' + (x.autor ? ', de ' + x.autor : '') + (x.mundano ? ' (libro mundano)' : '') + ' · ' + L.libroPts(x) + ' Puntos de Construcción';
@@ -765,7 +860,7 @@ async function abrirCreador(opts) {
       h('p', { class: 'fh', text: 'Una plantilla con recursos genera ya los habitantes, el aura y las finanzas. Revísalos en sus hojas: el panel de arriba dice si la alianza se sostiene, si hay un grog por magus y si faltan sirvientes o transportistas.' }),
       h('div', { class: 'actions' }, [h('a', { class: 'btn ghost', href: hojas + '--habitantes', text: 'Habitantes' }), h('a', { class: 'btn ghost', href: hojas + '--finanzas', text: 'Finanzas' })])]);
     const por = t => body.find(e => e.querySelector && e.querySelector('summary') && e.querySelector('summary').textContent === t);
-    const orden = nueva ? ['Empezar desde', 'Principal', 'Datos de la alianza'] : ['Ventajas y Trabas', 'Personajes', 'Biblioteca', 'Vis y objetos encantados', 'Tesorería', 'Habitantes y finanzas', 'Notas del máster'];
+    const orden = nueva ? ['Empezar desde', 'Principal', 'Datos de la alianza', 'Construcciones'] : ['Construcciones', 'Ventajas y Trabas', 'Personajes', 'Biblioteca', 'Vis y objetos encantados', 'Tesorería', 'Habitantes y finanzas', 'Notas del máster'];
     const pasos = orden.map(t => t === 'Habitantes y finanzas' ? habSec : por(t)).filter(Boolean);
     if (!nueva) { const dat = por('Datos de la alianza'); if (dat) pasos.unshift(dat); }
     const ind = h('ol', { class: 'cov-pasos', 'aria-label': 'Pasos' });

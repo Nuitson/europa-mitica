@@ -86,7 +86,7 @@ function panelViabilidad(get) {
     box.replaceChildren(cab, cats, lista);
   }
   pinta();
-  return { el: box, pinta: pinta };
+  return { el: box, pinta: pinta, datos: () => viabilidad(get()) };
 }
 
 export { esPlan, panelViabilidad, viabilidad };
