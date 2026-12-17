@@ -65,7 +65,12 @@ async function abrirCreador(opts) {
   const auraIn = inp(d.aura, v => { d.aura = v; }, { type: 'number', min: '0', inputmode: 'numeric', placeholder: '3' });
   const nameIn = inp(d.n, v => { d.n = v; avisoDup(); }, { placeholder: 'Jaferia, Barcelona…', maxlength: '80', disabled: propia ? true : null });
   const tribSel = sel(TRIBUNALES, d.tribunal, v => { d.tribunal = v; });
+  /* the Build Points the covenant has (f.presupuesto): a new one needs them, from its resources (which put their total) or written by hand */
+  const totalPaq = k => PAQUETES[k].pc.reduce((t, r) => t + (numv(r[2]) || 0), 0);
+  const presIn = inp(f.presupuesto, v => { f.presupuesto = v; }, { type: 'number', min: '1', inputmode: 'numeric', placeholder: '200, 800, 2000…' });
+  const presFld = propia ? null : field('Puntos de Construcción', presIn, 'Los que tiene la alianza para repartir. Al elegir unos recursos de partida se ponen solos; si no, escríbelos.', nueva ? 'req' : '');
   function pintaTpl() {
+    if (PAQUETES[tpl.nivel] && !propia) { f.presupuesto = totalPaq(tpl.nivel); presIn.value = f.presupuesto; presIn.dispatchEvent(new Event('change')); }
     libFld.style.display = !propia || !PAQUETES[tpl.nivel] ? 'none' : '';   // (not «hidden»: the field's own display rule would win)
     const s = situacion(tpl.sit);
     detTpl.innerHTML = '';
@@ -107,7 +112,7 @@ async function abrirCreador(opts) {
     yaRec ? h('p', { class: 'note warn', text: 'Ya tiene recursos: si eliges unos, se cambian por los nuevos.' }) : null,
     id && !propia && S.al[id].ficha && (S.al[id].ficha.vt || []).length ? h('p', { class: 'note warn', text: 'Ya tiene Ventajas y Trabas: lo que traiga la plantilla las sustituye.' }) : null];
   body.push(sec(nueva ? 'Empezar desde' : 'Plantilla y recursos', nueva, [h('p', { class: 'fh', text: 'Una alianza hecha: un ejemplo del libro básico, una situación de «Alianzas» (con sus Ventajas y Trabas, compensadas), una homebrew o, para otras alianzas, una de los libros de Tribunal; y los recursos de partida del libro básico (libros, textos de laboratorio, vis y objetos encantados). Todo es opcional.' }),
-    field('Plantilla', origenSel), detTpl, field('Recursos de partida', nivSel, 'Débil 200 puntos, media 800, poderosa 2000. Los libros y los textos salen al azar, con títulos de la base de datos de libros.'), libFld, notaTpl].concat(avisos, [puntoPartida()])));
+    field('Plantilla', origenSel), detTpl, field('Recursos de partida', nivSel, 'Débil 200 puntos, media 800, poderosa 2000. Los libros y los textos salen al azar, con títulos de la base de datos de libros.'), presFld, libFld, notaTpl].concat(avisos, [puntoPartida()])));
 
   // ----- Lo esencial
   const dupBox = h('div', { 'aria-live': 'polite' });
@@ -179,7 +184,8 @@ async function abrirCreador(opts) {
   /* what is missing or wrong in each part of the form: [the control, the message] or null. The steps do not go on and the covenant is
      not saved until it is right */
   const VALIDA = {
-    'Empezar desde': () => (propia && PAQUETES[tpl.nivel] && !tpl.libros ? [libFld.querySelector('select'), 'Elige si creas tú los libros y los hechizos o te los da la web al azar.'] : null),
+    'Empezar desde': () => (propia && PAQUETES[tpl.nivel] && !tpl.libros ? [libFld.querySelector('select'), 'Elige si creas tú los libros y los hechizos o te los da la web al azar.']
+      : nueva && !(numv(f.presupuesto) > 0) ? [presIn, 'Indica cuántos Puntos de Construcción tiene la alianza: elige unos recursos de partida (débil, media o poderosa) o escribe el número.'] : null),
     'Lo esencial': () => (!propia && !String(d.n || '').trim() ? [nameIn, 'Escribe el nombre de la alianza.'] : null),
     'Datos de la alianza': () => (String(f.fundada || '').trim() !== '' && !(numv(f.fundada) > 0) ? [fundIn, 'El año de fundación tiene que ser un número de año, como 1150.']
       : anio && numv(f.fundada) > anio ? [fundIn, 'Fundada en ' + f.fundada + ', pero la saga va por ' + anio + ': pon un año igual o anterior.'] : null)
@@ -253,7 +259,7 @@ async function abrirCreador(opts) {
   // the sheet's own fields of the form go over the sheet as it is saved now (the big editors save theirs apart)
   const copiaForm = (g, soloLlenos) => {
     const p = (k, v) => { if (!soloLlenos || String(v == null ? '' : v).trim() !== '') g[k] = v; };
-    ['lugar', 'coords', 'mapa', 'aegis', 'fundada', 'estacion', 'notas'].forEach(k => p(k, f[k]));
+    ['lugar', 'coords', 'mapa', 'aegis', 'fundada', 'estacion', 'notas'].concat(propia ? [] : ['presupuesto']).forEach(k => p(k, f[k]));
     g.reputaciones = f.reputaciones; g.tierras = f.tierras;
     if (!propia || !soloLlenos) g.poder = f.poder || g.poder;
     return g;
