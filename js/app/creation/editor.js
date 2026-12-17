@@ -921,6 +921,7 @@ function viewEditor(id, override, opts) {
     if (ok) {
       if (!orig && !esPnj) store(DRAFT_KEY, null);
       localPut('pj', pid, out);
+      if (!orig) await (await import('../saga/alianza.js')).asignaPendiente(pid, out);   // (created from a covenant's tab «Personajes»)
       // a PNJ asked for from a game goes into it, and the master goes back to the game (saga/partidas.js)
       if (!orig && esPnj) {
         const m = await import('../saga/partidas.js'), par = m.partidaDelPnj();

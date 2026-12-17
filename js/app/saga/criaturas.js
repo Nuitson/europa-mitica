@@ -355,6 +355,7 @@ async function guardaCriatura(id, d, c, opts) {
   const ok = await dbWrite(() => S.db.doc('personajes/' + pid).set(stamp(doc, !orig)), id ? 'Criatura guardada' : opts.pnj ? 'PNJ creado: solo lo ves tú hasta que lo publiques' : 'Criatura creada');
   if (!ok) return null;
   localPut('pj', pid, doc);
+  if (!orig) await (await import('./alianza.js')).asignaPendiente(pid, doc);   // (created from a covenant's tab «Personajes»)
   // a PNJ asked for from a game goes into it, as the editor's do (saga/partidas.js)
   TRAS[pid] = null;
   if (!orig && opts.pnj) {

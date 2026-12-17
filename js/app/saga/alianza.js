@@ -12,8 +12,8 @@ import { confirmButton, datalist, dbWrite, falta, field, inp, localPut, openModa
 import { calendarioAlianza, canWrite, curSeason, ID_TIEMPO, numv, reservaVis, sname, TXT_CALENDARIO, tiempoAlianza, visAnual } from './rules.js';
 import { writeEstado } from './seasons.js';
 import { fichaArchivo, sagaCov, sagaTrib, TRIBUNALES, tribName, tribTitle } from './covenant.js';
-import { auraCtx as sagaAura, ctxId, docAjena, esAjena, usaAjena } from './alianzactx.js';
-import { calcFin, calcHab, generar, hojasDe, movimientos, nivelVida, hojasDesdeArchivo, limpiaHojas, normalizaHojas, viewHoja } from './alianzahojas.js';
+import { auraCtx as sagaAura, ctxId, docAjena, esAjena, pendientePj, usaAjena } from './alianzactx.js';
+import { basico, calcFin, calcHab, generar, personaDe, hojasDe, movimientos, nivelVida, hojasDesdeArchivo, limpiaHojas, normalizaHojas, viewHoja } from './alianzahojas.js';
 import { detalleSituacion } from '../situacion.js';
 import { FONDOS, fondoDe, pcCapacidad, pcEditor, pcFila, pcFondos, pcProblemas, pcTotal } from './pcedit.js';
 import { hbActive, hbPregen, hbPregenData } from './homebrew.js';
@@ -68,7 +68,7 @@ const PUNTO_PARTIDA = [
 ];
 // (each line of the book with a short title of what it is about)
 const PUNTO_PARTIDA_T = ['Edificio y aura', 'Recursos', 'Habitantes', 'Defensa', 'Condiciones de vida'];
-const puntoPartida = () => h('details', { class: 'vdr pp-box' }, [h('summary', { text: 'Cómo empieza cualquier alianza (libro básico)' }),
+const puntoPartida = siempre => h('details', { class: 'vdr pp-box' }, [h('summary', { text: siempre ? 'Punto de partida de cualquier alianza (libro básico): se pone siempre, con o sin plantilla' : 'Cómo empieza cualquier alianza (libro básico)' }),
   h('p', { class: 'fh', text: 'Lo que tiene antes de repartir los Puntos de Construcción y elegir las Ventajas y Trabas:' }),
   h('ul', { class: 'pp-l' }, PUNTO_PARTIDA.map((t, i) => h('li', null, [h('b', { text: PUNTO_PARTIDA_T[i] || '' }), h('span', { text: t })])))]);
 const PAQUETES = {
@@ -999,6 +999,23 @@ async function aplicaPregen(o) {
   const extra = que._aura != null && que._aura !== sagaAura() ? { aura: que._aura } : null;
   return guarda(f, extra, 'Alianza pregenerada' + (sit ? ': ' + sit.n : '') + (paq ? ', recursos ' + paq.n.toLowerCase() : '') + (hecho.concat(azarTxt ? [azarTxt] : []).length ? ' (' + hecho.concat(azarTxt ? [azarTxt] : []).join(', ') + ')' : ''));
 }
+/* a character just created from the covenant editor's tab «Personajes» (creation/editor.js, criaturas.js): it goes into that
+   covenant's inhabitants, linked to its sheet; a magus brings the core book's grog, servant and craftsman (basico) */
+async function asignaPendiente(pid, pj) {
+  const p = pendientePj();
+  if (!p || S.owner !== true) return;
+  pendientePj(null);
+  const al = p.al === 'propia' ? null : p.al;
+  if (al && !S.al[al]) return;
+  usaAjena(al);
+  try {
+    const f = fichaDe();
+    if (f.hab.personas.some(x => x.pj === pid)) return;
+    f.hab.personas.push(personaDe(p.g, pid, pj || {}));
+    if (p.g === 'consejo') basico(f);
+    await guarda(f, null, (pj.nombre || 'El personaje') + ' añadido a ' + (al ? S.al[al].n : sagaCov().n));
+  } finally { usaAjena(null); }
+}
 /* a saga just made (js/cuenta.js, «Saga nueva») asks the master for the covenant's template and resources: the creator opens, once, on the sheet */
 function pregenPendiente() {
   let o = null;
@@ -1031,4 +1048,4 @@ function fichaImprimirDe() {
   return { f: f, niv: nivelDe(f), vt: vt, vtE: f.vt.map(vtDe), pc: pc };
 }
 
-export { revisa, aplicaPregen, balance, cargar, cargarHb, coordsFld, datos, desdeArchivo, EJEMPLOS, ESTADOS_AL, fichaDe, fichaImprimir, fichaVacia, filas, finDeAlianza, guarda, hbAlianzas, hbAlianzasOn, LIBROS_OP, nivelDe, openCalendario, openCambio, openPC, openVT, PAQUETES, PODER, PREGEN_KEY, puntoPartida, RELACIONES, situacion, TXT_LIBROS_OP, viewFicha };
+export { revisa, aplicaPregen, asignaPendiente, balance, cargar, cargarHb, coordsFld, datos, desdeArchivo, EJEMPLOS, ESTADOS_AL, fichaDe, fichaImprimir, fichaVacia, filas, finDeAlianza, guarda, hbAlianzas, hbAlianzasOn, LIBROS_OP, nivelDe, openCalendario, openCambio, openPC, openVT, PAQUETES, PODER, PREGEN_KEY, puntoPartida, RELACIONES, situacion, TXT_LIBROS_OP, viewFicha };

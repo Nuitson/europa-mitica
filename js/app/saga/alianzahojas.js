@@ -311,7 +311,7 @@ function limpiaHojas(f) {
   const n = v => (t(v) === '' ? '' : isFinite(Number(String(v).replace(',', '.'))) ? Number(String(v).replace(',', '.')) : t(v));
   const fila = (o, ks) => { const r = {}; ks.forEach(k => { const v = o[k]; if (v != null && t(v) !== '') r[k] = typeof v === 'number' ? v : t(v); }); return r; };
   return {
-    hab: { personas: f.hab.personas.filter(p => t(p.n)).map(p => fila(p, ['g', 'n', 'nac', 'llegada', 'gen', 'ocu', 'obj', 'nv', 'pts', 'cv', 'don', 'lm', 'nota'])),
+    hab: { personas: f.hab.personas.filter(p => t(p.n)).map(p => fila(p, ['g', 'n', 'pj', 'nac', 'llegada', 'gen', 'ocu', 'obj', 'nv', 'pts', 'cv', 'don', 'lm', 'nota'])),
       mods: { cv: numv(f.hab.mods.cv) || 0, equipo: numv(f.hab.mods.equipo) || 0, finanzas: numv(f.hab.mods.finanzas) || 0, pension: !!f.hab.mods.pension,
         parte: Object.fromEntries(['cv', 'equipo', 'finanzas'].map(k => [k, parteDe(f.hab.mods, k)]).filter(([, v]) => v !== 1)), otros: (f.hab.mods.otros || []).filter(o => t(o.n) || numv(o.pts)).map(o => ({ n: t(o.n), pts: numv(o.pts) || 0 })) },
       esp: Object.fromEntries(ESP.map(([k]) => [k, fila(f.hab.esp[k] || {}, ['pj', 'n', 'pre', 'hab'])]).filter(([, v]) => Object.keys(v).length)),
@@ -394,6 +394,33 @@ function hojasDesdeArchivo(doc, f) {
 }
 
 /* ---------- «Generar»: from the creation (the saga's characters, the Boons and Hooks, the Build Points) */
+/* the core book's start of any covenant, with no Build Points: a stone building, an aura of 3 and, for each magus, a grog (a warrior)
+   and two more inhabitants (a servant and a craftsman); Living Conditions 0 (the default). What is missing is added and nothing is
+   deleted. Gives what it added */
+function basico(f) {
+  const [ca] = curSeason(), out = [];
+  if (!f.aura.hist.length) { const a = sagaAura(); f.aura.hist.push({ a: parseInt(f.fundada, 10) || ca, base: a, act: a, res: 'Fundación' }); out.push('aura ' + a); }
+  if (Array.isArray(f.tierras) && !f.tierras.some(r => /edificio/i.test(String(r[0] || '')))) {
+    f.tierras.push(['Edificio de piedra de la alianza', '', '', 'Con habitaciones para los magi y los demás habitantes, apartado de la sociedad mundana. Es difícil asaltarlo, pero no aguantaría un asalto militar a gran escala sin magia.']);
+    out.push('el edificio');
+  }
+  const P = f.hab.personas, magi = P.filter(p => p.g === 'consejo').length;
+  let n = 0;
+  [['turba', 'Grog', 'Guerrero'], ['sirvientes', 'Sirviente', 'Servicio de la casa'], ['artesanos', 'Artesano', 'Herrero, carpintero…']].forEach(([g, nom, ocu]) => {
+    for (let i = P.filter(p => p.g === g).length; i < magi; i++) { P.push({ g: g, n: nom + ' ' + (i + 1), ocu: ocu }); n++; }
+  });
+  if (n) out.push(n + (n === 1 ? ' habitante' : ' habitantes'));
+  return out;
+}
+/* a character of the saga as an inhabitant of a group (the editor's tab «Personajes»), linked to its sheet */
+function personaDe(g, pid, pj) {
+  const v = (pj.virtudes || []).map(x => norm(x.n || '')).join(' | ');
+  const p = { g: g, n: pj.nombre || 'Sin nombre', pj: pid, nac: parseInt(pj.nacimiento, 10) || '' };
+  if (g === 'consejo') { p.ocu = 'Magus' + (pj.casa ? ' de ' + pj.casa : ''); p.don = /don silencioso/.test(v) ? 'Silencioso' : /don estridente/.test(v) ? 'Estridente' : 'Estándar'; }
+  else if (g === 'animales') p.ocu = 'Animal mágico' + (pj.concepto ? ': ' + pj.concepto : '');
+  else p.ocu = pj.concepto || pj.tipo || '';
+  return p;
+}
 function generar(f, vt, que) {
   const [ca] = curSeason();
   const ids = new Set(vt.map(e => e.id));
@@ -1148,4 +1175,4 @@ function viewHoja(tab, content, f, can, vt, guarda) {
   else if (tab === 'concilio') viewConcilio(content, f, can);
 }
 
-export { hojasDe, ARMAS, CALIDAD, DONES, GRUPOS, movimientos, resumenDe, nivelVida, ptsDe, vidaDePj, calcFin, calcHab, contabilidadSec, generar, visSec, HOJAS, hojasDesdeArchivo, limpiaHojas, normalizaHojas, viewHoja };
+export { basico, personaDe, hojasDe, ARMAS, CALIDAD, DONES, GRUPOS, movimientos, resumenDe, nivelVida, ptsDe, vidaDePj, calcFin, calcHab, contabilidadSec, generar, visSec, HOJAS, hojasDesdeArchivo, limpiaHojas, normalizaHojas, viewHoja };

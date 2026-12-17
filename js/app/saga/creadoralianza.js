@@ -5,12 +5,13 @@
    notas), «Personajes» (magi, compañeros, grogs y animales mágicos, en su hoja de Habitantes), «Recursos» (Ventajas y Trabas,
    reparto y biblioteca) y las notas del máster. Los editores grandes (Ventajas y Trabas, Puntos de construcción, cambio en juego,
    calendario) se abren encima, ya sobre la alianza que se edita (alianzactx.js). */
-import { h, norm } from '../base.js';
+import { apaga, h, norm } from '../base.js';
 import { S } from './state.js';
 import { canWrite, curSeason, numv } from './rules.js';
 import { confirmButton, confirmar, dbWrite, falta, field, inp, localDel, localPut, openModal, sel, stamp, toast } from './core.js';
 import { detalleSituacion } from '../situacion.js';
-import { usaAjena } from './alianzactx.js';
+import { pendientePj, usaAjena } from './alianzactx.js';
+import { basico, personaDe } from './alianzahojas.js';
 import { esPlan, panelViabilidad } from './alianzaviabilidad.js';
 import { bookCovs, covenantsOf, sagaCov, sagaTrib, TRIBUNALES, tribName } from './covenant.js';
 import { aplicaPregen, balance, cargar, cargarHb, coordsFld, datos, EJEMPLOS, ESTADOS_AL, fichaDe, fichaVacia, filas, guarda, hbAlianzas, hbAlianzasOn, nivelDe,
@@ -18,7 +19,9 @@ import { aplicaPregen, balance, cargar, cargarHb, coordsFld, datos, EJEMPLOS, ES
 
 const ESTACIONES = ['Primavera', 'Verano', 'Otoño', 'Invierno'];
 // the tab «Personajes»: [group of the sheet of inhabitants, title, button]
-const GRUPOS_PJ = [['consejo', 'Magos', 'Añadir un mago…'], ['companeros', 'Compañeros', 'Añadir un compañero…'], ['turba', 'Grogs', 'Añadir un grog…'], ['animales', 'Animales mágicos', 'Añadir un animal mágico…']];
+const GRUPOS_PJ = [['consejo', 'Magos', 'Crear un mago…'], ['companeros', 'Compañeros', 'Crear un compañero…'], ['turba', 'Grogs', 'Crear un grog…'], ['animales', 'Animales mágicos', 'Crear un animal mágico…']];
+// what the character creator (saga/nuevo.js) starts with for each group: [role, being, the words of the window]; a PNJ for another covenant
+const CREA = { consejo: ['magus', 'humano', 'un mago'], companeros: ['companero', 'humano', 'un compañero'], turba: ['grog', 'humano', 'un grog'], animales: ['companero', 'magica', 'un animal mágico'] };
 const sec = (titulo, abierta, nodos) => h('details', { class: 'vdr cov-sec', open: abierta ? true : null }, [h('summary', { text: titulo }), h('div', { class: 'cov-sec-b' }, nodos.filter(Boolean))]);
 const tribCorto = k => tribName(k).replace(/^(el|los) /, '').replace(/^./, m => m.toUpperCase());
 const sinTilde = s => norm(String(s || '')).replace(/[^a-z0-9]+/g, ' ').trim();
@@ -94,14 +97,14 @@ async function abrirCreador(opts) {
     if (PAQUETES[tpl.nivel]) { f.poder = PAQUETES[tpl.nivel].poder; poderSel.value = f.poder; avisoPoder(); }   // (the resources bring their level of power)
     const s = situacion(tpl.sit), paq = PAQUETES[tpl.nivel];
     detTpl.replaceChildren(...(s && D ? [detalleSituacion(s, D)] : []));
-    const pone = [];
+    const pone = ['El punto de partida del libro básico, siempre: el edificio de piedra, el aura 3 y, por cada magus, un grog guerrero, un sirviente y un artesano (lo que falte); Condiciones de Vida 0.'];
     if (tpl.desdeLibro) pone.push('Los datos de «' + tpl.desdeLibro.n + '» en «' + tpl.desdeLibro.ab + '»: nombre, Tribunal, año, estación y aura.');
     if (tpl.sit) pone.push(s && s.vt.length ? 'Sus Ventajas y Trabas, compensadas, en lugar de las que tenga la alianza.' : 'Ninguna Ventaja ni Traba: se quedan las que tenga la alianza.');
     if (paq) pone.push('Recursos de partida ' + paq.n.toLowerCase() + ': las filas del reparto de Puntos de Construcción y el nivel de poder ' + paq.poder.toLowerCase() + ' (se cambian en «Principal»).');
     else if (tpl.origen) pone.push('Sin recursos de partida: el reparto de Puntos de Construcción no cambia (se eligen en «Principal»).');
     if (tpl.origen && tpl.estacion) pone.push('Estación de fundación: ' + tpl.estacion.toLowerCase() + '.');
     if (tpl.sit || paq) pone.push('Los habitantes, el aura y las finanzas que falten (no borra los que ya hay).');
-    notaTpl.replaceChildren(...(pone.length ? [h('b', { text: nueva ? 'Al crear la alianza, la plantilla pone' : 'Al pulsar «Guardar», la plantilla pone' }), h('ul', null, pone.map(t => h('li', { text: t })))] : []));
+    notaTpl.replaceChildren(h('b', { text: nueva ? 'Al crear la alianza se pone' : 'Al pulsar «Guardar» se pone' }), h('ul', null, pone.map(t => h('li', { text: t }))));
     viab.pinta();
   }
   // what a template would set, without touching anything yet
@@ -179,7 +182,7 @@ async function abrirCreador(opts) {
   });
   body.push(sec(nueva ? 'Empezar desde' : 'Plantilla', false, [
     h('p', { class: 'fh', text: 'Una alianza hecha para empezar: un ejemplo del libro básico, una situación de «Alianzas», una homebrew' + (propia ? '' : ' o una alianza de los libros de Tribunal') + '. Es opcional y no cambia nada hasta que ' + (nueva ? 'se crea la alianza' : 'pulsas «Guardar»') + '; si fuera a borrar algo, la web pregunta antes.' }),
-    field('Plantilla', origenSel), notaTpl, detTpl, puntoPartida()]));
+    field('Plantilla', origenSel), notaTpl, detTpl, puntoPartida(true)]));
 
   // ----- Principal
   const dupBox = h('div', { 'aria-live': 'polite' });
@@ -240,34 +243,56 @@ async function abrirCreador(opts) {
       const gente = P.concat(k === 'consejo' ? viejos : []).filter(p => p && p.g === k && String(p.n || '').trim() && (k !== 'animales' || esMagico(p)));
       return h('div', { class: 'cov-pj' }, [h('h3', null, [t, h('span', { class: 'cov-pj-n', text: String(gente.length) })]),
         gente.length ? h('ul', null, gente.map(p => h('li', null, [p.n, p.ocu && !/^(Magus|Compañero|Grog|Animal mágico)$/.test(p.ocu) ? h('span', { class: 'fh', text: ' · ' + String(p.ocu).replace(/^Magus de /, '') }) : null]))) : h('p', { class: 'fh', text: 'Ninguno todavía.' }),
-        h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => openAddPj(k, t, add) }, add)])]);
+        h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => crearPj(k, t) }, add),
+          h('button', { type: 'button', class: 'btn ghost', onclick: () => openDeSaga(k, t) }, 'De la saga…')])]);
     }));
   }
-  function openAddPj(k, t, add) {
-    const o = { n: '', extra: '' };
-    const nIn = inp('', v => { o.n = v; }, { maxlength: '80', placeholder: k === 'animales' ? 'Ceniza, el cuervo…' : 'Nombre' });
-    const xIn = inp('', v => { o.extra = v; }, { maxlength: '80', placeholder: k === 'consejo' ? 'Bonisagus, Flambeau…' : k === 'companeros' ? 'Caballero, erudito, mercader…' : k === 'turba' ? 'Soldado, explorador…' : 'Lobo mágico, cuervo de la aurora…' });
-    const ok = h('button', { type: 'button', class: 'btn' }, 'Añadir');
-    const body = [field('Nombre', nIn, null, 'req'), field(k === 'consejo' ? 'Casa' : k === 'animales' ? 'Qué animal es' : 'Ocupación', xIn),
-      h('p', { class: 'fh', text: 'Se añade a la hoja de Habitantes de la alianza' + (propia ? '. Su ficha completa de personaje se hace en «Personajes» de la saga, con «Nuevo personaje».' : '.') })];
-    const close = openModal(add.replace('…', ''), body, [ok, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
+  // which characters of the saga fit each group: by their type, and a creature by its role (a magical animal: any creature)
+  const encaja = (k, p) => {
+    const t = String(p.tipo || ''), papel = (p.criatura || {}).papel;
+    return k === 'consejo' ? /^(Magus|Maga)$/.test(t) || (t === 'Criatura' && papel === 'magus') : k === 'companeros' ? t === 'Compañero' || t === 'Otro' || (t === 'Criatura' && papel === 'companero')
+      : k === 'turba' ? t === 'Grog' || (t === 'Criatura' && papel === 'grog') : t === 'Criatura';
+  };
+  function openDeSaga(k, t) {
+    usaAjena(id);
+    const P = (fichaDe().hab || {}).personas || [];
+    const ya = i => P.some(x => x.pj === i || sinTilde(x.n) === sinTilde(S.pj[i].nombre));
+    const cand = Object.keys(S.pj).filter(i => S.pj[i] && String(S.pj[i].nombre || '').trim() && encaja(k, S.pj[i]) && !ya(i))
+      .sort((a, b) => String(S.pj[a].nombre).localeCompare(String(S.pj[b].nombre), 'es'));
+    const marcados = new Set();
+    const grupo = h('div', { class: 'pj-elige', role: 'group', 'aria-label': 'Personajes de la saga' }, cand.map(i => {
+      const pj = S.pj[i], c = h('input', { type: 'checkbox', onchange: ev => { if (ev.target.checked) marcados.add(i); else marcados.delete(i); } });
+      return h('label', null, [c, h('span', null, [h('b', { text: pj.nombre }), h('span', { class: 'fh', text: ' · ' + [pj.tipo === 'Criatura' ? pj.concepto || 'Criatura' : pj.tipo, pj.casa, pj.pnj ? 'PNJ' : ''].filter(Boolean).join(', ') })])]);
+    }));
+    const ok = h('button', { type: 'button', class: 'btn' }, 'Añadir a la alianza');
+    if (!cand.length) apaga(ok, 'No hay ' + t.toLowerCase() + ' en la saga que no estén ya en esta alianza.');
+    const close = openModal(t + ' de la saga', [h('p', { class: 'fh', text: 'Los personajes y PNJ ya creados en la web. Marca los que viven en ' + (d.n || 'esta alianza') + ': se añaden a su hoja de Habitantes, enlazados a su ficha.' }),
+      cand.length ? grupo : h('p', { class: 'note', text: 'No hay ninguno que encaje: créalo con «Crear…».' })], [ok, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
     ok.addEventListener('click', async () => {
-      const n = o.n.trim(), x = o.extra.trim();
-      if (!n) { falta(nIn, 'Escribe el nombre.'); return; }
+      if (!marcados.size) { falta(grupo, 'Marca al menos un personaje.'); return; }
       usaAjena(id);
       const g = fichaDe();
-      const p = { g: k, n: n, ocu: k === 'consejo' ? 'Magus' + (x ? ' de ' + x : '') : k === 'animales' ? 'Animal mágico' + (x ? ': ' + x : '') : x || (k === 'turba' ? 'Grog' : 'Compañero') };
-      if (k === 'consejo') p.don = 'Estándar';
-      g.hab.personas.push(p);
+      marcados.forEach(i => g.hab.personas.push(personaDe(k, i, S.pj[i])));
+      if (k === 'consejo') basico(g);
       ok.disabled = true;
-      const hecho = await guarda(g, null, n + ' añadido a ' + t.toLowerCase());
+      const hecho = await guarda(g, null, marcados.size === 1 ? S.pj[[...marcados][0]].nombre + ' añadido a la alianza' : marcados.size + ' personajes añadidos a la alianza');
       ok.disabled = false;
       if (hecho) { close(); pintaPjs(); viab.pinta(); }
     });
   }
+  // a whole new character, with the saga's creator (the editor of characters, or the creation page of a creature): this window closes
+  // and the character goes into the covenant when it is saved (alianza.js, asignaPendiente)
+  async function crearPj(k, t) {
+    if (!(await confirmar('Crear ' + CREA[k][2], 'Se cierra esta ventana y se abre el creador de personajes de la web. Al guardar el personaje, se añade a ' + (d.n || 'la alianza') + '.',
+      ['Lo que hayas cambiado aquí sin pulsar «Guardar» se pierde.'], 'Abrir el creador'))) return;
+    pendientePj({ al: propia ? 'propia' : id, g: k });
+    cierra();
+    const m = await import('./nuevo.js');
+    m.openNuevo({ papel: CREA[k][0], ser: CREA[k][1], pnj: !propia, alCancelar: () => pendientePj(null) });
+  }
   if (!nueva) {
     const hojas = id ? '#alianza--' + id : '#alianza--propia';
-    body.push(sec('Personajes', false, [h('p', { class: 'fh', text: 'Los magi, compañeros, grogs y animales mágicos de la alianza. Se guardan al añadirlos, en su hoja de Habitantes, donde se cambian o se quitan y están los demás (sirvientes, artesanos…).' }),
+    body.push(sec('Personajes', false, [h('p', { class: 'fh', text: 'Los magi, compañeros, grogs y animales mágicos de la alianza. «Crear…» abre el creador de personajes de la web' + (propia ? '' : ' (como PNJ)') + ' y lo añade a la alianza al guardarlo; «De la saga…», uno que ya existe. Van a su hoja de Habitantes, donde se quitan y están los demás (sirvientes, artesanos…). Cada mago trae su grog, un sirviente y un artesano, como en el libro básico.' }),
       listaPj, h('div', { class: 'actions' }, [h('a', { class: 'btn ghost', href: hojas + '--habitantes', text: 'Hoja de Habitantes' })])]));
   }
 
@@ -413,6 +438,7 @@ async function abrirCreador(opts) {
     usaAjena(null);
     if (!(await aplicaPlantilla())) return false;
     const g = copiaForm(fichaDe(), !!(tpl.sit || tpl.nivel));
+    basico(g);   // the core book's start, always
     return guarda(g, { tribunal: d.tribunal }, 'Ficha de la alianza guardada');
   }
   async function guardaAjena(nombre) {
@@ -434,6 +460,7 @@ async function abrirCreador(opts) {
     // the old «Magi que importan» go into its sheet of inhabitants, with the rest of its characters (the tab «Personajes»)
     const g = copiaForm(fichaDe(), !!(tpl.sit || tpl.nivel));
     legado.forEach(m => { if (!g.hab.personas.some(p => p.g === 'consejo' && sinTilde(p.n) === sinTilde(m[0]))) g.hab.personas.push({ g: 'consejo', n: String(m[0]).trim(), ocu: 'Magus' + (String(m[1] || '').trim() ? ' de ' + String(m[1]).trim() : ''), don: 'Estándar' }); });
+    basico(g);   // the core book's start, always
     if (!await guarda(g, legado.length ? { magi: [] } : {}, 'Ficha de ' + nombre + ' guardada')) return false;
     // its library and Build Points, at random (alianzarecursos.js)
     const rec = tpl.nivel || '';

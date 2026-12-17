@@ -26,4 +26,16 @@ function auraCtx() {
   return d.aura !== '' && d.aura != null && isFinite(Number(d.aura)) ? Number(d.aura) : 3;
 }
 
-export { auraCtx, ctxId, docAjena, DS, esAjena, fichaCruda, usaAjena };
+/* a character being created for a covenant (the editor's tab «Personajes» opens the character creator): {al: 'propia' or the id
+   of the covenant, g: the group of its inhabitants}. Read with no argument, set with an object, clear with null. It lasts in the
+   tab for three hours: the character saved after that goes into the covenant (alianza.js, asignaPendiente) */
+const PEND = 'em-alianza-pj';
+function pendientePj(v) {
+  try {
+    if (v === undefined) { const o = JSON.parse(sessionStorage.getItem(PEND) || 'null'); return o && Date.now() - o.t < 3 * 3600e3 ? o : null; }
+    if (v) sessionStorage.setItem(PEND, JSON.stringify(Object.assign({ t: Date.now() }, v))); else sessionStorage.removeItem(PEND);
+  } catch (e) { /* without sessionStorage it is not remembered */ }
+  return null;
+}
+
+export { auraCtx, ctxId, docAjena, DS, esAjena, fichaCruda, pendientePj, usaAjena };

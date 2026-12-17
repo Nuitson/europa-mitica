@@ -2736,3 +2736,7 @@ button.bk-card:focus-visible { outline: 2px solid var(--blood); outline-offset: 
 .cov-pj > .fh { flex: 1; margin: 0; }
 .cov-pj .actions { margin: 0; }
 .conf-l { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px; }
+.pj-elige { display: grid; gap: 6px; max-height: 50vh; overflow: auto; }
+.pj-elige label { display: flex; gap: 10px; align-items: baseline; padding: 7px 10px; border: 1px solid var(--rule); border-radius: 8px; background: var(--card); cursor: pointer; font: 400 15.5px/1.35 var(--f-body); }
+.pj-elige label:has(input:checked) { border-color: var(--blood); background: color-mix(in srgb, var(--blood) 6%, var(--card)); }
+.cov-pj .actions { gap: 6px; }
