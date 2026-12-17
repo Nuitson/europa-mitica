@@ -1,13 +1,14 @@
 /* El creador y editor de alianzas, uno solo: la de la saga (saga/estado → ficha) y las demás (alianzas/{id}), crear y editar.
-   Una ventana con secciones plegables: «Empezar desde» una plantilla (ejemplos del libro básico, situaciones de «Alianzas»,
-   homebrew o una alianza de un libro de Tribunal), «Lo esencial» (nombre, Tribunal, relación con la saga), «Datos» (fundación,
-   lugar, aura, magi, reputaciones, tierras, notas), «Poder y recursos» (nivel de poder, Puntos de Construcción y biblioteca,
-   Ventajas y Trabas) y las notas del máster. Los editores grandes (Ventajas y Trabas, Puntos de construcción, cambio en juego,
+   Una ventana ancha con pestañas (una alianza nueva, por pasos): «Plantilla» (ejemplos del libro básico, situaciones de «Alianzas»,
+   homebrew o una alianza de un libro de Tribunal; pregunta antes de borrar nada), «Principal» (nombre, Tribunal, relación con la
+   saga, recursos de partida, Puntos de Construcción y nivel de poder), «Datos» (fundación, lugar, aura, reputaciones, tierras,
+   notas), «Personajes» (magi, compañeros, grogs y animales mágicos, en su hoja de Habitantes), «Recursos» (Ventajas y Trabas,
+   reparto y biblioteca) y las notas del máster. Los editores grandes (Ventajas y Trabas, Puntos de construcción, cambio en juego,
    calendario) se abren encima, ya sobre la alianza que se edita (alianzactx.js). */
 import { h, norm } from '../base.js';
 import { S } from './state.js';
 import { canWrite, curSeason, numv } from './rules.js';
-import { confirmButton, dbWrite, falta, field, inp, localDel, localPut, openModal, sel, stamp, toast } from './core.js';
+import { confirmButton, confirmar, dbWrite, falta, field, inp, localDel, localPut, openModal, sel, stamp, toast } from './core.js';
 import { detalleSituacion } from '../situacion.js';
 import { usaAjena } from './alianzactx.js';
 import { esPlan, panelViabilidad } from './alianzaviabilidad.js';
@@ -16,6 +17,8 @@ import { aplicaPregen, balance, cargar, cargarHb, coordsFld, datos, EJEMPLOS, ES
   openCalendario, openCambio, openPC, openVT, PAQUETES, PODER, puntoPartida, RELACIONES, situacion } from './alianza.js';
 
 const ESTACIONES = ['Primavera', 'Verano', 'Otoño', 'Invierno'];
+// the tab «Personajes»: [group of the sheet of inhabitants, title, button]
+const GRUPOS_PJ = [['consejo', 'Magos', 'Añadir un mago…'], ['companeros', 'Compañeros', 'Añadir un compañero…'], ['turba', 'Grogs', 'Añadir un grog…'], ['animales', 'Animales mágicos', 'Añadir un animal mágico…']];
 const sec = (titulo, abierta, nodos) => h('details', { class: 'vdr cov-sec', open: abierta ? true : null }, [h('summary', { text: titulo }), h('div', { class: 'cov-sec-b' }, nodos.filter(Boolean))]);
 const tribCorto = k => tribName(k).replace(/^(el|los) /, '').replace(/^./, m => m.toUpperCase());
 const sinTilde = s => norm(String(s || '')).replace(/[^a-z0-9]+/g, ' ').trim();
@@ -55,23 +58,27 @@ async function abrirCreador(opts) {
 
   // ----- the counter of Build Points and the viability check: on the saved sheet (the big editors save apart) or, for a new one, the draft
   const viab = panelViabilidad(() => {
-    if (nueva) return f;
-    usaAjena(id);
-    const g = fichaDe(), rec = id && S.al[id] && S.al[id].rec;
+    const g = nueva ? Object.assign({}, f) : (usaAjena(id), fichaDe()), rec = id && S.al[id] && S.al[id].rec;
     if (f.poder) g.poder = f.poder;
-    if (rec && Array.isArray(rec.pc)) {
+    if (PAQUETES[tpl.nivel]) {
+      // resources chosen but not saved yet: their rows, still to make (nothing spent), and their total
+      const paq = PAQUETES[tpl.nivel];
+      g.pc = paq.pc.map(r => r.slice(0, 3));
+      g._filas = g.pc.map(r => ({ cat: r[0], pts: numv(r[2]) || 0, plan: true }));
+      g.presupuesto = totalPaq(tpl.nivel);
+    } else if (rec && Array.isArray(rec.pc)) {
       // another covenant keeps its rows in its resources (alianzarecursos.js): a row of a book or text counts once it is made (its key)
       const hay = new Set((rec.libros || []).concat(rec.textos || []).map(x => x.k));
       g.pc = rec.pc.map(r => r.slice(0, 3));
       g._filas = rec.pc.map(r => ({ cat: String(r[0] || '').trim() || 'Otros', pts: numv(r[2]) || 0, plan: esPlan(r, hay.has(r[3])) }));
     }
+    if (!propia && numv(f.presupuesto) > 0) g.presupuesto = f.presupuesto;
     return g;
   });
   body.push(viab.el);
 
-  // ----- Empezar desde
-  const detTpl = h('div', { class: 'sit-box', 'aria-live': 'polite' }), notaTpl = h('p', { class: 'fh', 'aria-live': 'polite' });
-  const nivSel = sel([['', '— Sin recursos —']].concat(Object.entries(PAQUETES).map(([k, p]) => [k, p.n])), tpl.nivel, v => { tpl.nivel = v; pintaTpl(); });
+  // ----- Plantilla ('Empezar desde' in a new one)
+  const detTpl = h('div', { class: 'sit-box', 'aria-live': 'polite' }), notaTpl = h('div', { class: 'tpl-trae', 'aria-live': 'polite' });
   const estSel = sel([['', '—']].concat(ESTACIONES), f.estacion || '', v => { f.estacion = v; tpl.estacion = v; });
   const fundIn = inp(f.fundada, v => { f.fundada = v; avisoPoder(); }, { type: 'number', inputmode: 'numeric' });
   const auraIn = inp(d.aura, v => { d.aura = v; }, { type: 'number', min: '0', inputmode: 'numeric', placeholder: '3' });
@@ -79,54 +86,102 @@ async function abrirCreador(opts) {
   const tribSel = sel(TRIBUNALES, d.tribunal, v => { d.tribunal = v; });
   /* the Build Points the covenant has (f.presupuesto): a new one needs them, from its resources (which put their total) or written by hand */
   const totalPaq = k => PAQUETES[k].pc.reduce((t, r) => t + (numv(r[2]) || 0), 0);
-  const presIn = inp(f.presupuesto, v => { f.presupuesto = v; }, { type: 'number', min: '1', inputmode: 'numeric', placeholder: '200, 800, 2000…' });
+  const presIn = inp(f.presupuesto, v => { f.presupuesto = v; viab.pinta(); }, { type: 'number', min: '1', inputmode: 'numeric', placeholder: '200, 800, 2000…' });
   const presFld = propia ? null : field('Puntos de Construcción', presIn, 'Los que tiene la alianza para repartir. Al elegir unos recursos de partida se ponen solos; si no, escríbelos.', nueva ? 'req' : '');
+  // what the chosen template will put when the covenant is saved, as a short list
   function pintaTpl() {
     if (PAQUETES[tpl.nivel] && !propia) { f.presupuesto = totalPaq(tpl.nivel); presIn.value = f.presupuesto; presIn.dispatchEvent(new Event('change')); }
-    const s = situacion(tpl.sit);
-    detTpl.innerHTML = '';
-    if (s && D) detTpl.appendChild(detalleSituacion(s, D));
-    notaTpl.textContent = (tpl.origen ? (tpl.sit ? (s && s.vt.length ? 'Trae sus Ventajas y Trabas, compensadas. ' : 'No trae Ventajas ni Trabas: se quedan las que tenga. ') : '') + (PAQUETES[tpl.nivel] ? 'Recursos del libro básico: ' + PAQUETES[tpl.nivel].n.toLowerCase() + '.' : 'Sin recursos: no se cambia el reparto.') : '');
+    if (PAQUETES[tpl.nivel]) { f.poder = PAQUETES[tpl.nivel].poder; poderSel.value = f.poder; avisoPoder(); }   // (the resources bring their level of power)
+    const s = situacion(tpl.sit), paq = PAQUETES[tpl.nivel];
+    detTpl.replaceChildren(...(s && D ? [detalleSituacion(s, D)] : []));
+    const pone = [];
+    if (tpl.desdeLibro) pone.push('Los datos de «' + tpl.desdeLibro.n + '» en «' + tpl.desdeLibro.ab + '»: nombre, Tribunal, año, estación y aura.');
+    if (tpl.sit) pone.push(s && s.vt.length ? 'Sus Ventajas y Trabas, compensadas, en lugar de las que tenga la alianza.' : 'Ninguna Ventaja ni Traba: se quedan las que tenga la alianza.');
+    if (paq) pone.push('Recursos de partida ' + paq.n.toLowerCase() + ': las filas del reparto de Puntos de Construcción y el nivel de poder ' + paq.poder.toLowerCase() + ' (se cambian en «Principal»).');
+    else if (tpl.origen) pone.push('Sin recursos de partida: el reparto de Puntos de Construcción no cambia (se eligen en «Principal»).');
+    if (tpl.origen && tpl.estacion) pone.push('Estación de fundación: ' + tpl.estacion.toLowerCase() + '.');
+    if (tpl.sit || paq) pone.push('Los habitantes, el aura y las finanzas que falten (no borra los que ya hay).');
+    notaTpl.replaceChildren(...(pone.length ? [h('b', { text: nueva ? 'Al crear la alianza, la plantilla pone' : 'Al pulsar «Guardar», la plantilla pone' }), h('ul', null, pone.map(t => h('li', { text: t })))] : []));
+    viab.pinta();
   }
-  const origenSel = h('select', { 'aria-label': 'Empezar desde' }, [h('option', { value: '' }, '— En blanco —'),
+  // what a template would set, without touching anything yet
+  function planDe(valor) {
+    const [k, v] = String(valor || '').split(/:(.*)/);
+    const p = { origen: valor, sit: '', nivel: '', estacion: '', libro: null, b: null };
+    if (k === 'ej') {
+      const x = EJEMPLOS[Number(v)], i = D ? D.situaciones.findIndex(s => s.n === x.sit) : -1;
+      p.sit = i >= 0 ? String(i) : ''; p.nivel = x.nivel; p.estacion = x.est;
+    } else if (k === 'sit') {
+      p.sit = v; const s = situacion(v); if (s && s.estacion) p.estacion = s.estacion;
+    } else if (k === 'hb') {
+      p.sit = 'hb:' + v; const s = situacion(p.sit); if (s && s.estacion) p.estacion = s.estacion;
+    } else if (k === 'libro') {
+      p.b = deLibros().find(x => x.id === v) || null; p.libro = p.b && datosDeLibro(p.b);
+      if (p.libro && p.libro.estacion) p.estacion = p.libro.estacion;
+    }
+    return p;
+  }
+  /* what a template or a level of resources would delete or change of what the covenant already has (saved or written in this window):
+     a list for the window that asks first */
+  function perdidas(p) {
+    const out = [], vacio = v => String(v == null ? '' : v).trim() === '';
+    let actual = null;
+    if (!nueva) { usaAjena(id); actual = fichaDe(); }
+    const s = situacion(p.sit), paq = PAQUETES[p.nivel];
+    if (actual && s && s.vt.length && actual.vt.length) out.push('Sus ' + actual.vt.length + ' Ventajas y Trabas se cambian por las de la plantilla.');
+    if (paq && actual) {
+      if (propia) {
+        const n = actual.pc.filter(r => !vacio(r[1]) || numv(r[2])).length, enl = actual.pc.filter(r => r[3]).length;
+        if (n) out.push('Se borra su reparto de Puntos de Construcción: ' + n + (n === 1 ? ' fila' : ' filas') + (enl ? ', ' + enl + ' enlazadas a libros, textos u objetos (que se quedan en la saga, sin enlazar)' : '') + '.');
+      } else {
+        const rec = S.al[id].rec, L = rec ? (rec.libros || []).length : 0, T = rec ? (rec.textos || []).length : 0;
+        if (rec && (rec.pc || []).length) out.push('Se borra su reparto de Puntos de Construcción (' + rec.pc.length + ' filas)' + (L || T ? ' y su biblioteca: ' + L + ' libros y ' + T + ' textos de laboratorio' : '') + '.');
+      }
+    }
+    if (paq && !propia && numv(f.presupuesto) > 0 && numv(f.presupuesto) !== totalPaq(p.nivel)) out.push('Puntos de Construcción: ' + f.presupuesto + ' pasan a ' + totalPaq(p.nivel) + '.');
+    if (p.libro) {
+      [['Nombre', d.n, p.libro.n], ['Tribunal', d.tribunal && tribName(d.tribunal), p.libro.trib && tribName(p.libro.trib)], ['Año de fundación', f.fundada, p.libro.fundada], ['Aura', d.aura, p.libro.aura]]
+        .filter(([, a, b]) => !vacio(a) && !vacio(b) && String(a) !== String(b)).forEach(([t, a, b]) => out.push(t + ': «' + a + '» pasa a «' + b + '».'));
+    }
+    if (p.estacion && f.estacion && f.estacion !== p.estacion) out.push('Estación: ' + f.estacion.toLowerCase() + ' pasa a ' + p.estacion.toLowerCase() + '.');
+    return out;
+  }
+  const preguntaSi = async p => {
+    const l = perdidas(p);
+    return !l.length || confirmar('¿Cambiar la plantilla?', 'Si sigues, al ' + (nueva ? 'crear la alianza' : 'pulsar «Guardar»') + ' se pierde esto:', l, 'Sí, cambiarla');
+  };
+  const nivSel = sel([['', '— Sin recursos —']].concat(Object.entries(PAQUETES).map(([k, p]) => [k, p.n])), tpl.nivel, async v => {
+    if (v && !(await preguntaSi({ nivel: v }))) { nivSel.value = tpl.nivel; return; }
+    tpl.nivel = v; pintaTpl();
+  });
+  const origenSel = h('select', { 'aria-label': 'Plantilla' }, [h('option', { value: '' }, '— En blanco —'),
     h('optgroup', { label: 'Alianzas de ejemplo del libro básico' }, EJEMPLOS.map((x, i) => h('option', { value: 'ej:' + i }, x.n))),
     D ? h('optgroup', { label: 'Situaciones de «Alianzas»' }, D.situaciones.map((x, i) => h('option', { value: 'sit:' + i }, x.n))) : null,
     hbL.length ? h('optgroup', { label: 'Homebrew de blogs (activado por el máster)' }, hbL.map(a => h('option', { value: 'hb:' + a.k }, '✦ ' + a.n))) : null,
     !propia ? h('optgroup', { label: 'Una alianza de los libros de Tribunal (copia sus datos)' }, deLibros().map(b => h('option', { value: 'libro:' + b.id }, b.n + ' · ' + b.ab))) : null].filter(Boolean));
-  origenSel.addEventListener('change', () => {
-    const [k, v] = origenSel.value.split(/:(.*)/);
-    Object.assign(tpl, { origen: origenSel.value, sit: '', nivel: '', desdeLibro: null });
-    if (k === 'ej') {
-      const x = EJEMPLOS[Number(v)], i = D ? D.situaciones.findIndex(s => s.n === x.sit) : -1;
-      tpl.sit = i >= 0 ? String(i) : ''; tpl.nivel = x.nivel; f.estacion = x.est; estSel.value = x.est;
-    } else if (k === 'sit') {
-      tpl.sit = v; const s = situacion(v); if (s && s.estacion) { f.estacion = s.estacion; estSel.value = s.estacion; }
-    } else if (k === 'hb') {
-      tpl.sit = 'hb:' + v; const s = situacion(tpl.sit);
-      if (s) { if (s.estacion) { f.estacion = s.estacion; estSel.value = s.estacion; } if (s.fundada && !f.fundada) { f.fundada = s.fundada; fundIn.value = s.fundada; } if (s.lugar && !f.lugar) f.lugar = s.lugar; }
-    } else if (k === 'libro') {
-      const b = deLibros().find(x => x.id === v), x = b && datosDeLibro(b);
-      if (x) {
-        tpl.desdeLibro = b;
-        d.n = x.n; nameIn.value = x.n; d.tribunal = x.trib; tribSel.value = x.trib;
-        if (x.estacion) { f.estacion = x.estacion; estSel.value = x.estacion; }
-        if (x.fundada) { f.fundada = x.fundada; fundIn.value = x.fundada; }
-        if (x.aura !== '') { d.aura = x.aura; auraIn.value = x.aura; }
-        if (x.ruinas) { d.estadoAl = 'ruinas'; estadoSel.value = 'ruinas'; }
-        if (!String(d.porque || '').trim()) { d.porque = 'Del libro «' + b.ab + '».'; porqueIn.value = d.porque; }
-      }
+  origenSel.addEventListener('change', async () => {
+    const p = planDe(origenSel.value);
+    if (!(await preguntaSi(p))) { origenSel.value = tpl.origen; return; }
+    Object.assign(tpl, { origen: p.origen, sit: p.sit, nivel: p.nivel, estacion: p.estacion, desdeLibro: null });
+    if (p.estacion) { f.estacion = p.estacion; estSel.value = p.estacion; }
+    const s = situacion(p.sit);
+    if (s && s.hb) { if (s.fundada && !f.fundada) { f.fundada = s.fundada; fundIn.value = s.fundada; } if (s.lugar && !f.lugar) f.lugar = s.lugar; }
+    const x = p.libro, b = p.b;
+    if (x) {
+      tpl.desdeLibro = b;
+      d.n = x.n; nameIn.value = x.n; d.tribunal = x.trib; tribSel.value = x.trib;
+      if (x.fundada) { f.fundada = x.fundada; fundIn.value = x.fundada; }
+      if (x.aura !== '') { d.aura = x.aura; auraIn.value = x.aura; }
+      if (x.ruinas) { d.estadoAl = 'ruinas'; estadoSel.value = 'ruinas'; }
+      if (!String(d.porque || '').trim()) { d.porque = 'Del libro «' + b.ab + '».'; porqueIn.value = d.porque; }
     }
     nivSel.value = tpl.nivel; pintaTpl(); avisoDup();
   });
-  const yaRec = id && ex.rec;
-  const avisos = [propia && S.estado && S.estado.ficha ? h('p', { class: 'note warn', text: 'La ficha ya tiene Ventajas y Trabas o reparto: lo que traiga la plantilla los sustituye. Lo demás se queda.' }) : null,
-    id && !propia && S.al[id].ficha && (S.al[id].ficha.vt || []).length ? h('p', { class: 'note warn', text: 'Ya tiene Ventajas y Trabas: lo que traiga la plantilla las sustituye.' }) : null];
-  /* the Build Points (starting resources and their total) live in one place: the first step of a new covenant; in «Editar», in «Poder y recursos» with the rest of the reparto */
-  const recursosEls = [field('Recursos de partida', nivSel, 'Débil 200 puntos, media 800, poderosa 2000. Ponen las filas del reparto (summae, tractatus, niveles de hechizos, vis…); la biblioteca no se crea sola: ' + (nueva ? 'después, en «Poder y recursos», con «Generar la biblioteca al azar…»' : 'con «Generar la biblioteca al azar…», aquí debajo') + ', o enlazando cada fila a un libro a mano.'), presFld, yaRec ? h('p', { class: 'note warn', text: 'Ya tiene recursos: si eliges unos, se cambian por los nuevos.' }) : null].filter(Boolean);
-  body.push(sec(nueva ? 'Empezar desde' : 'Plantilla', nueva, [h('p', { class: 'fh', text: 'Una alianza hecha: un ejemplo del libro básico, una situación de «Alianzas» (con sus Ventajas y Trabas, compensadas), una homebrew o, para otras alianzas, una de los libros de Tribunal' + (nueva ? '; y los recursos de partida del libro básico (libros, textos de laboratorio, vis y objetos encantados). Todo es opcional salvo los Puntos de Construcción.' : '. Los recursos de partida y los Puntos de Construcción están en «Poder y recursos».') }),
-    field('Plantilla', origenSel), detTpl].concat(nueva ? recursosEls : [], [notaTpl], avisos, [puntoPartida()])));
+  body.push(sec(nueva ? 'Empezar desde' : 'Plantilla', false, [
+    h('p', { class: 'fh', text: 'Una alianza hecha para empezar: un ejemplo del libro básico, una situación de «Alianzas», una homebrew' + (propia ? '' : ' o una alianza de los libros de Tribunal') + '. Es opcional y no cambia nada hasta que ' + (nueva ? 'se crea la alianza' : 'pulsas «Guardar»') + '; si fuera a borrar algo, la web pregunta antes.' }),
+    field('Plantilla', origenSel), notaTpl, detTpl, puntoPartida()]));
 
-  // ----- Lo esencial
+  // ----- Principal
   const dupBox = h('div', { 'aria-live': 'polite' });
   let forzar = false;
   function avisoDup() {
@@ -142,28 +197,6 @@ async function abrirCreador(opts) {
   const relSel = sel(RELACIONES, d.relacion, v => { d.relacion = v; });
   const estadoSel = sel(ESTADOS_AL, d.estadoAl || 'activa', v => { d.estadoAl = v; });
   const porqueIn = h('textarea', { rows: 2, maxlength: '300', placeholder: 'Por qué importa a la saga: su favor, su amenaza, su vis…', 'aria-label': 'Por qué importa', oninput: ev => { d.porque = ev.target.value; } }, d.porque || '');
-  body.push(sec('Lo esencial', true, [
-    propia ? field('Alianza', nameIn, 'El nombre de la alianza de la saga se cambia al crear la saga.') : field('Nombre', nameIn, null, 'req'), dupBox,
-    h('div', { class: 'fld-row' }, [field('Tribunal', tribSel), propia ? null : field('Estado', estadoSel)].filter(Boolean)),
-    propia ? null : h('div', { class: 'fld-row' }, [field('Relación con la saga', relSel)]),
-    propia ? null : field('Por qué importa', porqueIn, 'Una línea: sale en la ficha y ayuda a recordarlo en la mesa.')]));
-
-  // ----- Datos
-  const lugarIn = inp(f.lugar, v => { f.lugar = v; }, { placeholder: 'Al pie de las Tres Sorores…' });
-  const etiquetasIn = inp(d.etiquetas.join(', '), v => { d.etiquetas = v.split(',').map(x => x.trim()).filter(Boolean); }, { placeholder: 'comercio, vis, parentesco…' });
-  const rows = (arr, cols, add) => h('div', { class: 'fld' }, [filas(arr, cols, add)]);
-  body.push(sec('Datos de la alianza', false, [
-    h('div', { class: 'fld-row tri' }, [field('Fundada en', fundIn), field('Estación', estSel), propia ? null : field('Aura', auraIn, 'Nivel del aura mágica. Sin decir: 3, como en «Alianzas».')].filter(Boolean)),
-    h('div', { class: 'fld-row' }, [field('Lugar', lugarIn), coordsFld(f)]),
-    h('div', { class: 'fld-row' }, [field('Aegis de la Alianza', inp(f.aegis, v => { f.aegis = v; }, { placeholder: 'Nivel 40' })),
-      field('Enlace de Google Maps (opcional)', inp(f.mapa, v => { f.mapa = v; }, { placeholder: 'https://maps.app.goo.gl/…', maxlength: '300', autocomplete: 'off' }))]),
-    propia ? null : h('div', { class: 'fld-row' }, [field('Magi (más o menos)', inp(d.nmagi, v => { d.nmagi = v; }, { type: 'number', min: '0', inputmode: 'numeric' })), field('Etiquetas', etiquetasIn, 'Separadas por comas.')]),
-    propia ? null : h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Magi que importan' }), filas(d.magi, [['Magus', 'Nombre'], ['Casa', 'Flambeau…']], 'Añadir un magus')]),
-    h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Reputaciones' }), filas(f.reputaciones, [['Reputación', 'Hechiceros…'], ['Nivel', '1', 'fa-n']], 'Añadir una reputación')]),
-    h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Tierras y posesiones' }), filas(f.tierras, [['Tierra', 'Valle de Ordesa…'], ['Área', '4,5 km²', 'fa-m'], ['Habitantes', '70', 'fa-n'], ['Notas', 'Notas']], 'Añadir una tierra')]),
-    field('Notas', h('textarea', { rows: 5, oninput: ev => { f.notas = ev.target.value; } }, f.notas || ''), 'Su historia, sus vecinos… Una línea en blanco separa los párrafos.')]));
-
-  // ----- Poder y recursos
   const avisoP = h('p', { class: 'note warn', 'aria-live': 'polite', hidden: true });
   function avisoPoder() {
     const n = PODER.find(x => x[0] === f.poder), edad = anio && numv(f.fundada) ? anio - numv(f.fundada) : null;
@@ -171,21 +204,87 @@ async function abrirCreador(opts) {
     avisoP.hidden = !(falta || (numv(f.fundada) > anio && anio));
     avisoP.textContent = numv(f.fundada) > anio && anio ? 'Fundada en ' + f.fundada + ': la saga va por ' + anio + '.' : falta ? 'Un nivel de poder ' + n[0].toLowerCase() + ' pide una alianza de al menos ' + n[3] + ' años (el libro básico) y esta tiene ' + edad + '.' : '';
   }
+  const poderSel = sel([['', 'Según los puntos repartidos']].concat(PODER.map(n => [n[0], n[0]])), f.poder, v => { f.poder = v; avisoPoder(); viab.pinta(); });
+  body.push(sec('Principal', true, [
+    propia ? field('Alianza', nameIn, 'El nombre de la alianza de la saga se cambia al crear la saga.') : field('Nombre', nameIn, null, 'req'), dupBox,
+    h('div', { class: 'fld-row' }, [field('Tribunal', tribSel), propia ? null : field('Estado', estadoSel)].filter(Boolean)),
+    propia ? null : h('div', { class: 'fld-row' }, [field('Relación con la saga', relSel)]),
+    propia ? null : field('Por qué importa', porqueIn, 'Una línea: sale en la ficha y ayuda a recordarlo en la mesa.'),
+    h('div', { class: 'fld-row' }, [field('Recursos de partida', nivSel, 'Débil 200 puntos, media 800, poderosa 2000. Ponen las filas del reparto (summae, tractatus, niveles de hechizos, vis…); la biblioteca no se crea sola: después, en «Recursos».'), presFld].filter(Boolean)),
+    field('Nivel de poder', poderSel, 'Lo que tienen a mano los personajes. Sin edad mínima el Bajo; Medio pide 10 años, Alto 50 y Legendario 100.'), avisoP]));
+
+  // ----- Datos
+  const lugarIn = inp(f.lugar, v => { f.lugar = v; }, { placeholder: 'Al pie de las Tres Sorores…' });
+  const etiquetasIn = inp(d.etiquetas.join(', '), v => { d.etiquetas = v.split(',').map(x => x.trim()).filter(Boolean); }, { placeholder: 'comercio, vis, parentesco…' });
+  body.push(sec('Datos de la alianza', false, [
+    h('div', { class: 'fld-row tri' }, [field('Fundada en', fundIn), field('Estación', estSel), propia ? null : field('Aura', auraIn, 'Nivel del aura mágica. Sin decir: 3, como en «Alianzas».')].filter(Boolean)),
+    h('div', { class: 'fld-row' }, [field('Lugar', lugarIn), coordsFld(f)]),
+    h('div', { class: 'fld-row' }, [field('Aegis de la Alianza', inp(f.aegis, v => { f.aegis = v; }, { placeholder: 'Nivel 40' })),
+      field('Enlace de Google Maps (opcional)', inp(f.mapa, v => { f.mapa = v; }, { placeholder: 'https://maps.app.goo.gl/…', maxlength: '300', autocomplete: 'off' }))]),
+    propia ? null : h('div', { class: 'fld-row' }, [field('Magi (más o menos)', inp(d.nmagi, v => { d.nmagi = v; }, { type: 'number', min: '0', inputmode: 'numeric' }), 'Cuántos hay en total, aunque no tengan nombre en la pestaña «Personajes».'), field('Etiquetas', etiquetasIn, 'Separadas por comas.')]),
+    h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Reputaciones' }), filas(f.reputaciones, [['Reputación', 'Hechiceros…'], ['Nivel', '1', 'fa-n']], 'Añadir una reputación')]),
+    h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Tierras y posesiones' }), filas(f.tierras, [['Tierra', 'Valle de Ordesa…'], ['Área', '4,5 km²', 'fa-m'], ['Habitantes', '70', 'fa-n'], ['Notas', 'Notas']], 'Añadir una tierra')]),
+    field('Notas', h('textarea', { rows: 5, oninput: ev => { f.notas = ev.target.value; } }, f.notas || ''), 'Su historia, sus vecinos… Una línea en blanco separa los párrafos.')]));
+
+  // ----- Personajes: the covenant's magi, companions, grogs and magical animals, in its sheet of inhabitants (they are saved at once,
+  // like the big editors); the old «Magi que importan» of another covenant are shown with them and go into the sheet when it is saved
+  const legado = propia ? [] : d.magi.filter(m => String(m[0]).trim());
+  const listaPj = h('div', { class: 'cov-pjs', 'aria-live': 'polite' });
+  const esMagico = p => /m[aá]gic/i.test(String(p.ocu || ''));
+  function pintaPjs() {
+    if (nueva) return;
+    usaAjena(id);
+    const P = (fichaDe().hab || {}).personas || [];
+    const viejos = legado.filter(m => !P.some(p => p.g === 'consejo' && sinTilde(p.n) === sinTilde(m[0]))).map(m => ({ g: 'consejo', n: m[0], ocu: m[1] ? 'Magus de ' + m[1] : 'Magus' }));
+    listaPj.replaceChildren(...GRUPOS_PJ.map(([k, t, add]) => {
+      const gente = P.concat(k === 'consejo' ? viejos : []).filter(p => p && p.g === k && String(p.n || '').trim() && (k !== 'animales' || esMagico(p)));
+      return h('div', { class: 'cov-pj' }, [h('h3', null, [t, h('span', { class: 'cov-pj-n', text: String(gente.length) })]),
+        gente.length ? h('ul', null, gente.map(p => h('li', null, [p.n, p.ocu && !/^(Magus|Compañero|Grog|Animal mágico)$/.test(p.ocu) ? h('span', { class: 'fh', text: ' · ' + String(p.ocu).replace(/^Magus de /, '') }) : null]))) : h('p', { class: 'fh', text: 'Ninguno todavía.' }),
+        h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => openAddPj(k, t, add) }, add)])]);
+    }));
+  }
+  function openAddPj(k, t, add) {
+    const o = { n: '', extra: '' };
+    const nIn = inp('', v => { o.n = v; }, { maxlength: '80', placeholder: k === 'animales' ? 'Ceniza, el cuervo…' : 'Nombre' });
+    const xIn = inp('', v => { o.extra = v; }, { maxlength: '80', placeholder: k === 'consejo' ? 'Bonisagus, Flambeau…' : k === 'companeros' ? 'Caballero, erudito, mercader…' : k === 'turba' ? 'Soldado, explorador…' : 'Lobo mágico, cuervo de la aurora…' });
+    const ok = h('button', { type: 'button', class: 'btn' }, 'Añadir');
+    const body = [field('Nombre', nIn, null, 'req'), field(k === 'consejo' ? 'Casa' : k === 'animales' ? 'Qué animal es' : 'Ocupación', xIn),
+      h('p', { class: 'fh', text: 'Se añade a la hoja de Habitantes de la alianza' + (propia ? '. Su ficha completa de personaje se hace en «Personajes» de la saga, con «Nuevo personaje».' : '.') })];
+    const close = openModal(add.replace('…', ''), body, [ok, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
+    ok.addEventListener('click', async () => {
+      const n = o.n.trim(), x = o.extra.trim();
+      if (!n) { falta(nIn, 'Escribe el nombre.'); return; }
+      usaAjena(id);
+      const g = fichaDe();
+      const p = { g: k, n: n, ocu: k === 'consejo' ? 'Magus' + (x ? ' de ' + x : '') : k === 'animales' ? 'Animal mágico' + (x ? ': ' + x : '') : x || (k === 'turba' ? 'Grog' : 'Compañero') };
+      if (k === 'consejo') p.don = 'Estándar';
+      g.hab.personas.push(p);
+      ok.disabled = true;
+      const hecho = await guarda(g, null, n + ' añadido a ' + t.toLowerCase());
+      ok.disabled = false;
+      if (hecho) { close(); pintaPjs(); viab.pinta(); }
+    });
+  }
+  if (!nueva) {
+    const hojas = id ? '#alianza--' + id : '#alianza--propia';
+    body.push(sec('Personajes', false, [h('p', { class: 'fh', text: 'Los magi, compañeros, grogs y animales mágicos de la alianza. Se guardan al añadirlos, en su hoja de Habitantes, donde se cambian o se quitan y están los demás (sirvientes, artesanos…).' }),
+      listaPj, h('div', { class: 'actions' }, [h('a', { class: 'btn ghost', href: hojas + '--habitantes', text: 'Hoja de Habitantes' })])]));
+  }
+
+  // ----- Recursos
   const resumenVT = h('p', { class: 'fh', 'aria-live': 'polite' });
   const pintaVT = () => { const ff = id || propia ? fichaDe() : f, n = ff.vt.length, b = balance(ff.vt); resumenVT.textContent = !n ? 'Sin Ventajas ni Trabas.' : n + (n === 1 ? ' elegida' : ' elegidas') + ': Ventajas ' + b.v + ' · Trabas ' + b.t + (propia && b.v !== b.t ? ' (sin compensar)' : '') + '.'; };
   const abre = fn => async () => { usaAjena(id); await fn(); pintaVT(); viab.pinta(); };
   const botVT = (txt, fn, tip) => h('button', { type: 'button', class: 'btn ghost', title: tip, disabled: nueva ? true : null, onclick: abre(fn) }, txt);
-  const poderSel = sel([['', 'Según los puntos repartidos']].concat(PODER.map(n => [n[0], n[0]])), f.poder, v => { f.poder = v; avisoPoder(); viab.pinta(); });
-  body.push(sec('Poder y recursos', false, [
-    field('Nivel de poder', poderSel, 'Lo que tienen a mano los personajes. Sin edad mínima el Bajo; Medio pide 10 años, Alto 50 y Legendario 100.'), avisoP,
+  body.push(sec('Recursos', false, [
     h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Ventajas y Trabas' }), resumenVT,
       h('div', { class: 'actions' }, [botVT('Ventajas y Trabas…', openVT, nueva ? 'Se abre al guardar la alianza' : null),
         propia ? botVT('Cambio en juego…', openCambio) : null, propia ? botVT('Calendario…', openCalendario) : null].filter(Boolean)),
-      nueva ? h('p', { class: 'fh', text: 'Para elegirlas a mano, guarda la alianza y vuelve a abrir «Editar»; con una plantilla ya vienen elegidas.' }) : null].filter(Boolean))]
-    .concat(nueva ? [] : recursosEls, nueva ? [] : [h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Reparto y biblioteca' }),
-      h('p', { class: 'fh', text: 'El reparto son las filas en que se gastan los Puntos de Construcción. La biblioteca no se genera sola: el botón crea al azar los libros y los textos de laboratorio de las filas que no tienen libro (títulos de la base de datos de libros); si no, enlaza cada fila a mano.' }),
+      nueva ? h('p', { class: 'fh', text: 'Para elegirlas a mano, guarda la alianza y vuelve a abrir «Editar»; con una plantilla ya vienen elegidas.' }) : null].filter(Boolean)),
+    nueva ? null : h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Reparto y biblioteca' }),
+      h('p', { class: 'fh', text: 'El reparto son las filas en que se gastan los Puntos de Construcción (el total y los recursos de partida están en «Principal»). La biblioteca no se genera sola: el botón crea al azar los libros y los textos de laboratorio de las filas que no tienen libro (títulos de la base de datos de libros); si no, enlaza cada fila a mano.' }),
       h('div', { class: 'actions' }, [propia ? botVT('Editar el reparto…', openPC) : h('a', { class: 'btn ghost', href: '#alianza--' + id + '--recursos', text: 'Ver el reparto' }),
-        h('button', { type: 'button', class: 'btn ghost', onclick: () => generaBiblioteca() }, 'Generar la biblioteca al azar…')])])])));
+        h('button', { type: 'button', class: 'btn ghost', onclick: () => generaBiblioteca() }, 'Generar la biblioteca al azar…')])])]));
   // the library at random, when the master asks: the saga's covenant, in its library and linked to its rows (alianzaazar.js); another one, in its own resources (alianzarecursos.js)
   async function generaBiblioteca() {
     if (!propia) { const m = await import('./alianzarecursos.js'); m.openGenerarRecursos({ id: id, n: d.n, trib: d.tribunal }, () => viab.pinta()); return; }
@@ -197,7 +296,7 @@ async function abrirCreador(opts) {
     if (!r.libros && !r.textos) { toast('Todas las filas del reparto ya tienen su libro o su texto.'); return; }
     if (await guarda(g, null, r.libros + ' libros y ' + r.textos + ' textos de laboratorio al azar')) viab.pinta();
   }
-  pintaVT(); avisoPoder(); pintaTpl();
+  pintaVT(); avisoPoder(); pintaTpl(); pintaPjs();
 
   // ----- Notas del máster
   if (!propia) body.push(sec('Notas del máster', false, [field('Solo las ves tú en la web', h('textarea', { rows: 4, oninput: ev => { d.notasM = ev.target.value; } }, d.notasM || ''),
@@ -211,8 +310,8 @@ async function abrirCreador(opts) {
   /* what is missing or wrong in each part of the form: [the control, the message] or null. The steps do not go on and the covenant is
      not saved until it is right */
   const VALIDA = {
-    'Empezar desde': () => (nueva && !(numv(f.presupuesto) > 0) ? [presIn, 'Indica cuántos Puntos de Construcción tiene la alianza: elige unos recursos de partida (débil, media o poderosa) o escribe el número.'] : null),
-    'Lo esencial': () => (!propia && !String(d.n || '').trim() ? [nameIn, 'Escribe el nombre de la alianza.'] : null),
+    'Principal': () => (!propia && !String(d.n || '').trim() ? [nameIn, 'Escribe el nombre de la alianza.']
+      : nueva && !(numv(f.presupuesto) > 0) ? [presIn, 'Indica cuántos Puntos de Construcción tiene la alianza: elige unos recursos de partida (débil, media o poderosa) o escribe el número.'] : null),
     'Datos de la alianza': () => (String(f.fundada || '').trim() !== '' && !(numv(f.fundada) > 0) ? [fundIn, 'El año de fundación tiene que ser un número de año, como 1150.']
       : anio && numv(f.fundada) > anio ? [fundIn, 'Fundada en ' + f.fundada + ', pero la saga va por ' + anio + ': pon un año igual o anterior.'] : null)
   };
@@ -223,7 +322,7 @@ async function abrirCreador(opts) {
       h('p', { class: 'fh', text: 'Una plantilla con recursos genera ya los habitantes, el aura y las finanzas. Revísalos en sus hojas: el panel de arriba dice si la alianza se sostiene, si hay un grog por magus y si faltan sirvientes o transportistas.' }),
       h('div', { class: 'actions' }, [h('a', { class: 'btn ghost', href: hojas + '--habitantes', text: 'Habitantes' }), h('a', { class: 'btn ghost', href: hojas + '--finanzas', text: 'Finanzas' })])]);
     const por = t => body.find(e => e.querySelector && e.querySelector('summary') && e.querySelector('summary').textContent === t);
-    const orden = nueva ? ['Empezar desde', 'Lo esencial', 'Datos de la alianza'] : ['Poder y recursos', 'Habitantes y finanzas', 'Notas del máster'];
+    const orden = nueva ? ['Empezar desde', 'Principal', 'Datos de la alianza'] : ['Recursos', 'Personajes', 'Habitantes y finanzas', 'Notas del máster'];
     const pasos = orden.map(t => t === 'Habitantes y finanzas' ? habSec : por(t)).filter(Boolean);
     if (!nueva) { const dat = por('Datos de la alianza'); if (dat) pasos.unshift(dat); }
     const ind = h('ol', { class: 'cov-pasos', 'aria-label': 'Pasos' });
@@ -279,6 +378,8 @@ async function abrirCreador(opts) {
   const actions = [save].concat(navBtns, [h('button', { type: 'button', class: 'btn ghost', onclick: () => cierra.ask() }, 'Cancelar')]);
   if (id) actions.push(confirmButton('Borrar', 'Pulsa otra vez para borrar', async () => { if (await dbWrite(() => S.db.doc('alianzas/' + id).delete(), 'Alianza borrada')) { localDel('al', id); cierra(); if (opts.onDeleted) opts.onDeleted(id); } }));
   const cierra = (() => { const c = openModal(propia ? 'Ficha de ' + sagaCov().n : nueva ? 'Nueva alianza' : d.n || 'Alianza', body, actions, guard); const f2 = () => c(); f2.ask = c.ask; return f2; })();
+  const caja = [...document.querySelectorAll('.modal')].pop();
+  if (caja) caja.classList.add('cov-ancha');   // a wide window: the editor has a lot to show
   avisoDup();
   save.addEventListener('click', async () => {
     const nombre = String(d.n || '').trim();
@@ -316,7 +417,7 @@ async function abrirCreador(opts) {
   }
   async function guardaAjena(nombre) {
     const doc = { n: nombre, tribunal: d.tribunal, relacion: d.relacion || '', porque: String(d.porque || '').trim(), estadoAl: d.estadoAl || 'activa', ruinas: d.estadoAl === 'ruinas' || d.estadoAl === 'desaparecida',
-      etiquetas: d.etiquetas, nmagi: parseInt(d.nmagi, 10) || '', magi: d.magi.filter(m => String(m[0]).trim()).map(m => [String(m[0]).trim(), String(m[1]).trim()]), notasM: String(d.notasM || '').trim(),
+      etiquetas: d.etiquetas, nmagi: parseInt(d.nmagi, 10) || '', notasM: String(d.notasM || '').trim(),
       aura: d.aura === '' || d.aura == null ? '' : Math.max(0, parseInt(d.aura, 10) || 0), fundada: parseInt(f.fundada, 10) || '', estacion: f.estacion || '', notas: String(f.notas || '').trim() };
     let nid = id;
     if (nueva) {
@@ -330,7 +431,10 @@ async function abrirCreador(opts) {
     }
     usaAjena(nid);
     if (tpl.sit || tpl.nivel) await aplicaPregen({ sit: tpl.sit, nivel: tpl.nivel, estacion: f.estacion || '', libros: '' });
-    if (!await guarda(copiaForm(fichaDe(), !!(tpl.sit || tpl.nivel)), {}, 'Ficha de ' + nombre + ' guardada')) return false;
+    // the old «Magi que importan» go into its sheet of inhabitants, with the rest of its characters (the tab «Personajes»)
+    const g = copiaForm(fichaDe(), !!(tpl.sit || tpl.nivel));
+    legado.forEach(m => { if (!g.hab.personas.some(p => p.g === 'consejo' && sinTilde(p.n) === sinTilde(m[0]))) g.hab.personas.push({ g: 'consejo', n: String(m[0]).trim(), ocu: 'Magus' + (String(m[1] || '').trim() ? ' de ' + String(m[1]).trim() : ''), don: 'Estándar' }); });
+    if (!await guarda(g, legado.length ? { magi: [] } : {}, 'Ficha de ' + nombre + ' guardada')) return false;
     // its library and Build Points, at random (alianzarecursos.js)
     const rec = tpl.nivel || '';
     if (rec) { const m = await import('./alianzarecursos.js'); await m.ponFilas({ id: nid, n: nombre, trib: d.tribunal }, rec); }

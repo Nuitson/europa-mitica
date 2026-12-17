@@ -66,7 +66,11 @@ const PUNTO_PARTIDA = [
   'Es difícil asaltarla, pero no aguantaría un asalto militar a gran escala sin magia.',
   'El modificador por defecto a las Condiciones de Vida de la alianza es 0.'
 ];
-const puntoPartida = () => h('details', { class: 'vdr' }, [h('summary', { text: 'Punto de partida de una alianza (libro básico)' }), h('ul', null, PUNTO_PARTIDA.map(t => h('li', { text: t })))]);
+// (each line of the book with a short title of what it is about)
+const PUNTO_PARTIDA_T = ['Edificio y aura', 'Recursos', 'Habitantes', 'Defensa', 'Condiciones de vida'];
+const puntoPartida = () => h('details', { class: 'vdr pp-box' }, [h('summary', { text: 'Cómo empieza cualquier alianza (libro básico)' }),
+  h('p', { class: 'fh', text: 'Lo que tiene antes de repartir los Puntos de Construcción y elegir las Ventajas y Trabas:' }),
+  h('ul', { class: 'pp-l' }, PUNTO_PARTIDA.map((t, i) => h('li', null, [h('b', { text: PUNTO_PARTIDA_T[i] || '' }), h('span', { text: t })])))]);
 const PAQUETES = {
   debil: { n: 'Débil (200 puntos)', poder: 'Bajo', pc: [summaA(1, 15, 12), summaA(1, 12, 12), summaA(1, 6, 21), summaH(1, 4, 10), tract(1, 11), tract(2, 10), tract(1, 9),
     ['Textos de laboratorio', '200 niveles de hechizos (ninguno por encima de 25)', '40'], ['Vis', 'Fuentes de vis: 4 peones al año', '20']] },
@@ -336,7 +340,9 @@ function datosAjena(d, can) {
   const est = (ESTADOS_AL.find(x => x[0] === (d.estadoAl || 'activa')) || [])[1];
   const dl = [['Relación con la saga', relTxt(d.relacion)], ['Estado', d.estadoAl && d.estadoAl !== 'activa' ? est : ''], ['Magi', d.nmagi ? 'Unos ' + d.nmagi : ''], ['Etiquetas', (d.etiquetas || []).join(', ')]].filter(x => x[1]);
   if (dl.length) box.appendChild(h('dl', { class: 'kv' }, [].concat(...dl.map(([k, v]) => [h('dt', { text: k }), h('dd', { text: v })]))));
-  const magi = (d.magi || []).filter(m => m && m[0]);
+  // the magi of its sheet of inhabitants (the editor's tab «Personajes») and the old list, without repeating
+  const deHoja = (((d.ficha || {}).hab || {}).personas || []).filter(p => p && p.g === 'consejo' && String(p.n || '').trim()).map(p => [p.n, String(p.ocu || '').replace(/^Magus( de )?/, '')]);
+  const magi = deHoja.concat((d.magi || []).filter(m => m && m[0] && !deHoja.some(x => norm(x[0]) === norm(m[0]))));
   if (magi.length) box.appendChild(h('p', { class: 'fh', text: 'Magi que importan: ' + magi.map(m => m[0] + (m[1] ? ' (' + m[1] + ')' : '')).join(', ') + '.' }));
   if (can && String(d.notasM || '').trim()) box.appendChild(h('div', { class: 'note' }, [h('b', { text: 'Notas del máster (los jugadores no las ven en la web): ' }), document.createTextNode(String(d.notasM).trim())]));
   return box;

@@ -2708,3 +2708,31 @@ button.bk-card:focus-visible { outline: 2px solid var(--blood); outline-offset: 
 .cov-tabs-w { position: static; margin: 0 0 14px; background: none; }
 .cov-tabs .tab { background: none; border-top: 0; border-left: 0; border-right: 0; cursor: pointer; }
 .cov-tabs { flex-wrap: wrap; overflow: visible; -webkit-mask-image: none !important; mask-image: none !important; }
+/* the covenant editor: wide window, what a template brings, the core book's start, the tab «Personajes», the window that asks first */
+.modal.cov-ancha .modal-card { width: min(1120px, 100%); }
+.tpl-trae { padding: 12px 16px; border-left: 3px solid var(--gold); border-radius: 0 8px 8px 0; background: color-mix(in srgb, var(--gold) 7%, var(--card)); }
+.tpl-trae:empty, .sit-box:empty { display: none; }
+.tpl-trae > b { font: 500 12.5px/1.3 var(--f-ui); letter-spacing: .07em; text-transform: uppercase; color: var(--ink-2); }
+.tpl-trae ul { margin: 6px 0 0; padding-left: 18px; font: 400 15.5px/1.45 var(--f-body); }
+.tpl-trae li + li { margin-top: 3px; }
+.sit-box { padding: 14px 16px; border-color: var(--rule); border-radius: 10px; background: var(--card); }
+.sit-det { gap: 12px; }
+.sit-det .sit-d { margin: 0; font: 400 16px/1.5 var(--f-body); color: var(--ink); max-width: none; }
+.sit-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px 22px; }
+.sit-col > b { display: block; margin-bottom: 6px; padding-bottom: 4px; border-bottom: 1px solid var(--rule); font: 500 12.5px/1.3 var(--f-ui); letter-spacing: .07em; text-transform: uppercase; color: var(--ink-2); }
+.sit-col ul { margin: 0; padding-left: 18px; font: 400 15px/1.4 var(--f-body); }
+.sit-col li + li { margin-top: 2px; }
+.sit-det > .fh, .sit-col > .fh { margin: 0; }
+.pp-box > .fh { margin: 10px 0 0; }
+.pp-l { list-style: none; margin: 10px 0 2px; padding: 0; display: grid; gap: 10px; }
+.pp-l li { display: grid; grid-template-columns: 10em minmax(0, 1fr); gap: 14px; font: 400 15.5px/1.45 var(--f-body); color: var(--ink-2); }
+.pp-l li b { font: 500 12px/1.9 var(--f-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--ink); }
+@media (max-width: 560px) { .pp-l li { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+.cov-pjs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 12px; margin: 4px 0 10px; }
+.cov-pj { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border: 1px solid var(--rule); border-radius: 10px; background: var(--card); }
+.cov-pj h3 { display: flex; justify-content: space-between; align-items: baseline; margin: 0; font: 500 13px/1.3 var(--f-ui); letter-spacing: .07em; text-transform: uppercase; color: var(--ink-2); }
+.cov-pj-n { font: 600 15px/1 var(--f-ui); color: var(--ink); }
+.cov-pj ul { flex: 1; margin: 0; padding-left: 18px; font: 400 15.5px/1.4 var(--f-body); }
+.cov-pj > .fh { flex: 1; margin: 0; }
+.cov-pj .actions { margin: 0; }
+.conf-l { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px; }

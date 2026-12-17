@@ -187,6 +187,20 @@ function openModal(title, body, actions, guard) {
   close.ask = ask;
   return close;
 }
+/* a window that asks before something that deletes or changes what there is: what would be lost, as a list. It resolves true only
+   with «Sí»; «No», the ×, Escape and a click outside are no */
+function confirmar(titulo, intro, lista, siTxt) {
+  return new Promise(res => {
+    let hecho = false;
+    const fin = v => { if (!hecho) { hecho = true; res(v); } };
+    const si = h('button', { type: 'button', class: 'btn danger' }, siTxt || 'Sí, seguir');
+    const no = h('button', { type: 'button', class: 'btn ghost' }, 'No, dejarlo como está');
+    const c = openModal(titulo, [h('p', { text: intro }), lista && lista.length ? h('ul', { class: 'conf-l' }, lista.map(t => h('li', { text: t }))) : null].filter(Boolean), [si, no], () => { fin(false); return ''; });
+    si.addEventListener('click', () => { fin(true); c(); });
+    no.addEventListener('click', () => { fin(false); c(); });
+    no.focus();
+  });
+}
 function confirmButton(label, confirmLabel, fn) {
   let armed = false, tm = null;
   const b = h('button', { type: 'button', class: 'btn danger' }, label);
@@ -329,4 +343,4 @@ function pjsSorted(includeInactive) {
     .sort((a, b) => (TIPOS.indexOf(a.tipo) + 9) % 9 - (TIPOS.indexOf(b.tipo) + 9) % 9 || String(a.nombre).localeCompare(String(b.nombre), 'es'));
 }
 
-export { allSeen, cell, confirmButton, datalist, dbWrite, falta, field, marcaError, inp, localDel, localPut, monogram, openModal, retratoPos, pjLink, pjsSorted, repChips, sagaChanged, sagaCrumbs, sagaInit, seasonPicker, sel, shrinkImage, stamp, statusNote, sumRep, toast };
+export { allSeen, cell, confirmButton, confirmar, datalist, dbWrite, falta, field, marcaError, inp, localDel, localPut, monogram, openModal, retratoPos, pjLink, pjsSorted, repChips, sagaChanged, sagaCrumbs, sagaInit, seasonPicker, sel, shrinkImage, stamp, statusNote, sumRep, toast };
