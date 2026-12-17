@@ -2766,3 +2766,5 @@ html.embed .main { padding-top: 16px; }
 .gen-nombre .fld { flex: 1; min-width: 220px; margin: 0; }
 .gen-kv { max-width: none; }
 .cov-pj .actions .btn { padding-inline: 10px; }
+.cov-pj-l li > span:first-child { flex: 1; min-width: 0; }
+.cov-pj-l select.cov-rol { flex: none; width: 8.5em; min-width: 0; height: auto; min-height: 0; padding: 1px 4px; font-size: 13px; line-height: 1.3; }

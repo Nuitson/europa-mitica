@@ -37,8 +37,12 @@ const ESP_COMP = [['guerrero', 'Guerrero', ['Caballero', 'Maestro de Armas', 'Ve
   ['especialista', 'Especialista', ['Bruja', 'Cazador', 'Especialista', 'Agricultor']],
   ['social', 'Social', ['Pícaro', 'Juglar', 'Agente Político', 'Señor del Feudo', 'Dama del Feudo', 'Criada Espía', 'Ladrón']]];
 const ESP_GROG = [['guerrero', 'Guerrero', ['Soldado Estándar', 'Tipo Duro', 'Berserker', 'Veterano con Canas', 'Maestro de Armas']],
+  ['sirviente', 'Sirviente', ['Lavandera', 'Panadero', 'Criada Espía']],
+  ['transportista', 'Transportista', ['Agricultor', 'Tipo Duro', 'Soldado Estándar']],
   ['especialista', 'Especialista', ['Cazador', 'Especialista', 'Escriba', 'Criada Espía']],
   ['trabajador', 'Trabajador', ['Herrero', 'Artesano o Artesana', 'Agricultor', 'Panadero', 'Lavandera', 'Soplador de Vidrio']]];
+// the role of a grog in the covenant (its group in the sheet of inhabitants), by its speciality
+const ROL_DE = { guerrero: 'turba', sirviente: 'sirvientes', transportista: 'transportistas', especialista: 'especialistas', trabajador: 'artesanos' };
 const HAB_MAGO = ['Teoría Mágica', 'Penetración', 'Concentración', 'Parma Mágica', 'Precisión', 'Artes Liberales', 'Philosophiae', 'Derecho Hermético', 'Conocimiento Mágico', 'Medicina', 'Enseñanza', 'Liderazgo', 'Intriga', 'Latín'];
 const PODERES = [['', 'Cualquiera'], ['bajo', 'Bajo (hasta 10)'], ['medio', 'Medio (11 a 25)'], ['alto', 'Alto (más de 25)']];
 
@@ -141,7 +145,7 @@ async function openGenerarPj(k, ctx) {
       field('Edad', inp('', v => { o.edad = v; }, { type: 'number', min: '15', max: '90', inputmode: 'numeric', placeholder: 'Al azar' }))]));
   }
   // the preview and its name
-  let d = null, e = null;
+  let d = null, e = null, espSale = '';
   const nameIn = inp('', v => { if (d) d.nombre = v; else if (e) e.nombre = v; }, { maxlength: '80', 'aria-label': 'Nombre' });
   const vista = h('div', { class: 'gen-vista', 'aria-live': 'polite' });
   function genera() {
@@ -157,6 +161,7 @@ async function openGenerarPj(k, ctx) {
     }
     const oo = Object.assign({}, o, { casa: o.casa || pick(CASAS), esp: o.esp || pick((k === 'turba' ? ESP_GROG : ESP_COMP).map(x => x[0])) });
     d = humano(T, oo);
+    espSale = oo.esp;
     nameIn.value = d.nombre;
     vista.replaceChildren(vistaHumano(d));
   }
@@ -187,7 +192,7 @@ async function openGenerarPj(k, ctx) {
     crear.disabled = false;
     if (!pid) return;
     close();
-    await ctx.alCrear(pid, doc);
+    await ctx.alCrear(pid, doc, k === 'turba' ? ROL_DE[espSale] || 'turba' : '');
   });
 }
 

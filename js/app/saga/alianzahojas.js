@@ -140,6 +140,8 @@ function calcHab(f) {
     if (p.gen === 'Hombre') hombres++;
     if (p.gen === 'Mujer') { mujeres++; const e = edadDe(p); if (e != null && e >= 15 && e <= 40 && !/muert/i.test(p.nota || '')) fecundas++; }
   });
+  // a companion with a role (the covenant editor, «Personajes») also counts as a grog, a servant or a carter; not for the points
+  hb.personas.forEach(p => { if (p.g === 'companeros' && /^(turba|sirvientes|transportistas)$/.test(p.rol || '')) por[p.rol].n++; });
   const base1 = PTS_TABLA[tablaDe(f)].otro[0];
   const p1 = ph - por.jornaleros.pts - por.sirvientes.pts - por.transportistas.pts;
   // enchanted items doing the servants' or carters' work: each magnitude of their effect does for one («Alianzas», pág. 93)
@@ -311,7 +313,7 @@ function limpiaHojas(f) {
   const n = v => (t(v) === '' ? '' : isFinite(Number(String(v).replace(',', '.'))) ? Number(String(v).replace(',', '.')) : t(v));
   const fila = (o, ks) => { const r = {}; ks.forEach(k => { const v = o[k]; if (v != null && t(v) !== '') r[k] = typeof v === 'number' ? v : t(v); }); return r; };
   return {
-    hab: { personas: f.hab.personas.filter(p => t(p.n)).map(p => fila(p, ['g', 'n', 'pj', 'nac', 'llegada', 'gen', 'ocu', 'obj', 'nv', 'pts', 'cv', 'don', 'lm', 'nota'])),
+    hab: { personas: f.hab.personas.filter(p => t(p.n)).map(p => fila(p, ['g', 'n', 'pj', 'rol', 'nac', 'llegada', 'gen', 'ocu', 'obj', 'nv', 'pts', 'cv', 'don', 'lm', 'nota'])),
       mods: { cv: numv(f.hab.mods.cv) || 0, equipo: numv(f.hab.mods.equipo) || 0, finanzas: numv(f.hab.mods.finanzas) || 0, pension: !!f.hab.mods.pension,
         parte: Object.fromEntries(['cv', 'equipo', 'finanzas'].map(k => [k, parteDe(f.hab.mods, k)]).filter(([, v]) => v !== 1)), otros: (f.hab.mods.otros || []).filter(o => t(o.n) || numv(o.pts)).map(o => ({ n: t(o.n), pts: numv(o.pts) || 0 })) },
       esp: Object.fromEntries(ESP.map(([k]) => [k, fila(f.hab.esp[k] || {}, ['pj', 'n', 'pre', 'hab'])]).filter(([, v]) => Object.keys(v).length)),

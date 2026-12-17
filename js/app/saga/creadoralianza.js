@@ -20,7 +20,12 @@ import { aplicaPregen, balance, cargar, cargarHb, coordsFld, datos, EJEMPLOS, ES
 
 const ESTACIONES = ['Primavera', 'Verano', 'Otoño', 'Invierno'];
 // the tab «Personajes»: [group of the sheet of inhabitants, title, button]
-const GRUPOS_PJ = [['consejo', 'Magos', 'Crear un mago…'], ['companeros', 'Compañeros', 'Crear un compañero…'], ['turba', 'Grogs', 'Crear un grog…'], ['animales', 'Animales mágicos', 'Crear un animal mágico…']];
+const GRUPOS_PJ = [['consejo', 'Magos'], ['companeros', 'Compañeros'], ['turba', 'Grogs'], ['animales', 'Animales mágicos']];
+/* the role of a grog is its group in the sheet of inhabitants (a servant counts with the servants…); a companion keeps its group and
+   its role (rol) only counts it with the grogs, servants or carters the covenant needs (calcHab) */
+const ROL_GROG = [['turba', 'Guerrero'], ['sirvientes', 'Sirviente'], ['transportistas', 'Transportista'], ['artesanos', 'Artesano'], ['jornaleros', 'Jornalero'], ['especialistas', 'Especialista']];
+const ES_GROG = new Set(ROL_GROG.map(r => r[0]));
+const ROL_COMP = [['', 'Sin rol']].concat(ROL_GROG.slice(0, 3));
 // what the character creator (saga/nuevo.js) starts with for each group: [role, being, the words of the window]; a PNJ for another covenant
 const CREA = { consejo: ['magus', 'humano', 'un mago'], companeros: ['companero', 'humano', 'un compañero'], turba: ['grog', 'humano', 'un grog'], animales: ['companero', 'magica', 'un animal mágico'] };
 // the core book's building, on every covenant from its start (a row of «Tierras y posesiones»; the master deletes it if not)
@@ -247,21 +252,32 @@ async function abrirCreador(opts) {
     usaAjena(id);
     const P = (fichaDe().hab || {}).personas || [];
     const viejos = legado.filter(m => !P.some(p => p.g === 'consejo' && sinTilde(p.n) === sinTilde(m[0]))).map(m => ({ g: 'consejo', n: m[0], ocu: m[1] ? 'Magus de ' + m[1] : 'Magus', viejo: m }));
-    listaPj.replaceChildren(...GRUPOS_PJ.map(([k, t, add]) => {
-      const gente = P.concat(k === 'consejo' ? viejos : []).filter(p => p && p.g === k && String(p.n || '').trim() && (k !== 'animales' || esMagico(p)));
+    listaPj.replaceChildren(...GRUPOS_PJ.map(([k, t]) => {
+      const enGrupo = p => (k === 'turba' ? ES_GROG.has(p.g) : p.g === k);
+      const gente = P.concat(k === 'consejo' ? viejos : []).filter(p => p && enGrupo(p) && String(p.n || '').trim() && (k !== 'animales' || esMagico(p)));
       return h('div', { class: 'cov-pj' }, [h('h3', null, [t, h('span', { class: 'cov-pj-n', text: String(gente.length) })]),
         gente.length ? h('ul', { class: 'cov-pj-l' }, gente.map(p => h('li', null, [h('span', null, [p.pj && S.pj[p.pj] ? h('a', { href: '#pj--' + p.pj, text: p.n }) : document.createTextNode(p.n),
           p.ocu && !/^(Magus|Compañero|Grog|Animal mágico)$/.test(p.ocu) ? h('span', { class: 'fh', text: ' · ' + String(p.ocu).replace(/^Magus de /, '') }) : null]),
+          k === 'turba' || k === 'companeros' ? sel(k === 'turba' ? ROL_GROG : ROL_COMP, k === 'turba' ? p.g : p.rol || '', v => cambiaRol(p, v), { class: 'cov-rol', 'aria-label': 'Rol de ' + p.n, title: 'Su papel en la alianza: cuenta para los grogs, sirvientes y transportistas que hacen falta' }) : null,
           h('button', { type: 'button', class: 'x-quita', title: 'Quitar a ' + p.n + ' de la alianza', 'aria-label': 'Quitar a ' + p.n + ' de la alianza', onclick: () => quitaPj(p) }, '×')]))) : h('p', { class: 'fh', text: 'Ninguno todavía.' }),
-        h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => crearPj(k) }, add),
-          h('button', { type: 'button', class: 'btn ghost', onclick: () => openDeSaga(k, t) }, 'De la saga…'),
-          h('button', { type: 'button', class: 'btn ghost', title: 'Uno al azar, eligiendo solo lo que importa', onclick: () => alAzar(k) }, 'Al azar…')])]);
+        h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', title: 'Uno nuevo, con el creador de personajes', onclick: () => crearPj(k) }, 'Crear'),
+          h('button', { type: 'button', class: 'btn ghost', title: 'Uno que ya está en la saga', onclick: () => openDeSaga(k, t) }, 'Asignar'),
+          h('button', { type: 'button', class: 'btn ghost', title: 'Uno al azar, eligiendo solo lo que importa', onclick: () => alAzar(k) }, 'Al azar')])]);
     }));
   }
   // one at random, choosing only what matters (generapj.js): saved as a PNJ (a character of the saga, in the saga's covenant) and added
   async function alAzar(k) {
     const m = await import('./generapj.js');
-    m.openGenerarPj(k, { pnj: !propia, para: d.n || 'la alianza', alCrear: (pid, doc) => anade(k, [[pid, doc]], (doc.nombre || 'El personaje') + ' creado al azar y añadido a ' + (d.n || 'la alianza')) });
+    m.openGenerarPj(k, { pnj: !propia, para: d.n || 'la alianza', alCrear: (pid, doc, rol) => anade(k, [[pid, doc]], (doc.nombre || 'El personaje') + ' creado al azar y añadido a ' + (d.n || 'la alianza'), rol) });
+  }
+  // the role of a grog (its group) or of a companion, saved at once
+  async function cambiaRol(p, v) {
+    usaAjena(id);
+    const g = fichaDe(), x = g.hab.personas.find(q => q.g === p.g && q.n === p.n && (q.pj || '') === (p.pj || ''));
+    if (!x) { pintaPjs(); return; }
+    if (x.g === 'companeros') { if (v) x.rol = v; else delete x.rol; } else x.g = v;
+    const nom = ((x.g === 'companeros' ? ROL_COMP : ROL_GROG).find(r => r[0] === v) || ['', v])[1];
+    if (await guarda(g, null, p.n + ': ' + nom.toLowerCase())) { pintaPjs(); viab.pinta(); }
   }
   // out of the covenant (its sheet of inhabitants); the character's own sheet stays in the saga
   async function quitaPj(p) {
@@ -274,10 +290,15 @@ async function abrirCreador(opts) {
     if (await guarda(g, null, p.n + ' ya no está en la alianza')) { pintaPjs(); viab.pinta(); }
   }
   // characters of the saga into the covenant; a magus brings, once, his grog, a servant and a craftsman (the core book)
-  async function anade(k, lista, msg) {
+  async function anade(k, lista, msg, rol) {
     usaAjena(id);
     const g = fichaDe();
-    lista.forEach(([pid, pj]) => { g.hab.personas.push(personaDe(k, pid, pj)); if (k === 'consejo') gentePorMago(g); });
+    lista.forEach(([pid, pj]) => {
+      const p = personaDe(k === 'turba' && ES_GROG.has(rol) ? rol : k, pid, pj);
+      if (k === 'companeros' && rol) p.rol = rol;
+      g.hab.personas.push(p);
+      if (k === 'consejo') gentePorMago(g);
+    });
     const ok = await guarda(g, null, msg);
     if (ok) { pintaPjs(); viab.pinta(); }
     return ok;
@@ -301,8 +322,8 @@ async function abrirCreador(opts) {
     }));
     const ok = h('button', { type: 'button', class: 'btn' }, 'Añadir a la alianza');
     if (!cand.length) apaga(ok, 'No hay ' + t.toLowerCase() + ' en la saga que no estén ya en esta alianza.');
-    const close = openModal(t + ' de la saga', [h('p', { class: 'fh', text: 'Los personajes y PNJ ya creados en la web. Marca los que viven en ' + (d.n || 'esta alianza') + ': se añaden a su hoja de Habitantes, enlazados a su ficha.' }),
-      cand.length ? grupo : h('p', { class: 'note', text: 'No hay ninguno que encaje: créalo con «Crear…».' })], [ok, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
+    const close = openModal('Asignar ' + t.toLowerCase() + ' de la saga', [h('p', { class: 'fh', text: 'Los personajes y PNJ ya creados en la web. Marca los que viven en ' + (d.n || 'esta alianza') + ': se añaden a su hoja de Habitantes, enlazados a su ficha.' }),
+      cand.length ? grupo : h('p', { class: 'note', text: 'No hay ninguno que encaje: créalo con «Crear» o «Al azar».' })], [ok, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
     ok.addEventListener('click', async () => {
       if (!marcados.size) { falta(grupo, 'Marca al menos un personaje.'); return; }
       ok.disabled = true;
@@ -337,7 +358,7 @@ async function abrirCreador(opts) {
   }
   if (!nueva) {
     const hojas = id ? '#alianza--' + id : '#alianza--propia';
-    body.push(sec('Personajes', false, [h('p', { class: 'fh', text: 'Los magi, compañeros, grogs y animales mágicos de la alianza. «Crear…» abre el creador de personajes de la web' + (propia ? '' : ' (como PNJ)') + ' y lo añade a la alianza al guardarlo; «De la saga…», uno que ya existe. Van a su hoja de Habitantes, donde se quitan y están los demás (sirvientes, artesanos…). Cada mago trae su grog, un sirviente y un artesano, como en el libro básico.' }),
+    body.push(sec('Personajes', false, [h('p', { class: 'fh', text: 'Los magi, compañeros, grogs y animales mágicos de la alianza. «Crear» abre el creador de personajes de la web' + (propia ? '' : ' (como PNJ)') + ' y lo añade a la alianza al guardarlo; «Asignar», uno que ya existe en la saga; «Al azar», uno nuevo eligiendo solo lo que importa. Van a su hoja de Habitantes. El rol de cada grog (guerrero, sirviente, transportista…) y de cada compañero dice para qué cuenta: los grogs, sirvientes y transportistas que necesita la alianza. Cada mago trae su grog, un sirviente y un artesano, como en el libro básico.' }),
       listaPj, h('div', { class: 'actions' }, [h('a', { class: 'btn ghost', href: hojas + '--habitantes', text: 'Hoja de Habitantes' })])]));
   }
 
