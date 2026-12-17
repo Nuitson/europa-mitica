@@ -382,7 +382,10 @@ function revisa(f) {
     const pres = numv(f.presupuesto);
     if (pres > 0 && n.tot > pres && S.owner === true) errores.push('Se reparten ' + n.tot + ' Puntos de Construcción y la alianza solo tiene ' + pres + '.');
     else if (pres > 0 && n.tot < pres) pend.push('Quedan ' + plural(pres - n.tot, 'Punto de Construcción', 'Puntos de Construcción') + ' sin repartir (de ' + pres + ').');
-    else if (!(pres > 0) && f.pc.length) pend.push('Indica cuántos Puntos de Construcción tiene la alianza para saber si falta repartir alguno.');
+    else if (!(pres > 0) && n.elegido && isFinite(n.n[1])) {
+      // no budget given: the most the chosen power level allows
+      if (n.tot < n.n[1]) pend.push('Quedan ' + plural(n.n[1] - n.tot, 'Punto de Construcción', 'Puntos de Construcción') + ' sin repartir (de ' + n.n[1] + ', el máximo del nivel ' + n.n[0].toLowerCase() + '). Indica cuántos tiene la alianza si son menos.');
+    } else if (!(pres > 0) && f.pc.length) pend.push('Indica cuántos Puntos de Construcción tiene la alianza (o elige su nivel de poder) para saber si falta repartir alguno.');
   } else if (f.vt.length) pend.push('Todavía no se han repartido los Puntos de Construcción.');
   return { errores: errores, avisos: pend };
 }

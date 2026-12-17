@@ -12,8 +12,8 @@ const pl = (n, a, b) => n + ' ' + (n === 1 ? a : b);
 /* { pc: { tot, pres, quedan }, items: [{ n: 'error'|'aviso'|'ok', t }] } */
 function viabilidad(ficha) {
   const f = normalizaHojas(JSON.parse(JSON.stringify(ficha))), items = [], add = (n, t) => items.push({ n: n, t: t });
-  const nv = nivelDe(f), pres = numv(f.presupuesto), quedan = pres > 0 ? pres - nv.tot : null;
-  const pc = { tot: nv.tot, pres: pres > 0 ? pres : null, quedan: quedan, nivel: nv.n ? nv.n[0] : '' };
+  const nv = nivelDe(f), pres0 = numv(f.presupuesto), pres = pres0 > 0 ? pres0 : nv.elegido && isFinite(nv.n[1]) ? nv.n[1] : 0, quedan = pres > 0 ? pres - nv.tot : null;
+  const pc = { tot: nv.tot, pres: pres > 0 ? pres : null, defecto: !(pres0 > 0) && pres > 0, quedan: quedan, nivel: nv.n ? nv.n[0] : '' };
   const r = revisa(f);
   r.errores.forEach(t => add('error', t));
   r.avisos.forEach(t => add('aviso', t));
@@ -44,7 +44,7 @@ function panelViabilidad(get) {
     const { pc } = v, cls = pc.quedan == null ? '' : pc.quedan < 0 ? 'bad' : pc.quedan === 0 ? 'ok' : 'pend';
     const txt = pc.quedan == null ? pc.tot + ' repartidos · sin presupuesto indicado' : pc.quedan < 0 ? 'Te pasas en ' + -pc.quedan : pc.quedan === 0 ? 'Todos repartidos' : 'Sin repartir: ' + pc.quedan;
     box.replaceChildren(
-      h('div', { class: 'cov-viab-pc ' + cls }, [h('b', { text: 'Puntos de Construcción' }), h('span', { text: pc.tot + (pc.pres ? ' de ' + pc.pres : '') + ' · ' + txt }), pc.nivel ? h('small', { text: 'Nivel de poder: ' + pc.nivel }) : null]),
+      h('div', { class: 'cov-viab-pc ' + cls }, [h('b', { text: 'Puntos de Construcción' }), h('span', { text: pc.tot + (pc.pres ? ' de ' + pc.pres + (pc.defecto ? ' (máximo del nivel)' : '') : '') + ' · ' + txt }), pc.nivel ? h('small', { text: 'Nivel de poder: ' + pc.nivel }) : null]),
       v.items.length ? h('ul', { class: 'cov-viab-l' }, v.items.map(i => h('li', { class: i.n, text: (i.n === 'error' ? '✖ ' : i.n === 'aviso' ? '⚠ ' : '✔ ') + i.t }))) : null);
   }
   pinta();
