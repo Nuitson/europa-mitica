@@ -3,7 +3,7 @@
    (las que no tienen Poder, en el reino mundano, con las bestias), y las herramientas: Cualidades de los animales, armas naturales,
    creador de bestias, cambio de Tamaño y guía para crear criaturas. Cada ficha se añade a la saga o como PNJ. Las reglas están en
    bestiarioregla.js y los datos en bestiariodatos.js, bestiariomagia.js, bestiariofeerico.js y bestiariodivino.js. */
-import { h } from '../base.js';
+import { apaga, h } from '../base.js';
 import { page } from '../views.js';
 import { CHARS, S } from './state.js';
 import { dbWrite, field, inp, localPut, openModal, sel, stamp, toast } from './core.js';
@@ -451,7 +451,8 @@ function pCrear(ctx) {
     if (b.habilidades.length) c.push(h('p', null, [h('b', { text: 'Habilidades: ' }), b.habilidades.map(x => x.n + ' ' + x.v + (x.esp ? ' (' + x.esp + ')' : '')).join(', ') + '.']));
     if (b.notas.length) c.push(h('ul', { class: 'ef-list' }, b.notas.map(t => h('li', { text: t }))));
     const nombre = String(st.nombre || '').trim();
-    const add = h('button', { type: 'button', class: 'btn', disabled: !ctx.can || !nombre ? true : null }, 'Añadir a la saga');
+    const add = h('button', { type: 'button', class: 'btn' }, 'Añadir a la saga');
+    queueMicrotask(() => apaga(add, !ctx.can ? 'Para añadir fichas hace falta poder escribir en la saga.' : !nombre ? 'Ponle un nombre a la bestia para añadirla.' : ''));
     const laBestia = () => {
       const cual = Object.keys(st.cual).filter(k => st.cual[k] > 0).map(k => k + (st.cual[k] > 1 ? ' ×' + st.cual[k] : ''));
       return { nombre: nombre, concepto: '', tam: tam, car: b.car, c: { reino: '', poder: 0, animal: true, edad: '', confianza: '', aguante: b.aguante, fatiga: b.fatiga, carga: '', ataques: b.ataques, habilidades: b.habilidades, poderes: [], cualidades: cual.join(', '), rasgos: '', reputaciones: '', equipo: '', vis: '', apariencia: '', ferocidad: '', penBono: 0 } };
@@ -503,7 +504,8 @@ function pTamano(ctx) {
     c.push(h('p', null, [h('b', { text: 'Características: ' }), carTxt(m.car, e.c.animal)]));
     if (m.ataques.length) c.push(h('p', null, [h('b', { text: 'Combate: ' }), m.ataques.map(ataqueTxt).join(' · ')]));
     c.push(h('p', { class: 'fh', text: 'Heridas: ' + heridasTxt(m.tam) + '. El Aguante no cambia (Vitalidad y Protección).' }));
-    const add = h('button', { type: 'button', class: 'btn', disabled: !ctx.can || !st.delta ? true : null }, 'Añadir una copia con este Tamaño');
+    const add = h('button', { type: 'button', class: 'btn' }, 'Añadir una copia con este Tamaño');
+    queueMicrotask(() => apaga(add, !ctx.can ? 'Para añadir fichas hace falta poder escribir en la saga.' : !st.delta ? 'Cambia el Tamaño para añadir una copia.' : ''));
     const conTam = () => ({ delta: st.delta, nombre: e.nombre + ' (Tamaño ' + sgn(m.tam) + ')' });
     add.addEventListener('click', async () => { add.disabled = true; const r = await añade(e, conTam()); add.disabled = !ctx.can; if (!r) toast('No se pudo añadir.'); });
     c.push(h('div', { class: 'actions' }, [add, botonPnj(() => st.delta ? e : null, ctx, conTam, !!st.delta)]));

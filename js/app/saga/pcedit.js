@@ -9,7 +9,7 @@
    Volumen Excepcional y el profesor que es un personaje de una Ventaja no cuestan puntos. */
 import { ABBR, ARTS_F, ARTS_T, artOf, h } from '../base.js';
 import { S } from './state.js';
-import { dbWrite, field, inp, localPut, sel, stamp, toast } from './core.js';
+import { dbWrite, falta, field, inp, localPut, sel, stamp, toast } from './core.js';
 import { numv } from './rules.js';
 import { crearLibro, libroCampos, libroLabel, libroPts, libroProblemas, libros, libroVacio } from './libros.js';
 
@@ -182,15 +182,17 @@ function pcEditor(f, onChange) {
     } else if (lig === 'textos') {
       const d = { n: '', tec: '', forma: '', nivel: '' }, info = h('p', { class: 'fh lib-pts' });
       const upd = () => { info.textContent = ptsTexto(d.nivel) + ' Puntos de Construcción (1 por cada 5 niveles)'; };
-      [field('Efecto', inp(d.n, v => { d.n = v; }, { placeholder: 'Nombre del hechizo' })),
-        h('div', { class: 'fld-row tri' }, [field('Técnica', sel([['', '—']].concat(ARTS_T), '', v => { d.tec = v; })), field('Forma', sel([['', '—']].concat(ARTS_F), '', v => { d.forma = v; })),
-          field('Nivel', inp(d.nivel, v => { d.nivel = v; upd(); }, { type: 'number', min: '1', inputmode: 'numeric' }))]), info].forEach(e => nuevo.appendChild(e));
+      const nIn = inp(d.n, v => { d.n = v; }, { placeholder: 'Nombre del hechizo' }), tecS = sel([['', '—']].concat(ARTS_T), '', v => { d.tec = v; }), forS = sel([['', '—']].concat(ARTS_F), '', v => { d.forma = v; });
+      const nivI = inp(d.nivel, v => { d.nivel = v; upd(); }, { type: 'number', min: '1', inputmode: 'numeric' });
+      [field('Efecto', nIn, null, 'req'),
+        h('div', { class: 'fld-row tri' }, [field('Técnica', tecS, null, 'req'), field('Forma', forS, null, 'req'),
+          field('Nivel', nivI, null, 'req')]), info].forEach(e => nuevo.appendChild(e));
       upd();
       guardar.addEventListener('click', async () => {
         const n = String(d.n || '').trim(), nivel = parseInt(d.nivel, 10);
-        if (!n) { toast('Escribe el efecto (el nombre del hechizo).'); return; }
-        if (!artOf(d.tec) || !artOf(d.forma)) { toast('Elige la Técnica y la Forma.'); return; }
-        if (!(nivel > 0)) { toast('Indica el nivel del hechizo.'); return; }
+        if (!n) { falta(nIn, 'Escribe el efecto (el nombre del hechizo).'); return; }
+        if (!artOf(d.tec) || !artOf(d.forma)) { falta(!artOf(d.tec) ? tecS : forS, 'Elige la Técnica y la Forma.'); return; }
+        if (!(nivel > 0)) { falta(nivI, 'Indica el nivel del hechizo.'); return; }
         const out = { n: n, tec: artOf(d.tec), forma: artOf(d.forma), nivel: nivel, alc: '', dur: '', obj: '', idioma: 'Latín', autor: '', prop: 'Alianza', nota: 'Puntos de Construcción de la alianza' };
         const ref = S.db.collection('textos').doc();
         guardar.disabled = true;
@@ -201,13 +203,14 @@ function pcEditor(f, onChange) {
     } else {
       const d = { n: '', nivel: '', nota: '' }, info = h('p', { class: 'fh lib-pts' });
       const upd = () => { info.textContent = ptsObjeto(d.nivel) + ' Puntos de Construcción (2 por cada 5 niveles de efectos)'; };
-      [field('Objeto', inp(d.n, v => { d.n = v; }, { placeholder: 'Anillo de…, bastón de…' })), field('Nivel de los efectos', inp(d.nivel, v => { d.nivel = v; upd(); }, { type: 'number', min: '1', inputmode: 'numeric' })),
+      const oIn = inp(d.n, v => { d.n = v; }, { placeholder: 'Anillo de…, bastón de…' }), oNiv = inp(d.nivel, v => { d.nivel = v; upd(); }, { type: 'number', min: '1', inputmode: 'numeric' });
+      [field('Objeto', oIn, null, 'req'), field('Nivel de los efectos', oNiv, null, 'req'),
         field('Nota', inp(d.nota, v => { d.nota = v; }, { placeholder: 'Qué hace' })), info].forEach(e => nuevo.appendChild(e));
       upd();
       guardar.addEventListener('click', async () => {
         const n = String(d.n || '').trim(), nivel = parseInt(d.nivel, 10);
-        if (!n) { toast('Escribe qué objeto es.'); return; }
-        if (!(nivel > 0)) { toast('Indica el nivel de los efectos.'); return; }
+        if (!n) { falta(oIn, 'Escribe qué objeto es.'); return; }
+        if (!(nivel > 0)) { falta(oNiv, 'Indica el nivel de los efectos.'); return; }
         const out = { n: n, tipo: 'Objeto mágico', cant: 1, donde: 'En la armería', nota: String(d.nota || '').trim(), nivel: nivel };
         const ref = S.db.collection('armeria').doc();
         guardar.disabled = true;

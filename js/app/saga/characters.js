@@ -4,7 +4,7 @@ import { page } from '../views.js';
 import { zoomImg } from '../blocks.js';
 import { ABIL_CATS, CHAR_DESC, CHARS, S, SEASONS, TIPOS, TIPOS_PL, tkey } from './state.js';
 import { botonGaleria } from './galeria.js';
-import { allSeen, confirmButton, dbWrite, field, inp, localPut, monogram, openModal, pjsSorted, sagaCrumbs, sel, stamp, statusNote, sumRep, toast } from './core.js';
+import { allSeen, confirmButton, dbWrite, falta, field, inp, localPut, monogram, openModal, pjsSorted, sagaCrumbs, sel, stamp, statusNote, sumRep, toast } from './core.js';
 import { skey, edadTxt, abCost, abLvl, academic, artLvl, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, curSeason, entriesOf, estadoFisico, formaActiva, formaBlock, formaButtons, formasOf, HER, isRitual, magnitude, labBonos, labDe, malusOf, manaArt, manaHab, numv, pjCar, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, realmMod, refocusCer, sagaAura, saveHurt, sgn, sname, spellTotal, vdCards, esReserva, TXT_RESERVA, domLvl, domXp } from './rules.js';
 import { vidaDePj } from './alianzahojas.js';
 import { envDe, openRitual } from './envejecimiento.js';
@@ -970,11 +970,11 @@ function openEsp(id, x) {
   const master = S.owner === true;
   const ip = h('input', { type: 'text', value: String(x.esp || ''), maxlength: '60', autocomplete: 'off', placeholder: 'Por ejemplo: magos, espada, leer labios…' });
   const go = h('button', { type: 'button', class: 'btn' }, 'Guardar');
-  const close = openModal('Especialidad de ' + x.n, [field('Especialidad', ip, master ? 'Como máster puedes cambiarla o quitarla cuando quieras.' : 'Piénsala bien: una vez puesta, solo el máster puede cambiarla.')],
+  const close = openModal('Especialidad de ' + x.n, [field('Especialidad', ip, master ? 'Como máster puedes cambiarla o quitarla cuando quieras.' : 'Piénsala bien: una vez puesta, solo el máster puede cambiarla.', master ? null : 'req')],
     [go, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
   go.addEventListener('click', async () => {
     const v = ip.value.trim();
-    if (!v && !master) { ip.focus(); toast('Escribe la especialidad.'); return; }
+    if (!v && !master) { falta(ip, 'Escribe la especialidad.'); return; }
     const hab = JSON.parse(JSON.stringify((S.pj[id] || pj).hab || []));
     let r = hab.find(y => tkey(y.n) === tkey(x.n));
     if (r && String(r.esp || '').trim() && !master) { toast('Ya tiene especialidad: solo el máster puede cambiarla.'); close(); return; }

@@ -1,6 +1,6 @@
 /* Hechizos en la mesa (libro básico, cap. IX): el «Asistente de hechizos» de la ficha de un magus (junto a «Magia Hermética»).
    Variantes de un hechizo y sus límites, tamaño del objetivo, sentidos mágicos y protecciones, y duraciones. Las reglas están en hechizoregla.js. */
-import { h } from '../base.js';
+import { apaga, h } from '../base.js';
 import { ARTS_F, ARTS_T } from '../base.js';
 import { S } from './state.js';
 import { dbWrite, inp, localPut, openModal, sel, stamp, toast } from './core.js';
@@ -50,7 +50,7 @@ function pVar(ctx) {
       + (lm.nivelRitual !== v.nivel ? ' Como ritual cuenta como nivel ' + lm.nivelRitual + '.' : '');
     av.replaceChildren(...lm.av.map(t => h('li', { text: t })));
     if (lm.ritualObligado) av.appendChild(h('li', { text: 'Con estos parámetros tiene que ser un ritual.' }));
-    add.disabled = !ctx.can || !st.tec || !st.forma || !niv;
+    apaga(add, !ctx.can ? 'Solo quien puede editar la ficha añade variantes.' : !st.tec || !st.forma ? 'Elige la Técnica y la Forma.' : !niv ? 'Indica el nivel.' : '');
     add._n = lm.nivelRitual;
   }
   const add = h('button', { type: 'button', class: 'btn' }, 'Añadir la variante a la ficha');

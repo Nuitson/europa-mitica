@@ -13,7 +13,7 @@
 import { ARTS, h, load, norm, store } from '../base.js';
 import { fechaDe, jdn, MESES } from '../astro.js';
 import { KEYP, S, SEASONS, tkey } from './state.js';
-import { confirmButton, dbWrite, field, inp, localPut, openModal, pjsSorted, sel, stamp, toast } from './core.js';
+import { confirmButton, dbWrite, falta, field, inp, localPut, openModal, pjsSorted, sel, stamp, toast } from './core.js';
 import { calc, curSeason, entriesOf, newId, numv, skey, sname } from './rules.js';
 import { conConfianza, puntosDe, SESION } from './confianza.js';
 import { menciones } from './menciones.js';
@@ -117,11 +117,11 @@ function openEscena(p, escId, can, guarda) {
     p.escenas = p.escenas.filter(x => x.id !== vieja.id);
     if (await guarda('Escena borrada')) { guardada = true; close(); }
   }));
-  const close = openModal(vieja ? (can ? 'Escena' : vieja.t) : 'Añadir escena', [field('Título', tIn), barra, h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Escena' }), men.caja]), chips].filter(Boolean), acciones,
+  const close = openModal(vieja ? (can ? 'Escena' : vieja.t) : 'Añadir escena', [field('Título', tIn, null, can ? 'req' : null), barra, h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Escena' }), men.caja]), chips].filter(Boolean), acciones,
     () => (can && !guardada && firma() !== inicial ? 'La escena tiene cambios sin guardar.' : ''));
   ok.addEventListener('click', async () => {
     const t = tIn.value.trim(), texto = txtIn.value.trim();
-    if (!t) { tIn.focus(); toast('Ponle un título a la escena.'); return; }
+    if (!t) { falta(tIn, 'Ponle un título a la escena.'); return; }
     ok.disabled = true;
     refs.filter(r => r.n).forEach(r => {
       if (p[r.k].some(e => e.id === r.id)) return;

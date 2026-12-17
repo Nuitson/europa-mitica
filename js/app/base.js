@@ -104,4 +104,17 @@ function inertOthers(top) {
 /* block renderers by type (R.p, R.table, …): js/app/blocks.js fills most, saga/home.js the live ones */
 const R = {};
 
-export { artHref, LIBROS, inertOthers, scrollHint, ABBR, artChip, artOf, ARTS, ARTS_F, ARTS_T, artVar, br, DATA, DOCS, esc, fmt, h, ICON, IMG, load, norm, opify, R, signed, store, toNum };
+/* a button that cannot be used now says why: off, with the reason in its title and in a line right after it (removed when it can be used).
+   motivo: the text, or '' / null when it can be pressed */
+function apaga(btn, motivo) {
+  if (!btn) return;
+  btn.disabled = !!motivo;
+  btn.title = motivo || '';
+  let m = btn._motivo;
+  if (!motivo || btn.hidden) { if (m) m.remove(); return; }
+  if (!m) { m = btn._motivo = h('span', { class: 'btn-motivo', 'aria-live': 'polite' }); }
+  m.textContent = motivo;
+  if (m.previousSibling !== btn && btn.parentNode) btn.after(m);
+}
+
+export { apaga, artHref, LIBROS, inertOthers, scrollHint, ABBR, artChip, artOf, ARTS, ARTS_F, ARTS_T, artVar, br, DATA, DOCS, esc, fmt, h, ICON, IMG, load, norm, opify, R, signed, store, toNum };

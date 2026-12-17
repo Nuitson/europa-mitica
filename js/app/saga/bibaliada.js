@@ -6,7 +6,7 @@
    - textos: Laboratorio → aprender de textos (library.js txList con aliada; labwork.js). */
 import { h } from '../base.js';
 import { S } from './state.js';
-import { toast } from './core.js';
+import { falta, toast } from './core.js';
 import { aliadas, docDeCov } from './covenant.js';
 import { numv } from './rules.js';
 
@@ -39,7 +39,7 @@ function accesoBox(master, guarda) {
       [h('option', { value: '', text: L.length ? 'Alianzas aliadas (' + L.length + ')…' : 'Sin alianzas aliadas' })].concat(L.map(c => h('option', { value: c._id, text: c.n + (dentro.has(c._id) ? ' ✓ con acceso' : '') + (c.oculta ? ' (oculta)' : '') }))));
     const b = h('button', { type: 'button', class: 'btn ghost', title: 'Elige una alianza aliada y pulsa: sus libros y textos de laboratorio los pueden usar los personajes. Si ya tiene acceso, se quita.',
       onclick: async () => {
-        const id = s.value; if (!id) { toast('Elige antes una alianza aliada en el desplegable.'); return; }
+        const id = s.value; if (!id) { falta(s, 'Elige antes una alianza aliada en el desplegable.'); return; }
         const c = L.find(x => x._id === id), on = dentro.has(id);
         const next = on ? accesoIds().filter(x => x !== id) : accesoIds().concat(id);
         b.disabled = true;

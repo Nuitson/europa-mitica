@@ -13,7 +13,7 @@
    Laboratorio de la ficha y de las estaciones (saga/rules.js: labDe, labBonos). */
 import { h, R } from '../base.js';
 import { S } from './state.js';
-import { confirmButton, dbWrite, field, inp, localPut, openModal, sagaChanged, sel, shrinkImage, stamp, toast } from './core.js';
+import { confirmButton, dbWrite, falta, field, inp, localPut, openModal, sagaChanged, sel, shrinkImage, stamp, toast } from './core.js';
 import { zoomImg } from '../blocks.js';
 import { canWrite, labDe, numv, sgn } from './rules.js';
 import { openGenerarLab } from './generadores.js';
@@ -431,7 +431,7 @@ function openLabEditor(labId, pjId, base) {
   const add = h('button', { type: 'button', class: 'btn ghost' }, 'Añadir');
   add.addEventListener('click', () => {
     const v = D.vd.find(x => x.n === picker.value);
-    if (!v) { toast('Elige una Virtud o un Defecto.'); return; }
+    if (!v) { falta(picker, 'Elige una Virtud o un Defecto.'); return; }
     if (!v.multi && d.vd.some(x => x.n === v.n)) { toast(v.n + ' ya está (solo se puede tener una vez).'); return; }
     d.vd.push({ n: v.n }); picker.value = ''; prev.textContent = ''; draw();
   });
@@ -443,8 +443,9 @@ function openLabEditor(labId, pjId, base) {
       v.split(',').forEach(t => { const m = /^\s*(.+?)\s*([+\-−]?\d+)\s*$/.exec(t); if (m) { const k = D.actividades.concat(artesDe(D)).find(e => e.toLowerCase() === m[1].toLowerCase()); if (k) d.espAjuste[k] = numv(m[2].replace('−', '-')); } });
       drawRes();
     }, { placeholder: 'Hechizos +1, Herbam +2' }), 'Por ejemplo, las de un objeto mágico del laboratorio.')]);
+  const nIn = inp(d.n, v => { d.n = v; });
   const body = [
-    field('Nombre del laboratorio', inp(d.n, v => { d.n = v; })),
+    field('Nombre del laboratorio', nIn, null, 'req'),
     h('div', { class: 'fld-row tri' }, [
       field('Tamaño', inp(d.tam, v => { d.tam = v; drawRes(); }, { type: 'number', step: '1', inputmode: 'numeric' }), '0 es una sala estándar (unos 50 m²); cada punto da sitio a una Virtud más.'),
       field('Perfeccionamiento', inp(d.perf, v => { d.perf = v; draw(); }, { type: 'number', step: '1', inputmode: 'numeric' }), 'Sube una estación cada vez, con Teoría Mágica ≥ el nuevo valor + 3.')]),
@@ -467,7 +468,7 @@ function openLabEditor(labId, pjId, base) {
   draw();
   save.addEventListener('click', async () => {
     const n = String(d.n || '').trim();
-    if (!n) { toast('Ponle un nombre al laboratorio.'); return; }
+    if (!n) { falta(nIn, 'Ponle un nombre al laboratorio.'); return; }
     const c = labCalc(d, D), viejo = d.plano && d.plano.id;
     if (plano.file) {
       save.disabled = true;

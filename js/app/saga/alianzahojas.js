@@ -14,7 +14,7 @@
 import { ARTS, ARTS_T, h, norm, R } from '../base.js';
 import { S, SEASONS } from './state.js';
 import { auraCtx as sagaAura, DS, esAjena, fichaCruda } from './alianzactx.js';
-import { dbWrite, field, inp, localPut, openModal, sel, stamp, toast } from './core.js';
+import { dbWrite, falta, field, inp, localPut, openModal, sel, stamp, toast } from './core.js';
 import { calc, canWrite, curSeason, entriesOf, guessCat, habLevel, newId, numv, pjCar, skey, sname, VIS_NIVELES, VIS_NIVEL_TXT, VIS_PROD, VIS_PRODS, visAnual, visDeEstacion, visDeTabla, visEst, visEstTxt, visNivel, visNivelTxt, reservaVis } from './rules.js';
 import { contabilidad, lsd, openTesEditor, openVisEditor, plataCreada, tesMiniTable, writeEstado } from './seasons.js';
 import { VIS_AVISO, VIS_NOM, visContaminada } from './auras.js';
@@ -821,7 +821,7 @@ function editHabitantes(f, guarda) {
     const arm = Object.keys(DS().arm || {}).map(id => DS().arm[id]).filter(a => a && a.n && (a.tipo === 'Objeto mágico' || numv(a.nivel) > 0)).sort((a, b) => String(a.n).localeCompare(String(b.n), 'es'));
     const aSel = arm.length ? sel([['', 'Uno de la armería…']].concat(arm.map((a, i) => [String(i), a.n + (numv(a.nivel) ? ' (nivel ' + numv(a.nivel) + ')' : '')])), '', () => {}, { 'aria-label': 'Objeto de la armería' }) : null;
     objBox.replaceChildren(tabla(hb.objSirv, [['n', 'Objeto'], ['mag', 'Magnitudes', { cls: 'fa-n', n: true, ph: 'nivel/5' }], ['para', 'Hace de', { o: [['sirvientes', 'Sirvientes'], ['transportistas', 'Transportistas']] }]], () => ({ n: '', mag: '', para: 'sirvientes' }), 'Añadir un objeto'),
-      aSel ? h('div', { class: 'actions' }, [aSel, h('button', { type: 'button', class: 'btn ghost', onclick: () => { const a = arm[Number(aSel.value)]; if (!aSel.value || !a) { toast('Elige primero el objeto.'); return; } hb.objSirv.push({ n: a.n, mag: Math.ceil(numv(a.nivel) / 5) || 1, para: 'sirvientes' }); drawObj(); } }, 'Añadirlo')]) : null);
+      aSel ? h('div', { class: 'actions' }, [aSel, h('button', { type: 'button', class: 'btn ghost', onclick: () => { const a = arm[Number(aSel.value)]; if (!aSel.value || !a) { falta(aSel, 'Elige primero el objeto.'); return; } hb.objSirv.push({ n: a.n, mag: Math.ceil(numv(a.nivel) / 5) || 1, para: 'sirvientes' }); drawObj(); } }, 'Añadirlo')]) : null);
   };
   drawObj();
   const espBox = h('div');

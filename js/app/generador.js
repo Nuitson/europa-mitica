@@ -13,7 +13,7 @@
    «Añadir a los proyectos del mago» (si hay una saga abierta con magos y se puede escribir) guarda el diseño como proyecto del
    mago elegido: un objetivo «Inventar un hechizo» con el hechizo entero (saga/proyectos.js). */
 import { destello } from './efectos.js';
-import { ABBR, ARTS_F, ARTS_T, artChip, h, load, norm, store } from './base.js';
+import { ABBR, apaga, ARTS_F, ARTS_T, artChip, h, load, norm, store } from './base.js';
 import { openModal, toast } from './saga/core.js';
 import { anadirProyecto, magosProyecto } from './saga/proyectos.js';
 import { limites } from './saga/hechizoregla.js';
@@ -244,11 +244,14 @@ function openGenerador(o) {
   function ok() {
     atras.hidden = modo !== 'pasos' || paso === 0;
     sigue.hidden = modo !== 'pasos' || paso === secs.length - 1;
-    sigue.disabled = !pasoOk(paso);
+    apaga(sigue, pasoOk(paso) ? '' : paso === 0 ? 'Elige la Técnica y la Forma para seguir.' : 'Elige un efecto base para seguir.');
     anadir.hidden = copia.hidden = modo === 'pasos' && paso < secs.length - 1;
     anadir.hidden = anadir.hidden || !o.alAnadir;
-    anadir.disabled = copia.disabled = !valido();
-    if (proyBox) { proyBox.hidden = copia.hidden; proy.disabled = !valido(); }
+    // what is missing, said once after the first of the buttons that need it
+    const falta = valido() ? '' : 'Falta ' + [!g.tec && 'la Técnica', !g.forma && 'la Forma', g.base == null && 'el efecto base', !g.n.trim() && 'el nombre del hechizo'].filter(Boolean).join(', ') + '.';
+    apaga(anadir.hidden ? copia : anadir, falta);
+    const otro = anadir.hidden ? anadir : copia; otro.disabled = !!falta; otro.title = falta;
+    if (proyBox) { proyBox.hidden = copia.hidden; proy.disabled = !valido(); proy.title = falta; }
   }
   function vista() {
     modoS.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === modo)));

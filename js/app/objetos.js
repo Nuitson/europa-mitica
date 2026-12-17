@@ -19,7 +19,7 @@
    «Añadir a los proyectos del mago» lo guarda como objetivo «Crear un objeto encantado» del mago, con el diseño (saga/proyectos.js).
    o: { pjId (el mago que sale elegido), tec, forma }. Sin saga o sin magos, el Total de Laboratorio y la Teoría Mágica se escriben. */
 import { destello } from './efectos.js';
-import { ABBR, ARTS_F, ARTS_T, h, load, norm, store } from './base.js';
+import { ABBR, apaga, ARTS_F, ARTS_T, h, load, norm, store } from './base.js';
 import { dbWrite, localPut, openModal, stamp, toast } from './saga/core.js';
 import { ALCANCES, DURACIONES, guiaDe, nivelDe, OBJETIVOS, SOLO_RITUAL } from './guias.js';
 import { baseTxt, fichasDeEfectos } from './generador.js';
@@ -382,11 +382,11 @@ function openObjeto(o) {
   function ok() {
     atras.hidden = modo !== 'pasos' || paso === 0;
     sigue.hidden = modo !== 'pasos' || paso === secs.length - 1;
-    sigue.disabled = !pasoOk(paso);
+    apaga(sigue, pasoOk(paso) ? '' : paso === 0 ? 'Escribe qué objeto es para seguir.' : 'Elige la Técnica, la Forma y el efecto base para seguir.');
     copia.hidden = modo === 'pasos' && paso < secs.length - 1;
-    copia.disabled = !valido();
+    apaga(copia, valido() ? '' : 'Falta ' + [!g.objeto.trim() && 'el objeto', !g.tec && 'la Técnica', !g.forma && 'la Forma', g.base == null && 'el efecto base'].filter(Boolean).join(', ') + '.');
     if (proy) { proy.hidden = copia.hidden; proy.disabled = !valido() || !g.mago; proy.title = g.mago ? '' : 'Elige el mago en el paso «Laboratorio»'; }
-    if (arm) { arm.hidden = copia.hidden; arm.disabled = !valido(); }
+    if (arm) { arm.hidden = copia.hidden; arm.disabled = !valido(); arm.title = copia.title; }
   }
   function vista() {
     modoS.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === modo)));

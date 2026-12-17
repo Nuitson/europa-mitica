@@ -6,7 +6,7 @@ import { selectorTextos } from './tarjetalibro.js';
 import { h, fmt } from '../base.js';
 import { ARTS_F, ARTS_T } from '../base.js';
 import { S } from './state.js';
-import { dbWrite, inp, localPut, openModal, pjsSorted, sel, stamp, toast } from './core.js';
+import { dbWrite, falta, inp, localPut, openModal, pjsSorted, sel, stamp, toast } from './core.js';
 import { abLvl, artLvl, calc, canWrite, curSeason, entriesOf, habLevel, labTotal, labTxt, manaArt, numv, pjCar, sagaAura, sgn } from './rules.js';
 import { estres } from './combate.js';
 import { edadEn, envDe } from './envejecimiento.js';
@@ -171,8 +171,9 @@ function pFam(ctx) {
   }
   const lazo = k => h('label', { class: 'fh' }, ['Lazo de ' + k + ' ', sel([0, 1, 2, 3, 4, 5].map(n => [n, '+' + n + ' (' + L.COSTE_LAZO[n] + ')']), f.lazos[k], v => { f.lazos[k] = Number(v); draw(); }, { 'aria-label': 'Lazo de ' + k })]);
   const np = { n: '', tec: 'Muto', forma: 'Animal', nivel: '' };
+  const npIn = inp('', v => { np.n = v; }, { placeholder: 'Poder (comunicación mental…)', style: 'width:12em', 'aria-label': 'Poder' });
   const addP = h('button', { type: 'button', class: 'btn ghost' }, 'Añadir el poder');
-  addP.addEventListener('click', () => { if (!np.n.trim()) { toast('Escribe qué poder es.'); return; } f.poderes.push({ n: np.n.trim(), tec: np.tec, forma: np.forma, nivel: numv(np.nivel) }); draw(); });
+  addP.addEventListener('click', () => { if (!np.n.trim()) { falta(npIn, 'Escribe qué poder es.'); return; } f.poderes.push({ n: np.n.trim(), tec: np.tec, forma: np.forma, nivel: numv(np.nivel) }); draw(); });
   const guardar = h('button', { type: 'button', class: 'btn' }, 'Guardar el familiar en la ficha');
   guardar.addEventListener('click', async () => {
     guardar.disabled = true;
@@ -189,7 +190,7 @@ function pFam(ctx) {
     h('ul', null, Object.keys(L.LAZOS).map(k => h('li', { text: L.LAZOS[k] }))),
     h('h4', { class: 'sh-rub', text: 'Poderes imbuidos en el vínculo' }),
     ...notas('Un magus puede, en cualquier momento, imbuir poderes en el vínculo del familiar. Esta es una actividad de laboratorio, y las reglas son las mismas que para imbuir un objeto que ya posea algún poder, si bien hay que tener en cuenta cinco excepciones. Primera, no hay límite en el número de poderes que pueden ser imbuidos en un familiar. Segunda, el magus no obtiene bonificaciones al Total de Laboratorio por efectos ya imbuidos en el familiar. En vez de eso, obtiene un +5 si el efecto comparte una Técnica o Forma usada para vincular al familiar, o un +10 si ambas Artes son las mismas. Tercera, el magus puede imbuir cualquier número de poderes en una estación si son todos de la misma Técnica y de la misma Forma, y si la suma de sus niveles es menor o igual a la mitad de su Total de Laboratorio. Cuarta, el objetivo del efecto de los poderes está limitado al magus, al familiar o a ambos. Quinta y última, los beneficios del Misterio Verditius no se suman al Total de Laboratorio. El Misterio no tiene nada que ver con los familiares.', 'Imbuir un poder en un vínculo cuesta lo mismo que hacerlo en un objeto encantado: un peón de vis por cada diez niveles o fracción. Esta vis debe ser de la Técnica o Forma del efecto que se vaya a imbuir.'),
-    pod, h('div', { class: 'fld-row' }, [inp('', v => { np.n = v; }, { placeholder: 'Poder (comunicación mental…)', style: 'width:12em', 'aria-label': 'Poder' }), sel(ARTS_T, np.tec, v => { np.tec = v; }, { 'aria-label': 'Técnica del poder' }), sel(ARTS_F, np.forma, v => { np.forma = v; }, { 'aria-label': 'Forma del poder' }), num('nivel', '', v => { np.nivel = v; }).el, addP]),
+    pod, h('div', { class: 'fld-row' }, [npIn, sel(ARTS_T, np.tec, v => { np.tec = v; }, { 'aria-label': 'Técnica del poder' }), sel(ARTS_F, np.forma, v => { np.forma = v; }, { 'aria-label': 'Forma del poder' }), num('nivel', '', v => { np.nivel = v; }).el, addP]),
     h('details', { class: 'vdr' }, [h('summary', { text: 'Ejemplos de Poderes' }), h('ul', null, [
       'Comunicación Verbal: Otorgar a un animal la habilidad del habla humana es Muto Animal, con un nivel base de 5 (un cambio menor que hace antinatural al animal). La duración tiene que ser Concentración, mantenida por el vínculo, y el alcance se tiene que incrementar a Toque. Esto hace un nivel total de 20. El magus tiene que mantener la habilidad al amanecer y al anochecer, pero puede reactivarla una vez al día si lo «olvida».',
       'Comunicación Mental: Son dos efectos, para permitir la comunicación entre el magus y el familiar en ambos sentidos. El efecto es Creo Mentem, porque para dicha comunicación se han de crear símbolos en la mente del otro. Si solo se pueden transmitir palabras, el nivel base es de 3, más una magnitud por alcance Toque, más diez niveles por ser de uso ilimitado, lo que hace un total de 14. Para poder transmitir pensamientos más complejos, como imágenes y emociones, el nivel base es de 4, más una magnitud por alcance Toque, más diez niveles por ser de uso ilimitado, para conseguir un nivel total de 15.',

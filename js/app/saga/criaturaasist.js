@@ -15,7 +15,7 @@
 import { ARTS_F, h, load, scrollHint, store } from '../base.js';
 import { page } from '../views.js';
 import { CHARS, S } from './state.js';
-import { allSeen, field, inp, sagaCrumbs, sel, statusNote, toast } from './core.js';
+import { allSeen, falta, field, inp, sagaCrumbs, sel, statusNote, toast } from './core.js';
 import { canWrite, sgn } from './rules.js';
 import { DRAFT_KEY } from '../creation/rules.js';
 import { ARMAS_NOMBRES, ataqueNatural, EJEMPLOS_TAMANO } from './bestiarioregla.js';
@@ -181,7 +181,7 @@ function viewCreacion(reino, o) {
   function pConcepto() {
     const tipo = TIPOS_M.find(t => t[0] === cr.tipo) || TIPOS_M[0], est = ESTATUS_M.find(e => e[0] === cr.estatus) || ESTATUS_M[2];
     return h('div', null, [
-      field('Nombre', texto(() => cr.nombre, v => { cr.nombre = v; }, 'Aeolus, el caballo mágico')),
+      field('Nombre', texto(() => cr.nombre, v => { cr.nombre = v; }, 'Aeolus, el caballo mágico'), null, 'req'),
       field('En una frase', texto(() => cr.concepto, v => { cr.concepto = v; }, 'Qué es y qué papel juega')),
       bloque('Tipo de ser mágico (Virtud Especial)', [lista(TIPOS_M.map(t => [t[0], t[1]]), () => cr.tipo, v => { cr.tipo = v; }, 'Tipo de ser mágico', true), ...parrafos(tipo[2]), nota('De forma inherente: ' + R.INHERENTES_TXT[cr.tipo])]),
       casilla('Inteligente (con Inteligencia; si no, Astucia, como un animal)', () => cr.intel, v => { cr.intel = v; }, true),
@@ -415,7 +415,7 @@ function viewCreacion(reino, o) {
   const save = h('button', { type: 'button', class: 'btn' }, orig ? 'Guardar en la ficha' : esPnj ? 'Crear PNJ' : 'Crear criatura');
   form.appendChild(h('div', { class: 'form-bar' }, [chips, save, h('a', { class: 'btn ghost', href: orig ? '#pj--' + id : seccion[1], text: 'Cancelar' })]));
   save.addEventListener('click', async () => {
-    if (!limpio(cr.nombre)) { toast('Ponle un nombre.'); ir(PAN[0][0]); return; }
+    if (!limpio(cr.nombre)) { ir(PAN[0][0]); falta(document.querySelector('#fs-' + PAN[0][0] + ' [aria-required]'), 'Ponle un nombre.'); return; }
     const res = def.aFicha();
     // lo que la creación no hace (el equipo, las reputaciones de la ficha…) se queda como estaba
     const c = Object.assign(orig ? datosDe(orig) : datosDe({}), res.c);

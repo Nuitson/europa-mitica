@@ -7,7 +7,7 @@
    que quedan en criatura.crea para rehacerla. */
 import { ARTS_F, fmt, h } from '../base.js';
 import { ABIL_CATS, CAT_OF, CHARS, S, tkey } from './state.js';
-import { dbWrite, field, inp, localPut, openModal, sel, stamp, toast } from './core.js';
+import { dbWrite, falta, field, inp, localPut, openModal, sel, stamp, toast } from './core.js';
 import { auraNow, auraTxt, canWrite, estadoFisico, newId, numv, realmMod, saveHurt, sgn } from './rules.js';
 import { resistencias } from './resistencia.js';
 import { destello } from '../efectos.js';
@@ -218,7 +218,7 @@ function pjCriaturaPoderes(content, pj0, id) {
         const n = inp('', () => {}, { type: 'number', inputmode: 'numeric', min: '1', style: 'width:6em', 'aria-label': 'Puntos de Poder que pierde' });
         const restar = () => {
           const k = Math.trunc(numv(n.value));
-          if (k <= 0) { toast('Escribe cuántos puntos de Poder pierde.'); n.focus(); return; }
+          if (k <= 0) { falta(n, 'Escribe cuántos puntos de Poder pierde.'); return; }
           const nuevo = Math.min(total, perdido + k);
           saveHurt(id, { poderPerdido: nuevo });
           toast('Pierde ' + (nuevo - perdido) + (nuevo - perdido === 1 ? ' punto' : ' puntos') + ' de Poder: le ' + (total - nuevo === 1 ? 'queda 1' : 'quedan ' + (total - nuevo)) + '.');
@@ -294,7 +294,8 @@ function openCriatura(id, base, opts) {
   if (reinos.length) body.push(h('div', { class: 'actions' }, reinos.map(k => conReino(k, REINO_N[k])).concat([
     h('span', { class: 'fh', text: reinos[0] === 'animal' ? 'En la página de creación, como la de un personaje: sus Características, Cualidades y armas naturales, con el combate calculado y la comprobación de las reglas del Bestiario.'
       : 'En la página de creación, como la de un personaje: su Poder, sus Cualidades o Virtudes y Defectos, sus poderes con su coste, Iniciativa y Penetración, y los toques finales, con los puntos comprobados.' })])));
-  body.push(field('Nombre', inp(d.nombre, v => { d.nombre = v; }, { placeholder: 'Lobo mágico, Lord Marsyne…' })));
+  const nIn = inp(d.nombre, v => { d.nombre = v; }, { placeholder: 'Lobo mágico, Lord Marsyne…' });
+  body.push(field('Nombre', nIn, null, 'req'));
   body.push(field('En una frase', inp(d.concepto, v => { d.concepto = v; }, { placeholder: 'Qué es y qué papel juega' })));
   body.push(h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Reino ', sel(REINOS, c.reino || '', v => { c.reino = v; })]), h('label', { class: 'fh' }, ['Poder ', num(() => c.poder, v => { c.poder = v; }, 'Poder')]),
     h('label', { class: 'fh' }, ['Forma ', sel([['', '—']].concat(ARTS_F.map(x => [x, x])), c.forma || '', v => { c.forma = v; })]), h('label', { class: 'fh' }, [h('input', { type: 'checkbox', checked: !!c.animal, onchange: ev => { c.animal = ev.target.checked; } }), ' animal (Astucia en vez de Inteligencia)'])]));
@@ -328,7 +329,7 @@ function openCriatura(id, base, opts) {
   body.push(field('Apariencia', area('apariencia', 'Cómo se muestra y qué quiere')));
   const save = h('button', { type: 'button', class: 'btn' }, id ? 'Guardar' : 'Crear criatura');
   save.addEventListener('click', async () => {
-    if (!String(d.nombre || '').trim()) { toast('Ponle un nombre.'); return; }
+    if (!String(d.nombre || '').trim()) { falta(nIn, 'Ponle un nombre.'); return; }
     save.disabled = true;
     const pid = await guardaCriatura(id, d, c, opts);
     if (pid) { close(); if (!id) location.hash = trasCrear(pid); } else save.disabled = false;

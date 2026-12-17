@@ -4,7 +4,7 @@
    - «Asistente de combate» del máster: combatientes, iniciativa, rondas, ataque contra defensa, grupos, retirada, presas y maniobras.
    - «Peligros y viajes»: venenos, enfermedades, carencias, calor, caídas e impactos, y distancias de viaje.
    Las heridas y la fatiga se anotan en la ficha del personaje (pj.heridas, pj.fatiga) con saveHurt. */
-import { h } from '../base.js';
+import { apaga, h } from '../base.js';
 import { S } from './state.js';
 import { field, inp, openModal, pjsSorted, sel, toast } from './core.js';
 import { AURA_TIPOS, botchDice, calc, canWrite, entriesOf, estadoFisico, fatTrack, HER, habLevel, numv, pjCar, realmMod, saveHurt, sgn } from './rules.js';
@@ -86,7 +86,7 @@ function openDano(id) {
     const ex = numv(dano.value) - numv(agu.value);
     nivel = nivelHerida(ex, tam.value);
     out.textContent = !dano.value ? '' : nivel ? 'Supera el Aguante por ' + ex + ': ' + NOM[nivel] + (nivel === 'incapacitado' ? ' (no puede actuar; riesgo de muerte)' : nivel === 'muerto' ? ' (el personaje muere)' : ' (' + sgn((HER.find(x => x[0] === nivel) || [])[2] || 0) + ' a sus acciones)') + '.' : 'No supera el Aguante: sin herida.';
-    ap.disabled = !nivel || !can;
+    apaga(ap, !can ? 'Solo quien puede editar la ficha aplica heridas.' : !dano.value ? 'Escribe el daño para aplicarlo.' : !nivel ? 'El daño no supera el Aguante: no hay herida que aplicar.' : '');
   }
   const bono = inp('', () => {}, { type: 'number', inputmode: 'numeric', placeholder: 'Bono de daño (+10 hoguera…)' });
   const tirar = h('button', { type: 'button', class: 'btn ghost' }, 'Tirar daño y Aguante con dado de estrés');

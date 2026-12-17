@@ -5,7 +5,7 @@
 import { DOCS, h, LIBROS, scrollHint } from '../base.js';
 import { page } from '../views.js';
 import { S } from './state.js';
-import { confirmButton, datalist, dbWrite, field, inp, localDel, localPut, openModal, pjsSorted, sagaChanged, sagaCrumbs, sel, stamp, statusNote, toast } from './core.js';
+import { confirmButton, datalist, dbWrite, falta, field, inp, localDel, localPut, openModal, pjsSorted, sagaChanged, sagaCrumbs, sel, stamp, statusNote, toast } from './core.js';
 import { canWrite, numv } from './rules.js';
 import { writeEstado } from './seasons.js';
 import { openCombate, openPeligros } from './combate.js';
@@ -168,13 +168,14 @@ function openArmEditor(id) {
   const ex = id ? S.arm[id] : null;
   const d = Object.assign({ n: '', tipo: 'Arma', cant: 1, donde: '', nota: '' }, ex || {});
   const dl = datalist('dl-arm-donde', ['En la armería'].concat(pjsSorted(true).map(p => p.nombre)));
-  const body = [field('Objeto', inp(d.n, v => { d.n = v; }, { placeholder: 'Espada larga, cota de malla, ballesta…' })),
+  const nIn = inp(d.n, v => { d.n = v; }, { placeholder: 'Espada larga, cota de malla, ballesta…' });
+  const body = [field('Objeto', nIn, null, 'req'),
     h('div', { class: 'fld-row tri' }, [field('Tipo', sel(ARM_TIPOS, d.tipo, v => { d.tipo = v; })), field('Cantidad', inp(d.cant, v => { d.cant = v; }, { type: 'number', min: '0', inputmode: 'numeric' })),
       field('Quién lo lleva', inp(d.donde, v => { d.donde = v; }, { list: dl, autocomplete: 'off' }))]),
     field('Nota', inp(d.nota, v => { d.nota = v; }, { placeholder: 'Calidad, estado, de dónde viene…' }))];
   saveModal(ex ? 'Armería' : 'Añadir a la armería', 'armeria', 'arm', id, ex, body, () => {
     const n = String(d.n || '').trim();
-    if (!n) { toast('Escribe qué es.'); return null; }
+    if (!n) { falta(nIn, 'Escribe qué es.'); return null; }
     return Object.assign({ n: n, tipo: d.tipo, cant: d.cant === '' || d.cant == null ? 1 : Math.max(0, parseInt(d.cant, 10) || 0), donde: String(d.donde || '').trim(), nota: String(d.nota || '').trim() },
       ex && ex.nivel ? { nivel: ex.nivel } : {}, ex && ex.auto ? { auto: ex.auto } : {});   // the level of the effects of a magic item, when the covenant's sheet put it there (saga/pcedit.js)
   });

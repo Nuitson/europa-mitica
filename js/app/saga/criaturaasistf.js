@@ -46,7 +46,7 @@ export function reinoF(ctx) {
     const cuerpoN = (F.CUERPOS_F.find(x => x[0] === cr.cuerpo) || F.CUERPOS_F[0])[1], cog = F.COGNICION_F.find(x => x[0] === cr.cognicion) || F.COGNICION_F[1];
     const humano = cr.cuerpo !== 'bestia';
     return h('div', null, [
-      field('Nombre', texto(() => cr.nombre, v => { cr.nombre = v; }, 'Pedro el Pardo, la dama del lago…')),
+      field('Nombre', texto(() => cr.nombre, v => { cr.nombre = v; }, 'Pedro el Pardo, la dama del lago…'), null, 'req'),
       field('En una frase', texto(() => cr.concepto, v => { cr.concepto = v; }, 'Qué papel juega en las historias de los humanos')),
       bloque('Papel en la saga', [lista(F.PAPELES_F, () => cr.papel, v => { cr.papel = v; }, 'Papel en la saga', true),
         nota(cr.papel === 'pnj' ? 'Un personaje no jugador no necesita equilibrar sus Virtudes y Defectos y puede tener más Simulaciones que un personaje recién creado.'

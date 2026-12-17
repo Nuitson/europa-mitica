@@ -8,7 +8,7 @@
    Todo es opcional: el máster marca lo que quiere y pulsa «Aplicar». */
 import { ARTS, ARTS_F, ARTS_T, artOf, h } from '../base.js';
 import { S, tkey } from './state.js';
-import { dbWrite, field, inp, localPut, openModal, sel, stamp, toast } from './core.js';
+import { dbWrite, falta, field, inp, localPut, openModal, sel, stamp, toast } from './core.js';
 import { calc, entriesOf, numv } from './rules.js';
 import { hechCat } from '../info.js';
 import { anotaAvance } from './informidad.js';
@@ -40,6 +40,7 @@ function openDecideCrep(pjId, o) {
   const c = calc(pj, entriesOf(pjId));
   const rasgos = ARTS.map(a => [a, a]).concat([['Teoría Mágica', 'Teoría Mágica'], [nombreHab(c, SAB, 'Sabiduría Enigmática'), 'Sabiduría Enigmática']]);
   const D = { cic: '', px: false, rasgo: ARTS[0], cant: String(2 * pts), vd: false, vdN: '', vdV: tipo || 'Menor', vdC: 'Mistérica', hz: false, tec: ARTS_T[0], forma: ARTS_F[0], hzN: '', hzNv: String(nivelesDe(pts)), hzX: {}, quita: new Set() };
+  const ctl = {};   // the inputs a ticked box needs filled in (to point at the empty one)
   const body = [h('p', { class: 'fh', text: (bueno ? 'Lo ha comprendido: efectos buenos.' : 'No lo ha comprendido: efectos malos.') + ' Ganó ' + pts + (pts === 1 ? ' punto' : ' puntos') + ' de Informidad. Marca lo que decides para ' + pj.nombre + ' (todo es opcional) y pulsa «Aplicar».' })];
 
   // the scar (always)
@@ -56,7 +57,7 @@ function openDecideCrep(pjId, o) {
   };
   body.push(h('label', { class: 'fh' }, [h('input', { type: 'checkbox', onchange: ev => { D.px = ev.target.checked; } }), bueno ? ' Gana experiencia (2 × puntos)' : ' Pierde experiencia (2 × puntos)']));
   body.push(h('div', { class: 'fld-row' }, [field('En', sel(rasgos, D.rasgo, v => { D.rasgo = v; upd(); })),
-    field('Puntos de experiencia', inp(D.cant, v => { D.cant = v; upd(); }, { type: 'number', min: '0', inputmode: 'numeric', style: 'width:6em' }))]));
+    field('Puntos de experiencia', ctl.px = inp(D.cant, v => { D.cant = v; upd(); }, { type: 'number', min: '0', inputmode: 'numeric', style: 'width:6em' }))]));
   body.push(lim);
   upd();
 
@@ -64,7 +65,7 @@ function openDecideCrep(pjId, o) {
   body.push(h('label', { class: 'fh' }, [h('input', { type: 'checkbox', disabled: !tipo, onchange: ev => { D.vd = ev.target.checked; } }),
     bueno ? ' Nueva Virtud mística' + (tipo ? ' ' + tipo : '') : ' Nuevo Defecto místico' + (tipo ? ' ' + tipo : '')]));
   if (!tipo) body.push(h('p', { class: 'fh', text: 'No puede: ganó menos de 7 puntos de Informidad.' }));
-  else body.push(h('div', { class: 'fld-row' }, [field(bueno ? 'Virtud' : 'Defecto', inp('', v => { D.vdN = v; }, { placeholder: 'nombre' })),
+  else body.push(h('div', { class: 'fld-row' }, [field(bueno ? 'Virtud' : 'Defecto', ctl.vd = inp('', v => { D.vdN = v; }, { placeholder: 'nombre' })),
     field('Valor', sel(['Menor', 'Mayor'], D.vdV, v => { D.vdV = v; }))]));
 
   // a new spell, or the lost ones
@@ -83,6 +84,7 @@ function openDecideCrep(pjId, o) {
       }
     }, { list: 'crep-hz', placeholder: 'nombre del hechizo (del catálogo o uno nuevo)' });
     body.push(h('label', { class: 'fh' }, [h('input', { type: 'checkbox', onchange: ev => { D.hz = ev.target.checked; } }), ' Nuevo hechizo formulaico (magnitud ' + pts + ', unos ' + nivelesDe(pts) + ' niveles)']));
+    ctl.nom = nom; ctl.nv = nv;
     hz.append(dl, field('Hechizo', nom), h('div', { class: 'fld-row' }, [field('Técnica', tecS), field('Forma', formaS), field('Nivel', nv)]));
     hz.appendChild(h('p', { class: 'fh', text: 'No tiene por qué poder lanzarlo; el hechizo se añade a su ficha.' }));
   } else {
@@ -104,13 +106,13 @@ function openDecideCrep(pjId, o) {
     if (String(D.cic || '').trim()) { datos.cicatrices = (String(cur.cicatrices || '').trim() ? String(cur.cicatrices).trim() + '\n' : '') + D.cic.trim(); hechos.push('cicatriz'); }
     if (D.vd) {
       const n = String(D.vdN || '').trim();
-      if (!n) { toast('Escribe el nombre de la ' + (bueno ? 'Virtud' : 'Defecto') + ' o desmarca la casilla.'); return; }
+      if (!n) { falta(ctl.vd, 'Escribe el nombre de la ' + (bueno ? 'Virtud' : 'Defecto') + ' o desmarca la casilla.'); return; }
       const e = { n: n, cat: D.vdC, valor: D.vdV, nota: 'Crepúsculo' };
       datos[bueno ? 'virtudes' : 'defectos'] = (cur[bueno ? 'virtudes' : 'defectos'] || []).concat([e]); hechos.push(bueno ? 'Virtud' : 'Defecto');
     }
     if (bueno && D.hz) {
       const n = String(D.hzN || '').trim(), nv = Math.round(numv(D.hzNv));
-      if (!n || nv < 1) { toast('Escribe el nombre y el nivel del hechizo o desmarca la casilla.'); return; }
+      if (!n || nv < 1) { falta(!n ? ctl.nom : ctl.nv, 'Escribe el nombre y el nivel del hechizo o desmarca la casilla.'); return; }
       datos.hechizos = (cur.hechizos || []).concat([Object.assign({ n: n, tec: D.tec, forma: D.forma, nivel: String(nv), nota: 'Crepúsculo' }, D.hzX || {})]); hechos.push('hechizo');
     }
     if (!bueno && D.quita.size) {
@@ -118,7 +120,7 @@ function openDecideCrep(pjId, o) {
       datos.hechizos = lista.filter((x, i) => !D.quita.has(i)); hechos.push(D.quita.size + (D.quita.size === 1 ? ' hechizo perdido' : ' hechizos perdidos'));
     }
     let px = D.px ? Math.round(numv(D.cant)) : 0;
-    if (D.px && px < 1) { toast('Escribe los puntos de experiencia o desmarca la casilla.'); return; }
+    if (D.px && px < 1) { falta(ctl.px, 'Escribe los puntos de experiencia o desmarca la casilla.'); return; }
     if (px && !bueno) px = -Math.min(px, xpDe(c, D.rasgo));
     ok.disabled = true;
     let bien = true;

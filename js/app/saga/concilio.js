@@ -9,7 +9,7 @@
    servidor solo deja votar a un jugador por los suyos y no enseña a los demás jugadores un voto secreto. */
 import { h, R } from '../base.js';
 import { S, SEASONS } from './state.js';
-import { confirmButton, dbWrite, field, inp, localDel, localPut, openModal, sel, toast } from './core.js';
+import { confirmButton, dbWrite, falta, field, inp, localDel, localPut, openModal, sel, toast } from './core.js';
 import { curSeason, numv } from './rules.js';
 import { activo, nombreM, puedeVotar, RES, RESOL, resolTxt } from './gobierno.js';
 
@@ -200,26 +200,28 @@ function convocar(f) {
 }
 function editActa(f, a) { formActa(f, Object.assign({}, a), 'Editar la reunión', 'Reunión guardada'); }
 function formActa(f, a, titulo, msg) {
+  const anioIn = inp(a.anio, v => { a.anio = numv(v); }, { type: 'number', class: 'fa-n', 'aria-label': 'Año de la reunión' });
   const body = [h('div', { class: 'fld-row tri' }, [field('Reunión', sel([['ordinaria', 'Ordinaria'], ['extraordinaria', 'Extraordinaria']], a.tipo, v => { a.tipo = v; }, { 'aria-label': 'Tipo de reunión' })),
       field('Estación', sel(SEASONS.map((s, i) => [String(i + 1), s]), String(a.est), v => { a.est = Number(v); }, { 'aria-label': 'Estación de la reunión' })),
-      field('Año', inp(a.anio, v => { a.anio = numv(v); }, { type: 'number', class: 'fa-n', 'aria-label': 'Año de la reunión' }))]),
+      field('Año', anioIn, null, 'req')]),
     field('Título', inp(a.titulo, v => { a.titulo = v; }, { placeholder: 'Concilio de la estación, el día de Lammas…', 'aria-label': 'Título de la reunión' })),
     field('Notas del acta', h('textarea', { rows: 3, 'aria-label': 'Notas del acta', oninput: ev => { a.notas = ev.target.value; } }, a.notas || ''))];
   if (a.tipo === 'extraordinaria' || f.gob.extra.notas) body.push(h('p', { class: 'fh', text: 'Reuniones extraordinarias: ' + (numv(f.gob.extra.n) ? 'quorum de ' + numv(f.gob.extra.n) + ' miembros' : 'el mismo quorum') + (f.gob.extra.notas ? '; ' + f.gob.extra.notas : '') + '.' }));
   const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
   const close = openModal(titulo, body, [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
-  save.addEventListener('click', async () => { if (!numv(a.anio)) { toast('Falta el año.'); return; } a.titulo = t(a.titulo); a.notas = t(a.notas); save.disabled = true; const ok = await guardaActa(a, msg); save.disabled = false; if (ok) close(); });
+  save.addEventListener('click', async () => { if (!numv(a.anio)) { falta(anioIn, 'Falta el año.'); return; } a.titulo = t(a.titulo); a.notas = t(a.notas); save.disabled = true; const ok = await guardaActa(a, msg); save.disabled = false; if (ok) close(); });
 }
 function nuevaProp(f, a) {
   const g = f.gob, p = { id: nid('p-'), t: '', tema: '', resol: '', oficial: '', estado: 'abierta' };
-  const body = [field('Propuesta', h('textarea', { rows: 3, 'aria-label': 'Propuesta', oninput: ev => { p.t = ev.target.value; } }))];
+  const tIn = h('textarea', { rows: 3, 'aria-label': 'Propuesta', oninput: ev => { p.t = ev.target.value; } });
+  const body = [field('Propuesta', tIn, null, 'req')];
   if (g.tipos !== 'mismo' && g.temas.length) body.push(field('Tema', sel([['', 'Sin tema (' + resolTxt(g.resol, g.minimo) + ')']].concat(g.temas.map(x => [x.n, x.n + ' (' + resolTxt(x.resol, x.minimo) + ')'])), '', v => { p.tema = v; }, { 'aria-label': 'Tema de la propuesta' })));
   if (g.tipos === 'pedir') body.push(field('Otro método (lo pide un miembro)', sel([['', 'El de su tema']].concat(RESOL.map(x => [x[0], x[1]])), '', v => { p.resol = v; }, { 'aria-label': 'Método de resolución de la propuesta' })));
   if ((g.oficiales || []).length) body.push(field('Es de la competencia de', sel([['', 'Ningún oficial']].concat(g.oficiales.map((o, i) => [String(i), (o.cargo || o.titulo || 'Cargo') + (nombreM(g, o.quien) ? ' (' + nombreM(g, o.quien) + ')' : '')])), '', v => { p.oficial = v; }, { 'aria-label': 'Oficial competente' }), 'Su privilegio en la votación (un voto adicional o de calidad) cuenta en esta propuesta'));
   const save = h('button', { type: 'button', class: 'btn' }, 'Añadir');
   const close = openModal('Nueva propuesta', body, [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
   save.addEventListener('click', async () => {
-    p.t = t(p.t); if (!p.t) { toast('Escribe la propuesta.'); return; }
+    p.t = t(p.t); if (!p.t) { falta(tIn, 'Escribe la propuesta.'); return; }
     if (p.oficial === '') delete p.oficial; else p.oficial = Number(p.oficial);
     ['tema', 'resol'].forEach(k => { if (!p[k]) delete p[k]; });
     a.props = (a.props || []).concat([p]); save.disabled = true; const ok = await guardaActa(a, 'Propuesta añadida'); save.disabled = false; if (ok) close();

@@ -69,7 +69,7 @@ export function reinoI(ctx) {
   /* ---------------------------------------------------------------- 1. Concepto */
   function pConcepto() {
     const clase = I.CLASES_I.find(x => x[0] === cr.clase) || I.CLASES_I[0], orden = I.ordenDe(cr.orden);
-    const kids = [field('Nombre', texto(() => cr.nombre, v => { cr.nombre = v; }, bestia() ? 'El perro de dos cabezas, el corcel negro…' : 'Bartolomé, el Tentador de las vírgenes…')),
+    const kids = [field('Nombre', texto(() => cr.nombre, v => { cr.nombre = v; }, bestia() ? 'El perro de dos cabezas, el corcel negro…' : 'Bartolomé, el Tentador de las vírgenes…'), null, 'req'),
       field('En una frase', texto(() => cr.concepto, v => { cr.concepto = v; }, 'Qué hace en la tierra y a quién corrompe')),
       bloque('Qué es', [lista(I.CLASES_I.map(x => [x[0], x[1]]), () => cr.clase, v => {
           // la Forma más corriente de cada clase en el libro: Animal en las bestias corruptas, Mentem en los fantasmas (Corpus, en muchos demonios)

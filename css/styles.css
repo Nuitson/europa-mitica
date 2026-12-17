@@ -2674,3 +2674,13 @@ button.bk-card:focus-visible { outline: 2px solid var(--blood); outline-offset: 
 /* el mensaje del aviso (toast) dentro de la ventana abierta, sobre sus botones */
 .modal-msg { padding: 10px 18px; border-top: 1px solid var(--neg); background: color-mix(in srgb, var(--neg) 9%, var(--card)); color: var(--neg); font-weight: 600; }
 .modal-hint { flex-basis: 100%; order: 9; font-style: italic; opacity: .85; }
+
+/* campos obligatorios y errores junto al campo (core.js: field 'req', marcaError, falta) */
+.req-m { color: var(--accent, var(--gold, #c9a14a)); text-decoration: none; font-weight: 700; cursor: help; }
+.req-ley { margin: 0 0 10px; }
+.fld.bad input, .fld.bad select, .fld.bad textarea { border-color: var(--neg); box-shadow: 0 0 0 1px var(--neg); }
+.f-err { display: block; color: var(--neg); font: 600 14px/1.35 var(--f-body); margin-top: 4px; }
+.f-err::before { content: '✖ '; }
+.cov-pasos li.mal .lnk { color: var(--neg); opacity: 1; }
+.cov-pasos li.mal .lnk::before { content: '✖ '; }
+.btn-motivo { display: inline-block; flex-basis: 100%; order: 9; font: italic 400 14px/1.35 var(--f-body); color: var(--ink-3); margin: 2px 0; }

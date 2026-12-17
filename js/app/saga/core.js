@@ -130,6 +130,8 @@ function toast(msg) {
     clearTimeout(m._tm);
     m._tm = setTimeout(() => m.remove(), 9000);
     card.addEventListener('input', () => m.remove(), { once: true });
+    // the field the form put the cursor on (before or right after the message) gets it written under it too
+    setTimeout(() => { const a = document.activeElement; if (a && card.contains(a) && a.matches(CTL) && !(a.closest('.fld') || {}).classList?.contains('bad')) marcaError(a, msg); }, 0);
   }
 }
 
@@ -142,7 +144,9 @@ function openModal(title, body, actions, guard) {
   const box = h('div', { class: 'modal' });
   const card = h('div', { class: 'modal-card', role: 'dialog', 'aria-modal': 'true', 'aria-label': title });
   card.appendChild(h('div', { class: 'modal-h' }, [h('h2', { text: title }), h('button', { type: 'button', class: 'x', 'aria-label': 'Cerrar', onclick: () => ask() }, '×')]));
-  card.appendChild(h('div', { class: 'modal-b fx' }, body));
+  const cuerpo = h('div', { class: 'modal-b fx' }, body);
+  if (cuerpo.querySelector('.req-m')) cuerpo.insertBefore(h('p', { class: 'fh req-ley' }, [document.createTextNode('Los campos con '), h('abbr', { class: 'req-m', title: 'Obligatorio' }, '*'), document.createTextNode(' son obligatorios.')]), cuerpo.firstChild);
+  card.appendChild(cuerpo);
   card.appendChild(h('div', { class: 'modal-f' }, actions));
   box.appendChild(card);
   // with one window over another (the spell generator over an objective), Escape closes only the one on top
@@ -187,8 +191,33 @@ function confirmButton(label, confirmLabel, fn) {
   });
   return b;
 }
+/* cls 'req': a required field. Its label carries a «*» (not red: red is for errors) and its control aria-required; a window with
+   any of them says once, at the top, what the «*» means (openModal) */
+const CTL = 'input, select, textarea';
 function field(label, ctl, hint, cls) {
-  return h('label', { class: 'fld' + (cls ? ' ' + cls : '') }, [h('span', { class: 'fl', text: label }), ctl, hint ? h('span', { class: 'fh', text: hint }) : null]);
+  const req = /(^|\s)req(\s|$)/.test(cls || '');
+  if (req && ctl && ctl.nodeType === 1) { const c = ctl.matches(CTL) ? ctl : ctl.querySelector(CTL); if (c) c.setAttribute('aria-required', 'true'); }
+  return h('label', { class: 'fld' + (cls ? ' ' + cls : '') }, [h('span', { class: 'fl' }, [document.createTextNode(label), req ? h('abbr', { class: 'req-m', title: 'Obligatorio' }, ' *') : null]), ctl,
+    hint ? h('span', { class: 'fh', text: hint }) : null]);
+}
+/* the error of one field, written under it (and kept until the player changes it): what is wrong and how to fix it */
+function marcaError(ctl, msg) {
+  if (!ctl || ctl.nodeType !== 1) return;
+  const c = ctl.matches(CTL) ? ctl : ctl.querySelector(CTL) || ctl, box = c.closest('.fld') || c.parentNode;
+  if (!box) return;
+  box.classList.add('bad');
+  c.setAttribute('aria-invalid', 'true');
+  let e = box.querySelector(':scope > .f-err');
+  if (!e) { e = h('span', { class: 'f-err', role: 'alert' }); box.appendChild(e); }
+  e.textContent = msg;
+  const quita = () => { box.classList.remove('bad'); c.removeAttribute('aria-invalid'); e.remove(); };
+  c.addEventListener('input', quita, { once: true }); c.addEventListener('change', quita, { once: true });
+}
+/* a required field that is empty or wrong: the message under it and in the window, and the cursor on it */
+function falta(ctl, msg) {
+  toast(msg);
+  marcaError(ctl, msg);
+  if (ctl && ctl.focus) { const c = ctl.matches && !ctl.matches(CTL) && ctl.querySelector(CTL) || ctl; try { c.focus(); c.scrollIntoView({ block: 'center' }); } catch (e) { /* not focusable */ } }
 }
 function cell(label, ctl) { return h('label', { class: 'cell', 'data-l': label }, ctl); }
 function inp(value, on, attrs) {
@@ -292,4 +321,4 @@ function pjsSorted(includeInactive) {
     .sort((a, b) => (TIPOS.indexOf(a.tipo) + 9) % 9 - (TIPOS.indexOf(b.tipo) + 9) % 9 || String(a.nombre).localeCompare(String(b.nombre), 'es'));
 }
 
-export { allSeen, cell, confirmButton, datalist, dbWrite, field, inp, localDel, localPut, monogram, openModal, retratoPos, pjLink, pjsSorted, repChips, sagaChanged, sagaCrumbs, sagaInit, seasonPicker, sel, shrinkImage, stamp, statusNote, sumRep, toast };
+export { allSeen, cell, confirmButton, datalist, dbWrite, falta, field, marcaError, inp, localDel, localPut, monogram, openModal, retratoPos, pjLink, pjsSorted, repChips, sagaChanged, sagaCrumbs, sagaInit, seasonPicker, sel, shrinkImage, stamp, statusNote, sumRep, toast };

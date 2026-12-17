@@ -19,7 +19,7 @@ import { h, LIBROS, load, norm, store } from '../base.js';
 import { zoomImg } from '../blocks.js';
 import { page } from '../views.js';
 import { S, SEASONS } from './state.js';
-import { confirmButton, dbWrite, field, inp, localDel, localPut, openModal, sagaCrumbs, seasonPicker, shrinkImage, stamp, statusNote, toast } from './core.js';
+import { confirmButton, dbWrite, falta, field, inp, localDel, localPut, openModal, sagaCrumbs, seasonPicker, shrinkImage, stamp, statusNote, toast } from './core.js';
 import { canWrite, curSeason, numv, sname } from './rules.js';
 import { EXTS, esDocumento, leerDocumento } from './documentos.js';
 import { CASAS, casaDeSlug, casaSlug, color, COLOR_HISTORIA, COLOR_ORDEN, COLOR_SAGA, PAGINA } from './casas.js';
@@ -268,8 +268,9 @@ function openCroEditor(id) {
   const ex = id ? S.cro[id] : null;
   const [ca, ce] = curSeason();
   const d = Object.assign({ anio: ca, est: ce, titulo: '', texto: '' }, ex || {});
+  const txIn = h('textarea', { rows: 9, oninput: ev => { d.texto = ev.target.value; } }, d.texto || '');
   const body = [seasonPicker(d), field('Título', inp(d.titulo, v => { d.titulo = v; }, { placeholder: 'La llegada de los Boinas Rojas, el asedio de Jaca…' })),
-    field('Qué pasó', h('textarea', { rows: 9, oninput: ev => { d.texto = ev.target.value; } }, d.texto || ''), 'Una línea en blanco separa los párrafos.'),
+    field('Qué pasó', txIn, 'Una línea en blanco separa los párrafos.'),
     imgField(d)];
   const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
   const actions = [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')];
@@ -280,7 +281,7 @@ function openCroEditor(id) {
   }));
   const close = openModal(ex ? 'Crónica' : 'Añadir a la crónica', body, actions);
   save.addEventListener('click', async () => {
-    if (!String(d.texto || '').trim() && !String(d.titulo || '').trim()) { toast('Escribe qué pasó.'); return; }
+    if (!String(d.texto || '').trim() && !String(d.titulo || '').trim()) { falta(txIn, 'Escribe qué pasó.'); return; }
     save.disabled = true;
     try {
       const out = { anio: Number(d.anio), est: Number(d.est), titulo: String(d.titulo || '').trim(), texto: String(d.texto || '').trim() };

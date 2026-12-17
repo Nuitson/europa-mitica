@@ -7,7 +7,7 @@
 import { h, norm } from '../base.js';
 import { S } from './state.js';
 import { canWrite, curSeason, numv } from './rules.js';
-import { confirmButton, dbWrite, field, inp, localDel, localPut, openModal, sel, stamp, toast } from './core.js';
+import { confirmButton, dbWrite, falta, field, inp, localDel, localPut, openModal, sel, stamp, toast } from './core.js';
 import { detalleSituacion } from '../situacion.js';
 import { usaAjena } from './alianzactx.js';
 import { panelViabilidad } from './alianzaviabilidad.js';
@@ -58,7 +58,7 @@ async function abrirCreador(opts) {
 
   // ----- Empezar desde
   const detTpl = h('div', { class: 'sit-box', 'aria-live': 'polite' }), notaTpl = h('p', { class: 'fh', 'aria-live': 'polite' });
-  const libFld = field('Libros y hechizos', sel(LIBROS_OP, tpl.libros, v => { tpl.libros = v; }, { 'aria-label': 'Libros y hechizos' }), TXT_LIBROS_OP);
+  const libFld = field('Libros y hechizos', sel(LIBROS_OP, tpl.libros, v => { tpl.libros = v; }, { 'aria-label': 'Libros y hechizos' }), TXT_LIBROS_OP, 'req');
   const nivSel = sel([['', '— Sin recursos —']].concat(Object.entries(PAQUETES).map(([k, p]) => [k, p.n])), tpl.nivel, v => { tpl.nivel = v; pintaTpl(); });
   const estSel = sel([['', '—']].concat(ESTACIONES), f.estacion || '', v => { f.estacion = v; tpl.estacion = v; });
   const fundIn = inp(f.fundada, v => { f.fundada = v; avisoPoder(); }, { type: 'number', inputmode: 'numeric' });
@@ -126,7 +126,7 @@ async function abrirCreador(opts) {
   const estadoSel = sel(ESTADOS_AL, d.estadoAl || 'activa', v => { d.estadoAl = v; });
   const porqueIn = h('textarea', { rows: 2, maxlength: '300', placeholder: 'Por qué importa a la saga: su favor, su amenaza, su vis…', 'aria-label': 'Por qué importa', oninput: ev => { d.porque = ev.target.value; } }, d.porque || '');
   body.push(sec('Lo esencial', true, [
-    propia ? field('Alianza', nameIn, 'El nombre de la alianza de la saga se cambia al crear la saga.') : field('Nombre', nameIn), dupBox,
+    propia ? field('Alianza', nameIn, 'El nombre de la alianza de la saga se cambia al crear la saga.') : field('Nombre', nameIn, null, 'req'), dupBox,
     h('div', { class: 'fld-row' }, [field('Tribunal', tribSel), propia ? null : field('Estado', estadoSel)].filter(Boolean)),
     propia ? null : h('div', { class: 'fld-row' }, [field('Relación con la saga', relSel)]),
     propia ? null : field('Por qué importa', porqueIn, 'Una línea: sale en la ficha y ayuda a recordarlo en la mesa.')]));
@@ -176,6 +176,15 @@ async function abrirCreador(opts) {
   const asistente = nueva || !!opts.asistente;
   const navBtns = [];
   let irA = null;
+  /* what is missing or wrong in each part of the form: [the control, the message] or null. The steps do not go on and the covenant is
+     not saved until it is right */
+  const VALIDA = {
+    'Empezar desde': () => (propia && PAQUETES[tpl.nivel] && !tpl.libros ? [libFld.querySelector('select'), 'Elige si creas tú los libros y los hechizos o te los da la web al azar.'] : null),
+    'Lo esencial': () => (!propia && !String(d.n || '').trim() ? [nameIn, 'Escribe el nombre de la alianza.'] : null),
+    'Datos de la alianza': () => (String(f.fundada || '').trim() !== '' && !(numv(f.fundada) > 0) ? [fundIn, 'El año de fundación tiene que ser un número de año, como 1150.']
+      : anio && numv(f.fundada) > anio ? [fundIn, 'Fundada en ' + f.fundada + ', pero la saga va por ' + anio + ': pon un año igual o anterior.'] : null)
+  };
+  const errorDe = t => (VALIDA[t] ? VALIDA[t]() : null);
   if (asistente) {
     const hojas = id ? '#alianza--' + id : '#alianza--propia';
     const habSec = sec('Habitantes y finanzas', true, [
@@ -189,10 +198,19 @@ async function abrirCreador(opts) {
     let pi = 0;
     const pista = h('span', { class: 'modal-hint', 'aria-live': 'polite' });
     const ant = h('button', { type: 'button', class: 'btn ghost' }, '← Anterior'), sig = h('button', { type: 'button', class: 'btn ghost' }, 'Siguiente →');
+    const titulo = e => e.querySelector('summary').textContent;
+    const malos = new Set();
+    // going forward checks every step on the way: the first one with a problem stops it, says what and puts the cursor there
     const ir = i => {
-      pi = Math.max(0, Math.min(pasos.length - 1, i));
+      i = Math.max(0, Math.min(pasos.length - 1, i));
+      for (let k = pi; k < i; k++) {
+        const err = errorDe(titulo(pasos[k]));
+        if (err) { malos.add(k); ir(k); falta(err[0], err[1]); return false; }
+        malos.delete(k);
+      }
+      pi = i;
       pasos.forEach((e, k) => { e.hidden = k !== pi; e.open = true; });
-      ind.replaceChildren(...pasos.map((e, k) => h('li', { class: k === pi ? 'on' : k < pi ? 'hecho' : '' }, [h('button', { type: 'button', class: 'lnk', onclick: () => ir(k), text: (k + 1) + '. ' + e.querySelector('summary').textContent })])));
+      ind.replaceChildren(...pasos.map((e, k) => h('li', { class: (k === pi ? 'on' : k < pi ? 'hecho' : '') + (malos.has(k) && k !== pi ? ' mal' : '') }, [h('button', { type: 'button', class: 'lnk', onclick: () => ir(k), text: (k + 1) + '. ' + e.querySelector('summary').textContent })])));
       ant.disabled = pi === 0; sig.disabled = pi === pasos.length - 1;
       // a button that is off says why
       const ult = nueva ? 'Es el último paso: pulsa «Crear y seguir» para guardar la alianza y continuar.' : 'Es el último paso: pulsa «Guardar».';
@@ -200,12 +218,13 @@ async function abrirCreador(opts) {
       pista.textContent = pi === pasos.length - 1 ? ult : pi === 0 ? 'Es el primer paso.' : '';
       viab.el.hidden = nueva;
       viab.pinta();
+      return true;
     };
     ant.addEventListener('click', () => ir(pi - 1)); sig.addEventListener('click', () => ir(pi + 1));
     pasos.forEach(e => e.classList.add('cov-paso'));
     body.length = 0; body.push(ind, viab.el, ...pasos);
     ir(0);
-    irA = t => { const i = pasos.findIndex(e => e.querySelector('summary').textContent === t); if (i >= 0) ir(i); };
+    irA = t => { const i = pasos.findIndex(e => titulo(e) === t); if (i >= 0) { pi = Math.min(pi, i); ir(i); } };
     navBtns.push(ant, sig, pista);
   }
 
@@ -217,8 +236,13 @@ async function abrirCreador(opts) {
   avisoDup();
   save.addEventListener('click', async () => {
     const nombre = String(d.n || '').trim();
-    if (!propia && !nombre) { toast('Escribe el nombre de la alianza (paso «Lo esencial»).'); if (irA) irA('Lo esencial'); nameIn.focus(); return; }
-    if (numv(f.fundada) > anio && anio) { toast('Fundada en ' + f.fundada + ': la saga va por ' + anio + '.'); if (irA) irA('Datos de la alianza'); fundIn.focus(); return; }
+    for (const t of Object.keys(VALIDA)) {
+      const err = errorDe(t);
+      if (!err || !err[0] || !err[0].isConnected) continue;   // (a part that is not in this window: it was checked when it was saved)
+      if (irA) irA(t); else { const s = err[0].closest('details'); if (s) s.open = true; }
+      falta(err[0], err[1] + (irA ? '' : ' (sección «' + t + '»)'));
+      return;
+    }
     save.disabled = true;
     try {
       const ok = propia ? await guardaPropia() : await guardaAjena(nombre);
