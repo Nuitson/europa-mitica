@@ -377,7 +377,16 @@ function openXpEditor(pjId, anio, est, pre) {
   /* studying in the library («Alianzas», págs. 122, 134 y 137): the book and its Quality, poor conditions,
      a correspondence cycle (+1 px) and a significato studied as vis */
   const estudio = h('div', { class: 'est-box' });
-  const ponerFila = (r, px) => { const i = d.reparto.findIndex(x => !String(x.r || '').trim()); const row = { r: r, px: px, _in: px, _raw: true }; if (i >= 0) d.reparto[i] = row; else d.reparto.unshift(row); drawRows(); };
+  // al elegir el libro (o cambiar las condiciones), su Arte o Habilidad y los PX que gana pasan solos al reparto
+  let actAuto = '';
+  const autoFila = (r, px, libroN) => {
+    let fila = d.reparto.find(x => x._auto);
+    if (fila) { fila.r = r; fila.px = px; fila._in = px; fila._raw = true; drawRows(); }
+    else ponerFila(r, px)._auto = true;
+    const t = 'Estudiar «' + libroN + '»';
+    if (!String(d.actividad || '').trim() || d.actividad === actAuto) { d.actividad = t; actI.value = t; actAuto = t; }
+  };
+  const ponerFila = (r, px) => { const i = d.reparto.findIndex(x => !String(x.r || '').trim()); const row = { r: r, px: px, _in: px, _raw: true }; if (i >= 0) d.reparto[i] = row; else d.reparto.unshift(row); drawRows(); return row; };
   /* un tractatus solo lo lee una vez cada mago (Alianzas, pág. 134): los que ya estudió en otra estación (o por el título en la actividad) */
   const tratadoLeido = x => Object.keys(S.av).some(id => id !== origId && S.av[id].pj === pjId && S.av[id].tipo === 'Estudio: tractatus'
     && (S.av[id].libro === x._id || (!S.av[id].libro && x.n && String(S.av[id].actividad || '').toLowerCase().includes(String(x.n).toLowerCase()))));
@@ -400,10 +409,10 @@ function openXpEditor(pjId, anio, est, pre) {
         return { b, px };
       };
       if (leidos.length) kids.push(h('p', { class: 'fh', text: 'Cada mago lee un tractatus una sola vez: no salen los que ya ha estudiado (' + leidos.map(x => x.n).join(', ') + ').' }));
-      kids.push(h('div', { class: 'fld-row' }, [h('div', { class: 'fld w2' }, [h('span', { class: 'fl', text: summa ? 'Summa de la biblioteca' : 'Tractatus de la biblioteca' }), selectorLibros(L, d.libro || '', v => { d.libro = v; calc2(); }, { rotulo: summa ? 'Elegir una summa' : 'Elegir un tractatus', vacio: 'Elige el libro: verás su tarjeta.', titulo: summa ? 'Elige una summa' : 'Elige un tractatus', sin: 'La biblioteca no tiene ' + (summa ? 'summae.' : 'tractatus ni realia.') })]),
-        field('Condiciones de estudio', sel([[0, 'Buenas'], [-1, 'Algo malas (−1)'], [-2, 'Malas (−2)'], [-3, 'Malas (−3)'], [-4, 'Muy malas (−4)'], [-5, 'Muy malas (−5)'], [-6, 'Pésimas (−6)']], d.cond || 0, v => { d.cond = Number(v) || 0; calc2(); }, { 'aria-label': 'Condiciones de estudio' }), 'Hasta −6 a la Calidad, a discreción del narrador')]),
+      kids.push(h('div', { class: 'fld-row' }, [h('div', { class: 'fld w2' }, [h('span', { class: 'fl', text: summa ? 'Summa de la biblioteca' : 'Tractatus de la biblioteca' }), selectorLibros(L, d.libro || '', v => { d.libro = v; const r = calc2(); if (r) autoFila(r.b.tema || '', r.px, r.b.n); }, { rotulo: summa ? 'Elegir una summa' : 'Elegir un tractatus', vacio: 'Elige el libro: verás su tarjeta.', titulo: summa ? 'Elige una summa' : 'Elige un tractatus', sin: 'La biblioteca no tiene ' + (summa ? 'summae.' : 'tractatus ni realia.') })]),
+        field('Condiciones de estudio', sel([[0, 'Buenas'], [-1, 'Algo malas (−1)'], [-2, 'Malas (−2)'], [-3, 'Malas (−3)'], [-4, 'Muy malas (−4)'], [-5, 'Muy malas (−5)'], [-6, 'Pésimas (−6)']], d.cond || 0, v => { d.cond = Number(v) || 0; const r = calc2(); if (r) autoFila(r.b.tema || '', r.px, r.b.n); }, { 'aria-label': 'Condiciones de estudio' }), 'Hasta −6 a la Calidad, a discreción del narrador')]),
         e.libroCond ? h('button', { type: 'button', class: 'btn ghost', 'aria-pressed': d.bonoEst ? 'true' : 'false', title: 'Bono de Estudio: +' + e.libroCond + ' a la Calidad de los textos que estudia, si el entorno lo permite',
-          onclick: ev => { d.bonoEst = !d.bonoEst; ev.currentTarget.setAttribute('aria-pressed', d.bonoEst ? 'true' : 'false'); ev.currentTarget.textContent = (d.bonoEst ? 'Quitar' : 'Aplicar') + ' el Bono de Estudio (+' + e.libroCond + ')'; calc2(); } }, (d.bonoEst ? 'Quitar' : 'Aplicar') + ' el Bono de Estudio (+' + e.libroCond + ')') : null,
+          onclick: ev => { d.bonoEst = !d.bonoEst; ev.currentTarget.setAttribute('aria-pressed', d.bonoEst ? 'true' : 'false'); ev.currentTarget.textContent = (d.bonoEst ? 'Quitar' : 'Aplicar') + ' el Bono de Estudio (+' + e.libroCond + ')'; const r = calc2(); if (r) autoFila(r.b.tema || '', r.px, r.b.n); } }, (d.bonoEst ? 'Quitar' : 'Aplicar') + ' el Bono de Estudio (+' + e.libroCond + ')') : null,
         res, h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', onclick: () => { const r = calc2(); if (!r) return; ponerFila(r.b.tema || '', r.px); if (!String(d.actividad || '').trim()) { d.actividad = 'Estudiar «' + r.b.n + '»'; actI.value = d.actividad; } } }, 'Poner en el reparto')),
         h('details', {}, [h('summary', { text: 'Condiciones de estudio («Alianzas», pág. 134)' })].concat(ESTUDIO_TXT.map(x => h('p', { class: 'fh', text: x })))));
       calc2();
