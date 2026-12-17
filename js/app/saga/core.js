@@ -121,6 +121,16 @@ function toast(msg) {
   t.classList.add('on');
   clearTimeout(t._tm);
   t._tm = setTimeout(() => t.classList.remove('on'), 4200);
+  // with a window open the message also goes inside it, over its buttons, so that what is wrong is read where the player is looking
+  const cards = document.querySelectorAll('.modal .modal-card'), card = cards[cards.length - 1];
+  if (card) {
+    let m = card.querySelector('.modal-msg');
+    if (!m) { m = h('div', { class: 'modal-msg', role: 'alert' }); card.insertBefore(m, card.querySelector('.modal-f')); }
+    m.textContent = msg;
+    clearTimeout(m._tm);
+    m._tm = setTimeout(() => m.remove(), 9000);
+    card.addEventListener('input', () => m.remove(), { once: true });
+  }
 }
 
 /* ---------- form bits */

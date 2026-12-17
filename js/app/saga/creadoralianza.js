@@ -175,6 +175,7 @@ async function abrirCreador(opts) {
   // for its Boons and Hooks, Build Points and inhabitants; «Editar» keeps all the sections at once
   const asistente = nueva || !!opts.asistente;
   const navBtns = [];
+  let irA = null;
   if (asistente) {
     const hojas = id ? '#alianza--' + id : '#alianza--propia';
     const habSec = sec('Habitantes y finanzas', true, [
@@ -199,6 +200,7 @@ async function abrirCreador(opts) {
     pasos.forEach(e => e.classList.add('cov-paso'));
     body.length = 0; body.push(ind, viab.el, ...pasos);
     ir(0);
+    irA = t => { const i = pasos.findIndex(e => e.querySelector('summary').textContent === t); if (i >= 0) ir(i); };
     navBtns.push(ant, sig);
   }
 
@@ -210,8 +212,8 @@ async function abrirCreador(opts) {
   avisoDup();
   save.addEventListener('click', async () => {
     const nombre = String(d.n || '').trim();
-    if (!propia && !nombre) { toast('Escribe el nombre de la alianza.'); return; }
-    if (numv(f.fundada) > anio && anio) { toast('Fundada en ' + f.fundada + ': la saga va por ' + anio + '.'); return; }
+    if (!propia && !nombre) { toast('Escribe el nombre de la alianza (paso «Lo esencial»).'); if (irA) irA('Lo esencial'); nameIn.focus(); return; }
+    if (numv(f.fundada) > anio && anio) { toast('Fundada en ' + f.fundada + ': la saga va por ' + anio + '.'); if (irA) irA('Datos de la alianza'); fundIn.focus(); return; }
     save.disabled = true;
     try {
       const ok = propia ? await guardaPropia() : await guardaAjena(nombre);
