@@ -13,14 +13,15 @@ const pl = (n, a, b) => n + ' ' + (n === 1 ? a : b);
 /* which rows of the distribution are only a plan: the rows the resources' template puts («Summa de un Arte, nivel 15…», «Fuentes de
    vis: 4 peones al año», «200 niveles de efectos…») until they are made real (linked to a book, a text or an item, or rewritten to say
    what it is), and any row of books or lab texts with no book or text. A plan is not spent: it counts apart, «sin concretar».
-   ficha._filas, when given (another covenant: its rows are in its resources), says it already: [{ cat, pts, plan }] */
+   ficha._filas, when given (another covenant: its rows are in its resources), says it already: [{ cat, pts, plan }]. The counter counts
+   every row, a plan too (the master asked for it): esPlan only marks them «sin concretar» in the resources' view */
 const LIGABLES = ['Biblioteca', 'Textos de laboratorio'];
 let DE_PLANTILLA = null;
 const dePlantilla = t => { if (!DE_PLANTILLA) DE_PLANTILLA = new Set(Object.values(PAQUETES).flatMap(p => p.pc.map(r => String(r[1]).trim()))); return DE_PLANTILLA.has(String(t || '').trim()); };
 const esPlan = (r, hecha) => !hecha && (LIGABLES.includes(String(r[0] || '').trim()) || dePlantilla(r[1]));
 function filasDe(f) {
   if (Array.isArray(f._filas)) return f._filas;
-  return (f.pc || []).map(r => ({ cat: String(r[0] || '').trim() || 'Otros', pts: pcFila(r).pts, plan: esPlan(r, !!String(r[3] || '').trim()) }));
+  return (f.pc || []).map(r => ({ cat: String(r[0] || '').trim() || 'Otros', pts: pcFila(r).pts, plan: false }));
 }
 
 /* { pc: { tot, plan, pres, quedan }, items: [{ n: 'error'|'aviso'|'ok', t }] } */

@@ -103,7 +103,8 @@ function pcProblemas(pc, pod, ids) {
 
 /* ---------- the editor */
 /* opt: { cats: only the rows of these categories (and new rows of the first one), otras: also those of a category that is not in PC_CATS,
-   oculta: r => true for a row that is edited somewhere else } (the covenant editor shows the reparto in several tabs) */
+   oculta: r => true for a row that is edited somewhere else, mas: r => true for another row to show, sinFila: no «Añadir una fila» }
+   (the covenant editor shows the reparto in several tabs) */
 function pcEditor(f, onChange, opt) {
   const box = h('div', { class: 'pc-ed' });
   const rows = f.pc, o = opt || {};
@@ -113,7 +114,7 @@ function pcEditor(f, onChange, opt) {
   function draw() {
     box.replaceChildren();
     rows.forEach(r => { if (ve(r)) box.appendChild(fila(r)); });
-    box.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', onclick: () => { rows.push([o.cats ? o.cats[0] : 'Biblioteca', '', '', '', '']); touch(); draw(); } }, 'Añadir una fila')));
+    if (!o.sinFila) box.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', onclick: () => { rows.push([o.cats ? o.cats[0] : 'Biblioteca', '', '', '', '']); touch(); draw(); } }, 'Añadir una fila')));
   }
   function fila(r) {
     while (r.length < 5) r.push('');
