@@ -10,7 +10,8 @@
    - Biblioteca: summae, tractatus, libros mundanos y textos de laboratorio; el máster puede quitar uno (y su fila de puntos). */
 import { ABBR, artOf, h } from '../base.js';
 import { S } from './state.js';
-import { confirmButton, dbWrite, field, localPut, openModal, sel, stamp, toast } from './core.js';
+import { confirmButton, dbWrite, falta, field, inp, localPut, openModal, sel, stamp, toast } from './core.js';
+import { esPlan } from './alianzaviabilidad.js';
 import { canWrite, curSeason } from './rules.js';
 import { libroLabel, libroPts } from './libros.js';
 import { cargarNombres } from './librosnombres.js';
@@ -131,6 +132,24 @@ function viewBiblioteca(content, c) {
   if (!L.length && !T.length) content.appendChild(h('p', { class: 'note', text: 'La biblioteca está vacía.' }));
 }
 
+/* a row of the template («Fuentes de vis: 4 peones al año») made real: the master writes what it is, and it counts as distributed */
+function openConcretar(c, i) {
+  const rec = recDe(c), r = rec && rec.pc[i];
+  if (!r) return;
+  const o = { t: r[1] };
+  const tIn = inp(o.t, v => { o.t = v; }, { placeholder: 'Fuente de vis del lago helado: 4 peones de Aquam al año…', maxlength: '200' });
+  const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
+  const close = openModal('Concretar: ' + r[0], [h('p', { class: 'fh', text: 'Esta fila es la de la plantilla de recursos (' + r[2] + ' puntos): escribe qué es en esta alianza. Mientras no se concreta, el contador la cuenta como «sin concretar».' }),
+    field('Qué es', tIn, null, 'req')], [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
+  save.addEventListener('click', async () => {
+    const t = String(o.t || '').trim();
+    if (!t || t === String(r[1]).trim()) { falta(tIn, 'Escribe qué es en esta alianza (distinto del texto de la plantilla).'); return; }
+    const pc = rec.pc.map((x, k) => (k === i ? [x[0], t, x[2]].concat(x.slice(3)) : x));
+    save.disabled = true;
+    if (await guardaRec(c, Object.assign({}, rec, { pc: pc }), 'Fila concretada')) close(); else save.disabled = false;
+  });
+}
+
 function viewPuntos(content, c) {
   const rec = recDe(c);
   const top = botonGenerar(c, rec);
@@ -146,7 +165,11 @@ function viewPuntos(content, c) {
   cats.forEach(cat => {
     const F = pc.filter(r => r[0] === cat), sub = F.reduce((s, r) => s + (Number(r[2]) || 0), 0);
     content.appendChild(h('h3', { class: 'bal-sh', text: cat + ' · ' + sub + ' puntos' }));
-    content.appendChild(tabla(['Concepto', 'Puntos'], F.map(r => h('tr', null, [h('td', { text: r[1] }), h('td', { class: 'num', text: String(r[2]) })]))));
+    const hay = new Set((rec.libros || []).concat(rec.textos || []).map(x => x.k));
+    content.appendChild(tabla(['Concepto', 'Puntos'], F.map(r => h('tr', null, [h('td', null, [document.createTextNode(r[1] + ' '),
+      esPlan(r, hay.has(r[3])) ? h('small', { class: 'fh', text: '· sin concretar ' }) : null,
+      esPlan(r, hay.has(r[3])) && esMaster() && !['Biblioteca', 'Textos de laboratorio'].includes(r[0]) ? h('button', { type: 'button', class: 'lnk', onclick: () => openConcretar(c, pc.indexOf(r)) }, 'Concretar…') : null]),
+      h('td', { class: 'num', text: String(r[2]) })]))));
   });
 }
 

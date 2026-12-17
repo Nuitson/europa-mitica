@@ -10,7 +10,7 @@ import { canWrite, curSeason, numv } from './rules.js';
 import { confirmButton, dbWrite, falta, field, inp, localDel, localPut, openModal, sel, stamp, toast } from './core.js';
 import { detalleSituacion } from '../situacion.js';
 import { usaAjena } from './alianzactx.js';
-import { panelViabilidad } from './alianzaviabilidad.js';
+import { esPlan, panelViabilidad } from './alianzaviabilidad.js';
 import { bookCovs, covenantsOf, sagaCov, sagaTrib, TRIBUNALES, tribName } from './covenant.js';
 import { aplicaPregen, balance, cargar, cargarHb, coordsFld, datos, EJEMPLOS, ESTADOS_AL, fichaDe, fichaVacia, filas, guarda, hbAlianzas, hbAlianzasOn, nivelDe,
   openCalendario, openCambio, openPC, openVT, PAQUETES, PODER, puntoPartida, RELACIONES, situacion } from './alianza.js';
@@ -63,7 +63,7 @@ async function abrirCreador(opts) {
       // another covenant keeps its rows in its resources (alianzarecursos.js): a row of a book or text counts once it is made (its key)
       const hay = new Set((rec.libros || []).concat(rec.textos || []).map(x => x.k));
       g.pc = rec.pc.map(r => r.slice(0, 3));
-      g._planeados = rec.pc.filter(r => ['Biblioteca', 'Textos de laboratorio'].includes(r[0]) && !hay.has(r[3])).reduce((t, r) => t + (numv(r[2]) || 0), 0);
+      g._filas = rec.pc.map(r => ({ cat: String(r[0] || '').trim() || 'Otros', pts: numv(r[2]) || 0, plan: esPlan(r, hay.has(r[3])) }));
     }
     return g;
   });

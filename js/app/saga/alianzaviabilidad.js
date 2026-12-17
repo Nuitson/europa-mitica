@@ -4,27 +4,36 @@
 import { h } from '../base.js';
 import { numv } from './rules.js';
 import { calcFin, calcHab, normalizaHojas } from './alianzahojas.js';
-import { nivelDe, revisa } from './alianza.js';
+import { nivelDe, PAQUETES, revisa } from './alianza.js';
+import { pcFila } from './pcedit.js';
 
 const lib = n => (Math.round(n * 10) / 10).toLocaleString('es-ES') + ' libras';
 const pl = (n, a, b) => n + ' ' + (n === 1 ? a : b);
 
-/* the points of the rows of books and lab texts that are only planned: the resources' rows («Summa de un Arte, nivel 15…») with no book
-   or text made for them yet. They are not spent: they count as not distributed until there is a book (or the row is linked to one).
-   ficha._planeados, when given (another covenant: its rows are in its resources), says it already */
-const PLANEABLES = ['Biblioteca', 'Textos de laboratorio'];
-const planeados = f => (typeof f._planeados === 'number' ? f._planeados
-  : (f.pc || []).filter(r => PLANEABLES.includes(String(r[0] || '').trim()) && !String(r[3] || '').trim()).reduce((t, r) => t + (numv(r[2]) || 0), 0));
+/* which rows of the distribution are only a plan: the rows the resources' template puts («Summa de un Arte, nivel 15…», «Fuentes de
+   vis: 4 peones al año», «200 niveles de efectos…») until they are made real (linked to a book, a text or an item, or rewritten to say
+   what it is), and any row of books or lab texts with no book or text. A plan is not spent: it counts apart, «sin concretar».
+   ficha._filas, when given (another covenant: its rows are in its resources), says it already: [{ cat, pts, plan }] */
+const LIGABLES = ['Biblioteca', 'Textos de laboratorio'];
+let DE_PLANTILLA = null;
+const dePlantilla = t => { if (!DE_PLANTILLA) DE_PLANTILLA = new Set(Object.values(PAQUETES).flatMap(p => p.pc.map(r => String(r[1]).trim()))); return DE_PLANTILLA.has(String(t || '').trim()); };
+const esPlan = (r, hecha) => !hecha && (LIGABLES.includes(String(r[0] || '').trim()) || dePlantilla(r[1]));
+function filasDe(f) {
+  if (Array.isArray(f._filas)) return f._filas;
+  return (f.pc || []).map(r => ({ cat: String(r[0] || '').trim() || 'Otros', pts: pcFila(r).pts, plan: esPlan(r, !!String(r[3] || '').trim()) }));
+}
 
 /* { pc: { tot, plan, pres, quedan }, items: [{ n: 'error'|'aviso'|'ok', t }] } */
 function viabilidad(ficha) {
   const f = normalizaHojas(JSON.parse(JSON.stringify(ficha))), items = [], add = (n, t) => items.push({ n: n, t: t });
-  const nv = nivelDe(f), pres0 = numv(f.presupuesto), pres = pres0 > 0 ? pres0 : nv.elegido && isFinite(nv.n[1]) ? nv.n[1] : 0, plan = planeados(f), hechos = nv.tot - plan, quedan = pres > 0 ? pres - hechos : null;
-  const pc = { tot: hechos, plan: plan, pres: pres > 0 ? pres : null, defecto: !(pres0 > 0) && pres > 0, quedan: quedan, nivel: nv.n ? nv.n[0] : '' };
+  const nv = nivelDe(f), pres0 = numv(f.presupuesto), pres = pres0 > 0 ? pres0 : nv.elegido && isFinite(nv.n[1]) ? nv.n[1] : 0, filas = filasDe(f), plan = filas.filter(x => x.plan).reduce((t, x) => t + x.pts, 0), hechos = nv.tot - plan, quedan = pres > 0 ? pres - hechos : null;
+  const cats = [];
+  filas.forEach(x => { let c = cats.find(y => y.cat === x.cat); if (!c) cats.push(c = { cat: x.cat, hecho: 0, plan: 0 }); c[x.plan ? 'plan' : 'hecho'] += x.pts; });
+  const pc = { tot: hechos, plan: plan, cats: cats, pres: pres > 0 ? pres : null, defecto: !(pres0 > 0) && pres > 0, quedan: quedan, nivel: nv.n ? nv.n[0] : '' };
   const r = revisa(f);
   r.errores.forEach(t => add('error', t));
   r.avisos.forEach(t => add('aviso', t));
-  if (plan > 0) add('aviso', plan + ' Puntos de Construcción están en filas de libros o textos que todavía no existen: genera la biblioteca al azar («Poder y recursos») o enlaza cada fila a un libro o a un texto.');
+  if (plan > 0) add('aviso', plan + ' Puntos de Construcción están en filas sin concretar (las de la plantilla de recursos, o libros y textos que todavía no existen): genera la biblioteca al azar («Poder y recursos»), enlaza cada fila a su libro, texto u objeto, o reescríbela diciendo qué es (qué fuente de vis, qué especialista…).');
   const hc = calcHab(f), personas = f.hab.personas.length;
   if (!personas) add('aviso', 'Todavía no hay habitantes: sin ellos no se pueden calcular los gastos ni saber si hay quien sirva a los magi.');
   else {
@@ -51,13 +60,15 @@ function panelViabilidad(get) {
     try { v = viabilidad(get()); } catch (e) { box.replaceChildren(h('p', { class: 'fh', text: 'No se ha podido revisar la alianza todavía.' })); return; }
     const { pc } = v, cls = pc.quedan == null ? '' : pc.quedan < 0 ? 'bad' : pc.quedan === 0 ? 'ok' : 'pend';
     const txt = (pc.quedan == null ? 'sin presupuesto indicado' : pc.quedan < 0 ? 'te pasas en ' + -pc.quedan : pc.quedan === 0 ? 'todos repartidos' : 'sin repartir: ' + pc.quedan)
-      + (pc.plan > 0 ? ' (' + pc.plan + ' en filas sin libro)' : '');
+      + (pc.plan > 0 ? ' (' + pc.plan + ' sin concretar)' : '');
     box.replaceChildren(
       h('div', { class: 'cov-viab-pc ' + cls }, [h('b', { text: 'Puntos de Construcción' }), h('span', { text: 'Repartidos ' + pc.tot + (pc.pres ? ' de ' + pc.pres + (pc.defecto ? ' (máximo del nivel)' : '') : '') + ' · ' + txt }), pc.nivel ? h('small', { text: 'Nivel de poder: ' + pc.nivel }) : null]),
+      // by category: what is distributed and what is still a plan
+      pc.cats.length ? h('ul', { class: 'cov-viab-cats' }, pc.cats.map(c => h('li', { class: c.plan ? 'pend' : '' }, [h('b', { text: c.cat + ' ' }), h('span', { text: c.hecho + (c.plan ? ' · ' + c.plan + ' sin concretar' : '') })]))) : null,
       v.items.length ? h('ul', { class: 'cov-viab-l' }, v.items.map(i => h('li', { class: i.n, text: (i.n === 'error' ? '✖ ' : i.n === 'aviso' ? '⚠ ' : '✔ ') + i.t }))) : null);
   }
   pinta();
   return { el: box, pinta: pinta };
 }
 
-export { panelViabilidad, viabilidad };
+export { esPlan, panelViabilidad, viabilidad };
