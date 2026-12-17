@@ -2842,6 +2842,9 @@ html.embed .main { padding-top: 16px; }
 .gen-res { display: grid; gap: 10px; margin-top: 6px; padding: 12px 14px; border: 1px solid var(--rule-2); border-radius: 10px; background: var(--card); }
 .gen-nombre { display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap; }
 .gen-nombre .fld { flex: 1; min-width: 220px; margin: 0; }
+.hj-nom { display: inline-flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.hj-nom .btn { padding: 2px 9px; font-size: 13px; min-height: 0; }
+.gen-desc { line-height: 1.45; }
 .gen-kv { max-width: none; }
 .cov-pj .actions .btn { padding-inline: 10px; }
 .cov-pj-l li:has(.cov-rol, .cov-pc) { display: grid; grid-template-columns: minmax(0, 1fr) 4.5em auto; gap: 2px 6px; align-items: center; padding-bottom: 4px; }

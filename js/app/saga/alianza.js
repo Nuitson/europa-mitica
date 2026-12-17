@@ -492,7 +492,7 @@ function viewFicha(tab, id, ext) {
     content.appendChild(h('h2', { class: 'sheet-h', text: curT }));
     const vtE = f.vt.map(vtDe);
     if (ext && ext.tabs && ext.tabs.some(x => x[0] === cur)) ext.render(content, cur);
-    else viewHoja(cur, content, f, can, vtE, (ff, msg, extra) => guarda(ff, extra, msg));
+    else viewHoja(cur, content, f, can, vtE, (ff, msg, extra) => guarda(ff, extra, msg), c.n);
     page.appendChild(content);
     return;
   }

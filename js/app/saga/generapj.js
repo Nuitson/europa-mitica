@@ -96,7 +96,7 @@ function humano(T, o) {
     const lista = (o.k === 'turba' ? ESP_GROG : ESP_COMP).find(e => e[0] === o.esp)[2];
     t = pick(T.filter(x => lista.some(n => norm(n) === norm(x.n)))) || pick(T.filter(x => x.grupo === (o.k === 'turba' ? 'grog' : 'companero')));
   }
-  const d = aBorrador(t), g = genero(t), mago = o.k === 'consejo';
+  const d = aBorrador(t), g = o.g || genero(t), mago = o.k === 'consejo';
   d.tipo = mago ? 'Magus' : o.k === 'turba' ? 'Grog' : 'Compañero';
   d.genero = g;
   const base = numv(t.edad) || 25, edad = numv(o.edad) > 0 ? Math.max(mago ? 25 : 15, Math.round(numv(o.edad))) : base + rnd(0, mago ? 15 : 8), extra = Math.max(0, edad - base);
@@ -115,8 +115,9 @@ function humano(T, o) {
     const esp = (o.k === 'turba' ? ESP_GROG : ESP_COMP).find(e => e[0] === o.esp)[1].replace(/ \(.*\)$/, '');
     d.concepto = esp + ': ' + String(t.nombre || t.n).replace(/^(El|La) /, '').toLowerCase();
   }
+  if (o.d) notas.unshift((o.libro ? 'Según «' + o.libro + '»: ' : '') + o.d);
   d.notas = notas.concat([d.notas || '']).filter(Boolean).join('\n');
-  d.nombre = nombreDe(g, mago, t.casa);
+  d.nombre = o.nombre || nombreDe(g, mago, t.casa);
   return d;
 }
 
@@ -139,20 +140,24 @@ async function animales() {
 }
 const encajaPoder = (e, p) => { const n = numv(e.c.poder); return !p || (p === 'bajo' ? n <= 10 : p === 'medio' ? n > 10 && n <= 25 : n > 25); };
 
-/* k: the group of the inhabitants (consejo, companeros, turba, animales); ctx: { pnj, para: the covenant's name, alCrear(pid, doc) } */
+/* k: the group of the inhabitants (consejo, companeros, turba, animales); ctx: { pnj, para: the covenant's name, alCrear(pid, doc), and for a magus
+   already in the census, pref: { nombre, casa, edad, artes, hab, g, d, libro }, what his Tribunal book says of him, chosen beforehand } */
 async function openGenerarPj(k, ctx) {
   const titulo = { consejo: 'un mago', companeros: 'un compañero', turba: 'un grog', animales: 'un animal mágico' }[k];
   let T = [], A = [];
   try { if (k === 'animales') A = await animales(); else T = await cargarPlantillas(); } catch (err) { toast('No se han podido cargar las plantillas: prueba otra vez.'); return; }
-  const o = { k: k, casa: '', edad: '', artes: [], hab: '', esp: '', poder: '' };
+  const pf = (k === 'consejo' && ctx.pref) || {};
+  const o = { k: k, casa: CASAS.includes(pf.casa) ? pf.casa : '', edad: pf.edad ? String(pf.edad) : '', artes: (pf.artes || []).filter(a => ARTS_T.includes(a) || ARTS_F.includes(a)), hab: HAB_MAGO.includes(pf.hab) ? pf.hab : '', esp: '', poder: '',
+    g: pf.g === 'f' || pf.g === 'm' ? pf.g : '', nombre: pf.nombre || '', d: pf.d || '', libro: pf.libro || '' };
   const opciones = [];
   if (k === 'consejo') {
     const arteBox = h('div', { class: 'gen-artes', role: 'group', 'aria-label': 'Artes favoritas' }, [['Técnicas', ARTS_T], ['Formas', ARTS_F]].map(([t, L]) => h('div', null, [h('span', { class: 'fh', text: t + ': ' }),
-      ...L.map(a => h('label', { class: 'gen-chip' }, [h('input', { type: 'checkbox', onchange: ev => { o.artes = o.artes.filter(x => x !== a); if (ev.target.checked) o.artes.push(a); } }), ' ' + a]))])));
-    opciones.push(h('div', { class: 'fld-row' }, [field('Casa', sel([['', 'Al azar']].concat(CASAS), '', v => { o.casa = v; })),
-      field('Edad', inp('', v => { o.edad = v; }, { type: 'number', min: '25', max: '200', inputmode: 'numeric', placeholder: '25 a 40' }), '25: recién salido del aprendizaje; cada año más, 30 PX.')]),
+      ...L.map(a => h('label', { class: 'gen-chip' }, [h('input', { type: 'checkbox', checked: o.artes.includes(a) ? true : null, onchange: ev => { o.artes = o.artes.filter(x => x !== a); if (ev.target.checked) o.artes.push(a); } }), ' ' + a]))])));
+    if (o.d) opciones.push(h('div', { class: 'note gen-desc' }, [h('b', { text: (o.libro ? 'Según «' + o.libro + '»' : 'Del libro') + ': ' }), o.d, h('br'), h('span', { class: 'fh', text: 'Ya están marcadas sus preferencias; cámbialas si quieres.' })]));
+    opciones.push(h('div', { class: 'fld-row' }, [field('Casa', sel([['', 'Al azar']].concat(CASAS), o.casa, v => { o.casa = v; })),
+      field('Edad', inp(o.edad, v => { o.edad = v; }, { type: 'number', min: '25', max: '200', inputmode: 'numeric', placeholder: '25 a 40' }), '25: recién salido del aprendizaje; cada año más, 30 PX.')]),
       h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Artes favoritas' }), arteBox, h('p', { class: 'fh', text: 'Las que más estudia. Sin marcar: una Técnica y una Forma al azar.' })]),
-      field('Habilidad favorita', sel([['', 'Al azar']].concat(HAB_MAGO), '', v => { o.hab = v; })));
+      field('Habilidad favorita', sel([['', 'Al azar']].concat(HAB_MAGO), o.hab, v => { o.hab = v; })));
   } else if (k === 'animales') {
     opciones.push(field('Poder Mágico', sel(PODERES, '', v => { o.poder = v; }), A.length + ' bestias con Poder Mágico en el Bestiario (libro básico y «Reinos de Poder: La Magia»).'));
   } else {

@@ -519,7 +519,33 @@ const num = x => (Math.round(x * 100) / 100).toLocaleString('es-ES', { maximumFr
 const libras = x => (contabilidad() === 'compleja' ? lsd(x) : num(x));
 const unidad = t => (contabilidad() === 'compleja' ? t.replace(/^libras ?/, '') : t);   // «2 £ 5 s» already says it is money
 function grid(head, body, cls) { return R.grid({ head: head, body: body, cls: cls || '' }); }
-function viewHabitantes(content, f, can, editar) {
+/* what the Tribunal book says of a magus of this covenant (data/alianzas.json and the generator sheets data/alianzas/gen-*.json):
+   his House, age, favourite Arts and Ability and a short description, for the random generator; null when the book does not have him */
+const nomN = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+async function prefsDelLibro(alianza, mago) {
+  try {
+    const B = await (await fetch('data/alianzas.json')).json();
+    const b = (B.alianzas || []).find(x => nomN(x.n) === nomN(alianza) && (x.magos || []).some(m => nomN(m.n) === nomN(mago)));
+    const lib = b && B.libros[b.ab];
+    if (!lib || !lib.f) return null;
+    const G = await (await fetch('data/alianzas/gen-' + lib.f + '.json')).json();
+    const ms = (G[b.id] || {}).magos || {}, k = Object.keys(ms).find(n => nomN(n) === nomN(mago));
+    const bm = b.magos.find(m => nomN(m.n) === nomN(mago)) || {};
+    return k ? Object.assign({ casa: bm.casa || '', libro: lib.t }, ms[k]) : null;
+  } catch (e) { return null; }
+}
+/* a magus of the census without a sheet: the random generator, with what the book says of him already chosen; the sheet made is his */
+async function generaFicha(p, f, guarda, alianza) {
+  const pref = Object.assign({ casa: (String(p.ocu || '').match(/de (\S.*)$/) || [])[1] || '', g: p.gen === 'Mujer' ? 'f' : p.gen === 'Hombre' ? 'm' : '' }, await prefsDelLibro(alianza, p.n) || {}, { nombre: p.n });
+  const m = await import('./generapj.js');
+  m.openGenerarPj('consejo', { pnj: esAjena(), para: alianza || 'la alianza', pref: pref, alCrear: async (pid, doc) => {
+    p.pj = pid;
+    if (!p.gen && doc.genero) p.gen = doc.genero === 'f' ? 'Mujer' : 'Hombre';
+    if (!p.nac && doc.nacimiento) p.nac = doc.nacimiento;
+    await guarda(f, 'Ficha de ' + (p.n || 'el magus') + ' creada y enlazada en el censo');
+  } });
+}
+function viewHabitantes(content, f, can, guarda, alianza) {
   const c = calcHab(f), hb = f.hab;
   if (!hb.personas.length) {
     content.appendChild(h('p', { class: 'note', text: can ? 'El censo está vacío: «Generar desde la creación» pone a los personajes de la saga, un grog por magus y los sirvientes y transportistas que hacen falta; luego se edita con «Editar habitantes».' : 'El máster aún no ha hecho el censo de la alianza.' }));
@@ -561,7 +587,13 @@ function viewHabitantes(content, f, can, editar) {
     const body = L.map(p => [p.n, String(p.nac || ''), edadDe(p) != null ? String(edadDe(p)) : ''].concat(lleg ? [String(p.llegada || '')] : []).concat([p.gen || '', g === 'consejo' ? ((DONES.find(d => d[0] === (p.don || '')) || DONES[0])[1] + (p.ocu ? ' · ' + p.ocu : '')) : [p.ocu || '', p.obj ? 'lo hace un objeto encantado: ' + p.obj : ''].filter(Boolean).join(' · '), String(ptsDe(f, p)) + (nvDe(p) ? ' (' + (nvDe(p) === 'pobre' ? 'empobrecido' : 'como los habitantes') + ')' : ''), p.nota || '']));
     const det = h('details', { class: 'hj-g', open: L.length <= 25 ? true : null }, [h('summary', { text: n + ' · ' + L.length + (L.length === 1 ? ' persona' : ' personas') + ' · ' + c.por[g].pts + (c.por[g].pts === 1 ? ' punto' : ' puntos') }), grid(head, body)]);
     // who has a character sheet (a player's or an NPC's): their name takes there
-    det.querySelectorAll('tbody tr').forEach((tr, i) => { const p = L[i], td = tr.firstElementChild; if (p && p.pj && td) td.replaceChildren(h('a', { href: '#pj--' + p.pj, text: p.n || 'Sin nombre' })); });
+    det.querySelectorAll('tbody tr').forEach((tr, i) => {
+      const p = L[i], td = tr.firstElementChild;
+      if (p && p.pj && td) td.replaceChildren(h('a', { href: '#pj--' + p.pj, text: p.n || 'Sin nombre' }));
+      // a magus without a sheet: «Generar ficha», with his preferences from the Tribunal book
+      else if (p && td && g === 'consejo' && can && guarda && S.db && canWrite()) td.replaceChildren(h('span', { class: 'hj-nom' }, [p.n || 'Sin nombre', ' ',
+        h('button', { type: 'button', class: 'btn ghost', title: 'Generar al azar la ficha de ' + (p.n || 'este magus') + ' (como PNJ), con lo que dice de él su libro de Tribunal', onclick: () => generaFicha(p, f, guarda, alianza) }, 'Generar ficha')]));
+    });
     content.appendChild(det);
   });
 }
@@ -1174,13 +1206,13 @@ function viewResumen(content, f, vt) {
   }
   draw();
 }
-function viewHoja(tab, content, f, can, vt, guarda) {
+function viewHoja(tab, content, f, can, vt, guarda, alianza) {
   const acts = [];
   if (tab === 'habitantes') { if (can) { acts.push(['Editar habitantes', () => editHabitantes(f, guarda)]); acts.push(['Sucesos de la lealtad', () => editSucesos(f, guarda)]); } }
   if (tab === 'aura') { if (can) { acts.push(['Calcular el año', () => openCalculoAura(f, guarda, sagaAura)]); acts.push(['Editar el aura', () => editAura(f, guarda)]); } }
   if (can && !esAjena() && tab !== 'resumen' && tab !== 'gobierno' && tab !== 'concilio' && tab !== 'vis') acts.push(['Generar desde la creación', () => openGenerar(f, vt, guarda)]);
   if (acts.length) content.appendChild(h('div', { class: 'actions' }, acts.map(([t, fn], i) => h('button', { type: 'button', class: i ? 'btn ghost' : 'btn', onclick: fn }, t))));
-  if (tab === 'habitantes') viewHabitantes(content, f, can);
+  if (tab === 'habitantes') viewHabitantes(content, f, can, guarda, alianza);
   else if (tab === 'aura') viewAura(content, f);
   else if (tab === 'finanzas') viewFinanzas(content, f, vt, guarda);
   else if (tab === 'tesoreria') viewTesoreria(content, f, can, guarda);
