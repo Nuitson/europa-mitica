@@ -171,9 +171,40 @@ async function abrirCreador(opts) {
   if (!propia) body.push(sec('Notas del máster', false, [field('Solo las ves tú en la web', h('textarea', { rows: 4, oninput: ev => { d.notasM = ev.target.value; } }, d.notasM || ''),
     'Secretos, planes, lo que sabe cada uno. La web no las enseña a los jugadores (no son un secreto de servidor: viajan con el documento de la alianza).')]));
 
+  // ----- the guided steps: a new covenant goes through the template, the essentials and the data and is then opened again (now saved)
+  // for its Boons and Hooks, Build Points and inhabitants; «Editar» keeps all the sections at once
+  const asistente = nueva || !!opts.asistente;
+  const navBtns = [];
+  if (asistente) {
+    const hojas = id ? '#alianza--' + id : '#alianza--propia';
+    const habSec = sec('Habitantes y finanzas', true, [
+      h('p', { class: 'fh', text: 'Una plantilla con recursos genera ya los habitantes, el aura y las finanzas. Revísalos en sus hojas: el panel de arriba dice si la alianza se sostiene, si hay un grog por magus y si faltan sirvientes o transportistas.' }),
+      h('div', { class: 'actions' }, [h('a', { class: 'btn ghost', href: hojas + '--habitantes', text: 'Habitantes' }), h('a', { class: 'btn ghost', href: hojas + '--finanzas', text: 'Finanzas' })])]);
+    const por = t => body.find(e => e.querySelector && e.querySelector('summary') && e.querySelector('summary').textContent === t);
+    const orden = nueva ? ['Empezar desde', 'Lo esencial', 'Datos de la alianza'] : ['Poder y recursos', 'Habitantes y finanzas', 'Notas del máster'];
+    const pasos = orden.map(t => t === 'Habitantes y finanzas' ? habSec : por(t)).filter(Boolean);
+    if (!nueva) { const dat = por('Datos de la alianza'); if (dat) pasos.unshift(dat); }
+    const ind = h('ol', { class: 'cov-pasos', 'aria-label': 'Pasos' });
+    let pi = 0;
+    const ant = h('button', { type: 'button', class: 'btn ghost' }, '← Anterior'), sig = h('button', { type: 'button', class: 'btn ghost' }, 'Siguiente →');
+    const ir = i => {
+      pi = Math.max(0, Math.min(pasos.length - 1, i));
+      pasos.forEach((e, k) => { e.hidden = k !== pi; e.open = true; });
+      ind.replaceChildren(...pasos.map((e, k) => h('li', { class: k === pi ? 'on' : k < pi ? 'hecho' : '' }, [h('button', { type: 'button', class: 'lnk', onclick: () => ir(k), text: (k + 1) + '. ' + e.querySelector('summary').textContent })])));
+      ant.disabled = pi === 0; sig.disabled = pi === pasos.length - 1;
+      viab.el.hidden = nueva;
+      viab.pinta();
+    };
+    ant.addEventListener('click', () => ir(pi - 1)); sig.addEventListener('click', () => ir(pi + 1));
+    pasos.forEach(e => e.classList.add('cov-paso'));
+    body.length = 0; body.push(ind, viab.el, ...pasos);
+    ir(0);
+    navBtns.push(ant, sig);
+  }
+
   // ----- Save
-  const save = h('button', { type: 'button', class: 'btn' }, nueva ? 'Crear la alianza' : 'Guardar');
-  const actions = [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => cierra.ask() }, 'Cancelar')];
+  const save = h('button', { type: 'button', class: 'btn' }, nueva ? 'Crear y seguir' : 'Guardar');
+  const actions = [save].concat(navBtns, [h('button', { type: 'button', class: 'btn ghost', onclick: () => cierra.ask() }, 'Cancelar')]);
   if (id) actions.push(confirmButton('Borrar', 'Pulsa otra vez para borrar', async () => { if (await dbWrite(() => S.db.doc('alianzas/' + id).delete(), 'Alianza borrada')) { localDel('al', id); cierra(); if (opts.onDeleted) opts.onDeleted(id); } }));
   const cierra = (() => { const c = openModal(propia ? 'Ficha de ' + sagaCov().n : nueva ? 'Nueva alianza' : d.n || 'Alianza', body, actions, guard); const f2 = () => c(); f2.ask = c.ask; return f2; })();
   avisoDup();
@@ -227,7 +258,11 @@ async function abrirCreador(opts) {
     // its library and Build Points, at random (alianzarecursos.js)
     const rec = tpl.nivel || '';
     if (rec) { const m = await import('./alianzarecursos.js'); await m.generarRecursos({ id: nid, n: nombre, trib: d.tribunal }, rec); }
-    if (nueva) { if (opts.onSaved) opts.onSaved(nid); else location.hash = '#alianza--' + nid; }
+    if (nueva) {
+      if (opts.onSaved) opts.onSaved(nid); else location.hash = '#alianza--' + nid;
+      // now it is saved: its steps of Boons and Hooks, Build Points and inhabitants, once the page has settled
+      setTimeout(() => abrirCreador({ id: nid, asistente: true }), 300);
+    }
     return true;
   }
 }

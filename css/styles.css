@@ -2661,3 +2661,12 @@ button.bk-card:focus-visible { outline: 2px solid var(--blood); outline-offset: 
 .cov-viab-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; line-height: 1.4; }
 .cov-viab-l .error { color: var(--neg); }
 .cov-viab-l .ok { color: var(--pos, #2e7d32); }
+
+/* asistente de la alianza: los pasos */
+.cov-pasos { display: flex; flex-wrap: wrap; gap: 6px 14px; list-style: none; margin: 0 0 10px; padding: 0; }
+.cov-pasos li .lnk { opacity: .6; }
+.cov-pasos li.on .lnk { opacity: 1; font-weight: 700; text-decoration: none; }
+.cov-pasos li.hecho .lnk::before { content: '✔ '; }
+.cov-paso > summary { display: none; }
+.cov-paso[hidden] { display: none; }
+.cov-viab[hidden] { display: none; }
