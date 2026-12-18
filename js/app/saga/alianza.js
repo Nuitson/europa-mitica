@@ -85,9 +85,11 @@ const PUNTO_PARTIDA = [
 ];
 // (each line of the book with a short title of what it is about)
 const PUNTO_PARTIDA_T = ['Edificio y aura', 'Recursos', 'Habitantes', 'Defensa', 'Condiciones de vida'];
-const puntoPartida = siempre => h('details', { class: 'vdr pp-box' }, [h('summary', { text: siempre ? 'Punto de partida de cualquier alianza (libro básico): se pone siempre, con o sin plantilla' : 'Cómo empieza cualquier alianza (libro básico)' }),
+// nueva: in the window that creates a covenant, what the web has already put of it
+const puntoPartida = (siempre, nueva) => h('details', { class: 'vdr pp-box' }, [h('summary', { text: siempre ? 'Punto de partida de cualquier alianza (libro básico): se pone siempre, con o sin plantilla' : 'Cómo empieza cualquier alianza (libro básico)' }),
   h('p', { class: 'fh', text: 'Lo que tiene antes de repartir los Puntos de Construcción y elegir las Ventajas y Trabas:' }),
-  h('ul', { class: 'pp-l' }, PUNTO_PARTIDA.map((t, i) => h('li', null, [h('b', { text: PUNTO_PARTIDA_T[i] || '' }), h('span', { text: t })])))]);
+  h('ul', { class: 'pp-l' }, PUNTO_PARTIDA.map((t, i) => h('li', null, [h('b', { text: PUNTO_PARTIDA_T[i] || '' }), h('span', { text: t })]))),
+  nueva ? h('p', { class: 'fh', text: 'Ya está puesto en la alianza nueva: el edificio de piedra (en «Construcciones»), el aura 3 y Condiciones de Vida 0; cada magus que añadas llega con un grog guerrero, un sirviente y un artesano. Lo que no quieras, bórralo.' }) : null]);
 const PAQUETES = {
   debil: { n: 'Débil (200 puntos)', poder: 'Bajo', pc: [summaA(1, 15, 12), summaA(1, 12, 12), summaA(1, 6, 21), summaH(1, 4, 10), tract(1, 11), tract(2, 10), tract(1, 9),
     ['Textos de laboratorio', '200 niveles de hechizos (ninguno por encima de 25)', '40'], ['Vis', 'Fuentes de vis: 4 peones al año', '20']] },
@@ -236,8 +238,8 @@ function coordsFld(f) {
   const hint = h('span', { class: 'fh', 'aria-live': 'polite' });
   const pinta = () => {
     const v = String(f.coords || '').trim(), co = coordsDe(v);
-    hint.textContent = !v ? 'Opcional: 42.6409, -0.0306 (las de Google Maps, con clic derecho en el sitio). El cielo de la pantalla del máster se calcula desde aquí.'
-      : co ? 'Se entiende: ' + coordsTxt(co) + '.' : 'No se entienden: escribe la latitud y la longitud, por ejemplo 42.6409, -0.0306.';
+    // (only when they cannot be read: the placeholder already shows how they go)
+    hint.textContent = !v || co ? '' : 'No se entienden: escribe la latitud y la longitud, por ejemplo 42.6409, -0.0306.';
   };
   const input = inp(f.coords, v => { f.coords = v; pinta(); }, { placeholder: '42.6409, -0.0306', maxlength: '80', autocomplete: 'off', inputmode: 'decimal' });
   pinta();

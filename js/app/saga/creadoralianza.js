@@ -9,7 +9,7 @@
 import { ABBR, apaga, artOf, ARTS, ARTS_F, ARTS_T, h, norm } from '../base.js';
 import { S } from './state.js';
 import { canWrite, curSeason, newId, numv } from './rules.js';
-import { confirmButton, confirmar, dbWrite, falta, field, inp, localDel, localPut, openModal, sel, stamp, toast } from './core.js';
+import { confirmButton, confirmar, dbWrite, falta, field as campo, inp, localDel, localPut, openModal, sel, stamp, toast } from './core.js';
 import { detalleSituacion } from '../situacion.js';
 import { usaAjena } from './alianzactx.js';
 import { gentePorMago, personaDe } from './alianzahojas.js';
@@ -40,6 +40,8 @@ const esEsp = p => p.g === 'especialistas' || p.g === 'artesanos' || (p.g === 'c
 const CREA = { consejo: ['magus', 'humano', 'un mago'], companeros: ['companero', 'humano', 'un compañero'], turba: ['grog', 'humano', 'un grog'], animales: ['companero', 'magica', 'un animal mágico'] };
 // the core book's building, on every covenant from its start (a row of «Tierras y posesiones»; the master deletes it if not)
 const EDIFICIO = ['Edificio de piedra de la alianza', '', '', 'Con habitaciones para los magi y los demás habitantes, apartado de la sociedad mundana. Es difícil asaltarlo, pero no aguantaría un asalto militar a gran escala sin magia.'];
+// the fields of the editor go without the line of help under them (the master asked for it: the label says enough)
+const field = (label, ctl, hint, cls) => campo(label, ctl, null, cls);
 const sec = (titulo, abierta, nodos) => h('details', { class: 'vdr cov-sec', open: abierta ? true : null }, [h('summary', { text: titulo }), h('div', { class: 'cov-sec-b' }, nodos.filter(Boolean))]);
 const tribCorto = k => tribName(k).replace(/^(el|los) /, '').replace(/^./, m => m.toUpperCase());
 const sinTilde = s => norm(String(s || '')).replace(/[^a-z0-9]+/g, ' ').trim();
@@ -126,15 +128,15 @@ async function abrirCreador(opts) {
     if (PAQUETES[tpl.nivel]) { f.poder = PAQUETES[tpl.nivel].poder; poderSel.value = f.poder; avisoPoder(); }   // (the resources bring their level of power)
     const s = situacion(tpl.sit), paq = PAQUETES[tpl.nivel];
     detTpl.replaceChildren(...(s && D ? [detalleSituacion(s, D)] : []));
-    const pone = nueva ? ['El punto de partida del libro básico ya está puesto: el edificio de piedra (en «Construcciones»), el aura 3 y Condiciones de Vida 0; cada mago que añadas llega con un grog guerrero, un sirviente y un artesano. Lo que no quieras, bórralo.'] : [];
+    const pone = [];   // (the starting point of the core book, that any covenant has, is in its own box: puntoPartida)
     if (tpl.desdeLibro) pone.push('Los datos de «' + tpl.desdeLibro.n + '» en «' + tpl.desdeLibro.ab + '»: nombre, Tribunal, año, estación, aura, reputaciones y sus magi'
       + (s && s.lib ? '; y lo que cuenta su texto: el lugar, un resumen (en «Notas») y sus Ventajas y Trabas, con lo que es cada una.' : ' (este libro aún no tiene su ficha para el generador: las Ventajas y Trabas, a mano).'));
     if (tpl.sit && !(s && s.lib)) pone.push(s && s.vt.length ? 'Sus Ventajas y Trabas, compensadas, en lugar de las que tenga la alianza.' : 'Ninguna Ventaja ni Traba: se quedan las que tenga la alianza.');
     if (paq) pone.push('Recursos de partida ' + paq.n.toLowerCase() + ': las filas del reparto de Puntos de Construcción y el nivel de poder ' + paq.poder.toLowerCase() + ' (se cambian en «Principal»).');
     else if (tpl.origen) pone.push('Sin recursos de partida: el reparto de Puntos de Construcción no cambia (se eligen en «Principal»).');
     if (tpl.origen && tpl.estacion) pone.push('Estación de fundación: ' + tpl.estacion.toLowerCase() + '.');
-    if (tpl.sit || paq) pone.push('Los habitantes, el aura y las finanzas que falten, con el punto de partida del libro básico: el edificio, el aura 3 y, por cada magus, un grog, un sirviente y un artesano (no borra los que ya hay).');
-    notaTpl.replaceChildren(...(pone.length ? [h('b', { text: nueva ? 'La alianza empieza con' : 'Al pulsar «Guardar» se pone' }), h('ul', null, pone.map(t => h('li', { text: t })))] : []));
+    if (!nueva && (tpl.sit || paq)) pone.push('Los habitantes, el aura y las finanzas que falten, con el punto de partida del libro básico: el edificio, el aura 3 y, por cada magus, un grog, un sirviente y un artesano (no borra los que ya hay).');
+    notaTpl.replaceChildren(...(pone.length ? [h('b', { text: nueva ? 'Además, la plantilla pone' : 'Al pulsar «Guardar» se pone' }), h('ul', null, pone.map(t => h('li', { text: t })))] : []));
     viab.pinta();
   }
   // what a template would set, without touching anything yet
@@ -230,7 +232,7 @@ async function abrirCreador(opts) {
   });
   body.push(sec(nueva ? 'Empezar desde' : 'Plantilla', false, [
     h('p', { class: 'fh', text: 'Una alianza hecha para empezar: un ejemplo del libro básico, una situación de «Alianzas», una homebrew' + (propia ? '' : ' o una alianza de los libros de Tribunal') + '. Es opcional y no cambia nada hasta que ' + (nueva ? 'se crea la alianza' : 'pulsas «Guardar»') + '; si fuera a borrar algo, la web pregunta antes.' }),
-    field('Plantilla', origenSel), notaTpl, detTpl, puntoPartida(true)]));
+    field('Plantilla', origenSel), puntoPartida(true, nueva), notaTpl, detTpl]));
 
   // ----- Principal
   const dupBox = h('div', { 'aria-live': 'polite' });
@@ -311,7 +313,7 @@ async function abrirCreador(opts) {
   }
   pintaTierras();
   const botT = (t, fn, tip) => h('button', { type: 'button', class: 'btn ghost', title: tip, onclick: fn }, t);
-  body.push(sec('Construcciones', false, [h('p', { class: 'fh', text: 'Las tierras y las posesiones de la alianza (su edificio, sus torres, sus campos…). Se cambian aquí mismo y se guardan con «Guardar».' }), tierrasBox,
+  body.push(sec('Construcciones', false, [h('p', { class: 'fh', text: 'Las tierras y las posesiones de la alianza (su edificio, sus torres, sus campos…). Se cambian aquí mismo y se guardan con «' + (nueva ? 'Crear' : 'Guardar') + '».' }), tierrasBox,
     h('div', { class: 'cov-bots' }, [h('span', { class: 'cov-bots-t', text: 'Añadir' }), h('div', { class: 'actions' }, [botT('Tierra…', () => nuevaTierra(false, false), 'Un terreno: valle, bosque, pastos…'), botT('Posesión…', () => nuevaTierra(true, false), 'Un edificio o una propiedad')])]),
     h('div', { class: 'cov-bots' }, [h('span', { class: 'cov-bots-t', text: 'Al azar' }), h('div', { class: 'actions' }, [botT('Tierra…', () => nuevaTierra(false, true), 'Una tierra del Pirineo al azar'), botT('Posesión…', () => nuevaTierra(true, true), 'Un edificio al azar')])])]));
 
@@ -916,6 +918,7 @@ async function abrirCreador(opts) {
   // for its Boons and Hooks, Build Points and inhabitants; «Editar» keeps all the sections at once
   const asistente = nueva || !!opts.asistente;
   const navBtns = [];
+  const save = h('button', { type: 'button', class: 'btn' }, nueva ? 'Crear' : 'Guardar');
   let irA = null;
   /* what is missing or wrong in each part of the form: [the control, the message] or null. The steps do not go on and the covenant is
      not saved until it is right */
@@ -937,7 +940,6 @@ async function abrirCreador(opts) {
     if (!nueva) { const dat = por('Datos de la alianza'); if (dat) pasos.unshift(dat); }
     const ind = h('ol', { class: 'cov-pasos', 'aria-label': 'Pasos' });
     let pi = 0;
-    const pista = h('span', { class: 'modal-hint', 'aria-live': 'polite' });
     const ant = h('button', { type: 'button', class: 'btn ghost' }, '← Anterior'), sig = h('button', { type: 'button', class: 'btn ghost' }, 'Siguiente →');
     const titulo = e => e.querySelector('summary').textContent;
     const malos = new Set();
@@ -952,11 +954,8 @@ async function abrirCreador(opts) {
       pi = i;
       pasos.forEach((e, k) => { e.hidden = k !== pi; e.open = true; });
       ind.replaceChildren(...pasos.map((e, k) => h('li', { class: (k === pi ? 'on' : k < pi ? 'hecho' : '') + (malos.has(k) && k !== pi ? ' mal' : '') }, [h('button', { type: 'button', class: 'lnk', onclick: () => ir(k), text: (k + 1) + '. ' + e.querySelector('summary').textContent })])));
-      ant.disabled = pi === 0; sig.disabled = pi === pasos.length - 1;
-      // a button that is off says why
-      const ult = nueva ? 'Es el último paso: pulsa «Crear y seguir» para guardar la alianza y continuar.' : 'Es el último paso: pulsa «Guardar».';
-      ant.title = pi === 0 ? 'Es el primer paso.' : ''; sig.title = pi === pasos.length - 1 ? ult : '';
-      pista.textContent = pi === pasos.length - 1 ? ult : pi === 0 ? 'Es el primer paso.' : '';
+      // only the buttons that do something: no «Anterior» on the first step; on the last, «Crear» (or «Guardar») instead of «Siguiente»
+      ant.hidden = pi === 0; sig.hidden = pi === pasos.length - 1; save.hidden = pi !== pasos.length - 1;
       viab.el.hidden = nueva;
       viab.pinta();
       return true;
@@ -966,7 +965,7 @@ async function abrirCreador(opts) {
     body.length = 0; body.push(ind, viab.el, ...pasos);
     ir(0);
     irA = t => { const i = pasos.findIndex(e => titulo(e) === t); if (i >= 0) { pi = Math.min(pi, i); ir(i); } };
-    navBtns.push(ant, sig, pista);
+    navBtns.push(ant, sig);
   } else {
     // «Editar»: the same parts as tabs, one at a time (the first one shown is the one that used to start open)
     const secs = body.filter(e => e.matches && e.matches('details.cov-sec'));
@@ -984,7 +983,6 @@ async function abrirCreador(opts) {
   }
 
   // ----- Save
-  const save = h('button', { type: 'button', class: 'btn' }, nueva ? 'Crear y seguir' : 'Guardar');
   const actions = [save].concat(navBtns, [h('button', { type: 'button', class: 'btn ghost', onclick: () => cierra.ask() }, 'Cancelar')]);
   if (id) actions.push(confirmButton('Borrar', 'Pulsa otra vez para borrar', async () => { if (await dbWrite(() => S.db.doc('alianzas/' + id).delete(), 'Alianza borrada')) { localDel('al', id); cierra(); if (opts.onDeleted) opts.onDeleted(id); } }));
   const cierra = (() => { const c = openModal(propia ? 'Ficha de ' + sagaCov().n : nueva ? 'Nueva alianza' : d.n || 'Alianza', body, actions, guard); const f2 = () => c(); f2.ask = c.ask; return f2; })();

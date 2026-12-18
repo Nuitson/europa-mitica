@@ -2872,3 +2872,11 @@ html.embed .main { padding-top: 16px; }
 .com-pop { position: absolute; z-index: 20; top: calc(100% + 4px); left: 0; min-width: 260px; display: grid; gap: 2px; padding: 6px; border: 1px solid var(--rule); border-radius: 10px; background: var(--card); box-shadow: 0 8px 24px rgb(0 0 0 / .14); }
 .com-pop .lnk { text-align: left; padding: 7px 10px; border-radius: 6px; }
 .com-pop .lnk:hover, .com-pop .lnk:focus-visible { background: color-mix(in srgb, var(--blood) 8%, var(--card)); }
+.btn[hidden] { display: none; }   /* a button that does not apply here (the steps of the covenant's wizard) */
+/* the parts of the covenant's editor: air between one field (its hint included) and the label of the next one */
+.cov-sec-b { display: grid; gap: 22px; padding: 6px 0 4px; }
+.cov-sec-b .fld-row { gap: 22px 24px; }
+.cov-sec-b .fld { gap: 7px; }
+.cov-sec-b .fld > .fh, .cov-sec-b .fld-hint { margin: 2px 0 0; }
+.cov-sec-b > :empty:not(input):not(textarea):not(select) { display: none; }   /* (a warning with nothing to say takes no room) */
+.fld > .fh:empty { display: none; }
