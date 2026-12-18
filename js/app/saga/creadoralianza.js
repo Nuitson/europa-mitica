@@ -307,11 +307,25 @@ async function abrirCreador(opts) {
       toast((posesion ? 'Posesión' : 'Tierra') + ' añadida: ' + r[0]);
     });
   }
+  // the covenant's laboratories: the rows «lab:…» (a laboratory of the web) and «sinlab:…» (a magus with none) of its Build Points, shown here
+  const labAcc = {}, labBox = h('div', { class: 'cov-tierras' });
+  const pintaLabs = () => {
+    const L = filasPc(), rs = L.filter(r => /^(lab|sinlab):/.test(String(r[3] || '')));
+    labBox.replaceChildren(...(rs.length ? rs.map(r => h('div', { class: 'rp-row sc' }, [h('span', { class: 'rp-lig', text: String(r[1] || '') }),
+      h('span', { class: 'rp-ptx', text: plural(numv(r[2]), 'punto', 'puntos') }),
+      h('button', { type: 'button', class: 'lnk', onclick: () => { L.splice(L.indexOf(r), 1); if (!propia) recTocado = true; viab.pinta(); pintaReparto(); } }, 'Quitar')]))
+      : [h('p', { class: 'fh', text: 'Ninguno todavía: añádelos con los botones de abajo.' })]));
+  };
   pintaTierras();
   const botT = (t, fn, tip) => h('button', { type: 'button', class: 'btn ghost', title: tip, onclick: fn }, t);
   body.push(sec('Construcciones', false, [h('p', { class: 'fh', text: 'Las tierras y las posesiones de la alianza (su edificio, sus torres, sus campos…). Se cambian aquí mismo y se guardan con «Guardar».' }), tierrasBox,
     h('div', { class: 'cov-bots' }, [h('span', { class: 'cov-bots-t', text: 'Añadir' }), h('div', { class: 'actions' }, [botT('Tierra…', () => nuevaTierra(false, false), 'Un terreno: valle, bosque, pastos…'), botT('Posesión…', () => nuevaTierra(true, false), 'Un edificio o una propiedad')])]),
-    h('div', { class: 'cov-bots' }, [h('span', { class: 'cov-bots-t', text: 'Al azar' }), h('div', { class: 'actions' }, [botT('Tierra…', () => nuevaTierra(false, true), 'Una tierra del Pirineo al azar'), botT('Posesión…', () => nuevaTierra(true, true), 'Un edificio al azar')])])]));
+    h('div', { class: 'cov-bots' }, [h('span', { class: 'cov-bots-t', text: 'Al azar' }), h('div', { class: 'actions' }, [botT('Tierra…', () => nuevaTierra(false, true), 'Una tierra del Pirineo al azar'), botT('Posesión…', () => nuevaTierra(true, true), 'Un edificio al azar')])]),
+    h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Laboratorios' }),
+      h('p', { class: 'fh', text: 'Los laboratorios de más de la alianza (cada magus ya tiene uno estándar sin coste). Cada uno cuesta Puntos de Construcción: 50 + Tamaño × 20, Virtud Mayor +20, Menor +10, Defecto Mayor −20, Menor −10. Un magus sin laboratorio da 50 puntos.' }), labBox,
+      h('div', { class: 'cov-bots' }, [h('span', { class: 'cov-bots-t', text: 'Añadir' }), h('div', { class: 'actions' }, [botT('Laboratorio…', () => labAcc.crea && labAcc.crea(), 'Uno nuevo, escribiendo sus datos')])]),
+      h('div', { class: 'cov-bots' }, [h('span', { class: 'cov-bots-t', text: 'Asignar de la web' }), h('div', { class: 'actions' }, [botT('Laboratorio…', () => labAcc.asigna && labAcc.asigna(), 'Uno que ya está en la web, o un magus sin laboratorio')])]),
+      h('div', { class: 'cov-bots' }, [h('span', { class: 'cov-bots-t', text: 'Al azar' }), h('div', { class: 'actions' }, [botT('Laboratorio…', () => labAcc.azar && labAcc.azar(), 'Un laboratorio más, estándar o más grande')])])])]));
 
   // ----- Personajes: the covenant's magi, companions, grogs and magical animals, in its sheet of inhabitants (they are saved at once,
   // like the big editors); the old «Magi que importan» of another covenant are shown with them and go into the sheet when it is saved
@@ -516,14 +530,15 @@ async function abrirCreador(opts) {
       h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Toda la biblioteca al azar' }),
         h('p', { class: 'fh', text: 'Summae, tractatus y textos de laboratorio al azar hasta gastar los Puntos de Construcción que digas (como mucho, los que quedan por repartir).' }),
         h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => generaBiblioteca() }, 'Generar la biblioteca al azar…')])])]));
+    pintaLabs();
     body.push(sec('Vis y objetos encantados', false, [nota('El vis en bruto, las fuentes de vis y los objetos encantados de la alianza.'), rep(['Vis', 'Objetos encantados']),
       ...botones([['Vis en bruto…', () => nuevoVis('r'), 'Una reserva: peones de un Arte (1 punto por cada 5)'], ['Fuente de vis…', () => nuevoVis('f'), 'Peones de un Arte cada año (5 puntos por peón)'], ['Objeto encantado…', () => nuevoObjeto(), '2 puntos por cada 5 niveles de efectos']],
         [['Vis en bruto…', () => asignaVis(), 'El vis que hay en la reserva de la saga'], ['Fuente de vis…', () => asignaFuente(), 'Las fuentes de vis de la hoja de Finanzas'], ['Objeto encantado…', () => asignaObjeto(), 'Los objetos mágicos de la armería']],
         [['Vis en bruto…', () => azar('vis'), 'De un Arte al azar'], ['Fuente de vis…', () => azar('fuente'), 'De un Arte al azar'], ['Objeto encantado…', () => azar('objeto'), 'Con un efecto del catálogo de hechizos, hasta el nivel que permite el poder de la alianza']])]));
-    body.push(sec('Tesorería', false, [nota('El dinero, la construcción (laboratorios, edificios) y los demás recursos.'), rep(['Dinero', 'Construcción', 'Otros'], true, null, r => /^(Especialistas|Personal)$/.test(String(r[0] || '').trim()) && !esDePj(r)),
-      ...botones([['Dinero…', () => nuevoLibre('Dinero'), 'Libras de plata (1 punto por cada 10)'], ['Construcción…', () => nuevoLibre('Construcción'), 'Un laboratorio más, un edificio…'], ['Otro…', () => nuevoLibre('Otros'), 'Cualquier otro recurso, con sus puntos']],
-        [['Dinero…', () => asignaDinero(), 'Lo que hay en la tesorería de la saga'], ['Construcción…', () => asignaLab(), 'Los laboratorios de la web']],
-        [['Dinero…', () => azar('dinero'), 'Unas libras de plata al azar'], ['Construcción…', () => azar('lab'), 'Un laboratorio más, estándar o más grande']])]));
+    body.push(sec('Tesorería', false, [nota('El dinero, otras construcciones y los demás recursos (los laboratorios se definen en «Construcciones»).'), rep(['Dinero', 'Construcción', 'Otros'], true, null, r => /^(Especialistas|Personal)$/.test(String(r[0] || '').trim()) && !esDePj(r) || /^(lab|sinlab):/.test(String(r[3] || ''))),
+      ...botones([['Dinero…', () => nuevoLibre('Dinero'), 'Libras de plata (1 punto por cada 10)'], ['Construcción…', () => nuevoLibre('Construcción'), 'Una construcción con sus puntos (un edificio…)'], ['Otro…', () => nuevoLibre('Otros'), 'Cualquier otro recurso, con sus puntos']],
+        [['Dinero…', () => asignaDinero(), 'Lo que hay en la tesorería de la saga']],
+        [['Dinero…', () => azar('dinero'), 'Unas libras de plata al azar']])]));
   }
   /* what each button adds. The saga's covenant: a row of its sheet (a book, a text or an item of the web is linked: «libros:id»…; the
      rest keeps its data: [category, name, points, key, data]); another covenant: a row of its resources with what it is and its points,
@@ -805,8 +820,8 @@ async function abrirCreador(opts) {
     if (que === 'fuente') return { n: pick(LUGARES), arte: pick(ARTS), peones: rnd(1, 5) };
     if (que === 'objeto') { const s = pick(AZ.spells.filter(x => numv(x.nivel) <= tope())); return s ? { n: pick(OBJETOS) + ' de «' + s.n + '»', nivel: numv(s.nivel), nota: s.n + ' (' + tefo(s) + ' ' + numv(s.nivel) + ')' } : null; }
     if (que === 'dinero') return { libras: rnd(5, 60) * 10 };
-    const tam = pick([-1, 0, 0, 1, 2, 3]);
-    return { n: tam ? 'Laboratorio no estándar de Tamaño ' + tam : 'Laboratorio adicional estándar', pts: Math.max(0, 50 + 20 * tam) };
+    const tam = pick([0, 0, 1, 2, 3]);
+    return { n: 'Laboratorio ' + pick(['del sótano', 'de la torre', 'del ala norte', 'de la cripta', 'del claustro', 'de la buhardilla', 'de la cueva']) + (tam ? ' (Tamaño ' + tam + ')' : ''), tam: tam, pts: 50 + 20 * tam };
   }
   const costeLib = (q, x) => (q === 'texto' ? Math.ceil(numv(x.nivel) / 5) : AZ.L.libroPts(x));
   // books and texts at random until the points run out (summae and tractatus more often; the texts fill what is left)
@@ -817,6 +832,13 @@ async function abrirCreador(opts) {
       const u = Math.random(), q = r < 3 ? 'texto' : u < 0.4 ? 'summa' : u < 0.75 ? 'tractatus' : 'texto';
       const x = genUno(q, r);
       if (!x) continue;
+  labAcc.asigna = asignaLab; labAcc.azar = () => azar('lab'); labAcc.pinta = pintaLabs;
+  import('./laboratory.js').then(m => m.labData());
+  labAcc.crea = async () => {
+    const m = await import('./laboratory.js'), D = m.labData();
+    if (!D) { toast('Cargando las reglas del laboratorio… vuelve a pulsar en un momento.'); return; }
+    m.openLabEditor(null, '', null, id => { const l = S.lab[id]; if (l) ponFila('Construcción', { ref: 'lab:' + id, nombre: 'Laboratorio «' + (l.n || 'sin nombre') + '»', texto: propia ? null : 'Laboratorio «' + (l.n || 'sin nombre') + '»', pts: ptsLab(l, D) }); });
+  };
       const c = costeLib(q, x);
       if (!(c >= 1) || c > r) continue;
       out.push({ q: q, x: x, c: c });
@@ -942,6 +964,17 @@ async function abrirCreador(opts) {
   const errorDe = t => (VALIDA[t] ? VALIDA[t]() : null);
   if (asistente) {
     const hojas = id ? '#alianza--' + id : '#alianza--propia';
+      if (que === 'lab') {
+        const m = await import('./laboratory.js'), D = m.labData();
+        if (!D) { toast('Cargando las reglas del laboratorio… vuelve a pulsar en un momento.'); return false; }
+        const doc = { n: x.n, tam: x.tam, perf: 0, vd: [], obj: [], ajuste: {}, espAjuste: {}, descartes: [], rasgos: '', foco: '', desc: '', dueno: '' }, c = m.labCalc(doc, D);
+        doc.calc = { car: c.car, esp: c.esp, puntos: c.puntos };
+        const lid = await m.guardarLab(null, doc, '', 'Laboratorio creado');
+        if (!lid) return false;
+        const nom = 'Laboratorio «' + doc.n + '»';
+        ponFila('Construcción', { ref: 'lab:' + lid, nombre: nom, texto: propia ? null : nom, pts: ptsLab(S.lab[lid] || doc, D) });
+        return true;
+      }
     const habSec = sec('Habitantes y finanzas', true, [
       h('p', { class: 'fh', text: 'Una plantilla con recursos genera ya los habitantes, el aura y las finanzas. Revísalos en sus hojas: el panel de arriba dice si la alianza se sostiene, si hay un grog por magus y si faltan sirvientes o transportistas.' }),
       h('div', { class: 'actions' }, [h('a', { class: 'btn ghost', href: hojas + '--habitantes', text: 'Habitantes' }), h('a', { class: 'btn ghost', href: hojas + '--finanzas', text: 'Finanzas' })])]);

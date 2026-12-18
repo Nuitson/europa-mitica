@@ -313,13 +313,13 @@ function asignar(labId, pjId, msg) {
 }
 
 /* ---------- crear o editar */
-function openLabEditor(labId, pjId, base) {
+function openLabEditor(labId, pjId, base, alGuardar) {
   const D = labData();
   if (!D) { toast('Cargando las reglas del laboratorio… vuelve a pulsar en un momento.'); return; }
   const ex = labId ? S.lab[labId] : null;
   const pj = S.pj[pjId] || {};
   const d = JSON.parse(JSON.stringify(Object.assign({ n: '', tam: 0, perf: 0, vd: [], obj: [], ajuste: {}, espAjuste: {}, descartes: [], rasgos: '', foco: '', desc: '' }, base || ex || {})));
-  if (!d.n) d.n = 'Laboratorio de ' + (pj.nombre || 'magus');
+  if (!d.n) d.n = pjId ? 'Laboratorio de ' + (pj.nombre || 'magus') : 'Laboratorio de la alianza';
   if (!Array.isArray(d.obj)) d.obj = [];
   const plano = { file: null, quitar: false };
   const objLista = h('div', { class: 'lab-objs' });
@@ -480,9 +480,9 @@ function openLabEditor(labId, pjId, base) {
     const doc = Object.assign({}, d, { n: n, tam: Math.round(numv(d.tam)), perf: Math.round(numv(d.perf)), dueno: ex && !base ? (ex.dueno || '') : pjId,
       calc: { car: c.car, esp: c.esp, puntos: c.puntos } });
     save.disabled = true;
-    const ok = await guardar(ex && !base ? labId : null, doc, doc.dueno, ex ? 'Laboratorio guardado' : 'Laboratorio creado para ' + (pj.nombre || 'el magus'), borrar);
+    const ok = await guardar(ex && !base ? labId : null, doc, doc.dueno, ex ? 'Laboratorio guardado' : pjId ? 'Laboratorio creado para ' + (pj.nombre || 'el magus') : 'Laboratorio creado', borrar);
     save.disabled = false;
-    if (ok) close();
+    if (ok) { close(); if (alGuardar) alGuardar(ok); }
   });
 }
 
@@ -543,4 +543,4 @@ function desdeEjemplo(e, D, pj) {
   return lab;
 }
 
-export { desdeEjemplo, efectivo, efectoTxt, labCalc, labData, modsTxt, openLabChooser, openLabEditor, opciones, pjLab, planoSrc, PTS, tipoTxt };
+export { guardar as guardarLab, desdeEjemplo, efectivo, efectoTxt, labCalc, labData, modsTxt, openLabChooser, openLabEditor, opciones, pjLab, planoSrc, PTS, tipoTxt };
