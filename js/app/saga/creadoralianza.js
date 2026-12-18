@@ -596,14 +596,21 @@ async function abrirCreador(opts) {
       h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Toda la biblioteca al azar' }),
         h('p', { class: 'fh', text: 'Summae, tractatus y textos de laboratorio al azar hasta gastar los Puntos de Construcción que digas (como mucho, los que quedan por repartir).' }),
         h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => generaBiblioteca() }, 'Generar la biblioteca al azar…')])])]));
-    body.push(sec('Vis y objetos encantados', false, [nota('El vis en bruto, las fuentes de vis y los objetos encantados de la alianza.'), rep(['Vis', 'Objetos encantados']),
-      ...botones([['Vis en bruto…', () => nuevoVis('r'), 'Una reserva: peones de un Arte (1 punto por cada 5)'], ['Fuente de vis…', () => nuevoVis('f'), 'Peones de un Arte cada año (5 puntos por peón)'], ['Objeto encantado…', () => nuevoObjeto(), '2 puntos por cada 5 niveles de efectos']],
-        [['Vis en bruto…', () => asignaVis(), 'El vis que hay en la reserva de la saga'], ['Fuente de vis…', () => asignaFuente(), 'Las fuentes de vis de la hoja de Finanzas'], ['Objeto encantado…', () => asignaObjeto(), 'Los objetos mágicos de la armería']],
-        [['Vis en bruto…', () => azar('vis'), 'De un Arte al azar'], ['Fuente de vis…', () => azar('fuente'), 'De un Arte al azar'], ['Objeto encantado…', () => azar('objeto'), 'Con un efecto del catálogo de hechizos, hasta el nivel que permite el poder de la alianza']])]));
-    body.push(sec('Tesorería', false, [nota('El dinero, otras construcciones y los demás recursos (los laboratorios se definen en «Construcciones»).'), rep(['Dinero', 'Construcción', 'Otros'], true, null, r => /^(Especialistas|Personal)$/.test(String(r[0] || '').trim()) && !esDePj(r) || /^(lab|sinlab):/.test(String(r[3] || ''))),
-      ...botones([['Dinero…', () => nuevoLibre('Dinero'), 'Libras de plata (1 punto por cada 10)'], ['Construcción…', () => nuevoLibre('Construcción'), 'Una construcción con sus puntos (un edificio…)'], ['Otro…', () => nuevoLibre('Otros'), 'Cualquier otro recurso, con sus puntos']],
-        [['Dinero…', () => asignaDinero(), 'Lo que hay en la tesorería de la saga']],
-        [['Dinero…', () => azar('dinero'), 'Unas libras de plata al azar']])]));
+    // a row of vis says if it is a source (f…) or raw vis (r…): in its data, in its key or, in another covenant's, in its words
+    const esFuente = r => { const ref = String(r[3] || ''); return /^f/.test(String(r[4] || '')) || /^visf:/.test(ref) || (/^hoja:/.test(ref) && /^f/.test(ref.split(':')[2] || '')) || (!propia && /fuente/i.test(String(r[1] || ''))); };
+    body.push(sec('Vis y objetos encantados', false, [nota('El vis en bruto, las fuentes de vis y los objetos encantados de la alianza. Cada categoría tiene sus botones: «Crear» escribe uno nuevo, «Asignar» toma uno de la web y «Al azar» lo saca solo.'),
+      h('div', { class: 'cov-cats' }, [
+        cat('Vis en bruto', () => rep(['Vis'], false, esFuente), [['Crear', () => nuevoVis('r'), 'Una reserva: peones de un Arte (1 punto por cada 5)'], ['Asignar', () => asignaVis(), 'El vis que hay en la reserva de la saga'], ['Al azar', () => azar('vis'), 'De un Arte al azar']]),
+        cat('Fuentes de vis', () => rep(['Vis'], false, r => !esFuente(r)), [['Crear', () => nuevoVis('f'), 'Peones de un Arte cada año (5 puntos por peón)'], ['Asignar', () => asignaFuente(), 'Las fuentes de vis de la hoja de Finanzas'], ['Al azar', () => azar('fuente'), 'De un Arte al azar']]),
+        cat('Objetos encantados', () => rep(['Objetos encantados']), [['Crear', () => nuevoObjeto(), '2 puntos por cada 5 niveles de efectos'], ['Asignar', () => asignaObjeto(), 'Los objetos mágicos de la armería'],
+          ['Al azar', () => azar('objeto'), 'Con un efecto del catálogo de hechizos, hasta el nivel que permite el poder de la alianza']])])]));
+    // (the laboratories and the characters' rows have their own place, in «Construcciones» and «Personajes»)
+    const nada = r => /^(Especialistas|Personal)$/.test(String(r[0] || '').trim()) && !esDePj(r) || /^(lab|sinlab):/.test(String(r[3] || ''));
+    body.push(sec('Tesorería', false, [nota('El dinero, otras construcciones y los demás recursos (los laboratorios se definen en «Construcciones»). Cada categoría tiene sus botones.'),
+      h('div', { class: 'cov-cats' }, [
+        cat('Dinero', () => rep(['Dinero']), [['Crear', () => nuevoLibre('Dinero'), 'Libras de plata (1 punto por cada 10)'], ['Asignar', () => asignaDinero(), 'Lo que hay en la tesorería de la saga'], ['Al azar', () => azar('dinero'), 'Unas libras de plata al azar']]),
+        cat('Construcciones', () => rep(['Construcción'], false, nada), [['Crear', () => nuevoLibre('Construcción'), 'Una construcción con sus puntos (un edificio…)']]),
+        cat('Otros recursos', () => rep(['Otros'], true, nada), [['Crear', () => nuevoLibre('Otros'), 'Cualquier otro recurso, con sus puntos']])])]));
   }
   /* what each button adds. The saga's covenant: a row of its sheet (a book, a text or an item of the web is linked: «libros:id»…; the
      rest keeps its data: [category, name, points, key, data]); another covenant: a row of its resources with what it is and its points,
