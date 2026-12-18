@@ -6,7 +6,7 @@
    Especialistas y Personal), «Recursos» (Ventajas y Trabas), «Biblioteca» (summae, tractatus y textos de laboratorio), «Vis y objetos
    encantados», «Tesorería» (dinero, construcción y otros) y las notas del máster: el reparto de los Puntos de Construcción, por partes. Los editores grandes (Ventajas y Trabas, Puntos de construcción, cambio en juego,
    calendario) se abren encima, ya sobre la alianza que se edita (alianzactx.js). */
-import { ABBR, apaga, artOf, ARTS, ARTS_F, ARTS_T, h, norm } from '../base.js';
+import { ABBR, apaga, artOf, ARTS, ARTS_F, ARTS_T, h, norm, R } from '../base.js';
 import { S } from './state.js';
 import { canWrite, curSeason, newId, numv } from './rules.js';
 import { confirmButton, confirmar, dbWrite, falta, field as campo, inp, localDel, localPut, openModal, sel, stamp, toast } from './core.js';
@@ -14,6 +14,7 @@ import { detalleSituacion } from '../situacion.js';
 import { usaAjena } from './alianzactx.js';
 import { calcHab, gentePorMago, graficoHabitantes, personaDe } from './alianzahojas.js';
 import { PC_CATS, pcFila } from './pcedit.js';
+import { botonImg, campoImg, guardaImagen, imgFila, miniatura, miniFila, retratoDe } from './imagenes.js';
 import { panelViabilidad } from './alianzaviabilidad.js';
 import { bookCovs, covenantsOf, libroF, sagaCov, sagaTrib, TRIBUNALES, tribName } from './covenant.js';
 import { aplicaPregen, balance, cargar, cargarHb, cargarLibGen, coordsFld, datos, EJEMPLOS, ESTADOS_AL, fichaDe, fichaVacia, filas, guarda, hbAlianzas, hbAlianzasOn, libGen, nivelDe,
@@ -288,14 +289,16 @@ async function abrirCreador(opts) {
      by what they say: an area in km², hectares… or a name of terrain (valley, forest, pastures…) is a land; the rest, a possession */
   const sonTierra = new WeakSet(), sonPosesion = new WeakSet();
   const esTierra = r => sonTierra.has(r) || (!sonPosesion.has(r) && (/\b(km|hect[aá]reas?|ha|acres?|leguas?|fanegas?|jornales?)\b|km²/i.test(String(r[1] || '')) || /^(el |la |los |las )?(valles?|bosques?|pastos?|vega|tierras?|prados?|campos?|monte|sierra|r[ií]o|lago|dehesa|selva|huertas?|vi[nñ]edos?|marjal|ribera)\b/i.test(String(r[0] || '').trim())));
+  // (each row's picture, its 5th column: the id of the file; pressed, it changes; it is saved with «Guardar»)
   const pintaTierras = () => {
-    const caja = (box, cnt, L, vacio) => {
+    const caja = (box, cnt, L, vacio, tipo) => {
       cnt.textContent = String(L.length);
-      box.replaceChildren(...(L.length ? L.map(r => h('div', { class: 'fa-row' }, COLS_T.map(([l, ph, cl], j) => inp(r[j] == null ? '' : r[j], v => { r[j] = v; }, { placeholder: ph, 'aria-label': l, class: cl || null }))
-        .concat(h('button', { type: 'button', class: 'lnk', onclick: () => { f.tierras.splice(f.tierras.indexOf(r), 1); pintaTierras(); } }, 'Quitar')))) : [h('p', { class: 'fh', text: vacio })]));
+      box.replaceChildren(...(L.length ? L.map(r => h('div', { class: 'fa-row con-img' }, [botonImg(miniatura(r[4], tipo, 'img-s'), r[0] || (tipo === 'tierra' ? 'la tierra' : 'la posesión'), r[4] || null, tipo, img => { r[4] = img ? img.id : ''; pintaTierras(); })]
+        .concat(COLS_T.map(([l, ph, cl], j) => inp(r[j] == null ? '' : r[j], v => { r[j] = v; }, { placeholder: ph, 'aria-label': l, class: cl || null })),
+          h('button', { type: 'button', class: 'lnk', onclick: () => { f.tierras.splice(f.tierras.indexOf(r), 1); pintaTierras(); } }, 'Quitar')))) : [h('p', { class: 'fh', text: vacio })]));
     };
-    caja(tierrasBox, cntT, f.tierras.filter(esTierra), 'Ninguna todavía: añádelas con los botones de abajo.');
-    caja(posesBox, cntP, f.tierras.filter(r => !esTierra(r)), 'Ninguna todavía: añádelas con los botones de abajo.');
+    caja(tierrasBox, cntT, f.tierras.filter(esTierra), 'Ninguna todavía: añádelas con los botones de abajo.', 'tierra');
+    caja(posesBox, cntP, f.tierras.filter(r => !esTierra(r)), 'Ninguna todavía: añádelas con los botones de abajo.', 'posesion');
   };
   const T_TIERRAS = [['El valle de', ['Ordesa', 'Añisclo', 'Pineta', 'Tena', 'Hecho', 'Ansó', 'Benasque', 'Broto']], ['El bosque de', ['robles', 'hayas', 'abetos', 'la Peña', 'los lobos', 'San Juan']],
     ['Los pastos de', ['la sierra', 'Gabardito', 'la Collada', 'Aísa', 'Linza']], ['La vega del río', ['Aragón', 'Gállego', 'Cinca', 'Ara', 'Ésera', 'Isábena']], ['Las tierras de labor de', ['Jaca', 'Sasal', 'Fanlo', 'Bielsa', 'Laspuña']]];
@@ -303,16 +306,21 @@ async function abrirCreador(opts) {
     ['La casa de baños', '', '1'], ['El granero', '', ''], ['La muralla exterior', '400 pasos de perímetro', ''], ['Las bodegas excavadas en la roca', '', ''], ['El scriptorium', '', '2'], ['La granja', '', '8']];
   function nuevaTierra(posesion, alAzar) {
     const sale = () => (posesion ? (p => [p[0], p[1], p[2], ''])(pick(T_POSES)) : (t => [t[0] + ' ' + pick(t[1]), (rnd(5, 90) / 10).toLocaleString('es-ES') + ' km²', String(pick([0, 0, 10, 20, 35, 60, 90])), ''])(pick(T_TIERRAS)));
-    const r = alAzar ? sale() : ['', '', '', ''];
+    const r = alAzar ? sale() : ['', '', '', ''], im = {};
     const ins = COLS_T.map(([l, ph], j) => inp(r[j], v => { r[j] = v; }, { placeholder: ph, 'aria-label': l, maxlength: j === 3 ? '400' : '120', type: j === 2 ? 'number' : 'text', min: j === 2 ? '0' : null }));
     const otra = alAzar ? h('button', { type: 'button', class: 'btn ghost', onclick: () => { sale().forEach((v, j) => { r[j] = v; ins[j].value = v; }); } }, 'Otra al azar') : null;
     const ok = h('button', { type: 'button', class: 'btn' }, 'Añadir a la alianza');
     const close = openModal((alAzar ? 'Añadir al azar ' : 'Añadir ') + (posesion ? 'una posesión' : 'una tierra'), [h('p', { class: 'fh', text: (alAzar ? '«Otra al azar» la vuelve a sacar; puedes cambiar lo que quieras. ' : '') + (posesion ? 'Un edificio o una propiedad de la alianza.' : 'Un terreno de la alianza: valle, bosque, pastos, tierras de labor…') + ' Se guarda con «Guardar».' }),
-      field(posesion ? 'Posesión' : 'Tierra', ins[0], null, 'req'), h('div', { class: 'fld-row' }, [field(posesion ? 'Dimensiones o pisos' : 'Área', ins[1]), field('Habitantes', ins[2])]), field('Notas', ins[3])],
+      field(posesion ? 'Posesión' : 'Tierra', ins[0], null, 'req'), h('div', { class: 'fld-row' }, [field(posesion ? 'Dimensiones o pisos' : 'Área', ins[1]), field('Habitantes', ins[2])]), field('Notas', ins[3]), campoImg(im, posesion ? 'posesion' : 'tierra', 'Imagen')],
       [ok].concat(otra ? [otra] : [], [h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]));
-    ok.addEventListener('click', () => {
+    ok.addEventListener('click', async () => {
       if (!String(r[0] || '').trim()) { falta(ins[0], posesion ? 'Escribe qué posesión es.' : 'Escribe el nombre de la tierra.'); return; }
+      ok.disabled = true;
+      const subida = await guardaImagen(im);
+      ok.disabled = false;
+      if (!subida) return;
       const fila = r.map(v => String(v == null ? '' : v).trim());
+      if (im.img && im.img.id) fila[4] = im.img.id;
       (posesion ? sonPosesion : sonTierra).add(fila); f.tierras.push(fila);
       pintaTierras(); close();
       toast((posesion ? 'Posesión' : 'Tierra') + ' añadida: ' + r[0]);
@@ -324,7 +332,7 @@ async function abrirCreador(opts) {
   const pintaLabs = () => {
     const L = filasPc(), rs = L.filter(r => /^(lab|sinlab):/.test(String(r[3] || '')));
     cntL.textContent = String(rs.length);
-    labBox.replaceChildren(...(rs.length ? rs.map(r => h('div', { class: 'rp-row sc' }, [h('span', { class: 'rp-lig', text: String(r[1] || '') }),
+    labBox.replaceChildren(...(rs.length ? rs.map(r => h('div', { class: 'rp-row sc con-img' }, [fotoFila(r, String(r[1] || '')), h('span', { class: 'rp-lig', text: String(r[1] || '') }),
       h('span', { class: 'rp-ptx', text: plural(numv(r[2]), 'punto', 'puntos') }),
       h('button', { type: 'button', class: 'lnk', onclick: () => { L.splice(L.indexOf(r), 1); if (!propia) recTocado = true; viab.pinta(); pintaReparto(); } }, 'Quitar')]))
       : [h('p', { class: 'fh', text: 'Ninguno todavía: añádelos con los botones de abajo.' })]));
@@ -372,7 +380,7 @@ async function abrirCreador(opts) {
       const enGrupo = p => (k === 'turba' ? ES_GROG.has(p.g) : k === 'consejo' ? p.g === 'consejo' || p.g === 'aprendices' : p.g === k);
       const gente = P.concat(k === 'consejo' ? viejos : []).filter(p => p && enGrupo(p) && String(p.n || '').trim() && (k !== 'animales' || esMagico(p)));
       return h('div', { class: 'cov-pj' }, [h('h3', null, [t, h('span', { class: 'cov-pj-n', text: String(gente.length) })]),
-        gente.length ? h('ul', { class: 'cov-pj-l' }, gente.map(p => h('li', null, [h('span', null, [p.pj && S.pj[p.pj] ? h('a', { href: '#pj--' + p.pj, text: p.n }) : document.createTextNode(p.n),
+        gente.length ? h('ul', { class: 'cov-pj-l' }, gente.map(p => h('li', null, [h('span', { class: 'cov-pj-nom' }, [retratoDe(p, 'img-xs'), p.pj && S.pj[p.pj] ? h('a', { href: '#pj--' + p.pj, text: p.n }) : document.createTextNode(p.n),
           p.ocu && !/^(Magus|Compañero|Grog|Animal mágico)$/.test(p.ocu) ? h('span', { class: 'fh', text: ' · ' + String(p.ocu).replace(/^Magus de /, '') }) : null]),
           k === 'turba' || k === 'companeros' ? sel(k === 'turba' ? ROL_GROG : ROL_COMP, k === 'turba' ? (p.g === 'artesanos' ? 'especialistas' : p.g) : p.rol || '', v => cambiaRol(p, v), { class: 'cov-rol', 'aria-label': 'Rol de ' + p.n, title: 'Su papel en la alianza: cuenta para los grogs, sirvientes y transportistas que hacen falta' }) : null,
           esEsp(p) && !p.viejo ? inp((filaPj(p) || [])[2] || '', v => ponPcPj(p, v), { type: 'number', min: '0', inputmode: 'numeric', class: 'cov-pc', placeholder: 'PC', 'aria-label': 'Puntos de Construcción de ' + p.n, title: 'Lo que cuesta como especialista: su Habilidad de especialista (un profesor, Comunicación + Enseñanza + esa Habilidad); vacío, nada. Se guarda con «Guardar».' }) : null,
@@ -546,6 +554,31 @@ async function abrirCreador(opts) {
     REPS.forEach(pintaUno);
     pintaLabs();
   }
+  /* the pictures of the rows: a book, a text, an item or a laboratory of the web keeps it in its document (saved at once); another
+     covenant's new book or text, in its resources; the rest that has a key, in the sheet (f.imgs, saved with «Guardar»). A character's
+     portrait is changed in its sheet, and a row written by hand has the picture of its kind */
+  const ctxImg = () => ({ imgs: f.imgs || {}, rec: { libros: ((recActual() || {}).libros || []).concat(recNuevos.libros), textos: ((recActual() || {}).textos || []).concat(recNuevos.textos) } });
+  async function imgDoc(col, did, img) {
+    const key = { libros: 'li', textos: 'tx', armeria: 'arm', laboratorios: 'lab' }[col], o = S[key] && S[key][did];
+    if (!o) { toast('Ya no está en la web.'); return false; }
+    if (!await dbWrite(() => S.db.doc(col + '/' + did).update(stamp({ img: img || null })), 'Imagen guardada')) return false;
+    localPut(key, did, Object.assign({}, o, { img: img || null }));
+    return true;
+  }
+  function fotoFila(r, titulo) {
+    const ctx = ctxImg(), ref = String(r[3] || ''), x = imgFila(r, ctx), nodo = miniFila(r, ctx, 'img-s');
+    if (x.pj || !ref || /^(sinlab|hab):/.test(ref)) return nodo;
+    const pre = ref.slice(0, ref.indexOf(':')), did = ref.slice(ref.indexOf(':') + 1);
+    const col = { libros: 'libros', textos: 'textos', armeria: 'armeria', lab: 'laboratorios' }[pre];
+    const it = col ? null : ctx.rec.libros.concat(ctx.rec.textos).find(y => y.k === ref);
+    return botonImg(nodo, titulo || 'la fila', x.img || null, x.tipo, async img => {
+      if (col) { if (!await imgDoc(col, did, img)) return false; }
+      else if (it) { if (img) it.img = img; else delete it.img; recTocado = true; }
+      else { f.imgs = Object.assign({}, f.imgs); if (img) f.imgs[ref] = img.id; else delete f.imgs[ref]; if (!propia) recTocado = true; }
+      pintaReparto(); pintaLabs();
+      return true;
+    });
+  }
   function pintaUno(o) {
     const L = filasPc();
     const toca = () => { if (!propia) recTocado = true; viab.pinta(); };
@@ -560,8 +593,8 @@ async function abrirCreador(opts) {
         pts = x.coste != null ? 'no cuesta puntos' : plural(x.pts, 'punto', 'puntos');
       } else { fijo = !!String(r[3] || ''); texto = String(r[1] || ''); pts = plural(numv(r[2]), 'punto', 'puntos'); }
       const quitar = h('button', { type: 'button', class: 'lnk', onclick: () => { L.splice(L.indexOf(r), 1); toca(); pintaUno(o); } }, 'Quitar');
-      return h('div', { class: 'rp-row sc' }, fijo ? [h('span', { class: 'rp-lig', text: texto }), h('span', { class: 'rp-ptx', text: pts }), quitar]
-        : [inp(r[1], v => { r[1] = v; toca(); }, { 'aria-label': 'Qué es', placeholder: 'Qué es' }),
+      return h('div', { class: 'rp-row sc con-img' }, fijo ? [fotoFila(r, texto), h('span', { class: 'rp-lig', text: texto }), h('span', { class: 'rp-ptx', text: pts }), quitar]
+        : [fotoFila(r, texto), inp(r[1], v => { r[1] = v; toca(); }, { 'aria-label': 'Qué es', placeholder: 'Qué es' }),
           inp(r[2], v => { r[2] = v; toca(); }, { type: 'number', min: '0', inputmode: 'numeric', 'aria-label': 'Puntos', placeholder: 'Puntos', class: 'rp-pts' }), quitar]);
     });
     if (o.cnt) o.cnt.textContent = String(filas.length);
@@ -663,7 +696,29 @@ async function abrirCreador(opts) {
     }
     // (the laboratories and the characters' rows have their own place, in «Construcciones» and «Personajes»)
     const nada = r => /^(Especialistas|Personal)$/.test(String(r[0] || '').trim()) && !esDePj(r) || /^(lab|sinlab):/.test(String(r[3] || ''));
-    body.push(sec('Tesorería', false, [nota('Las fuentes de ingresos, el dinero y los demás recursos (los laboratorios se definen en «Construcciones»). Cada categoría tiene sus botones.'),
+    // the money of the covenant in a chart: what comes in and goes out a year, what is left over and what there is saved (the treasury of
+    // its sheet), and how the reserve goes if everything stays as it is; it is drawn again when the viability panel is
+    const grafBox = h('div', { class: 'cov-graf', 'aria-live': 'polite' });
+    const pintaGraf = () => {
+      usaAjena(id);
+      let g, c, saldo;
+      try { g = fichaDe(); c = calcFin(g, calcHab(g), g.vt); saldo = (movimientos(g).slice(-1)[0] || { saldo: 0 }).saldo; } catch (e) { grafBox.replaceChildren(); return; }
+      const r0 = x => Math.round(numv(x) * 100) / 100, lib = x => plural(Math.round(x), 'libra', 'libras');
+      const ing = r0(c.ingresos), gas = r0(c.total), bal = r0(c.balance), res = r0(saldo), [ca] = curSeason();
+      const aguanta = bal < 0 && res > 0 ? Math.floor(res / -bal) : null;
+      const kids = [h('p', { class: 'fh', text: !ing && !gas ? 'Sin ingresos ni gastos todavía: añade fuentes de ingresos y habitantes.' : 'Ingresa ' + lib(ing) + ' al año y gasta ' + lib(gas) + ': ' + (bal >= 0 ? 'le sobran ' + lib(bal) : 'le faltan ' + lib(-bal)) + ' cada año. En la tesorería hay ' + lib(res) + '.'
+        + (bal < 0 ? (res > 0 ? ' Con esa reserva aguanta ' + (aguanta ? plural(aguanta, 'año', 'años') : 'menos de un año') + '.' : ' Sin reserva, no se sostiene.') : '') })];
+      if (ing || gas) {
+        kids.push(R.chart({ kind: 'bars', x: ['Ingresos al año', 'Gastos al año', 'Balance al año', 'Reserva (tesorería)'], series: [{ n: 'Libras', v: [ing, gas, bal, res] }], y: 'Libras', cap: 'El dinero de la alianza: lo que entra, lo que sale, lo que sobra y lo guardado' }));
+        const anios = [0, 1, 2, 3, 4, 5];
+        kids.push(R.chart({ kind: 'line', x: anios.map(i => String(ca + i)), series: [{ n: 'Reserva si todo sigue igual', v: anios.map(i => Math.round(res + bal * i)) }], y: 'Libras', cap: 'La reserva de dinero en los próximos cinco años, si ingresos y gastos no cambian', zero: true }));
+      }
+      grafBox.replaceChildren(...kids);
+    };
+    const pintaV0 = viab.pinta;
+    viab.pinta = (...a) => { const r = pintaV0.apply(viab, a); pintaGraf(); return r; };
+    pintaGraf();
+    body.push(sec('Tesorería', false, [nota('Las fuentes de ingresos, el dinero y los demás recursos (los laboratorios se definen en «Construcciones»). Cada categoría tiene sus botones.'), grafBox,
       h('div', { class: 'cov-cats' }, [
         tarjeta('Fuentes de ingresos', cntF, 'Lo que ingresa la alianza cada año, de su hoja de Finanzas. Se guardan al momento.', fuentesBox, [['Crear', () => nuevaFuente(), 'Una nueva, con su categoría y sus libras al año'], ['Asignar', () => asignaFuenteIng(), 'Las fuentes de ingresos del libro'], ['Al azar', () => azarFuente(), 'Una del libro con una categoría al azar']]),
         cat('Dinero', () => rep(['Dinero']), [['Crear', () => nuevoLibre('Dinero'), 'Libras de plata (1 punto por cada 10)'], ['Asignar', () => asignaDinero(), 'Lo que hay en la tesorería de la saga'], ['Al azar', () => azar('dinero'), 'Unas libras de plata al azar']]),
@@ -714,8 +769,11 @@ async function abrirCreador(opts) {
   const nomLib = { Summa: ['una summa', 'summae'], Tractatus: ['un tractatus', 'tractatus'] };
   const COL_REF = /^(libros|textos|armeria):/;
   // o: { ref, dato, nombre, pts, texto } (texto and pts: another covenant's row when it is not worked out from dato)
+  // (o.img: { id } of a picture chosen for it; a row that is not a document keeps it in the sheet, by its key: one is given to it if it has none)
   function ponFila(cat, o) {
     if (!o.ref && o.dato && (cat === 'Vis' || cat === 'Dinero')) o.ref = refHoja(cat, o);
+    if (o.img && o.img.id && !o.ref) o.ref = (propia ? 'fila:' : 'fija:') + nuevaClave();
+    if (o.img && o.img.id && !COL_REF.test(o.ref)) f.imgs = Object.assign({}, f.imgs, { [o.ref]: o.img.id });
     if (propia) f.pc.push([cat, o.nombre || '', (o.ref && COL_REF.test(o.ref)) || o.dato ? '' : String(o.pts == null ? '' : o.pts), o.ref || '', o.dato || '']);
     else {
       const x = o.texto != null ? { texto: o.texto, pts: o.pts } : pcFila([cat, '', String(o.pts == null ? '' : o.pts), '', o.dato || '']);
@@ -736,6 +794,7 @@ async function abrirCreador(opts) {
     if (propia) { ponFila('Textos de laboratorio', { ref: 'textos:' + de }); return; }
     const k = nuevaClave(), o = { k: k, n: t.n, tec: artOf(t.tec), forma: artOf(t.forma), nivel: numv(t.nivel), alc: t.alc || '', dur: t.dur || '', obj: t.obj || '' };
     if (de) o.de = de;
+    if (t.img && t.img.id) o.img = { id: t.img.id };
     recNuevos.textos.push(o);
     ponFila('Textos de laboratorio', { ref: k, texto: o.n + ' (' + tefo(o) + ' ' + o.nivel + ')', pts: Math.ceil(o.nivel / 5) });
   };
@@ -743,21 +802,25 @@ async function abrirCreador(opts) {
   async function filaObjeto(ob, de) {
     if (propia && !de) {
       const doc = { n: ob.n, tipo: 'Objeto mágico', cant: 1, donde: 'En la armería', nota: ob.nota || '', nivel: numv(ob.nivel) };
+      if (ob.img && ob.img.id) doc.img = { id: ob.img.id };
       const ref = S.db.collection('armeria').doc();
       if (!await dbWrite(() => ref.set(stamp(doc, true)), 'Objeto guardado en la armería')) return false;
       localPut('arm', ref.id, doc);
       de = ref.id;
     }
     if (propia) ponFila('Objetos encantados', { ref: 'armeria:' + de, dato: String(numv(ob.nivel)) });
-    else ponFila('Objetos encantados', { ref: de ? 'armeria:' + de : '', texto: ob.n + ' (efectos de nivel ' + numv(ob.nivel) + ')', pts: ptsObj(ob.nivel) });
+    else ponFila('Objetos encantados', { ref: de ? 'armeria:' + de : '', texto: ob.n + ' (efectos de nivel ' + numv(ob.nivel) + ')', pts: ptsObj(ob.nivel), img: ob.img });
     return true;
   }
   const dondeVa = propia ? 'Cuenta en el reparto de la alianza (un libro, un texto o un objeto nuevo se guarda en la biblioteca o la armería de la saga).' : 'Va a los recursos de ' + (d.n || 'la alianza') + ' y cuenta en su reparto; se guarda con «Guardar».';
   // a small window of a form: its fields, and the function that checks them and adds (returns true when done)
-  function ventana(titulo, nodos, anadir) {
+  /* (tipo: the kind of its picture, to choose one; anadir gets sube(), which uploads it once the form is right: { id }, null with none,
+     or false when it could not) */
+  function ventana(titulo, nodos, anadir, tipo) {
+    const im = {}, sube = async () => ((await guardaImagen(im)) ? (im.img && im.img.id ? { id: im.img.id } : null) : false);
     const ok = h('button', { type: 'button', class: 'btn' }, 'Añadir a la alianza');
-    const close = openModal(titulo, [h('p', { class: 'fh', text: dondeVa })].concat(nodos), [ok, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
-    ok.addEventListener('click', async () => { ok.disabled = true; const hecho = await anadir(); ok.disabled = false; if (hecho) close(); });
+    const close = openModal(titulo, [h('p', { class: 'fh', text: dondeVa })].concat(nodos, tipo ? [campoImg(im, tipo, 'Imagen')] : []), [ok, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
+    ok.addEventListener('click', async () => { ok.disabled = true; const hecho = await anadir(sube); ok.disabled = false; if (hecho) close(); });
     return close;
   }
   async function nuevoLibro(tipo) {
@@ -766,14 +829,17 @@ async function abrirCreador(opts) {
     b.tipo = tipo;
     const info = h('p', { class: 'fh lib-pts', 'aria-live': 'polite' });
     const upd = () => { const p = L.libroProblemas(b); info.textContent = L.libroPts(b) + ' Puntos de Construcción' + (p.length ? ' · ' + p[0] : ''); info.classList.toggle('bad', !!p.length); };
-    ventana('Añadir ' + nomLib[tipo][0], L.libroCampos(b, upd).concat([info]), async () => {
-      const out = L.libroDoc(b);
+    ventana('Añadir ' + nomLib[tipo][0], L.libroCampos(b, upd).concat([info]), async sube => {
+      let out = L.libroDoc(b);
       if (out.error) { falta(info, out.error); return false; }
+      const img = await sube();
+      if (img === false) return false;
+      if (img) { b.img = img; out = L.libroDoc(b); }
       if (!propia) { filaLibro(L, out, ''); return true; }
       const lid = await L.crearLibro(b);
       if (lid) filaLibro(L, out, lid);
       return !!lid;
-    });
+    }, tipo === 'Summa' ? 'summa' : 'tractatus');
     upd();
   }
   function nuevoTexto() {
@@ -781,14 +847,16 @@ async function abrirCreador(opts) {
     const upd = () => { info.textContent = Math.ceil(Math.max(0, numv(t.nivel)) / 5) + ' Puntos de Construcción (1 por cada 5 niveles)'; };
     const nIn = inp('', v => { t.n = v; }, { placeholder: 'Nombre del hechizo', maxlength: '120' }), tecS = sel([['', '—']].concat(ARTS_T), '', v => { t.tec = v; }), forS = sel([['', '—']].concat(ARTS_F), '', v => { t.forma = v; });
     const nivI = inp('', v => { t.nivel = v; upd(); }, { type: 'number', min: '1', inputmode: 'numeric' });
-    ventana('Añadir un texto de laboratorio', [field('Efecto', nIn, null, 'req'), h('div', { class: 'fld-row tri' }, [field('Técnica', tecS, null, 'req'), field('Forma', forS, null, 'req'), field('Nivel', nivI, null, 'req')]), info], async () => {
+    ventana('Añadir un texto de laboratorio', [field('Efecto', nIn, null, 'req'), h('div', { class: 'fld-row tri' }, [field('Técnica', tecS, null, 'req'), field('Forma', forS, null, 'req'), field('Nivel', nivI, null, 'req')]), info], async sube => {
       const n = String(t.n || '').trim(), nivel = parseInt(t.nivel, 10);
       if (!n) { falta(nIn, 'Escribe el efecto (el nombre del hechizo).'); return false; }
       if (!artOf(t.tec)) { falta(tecS, 'Elige la Técnica.'); return false; }
       if (!artOf(t.forma)) { falta(forS, 'Elige la Forma.'); return false; }
       if (!(nivel > 0)) { falta(nivI, 'Indica el nivel del hechizo.'); return false; }
-      return guardaTexto({ n: n, tec: artOf(t.tec), forma: artOf(t.forma), nivel: nivel });
-    });
+      const img = await sube();
+      if (img === false) return false;
+      return guardaTexto(Object.assign({ n: n, tec: artOf(t.tec), forma: artOf(t.forma), nivel: nivel }, img ? { img: img } : {}));
+    }, 'texto');
     upd();
   }
   async function guardaTexto(out) {
@@ -807,24 +875,28 @@ async function abrirCreador(opts) {
     const nIn = inp('', x => { v.n = x; }, { placeholder: 'El roble del claro, la fuente helada…', maxlength: '80' });
     const aS = sel([['', '—']].concat(ARTS), '', x => { v.arte = x; }), pIn = inp('', x => { v.peones = x; upd(); }, { type: 'number', min: '1', inputmode: 'numeric' });
     ventana(tipo === 'f' ? 'Añadir una fuente de vis' : 'Añadir vis en bruto', [tipo === 'f' ? field('Nombre', nIn, 'Dónde está o de dónde sale.') : null,
-      h('div', { class: 'fld-row' }, [field('Arte', aS, null, 'req'), field(tipo === 'f' ? 'Peones al año' : 'Peones', pIn, null, 'req')]), info].filter(Boolean), () => {
+      h('div', { class: 'fld-row' }, [field('Arte', aS, null, 'req'), field(tipo === 'f' ? 'Peones al año' : 'Peones', pIn, null, 'req')]), info].filter(Boolean), async sube => {
       const p = Math.round(numv(v.peones));
       if (!artOf(v.arte)) { falta(aS, 'Elige el Arte del vis.'); return false; }
       if (!(p > 0)) { falta(pIn, 'Indica cuántos peones.'); return false; }
-      ponFila('Vis', { nombre: [String(v.n || '').trim(), artOf(v.arte)].filter(Boolean).join(', '), dato: tipo + p, arte: artOf(v.arte), n: String(v.n || '').trim() });
+      const img = await sube();
+      if (img === false) return false;
+      ponFila('Vis', { nombre: [String(v.n || '').trim(), artOf(v.arte)].filter(Boolean).join(', '), dato: tipo + p, arte: artOf(v.arte), n: String(v.n || '').trim(), img: img });
       return true;
-    });
+    }, tipo === 'f' ? 'fuente' : 'vis');
     upd();
   }
   function nuevoObjeto() {
     const o = { n: '', nivel: '', nota: '' }, info = h('p', { class: 'fh lib-pts', 'aria-live': 'polite' });
     const upd = () => { info.textContent = ptsObj(o.nivel) + ' Puntos de Construcción (2 por cada 5 niveles de efectos)'; };
     const oIn = inp('', x => { o.n = x; }, { placeholder: 'Anillo de…, bastón de…', maxlength: '120' }), nIn = inp('', x => { o.nivel = x; upd(); }, { type: 'number', min: '1', inputmode: 'numeric' });
-    ventana('Añadir un objeto encantado', [field('Objeto', oIn, null, 'req'), field('Nivel de los efectos', nIn, null, 'req'), field('Nota', inp('', x => { o.nota = x; }, { placeholder: 'Qué hace' })), info], () => {
+    ventana('Añadir un objeto encantado', [field('Objeto', oIn, null, 'req'), field('Nivel de los efectos', nIn, null, 'req'), field('Nota', inp('', x => { o.nota = x; }, { placeholder: 'Qué hace' })), info], async sube => {
       if (!String(o.n || '').trim()) { falta(oIn, 'Escribe qué objeto es.'); return false; }
       if (!(numv(o.nivel) > 0)) { falta(nIn, 'Indica el nivel de los efectos.'); return false; }
-      return filaObjeto({ n: String(o.n).trim(), nivel: Math.round(numv(o.nivel)), nota: String(o.nota || '').trim() }, '');
-    });
+      const img = await sube();
+      if (img === false) return false;
+      return filaObjeto({ n: String(o.n).trim(), nivel: Math.round(numv(o.nivel)), nota: String(o.nota || '').trim(), img: img }, '');
+    }, 'objeto');
     upd();
   }
   // money (its pounds: 1 point for each 10), a building or anything else (its points written by hand)
@@ -833,12 +905,14 @@ async function abrirCreador(opts) {
     const nIn = inp('', x => { o.n = x; }, { placeholder: dinero ? 'Opcional: el cofre del tesorero…' : cat === 'Construcción' ? 'Un laboratorio más, una torre…' : 'Qué es', maxlength: '120' });
     const pIn = inp('', x => { o.pts = x; }, { type: 'number', min: '1', inputmode: 'numeric' });
     ventana('Añadir ' + (dinero ? 'dinero' : cat === 'Construcción' ? 'una construcción' : 'otro recurso'), [field(dinero ? 'Concepto' : 'Qué es', nIn, null, dinero ? '' : 'req'),
-      field(dinero ? 'Libras de plata' : 'Puntos de Construcción', pIn, dinero ? '1 punto por cada 10 libras.' : cat === 'Construcción' ? 'Cada laboratorio más, 50; uno no estándar, 50 + Tamaño × 20 (Virtud Mayor +20, Menor +10; Defecto Mayor −20, Menor −10; nunca menos de 0).' : null, 'req')], () => {
+      field(dinero ? 'Libras de plata' : 'Puntos de Construcción', pIn, dinero ? '1 punto por cada 10 libras.' : cat === 'Construcción' ? 'Cada laboratorio más, 50; uno no estándar, 50 + Tamaño × 20 (Virtud Mayor +20, Menor +10; Defecto Mayor −20, Menor −10; nunca menos de 0).' : null, 'req')], async sube => {
       if (!dinero && !String(o.n || '').trim()) { falta(nIn, 'Escribe qué es.'); return false; }
       if (!(numv(o.pts) > 0)) { falta(pIn, dinero ? 'Indica las libras.' : 'Indica los puntos.'); return false; }
-      ponFila(cat, dinero ? { nombre: String(o.n || '').trim(), dato: String(Math.round(numv(o.pts))) } : { nombre: String(o.n).trim(), texto: propia ? null : String(o.n).trim(), pts: Math.round(numv(o.pts)) });
+      const img = await sube();
+      if (img === false) return false;
+      ponFila(cat, dinero ? { nombre: String(o.n || '').trim(), dato: String(Math.round(numv(o.pts))), img: img } : { nombre: String(o.n).trim(), texto: propia ? null : String(o.n).trim(), pts: Math.round(numv(o.pts)), img: img });
       return true;
-    });
+    }, dinero ? 'dinero' : cat === 'Construcción' ? 'posesion' : 'otros');
   }
   // the ones of the web that are not in the covenant yet, to mark: [[key, title, detail]]
   function eligeVarios(titulo, intro, cand, vacio, hecho) {
@@ -1052,13 +1126,14 @@ async function abrirCreador(opts) {
         return !!lid;
       }
       if (que === 'texto') return guardaTexto(x);
-      if (que === 'vis' || que === 'fuente') { ponFila('Vis', { nombre: [x.n, x.arte].filter(Boolean).join(', '), dato: (que === 'fuente' ? 'f' : 'r') + x.peones, arte: x.arte, n: x.n || '' }); return true; }
+      if (que === 'vis' || que === 'fuente') { ponFila('Vis', { nombre: [x.n, x.arte].filter(Boolean).join(', '), dato: (que === 'fuente' ? 'f' : 'r') + x.peones, arte: x.arte, n: x.n || '', img: x.img }); return true; }
       if (que === 'objeto') return filaObjeto(x, '');
-      if (que === 'dinero') { ponFila('Dinero', { dato: String(x.libras) }); return true; }
+      if (que === 'dinero') { ponFila('Dinero', { dato: String(x.libras), img: x.img }); return true; }
       if (que === 'lab') {
         const m = await import('./laboratory.js'), D = m.labData();
         if (!D) { toast('Cargando las reglas del laboratorio… vuelve a pulsar en un momento.'); return false; }
         const doc = { n: x.n, tam: x.tam, perf: 0, vd: [], obj: [], ajuste: {}, espAjuste: {}, descartes: [], rasgos: '', foco: '', desc: '', dueno: '' }, c = m.labCalc(doc, D);
+        if (x.img) doc.img = x.img;
         doc.calc = { car: c.car, esp: c.esp, puntos: c.puntos };
         const lid = await m.guardarLab(null, doc, '', 'Laboratorio creado');
         if (!lid) return false;
@@ -1066,17 +1141,20 @@ async function abrirCreador(opts) {
         ponFila('Construcción', { ref: 'lab:' + lid, nombre: nom, texto: propia ? null : nom, pts: ptsLab(S.lab[lid] || doc, D) });
         return true;
       }
-      ponFila('Construcción', { nombre: x.n, texto: propia ? null : x.n, pts: x.pts });
+      ponFila('Construcción', { nombre: x.n, texto: propia ? null : x.n, pts: x.pts, img: x.img });
       return true;
     };
+    const im = {}, tipoImg = { summa: 'summa', tractatus: 'tractatus', texto: 'texto', vis: 'vis', fuente: 'fuente', objeto: 'objeto', dinero: 'dinero', lab: 'laboratorio' }[que] || 'otros';
     let x = gen();
     const caja = h('p', { class: 'gen-vista', 'aria-live': 'polite', text: vista(x) });
     const otro = h('button', { type: 'button', class: 'btn ghost', onclick: () => { x = gen(); caja.textContent = vista(x); } }, 'Otro al azar');
     const ok = h('button', { type: 'button', class: 'btn' }, 'Añadir a la alianza');
-    const close = openModal('Añadir ' + TIT[que] + ' al azar', [h('p', { class: 'fh', text: '«Otro al azar» lo vuelve a sacar. ' + dondeVa }), caja], [ok, otro, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
+    const close = openModal('Añadir ' + TIT[que] + ' al azar', [h('p', { class: 'fh', text: '«Otro al azar» lo vuelve a sacar. ' + dondeVa }), caja, campoImg(im, tipoImg, 'Imagen')], [ok, otro, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
     ok.addEventListener('click', async () => {
       if (!x) { falta(otro, 'No ha salido nada: pulsa «Otro al azar».'); return; }
       ok.disabled = true;
+      if (!await guardaImagen(im)) { ok.disabled = false; return; }
+      if (im.img && im.img.id) x.img = { id: im.img.id }; else delete x.img;
       const hecho = await anade(x);
       ok.disabled = false;
       if (hecho) { close(); toast('Añadido a ' + (d.n || 'la alianza')); }
@@ -1184,7 +1262,7 @@ async function abrirCreador(opts) {
   const copiaForm = (g, soloLlenos) => {
     const p = (k, v) => { if (!soloLlenos || String(v == null ? '' : v).trim() !== '') g[k] = v; };
     ['lugar', 'coords', 'mapa', 'aegis', 'fundada', 'estacion', 'notas'].concat(propia ? [] : ['presupuesto']).forEach(k => p(k, f[k]));
-    g.reputaciones = f.reputaciones; g.tierras = f.tierras;
+    g.reputaciones = f.reputaciones; g.tierras = f.tierras; g.imgs = f.imgs || {};
     if (!propia || !soloLlenos) g.poder = f.poder || g.poder;
     if (propia && !PAQUETES[tpl.nivel]) g.pc = f.pc;   // the reparto of the tab «Recursos» (resources chosen now put theirs)
     return g;
