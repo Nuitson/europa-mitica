@@ -603,13 +603,72 @@ async function abrirCreador(opts) {
         cat('Fuentes de vis', () => rep(['Vis'], false, r => !esFuente(r)), [['Crear', () => nuevoVis('f'), 'Peones de un Arte cada año (5 puntos por peón)'], ['Asignar', () => asignaFuente(), 'Las fuentes de vis de la hoja de Finanzas'], ['Al azar', () => azar('fuente'), 'De un Arte al azar']]),
         cat('Objetos encantados', () => rep(['Objetos encantados']), [['Crear', () => nuevoObjeto(), '2 puntos por cada 5 niveles de efectos'], ['Asignar', () => asignaObjeto(), 'Los objetos mágicos de la armería'],
           ['Al azar', () => azar('objeto'), 'Con un efecto del catálogo de hechizos, hasta el nivel que permite el poder de la alianza']])])]));
+    /* the sources of income are in the sheet of Finanzas (fin.fuentes: name, category, pounds a year, what it is); they are shown from there and
+       saved at once, like the characters. Their pounds are what the viability panel counts as income */
+    const CAT_ING = [['Exigua', 40], ['Normal', 100], ['Abundante', 250], ['Legendaria', 1000]];
+    const fuentesBox = h('div', { class: 'cov-tierras', 'aria-live': 'polite' }), cntF = h('span', { class: 'cov-pj-n' });
+    const pintaFuentes = () => {
+      usaAjena(id);
+      const L = (fichaDe().fin || {}).fuentes || [], total = L.reduce((t, x) => t + (numv(x.libras) || 0), 0);
+      cntF.textContent = String(L.length);
+      fuentesBox.replaceChildren(...(L.length ? L.map(x => h('div', { class: 'rp-row sc' }, [h('span', { class: 'rp-lig', text: [x.n, x.tipo].filter(Boolean).join(' · ') + (x.det ? ' (' + x.det + ')' : '') }),
+        h('span', { class: 'rp-ptx', text: plural(numv(x.libras) || 0, 'libra', 'libras') + ' al año' }),
+        h('button', { type: 'button', class: 'lnk', onclick: () => quitaFuente(x) }, 'Quitar')])).concat(h('p', { class: 'fh', text: 'Ingresan ' + plural(total, 'libra', 'libras') + ' al año.' }))
+        : [h('p', { class: 'fh', text: 'Ninguna todavía: añádelas con los botones de abajo.' })]));
+    };
+    async function guardaFuentes(cambia, msg) {
+      usaAjena(id);
+      const g = fichaDe();
+      cambia(g.fin.fuentes);
+      if (await guarda(g, null, msg)) { pintaFuentes(); viab.pinta(); return true; }
+      return false;
+    }
+    async function quitaFuente(x) {
+      if (!(await confirmar('¿Quitar «' + x.n + '»?', 'Deja de ingresar ' + plural(numv(x.libras) || 0, 'libra', 'libras') + ' al año. Se guarda en su hoja de Finanzas.', []))) return;
+      guardaFuentes(L => { const i = L.findIndex(y => y.n === x.n && y.tipo === x.tipo && String(y.libras) === String(x.libras)); if (i >= 0) L.splice(i, 1); }, x.n + ' ya no es una fuente de ingresos');
+    }
+    const libras = c => (CAT_ING.find(y => y[0] === c) || [0, 100])[1];
+    function nuevaFuente() {
+      const o = { n: '', tipo: 'Normal', libras: '100', det: '' };
+      const nIn = inp('', v => { o.n = v; }, { placeholder: 'Agricultura, peaje del puente…', maxlength: '120' }), lIn = inp('100', v => { o.libras = v; }, { type: 'number', min: '0', inputmode: 'numeric' }),
+        cS = sel(CAT_ING.map(([c, n]) => [c, c + ' (' + n + ' libras)']), 'Normal', v => { o.tipo = v; o.libras = String(libras(v)); lIn.value = o.libras; }), dIn = inp('', v => { o.det = v; }, { placeholder: 'Opcional', maxlength: '200' });
+      const ok = h('button', { type: 'button', class: 'btn' }, 'Añadir a la alianza');
+      const close = openModal('Añadir una fuente de ingresos', [h('p', { class: 'fh', text: 'Va a la hoja de Finanzas de ' + (d.n || 'la alianza') + ' y cuenta en sus ingresos anuales.' }), field('Fuente', nIn, null, 'req'),
+        h('div', { class: 'fld-row' }, [field('Categoría', cS, 'Exigua 40, Normal 100, Abundante 250, Legendaria 1000 libras al año'), field('Libras al año', lIn)]), field('Detalle', dIn)],
+        [ok, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
+      ok.addEventListener('click', async () => {
+        if (!String(o.n).trim()) { falta(nIn, 'Escribe qué fuente es.'); return; }
+        if (!(numv(o.libras) >= 0) || String(o.libras).trim() === '') { falta(lIn, 'Escribe las libras al año.'); return; }
+        ok.disabled = true;
+        const fin = await guardaFuentes(L => L.push({ n: String(o.n).trim(), tipo: o.tipo, libras: Math.round(numv(o.libras) * 100) / 100, det: String(o.det).trim() }), 'Fuente de ingresos añadida: ' + o.n);
+        ok.disabled = false; if (fin) close();
+      });
+    }
+    async function asignaFuenteIng() {
+      const { FUENTES_LIBRO } = await import('./finanzaslibro.js');
+      usaAjena(id);
+      const tiene = new Set(((fichaDe().fin || {}).fuentes || []).map(x => x.clase).filter(Boolean));
+      const cand = FUENTES_LIBRO.filter(x => !tiene.has(x.k)).map(x => [x.k, x.n, 'Normal, 100 libras al año']);
+      eligeVarios('Asignar fuentes de ingresos del libro', 'Las fuentes de ingresos de «Alianzas» (cap. VII). Entran como Normales (100 libras al año); cambia la categoría o las libras en «Finanzas».', cand,
+        'Ya están todas las fuentes del libro en esta alianza: añade otra con «Crear».',
+        ids => guardaFuentes(L => ids.forEach(k => { const x = FUENTES_LIBRO.find(y => y.k === k); L.push({ n: x.n, tipo: 'Normal', clase: x.k, libras: 100 }); }), 'Fuentes de ingresos añadidas'));
+    }
+    async function azarFuente() {
+      const { FUENTES_LIBRO } = await import('./finanzaslibro.js');
+      usaAjena(id);
+      const tiene = new Set(((fichaDe().fin || {}).fuentes || []).map(x => x.clase).filter(Boolean));
+      const libres = FUENTES_LIBRO.filter(y => !tiene.has(y.k)), x = libres.length ? pick(libres) : null, c = pick(['Exigua', 'Normal', 'Normal', 'Normal', 'Abundante']);
+      if (!x) { toast('Ya están todas las fuentes del libro.'); return; }
+      guardaFuentes(L => L.push({ n: x.n, tipo: c, clase: x.k, libras: libras(c) }), 'Fuente de ingresos al azar: ' + x.n + ' (' + c + ', ' + libras(c) + ' libras al año)');
+    }
     // (the laboratories and the characters' rows have their own place, in «Construcciones» and «Personajes»)
     const nada = r => /^(Especialistas|Personal)$/.test(String(r[0] || '').trim()) && !esDePj(r) || /^(lab|sinlab):/.test(String(r[3] || ''));
-    body.push(sec('Tesorería', false, [nota('El dinero, otras construcciones y los demás recursos (los laboratorios se definen en «Construcciones»). Cada categoría tiene sus botones.'),
+    body.push(sec('Tesorería', false, [nota('Las fuentes de ingresos, el dinero y los demás recursos (los laboratorios se definen en «Construcciones»). Cada categoría tiene sus botones.'),
       h('div', { class: 'cov-cats' }, [
+        tarjeta('Fuentes de ingresos', cntF, 'Lo que ingresa la alianza cada año, de su hoja de Finanzas. Se guardan al momento.', fuentesBox, [['Crear', () => nuevaFuente(), 'Una nueva, con su categoría y sus libras al año'], ['Asignar', () => asignaFuenteIng(), 'Las fuentes de ingresos del libro'], ['Al azar', () => azarFuente(), 'Una del libro con una categoría al azar']]),
         cat('Dinero', () => rep(['Dinero']), [['Crear', () => nuevoLibre('Dinero'), 'Libras de plata (1 punto por cada 10)'], ['Asignar', () => asignaDinero(), 'Lo que hay en la tesorería de la saga'], ['Al azar', () => azar('dinero'), 'Unas libras de plata al azar']]),
-        cat('Construcciones', () => rep(['Construcción'], false, nada), [['Crear', () => nuevoLibre('Construcción'), 'Una construcción con sus puntos (un edificio…)']]),
-        cat('Otros recursos', () => rep(['Otros'], true, nada), [['Crear', () => nuevoLibre('Otros'), 'Cualquier otro recurso, con sus puntos']])])]));
+        cat('Otros recursos', () => rep(['Otros', 'Construcción'], true, nada), [['Crear', () => nuevoLibre('Otros'), 'Cualquier otro recurso, con sus puntos']])])]));
+    pintaFuentes();
   }
   /* what each button adds. The saga's covenant: a row of its sheet (a book, a text or an item of the web is linked: «libros:id»…; the
      rest keeps its data: [category, name, points, key, data]); another covenant: a row of its resources with what it is and its points,
