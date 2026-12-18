@@ -769,8 +769,14 @@ async function abrirCreador(opts) {
   async function asignaLab() {
     const D = (await import('./laboratory.js')).labData() || await fetch('data/laboratorio.json').then(r => r.json()).catch(() => null);
     const cand = Object.keys(S.lab || {}).filter(i => S.lab[i] && !tieneRef('lab:' + i)).map(i => [i, S.lab[i].n || 'Laboratorio', (numv(S.lab[i].tam) ? 'Tamaño ' + numv(S.lab[i].tam) + ', ' : '') + ptsLab(S.lab[i], D) + ' puntos']);
-    eligeVarios('Asignar laboratorios de la web', 'Los laboratorios de la web, como laboratorios de más (50 puntos; con otro Tamaño, 50 + Tamaño × 20; Virtud Mayor +20, Menor +10; Defecto Mayor −20, Menor −10; nunca menos de 0; cada magus ya tiene uno estándar sin coste).', cand,
-      'No hay laboratorios en la web que no estén ya en esta alianza.', ids => ids.forEach(i => { const n = 'Laboratorio «' + (S.lab[i].n || 'sin nombre') + '»'; ponFila('Construcción', { ref: 'lab:' + i, nombre: n, texto: propia ? null : n, pts: ptsLab(S.lab[i], D) }); }));
+    // a magus of the covenant with no laboratory gives 50 points back (the standard one he would have had)
+    const sin = !propia ? [] : (fichaDe().hab.personas || []).filter(p => p.g === 'consejo' && p.pj && S.pj[p.pj] && !tieneRef('sinlab:' + p.pj)
+      && !Object.keys(S.lab || {}).some(k => S.lab[k] && S.lab[k].dueno === p.pj)).map(p => ['sin:' + p.pj, 'Sin laboratorio: ' + (S.pj[p.pj].nombre || p.n), 'da 50 puntos (le toca uno estándar y no lo tiene)']);
+    eligeVarios('Asignar laboratorios de la web', 'Los laboratorios de la web, como laboratorios de más (50 puntos; con otro Tamaño, 50 + Tamaño × 20; Virtud Mayor +20, Menor +10; Defecto Mayor −20, Menor −10; nunca menos de 0; cada magus ya tiene uno estándar sin coste). Un magus de la alianza sin laboratorio da 50 puntos.', cand.concat(sin),
+      'No hay laboratorios en la web que no estén ya en esta alianza, ni magi sin laboratorio.', ids => ids.forEach(i => {
+        if (String(i).startsWith('sin:')) { const pj = i.slice(4); ponFila('Construcción', { ref: 'sinlab:' + pj, nombre: 'Sin laboratorio: ' + (S.pj[pj].nombre || 'magus'), pts: -50 }); return; }
+        const n = 'Laboratorio «' + (S.lab[i].n || 'sin nombre') + '»'; ponFila('Construcción', { ref: 'lab:' + i, nombre: n, texto: propia ? null : n, pts: ptsLab(S.lab[i], D) });
+      }));
   }
   /* one at random: a preview, «Otro al azar» and «Añadir a la alianza». The levels of texts and items, up to the covenant's power */
   const tope = () => (PODER.find(n => n[0] === f.poder) || [])[2] || 50;
