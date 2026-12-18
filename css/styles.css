@@ -2825,7 +2825,7 @@ html.embed .main { padding-top: 16px; }
 .modal.pj-crea .modal-card { width: min(1200px, 100%); height: 100%; max-height: none; }
 .modal.pj-crea .modal-b { flex: 1; min-height: 0; padding: 0; overflow: hidden; display: flex; }
 .pj-frame { flex: 1; width: 100%; min-height: 60vh; border: 0; background: var(--paper); }
-.cov-pj-l { list-style: none; padding-left: 0 !important; display: grid; gap: 2px; }
+.cov-pj-l { list-style: none; padding-left: 0 !important; display: grid; gap: 2px; align-content: start; }   /* (a short list stays together when its column is as tall as a long one) */
 .cov-pj-l li { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .x-quita { flex: none; border: 0; background: none; color: var(--ink-3); font-size: 18px; line-height: 1; cursor: pointer; padding: 0 4px; border-radius: 4px; }
 .x-quita:hover, .x-quita:focus-visible { color: var(--blood-ink); background: color-mix(in srgb, var(--blood) 10%, transparent); }

@@ -219,4 +219,21 @@ async function openGenerarPj(k, ctx) {
   });
 }
 
-export { openGenerarPj, pcEspecialista };
+/* several grogs at random at once, with no window (the button «Rellenar al azar» of the covenant's editor): one for each speciality of
+   the list (guerrero, sirviente, transportista…), saved as PNJ (ctx.pnj) or characters of the saga, in batches; [[pid, doc, group]] */
+async function grogsAlAzar(esps, ctx) {
+  const T = await cargarPlantillas();
+  const L = esps.map(esp => {
+    const d = humano(T, { k: 'turba', esp: esp, artes: [], casa: '', edad: '', hab: '', g: '', nombre: '', d: '', libro: '' });
+    const doc = Object.assign(d, { activo: true, publicado: ctx.pnj ? false : S.owner === true }, ctx.pnj ? { pnj: true } : {});
+    return [newId(doc.nombre), doc, ROL_DE[esp] || 'turba'];
+  });
+  for (let i = 0; i < L.length; i += 300) {   // (the server takes at most 300 changes per request)
+    const part = L.slice(i, i + 300);
+    if (!await dbWrite(() => { const b = S.db.batch(); part.forEach(([pid, doc]) => b.set('personajes/' + pid, stamp(doc, true))); return b.commit(); }, null)) return null;
+    part.forEach(([pid, doc]) => localPut('pj', pid, doc));
+  }
+  return L;
+}
+
+export { grogsAlAzar, openGenerarPj, pcEspecialista };

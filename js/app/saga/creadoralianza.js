@@ -12,7 +12,7 @@ import { canWrite, curSeason, newId, numv } from './rules.js';
 import { confirmButton, confirmar, dbWrite, falta, field as campo, inp, localDel, localPut, openModal, sel, stamp, toast } from './core.js';
 import { detalleSituacion } from '../situacion.js';
 import { usaAjena } from './alianzactx.js';
-import { gentePorMago, personaDe } from './alianzahojas.js';
+import { calcHab, gentePorMago, personaDe } from './alianzahojas.js';
 import { PC_CATS, pcFila } from './pcedit.js';
 import { panelViabilidad } from './alianzaviabilidad.js';
 import { bookCovs, covenantsOf, libroF, sagaCov, sagaTrib, TRIBUNALES, tribName } from './covenant.js';
@@ -365,8 +365,47 @@ async function abrirCreador(opts) {
           h('button', { type: 'button', class: 'x-quita', title: 'Quitar a ' + p.n + ' de la alianza', 'aria-label': 'Quitar a ' + p.n + ' de la alianza', onclick: () => quitaPj(p) }, '×')]))) : h('p', { class: 'fh', text: 'Ninguno todavía.' }),
         h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', title: 'Uno nuevo, con el creador de personajes', onclick: () => crearPj(k) }, 'Crear'),
           h('button', { type: 'button', class: 'btn ghost', title: 'Uno que ya está en la saga', onclick: () => openDeSaga(k, t) }, 'Asignar'),
-          h('button', { type: 'button', class: 'btn ghost', title: 'Uno al azar, eligiendo solo lo que importa', onclick: () => alAzar(k) }, 'Al azar')])]);
+          h('button', { type: 'button', class: 'btn ghost', title: 'Uno al azar, eligiendo solo lo que importa', onclick: () => alAzar(k) }, 'Al azar'),
+          k === 'turba' ? botRellena(P) : null].filter(Boolean))]);
     }));
+  }
+  /* the grogs the covenant lacks: a warrior for each magus in the turba (the core book: «aproximadamente, un grog (guerrero) y otros dos
+     habitantes… por cada magus») and the servants and carters its inhabitants need («Alianzas», section 4: calcHab). Each one added
+     raises the points of inhabitants, and with them the servants and carters needed: they are counted one by one until nothing is missing */
+  const ROL_ESP = { guerrero: 'turba', sirviente: 'sirvientes', transportista: 'transportistas' };
+  function faltanGrogs(personas) {
+    const sim = { hab: { personas: personas.map(p => Object.assign({}, p)) } }, out = [];
+    usaAjena(id);
+    const base = fichaDe();
+    sim.hab = Object.assign({}, base.hab, sim.hab);
+    const g = Object.assign({}, base, sim);
+    for (let i = 0; i < 500; i++) {
+      const c = calcHab(g);
+      const esp = c.grogReq > c.por.turba.n ? 'guerrero' : c.sirvReq > c.por.sirvientes.n ? 'sirviente' : c.transReq > c.por.transportistas.n ? 'transportista' : '';
+      if (!esp) break;
+      out.push(esp); g.hab.personas.push({ g: ROL_ESP[esp], n: 'Grog ' + i });
+    }
+    return out;
+  }
+  const botRellena = P => {
+    const b = h('button', { type: 'button', class: 'btn ghost', title: 'Crea ya los guerreros, sirvientes y transportistas que le faltan a la alianza', onclick: () => rellenaGrogs(b) }, 'Rellenar al azar');
+    if (!faltanGrogs(P).length) apaga(b, 'No falta ninguno: hay un guerrero por magus y los sirvientes y transportistas que piden sus habitantes.');
+    return b;
+  };
+  async function rellenaGrogs(b) {
+    usaAjena(id);
+    const esps = faltanGrogs(fichaDe().hab.personas);
+    if (!esps.length) return;
+    b.disabled = true;
+    const L = await (await import('./generapj.js')).grogsAlAzar(esps, { pnj: !propia });
+    b.disabled = false;
+    if (!L) return;
+    usaAjena(id);
+    const g = fichaDe();
+    L.forEach(([pid, doc, grupo]) => g.hab.personas.push(personaDe(grupo, pid, doc)));
+    const n = k => esps.filter(x => x === k).length, txt = [[n('guerrero'), 'guerrero', 'guerreros'], [n('sirviente'), 'sirviente', 'sirvientes'], [n('transportista'), 'transportista', 'transportistas']]
+      .filter(x => x[0]).map(x => x[0] + ' ' + (x[0] === 1 ? x[1] : x[2]));
+    if (await guarda(g, null, 'Grogs al azar: ' + new Intl.ListFormat('es').format(txt))) { pintaPjs(); viab.pinta(); }
   }
   // one at random, choosing only what matters (generapj.js): saved as a PNJ (a character of the saga, in the saga's covenant) and added
   async function alAzar(k) {
@@ -491,6 +530,7 @@ async function abrirCreador(opts) {
   function pintaReparto() {
     if (nueva) return;
     REPS.forEach(pintaUno);
+    pintaLabs();
   }
   function pintaUno(o) {
     const L = filasPc();
@@ -530,7 +570,6 @@ async function abrirCreador(opts) {
       h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Toda la biblioteca al azar' }),
         h('p', { class: 'fh', text: 'Summae, tractatus y textos de laboratorio al azar hasta gastar los Puntos de Construcción que digas (como mucho, los que quedan por repartir).' }),
         h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => generaBiblioteca() }, 'Generar la biblioteca al azar…')])])]));
-    pintaLabs();
     body.push(sec('Vis y objetos encantados', false, [nota('El vis en bruto, las fuentes de vis y los objetos encantados de la alianza.'), rep(['Vis', 'Objetos encantados']),
       ...botones([['Vis en bruto…', () => nuevoVis('r'), 'Una reserva: peones de un Arte (1 punto por cada 5)'], ['Fuente de vis…', () => nuevoVis('f'), 'Peones de un Arte cada año (5 puntos por peón)'], ['Objeto encantado…', () => nuevoObjeto(), '2 puntos por cada 5 niveles de efectos']],
         [['Vis en bruto…', () => asignaVis(), 'El vis que hay en la reserva de la saga'], ['Fuente de vis…', () => asignaFuente(), 'Las fuentes de vis de la hoja de Finanzas'], ['Objeto encantado…', () => asignaObjeto(), 'Los objetos mágicos de la armería']],
@@ -793,6 +832,13 @@ async function abrirCreador(opts) {
         const n = 'Laboratorio «' + (S.lab[i].n || 'sin nombre') + '»'; ponFila('Construcción', { ref: 'lab:' + i, nombre: n, texto: propia ? null : n, pts: ptsLab(S.lab[i], D) });
       }));
   }
+  labAcc.asigna = asignaLab; labAcc.azar = () => azar('lab'); labAcc.pinta = pintaLabs;
+  import('./laboratory.js').then(m => m.labData());
+  labAcc.crea = async () => {
+    const m = await import('./laboratory.js'), D = m.labData();
+    if (!D) { toast('Cargando las reglas del laboratorio… vuelve a pulsar en un momento.'); return; }
+    m.openLabEditor(null, '', null, id => { const l = S.lab[id]; if (l) ponFila('Construcción', { ref: 'lab:' + id, nombre: 'Laboratorio «' + (l.n || 'sin nombre') + '»', texto: propia ? null : 'Laboratorio «' + (l.n || 'sin nombre') + '»', pts: ptsLab(l, D) }); });
+  };
   /* one at random: a preview, «Otro al azar» and «Añadir a la alianza». The levels of texts and items, up to the covenant's power */
   const tope = () => (PODER.find(n => n[0] === f.poder) || [])[2] || 50;
   const OBJETOS = ['Anillo', 'Bastón', 'Amuleto', 'Espejo', 'Cáliz', 'Capa', 'Daga', 'Broche', 'Vara', 'Talismán', 'Cinturón', 'Yelmo', 'Collar', 'Cuerno', 'Lámpara'];
@@ -832,13 +878,6 @@ async function abrirCreador(opts) {
       const u = Math.random(), q = r < 3 ? 'texto' : u < 0.4 ? 'summa' : u < 0.75 ? 'tractatus' : 'texto';
       const x = genUno(q, r);
       if (!x) continue;
-  labAcc.asigna = asignaLab; labAcc.azar = () => azar('lab'); labAcc.pinta = pintaLabs;
-  import('./laboratory.js').then(m => m.labData());
-  labAcc.crea = async () => {
-    const m = await import('./laboratory.js'), D = m.labData();
-    if (!D) { toast('Cargando las reglas del laboratorio… vuelve a pulsar en un momento.'); return; }
-    m.openLabEditor(null, '', null, id => { const l = S.lab[id]; if (l) ponFila('Construcción', { ref: 'lab:' + id, nombre: 'Laboratorio «' + (l.n || 'sin nombre') + '»', texto: propia ? null : 'Laboratorio «' + (l.n || 'sin nombre') + '»', pts: ptsLab(l, D) }); });
-  };
       const c = costeLib(q, x);
       if (!(c >= 1) || c > r) continue;
       out.push({ q: q, x: x, c: c });
@@ -925,6 +964,17 @@ async function abrirCreador(opts) {
       if (que === 'vis' || que === 'fuente') { ponFila('Vis', { nombre: [x.n, x.arte].filter(Boolean).join(', '), dato: (que === 'fuente' ? 'f' : 'r') + x.peones, arte: x.arte, n: x.n || '' }); return true; }
       if (que === 'objeto') return filaObjeto(x, '');
       if (que === 'dinero') { ponFila('Dinero', { dato: String(x.libras) }); return true; }
+      if (que === 'lab') {
+        const m = await import('./laboratory.js'), D = m.labData();
+        if (!D) { toast('Cargando las reglas del laboratorio… vuelve a pulsar en un momento.'); return false; }
+        const doc = { n: x.n, tam: x.tam, perf: 0, vd: [], obj: [], ajuste: {}, espAjuste: {}, descartes: [], rasgos: '', foco: '', desc: '', dueno: '' }, c = m.labCalc(doc, D);
+        doc.calc = { car: c.car, esp: c.esp, puntos: c.puntos };
+        const lid = await m.guardarLab(null, doc, '', 'Laboratorio creado');
+        if (!lid) return false;
+        const nom = 'Laboratorio «' + doc.n + '»';
+        ponFila('Construcción', { ref: 'lab:' + lid, nombre: nom, texto: propia ? null : nom, pts: ptsLab(S.lab[lid] || doc, D) });
+        return true;
+      }
       ponFila('Construcción', { nombre: x.n, texto: propia ? null : x.n, pts: x.pts });
       return true;
     };
@@ -964,17 +1014,6 @@ async function abrirCreador(opts) {
   const errorDe = t => (VALIDA[t] ? VALIDA[t]() : null);
   if (asistente) {
     const hojas = id ? '#alianza--' + id : '#alianza--propia';
-      if (que === 'lab') {
-        const m = await import('./laboratory.js'), D = m.labData();
-        if (!D) { toast('Cargando las reglas del laboratorio… vuelve a pulsar en un momento.'); return false; }
-        const doc = { n: x.n, tam: x.tam, perf: 0, vd: [], obj: [], ajuste: {}, espAjuste: {}, descartes: [], rasgos: '', foco: '', desc: '', dueno: '' }, c = m.labCalc(doc, D);
-        doc.calc = { car: c.car, esp: c.esp, puntos: c.puntos };
-        const lid = await m.guardarLab(null, doc, '', 'Laboratorio creado');
-        if (!lid) return false;
-        const nom = 'Laboratorio «' + doc.n + '»';
-        ponFila('Construcción', { ref: 'lab:' + lid, nombre: nom, texto: propia ? null : nom, pts: ptsLab(S.lab[lid] || doc, D) });
-        return true;
-      }
     const habSec = sec('Habitantes y finanzas', true, [
       h('p', { class: 'fh', text: 'Una plantilla con recursos genera ya los habitantes, el aura y las finanzas. Revísalos en sus hojas: el panel de arriba dice si la alianza se sostiene, si hay un grog por magus y si faltan sirvientes o transportistas.' }),
       h('div', { class: 'actions' }, [h('a', { class: 'btn ghost', href: hojas + '--habitantes', text: 'Habitantes' }), h('a', { class: 'btn ghost', href: hojas + '--finanzas', text: 'Finanzas' })])]);
