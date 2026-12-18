@@ -1534,7 +1534,9 @@ button.eq-cell:hover { border-color: var(--gold); }
 .cov-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 8px 22px; align-items: start; }
 .cov-g h3 { display: flex; align-items: baseline; gap: 8px; }
 .cov-g h3 small { font: 500 11px/1 var(--f-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
-.cov-g > .btn { margin-top: 8px; }
+.cov-add { display: flex; width: 100%; align-items: center; justify-content: center; border-style: dashed; padding: 5px 10px; font: 500 22px/1.3 var(--f-ui); color: var(--ink-3); cursor: pointer; }
+.cov-add:hover { color: var(--ink); background: var(--bg-2, var(--card)); }
+.cov-add:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .cov-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .cov-i { border: 1px solid var(--rule); border-left: 3px solid var(--pos); border-radius: 6px; background: var(--card); padding: 0 10px; }
 .cov-i.tr { border-left-color: var(--neg); }

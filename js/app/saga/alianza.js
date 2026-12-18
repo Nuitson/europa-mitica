@@ -1028,8 +1028,7 @@ function vtVista(f, opts) {
     if (!L.length && !anade) return;
     const pts = L.reduce((s, p) => s + ptsDe(p), 0);
     cols.appendChild(h('div', { class: 'cov-g' }, [h('h3', null, [document.createTextNode(t), x !== 'Gratuita' ? h('small', { text: plural(pts, 'punto', 'puntos') }) : null]),
-      h('ul', { class: 'cov-l' }, L.map(p => h('li', null, itemVista(p)))),
-      anade ? h('button', { type: 'button', class: 'btn ghost', title: 'Abre la lista de Ventajas y Trabas con «' + t + '» ya elegido', onclick: () => anade(x) }, bt) : null]));
+      h('ul', { class: 'cov-l' }, L.map(p => h('li', null, itemVista(p))).concat(anade ? [h('li', null, h('button', { type: 'button', class: 'cov-i cov-add' + (x === 'Traba' ? ' tr' : ''), 'aria-label': bt.replace('…', ''), title: bt.replace('…', '') + ': abre la lista de Ventajas y Trabas con «' + t + '» ya elegido', onclick: () => anade(x), text: '+' }))] : []))]));
   });
   out.push(cols);
   return out;
