@@ -677,8 +677,9 @@ async function openPC() {
 /* ---------- «Ventajas y Trabas»: the book's list, with a search and filters, the balance on top and the chosen ones */
 const VT_ST = { q: '', tipo: '', cat: '', valor: '', solo: false };
 const TV = [['Ventaja|Mayor', 'Ventaja Mayor (3)'], ['Ventaja|Menor', 'Ventaja Menor (1)'], ['Traba|Mayor', 'Traba Mayor (3)'], ['Traba|Menor', 'Traba Menor (1)'], ['Gratuita|Gratuita', 'Elección Gratuita']];
-async function openVT() {
+async function openVT(tipo) {
   if (S.owner !== true) return;
+  if (tipo) Object.assign(VT_ST, { q: '', tipo: tipo, cat: '', valor: '', solo: false });   // from a column's button: only that kind
   try { await cargar(); } catch (e) { toast('No se han podido cargar las Ventajas y Trabas del libro: prueba otra vez.'); return; }
   const f = fichaDe(), f0 = fichaDe(), vt = f.vt.map(p => Object.assign({}, p)), st = VT_ST;
   const errBox = h('div', { class: 'cov-rev-box', role: 'alert' });
@@ -1015,17 +1016,20 @@ async function aplicaPregen(o) {
 }
 /* the chosen Boons and Hooks as the sheet shows them: the balance, the warnings and the columns (each one opens its summary and the
    book's text); also the covenant editor's tab «Recursos» */
-function vtVista(f) {
+/* opts.anade(tipo): the editor's version: the three columns always, each with its own button at the end to choose more of that kind */
+function vtVista(f, opts) {
   const out = [balanceEl(f.vt)];
   const av = avisos(f.vt);
   if (av.length) out.push(h('ul', { class: 'cov-av' }, av.map(t => h('li', { text: t }))));
   const cols = h('div', { class: 'cov-cols' });
-  [['Traba', 'Trabas'], ['Ventaja', 'Ventajas'], ['Gratuita', 'Elecciones gratuitas']].forEach(([x, t]) => {
+  const anade = opts && opts.anade;
+  [['Traba', 'Trabas', 'Añadir Traba…'], ['Ventaja', 'Ventajas', 'Añadir Ventaja…'], ['Gratuita', 'Elecciones gratuitas', 'Añadir elección gratuita…']].forEach(([x, t, bt]) => {
     const L = f.vt.filter(p => tipoDe(p) === x);
-    if (!L.length) return;
+    if (!L.length && !anade) return;
     const pts = L.reduce((s, p) => s + ptsDe(p), 0);
     cols.appendChild(h('div', { class: 'cov-g' }, [h('h3', null, [document.createTextNode(t), x !== 'Gratuita' ? h('small', { text: plural(pts, 'punto', 'puntos') }) : null]),
-      h('ul', { class: 'cov-l' }, L.map(p => h('li', null, itemVista(p))))]));
+      h('ul', { class: 'cov-l' }, L.map(p => h('li', null, itemVista(p)))),
+      anade ? h('button', { type: 'button', class: 'btn ghost', title: 'Abre la lista de Ventajas y Trabas con «' + t + '» ya elegido', onclick: () => anade(x) }, bt) : null]));
   });
   out.push(cols);
   return out;

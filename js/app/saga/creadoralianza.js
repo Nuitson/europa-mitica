@@ -530,7 +530,7 @@ async function abrirCreador(opts) {
   const vtBox = h('div', { class: 'cov-vt-ed', 'aria-live': 'polite' });
   const pintaVT = () => {
     const ff = id || propia ? (usaAjena(id), fichaDe()) : f;
-    vtBox.replaceChildren(...(ff.vt.length ? vtVista(ff) : [h('p', { class: 'fh', text: 'Sin Ventajas ni Trabas.' })]));
+    vtBox.replaceChildren(...(nueva ? (ff.vt.length ? vtVista(ff) : [h('p', { class: 'fh', text: 'Sin Ventajas ni Trabas.' })]) : vtVista(ff, { anade: tipo => abre(() => openVT(tipo))() })));
   };
   const abre = fn => async () => { usaAjena(id); await fn(); pintaVT(); viab.pinta(); };
   const botVT = (txt, fn, tip) => h('button', { type: 'button', class: 'btn ghost', title: tip, disabled: nueva ? true : null, onclick: abre(fn) }, txt);
@@ -571,8 +571,7 @@ async function abrirCreador(opts) {
   const nota = t => h('p', { class: 'fh', text: t + ' El total y los recursos de partida están en «Principal»; el panel de arriba cuenta lo repartido. Se guardan con «Guardar».' });
   body.push(sec('Ventajas y Trabas', false, [
     h('div', { class: 'fld' }, [vtBox,
-      h('div', { class: 'actions' }, [botVT('Añadir o quitar Ventajas y Trabas…', openVT, nueva ? 'Se abre al guardar la alianza' : null),
-        propia ? botVT('Cambio en juego…', openCambio) : null, propia ? botVT('Calendario…', openCalendario) : null].filter(Boolean)),
+      h('div', { class: 'actions' }, [propia ? botVT('Cambio en juego…', openCambio) : null, propia ? botVT('Calendario…', openCalendario) : null].filter(Boolean)),
       nueva ? h('p', { class: 'fh', text: 'Para elegirlas a mano, guarda la alianza y vuelve a abrir «Editar»; con una plantilla ya vienen elegidas.' }) : null].filter(Boolean))]));
   if (!nueva) {
     // the buttons of a tab: [[text, function, hint]…] for «Añadir», «Asignar de la web» and «Al azar»
