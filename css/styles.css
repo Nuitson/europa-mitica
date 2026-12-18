@@ -2880,3 +2880,4 @@ html.embed .main { padding-top: 16px; }
 .cov-sec-b .fld > .fh, .cov-sec-b .fld-hint { margin: 2px 0 0; }
 .cov-sec-b > :empty:not(input):not(textarea):not(select) { display: none; }   /* (a warning with nothing to say takes no room) */
 .fld > .fh:empty { display: none; }
+.sit-pc p { margin: 0; font: 400 15.5px/1.45 var(--f-body); color: var(--ink); }

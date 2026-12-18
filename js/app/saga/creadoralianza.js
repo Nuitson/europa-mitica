@@ -128,15 +128,11 @@ async function abrirCreador(opts) {
     if (PAQUETES[tpl.nivel]) { f.poder = PAQUETES[tpl.nivel].poder; poderSel.value = f.poder; avisoPoder(); }   // (the resources bring their level of power)
     const s = situacion(tpl.sit), paq = PAQUETES[tpl.nivel];
     detTpl.replaceChildren(...(s && D ? [detalleSituacion(s, D)] : []));
-    const pone = [];   // (the starting point of the core book, that any covenant has, is in its own box: puntoPartida)
-    if (tpl.desdeLibro) pone.push('Los datos de «' + tpl.desdeLibro.n + '» en «' + tpl.desdeLibro.ab + '»: nombre, Tribunal, año, estación, aura, reputaciones y sus magi'
-      + (s && s.lib ? '; y lo que cuenta su texto: el lugar, un resumen (en «Notas») y sus Ventajas y Trabas, con lo que es cada una.' : ' (este libro aún no tiene su ficha para el generador: las Ventajas y Trabas, a mano).'));
-    if (tpl.sit && !(s && s.lib)) pone.push(s && s.vt.length ? 'Sus Ventajas y Trabas, compensadas, en lugar de las que tenga la alianza.' : 'Ninguna Ventaja ni Traba: se quedan las que tenga la alianza.');
-    if (paq) pone.push('Recursos de partida ' + paq.n.toLowerCase() + ': las filas del reparto de Puntos de Construcción y el nivel de poder ' + paq.poder.toLowerCase() + ' (se cambian en «Principal»).');
-    else if (tpl.origen) pone.push('Sin recursos de partida: el reparto de Puntos de Construcción no cambia (se eligen en «Principal»).');
-    if (tpl.origen && tpl.estacion) pone.push('Estación de fundación: ' + tpl.estacion.toLowerCase() + '.');
-    if (!nueva && (tpl.sit || paq)) pone.push('Los habitantes, el aura y las finanzas que falten, con el punto de partida del libro básico: el edificio, el aura 3 y, por cada magus, un grog, un sirviente y un artesano (no borra los que ya hay).');
-    notaTpl.replaceChildren(...(pone.length ? [h('b', { text: nueva ? 'Además, la plantilla pone' : 'Al pulsar «Guardar» se pone' }), h('ul', null, pone.map(t => h('li', { text: t })))] : []));
+    // what the template has to spend, in its own box, under its description (what else it puts the box already shows)
+    const det = detTpl.querySelector('.sit-det'), dsc = det && det.querySelector('.sit-d');
+    if (det && paq) det.insertBefore(h('div', { class: 'sit-col sit-pc' }, [h('b', { text: 'Puntos de Construcción · ' + totalPaq(tpl.nivel) }),
+      h('p', { text: 'Recursos de partida ' + paq.n.replace(/ \(.*\)$/, '').toLowerCase() + ', nivel de poder ' + paq.poder.toLowerCase() + '.' })]), dsc ? dsc.nextSibling : det.firstChild);
+    notaTpl.replaceChildren();   // (no warning: the box of the template already shows what it puts)
     viab.pinta();
   }
   // what a template would set, without touching anything yet
