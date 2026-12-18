@@ -277,10 +277,10 @@ async function abrirCreador(opts) {
   body.push(sec('Datos de la alianza', false, [
     h('div', { class: 'fld-row tri' }, [field('Fundada en', fundIn), field('Estación', estSel), propia ? null : field('Aura', auraIn, 'Nivel del aura mágica. Sin decir: 3, como en «Alianzas».')].filter(Boolean)),
     h('div', { class: 'fld-row' }, [field('Lugar', lugarIn), coordsFld(f)]),
-    h('div', { class: 'fld-row' }, [field('Aegis de la Alianza', inp(f.aegis, v => { f.aegis = v; }, { placeholder: 'Nivel 40' })),
-      field('Enlace de Google Maps (opcional)', inp(f.mapa, v => { f.mapa = v; }, { placeholder: 'https://maps.app.goo.gl/…', maxlength: '300', autocomplete: 'off' }))]),
-    propia ? null : h('div', { class: 'fld-row' }, [field('Magi (más o menos)', nmagiIn, 'Cuántos hay en total, aunque no tengan nombre en la pestaña «Personajes».'), field('Etiquetas', etiquetasIn, 'Separadas por comas.')]),
-    repsFld,
+    // (the number of magi is not asked: they are the ones of «Personajes»; the Aegis, only when the covenant is edited)
+    h('div', { class: 'fld-row' }, [nueva ? null : field('Aegis de la Alianza', inp(f.aegis, v => { f.aegis = v; }, { placeholder: 'Nivel 40' })), field('Enlace de Google Maps (opcional)', inp(f.mapa, v => { f.mapa = v; }, { placeholder: 'https://maps.app.goo.gl/…', maxlength: '300', autocomplete: 'off' })),
+      propia ? null : field('Etiquetas', etiquetasIn)].filter(Boolean)),
+    nueva ? null : repsFld,   // (a new covenant: its Reputations, later, when it is edited)
     field('Notas', h('textarea', { rows: 5, oninput: ev => { f.notas = ev.target.value; } }, f.notas || ''), 'Su historia, sus vecinos… Una línea en blanco separa los párrafos.')]));
 
   const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
@@ -313,7 +313,7 @@ async function abrirCreador(opts) {
   }
   pintaTierras();
   const botT = (t, fn, tip) => h('button', { type: 'button', class: 'btn ghost', title: tip, onclick: fn }, t);
-  body.push(sec('Construcciones', false, [h('p', { class: 'fh', text: 'Las tierras y las posesiones de la alianza (su edificio, sus torres, sus campos…). Se cambian aquí mismo y se guardan con «' + (nueva ? 'Crear' : 'Guardar') + '».' }), tierrasBox,
+  body.push(sec('Construcciones', false, [h('p', { class: 'fh', text: 'Las tierras y las posesiones de la alianza (su edificio, sus torres, sus campos…). Se cambian aquí mismo y se guardan con «Guardar».' }), tierrasBox,
     h('div', { class: 'cov-bots' }, [h('span', { class: 'cov-bots-t', text: 'Añadir' }), h('div', { class: 'actions' }, [botT('Tierra…', () => nuevaTierra(false, false), 'Un terreno: valle, bosque, pastos…'), botT('Posesión…', () => nuevaTierra(true, false), 'Un edificio o una propiedad')])]),
     h('div', { class: 'cov-bots' }, [h('span', { class: 'cov-bots-t', text: 'Al azar' }), h('div', { class: 'actions' }, [botT('Tierra…', () => nuevaTierra(false, true), 'Una tierra del Pirineo al azar'), botT('Posesión…', () => nuevaTierra(true, true), 'Un edificio al azar')])])]));
 
@@ -935,7 +935,7 @@ async function abrirCreador(opts) {
       h('p', { class: 'fh', text: 'Una plantilla con recursos genera ya los habitantes, el aura y las finanzas. Revísalos en sus hojas: el panel de arriba dice si la alianza se sostiene, si hay un grog por magus y si faltan sirvientes o transportistas.' }),
       h('div', { class: 'actions' }, [h('a', { class: 'btn ghost', href: hojas + '--habitantes', text: 'Habitantes' }), h('a', { class: 'btn ghost', href: hojas + '--finanzas', text: 'Finanzas' })])]);
     const por = t => body.find(e => e.querySelector && e.querySelector('summary') && e.querySelector('summary').textContent === t);
-    const orden = nueva ? ['Empezar desde', 'Principal', 'Datos de la alianza', 'Construcciones'] : ['Construcciones', 'Ventajas y Trabas', 'Personajes', 'Biblioteca', 'Vis y objetos encantados', 'Tesorería', 'Habitantes y finanzas', 'Notas del máster'];
+    const orden = nueva ? ['Empezar desde', 'Principal', 'Datos de la alianza'] : ['Construcciones', 'Ventajas y Trabas', 'Personajes', 'Biblioteca', 'Vis y objetos encantados', 'Tesorería', 'Habitantes y finanzas', 'Notas del máster'];
     const pasos = orden.map(t => t === 'Habitantes y finanzas' ? habSec : por(t)).filter(Boolean);
     if (!nueva) { const dat = por('Datos de la alianza'); if (dat) pasos.unshift(dat); }
     const ind = h('ol', { class: 'cov-pasos', 'aria-label': 'Pasos' });
