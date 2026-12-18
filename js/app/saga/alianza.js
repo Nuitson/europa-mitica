@@ -390,6 +390,22 @@ function avisos(vt) {
   desc.filter(p => { const e = ent(p); return e && (!e.desc || e.valor !== 'Menor'); }).forEach(p => out.push(nombreDe(p) + ': el libro no la da como Traba Menor que pueda ser Desconocida.'));
   return out;
 }
+/* the missing Boons or Hooks, at random: when the Hooks outweigh the Boons it adds Boons (and the other way round) until the points are equal,
+   with entries of the book not chosen yet that need nothing more and break no rule (avisos does not grow). It changes vt; returns the names */
+function completaVT(vt) {
+  if (!DAT) return [];
+  const out = [], b = balance(vt);
+  let falta = Math.abs(b.t - b.v);
+  const tipo = b.t > b.v ? 'Ventaja' : 'Traba';
+  for (let n = 0; falta > 0 && n < 60; n++) {
+    const base = avisos(vt).length;
+    const cand = DAT.vt.filter(e => e.tipo === tipo && PTS[e.valor] > 0 && PTS[e.valor] <= falta && !vt.some(p => p.id === e.id) && avisos(vt.concat([{ id: e.id }])).length <= base);
+    if (!cand.length) break;
+    const e = cand[Math.floor(Math.random() * cand.length)];
+    vt.push({ id: e.id }); out.push(e.n); falta -= PTS[e.valor];
+  }
+  return out;
+}
 /* the review of the whole sheet: what the book does not allow (errores: a change that adds one is not saved) and what is left to do (avisos) */
 function revisa(f) {
   const errores = avisos(f.vt).slice(), pend = [];
@@ -1065,4 +1081,4 @@ function fichaImprimirDe() {
   return { f: f, niv: nivelDe(f), vt: vt, vtE: f.vt.map(vtDe), pc: pc };
 }
 
-export { revisa, aplicaPregen, vtVista, balance, cargar, cargarHb, cargarLibGen, coordsFld, datos, desdeArchivo, EJEMPLOS, ESTADOS_AL, fichaDe, fichaImprimir, fichaVacia, filas, finDeAlianza, guarda, hbAlianzas, hbAlianzasOn, libGen, LIBROS_OP, nivelDe, openCalendario, openCambio, openPC, openVT, PAQUETES, PODER, PREGEN_KEY, puntoPartida, RELACIONES, situacion, TXT_LIBROS_OP, viewFicha };
+export { completaVT, revisa, aplicaPregen, vtVista, balance, cargar, cargarHb, cargarLibGen, coordsFld, datos, desdeArchivo, EJEMPLOS, ESTADOS_AL, fichaDe, fichaImprimir, fichaVacia, filas, finDeAlianza, guarda, hbAlianzas, hbAlianzasOn, libGen, LIBROS_OP, nivelDe, openCalendario, openCambio, openPC, openVT, PAQUETES, PODER, PREGEN_KEY, puntoPartida, RELACIONES, situacion, TXT_LIBROS_OP, viewFicha };

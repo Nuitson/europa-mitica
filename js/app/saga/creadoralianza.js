@@ -12,12 +12,12 @@ import { canWrite, curSeason, newId, numv } from './rules.js';
 import { confirmButton, confirmar, dbWrite, falta, field as campo, inp, localDel, localPut, openModal, sel, stamp, toast } from './core.js';
 import { detalleSituacion } from '../situacion.js';
 import { usaAjena } from './alianzactx.js';
-import { calcHab, gentePorMago, graficoHabitantes, personaDe } from './alianzahojas.js';
+import { calcFin, calcHab, gentePorMago, graficoHabitantes, normalizaHojas, personaDe } from './alianzahojas.js';
 import { PC_CATS, pcFila } from './pcedit.js';
 import { botonImg, campoImg, guardaImagen, imgFila, miniatura, miniFila, retratoDe } from './imagenes.js';
 import { panelViabilidad } from './alianzaviabilidad.js';
 import { bookCovs, covenantsOf, libroF, sagaCov, sagaTrib, TRIBUNALES, tribName } from './covenant.js';
-import { aplicaPregen, balance, cargar, cargarHb, cargarLibGen, coordsFld, datos, EJEMPLOS, ESTADOS_AL, fichaDe, fichaVacia, filas, guarda, hbAlianzas, hbAlianzasOn, libGen, nivelDe,
+import { aplicaPregen, balance, completaVT, cargar, cargarHb, cargarLibGen, coordsFld, datos, EJEMPLOS, ESTADOS_AL, fichaDe, fichaVacia, filas, guarda, hbAlianzas, hbAlianzasOn, libGen, nivelDe,
   openCalendario, openCambio, openVT, PAQUETES, PODER, puntoPartida, RELACIONES, situacion, vtVista } from './alianza.js';
 
 const ESTACIONES = ['Primavera', 'Verano', 'Otoño', 'Invierno'];
@@ -350,6 +350,8 @@ async function abrirCreador(opts) {
 
   // ----- Personajes: the covenant's magi, companions, grogs and magical animals, in its sheet of inhabitants (they are saved at once,
   // like the big editors); the old «Magi que importan» of another covenant are shown with them and go into the sheet when it is saved
+  // the warnings of each section, with a button that mends them (pintaAvisos)
+  const avPj = h('div', { class: 'cov-avisos' }), avVT = h('div', { class: 'cov-avisos' }), avIng = h('div', { class: 'cov-avisos' }), avPC = h('div', { class: 'cov-avisos' }), ganchos = {};
   const legado = propia ? [] : d.magi.filter(m => String(m[0]).trim()), legado0 = legado.length > 0;
   const listaPj = h('div', { class: 'cov-pjs', 'aria-live': 'polite' }), grafPj = h('div', { class: 'cov-pj-graf' });   // (the chart of who lives there, by kind)
   /* the reparto of Build Points goes by parts, each in its tab (pintaReparto); the rows of the characters (Especialistas or Personal, key
@@ -530,7 +532,7 @@ async function abrirCreador(opts) {
   if (!nueva) {
     const hojas = id ? '#alianza--' + id : '#alianza--propia';
     body.push(sec('Personajes', false, [h('p', { class: 'fh', text: 'Los magi, compañeros, grogs y animales mágicos de la alianza. «Crear» abre el creador de personajes de la web' + (propia ? '' : ' (como PNJ)') + ' y lo añade a la alianza al guardarlo; «Asignar», uno que ya existe en la saga; «Al azar», uno nuevo eligiendo solo lo que importa. Van a su hoja de Habitantes. El rol de cada grog (guerrero, sirviente, transportista, jornalero o especialista) y de cada compañero dice para qué cuenta: los grogs, sirvientes y transportistas que necesita la alianza. Solo los especialistas cuestan Puntos de Construcción (casilla «PC»): la puntuación de su Habilidad de especialista (su oficio); un profesor, Comunicación + Enseñanza + esa Habilidad. Los demás grogs y compañeros no se compran con ellos («Alianzas», pág. 57). Cada mago trae su grog, un sirviente y un artesano, como en el libro básico.' }),
-      grafPj, listaPj, h('div', { class: 'actions' }, [h('a', { class: 'btn ghost', href: hojas + '--habitantes', text: 'Hoja de Habitantes' })])]));
+      avPj, grafPj, listaPj, h('div', { class: 'actions' }, [h('a', { class: 'btn ghost', href: hojas + '--habitantes', text: 'Hoja de Habitantes' })])]));
   }
 
   // ----- Recursos: the chosen Boons and Hooks in sight (the button adds or takes them away) and the reparto of Build Points to change
@@ -603,7 +605,7 @@ async function abrirCreador(opts) {
   const plural = (n, a, b) => n + ' ' + (n === 1 ? a : b);
   const nota = t => h('p', { class: 'fh', text: t + ' El total y los recursos de partida están en «Principal»; el panel de arriba cuenta lo repartido. Se guardan con «Guardar».' });
   body.push(sec('Ventajas y Trabas', false, [
-    h('div', { class: 'fld' }, [vtBox,
+    h('div', { class: 'fld' }, [avVT, vtBox,
       h('div', { class: 'actions' }, [propia ? botVT('Cambio en juego…', openCambio) : null, propia ? botVT('Calendario…', openCalendario) : null].filter(Boolean)),
       nueva ? h('p', { class: 'fh', text: 'Para elegirlas a mano, guarda la alianza y vuelve a abrir «Editar»; con una plantilla ya vienen elegidas.' }) : null].filter(Boolean))]));
   if (!nueva) {
@@ -617,7 +619,7 @@ async function abrirCreador(opts) {
     };
     // each category of the library has its own card, like the groups of «Personajes»
     const cat = (titulo, mkRep, bots) => { const box = mkRep(), o = REPS[REPS.length - 1]; o.cnt = h('span', { class: 'cov-pj-n' }); return tarjeta(titulo, o.cnt, null, box, bots); };
-    body.push(sec('Biblioteca', false, [nota('Las summae, los tractatus y los textos de laboratorio de la alianza y lo que cuestan. Cada categoría tiene sus botones: «Crear» escribe uno nuevo, «Asignar» toma uno de la web y «Al azar» lo saca solo.'),
+    body.push(sec('Biblioteca', false, [avPC, nota('Las summae, los tractatus y los textos de laboratorio de la alianza y lo que cuestan. Cada categoría tiene sus botones: «Crear» escribe uno nuevo, «Asignar» toma uno de la web y «Al azar» lo saca solo.'),
       h('div', { class: 'cov-cats' }, [
         cat('Summae', () => rep(['Biblioteca'], false, r => tipoLibro(r) !== 'Summa'), [['Crear', () => nuevoLibro('Summa'), 'Una nueva, escribiendo sus datos'], ['Asignar', () => asignaLibro('Summa'), 'Una que ya está en la biblioteca de la web'],
           ['Al azar', () => azar('summa'), 'De un Arte o una Habilidad, con un título de la base de datos de libros']]),
@@ -718,12 +720,12 @@ async function abrirCreador(opts) {
     const pintaV0 = viab.pinta;
     viab.pinta = (...a) => { const r = pintaV0.apply(viab, a); pintaGraf(); return r; };
     pintaGraf();
-    body.push(sec('Tesorería', false, [nota('Las fuentes de ingresos, el dinero y los demás recursos (los laboratorios se definen en «Construcciones»). Cada categoría tiene sus botones.'), grafBox,
+    body.push(sec('Tesorería', false, [nota('Las fuentes de ingresos, el dinero y los demás recursos (los laboratorios se definen en «Construcciones»). Cada categoría tiene sus botones.'), avIng, grafBox,
       h('div', { class: 'cov-cats' }, [
         tarjeta('Fuentes de ingresos', cntF, 'Lo que ingresa la alianza cada año, de su hoja de Finanzas. Se guardan al momento.', fuentesBox, [['Crear', () => nuevaFuente(), 'Una nueva, con su categoría y sus libras al año'], ['Asignar', () => asignaFuenteIng(), 'Las fuentes de ingresos del libro'], ['Al azar', () => azarFuente(), 'Una del libro con una categoría al azar']]),
         cat('Dinero', () => rep(['Dinero']), [['Crear', () => nuevoLibre('Dinero'), 'Libras de plata (1 punto por cada 10)'], ['Asignar', () => asignaDinero(), 'Lo que hay en la tesorería de la saga'], ['Al azar', () => azar('dinero'), 'Unas libras de plata al azar']]),
         cat('Otros recursos', () => rep(['Otros', 'Construcción'], true, nada), [['Crear', () => nuevoLibre('Otros'), 'Cualquier otro recurso, con sus puntos']])])]));
-    pintaFuentes();
+    pintaFuentes(); ganchos.fuentes = pintaFuentes;
   }
   /* what each button adds. The saga's covenant: a row of its sheet (a book, a text or an item of the web is linked: «libros:id»…; the
      rest keeps its data: [category, name, points, key, data]); another covenant: a row of its resources with what it is and its points,
@@ -1160,7 +1162,67 @@ async function abrirCreador(opts) {
       if (hecho) { close(); toast('Añadido a ' + (d.n || 'la alianza')); }
     });
   }
-  pintaVT(); avisoPoder(); pintaTpl(); pintaPjs(); pintaReparto();
+  /* the warnings inside each section, each with a button that mends it: the grogs, servants and carters that are missing (the
+     characters are made at random), the Boons and Hooks that do not balance (entries of the book are added at random until they do),
+     the income that does not cover the expenses (sources of the book) and the Build Points not yet distributed (the library at random) */
+  const avisoEl = (n, tit, txt, bot, fn) => h('div', { class: 'cov-aviso cv-' + n, role: 'status' }, [h('span', { class: 'cv-ico', 'aria-hidden': 'true', text: n === 'error' ? '✖' : '!' }),
+    h('div', null, [h('b', { text: tit }), h('p', { text: txt })]),
+    bot ? h('button', { type: 'button', class: 'btn', onclick: ev => fn(ev.currentTarget) }, bot) : null]);
+  async function completaVTAlAzar(b) {
+    b.disabled = true;
+    try { await cargar(); } catch (e) { b.disabled = false; toast('No se han podido cargar las Ventajas y Trabas del libro: prueba otra vez.'); return; }
+    usaAjena(id);
+    const g = fichaDe(), nuevas = completaVT(g.vt);
+    b.disabled = false;
+    if (!nuevas.length) { toast('No he encontrado ninguna del libro que cuadre sin romper una regla: añádelas a mano.'); return; }
+    if (await guarda(g, null, 'Ventajas y Trabas al azar: ' + nuevas.join(', '))) { pintaVT(); viab.pinta(); }
+  }
+  async function arreglaIngresos(b) {
+    b.disabled = true;
+    const { FUENTES_LIBRO } = await import('./finanzaslibro.js');
+    usaAjena(id);
+    const g = fichaDe(), CATS = [['Exigua', 40], ['Normal', 100], ['Abundante', 250], ['Legendaria', 1000]];
+    const finDe = () => { const gg = normalizaHojas(JSON.parse(JSON.stringify(g))); return calcFin(gg, calcHab(gg), gg.vt); };
+    const usadas = new Set(g.fin.fuentes.map(x => x.clase).filter(Boolean)), nuevas = [];
+    for (let fin = finDe(), i = 0; i < 12 && fin.total > 0 && fin.balance < fin.total * 0.1; fin = finDe(), i++) {
+      const falta = fin.total * 1.1 - fin.ingresos, c = CATS.find(y => y[1] >= falta) || CATS[2], libres = FUENTES_LIBRO.filter(y => !usadas.has(y.k)), x = libres.length ? pick(libres) : null;
+      g.fin.fuentes.push(Object.assign({ n: x ? x.n : 'Otra fuente de ingresos', tipo: c[0], libras: c[1] }, x ? { clase: x.k } : {}));
+      if (x) usadas.add(x.k);
+      nuevas.push((x ? x.n : 'Otra fuente') + ' (' + c[0].toLowerCase() + ', ' + c[1] + ' libras)');
+    }
+    b.disabled = false;
+    if (!nuevas.length) return;
+    if (await guarda(g, null, 'Fuentes de ingresos al azar: ' + nuevas.join(', '))) { if (ganchos.fuentes) ganchos.fuentes(); viab.pinta(); }
+  }
+  function pintaAvisos() {
+    if (nueva) return;
+    usaAjena(id);
+    const g = fichaDe(), P = (g.hab || {}).personas || [], aPj = [], aVT = [], aIng = [], aPC = [];
+    if (!P.some(p => p.g === 'consejo')) aPj.push(['aviso', 'Consejo vacío', 'Añade los magi de la alianza: de ellos salen los grogs, sirvientes y transportistas que hacen falta.', 'Asignar magi', () => openDeSaga('consejo', 'Magos')]);
+    const fg = faltanGrogs(P);
+    if (fg.length) {
+      const n = k => fg.filter(x => x === k).length, txt = [[n('guerrero'), 'guerrero', 'guerreros'], [n('sirviente'), 'sirviente', 'sirvientes'], [n('transportista'), 'transportista', 'transportistas']].filter(x => x[0]).map(x => plural(x[0], x[1], x[2]));
+      aPj.push(['error', 'Faltan ' + new Intl.ListFormat('es').format(txt), 'Hace falta un guerrero por magus y los sirvientes y transportistas que piden los habitantes. «Rellenar» crea al azar los que faltan.', 'Rellenar al azar', b => rellenaGrogs(b)]);
+    }
+    if (g.vt.length && !g.enJuego) {
+      const b = balance(g.vt), dd = b.t - b.v;
+      if (dd) aVT.push(['aviso', dd > 0 ? 'Faltan Ventajas' : 'Faltan Trabas', 'Las ' + (dd > 0 ? 'Trabas pasan de las Ventajas' : 'Ventajas pasan de las Trabas') + ' en ' + plural(Math.abs(dd), 'punto', 'puntos') + ': la alianza de los personajes tiene que estar compensada.', dd > 0 ? 'Añadir Ventajas al azar' : 'Añadir Trabas al azar', completaVTAlAzar]);
+    }
+    try {
+      const gg = normalizaHojas(JSON.parse(JSON.stringify(g))), fin = calcFin(gg, calcHab(gg), gg.vt), lb = x => plural(Math.round(x * 10) / 10, 'libra', 'libras');
+      if (!gg.fin.fuentes.length && fin.total > 0) aIng.push(['error', 'Sin ingresos', 'Gasta ' + lb(fin.total) + ' al año y no tiene ninguna fuente de ingresos.', 'Añadir ingresos al azar', arreglaIngresos]);
+      else if (fin.balance < 0) aIng.push(['error', 'No se sostiene', 'Ingresa ' + lb(fin.ingresos) + ' y gasta ' + lb(fin.total) + ' al año: le faltan ' + lb(-fin.balance) + '.', 'Añadir ingresos al azar', arreglaIngresos]);
+      else if (fin.total > 0 && fin.balance < fin.total * 0.1) aIng.push(['aviso', 'Se sostiene por poco', 'Ingresa ' + lb(fin.ingresos) + ', gasta ' + lb(fin.total) + ' y le sobran ' + lb(fin.balance) + '.', 'Añadir ingresos al azar', arreglaIngresos]);
+    } catch (e) { /* the accounts cannot be worked out yet */ }
+    try {
+      const pc = viab.datos().pc;
+      if (pc.pres && pc.quedan > 0) aPC.push(['aviso', 'Puntos sin repartir', 'Quedan ' + plural(pc.quedan, 'Punto de Construcción', 'Puntos de Construcción') + ' sin repartir (de ' + pc.pres + ').', 'Repartir al azar…', () => generaBiblioteca()]);
+      else if (pc.pres && pc.quedan < 0) aPC.push(['error', 'Te pasas de puntos', 'Se reparten ' + plural(-pc.quedan, 'Punto de Construcción', 'Puntos de Construcción') + ' de más: quita alguno de las filas.']);
+    } catch (e) { /* the counter cannot be worked out yet */ }
+    [[avPj, aPj], [avVT, aVT], [avIng, aIng], [avPC, aPC]].forEach(([box, L]) => box.replaceChildren(...L.map(a => avisoEl(...a))));
+  }
+  { const pinta0 = viab.pinta; viab.pinta = () => { pinta0(); pintaAvisos(); }; }
+  pintaVT(); avisoPoder(); pintaTpl(); pintaPjs(); pintaReparto(); pintaAvisos();
 
   // ----- Notas del máster
   if (!propia) body.push(sec('Notas del máster', false, [field('Solo las ves tú en la web', h('textarea', { rows: 4, oninput: ev => { d.notasM = ev.target.value; } }, d.notasM || ''),
