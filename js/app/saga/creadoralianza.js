@@ -12,7 +12,7 @@ import { canWrite, curSeason, newId, numv } from './rules.js';
 import { confirmButton, confirmar, dbWrite, falta, field as campo, inp, localDel, localPut, openModal, sel, stamp, toast } from './core.js';
 import { detalleSituacion } from '../situacion.js';
 import { usaAjena } from './alianzactx.js';
-import { calcHab, gentePorMago, personaDe } from './alianzahojas.js';
+import { calcHab, gentePorMago, graficoHabitantes, personaDe } from './alianzahojas.js';
 import { PC_CATS, pcFila } from './pcedit.js';
 import { panelViabilidad } from './alianzaviabilidad.js';
 import { bookCovs, covenantsOf, libroF, sagaCov, sagaTrib, TRIBUNALES, tribName } from './covenant.js';
@@ -343,7 +343,7 @@ async function abrirCreador(opts) {
   // ----- Personajes: the covenant's magi, companions, grogs and magical animals, in its sheet of inhabitants (they are saved at once,
   // like the big editors); the old «Magi que importan» of another covenant are shown with them and go into the sheet when it is saved
   const legado = propia ? [] : d.magi.filter(m => String(m[0]).trim()), legado0 = legado.length > 0;
-  const listaPj = h('div', { class: 'cov-pjs', 'aria-live': 'polite' });
+  const listaPj = h('div', { class: 'cov-pjs', 'aria-live': 'polite' }), grafPj = h('div', { class: 'cov-pj-graf' });   // (the chart of who lives there, by kind)
   /* the reparto of Build Points goes by parts, each in its tab (pintaReparto); the rows of the characters (Especialistas or Personal, key
      «pj:id» or «hab:name») are written in each one's line of «Personajes» */
   const REPS = [], rep = (cats, otras, oculta, mas, sinFila) => { const o = { box: h('div', { class: 'pc-ed rp-ed' }), cats: cats, otras: otras, oculta: oculta, mas: mas, sinFila: sinFila }; REPS.push(o); return o.box; };
@@ -365,6 +365,7 @@ async function abrirCreador(opts) {
     if (nueva) return;
     usaAjena(id);
     const P = (fichaDe().hab || {}).personas || [];
+    grafPj.replaceChildren(graficoHabitantes(P));
     const viejos = legado.map(m => Object.assign(personaLegado(m), { viejo: m })).filter(v => !P.some(p => p.g === v.g && sinTilde(p.n) === sinTilde(v.n)));
     listaPj.replaceChildren(...GRUPOS_PJ.map(([k, t]) => {
       // (the apprentices go with the magi, «Aprendiz de …»)
@@ -521,7 +522,7 @@ async function abrirCreador(opts) {
   if (!nueva) {
     const hojas = id ? '#alianza--' + id : '#alianza--propia';
     body.push(sec('Personajes', false, [h('p', { class: 'fh', text: 'Los magi, compañeros, grogs y animales mágicos de la alianza. «Crear» abre el creador de personajes de la web' + (propia ? '' : ' (como PNJ)') + ' y lo añade a la alianza al guardarlo; «Asignar», uno que ya existe en la saga; «Al azar», uno nuevo eligiendo solo lo que importa. Van a su hoja de Habitantes. El rol de cada grog (guerrero, sirviente, transportista, jornalero o especialista) y de cada compañero dice para qué cuenta: los grogs, sirvientes y transportistas que necesita la alianza. Solo los especialistas cuestan Puntos de Construcción (casilla «PC»): la puntuación de su Habilidad de especialista (su oficio); un profesor, Comunicación + Enseñanza + esa Habilidad. Los demás grogs y compañeros no se compran con ellos («Alianzas», pág. 57). Cada mago trae su grog, un sirviente y un artesano, como en el libro básico.' }),
-      listaPj, h('div', { class: 'actions' }, [h('a', { class: 'btn ghost', href: hojas + '--habitantes', text: 'Hoja de Habitantes' })])]));
+      grafPj, listaPj, h('div', { class: 'actions' }, [h('a', { class: 'btn ghost', href: hojas + '--habitantes', text: 'Hoja de Habitantes' })])]));
   }
 
   // ----- Recursos: the chosen Boons and Hooks in sight (the button adds or takes them away) and the reparto of Build Points to change

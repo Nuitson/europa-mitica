@@ -13,7 +13,7 @@ import { calendarioAlianza, canWrite, curSeason, ID_TIEMPO, numv, reservaVis, sn
 import { writeEstado } from './seasons.js';
 import { fichaArchivo, sagaCov, sagaTrib, TRIBUNALES, tribName, tribTitle } from './covenant.js';
 import { auraCtx as sagaAura, ctxId, docAjena, esAjena, usaAjena } from './alianzactx.js';
-import { basico, calcFin, calcHab, generar, hojasDe, movimientos, nivelVida, hojasDesdeArchivo, limpiaHojas, normalizaHojas, viewHoja } from './alianzahojas.js';
+import { basico, calcFin, calcHab, generar, graficoHabitantes, hojasDe, movimientos, nivelVida, hojasDesdeArchivo, limpiaHojas, normalizaHojas, viewHoja } from './alianzahojas.js';
 import { detalleSituacion } from '../situacion.js';
 import { FONDOS, fondoDe, pcCapacidad, pcEditor, pcFila, pcFondos, pcProblemas, pcTotal } from './pcedit.js';
 import { hbActive, hbPregen, hbPregenData } from './homebrew.js';
@@ -594,6 +594,8 @@ function viewFicha(tab, id, ext) {
     res('habitantes', 'Habitantes', hab.poblacion + (hab.poblacion === 1 ? ' persona' : ' personas'), hab.ph + ' puntos'),
     res('finanzas', 'Finanzas', r0(saldo) + ' libras en tesorería', f.fin.fuentes.length ? 'balance ' + sg(Math.round(fin.balance)) + ' al año' : 'sin fuentes de ingresos'),
     res('vis', 'Vis', rv.total + (rv.total === 1 ? ' peón en reserva' : ' peones en reserva'), f.fin.visf.length ? va + (va === 1 ? ' peón' : ' peones') + ' al año de ' + f.fin.visf.length + (f.fin.visf.length === 1 ? ' fuente' : ' fuentes') : 'sin fuentes de vis')]));
+  // who lives there, by kind (the same chart as in the sheet of Habitantes and the editor's «Personajes»)
+  if (f.hab.personas.length) content.appendChild(graficoHabitantes(f.hab.personas));
   page.appendChild(content);
 }
 // one Boon or Hook on the sheet: its name and value; opened, its summary and the way to its page in the book

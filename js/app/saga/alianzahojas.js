@@ -545,12 +545,37 @@ async function generaFicha(p, f, guarda, alianza) {
     await guarda(f, 'Ficha de ' + (p.n || 'el magus') + ' creada y enlazada en el censo');
   } });
 }
+/* who lives in the covenant, by kind: a tall segmented bar (its share printed on each part that fits it) under the total, and a
+   legend with how many of each (its table view). The parts go always in this order and colour (the categorical slots of the chart
+   palette, css --hg-1…5), so a kind keeps its colour from one covenant to another */
+const TIPOS_HAB = [['magos', 'Magos', g => g === 'consejo' || g === 'aprendices'], ['comp', 'Compañeros', g => g === 'companeros'],
+  ['grogs', 'Grogs', g => ['turba', 'sirvientes', 'transportistas', 'jornaleros', 'especialistas', 'artesanos'].includes(g)],
+  ['animales', 'Animales', g => g === 'animales'], ['otros', 'Otros habitantes', () => true]];
+function graficoHabitantes(personas) {
+  const P = (personas || []).filter(p => p && String(p.n || '').trim()), tot = P.length;
+  const cuenta = TIPOS_HAB.map(([k, n, de]) => [k, n, 0, de]);
+  P.forEach(p => { cuenta.find(x => x[3](p.g))[2]++; });
+  const partes = cuenta.map((x, i) => ({ k: x[0], n: x[1], v: x[2], i: i + 1 })).filter(x => x.v > 0 || x.k !== 'otros');
+  const pc = v => (tot ? Math.round(v / tot * 100) : 0);
+  const bichos = cuenta.find(x => x[0] === 'animales')[2];
+  const txt = x => x.n + ': ' + x.v + ' de ' + tot + ' (' + pc(x.v) + ' %)';
+  const cabe = x => tot && x.v / tot >= 0.07;   // (a block too narrow for its share prints none: the legend says it)
+  const box = h('figure', { class: 'hab-graf' }, [
+    h('figcaption', { class: 'hab-graf-t' }, [h('b', { text: String(tot) }), h('span', { text: (tot === 1 ? ' habitante' : ' habitantes') + (bichos ? ': ' + (tot - bichos) + (tot - bichos === 1 ? ' persona y ' : ' personas y ') + bichos + (bichos === 1 ? ' animal' : ' animales') : '') })])]);   // (the sheet's «Población» counts the people only)
+  if (!tot) { box.appendChild(h('p', { class: 'fh', text: 'Todavía no vive nadie en la alianza.' })); return box; }
+  box.appendChild(h('div', { class: 'hab-graf-b', role: 'img', 'aria-label': 'Habitantes por tipo: ' + partes.filter(x => x.v).map(txt).join('; ') },
+    partes.filter(x => x.v).map(x => h('span', { class: 'hab-graf-p hg-' + x.i, style: 'flex-grow:' + x.v, tabindex: '0', title: txt(x), 'aria-label': txt(x) }, cabe(x) ? pc(x.v) + ' %' : ''))));
+  box.appendChild(h('ul', { class: 'hab-graf-l' }, partes.map(x => h('li', null, [h('i', { class: 'hg-' + x.i, 'aria-hidden': 'true' }), h('span', { text: x.n }),
+    h('b', { text: String(x.v) }), x.v && !cabe(x) ? h('span', { class: 'fh', text: pc(x.v) + ' %' }) : null]))));
+  return box;
+}
 function viewHabitantes(content, f, can, guarda, alianza) {
   const c = calcHab(f), hb = f.hab;
   if (!hb.personas.length) {
     content.appendChild(h('p', { class: 'note', text: can ? 'El censo está vacío: «Generar desde la creación» pone a los personajes de la saga, un grog por magus y los sirvientes y transportistas que hacen falta; luego se edita con «Editar habitantes».' : 'El máster aún no ha hecho el censo de la alianza.' }));
     return;
   }
+  content.appendChild(graficoHabitantes(hb.personas));
   content.appendChild(R.stats({ items: [{ l: 'Población', v: String(c.poblacion) }, { l: 'Hombres', v: String(c.hombres) }, { l: 'Mujeres', v: String(c.mujeres), s: 'fecundas (15-40): ' + c.fecundas },
     { l: 'Puntos de habitantes', v: String(c.ph) }, { l: 'Grogs de partida', v: String(c.grogReq), s: 'tiene ' + c.por.turba.n }, { l: 'Sirvientes requeridos', v: String(c.sirvReq), s: 'tiene ' + c.por.sirvientes.n + (c.sirvObj ? '; ' + c.sirvObj + ' menos por objetos' : '') }, { l: 'Transportistas requeridos', v: String(c.transReq), s: 'tiene ' + c.por.transportistas.n + (c.transObj ? '; ' + c.transObj + ' menos por objetos' : '') }] }));
   const faltan = [c.grogReq > c.por.turba.n ? 'faltan ' + (c.grogReq - c.por.turba.n) + ' grogs (uno por magus en la turba, como al fundar la alianza)' : '', c.sirvReq > c.por.sirvientes.n ? 'faltan ' + (c.sirvReq - c.por.sirvientes.n) + ' sirvientes' : '', c.transReq > c.por.transportistas.n ? 'faltan ' + (c.transReq - c.por.transportistas.n) + ' transportistas' : ''].filter(Boolean);
@@ -1222,4 +1247,4 @@ function viewHoja(tab, content, f, can, vt, guarda, alianza) {
   else if (tab === 'concilio') viewConcilio(content, f, can);
 }
 
-export { basico, gentePorMago, personaDe, hojasDe, ARMAS, CALIDAD, DONES, GRUPOS, movimientos, resumenDe, nivelVida, ptsDe, vidaDePj, calcFin, calcHab, contabilidadSec, generar, visSec, HOJAS, hojasDesdeArchivo, limpiaHojas, normalizaHojas, viewHoja };
+export { basico, gentePorMago, graficoHabitantes, personaDe, hojasDe, ARMAS, CALIDAD, DONES, GRUPOS, movimientos, resumenDe, nivelVida, ptsDe, vidaDePj, calcFin, calcHab, contabilidadSec, generar, visSec, HOJAS, hojasDesdeArchivo, limpiaHojas, normalizaHojas, viewHoja };

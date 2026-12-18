@@ -2884,3 +2884,23 @@ html.embed .main { padding-top: 16px; }
 .cov-sec-b > :empty:not(input):not(textarea):not(select) { display: none; }   /* (a warning with nothing to say takes no room) */
 .fld > .fh:empty { display: none; }
 .sit-pc p { margin: 0; font: 400 15.5px/1.45 var(--f-body); color: var(--ink); }
+
+/* the chart of the covenant's inhabitants by kind (alianzahojas.js, graficoHabitantes): the categorical slots of the chart palette,
+   light and dark steps (validated on --card), a tall segmented bar of 28px with a 2px gap between parts, and its legend */
+.hab-graf { --hg-1: #257de0; --hg-2: #f47230; --hg-3: #00b894; --hg-4: #f2a600; --hg-5: #ee7fac; --hg-t4: #0b0b0b;
+  margin: 0; padding: 14px 16px; border: 1px solid var(--rule); border-radius: 10px; background: var(--card); display: grid; gap: 10px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hab-graf { --hg-1: #338ced; --hg-2: #e76624; --hg-3: #00a888; --hg-4: #d28e05; --hg-5: #e24d8b; --hg-t4: #ffffff; } }
+:root[data-theme="dark"] .hab-graf { --hg-1: #338ced; --hg-2: #e76624; --hg-3: #00a888; --hg-4: #d28e05; --hg-5: #e24d8b; --hg-t4: #ffffff; }
+.hab-graf-t { font: 400 15px/1.2 var(--f-body); color: var(--ink-2); }
+.hab-graf-t b { font: 600 30px/1 var(--f-body); color: var(--ink); }
+.hab-graf-b { display: flex; gap: 2px; height: 28px; }
+.hab-graf-p { flex-basis: 0; min-width: 4px; border-radius: 4px; display: flex; align-items: center; padding: 0 8px; overflow: hidden; white-space: nowrap;
+  font: 600 13px/1 var(--f-ui); color: #fff; cursor: default; }
+.hab-graf-p:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.hab-graf-p:hover { filter: brightness(1.08); }
+.hab-graf .hg-1 { background: var(--hg-1); } .hab-graf .hg-2 { background: var(--hg-2); } .hab-graf .hg-3 { background: var(--hg-3); }
+.hab-graf .hg-4 { background: var(--hg-4); color: var(--hg-t4); } .hab-graf .hg-5 { background: var(--hg-5); }
+.hab-graf-l { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 20px; font: 400 15px/1.3 var(--f-body); color: var(--ink-2); }
+.hab-graf-l li { display: flex; align-items: center; gap: 6px; }
+.hab-graf-l i { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+.hab-graf-l b { color: var(--ink); font-weight: 600; }
