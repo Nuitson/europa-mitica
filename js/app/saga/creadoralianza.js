@@ -757,11 +757,20 @@ async function abrirCreador(opts) {
     eligeVarios('Asignar dinero de la web', 'Las libras que hay en la tesorería de la saga.', cand, lb > 0 ? 'La tesorería de la saga ya está en esta alianza.' : 'La tesorería de la saga está vacía.',
       () => ponFila('Dinero', { ref: 'tes', nombre: 'Tesorería de la saga', dato: String(lb) }));
   }
-  const ptsLab = l => 50 + 20 * Math.max(0, Math.round(numv(l.tam)));
-  function asignaLab() {
-    const cand = Object.keys(S.lab || {}).filter(i => S.lab[i] && !tieneRef('lab:' + i)).map(i => [i, S.lab[i].n || 'Laboratorio', (numv(S.lab[i].tam) ? 'Tamaño ' + numv(S.lab[i].tam) + ', ' : '') + ptsLab(S.lab[i]) + ' puntos']);
-    eligeVarios('Asignar laboratorios de la web', 'Los laboratorios de la web, como laboratorios de más (50 puntos; uno más grande, 50 + Tamaño × 20; cada magus ya tiene uno estándar sin coste).', cand,
-      'No hay laboratorios en la web que no estén ya en esta alianza.', ids => ids.forEach(i => { const n = 'Laboratorio «' + (S.lab[i].n || 'sin nombre') + '»'; ponFila('Construcción', { ref: 'lab:' + i, nombre: n, texto: propia ? null : n, pts: ptsLab(S.lab[i]) }); }));
+  // «Alianzas» (pág. 153): 50 + Tamaño × 20 (el Tamaño puede ser negativo), Virtud Mayor +20, Menor +10, Defecto Mayor −20, Menor −10 (las gratuitas, 0); nunca menos de 0
+  const ptsLab = (l, D) => {
+    const extra = (l.vd || []).reduce((t, x) => {
+      if (x.por) return t;   // lo que da un objeto no se paga
+      const d = ((D && D.vd) || []).find(v => v.n === x.n), p = d ? ({ Mayor: 20, Menor: 10 }[d.valor] || 0) : 0;
+      return t + (d && d.clase === 'Virtud' ? p : -p);
+    }, 0);
+    return Math.max(0, 50 + 20 * Math.round(numv(l.tam)) + extra);
+  };
+  async function asignaLab() {
+    const D = (await import('./laboratory.js')).labData() || await fetch('data/laboratorio.json').then(r => r.json()).catch(() => null);
+    const cand = Object.keys(S.lab || {}).filter(i => S.lab[i] && !tieneRef('lab:' + i)).map(i => [i, S.lab[i].n || 'Laboratorio', (numv(S.lab[i].tam) ? 'Tamaño ' + numv(S.lab[i].tam) + ', ' : '') + ptsLab(S.lab[i], D) + ' puntos']);
+    eligeVarios('Asignar laboratorios de la web', 'Los laboratorios de la web, como laboratorios de más (50 puntos; con otro Tamaño, 50 + Tamaño × 20; Virtud Mayor +20, Menor +10; Defecto Mayor −20, Menor −10; nunca menos de 0; cada magus ya tiene uno estándar sin coste).', cand,
+      'No hay laboratorios en la web que no estén ya en esta alianza.', ids => ids.forEach(i => { const n = 'Laboratorio «' + (S.lab[i].n || 'sin nombre') + '»'; ponFila('Construcción', { ref: 'lab:' + i, nombre: n, texto: propia ? null : n, pts: ptsLab(S.lab[i], D) }); }));
   }
   /* one at random: a preview, «Otro al azar» and «Añadir a la alianza». The levels of texts and items, up to the covenant's power */
   const tope = () => (PODER.find(n => n[0] === f.poder) || [])[2] || 50;
@@ -790,8 +799,8 @@ async function abrirCreador(opts) {
     if (que === 'fuente') return { n: pick(LUGARES), arte: pick(ARTS), peones: rnd(1, 5) };
     if (que === 'objeto') { const s = pick(AZ.spells.filter(x => numv(x.nivel) <= tope())); return s ? { n: pick(OBJETOS) + ' de «' + s.n + '»', nivel: numv(s.nivel), nota: s.n + ' (' + tefo(s) + ' ' + numv(s.nivel) + ')' } : null; }
     if (que === 'dinero') return { libras: rnd(5, 60) * 10 };
-    const tam = pick([0, 0, 1, 2, 3]);
-    return { n: tam ? 'Laboratorio no estándar de Tamaño ' + tam : 'Laboratorio adicional estándar', pts: 50 + 20 * tam };
+    const tam = pick([-1, 0, 0, 1, 2, 3]);
+    return { n: tam ? 'Laboratorio no estándar de Tamaño ' + tam : 'Laboratorio adicional estándar', pts: Math.max(0, 50 + 20 * tam) };
   }
   const costeLib = (q, x) => (q === 'texto' ? Math.ceil(numv(x.nivel) / 5) : AZ.L.libroPts(x));
   // books and texts at random until the points run out (summae and tractatus more often; the texts fill what is left)
