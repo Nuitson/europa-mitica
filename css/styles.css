@@ -2861,6 +2861,9 @@ html.embed .main { padding-top: 16px; }
 @media (max-width: 640px) { .cov-bots { grid-template-columns: 1fr; } }
 @media (max-width: 640px) { .rp-row.sc { grid-template-columns: minmax(0, 1fr) auto auto; } .rp-row.sc > :nth-child(2) { grid-column: auto; order: 0; } }
 .cov-tierras .fa-rows > .btn { display: none; }   /* (the buttons below add them) */
+.cov-cats { display: grid; gap: 12px; margin: 8px 0; }
+.cov-cats .cov-pj > .fh { flex: 0 0 auto; }
+.cov-cats .cov-pj .actions { margin-top: 4px; }
 .gen-lote-l { max-height: 40vh; overflow: auto; margin: 6px 0 0; padding-left: 18px; font-size: 15px; }
 /* «Interacciones» of another covenant (interacciones.js): the table and the «Comerciante» menu */
 .inter-t th.inter-g { text-align: center; border-bottom: 1px solid var(--rule); }

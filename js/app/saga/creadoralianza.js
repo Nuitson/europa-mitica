@@ -282,10 +282,20 @@ async function abrirCreador(opts) {
   const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
   const pick = L => L[Math.floor(Math.random() * L.length)];
   // ----- Construcciones: its lands and possessions (f.tierras: [name, area, inhabitants, notes]), to edit in place or to add with a window or at random
-  const tierrasBox = h('div', { class: 'cov-tierras' });
+  const tierrasBox = h('div', { class: 'cov-tierras' }), posesBox = h('div', { class: 'cov-tierras' }), cntT = h('span', { class: 'cov-pj-n' }), cntP = h('span', { class: 'cov-pj-n' });
   const COLS_T = [['Tierra o posesión', 'Valle de Ordesa, la torre del puente…'], ['Área', '4,5 km², 3 pisos…', 'fa-m'], ['Habitantes', '70', 'fa-n'], ['Notas', 'Notas']];
+  /* the sheet keeps one table of «Tierras y posesiones»: a row made here is told apart by its button; the others (the template's, the sheet's)
+     by what they say: an area in km², hectares… or a name of terrain (valley, forest, pastures…) is a land; the rest, a possession */
+  const sonTierra = new WeakSet(), sonPosesion = new WeakSet();
+  const esTierra = r => sonTierra.has(r) || (!sonPosesion.has(r) && (/\b(km|hect[aá]reas?|ha|acres?|leguas?|fanegas?|jornales?)\b|km²/i.test(String(r[1] || '')) || /^(el |la |los |las )?(valles?|bosques?|pastos?|vega|tierras?|prados?|campos?|monte|sierra|r[ií]o|lago|dehesa|selva|huertas?|vi[nñ]edos?|marjal|ribera)\b/i.test(String(r[0] || '').trim())));
   const pintaTierras = () => {
-    tierrasBox.replaceChildren(f.tierras.length ? filas(f.tierras, COLS_T, 'Añadir una fila en blanco') : h('p', { class: 'fh', text: 'Ninguna todavía: añádelas con los botones de abajo.' }));
+    const caja = (box, cnt, L, vacio) => {
+      cnt.textContent = String(L.length);
+      box.replaceChildren(...(L.length ? L.map(r => h('div', { class: 'fa-row' }, COLS_T.map(([l, ph, cl], j) => inp(r[j] == null ? '' : r[j], v => { r[j] = v; }, { placeholder: ph, 'aria-label': l, class: cl || null }))
+        .concat(h('button', { type: 'button', class: 'lnk', onclick: () => { f.tierras.splice(f.tierras.indexOf(r), 1); pintaTierras(); } }, 'Quitar')))) : [h('p', { class: 'fh', text: vacio })]));
+    };
+    caja(tierrasBox, cntT, f.tierras.filter(esTierra), 'Ninguna todavía: añádelas con los botones de abajo.');
+    caja(posesBox, cntP, f.tierras.filter(r => !esTierra(r)), 'Ninguna todavía: añádelas con los botones de abajo.');
   };
   const T_TIERRAS = [['El valle de', ['Ordesa', 'Añisclo', 'Pineta', 'Tena', 'Hecho', 'Ansó', 'Benasque', 'Broto']], ['El bosque de', ['robles', 'hayas', 'abetos', 'la Peña', 'los lobos', 'San Juan']],
     ['Los pastos de', ['la sierra', 'Gabardito', 'la Collada', 'Aísa', 'Linza']], ['La vega del río', ['Aragón', 'Gállego', 'Cinca', 'Ara', 'Ésera', 'Isábena']], ['Las tierras de labor de', ['Jaca', 'Sasal', 'Fanlo', 'Bielsa', 'Laspuña']]];
@@ -302,30 +312,33 @@ async function abrirCreador(opts) {
       [ok].concat(otra ? [otra] : [], [h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]));
     ok.addEventListener('click', () => {
       if (!String(r[0] || '').trim()) { falta(ins[0], posesion ? 'Escribe qué posesión es.' : 'Escribe el nombre de la tierra.'); return; }
-      f.tierras.push(r.map(v => String(v == null ? '' : v).trim()));
+      const fila = r.map(v => String(v == null ? '' : v).trim());
+      (posesion ? sonPosesion : sonTierra).add(fila); f.tierras.push(fila);
       pintaTierras(); close();
       toast((posesion ? 'Posesión' : 'Tierra') + ' añadida: ' + r[0]);
     });
   }
   // the covenant's laboratories: the rows «lab:…» (a laboratory of the web) and «sinlab:…» (a magus with none) of its Build Points, shown here
   const labAcc = {}, labBox = h('div', { class: 'cov-tierras' });
+  const cntL = h('span', { class: 'cov-pj-n' });
   const pintaLabs = () => {
     const L = filasPc(), rs = L.filter(r => /^(lab|sinlab):/.test(String(r[3] || '')));
+    cntL.textContent = String(rs.length);
     labBox.replaceChildren(...(rs.length ? rs.map(r => h('div', { class: 'rp-row sc' }, [h('span', { class: 'rp-lig', text: String(r[1] || '') }),
       h('span', { class: 'rp-ptx', text: plural(numv(r[2]), 'punto', 'puntos') }),
       h('button', { type: 'button', class: 'lnk', onclick: () => { L.splice(L.indexOf(r), 1); if (!propia) recTocado = true; viab.pinta(); pintaReparto(); } }, 'Quitar')]))
       : [h('p', { class: 'fh', text: 'Ninguno todavía: añádelos con los botones de abajo.' })]));
   };
   pintaTierras();
-  const botT = (t, fn, tip) => h('button', { type: 'button', class: 'btn ghost', title: tip, onclick: fn }, t);
-  body.push(sec('Construcciones', false, [h('p', { class: 'fh', text: 'Las tierras y las posesiones de la alianza (su edificio, sus torres, sus campos…). Se cambian aquí mismo y se guardan con «Guardar».' }), tierrasBox,
-    h('div', { class: 'cov-bots' }, [h('span', { class: 'cov-bots-t', text: 'Añadir' }), h('div', { class: 'actions' }, [botT('Tierra…', () => nuevaTierra(false, false), 'Un terreno: valle, bosque, pastos…'), botT('Posesión…', () => nuevaTierra(true, false), 'Un edificio o una propiedad')])]),
-    h('div', { class: 'cov-bots' }, [h('span', { class: 'cov-bots-t', text: 'Al azar' }), h('div', { class: 'actions' }, [botT('Tierra…', () => nuevaTierra(false, true), 'Una tierra del Pirineo al azar'), botT('Posesión…', () => nuevaTierra(true, true), 'Un edificio al azar')])]),
-    h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Laboratorios' }),
-      h('p', { class: 'fh', text: 'Los laboratorios de más de la alianza (cada magus ya tiene uno estándar sin coste). Cada uno cuesta Puntos de Construcción: 50 + Tamaño × 20, Virtud Mayor +20, Menor +10, Defecto Mayor −20, Menor −10. Un magus sin laboratorio da 50 puntos.' }), labBox,
-      h('div', { class: 'cov-bots' }, [h('span', { class: 'cov-bots-t', text: 'Añadir' }), h('div', { class: 'actions' }, [botT('Laboratorio…', () => labAcc.crea && labAcc.crea(), 'Uno nuevo, escribiendo sus datos')])]),
-      h('div', { class: 'cov-bots' }, [h('span', { class: 'cov-bots-t', text: 'Asignar de la web' }), h('div', { class: 'actions' }, [botT('Laboratorio…', () => labAcc.asigna && labAcc.asigna(), 'Uno que ya está en la web, o un magus sin laboratorio')])]),
-      h('div', { class: 'cov-bots' }, [h('span', { class: 'cov-bots-t', text: 'Al azar' }), h('div', { class: 'actions' }, [botT('Laboratorio…', () => labAcc.azar && labAcc.azar(), 'Un laboratorio más, estándar o más grande')])])])]));
+  /* a category of a tab, like each group of «Personajes»: its title with how many, what it has and its own buttons [[text, function, hint]…] */
+  const tarjeta = (titulo, cnt, ayuda, cuerpo, bots) => h('div', { class: 'cov-pj' }, [h('h3', null, [titulo, cnt]), ayuda ? h('p', { class: 'fh', text: ayuda }) : null, cuerpo,
+    h('div', { class: 'actions' }, bots.map(([x, fn, tip]) => h('button', { type: 'button', class: 'btn ghost', title: tip, onclick: fn }, x)))].filter(Boolean));
+  body.push(sec('Construcciones', false, [h('p', { class: 'fh', text: 'Las tierras, las posesiones y los laboratorios de la alianza, cada uno con sus botones: «Crear» escribe uno nuevo, «Asignar» toma uno que ya existe en la web y «Al azar» lo saca solo. Las tierras y las posesiones se cambian aquí mismo y se guardan con «Guardar».' }),
+    h('div', { class: 'cov-cats' }, [
+      tarjeta('Tierras', cntT, null, tierrasBox, [['Crear', () => nuevaTierra(false, false), 'Un terreno: valle, bosque, pastos…'], ['Al azar', () => nuevaTierra(false, true), 'Una tierra del Pirineo al azar']]),
+      tarjeta('Posesiones', cntP, null, posesBox, [['Crear', () => nuevaTierra(true, false), 'Un edificio o una propiedad'], ['Al azar', () => nuevaTierra(true, true), 'Un edificio al azar']]),
+      tarjeta('Laboratorios', cntL, 'Los laboratorios de más de la alianza (cada magus ya tiene uno estándar sin coste). Cada uno cuesta Puntos de Construcción: 50 + Tamaño × 20, Virtud Mayor +20, Menor +10, Defecto Mayor −20, Menor −10. Un magus sin laboratorio da 50 puntos.', labBox,
+        [['Crear', () => labAcc.crea && labAcc.crea(), 'Uno nuevo, escribiendo sus datos'], ['Asignar', () => labAcc.asigna && labAcc.asigna(), 'Uno que ya está en la web, o un magus sin laboratorio'], ['Al azar', () => labAcc.azar && labAcc.azar(), 'Un laboratorio más, estándar o más grande']])])]));
 
   // ----- Personajes: the covenant's magi, companions, grogs and magical animals, in its sheet of inhabitants (they are saved at once,
   // like the big editors); the old «Magi que importan» of another covenant are shown with them and go into the sheet when it is saved
@@ -550,6 +563,7 @@ async function abrirCreador(opts) {
         : [inp(r[1], v => { r[1] = v; toca(); }, { 'aria-label': 'Qué es', placeholder: 'Qué es' }),
           inp(r[2], v => { r[2] = v; toca(); }, { type: 'number', min: '0', inputmode: 'numeric', 'aria-label': 'Puntos', placeholder: 'Puntos', class: 'rp-pts' }), quitar]);
     });
+    if (o.cnt) o.cnt.textContent = String(filas.length);
     o.box.replaceChildren(...(filas.length ? filas : [h('p', { class: 'fh', text: 'Nada todavía: añádelo con los botones de abajo.' })]));
   }
   const plural = (n, a, b) => n + ' ' + (n === 1 ? a : b);
@@ -563,10 +577,21 @@ async function abrirCreador(opts) {
     // the buttons of a tab: [[text, function, hint]…] for «Añadir», «Asignar de la web» and «Al azar»
     const grupoBot = (t, L) => h('div', { class: 'cov-bots' }, [h('span', { class: 'cov-bots-t', text: t }), h('div', { class: 'actions' }, L.map(([x, fn, tip]) => h('button', { type: 'button', class: 'btn ghost', title: tip, onclick: fn }, x)))]);
     const botones = (anadir, asignar, alAzar) => [grupoBot('Añadir', anadir), grupoBot('Asignar de la web', asignar), grupoBot('Al azar', alAzar)];
-    body.push(sec('Biblioteca', false, [nota('Las summae, los tractatus y los textos de laboratorio de la alianza y lo que cuestan.'), rep(['Biblioteca', 'Textos de laboratorio']),
-      ...botones([['Summa…', () => nuevoLibro('Summa'), 'Una nueva, escribiendo sus datos'], ['Tractatus…', () => nuevoLibro('Tractatus'), 'Uno nuevo, escribiendo sus datos'], ['Texto de laboratorio…', () => nuevoTexto(), 'Uno nuevo, escribiendo sus datos']],
-        [['Summa…', () => asignaLibro('Summa'), 'Una que ya está en la biblioteca de la web'], ['Tractatus…', () => asignaLibro('Tractatus'), 'Uno que ya está en la biblioteca de la web'], ['Texto de laboratorio…', () => asignaTexto(), 'Uno que ya está en los textos de laboratorio de la web']],
-        [['Summa…', () => azar('summa'), 'De un Arte o una Habilidad, con un título de la base de datos de libros'], ['Tractatus…', () => azar('tractatus'), 'De un Arte o una Habilidad'], ['Texto de laboratorio…', () => azar('texto'), 'Un hechizo del catálogo, hasta el nivel que permite el poder de la alianza']]),
+    // a book row says its type: the web's book (libros:id) or the covenant's own (its key in the new ones); a hand-written one, in its words
+    const tipoLibro = r => {
+      const ref = String(r[3] || ''), b = propia ? (ref.indexOf('libros:') === 0 ? (S.li || {})[ref.slice(7)] : null) : ((recActual() || {}).libros || []).concat(recNuevos.libros).find(x => x.k === ref);
+      return b && b.tipo ? b.tipo : /tractatus/i.test(String(r[1] || '')) ? 'Tractatus' : 'Summa';
+    };
+    // each category of the library has its own card, like the groups of «Personajes»
+    const cat = (titulo, mkRep, bots) => { const box = mkRep(), o = REPS[REPS.length - 1]; o.cnt = h('span', { class: 'cov-pj-n' }); return tarjeta(titulo, o.cnt, null, box, bots); };
+    body.push(sec('Biblioteca', false, [nota('Las summae, los tractatus y los textos de laboratorio de la alianza y lo que cuestan. Cada categoría tiene sus botones: «Crear» escribe uno nuevo, «Asignar» toma uno de la web y «Al azar» lo saca solo.'),
+      h('div', { class: 'cov-cats' }, [
+        cat('Summae', () => rep(['Biblioteca'], false, r => tipoLibro(r) !== 'Summa'), [['Crear', () => nuevoLibro('Summa'), 'Una nueva, escribiendo sus datos'], ['Asignar', () => asignaLibro('Summa'), 'Una que ya está en la biblioteca de la web'],
+          ['Al azar', () => azar('summa'), 'De un Arte o una Habilidad, con un título de la base de datos de libros']]),
+        cat('Tractatus', () => rep(['Biblioteca'], false, r => tipoLibro(r) === 'Summa'), [['Crear', () => nuevoLibro('Tractatus'), 'Uno nuevo, escribiendo sus datos'], ['Asignar', () => asignaLibro('Tractatus'), 'Uno que ya está en la biblioteca de la web'],
+          ['Al azar', () => azar('tractatus'), 'De un Arte o una Habilidad']]),
+        cat('Textos de laboratorio', () => rep(['Textos de laboratorio']), [['Crear', () => nuevoTexto(), 'Uno nuevo, escribiendo sus datos'], ['Asignar', () => asignaTexto(), 'Uno que ya está en los textos de laboratorio de la web'],
+          ['Al azar', () => azar('texto'), 'Un hechizo del catálogo, hasta el nivel que permite el poder de la alianza']])]),
       h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Toda la biblioteca al azar' }),
         h('p', { class: 'fh', text: 'Summae, tractatus y textos de laboratorio al azar hasta gastar los Puntos de Construcción que digas (como mucho, los que quedan por repartir).' }),
         h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => generaBiblioteca() }, 'Generar la biblioteca al azar…')])])]));
