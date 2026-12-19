@@ -10,6 +10,7 @@ import { auraNow, auraTxt, canWrite, currentRaw, curSeason, entriesOf, esReserva
 import { openTesEditor, openVisEditor, tesMiniTable } from './seasons.js';
 import { VIS_AVISO, VIS_NOM, visContaminada } from './auras.js';
 import { galeriaFlotante } from './galeria.js';
+import { avisaCartas, sinLeer } from './correspondencia.js';
 import { criaturasSorted } from './criaturas.js';
 
 /* ---------- side panel, home and live figures on the Excel pages */
@@ -41,6 +42,8 @@ function sagaDocs() {
 function renderSagaSide() {
   // the session's gallery floats over every page of the saga (saga/galeria.js)
   galeriaFlotante();
+  // a new letter (the master's answer): the toast, once per letter, for the characters that are this user's
+  avisaCartas();
   const box = document.getElementById('sagaside'), mbox = document.getElementById('masterside');
   if (!box) return;
   box.innerHTML = '';
@@ -61,7 +64,7 @@ function renderSagaSide() {
   const groups = h('ul');
   PJ_GRUPOS.forEach(([k, name, tipos]) => {
     const L = pjs.filter(p => k === 'comp' ? !['Magus', 'Aprendiz', 'Grog'].includes(p.tipo) : tipos.includes(p.tipo));
-    const sub = h('ul', null, L.map(p => h('li', null, h('a', { class: 't-doc t-pj', href: '#pj--' + p._id, 'aria-current': raw === 'pj--' + p._id || raw.startsWith('pj--' + p._id + '--') ? 'page' : null, title: esReserva(p) ? 'Grog de reserva: lo puede llevar cualquier jugador' : null, }, [retratoDe(p, 'img-xs'), h('span', { text: p.nombre + (esReserva(p) ? ' · reserva' : '') })]))));
+    const sub = h('ul', null, L.map(p => h('li', null, h('a', { class: 't-doc t-pj', href: '#pj--' + p._id, 'aria-current': raw === 'pj--' + p._id || raw.startsWith('pj--' + p._id + '--') ? 'page' : null, title: esReserva(p) ? 'Grog de reserva: lo puede llevar cualquier jugador' : null, }, [retratoDe(p, 'img-xs'), h('span', { text: p.nombre + (esReserva(p) ? ' · reserva' : '') }), sinLeer(p._id).length ? h('span', { class: 't-carta', title: 'Carta nueva', 'aria-label': 'Carta nueva', text: '✉' }) : null]))));
     // the characters' own spreadsheets in the saga's archive (Astrid's…) go with the magi
     if (k === 'magi') sd.pj.forEach(d => sub.appendChild(h('li', null, sheetLink(d, raw))));
     if (!sub.children.length) sub.appendChild(h('li', { class: 't-none', text: 'Ninguno' }));

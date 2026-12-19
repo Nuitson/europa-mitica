@@ -61,7 +61,7 @@ function propuestas(na, ne) {
 /* what is left to do in the season that ends (a, e), in lines { txt, links? } */
 function pendientesDe(a, e) {
   const k = '--' + a + '-' + e, out = [];
-  const sinReparto = pjsSorted(false).filter(p => !S.av[p._id + k]);
+  const sinReparto = pjsSorted(false).filter(p => !p.pnj && !S.av[p._id + k]);   // (the NPCs are the master's, apart)
   if (sinReparto.length) out.push({ txt: 'Sin actividad elegida en esta estación', pjs: sinReparto });
   const conAventura = sinReparto.filter(p => aventurasDe(p, a, e).length);
   if (conAventura.length) out.push({ txt: 'De ellos, con una aventura que elegir', pjs: conAventura });

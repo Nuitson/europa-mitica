@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de viaje por calzadas romanas</title>
+<meta name="claude:search" content="Calculadora de viajes para Ars Magica sobre las calzadas romanas de Hispania y la Galia (mapa Viator-e) y de Italia, los Balcanes, Grecia y Anatolia hasta Constantinopla (Itiner-e) y los extremos marítimos de la Ruta de la Seda (Caffa, Trebisonda, Acre), con efecto del relieve, con capas de ciudades y pueblos medievales de 1000, 1200, 1300 y 1400, rutas marítimas a las islas de cada época, ríos navegables y almadías (Ebro, Segre, Navarra, Garona, Ródano, Guadalquivir), caminos de peregrinación a Santiago y coste del viaje en libras, sueldos y dineros. Se elige año, origen, destino y tipo de ruta (más rápida, más corta, calzadas principales o peregrinación) y la página traza la ruta en un mapa y la divide en jornadas. Parecido a ORBIS o a un planificador de rutas con estética de mapa antiguo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f5ef,#121a1c);--ink:light-dark(#1d1a16,#ece6da);--mute:light-dark(#625a50,#a59d90);
+--sea:light-dark(#a9cdd2,#0d2a31);--land:light-dark(#f2eee2,#1e2725);--coast:light-dark(#7da5ab,#2f4d52);
+--river:light-dark(#7fb2c0,#24505c);--road:light-dark(#5a4a3b,#cbb89c);--road2:light-dark(#9d8f80,#6f6658);
+--acc:#d63a1f;--seal:light-dark(#2f6f8f,#7fc4e0);--pilc:light-dark(#c99a1d,#e9c25a);--acc2:light-dark(#8e1f0e,#ff8a70);--panel:light-dark(#fff,#182224);--line:light-dark(#ddd6c8,#2c3a3b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
+h1{font-size:clamp(26px,4vw,40px);letter-spacing:.02em}
+h2{font-size:20px;margin:22px 0 8px}
+header{padding:18px 20px 12px;margin:auto}
+header p{margin:6px 0 0;color:var(--mute);max-width:70ch}
+main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:0;margin:auto;border-top:1px solid var(--line)}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+#wrap{position:relative;background:var(--sea);height:min(78vh,860px);min-height:420px;touch-action:none;overflow:hidden}
+@media(max-width:900px){#wrap{height:62vh}}
+svg#map{width:100%;height:100%;display:block;cursor:crosshair;user-select:none}
+.land{fill:var(--land);stroke:var(--coast);stroke-width:1;vector-effect:non-scaling-stroke}
+.riv{fill:none;stroke:var(--river);stroke-width:1;vector-effect:non-scaling-stroke}
+.r1{fill:none;stroke:var(--road);stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.r0{fill:none;stroke:var(--road2);stroke-width:.9;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.route{fill:none;stroke:var(--acc);stroke-width:5;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.off{fill:none;stroke:var(--acc);stroke-width:3;stroke-dasharray:6 5;vector-effect:non-scaling-stroke}
+.town{fill:var(--panel);stroke:var(--ink);vector-effect:non-scaling-stroke;stroke-width:1.2;cursor:pointer}.town.c2{fill:var(--ink)}.town.c1{fill:var(--road2)}
+.lbl.c2{font-weight:700}
+fieldset{border:0;padding:0;margin:0}legend.h{font-weight:700;font-size:14px;margin:0 0 6px;padding:0}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ink);vertical-align:middle;margin:0 6px 0 8px}
+.lbl{font:600 12px "Alegreya Sans",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:3px;pointer-events:none}
+.stop{fill:var(--acc2);stroke:var(--panel);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.pin{font:700 13px Cinzel,serif;fill:#fff;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.pinc{fill:var(--acc);stroke:#fff;stroke-width:2;vector-effect:non-scaling-stroke}
+#zoom{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+#zoom button{width:44px;height:44px;font-size:22px;padding:0}
+#hint{position:absolute;left:12px;bottom:10px;font-size:13px;background:color-mix(in srgb,var(--panel) 88%,transparent);padding:4px 10px;border-radius:6px;color:var(--mute)}
+#legend{position:absolute;left:12px;top:12px;font-size:13px;background:color-mix(in srgb,var(--panel) 88%,transparent);padding:6px 10px;border-radius:6px;display:grid;gap:2px}
+#legend i{display:inline-block;width:26px;height:0;border-top:3px solid var(--road);vertical-align:middle;margin-right:6px}
+#legend i.s{border-top:2px solid var(--road2)}#legend i.a{border-top:4px solid var(--acc)}
+aside{background:var(--panel);padding:16px 18px 28px;border-left:1px solid var(--line)}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 4px}
+select,input,button{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 10px;width:100%}
+button{cursor:pointer;width:auto;font-weight:700}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pick{font-size:13px;color:var(--mute);margin-top:4px}
+.pick button{min-height:32px;padding:2px 10px;font-size:13px;font-weight:500}
+#sum{margin-top:18px;border-top:2px solid var(--ink);padding-top:12px}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 10px}
+.big b{display:block;font:700 28px Cinzel,serif;line-height:1.1}
+.big span{font-size:13px;color:var(--mute)}
+.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:6px 0 2px;background:var(--line)}
+.bar i{display:block}.k{font-size:13px;color:var(--mute)}
+ol{padding-left:22px;margin:6px 0}ol li{margin:6px 0}
+.muted{color:var(--mute);font-size:14px}
+details{margin-top:16px;font-size:14px}summary{cursor:pointer;font-weight:700;min-height:32px}
+footer{margin:auto;padding:16px 20px 40px;font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+footer a,aside a{color:var(--acc2)}
+#load{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;color:var(--ink)}
+@media(prefers-reduced-motion:no-preference){svg#map g#vp{transition:none}}
+.sea{fill:none;stroke:var(--seal);stroke-width:1.6;stroke-dasharray:7 5;vector-effect:non-scaling-stroke;opacity:.85}
+.pil{fill:none;stroke:var(--pilc);stroke-width:5;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;opacity:.55}
+.route.rsea{stroke-dasharray:10 6}
+.anc{fill:var(--seal);stroke:var(--panel);stroke-width:1.2;vector-effect:non-scaling-stroke;cursor:pointer}
+b.anc{background:var(--seal);border-radius:1px;transform:rotate(45deg);width:9px;height:9px;border:0}
+#legend i.p{border-top:5px solid var(--pilc);opacity:.7}#legend i.m{border-top:2px dashed var(--seal)}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:0}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label{margin:0;text-align:center;padding:10px 4px;font:700 17px Cinzel,serif;cursor:pointer;min-height:44px;border-left:1px solid var(--line);display:grid;place-items:center}
+.seg label:first-of-type{border-left:0}
+.seg input:checked+label{background:var(--ink);color:var(--bg)}
+.seg input:focus-visible+label{outline:3px solid var(--acc);outline-offset:-3px}
+.seg2{grid-template-columns:repeat(2,minmax(0,1fr))}.seg2 label{font:700 14px "Alegreya Sans",sans-serif;border-top:1px solid var(--line)}
+.seg2 label:nth-of-type(odd){border-left:0}.seg2 label:nth-of-type(-n+2){border-top:0}
+.checks{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px}.checks label{display:flex;align-items:center;gap:8px;font-weight:500;margin:0;min-height:36px}
+.checks input{width:20px;height:20px;min-height:0;accent-color:var(--acc)}
+#srclist{padding-left:18px;font-size:14px}#srclist li{margin:6px 0}#srclist a{overflow-wrap:anywhere}
+ul{padding-left:20px}
+:root{--rivc:light-dark(#1f6fb2,#6fb6ff)}
+.rv{fill:none;stroke:var(--rivc);stroke-width:2.4;vector-effect:non-scaling-stroke;stroke-linecap:round;opacity:.85}
+.rv.raft{stroke-dasharray:2 4;stroke-width:3}
+.rv.conj{opacity:.5}
+.route.rriv{stroke-dasharray:14 4}
+#legend i.r{border-top:3px solid var(--rivc)}#legend i.rf{border-top:3px dotted var(--rivc)}
+.cost{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0}.cost td{padding:3px 0;border-bottom:1px solid var(--line)}.cost td:last-child{text-align:right;white-space:nowrap}.cost tr.tot td{font-weight:700;border-bottom:2px solid var(--ink)}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.row>div,.row3>div{display:flex;flex-direction:column}.row>div>label,.row3>div>label{flex:1;display:flex;align-items:flex-end}
+</style>
+
+</head>
+<body>
+<header>
+<h1>Itinerarium: viajes por las calzadas</h1>
+<p>Elige el año, el origen y el destino —o pulsa sobre el mapa— y calcula la ruta por las viejas calzadas romanas, los caminos de peregrinación, los ríos navegables, las almadías y las rutas marítimas a las islas, dividida en jornadas y con su coste para tu partida de Ars Magica.</p>
+</header>
+<main>
+<div id="wrap">
+<svg id="map" role="img" aria-label="Mapa de calzadas romanas, rutas marítimas, ríos navegables y caminos de peregrinación con la ruta calculada"><g id="vp"><g id="gl"></g><g id="gr"></g><g id="gsea"></g><g id="griv"></g><g id="groads"></g><g id="gpil"></g><g id="groute"></g><g id="gports"></g><g id="gtowns"></g><g id="gstops"></g><g id="gpins"></g></g></svg>
+<div id="legend"><span><i></i>Calzada principal</span><span><i class="s"></i>Calzada secundaria</span><span><i class="p"></i>Camino de peregrinación</span><span><i class="m"></i>Ruta marítima</span><span><i class="r"></i>Río navegable</span><span><i class="rf"></i>Almadías (solo río abajo)</span><span><i class="a"></i>Ruta calculada</span><span><b class="dot" style="background:var(--ink);width:12px;height:12px"></b>Ciudad ≥10.000 hab.</span><span><b class="dot" style="background:var(--road2)"></b>Villa 5.000–9.999</span><span><b class="dot" style="background:var(--panel);width:8px;height:8px"></b>Pueblo &lt;5.000</span><span><b class="dot anc"></b>Puerto</span></div>
+<div id="zoom"><button id="zin" aria-label="Acercar">+</button><button id="zout" aria-label="Alejar">−</button><button id="zfit" aria-label="Ver ruta completa" style="font-size:15px">⤢</button></div>
+<div id="hint">Arrastra para mover · rueda o pellizco para zoom · pulsa para fijar un punto</div>
+<div id="load">Cargando calzadas… <span id="prog"></span></div>
+</div>
+<aside>
+<form id="f">
+<fieldset><legend class="h">Capa de poblaciones y rutas (año)</legend><div class="seg" id="years"><input type="radio" name="yr" id="y1000" value="1000"><label for="y1000">1000</label><input type="radio" name="yr" id="y1200" value="1200" checked><label for="y1200">1200</label><input type="radio" name="yr" id="y1300" value="1300"><label for="y1300">1300</label><input type="radio" name="yr" id="y1400" value="1400"><label for="y1400">1400</label></div></fieldset>
+<p class="muted" id="ycount" style="margin:6px 0 0"></p>
+<div class="checks"><label><input type="checkbox" id="lsea" checked> Rutas marítimas</label><label><input type="checkbox" id="lpil" checked> Caminos de peregrinación</label><label><input type="checkbox" id="lriv" checked> Ríos y almadías</label><label><input type="checkbox" id="lconj"> Navatas del Cinca (sin documentación medieval)</label></div>
+<label for="a">Origen</label>
+<select id="a"></select>
+<label for="v">Escala (opcional)</label>
+<select id="v"></select>
+<label for="b">Destino</label>
+<select id="b"></select>
+<div class="pick">Al pulsar el mapa fijas:
+<button type="button" id="pa" aria-pressed="true">Origen</button>
+<button type="button" id="pv" aria-pressed="false">Escala</button>
+<button type="button" id="pb" aria-pressed="false">Destino</button></div>
+<fieldset style="margin-top:14px"><legend class="h">Tipo de ruta</legend><div class="seg seg2" id="prefs"><input type="radio" name="pref" id="pf-fast" value="fast" checked><label for="pf-fast">Más rápida</label><input type="radio" name="pref" id="pf-short" value="short"><label for="pf-short">Más corta</label><input type="radio" name="pref" id="pf-main" value="main"><label for="pf-main">Calzadas principales</label><input type="radio" name="pref" id="pf-pil" value="pil"><label for="pf-pil">Caminos de peregrinación</label></div></fieldset>
+<p class="muted" id="prefhelp" style="margin:6px 0 0"></p>
+<div class="row">
+<div><label for="mode">Modo de viaje</label>
+<select id="mode">
+<option value="30">A pie (30 km/día)</option>
+<option value="45">A caballo (45 km/día)</option>
+<option value="20">Carreta o caravana (20 km/día)</option>
+<option value="75">Mensajero con relevos (75 km/día)</option>
+<option value="c">Personalizado</option>
+</select></div>
+<div><label for="kmd">Km por jornada</label><input id="kmd" type="number" min="5" max="300" step="1" value="30" inputmode="numeric"></div>
+</div>
+<div class="row">
+<div><label for="season">Estación</label>
+<select id="season">
+<option value="1">Verano</option>
+<option value="0.9">Primavera</option>
+<option value="0.9">Otoño</option>
+<option value="0.7">Invierno</option>
+</select></div>
+<div><label for="sec">Calzada secundaria</label>
+<select id="sec">
+<option value="1">Igual de rápida</option>
+<option value="0.85" selected>85 % de velocidad</option>
+<option value="0.7">70 % de velocidad</option>
+</select></div>
+</div>
+<div class="row">
+<div><label for="seakm">Navegación (km/día)</label><input id="seakm" type="number" min="20" max="400" step="5" value="120" inputmode="numeric"></div>
+<div><label for="wait">Espera de barco (días)</label><input id="wait" type="number" min="0" max="30" step="0.5" value="2" inputmode="decimal"></div>
+</div>
+<div class="row">
+<div><label for="rraft">Almadía (km/día)</label><input id="rraft" type="number" min="5" max="150" step="1" value="35" inputmode="numeric"></div>
+<div><label for="rwait">Espera de barca o almadía (días)</label><input id="rwait" type="number" min="0" max="30" step="0.5" value="1" inputmode="decimal"></div>
+</div>
+<div class="row">
+<div><label for="rdown">Barca río abajo (km/día)</label><input id="rdown" type="number" min="5" max="200" step="1" value="35" inputmode="numeric"></div>
+<div><label for="rup">Barca río arriba (km/día)</label><input id="rup" type="number" min="2" max="100" step="1" value="15" inputmode="numeric"></div>
+</div>
+<details id="costs" style="margin-top:12px"><summary>Costes del viaje (en dineros)</summary>
+<div class="row"><div><label for="np">Viajeros</label><input id="np" type="number" min="1" max="200" step="1" value="1" inputmode="numeric"></div>
+<div><label for="nb">Monturas o bestias</label><input id="nb" type="number" min="0" max="200" step="1" value="0" inputmode="numeric"></div></div>
+<div class="row3">
+<div><label for="cfood">Comida (por persona y día)</label><input id="cfood" type="number" min="0" max="999" step="1" value="6" inputmode="numeric"></div>
+<div><label for="cbed">Posada (por persona y noche)</label><input id="cbed" type="number" min="0" max="999" step="1" value="2" inputmode="numeric"></div>
+<div><label for="cfod">Forraje (por bestia y día)</label><input id="cfod" type="number" min="0" max="999" step="1" value="3" inputmode="numeric"></div>
+</div>
+<div class="row3">
+<div><label for="csea">Pasaje por mar (por plaza y día)</label><input id="csea" type="number" min="0" max="999" step="1" value="40" inputmode="numeric"></div>
+<div><label for="criv">Pasaje por río (por plaza y día)</label><input id="criv" type="number" min="0" max="999" step="1" value="8" inputmode="numeric"></div>
+<div><label for="clib">Dineros por libra del juego (= salario anual de un campesino)</label><input id="clib" type="number" min="1" max="99999" step="1" value="1500" inputmode="numeric"></div>
+<div><label for="ctoll">Peajes (por jornada de camino)</label><input id="ctoll" type="number" min="0" max="999" step="1" value="0" inputmode="numeric"></div>
+</div>
+<div class="row"><div><label for="chire">Alquiler de bestia (por bestia y día)</label><input id="chire" type="number" min="0" max="999" step="1" value="0" inputmode="numeric"></div><div></div></div>
+<label for="gd">Mercancía transportada por el Ebro (peaje fluvial)</label>
+<select id="gd"><option value="-1">— Sin mercancía —</option></select>
+<div class="row"><div><label for="gq">Cantidad (cargas, quintales, piezas o libras)</label><input id="gq" type="number" min="1" max="9999" step="1" value="1" inputmode="numeric"></div><div></div></div>
+<p class="muted" style="margin:6px 0 0">12 dineros = 1 sueldo; 20 sueldos = 1 libra. Valores por defecto orientativos para la Corona de Aragón hacia 1300 (fuentes abajo). Pon alquiler si las bestias no son propias. El peaje de mercancías solo se cobra si la ruta navega por el Ebro en barca (años 1200–1400). Cada bestia embarcada paga una plaza.</p>
+</details>
+<label for="offr">Campo a través y caminos de las islas</label>
+<select id="offr"><option value="0.6">60 % de velocidad</option><option value="0.5" selected>50 % de velocidad</option><option value="0.33">33 % (montaña)</option></select>
+<label for="terr">Relieve (pendientes y barrancos)</label>
+<select id="terr"><option value="0">Ignorar el relieve</option><option value="0.5">Suave (calzadas bien trazadas)</option><option value="1" selected>Normal</option><option value="2">Duro (caminos de montaña)</option></select>
+<div class="btns"><button class="pri" type="submit">Calcular ruta</button><button type="button" id="swap">Invertir</button><button type="button" id="copy">Copiar itinerario</button></div>
+</form>
+<div id="sum" aria-live="polite"></div>
+<details><summary>Cómo calcula</summary>
+<p>La ruta se busca con el algoritmo de Dijkstra sobre el grafo de calzadas y rutas marítimas. «Más rápida» minimiza el tiempo; «Más corta», los kilómetros; «Calzadas principales» penaliza mucho las secundarias y solo las usa cuando no hay alternativa; «Caminos de peregrinación» encarece los tramos que no son camino de peregrinación del año elegido. Los días de viaje siempre se calculan con las velocidades reales, sea cual sea el tipo de ruta.</p>
+<p>Cada travesía por mar suma la espera de barco y la navegación. En invierno la navegación medieval se reducía mucho: la velocidad en mar se multiplica por 0,8 en primavera y otoño y por 0,4 en invierno. Todas las velocidades son orientativas y editables, no reglas oficiales de Ars Magica.</p>
+<p>Los ríos navegables se recorren en barca en ambos sentidos: río abajo, unos 35 km/día (de Zaragoza a Tortosa se hacían 7 etapas; por el cauce son unos 250 km); río arriba, a la sirga o a vela, mucho más despacio (15 km/día es una estimación). Las almadías, nabatas o rais solo bajan río abajo y solo en invierno y primavera (la temporada navarra iba de noviembre-diciembre a mayo-junio); los almadieros dormían en posadas de los pueblos del río. Cada embarque suma la espera de barca. Las navatas del Cinca no tienen documentación medieval en las fuentes consultadas (se documentan desde el s. XVI), así que están desactivadas por defecto.</p><p>El coste suma comida por persona y día, posada por persona y noche en tierra (no se paga al dormir a bordo), forraje por bestia y día, pasajes por día de navegación y peajes por jornada. Son precios orientativos y editables, no reglas de Ars Magica.</p>
+<p>Las poblaciones de cada capa son las que tienen población estimada para ese año en la base de Buringh; muchas cifras de pueblos son imputadas por el autor. Solo se muestran las que quedan a menos de 30 km de una calzada, de un puerto o en una isla con puerto. En las islas no hay calzadas trazadas: se va campo a través hasta el puerto más cercano.</p>
+<p>Las rutas marítimas son esquemáticas: unen puertos con conexión documentada en cada época (ver fuentes abajo) y se trazan por mar evitando la costa. Los caminos de peregrinación siguen las calzadas del mapa entre las etapas históricas, así que su trazado es aproximado.</p>
+</details>
+<details id="srcs"><summary>Fuentes de rutas, ríos y costes</summary><ul id="srclist"></ul></details>
+</aside>
+</main>
+<footer>
+Calzadas de Italia, Balcanes, Grecia y Anatolia hasta Constantinopla: <a href="https://doi.org/10.5281/zenodo.17122148">Itiner-e</a> (de Soto, Pažout, Brughmans et al., <i>Scientific Data</i> 2025, CC BY 4.0, <a href="https://doi.org/10.1038/s41597-025-06140-z">doi:10.1038/s41597-025-06140-z</a>). Relieve: modelo digital de elevaciones Terrarium (AWS Terrain Tiles; SRTM, ASTER y otras fuentes), muestreado cada 0,5 km. Calzadas de Hispania y la Galia: <a href="https://viatore.icac.cat/Map/">Viator-e</a> (ICAC; capas «Mercatore_Roman» y «Gallia3», fuentes: Arias 2006, De Soto 2010, Argüelles 2016, Barrington Atlas, Segard 2002, entre otras). Poblaciones y habitantes: E. Buringh, <a href="https://doi.org/10.17026/dans-xzy-u62q">«European urban population, 700–2000»</a>, DANS, 2021 (CC0), vía el repositorio <a href="https://github.com/Confoederatio/Stadester">Stadestér</a>. Rutas marítimas y caminos de peregrinación: ver «Fuentes» en el panel. Costas y ríos: <a href="https://www.naturalearthdata.com/">Natural Earth</a>. Los trazados de calzadas se simplificaron (~80 m) y los cabos sueltos a menos de 1,5 km se unieron para formar la red.
+</footer>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KX=Math.cos(43*Math.PI/180), S=100;
+const P=p=>[p[0]*KX*S,-p[1]*S];
+const hav=(a,b)=>{const r=Math.PI/180,dp=(b[1]-a[1])*r,dl=(b[0]-a[0])*r,h=Math.sin(dp/2)**2+Math.cos(a[1]*r)*Math.cos(b[1]*r)*Math.sin(dl/2)**2;return 2*6371.0088*Math.asin(Math.sqrt(h))};
+const fmt=(x,d=0)=>x.toLocaleString('es-ES',{maximumFractionDigits:d,minimumFractionDigits:d});
+const ll=p=>`${fmt(p[1],2)}°N ${fmt(Math.abs(p[0]),2)}°${p[0]<0?'O':'E'}`;
+let R,B,adj,segs,NV=0,vreal=[],vroute=[],towns,ports,portByNode,pts={a:null,v:null,b:null},pickT='a',route=null,yr='1200',pilSet=new Set();
+const pop=t=>t.h[yr]||0, alive=i=>pop(towns[i])>0, hab=t=>fmt(pop(t)*1000)+' hab.';
+const pref=()=>(document.querySelector('[name=pref]:checked')||{}).value||'fast';
+const PREFHELP={fast:'Minimiza los días de viaje.',short:'Minimiza los kilómetros, aunque vaya por calzadas secundarias.',main:'Usa calzadas principales siempre que pueda; las secundarias, solo si no hay otra.',main2:'',pil:'Sigue los caminos de peregrinación activos en el año elegido siempre que pueda.'};
+
+async function getJSON(u,cb){const r=await fetch(u);const rd=r.body.getReader();let n=0,ch=[];for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);n+=value.length;cb&&cb(n)}return JSON.parse(new TextDecoder().decode(await new Blob(ch).arrayBuffer()))}
+
+// ---- view ----
+const svg=$('map');let vb=[0,0,1,1];
+function setVB(){svg.setAttribute('viewBox',vb.join(' '));const sc=vb[2]/(svg.clientWidth||800);
+  for(const t of document.querySelectorAll('.lbl')){t.style.fontSize=(12*sc)+'px';t.style.strokeWidth=(3*sc)+'px';const k=t.dataset.k;t.style.display=(k==='2'||k==='p'&&sc<1.3||(k==='1'&&sc<1.1)||sc<0.55)?'':'none'}
+  for(const c of document.querySelectorAll('.town'))c.setAttribute('r',(+c.dataset.r||1)*2.6*sc);
+  for(const c of document.querySelectorAll('.anc')){const s=4*sc;c.setAttribute('x',+c.dataset.x-s);c.setAttribute('y',+c.dataset.y-s);c.setAttribute('width',2*s);c.setAttribute('height',2*s)}
+  for(const c of document.querySelectorAll('.stop'))c.setAttribute('r',4.5*sc);
+  for(const g of document.querySelectorAll('.pg'))g.setAttribute('transform',`translate(${g.dataset.x},${g.dataset.y}) scale(${sc})`)}
+function fit(x0,y0,x1,y1,pad=.08){const w=svg.clientWidth||800,h=svg.clientHeight||600;let bw=(x1-x0)*(1+2*pad),bh=(y1-y0)*(1+2*pad);const ar=w/h;if(bw/bh<ar)bw=bh*ar;else bh=bw/ar;vb=[(x0+x1)/2-bw/2,(y0+y1)/2-bh/2,bw,bh];setVB()}
+function toSvg(e){const r=svg.getBoundingClientRect();return[vb[0]+(e.clientX-r.left)/r.width*vb[2],vb[1]+(e.clientY-r.top)/r.height*vb[3]]}
+function zoomAt(f,cx,cy){vb=[cx-(cx-vb[0])*f,cy-(cy-vb[1])*f,vb[2]*f,vb[3]*f];setVB()}
+svg.addEventListener('wheel',e=>{e.preventDefault();const[x,y]=toSvg(e);zoomAt(e.deltaY>0?1.2:1/1.2,x,y)},{passive:false});
+const ptrs=new Map();let drag=null,moved=0;
+svg.addEventListener('pointerdown',e=>{svg.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);moved=0;drag={x:e.clientX,y:e.clientY,vb:[...vb]}});
+svg.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;const prev=ptrs.get(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);const r=svg.getBoundingClientRect();
+  if(ptrs.size===2){const[p1,p2]=[...ptrs.values()];const o=[...ptrs.entries()].find(([k])=>k!==e.pointerId)[1];const d0=Math.hypot(prev[0]-o[0],prev[1]-o[1]),d1=Math.hypot(p1[0]-p2[0],p1[1]-p2[1]);if(d0>0&&d1>0){const[x,y]=toSvg({clientX:(p1[0]+p2[0])/2,clientY:(p1[1]+p2[1])/2});zoomAt(d0/d1,x,y)}moved=99;return}
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;moved=Math.max(moved,Math.hypot(dx,dy));if(moved<5)return;vb[0]=drag.vb[0]-dx/r.width*vb[2];vb[1]=drag.vb[1]-dy/r.height*vb[3];setVB()});
+function up(e){if(!ptrs.has(e.pointerId))return;ptrs.delete(e.pointerId);if(e.type==='pointerup'&&moved<5&&ptrs.size===0&&R){const[x,y]=toSvg(e);onMapClick([x/(KX*S),-y/S],e.target)}if(ptrs.size===1){const[p]=[...ptrs.values()];drag={x:p[0],y:p[1],vb:[...vb]};moved=99}}
+svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+$('zin').onclick=()=>zoomAt(1/1.5,vb[0]+vb[2]/2,vb[1]+vb[3]/2);
+$('zout').onclick=()=>zoomAt(1.5,vb[0]+vb[2]/2,vb[1]+vb[3]/2);
+$('zfit').onclick=()=>fitRoute();
+new ResizeObserver(()=>{const w=svg.clientWidth,h=svg.clientHeight;if(!w||!h)return;const cx=vb[0]+vb[2]/2,cy=vb[1]+vb[3]/2,s=Math.max(vb[2]/w,vb[3]/h);vb=[cx-w*s/2,cy-h*s/2,w*s,h*s];setVB()}).observe(svg);
+
+// ---- drawing ----
+const pathD=a=>{let s='';for(let i=0;i<a.length;i+=2){const[x,y]=P([a[i],a[i+1]]);s+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}return s};
+const edgeFlat=e=>[...R.n[e[0]],...e[4],...R.n[e[1]]];
+function drawBase(){
+  $('gl').innerHTML=B.land.map(r=>`<path class="land" d="${pathD(r)}Z"/>`).join('');
+  $('gr').innerHTML=B.rivers.map(r=>`<path class="riv" d="${pathD(r)}"/>`).join('');
+  let d0='',d1='';for(const e of R.e){if(e[2]>1)continue;if(e[2])d1+=pathD(edgeFlat(e));else d0+=pathD(edgeFlat(e))}
+  $('groads').innerHTML=`<path class="r0" d="${d0}"/><path class="r1" d="${d1}"/>`;
+}
+function seaActive(e){return e[2]===2&&e[5].includes(yr)}
+function rivActive(e){return(e[2]===4||e[2]===5)&&e[5].includes(yr)&&(!R.rv[e[7]].c||$('lconj').checked)}
+const raftSeason=()=>[1,3].includes($('season').selectedIndex);
+const rivName=ri=>R.rv[ri].n,rivShort=ri=>R.rv[ri].n.replace(/ \(.*$/,'');
+function drawLayers(){
+  pilSet=new Set();for(const g of R.pg)if(g.y.includes(yr))for(const i of g.e)pilSet.add(i);
+  let dp='';for(const i of pilSet)dp+=pathD(edgeFlat(R.e[i]));
+  $('gpil').innerHTML=$('lpil').checked?`<path class="pil" d="${dp}"/>`:'';
+  $('gsea').innerHTML=$('lsea').checked?R.e.map((e,i)=>seaActive(e)?`<path class="sea" d="${pathD(e[4])}"><title>${esc(seaName(e))} · ${fmt(e[3])} km · ${esc(srcText(e[6]))}</title></path>`:'').join(''):'';
+  $('griv').innerHTML=$('lriv').checked?R.e.map(e=>{if(!rivActive(e))return'';const rv=R.rv[e[7]];return`<path class="rv${e[2]===5?' raft':''}${rv.c?' conj':''}" d="${pathD(e[4])}"><title>${esc(rv.n)}${e[2]===5?' · solo río abajo, en invierno y primavera':''} · ${fmt(e[3])} km · ${esc(srcText(e[6],R.rs))}</title></path>`}).join(''):'';
+  const used=new Set();for(const e of R.e)if(seaActive(e)){used.add(e[0]);used.add(e[1])}
+  $('gports').innerHTML=ports.map((p,k)=>{if(!used.has(p.v))return'';const[x,y]=P(p.p);return`<rect class="anc" data-port="${k}" data-x="${x.toFixed(1)}" data-y="${y.toFixed(1)}" transform="rotate(45 ${x.toFixed(1)} ${y.toFixed(1)})"><title>Puerto de ${esc(p.n)}</title></rect>${p.town?'':`<text class="lbl" data-k="p" x="${(x+6).toFixed(1)}" y="${(y+12).toFixed(1)}">${esc(p.n)}</text>`}`}).join('');
+}
+function drawTowns(){
+  const list=towns.map((t,i)=>[t,i]).filter(([t])=>pop(t)>0).sort((a,b)=>pop(a[0])-pop(b[0]));
+  $('gtowns').innerHTML=list.map(([t,i])=>{const[x,y]=P(t.p),p=pop(t),k=p>=10?2:p>=5?1:0,r=[1,1.35,1.8][k];
+    const tip=`${t.short} — ${hab(t)} en ${yr}${t.a.length?'\nTambién: '+t.a.slice(0,4).join(', '):''}\nEstimación: ${t.s[yr]||''}`;
+    return`<circle class="town c${k}" data-t="${i}" data-r="${r}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3"><title>${esc(tip)}</title></circle><text class="lbl c${k}" data-k="${k}" x="${(x+5).toFixed(1)}" y="${(y-4).toFixed(1)}">${esc(t.short)}</text>`}).join('');
+  const n=list.length,c=list.filter(([t])=>pop(t)>=10).length,ns=R.e.filter(seaActive).length,nr=new Set(R.e.filter(rivActive).map(e=>e[7])).size,np=R.pg.filter(g=>g.y.includes(yr)).length;
+  $('ycount').textContent=`Año ${yr}: ${fmt(n)} poblaciones (${c} de 10.000 hab. o más), ${ns} rutas marítimas, ${nr} rutas fluviales y ${np} caminos de peregrinación.`;
+  setVB()}
+function refreshYear(){drawLayers();drawTowns();fillSelects()}
+
+// ---- graph ----
+function build(){
+  const N=R.n.length,vk=new Map();vreal=[];vroute=[];
+  const V=(ri,n)=>{const k=ri+':'+n;if(!vk.has(k)){vk.set(k,N+vreal.length);vreal.push(n);vroute.push(ri)}return vk.get(k)};
+  for(const e of R.e)if(e[2]>=4){V(e[7],e[0]);V(e[7],e[1])}
+  NV=vreal.length;adj=Array.from({length:N+NV},()=>[]);segs=[];
+  for(let k=0;k<NV;k++){adj[vreal[k]].push([N+k,-2,true]);adj[N+k].push([vreal[k],-3,true])}
+  R.e.forEach((e,i)=>{if(e[2]>=4){const a=V(e[7],e[0]),b=V(e[7],e[1]);adj[a].push([b,i,true]);adj[b].push([a,i,false])}else{adj[e[0]].push([e[1],i,true]);adj[e[1]].push([e[0],i,false])}
+    const a=e[2]===2||e[2]>=4?chunk(e[4]):[R.n[e[0]],...chunk(e[4]),R.n[e[1]]];e.geo=e[2]===3?[R.n[e[0]],R.n[e[1]]]:a;
+    let acc=0;e.cum=[0];for(let k=1;k<e.geo.length;k++){acc+=hav(e.geo[k-1],e.geo[k]);e.cum.push(acc)}const f=e[3]/(acc||1);e.cum=e.cum.map(c=>c*f);
+    if(e[2]<2)for(let k=1;k<e.geo.length;k++)segs.push([i,k])});
+}
+const chunk=a=>{const o=[];for(let i=0;i<a.length;i+=2)o.push([a[i],a[i+1]]);return o};
+function snap(p){let best={d:1e9};const kx=Math.cos(p[1]*Math.PI/180);
+  for(const[i,k]of segs){const g=R.e[i].geo,a=g[k-1],b=g[k];const ax=(a[0]-p[0])*kx,ay=a[1]-p[1],bx=(b[0]-p[0])*kx,by=b[1]-p[1];const dx=bx-ax,dy=by-ay,L=dx*dx+dy*dy;let t=L?-(ax*dx+ay*dy)/L:0;t=Math.max(0,Math.min(1,t));const x=ax+t*dx,y=ay+t*dy,d=x*x+y*y;if(d<best.d)best={d,i,k,t}}
+  const e=R.e[best.i],g=e.geo,a=g[best.k-1],b=g[best.k],q=[a[0]+(b[0]-a[0])*best.t,a[1]+(b[1]-a[1])*best.t];
+  const along=e.cum[best.k-1]+(e.cum[best.k]-e.cum[best.k-1])*best.t,off=hav(p,q);
+  let ip=null;for(const pt of ports){if(!pt.i)continue;const d=hav(p,pt.p);if(!ip||d<ip.d)ip={d,pt}}
+  if(ip&&ip.d<off)return{p,q:R.n[ip.pt.v],node:ip.pt.v,off:ip.d};
+  return{p,q,edge:best.i,k:best.k,along,off}}
+function townPoint(i){const t=towns[i];return{p:t.p,q:R.n[t.v],node:t.v,off:t.o,town:i}}
+function portPoint(k){const pt=ports[k];return{p:pt.p,q:R.n[pt.v],node:pt.v,off:hav(pt.p,R.n[pt.v]),port:k}}
+
+// cost in "main-road km equivalent"; cfg: {secF,offF,perDay,seaPerDay,wait,pref}
+// relieve: R.tr[i]=[subida m, bajada m, 0,1 km con pendiente >12 %, relieve local medio m] (MDT Terrarium/AWS, z10, muestreo cada 0,5 km)
+function terr(i,fwd,tw){const t=R.tr&&R.tr[i];if(!t||!tw)return 1;const km=R.e[i][3]||1,up=fwd?t[0]:t[1];return(1+tw*(up*.008+t[2]/10)/km)*(1+tw*Math.min(.5,Math.max(0,(t[3]-120)/1200)))}
+const realOf=v=>v<R.n.length?v:vreal[v-R.n.length];
+function costOf(i,c,fwd=true){if(i===-2)return c.rwait*c.perDay;if(i===-3)return 0;const e=R.e[i],t=e[2],km=e[3];
+  if(t>=4){if(!rivActive(e)||(t===5&&(!fwd||!raftSeason())))return Infinity;return c.pref==='short'?km:km*c.perDay/(t===5?c.rraft:fwd?c.rdown:c.rup)}
+  if(t===2){if(!e[5].includes(yr))return Infinity;return c.pref==='short'?km:c.wait*c.perDay+km*c.perDay/c.seaPerDay}
+  if(c.pref==='short')return km;
+  let w=(t===1?km:t===0?km/c.secF:km/c.offF)*(t<2?terr(i,fwd,c.tw):1);
+  if(c.pref==='main'&&t===0)w*=4;
+  if(c.pref==='pil'&&t<2&&!pilSet.has(i))w*=2.5;
+  return w}
+function sp(A,Bp,c){const N=R.n.length+NV,dist=new Float64Array(N+2).fill(Infinity),prev=new Int32Array(N+2).fill(-1),pe=new Int32Array(N+2).fill(-1);
+  const w=(i,f)=>costOf(i,c,f);const S=N,T=N+1;const ext={[S]:[],[T]:[]};
+  const attach=(X,id)=>{if(X.node!=null){ext[id].push([X.node,-1,0]);return}const e=R.e[X.edge],f=w(X.edge)/(e[3]||1);ext[id].push([e[0],X.edge,X.along*f]);ext[id].push([e[1],X.edge,(e[3]-X.along)*f])};
+  attach(A,S);attach(Bp,T);
+  const tIn=new Map();for(const[n,ei,cc]of ext[T])tIn.set(n,[...(tIn.get(n)||[]),[ei,cc]]);
+  let direct=null;if(A.edge!=null&&A.edge===Bp.edge)direct=Math.abs(A.along-Bp.along)*w(A.edge)/(R.e[A.edge][3]||1);
+  if(A.node!=null&&A.node===Bp.node)direct=0;
+  const h=[];const push=(d,n)=>{h.push([d,n]);let i=h.length-1;while(i>0){const p=(i-1)>>1;if(h[p][0]<=h[i][0])break;[h[p],h[i]]=[h[i],h[p]];i=p}};
+  const pop_=()=>{const t=h[0],l=h.pop();if(h.length){h[0]=l;let i=0;for(;;){let a=2*i+1,b=a+1,m=i;if(a<h.length&&h[a][0]<h[m][0])m=a;if(b<h.length&&h[b][0]<h[m][0])m=b;if(m===i)break;[h[m],h[i]]=[h[i],h[m]];i=m}}return t};
+  dist[S]=0;push(0,S);
+  while(h.length){const[d,u]=pop_();if(d>dist[u])continue;if(u===T)break;
+    const nb=u===S?ext[S].slice():adj[u].map(([n,ei,f])=>[n,ei,w(ei,f)]);
+    if(u<N&&tIn.has(u))for(const[ei,cc]of tIn.get(u))nb.push([T,ei,cc]);
+    if(u===S&&direct!=null)nb.push([T,A.edge??-1,direct]);
+    for(const[n,ei,cc]of nb){const nd=d+cc;if(nd<dist[n]){dist[n]=nd;prev[n]=u;pe[n]=ei;push(nd,n)}}}
+  if(!isFinite(dist[T]))return null;
+  const chain=[];let u=T;while(u!==S){chain.push([prev[u],u,pe[u]]);u=prev[u]}chain.reverse();
+  const pieces=[];
+  for(const[a,b,ei]of chain){if(ei===-2){const q=R.n[realOf(a)];pieces.push({g:[q,q],t:'rwait',km:0,ri:vroute[b-R.n.length]});continue}if(ei<0)continue;const e=R.e[ei];let g;
+    if(a===S&&b===T&&A.edge!=null)g=sub(e,A.along,Bp.along);
+    else if(a===S&&A.edge!=null)g=sub(e,A.along,b===e[0]?0:e[3]);
+    else if(b===T&&Bp.edge!=null)g=sub(e,a===e[0]?0:e[3],Bp.along);
+    else{const from=a===S?A.node:realOf(a);g=from===e[0]?e.geo.slice():e.geo.slice().reverse()}
+    const from=a===S?(A.node??e[0]):realOf(a);
+    pieces.push({g,t:e[2],ei,from,km:0,dir:from===e[0],ri:e[7]})}
+  for(const p of pieces){let k=0;for(let i=1;i<p.g.length;i++)k+=hav(p.g[i-1],p.g[i]);p.km=k}
+  return pieces}
+function sub(e,s0,s1){const g=e.geo,c=e.cum;const at=s=>{let k=1;while(k<c.length-1&&c[k]<s)k++;const t=(s-c[k-1])/((c[k]-c[k-1])||1);return[k,[g[k-1][0]+(g[k][0]-g[k-1][0])*t,g[k-1][1]+(g[k][1]-g[k-1][1])*t]]};
+  const rev=s1<s0;const[lo,hi]=rev?[s1,s0]:[s0,s1];const[k0,p0]=at(lo),[k1,p1]=at(hi);const out=[p0,...g.slice(k0,k1),p1];return rev?out.reverse():out}
+
+// ---- UI ----
+function fillSelects(){
+  const opts=towns.map((t,i)=>[t,i]).filter(([t])=>pop(t)>0).sort((a,b)=>a[0].short.localeCompare(b[0].short,'es'));
+  const html=opts.map(([t,i])=>`<option value="${i}">${esc(t.short)} (${fmt(pop(t)*1000)})</option>`).join('')+'<optgroup label="Puertos">'+ports.map((p,k)=>p.town?'':`<option value="p${k}">${esc(p.n)} (puerto)</option>`).join('')+'</optgroup>';
+  for(const id of['a','b','v']){const cur=$(id).value;
+    $(id).innerHTML=(id==='v'?'<option value="">— Sin escala —</option>':'')+'<option value="map" hidden>Punto del mapa</option>'+html;
+    if(cur===''||cur==='map'||cur[0]==='p'){$(id).value=cur;if(cur==='map')setMapLabel(id,pts[id]);continue}
+    if(cur&&alive(+cur))$(id).value=cur;else if(cur){pts[id]=townPoint(+cur);$(id).value='map';setMapLabel(id,pts[id])}}
+}
+function setMapLabel(id,X){const o=$(id).querySelector('option[value=map]');if(o&&X)o.textContent=nameOf(X)}
+function setPick(k){pickT=k;for(const[x,id]of[['a','pa'],['v','pv'],['b','pb']]){$(id).setAttribute('aria-pressed',x===k);$(id).classList.toggle('pri',x===k)}}
+for(const[x,id]of[['a','pa'],['v','pv'],['b','pb']])$(id).onclick=()=>setPick(x);
+function onMapClick(ll_,tgt){let pt;const d=tgt&&tgt.dataset||{};
+  if(d.t!=null){$(pickT).value=String(+d.t);pt=townPoint(+d.t)}
+  else if(d.port!=null){const k=+d.port;pt=portPoint(k);if(ports[k].town!=null&&alive(ports[k].town)){$(pickT).value=String(ports[k].town);pt=townPoint(ports[k].town)}else $(pickT).value='p'+k}
+  else{pt=snap(ll_);$(pickT).value='map';setMapLabel(pickT,pt)}
+  pts[pickT]=pt;setPick('b');calc()}
+function readSel(id){const v=$(id).value;if(v==='')return null;if(v==='map')return pts[id];if(v[0]==='p')return portPoint(+v.slice(1));return townPoint(+v)}
+for(const r of document.querySelectorAll('[name=yr]'))r.addEventListener('change',()=>{if(!r.checked||!R)return;yr=r.value;refreshYear();calc(false)});
+for(const r of document.querySelectorAll('[name=pref]'))r.addEventListener('change',()=>{$('prefhelp').textContent=PREFHELP[pref()];calc(false)});
+$('terr').onchange=()=>calc();
+$('mode').onchange=()=>{const m=$('mode').value;if(m!=='c')$('kmd').value=m;const np=Math.max(1,+$('np').value||1);$('nb').value=m==='30'?0:m==='20'?Math.max(2,np):np;calc()};
+$('kmd').oninput=()=>{const m=[...$('mode').options].find(o=>o.value===$('kmd').value);$('mode').value=m?m.value:'c';calc()};
+for(const id of['season','sec','offr'])$(id).onchange=()=>calc();
+for(const id of['gq','seakm','wait','rdown','rup','rwait','rraft','np','nb','cfood','cbed','cfod','csea','criv','ctoll','chire','clib'])$(id).oninput=()=>calc(false);
+for(const id of['lsea','lpil','lriv'])$(id).onchange=()=>drawLayers();
+$('gd').onchange=()=>calc(false);
+$('lconj').onchange=()=>{drawLayers();drawTowns();calc(false)};
+for(const id of['a','b','v'])$(id).onchange=()=>calc();
+$('f').onsubmit=e=>{e.preventDefault();calc(true)};
+$('swap').onclick=()=>{const a=$('a').value,b=$('b').value,pa=pts.a;pts.a=pts.b;pts.b=pa;$('a').value=b;$('b').value=a;setMapLabel('a',pts.a);setMapLabel('b',pts.b);calc(true)};
+
+function nearestTown(p,max=15){let b=null;for(const t of towns){if(!pop(t))continue;const d=hav(p,t.p);if(d<=max&&(!b||d<b.d))b={t,d}}return b}
+function nameOf(X){if(!X)return'';if(X.town!=null)return towns[X.town].short+(alive(X.town)?'':` (no figura en ${yr})`);if(X.port!=null)return'puerto de '+ports[X.port].n;return'punto '+ll(X.p)}
+const portName=v=>portByNode.get(v)?.n||'puerto';
+const srcText=(keys,src=R.s)=>(keys||[]).map(k=>src[k]?.[0]).filter(Boolean).join('; ');
+const lsd=d=>{d=Math.round(d);const l=Math.floor(d/240),s=Math.floor(d%240/12),r=d%12;return[l?l+' lb':'',s?s+' s':'',r||!d?r+' d':''].filter(Boolean).join(' ')};
+function seaName(e){return`${portName(e[0])} ↔ ${portName(e[1])}`}
+
+function calc(fitIt){
+  if(!R)return;const A=readSel('a'),V=readSel('v'),Bp=readSel('b');
+  pts.a=A;pts.b=Bp;pts.v=V;
+  drawPins();if(!A||!Bp){$('sum').innerHTML='<p class="muted">Elige origen y destino.</p>';$('groute').innerHTML='';$('gstops').innerHTML='';route=null;return}
+  const secF=+$('sec').value,offF=+$('offr').value,season=+$('season').value,kmd=Math.max(5,+$('kmd').value||30);
+  const seaS=[1,.8,.8,.4][$('season').selectedIndex],seaKmd=Math.max(10,+$('seakm').value||120),wait=Math.max(0,+$('wait').value||0);
+  const perDay=kmd*season,seaPerDay=seaKmd*seaS;
+  const rraft=Math.max(2,+$('rraft').value||35),rdown=Math.max(2,+$('rdown').value||35),rup=Math.max(1,+$('rup').value||15),rwait=Math.max(0,+$('rwait').value||0);
+  const tw=+$('terr').value,cfg={secF,offF,perDay,seaPerDay,wait,pref:pref(),rdown,rup,rwait,rraft,tw};
+  const legs=V?[[A,V],[V,Bp]]:[[A,Bp]];const pieces=[];
+  for(const[x,y]of legs){
+    if(x.off>0.05)pieces.push({g:[x.p,x.q],t:'off',km:x.off});
+    const r=sp(x,y,cfg);if(!r){$('sum').innerHTML=`<p>No hay conexión entre esos puntos en el año ${yr}: puede que no haya ruta marítima documentada a esa isla en esa época.</p>`;$('groute').innerHTML='';$('gstops').innerHTML='';route=null;return}
+    for(const p of r){if(p.t==='rwait')p.eff=rwait*perDay;if(p.t===2)pieces.push({g:[p.g[0],p.g[0]],t:'wait',km:0,port:portName(p.from),eff:wait*perDay});pieces.push(p)}
+    if(y.off>0.05)pieces.push({g:[y.q,y.p],t:'off',km:y.off})}
+  for(const p of pieces)p.f=p.t==='off'||p.t===3?offF:p.t===2?seaPerDay/perDay:p.t===4||p.t===5?(p.t===5?rraft:p.dir?rdown:rup)/perDay:(p.t===1?1:p.t===0?secF:1)/(p.t<2&&p.ei!=null?terr(p.ei,p.dir,tw):1);
+  const sum=f=>pieces.filter(f).reduce((s,p)=>s+p.km,0);
+  const km=sum(()=>1),kmMain=sum(p=>p.t===1),kmSec=sum(p=>p.t===0),kmSea=sum(p=>p.t===2),kmOff=sum(p=>p.t==='off'||p.t===3),kmRiv=sum(p=>p.t===4||p.t===5),kmPil=sum(p=>p.t<2&&pilSet.has(p.ei));
+  const isW=p=>p.t==='wait'||p.t==='rwait';
+  const eff=pieces.reduce((s,p)=>s+(isW(p)?p.eff:p.km/p.f),0),days=eff/perDay;
+  const nWait=pieces.filter(p=>p.t==='wait').length,nRw=pieces.filter(p=>p.t==='rwait').length;
+  // stages
+  const stops=[];let budget=perDay,day=1;
+  for(const p of pieces){const n=Math.max(1,p.g.length-1);for(let i=1;i<=n;i++){let a=p.g[i-1]||p.g[0];const b=p.g[i]||p.g[0];let seg=isW(p)?p.eff:hav(a,b)/p.f;
+      while(seg>=budget-1e-9&&seg>0){const t=budget/seg;const q=[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];stops.push({q,day,kind:p.t,port:p.port,ri:p.ri});day++;seg-=budget;a=q;budget=perDay}
+      budget-=seg}}
+  if(stops.length&&budget>perDay-1e-6)stops.pop();
+  const passed=[];const seen=new Set();for(const p of pieces){if(p.t===2||isW(p))continue;for(const q of p.g)for(let i=0;i<towns.length;i++){if(seen.has(i)||!alive(i))continue;if(hav(q,towns[i].p)<3){seen.add(i);passed.push(i)}}}
+  route={pieces,stops,km,days};
+  $('groute').innerHTML=pieces.filter(p=>!isW(p)).map(p=>`<path class="${p.t==='off'||p.t===3?'off':p.t===2?'route rsea':p.t>=4?'route rriv':'route'}" d="${pathD(p.g.flat())}"/>`).join('');
+  $('gstops').innerHTML=stops.map(s=>{const[x,y]=P(s.q);return`<circle class="stop" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4"><title>Fin de la jornada ${s.day}</title></circle>`}).join('');
+  const dd=Math.ceil(days-1e-9);
+  const stopTxt=s=>{if(s.kind==='rwait'){const n=nearestTown(s.q,25);return`esperando ${R.rv[s.ri].t===5?'la almadía':'barca'} para el ${esc(rivShort(s.ri))}${n?` en <b>${esc(n.t.short)}</b>`:''}`}
+    if(s.kind===5){const n=nearestTown(s.q,25);return`noche con la almadía amarrada${n?` cerca de <b>${esc(n.t.short)}</b>`:''} (ruta del ${esc(rivShort(s.ri))})`}
+    if(s.kind===4){const n=nearestTown(s.q,25);return`${'a bordo'} en la ruta del ${esc(rivShort(s.ri))}${n?`, cerca de <b>${esc(n.t.short)}</b>`:''}`}
+    if(s.kind==='wait')return`esperando barco en el puerto de <b>${esc(s.port)}</b>`;if(s.kind===2)return`a bordo, en alta mar (${ll(s.q)})`;const n=nearestTown(s.q);return n?`pernocta cerca de <b>${esc(n.t.short)}</b> <span class="muted">(${hab(n.t)}, a ${fmt(n.d,0)} km)</span>`:`noche en ruta, a ${ll(s.q)}`};
+  const st=stops.map(s=>`<li><b>Jornada ${s.day}:</b> ${stopTxt(s)}</li>`).join('');
+  const crossings=pieces.filter(p=>p.t===2).map(p=>{const e=R.e[p.ei],to=p.from===e[0]?e[1]:e[0];return`<li><b>${esc(portName(p.from))} → ${esc(portName(to))}</b>: ${fmt(p.km)} km, ${fmt(p.km/seaPerDay,1)} días de navegación${wait?` + ${fmt(wait,1)} de espera`:''}. <span class="muted">${esc(srcText(e[6]))}</span></li>`}).join('');
+  const rlegs=[];let prevP=null;for(const p of pieces){if(p.t===4||p.t===5){const last=rlegs[rlegs.length-1];if(last&&prevP&&prevP.ri===p.ri&&(prevP.t===4||prevP.t===5)){last.km+=p.km;last.d+=p.km/p.f/perDay;last.b=p.g[p.g.length-1]}else rlegs.push({ri:p.ri,t:p.t,dir:p.dir,km:p.km,d:p.km/p.f/perDay,a:p.g[0],b:p.g[p.g.length-1],src:R.e[p.ei][6]})}prevP=p}
+  const tn=q=>{const n=nearestTown(q,25);return n?n.t.short:ll(q)};
+  const rivTxt=rlegs.map(l=>`<li><b>${esc(tn(l.a))} → ${esc(tn(l.b))}</b> ${l.t===5?'en almadía':'en barca'} en la ruta del ${esc(rivShort(l.ri))}${l.t===4?(l.dir?', río abajo':', río arriba'):''}: ${fmt(l.km)} km, ${fmt(l.d,1)} días${rwait?` + ${fmt(rwait,1)} de espera`:''}. <span class="muted">${esc(srcText(l.src,R.rs))}</span></li>`).join('');
+  // costs (dineros)
+  const np_=Math.max(1,+$('np').value||1),nb_=Math.max(0,+$('nb').value||0),cf=+$('cfood').value||0,cb=+$('cbed').value||0,cfo=+$('cfod').value||0,cs=+$('csea').value||0,cr=+$('criv').value||0,ct=+$('ctoll').value||0,ch=+$('chire').value||0,gi=+$('gd').value,gq=Math.max(1,+$('gq').value||1);
+  const ddc=Math.ceil(days-1e-9);let nInn=0,nAboard=0;
+  for(const s_ of stops){if(s_.kind===2||s_.kind===4)nAboard++;else nInn++}
+  const pl=(n,a,b)=>`${fmt(n,Number.isInteger(n)?0:1)} ${n===1?a:b}`;
+  const seaDays=kmSea/seaPerDay,rivDays=rlegs.reduce((s,l)=>s+l.d,0),roadDays=Math.max(0,days-seaDays-rivDays-(nWait*wait+nRw*rwait));
+  const sd=Math.round(seaDays*10)/10,rd=Math.round(rivDays*10)/10,jd=Math.ceil(roadDays-1e-9);
+  const C=[['Comida',ddc*np_*cf,`${pl(ddc,'día','días')} × ${pl(np_,'persona','personas')} × ${cf} d`],['Posada',nInn*np_*cb,`${pl(nInn,'noche','noches')} en tierra × ${pl(np_,'persona','personas')} × ${cb} d${nAboard?` (${pl(nAboard,'noche','noches')} a bordo, sin posada)`:''}`],
+    ['Forraje',ddc*nb_*cfo,`${pl(ddc,'día','días')} × ${pl(nb_,'bestia','bestias')} × ${cfo} d`],['Pasaje por mar',seaDays*(np_+nb_)*cs,`${pl(sd,'día','días')} × ${pl(np_+nb_,'plaza','plazas')} × ${cs} d`],
+    ['Pasaje por río',rivDays*(np_+nb_)*cr,`${pl(rd,'día','días')} × ${pl(np_+nb_,'plaza','plazas')} × ${cr} d`],['Peajes',jd*ct,`${pl(jd,'jornada','jornadas')} de camino × ${ct} d`],['Alquiler de bestias',ddc*nb_*ch,`${pl(ddc,'día','días')} × ${pl(nb_,'bestia','bestias')} × ${ch} d`]].filter(x=>x[1]>0);
+  const tl=ebroToll(pieces,gi);if(tl)C.push(['Peaje fluvial del Ebro',tl.tot*gq,`${pl(gq,'unidad','unidades')} × ${tl.hit.length} puestos (${tl.hit.map(x=>x[0]).join(', ')}) = ${fmt(tl.tot,1)} d por unidad`]);
+  const ctot=C.reduce((s,x)=>s+x[1],0);
+  const costHtml=`<h2>Coste estimado</h2><table class="cost">${C.map(([l,v,d])=>`<tr><td>${l} <span class="muted">${d}</span></td><td>${lsd(v)}</td></tr>`).join('')}<tr class="tot"><td>Total</td><td>${lsd(ctot)}</td></tr></table><p><b>En moneda del juego: ${fmt(Math.round(ctot/Math.max(1,+$("clib").value||1500)*1000)/1000)} libras de plata</b> <span class="muted">(1 libra = ${+$('clib').value||1500} d; ajustable. 1 libra = salario anual de un campesino: 5 d/día × 300 jornales.)</span></p><p class="muted">≈ ${fmt(Math.max(1,Math.round(ctot/5)))} jornal${Math.round(ctot/5)>1?'es':''} de peón (5 d/día, Zaragoza, 1301). Precios editables en «Costes del viaje».</p>`;
+  const pilNames=R.pg.filter(g=>g.y.includes(yr)).map(g=>{const set=new Set(g.e);return[g.n,pieces.filter(p=>p.t<2&&set.has(p.ei)).reduce((s,p)=>s+p.km,0)]}).filter(x=>x[1]>=25).sort((a,b)=>b[1]-a[1]).map(([n,k])=>`${n} (${fmt(k)} km)`);
+  const w=x=>(x/km*100).toFixed(1)+'%';
+  $('sum').innerHTML=`<h2 style="margin-top:0">${esc(nameOf(A))} → ${esc(nameOf(Bp))}</h2>${V?`<p class="muted">Por ${esc(nameOf(V))}</p>`:''}
+  <div class="big"><div><b>${fmt(km)}</b><span>km</span></div><div><b>${fmt(days,1)}</b><span>días de viaje</span></div><div><b>${fmt(km/1.48)}</b><span>millas romanas</span></div></div>
+  <div class="bar" aria-hidden="true"><i style="width:${w(kmMain)};background:var(--road)"></i><i style="width:${w(kmSec)};background:var(--road2)"></i><i style="width:${w(kmSea)};background:var(--seal)"></i><i style="width:${w(kmRiv)};background:var(--rivc)"></i><i style="width:${w(kmOff)};background:var(--acc)"></i></div>
+  <div class="k">${[['Principal',kmMain],['Secundaria',kmSec],['Mar',kmSea],['Río',kmRiv],['Campo a través',kmOff]].filter(x=>x[1]>=0.5).map(([l,v])=>`${l} ${fmt(v)} km`).join(' · ')}${kmPil>=0.5?` · por camino de peregrinación ${fmt(kmPil)} km`:''}</div>
+  <p class="muted">${fmt(perDay,1)} km/jornada por calzada principal${kmSea?`, ${fmt(seaPerDay)} km/día en el mar`:''}${kmRiv?`, río: almadía ${fmt(rraft)}, barca ${fmt(rdown)} abajo y ${fmt(rup)} arriba (km/día)`:''}${nWait+nRw?`, ${nWait+nRw} embarque${nWait+nRw>1?'s':''}`:''} · ${dd} jornada${dd>1?'s':''} (llegada el día ${dd}).</p>
+  ${pilNames.length?`<p>Sigue: ${pilNames.map(esc).join(' · ')}</p>`:''}
+  ${costHtml}
+  ${crossings||rivTxt?`<h2>Travesías</h2><ul>${crossings}${rivTxt}</ul>`:''}
+  ${stops.length?`<h2>Etapas</h2><ol>${st}<li><b>Jornada ${dd}:</b> llegada a <b>${esc(nameOf(Bp))}</b></li></ol>`:'<p>Se llega en una sola jornada.</p>'}
+  ${passed.length?`<h2>Poblaciones en el camino (${yr})</h2><p>${passed.map(i=>`${esc(towns[i].short)} <span class="muted">${fmt(pop(towns[i])*1000)}</span>`).join(' · ')}</p>`:''}`;
+  if(fitIt!==false)fitRoute();else setVB();
+}
+function fitRoute(){if(!route){fitAll();return}let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const p of route.pieces)for(const q of p.g){const[x,y]=P(q);x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)}fit(x0,y0,x1,y1,.12)}
+function fitAll(){const[a,b]=[P([-9.6,47]),P([31,35])];fit(a[0],a[1],b[0],b[1],.02)}
+function drawPins(){$('gpins').innerHTML=[['a','A'],['v','E'],['b','B']].filter(([k])=>pts[k]).map(([k,l])=>{const[x,y]=P(pts[k].p);return`<g class="pg" data-x="${x}" data-y="${y}" transform="translate(${x},${y})"><circle class="pinc" r="11"/><text class="pin">${l}</text></g>`}).join('');setVB()}
+$('copy').onclick=async()=>{if(!route)return;const t=$('sum').innerText;try{await navigator.clipboard.writeText(t);$('copy').textContent='Copiado'}catch{$('copy').textContent='No se pudo copiar'}setTimeout(()=>$('copy').textContent='Copiar itinerario',1500)};
+const TOLLST=[['Tortosa',0.52,40.81],['Ascó',0.57,41.19],['Mequinenza',0.30,41.37],['Velilla',-0.42,41.40],['Pina',-0.53,41.49],['Zaragoza',-0.88,41.66],['El Castellar',-1.0,41.72],['Alagón',-1.12,41.77],['Gallur',-1.32,41.87]];
+const TOLLP=[['Brasil, grana, índigo, laca, cordobán, papel (carga)',[24,12,12,12,24,96,12,24,24]],['Búchines, cera, estaño, cobre (carga)',[12,6,6,6,12,48,6,12,12]],['Alumbre, algodón, comino, orégano, especias (quintal)',[6,3,3,3,6,24,3,6,6]],['Hierro, acero (carga)',[3,1.5,1.5,1.5,3,12,1.5,3,3]],['Paño de seda, boj (carga), azúcar (quintal)',[2,1,1,1,1,3,1,1,1]],['Alquicel, cenicir, albornoces (pieza)',[2,1,1,1,1,3,1,0,1]],['Seda (libra)',[1,.5,.5,.5,.5,1.5,.5,.5,.5]]];
+const dseg=(p,a,b)=>{const k=Math.cos(p[1]*Math.PI/180),ax=(a[0]-p[0])*k,ay=a[1]-p[1],bx=(b[0]-p[0])*k,by=b[1]-p[1],dx=bx-ax,dy=by-ay,L=dx*dx+dy*dy;let t=L?-(ax*dx+ay*dy)/L:0;t=Math.max(0,Math.min(1,t));return Math.hypot(ax+t*dx,ay+t*dy)*111.2};
+function ebroToll(pieces,gi){if(gi<0||+yr<1200)return null;const ps=pieces.filter(p=>p.t===4&&R.rv[p.ri].id==='ebro');if(!ps.length)return null;
+  const hit=TOLLST.map((st,k)=>[st,k]).filter(([st])=>ps.some(p=>{for(let i=1;i<p.g.length;i++)if(dseg([st[1],st[2]],p.g[i-1],p.g[i])<6)return true;return false}));
+  return hit.length?{hit:hit.map(([st,k])=>[st[0],TOLLP[gi][1][k]]),tot:hit.reduce((a,[,k])=>a+TOLLP[gi][1][k],0)}:null}
+const COSTSRC=[
+  ['Peaje fluvial del Ebro de Alfonso II (1162-1196), confirmado por Jaime I en 1252: tarifas por mercancía en Tortosa, Ascó, Mequinenza, Velilla, Pina, Zaragoza, El Castellar, Alagón y Gallur (Gual Camarena 1967, en J. M. Vidal Marcos, TFG, UB, 2018). Se aplica a 1200, 1300 y 1400 sin actualizar; la posición de El Castellar es aproximada','https://diposit.ub.edu/items/4592bb28-d88f-4097-ad77-3a154ce8664b'],
+  ['Cuenta de la embajada navarra de Pedro de Rosas a Cerdeña (1355), un día en Fraga: pan 12 d, vino 15 d, posada 18 d, aceite, salsa y cocina 6 d para toda la comitiva (F. Serrano Larráyoz)','https://www.cervantesvirtual.com/obra-visor/un-proyecto-de-embajada-navarra-a-cerdea-cuestiones-alimentarias-de-un-viaje-a-mediados-del-siglo-xiv-0/html/02479cfe-82b2-11df-acc7-002185ce6064_8.html'],
+  ['Libro-registro de Miguel Royo, merino de Zaragoza (1301): jornal del maestro de obras 14 d jaqueses, peones 4,5–5 d; cahíz de trigo 9–10 s; un correo de Zaragoza a Murcia y Lorca, 20 s; un viaje de seis días con cinco bestias de carga, 48 s 7 d; 10 s por una bestia de alquiler (C. Orcástegui y E. Sarasa)','https://dialnet.unirioja.es/descarga/articulo/108347.pdf'],
+  ['Cuenta de posada de 1331 (recopilación secundaria, moneda inglesa): camas a 2 d por persona y noche; forraje 10 d para 4 caballos','https://www.hoboes.com/pub/Role-Playing/Fantasy/Real%20History/Medieval%20Prices/Price%20List/'],
+  ['Pasaje de un pasajero de Mallorca a Anfa en una coca (1320): 1 libra 12 sueldos','https://medievalistas.es/wp-content/uploads/attachments/00193.pdf'],
+  ['Peajes fluviales: el castillaje de Marcilla cobraba una o más maderas por almadía (en especie); el pasaje por río no tiene tarifa medieval localizada y el valor por defecto es una estimación','https://dialnet.unirioja.es/descarga/articulo/7275789.pdf'],
+  ['Peajes terrestres: en la Corona de Aragón abundan los aranceles de lezdas y peajes, a diferencia de León y Castilla (sin tarifa por viajero localizada; por defecto, 0)','https://revistas.ucm.es/index.php/ELEM/article/download/ELEM8686220849A/24235/25396']];
+function fillSources(){
+  const seen=new Set(),li=[];
+  for(const[k,[t,u]]of Object.entries(R.s))li.push(`<li>Mar: ${esc(t)}. <a href="${esc(u)}">${esc(decodeURIComponent(u).replace(/^https:\/\//,''))}</a></li>`);
+  for(const[k,[t,u]]of Object.entries(R.ps))li.push(`<li>Peregrinación: ${esc(t)}. <a href="${esc(u)}">${esc(decodeURIComponent(u).replace(/^https:\/\//,''))}</a></li>`);
+  for(const[k,[t,u]]of Object.entries(R.rs))li.push(`<li>Ríos: ${esc(t)}. <a href="${esc(u)}">${esc(decodeURIComponent(u).replace(/^https:\/\//,''))}</a></li>`);
+  li.push(`<li>Rutas fluviales por año: ${R.rv.map(r=>`${esc(r.n)} (${r.y.join(', ')}${r.c?'; sin documentación medieval':''})`).join(' · ')}</li>`);
+  for(const[t,u]of COSTSRC)li.push(`<li>Costes: ${esc(t)}. <a href="${esc(u)}">${esc(decodeURIComponent(u).replace(/^https:\/\//,''))}</a></li>`);
+  li.push(`<li>Rutas por año: ${R.pg.map(g=>`${esc(g.n)} (${g.y.join(', ')})`).join(' · ')}</li>`);
+  $('srclist').innerHTML=li.join('')}
+
+(async()=>{
+  try{[B,R]=await Promise.all([getJSON('base.json'),getJSON('roads.json',n=>$('prog').textContent=fmt(n/1024)+' KB')])}
+  catch(err){$('load').textContent='No se pudieron cargar los datos.';return}
+  const cnt={};for(const t of R.t)cnt[t.n]=(cnt[t.n]||0)+1;
+  const CC={Spain:'España',France:'Francia',Portugal:'Portugal',Italy:'Italia',Switzerland:'Suiza',Andorra:'Andorra'};
+  towns=R.t.map(t=>({...t,short:cnt[t.n]>1?`${t.n} (${CC[t.c]||t.c})`:t.n}));
+  ports=R.ports.map(p=>{const ti=towns.findIndex(t=>hav(t.p,p.p)<8);return{...p,town:ti>=0?ti:null}});
+  portByNode=new Map(ports.map(p=>[p.v,p]));
+  const ck=document.querySelector('[name=yr]:checked');if(ck)yr=ck.value;
+  $('prefhelp').textContent=PREFHELP[pref()];
+  $('gd').innerHTML+=TOLLP.map((t,i)=>`<option value="${i}">${esc(t[0])}</option>`).join('');
+  build();drawBase();refreshYear();fillSources();$('load').remove();
+  const ix=n=>String(towns.findIndex(t=>t.n===n));
+  $('a').value=ix('Barcelona');$('b').value=ix('Santiago');setPick('a');
+  fitAll();calc(false);
+})();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

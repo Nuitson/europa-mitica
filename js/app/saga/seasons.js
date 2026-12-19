@@ -37,6 +37,7 @@ const PRACTICA = [
 const PRACTICA_TXT = 'Los PX de la práctica se pueden repartir entre varias Habilidades; si la calidad no es la misma para todas, vale la menor. Las Artes Herméticas no suben con la práctica (su equivalente es estudiar vis). En cualquier otro caso, la calidad es 4.';
 
 /* ---------- ESTACIONES */
+let ESTTAB = 'pj';   // the tab of «Actividad de la estación»: characters or the master's NPCs
 function viewSeasons(slug) {
   let [a, e] = curSeason();
   const m = /^(\d{3,4})-([1-4])$/.exec(slug || '');
@@ -44,13 +45,16 @@ function viewSeasons(slug) {
   const [ca, ce] = curSeason();
   const isCur = a === ca && e === ce;
   const k = '--' + a + '-' + e;
-  const pjs = pjsSorted(true).filter(p => p.activo !== false || S.av[p._id + k]);
+  // the master's NPCs (pj.pnj) are kept apart from the characters: they have their own tab, which only the master sees
+  const master = canWrite() && S.owner === true;
+  const todos = pjsSorted(true).filter(p => p.activo !== false || S.av[p._id + k]);
+  const pjs = todos.filter(p => !p.pnj), pnjs = master ? todos.filter(p => p.pnj) : [];
+  if (!pnjs.length) ESTTAB = 'pj';
   const pending = pjs.filter(p => !S.av[p._id + k]).length;
   page.innerHTML = '';
   page.appendChild(sagaCrumbs([['Estación actual', '#estaciones'], [sname(a, e), null]]));
   const [pa, pe] = sprev(a, e), [na, ne] = snext(a, e);
   // the season large, between the previous and the next one; under it, how many characters have their activity and the button to pass
-  const master = canWrite() && S.owner === true;
   const meta = h('div', { class: 'est-meta' }, [isCur ? h('span', { class: 'badge-cur', text: 'Estación actual' }) : h('a', { class: 'chip', href: '#estaciones', text: 'Ir a la actual: ' + sname(ca, ce) }),
     h('span', { text: 'Aura de la alianza ' + sagaAura() })]);
   // the saga's season and the covenant aura are the master's to change
@@ -90,13 +94,23 @@ function viewSeasons(slug) {
     { l: 'Vis', v: String(visRows.length), s: visRows.length === 1 ? 'movimiento' : 'movimientos' },
     { l: 'Tesorería', v: String(tesRows.length), s: tesRows.length === 1 ? 'movimiento' : 'movimientos' }] }));
   if (isCur && canWrite() && S.owner === true) { const po = panelMaestro(a, e); if (po) content.appendChild(po); }
-  content.appendChild(h('h3', { class: 'est-h' }, [document.createTextNode('Actividad de la estación'), pjs.length ? h('small', { text: (pjs.length - pending) + ' / ' + pjs.length }) : null]));
-  if (!pjs.length) {
-    if (S.status === 'ready' || allSeen()) content.appendChild(h('div', { class: 'empty' }, [h('p', { text: 'Todavía no hay personajes. Crea el primero y aquí aparecerá para elegir su actividad de cada estación.' }),
+  const actH = h('h3', { class: 'est-h' }), actCaja = h('div');
+  const tabsAct = pnjs.length ? h('div', { class: 'tabs-wrap' }, [h('div', { class: 'tabs', role: 'tablist', 'aria-label': 'Actividad de la estación' })]) : null;
+  const pintaAct = tab => {
+    ESTTAB = tab;
+    const lista = tab === 'pnj' ? pnjs : pjs, hechosL = lista.filter(p => S.av[p._id + k]).length;
+    if (tabsAct) tabsAct.firstChild.replaceChildren(...[['pj', 'Personajes'], ['pnj', 'PNJ']].map(([t, n]) => h('button', { type: 'button', class: 'tab', role: 'tab', 'aria-selected': String(t === tab), 'aria-current': t === tab ? 'page' : null, onclick: () => pintaAct(t) }, n)));
+    actH.replaceChildren(document.createTextNode(tab === 'pnj' ? 'Actividad de los PNJ' : 'Actividad de la estación'), lista.length ? h('small', { text: hechosL + ' / ' + lista.length }) : null);
+    actCaja.replaceChildren(filasAct(lista));
+  };
+  const filasAct = lista => {
+    const caja = h('div');
+    if (!lista.length) {
+    if (S.status === 'ready' || allSeen()) caja.appendChild(h('div', { class: 'empty' }, [h('p', { text: 'Todavía no hay personajes. Crea el primero y aquí aparecerá para elegir su actividad de cada estación.' }),
       canWrite() ? h('a', { class: 'btn', href: '#pj-nuevo', text: 'Nuevo personaje' }) : null]));
   } else {
     const list = h('div', { class: 'xp-list' });
-    pjs.forEach(p => {
+    lista.forEach(p => {
       const ent = S.av[p._id + k];
       const row = h('div', { class: 'xp-row' + (ent ? '' : ' pending'), 'data-k': 'xp.' + p._id });
       row.appendChild(retratoPj(p, 'mono'));
@@ -122,8 +136,14 @@ function viewSeasons(slug) {
       row.appendChild(side);
       list.appendChild(row);
     });
-    content.appendChild(list);
+    caja.appendChild(list);
   }
+    return caja;
+  };
+  content.appendChild(actH);
+  if (tabsAct) content.appendChild(tabsAct);
+  content.appendChild(actCaja);
+  pintaAct(ESTTAB);
   content.appendChild(h('h3', { text: 'Alianza' }));
   const cols = h('div', { class: 'cols', style: '--n:2' });
   const cv = h('div', { class: 'col' }, [h('h4', { text: 'Movimientos de vis' })]);

@@ -115,6 +115,8 @@ img { max-width: 100%; }
 
 .main { min-width: 0; padding-block: calc(26px + env(safe-area-inset-top, 0px)) 80px; padding-left: max(28px, env(safe-area-inset-left, 0px)); padding-right: max(28px, env(safe-area-inset-right, 0px)); }
 .page { max-width: 1180px; margin: 0 auto; }
+/* master «Viaje» tab: the calculator takes the whole width of the screen */
+.page:has(.m-viaje) { max-width: none; }
 
 .topbar { display: none; }
 .scrim { display: none; }
@@ -752,6 +754,46 @@ h3.est-h small { font: 500 13px/1 var(--f-ui); letter-spacing: .06em; color: var
 .corr-dir { font: 600 11px/1 var(--f-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
 .corr-as { font-style: italic; color: var(--ink-2); margin-top: 4px; }
 .corr-tx { margin: 6px 0 0; white-space: pre-wrap; }
+/* the letters' window: wider, with tabs; a new letter, and the master's mailbox (correspondencia.js, correspondenciamaster.js) */
+.modal.corr-ancha .modal-card { width: min(920px, 100%); }
+/* the letters in a medieval hand: Almendra (a calligraphic face of manuscripts) for the text and the subject, UnifrakturCook (blackletter) for who it is with */
+:root { --f-carta: "Almendra", "EB Garamond", Georgia, serif; --f-carta-n: "UnifrakturCook", "Almendra", Georgia, serif; }
+.corr-c .corr-tx, .corr-c .corr-as, .corr-cita, textarea.corr-pluma { font-family: var(--f-carta); }
+.corr-c .corr-tx, .corr-cita, textarea.corr-pluma { font-size: 18px; line-height: 1.5; }
+.corr-c .corr-as { font-style: normal; font-weight: 700; font-size: 18px; }
+.corr-c .corr-ch b { font-family: var(--f-carta-n); font-weight: 700; font-size: 20px; letter-spacing: .01em; }
+.corr-c { background-image: linear-gradient(color-mix(in srgb, var(--gold) 7%, transparent), transparent 60%); }
+.corr-tabs-w { margin-bottom: 4px; }
+.corr-tn { margin-left: 7px; min-width: 18px; padding: 1px 5px; border-radius: 99px; background: var(--blood); color: #fff; font: 600 11px/16px var(--f-ui); display: inline-block; text-align: center; }
+.corr-filtro { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.corr-chip[aria-pressed="true"] { background: var(--blood-soft); color: var(--blood-ink); border-color: var(--blood); }
+.corr-c.nueva { border-left-color: var(--blood); box-shadow: 0 0 0 2px color-mix(in srgb, var(--blood) 22%, transparent); }
+.corr-c.sin { border-left-color: var(--blood); }
+.corr-nv { font: 600 11px/1 var(--f-ui); letter-spacing: .06em; text-transform: uppercase; color: #fff; background: var(--blood); padding: 4px 8px; border-radius: 99px; }
+.corr-ok { font: 600 11px/1 var(--f-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); border: 1px solid var(--rule-2); padding: 3px 8px; border-radius: 99px; }
+.corr-fecha { font: 400 12px/1 var(--f-ui); color: var(--ink-3); }
+.corr-ch .corr-resp { margin-left: auto; }
+.corr-ca { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+.corr-ch .corr-resp + .btn, .corr-ch .corr-ca + .btn { margin-left: 0; }
+.corr-hint { margin: -4px 0 0; }
+.corr-cts { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.corr-ct { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--card); }
+.corr-ct small { color: var(--ink-3); font: 400 12px/1 var(--f-ui); }
+.corr-pnj { font: 600 10px/1 var(--f-ui); letter-spacing: .08em; text-transform: uppercase; padding: 3px 6px; border-radius: 4px; background: var(--blood-soft); color: var(--blood-ink); }
+.corr-add { align-items: end; margin-bottom: 14px; }
+.corr-cita { margin: 0 0 10px; padding: 8px 14px; border-left: 3px solid var(--rule-2); color: var(--ink-2); white-space: pre-wrap; max-height: 180px; overflow: auto; }
+.btn.sobre.sobre-hay { color: var(--blood-ink); border-color: var(--blood); }
+.sobre-n.sobre-nueva { animation: sobre-late 1.8s ease-in-out infinite; }
+@keyframes sobre-late { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+@media (prefers-reduced-motion: reduce) { .sobre-n.sobre-nueva { animation: none; } }
+.t-carta { margin-left: auto; color: var(--blood); font-size: 13px; }
+.m-corr .corr-tira { display: flex; gap: 18px; flex-wrap: wrap; margin: 18px 0 8px; }
+.corr-pnjb { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 92px; padding: 8px 4px; background: transparent; border: 1px solid transparent; border-radius: 10px; cursor: pointer; font: inherit; color: inherit; }
+.corr-pnjb:hover { background: color-mix(in srgb, var(--blood) 5%, transparent); }
+.corr-pnjb.on { border-color: var(--blood); background: var(--blood-soft); }
+.corr-ico { position: relative; display: inline-flex; }
+.corr-sin { position: absolute; top: -6px; right: -8px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 99px; background: var(--blood); color: #fff; font: 600 12px/22px var(--f-ui); text-align: center; box-shadow: 0 0 0 2px var(--paper); }
+.corr-nom { font: 500 13px/1.2 var(--f-ui); text-align: center; overflow-wrap: anywhere; }
 .season-hist { display: flex; flex-direction: column; gap: 8px; }
 .sh-row { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 10px; align-items: center; }
 .sh-y { font: 400 24px/1 var(--f-head); color: var(--blood-ink); }
