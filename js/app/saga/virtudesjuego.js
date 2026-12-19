@@ -170,7 +170,7 @@ function estudioTxt(pj, tipo) {
     if (e.libroCond) out.push('Bono de Estudio: +' + e.libroCond + ' a la Calidad si el entorno lo permite');
   } else if (t === 'Estudio: vis') {
     if (e.visDado) out.push(sg(e.visDado) + ' a la tirada (' + por(/experimentador|bono-de-estudio/).map(x => x.n).join(', ') + ')');
-  } else if (t === 'Enseñanza' || t === 'Entrenamiento' || t === 'Aprender' || t === 'Enseñar') {
+  } else if (t === 'Enseñanza' || t === 'Entrenamiento' || t === 'Entrenar' || t === 'Aprender' || t === 'Enseñar') {
     if (e.ense) out.push('como alumno ' + sg(e.ense) + ' a su Total (' + por(/estudiante/).map(x => x.n).join(', ') + ')');
     if (e.alumnos) out.push('como maestro ' + sg(e.alumnos) + ' al Total del alumno (Pedagogo)');
   } else if (t === 'Práctica') {

@@ -87,6 +87,29 @@ function maestros(pjId, a, e, propio) {
 const claseTxt = m => nombre(m.tId) + ' · ' + (m.ense.que === 'hech' ? 'hechizos: ' + (m.ense.hechizos || []).map(s => s.n).join(', ') : m.ense.tema) +
   (m.ense.alumno ? ' (solo para ti)' : ' (clase abierta, ' + m.n + ' de ' + m.max + (m.max === 1 ? ' alumno' : ' alumnos') + ')') + (m.cabe ? '' : ' · llena');
 
+/* ---- training (ArM5, «Entrenamiento»): a trainer works with one trainee in an Ability (not the Arts); Source Quality: the
+   trainer's score + 3, and no more than that score. The trainer only gains exposure. Entrenar: avance/{id}.ent {tema, alumno};
+   Entrenamiento: avance/{id}.entr {maestro, tema} */
+const ENT_TXT = ['El entrenamiento solo sirve para Habilidades, no para las Artes. El entrenador trabaja con un solo entrenado, que gana tantos PX como la puntuación del entrenador en la Habilidad + 3, sin pasar de esa puntuación. El entrenador tiene que saber más que el entrenado.',
+  'El entrenador hace su trabajo con el entrenado al lado: solo gana exposición, 2 px en la Habilidad que entrena.'];
+const temasEnt = c => (c.hab || []).filter(x => x.cat !== 'Reputaciones' && traitLevel(c, x.n).lv >= 1).map(x => x.n).sort((x, y) => traitLevel(c, y).lv - traitLevel(c, x).lv);
+const entrenadosDe = (tId, a, e, cambios) => [...delaEstacion(a, e, cambios)].filter(([, x]) => x.tipo === 'Entrenamiento' && x.entr && x.entr.maestro === tId);
+function entrenadores(pjId, a, e, propio) {
+  const out = [];
+  delaEstacion(a, e).forEach((x, k) => {
+    if (x.tipo !== 'Entrenar' || !x.ent || !x.ent.tema || x.pj === pjId || !S.pj[x.pj]) return;
+    if (x.ent.alumno && x.ent.alumno !== pjId) return;
+    const otros = entrenadosDe(x.pj, a, e).filter(([k2]) => k2 !== propio).length;
+    out.push({ tId: x.pj, ent: x.ent, cabe: !otros, k: k });
+  });
+  return out.sort((p, q) => nombre(p.tId).localeCompare(nombre(q.tId), 'es'));
+}
+/* what a trainee gets: the trainer's score + 3, up to that score */
+function delEntreno(sId, sEntry, tId, a, e, tema) {
+  const lv = traitLevel(baseDe(tId, eid(tId, a, e)), tema).lv, ts = traitLevel(baseDe(sId, sEntry), tema), calidad = lv + 3, lim = Math.max(0, abCost(lv) - ts.xp);
+  return { lv: lv, ts: ts, calidad: calidad, lim: lim, raw: Math.max(0, Math.min(calidad, lim)) };
+}
+
 /* the spells a teacher gives a student (ArM5, «Aprender hechizos de un profesor»): the warnings */
 function revisaHechizos(tId, sId, a, e, L) {
   const t = S.pj[tId], s = S.pj[sId], ct = baseDe(tId, eid(tId, a, e)), cs = baseDe(sId, eid(sId, a, e));
@@ -202,6 +225,53 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
     };
     box.appendChild(field('Maestro', sel(ops, w.maestro, v => { w.maestro = v; w.hechizos = null; upd(); })));
     box.appendChild(res);
+    upd();
+  }
+
+  function drawEntrenar() {
+    const w = d.ent = Object.assign({ tema: '', alumno: '' }, d.ent || {});
+    const temas = temasEnt(base);
+    if (!w.tema && temas.length) w.tema = temas[0];
+    const otros = Object.keys(S.pj).filter(id => id !== pjId && S.pj[id].activo !== false && S.pj[id].tipo !== 'Criatura').sort((x, y) => nombre(x).localeCompare(nombre(y), 'es'));
+    const res = h('div', { 'aria-live': 'polite' });
+    const upd = () => {
+      if (!w.tema) { res.replaceChildren(fh('No tiene ninguna Habilidad que entrenar.')); hooks.quitar(); return; }
+      const lv = traitLevel(base, w.tema).lv, als = entrenadosDe(pjId, a(), e()), av = [];
+      const lin = [fh('Calidad del entrenamiento: ' + w.tema + ' ' + lv + ' + 3 = ' + (lv + 3) + ' px para el entrenado, sin pasar de ' + w.tema + ' ' + lv + '. Un solo entrenado.'),
+        fh(als.length ? 'Entrenado: ' + als.map(([, x]) => nombre(x.pj)).join(', ') + '.' : 'Todavía no se ha apuntado nadie: el entrenado elige «Entrenamiento» y a este entrenador en su actividad.')];
+      if (w.alumno) { const ts = traitLevel(baseDe(w.alumno, eid(w.alumno, a(), e())), w.tema); if (ts.lv >= lv) av.push(nombre(w.alumno) + ' ya tiene ' + w.tema + ' ' + ts.lv + ': el entrenador tiene que saber más.'); }
+      if (als.length > 1) av.push('Hay ' + als.length + ' entrenados y solo cabe uno.');
+      if (hooks.conAventura()) { hooks.quitar(); lin.push(fh('La experiencia de esta estación es la de la aventura.')); }
+      else { hooks.poner(w.tema, 2); lin.push(fh('Gana exposición: 2 px en ' + w.tema + ' (en el reparto).')); }
+      res.replaceChildren(...lin, warn(av) || h('span'));
+    };
+    box.appendChild(h('div', { class: 'fld-row' }, [
+      field('Habilidad que entrena', sel(temas.length ? temas.map(t => [t, t + ' ' + traitLevel(base, t).lv]) : [['', '—']], w.tema, v => { w.tema = v; upd(); })),
+      field('A quién', sel([['', 'A quien lo elija (uno)']].concat(otros.map(id => [id, nombre(id)])), w.alumno, v => { w.alumno = v; upd(); }))]));
+    box.appendChild(res);
+    box.appendChild(h('details', {}, [h('summary', { text: 'Entrenamiento (cap. X, «El Paso del Tiempo»)' })].concat(ENT_TXT.map(fh))));
+    upd();
+  }
+
+  function drawEntrenamiento() {
+    const w = d.entr = Object.assign({ maestro: '' }, d.entr || {});
+    const L = entrenadores(pjId, a(), e(), origId);
+    const ops = [['', L.length ? '— Elige al entrenador —' : 'Nadie entrena esta estación']].concat(L.filter(m => m.cabe || m.tId === w.maestro).map(m => [m.tId, nombre(m.tId) + ' · ' + m.ent.tema + (m.ent.alumno ? ' (solo para ti)' : '') + (m.cabe ? '' : ' · ocupado')]));
+    const res = h('div', { 'aria-live': 'polite' });
+    const upd = () => {
+      const m = L.find(x => x.tId === w.maestro);
+      if (!m) { hooks.quitar(); res.replaceChildren(fh(L.length ? 'Elige al entrenador. Solo salen los que han elegido «Entrenar» en esta estación, para cualquiera o para ti, y no tienen ya a otro.' : 'Para entrenarse con alguien, primero tiene que elegir «Entrenar» en su actividad de esta estación.')); return; }
+      const tema = m.ent.tema, r = delEntreno(pjId, origId, m.tId, a(), e(), tema), av = [];
+      const lin = ['Entrenamiento de ' + tema + ' con ' + nombre(m.tId) + ': ' + tema + ' ' + r.lv + ' + 3 = ' + r.calidad + ' px.'];
+      if (r.calidad > r.lim) lin.push('No pasa de la puntuación del entrenador: le quedan ' + r.lim + ' px hasta ' + tema + ' ' + r.lv + '.');
+      if (r.ts.lv >= r.lv) av.push(pj.nombre + ' ya tiene ' + tema + ' ' + r.ts.lv + ': el entrenador tiene que saber más.');
+      if (hooks.conAventura()) { hooks.quitar(); lin.push('La experiencia de esta estación es la de la aventura: el entrenamiento no da PX.'); }
+      else { hooks.poner(tema, r.raw); lin.push('Gana ' + r.raw + ' px en ' + tema + '.'); }
+      res.replaceChildren(...lin.map(fh), warn(av) || h('span'));
+    };
+    box.appendChild(field('Entrenador', sel(ops, w.maestro, v => { w.maestro = v; upd(); })));
+    box.appendChild(res);
+    box.appendChild(h('details', {}, [h('summary', { text: 'Entrenamiento (cap. X, «El Paso del Tiempo»)' })].concat(ENT_TXT.map(fh))));
     upd();
   }
 
@@ -326,7 +396,7 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
   function draw(t) {
     tipo = t || '';
     box.innerHTML = '';
-    const f = { 'Enseñar': drawEnsenar, 'Aprender': drawAprender, 'Escribir un libro': drawEscribir, [TIPO_CA]: drawConexion, [TIPO_OBJ]: drawObjeto }[tipo];
+    const f = { 'Enseñar': drawEnsenar, 'Aprender': drawAprender, 'Entrenar': drawEntrenar, 'Entrenamiento': drawEntrenamiento, 'Escribir un libro': drawEscribir, [TIPO_CA]: drawConexion, [TIPO_OBJ]: drawObjeto }[tipo];
     box.hidden = !f;
     if (f) f();
   }
@@ -349,6 +419,16 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
         return { out: { apr: { maestro: m.tId, que: 'hech', hechizos: L.map(s => s.n) } }, add: L.filter(s => !(pj.hechizos || []).some(y => tkey(y.n) === tkey(s.n) && y.est !== origId)).map(spellOf) };
       }
       return { out: { apr: { maestro: m.tId, que: 'hab', tema: m.ense.tema } }, add: [] };
+    }
+    if (tipo === 'Entrenar') {
+      if (!d.ent.tema) return { error: 'Elige la Habilidad que entrena.' };
+      return { out: { ent: { tema: d.ent.tema, alumno: d.ent.alumno || '' } }, add: [] };
+    }
+    if (tipo === 'Entrenamiento') {
+      const m = entrenadores(pjId, a(), e(), origId).find(x => x.tId === d.entr.maestro);
+      // an entry written before trainers were chosen keeps its px as they were
+      if (!m) return origId && S.av[origId] && S.av[origId].tipo === 'Entrenamiento' && !S.av[origId].entr ? { out: {}, add: [] } : { error: 'Elige al entrenador.' };
+      return { out: { entr: { maestro: m.tId, tema: m.ent.tema } }, add: [] };
     }
     if (tipo === 'Escribir un libro') {
       const w = d.esc, r = calcEsc();
@@ -412,6 +492,22 @@ function recalcAlumnos(b, tIds, a, e, cambios) {
   const local = [];
   [...new Set(tIds.filter(Boolean))].forEach(tId => {
     const est = delaEstacion(a, e, cambios), te = est.get(eid(tId, a, e));
+    if (te && te.tipo === 'Entrenar' && te.ent && S.pj[tId]) {
+      entrenadosDe(tId, a, e, cambios).forEach(([k, x]) => {
+        if (cambios.has(k) || !S.pj[x.pj]) return;
+        const i = (x.reparto || []).findIndex(r => r.apr);
+        if (i < 0 && x.premio) return;
+        const tema = te.ent.tema, r = delEntreno(x.pj, k, tId, a, e, tema), f = pxFinal(baseDe(x.pj, k), tema, r.raw, x.meses), old = i >= 0 ? x.reparto[i] : null;
+        if (old && old.px === f.px && tkey(old.r) === tkey(tema) && x.entr.tema === tema) return;
+        const doc = clone(x), row = Object.assign({ r: tema, px: f.px, apr: true }, f.raw != null ? { raw: f.raw } : {});
+        doc.entr = Object.assign({}, doc.entr, { tema: tema });
+        doc.reparto = (doc.reparto || []).slice();
+        if (i >= 0) doc.reparto[i] = row; else doc.reparto.unshift(row);
+        if (!f.px) doc.reparto = doc.reparto.filter(rr => rr !== row);
+        b.set('avance/' + k, stamp(doc)); local.push(['av', k, doc]);
+      });
+      return;
+    }
     if (!te || te.tipo !== 'Enseñar' || !te.ense || te.ense.que !== 'hab' || !S.pj[tId]) return;
     const als = alumnosDe(tId, a, e, cambios), n = Math.max(1, als.length), tema = te.ense.tema;
     als.forEach(([k, x]) => {

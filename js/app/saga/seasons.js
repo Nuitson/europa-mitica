@@ -8,7 +8,7 @@ import { page } from '../views.js';
 import { ABIL_CATS, ABIL_STD, ACT_OCULTOS, ACT_TIPOS, S, SEASONS, tkey } from './state.js';
 import { allSeen, confirmButton, datalist, dbWrite, falta, field, inp, localDel, localPut, monogram, openModal, pjLink, pjsSorted, repChips, sagaChanged, sagaCrumbs, seasonPicker, sel, stamp, statusNote, sumRep, toast } from './core.js';
 import { accesoBox, libroAliado, librosAliados } from './bibaliada.js';
-import { abCost, abLvl, artCost, artLvl, calc, canWrite, clone, curSeason, entriesOf, numv, sagaAura, skey, sname, snext, sprev, tiempoTxt, traitLevel, calendarioAlianza, guessCat } from './rules.js';
+import { abCost, abLvl, artCost, artLvl, calc, canWrite, clone, curSeason, entriesOf, numv, sagaAura, skey, sname, snext, sprev, tiempoTxt, traitLevel, calendarioAlianza, guessCat, reservaVis } from './rules.js';
 import { applyLocal, LAB_KIND, labOps, labPanel } from './labwork.js';
 import { rutGuarda, rutinaBox, rutTxt } from './rutinas.js';
 import { mejOps, mejoraBox, mejTxt } from './mejoralab.js';
@@ -312,10 +312,12 @@ function openXpEditor(pjId, anio, est, pre) {
   const origId = pjId + '--' + anio + '-' + est;
   const existing = S.av[origId];
   const d = existing ? clone(existing) : { pj: pjId, anio: anio, est: est, tipo: '', actividad: '', reparto: [], nota: '' };
-  if (!existing && pre) { d.tipo = pre.tipo || ''; d.actividad = pre.actividad || ''; d.nota = pre.nota || ''; d.reparto = (pre.reparto || []).map(r => ({ r: r.r, px: r.px })); }
+  if (!existing && pre) { d.tipo = pre.tipo || ''; d.actividad = pre.actividad || ''; d.nota = pre.nota || ''; d.reparto = (pre.reparto || []).map(r => ({ r: r.r, px: r.px })); if (pre.vis) d.visEst = { arte: pre.vis.arte, dado: '' }; }
   // what the player types: the advancement total; with Affinity the page stores it ×1.5 (and keeps the typed figure as raw).
   // Entries written before this (e.g. from the Excel) already hold the final px and are left as they are.
   (d.reparto || []).forEach(r => { r._in = r.raw != null ? r.raw : r.px; r._raw = r.raw != null && !r.corr; });
+  // an older vis study (its pawns spent before the Art was kept in the entry): the Art and pawns of its movement
+  if (existing && existing.tipo === 'Estudio: vis' && !d.visEst) { const mv = Object.values(S.vis).find(x => x.auto === 'estudio-' + origId), a = mv && Object.keys(mv.v || {})[0]; if (a) d.visEst = { arte: a, dado: '' }; }
   if (!d.reparto || !d.reparto.length) d.reparto = [{ r: '', px: '', _in: '', _raw: true }];
   /* the correspondence (correspondencia.js): with letters in the season, the row «Correspondencia» (+1 px, one a season) goes in by
      itself, on the first trait of the reparto; an entry that had it from before the envelope keeps it */
@@ -389,7 +391,7 @@ function openXpEditor(pjId, anio, est, pre) {
       const b = S.li[d.libro] || libroAliado(d.libro), tema = b && String(b.tema || '').trim();
       return tema ? (x => !x.corr && !x.ind && !x.rut && !x.apr && clave(x.r) === clave(tema)) : null;
     }
-    if (d.tipo === 'Aprender' && d.reparto.some(x => x.apr)) return x => !!x.apr;
+    if (/^(Aprender|Entrenamiento)$/.test(d.tipo || '') && d.reparto.some(x => x.apr)) return x => !!x.apr;
     return null;
   };
   const deSuyo = x => x.corr || x.ind || x.rut;
@@ -465,18 +467,48 @@ function openXpEditor(pjId, anio, est, pre) {
         h('details', {}, [h('summary', { text: 'Condiciones de estudio («Alianzas», pág. 134)' })].concat(ESTUDIO_TXT.map(x => h('p', { class: 'fh', text: x })))));
       calc2();
     } else if (t === 'Estudio: vis') {
+      /* studying raw vis (ArM5, pág. 223): the Art studied, the pawns it takes (one per 5 points of its score, at least one, of that
+         Art), the formula (stress die + aura + Virtues) and the die the player rolled; the px go to the reparto by themselves */
+      const w = d.visEst = Object.assign({ arte: '', dado: '', bono: true }, d.visEst || {});
+      const e = efectosDe(pj), aura = sagaAura(), stock = reservaVis().arte;
+      const virN = e.it.filter(x => /experimentador|bono de estudio/i.test(x.n)).map(x => x.n).join(', ') || 'Virtud';
+      const peonesDe = a => Math.max(1, Math.ceil(traitLevel(base, a).lv / 5));
+      const visTxt = h('p', { class: 'fh', 'aria-live': 'polite' }), formula = h('p', { class: 'vis-formula', 'aria-live': 'polite' });
+      const filaVis = () => d.reparto.find(x => x._vis) || (w.arte ? d.reparto.find(x => !deSuyo(x) && artOf(x.r || '') === w.arte) : null);
+      const calcVis = () => {
+        const a = w.arte;
+        if (!a) { visTxt.textContent = 'Elige el Arte que estudia: la vis tiene que ser de ese Arte.'; formula.textContent = ''; return; }
+        const pe = peonesDe(a), hay = numv(stock[a]) + (existing && existing.visEst && existing.visEst.arte === a && !existing.signif ? numv(existing.visEst.peones) : 0);
+        visTxt.textContent = a + ' ' + traitLevel(base, a).lv + ': gasta ' + pe + (pe === 1 ? ' peón' : ' peones') + ' de vis de ' + a + ' (1 por cada 5 puntos del Arte, o fracción).' +
+          (d.signif ? ' Con el significato no se gasta vis de la reserva.' : ' La reserva tiene ' + hay + (hay >= pe ? '.' : ': no basta.'));
+        const bo = w.bono && e.visDado ? e.visDado : 0, dado = String(w.dado).trim() === '' ? null : Math.max(0, Math.round(numv(w.dado)));
+        const partes = ['dado de estrés' + (dado != null ? ' (' + dado + ')' : ''), 'aura ' + aura].concat(bo ? [signed(bo).replace(/^\+/, '') + ' (' + virN + ')'] : []);
+        const px = dado == null ? null : Math.max(0, dado + aura + bo);
+        formula.textContent = 'PX = ' + partes.join(' + ') + (px != null ? ' = ' + px + ' px en ' + a : '') + '.' + (dado === 0 ? ' Has sacado 0: tira ' + pe + (pe === 1 ? ' dado' : ' dados') + ' de pifia (uno por peón); una pifia da Distorsión y puede provocar un Crepúsculo.' : '');
+        if (px != null) {
+          let f = filaVis();
+          if (f) { f.r = a; f.px = px; f._in = px; f._raw = true; f._vis = true; drawRows(); } else ponerFila(a, px)._vis = true;
+          if (!String(d.actividad || '').trim() || /^Estudiar vis de /.test(d.actividad)) { d.actividad = 'Estudiar vis de ' + a; actI.value = d.actividad; }
+        }
+      };
+      if (!/^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '')) kids.push(h('p', { class: 'note', text: 'Estudiar vis es cosa de magi y aprendices: solo sirve para las Artes.' }));
+      const opsArte = [['', '— Elige el Arte —']].concat(ARTS.map(a => [a, (ARTS_T.includes(a) ? 'Técnica · ' : 'Forma · ') + a + ' ' + traitLevel(base, a).lv + ' · ' + numv(stock[a]) + ' en reserva']));
+      kids.push(h('div', { class: 'fld-row' }, [field('Arte que estudia', sel(opsArte, w.arte, v => { w.arte = v; calcVis(); calc3(); }, { 'aria-label': 'Arte que estudia' })),
+        field('Tu dado de estrés', inp(w.dado, v => { w.dado = v; calcVis(); }, { type: 'number', min: '0', step: '1', inputmode: 'numeric', placeholder: 'Tira y escríbelo', 'aria-label': 'Dado de estrés' }), 'Con un 1, vuelve a tirar y dobla; un 0 puede ser pifia.')]),
+        e.visDado ? h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: w.bono ? true : null, onchange: ev => { w.bono = ev.target.checked; calcVis(); } }), h('span', { text: 'Sumar ' + signed(e.visDado) + ' (' + virN + ')' })]) : null,
+        visTxt, formula);
       const res = h('p', { class: 'fh', 'aria-live': 'polite' });
       const calc3 = () => {
         if (!d.signif) { res.textContent = ''; return; }
-        const pod = Math.max(0, Math.round(numv(d.signif.poder))), pe = Math.ceil(pod / 5), rr = d.reparto.find(x => artOf(x.r || '')), art = rr ? artOf(rr.r) : '';
+        const pod = Math.max(0, Math.round(numv(d.signif.poder))), pe = Math.ceil(pod / 5), art = w.arte;
         const need = art ? Math.max(1, Math.ceil(traitLevel(base, art).lv / 5)) : 0;
         res.textContent = 'Poder ' + pod + ': el evento sustituye a ' + pe + (pe === 1 ? ' peón' : ' peones') + ' de vis.' + (art ? ' Estudiar ' + art + ' pide ' + need + (need === 1 ? ' peón' : ' peones') + (pe >= need ? ': basta.' : ': no basta.') : '') + ' No se gasta vis de la reserva.';
       };
       const box = h('div', { hidden: !d.signif }, [h('div', { class: 'fld-row' }, [field('El evento', inp((d.signif || {}).n || '', v => { d.signif = Object.assign(d.signif || {}, { n: v }); }, { placeholder: 'La eclosión de un huevo de dragón…' }), null, 'w2'),
         field('Poder más alto de las criaturas', inp((d.signif || {}).poder || '', v => { d.signif = Object.assign(d.signif || {}, { poder: v }); calc3(); }, { type: 'number', min: '0', inputmode: 'numeric', 'aria-label': 'Poder más alto' }))]), res]);
-      kids.push(h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: d.signif ? true : null, onchange: ev => { d.signif = ev.target.checked ? (d.signif || { n: '', poder: '' }) : null; box.hidden = !d.signif; calc3(); } }), h('span', { text: 'Es un significato: un evento mágico que se estudia como vis' })]),
+      kids.push(h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: d.signif ? true : null, onchange: ev => { d.signif = ev.target.checked ? (d.signif || { n: '', poder: '' }) : null; box.hidden = !d.signif; calcVis(); calc3(); } }), h('span', { text: 'Es un significato: un evento mágico que se estudia como vis' })]),
         box, h('details', {}, [h('summary', { text: 'Significatos («Alianzas», pág. 137)' })].concat(SIGNIFICATOS_TXT.map(x => h('p', { class: 'fh', text: x })))));
-      calc3();
+      calcVis(); calc3();
     } else if (t === 'Práctica') {
       // the Source Qualities of practice (ArM5, pág. 245), and for a magus, mastering one of his spells
       const mago = /^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '');
@@ -511,7 +543,7 @@ function openXpEditor(pjId, anio, est, pre) {
           h('p', { class: 'fh', text: PRACTICA_TXT })]));
       texto();
     }
-    estudio.replaceChildren(...kids);
+    estudio.replaceChildren(...kids.filter(Boolean));
   };
   // las rutinas poco frecuentes de una estación de laboratorio (rutinas.js): su bono va al Total del panel de laboratorio
   const rutina = rutinaBox(d, pj, pjId, existing ? origId : null, r => lab.setRut(r), (px, n) => {
@@ -578,7 +610,7 @@ function openXpEditor(pjId, anio, est, pre) {
   };
   function elige(v) {
     d.tipo = v;
-    if (v !== 'Aprender') { d.reparto = d.reparto.filter(r => !r.apr); if (!d.reparto.length) d.reparto.push(blank()); }
+    if (!/^(Aprender|Entrenar|Entrenamiento)$/.test(v)) { d.reparto = d.reparto.filter(r => !r.apr); if (!d.reparto.length) d.reparto.push(blank()); }
     // what the book studied or the practice put by itself goes with them
     if (!/^Estudio: (summa|tractatus)$/.test(v)) { d.reparto = d.reparto.filter(r => !r._auto); if (actAuto && d.actividad === actAuto) { d.actividad = ''; actI.value = ''; actAuto = ''; } }
     if (v !== 'Práctica') { d.reparto = d.reparto.filter(r => !r._prac); if (/^Dominar «/.test(d.actividad || '')) { d.actividad = ''; actI.value = ''; } }
@@ -651,14 +683,16 @@ function openXpEditor(pjId, anio, est, pre) {
   // deleting the season also undoes its lab work (spells on the sheet, texts in the library)
   if (existing) actions.push(confirmButton('Borrar', 'Pulsa otra vez para borrar', async () => {
     let local = [], extra = [];
+    // and the vis it spent goes back to the reserve
+    const visV = Object.keys(S.vis).find(k => S.vis[k].auto === 'estudio-' + origId);
     if (await dbWrite(() => {
-      const b = S.db.batch(); b.delete('avance/' + origId);
+      const b = S.db.batch(); b.delete('avance/' + origId); if (visV) b.delete('vis/' + visV);
       local = labOps(b, pjId, origId, null).concat(mejOps(b, pj, base, existing, null));
       extra = extrasOps(b, pj, origId, existing, null, null);
       // one student less: the others of the class get their px again
-      local = local.concat(recalcAlumnos(b, [existing.apr && existing.apr.maestro, existing.tipo === 'Enseñar' ? pjId : null], Number(existing.anio), Number(existing.est), new Map([[origId, null]])));
+      local = local.concat(recalcAlumnos(b, [existing.apr && existing.apr.maestro, /^(Enseñar|Entrenar)$/.test(existing.tipo) ? pjId : null, existing.entr && existing.entr.maestro], Number(existing.anio), Number(existing.est), new Map([[origId, null]])));
       return b.commit();
-    }, 'Actividad borrada')) { localDel('av', origId); applyLocal(local); aplicaExtra(extra); close(); }
+    }, 'Actividad borrada')) { localDel('av', origId); if (visV) localDel('vis', visV); applyLocal(local); aplicaExtra(extra); close(); }
   }));
   const close = openModal('Actividad de la estación · ' + pj.nombre, body, actions);
   // the whole screen
@@ -686,6 +720,10 @@ function openXpEditor(pjId, anio, est, pre) {
     if (out.tipo === 'Estudio: tractatus' && d.libro && (S.li[d.libro] || libroAliado(d.libro)) && tratadoLeido(Object.assign({ _id: d.libro }, S.li[d.libro] || libroAliado(d.libro)))) { toast('«' + (S.li[d.libro] || libroAliado(d.libro)).n + '» ya lo ha estudiado ' + pj.nombre + ': un tractatus solo se lee una vez por mago.'); return; }
     if (/^Estudio: (summa|tractatus)$/.test(out.tipo)) { if (d.libro && (S.li[d.libro] || libroAliado(d.libro))) out.libro = d.libro; if (numv(d.cond) < 0) out.cond = Math.max(-6, Math.round(numv(d.cond))); if (d.bonoEst) out.bonoEst = true; }
     if (out.tipo === 'Práctica' && d.practica) { out.practica = d.practica; if (d.practica === 'hechizo' && d.hechPrac) out.hechPrac = d.hechPrac; }
+    if (out.tipo === 'Estudio: vis' && d.visEst && ARTS.includes(d.visEst.arte)) {
+      const a = d.visEst.arte, pe = Math.max(1, Math.ceil(traitLevel(base, a).lv / 5));
+      out.visEst = { arte: a, peones: pe }; if (String(d.visEst.dado).trim() !== '') out.visEst.dado = Math.max(0, Math.round(numv(d.visEst.dado))); if (d.visEst.bono === false) out.visEst.bono = false;
+    }
     if (out.tipo === 'Estudio: vis' && d.signif) out.signif = { n: String(d.signif.n || '').trim(), poder: Math.max(0, Math.round(numv(d.signif.poder))) };
     if (d.corr) out.corr = true;
     rutGuarda(d, out);
@@ -716,14 +754,18 @@ function openXpEditor(pjId, anio, est, pre) {
     if (!out.reparto.length && !out.actividad && !out.lab && !Object.keys(ac.out).length) { toast('Añade al menos un arte o habilidad con sus PX, o describe la actividad.'); return; }
     save.disabled = true;
     // moved to another season: the new entry and the removal of the old one go in one request, never half of it
-    let local = [], visDoc = null, visRef = null, extra = [];
+    let local = [], visDoc = null, visRef = null, visBorra = null, extra = [];
     const ok = await dbWrite(() => {
       const b = S.db.batch();
       b.set('avance/' + id, stamp(out, !existing));
       // the vis studied (proposed by objetivos.js): one pawn spent, written with the entry so it is never half done
-      if (!existing && pre && pre.vis && !out.signif && ARTS.includes(pre.vis.arte) && !Object.values(S.vis).some(x => x.auto === 'estudio-' + id)) {
-        visDoc = stamp({ anio: out.anio, est: out.est, tipo: 'Estudio', nota: pj.nombre + ' estudia vis de ' + pre.vis.arte, v: { [pre.vis.arte]: -(pre.vis.peones || 1) }, auto: 'estudio-' + id }, true);
-        visRef = S.db.collection('vis').doc(); b.set('vis/' + visRef.id, visDoc);
+      // the vis studied: its pawns leave the reserve in the same request (one movement per entry, changed or removed with it)
+      { const viejo = Object.keys(S.vis).find(k => S.vis[k].auto === 'estudio-' + origId) || Object.keys(S.vis).find(k => S.vis[k].auto === 'estudio-' + id);
+        const ve = out.tipo === 'Estudio: vis' && !out.signif && out.visEst ? out.visEst : null;
+        if (ve) {
+          visDoc = stamp(Object.assign({}, viejo ? S.vis[viejo] : {}, { anio: out.anio, est: out.est, tipo: 'Estudio', nota: pj.nombre + ' estudia vis de ' + ve.arte, v: { [ve.arte]: -ve.peones }, auto: 'estudio-' + id }), !viejo);
+          visRef = viejo ? { id: viejo } : S.db.collection('vis').doc(); b.set('vis/' + visRef.id, visDoc);
+        } else if (viejo) { b.delete('vis/' + viejo); visBorra = viejo; }
       }
       if (existing && id !== origId) b.delete('avance/' + origId);
       // and what its lab work changes: spells on the sheet, texts in the library (undoing what the entry did before)
@@ -733,13 +775,13 @@ function openXpEditor(pjId, anio, est, pre) {
       extra = extrasOps(b, pj, existing ? origId : null, existing || null, id, out);
       const cambios = new Map([[id, out]]);
       if (existing && id !== origId) cambios.set(origId, null);
-      const tIds = [out.apr && out.apr.maestro, existing && existing.apr && existing.apr.maestro, out.tipo === 'Enseñar' || (existing && existing.tipo === 'Enseñar') ? pjId : null];
+      const tIds = [out.apr && out.apr.maestro, existing && existing.apr && existing.apr.maestro, out.entr && out.entr.maestro, existing && existing.entr && existing.entr.maestro, /^(Enseñar|Entrenar)$/.test(out.tipo) || (existing && /^(Enseñar|Entrenar)$/.test(existing.tipo)) ? pjId : null];
       local = local.concat(recalcAlumnos(b, tIds, out.anio, out.est, cambios));
       if (existing && id !== origId) local = local.concat(recalcAlumnos(b, tIds, Number(existing.anio), Number(existing.est), cambios));
       return b.commit();
     }, 'Actividad guardada: ' + sname(out.anio, out.est));
     save.disabled = false;
-    if (ok) { if (existing && id !== origId) localDel('av', origId); localPut('av', id, out); if (visDoc) localPut('vis', visRef.id, visDoc); applyLocal(local); aplicaExtra(extra); close(); }
+    if (ok) { if (existing && id !== origId) localDel('av', origId); localPut('av', id, out); if (visDoc) localPut('vis', visRef.id, visDoc); if (visBorra) localDel('vis', visBorra); applyLocal(local); aplicaExtra(extra); close(); }
   });
 }
 const aplicaExtra = L => L.forEach(([k, id, doc]) => { if (doc) localPut(k, id, doc); else localDel(k, id); });

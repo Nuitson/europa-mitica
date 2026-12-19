@@ -51,21 +51,22 @@ function labPanel(pjId, pj, base, origId, pre) {
   const others = entriesOf(pjId).filter(e => e._id !== origId);
   const box = h('div', { class: 'lab-box' });
   let kind = '';
-  const modIn = () => field('Otros bonos al Total de Laboratorio', inp(w.mod, v => { w.mod = v; upd(); }, { type: 'number', step: '1', inputmode: 'numeric', placeholder: '0' }), 'Calidad del laboratorio, familiar, especialidad de Teoría Mágica, hechizos parecidos…');
+  const modIn = () => field('Otros bonos al Total de Laboratorio', inp(w.mod, v => { w.mod = v; upd(); alMod(); }, { type: 'number', step: '1', inputmode: 'numeric', placeholder: '0' }), 'Calidad del laboratorio, familiar, especialidad de Teoría Mágica, hechizos parecidos…');
   const sum = h('div', { class: 'lab-sum', 'aria-live': 'polite' });
   let upd = () => {};
   // las rutinas poco frecuentes de la estación (rutinas.js): su bono, o lo que resta dejar la Estimulada, y las horas de menos
   const rx = { bono: 0, horas: 0 };
 
   /* a searchable list of texts with a checkbox each; extra(t): the notes for one text */
-  function textList(L, extra) {
+  let redraw = () => {}, alMod = () => {};
+  function textList(L, extra, pasa) {
     const list = h('div', { class: 'lab-list' });
     const draw = () => {
       list.innerHTML = '';
       const q = norm(w.q);
       // the ticked ones first, then the rest that match the search
-      const shown = L.filter(t => w.textos.includes(t._id)).concat(L.filter(t => !w.textos.includes(t._id) && (!q || norm([t.n, tefo(t), t.autor, t.idioma, t.prop].join(' ')).includes(q))));
-      if (!shown.length) list.appendChild(h('p', { class: 'fh', text: 'Ningún texto coincide con la búsqueda.' }));
+      const shown = L.filter(t => w.textos.includes(t._id)).concat(L.filter(t => !w.textos.includes(t._id) && (!pasa || pasa(t)) && (!q || norm([t.n, tefo(t), t.autor, t.idioma, t.prop].join(' ')).includes(q))));
+      if (!shown.length) list.appendChild(h('p', { class: 'fh', text: 'Ningún texto coincide con la búsqueda o los filtros.' }));
       shown.forEach(t => {
         const x = extra(t);
         list.appendChild(h('label', { class: 'lab-it' + (x.length ? ' warn' : '') }, [
@@ -76,6 +77,7 @@ function labPanel(pjId, pj, base, origId, pre) {
     const q = h('input', { type: 'search', value: w.q, placeholder: 'Buscar por hechizo, arte (CrIg), autor…', 'aria-label': 'Buscar textos', autocomplete: 'off' });
     q.addEventListener('input', () => { w.q = q.value; draw(); });
     draw();
+    redraw = draw;
     return [q, list];
   }
 
@@ -87,7 +89,23 @@ function labPanel(pjId, pj, base, origId, pre) {
     const nuevos = lib.filter(t => !known(t) || w.textos.includes(t._id)), conocidos = lib.length - nuevos.length;
     if (conocidos) box.appendChild(h('p', { class: 'fh', text: 'No salen ' + conocidos + (conocidos === 1 ? ' texto' : ' textos') + ' de hechizos que ' + pj.nombre + ' ya conoce.' }));
     if (!nuevos.length) { box.appendChild(h('p', { class: 'note', text: 'No hay en la biblioteca textos de hechizos que no conozca.' })); return; }
-    textList(nuevos, t => problems(t).concat(known(t) ? ['ya lo conoce'] : [])).forEach(n => box.appendChild(n));
+    /* filters by Technique, Form and level; and the spells its Lab Total for that Technique and Form does not reach are not offered
+       (with the bonuses below: the list follows them) */
+    const ltDe = t => labTotal(pj, base, t.tec, t.forma, { ajeno: ajeno(t), mod: w.mod, rut: rx.bono, horas: rx.horas, pjId: pjId, act: ['Hechizos', 'Textos'] }).total;
+    const llega = t => numv(t.nivel) <= ltDe(t);
+    const filtra = t => (!w.fT || t.tec === w.fT) && (!w.fF || t.forma === w.fF) && (!numv(w.fN) || numv(t.nivel) <= numv(w.fN)) && (w.todos || llega(t));
+    const fueraTxt = h('p', { class: 'fh', 'aria-live': 'polite' });
+    const cuentaFuera = () => { const n = nuevos.filter(t => !w.textos.includes(t._id) && (!w.fT || t.tec === w.fT) && (!w.fF || t.forma === w.fF) && (!numv(w.fN) || numv(t.nivel) <= numv(w.fN)) && !llega(t)).length; fueraTxt.textContent = n ? (w.todos ? n + (n === 1 ? ' texto está' : ' textos están') + ' por encima de su Total de Laboratorio (marcados).' : 'No salen ' + n + (n === 1 ? ' texto' : ' textos') + ' por encima de su Total de Laboratorio para esa Técnica y Forma.') : ''; fueraTxt.hidden = !n; };
+    const reFiltra = () => { cuentaFuera(); redraw(); };
+    alMod = reFiltra;
+    box.appendChild(h('div', { class: 'fld-row lab-filtros' }, [
+      field('Técnica', sel([['', 'Todas']].concat(ARTS_T.map(a => [a, a])), w.fT || '', v => { w.fT = v; reFiltra(); }, { 'aria-label': 'Filtrar por Técnica' })),
+      field('Forma', sel([['', 'Todas']].concat(ARTS_F.map(a => [a, a])), w.fF || '', v => { w.fF = v; reFiltra(); }, { 'aria-label': 'Filtrar por Forma' })),
+      field('Nivel hasta', inp(w.fN || '', v => { w.fN = v; reFiltra(); }, { type: 'number', min: '1', step: '5', inputmode: 'numeric', placeholder: 'Cualquiera', 'aria-label': 'Nivel máximo' }))]));
+    box.appendChild(h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: w.todos ? true : null, onchange: ev => { w.todos = ev.target.checked; reFiltra(); } }), h('span', { text: 'Ver también los que no alcanza su Total de Laboratorio' })]));
+    box.appendChild(fueraTxt);
+    textList(nuevos, t => problems(t).concat(known(t) ? ['ya lo conoce'] : []).concat(llega(t) ? [] : ['Total de Laboratorio ' + ltDe(t) + ', no llega']), filtra).forEach(n => box.appendChild(n));
+    cuentaFuera();
     box.appendChild(modIn());
     box.appendChild(sum);
     upd = () => {
@@ -232,10 +250,10 @@ function labPanel(pjId, pj, base, origId, pre) {
   function draw(k) {
     kind = k || '';
     box.innerHTML = '';
-    upd = () => {};
+    upd = () => {}; alMod = () => {};
     box.hidden = !kind;
     if (!kind) return;
-    if (!/^(Magus|Aprendiz)$/.test(pj.tipo || '')) box.appendChild(h('p', { class: 'note', text: 'El trabajo de laboratorio es cosa de magos y aprendices.' }));
+    if (!/^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '')) box.appendChild(h('p', { class: 'note', text: 'El trabajo de laboratorio es cosa de magos y aprendices.' }));
     ({ aprender: drawAprender, inventar: drawInventar, descifrar: drawDescifrar, traducir: drawTraducir })[kind]();
     upd();
   }
@@ -270,7 +288,7 @@ function labPanel(pjId, pj, base, origId, pre) {
     return { lab: { tipo: kind, textos: chosen.map(t => ({ id: t._id, n: txLabel(t) })) }, add: [] };
   }
 
-  return { box: box, draw: draw, collect: collect, setRut: r => { rx.bono = r.bono || 0; rx.horas = r.horas || 0; upd(); } };
+  return { box: box, draw: draw, collect: collect, setRut: r => { rx.bono = r.bono || 0; rx.horas = r.horas || 0; upd(); alMod(); } };
 }
 
 /* adds to the batch the spells a season's lab work puts on the sheet, taking out what the entry put there before.
