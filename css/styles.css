@@ -1341,8 +1341,19 @@ table.lib-t td.num { text-align: right; font-variant-numeric: tabular-nums linin
   .s-est, .s-pers { flex-basis: calc(50% - 20px); }
 }
 @container sheet (min-width: 900px) {
-  .sheet-in { display: grid; grid-template-columns: 296px minmax(0, 1fr); gap: 0 52px; }
+  .sheet-in { display: grid; grid-template-columns: 296px minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0 52px; }
   .sheet-rail, .sheet-main { display: flex; flex-direction: column; gap: 34px; min-width: 0; }
+  .sheet-rail { grid-column: 1; grid-row: 1; }
+  .sheet-rail-r { grid-row: 2; margin-top: 34px; }
+  .sheet-main { grid-column: 2; grid-row: 1 / span 2; }
+}
+/* wide screens (the sheet is 1400 px or more): the page grows and the side columns take the margins —
+   left: Characteristics, state and wounds; right: effects in play, scars, Virtues and Flaws */
+.page:has(.sheet) { max-width: 1620px; }
+@container sheet (min-width: 1400px) {
+  .sheet-in { grid-template-columns: 310px minmax(0, 1fr) 310px; grid-template-rows: auto; gap: 0 44px; }
+  .sheet-rail-r { grid-column: 3; grid-row: 1; margin-top: 0; }
+  .sheet-main { grid-column: 2; grid-row: 1; }
 }
 
 .sh-sec { display: flex; flex-direction: column; gap: 12px; }
@@ -1427,7 +1438,7 @@ table.mx { width: 100%; table-layout: fixed; border-collapse: separate; border-s
 .sheet .abil .ab-r { gap: 12px; }
 .sheet .abil .ab-r small { font: 400 12.5px/1 var(--f-body); color: var(--ink-3); font-variant-numeric: tabular-nums lining-nums; }
 .sheet .abil .ab-r b { font: 600 19px/1 var(--f-body); min-width: 1.1em; text-align: right; font-variant-numeric: tabular-nums lining-nums; }
-.sheet .abil.roll .ab-r b { color: var(--blood-ink); min-width: 1.6em; }
+.sheet .abil.abil-tira .ab-r b { color: var(--blood-ink); min-width: 1.6em; }
 .sheet .abil .ab-r b.neg { color: var(--neg); }
 /* the Characteristic buttons of the Abilities: they float at the foot of the screen while the Abilities are in view */
 .hab-cars { position: sticky; bottom: 12px; z-index: 5; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; width: fit-content; max-width: 100%;

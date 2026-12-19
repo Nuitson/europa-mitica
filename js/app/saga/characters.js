@@ -351,20 +351,20 @@ function viewPj(id, tab) {
    in the order it is used at the table (ficha.css). */
 function pjFicha(content, pj, c, id) {
   const fa = formaActiva(pj);
-  const rail = h('div', { class: 'sheet-rail' }), main = h('div', { class: 'sheet-main' });
+  const rail = h('div', { class: 'sheet-rail' }), rail2 = h('div', { class: 'sheet-rail sheet-rail-r' }), main = h('div', { class: 'sheet-main' });
   rail.appendChild(sheetChars(pj, fa));
   rail.appendChild(sheetState(pj, c, id));
   rail.appendChild(sheetHurt(pj, id));
   const efs = panelEfectos(pj, id);
-  if (efs) rail.appendChild(efs);
+  if (efs) rail2.appendChild(efs);
   // the personality is in the header, beside the description (viewPj)
-  if (String(pj.cicatrices || '').trim()) rail.appendChild(h('section', { class: 'sh-sec s-cic', 'aria-label': 'Cicatrices del Crepúsculo' }, [shHead('sh-cic', 'Cicatrices del Crepúsculo'), h('p', { text: String(pj.cicatrices).trim() })]));
-  rail.appendChild(sheetVd(pj, id));
+  if (String(pj.cicatrices || '').trim()) rail2.appendChild(h('section', { class: 'sh-sec s-cic', 'aria-label': 'Cicatrices del Crepúsculo' }, [shHead('sh-cic', 'Cicatrices del Crepúsculo'), h('p', { text: String(pj.cicatrices).trim() })]));
+  rail2.appendChild(sheetVd(pj, id));
   if (fa) main.appendChild(formaBlock(pj, c, fa));
   const hasArts = ARTS.some(a => c.arts[a] > 0);
   if (hasArts || pj.tipo === 'Magus' || pj.tipo === 'Aprendiz') main.appendChild(sheetArts(pj, c, id));
   main.appendChild(sheetAbil(c, id, pj, fa));
-  content.appendChild(h('div', { class: 'sheet' }, h('div', { class: 'sheet-in' }, [rail, main])));
+  content.appendChild(h('div', { class: 'sheet' }, h('div', { class: 'sheet-in' }, [rail, main, rail2])));
 }
 const shHead = (id, t) => h('h3', { class: 'sh-h', id: id, text: t });
 function sheetChars(pj, fa) {
@@ -1081,7 +1081,7 @@ function abilBlock(c, mod, sob, ctl, info, muerto) {
   const groups = {};
   c.hab.forEach(x => { if (habLv(c, x) >= 1) (groups[x.cat || 'Otras'] = groups[x.cat || 'Otras'] || []).push(x); });
   const order = ABIL_CATS.filter(g => groups[g]).concat(Object.keys(groups).filter(g => !ABIL_CATS.includes(g)));
-  return h('div', { class: 'abil' + (mod == null ? '' : ' roll') }, order.map(g => h('section', null, [h('h4', { text: g })].concat(groups[g].sort((x, y) => x.n.localeCompare(y.n, 'es')).map(x => {
+  return h('div', { class: 'abil' + (mod == null ? '' : ' abil-tira') }, order.map(g => h('section', null, [h('h4', { text: g })].concat(groups[g].sort((x, y) => x.n.localeCompare(y.n, 'es')).map(x => {
     const L = abLvl(x.xp), need = abCost(L + 1) - x.xp, b = manaHab(c, x.n), lv = L + b, so = sob ? sob(x.n) : null;
     const roll = mod == null ? null : lv + mod + (so ? so.aura : 0);
     const tags = [b ? 'Maña ' + sgn(b) : '', x.af ? 'Afinidad' : '', so ? REINO_POW_TXT[so.reino] + (mod == null ? '' : ' · aura ' + sgn(so.aura)) : ''].filter(Boolean);
