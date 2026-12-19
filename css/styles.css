@@ -2974,6 +2974,10 @@ html.embed .main { padding-top: 16px; }
 .ef-plegado > summary { cursor: pointer; font: 600 14px/1.4 var(--f-ui); letter-spacing: .03em; color: var(--ink-2); }
 .ef-plegado > summary:hover { color: var(--blood); }
 .ef-plegado .ef-list { margin-top: 6px; }
+/* «Efectos en juego»: the heading of each theme of the list (Combate y cuerpo, Magia…) */
+.s-efectos .ef-grupo { margin: 14px 0 2px; font: 600 12.5px/1.4 var(--f-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.s-efectos .ef-grupo + .ef-list { margin-top: 2px; }
+.s-efectos .ef-grupo:first-of-type { margin-top: 4px; }
 .btn[hidden] { display: none; }   /* a button that does not apply here (the steps of the covenant's wizard) */
 /* the parts of the covenant's editor: air between one field (its hint included) and the label of the next one */
 .cov-sec-b { display: grid; gap: 22px; padding: 6px 0 4px; }

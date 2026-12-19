@@ -1,9 +1,11 @@
 /* El panel «Efectos en juego» de la ficha: lo que sus Virtudes y Defectos suman o restan mientras se juega (virtudesjuego.js).
    Lo automático ya está en las cifras (Aguante, Tamaño, combate…); lo condicional sale como recordatorio. Solo sale lo útil en partida:
    no las Virtudes y Defectos con las etiquetas del compendio «Mejoras sociales», «Mejora al subterfugio» o «Mejora de la artesanía»,
-   ni los bonos y malus de estudio (salen en el paso de estaciones). Los efectos mágicos (pestaña «Efectos mágicos») ya se suman a sus
-   cifras; aquí salen plegados: «Mejoras permanentes (N)», los efectos perpetuos, y «Hechizos temporales (N)», los formulaicos que
-   aún duran; al pulsarlos se despliegan con lo que da cada uno. */
+   ni los bonos y malus de estudio ni lo del envejecimiento (cuentan en el paso de estaciones). Lo que ya está sumado sale una vez, arriba,
+   con de dónde viene cada cifra; de esas Virtudes la lista solo da lo que no se suma solo (Tullido: −6 a moverse con rapidez…).
+   La lista va por temas: Combate y cuerpo, Sentidos y voluntad, Magia, Trato social, Familiar y Otros. Los efectos mágicos (pestaña
+   «Efectos mágicos») ya se suman a sus cifras; aquí salen plegados: «Mejoras permanentes (N)», los efectos perpetuos, y «Hechizos
+   temporales (N)», los formulaicos que aún duran; al pulsarlos se despliegan con lo que da cada uno. */
 import { h } from '../base.js';
 import { S } from './state.js';
 import { canWrite, numv, pjCar, sgn } from './rules.js';
@@ -15,26 +17,26 @@ import { estadoHechizo } from './efectosdur.js';
 import { vdEntry } from '../creation/rules.js';
 
 const NO_EN_JUEGO = ['Mejoras sociales', 'Mejora al subterfugio', 'Mejora de la artesanía'];
-const util = x => !x.sumado && !x.estudio && !(x.vd && ((vdEntry(x.vd, x.clase) || {}).tags || []).some(t => NO_EN_JUEGO.includes(t)));
+// (an effect already added with nothing else to say shows only in «Ya sumado en las cifras»)
+const util = x => !x.sumado && !x.estudio && !x.edad && !(x.auto && !x.cond && !x.acc) && !(x.vd && ((vdEntry(x.vd, x.clase) || {}).tags || []).some(t => NO_EN_JUEGO.includes(t)));
+const GRUPOS = [['cuerpo', 'Combate y cuerpo'], ['sentidos', 'Sentidos y voluntad'], ['magia', 'Magia'], ['social', 'Trato social'], ['familiar', 'Familiar'], ['otros', 'Otros']];
+// where a figure comes from: «(Duro)», or «(Duro +3, Piel de corteza +2)» when there are several
+const fuente = l => (!l || !l.length ? '' : ' (' + (l.length === 1 ? l[0][0] : l.map(([n, v]) => n + ' ' + sgn(v)).join(', ')) + ')');
 
 function panelEfectos(pj, id) {
   const ef = efectosDe(pj), it = ef.it.filter(util);
   const sec = h('section', { class: 'sh-sec s-efectos', 'aria-labelledby': 'sh-efectos' }, [shHead('sh-efectos', 'Efectos en juego')]);
   const auto = [];
-  if (ef.ag) auto.push('Aguante ' + sgn(ef.ag));
-  if (ef.ini) auto.push('Iniciativa ' + sgn(ef.ini));
-  if (ef.ata) auto.push('Ataque ' + sgn(ef.ata));
-  if (ef.def) auto.push('Defensa ' + sgn(ef.def));
-  if (ef.dan) auto.push('Daño ' + sgn(ef.dan));
-  if (ef.iniLanz) auto.push('Iniciativa al lanzar ' + sgn(ef.iniLanz));
-  if (ef.tam != null) auto.push('Tamaño ' + sgn(ef.tam));
-  Object.keys(ef.car || {}).filter(k => ef.car[k]).forEach(k => auto.push(k + ' ' + sgn(ef.car[k])));   // Sangre de Gigantes, Enano, magical effects
-  if (ef.lanz) auto.push('Lanzamiento ' + sgn(ef.lanz));
-  if (ef.resiste) auto.push('un punto menos de malus por heridas y fatiga');
+  const de = ef.de || {};
+  [['ag', 'Aguante'], ['ini', 'Iniciativa'], ['ata', 'Ataque'], ['def', 'Defensa'], ['dan', 'Daño'], ['iniLanz', 'Iniciativa al lanzar']].forEach(([k, l]) => { if (ef[k]) auto.push(l + ' ' + sgn(ef[k]) + fuente(de[k])); });
+  if (ef.tam != null) auto.push('Tamaño ' + sgn(ef.tam) + fuente(de.tam));
+  Object.keys(ef.car || {}).filter(k => ef.car[k]).forEach(k => auto.push(k + ' ' + sgn(ef.car[k]) + fuente(de['car:' + k])));   // Sangre de Gigantes, Enano, magical effects
+  if (ef.lanz) auto.push('Lanzamiento ' + sgn(ef.lanz) + fuente(de.lanz));
+  if (ef.resiste) auto.push('un punto menos de malus por heridas y fatiga' + fuente(de.resiste));
   // the spells on the character, folded: the perpetual ones and the formulaic ones still lasting
   const L = efectosOf(pj), perm = L.filter(x => x.clase !== 'formulaico'), temp = L.filter(x => x.clase === 'formulaico').map(x => [x, estadoHechizo(x)]).filter(([, st]) => !st.agotado);
   if (!it.length && !auto.length && !ef.tieneFuria && !ef.reflejos && !perm.length && !temp.length) return null;
-  if (auto.length) sec.appendChild(h('p', { class: 'ef-auto', text: 'Ya sumado en las cifras: ' + auto.join(' · ') + '.' }));
+  if (auto.length) sec.append(h('p', { class: 'ef-grupo', text: 'Ya sumado en las cifras' }), h('ul', { class: 'ef-list ef-auto' }, auto.map(t => h('li', { text: t }))));   // one figure a line, with where it comes from
   const ver = id ? h('a', { class: 'lnk', href: '#pj--' + id + '--efectos', text: 'Ver en «Efectos mágicos»' }) : null;
   const pliegue = (tit, list, linea) => list.length ? h('details', { class: 'ef-plegado' }, [h('summary', { text: tit + ' (' + list.length + ')' }),
     h('ul', { class: 'ef-list' }, list.map(linea)), ver ? h('p', { class: 'fh' }, ver.cloneNode(true)) : null]) : null;
@@ -42,9 +44,13 @@ function panelEfectos(pj, id) {
   [pliegue('Mejoras permanentes', perm, x => h('li', { class: 'ef-virtud' }, [h('b', { text: x.n + (x.nivel ? ' (nivel ' + x.nivel + ')' : '') + ': ' }), dice(x) || 'sin modificadores apuntados', x.lanzador ? h('i', { text: ' · de ' + x.lanzador }) : ''])),
     pliegue('Hechizos temporales', temp, ([x, st]) => h('li', { class: 'ef-virtud' }, [h('b', { text: x.n + ': ' }), dice(x) || 'sin modificadores apuntados', h('i', { text: ' · ' + st.txt })]))]
     .forEach(d => { if (d) sec.appendChild(d); });
-  const ul = h('ul', { class: 'ef-list' });
-  it.forEach(x => ul.appendChild(h('li', { class: 'ef-' + x.clase }, [h('b', { text: x.n + ': ' }), x.t ? x.t + ' ' : '', x.cond ? h('i', { text: (x.t ? 'Además, ' : 'Si procede: ') + x.cond.charAt(0).toLowerCase() + x.cond.slice(1) }) : '', x.acc ? x.acc : ''])));
-  if (it.length) sec.appendChild(ul);
+  // by theme; of an effect already added, only what is not (its t says what is added)
+  const linea = x => { const t = x.auto ? '' : x.t, n = x.g === 'familiar' ? x.n.replace(/^Familiar: l/, 'L') : x.n;   // (under «Familiar», «Lazo de oro +1»)
+    return h('li', { class: 'ef-' + x.clase }, [h('b', { text: n + ': ' }), t ? t + ' ' : '', x.cond ? h('i', { text: (t ? 'Además, ' : 'Si procede: ') + x.cond.charAt(0).toLowerCase() + x.cond.slice(1) }) : '', x.acc ? x.acc : '']); };
+  GRUPOS.forEach(([g, tit]) => {
+    const l = it.filter(x => (GRUPOS.some(([k]) => k === x.g) ? x.g : 'otros') === g);
+    if (l.length) sec.append(h('p', { class: 'ef-grupo', text: tit }), h('ul', { class: 'ef-list' }, l.map(linea)));
+  });
   const acts = h('div', { class: 'actions' }), out = h('p', { class: 'fh', 'aria-live': 'polite' });
   if (ef.tieneFuria && id && canWrite()) {
     const chk = h('input', { type: 'checkbox', checked: pj.furia ? true : null, 'aria-label': 'En estado berserker' });
