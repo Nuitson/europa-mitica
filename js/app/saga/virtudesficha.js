@@ -1,18 +1,21 @@
 /* El panel «Efectos en juego» de la ficha: lo que sus Virtudes y Defectos suman o restan mientras se juega (virtudesjuego.js).
    Lo automático ya está en las cifras (Aguante, Tamaño, combate…); lo condicional sale como recordatorio. Solo sale lo útil en partida:
    no las Virtudes y Defectos con las etiquetas del compendio «Mejoras sociales», «Mejora al subterfugio» o «Mejora de la artesanía»,
-   ni los efectos mágicos (pestaña «Efectos mágicos»), que ya se suman directamente a sus cifras. */
+   ni los bonos y malus de estudio (salen en el paso de estaciones). Los efectos mágicos (pestaña «Efectos mágicos») ya se suman a sus
+   cifras; aquí salen plegados: «Mejoras permanentes (N)», los efectos perpetuos, y «Hechizos temporales (N)», los formulaicos que
+   aún duran; al pulsarlos se despliegan con lo que da cada uno. */
 import { h } from '../base.js';
 import { S } from './state.js';
 import { canWrite, numv, pjCar, sgn } from './rules.js';
 import { dbWrite, localPut, stamp, toast } from './core.js';
 import { shHead } from './characters.js';
 import { dadoEstres } from './envejecimiento.js';
-import { efectosDe } from './virtudesjuego.js';
+import { efectosDe, efectosOf, modsTxt } from './virtudesjuego.js';
+import { estadoHechizo } from './efectosdur.js';
 import { vdEntry } from '../creation/rules.js';
 
 const NO_EN_JUEGO = ['Mejoras sociales', 'Mejora al subterfugio', 'Mejora de la artesanía'];
-const util = x => !x.sumado && !(x.vd && ((vdEntry(x.vd, x.clase) || {}).tags || []).some(t => NO_EN_JUEGO.includes(t)));
+const util = x => !x.sumado && !x.estudio && !(x.vd && ((vdEntry(x.vd, x.clase) || {}).tags || []).some(t => NO_EN_JUEGO.includes(t)));
 
 function panelEfectos(pj, id) {
   const ef = efectosDe(pj), it = ef.it.filter(util);
@@ -28,8 +31,17 @@ function panelEfectos(pj, id) {
   Object.keys(ef.car || {}).filter(k => ef.car[k]).forEach(k => auto.push(k + ' ' + sgn(ef.car[k])));   // Sangre de Gigantes, Enano, magical effects
   if (ef.lanz) auto.push('Lanzamiento ' + sgn(ef.lanz));
   if (ef.resiste) auto.push('un punto menos de malus por heridas y fatiga');
-  if (!it.length && !auto.length && !ef.tieneFuria && !ef.reflejos) return null;
+  // the spells on the character, folded: the perpetual ones and the formulaic ones still lasting
+  const L = efectosOf(pj), perm = L.filter(x => x.clase !== 'formulaico'), temp = L.filter(x => x.clase === 'formulaico').map(x => [x, estadoHechizo(x)]).filter(([, st]) => !st.agotado);
+  if (!it.length && !auto.length && !ef.tieneFuria && !ef.reflejos && !perm.length && !temp.length) return null;
   if (auto.length) sec.appendChild(h('p', { class: 'ef-auto', text: 'Ya sumado en las cifras: ' + auto.join(' · ') + '.' }));
+  const ver = id ? h('a', { class: 'lnk', href: '#pj--' + id + '--efectos', text: 'Ver en «Efectos mágicos»' }) : null;
+  const pliegue = (tit, list, linea) => list.length ? h('details', { class: 'ef-plegado' }, [h('summary', { text: tit + ' (' + list.length + ')' }),
+    h('ul', { class: 'ef-list' }, list.map(linea)), ver ? h('p', { class: 'fh' }, ver.cloneNode(true)) : null]) : null;
+  const dice = x => { const m = modsTxt(x.mods); return [m, x.desc || ''].filter(Boolean).join('. '); };
+  [pliegue('Mejoras permanentes', perm, x => h('li', { class: 'ef-virtud' }, [h('b', { text: x.n + (x.nivel ? ' (nivel ' + x.nivel + ')' : '') + ': ' }), dice(x) || 'sin modificadores apuntados', x.lanzador ? h('i', { text: ' · de ' + x.lanzador }) : ''])),
+    pliegue('Hechizos temporales', temp, ([x, st]) => h('li', { class: 'ef-virtud' }, [h('b', { text: x.n + ': ' }), dice(x) || 'sin modificadores apuntados', h('i', { text: ' · ' + st.txt })]))]
+    .forEach(d => { if (d) sec.appendChild(d); });
   const ul = h('ul', { class: 'ef-list' });
   it.forEach(x => ul.appendChild(h('li', { class: 'ef-' + x.clase }, [h('b', { text: x.n + ': ' }), x.t ? x.t + ' ' : '', x.cond ? h('i', { text: (x.t ? 'Además, ' : 'Si procede: ') + x.cond.charAt(0).toLowerCase() + x.cond.slice(1) }) : '', x.acc ? x.acc : ''])));
   if (it.length) sec.appendChild(ul);

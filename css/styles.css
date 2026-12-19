@@ -2895,3 +2895,8 @@ html.embed .main { padding-top: 16px; }
 .vis-formula { margin: .4em 0; padding: .45em .7em; border-left: 3px solid var(--gold); background: color-mix(in srgb, var(--gold) 8%, transparent); font-variant-numeric: tabular-nums; }
 .vis-formula:empty { display: none; }
 .lab-filtros { margin-bottom: .3em; }
+/* «Efectos en juego»: los hechizos plegados (Mejoras permanentes, Hechizos temporales) */
+.ef-plegado { margin: 6px 0; }
+.ef-plegado > summary { cursor: pointer; font: 600 14px/1.4 var(--f-ui); letter-spacing: .03em; color: var(--ink-2); }
+.ef-plegado > summary:hover { color: var(--blood); }
+.ef-plegado .ef-list { margin-top: 6px; }

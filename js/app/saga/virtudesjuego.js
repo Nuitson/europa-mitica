@@ -77,6 +77,7 @@ const E = [
 
 const clave = x => [tkey(x.n || ''), tkey(x.en || '')].filter(Boolean);
 const NUM = ['ag', 'ini', 'ata', 'def', 'dan', 'iniLanz', 'libro', 'libroCond', 'visDado', 'escribe', 'alumnos', 'ense', 'labTexto', 'avent', 'practica'];
+const ESTUDIO = ['libro', 'libroCond', 'visDado', 'escribe', 'alumnos', 'ense', 'labTexto', 'avent', 'practica'];
 
 /* all the effects of a sheet: { it: [{ n, clase, t, cond, acc }], ag, ini, ata, def, dan, tam, iniLanz, lanz, … } */
 /* the magical effects on a character (pj.efectos, the «Efectos mágicos» tab: efectosmagicos.js) and what they change while they last */
@@ -115,7 +116,8 @@ function efectosDe(pj) {
     if (!e) return;
     const f = e[1];
     const nombre = String(x.n || x.en || '').trim() + (x.obj ? ' (' + x.obj + ')' : '');
-    r.it.push({ n: nombre, clase: clase, t: f.t || '', cond: f.cond || '', acc: f.acc || '', bono: f.bono || 0, vd: x });   // vd: the virtue or flaw, for its tags (virtudesficha.js)
+    // estudio: a bonus or malus that only counts when studying (the seasons use it; the sheet's «Efectos en juego» leaves it out)
+    r.it.push({ n: nombre, clase: clase, t: f.t || '', cond: f.cond || '', acc: f.acc || '', bono: f.bono || 0, vd: x, estudio: ESTUDIO.some(k => f[k]) });   // vd: the virtue or flaw, for its tags (virtudesficha.js)
     NUM.forEach(k => { if (f[k]) r[k] += f[k]; });
     if (f.lanzMago && mago) r.lanz += f.lanzMago;
     if (f.tam != null) { r.tam = (r.tam || 0) + f.tam; r.tamPor.push(nombre); }
