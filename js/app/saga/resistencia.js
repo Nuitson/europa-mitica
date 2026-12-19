@@ -11,6 +11,7 @@ import { efectosDe } from './virtudesjuego.js';
 import { dbWrite, field, inp, localPut, openModal, sel, stamp } from './core.js';
 import { autoGuardado, restaura } from './autoguardado.js';
 import { AFINES, CONEXION, bonoForma, bonoPenetracion, multiplicador } from './magiaregla.js';
+import { aegisAfecta } from './visitas.js';
 
 const REINO_NOM = { magica: 'mágico', divina: 'divino', feerica: 'feérico', infernal: 'infernal' };
 /* the pleats of the Parma Magica of «Casas de Hermes: Castas» (pp. 33-35): the Parma Magica each one leaves for the Magic Resistance (always rounded
@@ -63,7 +64,7 @@ const penBase = (pj, c) => habLevel(c, 'Penetración') + numv(pj.penBono);
    score in the Form of the spell resisted (with Parma Condensa, the doubled one against its Form). The Penetration bonus is not shown
    (it is in «Reglas varias» → Resistencia Mágica y Penetración) */
 const FORMAS = ['Animal', 'Aquam', 'Auram', 'Corpus', 'Herbam', 'Ignem', 'Imaginem', 'Mentem', 'Terram', 'Vim'];
-function filasFicha(pj, c) {
+function filasFicha(pj, c, pjId) {
   const aura = auraNow(), rs = resistencias(pj, c, aura), rows = [];
   const herm = rs.find(r => r.k === 'hermetica'), mejor = rs.slice().sort((a, b) => b.total - a.total)[0];
   const auraN = r => (r.mod ? ' · aura ' + auraTxt(aura.tipo, aura.nivel).toLowerCase() + ' ' + sgn(r.mod) : '');
@@ -80,6 +81,8 @@ function filasFicha(pj, c) {
     pon('');
     rows.push({ l: 'Resistencia Mágica', ctl: h('span', { class: 'res-forma-w' }, [nota, ' ', s]), v: val });
   } else if (mejor) rows.push({ l: 'Resistencia Mágica', n: mejor.n + auraN(mejor), v: String(mejor.total) });
+  // de visita en otra alianza sin acceso a su Aegis: sus hechizos tienen que penetrarlo (visitas.js)
+  aegisAfecta(pjId).forEach(a => rows.push({ l: 'Aegis de ' + a.n, n: 'de visita: sus hechizos deben penetrarlo (Total de Penetración mayor que ' + a.nivel + ')', v: String(a.nivel) }));
   return rows;
 }
 

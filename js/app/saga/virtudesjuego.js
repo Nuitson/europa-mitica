@@ -176,7 +176,7 @@ function estudioTxt(pj, tipo) {
   const e = efectosDe(pj), out = [];
   const t = String(tipo || '');
   const por = (re) => e.it.filter(x => re.test(tkey(x.n)));
-  if (/^Estudio: (summa|tractatus)/.test(t)) {
+  if (/^Estudio: (summa|tractatus|textos)/.test(t)) {
     if (e.libro) out.push('libros: ' + sg(e.libro) + ' a la Calidad o al Total (' + e.it.filter(x => /lector|mediocre/.test(tkey(x.n))).map(x => x.n).join(', ') + ')');
     if (e.libroCond) out.push('Bono de Estudio: +' + e.libroCond + ' a la Calidad si el entorno lo permite');
   } else if (t === 'Estudio: vis') {
@@ -191,7 +191,7 @@ function estudioTxt(pj, tipo) {
   } else if (/^Escribir|^Copiar/.test(t)) {
     if (e.escribe) out.push('Pedagogo: +' + e.escribe + ' a la Calidad del libro que escribe');
   }
-  const idioma = /^Estudio: (summa|tractatus)/.test(t) ? ' Leer un libro pide el idioma a 4 y Artes Liberales.' : /^Escribir/.test(t) ? ' Escribir un libro pide el idioma a 5.' : '';
+  const idioma = /^Estudio: (summa|tractatus|textos)/.test(t) ? ' Leer un libro pide el idioma a 4 y Artes Liberales.' : /^Escribir/.test(t) ? ' Escribir un libro pide el idioma a 5.' : '';
   return (out.length ? 'Por sus Virtudes y Defectos: ' + out.join('; ') + '.' : '') + idioma;
 }
 /* the advancement total of a student: a teacher's Pedagogo, the student's Competente / Mediocre (min. 1 after a Mediocre) */

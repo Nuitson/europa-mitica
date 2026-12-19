@@ -69,7 +69,7 @@ function hojaRows() {
 /* the enchantment texts (textos/{id} with clase 'enc', «Biblioteca» → Encantamientos): not spells to learn */
 const esEnc = d => !!d && d.clase === 'enc';
 /* every text, with what the seasons did (in their order); skip: an entry to leave out (the one being edited) */
-function txList(skip, conAliada) {
+function txList(skip, conAliada, pjId) {
   const out = [], byId = new Map();
   const put = t => { t.cifra = cipherOf(t); out.push(t); byId.set(t._id, t); };
   // a text brought from the sheet into the web (hoja: its row's id) keeps that id, so what the seasons say of it still holds
@@ -81,7 +81,7 @@ function txList(skip, conAliada) {
     put(Object.assign({}, d, { _id: d.hoja || 'tx:' + id, doc: id, src: 'web', nivel: numv(d.nivel), agotado: names(d.agotado) }));
   });
   // los textos de las bibliotecas de las alianzas aliadas con acceso (solo para aprender en una estación)
-  if (conAliada) textosAliados().forEach(put);
+  if (conAliada) textosAliados(pjId).forEach(put);
   // the seasons, oldest first: inventions add their text, learning marks it used, translations put it in Latin
   Object.keys(S.av).filter(id => id !== skip && S.av[id].lab).map(id => Object.assign({ _id: id }, S.av[id]))
     .sort((x, y) => skey(x.anio, x.est) - skey(y.anio, y.est)).forEach(e => {

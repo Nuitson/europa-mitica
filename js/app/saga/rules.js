@@ -9,6 +9,7 @@ import { spellCat, vdInfo } from '../info.js';
 import { castCar } from './homebrew.js';
 import { route } from '../main.js';
 import { ajustaMalus, carEf, tamEf } from './virtudesjuego.js';
+import { labPrestado } from './visitas.js';
 import { conRequisitos, reqDe } from './hechizoregla.js';
 
 /* ---------- small helpers */
@@ -355,7 +356,8 @@ function labTotal(pj, c, tec, forma, o) {
   add('Inteligencia', numv(pjCar(pj).Inteligencia));
   add('Teoría Mágica', habLevel(c, 'Teoría Mágica'));
   add('aura', sagaAura());
-  if (o.pjId) labBonos(labDe(o.pjId), tec, forma, o.act).forEach(([l, v]) => add(l, v));
+  // its own laboratory or, without one, the best vacant one of a covenant it visits with access to the laboratories (visitas.js)
+  if (o.pjId) { const lab = labDe(o.pjId) || labPrestado(o.pjId); labBonos(lab, tec, forma, o.act).forEach(([l, v]) => add(l + (lab.visita ? ' (de ' + lab.visita + ')' : ''), v)); }
   if (o.ajeno && hasVd(pj, LAB_VD.aplicado)) add('Estudiante Aplicado', 6);
   if (o.ajeno && hasVd(pj, LAB_VD.malEst)) add('Mal estudiante', -6);
   if (o.inventar && hasVd(pj, LAB_VD.bloqueo)) add('Bloqueo Creativo', -3);

@@ -42,7 +42,7 @@ function labPanel(pjId, pj, base, origId, pre) {
     if (Array.isArray(pre.textos)) w.textos = pre.textos.slice();
   }
   // the library as it was before this season
-  const lib = txList(origId, true), byId = new Map(lib.map(t => [t._id, t]));
+  const lib = txList(origId, true, pjId), byId = new Map(lib.map(t => [t._id, t]));
   const cif = cifrasDe(pjId, origId);
   const spells = new Set((pj.hechizos || []).filter(s => !(origId && s.est === origId)).map(s => tkey(s.n)));
   const known = t => spells.has(tkey(t.n)) || hasUsed(pj, t);

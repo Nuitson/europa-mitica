@@ -15,6 +15,7 @@ import { dadoEstres } from './envejecimiento.js';
 import { efectosDe, efectosOf, modsTxt } from './virtudesjuego.js';
 import { estadoHechizo } from './efectosdur.js';
 import { vdEntry } from '../creation/rules.js';
+import { aegisAfecta } from './visitas.js';
 
 const NO_EN_JUEGO = ['Mejoras sociales', 'Mejora al subterfugio', 'Mejora de la artesanía'];
 // (an effect already added with nothing else to say shows only in «Ya sumado en las cifras»)
@@ -35,8 +36,11 @@ function panelEfectos(pj, id) {
   if (ef.resiste) auto.push('un punto menos de malus por heridas y fatiga' + fuente(de.resiste));
   // the spells on the character, folded: the perpetual ones and the formulaic ones still lasting
   const L = efectosOf(pj), perm = L.filter(x => x.clase !== 'formulaico'), temp = L.filter(x => x.clase === 'formulaico').map(x => [x, estadoHechizo(x)]).filter(([, st]) => !st.agotado);
-  if (!it.length && !auto.length && !ef.tieneFuria && !ef.reflejos && !perm.length && !temp.length) return null;
+  const aeg = aegisAfecta(id);   // de visita en una alianza sin acceso a su Aegis (visitas.js)
+  if (!it.length && !auto.length && !ef.tieneFuria && !ef.reflejos && !perm.length && !temp.length && !aeg.length) return null;
   if (auto.length) sec.append(h('p', { class: 'ef-grupo', text: 'Ya sumado en las cifras' }), h('ul', { class: 'ef-list ef-auto' }, auto.map(t => h('li', { text: t }))));   // one figure a line, with where it comes from
+  if (aeg.length) sec.append(h('p', { class: 'ef-grupo', text: 'Aegis de una alianza que visita' }), h('ul', { class: 'ef-list' }, aeg.map(a => h('li', { class: 'ef-defecto' }, [h('b', { text: a.n + ' (nivel ' + a.nivel + '): ' }),
+    'está de visita y no tiene acceso a su Aegis, que le afecta: los hechizos que lance en la alianza, o contra algo de dentro, tienen que penetrarlo (su Total de Penetración debe superar ' + a.nivel + '). El máster le da acceso con «Aegis» en la pestaña «Interacciones» de la alianza.']))));
   const ver = id ? h('a', { class: 'lnk', href: '#pj--' + id + '--efectos', text: 'Ver en «Efectos mágicos»' }) : null;
   const pliegue = (tit, list, linea) => list.length ? h('details', { class: 'ef-plegado' }, [h('summary', { text: tit + ' (' + list.length + ')' }),
     h('ul', { class: 'ef-list' }, list.map(linea)), ver ? h('p', { class: 'fh' }, ver.cloneNode(true)) : null]) : null;

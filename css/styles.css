@@ -2958,6 +2958,12 @@ html.embed .main { padding-top: 16px; }
 /* «Interacciones» of another covenant (interacciones.js): the table and the «Comerciante» menu */
 .inter-t th.inter-g { text-align: center; border-bottom: 1px solid var(--rule); }
 .inter-t td.num { text-align: center; }
+/* each column's button («Marcar todos»), the cells without the visit, and where a character is already visiting */
+.inter-t th.inter-col { text-align: center; vertical-align: bottom; }
+.inter-t th.inter-col > span { display: block; }
+.inter-todos { margin-top: 4px; padding: 1px 8px; min-height: 0; font-size: 12px; white-space: nowrap; }
+.inter-t td.inter-sin { background: color-mix(in srgb, var(--rule) 25%, transparent); }
+.inter-otra { margin: 2px 0 0; font-size: 12px; }
 .com-menu { position: relative; display: inline-block; }
 .com-menu > summary { list-style: none; cursor: pointer; }
 .com-menu > summary::-webkit-details-marker { display: none; }

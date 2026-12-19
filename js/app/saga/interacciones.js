@@ -2,12 +2,15 @@
    - La tabla de los personajes de los jugadores (magi y compañeros, sin PNJ) con lo que el máster marca de cada uno en esa alianza:
      si está de visita y si tiene acceso a su Aegis, su biblioteca y su laboratorio. Se guarda en alianzas/{id}.inter =
      { idDelPersonaje: { visita, aegis, bib, lab } } (solo lo marcado). Los jugadores la ven sin poder cambiarla.
+   Reglas: un personaje no puede estar de visita en dos alianzas a la vez; Aegis, biblioteca y laboratorio piden la visita (solo el
+   máster puede darlos sin ella); al quitar la visita se quita también lo marcado. Cada columna lleva su botón para marcar o quitar a
+   todos los que pueden. Lo que hace cada casilla está en visitas.js (Aegis: marcado, no le afecta; sin marcar y de visita, sí).
    - «Comerciante» (del máster): un desplegable para comerciar con ella. Cada trato se apunta en las dos alianzas: en la de la saga, en su
      biblioteca, armería, vis y tesorería de la web; en la otra, en sus recursos (rec.libros, rec.textos, rec.objetos), su reserva de
      vis (ficha.visres) y su tesorería (ficha.tes.hist). La lista de tratos va en alianzas/{id}.comercio. */
 import { ARTS, h, norm } from '../base.js';
 import { S, SEASONS } from './state.js';
-import { dbWrite, falta, field, inp, localDel, localPut, openModal, seasonPicker, sel, stamp, toast } from './core.js';
+import { dbWrite, falta, field, inp, localDel, localPut, openModal, sagaChanged, seasonPicker, sel, stamp, toast } from './core.js';
 import { canWrite, curSeason, numv } from './rules.js';
 import { contabilidad } from './seasons.js';
 import { libroDoc, libroLabel, precioLibro } from './libros.js';
@@ -27,15 +30,36 @@ function jugadores() {
     .sort((a, b) => (esMago(b[1]) - esMago(a[1])) || String(a[1].nombre).localeCompare(String(b[1].nombre), 'es'));
 }
 
-async function marca(c, pid, k, v) {
+/* where else a character is visiting: the name of the other covenant, or '' */
+function visitaEn(c, pid) {
+  const o = Object.keys(S.al || {}).find(id => id !== c.id && S.al[id] && ((S.al[id].inter || {})[pid] || {}).visita);
+  return o ? (S.al[o].n || 'otra alianza') : '';
+}
+
+/* changes: [[pid, key, on]]; all saved in one write. Without the visit there is no access (it goes with it) */
+async function aplica(c, cambios) {
   const d = S.al[c.id];
   if (!d) { toast('Esta alianza ya no está en la saga.'); return; }
-  const inter = Object.assign({}, d.inter || {}), r = Object.assign({}, inter[pid] || {});
-  if (v) r[k] = true; else delete r[k];
-  if (Object.keys(r).length) inter[pid] = r; else delete inter[pid];
-  const quien = (S.pj[pid] || {}).nombre || 'El personaje', que = COLS.find(x => x[0] === k)[1];
-  const msg = k === 'visita' ? quien + (v ? ' está de visita en ' : ' ya no está de visita en ') + c.n : quien + (v ? ' tiene' : ' ya no tiene') + ' acceso a: ' + que.toLowerCase() + ' de ' + c.n;
+  const inter = Object.assign({}, d.inter || {}), nombres = [];
+  for (const [pid, k, v] of cambios) {
+    if (k === 'visita' && v) { const otra = visitaEn(c, pid); if (otra) { toast(((S.pj[pid] || {}).nombre || 'El personaje') + ' ya está de visita en ' + otra + ': no puede estarlo en dos alianzas.'); continue; } }
+    const r = Object.assign({}, inter[pid] || {});
+    if (v) r[k] = true; else delete r[k];
+    if (k === 'visita' && !v) COLS.slice(1).forEach(([x]) => { delete r[x]; });
+    if (Object.keys(r).length) inter[pid] = r; else delete inter[pid];
+    nombres.push([pid, k, v]);
+  }
+  if (!nombres.length) { sagaChanged(); return; }
+  let msg;
+  if (nombres.length === 1) {
+    const [pid, k, v] = nombres[0], quien = (S.pj[pid] || {}).nombre || 'El personaje', que = COLS.find(x => x[0] === k)[1];
+    msg = k === 'visita' ? quien + (v ? ' está de visita en ' : ' ya no está de visita en ') + c.n : quien + (v ? ' tiene' : ' ya no tiene') + ' acceso a: ' + que.toLowerCase() + ' de ' + c.n;
+  } else {
+    const [, k, v] = nombres[0], que = COLS.find(x => x[0] === k)[1];
+    msg = k === 'visita' ? nombres.length + (v ? ' personajes de visita en ' : ' personajes ya no están de visita en ') + c.n : (v ? 'Acceso a ' + que.toLowerCase() + ' de ' + c.n + ' para ' : 'Sin acceso a ' + que.toLowerCase() + ' de ' + c.n + ' para ') + nombres.length + ' personajes';
+  }
   if (await dbWrite(() => S.db.doc('alianzas/' + c.id).update(stamp({ inter: inter })), msg)) localPut('al', c.id, Object.assign({}, d, { inter: inter }));
+  else sagaChanged();
 }
 
 /* ---------- «Comerciante»: what is paid, in pounds or in vis */
@@ -230,16 +254,39 @@ function viewInteracciones(content, c, f, guarda, propia) {
   else {
     const visitan = J.filter(([id]) => (inter[id] || {}).visita).length;
     content.appendChild(h('p', { class: 'fh', text: (visitan ? visitan + (visitan === 1 ? ' personaje está' : ' personajes están') + ' de visita en ' + c.n + '. ' : '') + (master ? 'Marca lo de cada personaje; se guarda al momento.' : 'Lo marca el máster.') }));
+    const hay = (id, k) => !!(inter[id] || {})[k];
+    // who a column can be marked for: the visit, whoever is not visiting elsewhere; the rest, whoever is visiting here (the master can still
+    // give each one by hand, without the visit)
+    const aptos = k => J.filter(([id]) => (k === 'visita' ? !visitaEn(c, id) : hay(id, 'visita')));
     const celda = (id, p, k, t) => {
-      const v = !!(inter[id] || {})[k];
-      if (!master) return h('td', { class: 'num', text: v ? '✓' : '—', 'aria-label': v ? 'Sí' : 'No' });
-      return h('td', { class: 'num' }, h('input', { type: 'checkbox', checked: v ? true : null, 'aria-label': t + ': ' + p.nombre, onchange: ev => marca(c, id, k, ev.target.checked) }));
+      const v = hay(id, k), otra = k === 'visita' ? visitaEn(c, id) : '', sinVisita = k !== 'visita' && !hay(id, 'visita');
+      if (!master) return h('td', { class: 'num' + (sinVisita ? ' inter-sin' : ''), text: v ? '✓' : '—', 'aria-label': v ? 'Sí' : 'No', title: otra ? 'De visita en ' + otra : '' });
+      const chk = h('input', { type: 'checkbox', checked: v ? true : null, 'aria-label': t + ': ' + p.nombre, onchange: ev => aplica(c, [[id, k, ev.target.checked]]) });
+      if (otra && !v) { chk.disabled = true; chk.title = 'Ya está de visita en ' + otra + ': no puede estarlo en dos alianzas.'; }
+      if (sinVisita && !v) chk.title = 'Sin la visita: solo el máster puede darlo.';
+      return h('td', { class: 'num' + (sinVisita ? ' inter-sin' : '') }, [chk, otra && !v ? h('div', { class: 'fh inter-otra', text: 'En ' + otra }) : null]);
     };
+    // the button of a column: mark all who can, or, if they all are, clear the column
+    const todos = ([k, t]) => {
+      if (!master) return null;
+      const ap = aptos(k), todosOn = ap.length > 0 && ap.every(([id]) => hay(id, k));
+      const b = h('button', { type: 'button', class: 'btn ghost inter-todos', title: ap.length ? '' : (k === 'visita' ? 'Todos están ya de visita en otra alianza.' : 'Nadie está de visita aquí: marca primero la visita.'),
+        'aria-label': (todosOn ? 'Quitar a todos: ' : 'Marcar a todos: ') + t, text: todosOn ? 'Quitar todos' : 'Marcar todos',
+        onclick: () => aplica(c, (todosOn ? J.filter(([id]) => hay(id, k)) : ap.filter(([id]) => !hay(id, k))).map(([id]) => [id, k, !todosOn])) });
+      if (!ap.length && !J.some(([id]) => hay(id, k))) b.disabled = true;
+      return b;
+    };
+    const cab = ([k, t], rowspan) => h('th', { scope: 'col', rowspan: rowspan ? '2' : null, class: 'inter-col' }, [h('span', { text: t }), todos([k, t])]);
     content.appendChild(h('div', { class: 'tw' }, h('table', { class: 'mini inter-t' }, [
-      h('thead', null, [h('tr', null, [h('th', { scope: 'col', rowspan: '2', text: 'Personaje' }), h('th', { scope: 'col', rowspan: '2', text: 'Tipo' }), h('th', { scope: 'col', rowspan: '2', text: '¿Está de visita?' }),
+      h('thead', null, [h('tr', null, [h('th', { scope: 'col', rowspan: '2', text: 'Personaje' }), h('th', { scope: 'col', rowspan: '2', text: 'Tipo' }), cab(COLS[0], true),
         h('th', { scope: 'colgroup', colspan: '3', class: 'inter-g', text: 'Acceso a' })]),
-      h('tr', null, COLS.slice(1).map(([, t]) => h('th', { scope: 'col', text: t })))]),
+      h('tr', null, COLS.slice(1).map(col => cab(col, false)))]),
       h('tbody', null, J.map(([id, p]) => h('tr', null, [h('td', null, h('a', { href: '#pj--' + id, class: 'inter-pj' }, [retratoDe(p, 'img-xs'), h('span', { text: p.nombre })])), h('td', { text: p.tipo || '' })].concat(COLS.map(([k, t]) => celda(id, p, k, t))))))])));
+    // what each box does (visitas.js)
+    const ayuda = [['Aegis', 'Marcado, el Aegis de esta alianza no le afecta. Sin marcar y de visita, le afecta: sus hechizos tienen que penetrarlo (lo ve en su ficha, en «Efectos en juego» y «Resistencia Mágica»).'],
+      ['Biblioteca', 'Puede estudiar en las estaciones los libros y textos de laboratorio de esta alianza.'], ['Laboratorio', 'Si no tiene el suyo, usa el mejor de los laboratorios vacíos de esta alianza en sus Totales de Laboratorio.']];
+    content.appendChild(h('ul', { class: 'fh inter-ayuda' }, ayuda.map(([t, x]) => h('li', null, [h('b', { text: t + ': ' }), x]))));
+    if (master) content.appendChild(h('p', { class: 'fh', text: 'Un personaje solo puede estar de visita en una alianza. Todo esto pide la visita (solo tú, como máster, puedes darlo sin ella); al quitar la visita se quita también lo marcado.' }));
   }
   // what it has been sold, and the trades
   const obj = ((d.rec || {}).objetos || []);
