@@ -25,6 +25,8 @@ const cartasDe = id => ((S.pj[id] || {}).cartas || []).filter(c => c && Number(c
 const cartasEn = (id, a, e) => cartasDe(id).filter(c => Number(c.anio) === Number(a) && Number(c.est) === Number(e));
 // the letters that arrived (the master's answers) and their owner has not opened yet
 const sinLeer = id => cartasDe(id).filter(c => c.dir === 'recibida' && c.nueva);
+// the alert (envelope, side menu, toast) is the player's: the master who answered does not get it, and opening a sheet never clears it for them
+const sinLeerYo = id => S.owner === true ? [] : sinLeer(id);
 
 // the PNJ a player can write to: the ones the saga shows them (the unpublished ones never reach a player)
 const pnjsConocidos = () => Object.keys(S.pj).filter(k => { const p = S.pj[k]; return p && p.pnj && p.nombre && p.tipo !== 'Criatura' && !p.enterrado; })
@@ -97,23 +99,24 @@ function avisa(id, soloMio) {
   if (!p || S.owner === true || !S.db) return;   // (the master is the one who writes them)
   // (from the side menu, only for the user's own characters; and what it does not announce stays unannounced for the sheet to do it)
   if (soloMio && !miNombre().includes(tkey(p.jugador || ''))) return;
-  const n = sinLeer(id).length, antes = AVISADAS.get(id) || 0;
+  const n = sinLeerYo(id).length, antes = AVISADAS.get(id) || 0;
   AVISADAS.set(id, n);
   if (n <= antes) return;
-  const c = sinLeer(id)[0];
+  const c = sinLeerYo(id)[0];
   toast((n === 1 ? 'Carta nueva' + (c && c.con ? ' de ' + c.con : '') : plural(n, 'carta nueva', 'cartas nuevas')) + ' para ' + p.nombre + '.');
 }
 // the saga's side menu calls this on every change: the toast for the characters that are the user's
 function avisaCartas() { Object.keys(S.pj).forEach(id => { const p = S.pj[id]; if (p && !p.pnj && p.tipo !== 'Criatura') avisa(id, true); }); }
 
-/* the envelope of the sheet: how many letters this season (or, with new ones, how many are new), and the window */
+/* the envelope of the sheet: only the new letters are an alert (a red number that goes when they are opened); how many letters there are
+   this season is in its tooltip, not on the envelope */
 function botonSobre(id) {
-  const [ca, ce] = curSeason(), n = cartasEn(id, ca, ce).length, tot = cartasDe(id).length, nv = sinLeer(id).length;
-  if (nv) avisa(id, false);
+  const [ca, ce] = curSeason(), n = cartasEn(id, ca, ce).length, tot = cartasDe(id).length, nv = sinLeerYo(id).length;
+  avisa(id, false);   // (also when there are none: it forgets the ones already announced, so the next one announces again)
   const t = (nv ? plural(nv, 'carta nueva', 'cartas nuevas') + '. ' : '') + 'Correspondencia: ' + (n ? plural(n, 'carta', 'cartas') + ' en ' + sname(ca, ce) : 'ninguna carta en ' + sname(ca, ce)) + (tot > n ? ' (' + tot + ' en total)' : '');
   return h('button', { type: 'button', class: 'btn ghost sobre' + (nv ? ' sobre-hay' : ''), title: t, 'aria-label': t, onclick: () => openCorrespondencia(id) }, [
     h('span', { class: 'sobre-i', 'aria-hidden': 'true', html: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="1.6"/><path d="m3.6 6.4 8.4 6.6 8.4-6.6"/></svg>' }),
-    nv ? h('span', { class: 'sobre-n sobre-nueva', 'aria-hidden': 'true', text: String(nv) }) : n ? h('span', { class: 'sobre-n', 'aria-hidden': 'true', text: String(n) }) : null]);
+    nv ? h('span', { class: 'sobre-n sobre-nueva', 'aria-hidden': 'true', text: String(nv) }) : null]);
 }
 
 /* the window: opts.tab ('cartas' | 'escribir' | 'contactos'), opts.pre (the fields of «Escribir» already filled: { dir, con, asunto, texto }) */
@@ -138,7 +141,7 @@ function openCorrespondencia(id, opts) {
   };
   const pintaTabs = () => {
     const nv = nuevas.size;
-    const T = [['cartas', 'Cartas' + (cartasDe(id).length ? ' (' + cartasDe(id).length + ')' : ''), nv && !leidas ? nv : 0]].concat(puede ? [['escribir', 'Escribir', 0]] : [], [['contactos', 'Contactos', 0]]);
+    const T = [['cartas', 'Cartas' + (cartasDe(id).length ? ' (' + cartasDe(id).length + ')' : ''), nv && !leidas && !master ? nv : 0]].concat(puede ? [['escribir', 'Escribir', 0]] : [], [['contactos', 'Contactos', 0]]);
     tabsEl.replaceChildren(...T.map(([k, n, nn]) => h('button', { type: 'button', class: 'tab', role: 'tab', 'aria-selected': String(k === tab), 'aria-current': k === tab ? 'page' : null, onclick: () => ir(k) },
       [document.createTextNode(n), nn ? h('span', { class: 'corr-tn', title: 'Cartas nuevas', text: String(nn) }) : null])));
   };
@@ -252,4 +255,4 @@ function openCorrespondencia(id, opts) {
   if (caja) caja.classList.add('corr-ancha');
 }
 
-export { avisaCartas, botonSobre, buzonGrupos, cartasDe, cartasEn, marcaRespondida, openCorrespondencia, responde, sinLeer };
+export { avisaCartas, botonSobre, buzonGrupos, cartasDe, cartasEn, marcaRespondida, openCorrespondencia, responde, sinLeer, sinLeerYo };
