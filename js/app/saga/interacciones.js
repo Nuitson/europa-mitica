@@ -11,6 +11,7 @@ import { dbWrite, falta, field, inp, localDel, localPut, openModal, seasonPicker
 import { canWrite, curSeason, numv } from './rules.js';
 import { contabilidad } from './seasons.js';
 import { libroDoc, libroLabel, precioLibro } from './libros.js';
+import { retratoDe } from './imagenes.js';
 
 const COLS = [['visita', '¿Está de visita?'], ['aegis', 'Aegis'], ['bib', 'Biblioteca'], ['lab', 'Laboratorio']];
 const esMaster = () => S.owner === true && canWrite();
@@ -238,7 +239,7 @@ function viewInteracciones(content, c, f, guarda, propia) {
       h('thead', null, [h('tr', null, [h('th', { scope: 'col', rowspan: '2', text: 'Personaje' }), h('th', { scope: 'col', rowspan: '2', text: 'Tipo' }), h('th', { scope: 'col', rowspan: '2', text: '¿Está de visita?' }),
         h('th', { scope: 'colgroup', colspan: '3', class: 'inter-g', text: 'Acceso a' })]),
       h('tr', null, COLS.slice(1).map(([, t]) => h('th', { scope: 'col', text: t })))]),
-      h('tbody', null, J.map(([id, p]) => h('tr', null, [h('td', null, h('a', { href: '#pj--' + id, text: p.nombre })), h('td', { text: p.tipo || '' })].concat(COLS.map(([k, t]) => celda(id, p, k, t))))))])));
+      h('tbody', null, J.map(([id, p]) => h('tr', null, [h('td', null, h('a', { href: '#pj--' + id, class: 'inter-pj' }, [retratoDe(p, 'img-xs'), h('span', { text: p.nombre })])), h('td', { text: p.tipo || '' })].concat(COLS.map(([k, t]) => celda(id, p, k, t))))))])));
   }
   // what it has been sold, and the trades
   const obj = ((d.rec || {}).objetos || []);

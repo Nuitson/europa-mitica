@@ -8,7 +8,13 @@ import { shrinkImage, toast } from './core.js';
 
 const IMG_MAX = 700;
 const SUBIDAS = {};   // what was uploaded in this session, to show it before the server has it
-const urlImagen = img => (img && img.id ? SUBIDAS[img.id] || (window.EM_WEB && window.EM_WEB.blobUrl ? window.EM_WEB.blobUrl(img.id) : null) || null : null);
+// (once the saga's data has the image, the copy of the upload is let go: it is not kept in memory for the whole session)
+const urlImagen = img => {
+  if (!img || !img.id) return null;
+  const s = window.EM_WEB && window.EM_WEB.blobUrl ? window.EM_WEB.blobUrl(img.id) : null;
+  if (s) { delete SUBIDAS[img.id]; return s; }
+  return SUBIDAS[img.id] || null;
+};
 
 /* a closed book drawn in the colour given (a CSS colour, usually the variable of an Art); abbr: what the cover says */
 function dibujoLibro(color, abbr) {
@@ -57,7 +63,8 @@ function campoImagen(d, dibujo) {
 /* on saving: uploads the pending picture and leaves d.img as it has to be written (false if the upload failed) */
 async function guardaImagen(d) {
   try {
-    if (d._imgFile) { toast('Subiendo la imagen…'); d.img = await subirImagen(d._imgFile); d._imgFile = null; }
+    // (another picture chosen while this one goes up is not lost: it stays pending)
+    if (d._imgFile) { const f = d._imgFile; toast('Subiendo la imagen…'); d.img = await subirImagen(f); if (d._imgFile === f) d._imgFile = null; }
     else if (d._imgQuitar) { delete d.img; d._imgQuitar = false; }
     return true;
   } catch (e) { toast('No se ha podido subir la imagen.'); return false; }

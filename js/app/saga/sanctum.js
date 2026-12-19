@@ -8,6 +8,7 @@ import { h } from '../base.js';
 import { S, tkey } from './state.js';
 import { datalist, dbWrite, field, inp, localPut, openModal, sel, stamp, toast } from './core.js';
 import { canWrite, numv } from './rules.js';
+import { autoGuardado, restaura } from './autoguardado.js';
 import { hechCat } from '../info.js';
 import { SANCTUM_ANILLO, SANCTUM_APRENDICES, SANCTUM_DEFENDER, SANCTUM_INTRO, SANCTUM_MUNDANAS, SANCTUM_OBJETOS, SANCTUM_TIPOS } from './sanctumlibro.js';
 
@@ -35,7 +36,7 @@ function textos() {
 }
 
 async function guardaSanctum(id, sc) {
-  const ok = await dbWrite(() => S.db.doc('personajes/' + id).update(stamp({ sanctum: sc })), 'Sanctum guardado');
+  const ok = await dbWrite(() => S.db.doc('personajes/' + id).update(stamp({ sanctum: sc })), null);
   if (ok) localPut('pj', id, Object.assign({}, S.pj[id], { sanctum: sc }));
   return ok;
 }
@@ -85,19 +86,17 @@ function openSanctum(id, onDone) {
     h('h3', { class: 'lab-sub', text: 'Defensas' }), h('p', { class: 'fh', text: 'Un sanctum estratificado: protecciones menores en la primera capa, un hechizo para inmovilizar o transformar en la segunda y el letal en la última.' }), defBox,
     h('div', { class: 'actions' }, h('button', { type: 'button', class: 'lnk', onclick: () => { d.def.push({ n: '', tipo: 'mundana', capa: 1, efecto: '', pen: '' }); drawDef(); } }, '+ Añadir una defensa')),
     field('Nota', h('textarea', { rows: 2, oninput: ev => { d.nota = ev.target.value; } }, d.nota || '')), textos()];
-  const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
-  const close = openModal('Sanctum · ' + pj.nombre, body, [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
-  save.addEventListener('click', async () => {
-    const out = { donde: d.donde || '', lugar: String(d.lugar || '').trim(), marca: !!d.marca, nombres: String(d.nombres || '').trim(), ante: !!d.ante, nota: String(d.nota || '').trim(),
+  let auto = null;
+  const close = openModal('Sanctum · ' + pj.nombre, body, [h('button', { type: 'button', class: 'btn ghost', onclick: () => close.ask() }, 'Cerrar')], () => (auto ? auto.alCerrar() : ''));
+  // saved as it changes (autoguardado.js)
+  const out = () => ({ donde: d.donde || '', lugar: String(d.lugar || '').trim(), marca: !!d.marca, nombres: String(d.nombres || '').trim(), ante: !!d.ante, nota: String(d.nota || '').trim(),
       camaras: d.camaras.map(x => ({ n: String(x.n || '').trim(), sup: String(x.sup || '').trim(), d: String(x.d || '').trim() })).filter(x => x.n),
       pasan: d.pasan.map(p => ({ q: String(p.q || '').trim(), como: String(p.como || '').trim() })).filter(p => p.q),
       def: d.def.map(x => { const o = { n: String(x.n || '').trim(), tipo: x.tipo || 'mundana', capa: Number(x.capa) || 1, efecto: String(x.efecto || '').trim() }; if (magica(o.tipo) && String(x.pen).trim() !== '') o.pen = Math.round(numv(x.pen)); return o; }).filter(x => x.n)
-        .sort((a, b) => a.capa - b.capa) };
-    save.disabled = true;
-    const ok = await guardaSanctum(id, out);
-    save.disabled = false;
-    if (ok) { close(); if (onDone) onDone(); }
-  });
+        .sort((a, b) => a.capa - b.capa) });
+  auto = autoGuardado({ caja: [...document.querySelectorAll('.modal')].pop(), foto: () => JSON.stringify(out()), rutas: ['personajes/' + id], cierra: () => close(),
+    guardar: async () => { const ok = await guardaSanctum(id, out()); if (ok && onDone) onDone(); return !!ok; },
+    recargar: como => { close(); if (S.pj[id]) { openSanctum(id, onDone); restaura([...document.querySelectorAll('.modal')].pop(), como); } } });
 }
 
 function openIntruso(id) {

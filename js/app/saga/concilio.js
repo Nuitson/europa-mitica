@@ -11,6 +11,7 @@ import { h, R } from '../base.js';
 import { S, SEASONS } from './state.js';
 import { confirmButton, dbWrite, falta, field, inp, localDel, localPut, openModal, sel, toast } from './core.js';
 import { curSeason, numv } from './rules.js';
+import { autoGuardado, restaura } from './autoguardado.js';
 import { activo, nombreM, puedeVotar, RES, RESOL, resolTxt } from './gobierno.js';
 
 const t = v => String(v == null ? '' : v).trim();
@@ -207,6 +208,16 @@ function formActa(f, a, titulo, msg) {
     field('Título', inp(a.titulo, v => { a.titulo = v; }, { placeholder: 'Concilio de la estación, el día de Lammas…', 'aria-label': 'Título de la reunión' })),
     field('Notas del acta', h('textarea', { rows: 3, 'aria-label': 'Notas del acta', oninput: ev => { a.notas = ev.target.value; } }, a.notas || ''))];
   if (a.tipo === 'extraordinaria' || f.gob.extra.notas) body.push(h('p', { class: 'fh', text: 'Reuniones extraordinarias: ' + (numv(f.gob.extra.n) ? 'quorum de ' + numv(f.gob.extra.n) + ' miembros' : 'el mismo quorum') + (f.gob.extra.notas ? '; ' + f.gob.extra.notas : '') + '.' }));
+  if (S.con && S.con[a.id]) {
+    // a meeting that exists: saved as it changes (autoguardado.js), only its own fields over the minutes as they are now (attendance, proposals…)
+    let auto = null;
+    const close = openModal(titulo, body, [h('button', { type: 'button', class: 'btn ghost', onclick: () => close.ask() }, 'Cerrar')], () => (auto ? auto.alCerrar() : ''));
+    const campos = () => ({ tipo: a.tipo, est: a.est, anio: a.anio, titulo: t(a.titulo), notas: t(a.notas) });
+    auto = autoGuardado({ caja: [...document.querySelectorAll('.modal')].pop(), foto: () => JSON.stringify(campos()), valida: () => (numv(a.anio) ? null : [anioIn, 'Falta el año.']),
+      guardar: async () => (S.con[a.id] ? !!(await guardaActa(Object.assign({}, S.con[a.id], campos(), { id: a.id }), null)) : false), rutas: ['concilio/' + a.id], cierra: () => close(),
+      recargar: como => { close(); if (S.con[a.id]) { editActa(f, Object.assign({ id: a.id }, S.con[a.id])); restaura([...document.querySelectorAll('.modal')].pop(), como); } } });
+    return;
+  }
   const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
   const close = openModal(titulo, body, [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
   save.addEventListener('click', async () => { if (!numv(a.anio)) { falta(anioIn, 'Falta el año.'); return; } a.titulo = t(a.titulo); a.notas = t(a.notas); save.disabled = true; const ok = await guardaActa(a, msg); save.disabled = false; if (ok) close(); });
@@ -221,10 +232,18 @@ function nuevaProp(f, a) {
   const save = h('button', { type: 'button', class: 'btn' }, 'Añadir');
   const close = openModal('Nueva propuesta', body, [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
   save.addEventListener('click', async () => {
-    p.t = t(p.t); if (!p.t) { falta(tIn, 'Escribe la propuesta.'); return; }
-    if (p.oficial === '') delete p.oficial; else p.oficial = Number(p.oficial);
-    ['tema', 'resol'].forEach(k => { if (!p[k]) delete p[k]; });
-    a.props = (a.props || []).concat([p]); save.disabled = true; const ok = await guardaActa(a, 'Propuesta añadida'); save.disabled = false; if (ok) close();
+    // (a new copy each time, over the minutes as they are now: the meeting only changes once it is saved, so trying again does not add it twice)
+    const q = Object.assign({}, p, { t: t(p.t) });
+    if (!q.t) { falta(tIn, 'Escribe la propuesta.'); return; }
+    if (q.oficial === '') delete q.oficial; else q.oficial = Number(q.oficial);
+    ['tema', 'resol'].forEach(k => { if (!q[k]) delete q[k]; });
+    const actual = S.con && S.con[a.id];
+    if (!actual) { close(); toast('Otra persona lo ha borrado.'); return; }
+    const na = Object.assign({}, actual, { id: a.id, props: (actual.props || []).concat([q]) });
+
+    save.disabled = true; const ok = await guardaActa(na, 'Propuesta añadida'); save.disabled = false;
+    if (ok) { a.props = na.props; close(); }
+
   });
 }
 

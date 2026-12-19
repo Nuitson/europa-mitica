@@ -10,6 +10,7 @@ import { ABIL_CATS, CAT_OF, CHARS, S, tkey } from './state.js';
 import { dbWrite, falta, field, inp, localPut, openModal, sel, stamp, toast } from './core.js';
 import { auraNow, auraTxt, canWrite, estadoFisico, newId, numv, realmMod, saveHurt, sgn } from './rules.js';
 import { resistencias } from './resistencia.js';
+import { autoGuardado, restaura } from './autoguardado.js';
 import { destello } from '../efectos.js';
 import { confianzaDe, FEROCIDAD } from './bestiarioregla.js';
 import { recuperacionM, tiempoTxt } from './criaturaregla.js';
@@ -263,8 +264,9 @@ function pjCriaturaPoderes(content, pj0, id) {
 /* ---------------------------------------------------------------- the editor */
 /* id: the creature to edit (null: a new one); base: for a new one, a creature or beast of the book to start from (bestiariodatos.js);
    opts, for a new one from «Nuevo personaje» / «Nuevo PNJ» (nuevo.js): { pnj, papel ('magus', 'companero' o 'grog'), ser ('animal' o el
-   reino) }: a PNJ is born unpublished, the templates are only those of that kind and only the rules of its realm are offered */
-function openCriatura(id, base, opts) {
+   reino) }: a PNJ is born unpublished, the templates are only those of that kind and only the rules of its realm are offered.
+   One that exists is saved as it changes (autoguardado.js); re: { como, antes } when it is drawn again from what is saved */
+function openCriatura(id, base, opts, re) {
   const orig = id ? S.pj[id] : null;
   if (id && !orig) return;
   opts = (!id && opts) || {};
@@ -287,7 +289,7 @@ function openCriatura(id, base, opts) {
   // step by step with the rules of its realm (Reinos de Poder); the result replaces what is written, and the creation stays with the creature
   // the creation page with the rules of its realm or of the Bestiary (criaturaasist.js): for this one (what it makes is saved into its
   // sheet), or for a new one, with what is written here
-  const conReglas = reino => import('./criaturaasist.js').then(m => { close(); m.irACreacion(reino, { id: id, pnj: opts.pnj, papel: c.papel || opts.papel,
+  const conReglas = reino => import('./criaturaasist.js').then(async m => { if (auto) await auto.ya(); close(); m.irACreacion(reino, { id: id, pnj: opts.pnj, papel: c.papel || opts.papel,
     pista: id ? null : m.pistaDe({ nombre: d.nombre, concepto: d.concepto, car: car, tam: d.tam, criatura: c }) }); });
   const conReino = (reino, nom) => h('button', { type: 'button', class: 'btn ghost', onclick: () => conReglas(reino) }, (c.crea && c.crea.reino === reino ? 'Rehacer' : 'Crear') + ' con las reglas del ' + nom);
   const REINO_N = { magica: 'Reino Mágico', feerica: 'Reino Feérico', infernal: 'Reino Infernal', divina: 'Reino Divino', animal: 'Bestiario' };
@@ -327,21 +329,37 @@ function openCriatura(id, base, opts) {
   body.push(field('Equipo', area('equipo', 'Ninguno')));
   body.push(field('Vis', area('vis', '4 peones de vis Animal en la cabeza')));
   body.push(field('Apariencia', area('apariencia', 'Cómo se muestra y qué quiere')));
-  const save = h('button', { type: 'button', class: 'btn' }, id ? 'Guardar' : 'Crear criatura');
-  save.addEventListener('click', async () => {
+  // a new one is created with its button; one that exists is saved as it changes
+  const save = id ? null : h('button', { type: 'button', class: 'btn' }, 'Crear criatura');
+  if (save) save.addEventListener('click', async () => {
     if (!String(d.nombre || '').trim()) { falta(nIn, 'Ponle un nombre.'); return; }
     save.disabled = true;
     const pid = await guardaCriatura(id, d, c, opts);
-    if (pid) { close(); if (!id) location.hash = trasCrear(pid); } else save.disabled = false;
+    if (pid) { close(); location.hash = trasCrear(pid); } else save.disabled = false;
   });
-  const close = openModal(id ? 'Editar criatura' : opts.pnj ? 'Nuevo PNJ: ' + (opts.ser === 'animal' ? 'animal' : 'criatura') : opts.ser === 'animal' ? 'Nuevo animal' : 'Nueva criatura', body, [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
-  const card = document.querySelector('.modal-card'); if (card) card.classList.add('env-card');
+  let auto = null;
+  if (re && re.antes) re.antes();   // (drawn again from what is saved: the old window goes away just now)
+  const close = openModal(id ? 'Editar criatura' : opts.pnj ? 'Nuevo PNJ: ' + (opts.ser === 'animal' ? 'animal' : 'criatura') : opts.ser === 'animal' ? 'Nuevo animal' : 'Nueva criatura', body,
+    [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close.ask() }, id ? 'Cerrar' : 'Cancelar')].filter(Boolean), () => (auto ? auto.alCerrar() : ''));
+  const caja = [...document.querySelectorAll('.modal')].pop();
+  const card = caja && caja.querySelector('.modal-card'); if (card) card.classList.add('env-card');
+  if (!id) return;
+  if (re && re.como) restaura(caja, re.como);
+  auto = autoGuardado({ caja: caja, foto: () => JSON.stringify(d), rutas: ['personajes/' + id], cierra: () => close(),
+    valida: () => (!String(d.nombre || '').trim() ? [nIn, 'Ponle un nombre.'] : null),
+    guardar: async () => {
+      // (someone else deleted it: not made again)
+      if (!S.pj[id]) { auto.apaga(); close(); toast('Otra persona lo ha borrado.'); return false; }
+      return !!(await guardaCriatura(id, d, c, opts, true));
+    },
+    recargar: como => { if (S.pj[id]) openCriatura(id, null, null, { como: como, antes: () => close() }); else close(); } });
 }
 
 
 /* the creature as it is saved, and saving it: d { nombre, concepto, tam, car }, c its data (as datosDe gives it), opts for a new one
-   { pnj }. Also the creation pages with the rules of each realm (criaturaasist.js). Gives the id, or null if it could not be saved */
-async function guardaCriatura(id, d, c, opts) {
+   { pnj }. Also the creation pages with the rules of each realm (criaturaasist.js). Gives the id, or null if it could not be saved.
+   callado: with no message (an editor that saves as it changes) */
+async function guardaCriatura(id, d, c, opts, callado) {
   opts = opts || {};
   const orig = id ? S.pj[id] : null, nombre = String(d.nombre || '').trim();
   const poder = numv(c.poder);
@@ -352,7 +370,7 @@ async function guardaCriatura(id, d, c, opts) {
   if (c.papel) crit.papel = c.papel;
   const doc = Object.assign({}, orig || (opts.pnj ? { activo: true, publicado: false, pnj: true } : { activo: true, publicado: S.owner === true }), { nombre: nombre, tipo: 'Criatura', concepto: String(d.concepto || '').trim(), car: d.car, tam: numv(d.tam), criatura: crit, poder: crit.reino && poder > 0 ? { reino: crit.reino, puntos: poder } : null, penBono: crit.penBono });
   const pid = id || newId(nombre);
-  const ok = await dbWrite(() => S.db.doc('personajes/' + pid).set(stamp(doc, !orig)), id ? 'Criatura guardada' : opts.pnj ? 'PNJ creado: solo lo ves tú hasta que lo publiques' : 'Criatura creada');
+  const ok = await dbWrite(() => S.db.doc('personajes/' + pid).set(stamp(doc, !orig)), callado ? null : id ? 'Criatura guardada' : opts.pnj ? 'PNJ creado: solo lo ves tú hasta que lo publiques' : 'Criatura creada');
   if (!ok) return null;
   localPut('pj', pid, doc);
   if (!orig) avisaEmbed(pid, doc);   // (created in the covenant editor's frame: it goes into the covenant)

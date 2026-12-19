@@ -233,7 +233,8 @@ function crear(ctx) {
       trib.value = 'iberia';
       const tribTxt = el('p', { class: 'gate-hint trib-txt' });
       const mapa = mapaTribunales(trib.value, k => { trib.value = k; pintaTrib(); });
-      function pintaTrib() { tribTxt.textContent = TRIB_INFO[trib.value][0]; mapa.set(trib.value); }
+      const tribImg = el('img', { class: 'trib-img', alt: '', width: '120', height: '120' });   // (its outline on a map)
+      function pintaTrib() { tribTxt.textContent = TRIB_INFO[trib.value][0]; mapa.set(trib.value); tribImg.src = 'img/tribunales/' + trib.value + '.svg'; tribImg.alt = 'Mapa de ' + trib.options[trib.selectedIndex].text; }
       trib.addEventListener('change', pintaTrib);
       pintaTrib();
       const go = el('button', { type: 'submit', class: 'gbtn', text: 'Crear la saga' });
@@ -246,7 +247,7 @@ function crear(ctx) {
           el('div', { class: 'gate-fld' }, [el('span', { class: 'gate-lab', text: 'Primera estación' }), el('div', { class: 'gate-pair' }, [est, anio])]),
           fld('s-aura', 'Aura de la alianza', aura)]),
         el('div', { class: 'gate-fld' }, [el('label', { for: 's-vis', class: 'gate-lab', text: 'Vis de la saga' }), vis, visTxt]),
-        fld('s-trib', 'Tribunal de la alianza', trib), el('div', { class: 'trib-box' }, [mapa.el, tribTxt]),
+        fld('s-trib', 'Tribunal de la alianza', trib), el('div', { class: 'trib-box' }, [mapa.el, el('div', { class: 'trib-desc' }, [tribImg, tribTxt])]),
         el('label', { class: 'gate-chk', for: 's-crear' }, [crear, el('span', { text: ' Al entrar, elegir la plantilla, los recursos y los datos de la alianza' })]),
         el('p', { class: 'gate-hint', text: 'Se abre el creador de alianzas: un ejemplo del libro básico, una situación de «Alianzas» con sus Ventajas y Trabas, y los recursos de partida. Es opcional y se puede hacer más tarde desde la ficha.' }),
         err, el('div', { class: 'gate-act' }, [go, back])]);

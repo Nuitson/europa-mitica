@@ -1,8 +1,9 @@
 /* La saga en la barra lateral, en el inicio y en las cifras vivas de las hojas. */
 import { ARTS, ARTS_T, DOCS, esc, fmt, h, ICON, R, signed } from '../base.js';
 import { foldLi, folderLabel } from '../tree.js';
-import { covenantsOf, fichaArchivo, otrasList, TRIBUNALES, tribHidden } from './covenant.js';
+import { covenantsOf, fichaArchivo, imgAlianzaDe, otrasList, TRIBUNALES, tribHidden } from './covenant.js';
 import { S, SEASONS } from './state.js';
+import { retratoDe, retratoPj } from './imagenes.js';
 import { monogram, pjsSorted, sagaChanged, statusNote } from './core.js';
 import { hbActive, hbSync, hbTitle } from './homebrew.js';
 import { auraNow, auraTxt, canWrite, currentRaw, curSeason, entriesOf, esReserva, numv, reservaVis, skey, sname } from './rules.js';
@@ -60,7 +61,7 @@ function renderSagaSide() {
   const groups = h('ul');
   PJ_GRUPOS.forEach(([k, name, tipos]) => {
     const L = pjs.filter(p => k === 'comp' ? !['Magus', 'Aprendiz', 'Grog'].includes(p.tipo) : tipos.includes(p.tipo));
-    const sub = h('ul', null, L.map(p => h('li', null, h('a', { class: 't-doc t-pj', href: '#pj--' + p._id, 'aria-current': raw === 'pj--' + p._id || raw.startsWith('pj--' + p._id + '--') ? 'page' : null, title: esReserva(p) ? 'Grog de reserva: lo puede llevar cualquier jugador' : null, text: p.nombre + (esReserva(p) ? ' · reserva' : '') }))));
+    const sub = h('ul', null, L.map(p => h('li', null, h('a', { class: 't-doc t-pj', href: '#pj--' + p._id, 'aria-current': raw === 'pj--' + p._id || raw.startsWith('pj--' + p._id + '--') ? 'page' : null, title: esReserva(p) ? 'Grog de reserva: lo puede llevar cualquier jugador' : null, }, [retratoDe(p, 'img-xs'), h('span', { text: p.nombre + (esReserva(p) ? ' · reserva' : '') })]))));
     // the characters' own spreadsheets in the saga's archive (Astrid's…) go with the magi
     if (k === 'magi') sd.pj.forEach(d => sub.appendChild(h('li', null, sheetLink(d, raw))));
     if (!sub.children.length) sub.appendChild(h('li', { class: 't-none', text: 'Ninguno' }));
@@ -68,12 +69,12 @@ function renderSagaSide() {
   });
   // the creatures (pj.tipo 'Criatura'), in their own group, as on the Personajes page
   const crias = criaturasSorted().filter(p => p.activo !== false);
-  const subC = h('ul', null, crias.map(p => h('li', null, h('a', { class: 't-doc t-pj', href: '#pj--' + p._id, 'aria-current': raw === 'pj--' + p._id || raw.startsWith('pj--' + p._id + '--') ? 'page' : null, text: p.nombre }))));
+  const subC = h('ul', null, crias.map(p => h('li', null, h('a', { class: 't-doc t-pj', href: '#pj--' + p._id, 'aria-current': raw === 'pj--' + p._id || raw.startsWith('pj--' + p._id + '--') ? 'page' : null }, [retratoDe(p, 'img-xs'), h('span', { text: p.nombre })]))));
   if (!subC.children.length) subC.appendChild(h('li', { class: 't-none', text: 'Ninguna' }));
   groups.appendChild(foldLi('pj-cria', groupLabel('', 'Criaturas' + (crias.length ? ' · ' + crias.length : '')), subC));
   u.appendChild(foldLi('pjs', docLink('#personajes', SVG.pj, 'Personajes', raw === 'personajes' || raw === 'pj-nuevo'), groups));
   if (pnjs.length || S.owner === true) {
-    const subP = h('ul', null, pnjs.map(p => h('li', null, h('a', { class: 't-doc t-pj', href: '#pj--' + p._id, 'aria-current': raw === 'pj--' + p._id || raw.startsWith('pj--' + p._id + '--') ? 'page' : null, text: p.nombre }))));
+    const subP = h('ul', null, pnjs.map(p => h('li', null, h('a', { class: 't-doc t-pj', href: '#pj--' + p._id, 'aria-current': raw === 'pj--' + p._id || raw.startsWith('pj--' + p._id + '--') ? 'page' : null }, [retratoDe(p, 'img-xs'), h('span', { text: p.nombre })]))));
     if (!subP.children.length) subP.appendChild(h('li', { class: 't-none', text: 'Ninguno' }));
     u.appendChild(foldLi('pnjs', docLink('#pnj', SVG.pnj, 'PNJ', raw === 'pnj' || raw === 'pnj-nuevo', pnjs.length ? String(pnjs.length) : ''), subP));
   }
@@ -105,7 +106,7 @@ function renderSagaSide() {
   // the other covenants that matter to the saga (the master picks them on its page: saga/covenant.js viewOtras)
   const otras = otrasList();
   if (S.owner === true || otras.length) {
-    const ol = h('ul', null, otras.map(c => h('li', null, h('a', { class: 't-doc t-pj', href: c.href, 'aria-current': raw === 'alianza--' + c._id || raw.startsWith('alianza--' + c._id + '--') ? 'page' : null, text: c.n + (c.oculta ? ' · oculta' : '') }))));
+    const ol = h('ul', null, otras.map(c => h('li', null, h('a', { class: 't-doc t-pj', href: c.href, 'aria-current': raw === 'alianza--' + c._id || raw.startsWith('alianza--' + c._id + '--') ? 'page' : null }, [imgAlianzaDe(c, 'img-xs'), h('span', { text: c.n + (c.oculta ? ' · oculta' : '') })]))));
     if (!otras.length) ol.appendChild(h('li', { class: 't-none', text: 'Ninguna' }));
     const lab = h('a', { class: 't-folder', href: '#otras-alianzas', 'aria-current': raw === 'otras-alianzas' ? 'page' : null, html: ICON.folder + '<span>Otras alianzas' + (otras.length ? ' · ' + otras.length : '') + '</span>' });
     box.appendChild(h('div', { class: 'tree t-sec' }, h('ul', null, foldLi('otras-alianzas', lab, ol))));
@@ -117,7 +118,7 @@ function renderSagaSide() {
     TRIBUNALES.filter(([k]) => !hidden.has(k)).forEach(([k, n]) => {
       const L = covenantsOf(k), vivas = L.filter(c => !c.ruinas), ruinas = L.filter(c => c.ruinas);
       const es = c => c._id && (raw === 'alianza--' + c._id || raw.startsWith('alianza--' + c._id + '--'));
-      const li = c => h('li', null, h('a', { class: 't-doc t-pj', href: c.href, 'aria-current': es(c) ? 'page' : null, text: c.n }));
+      const li = c => h('li', null, h('a', { class: 't-doc t-pj', href: c.href, 'aria-current': es(c) ? 'page' : null }, [imgAlianzaDe(c, 'img-xs'), h('span', { text: c.n })]));
       const sub = h('ul', null, vivas.map(li));
       // the ruined covenants of the books, in their own fold
       if (ruinas.length) sub.appendChild(foldLi('trib-' + k + '-ruinas', groupLabel('', 'En ruinas · ' + ruinas.length), h('ul', null, ruinas.map(li)), ruinas.some(es)));
@@ -147,7 +148,7 @@ function homeSaga() {
   pjs.slice(0, 7).forEach(p => {
     const ent = entriesOf(p._id);
     const last = ent[ent.length - 1];
-    grid.appendChild(h('a', { class: 'dcard pj-card', href: '#pj--' + p._id }, [monogram(p, 'mono big'), h('div', { class: 'in' }, [
+    grid.appendChild(h('a', { class: 'dcard pj-card', href: '#pj--' + p._id }, [retratoPj(p, 'mono big'), h('div', { class: 'in' }, [
       h('div', { class: 'dp', text: [p.tipo, p.casa].filter(Boolean).join(' · ') }),
       h('div', { class: 'dt1', text: p.nombre }),
       h('div', { class: 'dm', text: last ? 'Última estación: ' + sname(last.anio, last.est) : 'Sin estaciones registradas' })])]));

@@ -13,6 +13,7 @@ import { CASAS, CHARS, S } from './state.js';
 import { dbWrite, falta, field, inp, localPut, openModal, sel, stamp, toast } from './core.js';
 import { abLvl, artCost, artLvl, curSeason, guessCat, newId, numv } from './rules.js';
 import { aBorrador, cargarPlantillas } from './plantillas.js';
+import { campoImg, guardaImagen, tipoPj } from './imagenes.js';
 
 const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const pick = L => L[Math.floor(Math.random() * L.length)];
@@ -27,7 +28,8 @@ const LATIN = {
   m: ['Aurelius', 'Bartholomaeus', 'Caecilius', 'Cassius', 'Corvinus', 'Decimus', 'Fabricius', 'Gaius', 'Hilarius', 'Iulianus', 'Lucanus', 'Marcellus', 'Octavianus', 'Quintus', 'Severus', 'Tiberius', 'Valerius', 'Vitalis', 'Ambrosius', 'Crescens', 'Felix', 'Laurentius'],
   f: ['Aemilia', 'Antonia', 'Aurelia', 'Caecilia', 'Claudia', 'Cornelia', 'Domitia', 'Fabia', 'Flavia', 'Iulia', 'Livia', 'Lucretia', 'Marcella', 'Octavia', 'Placidia', 'Prisca', 'Sabina', 'Serena', 'Valeria', 'Vibia', 'Galla', 'Honoria']
 };
-const APODO = ['el Rojo', 'la Tuerta', 'el Viejo', 'de Huesca', 'de Jaca', 'el Manco', 'la Morena', 'de Barbastro', 'el Callado', 'el de Ribagorza', 'la Hilandera', 'el Zurdo'];
+// (the nicknames agree with the sex: «Urraca la Tuerta», «Pedro el Zurdo»; those of a place go with both)
+const APODO = { m: ['el Rojo', 'el Viejo', 'de Huesca', 'de Jaca', 'el Manco', 'de Barbastro', 'el Callado', 'el de Ribagorza', 'el Zurdo'], f: ['la Tuerta', 'la Vieja', 'de Huesca', 'de Jaca', 'la Morena', 'de Barbastro', 'la Callada', 'la de Ribagorza', 'la Hilandera'] };
 const ANIMAL_N = ['Ceniza', 'Brasa', 'Sombra', 'Escarcha', 'Aurora', 'Trueno', 'Niebla', 'Ámbar', 'Lucero', 'Centella', 'Pizarra', 'Viento Negro', 'Ojo de Luna', 'Azabache', 'Rocío', 'Hollín'];
 
 /* the specialities: the templates of data/plantillas.json that fit each one (by their names; the companion ones first) */
@@ -63,8 +65,11 @@ const PODERES = [['', 'Cualquiera'], ['bajo', 'Bajo (hasta 10)'], ['medio', 'Med
 
 const ABR = { Inteligencia: 'Int', Percepción: 'Per', Presencia: 'Pre', Comunicación: 'Com', Fuerza: 'Fue', Vitalidad: 'Vit', Destreza: 'Des', Rapidez: 'Rap' };
 const sg = n => (n > 0 ? '+' : '') + n;
-const genero = t => (/^La /.test(t.nombre || '') ? 'f' : /^El /.test(t.nombre || '') ? 'm' : pick(['m', 'f']));
-const nombreDe = (g, mago, casa) => (mago ? pick(LATIN[g]) + ' ex ' + casa : pick(NOMBRES[g]) + (Math.random() < 0.3 ? ' ' + pick(APODO) : ''));
+// the sex a template says («La Bruja», «El Berserker»); «El Artesano o la Artesana» and the ones with no article (Juglar, Capellán, the Houses) fit both
+const generoDe = t => { const n = String(t.nombre || ''); return / o la /i.test(n) ? '' : /^La /.test(n) ? 'f' : /^El /.test(n) ? 'm' : ''; };
+const genero = t => generoDe(t) || pick(['m', 'f']);
+const SEXO = { m: 'Hombre', f: 'Mujer' };
+const nombreDe = (g, mago, casa) => (mago ? pick(LATIN[g]) + ' ex ' + casa : pick(NOMBRES[g]) + (Math.random() < 0.3 ? ' ' + pick(APODO[g]) : ''));
 const habXp = l => 5 * l * (l + 1) / 2;
 
 /* px into Abilities, one level at a time, to the one that has least of them (the cheapest next level) */
@@ -94,9 +99,11 @@ function humano(T, o) {
   if (o.k === 'consejo') t = T.find(x => x.grupo === 'magus' && x.casa === o.casa) || pick(T.filter(x => x.grupo === 'magus'));
   else {
     const lista = (o.k === 'turba' ? ESP_GROG : ESP_COMP).find(e => e[0] === o.esp)[2];
-    t = pick(T.filter(x => lista.some(n => norm(n) === norm(x.n)))) || pick(T.filter(x => x.grupo === (o.k === 'turba' ? 'grog' : 'companero')));
+    // (with a sex asked for, a template that says the other one is left out: no «La Lavandera» as a man; if none fits, any of the group that does)
+    const encaja = x => !o.g || !generoDe(x) || generoDe(x) === o.g, grupo = T.filter(x => x.grupo === (o.k === 'turba' ? 'grog' : 'companero'));
+    t = pick(T.filter(x => lista.some(n => norm(n) === norm(x.n)) && encaja(x))) || pick(grupo.filter(encaja)) || pick(T.filter(x => lista.some(n => norm(n) === norm(x.n)))) || pick(grupo);
   }
-  const d = aBorrador(t), g = o.g || genero(t), mago = o.k === 'consejo';
+  const d = aBorrador(t), g = o.g && (!generoDe(t) || generoDe(t) === o.g) ? o.g : genero(t), mago = o.k === 'consejo';
   d.tipo = mago ? 'Magus' : o.k === 'turba' ? 'Grog' : 'Compañero';
   d.genero = g;
   const base = numv(t.edad) || 25, edad = numv(o.edad) > 0 ? Math.max(mago ? 25 : 15, Math.round(numv(o.edad))) : base + rnd(0, mago ? 15 : 8), extra = Math.max(0, edad - base);
@@ -125,7 +132,7 @@ function humano(T, o) {
 function vistaHumano(d, esp) {
   const top = (L, f) => L.slice().sort((a, b) => b[1] - a[1]).filter(x => x[1] > 0).slice(0, f).map(x => x[0] + ' ' + x[1]).join(', ');
   const [ca] = curSeason();
-  const filas = [['Concepto', d.concepto], ['Edad', (ca - numv(d.nacimiento)) + ' años'], ['Características', CHARS.map(c => ABR[c] + ' ' + sg(numv(d.car[c]))).join(', ')]];
+  const filas = [['Concepto', d.concepto], ['Género', SEXO[d.genero] || '—'], ['Edad', (ca - numv(d.nacimiento)) + ' años'], ['Características', CHARS.map(c => ABR[c] + ' ' + sg(numv(d.car[c]))).join(', ')]];
   if (d.tipo === 'Magus') filas.push(['Artes', top(ARTS.map(a => [a, artLvl(numv(d.artes[a]))]), 6)]);
   filas.push(['Habilidades', top(d.hab.filter(x => x.cat !== 'Reputaciones').map(x => [x.n, abLvl(numv(x.base))]), 6)]);
   if (esp) { const c = pcEspecialista(d); filas.push(['Puntos de Construcción', c.pts ? c.pts + ' como especialista (su Habilidad de especialista, ' + c.hab + ')' + (c.profesor ? '; ' + c.profesor + ' como profesor (Comunicación + Enseñanza + ' + c.hab + ')' : '') : 'ninguno: no tiene una Habilidad de especialista']); }
@@ -143,7 +150,7 @@ const encajaPoder = (e, p) => { const n = numv(e.c.poder); return !p || (p === '
 /* k: the group of the inhabitants (consejo, companeros, turba, animales); ctx: { pnj, para: the covenant's name, alCrear(pid, doc), and for a magus
    already in the census, pref: { nombre, casa, edad, artes, hab, g, d, libro }, what his Tribunal book says of him, chosen beforehand } */
 async function openGenerarPj(k, ctx) {
-  const titulo = { consejo: 'un mago', companeros: 'un compañero', turba: 'un grog', animales: 'un animal mágico' }[k];
+  const titulo = { consejo: 'un mago', companeros: 'un compañero', turba: 'un grog', animales: 'un ser mágico' }[k];
   let T = [], A = [];
   try { if (k === 'animales') A = await animales(); else T = await cargarPlantillas(); } catch (err) { toast('No se han podido cargar las plantillas: prueba otra vez.'); return; }
   const pf = (k === 'consejo' && ctx.pref) || {};
@@ -165,6 +172,8 @@ async function openGenerarPj(k, ctx) {
     opciones.push(h('div', { class: 'fld-row' }, [field('Especialidad', sel([['', 'Al azar']].concat(L.map(e => [e[0], e[1]])), '', v => { o.esp = v; }), L.map(e => e[1] + ': ' + e[2].join(', ').toLowerCase()).join('. ') + '.'),
       field('Edad', inp('', v => { o.edad = v; }, { type: 'number', min: '15', max: '90', inputmode: 'numeric', placeholder: 'Al azar' }))]));
   }
+  // the sex: asked for here (the names, the templates and the nicknames follow it) or at random
+  if (k !== 'animales') opciones.unshift(field('Género', sel([['', 'Al azar'], ['m', 'Hombre'], ['f', 'Mujer']], o.g, v => { o.g = v; }), 'El nombre y la plantilla concuerdan con lo que elijas.'));
   // the preview and its name
   let d = null, e = null, espSale = '';
   const rolDe = esp => (k === 'turba' ? ROL_DE[esp] || 'turba' : k === 'companeros' ? ROL_COMP_DE[esp] || '' : '');
@@ -186,13 +195,17 @@ async function openGenerarPj(k, ctx) {
     espSale = oo.esp;
     nameIn.value = d.nombre;
     vista.replaceChildren(vistaHumano(d, rolDe(oo.esp) === 'especialistas'));
+    fotoFld.redibuja();   // (the picture of its House, or of its role)
   }
   const otro = h('button', { type: 'button', class: 'btn ghost', onclick: () => genera() }, 'Otro al azar');
   const otroNombre = h('button', { type: 'button', class: 'btn ghost', onclick: () => { const n = k === 'animales' ? pick(ANIMAL_N) : nombreDe(d.genero, k === 'consejo', (d.concepto.match(/Casa (.+?),/) || [])[1] || ''); nameIn.value = n; if (d) d.nombre = n; else if (e) e.nombre = n; } }, 'Otro nombre');
   const crear = h('button', { type: 'button', class: 'btn' }, 'Crear y añadir a la alianza');
+  // (its portrait, optional: without one, the picture of its kind)
+  const ret = {}, fotoFld = campoImg(ret, () => (k === 'animales' ? 'animal' : tipoPj(d || {}, k === 'consejo' ? 'consejo' : rolDe(espSale) || k)), 'Retrato');
   const body = [h('p', { class: 'fh', text: 'Elige lo que importa; lo demás sale al azar. «Otro al azar» lo vuelve a sacar con lo elegido. Se guarda como ' + (ctx.pnj ? 'PNJ (solo lo ves tú hasta que lo publiques)' : 'personaje de la saga') + ' y se añade a ' + ctx.para + '; luego se cambia como cualquier ficha.' }),
-    ...opciones, h('div', { class: 'gen-res' }, [h('div', { class: 'gen-nombre' }, [field('Nombre', nameIn, null, 'req'), otroNombre]), vista])];
-  const close = openModal('Generar ' + titulo + ' al azar', body, [crear, otro, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
+    ...opciones, h('div', { class: 'gen-res' }, [h('div', { class: 'gen-nombre' }, [field('Nombre', nameIn, null, 'req'), otroNombre]), vista, fotoFld])];
+  // (a portrait uploaded and in the end not used is cleaned up by the server's daily pass: core.js. A retry of «Crear» reuses it)
+  const close = openModal('Generar ' + titulo + ' al azar', body, [crear, otro, h('button', { type: 'button', class: 'btn ghost', onclick: () => close.ask() }, 'Cancelar')]);
   [...document.querySelectorAll('.modal')].pop().addEventListener('change', ev => { if (ev.target.closest('.gen-res')) return; genera(); });   // a choice changes, the preview follows
   genera();
   crear.addEventListener('click', async () => {
@@ -200,13 +213,16 @@ async function openGenerarPj(k, ctx) {
     if (!nombre) { falta(nameIn, 'Escribe el nombre o pulsa «Otro nombre».'); return; }
     if (!d && !e) { falta(otro, 'Primero tiene que salir uno: cambia lo elegido o pulsa «Otro al azar».'); return; }
     crear.disabled = true;
+    if (!await guardaImagen(ret)) { crear.disabled = false; return; }
+    const retrato = ret.img && ret.img.id ? { retrato: { id: ret.img.id } } : null;
     let pid = null, doc = null;
     if (k === 'animales') {
       const m = await import('./bestiarioasist.js');
       pid = await m.añadeCriatura(Object.assign({}, e.x, { concepto: e.x.nombre }), { pnj: ctx.pnj, nombre: nombre });
       doc = pid ? S.pj[pid] : null;
+      if (pid && doc && retrato && await dbWrite(() => S.db.doc('personajes/' + pid).update(stamp(Object.assign({}, retrato))), null)) { doc = Object.assign({}, doc, retrato); localPut('pj', pid, doc); }
     } else {
-      doc = Object.assign(d, { nombre: nombre, activo: true, publicado: ctx.pnj ? false : S.owner === true }, ctx.pnj ? { pnj: true } : {});
+      doc = Object.assign(d, { nombre: nombre, activo: true, publicado: ctx.pnj ? false : S.owner === true }, ctx.pnj ? { pnj: true } : {}, retrato || {});
       pid = newId(nombre);
       if (!await dbWrite(() => S.db.doc('personajes/' + pid).set(stamp(doc, true)), (ctx.pnj ? 'PNJ creado: ' : 'Personaje creado: ') + nombre)) pid = null;
       else localPut('pj', pid, doc);
@@ -219,4 +235,24 @@ async function openGenerarPj(k, ctx) {
   });
 }
 
-export { openGenerarPj, pcEspecialista };
+/* several grogs at random at once, with no window (the button «Rellenar al azar» of the covenant's editor): one for each speciality of
+   the list (guerrero, sirviente, transportista…), saved as PNJ (ctx.pnj) or characters of the saga, in batches; [[pid, doc, group]] */
+async function grogsAlAzar(esps, ctx) {
+  const T = await cargarPlantillas();
+  const L = esps.map(it => {
+    // (a text is a grog's speciality; {k: 'companeros', esp} asks for a companion)
+    const k = typeof it === 'string' ? 'turba' : it.k, esp = typeof it === 'string' ? it : it.esp;
+    // (at random: half men and half women, with a template that fits each)
+    const d = humano(T, { k: k, esp: esp, artes: [], casa: '', edad: '', hab: '', g: pick(['m', 'f']), nombre: '', d: '', libro: '' });
+    const doc = Object.assign(d, { activo: true, publicado: ctx.pnj ? false : S.owner === true }, ctx.pnj ? { pnj: true } : {});
+    return [newId(doc.nombre), doc, k === 'companeros' ? 'companeros' : ROL_DE[esp] || 'turba'];
+  });
+  for (let i = 0; i < L.length; i += 300) {   // (the server takes at most 300 changes per request)
+    const part = L.slice(i, i + 300);
+    if (!await dbWrite(() => { const b = S.db.batch(); part.forEach(([pid, doc]) => b.set('personajes/' + pid, stamp(doc, true))); return b.commit(); }, null)) return null;
+    part.forEach(([pid, doc]) => localPut('pj', pid, doc));
+  }
+  return L;
+}
+
+export { grogsAlAzar, openGenerarPj, pcEspecialista };

@@ -268,9 +268,14 @@ function abLvl(xp) { let l = 0; while (abCost(l + 1) <= xp + 1e-9) l++; return l
 /* the xp a spell's Mastery Ability has (what its sheet level is worth + the seasons') and its level */
 function domXp(c, s) { const k = tkey(s.n || ''); return c && c.dom && k in c.dom ? c.dom[k] : abCost(Math.max(0, Math.round(numv(s.maestria)))); }
 function domLvl(c, s) { return abLvl(domXp(c, s)); }
+// (the seasons of each character, by id: made again only when the saga's seasons change, as S.av is then a new object)
+let IDX_AV = null, IDX_PJ = null;
 function entriesOf(id) {
-  return Object.keys(S.av).map(k => Object.assign({ _id: k }, S.av[k])).filter(e => e.pj === id)
-    .sort((x, y) => skey(x.anio, x.est) - skey(y.anio, y.est));
+  if (IDX_AV !== S.av) {
+    IDX_AV = S.av; IDX_PJ = new Map();
+    Object.keys(S.av || {}).forEach(k => { const e = S.av[k]; if (!e) return; const L = IDX_PJ.get(e.pj); if (L) L.push(k); else IDX_PJ.set(e.pj, [k]); });
+  }
+  return (IDX_PJ.get(id) || []).map(k => Object.assign({ _id: k }, S.av[k])).sort((x, y) => skey(x.anio, x.est) - skey(y.anio, y.est));
 }
 function guessCat(name) { return CAT_OF[tkey(name)] || 'Otras'; }
 /* starting xp + every season's allocation → totals per Art, Ability and Warping */

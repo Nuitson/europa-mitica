@@ -12,6 +12,7 @@ import { h } from '../base.js';
 import { destello } from '../efectos.js';
 import { CHARS, S } from './state.js';
 import { datalist, dbWrite, falta, field, inp, localDel, localPut, openModal, pjLink, pjsSorted, sel, stamp, toast } from './core.js';
+import { autoGuardado, restaura } from './autoguardado.js';
 import { abLvl, abCost, calc, canWrite, entriesOf, numv, pjCar, tiempoTxt, traitLevel } from './rules.js';
 import { vidaDePj } from './alianzahojas.js';
 import { efectosDe } from './virtudesjuego.js';
@@ -276,11 +277,11 @@ function openEnvejecimiento(anio) {
 /* the longevity ritual of any character, from its sheet (Avance): what it takes from the aging rolls, written or worked out from the
    Creo Corpus Lab Total of whoever makes it (one for every 5 points; for a mundane, every 10: labregla.js). A magus can also work it
    out with his own laboratory (Asistentes de laboratorio → Longevidad). It lasts until the next crisis, which spends it (aplica) */
-function openRitual(id) {
+function openRitual(id, re) {
   const pj = S.pj[id];
   if (!pj || !canWrite()) return;
   const rit = envDe(pj).rit, out = h('p', { class: 'fh', 'aria-live': 'polite' });
-  let para = pj.tipo === 'Magus' ? 'sobrenatural' : 'mundano';
+  let para = /^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '') ? 'sobrenatural' : 'mundano';   // (the Gift: a supernatural one)
   const mod = inp(rit ? String(numv(rit.mod)) : '', () => { out.textContent = ''; }, { type: 'number', inputmode: 'numeric', min: '0', style: 'width:6em' });
   const calcula = () => {
     const t = String(tot.value).trim();
@@ -299,19 +300,40 @@ function openRitual(id) {
     field('Lo que resta a las tiradas de envejecimiento', mod, null, 'req'),
     field('Lanzador', lanIn, 'Informidad: 1 punto al año, por ser un efecto místico constante (se propone al pasar el invierno); al lanzarlo, ninguno, porque no cuenta como efecto poderoso.'),
     h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'O calcúlalo' }), h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Total de Laboratorio de Creo Corpus de quien lo hace ', tot]), h('label', { class: 'fh' }, ['para ', paraSel])]), out])];
-  if (pj.tipo === 'Magus') body.push(h('p', { class: 'fh' }, ['Si se lo hace él mismo, también puedes calcularlo con su laboratorio: ',
+  if (/^(Magus|Maga)$/.test(pj.tipo || '')) body.push(h('p', { class: 'fh' }, ['Si se lo hace él mismo, también puedes calcularlo con su laboratorio: ',
     h('button', { type: 'button', class: 'lnk', onclick: () => { close(); import('./labasist.js').then(m => m.openLabAsist(id, 'long')); } }, 'Asistentes de laboratorio → Longevidad'), '.']));
-  const guardar = h('button', { type: 'button', class: 'btn' }, 'Guardar');
-  guardar.addEventListener('click', async () => {
+  const valida = () => { const v = String(mod.value).trim(); return v === '' || !(numv(v) > 0) ? [mod, 'Pon lo que resta (1 o más), o quita el ritual.'] : null; };
+  const escribe = msg => {
     const v = String(mod.value).trim();
-    if (v === '' || !(numv(v) > 0)) { falta(mod, 'Pon lo que resta (1 o más), o quita el ritual.'); return; }
-    guardar.disabled = true;
     const nuevo = Object.assign({}, envDe(S.pj[id]).rit, { mod: numv(v), lanzador: lanIn.value.trim() });
-    if (await guardaPj(id, { env: Object.assign({}, envDe(S.pj[id]), { rit: nuevo }) }, 'Ritual de Longevidad: −' + numv(v) + ' al envejecer')) close(); else guardar.disabled = false;
+    return guardaPj(id, { env: Object.assign({}, envDe(S.pj[id]), { rit: nuevo }) }, msg);
+  };
+  // a new ritual is added with its button; one already there is saved as it changes (autoguardado.js)
+  const guardar = rit ? null : h('button', { type: 'button', class: 'btn' }, 'Añadir');
+  if (guardar) guardar.addEventListener('click', async () => {
+    const err = valida();
+    if (err) { falta(err[0], err[1]); return; }
+    guardar.disabled = true;
+    if (await escribe('Ritual de Longevidad: −' + numv(String(mod.value).trim()) + ' al envejecer')) close(); else guardar.disabled = false;
   });
+  let auto = null;
   const quitar = rit ? h('button', { type: 'button', class: 'btn ghost' }, 'Quitar el ritual') : null;
-  if (quitar) quitar.addEventListener('click', async () => { quitar.disabled = true; if (await guardaPj(id, { env: Object.assign({}, envDe(S.pj[id]), { rit: null }) }, 'Ritual de Longevidad quitado')) close(); else quitar.disabled = false; });
-  const close = openModal('Ritual de longevidad · ' + (pj.nombre || 'personaje'), body, [guardar, quitar, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')].filter(Boolean));
+  if (quitar) quitar.addEventListener('click', async () => {
+    quitar.disabled = true;
+    if (auto) await auto.apaga();   // (what was pending is not saved over the removal)
+    if (!S.pj[id]) { close(); return; }
+    if (await guardaPj(id, { env: Object.assign({}, envDe(S.pj[id]), { rit: null }) }, 'Ritual de Longevidad quitado')) close();
+    else { close(); openRitual(id); }   // (it could not: open again, saving as it changes)
+  });
+  if (re && re.antes) re.antes();   // (drawn again from what is saved: the old window goes away just now)
+  const close = openModal('Ritual de longevidad · ' + (pj.nombre || 'personaje'), body, [guardar, quitar, h('button', { type: 'button', class: 'btn ghost', onclick: () => close.ask() }, rit ? 'Cerrar' : 'Cancelar')].filter(Boolean),
+    () => (auto ? auto.alCerrar() : ''));
+  if (!rit) return;
+  const caja = [...document.querySelectorAll('.modal')].pop();
+  if (re && re.como) restaura(caja, re.como);
+  auto = autoGuardado({ caja: caja, foto: () => JSON.stringify([String(mod.value).trim(), lanIn.value.trim()]), valida: valida, rutas: ['personajes/' + id], cierra: () => close(),
+    guardar: async () => !!(await escribe(null)),
+    recargar: como => { if (S.pj[id] && envDe(S.pj[id]).rit) openRitual(id, { como: como, antes: () => close() }); else close(); } });
 }
 
 export { dadoEstres, debeTirar, decrepitud, edadEn, envDe, openEnvejecimiento, openRitual, pendientes, resultado, reparte, tira };

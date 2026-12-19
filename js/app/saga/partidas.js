@@ -18,6 +18,7 @@ import { h } from '../base.js';
 import { fechaError, MESES } from '../astro.js';
 import { zoomImg } from '../blocks.js';
 import { S } from './state.js';
+import { defecto, tipoPj } from './imagenes.js';
 import { confirmButton, dbWrite, falta, field, localDel, localPut, openModal, retratoPos, seasonPicker, stamp, toast } from './core.js';
 import { AURA_TIPOS, AURA_X, auraTxt, curSeason, newId, sagaAura, sname } from './rules.js';
 import { writeEstado } from './seasons.js';
@@ -59,7 +60,7 @@ const lista = () => Object.entries(S.par || {}).map(([id, x]) => Object.assign({
   .sort((a, b) => ORD[a.estado] - ORD[b.estado] || (b.actualizado || 0) - (a.actualizado || 0));
 const mia = p => !p.autor || p.autor === S.uid;
 // its picture on the card: the first image, else the first photo of anything
-const portada = p => { for (const k of ['imagenes', 'lugares', 'pnj', 'mapas']) for (const e of p[k]) if (e.fotos[0]) return fotoSrc(e.fotos[0].id); return null; };
+const portada = p => { for (const k of ['imagenes', 'lugares', 'pnj', 'mapas']) for (const e of p[k]) if (e.fotos[0]) return fotoSrc(e.fotos[0].id); const c = p.pnj.find(e => e.pj && S.pj[e.pj]); return c ? defecto(tipoPj(S.pj[c.pj])) : null; };   // (no photos: the figure of a character of the game)
 async function guardaPar(id, p, msg, nueva) {
   // every place of the game is kept among the saga's places too (lugares/{lug}), to use it again in another game
   (p.lugares || []).forEach(e => { if (!e.lug) e.lug = newId('lugar ' + e.n); });
@@ -69,6 +70,19 @@ async function guardaPar(id, p, msg, nueva) {
   if (!nueva && S.par[id] && S.par[id].creado) datos.creado = S.par[id].creado;
   const ok = await dbWrite(() => S.db.doc('partidas/' + id).set(datos), msg);
   if (ok) { localPut('par', id, datos); sincroniza(id, datos); guardaLugares(datos.lugares); }
+  return ok;
+}
+/* one field changed on the game's page: written over the game as it is saved now, so what another master has added meanwhile stays
+   (p, the page's copy drawn a while ago, may be behind); pon(x) puts the change in a game, and it goes into p too.
+   pon returns false when it cannot (what it changes is no longer in the saved game): then nothing is written */
+async function cambiaPar(id, p, pon, msg) {
+  if (!S.par || !S.par[id]) { toast('Otra persona ha borrado esta partida.'); return false; }
+  const cur = partidaDe(S.par[id]);
+  pon(p);
+  if (pon(cur) === false) return false;
+  const ok = await guardaPar(id, cur, msg);
+  // (a place it has just kept among the saga's places: the page's copy keeps the same one)
+  if (ok) (p.lugares || []).forEach(e => { if (!e.lug) { const x = cur.lugares.find(y => y.id === e.id); if (x && x.lug) e.lug = x.lug; } });
   return ok;
 }
 
@@ -299,14 +313,13 @@ function viewPartida(content, sub) {
   if (tab === 'calendario') { content.appendChild(h('h2', { class: 'm-h', text: p.n })); viewCalendario(content, p); return; }
   // the head: title, short description, state; who prepared it
   const tIn = h('input', { type: 'text', class: 'par-tin', value: p.n, maxlength: '120', 'aria-label': 'Título de la partida', disabled: can ? null : true });
-  tIn.addEventListener('change', () => { p.n = tIn.value.trim() || p.n; save('Título guardado'); });
+  tIn.addEventListener('change', () => { const v = tIn.value.trim() || p.n; cambiaPar(id, p, x => { x.n = v; }, 'Título guardado'); });
   const dIn = h('textarea', { rows: 2, maxlength: '600', 'aria-label': 'Descripción breve', placeholder: 'De qué va, en un par de líneas', disabled: can ? null : true }, p.desc);
-  dIn.addEventListener('change', () => { p.desc = dIn.value.trim(); save('Descripción guardada'); });
+  dIn.addEventListener('change', () => { const v = dIn.value.trim(); cambiaPar(id, p, x => { x.desc = v; }, 'Descripción guardada'); });
   const eSel = h('select', { 'aria-label': 'Estado', disabled: can ? null : true }, ESTADOS.map(([k, t]) => h('option', { value: k, selected: k === p.estado ? true : null }, t)));
   eSel.addEventListener('change', async () => {
-    const antes = p.estado;
-    p.estado = eSel.value;
-    if (!(await save(ESTADO_TXT[p.estado]))) return;
+    const antes = p.estado, v = eSel.value;
+    if (!(await cambiaPar(id, p, x => { x.estado = v; }, ESTADO_TXT[v]))) return;
     if (p.estado !== antes) await marcaEnCurso(id, p);
     if (p.estado === 'terminada' && antes !== 'terminada') repartir(id);
   });
@@ -333,9 +346,9 @@ function viewPartida(content, sub) {
   SECC.forEach(([k, titulo, una]) => content.appendChild(seccion(id, p, k, titulo, una, can)));
   // the summary (it goes to the chronicle) and the master's notes (only for whoever sees the game)
   const rIn = h('textarea', { rows: 6, maxlength: '20000', 'aria-label': 'Resumen de la partida', placeholder: 'Qué pasó: es lo que irá a la crónica al terminarla.', disabled: can ? null : true }, p.resumen);
-  rIn.addEventListener('change', () => { p.resumen = rIn.value.trim(); save('Resumen guardado'); });
+  rIn.addEventListener('change', () => { const v = rIn.value.trim(); cambiaPar(id, p, x => { x.resumen = v; }, 'Resumen guardado'); });
   const nIn = h('textarea', { rows: 4, maxlength: '20000', 'aria-label': 'Notas del máster', placeholder: 'Secretos, ganchos, lo que no deben saber…', disabled: can ? null : true }, p.notas);
-  nIn.addEventListener('change', () => { p.notas = nIn.value.trim(); save('Notas guardadas'); });
+  nIn.addEventListener('change', () => { const v = nIn.value.trim(); cambiaPar(id, p, x => { x.notas = v; }, 'Notas guardadas'); });
   content.appendChild(h('section', { class: 'par-txt' }, [h('h3', { text: 'Resumen' }), rIn, h('h3', { text: 'Notas del máster' }),
     h('p', { class: 'fh', text: 'Solo las ven los másteres que ven esta partida.' }), nIn]));
   // every note the players wrote on this game
@@ -352,8 +365,8 @@ function permisos(id, p) {
     box.replaceChildren(...(M.length ? M.map(m => {
       const cb = h('input', { type: 'checkbox', checked: p.ver.includes(m.usuario) ? true : null });
       cb.addEventListener('change', () => {
-        p.ver = cb.checked ? [...new Set(p.ver.concat(m.usuario))] : p.ver.filter(u => u !== m.usuario);
-        guardaPar(id, p, cb.checked ? m.nombre + ' ya puede verla' : m.nombre + ' ya no la ve');
+        const si = cb.checked;
+        cambiaPar(id, p, x => { x.ver = si ? [...new Set(x.ver.concat(m.usuario))] : x.ver.filter(u => u !== m.usuario); }, si ? m.nombre + ' ya puede verla' : m.nombre + ' ya no la ve');
       });
       return h('label', { class: 'chk' }, [cb, h('span', { text: m.nombre + ' (' + m.usuario + ')' })]);
     }) : [h('p', { class: 'note', text: 'No hay otros másteres en la saga.' })]));
@@ -426,13 +439,20 @@ function seccion(id, p, k, titulo, una, can) {
     // the portrait of its sheet goes first (it is changed in the sheet)
     const ret = retratoDe(e);
     if (ret) propias.unshift(h('span', { class: 'gal-f' }, zoomImg(h('img', { src: ret, alt: 'Retrato de ' + e.n, loading: 'lazy', style: retratoPos(S.pj[e.pj]) ? 'object-position:' + retratoPos(S.pj[e.pj]) : null }), ret)));
-    const fotos = h('div', { class: 'par-fotos' }, propias.length ? propias : [h('span', { class: 'gal-sin', text: 'Sin fotos' })]);
+    // (a character of the saga with no photo or portrait: the figure of its kind)
+    const fotos = h('div', { class: 'par-fotos' }, propias.length ? propias : [e.pj && S.pj[e.pj] ? h('span', { class: 'gal-f' }, h('img', { src: defecto(tipoPj(S.pj[e.pj])), alt: e.n, loading: 'lazy' })) : h('span', { class: 'gal-sin', text: 'Sin fotos' })]);
     const nIn = h('input', { type: 'text', value: e.n, maxlength: '100', 'aria-label': 'Nombre', class: 'gal-n', disabled: can ? null : true });
     const sIn = h('input', { type: 'text', value: e.sub, maxlength: '140', 'aria-label': 'Quién es o qué es', placeholder: k === 'pnj' ? 'Quién es' : 'Qué es', class: 'gal-sub', disabled: can ? null : true });
     const dIn = h('textarea', { rows: 2, maxlength: '4000', 'aria-label': 'Notas de ' + e.n, placeholder: 'Para el máster: lo que sabe, lo que quiere, lo que esconde…', disabled: can ? null : true }, e.d);
-    nIn.addEventListener('change', () => { e.n = nIn.value.trim() || e.n; guardaPar(id, p, 'Guardado'); });
-    sIn.addEventListener('change', () => { e.sub = sIn.value.trim(); guardaPar(id, p, 'Guardado'); });
-    dIn.addEventListener('change', () => { e.d = dIn.value.trim(); guardaPar(id, p, 'Guardado'); });
+    // (over the entry as the game has it now, found by its id)
+    const ponEnt = (campo, v) => cambiaPar(id, p, x => {
+      const y = x === p ? e : x[k].find(z => z.id === e.id);
+      if (!y) { toast('Otra persona lo ha quitado de la partida.'); return false; }
+      y[campo] = v;
+    }, 'Guardado');
+    nIn.addEventListener('change', () => { ponEnt('n', nIn.value.trim() || e.n); });
+    sIn.addEventListener('change', () => { ponEnt('sub', sIn.value.trim()); });
+    dIn.addEventListener('change', () => { ponEnt('d', dIn.value.trim()); });
     const mas = h('input', { type: 'file', accept: 'image/*', multiple: true, 'aria-label': 'Añadir fotos a ' + e.n });
     mas.addEventListener('change', async () => { const n = await subirFotos([...(mas.files || [])], e); mas.value = ''; if (n) guardaPar(id, p, n + (n === 1 ? ' foto añadida' : ' fotos añadidas')); });
     const pantalla = !!enGal && !!(enGal.pi || enGal.pn);
@@ -553,4 +573,4 @@ function openTerminar(id) {
   });
 }
 
-export { elegirPartida, fotoUsada, nombreDelPnj, notasDe, olvidaPnjPartida, openNotas, partidaDelPnj, pnjEnPartida, viewPartida, viewPartidas };
+export { partidaDe, elegirPartida, fotoUsada, nombreDelPnj, notasDe, olvidaPnjPartida, openNotas, partidaDelPnj, pnjEnPartida, viewPartida, viewPartidas };

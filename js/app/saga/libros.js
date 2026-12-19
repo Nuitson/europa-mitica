@@ -8,6 +8,7 @@ import { ARTS, ARTS_F, ARTS_T, artOf, h } from '../base.js';
 import { ABIL_STD, S, SEASONS, tkey } from './state.js';
 import { confirmButton, datalist, dbWrite, field, inp, localDel, localPut, openModal, pjsSorted, seasonPicker, sel, stamp, toast } from './core.js';
 import { calc, canWrite, curSeason, entriesOf, habLevel, numv, pjCar, sagaAura, sgn } from './rules.js';
+import { autoGuardado, restaura } from './autoguardado.js';
 import { estres } from './combate.js';
 import { ALTERNATIVAS_TXT, CALIDAD_INTRO, COMPONENTES, EDICIONES_TXT, OBRAS_TXT, INVESTIGACION_TXT, OPUS_INTRO, OPUS_TXT, PRECIOS_TXT, REALIA_TXT, RESONANCIAS, TABLETAS, RESUMEN_BASICAS, RESUMEN_EXTENDIDAS } from './bibliotecalibro.js';
 
@@ -333,8 +334,9 @@ async function crearLibro(d) {
   return ref.id;
 }
 
-/* the window of a book: id for one of the library, or a new one (pre: what it starts with; onSaved: after saving it) */
-function openLibroEditor(id, pre, onSaved) {
+/* the window of a book: id for one of the library, or a new one (pre: what it starts with; onSaved: after making it; como: where it
+   was, when it is drawn again) */
+function openLibroEditor(id, pre, onSaved, como) {
   const ex = id ? S.li[id] : null;
   const d = Object.assign(libroVacio(), ex || pre || {});
   const info = h('p', { class: 'fh lib-pts', 'aria-live': 'polite' });
@@ -347,18 +349,42 @@ function openLibroEditor(id, pre, onSaved) {
     info]);
   upd();
   const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
-  const actions = [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')];
-  if (ex) actions.push(confirmButton('Borrar', 'Pulsa otra vez para borrar', async () => { if (await dbWrite(() => S.db.doc('libros/' + id).delete(), 'Libro borrado')) { localDel('li', id); close(); } }));
-  const close = openModal(ex ? 'Libro' : 'Nuevo libro', body, actions);
+  // one that exists saves each change as it is made (autoguardado.js); a new one is made with «Guardar»
+  let auto = null;
+  const actions = ex ? [h('button', { type: 'button', class: 'btn ghost', onclick: () => close.ask() }, 'Cerrar')] : [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')];
+  if (ex) actions.push(confirmButton('Borrar', 'Pulsa otra vez para borrar', async () => {
+    if (auto) await auto.apaga();   // (nothing pending may bring it back: a save under way ends first)
+    if (await dbWrite(() => S.db.doc('libros/' + id).delete(), 'Libro borrado')) { localDel('li', id); close(); }
+    else { close(); openLibroEditor(id); }
+  }));
+  const close = openModal(ex ? 'Libro' : 'Nuevo libro', body, actions, () => (auto ? auto.alCerrar() : ''));
+  if (ex) {
+    const caja = [...document.querySelectorAll('.modal')].pop();
+    const foto = () => JSON.stringify(Object.assign({}, d, { _imgFile: d._imgFile ? [d._imgFile.name, d._imgFile.size, d._imgFile.lastModified] : null }));
+    const valida = () => { const out = libroDoc(d); return out.error ? [info, out.error] : null; };
+    const guardar = async () => {
+      if (!(await guardaImagen(d))) return false;
+      if (!auto.vivo()) return false;   // (deleted or closed while the image went up)
+      const snap = foto(), out = libroDoc(d);
+      if (out.error) return false;
+      if (ex.creado) out.creado = ex.creado;
+      if (!(await dbWrite(() => S.db.doc('libros/' + id).set(stamp(out, false)), null))) return false;
+      localPut('li', id, out);
+      return snap;
+    };
+    const recargar = k => { close(); if (S.li[id]) openLibroEditor(id, null, onSaved, k); };
+    auto = autoGuardado({ caja: caja, foto: foto, guardar: guardar, valida: valida, rutas: ['libros/' + id], recargar: recargar, cierra: () => close() });
+    if (como) restaura(caja, como);
+    return;
+  }
   save.addEventListener('click', async () => {
     save.disabled = true;
     if (!(await guardaImagen(d))) { save.disabled = false; return; }
     const out = libroDoc(d);
     if (out.error) { toast(out.error); save.disabled = false; return; }
-    if (ex && ex.creado) out.creado = ex.creado;
-    const ref = ex ? S.db.doc('libros/' + id) : S.db.collection('libros').doc();
+    const ref = S.db.collection('libros').doc();
     save.disabled = true;
-    const ok = await dbWrite(() => ref.set(stamp(out, !ex)), 'Libro guardado');
+    const ok = await dbWrite(() => ref.set(stamp(out, true)), 'Libro guardado');
     save.disabled = false;
     if (ok) { localPut('li', ref.id, out); close(); if (onSaved) onSaved(ref.id); }
   });

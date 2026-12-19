@@ -3,6 +3,7 @@ import { ABBR, artOf, DOCS, esc, h, LIBROS, load, R, scrollHint, store, toNum } 
 import { castCarTxt, HB_KEY, hbActive, hbGroups, hbOn, HOMEBREW, homebrewOf, homebrewOn } from './saga/homebrew.js';
 import { page } from './views.js';
 import { KEYP, S, TIPOS, TIPOS_PL, tkey } from './saga/state.js';
+import { retratoPj } from './saga/imagenes.js';
 import { confirmButton, falta, field, monogram, openModal, pjsSorted, sagaCrumbs, statusNote, toast } from './saga/core.js';
 import { edadTxt, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, ceremonialOn, ceremonyToggle, curSeason, entriesOf, estadoFisico, estadoTxt, formaActiva, formaButtons, formasOf, isRitual, malusOf, numv, REALM_POW, realmMod, refocusCer, sagaAura, sgn, spellTotal, vdCards, vdTreeCards, impioToggle, magiaAura, magiaAuraTxt } from './saga/rules.js';
 import { writeEstado } from './saga/seasons.js';
@@ -143,6 +144,19 @@ function foldable(sec, key) {
 }
 
 /* ---------- the date of the session and its sky (js/app/astro.js); kept in this browser, per saga */
+// the sky of a day seen from a place is always the same: worked out once (the last few kept), not again each time the page is drawn
+// again on a change of the saga. deps: what it comes from (the tables: loaded again, worked out again)
+const ASTRO_MEMO = new Map();
+function memoAstro(clave, deps, fn) {
+  const x = ASTRO_MEMO.get(clave);
+  if (x && x.deps.length === deps.length && x.deps.every((v, i) => v === deps[i])) return x.v;
+  const v = fn();
+  ASTRO_MEMO.delete(clave);
+  ASTRO_MEMO.set(clave, { deps: deps, v: v });
+  if (ASTRO_MEMO.size > 30) ASTRO_MEMO.delete(ASTRO_MEMO.keys().next().value);
+  return v;
+}
+const diaClave = (y, m, d, lugar) => y + '-' + m + '-' + d + '|' + JSON.stringify(lugar || null);
 const EST_DIA = { 1: [3, 21], 2: [6, 21], 3: [9, 21], 4: [12, 21] };
 function masterFecha() {
   const sec = h('section', { class: 'm-sec', 'aria-labelledby': 'm-fe-h' });
@@ -170,7 +184,7 @@ function masterFecha() {
       // from the covenant's coordinates (its sheet: «Coordenadas», or the Google Maps link), else from Arazas
       const fi = (S.estado && S.estado.ficha) || {}, co = coordsDe(fi.coords) || coordsDe(fi.mapa);
       const W = window.EM_WEB || {}, lugar = lugarDe(A, co ? (W.saga && W.saga.alianza) || 'la alianza' : 'Arazas', co);
-      out.appendChild(astroView(cielo(A, y, m, d, lugar), y, m, d, A, lugar, !co && !!String(fi.mapa || '').trim()));
+      out.appendChild(astroView(memoAstro('cielo|' + diaClave(y, m, d, lugar), [A], () => cielo(A, y, m, d, lugar)), y, m, d, A, lugar, !co && !!String(fi.mapa || '').trim()));
     }).catch(() => { out.innerHTML = ''; out.appendChild(h('p', { class: 'note', text: 'No se ha podido cargar el calendario astrológico (data/astro.json).' })); });
   };
   [dia, mes, anio].forEach(x => x.addEventListener(x === mes ? 'change' : 'input', draw));
@@ -220,11 +234,11 @@ function astroView(c, y, m, d, A, lugar, sinLeer) {
   box.appendChild(c.hoy.length ? h('ul', { class: 'm-hoy' }, c.hoy.map(e => h('li', null, [h('b', { text: e.t == null ? 'Todo el día' : hora(e.t) }), document.createTextNode(e.txt)])))
     : h('p', { class: 'note', text: 'Ese día no cambia nada: ni signos ni fases.' }));
   // the events of the sheet: that day, a few days around, and what comes next (js/app/astro.js, sucesos)
-  const su = A ? sucesos(A, y, m, d, c, P) : null;
+  const su = A ? memoAstro('sucesos|' + diaClave(y, m, d, P), [A, c], () => sucesos(A, y, m, d, c, P)) : null;
   // El Tribunal de Iberia: the years of the three eras, the feasts, the five prayers, the fairs and the Moon's mansion (astro.js, iberiaDia)
   const ib = box.appendChild(h('div', { class: 'm-iberia', style: 'display: contents' }));
   cargarIberia().then(I => {
-    const r = iberiaDia(A, I, c, su, P);
+    const r = memoAstro('iberia|' + diaClave(y, m, d, P), [A, I, c, su], () => iberiaDia(A, I, c, su, P));
     ib.appendChild(h('h3', { class: 'm-sub', text: 'En Iberia' }));
     ib.appendChild(R.kv({ cls: 'compact', items: r.items }));
     ib.appendChild(h('p', { class: 'note', text: r.nota }));
@@ -605,7 +619,7 @@ function masterCard(p, compact) {
   const id = p._id, c = calc(p, entriesOf(id));
   const [ca] = curSeason();
   const card = h('article', { class: 'm-card', 'aria-label': p.nombre });
-  card.appendChild(h('div', { class: 'm-card-h' }, [monogram(p, 'mono'), h('div', { class: 'm-id' }, [
+  card.appendChild(h('div', { class: 'm-card-h' }, [retratoPj(p, 'mono'), h('div', { class: 'm-id' }, [
     h('a', { class: 'm-name', href: '#pj--' + id, text: p.nombre }),
     h('div', { class: 'xt', text: [p.tipo, p.casa, GENERO_TXT[p.genero] ? 'género ' + GENERO_TXT[p.genero] : '', edadTxt(ca, p.nacimiento), p.jugador ? 'juega ' + p.jugador : ''].filter(Boolean).join(' · ') })])]));
   // wounds and fatigue marked on the sheet: the master sees the malus at a glance
@@ -803,6 +817,25 @@ function masterWeb() {
   sec.appendChild(h('h3', { class: 'm-sub', text: 'Copia de seguridad' }));
   sec.appendChild(h('p', { class: 'note', text: 'Una copia de todos los personajes, estaciones y movimientos en un archivo, con las hojas de cálculo de la saga si las tiene. Importarla junta su contenido con el de la saga (las hojas que traiga sustituyen a las que hay); marca la casilla para sustituir todo lo demás.' }));
   sec.appendChild(h('div', { class: 'actions' }, [down, up, file, h('label', { class: 'chk', for: 'm-repl' }, [repl, h('span', { text: 'Sustituir lo que hay' })])]));
+  // the images that nothing names (left over from an import or a save that failed halfway): found by the server, and deleted after asking
+  const imgBox = h('div', { class: 'actions' });
+  const mb = n => (n / 1048576).toLocaleString('es', { maximumFractionDigits: 1 }) + ' MB';
+  const buscaImg = h('button', { type: 'button', class: 'btn ghost', onclick: async () => {
+    buscaImg.disabled = true;
+    let r;
+    try { r = await W.api('imagenesSueltas'); } catch (e) { toast(e.message || 'No se ha podido buscar.'); buscaImg.disabled = false; return; }
+    buscaImg.disabled = false;
+    if (!r.n) { imgBox.replaceChildren(buscaImg, h('span', { class: 'fh', text: 'No hay ninguna imagen sin usar.' })); return; }
+    imgBox.replaceChildren(buscaImg, h('span', { text: (r.n === 1 ? 'Hay 1 imagen' : 'Hay ' + r.n + ' imágenes') + ' sin usar (' + mb(r.bytes) + ').' }),
+      confirmButton(r.n === 1 ? 'Borrar la imagen' : 'Borrar las ' + r.n + ' imágenes', 'Pulsa otra vez para borrar', async () => {
+        try { const x = await W.api('imagenesSueltas', { borrar: true }); await W.refresh(); toast(x.n === 1 ? 'Borrada 1 imagen sin usar.' : 'Borradas ' + x.n + ' imágenes sin usar.'); imgBox.replaceChildren(buscaImg); }
+        catch (e) { toast(e.message || 'No se han podido borrar.'); }
+      }));
+  } }, 'Buscar imágenes sin usar');
+  imgBox.appendChild(buscaImg);
+  sec.appendChild(h('h3', { class: 'm-sub', text: 'Imágenes sin usar' }));
+  sec.appendChild(h('p', { class: 'note', text: 'Las imágenes que ya no usa ningún personaje, entrada de la crónica, laboratorio ni nada de la saga, subidas hace más de una hora. Se borran para siempre: «Deshacer» ya no las trae de vuelta.' }));
+  sec.appendChild(imgBox);
   sec.appendChild(h('h3', { class: 'm-sub', text: 'Eliminar la saga' }));
   sec.appendChild(h('p', { class: 'note', text: 'Borra la saga entera, para siempre, con todo lo que contiene. Antes de hacerlo, descarga una copia.' }));
   sec.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn danger', onclick: () => eliminarSaga(W, s) }, 'Eliminar la saga…')]));

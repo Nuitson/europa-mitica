@@ -9,6 +9,13 @@ let AJ = null;
 const VACIO = { pj: {}, tes: {}, lab: {}, arm: {}, vis: {}, av: {}, cro: {}, li: {}, tx: {} };
 const usaAjena = id => { AJ = id || null; };
 const ctxId = () => AJ;
+/* runs fn (synchronous) with the covenant id given (null: the saga's own; undefined: the current one) and puts the current one back:
+   a save path uses it so it neither depends on nor changes the covenant the page shows */
+function enCtx(id, fn) {
+  const antes = AJ;
+  if (id !== undefined) AJ = id || null;
+  try { return fn(); } finally { AJ = antes; }
+}
 const esAjena = () => !!AJ;
 // the saga's data of play, or nothing for another covenant
 const DS = () => (AJ ? VACIO : S);
@@ -26,4 +33,4 @@ function auraCtx() {
   return d.aura !== '' && d.aura != null && isFinite(Number(d.aura)) ? Number(d.aura) : 3;
 }
 
-export { auraCtx, ctxId, docAjena, DS, esAjena, fichaCruda, usaAjena };
+export { auraCtx, ctxId, docAjena, DS, enCtx, esAjena, fichaCruda, usaAjena };

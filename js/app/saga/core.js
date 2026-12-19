@@ -7,8 +7,12 @@ import { auraNow, currentRaw, numv } from './rules.js';
 import { glanceNode, homeSaga, renderSagaSide } from './home.js';
 import { route } from '../main.js';
 import { ponAura } from '../efectos.js';
+import { iniciaDeshacer } from './deshacer.js';
 
-let modalOpen = false, pendingRerender = false;
+let pendingRerender = false;
+// (whether a window is open: counted in the page, so a window closing over another does not count as none)
+const modalOpen = () => !!document.querySelector('.modal');
+let esperaBlur = false;
 
 /* ---------- loading: subscribe once per collection, time-limit the wait */
 function sagaInit() {
@@ -23,31 +27,32 @@ function sagaInit() {
     if (!ok && S.status !== 'revoked' && S.status !== 'error') { clearTimeout(S.timer); S.status = 'error'; sagaChanged(); }
     else if (ok && S.status === 'error') { S.status = SUBS.every(([, k]) => S.fresh[k]) ? 'ready' : 'loading'; sagaChanged(); }
   });
+  // «Deshacer», on every page (deshacer.js); and when a change of this page and someone else's met, say so (gate.js merged them)
+  iniciaDeshacer(W.db);
+  // the pictures uploaded and in the end not used by anything (a save that failed, a window closed without keeping it): the server
+  // deletes the ones of more than an hour, at most once a day, when a master opens the saga (imagenesSueltas)
+  if (S.owner && W.api && W.saga) {
+    const k = 'em:limpia:' + W.saga.id, hoy = new Date().toISOString().slice(0, 10);
+    let ya = ''; try { ya = localStorage.getItem(k) || ''; } catch (e) { /* no storage: every time */ }
+    if (ya !== hoy) setTimeout(() => W.api('imagenesSueltas', { borrar: true }).then(() => { try { localStorage.setItem(k, hoy); } catch (e) { /* no storage */ } }).catch(() => null), 20000);
+  }
+  if (W.db.onClash) W.db.onClash(() => toast('Otra persona acababa de cambiar lo mismo: se han juntado los dos cambios, y donde chocaban queda el tuyo.'));
   S.timer =setTimeout(() => { if (S.status === 'loading') { S.status = 'slow'; sagaChanged(); } }, 10000);
-  SUBS.forEach(sub => subscribe(sub, 0));
+  SUBS.forEach(subscribe);
 }
-function subscribe(sub, attempt) {
+// (a lost connection is told by onConnection, above, and a lost session by gate.js: the snapshots themselves never fail)
+function subscribe(sub) {
   if (!S.db) return;
   const [path, key] = sub;
-  const onErr = e => {
-    const code = e && e.code;
-    if (code === 'revoked' || code === 'not_granted' || code === 'capability_disabled' || code === 'capability_removed') {
-      clearTimeout(S.timer);
-      S.db = null; S.status = 'revoked';
-      sagaChanged(); return;
-    }
-    if ((code === 'unavailable' || !code) && attempt < 3) { setTimeout(() => subscribe(sub, attempt + 1), 2500 * (attempt + 1)); return; }
-    clearTimeout(S.timer); S.status = 'error'; sagaChanged();
-  };
   if (path.split('/').length % 2 === 0) {
-    S.db.doc(path).onSnapshot(s => { S[key] = s.exists ? s.data() : null; gotSnap(key, s.metadata); }, onErr);
+    S.db.doc(path).onSnapshot(s => { S[key] = s.exists ? s.data() : null; gotSnap(key, s.metadata); });
   } else {
     S.db.collection(path).onSnapshot(snap => {
       const o = {};
       snap.docs.forEach(d => { o[d.id] = d.data(); });
       S[key] = o;
       gotSnap(key, snap.metadata);
-    }, onErr);
+    });
   }
 }
 function gotSnap(key, meta) {
@@ -62,19 +67,22 @@ let chTimer = null;
 function sagaChanged() { resetIndex(); clearTimeout(chTimer); chTimer = setTimeout(applySagaChange, 60); }
 function hasLive(blocks) {
   // the saga library's lab texts also change with the seasons (saga/library.js)
-  return (blocks || []).some(b => b.live || b.t === 'dynvis' || b.t === 'dyntes' || b.t === 'pjlink' || (R.tableRows && R.tableRows.is(b)) || (b.t === 'cols' && b.items.some(c => hasLive(c))));
+  return (blocks || []).some(b => b.live || b.t === 'dynvis' || b.t === 'dyntes' || b.t === 'pjlink' || (R.tableRows && R.tableRows.is(b)) || (b.t === 'cols' && b.items.some(c => hasLive(c)))
+    // (and inside the boxes that hold blocks: details, cards, steps)
+    || (b.t !== 'cols' && Array.isArray(b.items) && b.items.some(it => it && Array.isArray(it.body) && hasLive(it.body))));
 }
 function applySagaChange() {
   // the light effects follow the aura where the saga is (once its state has come; without a connection, the saga's own)
   if (S.seen.estado || !S.db) ponAura(auraNow());
   renderSagaSide();
-  if (modalOpen) { pendingRerender = true; return; }
+  if (modalOpen()) { pendingRerender = true; return; }
   const raw = currentRaw();
   const parts = raw.split('--');
   const doc = DOCS[parts[0]];
   // someone is typing in the page (wounds, fatigue, a filter): redraw when they leave the field, not under their fingers
   const a = document.activeElement;
-  const typing = () => a && page.contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) ? (a.addEventListener('blur', () => sagaChanged(), { once: true }), true) : false;
+  // (one wait for the field to be left, however many changes arrive meanwhile)
+  const typing = () => a && page.contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) ? (esperaBlur || (esperaBlur = true, a.addEventListener('blur', () => { esperaBlur = false; sagaChanged(); }, { once: true })), true) : false;
   if (doc) {
     const sh = doc.sheets.find(s => s.id === parts[1]) || doc.sheets[0];
     if (hasLive(sh.blocks) && !typing()) route(true);
@@ -89,11 +97,15 @@ function applySagaChange() {
 }
 
 /* ---------- writes */
-async function dbWrite(fn, okMsg) {
+/* opts.conflicto: when someone saved the document after this page read it (a write with { si: true }), say 'conflicto' instead of
+   failing, so the caller reads it again, merges and tries once more */
+async function dbWrite(fn, okMsg, opts) {
   if (!S.db) { toast('La saga en curso no está disponible en esta vista.'); return false; }
   const fail = e => {
     const code = e && e.code;
-    if (code === 'permission_denied') toast('No tienes permiso para guardar este cambio: pídeselo al máster.');
+    if (code === 'aborted' && opts && opts.conflicto) return 'conflicto';
+    if (code === 'aborted') toast('Otra persona está cambiando lo mismo ahora mismo: espera un momento y vuelve a intentarlo.');
+    else if (code === 'permission_denied') toast('No tienes permiso para guardar este cambio: pídeselo al máster.');
     else if (code === 'invalid_argument' || code === 'transform_error') toast('No se ha podido guardar: los datos no son válidos.');
     else if (code === 'quota_exceeded') toast('La base de datos de la página está llena. Borra entradas antiguas para seguir guardando.');
     else if (code === 'resource_exhausted') toast('Demasiados cambios seguidos. Espera un momento y vuelve a intentarlo.');
@@ -108,6 +120,55 @@ async function dbWrite(fn, okMsg) {
     }
     return fail(e);
   }
+}
+/* three versions of something (what this page had, what this page makes of it, and what someone else saved meanwhile): the merge, part
+   by part (an object, key by key; anything else, whole). What only one side changed stays as that side left it; what both changed,
+   as this page leaves it, and its path goes into choques (to tell the user) */
+const igual = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const esObj = o => !!o && typeof o === 'object' && !Array.isArray(o);
+const SELLO = new Set(['actualizado', 'por', 'creado']);   // (what stamp() writes: it always changes, it is not a change)
+function fusiona(base, mio, suyo, choques, ruta) {
+  if (igual(mio, base)) return suyo;
+  if (igual(suyo, base) || igual(suyo, mio)) return mio;
+  if (esObj(base) && esObj(mio) && esObj(suyo)) {
+    const o = {};
+    new Set([...Object.keys(base), ...Object.keys(mio), ...Object.keys(suyo)]).forEach(k => {
+      const v = SELLO.has(k) ? mio[k] : fusiona(base[k], mio[k], suyo[k], choques, (ruta ? ruta + '.' : '') + k);
+      if (v !== undefined) o[k] = v;
+    });
+    return o;
+  }
+  // (a list of things with an id, changed on both sides: element by element, as gate.js does)
+  const B = porId(base), M = porId(mio), T = porId(suyo);
+  if (B && M && T) {
+    const out = [], en = k => (ruta || '') + '[' + k + ']';
+    mio.forEach(x => {
+      const k = String(x.id);
+      if (B.has(k) && !T.has(k)) { if (!igual(x, B.get(k))) { if (choques) choques.push(en(k)); out.push(x); } return; }
+      out.push(B.has(k) && T.has(k) ? fusiona(B.get(k), x, T.get(k), choques, en(k)) : x);
+    });
+    suyo.forEach(x => { const k = String(x.id); if (!B.has(k) && !M.has(k)) out.push(x); else if (B.has(k) && !M.has(k) && !igual(x, B.get(k)) && choques) choques.push(en(k)); });
+    return out;
+  }
+  if (choques) choques.push(ruta || '');
+  return mio;
+}
+const porId = a => { if (!Array.isArray(a)) return null; const m = new Map(); for (const x of a) { if (!esObj(x) || x.id == null || x.id === '' || m.has(String(x.id))) return null; m.set(String(x.id), x); } return m; };
+/* undoing a change of this page (antes → despues) on what there is now: what nobody has touched since goes back as it was; what someone
+   changed after, stays as they left it (its path into choques) */
+function deshaz(antes, despues, ahora, choques, ruta) {
+  if (igual(ahora, despues)) return antes;
+  if (igual(antes, despues)) return ahora;
+  if (esObj(antes) && esObj(despues) && esObj(ahora)) {
+    const o = {};
+    new Set([...Object.keys(antes), ...Object.keys(despues), ...Object.keys(ahora)]).forEach(k => {
+      const v = SELLO.has(k) ? ahora[k] : deshaz(antes[k], despues[k], ahora[k], choques, (ruta ? ruta + '.' : '') + k);
+      if (v !== undefined) o[k] = v;
+    });
+    return o;
+  }
+  if (choques) choques.push(ruta || '');
+  return ahora;
 }
 function stamp(o, isNew) { o.actualizado = Date.now(); if (S.uid) o.por = S.uid; if (isNew) o.creado = o.actualizado; return o; }
 /* show a confirmed write at once; the next snapshot replaces the collection anyway */
@@ -142,7 +203,6 @@ function toast(msg) {
 /* guard (optional): a function that says, when closing would lose something, what the player would lose (a text), or '' / null if nothing.
    The ×, Escape and a click outside ask first; the returned close() always closes (after saving), and close.ask() is the asking one (for «Cancelar»). */
 function openModal(title, body, actions, guard) {
-  modalOpen = true;
   const opener = document.activeElement;
   const box = h('div', { class: 'modal' });
   const card = h('div', { class: 'modal-card', role: 'dialog', 'aria-modal': 'true', 'aria-label': title });
@@ -169,14 +229,17 @@ function openModal(title, body, actions, guard) {
     if (!box.isConnected) return;
     const msg = card.querySelector('.modal-msg');
     if (msg && msg.textContent && Date.now() - msg._t < 2500) setTimeout(() => toast(msg.textContent), 0);   // (to the window underneath, if there is one, or to the screen)
-    release(); window.removeEventListener('hashchange', close);
-    box.remove(); document.removeEventListener('keydown', onkey); document.body.classList.remove('modal-on'); modalOpen = false;
+    release(); window.removeEventListener('hashchange', alHash);
+    box.remove(); document.removeEventListener('keydown', onkey);
     if (opener && opener.isConnected) opener.focus();
-    if (pendingRerender) { pendingRerender = false; sagaChanged(); }
+    // (the page underneath is drawn again only when no window is left over it)
+    if (!modalOpen()) { document.body.classList.remove('modal-on'); if (pendingRerender) { pendingRerender = false; sagaChanged(); } }
   }
   box.addEventListener('mousedown', e => { if (e.target === box) ask(); });
   document.addEventListener('keydown', onkey);
-  window.addEventListener('hashchange', close); // Back, or a link inside: the dialog belongs to the page it was opened on
+  // Back, or a link inside: the dialog belongs to the page it was opened on. What is pending is saved (the guard); what cannot be, is said
+  const alHash = () => { const m = guard ? guard() : ''; if (m) setTimeout(() => toast('Se ha cerrado la ventana. ' + m), 0); close(); };
+  window.addEventListener('hashchange', alHash);
   document.body.appendChild(box);
   document.body.classList.add('modal-on');
   release = inertOthers(box); // the keyboard stays in the dialog
@@ -343,4 +406,4 @@ function pjsSorted(includeInactive) {
     .sort((a, b) => (TIPOS.indexOf(a.tipo) + 9) % 9 - (TIPOS.indexOf(b.tipo) + 9) % 9 || String(a.nombre).localeCompare(String(b.nombre), 'es'));
 }
 
-export { allSeen, cell, confirmButton, confirmar, datalist, dbWrite, falta, field, marcaError, inp, localDel, localPut, monogram, openModal, retratoPos, pjLink, pjsSorted, repChips, sagaChanged, sagaCrumbs, sagaInit, seasonPicker, sel, shrinkImage, stamp, statusNote, sumRep, toast };
+export { allSeen, cell, confirmButton, confirmar, datalist, dbWrite, deshaz, falta, fusiona, field, marcaError, inp, localDel, localPut, monogram, openModal, retratoPos, pjLink, pjsSorted, portraitSrc, repChips, sagaChanged, sagaCrumbs, sagaInit, seasonPicker, sel, shrinkImage, stamp, statusNote, sumRep, toast };

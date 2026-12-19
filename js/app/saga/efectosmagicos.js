@@ -21,6 +21,7 @@ import { anotaInformidad } from './informidad.js';
 import { hechCat, spellCat } from '../info.js';
 import { EF_COMBATE as COMBATE, efectosOf, modsEfectos, modsTxt } from './virtudesjuego.js';
 import { diaDePartida, estadoHechizo, partidaEnCurso, tipoDur, TIPO_TXT } from './efectosdur.js';
+import { autoGuardado, restaura } from './autoguardado.js';
 
 const fechaTxt = f => (f && f.y ? f.d + ' de ' + MESES[f.m - 1] + ' de ' + f.y : '');
 const esMago = p => /^(Magus|Maga|Aprendiz)$/.test(p.tipo || '');
@@ -56,6 +57,19 @@ async function anotaInf(id, x, nota) {
   if (falta && await anotaInformidad(id, falta, nota)) x.infAnotada = numv(x.infAnotada) + falta;
 }
 
+/* an effect's editor drawn again from what is saved (after «Deshacer»): the same effect (by its id), where it was; not if it is gone */
+// where an effect being edited is now: by its id (an older one without it, by what it said when last saved); -1 if it is gone
+function sitioEf(L, x, i, cur) {
+  if (x.id) return L.findIndex(e => e && e.id === x.id);
+  if (L[i] && JSON.stringify(L[i]) === cur) return i;
+  return L.findIndex(e => JSON.stringify(e) === cur);
+}
+function otraVez(abre, id, x, i, como) {
+  const L = S.pj[id] ? efectosOf(S.pj[id]) : [], k = x.id ? L.findIndex(e => e.id === x.id) : i;
+  if (k < 0 || !L[k]) return;
+  abre(id, k);
+  restaura([...document.querySelectorAll('.modal')].pop(), como);
+}
 /* ---------- a perpetual effect: a Creo ritual cast with vis on the character */
 function openPerpetuo(id, i) {
   const pj = S.pj[id];
@@ -70,7 +84,7 @@ function openPerpetuo(id, i) {
   const calcInf = () => {
     x.disenado = disCk.checked; x.propio = !!x.lanzador && x.lanzador.trim() === pj.nombre;
     x.inf = infDe(x.nivel, x.propio, x.disenado);
-    infOut.textContent = 'Informidad ganada: ' + infTxt(x) + (x.inf > numv(x.infAnotada) ? '. Se anota en ' + sname(ca, ce) + ' al guardar.' : x.infAnotada ? '. Ya anotada.' : '.');
+    infOut.textContent = 'Informidad ganada: ' + infTxt(x) + (x.inf > numv(x.infAnotada) ? '. Se anota en ' + sname(ca, ce) + (i == null ? ' al guardar.' : ' al cerrar la ventana.') : x.infAnotada ? '. Ya anotada.' : '.');
   };
   const nIn = inp(x.n, v => {
     x.n = v;
@@ -90,6 +104,8 @@ function openPerpetuo(id, i) {
     if (i == null) nueva.push(x); else nueva[i] = x;
     if (await guarda(id, nueva, i == null ? 'Efecto perpetuo añadido: ' + x.n : 'Efecto guardado: ' + x.n)) close(); else guardar.disabled = false;
   });
+  // an existing effect is saved as it changes (autoguardado.js); a new one, with «Guardar»
+  let auto = null;
   const close = openModal((i == null ? 'Nuevo efecto perpetuo' : 'Efecto perpetuo') + ' · ' + pj.nombre, [
     h('p', { class: 'fh', text: 'Un ritual de Creo lanzado sobre ' + pj.nombre + ': el vis que se gasta hace su efecto permanente.' }),
     h('div', { class: 'fld-row' }, [field('Hechizo', nIn, null, 'req'), field('Nivel', nvIn), field('Lanzador', lIn)]),
@@ -97,7 +113,36 @@ function openPerpetuo(id, i) {
     h('div', { class: 'fld-row' }, [field('Vis gastado', vIn, 'Peones (opcional).'), h('label', { class: 'chk' }, [disCk, h('span', { text: 'Diseñado específicamente para ' + pj.nombre })])]),
     infOut,
     modsGrid(x)],
-  [guardar, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
+  i == null ? [guardar, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')] : [h('button', { type: 'button', class: 'btn ghost', onclick: () => close.ask() }, 'Cerrar')],
+  () => {
+    if (!auto) return '';
+    const m = auto.alCerrar();
+    if (!m) anotaAlCerrar();
+    return m;
+  });
+  if (i == null) return;
+  const caja = [...document.querySelectorAll('.modal')].pop();
+  const lee = () => { x.n = nIn.value.trim(); x.lanzador = lIn.value.trim(); x.desc = desc.value.trim(); calcInf(); };
+  // the same write as «Guardar», over the same effect (found by its id: the list may have changed meanwhile); gone, not written
+  let cur = JSON.stringify(L[i]);
+  const escribe = async () => {
+    const nueva = S.pj[id] ? efectosOf(S.pj[id]).slice() : null, k = nueva ? sitioEf(nueva, x, i, cur) : -1;
+    if (k < 0) { if (auto) auto.apaga(); toast(nueva ? 'Otra persona lo ha quitado.' : 'Otra persona lo ha borrado.'); close(); return false; }
+    const nw = JSON.parse(JSON.stringify(x));
+    nueva[k] = nw;
+    if (!(await guarda(id, nueva, null))) return false;
+    cur = JSON.stringify(nw);
+    return true;
+  };
+  auto = autoGuardado({ caja: caja, foto: () => { lee(); return JSON.stringify(x); }, valida: () => (nIn.value.trim() ? null : [nIn, 'Escribe el nombre del hechizo.']),
+    guardar: () => escribe(), rutas: ['personajes/' + id], recargar: c => { close(); otraVez(openPerpetuo, id, x, i, c); }, cierra: () => close() });
+  // its Warping goes into the season when the window closes, not on each change (a name half typed would give a point that is not there)
+  const anotaAlCerrar = async () => {
+    if (!(await auto.ya())) return;
+    const antes = numv(x.infAnotada);
+    await anotaInf(id, x, 'Efecto perpetuo: ' + x.n);
+    if (numv(x.infAnotada) !== antes) await escribe();
+  };
 }
 
 /* ---------- a formulaic spell cast in the game in course: the caster picks one of his spells and its target (this character by default) */
@@ -162,13 +207,22 @@ function openDetalle(id, i) {
   const pj = S.pj[id], L = efectosOf(pj);
   if (!pj || !canWrite() || !L[i]) return;
   const x = JSON.parse(JSON.stringify(L[i]));
-  const guardar = h('button', { type: 'button', class: 'btn' }, 'Guardar');
-  guardar.addEventListener('click', async () => {
-    guardar.disabled = true;
-    const nueva = efectosOf(S.pj[id]).slice(); nueva[i] = x;
-    if (await guarda(id, nueva, 'Guardado: ' + x.n)) close(); else guardar.disabled = false;
-  });
-  const close = openModal(x.n + ' · ' + pj.nombre, [modsGrid(x)], [guardar, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
+  // saved as it changes (autoguardado.js)
+  let auto = null;
+  const close = openModal(x.n + ' · ' + pj.nombre, [modsGrid(x)], [h('button', { type: 'button', class: 'btn ghost', onclick: () => close.ask() }, 'Cerrar')], () => (auto ? auto.alCerrar() : ''));
+  let cur = JSON.stringify(L[i]);
+  auto = autoGuardado({ caja: [...document.querySelectorAll('.modal')].pop(), foto: () => JSON.stringify(x.mods),
+    guardar: async () => {
+      // (over the same effect, found by its id: the list may have changed meanwhile; gone, not written)
+      const nueva = S.pj[id] ? efectosOf(S.pj[id]).slice() : null, k = nueva ? sitioEf(nueva, x, i, cur) : -1;
+      if (k < 0) { if (auto) auto.apaga(); toast(nueva ? 'Otra persona lo ha quitado.' : 'Otra persona lo ha borrado.'); close(); return false; }
+      const nw = JSON.parse(JSON.stringify(x));
+      nueva[k] = nw;
+      if (!(await guarda(id, nueva, null))) return false;
+      cur = JSON.stringify(nw);
+      return true;
+    },
+    rutas: ['personajes/' + id], recargar: c => { close(); otraVez(openDetalle, id, x, i, c); }, cierra: () => close() });
 }
 
 /* ---------- the tab */

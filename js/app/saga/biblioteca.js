@@ -20,13 +20,21 @@ import { openGenerarLibros } from './generadores.js';
 import { LIBRO_TIPOS, libroPts, libros, openInvestigacion, openLibroEditor, openPrecioLibro } from './libros.js';
 import { esEnc, hojaRows, names, openTextEditor, txList } from './library.js';
 import { abreLibro, abreTexto, cuadricula, libroTarjeta, textoTarjeta } from './tarjetalibro.js';
+import { autoGuardado, restaura } from './autoguardado.js';
 
 const TABS = [['inicio', 'Inicio'], ['summas', 'Summas'], ['tractatus', 'Tractatus'], ['encantamientos', 'Encantamientos'], ['hechizos', 'Hechizos'], ['mundanos', 'Libros mundanos']];
 const IMG_MAX = 1600;
 const SUBIDAS = {};
 const conf = () => (S.estado && S.estado.biblioteca) || {};
 const nombreDe = () => String(conf().n || '').trim() || 'Biblioteca de ' + ((window.EM_WEB.saga && window.EM_WEB.saga.alianza) || 'la alianza');
-const fotoDe = () => { const c = conf(); return c.img && c.img.id ? SUBIDAS[c.img.id] || window.EM_WEB.blobUrl(c.img.id) || null : null; };
+// (an upload of this session is kept until the server's copy arrives, then let go)
+const srcDe = img => {
+  if (!img || !img.id) return null;
+  const u = window.EM_WEB.blobUrl(img.id);
+  if (u) { delete SUBIDAS[img.id]; return u; }
+  return SUBIDAS[img.id] || null;
+};
+const fotoDe = () => srcDe(conf().img);
 const lista = v => (Array.isArray(v) ? v.join(', ') : String(v || ''));
 // the saga archive's library sheet (kind «biblioteca»), if it has one
 const hojaBib = () => Object.values(DOCS).find(d => d && d.saga && d.kind === 'biblioteca') || null;
@@ -94,35 +102,44 @@ function inicio(content, n) {
     [h('p', { class: 'fh', text: 'En la web, quien enseña así (un fantasma, un espíritu, un familiar…) se apunta como un personaje o un PNJ y se estudia con él como «Enseñanza» en el reparto de PX de la estación.' })])));
 }
 
-/* the name and the photo, by the master */
-function openConf() {
-  const c = conf(), d = { n: c.n || nombreDe(), d: c.d || '', file: null, quitar: false };
+/* the name and the photo, by the master: each change is saved as it is made (autoguardado.js) */
+function openConf(como) {
+  const c = conf(), d = { n: c.n || nombreDe(), d: c.d || '', img: c.img && c.img.id ? { id: c.img.id } : null, file: null, quitar: false };
   const prev = h('div', { class: 'cro-prev' }), fi = h('input', { type: 'file', accept: 'image/*' }), quitar = h('button', { type: 'button', class: 'lnk' }, 'Quitar la foto');
   let url = null;
   const draw = () => {
     prev.innerHTML = '';
     if (url) { URL.revokeObjectURL(url); url = null; }
-    const src = d.file ? (url = URL.createObjectURL(d.file)) : d.quitar ? null : fotoDe();
+    const src = d.file ? (url = URL.createObjectURL(d.file)) : d.quitar ? null : srcDe(d.img);
     if (src) prev.appendChild(h('img', { src: src, alt: '' }));
     quitar.hidden = !src;
   };
   fi.addEventListener('change', () => { const f = fi.files && fi.files[0]; if (f) { d.file = f; d.quitar = false; } fi.value = ''; draw(); });
   quitar.addEventListener('click', () => { d.file = null; d.quitar = true; draw(); });
   draw();
-  const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
+  let auto = null;
   const close = openModal('La biblioteca', [field('Nombre', inp(d.n, v => { d.n = v; }, { maxlength: '80' })),
     field('Descripción', inp(d.d, v => { d.d = v; }, { maxlength: '200', placeholder: 'Dónde está, cómo es…' })),
     h('div', { class: 'fld cro-imgf' }, [h('span', { class: 'fl', text: 'Foto' }), prev, h('div', { class: 'cro-imgc' }, [fi, quitar]), h('span', { class: 'fh', text: 'JPG o PNG; se reduce a ' + IMG_MAX + ' píxeles.' })])],
-  [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
-  save.addEventListener('click', async () => {
-    save.disabled = true;
-    try {
-      const out = Object.assign({}, conf(), { n: String(d.n || '').trim(), d: String(d.d || '').trim() });
-      if (d.file) { toast('Subiendo la foto…'); out.img = await subir(d.file); } else if (d.quitar) delete out.img;
-      if (await writeEstado({ biblioteca: out }, 'Biblioteca guardada')) close();
-    } catch (e) { toast('No se ha podido subir la foto.'); }
-    save.disabled = false;
-  });
+  [h('button', { type: 'button', class: 'btn ghost', onclick: () => close.ask() }, 'Cerrar')], () => (auto ? auto.alCerrar() : ''));
+  const caja = [...document.querySelectorAll('.modal')].pop();
+  const foto = () => JSON.stringify({ n: d.n, d: d.d, img: d.img, file: fichImg(d.file), quitar: d.quitar });
+  const guardar = async () => {
+    // (the photo first: uploaded, it becomes d.img; another one chosen (or «Quitar») while it went up stays for the next save)
+    if (d.file) {
+      const f = d.file;
+      try { toast('Subiendo la foto…'); const img = await subir(f); if (d.file === f) { d.img = img; d.file = null; } } catch (e) { toast('No se ha podido subir la foto.'); return false; }
+    } else if (d.quitar) { d.img = null; d.quitar = false; }
+    if (!auto.vivo()) return false;
+    // (what is written: no picture pending, so one chosen meanwhile is still to save)
+    const snap = JSON.stringify({ n: d.n, d: d.d, img: d.img, file: null, quitar: false });
+    const out = Object.assign({}, conf(), { n: String(d.n || '').trim(), d: String(d.d || '').trim() });
+    if (d.img) out.img = { id: d.img.id }; else delete out.img;
+    draw();
+    return (await writeEstado({ biblioteca: out }, null)) ? snap : false;
+  };
+  auto = autoGuardado({ caja: caja, foto: foto, guardar: guardar, rutas: ['saga/estado'], recargar: k => { close(); openConf(k); }, cierra: () => close() });
+  if (como) restaura(caja, como);
 }
 async function subir(file) {
   const small = await shrinkImage(file, IMG_MAX);
@@ -196,7 +213,7 @@ function tablaEnc(content) {
     () => cuadricula(L, t => textoTarjeta(t, { onClick: () => abreTexto(t) })));
   content.appendChild(h('p', { class: 'fh', text: L.length + (L.length === 1 ? ' texto' : ' textos') + ' de objetos encantados.' }));
 }
-function openEncEditor(id) {
+function openEncEditor(id, como) {
   const ex = id ? S.tx[id] : null;
   const d = Object.assign({ n: '', tipo: 'Encantamiento Menor', tec: '', forma: '', base: '', alc: '', dur: '', obj: '', extra: '', usos: '', nivel: '', autor: '', prop: 'Alianza', nota: '' }, ex || {});
   const f = (k, l, o, cls) => field(l, inp(d[k] == null ? '' : String(d[k]), v => { d[k] = v; }, o || {}), null, cls);
@@ -209,28 +226,56 @@ function openEncEditor(id) {
     campoImagen(d, () => dibujoArte(d.forma, d.tec)),
     h('div', { class: 'fld-row' }, [f('autor', 'Autor o escriba'), f('prop', 'Propietario')]), f('nota', 'Notas')];
   const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
-  const actions = [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')];
-  if (ex) actions.push(confirmButton('Borrar', 'Pulsa otra vez para borrar', async () => { if (await dbWrite(() => S.db.doc('textos/' + id).delete(), 'Texto borrado')) { localDel('tx', id); close(); } }));
-  const close = openModal(ex ? 'Encantamiento' : 'Nuevo encantamiento', body, actions);
-  save.addEventListener('click', async () => {
-    const n = String(d.n || '').trim();
-    if (!n) { falta(body[0], 'Escribe el efecto.'); return; }
-    save.disabled = true;
-    if (!(await guardaImagen(d))) { save.disabled = false; return; }
-    const out = { clase: 'enc', n: n };
+  const valida = () => (String(d.n || '').trim() ? null : [body[0], 'Escribe el efecto.']);
+  const salida = () => {
+    const out = { clase: 'enc', n: String(d.n || '').trim() };
     if (d.img && d.img.id) out.img = { id: d.img.id };
     ['tipo', 'alc', 'dur', 'obj', 'extra', 'usos', 'autor', 'prop', 'nota', 'hoja'].forEach(k => { const v = String(d[k] == null ? '' : d[k]).trim(); if (v) out[k] = v; });
     if (artOf(d.tec)) out.tec = artOf(d.tec);
     if (artOf(d.forma)) out.forma = artOf(d.forma);
     ['base', 'nivel'].forEach(k => { if (String(d[k] == null ? '' : d[k]).trim() !== '') out[k] = numv(d[k]); });
     if (ex && ex.creado) out.creado = ex.creado;
-    const ref = ex ? S.db.doc('textos/' + id) : S.db.collection('textos').doc();
+    return out;
+  };
+  // one that exists saves each change as it is made (autoguardado.js); a new one is made with «Crear»
+  let auto = null;
+  const actions = ex ? [h('button', { type: 'button', class: 'btn ghost', onclick: () => close.ask() }, 'Cerrar')] : [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')];
+  if (ex) actions.push(confirmButton('Borrar', 'Pulsa otra vez para borrar', async () => {
+    if (auto) await auto.apaga();   // (nothing pending may bring it back: a save under way ends first)
+    if (await dbWrite(() => S.db.doc('textos/' + id).delete(), 'Texto borrado')) { localDel('tx', id); close(); }
+    else { close(); openEncEditor(id); }
+  }));
+  const close = openModal(ex ? 'Encantamiento' : 'Nuevo encantamiento', body, actions, () => (auto ? auto.alCerrar() : ''));
+  if (ex) {
+    const caja = [...document.querySelectorAll('.modal')].pop();
+    const foto = () => JSON.stringify(Object.assign({}, d, { _imgFile: fichImg(d._imgFile) }));
+    const guardar = async () => {
+      if (!(await guardaImagen(d))) return false;
+      if (!auto.vivo()) return false;   // (deleted or closed while the image went up)
+      const snap = foto(), out = salida();
+      if (!(await dbWrite(() => S.db.doc('textos/' + id).set(stamp(out, false)), null))) return false;
+      localPut('tx', id, out);
+      return snap;
+    };
+    const recargar = k => { close(); if (S.tx[id]) openEncEditor(id, k); };
+    auto = autoGuardado({ caja: caja, foto: foto, guardar: guardar, valida: valida, rutas: ['textos/' + id], recargar: recargar, cierra: () => close() });
+    if (como) restaura(caja, como);
+    return;
+  }
+  save.addEventListener('click', async () => {
+    const err = valida();
+    if (err) { falta(err[0], err[1]); return; }
     save.disabled = true;
-    const ok = await dbWrite(() => ref.set(stamp(out, !ex)), 'Encantamiento guardado');
+    if (!(await guardaImagen(d))) { save.disabled = false; return; }
+    const out = salida();
+    const ref = S.db.collection('textos').doc();
+    const ok = await dbWrite(() => ref.set(stamp(out, true)), 'Encantamiento guardado');
     save.disabled = false;
     if (ok) { localPut('tx', ref.id, out); close(); }
   });
 }
+// a picture chosen and not yet uploaded, as something JSON can compare
+const fichImg = f => (f ? [f.name, f.size, f.lastModified] : null);
 
 /* ---------- bringing the archive's library sheet into the web */
 const tablaDe = (doc, re) => { const sh = doc.sheets.find(s => re.test(s.title || s.id || '')); return sh ? sh.blocks.find(b => b.t === 'table' && Array.isArray(b.cols)) || null : null; };

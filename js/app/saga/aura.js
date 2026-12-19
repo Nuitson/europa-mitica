@@ -7,6 +7,7 @@ import { ARTS, h } from '../base.js';
 import { S } from './state.js';
 import { falta, field, inp, openModal, pjsSorted, sel, toast } from './core.js';
 import { numv } from './rules.js';
+import { esAjena } from './alianzactx.js';
 
 const d10 = () => { const b = new Uint32Array(1); crypto.getRandomValues(b); return b[0] % 10; };
 /* a stress die: a 1 rolls again and doubles; a 0 is a botch when there are botch dice, and counts as 10 when there are none */
@@ -74,17 +75,22 @@ function visDelAnio(anio) {
 }
 
 function openCalculoAura(f, guarda, sagaAura) {
+  /* another covenant is apart from the saga's play: its characters' winters do not hold it back and there are no vis movements to
+     suggest from (taken as it opens, for the covenant it is opened for) */
+  const ajena = esAjena();
+  const faltanAqui = anio => (ajena ? [] : faltan(anio));
+  const visAqui = anio => (ajena ? { gasto: 0, extrae: 0 } : visDelAnio(anio));
   const H = f.aura.hist.slice().sort((x, y) => numv(x.a) - numv(y.a));
   const ult = H[H.length - 1] || null;
   const anio0 = ult ? numv(ult.a) + 1 : (parseInt(f.fundada, 10) || new Date().getFullYear());
   const etapa0 = /otoño|invierno/i.test(f.estacion) ? '3' : /verano/i.test(f.estacion) ? '2' : '1';
   const d = { a: anio0, base: ult && ult.base !== '' && ult.base != null ? ult.base : sagaAura(), act: ult ? (ult.act !== '' && ult.act != null ? ult.act : ult.base) : sagaAura(),
     inv: '', etapa: etapa0, pbien: 0, pmal: 0, gasto: 0, extrae: 0, lat: ult ? numv(ult.lat) : 0, dados: ult ? numv(ult.pifia) : 0 };
-  let vis = visDelAnio(d.a); d.gasto = vis.gasto; d.extrae = vis.extrae;
+  let vis = visAqui(d.a); d.gasto = vis.gasto; d.extrae = vis.extrae;
   const caja = h('div', { class: 'au-calc' });
   const aviso = h('div', { class: 'au-gate' });
   let rolls = null;   // {rows:[{dado, total, txt}], act, lat, pifia}
-  const anioIn = inp(d.a, v => { d.a = v; vis = visDelAnio(d.a); d.gasto = vis.gasto; d.extrae = vis.extrae; rolls = null; draw(); }, { type: 'number', inputmode: 'numeric' });
+  const anioIn = inp(d.a, v => { d.a = v; vis = visAqui(d.a); d.gasto = vis.gasto; d.extrae = vis.extrae; rolls = null; draw(); }, { type: 'number', inputmode: 'numeric' });
   const body = [
     h('p', { class: 'fh', text: 'Se hace una vez al año, cuando todos los personajes activos han pasado el invierno de ese año. Entre −3 y +3 el aura no cambia; fuera de ahí, la web tira en la tabla del libro («Reinos de Poder: Magia») y el máster puede repetir la tirada o corregir el resultado.' }),
     h('div', { class: 'fld-row tri' }, [field('Año', anioIn, null, 'req'),
@@ -119,7 +125,7 @@ function openCalculoAura(f, guarda, sagaAura) {
     draw();
   }
   function draw() {
-    const falta = faltan(d.a);
+    const falta = faltanAqui(d.a);
     aviso.replaceChildren();
     if (falta.length) aviso.appendChild(h('p', { class: 'cov-rev-bad', text: 'Todavía no han pasado el invierno de ' + d.a + ': ' + falta.map(p => p.nombre).join(', ') + '. El aura se calcula cuando todos lo han hecho.' }));
     save.disabled = !!falta.length || !rolls && Math.abs(modificador(d).mod) >= 4;
@@ -142,7 +148,7 @@ function openCalculoAura(f, guarda, sagaAura) {
   save.addEventListener('click', async () => {
     const anio = Math.round(numv(d.a));
     if (!anio) { falta(anioIn, 'Indica el año.'); return; }
-    if (faltan(anio).length) { toast('Faltan personajes por pasar el invierno de ' + anio + '.'); return; }
+    if (faltanAqui(anio).length) { toast('Faltan personajes por pasar el invierno de ' + anio + '.'); return; }
     if (f.aura.hist.some(x => numv(x.a) === anio) && !confirm('Ya hay una fila del año ' + anio + ' en la historia del aura. ¿Sustituirla?')) return;
     const m = modificador(d), estable = Math.abs(m.mod) <= 3;
     if (!estable && !rolls) { toast('Tira en la tabla antes de guardar.'); return; }
@@ -150,10 +156,12 @@ function openCalculoAura(f, guarda, sagaAura) {
       res: estable ? 'Estable' : rolls.res, pifia: estable ? Math.max(0, numv(d.dados) - 1) : numv(rolls.dados) };
     const lat = estable ? 0 : rolls.lat;
     if (lat) row.lat = lat;
-    f.aura.hist = f.aura.hist.filter(x => numv(x.a) !== anio).concat([row]);
+    // (on a copy: the page's sheet only gets the row once it is saved, so a failed save does not leave it in later saves)
+    const hist = f.aura.hist.filter(x => numv(x.a) !== anio).concat([row]);
     save.disabled = true;
-    const ok = await guarda(f, 'Aura de ' + anio + ' calculada');
-    if (ok) close(); else save.disabled = false;
+    const ok = await guarda(Object.assign({}, f, { aura: Object.assign({}, f.aura, { hist: hist }) }), 'Aura de ' + anio + ' calculada');
+    if (ok) { f.aura.hist = hist; close(); } else save.disabled = false;
+
   });
 }
 

@@ -4,6 +4,7 @@
    y las tablas llevan filas vacías de sobra. La pestaña no lleva scripts (la web no los permite en línea): el botón
    «Imprimir» lo conecta este módulo. */
 import { ARTS } from '../base.js';
+import { magnitudDe, permanentes } from './aegis.js';
 import { CAT_OF, S, SEASONS, tkey } from './state.js';
 import { toast } from './core.js';
 import { calendarioAlianza, curSeason, labDe, numv, sagaAura, sgn, sname, visAnual, visEstTxt } from './rules.js';
@@ -111,7 +112,7 @@ async function hojasFicha() {
     + kv('Narrador', '') + kv('Niveles de la Regio', f.aura.regio || '')
     + kv('Saga', sagaN()) + kv('Modificador de las Condiciones de Vida de los Magi', sg(vida.magi.mod))
     + kv('Tipo de Saga', '') + kv('Mundanos', 'compañeros ' + sg(vida.comp.mod) + ', grogs ' + sg(vida.grogs.mod))
-    + kv('Año de Fundación (año actual)', (f.fundada || '') + ' (' + sname(ca, ce) + ')') + kv('Aegis de la Alianza', f.aegis || '')
+    + kv('Año de Fundación (año actual)', (f.fundada || '') + ' (' + sname(ca, ce) + ')') + kv('Aegis de la Alianza', f.aegis || '') + kv('Hechizos permanentes', permanentes(f).map(x => x.n + ' (nivel ' + x.nivel + ', ' + magnitudDe(x.nivel) + ' ' + (magnitudDe(x.nivel) === 1 ? 'peón' : 'peones') + ' al año)').join('; '))
     + kv('Estación', f.estacion || '') + kv('Tribunal', tribName(sagaTrib()).replace(/^(el|los) /, '')) + '</div>'
     + h2('Reputaciones') + tabla([['Reputaciones'], ['Valor', 'n'], ['Notas']], f.reputaciones.map(r => (Array.isArray(r) ? [r[0], r[1], r.slice(2).join(' · ')] : [String(r), '', ''])), 4)
     + h2('Puntos de Construcción: ' + niv.tot + ' en total (nivel de poder ' + niv.n[0].toLowerCase() + ')')

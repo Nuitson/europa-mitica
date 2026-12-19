@@ -7,6 +7,7 @@ import { etqChips, vdEntry, vdLabel } from './creation/rules.js';
 import { hbGroup, hbSpells, hbSpellSig } from './saga/homebrew.js';
 import { openGuiaRapida, openGenerador } from './generador.js';
 import { ETQ, ETQ_TODAS, etiquetas } from './guias.js';
+import { autoGuardado } from './saga/autoguardado.js';
 
 /* ================================================================== DESCRIPCIONES AL PULSAR
    On a character, a spell or a Virtue/Flaw opens a card with its description: the catalogue's (summarised in Spanish
@@ -226,22 +227,41 @@ function spellInfo(pjId, i) {
   if (s.nota) body.push(h('p', { class: 'info-nota' }, [h('i', { text: 'Notas: ' }), String(s.nota)]));
   { const mc = calc(pj, entriesOf(pjId)), ml = domLvl(mc, s), mx = domXp(mc, s); body.push(h('p', { class: 'info-nota', text: 'Maestría ' + ml + (ml ? ' (se suma a la puntuación de lanzamiento y resta dados de pifia)' : ' (sin dominar todavía)') + '. ' + mx + ' px; el nivel ' + (ml + 1) + ' pide ' + 5 * (ml + 1) * (ml + 2) / 2 + '. Se sube en el reparto de una estación con la fila «Maestría: ' + (s.n || 'el hechizo') + '».' })); }
   const actions = [];
-  let close = null;
+  let close = null, caja = null;
+  /* the labels and the description are saved as they change (autoguardado.js): one saver for the window, with a part for each panel
+     opened; each part is compared with what it was when its panel opened (a part just opened changes nothing) */
+  const partes = {}, ini = {};
+  let autoEd = null;
+  const fotoEd = () => JSON.stringify(Object.keys(partes).sort().reduce((o, k) => { o[k] = partes[k](); return o; }, {}));
+  const guardaEd = async (antes, ahora) => {
+    const A = JSON.parse(antes), N = JSON.parse(ahora), patch = {};
+    const cambia = k => k in N && JSON.stringify(k in A ? A[k] : ini[k]) !== JSON.stringify(N[k]);
+    if (cambia('etq')) patch.etq = N.etq;
+    if (cambia('desc')) patch.desc = N.desc.trim() || null;
+    if (!Object.keys(patch).length) return true;
+    return !!(await saveSpellPatch(pjId, i, s, patch, null));
+  };
+  const parte = (k, lee) => {
+    partes[k] = lee; ini[k] = lee();
+    if (!autoEd && caja) autoEd = autoGuardado({ caja: caja, foto: fotoEd, guardar: guardaEd, rutas: ['personajes/' + pjId], recargar: () => { close(); spellInfo(pjId, i); }, cierra: () => close() });
+  };
   if (canWrite()) {
     const etqBtn = h('button', { type: 'button', class: 'btn ghost' }, 'Cambiar las etiquetas');
     etqBtn.addEventListener('click', () => {
       etqBtn.remove();
       const actual = new Set(etiquetas(Object.assign({}, cat || {}, s, { desc: String(s.desc || '') + ' ' + String((cat && cat.desc) || '') })));
       const marcas = ETQ_TODAS.map(x => { const c = h('input', { type: 'checkbox', checked: actual.has(x) }); return [x, c]; });
-      const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
       const auto = h('button', { type: 'button', class: 'btn ghost' }, 'Volver a las automáticas');
-      const guarda = async v => { save.disabled = auto.disabled = true; if (await saveSpellPatch(pjId, i, s, { etq: v }, 'Etiquetas guardadas')) { close(); spellInfo(pjId, i); } else save.disabled = auto.disabled = false; };
-      save.addEventListener('click', () => guarda(marcas.filter(([, c]) => c.checked).map(([x]) => x)));
-      auto.addEventListener('click', () => guarda(null));
+      // (the labels marked are saved as they change; this button, at once, and the window is drawn again with them)
+      auto.addEventListener('click', async () => {
+        auto.disabled = true;
+        if (autoEd) await autoEd.ya();
+        if (await saveSpellPatch(pjId, i, s, { etq: null }, 'Etiquetas guardadas')) { if (autoEd) autoEd.apaga(); close(); spellInfo(pjId, i); } else auto.disabled = false;
+      });
       const grupos = Object.keys(ETQ).map(g => h('div', { class: 'fld' }, [h('span', { class: 'fl', text: g }), h('div', { class: 'actions' }, ETQ[g].map(x => h('label', { class: 'fh' }, [marcas.find(m => m[0] === x)[1], ' ' + x])))]));
-      const box = h('div', { class: 'info-edit' }, [...grupos, h('div', { class: 'actions' }, [save, auto])]);
+      const box = h('div', { class: 'info-edit' }, [...grupos, h('div', { class: 'actions' }, [auto])]);
       const b = document.querySelector('.modal-card.info .modal-b');
-      if (b) b.appendChild(box);
+      if (b) { b.appendChild(box); parte('etq', () => marcas.filter(([, c]) => c.checked).map(([x]) => x)); }
     });
     actions.push(etqBtn);
     const edit = h('button', { type: 'button', class: 'btn' + (own || cat ? ' ghost' : '') }, own ? 'Cambiar la descripción' : cat ? 'Añadir una descripción propia' : 'Escribir la descripción');
@@ -249,16 +269,9 @@ function spellInfo(pjId, i) {
       edit.remove();
       const ta = h('textarea', { rows: '6', 'aria-label': 'Descripción del hechizo', placeholder: cat ? 'Si en vuestra saga funciona distinto, cuéntalo aquí. Se muestra encima de la del manual.' : 'Qué hace el hechizo, cómo se lanza, sus efectos…' });
       ta.value = own;
-      const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
-      save.addEventListener('click', async () => {
-        save.disabled = true;
-        const v = ta.value.trim();
-        if (await saveSpellPatch(pjId, i, s, v ? { desc: v } : { desc: null }, v ? 'Descripción guardada' : 'Descripción borrada')) { close(); spellInfo(pjId, i); }
-        else save.disabled = false;
-      });
-      const box = h('div', { class: 'info-edit' }, [field(own ? 'Tu descripción' : 'Descripción', ta), save]);
+      const box = h('div', { class: 'info-edit' }, [field(own ? 'Tu descripción' : 'Descripción', ta, 'Se guarda sola mientras escribes.')]);
       const b = document.querySelector('.modal-card.info .modal-b');
-      if (b) { b.appendChild(box); ta.focus(); }
+      if (b) { b.appendChild(box); ta.focus(); parte('desc', () => ta.value); }
     });
     actions.push(edit);
     if (!cat) {
@@ -278,7 +291,8 @@ function spellInfo(pjId, i) {
     }
   }
   if (t && f) actions.unshift(h('button', { type: 'button', class: 'btn ghost', onclick: () => { close(); openGuiaRapida({ tec: t, forma: f, que: dz.base != null ? 'Este hechizo parte de la base ' + dz.base + '.' : '' }); } }, 'Ver su guía'));
-  close = openModal(s.n || 'Hechizo', body, actions);
+  close = openModal(s.n || 'Hechizo', body, actions, () => (autoEd ? autoEd.alCerrar() : ''));
+  caja = [...document.querySelectorAll('.modal')].pop();
   const card = document.querySelector('.modal-card');
   if (card) card.classList.add('info');
 }

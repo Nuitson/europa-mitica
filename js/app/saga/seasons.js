@@ -6,6 +6,7 @@ import { efectosDe, estudioTxt } from './virtudesjuego.js';
 import { ESTUDIO_TXT, SIGNIFICATOS_TXT } from './bibliotecalibro.js';
 import { page } from '../views.js';
 import { ABIL_CATS, ABIL_STD, ACT_OCULTOS, ACT_TIPOS, S, SEASONS, tkey } from './state.js';
+import { retratoPj } from './imagenes.js';
 import { allSeen, confirmButton, datalist, dbWrite, falta, field, inp, localDel, localPut, monogram, openModal, pjLink, pjsSorted, repChips, sagaChanged, sagaCrumbs, seasonPicker, sel, stamp, statusNote, sumRep, toast } from './core.js';
 import { accesoBox, libroAliado, librosAliados } from './bibaliada.js';
 import { abCost, abLvl, artCost, artLvl, calc, canWrite, clone, curSeason, entriesOf, numv, sagaAura, skey, sname, snext, sprev, tiempoTxt, traitLevel, calendarioAlianza, guessCat, reservaVis } from './rules.js';
@@ -22,6 +23,7 @@ import { actividadPanel, extrasOps, recalcAlumnos } from './actividades.js';
 import { limiteActividad } from './combate.js';
 import { VIS_AVISO, VIS_NOM, VIS_REINOS } from './auras.js';
 import { PLATA_TXT, VIS_TXT } from './finanzaslibro.js';
+import { autoGuardado, restaura } from './autoguardado.js';
 
 /* the Source Qualities of practice (ArM5, pág. 245): [key, what, px, explanation] */
 const PRACTICA = [
@@ -97,7 +99,7 @@ function viewSeasons(slug) {
     pjs.forEach(p => {
       const ent = S.av[p._id + k];
       const row = h('div', { class: 'xp-row' + (ent ? '' : ' pending'), 'data-k': 'xp.' + p._id });
-      row.appendChild(monogram(p, 'mono'));
+      row.appendChild(retratoPj(p, 'mono'));
       const nc = cartasEn(p._id, a, e).length;
       const info = h('div', { class: 'xi' }, [h('div', { class: 'xn' }, [pjLink(p._id), h('span', { class: 'xt', text: [p.tipo, p.casa].filter(Boolean).join(' · ') }),
         h('span', { class: 'xst ' + (ent ? 'ok' : 'pend'), text: ent ? '✓ Hecha' : 'Pendiente' }),
@@ -167,20 +169,28 @@ function viewSeasons(slug) {
   page.appendChild(content);
   document.title = sname(a, e) + ' — Europa Mítica';
 }
-/* ops (optional): other documents written in the same request, all or none: [[path, data]] (data null deletes it) */
+/* ops (optional): other documents written in the same request, all or none: [[path, data]] (data null deletes it).
+   The state is one document that several pages write (the season, the aura, the covenant's sheet…): it is saved only if nobody saved it
+   after this page read it; if someone did, it is read again and the patch goes over theirs. patch can be a function, asked again then
+   (the covenant's sheet merges itself part by part: alianza.js) */
 async function writeEstado(patch, msg, ops) {
   // the saga's state has not arrived yet: writing now would rebuild it from defaults and lose the scene aura
   if (!S.seen.estado) { toast('Espera a que lleguen los datos de la saga y vuelve a intentarlo.'); return false; }
   if (S.owner !== true) { toast('Solo el máster puede cambiar la estación y el aura de la saga.'); return false; }
-  const doc = Object.assign({ aura: sagaAura() }, S.estado || {}, patch);
-  if (!doc.anio || !doc.est) { const [ca, ce] = curSeason(); doc.anio = doc.anio || ca; doc.est = doc.est || ce; }
-  const ok = await dbWrite(() => {
-    if (!ops || !ops.length) return S.db.doc('saga/estado').set(stamp(doc));
-    const b = S.db.batch();
-    ops.forEach(([p, d]) => { if (d) b.set(p, stamp(d)); else b.delete(p); });
-    b.set('saga/estado', stamp(doc));
-    return b.commit();
-  }, msg);
+  let doc, ok;
+  for (let i = 0; ; i++) {
+    doc = Object.assign({ aura: sagaAura() }, S.estado || {}, typeof patch === 'function' ? patch() : patch);
+    if (!doc.anio || !doc.est) { const [ca, ce] = curSeason(); doc.anio = doc.anio || ca; doc.est = doc.est || ce; }
+    ok = await dbWrite(() => {
+      if (!ops || !ops.length) return S.db.doc('saga/estado').set(stamp(doc), { si: true });
+      const b = S.db.batch();
+      ops.forEach(([p, d]) => { if (d) b.set(p, stamp(d)); else b.delete(p); });
+      b.set('saga/estado', stamp(doc), { si: true });
+      return b.commit();
+    }, msg, { conflicto: i < 3 });
+    if (ok !== 'conflicto') break;
+    try { await S.db._poll(true); } catch (e) { /* tried again with what there is */ }
+  }
   if (ok) {
     S.estado = doc;
     (ops || []).forEach(([p, d]) => { const [col, id] = p.split('/'), key = col === 'secretos' ? 'sec' : null; if (key) { S[key] = Object.assign({}, S[key]); if (d) S[key][id] = d; else delete S[key][id]; } });
@@ -190,20 +200,19 @@ async function writeEstado(patch, msg, ops) {
 }
 async function setCurrent(a, e) { if (await writeEstado({ anio: a, est: e }, 'Estación actual: ' + sname(a, e))) location.hash = '#estaciones'; }
 async function advanceSeason(a, e) { const [na, ne] = snext(a, e); if (await writeEstado({ anio: na, est: ne }, 'La saga pasa a ' + sname(na, ne))) location.hash = '#estaciones'; }
-function editAura() {
+// saved as it changes (autoguardado.js); como: where it was, when drawn again after «Deshacer»
+function editAura(como) {
   const d = { aura: sagaAura() };
-  const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
   const auIn = inp(d.aura, v => { d.aura = v; }, { type: 'number', step: '1', inputmode: 'numeric' });
+  let auto = null;
   const close = openModal('Aura de la alianza', [field('Nivel del aura', auIn, 'Se usa por defecto en los totales de lanzamiento y laboratorio de las fichas.', 'req')],
-    [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
-  save.addEventListener('click', async () => {
-    const n = toNum(d.aura);
-    if (!isFinite(n)) { falta(auIn, 'Indica el nivel del aura.'); return; }
-    save.disabled = true;
-    const ok = await writeEstado({ aura: n }, 'Aura: ' + n);
-    save.disabled = false;
-    if (ok) close();
-  });
+    [h('button', { type: 'button', class: 'btn ghost', onclick: () => close.ask() }, 'Cerrar')], () => (auto ? auto.alCerrar() : ''));
+  const caja = [...document.querySelectorAll('.modal')].pop();
+  auto = autoGuardado({ caja: caja, foto: () => JSON.stringify(String(d.aura == null ? '' : d.aura)),
+    valida: () => (isFinite(toNum(d.aura)) ? null : [auIn, 'Indica el nivel del aura.']),
+    guardar: async () => !!(await writeEstado({ aura: toNum(d.aura) }, null)),
+    rutas: ['saga/estado'], recargar: c => { close(); editAura(c); }, cierra: () => close() });
+  restaura(caja, como);
 }
 function visNet(v) { return ARTS.reduce((s, a) => s + numv(v.v && v.v[a]), 0); }
 function visChips(v) {
@@ -807,17 +816,39 @@ function openVisEditor(id, anio, est) {
     field('Origen de la vis', sel(VIS_REINOS, d.reino || '', v => { d.reino = v; aviso.textContent = VIS_AVISO[v] || ''; }), 'Si no viene de un aura mágica puede estar manchada. Marca igual el origen en lo que gastes, para que la reserva contaminada cuadre.'), aviso,
     h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Peones por Arte (en negativo si salen)' }), grid, net])];
   const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
-  const actions = [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')];
-  if (ex) actions.push(confirmButton('Borrar', 'Pulsa otra vez para borrar', async () => { if (await dbWrite(() => S.db.doc('vis/' + id).delete(), 'Movimiento borrado')) { localDel('vis', id); close(); } }));
-  const close = openModal(ex ? 'Movimiento de vis' : 'Nuevo movimiento de vis', body, actions);
-  save.addEventListener('click', async () => {
-    const v = {};
-    ARTS.forEach(a => { const n = numv(d.v[a]); if (n) v[a] = n; });
-    if (!Object.keys(v).length) { falta(grid, 'Indica los peones de al menos un Arte.'); return; }
-    const out = stamp({ anio: Number(d.anio), est: Number(d.est), tipo: String(d.tipo || '').trim() || 'Movimiento', nota: String(d.nota || '').trim(), v: v }, !ex);
+  // an existing movement is saved as it changes (autoguardado.js); a new one, with «Guardar»
+  const actions = ex ? [h('button', { type: 'button', class: 'btn ghost', onclick: () => close.ask() }, 'Cerrar')] : [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')];
+  // (deleted once any save under way has finished, so it cannot bring it back; if it fails, the window opens again, saving as before)
+  if (ex) actions.push(confirmButton('Borrar', 'Pulsa otra vez para borrar', async () => { if (auto) await auto.apaga(); if (await dbWrite(() => S.db.doc('vis/' + id).delete(), 'Movimiento borrado')) { localDel('vis', id); close(); } else { close(); if (S.vis[id]) openVisEditor(id); } }));
+  let auto = null;
+  const close = openModal(ex ? 'Movimiento de vis' : 'Nuevo movimiento de vis', body, actions, () => (auto ? auto.alCerrar() : ''));
+  const arts = () => { const v = {}; ARTS.forEach(a => { const n = numv(d.v[a]); if (n) v[a] = n; }); return v; };
+  const valida = () => (Object.keys(arts()).length ? null : [grid, 'Indica los peones de al menos un Arte.']);
+  const sale = () => {
+    const out = stamp({ anio: Number(d.anio), est: Number(d.est), tipo: String(d.tipo || '').trim() || 'Movimiento', nota: String(d.nota || '').trim(), v: arts() }, !ex);
     if (VIS_NOM[d.reino]) out.reino = d.reino;
     if (ex && ex.creado) out.creado = ex.creado;
-    const ref = ex ? S.db.doc('vis/' + id) : S.db.collection('vis').doc();
+    return out;
+  };
+  if (ex) {
+    const caja = [...document.querySelectorAll('.modal')].pop();
+    auto = autoGuardado({ caja: caja, foto: () => JSON.stringify({ anio: d.anio, est: d.est, tipo: d.tipo, nota: d.nota, reino: d.reino || '', v: d.v }), valida: valida,
+      // (over the movement as it is now: what this window does not show, as the mark of the season's pass that made it, stays)
+      guardar: async () => {
+        if (!S.vis[id]) { auto.apaga(); close(); toast('Otra persona lo ha borrado.'); return false; }
+        const out = Object.assign({}, S.vis[id], sale());
+        if (!VIS_NOM[d.reino]) delete out.reino;
+        if (!(await dbWrite(() => S.db.doc('vis/' + id).set(out), null))) return false;
+        localPut('vis', id, out); return true;
+      },
+      rutas: ['vis/' + id], recargar: c => { close(); if (S.vis[id]) { openVisEditor(id); restaura([...document.querySelectorAll('.modal')].pop(), c); } }, cierra: () => close() });
+    return;
+  }
+  save.addEventListener('click', async () => {
+    const err = valida();
+    if (err) { falta(err[0], err[1]); return; }
+    const out = sale();
+    const ref = S.db.collection('vis').doc();
     save.disabled = true;
     const ok = await dbWrite(() => ref.set(out), 'Movimiento de vis guardado');
     save.disabled = false;
@@ -887,25 +918,52 @@ function openTesEditor(id, anio, est, pre) {
   } else body.push(field('Libras de plata', lbIn = inp(d.libras, v => { d.libras = v; }, { type: 'number', step: '0.01', inputmode: 'decimal' }), 'En negativo si es un gasto.', 'req'));
   body.push(h('label', { class: 'chk', title: PLATA_TXT }, [h('input', { type: 'checkbox', checked: d.plata ? true : null, onchange: ev => { d.plata = ev.target.checked; } }), h('span', { text: 'Es plata creada con magia (los Tribunales la limitan a 2 libras por magus al año)' })]));
   const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
-  const actions = [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')];
-  if (ex) actions.push(confirmButton('Borrar', 'Pulsa otra vez para borrar', async () => { if (await dbWrite(() => S.db.doc('tesoreria/' + id).delete(), 'Movimiento borrado')) { localDel('tes', id); close(); } }));
-  const close = openModal(ex ? 'Movimiento de tesorería' : 'Nuevo movimiento de tesorería', body, actions);
-  save.addEventListener('click', async () => {
-    const lb = compleja ? (d._signo === '+' ? 1 : -1) * Math.round((numv(d._l) + numv(d._s) / 20 + numv(d._d) / 240) * 1e6) / 1e6 : toNum(d.libras);
-    if (!isFinite(lb) || !lb) { falta(lbIn, 'Indica ' + (compleja ? 'cuánto es' : 'las libras') + ' del movimiento.'); return; }
+  // an existing movement is saved as it changes (autoguardado.js); a new one, with «Guardar»
+  const actions = ex ? [h('button', { type: 'button', class: 'btn ghost', onclick: () => close.ask() }, 'Cerrar')] : [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')];
+  if (ex) actions.push(confirmButton('Borrar', 'Pulsa otra vez para borrar', async () => { if (auto) await auto.apaga(); if (await dbWrite(() => S.db.doc('tesoreria/' + id).delete(), 'Movimiento borrado')) { localDel('tes', id); close(); } else { close(); if (S.tes[id]) openTesEditor(id); } }));
+  let auto = null;
+  const close = openModal(ex ? 'Movimiento de tesorería' : 'Nuevo movimiento de tesorería', body, actions, () => (auto ? auto.alCerrar() : ''));
+  const libras = () => (compleja ? (d._signo === '+' ? 1 : -1) * Math.round((numv(d._l) + numv(d._s) / 20 + numv(d._d) / 240) * 1e6) / 1e6 : toNum(d.libras));
+  const valida = () => { const lb = libras(); return isFinite(lb) && lb ? null : [lbIn, 'Indica ' + (compleja ? 'cuánto es' : 'las libras') + ' del movimiento.']; };
+  const sale = () => {
+    const lb = libras();
     const out = stamp({ anio: Number(d.anio), est: Number(d.est), concepto: String(d.concepto || '').trim() || 'Movimiento', libras: lb }, !ex);
     const cat = String(compleja ? d.cat || '' : (ex && ex.cat) || '').trim();
     if (cat) out.cat = cat;
     if (d.plata && lb > 0) out.plata = true;
     if (ex && ex.creado) out.creado = ex.creado;
-    const ref = ex ? S.db.doc('tesoreria/' + id) : S.db.collection('tesoreria').doc();
+    return out;
+  };
+  const avisaPlata = out => { if (out.plata) { const pc = plataCreada(out.anio); if (pc.plata > pc.tope) toast('Cuidado: en ' + out.anio + ' la alianza ha creado ' + pc.plata + ' libras de plata con magia, y los Tribunales permiten ' + pc.tope + ' (2 por magus). Los Quaesitores no andarán muy lejos.'); } };
+  if (ex) {
+    const caja = [...document.querySelectorAll('.modal')].pop();
+    const foto = () => JSON.stringify({ anio: d.anio, est: d.est, concepto: d.concepto, libras: d.libras, signo: d._signo, l: d._l, s: d._s, d: d._d, cat: d.cat || '', plata: !!d.plata });
+    auto = autoGuardado({ caja: caja, foto: foto, valida: valida,
+      guardar: async (antes, ahora) => {
+        if (!S.tes[id]) { auto.apaga(); close(); toast('Otra persona lo ha borrado.'); return false; }
+        // (over the movement as it is now: what this window does not show, as the mark of the season's pass that made it, stays)
+        const out = Object.assign({}, S.tes[id], sale());
+        if (!out.cat || !sale().cat) delete out.cat;
+        if (!sale().plata) delete out.plata;
+        if (!(await dbWrite(() => S.db.doc('tesoreria/' + id).set(out), null))) return false;
+        localPut('tes', id, out);
+        // (the warning about magical silver, only when the silver or its year changed)
+        const A = JSON.parse(antes), N = JSON.parse(ahora);
+        if (['anio', 'libras', 'signo', 'l', 's', 'd', 'plata'].some(k => A[k] !== N[k])) avisaPlata(out);
+        return true;
+      },
+      rutas: ['tesoreria/' + id], recargar: c => { close(); if (S.tes[id]) { openTesEditor(id); restaura([...document.querySelectorAll('.modal')].pop(), c); } }, cierra: () => close() });
+    return;
+  }
+  save.addEventListener('click', async () => {
+    const err = valida();
+    if (err) { falta(err[0], err[1]); return; }
+    const out = sale();
+    const ref = S.db.collection('tesoreria').doc();
     save.disabled = true;
     const ok = await dbWrite(() => ref.set(out), 'Movimiento de tesorería guardado');
     save.disabled = false;
-    if (ok) {
-      localPut('tes', ref.id, out); close();
-      if (out.plata) { const pc = plataCreada(out.anio); if (pc.plata > pc.tope) toast('Cuidado: en ' + out.anio + ' la alianza ha creado ' + pc.plata + ' libras de plata con magia, y los Tribunales permiten ' + pc.tope + ' (2 por magus). Los Quaesitores no andarán muy lejos.'); }
-    }
+    if (ok) { localPut('tes', ref.id, out); close(); avisaPlata(out); }
   });
 }
 

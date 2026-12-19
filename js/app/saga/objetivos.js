@@ -23,6 +23,7 @@ import { hechCat } from '../info.js';
 import { openGenerador } from '../generador.js';
 import { limiteActividad } from './combate.js';
 import { vdSobHab } from '../creation/rules.js';
+import { autoGuardado, restaura } from './autoguardado.js';
 
 const TIPOS = [
   ['arte', 'Subir un Arte'], ['hab', 'Subir una Habilidad'], ['hechizo', 'Aprender o inventar un hechizo'], ['objeto', 'Crear un objeto encantado'],
@@ -271,19 +272,50 @@ function openObjetivo(pjId, id) {
   }
   draw();
   const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
-  const actions = [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')];
-  if (ex) actions.push(confirmButton('Borrar', 'Pulsa otra vez para borrar', async () => { if (await guarda(pjId, lista.filter(x => x.id !== id), 'Objetivo borrado')) close(); }));
-  const close = openModal(ex ? 'Objetivo' : 'Nuevo objetivo', [field('Tipo', sel(TIPOS, d.tipo, v => { d.tipo = v; draw(); })), box], actions);
-  save.addEventListener('click', async () => {
-    if ((d.tipo === 'arte' && !d.arte) || (d.tipo === 'hab' && !String(d.nombre).trim())) { falta(box.querySelector('input, select'), 'Indica qué quiere subir.'); return; }
-    if (d.tipo === 'hechizo' && !String(d.nombre || '').trim() && !d.hechizo) { falta(box.querySelector('input'), 'Escribe o elige el hechizo.'); return; }
+  // an existing objective is saved as it changes (autoguardado.js); a new one, with «Guardar»
+  const actions = ex ? [h('button', { type: 'button', class: 'btn ghost', onclick: () => close.ask() }, 'Cerrar')] : [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')];
+  if (ex) actions.push(confirmButton('Borrar', 'Pulsa otra vez para borrar', async () => {
+    if (auto) await auto.apaga();   // (what was pending is not saved over the removal)
+    if (!S.pj[pjId]) { close(); return; }
+    if (await guarda(pjId, objetivosDe(S.pj[pjId]).filter(x => x.id !== id), 'Objetivo borrado')) close();
+    else { close(); openObjetivo(pjId, id); }   // (it could not: open again, saving as it changes)
+  }));
+  let auto = null;
+  const close = openModal(ex ? 'Objetivo' : 'Nuevo objetivo', [field('Tipo', sel(TIPOS, d.tipo, v => { d.tipo = v; draw(); })), box], actions, () => (auto ? auto.alCerrar() : ''));
+  const valida = () => {
+    if ((d.tipo === 'arte' && !d.arte) || (d.tipo === 'hab' && !String(d.nombre).trim())) return [box.querySelector('input, select'), 'Indica qué quiere subir.'];
+    if (d.tipo === 'hechizo' && !String(d.nombre || '').trim() && !d.hechizo) return [box.querySelector('input'), 'Escribe o elige el hechizo.'];
+    return null;
+  };
+  const objetivo = () => {
     const o = { id: d.id, tipo: d.tipo, nombre: String(d.nombre || '').trim(), arte: d.arte || '', meta: numv(d.meta) || 0, nivel: numv(d.nivel) || 0, via: d.via || '', nota: String(d.nota || '').trim(), hecho: !!d.hecho, dif: numv(d.dif) || 0, avance: numv(d.avance) || 0, hist: d.hist || [] };
     // a spell keeps the design chosen or created here (and the library text, if it was chosen from one)
     if (d.tipo === 'hechizo') { if (d.hechizo) o.hechizo = Object.assign({}, d.hechizo, { n: o.nombre || d.hechizo.n }); if (d.texto) o.texto = d.texto; }
     // a project keeps its design while it stays of the same kind
     if (ex && ex.proyecto && ex.tipo === d.tipo) { o.proyecto = true; if (ex.objeto) o.objeto = ex.objeto; if (d.tipo !== 'hechizo' && ex.hechizo) o.hechizo = ex.hechizo; }
+    return o;
+  };
+  if (ex) {
+    // the same write as «Guardar», over the list as it is saved now (the same objective, by its id)
+    auto = autoGuardado({ caja: [...document.querySelectorAll('.modal')].pop(), foto: () => JSON.stringify(d), valida: valida,
+      guardar: async () => {
+        const L = S.pj[pjId] ? objetivosDe(S.pj[pjId]) : [], act = L.find(x => x.id === id);
+        if (!act) { auto.apaga(); toast(S.pj[pjId] ? 'Otra persona lo ha quitado.' : 'Otra persona lo ha borrado.'); close(); return false; }
+        // (its progress is the seasons', not the form's: as it is saved now, in case another device moved it meanwhile)
+        const o = Object.assign(objetivo(), { avance: numv(act.avance) || 0, hist: act.hist || [], hecho: !!act.hecho });
+        return !!(await guarda(pjId, L.map(x => (x.id === id ? o : x)), null));
+      },
+      rutas: ['personajes/' + pjId],
+      recargar: c => { close(); if (objetivosDe(S.pj[pjId]).some(x => x.id === id)) { openObjetivo(pjId, id); restaura([...document.querySelectorAll('.modal')].pop(), c); } },
+      cierra: () => close() });
+    return;
+  }
+  save.addEventListener('click', async () => {
+    const err = valida();
+    if (err) { falta(err[0], err[1]); return; }
+    const o = objetivo();
     save.disabled = true;
-    const ok = await guarda(pjId, ex ? lista.map(x => (x.id === id ? o : x)) : lista.concat([o]), 'Objetivo guardado');
+    const ok = await guarda(pjId, lista.concat([o]), 'Objetivo guardado');
     save.disabled = false;
     if (ok) close();
   });

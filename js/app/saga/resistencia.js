@@ -8,7 +8,8 @@ import { AURA_TIPOS, artLvl, auraNow, auraTxt, calc, canWrite, entriesOf, habLev
 import { h, fmt } from '../base.js';
 import { S } from './state.js';
 import { efectosDe } from './virtudesjuego.js';
-import { dbWrite, field, inp, localPut, openModal, sel, stamp, toast } from './core.js';
+import { dbWrite, field, inp, localPut, openModal, sel, stamp } from './core.js';
+import { autoGuardado, restaura } from './autoguardado.js';
 import { AFINES, CONEXION, bonoForma, bonoPenetracion, multiplicador } from './magiaregla.js';
 
 const REINO_NOM = { magica: 'mágico', divina: 'divino', feerica: 'feérico', infernal: 'infernal' };
@@ -82,7 +83,7 @@ function filasFicha(pj, c) {
   return rows;
 }
 
-function openResistencia(pjId) {
+function openResistencia(pjId, re) {
   const pj = S.pj[pjId];
   if (!pj) return;
   const can = canWrite(), c = calc(pj, entriesOf(pjId));
@@ -153,19 +154,22 @@ function openResistencia(pjId) {
   }
   body.push(h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Calculadora de Penetración' }), h('div', { class: 'fld-row' }, [modo, la, lb, h('label', { class: 'fh' }, ['contra Resistencia ', r])]), multBox, res]));
   pinta();
-  const actions = [];
-  if (can) {
-    const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
-    save.addEventListener('click', async () => {
-      save.disabled = true;
-      const patch = { fe: d.fe || 0, reliquia: d.reliquia || 0, poder: numv(d.poder.puntos) > 0 ? { reino: d.poder.reino || 'magica', puntos: numv(d.poder.puntos) } : null, penBono: d.penBono || 0, pliegue: d.pliegue.k && d.pliegue.k !== 'normal' ? { k: d.pliegue.k, forma: d.pliegue.k === 'condensa' ? d.pliegue.forma || 'Animal' : '' } : null };
-      const ok = await dbWrite(() => S.db.doc('personajes/' + pjId).update(stamp(patch)), 'Resistencia guardada');
-      if (ok) { localPut('pj', pjId, Object.assign({}, S.pj[pjId], patch)); close(); } else { save.disabled = false; toast('No se pudo guardar.'); }
-    });
-    actions.push(save);
-  }
-  actions.push(h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, can ? 'Cancelar' : 'Cerrar'));
-  const close = openModal('Resistencia y Penetración · ' + pj.nombre, body, actions);
+  // what is kept in the sheet: saved as it changes (autoguardado.js); the aura, the people protected and the calculator are only tried here
+  const patchDe = () => ({ fe: d.fe || 0, reliquia: d.reliquia || 0, poder: numv(d.poder.puntos) > 0 ? { reino: d.poder.reino || 'magica', puntos: numv(d.poder.puntos) } : null, penBono: d.penBono || 0, pliegue: d.pliegue.k && d.pliegue.k !== 'normal' ? { k: d.pliegue.k, forma: d.pliegue.k === 'condensa' ? d.pliegue.forma || 'Animal' : '' } : null });
+  let auto = null;
+  if (re && re.antes) re.antes();   // (drawn again from what is saved: the old window goes away just now)
+  const close = openModal('Resistencia y Penetración · ' + pj.nombre, body, [h('button', { type: 'button', class: 'btn ghost', onclick: () => close.ask() }, 'Cerrar')], () => (auto ? auto.alCerrar() : ''));
+  if (!can) return;
+  const caja = [...document.querySelectorAll('.modal')].pop();
+  if (re && re.como) restaura(caja, re.como);
+  auto = autoGuardado({ caja: caja, foto: () => JSON.stringify(patchDe()), rutas: ['personajes/' + pjId], cierra: () => close(),
+    guardar: async () => {
+      const patch = patchDe();
+      if (!(await dbWrite(() => S.db.doc('personajes/' + pjId).update(stamp(patch)), null))) return false;
+      localPut('pj', pjId, Object.assign({}, S.pj[pjId], patch));
+      return true;
+    },
+    recargar: como => { if (S.pj[pjId]) openResistencia(pjId, { como: como, antes: () => close() }); else close(); } });
 }
 
 export { PLIEGUES, filasFicha, openResistencia, parmaDe, penBase, resistencias };
