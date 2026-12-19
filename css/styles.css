@@ -1783,6 +1783,19 @@ body.pres-on { overflow: hidden; }
 .pr-it { margin: 0; min-width: 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.4vmin; }
 .solo-nom .pr-it { display: block; max-width: 100%; }
 .pr-img { flex: none; width: 100%; display: flex; justify-content: center; }
+.pr-img-in { position: relative; display: block; max-width: 100%; cursor: pointer; }
+.pr-img-in[data-notas]:not([data-notas=""])::after { content: "✎ " attr(data-notas); position: absolute; top: 8px; right: 8px; padding: 2px 8px; border-radius: 999px; font: 600 13px/1.4 var(--f-ui); color: #1a140e; background: rgb(214 178 94 / .9); pointer-events: none; }
+.pr-notas { position: absolute; z-index: 3; display: grid; gap: 8px; max-height: calc(100% - 24px); overflow: auto; padding: 12px 14px; border: 1px solid rgb(214 178 94 / .45); border-radius: 8px; background: rgb(19 15 11 / .96); box-shadow: 0 18px 50px rgb(0 0 0 / .6); color: #efe3c8; font: 15px/1.45 var(--f-ui); cursor: auto; }
+.pres.quieto .pr-notas, .pres.quieto .pr-notas * { cursor: auto; }
+.pr-notas-cab { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pr-notas-x { border: 0; background: none; color: inherit; font-size: 22px; line-height: 1; cursor: pointer; padding: 0 4px; }
+.pr-notas .pn-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.pr-notas .pn-it { padding: 6px 8px; border-radius: 5px; background: rgb(255 255 255 / .05); }
+.pr-notas .pn-it p { margin: 0 0 2px; white-space: pre-wrap; }
+.pr-notas .pn-it small, .pr-notas-pie small, .pn-vacia { color: rgb(239 227 200 / .6); }
+.pr-notas .pn-it .lnk { margin-left: 8px; color: #d6b25e; }
+.pr-notas textarea { width: 100%; box-sizing: border-box; resize: vertical; padding: 6px 8px; border: 1px solid rgb(214 178 94 / .35); border-radius: 5px; background: rgb(0 0 0 / .35); color: inherit; font: inherit; }
+.pr-notas-pie { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .pr-img img { display: block; max-width: 100%; max-height: var(--alto, 60vh); object-fit: contain; border-radius: 3px; box-shadow: 0 0 0 1px rgb(214 178 94 / .28), 0 24px 70px rgb(0 0 0 / .65); }
 .pr-nom { display: grid; justify-items: center; gap: .3em; max-width: 100%; text-align: center; font-size: var(--fs, 32px); }
 .pr-it.solo .pr-nom { font-size: calc(var(--fs, 32px) * 1.3); }

@@ -9,14 +9,20 @@
    - Lo nuevo entra con un fundido; los nombres, despacio, saliendo de un desenfoque y abriéndose desde el centro, con dos
      rayas que crecen a los lados.
    - Se pone al día al momento cuando el máster cambia algo en otra ventana de este navegador, y cada pocos segundos si
-     está en otro ordenador. Mientras está abierta, la pantalla no se apaga (si el navegador lo permite). */
+     está en otro ordenador. Mientras está abierta, la pantalla no se apaga (si el navegador lo permite).
+   - Con un clic en una imagen se despliega a su lado el panel de notas: las que hay sobre ella y una casilla para añadir
+     otra. Son notas de los jugadores (pnotas/{id}, como las de la ventana flotante, saga/partidas.js): las ven todos los de la
+     saga y el máster dentro de su partida; una parte de una partida usa su par y ref, y una imagen suelta de la galería, la
+     partida en curso y «gal-{id}». Cada nota solo la borra quien la escribió (o un máster). */
 import { h } from '../base.js';
 import { S } from './state.js';
-import { retratoPos } from './core.js';
+import { dbWrite, localDel, localPut, retratoPos, stamp } from './core.js';
+import { newId } from './rules.js';
+import { notasDe } from './partidas.js';
 import { fotosDe, galeria, jugadoresPres } from './galeria.js';
 
 const RAPIDO = 4000;   // how often it reads the saga while open (the changes from this browser arrive at once)
-const P = { root: null, esc: null, lado: null, barra: null, full: null, aviso: null, celdas: new Map(), lados: new Map(), firmaLado: '', reloj: null, quieto: null, lock: null, ro: null };
+const P = { root: null, esc: null, lado: null, barra: null, full: null, aviso: null, celdas: new Map(), lados: new Map(), firmaLado: '', reloj: null, quieto: null, lock: null, ro: null, notas: null };
 const fuera = () => location.hash !== '#presentacion';
 const sagaN = () => (window.EM_WEB && window.EM_WEB.saga && window.EM_WEB.saga.nombre) || 'Europa Mítica';
 const inicial = n => String(n || '?').trim().slice(0, 1).toUpperCase();
@@ -42,11 +48,13 @@ function pinta() {
     P.esc.replaceChildren(); P.celdas.clear();
     P.lado.replaceChildren(); P.lados.clear(); P.firmaLado = '';
     P.root.classList.add('sin-lado');
+    cierraNotas();
     return;
   }
   const g = galeria();
   pintaLado(g.pres);
   pintaEscena(g);
+  if (P.notas) P.notas.pinta();
 }
 
 // the players' characters, on the right
@@ -73,18 +81,20 @@ function pintaLado(p) {
 // what the master puts on the screen: one figure each, with its picture and its name as its buttons say
 function pintaEscena(g) {
   const L = g.items.filter(x => x.pi || x.pn)
-    .map(x => ({ id: x.id, n: x.n || '', sub: x.sub || '', src: x.pi ? fotosDe(x)[0] || null : null, nom: !!x.pn }))
+    .map(x => ({ id: x.id, n: x.n || '', sub: x.sub || '', src: x.pi ? fotosDe(x)[0] || null : null, nom: !!x.pn, par: x.par || '', ref: x.ref || '' }))
     .filter(x => x.nom || x.src);
   P.esc.classList.toggle('solo-nom', L.length > 0 && L.every(x => !x.src));
   const nuevos = new Map();
   const els = L.map(x => {
     let c = P.celdas.get(x.id);
     if (!c) c = { el: h('figure', { class: 'pr-it' }), src: null, img: null, nom: null, txt: null };
+    c.x = x;
     c.el.classList.toggle('solo', !x.src);   // a name without its picture, among pictures
     // the picture
     if (x.src !== c.src) {
       if (c.img) c.img.remove();
-      c.img = x.src ? h('div', { class: 'pr-img entra' }, h('img', { src: x.src, alt: x.n })) : null;
+      c.img = x.src ? h('div', { class: 'pr-img entra' }, h('span', { class: 'pr-img-in' }, h('img', { src: x.src, alt: x.n, title: 'Clic: notas sobre ' + (x.n || 'esta imagen') }))) : null;
+      if (c.img) c.img.firstChild.addEventListener('click', ev => { ev.stopPropagation(); abreNotas(c.x, c.img.firstChild); });
       if (c.img) { c.el.prepend(c.img); yaEntro(c.img); }
       c.src = x.src;
     }
@@ -101,6 +111,9 @@ function pintaEscena(g) {
   });
   P.celdas = nuevos;
   coloca(P.esc, els);
+  // a note's picture that leaves the screen takes its panel with it
+  if (P.notas && ![...nuevos.values()].some(c => c.x.id === P.notas.id && c.src)) cierraNotas();
+  P.esc.querySelectorAll('.pr-img').forEach(el => { const c = [...nuevos.values()].find(y => y.img === el); el.firstChild.dataset.notas = c ? String(notasDe(...refDe(c.x)).length || '') : ''; });
   // nothing to show: the saga's name, very faint
   if (!els.length) P.esc.replaceChildren(h('p', { class: 'pr-vacio', text: sagaN() }));
   encaja();
@@ -150,6 +163,49 @@ function encaja() {
   });
 }
 
+/* ---------- the notes on a picture: a panel unfolds beside it */
+const refDe = x => x.par && x.ref ? [x.par, x.ref] : [(S.estado && S.estado.enCurso && S.estado.enCurso.par) || '', 'gal-' + x.id];
+const fecha = t => { try { return new Date(t).toLocaleString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } };
+function abreNotas(x, ancla) {
+  if (P.notas && P.notas.id === x.id) { cierraNotas(); return; }
+  cierraNotas();
+  const [par, ref] = refDe(x), n = x.n || 'esta imagen';
+  const list = h('ul', { class: 'pn-list' });
+  const ta = h('textarea', { rows: 3, maxlength: '1500', 'aria-label': 'Tu nota sobre ' + n, placeholder: 'Lo que sabéis, sospecháis o queréis recordar de ' + n + '…' });
+  const go = h('button', { type: 'button', class: 'seg' }, 'Guardar la nota');
+  const box = h('div', { class: 'pr-notas', role: 'dialog', 'aria-label': 'Notas sobre ' + n }, [
+    h('div', { class: 'pr-notas-cab' }, [h('b', { text: 'Notas · ' + n }), h('button', { type: 'button', class: 'pr-notas-x', 'aria-label': 'Cerrar las notas', onclick: () => cierraNotas() }, '×')]),
+    list, ta, h('div', { class: 'pr-notas-pie' }, [h('small', { text: 'Las ven todos los de la saga.' }), go])]);
+  const pinta = () => {
+    const L = notasDe(par, ref);
+    list.replaceChildren(...(L.length ? L.map(y => h('li', { class: 'pn-it' }, [h('p', { text: y.texto }), h('small', null, [(y.nombre || 'Alguien') + (y.creado ? ' · ' + fecha(y.creado) : ''),
+      y.autor === S.uid || S.owner === true ? h('button', { type: 'button', class: 'lnk', onclick: async ev => { ev.currentTarget.disabled = true; if (await dbWrite(() => S.db.doc('pnotas/' + y._id).delete(), 'Nota borrada')) { localDel('pno', y._id); pinta(); } } }, 'Borrar') : null])]))
+      : [h('li', { class: 'pn-vacia', text: 'Todavía no hay notas sobre ' + n + '.' })]));
+  };
+  go.addEventListener('click', async () => {
+    const t = ta.value.trim();
+    if (!t) { ta.focus(); return; }
+    const W = window.EM_WEB || {}, id = newId('nota');
+    const datos = stamp({ par: par, ref: ref, n: x.n || 'Imagen', texto: t, autor: S.uid, nombre: (W.user && (W.user.nombre || W.user.usuario)) || '' }, true);
+    go.disabled = true;
+    if (await dbWrite(() => S.db.doc('pnotas/' + id).set(datos), 'Nota guardada')) { localPut('pno', id, datos); ta.value = ''; pinta(); pintaEscena(galeria()); }
+    go.disabled = false;
+  });
+  ta.addEventListener('keydown', ev => { if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) go.click(); });
+  P.root.appendChild(box);
+  // beside the picture, on the side with more room
+  const r = ancla.getBoundingClientRect(), R = P.root.getBoundingClientRect(), dcha = R.width - r.right - 26, izqL = r.left - 26;
+  const w = Math.min(380, R.width - 24, Math.max(260, dcha, izqL));
+  const izq = dcha >= izqL ? Math.min(r.right + 14, R.width - 12 - w) : Math.max(12, r.left - 14 - w);
+  box.style.left = Math.round(izq) + 'px';
+  box.style.top = Math.round(Math.max(12, Math.min(r.top, R.height - box.offsetHeight - 12))) + 'px';
+  box.style.width = w + 'px';
+  P.notas = { id: x.id, el: box, pinta: pinta };
+  pinta();
+  setTimeout(() => ta.focus(), 30);
+}
+function cierraNotas() { if (P.notas) { P.notas.el.remove(); P.notas = null; } }
+
 /* ---------- the window */
 function crear() {
   const esc = h('div', { class: 'pres-esc' });
@@ -162,10 +218,12 @@ function crear() {
   document.body.appendChild(root);
   Object.assign(P, { root: root, esc: esc, lado: lado, barra: barra, full: full, aviso: aviso });
   // the bar and the pointer go away when the mouse is still
-  const despierta = () => { root.classList.remove('quieto'); clearTimeout(P.quieto); P.quieto = setTimeout(() => { if (!barra.matches(':hover, :focus-within')) root.classList.add('quieto'); }, 2600); };
+  const despierta = () => { root.classList.remove('quieto'); clearTimeout(P.quieto); P.quieto = setTimeout(() => { if (!barra.matches(':hover, :focus-within') && !P.notas) root.classList.add('quieto'); }, 2600); };
   ['pointermove', 'pointerdown', 'keydown'].forEach(t => root.addEventListener(t, despierta));
   despierta();
-  root.addEventListener('dblclick', e => { if (!e.target.closest('.pres-barra')) pantallaCompleta(); });
+  root.addEventListener('dblclick', e => { if (!e.target.closest('.pres-barra, .pr-notas, .pr-img')) pantallaCompleta(); });
+  // a click outside the notes folds them
+  root.addEventListener('click', e => { if (P.notas && !e.target.closest('.pr-notas, .pr-img')) cierraNotas(); });
   document.addEventListener('keydown', teclas);
   document.addEventListener('fullscreenchange', rotulo);
   window.addEventListener('hashchange', salir);
@@ -177,6 +235,7 @@ function crear() {
   rotulo();
 }
 function teclas(e) {
+  if (!fuera() && e.key === 'Escape' && P.notas) { cierraNotas(); return; }
   if (fuera() || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || '')) return;
   const k = e.key.toLowerCase();
   if (k === 'f') { e.preventDefault(); pantallaCompleta(); }
@@ -206,8 +265,9 @@ function salir() {
   document.removeEventListener('fullscreenchange', rotulo);
   document.removeEventListener('visibilitychange', despiertaPantalla);
   window.removeEventListener('hashchange', salir);
+  cierraNotas();
   P.root.remove();
-  Object.assign(P, { root: null, esc: null, lado: null, barra: null, full: null, aviso: null, celdas: new Map(), lados: new Map(), firmaLado: '', reloj: null, quieto: null, lock: null, ro: null });
+  Object.assign(P, { root: null, esc: null, lado: null, barra: null, full: null, aviso: null, celdas: new Map(), lados: new Map(), firmaLado: '', reloj: null, quieto: null, lock: null, ro: null, notas: null });
   document.body.classList.remove('pres-on');
 }
 
