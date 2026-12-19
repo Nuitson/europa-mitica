@@ -4,7 +4,8 @@
    The tables are ArM5's (core book, weapons, shields and armour), as the sheets' «Data» tab has them. */
 import { ARTS, artVar, h, norm } from '../base.js';
 import { S, tkey } from './state.js';
-import { dbWrite, field, localPut, openModal, stamp } from './core.js';
+import { dbWrite, field, localPut, openModal, stamp, toast } from './core.js';
+import { autoGuardado, restaura } from './autoguardado.js';
 import { efectosDe } from './virtudesjuego.js';
 import { calc, canWrite, entriesOf, estadoFisico, habLevel, numv, pjCar, sgn } from './rules.js';
 import { ARMAS_LOM, ARMADURAS_LOM, SURCOATS_LOM, YELMOS_LOM } from './equipolom.js';
@@ -157,8 +158,38 @@ async function marcarArsenal(antes, ahora, quien) {
 const optList = (list, cur, first, extra) => [h('option', { value: '' }, first)].concat(list.map(r => h('option', { value: r[0], selected: r[0] === cur ? true : null }, r[0])),
   extra && extra.length ? [h('optgroup', { label: 'Lords of Men (nombres del libro, en inglés)' }, extra.map(r => h('option', { value: r[0], selected: r[0] === cur ? true : null }, r[0])))] : []);
 
-/* a weapon: from the table (which fills its figures) or made by hand; i = null for a new one */
-function openArma(id, eq, i) {
+/* the editor of something already carried (autoguardado.js): saved as it changes, with no «Guardar».
+   o: lee() what it says now, pon(eq, lo) puts it in the equipment (false: it is no longer there), hecho(lo) once it is saved,
+   valida(), ars the armoury's piece it had, abre(re) opens it again from what is saved (re: { como, antes }) */
+function enVivo(id, close, o, re) {
+  const caja = [...document.querySelectorAll('.modal')].pop();
+  if (re && re.como) restaura(caja, re.como);
+  let ars = o.ars || '';   // the armoury's piece it says now: when it changes, the armoury is told at once (marcarArsenal)
+  // (someone else removed it, or the whole character, meanwhile: not written again)
+  const ido = m => { a.apaga(); toast(m); close(); return false; };
+  const a = autoGuardado({ caja: caja, foto: () => JSON.stringify(o.lee()), valida: o.valida, rutas: ['personajes/' + id], cierra: () => close(),
+    guardar: async () => {
+      if (!S.pj[id]) return ido('Otra persona lo ha borrado.');
+      const nw = o.lee(), e2 = equipoDe(S.pj[id]);
+      if (o.pon(e2, nw) === false) return ido('Otra persona lo ha quitado.');
+      if (!(await guardar(id, e2, null))) return false;
+      if (o.hecho) o.hecho(nw);
+      if ((nw.ars || '') !== ars) { await marcarArsenal(ars, nw.ars || '', S.pj[id].nombre); ars = nw.ars || ''; }
+      return true;
+    },
+    recargar: como => { if (!S.pj[id]) { close(); return; } o.abre({ como: como, antes: () => close() }); } });
+  return a;
+}
+// a weapon or a thing of a list, by what it says (as equipoDe leaves it): where it is now, at pos if it is still there; -1 if it is gone
+const claveArma = w => JSON.stringify(equipoDe({ equipo: { armas: [w] } }).armas[0] || null);
+const claveObjeto = x => JSON.stringify(equipoDe({ equipo: { mochila: [x] } }).mochila[0] || null);
+function sitio(list, pos, cur, clave) {
+  if (pos != null && list[pos] && clave(list[pos]) === cur) return pos;
+  return list.findIndex(x => clave(x) === cur);
+}
+
+/* a weapon: from the table (which fills its figures) or made by hand; i = null for a new one (re: autoguardado's recargar) */
+function openArma(id, eq, i, re) {
   const w = i == null ? { t: '', n: '', d: '', hab: 'Un arma', ini: 0, ata: 0, def: 0, dan: 0, alc: '', fue: null, peso: 0, coste: '' } : Object.assign({}, eq.armas[i]);
   const tSel = h('select', { 'aria-label': 'Arma' }, optList(ARMAS, w.t, 'Otra (sus valores a mano)', ARMAS_X));
   const hSel = h('select', { 'aria-label': 'Habilidad' }, HABS.map(x => h('option', { value: x, selected: x === w.hab ? true : null }, x)));
@@ -180,33 +211,52 @@ function openArma(id, eq, i) {
     coste.textContent = 'Coste: ' + r[9];
     notaT.textContent = NOTA_ARMA[r[0]] || '';
   });
-  const go = h('button', { type: 'button', class: 'btn' }, 'Guardar');
+  const go = i == null ? h('button', { type: 'button', class: 'btn' }, 'Añadir') : null;
   const del = i == null ? null : h('button', { type: 'button', class: 'btn ghost' }, 'Quitar');
+  let auto = null;
+  if (re && re.antes) re.antes();   // (drawn again from what is saved: the old window goes away just now)
   const close = openModal(i == null ? 'Nueva arma' : 'Arma: ' + (w.n || w.t), [
     aSel ? field('Del arsenal de la alianza', aSel, 'Sus valores salen de la tabla si el nombre es de una (espada larga, lanza…); si no, ponlos a mano.') : null,
     h('div', { class: 'fld-row' }, [field('Arma', tSel), field('Nombre propio', nIn)]),
     h('div', { class: 'eq-stats-in' }, [field('Habilidad', hSel), field('Iniciativa', I.ini), field('Ataque', I.ata), field('Defensa', I.def), field('Daño', I.dan),
       field('Alcance', I.alc), field('Fuerza', I.fue), field('Carga', I.peso)]), coste, notaT,
-    field('Descripción', dIn)], [go, del, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')].filter(Boolean));
-  go.addEventListener('click', async () => {
+    field('Descripción', dIn)], [go, del, h('button', { type: 'button', class: 'btn ghost', onclick: () => close.ask() }, i == null ? 'Cancelar' : 'Cerrar')].filter(Boolean),
+    () => (auto ? auto.alCerrar() : ''));
+  const lee = () => {
     const r = ARMAS_TODAS.find(x => x[0] === tSel.value);
-    const nw = { t: tSel.value, n: nIn.value.trim(), d: dIn.value.trim(), hab: hSel.value, ini: num(I.ini.value), ata: num(I.ata.value), def: num(I.def.value),
+    return { t: tSel.value, n: nIn.value.trim(), d: dIn.value.trim(), hab: hSel.value, ini: num(I.ini.value), ata: num(I.ata.value), def: num(I.def.value),
       dan: num(I.dan.value), alc: I.alc.value.trim(), fue: I.fue.value.trim() === '' ? null : num(I.fue.value), peso: Math.max(0, num(I.peso.value)), coste: r ? r[9] : w.coste || '',
       ars: aSel ? aSel.value : w.ars || '' };
+  };
+  // (written where this weapon is now, found by what it said when last seen: the list may have changed meanwhile)
+  let pos = i, cur = i == null ? '' : claveArma(w);
+  if (i != null) auto = enVivo(id, close, { lee: lee, ars: w.ars,
+    pon: (e2, nw) => { const k = sitio(e2.armas, pos, cur, claveArma); if (k < 0) return false; pos = k; e2.armas[k] = nw; return true; },
+    hecho: nw => { cur = claveArma(nw); },
+    valida: () => (!tSel.value && !nIn.value.trim() ? [nIn, 'Elige el arma o ponle un nombre.'] : null),
+    abre: re2 => { const e = equipoDe(S.pj[id]), k = sitio(e.armas, pos, cur, claveArma), j = k >= 0 ? k : e.armas[pos] ? pos : -1; if (j >= 0) openArma(id, e, j, re2); else close(); } }, re);
+  if (go) go.addEventListener('click', async () => {
+    const nw = lee();
     if (!nw.t && !nw.n) { nIn.focus(); return; }
     const e2 = equipoDe(S.pj[id]);
-    if (i == null) e2.armas.push(nw); else e2.armas[i] = nw;
+    e2.armas.push(nw);
     go.disabled = true;
-    if (await guardar(id, e2, i == null ? 'Arma añadida' : 'Arma guardada')) { close(); marcarArsenal(w.ars, nw.ars, S.pj[id].nombre); } else go.disabled = false;
+    if (await guardar(id, e2, 'Arma añadida')) { close(); marcarArsenal(w.ars, nw.ars, S.pj[id].nombre); } else go.disabled = false;
   });
   if (del) del.addEventListener('click', async () => {
-    const e2 = equipoDe(S.pj[id]);
-    e2.armas.splice(i, 1);
+    if (auto) await auto.apaga();   // (what was pending is not saved over the removal)
+    if (!S.pj[id]) { toast('Otra persona lo ha borrado.'); close(); return; }
+    const e2 = equipoDe(S.pj[id]), k = sitio(e2.armas, pos, cur, claveArma);
+    if (k < 0) { toast('Otra persona lo ha quitado.'); close(); return; }
+    e2.armas.splice(k, 1);
+    // (the one in hand stays the same weapon: one before it gone, it moves up one)
+    if (k < e2.enUso) e2.enUso--;
     if (e2.enUso >= e2.armas.length) e2.enUso = Math.max(0, e2.armas.length - 1);
     if (await guardar(id, e2, 'Arma quitada')) { close(); marcarArsenal(w.ars, '', S.pj[id].nombre); }
+    else { close(); const e = equipoDe(S.pj[id]); if (e.armas[k]) openArma(id, e, k); }
   });
 }
-function openEscudo(id, eq) {
+function openEscudo(id, eq, re) {
   const w = eq.escudo || { t: '', n: '', d: '', def: 0, fue: null, peso: 0, coste: '' };
   const tSel = h('select', { 'aria-label': 'Escudo' }, optList(ESCUDOS, w.t, 'Otro (sus valores a mano)', ESCUDOS_X));
   const I = { def: nInp(w.def, 'Defensa'), fue: nInp(w.fue, 'Fuerza mínima'), peso: nInp(w.peso, 'Carga', { min: '0' }) };
@@ -217,22 +267,36 @@ function openEscudo(id, eq) {
     const r = deTabla(ESCUDOS, x.n);
     if (r) { tSel.value = r[0]; tSel.dispatchEvent(new Event('change')); }
   });
-  const go = h('button', { type: 'button', class: 'btn' }, 'Guardar');
+  const go = eq.escudo ? null : h('button', { type: 'button', class: 'btn' }, 'Añadir');
   const del = eq.escudo ? h('button', { type: 'button', class: 'btn ghost' }, 'Sin escudo') : null;
+  let auto = null;
+  if (re && re.antes) re.antes();   // (drawn again from what is saved: the old window goes away just now)
   const close = openModal('Escudo', [aSel ? field('Del arsenal de la alianza', aSel) : null, h('div', { class: 'fld-row' }, [field('Escudo', tSel), field('Nombre propio', nIn)]),
     h('div', { class: 'eq-stats-in' }, [field('Defensa', I.def), field('Fuerza', I.fue), field('Carga', I.peso)]),
     h('p', { class: 'fh', text: 'Su Defensa se suma con la habilidad Un arma.' }), field('Descripción', dIn)],
-  [go, del, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')].filter(Boolean));
-  go.addEventListener('click', async () => {
+  [go, del, h('button', { type: 'button', class: 'btn ghost', onclick: () => close.ask() }, eq.escudo ? 'Cerrar' : 'Cancelar')].filter(Boolean), () => (auto ? auto.alCerrar() : ''));
+  const lee = () => {
     const r = ESCUDOS_TODOS.find(x => x[0] === tSel.value);
+    return { t: tSel.value, n: nIn.value.trim(), d: dIn.value.trim(), def: num(I.def.value), fue: I.fue.value.trim() === '' ? null : num(I.fue.value), peso: Math.max(0, num(I.peso.value)), coste: r ? r[4] : w.coste || '', ars: aSel ? aSel.value : w.ars || '' };
+  };
+  if (eq.escudo) auto = enVivo(id, close, { lee: lee, pon: (e2, nw) => { e2.escudo = nw; }, ars: w.ars,
+    valida: () => (!tSel.value && !nIn.value.trim() ? [nIn, 'Elige el escudo o ponle un nombre.'] : null),
+    abre: re2 => { const e = equipoDe(S.pj[id]); if (e.escudo) openEscudo(id, e, re2); else close(); } }, re);
+  if (go) go.addEventListener('click', async () => {
     if (!tSel.value && !nIn.value.trim()) { nIn.focus(); return; }
     const e2 = equipoDe(S.pj[id]);
-    e2.escudo = { t: tSel.value, n: nIn.value.trim(), d: dIn.value.trim(), def: num(I.def.value), fue: I.fue.value.trim() === '' ? null : num(I.fue.value), peso: Math.max(0, num(I.peso.value)), coste: r ? r[4] : w.coste || '', ars: aSel ? aSel.value : w.ars || '' };
+    e2.escudo = lee();
     if (await guardar(id, e2, 'Escudo guardado')) { close(); marcarArsenal(w.ars, e2.escudo.ars, S.pj[id].nombre); }
   });
-  if (del) del.addEventListener('click', async () => { const e2 = equipoDe(S.pj[id]); e2.escudo = null; if (await guardar(id, e2, 'Sin escudo')) { close(); marcarArsenal(w.ars, '', S.pj[id].nombre); } });
+  if (del) del.addEventListener('click', async () => {
+    if (auto) await auto.apaga();   // (what was pending is not saved over the removal)
+    if (!S.pj[id]) { toast('Otra persona lo ha borrado.'); close(); return; }
+    const e2 = equipoDe(S.pj[id]); e2.escudo = null;
+    if (await guardar(id, e2, 'Sin escudo')) { close(); marcarArsenal(w.ars, '', S.pj[id].nombre); }
+    else { close(); const e = equipoDe(S.pj[id]); if (e.escudo) openEscudo(id, e); }
+  });
 }
-function openArmadura(id, eq) {
+function openArmadura(id, eq, re) {
   const w = eq.armadura || { t: '', cob: 'Parcial', n: '', d: '', mag: '', prot: 0, peso: 0, coste: '' };
   const tSel = h('select', { 'aria-label': 'Armadura' }, optList(ARMADURAS, w.t, 'Otra (sus valores a mano)'));
   const cSel = h('select', { 'aria-label': 'Cobertura' }, ['Parcial', 'Completa'].map(x => h('option', { value: x, selected: x === w.cob ? true : null }, x)));
@@ -279,8 +343,10 @@ function openArmadura(id, eq) {
     const r = deTabla(ARMADURAS, x.n.replace(/\b(cota|armadura) de malla\b/i, 'Cota de malla'));
     if (r) { tSel.value = r[0]; fill(); }
   });
-  const go = h('button', { type: 'button', class: 'btn' }, 'Guardar');
+  const go = eq.armadura ? null : h('button', { type: 'button', class: 'btn' }, 'Añadir');
   const del = eq.armadura ? h('button', { type: 'button', class: 'btn ghost' }, 'Sin armadura') : null;
+  let auto = null;
+  if (re && re.antes) re.antes();   // (drawn again from what is saved: the old window goes away just now)
   const close = openModal('Armadura', [aSel ? field('Del arsenal de la alianza', aSel) : null, h('div', { class: 'fld-row' }, [field('Armadura', tSel), field('Cobertura', cSel)]),
     h('div', { class: 'eq-stats-in' }, [field('Protección', I.prot), field('Carga', I.peso)]),
     h('p', { class: 'fh', text: 'El acolchado y el cuero endurecido solo existen como armadura parcial.' }),
@@ -288,34 +354,65 @@ function openArmadura(id, eq) {
       h('p', { class: 'fh', text: 'Pp. 139-142 del suplemento «Arms & Armor»: elige el cuerpo de armadura (material y prenda) y, si los lleva, la sobrevesta o las grebas y el yelmo. Se suman la Protección y la Carga y se redondean hacia arriba; con la armadura Full las grebas ya van incluidas. Si no pones nombre, se lo da.' }),
       h('div', { class: 'fld-row' }, [field('Cuerpo', lomCuerpo), field('Sobrevesta o grebas', lomSob)]), field('Yelmo', lomYel), lomRes]),
     h('div', { class: 'fld-row' }, [field('Nombre propio', nIn), field('Propiedad mágica', mIn)]), field('Descripción', dIn)],
-  [go, del, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')].filter(Boolean));
-  go.addEventListener('click', async () => {
+  [go, del, h('button', { type: 'button', class: 'btn ghost', onclick: () => close.ask() }, eq.armadura ? 'Cerrar' : 'Cancelar')].filter(Boolean), () => (auto ? auto.alCerrar() : ''));
+  const lee = () => {
     const r = ARMADURAS.find(x => x[0] === tSel.value);
+    return { t: tSel.value, cob: cSel.value, n: nIn.value.trim(), d: dIn.value.trim(), mag: mIn.value.trim(), prot: Math.max(0, num(I.prot.value)), peso: Math.max(0, num(I.peso.value)), coste: r ? r[5] : w.coste || '', ars: aSel ? aSel.value : w.ars || '' };
+  };
+  if (eq.armadura) auto = enVivo(id, close, { lee: lee, pon: (e2, nw) => { e2.armadura = nw; }, ars: w.ars,
+    valida: () => (!tSel.value && !nIn.value.trim() ? [nIn, 'Elige la armadura o ponle un nombre.'] : null),
+    abre: re2 => { const e = equipoDe(S.pj[id]); if (e.armadura) openArmadura(id, e, re2); else close(); } }, re);
+  if (go) go.addEventListener('click', async () => {
     if (!tSel.value && !nIn.value.trim()) { nIn.focus(); return; }
     const e2 = equipoDe(S.pj[id]);
-    e2.armadura = { t: tSel.value, cob: cSel.value, n: nIn.value.trim(), d: dIn.value.trim(), mag: mIn.value.trim(), prot: Math.max(0, num(I.prot.value)), peso: Math.max(0, num(I.peso.value)), coste: r ? r[5] : w.coste || '', ars: aSel ? aSel.value : w.ars || '' };
+    e2.armadura = lee();
     if (await guardar(id, e2, 'Armadura guardada')) { close(); marcarArsenal(w.ars, e2.armadura.ars, S.pj[id].nombre); }
   });
-  if (del) del.addEventListener('click', async () => { const e2 = equipoDe(S.pj[id]); e2.armadura = null; if (await guardar(id, e2, 'Sin armadura')) { close(); marcarArsenal(w.ars, '', S.pj[id].nombre); } });
+  if (del) del.addEventListener('click', async () => {
+    if (auto) await auto.apaga();   // (what was pending is not saved over the removal)
+    if (!S.pj[id]) { toast('Otra persona lo ha borrado.'); close(); return; }
+    const e2 = equipoDe(S.pj[id]); e2.armadura = null;
+    if (await guardar(id, e2, 'Sin armadura')) { close(); marcarArsenal(w.ars, '', S.pj[id].nombre); }
+    else { close(); const e = equipoDe(S.pj[id]); if (e.armadura) openArmadura(id, e); }
+  });
 }
-function openObjeto(id, eq, i) {
+function openObjeto(id, eq, i, re) {
   const x = i == null ? { n: '', cant: 1, peso: 0, d: '' } : eq.mochila[i];
   const nIn = tInp(x.n, 'Objeto', { placeholder: 'Cuerda, antorcha, libro de oraciones…' }), cIn = nInp(x.cant, 'Cantidad', { min: '1' }), pIn = nInp(x.peso, 'Carga de cada uno', { min: '0', step: '0.5' });
   const dIn = h('textarea', { rows: 3, maxlength: '600', 'aria-label': 'Descripción', placeholder: 'Material, color, estado, para qué sirve…' }, x.d || '');
   const aSel = arsenalSel('objeto', x.ars, a => { nIn.value = a.n; if (!dIn.value.trim() && a.nota) dIn.value = a.nota; });
-  const go = h('button', { type: 'button', class: 'btn' }, 'Guardar');
+  const go = i == null ? h('button', { type: 'button', class: 'btn' }, 'Añadir') : null;
   const del = i == null ? null : h('button', { type: 'button', class: 'btn ghost' }, 'Sacar de la mochila');
+  let auto = null;
+  if (re && re.antes) re.antes();   // (drawn again from what is saved: the old window goes away just now)
   const close = openModal(i == null ? 'A la mochila' : x.n, [aSel ? field('Del arsenal de la alianza', aSel, 'Objetos mágicos, equipo, munición y otros de la armería.') : null, field('Objeto', nIn), h('div', { class: 'eq-stats-in' }, [field('Cantidad', cIn), field('Carga', pIn, 'De cada uno; casi todo pesa 0')]),
-    field('Descripción', dIn)], [go, del, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')].filter(Boolean));
-  go.addEventListener('click', async () => {
+    field('Descripción', dIn)], [go, del, h('button', { type: 'button', class: 'btn ghost', onclick: () => close.ask() }, i == null ? 'Cancelar' : 'Cerrar')].filter(Boolean),
+    () => (auto ? auto.alCerrar() : ''));
+  const lee = () => ({ n: nIn.value.trim(), cant: Math.max(1, Math.round(num(cIn.value, 1))), peso: Math.max(0, num(pIn.value)), d: dIn.value.trim(), ars: aSel ? aSel.value : x.ars || '' });
+  // (written where this thing is now, found by what it said when last seen: the list may have changed meanwhile)
+  let pos = i, cur = i == null ? '' : claveObjeto(x);
+  if (i != null) auto = enVivo(id, close, { lee: lee, ars: x.ars,
+    pon: (e2, o) => { const k = sitio(e2.mochila, pos, cur, claveObjeto); if (k < 0) return false; pos = k; e2.mochila[k] = o; return true; },
+    hecho: o => { cur = claveObjeto(o); },
+    valida: () => (!nIn.value.trim() ? [nIn, 'Escribe qué objeto es.'] : null),
+    abre: re2 => { const e = equipoDe(S.pj[id]), k = sitio(e.mochila, pos, cur, claveObjeto), j = k >= 0 ? k : e.mochila[pos] ? pos : -1; if (j >= 0) openObjeto(id, e, j, re2); else close(); } }, re);
+  if (go) go.addEventListener('click', async () => {
     if (!nIn.value.trim()) { nIn.focus(); return; }
     const e2 = equipoDe(S.pj[id]);
-    const o = { n: nIn.value.trim(), cant: Math.max(1, Math.round(num(cIn.value, 1))), peso: Math.max(0, num(pIn.value)), d: dIn.value.trim(), ars: aSel ? aSel.value : x.ars || '' };
-    if (i == null) e2.mochila.push(o); else e2.mochila[i] = o;
-    if (await guardar(id, e2, i == null ? o.n + ' a la mochila' : 'Guardado')) { close(); marcarArsenal(x.ars, o.ars, S.pj[id].nombre); }
+    const o = lee();
+    e2.mochila.push(o);
+    if (await guardar(id, e2, o.n + ' a la mochila')) { close(); marcarArsenal(x.ars, o.ars, S.pj[id].nombre); }
   });
-  if (del) del.addEventListener('click', async () => { const e2 = equipoDe(S.pj[id]); e2.mochila.splice(i, 1); if (await guardar(id, e2, x.n + ' fuera de la mochila')) { close(); marcarArsenal(x.ars, '', S.pj[id].nombre); } });
-  setTimeout(() => nIn.focus(), 30);
+  if (del) del.addEventListener('click', async () => {
+    if (auto) await auto.apaga();   // (what was pending is not saved over the removal)
+    if (!S.pj[id]) { toast('Otra persona lo ha borrado.'); close(); return; }
+    const e2 = equipoDe(S.pj[id]), k = sitio(e2.mochila, pos, cur, claveObjeto);
+    if (k < 0) { toast('Otra persona lo ha quitado.'); close(); return; }
+    e2.mochila.splice(k, 1);
+    if (await guardar(id, e2, x.n + ' fuera de la mochila')) { close(); marcarArsenal(x.ars, '', S.pj[id].nombre); }
+    else { close(); const e = equipoDe(S.pj[id]); if (e.mochila[k]) openObjeto(id, e, k); }
+  });
+  if (!(re && re.como)) setTimeout(() => nIn.focus(), 30);
 }
 
 /* ---------- the clothing as a sentence, like the sheets' «Texto» */

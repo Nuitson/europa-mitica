@@ -17,6 +17,7 @@ import { page } from '../views.js';
 import { CHARS, S } from './state.js';
 import { allSeen, falta, field, inp, sagaCrumbs, sel, statusNote, toast } from './core.js';
 import { canWrite, sgn } from './rules.js';
+import { autoGuardado } from './autoguardado.js';
 import { DRAFT_KEY } from '../creation/rules.js';
 import { ARMAS_NOMBRES, ataqueNatural, EJEMPLOS_TAMANO } from './bestiarioregla.js';
 import { datosDe, guardaCriatura, heridasTxt, openCriatura, trasCrear } from './criaturas.js';
@@ -412,16 +413,26 @@ function viewCreacion(reino, o) {
     form.appendChild(h('section', { class: 'fs', id: 'fs-' + k }, [h('h3', null, [document.createTextNode(t), meta]), body]));
     if (i === 0) form.appendChild(h('section', { class: 'fs', id: 'fs-cr' }, [h('h3', { text: 'Reglas de creación' }), panelReglas]));
   });
-  const save = h('button', { type: 'button', class: 'btn' }, orig ? 'Guardar en la ficha' : esPnj ? 'Crear PNJ' : 'Crear criatura');
-  form.appendChild(h('div', { class: 'form-bar' }, [chips, save, h('a', { class: 'btn ghost', href: orig ? '#pj--' + id : seccion[1], text: 'Cancelar', onclick: ev => { if (cancelaEmbed()) ev.preventDefault(); } })]));
-  save.addEventListener('click', async () => {
-    if (!limpio(cr.nombre)) { ir(PAN[0][0]); falta(document.querySelector('#fs-' + PAN[0][0] + ' [aria-required]'), 'Ponle un nombre.'); return; }
+  // a creature already made with these rules saves each change into its sheet as it is made (autoguardado.js). One made by hand, with
+  // the Bestiary or with another realm's rules starts this creation from nothing: it keeps «Guardar en la ficha», so that its sheet is
+  // not replaced by a half-done one at the first change. A new one is created with its button
+  const enVivo = !!(orig && cr0);
+  let auto = null;
+  const save = enVivo ? null : h('button', { type: 'button', class: 'btn' }, orig ? 'Guardar en la ficha' : esPnj ? 'Crear PNJ' : 'Crear criatura');
+  const bar = h('div', { class: 'form-bar' }, [chips, save, h('a', { class: 'btn ghost', href: orig ? '#pj--' + id : seccion[1], text: enVivo ? 'Cerrar' : 'Cancelar', onclick: ev => { if (cancelaEmbed()) ev.preventDefault(); else if (auto) auto.ya(); } })].filter(Boolean));
+  form.appendChild(bar);
+  const campoNombre = () => document.querySelector('#fs-' + PAN[0][0] + ' [aria-required]');
+  const escribe = callado => {
     const res = def.aFicha();
     // lo que la creación no hace (el equipo, las reputaciones de la ficha…) se queda como estaba
-    const c = Object.assign(orig ? datosDe(orig) : datosDe({}), res.c);
+    const c = Object.assign(orig ? datosDe(S.pj[id] || orig) : datosDe({}), res.c);
     if (papel) c.papel = papel;
+    return guardaCriatura(id, { nombre: res.nombre, concepto: res.concepto, tam: res.tam, car: res.car }, c, { pnj: esPnj }, callado);
+  };
+  if (save) save.addEventListener('click', async () => {
+    if (!limpio(cr.nombre)) { ir(PAN[0][0]); falta(campoNombre(), 'Ponle un nombre.'); return; }
     save.disabled = true;
-    const pid = await guardaCriatura(id, { nombre: res.nombre, concepto: res.concepto, tam: res.tam, car: res.car }, c, { pnj: esPnj });
+    const pid = await escribe(false);
     save.disabled = false;
     if (!pid) return;
     if (conBorrador) store(clave, null);
@@ -430,6 +441,18 @@ function viewCreacion(reino, o) {
   page.appendChild(form);
   document.title = titulo + ' — Europa Mítica';
   show();
+  if (enVivo) {
+    // a page, not a window: how it goes is said in the bar at the bottom; drawn again from what is saved after «Deshacer»
+    auto = autoGuardado({ caja: form, foto: () => JSON.stringify(cr), rutas: ['personajes/' + id], cierra: () => { location.hash = '#pj--' + id; },
+      valida: () => (!limpio(cr.nombre) ? [campoNombre(), 'Ponle un nombre.'] : null),
+      guardar: async () => {
+        // (someone else deleted it: not made again)
+        if (!S.pj[id]) { auto.apaga(); toast('Otra persona lo ha borrado.'); location.hash = '#pj--' + id; return false; }
+        return !!(await escribe(true));
+      },
+      recargar: () => { const y = window.scrollY; if (!S.pj[id]) { location.hash = '#pj--' + id; return; } viewCreacion(reino, o); window.scrollTo(0, y); } });
+    bar.append(auto.deshacer, auto.estado);
+  }
 }
 
 export { irACreacion, pistaDe, viewCreacion };

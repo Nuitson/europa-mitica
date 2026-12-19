@@ -23,10 +23,16 @@ import { confirmButton, dbWrite, falta, field, inp, localDel, localPut, openModa
 import { canWrite, curSeason, numv, sname } from './rules.js';
 import { EXTS, esDocumento, leerDocumento } from './documentos.js';
 import { CASAS, casaDeSlug, casaSlug, color, COLOR_HISTORIA, COLOR_ORDEN, COLOR_SAGA, PAGINA } from './casas.js';
+import { autoGuardado, restaura } from './autoguardado.js';
 
 const IMG_MAX = 1280;   // the longest side of a chronicle image, in pixels: big enough to be enlarged
 const SUBIDAS = {};     // the images just uploaded, until the saga's data brings them
-const imgSrc = x => (x && x.img && x.img.id ? SUBIDAS[x.img.id] || window.EM_WEB.blobUrl(x.img.id) || null : null);
+const imgSrc = x => {
+  if (!x || !x.img || !x.img.id) return null;
+  const u = window.EM_WEB.blobUrl(x.img.id);
+  if (u) { delete SUBIDAS[x.img.id]; return u; }   // (the saga's copy is here: the upload's is let go)
+  return SUBIDAS[x.img.id] || null;
+};
 const parrafos = t => String(t || '').split(/\n{2,}/).map(p => p.trim()).filter(Boolean);
 const corta = (t, n) => { t = String(t || '').replace(/\s+/g, ' ').trim(); return t.length > n ? t.slice(0, n).replace(/\s+\S*$/, '') + '…' : t; };
 
@@ -273,13 +279,51 @@ function openCroEditor(id) {
     field('Qué pasó', txIn, 'Una línea en blanco separa los párrafos.'),
     imgField(d)];
   const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
-  const actions = [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')];
+  // an existing entry is saved as it changes (autoguardado.js); a new one, with «Guardar»
+  const actions = ex ? [h('button', { type: 'button', class: 'btn ghost', onclick: () => close.ask() }, 'Cerrar')] : [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')];
   if (ex) actions.push(confirmButton('Borrar', 'Pulsa otra vez para borrar', async () => {
-    const old = ex.img && ex.img.id;
+    if (auto) await auto.apaga();   // (nothing pending may bring it back: a save under way ends first)
+    const cur = S.cro[id] || ex, old = cur.img && cur.img.id;
     const ok = await dbWrite(() => { const b = S.db.batch(); b.delete('cronica/' + id); if (imgLibre(old, id)) b.delete(old); return b.commit(); }, 'Borrado de la crónica');
     if (ok) { localDel('cro', id); close(); }
+    else { close(); if (S.cro[id]) openCroEditor(id); }
   }));
-  const close = openModal(ex ? 'Crónica' : 'Añadir a la crónica', body, actions);
+  let auto = null;
+  const close = openModal(ex ? 'Crónica' : 'Añadir a la crónica', body, actions, () => (auto ? auto.alCerrar() : ''));
+  if (ex) {
+    const caja = [...document.querySelectorAll('.modal')].pop();
+    const foto = () => JSON.stringify({ anio: d.anio, est: d.est, titulo: d.titulo, texto: d.texto, img: d.img ? d.img.id : '', quitar: !!d.quitar,
+      file: d.file ? [d.file.name, d.file.size, d.file.lastModified] : '' });
+    // the same writes as «Guardar» did, over the same entry; the image it no longer has goes away in the same write (gate.js), and «Deshacer» brings it back
+    const guardar = async () => {
+      let f = null;
+      try {
+        // (the image first; another one chosen (or «Quitar») while it went up stays for the next save)
+        if (d.file) { f = d.file; const img = await subir(f); if (d.file === f) { d.file = null; d.quitar = false; d.img = img; } }
+        if (!auto.vivo()) return false;   // (deleted or closed while the image went up)
+        const cur = S.cro[id];
+        if (!cur) { auto.apaga(); close(); toast('Otra persona lo ha borrado.'); return false; }
+        // (what is written, taken before writing: what is typed meanwhile is still to save)
+        const snap = JSON.stringify({ anio: d.anio, est: d.est, titulo: d.titulo, texto: d.texto, img: d.img ? d.img.id : '', quitar: !!d.quitar, file: '' });
+        const out = { anio: Number(d.anio), est: Number(d.est), titulo: String(d.titulo || '').trim(), texto: String(d.texto || '').trim() };
+        if (!d.quitar && d.img && d.img.id) out.img = { id: d.img.id };
+        if (cur.creado) out.creado = cur.creado;
+        const datos = stamp(out, false);
+        if (!(await dbWrite(() => S.db.doc('cronica/' + id).set(datos), null))) return false;
+        localPut('cro', id, datos);
+        return snap;
+      } catch (e) {
+        const mal = e && (e.code === 'unsupported_type' || e.code === 'invalid_request');
+        toast(mal ? 'Ese formato de imagen no se admite; prueba con JPG o PNG.' : 'No se ha podido subir la imagen.');
+        if (mal && d.file === f) d.file = null;   // (not tried again and again)
+        return false;
+      }
+    };
+    auto = autoGuardado({ caja: caja, foto: foto, guardar: guardar,
+      valida: () => (!String(d.texto || '').trim() && !String(d.titulo || '').trim() ? [txIn, 'Escribe qué pasó.'] : null),
+      rutas: ['cronica/' + id], recargar: c => { close(); if (S.cro[id]) { openCroEditor(id); restaura([...document.querySelectorAll('.modal')].pop(), c); } }, cierra: () => close() });
+    return;
+  }
   save.addEventListener('click', async () => {
     if (!String(d.texto || '').trim() && !String(d.titulo || '').trim()) { falta(txIn, 'Escribe qué pasó.'); return; }
     save.disabled = true;

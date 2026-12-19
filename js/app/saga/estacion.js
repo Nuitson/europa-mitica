@@ -106,14 +106,18 @@ function openPasar(a, e) {
   go.addEventListener('click', async () => {
     if (!canWrite()) return;
     go.disabled = true;
+    // the advances (each its own write): one done is unticked and locked, so trying again after a failure does not repeat it
     for (const [c, x] of ticks) {
-      if (!c.checked) continue;
-      if (x.run) { if (!(await x.run())) { go.disabled = false; toast('No se pudo guardar un avance; la estación no ha cambiado.'); return; } continue; }
-      const ref = S.db.collection(x.col).doc(), doc = stamp(x.doc, true);
-      if (!(await dbWrite(() => ref.set(doc), null))) { go.disabled = false; toast('No se pudo guardar un movimiento; la estación no ha cambiado.'); return; }
-      localPut(x.col === 'vis' ? 'vis' : 'tes', ref.id, doc);
+      if (!c.checked || !x.run) continue;
+      if (!(await x.run())) { go.disabled = false; toast('No se pudo guardar un avance; la estación no ha cambiado.'); return; }
+      c.checked = false; c.disabled = true;
     }
-    if (await writeEstado({ anio: na, est: ne }, 'La saga pasa a ' + sname(na, ne))) { close(); location.hash = '#estaciones'; } else go.disabled = false;
+    // the movements go in the same request as the new season: all or none, so a retry never makes them twice
+    const movs = ticks.filter(([c, x]) => c.checked && !x.run).map(([, x]) => { const ref = S.db.collection(x.col).doc(); return [x.col + '/' + ref.id, x.doc, x.col === 'vis' ? 'vis' : 'tes', ref.id]; });
+    if (await writeEstado({ anio: na, est: ne }, 'La saga pasa a ' + sname(na, ne), movs.map(([p, d]) => [p, Object.assign({}, d, { creado: Date.now() })]))) {
+      movs.forEach(([p, d, key, id]) => localPut(key, id, stamp(d, true)));
+      close(); location.hash = '#estaciones';
+    } else go.disabled = false;
   });
 }
 

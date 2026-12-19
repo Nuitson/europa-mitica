@@ -13,6 +13,7 @@ import { confirmButton, datalist, dbWrite, falta, field, inp, localDel, localPut
 import { hechCat } from '../info.js';
 import { textosAliados } from './bibaliada.js';
 import { ERRORES_TXT } from './bibliotecalibro.js';
+import { autoGuardado, restaura } from './autoguardado.js';
 
 const IDIOMAS = ['Latín', 'Griego', 'Árabe', 'Hebreo'];
 const LEER = 4; // score in the language needed to read a text
@@ -159,7 +160,7 @@ function libFoot() {
 }
 
 /* ---------- a text added in the web: one the covenant gets (bought, copied, a gift…) */
-function openTextEditor(id) {
+function openTextEditor(id, como) {
   const ex = id ? S.tx[id] : null;
   const d = Object.assign({ n: '', tec: '', forma: '', nivel: '', alc: '', dur: '', obj: '', idioma: 'Latín', autor: '', prop: 'Alianza', nota: '' }, ex || {});
   const cat = hechCat();
@@ -194,24 +195,53 @@ function openTextEditor(id) {
     h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: d.errores ? true : null, onchange: ev => { d.errores = ev.target.checked; } }), h('span', { text: 'Es una copia con errores deliberados, sin corregir' })]),
     h('details', {}, [h('summary', { text: 'Errores deliberados («Alianzas», pág. 135)' })].concat(ERRORES_TXT.map(t => h('p', { class: 'fh', text: t })), [h('p', { class: 'fh', text: 'Quien la use tira Inteligencia + Teoría Mágica desde «Laboratorio» → «Textos con errores» en la ficha del magus.' })]))];
   const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
-  const actions = [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')];
-  if (ex) actions.push(confirmButton('Borrar', 'Pulsa otra vez para borrar', async () => { if (await dbWrite(() => S.db.doc('textos/' + id).delete(), 'Texto borrado')) { localDel('tx', id); close(); } }));
-  const close = openModal(ex ? 'Texto de laboratorio' : 'Nuevo texto de laboratorio', body, actions);
-  save.addEventListener('click', async () => {
-    const n = String(d.n || '').trim(), nivel = parseInt(d.nivel, 10);
-    if (!n) { falta(nameI, 'Escribe el efecto (el nombre del hechizo).'); return; }
-    if (!artOf(d.tec) || !artOf(d.forma)) { falta(!artOf(d.tec) ? tecS : forS, 'Elige la Técnica y la Forma.'); return; }
-    if (!(nivel > 0)) { falta(nivI, 'Indica el nivel del hechizo.'); return; }
-    save.disabled = true;
-    if (!(await guardaImagen(d))) { save.disabled = false; return; }
-    const out = { n: n, tec: artOf(d.tec), forma: artOf(d.forma), nivel: nivel, alc: String(d.alc || '').trim(), dur: String(d.dur || '').trim(), obj: String(d.obj || '').trim(),
+  const valida = () => {
+    if (!String(d.n || '').trim()) return [nameI, 'Escribe el efecto (el nombre del hechizo).'];
+    if (!artOf(d.tec) || !artOf(d.forma)) return [!artOf(d.tec) ? tecS : forS, 'Elige la Técnica y la Forma.'];
+    if (!(parseInt(d.nivel, 10) > 0)) return [nivI, 'Indica el nivel del hechizo.'];
+    return null;
+  };
+  const salida = () => {
+    const out = { n: String(d.n || '').trim(), tec: artOf(d.tec), forma: artOf(d.forma), nivel: parseInt(d.nivel, 10), alc: String(d.alc || '').trim(), dur: String(d.dur || '').trim(), obj: String(d.obj || '').trim(),
       idioma: String(d.idioma || '').trim() || 'Latín', autor: String(d.autor || '').trim(), prop: String(d.prop || '').trim(), nota: String(d.nota || '').trim() };
     ['cat', 'ritual', 'agotado', 'errores', 'hoja', 'pag', 'req'].forEach(k => { if (d[k]) out[k] = d[k]; });
     if (d.img && d.img.id) out.img = { id: d.img.id };
     if (ex && ex.creado) out.creado = ex.creado;
-    const ref = ex ? S.db.doc('textos/' + id) : S.db.collection('textos').doc();
+    return out;
+  };
+  // one that exists saves each change as it is made (autoguardado.js); a new one is made with «Guardar»
+  let auto = null;
+  const actions = ex ? [h('button', { type: 'button', class: 'btn ghost', onclick: () => close.ask() }, 'Cerrar')] : [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')];
+  if (ex) actions.push(confirmButton('Borrar', 'Pulsa otra vez para borrar', async () => {
+    if (auto) await auto.apaga();   // (nothing pending may bring it back: a save under way ends first)
+    if (await dbWrite(() => S.db.doc('textos/' + id).delete(), 'Texto borrado')) { localDel('tx', id); close(); }
+    else { close(); openTextEditor(id); }
+  }));
+  const close = openModal(ex ? 'Texto de laboratorio' : 'Nuevo texto de laboratorio', body, actions, () => (auto ? auto.alCerrar() : ''));
+  if (ex) {
+    const caja = [...document.querySelectorAll('.modal')].pop();
+    const foto = () => JSON.stringify(Object.assign({}, d, { _imgFile: d._imgFile ? [d._imgFile.name, d._imgFile.size, d._imgFile.lastModified] : null }));
+    const guardar = async () => {
+      if (!(await guardaImagen(d))) return false;
+      if (!auto.vivo()) return false;   // (deleted or closed while the image went up)
+      const snap = foto(), out = salida();
+      if (!(await dbWrite(() => S.db.doc('textos/' + id).set(stamp(out, false)), null))) return false;
+      localPut('tx', id, out);
+      return snap;
+    };
+    const recargar = k => { close(); if (S.tx[id]) openTextEditor(id, k); };
+    auto = autoGuardado({ caja: caja, foto: foto, guardar: guardar, valida: valida, rutas: ['textos/' + id], recargar: recargar, cierra: () => close() });
+    if (como) restaura(caja, como);
+    return;
+  }
+  save.addEventListener('click', async () => {
+    const err = valida();
+    if (err) { falta(err[0], err[1]); return; }
     save.disabled = true;
-    const ok = await dbWrite(() => ref.set(stamp(out, !ex)), 'Texto guardado');
+    if (!(await guardaImagen(d))) { save.disabled = false; return; }
+    const out = salida();
+    const ref = S.db.collection('textos').doc();
+    const ok = await dbWrite(() => ref.set(stamp(out, true)), 'Texto guardado');
     save.disabled = false;
     if (ok) { localPut('tx', ref.id, out); close(); }
   });

@@ -14,6 +14,17 @@ const APP = new URL('app/main.js', document.currentScript.src).href; // the app'
 const CUENTA = new URL('cuenta.js', document.currentScript.src).href; // the account screens, loaded when needed
 // a copy of the page in this browser, for the game aids without a connection (sw.js, at the site's root)
 if ('serviceWorker' in navigator) navigator.serviceWorker.register(new URL('../sw.js', document.currentScript.src)).catch(() => {});
+// a new version of the web was published while this tab was open: said, with a button to reload when it suits (not reloaded by force,
+// so nothing being written is lost)
+if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e => {
+  if (!e.data || e.data.tipo !== 'nueva-version' || document.querySelector('.aviso-version')) return;
+  const d = document.createElement('div'), b = document.createElement('button');
+  d.className = 'aviso-version'; d.setAttribute('role', 'status');
+  d.textContent = 'Hay una versión nueva de la web. ';
+  b.type = 'button'; b.className = 'btn'; b.textContent = 'Recargar';
+  b.addEventListener('click', () => location.reload());
+  d.appendChild(b); document.body.appendChild(d);
+});
 
 /* ---------- small helpers */
 function lsGet(k, sess) { try { return (sess ? sessionStorage : localStorage).getItem(k); } catch (e) { return null; } }
@@ -33,10 +44,15 @@ const clone = o => (o === undefined ? undefined : JSON.parse(JSON.stringify(o)))
 function rid(n) { const a = 'abcdefghijklmnopqrstuvwxyz0123456789'; let s = ''; const r = new Uint32Array(n || 20); crypto.getRandomValues(r); r.forEach(x => { s += a[x % 36]; }); return s; }
 /* ---------- the server */
 class ApiError extends Error { constructor(code, msg) { super(msg); this.code = code; } }
+// (the page is going away: a request sent now must outlive it, if it is small enough for the browser to let it)
+let saliendo = false;
+window.addEventListener('pagehide', () => { saliendo = true; });
+window.addEventListener('pageshow', () => { saliendo = false; });
 async function api(accion, datos) {
   if (!CFG.backend) throw new ApiError('config', 'Falta la dirección del servidor: ponla en config.js (está explicado en el README).');
   let res;
-  try { res = await fetch(CFG.backend, { method: 'POST', body: JSON.stringify(Object.assign({ accion: accion }, datos || {})), redirect: 'follow' }); }
+  const body = JSON.stringify(Object.assign({ accion: accion }, datos || {}));
+  try { res = await fetch(CFG.backend, { method: 'POST', body: body, redirect: 'follow', keepalive: saliendo && body.length < 60000 }); }
   catch (e) { throw new ApiError('unavailable', 'No hay conexión con el servidor de la saga.'); }
   if (!res.ok) throw new ApiError('unavailable', 'El servidor de la saga ha respondido con un error (' + res.status + ').');
   let o;
@@ -367,6 +383,15 @@ function sessionStrip(ses) {
    refreshed from the server every few seconds while the page is visible; only what changed travels. */
 function makeDb(ses) {
   const docs = new Map();
+  // the version of each document (when the server last saved it): a write with { si: true } carries it, and the server refuses it if
+  // someone saved the document after (code 'aborted'): the page reads it again and merges
+  const vers = new Map();
+  // who wants to know of each write of this page ({ ruta, antes, despues }, for «Deshacer») and of the changes that came from the server
+  // (someone else's, or this account's in another tab: the paths)
+  const writeSubs = new Set(), remoteSubs = new Set(), clashSubs = new Set();
+  // the documents an open editor shows, as they were when it read them (db.fija): a write of one of them is this page's change over that,
+  // so what someone else changed meanwhile in what the editor did not touch stays (merge)
+  const bases = new Map(), basesN = new Map();
   const subs = new Set();
   let rev = null, desde = 0, loaded = false, busyPoll = null, timer = null, fails = 0;
   // whether the server is answering, for the page's «connection lost» note (db.onConnection)
@@ -394,7 +419,7 @@ function makeDb(ses) {
     subs.forEach(s => { if (!paths || paths.some(p => (s.kind === 'doc' ? p === s.path : colOf(p) === s.path))) deliver(s); });
   }
   // bumped when a write starts and when it ends: a read that was in flight meanwhile may predate the write
-  let wseq = 0;
+  let wseq = 0, frescos = 0;
   function poll(force) {
     if (busyPoll) return busyPoll;
     clearTimeout(timer);
@@ -402,27 +427,42 @@ function makeDb(ses) {
     busyPoll = (async () => {
       try {
         const seq = wseq;
-        const r = await call('leer', { rev: force ? null : rev, desde: loaded ? desde : 0 });
+        // (the documents saved in the last two minutes that this page already has, with their version: not sent again)
+        const ya = {};
+        if (loaded && desde) vers.forEach((t, p) => { if (t >= desde - 120000 && docs.has(p)) ya[p] = t; });
+        const r = await call('leer', { rev: force ? null : rev, desde: loaded ? desde : 0, ya: loaded ? ya : undefined });
         fails = 0;
         setOnline(true);
         // a write overlapped this read: its answer could undo that write here, so drop it and read again
         if (seq !== wseq && loaded) { stale = true; return; }
         if (!r.igual) {
           const changed = [];
+          const ts = r.ts || {};
           if (!loaded || !r.rutas) {
-            docs.forEach((d, p) => { if (!(p in r.docs)) { docs.delete(p); changed.push(p); } });
-            Object.keys(r.docs).forEach(p => { docs.set(p, r.docs[p]); changed.push(p); });
             const first = !loaded;
+            docs.forEach((d, p) => { if (!(p in r.docs)) { docs.delete(p); vers.delete(p); changed.push(p); } });
+            Object.keys(r.docs).forEach(p => { if (first || JSON.stringify(docs.get(p)) !== JSON.stringify(r.docs[p])) { docs.set(p, r.docs[p]); changed.push(p); } });
+            vers.clear(); Object.keys(ts).forEach(p => vers.set(p, ts[p]));
             loaded = true;
             notify(first ? null : changed);
+            if (!first && changed.length) remoteSubs.forEach(cb => { try { cb(changed); } catch (e) { /* a listener's own problem */ } });
           } else {
             const live = new Set(r.rutas);
-            docs.forEach((d, p) => { if (!live.has(p)) { docs.delete(p); changed.push(p); } });
+            docs.forEach((d, p) => { if (!live.has(p)) { docs.delete(p); vers.delete(p); changed.push(p); } });
             Object.keys(r.docs).forEach(p => { if (JSON.stringify(docs.get(p)) !== JSON.stringify(r.docs[p])) { docs.set(p, r.docs[p]); changed.push(p); } });
-            if (changed.length) notify(changed);
+            Object.keys(ts).forEach(p => vers.set(p, ts[p]));
+            // (documents this page did not have and now may see, as a character just published, with its older seasons: asked for)
+            const faltan = r.rutas.filter(p => !docs.has(p));
+            for (let i = 0; i < faltan.length; i += 400) {
+              const x = await call('leer', { solo: faltan.slice(i, i + 400) });
+              Object.keys(x.docs || {}).forEach(p => { docs.set(p, x.docs[p]); changed.push(p); });
+              Object.keys(x.ts || {}).forEach(p => vers.set(p, x.ts[p]));
+            }
+            if (changed.length) { notify(changed); remoteSubs.forEach(cb => { try { cb(changed); } catch (e) { /* a listener's own problem */ } }); }
           }
           rev = r.rev; desde = r.ahora;
         }
+        frescos++;
       } catch (e) {
         fails++;
         // one failed refresh can be a blip; two in a row (or the very first load failing) means the page is out of date
@@ -441,25 +481,136 @@ function makeDb(ses) {
   window.addEventListener('online', () => poll());
   window.addEventListener('offline', () => setOnline(false));
   const mapErr = e => {
-    const code = { unavailable: 'unavailable', sesion: 'revoked', permiso: 'permission_denied', ruta: 'invalid_argument', peticion: 'invalid_argument', grande: 'invalid_argument', no_encontrado: 'not_found' }[e.code] || 'internal';
+    const code = { conflicto: 'aborted', unavailable: 'unavailable', sesion: 'revoked', permiso: 'permission_denied', ruta: 'invalid_argument', peticion: 'invalid_argument', grande: 'invalid_argument', no_encontrado: 'not_found' }[e.code] || 'internal';
     return Object.assign(new Error(e.message), { code: code });
   };
-  async function write(ops) {
-    let r;
-    wseq++;
-    try { r = await call('escribir', { ops: ops }); } catch (e) {
-      if (e.code === 'unavailable') setOnline(false);
-      throw mapErr(e);
-    } finally { wseq++; }
+  /* three versions of a document (what this page had, what this page makes of it, what someone else saved meanwhile): the merge, part
+     by part (an object key by key; anything else whole). What only one side changed stays as that side left it; what both changed, as
+     this page leaves it (its path into clashes) */
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const isObj = o => !!o && typeof o === 'object' && !Array.isArray(o);
+  const STAMP = new Set(['actualizado', 'por', 'creado']);
+  // a list whose elements are objects with distinct ids: by id (null if it is not one)
+  const porId = a => { if (!Array.isArray(a)) return null; const m = new Map(); for (const x of a) { if (!isObj(x) || x.id == null || x.id === '' || m.has(String(x.id))) return null; m.set(String(x.id), x); } return m; };
+  function merge(base, mine, theirs, clashes, path) {
+    if (same(mine, base)) return theirs;
+    if (same(theirs, base) || same(theirs, mine)) return mine;
+    if (isObj(base) && isObj(mine) && isObj(theirs)) {
+      const o = {};
+      new Set([...Object.keys(base), ...Object.keys(mine), ...Object.keys(theirs)]).forEach(k => {
+        const v = STAMP.has(k) ? mine[k] : merge(base[k], mine[k], theirs[k], clashes, (path ? path + '.' : '') + k);
+        if (v !== undefined) o[k] = v;
+      });
+      return o;
+    }
+    // (a list of things with an id, changed on both sides: element by element; what they added stays, what one side removed goes)
+    const B = porId(base), M = porId(mine), T = porId(theirs);
+    if (B && M && T) {
+      const out = [], en = k => (path || '') + '[' + k + ']';
+      mine.forEach(x => {
+        const k = String(x.id);
+        if (B.has(k) && !T.has(k)) { if (!same(x, B.get(k))) { clashes.push(en(k)); out.push(x); } return; }
+        out.push(B.has(k) && T.has(k) ? merge(B.get(k), x, T.get(k), clashes, en(k)) : x);
+      });
+      theirs.forEach(x => { const k = String(x.id); if (!B.has(k) && !M.has(k)) out.push(x); else if (B.has(k) && !M.has(k) && !same(x, B.get(k))) clashes.push(en(k)); });
+      return out;
+    }
+    clashes.push(path || '');
+    return mine;
+  }
+  /* every write of a document this page knows carries its version: if someone saved it after this page read it, the server refuses it,
+     and the page reads it again, puts this change over theirs (merge) and tries again; so nobody's change is lost */
+  // the images a document names (retratos/{id}: portraits, chronicle pictures, plans…)
+  const IMG = /retratos\/[a-z0-9]{8,40}/g;
+  const imgsDe = o => (o == null ? [] : JSON.stringify(o).match(IMG) || []);
+  // the images that these changes leave unnamed by any document this page has: deleted in the same write (so «Deshacer», which
+  // brings back what a step deleted, brings them back too); the server deletes each only if nothing in the saga names it (escribir)
+  function sueltas(ops) {
+    const dentro = new Set(ops.map(op => op.ruta)), nuevo = new Map(), fuera = new Set();
+    ops.forEach(op => {
+      if (op.ruta.startsWith('retratos/')) return;
+      const ahora = docs.get(op.ruta), d = op.op === 'delete' ? undefined : op.op === 'update' ? Object.assign({}, ahora || {}, op.datos) : op.datos;
+      nuevo.set(op.ruta, d);
+      const siguen = new Set(imgsDe(d));
+      imgsDe(ahora).forEach(id => { if (!siguen.has(id)) fuera.add(id); });
+    });
+    if (!fuera.size) return [];
+    const usadas = new Set();
+    nuevo.forEach(d => imgsDe(d).forEach(id => usadas.add(id)));
+    docs.forEach((d, p) => { if (!dentro.has(p) && !p.startsWith('retratos/')) imgsDe(d).forEach(id => usadas.add(id)); });
+    return [...fuera].filter(id => !dentro.has(id) && !usadas.has(id) && docs.has(id)).map(id => ({ op: 'delete', ruta: id, suelta: true }));
+  }
+  // (o.callado: a cleanup of the page's own, not a change of the user's: nobody is told, so «Deshacer» does not see it)
+  async function write(ops, o) {
+    let r, extra = [];
+    // (what each document was before: the base of a merge, and for whoever listens)
+    const clashes = [];
+    let fusionado = false;   // (merged with someone else's change: the page is told again after the caller's own local copy)
+    ops = ops.map(op => {
+      if (op.op === 'delete' || !bases.has(op.ruta) || !docs.has(op.ruta)) return op;
+      const base = bases.get(op.ruta), now = docs.get(op.ruta);
+      if (same(base, now)) return op;
+      fusionado = true;
+      if (op.op === 'update') { const d = {}; Object.keys(op.datos).forEach(k => { d[k] = STAMP.has(k) ? op.datos[k] : merge((base || {})[k], op.datos[k], now[k], clashes, k); }); return Object.assign({}, op, { datos: d }); }
+      return Object.assign({}, op, { datos: merge(base, op.datos, now, clashes, '') });
+    });
+    const antes = ops.map(op => clone(docs.get(op.ruta)));
+    const mias = ops;
+    // (what each document really was before this write, for «Deshacer»: after a merge, what the other one had saved)
+    const previo = antes.slice();
+    for (let vez = 0; ; vez++) {
+      extra = sueltas(ops);
+      // (a delete carries its version only when asked to: {si: true}; then, if someone changed it meanwhile, it is not deleted)
+      const env = ops.map(op => ((op.op !== 'delete' && (op.si || vers.has(op.ruta))) || (op.op === 'delete' && op.si) ? Object.assign({}, op, { si: vers.get(op.ruta) || 0 }) : Object.assign({}, op, { si: undefined }))).concat(extra);
+      wseq++;
+      try { r = await call('escribir', { ops: env }); break; } catch (e) {
+        if (e.code === 'unavailable') setOnline(false);
+        if (e.code !== 'conflicto' || vez >= 3 || mias.some(op => op.op === 'delete' && op.si)) throw mapErr(e);
+      } finally { wseq++; }
+      // someone saved one of them meanwhile: read again (a read overlapped by another write of this page is dropped: again, a moment
+      // later) and merge
+      const f0 = frescos;
+      for (let k = 0; k < 5 && frescos === f0; k++) {
+        try { if (busyPoll) await busyPoll; await poll(true); } catch (e) { /* tried again with what there is */ }
+        if (frescos === f0) await new Promise(res => setTimeout(res, 150 * (k + 1)));
+      }
+      fusionado = true;
+      clashes.length = 0;
+      ops = mias.map((op, i) => {
+        if (op.op === 'delete') return op;
+        const suyo = clone(docs.get(op.ruta));
+        previo[i] = clone(suyo);
+        if (op.op === 'update') {
+          const d = {};
+          Object.keys(op.datos).forEach(k => { d[k] = STAMP.has(k) ? op.datos[k] : merge((antes[i] || {})[k], op.datos[k], (suyo || {})[k], clashes, k); });
+          return Object.assign({}, op, { datos: d });
+        }
+        return Object.assign({}, op, { datos: merge(antes[i], op.datos, suyo, clashes, '') });
+      });
+    }
+    ops = ops.map(op => { const c = Object.assign({}, op); delete c.si; return c; });
+    // (the unnamed images the server did delete go with the rest, with what they were, for «Deshacer»; one it kept stays)
+    const saltadas = new Set((r && r.saltadas) || []);
+    for (let i = ops.length - 1; i >= 0; i--) if (ops[i].op === 'delete' && saltadas.has(ops[i].ruta)) { ops.splice(i, 1); previo.splice(i, 1); }
+    extra.filter(op => !saltadas.has(op.ruta)).forEach(op => { ops.push({ op: 'delete', ruta: op.ruta }); previo.push(clone(docs.get(op.ruta))); });
+    if (clashes.length) clashSubs.forEach(cb => { try { cb(clashes.slice()); } catch (e) { /* a listener's own problem */ } });
     setOnline(true);
     const changed = [];
     ops.forEach(op => {
       if (op.op === 'delete') docs.delete(op.ruta);
       else if (op.op === 'update') docs.set(op.ruta, Object.assign({}, docs.get(op.ruta) || {}, op.datos));
       else docs.set(op.ruta, op.datos);
+      if (op.op === 'delete') vers.delete(op.ruta); else if (r && r.t) vers.set(op.ruta, r.t);
+      if (bases.has(op.ruta)) bases.set(op.ruta, clone(docs.get(op.ruta)));
       changed.push(op.ruta);
     });
     notify(changed);
+    // (merged with someone else's: tell the page again after the caller's own local copy, which is only this page's change)
+    if (fusionado) setTimeout(() => notify(changed), 0);
+    if (writeSubs.size && !(o && o.callado)) {
+      const L = ops.map((op, i) => ({ ruta: op.ruta, antes: previo[i], despues: clone(docs.get(op.ruta)) }));
+      writeSubs.forEach(cb => { try { cb(L); } catch (e) { /* a listener's own problem */ } });
+    }
     return r;
   }
   const clean = o => JSON.parse(JSON.stringify(o == null ? {} : o));
@@ -468,9 +619,10 @@ function makeDb(ses) {
     return {
       id: id, path: path,
       get: async () => { if (!loaded) await poll(); const d = docs.get(path); return { exists: d !== undefined, id: id, data: () => clone(d) }; },
-      set: data => write([{ op: 'set', ruta: path, datos: clean(data) }]),
-      update: data => write([{ op: 'update', ruta: path, datos: clean(data) }]),
-      delete: () => write([{ op: 'delete', ruta: path }]),
+      // (opts.si: only if nobody has saved it since this page read it)
+      set: (data, opts) => write([Object.assign({ op: 'set', ruta: path, datos: clean(data) }, opts && opts.si ? { si: true } : {})]),
+      update: (data, opts) => write([Object.assign({ op: 'update', ruta: path, datos: clean(data) }, opts && opts.si ? { si: true } : {})]),
+      delete: opts => write([Object.assign({ op: 'delete', ruta: path }, opts && opts.si ? { si: true } : {})]),
       onSnapshot: (cb, err) => { const s = { kind: 'doc', path: path, cb: cb, err: err }; subs.add(s); if (loaded) setTimeout(() => deliver(s), 0); else poll(); return () => subs.delete(s); }
     };
   }
@@ -484,9 +636,28 @@ function makeDb(ses) {
     }),
     onConnection: cb => { connSubs.add(cb); return () => connSubs.delete(cb); },
     // several changes in one request, so a retry never repeats only half of them
-    batch: () => { const ops = []; return { set: (p, d) => { ops.push({ op: 'set', ruta: p, datos: clean(d) }); }, delete: p => { ops.push({ op: 'delete', ruta: p }); }, commit: () => write(ops) }; },
+    batch: () => { const ops = []; return { set: (p, d, opts) => { ops.push(Object.assign({ op: 'set', ruta: p, datos: clean(d) }, opts && opts.si ? { si: true } : {})); }, delete: (p, opts) => { ops.push(Object.assign({ op: 'delete', ruta: p }, opts && opts.si ? { si: true } : {})); }, commit: () => write(ops) }; },
+    onWrite: cb => { writeSubs.add(cb); return () => writeSubs.delete(cb); },
+    onRemote: cb => { remoteSubs.add(cb); return () => remoteSubs.delete(cb); },
+    onClash: cb => { clashSubs.add(cb); return () => clashSubs.delete(cb); },
+    // (two editors of one document share its base: it goes when the last one lets it go)
+    fija: rutas => {
+      rutas.forEach(p => { if (!basesN.get(p)) bases.set(p, clone(docs.get(p))); basesN.set(p, (basesN.get(p) || 0) + 1); });
+      let suelto = false;
+      return () => { if (suelto) return; suelto = true; rutas.forEach(p => { const n = (basesN.get(p) || 1) - 1; if (n > 0) basesN.set(p, n); else { basesN.delete(p); bases.delete(p); } }); };
+    },
     _poll: poll,
-    _blob: id => { const d = docs.get(id); return d && d.data ? d.data : null; },
+    // (an image comes from the server without its bytes, only the signature to ask for it: imagen.php, when an <img> shows it)
+    _blob: id => {
+      const d = docs.get(id);
+      if (!d) return null;
+      if (d.data) return d.data;
+      if (!d.k) return null;
+      const u = new URL(CFG.backend, location.href);
+      u.pathname = u.pathname.replace(/[^/]*$/, 'imagen.php');
+      u.search = '?s=' + encodeURIComponent(ses.saga.id) + '&r=' + encodeURIComponent(id) + '&k=' + encodeURIComponent(d.k);
+      return u.href;
+    },
     _upload: async (blob, opts) => {
       const url = await new Promise((ok, ko) => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.onerror = () => ko(fr.error); fr.readAsDataURL(blob); });
       const id = 'retratos/' + rid(16);

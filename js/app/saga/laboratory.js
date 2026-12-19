@@ -22,6 +22,8 @@ import { openLabAsist } from './labasist.js';
 import { sanctumSec } from './sanctum.js';
 import { LAB_COMUNES, LAB_DISPOSICION, LAB_EJ_OBJ, LAB_ESTANDAR, LAB_HECHIZOS, LAB_INTRO, LAB_OBJETOS, LAB_PRINCIPIOS, LAB_VIDA } from './laboratoriolibro.js';
 import { anotaInformidad } from './informidad.js';
+import { campoImg, guardaImagen } from './imagenes.js';
+import { autoGuardado, restaura } from './autoguardado.js';
 
 let LD = null, LD_P = null;
 /* las reglas del libro: se piden la primera vez que hacen falta; al llegar, se vuelve a pintar */
@@ -179,7 +181,13 @@ const espTxt = esp => Object.keys(esp).sort((a, b) => esp[b] - esp[a]).map(k => 
 /* ---------- el plano del laboratorio: una imagen subida con la saga (lab.plano = { id }), como las de la crónica;
    va en la hoja de Laboratorio del libro (pág. 181), y la que ningún otro laboratorio usa se borra con él */
 const PLANO_MAX = 1600, SUBIDOS = {};
-const planoSrc = l => (l && l.plano && l.plano.id ? SUBIDOS[l.plano.id] || (window.EM_WEB.blobUrl && window.EM_WEB.blobUrl(l.plano.id)) || null : null);
+// (an upload of this session is kept until the saga's copy arrives, then let go)
+const planoSrc = l => {
+  if (!l || !l.plano || !l.plano.id) return null;
+  const u = window.EM_WEB.blobUrl && window.EM_WEB.blobUrl(l.plano.id);
+  if (u) { delete SUBIDOS[l.plano.id]; return u; }
+  return SUBIDOS[l.plano.id] || null;
+};
 const planoLibre = (id, sin) => !!id && !Object.keys(S.lab || {}).some(k => k !== sin && S.lab[k] && S.lab[k].plano && S.lab[k].plano.id === id);
 async function subirPlano(file) {
   const small = await shrinkImage(file, PLANO_MAX);
@@ -295,7 +303,7 @@ async function guardar(id, doc, pjId, msg, borrar) {
   (borrar || []).forEach(x => batch.delete(x));
   const libres = [];
   if (pjId) Object.keys(S.lab).forEach(k => { if (k !== id && S.lab[k].dueno === pjId) { const o = Object.assign({}, S.lab[k], { dueno: '', previo: pjId }); batch.set('laboratorios/' + k, o); libres.push([k, o]); } });
-  const ok = await dbWrite(() => batch.commit(), msg || 'Laboratorio guardado');
+  const ok = await dbWrite(() => batch.commit(), msg === null ? null : msg || 'Laboratorio guardado');   // (null: no message, as it saves itself)
   if (!ok) return null;
   libres.forEach(([k, o]) => localPut('lab', k, o));
   localPut('lab', id, out);
@@ -313,7 +321,7 @@ function asignar(labId, pjId, msg) {
 }
 
 /* ---------- crear o editar */
-function openLabEditor(labId, pjId, base, alGuardar) {
+function openLabEditor(labId, pjId, base, alGuardar, como) {
   const D = labData();
   if (!D) { toast('Cargando las reglas del laboratorio… vuelve a pulsar en un momento.'); return; }
   const ex = labId ? S.lab[labId] : null;
@@ -456,16 +464,51 @@ function openLabEditor(labId, pjId, base, alGuardar) {
     ejemplos, ajuste,
     field('Rasgos de personalidad', inp(d.rasgos, v => { d.rasgos = v; }, { placeholder: 'Con Informidad, uno o más: Extravagante +1…' })),
     field('Distintivos y foco', inp(d.foco, v => { d.foco = v; }, { placeholder: 'Un gran caldero de cobre en el centro…' })),
-    field('Descripción', h('textarea', { rows: 4, oninput: ev => { d.desc = ev.target.value; } }, d.desc || '')), planoField(d, plano),
+    field('Descripción', h('textarea', { rows: 4, oninput: ev => { d.desc = ev.target.value; } }, d.desc || '')), campoImg(d, 'laboratorio', 'Imagen del laboratorio'), planoField(d, plano),
     h('h3', { class: 'lab-sub', text: 'Cómo queda' }), res];
   const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
-  const actions = [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')];
+  // one that exists (not a copy of another) saves each change as it is made (autoguardado.js); a new one is made with «Guardar»
+  const editar = !!ex && !base;
+  let auto = null;
+  const actions = editar ? [h('button', { type: 'button', class: 'btn ghost', onclick: () => close.ask() }, 'Cerrar')] : [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')];
   if (ex) actions.push(confirmButton('Borrar', 'Pulsa otra vez para borrar el laboratorio', async () => {
-    const old = ex.plano && ex.plano.id;
+    if (auto) await auto.apaga();   // (nothing pending may bring it back: a save under way ends first)
+    const cur = S.lab[labId] || ex, old = cur.plano && cur.plano.id;
     if (await dbWrite(() => { const b = S.db.batch(); b.delete('laboratorios/' + labId); if (planoLibre(old, labId)) b.delete(old); return b.commit(); }, 'Laboratorio borrado')) { const o = Object.assign({}, S.lab); delete o[labId]; S.lab = o; sagaChanged(); close(); }
+    else if (auto) { close(); openLabEditor(labId, pjId, base, alGuardar); }
   }));
-  const close = openModal(ex ? 'Laboratorio' : 'Crear un laboratorio', body, actions);
+  const close = openModal(ex ? 'Laboratorio' : 'Crear un laboratorio', body, actions, () => (auto ? auto.alCerrar() : ''));
   draw();
+  if (editar) {
+    const caja = [...document.querySelectorAll('.modal')].pop();
+    const fich = f => (f ? [f.name, f.size, f.lastModified] : null);
+    const foto = () => JSON.stringify([Object.assign({}, d, { _imgFile: fich(d._imgFile) }), fich(plano.file), plano.quitar]);
+    const valida = () => (String(d.n || '').trim() ? null : [nIn, 'Ponle un nombre al laboratorio.']);
+    const guardarYa = async () => {
+      // the plan and the picture first: uploaded, they go into d (the plan it no longer has goes away in the same write, gate.js, and «Deshacer» brings it back)
+      // (another plan or picture chosen, or «Quitar», while one went up stays for the next save)
+      if (plano.file) {
+        const pf = plano.file;
+        try { toast('Subiendo el plano…'); const up = await subirPlano(pf); if (plano.file === pf) { d.plano = up; plano.file = null; } }
+        catch (e) { toast(e && (e.code === 'unsupported_type' || e.code === 'invalid_request') ? 'Ese formato de imagen no se admite; prueba con JPG o PNG.' : 'No se ha podido subir el plano.'); return false; }
+      } else if (plano.quitar) { delete d.plano; plano.quitar = false; }
+      if (!(await guardaImagen(d))) return false;
+      if (!auto.vivo()) return false;   // (deleted or closed while the images went up)
+      const cur = S.lab[labId];
+      if (!cur) { auto.apaga(); close(); toast('Otra persona lo ha borrado.'); return false; }
+      // what is written, taken before writing: nothing pending (a picture or plan chosen meanwhile, or a «Quitar», is still to save)
+      const snap = JSON.stringify([Object.assign({}, d, { _imgFile: null, _imgQuitar: d._imgQuitar ? undefined : d._imgQuitar }), null, false]), c = labCalc(d, D);
+      // (the owner is not this editor's: the one it has now, so a lab just given to someone else elsewhere stays theirs)
+      const doc = Object.assign({}, d, { n: String(d.n || '').trim(), tam: Math.round(numv(d.tam)), perf: Math.round(numv(d.perf)), dueno: cur.dueno || '', calc: { car: c.car, esp: c.esp, puntos: c.puntos } });
+      if (cur.previo != null) doc.previo = cur.previo; else delete doc.previo;
+      delete doc._imgFile; delete doc._imgQuitar;
+      return (await guardar(labId, doc, null, null, [])) ? snap : false;
+    };
+    const recargar = k => { close(); if (S.lab[labId]) openLabEditor(labId, pjId, null, alGuardar, k); };
+    auto = autoGuardado({ caja: caja, foto: foto, guardar: guardarYa, valida: valida, rutas: ['laboratorios/' + labId], recargar: recargar, cierra: () => close() });
+    if (como) restaura(caja, como);
+    return;
+  }
   save.addEventListener('click', async () => {
     const n = String(d.n || '').trim();
     if (!n) { falta(nIn, 'Ponle un nombre al laboratorio.'); return; }
@@ -475,6 +518,8 @@ function openLabEditor(labId, pjId, base, alGuardar) {
       try { toast('Subiendo el plano…'); d.plano = await subirPlano(plano.file); }
       catch (e) { save.disabled = false; toast(e && (e.code === 'unsupported_type' || e.code === 'invalid_request') ? 'Ese formato de imagen no se admite; prueba con JPG o PNG.' : 'No se ha podido subir el plano.'); return; }
     } else if (plano.quitar) delete d.plano;
+    if (!await guardaImagen(d)) return;
+    delete d._imgFile; delete d._imgQuitar;
     // the plan it had, when it changes and no other laboratory uses it (a copy of a lab keeps the same image)
     const borrar = viejo && (!d.plano || d.plano.id !== viejo) && planoLibre(viejo, ex && !base ? labId : null) ? [viejo] : [];
     const doc = Object.assign({}, d, { n: n, tam: Math.round(numv(d.tam)), perf: Math.round(numv(d.perf)), dueno: ex && !base ? (ex.dueno || '') : pjId,

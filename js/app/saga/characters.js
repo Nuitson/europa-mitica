@@ -5,7 +5,9 @@ import { page } from '../views.js';
 import { zoomImg } from '../blocks.js';
 import { ABIL_CATS, CHAR_DESC, CHARS, S, SEASONS, TIPOS, TIPOS_PL, tkey } from './state.js';
 import { botonGaleria } from './galeria.js';
-import { allSeen, confirmButton, dbWrite, falta, field, inp, localPut, monogram, openModal, pjsSorted, sagaCrumbs, sel, stamp, statusNote, sumRep, toast } from './core.js';
+import { autoGuardado, restaura } from './autoguardado.js';
+import { retratoDe } from './imagenes.js';
+import { allSeen, confirmButton, dbWrite, falta, field, inp, localPut, monogram, openModal, portraitSrc, pjsSorted, sagaCrumbs, sel, stamp, statusNote, sumRep, toast } from './core.js';
 import { skey, edadTxt, abCost, abLvl, academic, artLvl, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, curSeason, entriesOf, estadoFisico, formaActiva, formaBlock, formaButtons, formasOf, HER, isRitual, magnitude, labBonos, labDe, malusOf, manaArt, manaHab, numv, pjCar, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, realmMod, refocusCer, sagaAura, saveHurt, sgn, sname, spellTotal, vdCards, esReserva, TXT_RESERVA, domLvl, domXp } from './rules.js';
 import { vidaDePj } from './alianzahojas.js';
 import { envDe, openRitual } from './envejecimiento.js';
@@ -48,6 +50,8 @@ import { viewPresentacion } from './presentacion.js';
 import { tamEf, efectosDe } from './virtudesjuego.js';
 import { panelEfectos } from './virtudesficha.js';
 import { botonInfo, openGuiaHabilidades } from './habilidades.js';
+// the portrait of a character; without one, the figure of its kind (a grog, a servant, a house…) and not its initials
+const retrato = (p, cls) => { const m = monogram(p, cls); return m.tagName === 'IMG' ? m : retratoDe(p, cls); };
 
 /* ---------- PERSONAJES */
 function viewCharacters() {
@@ -71,7 +75,7 @@ function viewCharacters() {
     const grid = h('div', { class: 'docs saga-cards' });
     list.forEach(p => {
       const ent = entriesOf(p._id);
-      grid.appendChild(h('a', { class: 'dcard pj-card' + (p.activo === false ? ' inactive' : ''), href: '#pj--' + p._id }, [monogram(p, 'mono big'), h('div', { class: 'in' }, [
+      grid.appendChild(h('a', { class: 'dcard pj-card' + (p.activo === false ? ' inactive' : ''), href: '#pj--' + p._id }, [retrato(p, 'mono big'), h('div', { class: 'in' }, [
         h('div', { class: 'dp', text: [p.casa, esReserva(p) ? 'grog de reserva: cualquier jugador' : p.jugador ? 'juega ' + p.jugador : ''].filter(Boolean).join(' · ') }),
         h('div', { class: 'dt1', text: p.nombre }),
         p.sub || p.nacimiento ? h('div', { class: 'db', text: [p.sub, edadTxt(ca, p.nacimiento)].filter(Boolean).join(' · ') }) : null,
@@ -89,7 +93,7 @@ const enterrados = () => pjsSorted(true).concat(criaturasSorted()).filter(p => p
   .sort((a, b) => skey(numv(a.enterrado.anio), numv(a.enterrado.est)) - skey(numv(b.enterrado.anio), numv(b.enterrado.est)) || String(a.nombre).localeCompare(String(b.nombre), 'es'));
 function cementerio() {
   const L = enterrados(), grid = h('div', { class: 'docs saga-cards' });
-  L.forEach(p => grid.appendChild(h('a', { class: 'dcard pj-card inactive', href: '#pj--' + p._id }, [monogram(p, 'mono big'), h('div', { class: 'in' }, [
+  L.forEach(p => grid.appendChild(h('a', { class: 'dcard pj-card inactive', href: '#pj--' + p._id }, [retrato(p, 'mono big'), h('div', { class: 'in' }, [
     h('div', { class: 'dp', text: [p.pnj ? 'PNJ' : p.tipo, p.casa].filter(Boolean).join(' · ') }),
     h('div', { class: 'dt1', text: p.nombre }),
     h('div', { class: 'db', text: 'Enterrado en ' + sname(numv(p.enterrado.anio), numv(p.enterrado.est)) + (p.nacimiento ? ' · n. ' + p.nacimiento : '') }),
@@ -99,7 +103,7 @@ function cementerio() {
 /* the creatures' cards, under «Criaturas» (in Personajes, and the PNJ ones in PNJ) */
 function gridCriaturas(crias) {
   const grid = h('div', { class: 'docs saga-cards' });
-  crias.forEach(p => grid.appendChild(h('a', { class: 'dcard pj-card' + (p.activo === false ? ' inactive' : ''), href: '#pj--' + p._id }, [monogram(p, 'mono big'), h('div', { class: 'in' }, [
+  crias.forEach(p => grid.appendChild(h('a', { class: 'dcard pj-card' + (p.activo === false ? ' inactive' : ''), href: '#pj--' + p._id }, [retrato(p, 'mono big'), h('div', { class: 'in' }, [
     h('div', { class: 'dp', text: p.criatura && p.criatura.reino ? 'Poder ' + (REINO_POW_TXT[p.criatura.reino] || p.criatura.reino) + ' ' + poderDe(p) : 'Criatura mundana' }),
     h('div', { class: 'dt1', text: p.nombre }),
     p.concepto ? h('div', { class: 'db', text: p.concepto }) : null,
@@ -129,7 +133,7 @@ function viewPnjs() {
     const grid = h('div', { class: 'docs saga-cards' });
     list.forEach(p => {
       const ob = objetivoTxt(p);
-      grid.appendChild(h('a', { class: 'dcard pj-card' + (p.activo === false ? ' inactive' : ''), href: '#pj--' + p._id }, [monogram(p, 'mono big'), h('div', { class: 'in' }, [
+      grid.appendChild(h('a', { class: 'dcard pj-card' + (p.activo === false ? ' inactive' : ''), href: '#pj--' + p._id }, [retrato(p, 'mono big'), h('div', { class: 'in' }, [
         h('div', { class: 'dp', text: [p.tipo, p.casa].filter(Boolean).join(' · ') }),
         h('div', { class: 'dt1', text: p.nombre }),
         p.sub || p.nacimiento ? h('div', { class: 'db', text: [p.sub, edadTxt(ca, p.nacimiento)].filter(Boolean).join(' · ') }) : null,
@@ -156,8 +160,8 @@ function viewPj(id, tab) {
   const [ca, ce] = curSeason();
   page.appendChild(sagaCrumbs(pj.pnj ? [['PNJ', '#pnj'], [pj.nombre, null]] : [['Personajes', '#personajes'], [pj.nombre, null]]));
   const head = h('header', { class: 'pj-head' });
-  const ret = monogram(pj, 'pj-portrait');
-  if (ret.tagName === 'IMG') zoomImg(ret, ret.src);   // pressed, the portrait opens big
+  const ret = retrato(pj, 'pj-portrait');
+  if (ret.tagName === 'IMG' && portraitSrc(pj)) zoomImg(ret, ret.src);   // pressed, the portrait opens big
   head.appendChild(ret);
   const hi = h('div', { class: 'pj-hi' });
   hi.appendChild(h('h1', { class: 'doc-title', text: pj.nombre }));
@@ -523,24 +527,29 @@ const VOZ = [[1, 'Voz atronadora (+1)'], [0, 'Voz firme'], [-5, 'Voz tenue (−5
 const GESTOS = [[1, 'Gestos vigorosos (+1)'], [0, 'Gestos vehementes'], [-2, 'Gestos sutiles (−2)'], [-5, 'Sin gestos (−5)']];
 const visOf = pj => { const o = {}; Object.entries((pj && pj.vis) || {}).forEach(([a, n]) => { const v = Math.max(0, Math.round(numv(n))); if (ARTS.includes(a) && v) o[a] = v; }); return o; };
 /* the magus's own vis, by Art: edited by hand (what they gather, buy or receive) */
-function openVisPj(id) {
+function openVisPj(id, re) {
   const pj = S.pj[id];
-  if (!pj) return;
+  if (!pj) { if (re && re.antes) re.antes(); return; }   // (gone: a window drawn again from what is saved just closes)
   const v = visOf(pj);
   const ins = {};
   const grid = h('div', { class: 'art-inputs' }, ARTS.map(a => h('label', { class: 'ai', style: '--a:' + artVar(a) }, [h('span', { text: a }),
     ins[a] = h('input', { type: 'number', min: '0', step: '1', inputmode: 'numeric', value: v[a] ? String(v[a]) : '', placeholder: '0', 'aria-label': 'Peones de ' + a })])));
-  const go = h('button', { type: 'button', class: 'btn' }, 'Guardar');
+  let auto = null;
+  if (re && re.antes) re.antes();   // (drawn again from what is saved: the old window goes away just now)
   const close = openModal('Reserva de vis de ' + pj.nombre, [h('p', { class: 'fh', text: 'Los peones que lleva el mago, por Arte. Los que gaste al lanzar se restan de aquí.' }), grid],
-    [go, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
-  go.addEventListener('click', async () => {
-    const out = {};
-    ARTS.forEach(a => { const n = Math.max(0, Math.round(numv(ins[a].value))); if (n) out[a] = n; });
-    const datos = stamp({ vis: out }, false);
-    go.disabled = true;
-    if (await dbWrite(() => S.db.doc('personajes/' + id).update(datos), 'Reserva de vis guardada')) { localPut('pj', id, Object.assign({}, S.pj[id] || pj, datos)); close(); }
-    else go.disabled = false;
-  });
+    [h('button', { type: 'button', class: 'btn ghost', onclick: () => close.ask() }, 'Cerrar')], () => (auto ? auto.alCerrar() : ''));
+  const caja = [...document.querySelectorAll('.modal')].pop();
+  if (re && re.como) restaura(caja, re.como);
+  // saved as it changes (autoguardado.js)
+  const out = () => { const o = {}; ARTS.forEach(a => { const n = Math.max(0, Math.round(numv(ins[a].value))); if (n) o[a] = n; }); return o; };
+  auto = autoGuardado({ caja: caja, foto: () => JSON.stringify(out()), rutas: ['personajes/' + id], cierra: () => close(),
+    guardar: async () => {
+      const datos = stamp({ vis: out() }, false);
+      if (!(await dbWrite(() => S.db.doc('personajes/' + id).update(datos), null))) return false;
+      localPut('pj', id, Object.assign({}, S.pj[id] || pj, datos));
+      return true;
+    },
+    recargar: como => openVisPj(id, { como: como, antes: () => close() }) });
 }
 /* Spell Mastery (ArM5, «Spell Mastery»): the Ability of each spell, its level and the special abilities: one for each level.
    The px come from the seasons' rows «Maestría: <hechizo>» (rules.js, calc); the level the sheet gives is the starting one. */
@@ -966,53 +975,90 @@ function espCtl(id) {
       'aria-label': (tiene ? 'Cambiar la especialidad de ' : 'Poner especialidad a ') + x.n, onclick: () => openEsp(id, x) }, tiene ? 'cambiar' : '+ esp.');
   };
 }
-function openEsp(id, x) {
+function openEsp(id, x, re) {
   const pj = S.pj[id];
-  if (!pj) return;
+  if (!pj) { if (re && re.antes) re.antes(); return; }   // (gone: a window drawn again from what is saved just closes)
   const master = S.owner === true;
   const ip = h('input', { type: 'text', value: String(x.esp || ''), maxlength: '60', autocomplete: 'off', placeholder: 'Por ejemplo: magos, espada, leer labios…' });
+  // the same write, by the button (the player: set once, so it is not saved halfway as they type) or as it changes (the master)
+  const escribe = async (v, msg) => {
+    const hab = JSON.parse(JSON.stringify((S.pj[id] || pj).hab || []));
+    let r = hab.find(y => tkey(y.n) === tkey(x.n));
+    if (!r) { r = { n: x.n, cat: x.cat || 'Otras', esp: '', base: 0 }; hab.push(r); }   // an Ability that only has the seasons' px
+    r.esp = v;
+    const datos = stamp({ hab: hab }, false);
+    const ok = await dbWrite(() => S.db.doc('personajes/' + id).update(datos), msg);
+    if (ok) localPut('pj', id, Object.assign({}, S.pj[id] || pj, datos));
+    return ok;
+  };
+  if (master) {
+    let auto = null;
+    if (re && re.antes) re.antes();   // (drawn again from what is saved: the old window goes away just now)
+    const close = openModal('Especialidad de ' + x.n, [field('Especialidad', ip, 'Como máster puedes cambiarla o quitarla cuando quieras.', null)],
+      [h('button', { type: 'button', class: 'btn ghost', onclick: () => close.ask() }, 'Cerrar')], () => (auto ? auto.alCerrar() : ''));
+    const caja = [...document.querySelectorAll('.modal')].pop();
+    if (re && re.como) restaura(caja, re.como);
+    auto = autoGuardado({ caja: caja, foto: () => JSON.stringify(ip.value.trim()), rutas: ['personajes/' + id], cierra: () => close(),
+      guardar: async () => !!(await escribe(ip.value.trim(), null)),
+      recargar: como => {
+        const r = ((S.pj[id] || {}).hab || []).find(y => tkey(y.n) === tkey(x.n));
+        openEsp(id, Object.assign({}, x, { esp: r ? r.esp || '' : '' }), { como: como, antes: () => close() });
+      } });
+    return;
+  }
   const go = h('button', { type: 'button', class: 'btn' }, 'Guardar');
-  const close = openModal('Especialidad de ' + x.n, [field('Especialidad', ip, master ? 'Como máster puedes cambiarla o quitarla cuando quieras.' : 'Piénsala bien: una vez puesta, solo el máster puede cambiarla.', master ? null : 'req')],
+  const close = openModal('Especialidad de ' + x.n, [field('Especialidad', ip, 'Piénsala bien: una vez puesta, solo el máster puede cambiarla.', 'req')],
     [go, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
   go.addEventListener('click', async () => {
     const v = ip.value.trim();
-    if (!v && !master) { falta(ip, 'Escribe la especialidad.'); return; }
-    const hab = JSON.parse(JSON.stringify((S.pj[id] || pj).hab || []));
-    let r = hab.find(y => tkey(y.n) === tkey(x.n));
-    if (r && String(r.esp || '').trim() && !master) { toast('Ya tiene especialidad: solo el máster puede cambiarla.'); close(); return; }
-    if (!r) { r = { n: x.n, cat: x.cat || 'Otras', esp: '', base: 0 }; hab.push(r); }   // an Ability that only has the seasons' px
-    r.esp = v;
+    if (!v) { falta(ip, 'Escribe la especialidad.'); return; }
+    const r = ((S.pj[id] || pj).hab || []).find(y => tkey(y.n) === tkey(x.n));
+    if (r && String(r.esp || '').trim()) { toast('Ya tiene especialidad: solo el máster puede cambiarla.'); close(); return; }
     go.disabled = true;
-    const datos = stamp({ hab: hab }, false);
-    const ok = await dbWrite(() => S.db.doc('personajes/' + id).update(datos), v ? 'Especialidad guardada' : 'Especialidad quitada');
-    if (ok) { localPut('pj', id, Object.assign({}, S.pj[id] || pj, datos)); close(); } else go.disabled = false;
+    if (await escribe(v, 'Especialidad guardada')) close(); else go.disabled = false;
   });
 }
 
 /* the player's note on a virtue or flaw (x.detalle): which condition, which creature, which place… It shows under its
    name on the sheet and first in its description. Whoever can change the sheet writes it */
 function notaOpts(id, x, clase) { return id && canWrite() ? { nota: () => openNotaVd(id, x, clase) } : null; }
-function openNotaVd(id, x, clase) {
+function openNotaVd(id, x, clase, re) {
   const pj = S.pj[id];
-  if (!pj) return;
+  if (!pj) { if (re && re.antes) re.antes(); return; }   // (gone: a window drawn again from what is saved just closes)
   const k = clase === 'defecto' ? 'defectos' : 'virtudes';
   const ta = h('textarea', { rows: 4, maxlength: '600', placeholder: pideNota(x, clase) ? 'Esta pide que digas cuál: por ejemplo, la acción de Condición necesaria, la criatura, el lugar…' : 'Lo que concreta esta ' + (clase === 'defecto' ? 'defecto' : 'virtud') + ' en este personaje' }, String(x.detalle || ''));
-  const go = h('button', { type: 'button', class: 'btn' }, 'Guardar');
+  let auto = null;
+  if (re && re.antes) re.antes();   // (drawn again from what is saved: the old window goes away just now)
   const close = openModal('Nota de ' + vdLabel(x, pj.genero), [field('Nota', ta, 'Sale debajo de su nombre en la ficha y al principio de su descripción.')],
-    [go, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
-  go.addEventListener('click', async () => {
-    const live = S.pj[id] || pj, lista = JSON.parse(JSON.stringify(live[k] || []));
-    // the same one in the saved sheet: by its place, or by its name
-    let i = (live[k] || []).indexOf(x);
-    if (i < 0) i = lista.findIndex(y => y && y.n === x.n && (y.obj || '') === (x.obj || ''));
-    if (i < 0) { toast('No se encuentra en la ficha: edítala y vuelve a probar.'); close(); return; }
-    const v = ta.value.trim();
-    if (v) lista[i].detalle = v; else delete lista[i].detalle;
-    go.disabled = true;
-    const datos = stamp({ [k]: lista }, false);
-    const ok = await dbWrite(() => S.db.doc('personajes/' + id).update(datos), v ? 'Nota guardada' : 'Nota quitada');
-    if (ok) { localPut('pj', id, Object.assign({}, live, datos)); close(); } else go.disabled = false;
-  });
+    [h('button', { type: 'button', class: 'btn ghost', onclick: () => close.ask() }, 'Cerrar')], () => (auto ? auto.alCerrar() : ''));
+  const caja = [...document.querySelectorAll('.modal')].pop();
+  if (re && re.como) restaura(caja, re.como);
+  // the same one in the saved sheet: at the place it had (if it is still that one), or else by its name
+  const igual = y => !!y && y.n === x.n && (y.obj || '') === (x.obj || '');
+  let pos = (pj[k] || []).indexOf(x);
+  const sitio = live => {
+    const L = live[k] || [];
+    if (pos >= 0 && igual(L[pos])) return pos;
+    const i = L.findIndex(igual);
+    if (i >= 0) pos = i;
+    return i;
+  };
+  auto = autoGuardado({ caja: caja, foto: () => JSON.stringify(ta.value.trim()), rutas: ['personajes/' + id], cierra: () => close(),
+    guardar: async () => {
+      const live = S.pj[id] || pj, lista = JSON.parse(JSON.stringify(live[k] || [])), i = sitio(live);
+      if (i < 0) { toast('No se encuentra en la ficha: edítala y vuelve a probar.'); return false; }
+      const v = ta.value.trim();
+      if (v) lista[i].detalle = v; else delete lista[i].detalle;
+      const datos = stamp({ [k]: lista }, false);
+      if (!(await dbWrite(() => S.db.doc('personajes/' + id).update(datos), null))) return false;
+      localPut('pj', id, Object.assign({}, live, datos));
+      return true;
+    },
+    recargar: como => {
+      const live = S.pj[id] || pj, i = sitio(live);
+      if (i < 0) { close(); return; }
+      openNotaVd(id, live[k][i], clase, { como: como, antes: () => close() });
+    } });
   setTimeout(() => ta.focus(), 30);
 }
 // the Virtues tab: name (its description), type, value, the player's note, and the button to write it

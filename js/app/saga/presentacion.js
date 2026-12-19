@@ -13,6 +13,7 @@
 import { h } from '../base.js';
 import { S } from './state.js';
 import { retratoPos } from './core.js';
+import { defecto, tipoPj } from './imagenes.js';
 import { fotosDe, galeria, jugadoresPres } from './galeria.js';
 
 const RAPIDO = 4000;   // how often it reads the saga while open (the changes from this browser arrive at once)
@@ -51,7 +52,7 @@ function pinta() {
 
 // the players' characters, on the right
 function pintaLado(p) {
-  const L = jugadoresPres(p).map(pj => ({ id: pj._id, n: pj.nombre || '', src: pj.retrato && pj.retrato.id ? window.EM_WEB.blobUrl(pj.retrato.id) : null, pos: retratoPos(pj) }));
+  const L = jugadoresPres(p).map(pj => ({ id: pj._id, n: pj.nombre || '', src: (pj.retrato && pj.retrato.id ? window.EM_WEB.blobUrl(pj.retrato.id) : null) || defecto(tipoPj(pj)), pos: pj.retrato && pj.retrato.id ? retratoPos(pj) : '' }));   // (no portrait: the figure of its kind)
   P.root.classList.toggle('sin-lado', !L.length);
   const firma = JSON.stringify(L.map(x => [x.id, x.n, x.src ? x.src.length + x.src.slice(-40) : '', x.pos]));
   if (firma === P.firmaLado) return;
@@ -73,7 +74,7 @@ function pintaLado(p) {
 // what the master puts on the screen: one figure each, with its picture and its name as its buttons say
 function pintaEscena(g) {
   const L = g.items.filter(x => x.pi || x.pn)
-    .map(x => ({ id: x.id, n: x.n || '', sub: x.sub || '', src: x.pi ? fotosDe(x)[0] || null : null, nom: !!x.pn }))
+    .map(x => ({ id: x.id, n: x.n || '', sub: x.sub || '', src: x.pi ? fotosDe(x)[0] || (x.pj && S.pj[x.pj] ? defecto(tipoPj(S.pj[x.pj])) : null) : null, nom: !!x.pn }))
     .filter(x => x.nom || x.src);
   P.esc.classList.toggle('solo-nom', L.length > 0 && L.every(x => !x.src));
   const nuevos = new Map();

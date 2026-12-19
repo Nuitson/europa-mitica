@@ -7,6 +7,8 @@ import { h, R } from '../base.js';
 import { SEASONS } from './state.js';
 import { field, inp, openModal, sel } from './core.js';
 import { curSeason, numv } from './rules.js';
+import { ctxId } from './alianzactx.js';
+import { autoGuardado, restaura } from './autoguardado.js';
 
 const VALORES = [1, 3, 6, 9, 12, 15];
 const TXT_RECOMPENSAS = 'Las alianzas que ofrecen recompensas a sus habitantes ven aumentada su lealtad hacia ella. El hecho de hacer una celebración puntual después de un suceso de cierta importancia conlleva la ganancia de 1 punto de lealtad; un calendario regular de días festivos que tenga al menos cuatro fechas en las que se realicen grandes eventos también proporciona 1 punto de lealtad al año, aunque, eso sí, le cuesta dinero a la alianza (ver el apartado de Gastos de la Sección 5: Riqueza y Pobreza).';
@@ -133,9 +135,16 @@ function editSucesos(f, guarda) {
   const body = [h('h3', { text: 'Apuntados' }), lista, total, h('h3', { text: 'Nuevo suceso' }), nuevo,
     h('h3', { text: 'Reputaciones que conocen los habitantes' }), h('p', { class: 'fh', text: TXT_REP }), repBox,
     h('h3', { text: 'Calendario de fiestas' }), field('Desde el año', inp(hb.fiestas, v => { hb.fiestas = v; drawLista(); }, { type: 'number', class: 'fa-n', placeholder: 'sin calendario' }), 'Al menos cuatro fechas de grandes eventos al año'), h('p', { class: 'fh', text: TXT_FIESTAS })];
-  const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
-  const close = openModal('Sucesos de la lealtad', body, [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
-  save.addEventListener('click', async () => { save.disabled = true; const ok = await guarda(f, 'Sucesos de la lealtad guardados'); save.disabled = false; if (ok) close(); });
+  // saved as it changes (autoguardado.js), into the covenant it was opened for; the new event's form is not saved until it is added
+  const cid = ctxId();
+  let auto = null;
+  const close = openModal('Sucesos de la lealtad', body, [h('button', { type: 'button', class: 'btn ghost', onclick: () => close.ask() }, 'Cerrar')], () => (auto ? auto.alCerrar() : ''));
+  auto = autoGuardado({ caja: [...document.querySelectorAll('.modal')].pop(), foto: () => JSON.stringify([hb.sucesos, hb.reps, hb.fiestas, hb.disc || null]),
+    // (guarda is bound to the covenant of the view that opened it: alianza.js)
+    guardar: () => guarda(f, null), rutas: [cid ? 'alianzas/' + cid : 'saga/estado'], cierra: () => close(),
+    // (after «Deshacer» or someone else's change: open again with the sheet as it is saved now)
+    recargar: c => { close(); import('./alianza.js').then(m => { editSucesos(m.fichaDe(cid), guarda); restaura([...document.querySelectorAll('.modal')].pop(), c); }); } });
+
 }
 // the list on the page
 function vistaSucesos(hb) {

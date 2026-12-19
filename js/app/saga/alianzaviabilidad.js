@@ -21,12 +21,15 @@ const dePlantilla = t => { if (!DE_PLANTILLA) DE_PLANTILLA = new Set(Object.valu
 const esPlan = (r, hecha) => !hecha && (LIGABLES.includes(String(r[0] || '').trim()) || dePlantilla(r[1]));
 function filasDe(f) {
   if (Array.isArray(f._filas)) return f._filas;
-  return (f.pc || []).map(r => ({ cat: String(r[0] || '').trim() || 'Otros', pts: pcFila(r).pts, plan: false }));
+  // (a row paid from a fund, like Recursos Secretos or Volumen Excepcional, does not cost the covenant's points: it is not in the total, so not in its category either)
+  return (f.pc || []).map(r => { const x = pcFila(r); return { cat: String(r[0] || '').trim() || 'Otros', pts: x.fondo ? 0 : x.pts, plan: false }; });
 }
 
 /* { pc: { tot, plan, pres, quedan }, items: [{ n: 'error'|'aviso'|'ok', t }] } */
 function viabilidad(ficha) {
-  const f = normalizaHojas(JSON.parse(JSON.stringify(ficha))), items = [], add = (n, tit, t) => items.push({ n: n, tit: tit, t: t });
+  // (a sheet that is already a copy of its own, ficha._copia, is not copied again: it is normalised in place)
+  const f = normalizaHojas(ficha && ficha._copia ? ficha : JSON.parse(JSON.stringify(ficha))), items = [], add = (n, tit, t) => items.push({ n: n, tit: tit, t: t });
+
   const nv = nivelDe(f), pres0 = numv(f.presupuesto), pres = pres0 > 0 ? pres0 : nv.elegido && isFinite(nv.n[1]) ? nv.n[1] : 0, filas = filasDe(f), plan = filas.filter(x => x.plan).reduce((t, x) => t + x.pts, 0), hechos = nv.tot - plan, quedan = pres > 0 ? pres - hechos : null;
   // every category of the book, with what is really spent in each (the template's rows are a suggestion, not a target to fill)
   const cats = PC_CATS.map(c => ({ cat: c, hecho: 0 }));

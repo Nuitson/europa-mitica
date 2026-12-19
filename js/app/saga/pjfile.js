@@ -15,13 +15,23 @@ const sinSello = o => { const c = clone(o); SELLO.forEach(k => { delete c[k]; })
 const IMG_OK = /^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/]+=*$/;
 
 /* ---------- export: the sheet as it is now, its seasons (oldest first) and the portrait */
-function exportPj(id) {
+// the portrait's bytes (the page has only its address, api/imagen.php, until it is fetched)
+async function comoDataUrl(src) {
+  if (!src || src.startsWith('data:')) return src;
+  try {
+    const res = await fetch(src);
+    if (!res.ok) return null;
+    const blob = await res.blob();
+    return await new Promise(ok => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.onerror = () => ok(null); fr.readAsDataURL(blob); });
+  } catch (e) { return null; }
+}
+async function exportPj(id) {
   const pj = S.pj[id];
   if (!pj) { toast('No se encuentra el personaje.'); return; }
   const personaje = sinSello(pj);
   delete personaje.retrato; // travels as an image in «retrato»: its id only means something in this saga
   const estaciones = entriesOf(id).map(e => { const c = sinSello(e); delete c.pj; return c; });
-  const img = pj.retrato && pj.retrato.id ? window.EM_WEB.blobUrl(pj.retrato.id) : null;
+  const img = await comoDataUrl(pj.retrato && pj.retrato.id ? window.EM_WEB.blobUrl(pj.retrato.id) : null);
   const out = { formato: FORMATO, fecha: Date.now(), origen: { saga: window.EM_WEB.saga.nombre || '', id: id }, personaje: personaje, estaciones: estaciones, retrato: img && IMG_OK.test(img) ? img : null };
   const blob = new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' });
   const a = h('a', { href: URL.createObjectURL(blob), download: (tkey(pj.nombre) || 'personaje') + '-' + new Date().toISOString().slice(0, 10) + '.json' });

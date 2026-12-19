@@ -6,8 +6,9 @@
    ni en las sagas que se creen después. Lo cambia o lo borra quien lo creó o un máster. */
 import { h, norm } from '../base.js';
 import { S, tkey, VD_CATS } from '../saga/state.js';
-import { confirmButton, dbWrite, field, openModal, sel, stamp } from '../saga/core.js';
+import { confirmButton, dbWrite, field, openModal, sel, stamp, toast } from '../saga/core.js';
 import { newId } from '../saga/rules.js';
+import { autoGuardado } from '../saga/autoguardado.js';
 import { etqChips, FX_OBJ, PROPIAS, SLOT_TXT, VD_ETQ, vdEffTxt, vdEntry, vdFx, vdGen, vdIndex, vdSlots } from './rules.js';
 
 const PAGE = 24;   // cards per page: whole rows with one, two, three or four columns
@@ -351,6 +352,17 @@ function openVdTab(o) {
   const newBtn = h('button', { type: 'button', class: 'btn ghost', onclick: () => openForm(null) }, 'Crear virtud o defecto');
   newBtn.hidden = !S.db;
   let formFrom = null;
+  // the form of one that exists saves itself as it goes (autoguardado.js): its status and «Deshacer» go in the window's footer
+  let fAuto = null;
+  // (it returns when any save under way has finished)
+  function paraAuto() {
+    if (!fAuto) return Promise.resolve();
+    const p = fAuto.apaga();
+    fAuto = null;
+    const m = formBox.closest('.modal');
+    if (m) m.querySelectorAll('.modal-f > .auto-estado, .modal-f > .auto-desh').forEach(n => n.remove());
+    return Promise.resolve(p);
+  }
   // who has it: the saved characters (this one apart, as it may have changed) and this one as it is now
   function usersOf(e) {
     const k = e.clase === 'virtud' ? 'virtudes' : 'defectos';
@@ -361,6 +373,7 @@ function openVdTab(o) {
     return names;
   }
   function openForm(e, nombre) {
+    if (fAuto) { fAuto.ya(); paraAuto(); }   // (another form was open: what it had pending is saved)
     const edit = !!e;
     const x = edit ? Object.assign({ clase: e.clase, valor: e.valor, cat: e.cat }, S.vd[e.propia])
       : { n: nombre || '', clase: st.clase || 'virtud', valor: 'Menor', cat: st.tipo || 'General', desc: '', tags: st.etq ? [st.etq] : [] };
@@ -393,33 +406,68 @@ function openVdTab(o) {
     const tBox = h('fieldset', { class: 'vdt-etq-f' }, [h('legend', { text: 'Qué hace' })].concat(tCbs.map(([t, cb]) => h('label', { class: 'chk' }, [cb, h('span', { text: t })]))));
     const addCb = edit ? null : h('input', { type: 'checkbox', id: 'vdt-new-add', checked: true });
     const save = h('button', { type: 'button', class: 'btn' }, edit ? 'Guardar cambios' : 'Crear');
-    const cancel = h('button', { type: 'button', class: 'btn ghost', onclick: () => closeForm(true) }, 'Cancelar');
+    // in a form of one that exists, «Cerrar»: what is pending is saved first (if something is wrong, it stays open and says so)
+    const cancel = h('button', { type: 'button', class: 'btn ghost', onclick: async () => {
+      if (fAuto) { if (!(await fAuto.ya())) return; paraAuto(); closeForm(true); draw(true); return; }
+      closeForm(true);
+    } }, edit ? 'Cerrar' : 'Cancelar');
     const del = edit ? confirmButton('Borrar', 'Pulsa otra vez para borrar' + lo(), async () => {
+      // (no saving in the middle: a save after the delete would bring it back)
+      if (fAuto) { await fAuto.ya(); await paraAuto(); }
       const ok = await dbWrite(() => S.db.doc('virtudes/' + e.propia).delete(), (e.clase === 'defecto' ? 'Borrado «' : 'Borrada «') + e.n + '».');
-      if (!ok) return;
+      if (!ok) { arranca(); return; }
       closeForm();
       draw(true);
       newBtn.focus();
     }) : null;
-    save.addEventListener('click', async () => {
-      const n = nIn.value.trim().replace(/\s+/g, ' ');
-      const desc = dIn.value.trim();
-      err.textContent = '';
-      if (n.length < 2) { err.textContent = 'Ponle un nombre.'; nIn.focus(); return; }
+    const nombreDe = () => nIn.value.trim().replace(/\s+/g, ' ');
+    const tagsDe = () => tCbs.filter(([, cb]) => cb.checked).map(([t]) => t);
+    // what is wrong with the name, or ''
+    function problema(n) {
+      if (n.length < 2) return 'Ponle un nombre.';
       // a name already in the compendium or in the saga would be two entries the sheets cannot tell apart
       const same = (vdIndex().byKey.get(tkey(n) + '|' + x.clase) || []).find(y => !edit || y.propia !== e.propia);
-      if (same) {
-        const una = x.clase === 'virtud' ? 'una virtud' : 'un defecto';
-        err.textContent = same.propia ? 'Ya hay ' + una + ' de la saga con ese nombre.' : 'Ya hay ' + una + ' con ese nombre en el compendio (' + bookOf(same) + '): búsca' + lo() + ' en la lista o usa otro nombre.';
-        nIn.focus();
-        return;
-      }
-      save.disabled = true;
-      const id = edit ? e.propia : newId('vd ' + n);
-      const prev = (edit && S.vd[id]) || {};
-      const data = stamp({ n: n, clase: x.clase, valor: vSel.value, cat: x.cat, desc: desc, tags: tCbs.filter(([, cb]) => cb.checked).map(([t]) => t), autor: prev.autor || S.uid || null }, !edit);
+      if (!same) return '';
+      const una = x.clase === 'virtud' ? 'una virtud' : 'un defecto';
+      return same.propia ? 'Ya hay ' + una + ' de la saga con ese nombre.' : 'Ya hay ' + una + ' con ese nombre en el compendio (' + bookOf(same) + '): búsca' + lo() + ' en la lista o usa otro nombre.';
+    }
+    const datos = (id, n, isNew) => {
+      const prev = (!isNew && S.vd[id]) || {};
+      const data = stamp({ n: n, clase: x.clase, valor: vSel.value, cat: x.cat, desc: dIn.value.trim(), tags: tagsDe(), autor: prev.autor || S.uid || null }, isNew);
       if (prev.creado) data.creado = prev.creado;
-      const ok = await dbWrite(() => S.db.doc('virtudes/' + id).set(data), (edit ? 'Guardad' : 'Cread') + (x.clase === 'defecto' ? 'o' : 'a') + ' «' + n + '»' + (edit ? '.' : ' en esta saga.'));
+      return data;
+    };
+    // one that exists: each change is saved a moment after it is made, on the same document (no message each time)
+    function arranca() {
+      const caja = formBox.closest('.modal');
+      if (!edit || !caja) return;
+      fAuto = autoGuardado({
+        caja: caja,
+        foto: () => JSON.stringify([nombreDe(), x.clase, vSel.value, x.cat, dIn.value.trim(), tagsDe()]),
+        valida: () => { const p = problema(nombreDe()); return p ? [nIn, p] : null; },
+        guardar: async () => {
+          // someone else deleted it meanwhile: it is not made again
+          if (!S.vd[e.propia]) { paraAuto(); toast('Otra persona lo ha borrado.'); closeForm(); draw(true); return false; }
+          err.textContent = '';
+          const ok = await dbWrite(() => S.db.doc('virtudes/' + e.propia).set(datos(e.propia, nombreDe(), false)), null);
+          if (ok) refresh();
+          return !!ok;
+        },
+        rutas: ['virtudes/' + e.propia],
+        // drawn again from what is saved (after «Deshacer», or someone else's change); gone: back to the list
+        recargar: () => { refresh(); const ne = LIST.find(y => y.propia === e.propia); if (ne && S.vd[e.propia]) openForm(ne); else { paraAuto(); closeForm(); draw(true); } },
+        cierra: () => { paraAuto(); closeForm(); draw(true); },
+        boton: save
+      });
+    }
+    save.addEventListener('click', async () => {
+      const n = nombreDe();
+      err.textContent = '';
+      const p = problema(n);
+      if (p) { err.textContent = p; nIn.focus(); return; }
+      save.disabled = true;
+      const id = newId('vd ' + n);
+      const ok = await dbWrite(() => S.db.doc('virtudes/' + id).set(datos(id, n, true)), 'Cread' + (x.clase === 'defecto' ? 'o' : 'a') + ' «' + n + '» en esta saga.');
       save.disabled = false;
       if (!ok) return;
       refresh();
@@ -444,6 +492,7 @@ function openVdTab(o) {
     const box = formBox.closest('.modal-b');
     if (box) box.scrollTop = 0;
     setTimeout(() => (fixed ? dIn : nIn).focus(), 0);
+    arranca();
   }
   // back to the list as it was (back: to whatever opened the form)
   function closeForm(back) {
@@ -456,8 +505,9 @@ function openVdTab(o) {
   }
 
   const done = h('button', { type: 'button', class: 'btn' }, 'Listo');
-  const close = openModal(o.titulo || 'Virtudes y defectos', [fbar, help, rules, formBox, ul, pagBot], [sum, newBtn, done], vuelve);
-  done.addEventListener('click', () => { vuelve(); close(); });
+  // (a form of one that exists: what it has pending is saved as the window closes; if it cannot be, the window asks)
+  const close = openModal(o.titulo || 'Virtudes y defectos', [fbar, help, rules, formBox, ul, pagBot], [sum, newBtn, done], () => (fAuto ? fAuto.alCerrar() : '') || vuelve());
+  done.addEventListener('click', () => { if (fAuto && fAuto.alCerrar()) { close.ask(); return; } vuelve(); close(); });
   const box = document.body.lastElementChild;
   if (box && box.classList.contains('modal')) box.classList.add('vd-tab');
   drawSum();

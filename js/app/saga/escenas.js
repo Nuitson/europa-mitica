@@ -17,6 +17,7 @@ import { confirmButton, dbWrite, falta, field, inp, localPut, openModal, pjsSort
 import { calc, curSeason, entriesOf, newId, numv, skey, sname } from './rules.js';
 import { conConfianza, puntosDe, SESION } from './confianza.js';
 import { menciones } from './menciones.js';
+import { autoGuardado, restaura } from './autoguardado.js';
 
 /* ---------- the day of the game */
 const EST_DIA = { 1: [3, 21], 2: [6, 21], 3: [9, 21], 4: [12, 21] };
@@ -61,6 +62,8 @@ const PARTE = Object.fromEntries(COMANDOS.map(([k, s]) => [s, k]));
 const resumen = t => { const s = String(t || '').replace(/\s+/g, ' ').trim(); return s.length > 140 ? s.slice(0, 137).replace(/\s+\S*$/, '') + '…' : s; };
 const cuantos = esc => COMANDOS.map(([k, , w]) => { const n = (esc.refs || []).filter(r => r.k === k).length; return n ? n + ' ' + (n === 1 ? w : k === 'imagenes' ? 'imágenes' : w + (k === 'lugares' ? 'es' : 's')).toLowerCase() : ''; }).filter(Boolean).join(' · ');
 
+// the game's document (p is partidas.js's copy, without its id: found by when it was made)
+const rutaDe = p => { const id = p.creado ? Object.keys(S.par || {}).find(k => S.par[k] && S.par[k].creado === p.creado) : null; return id ? ['partidas/' + id] : []; };
 function openEscena(p, escId, can, guarda) {
   const vieja = p.escenas.find(x => x.id === escId) || null;
   let refs = vieja ? (vieja.refs || []).filter(r => p[r.k] && p[r.k].some(e => e.id === r.id)).map(r => ({ k: r.k, id: r.id })) : [];
@@ -110,25 +113,63 @@ function openEscena(p, escId, can, guarda) {
   pintaChips();
   const firma = () => JSON.stringify([tIn.value, txtIn.value, refs]);
   const inicial = firma();
-  let guardada = false;
+  let guardada = false, auto = null;
+  // an existing scene is saved as it changes (autoguardado.js); a new one, with «Guardar la escena»
+  const enVivo = can && !!vieja;
   const ok = h('button', { type: 'button', class: 'btn' }, 'Guardar la escena');
-  const acciones = can ? [ok, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')] : [h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')];
+  const acciones = can && !vieja ? [ok, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')] : [h('button', { type: 'button', class: 'btn ghost', onclick: () => close.ask() }, 'Cerrar')];
   if (can && vieja) acciones.push(confirmButton('Borrar la escena', 'Pulsa otra vez para borrarla', async () => {
-    p.escenas = p.escenas.filter(x => x.id !== vieja.id);
+    if (auto) await auto.apaga();   // (nothing pending may bring it back: a save under way ends first)
+    // (the page's copy without the scene only while it is written: if that fails, it has it again and the window opens again)
+    const antes = p.escenas;
+    p.escenas = antes.filter(x => x.id !== vieja.id);
     if (await guarda('Escena borrada')) { guardada = true; close(); }
+    else { p.escenas = antes; close(); if (antes.some(x => x.id === escId)) openEscena(p, escId, can, guarda); }
   }));
   const close = openModal(vieja ? (can ? 'Escena' : vieja.t) : 'Añadir escena', [field('Título', tIn, null, can ? 'req' : null), barra, h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Escena' }), men.caja]), chips].filter(Boolean), acciones,
-    () => (can && !guardada && firma() !== inicial ? 'La escena tiene cambios sin guardar.' : ''));
+    () => (auto ? auto.alCerrar() : can && !guardada && firma() !== inicial ? 'La escena tiene cambios sin guardar.' : ''));
+  // the new names of the scene, made entries of the game (a character, a place…) when it is saved
+  const creadas = new Set();
+  const ponEntradas = () => refs.filter(r => r.n).forEach(r => {
+    if (p[r.k].some(e => e.id === r.id)) return;
+    const ficha = r.pj ? S.pj[r.pj] : null;
+    p[r.k].push(Object.assign({ id: r.id, n: r.n, sub: ficha ? String(ficha.concepto || ficha.tipo || '') : '', d: '', fotos: [] }, ficha ? { pj: r.pj } : {}));
+    creadas.add(r.k + ' ' + r.id);
+  });
+  const escena = () => ({ id: vieja ? vieja.id : newId('escena ' + tIn.value.trim()), t: tIn.value.trim(), texto: txtIn.value.trim(), refs: refs.map(r => ({ k: r.k, id: r.id })), fecha: vieja && vieja.fecha ? vieja.fecha : fechaDeHoy(p) });
+  if (enVivo) {
+    const caja = [...document.querySelectorAll('.modal')].pop();
+    auto = autoGuardado({ caja: caja, foto: firma, valida: () => (tIn.value.trim() ? null : [tIn, 'Ponle un título a la escena.']),
+      guardar: async () => {
+        ponEntradas();
+        // an entry made by this window and taken out of the scene again, still empty, goes away
+        COMANDOS.forEach(([k]) => { p[k] = p[k].filter(e => !(creadas.has(k + ' ' + e.id) && !refs.some(r => r.k === k && r.id === e.id) && !e.sub && !e.d && !(e.fotos || []).length)); });
+        const esc = escena();
+        if (!p.fecha) p.fecha = fechaDeHoy(p);
+        p.escenas = p.escenas.map(x => (x.id === vieja.id ? esc : x));
+        return !!(await guarda(null));
+      },
+      rutas: rutaDe(p), cierra: () => close(),
+      // (after «Deshacer» or someone else's change: the game as it is saved now goes into p, the page's own copy, and the window opens again)
+      recargar: como => {
+        close();
+        const ruta = rutaDe(p)[0], d = ruta && S.par[ruta.slice('partidas/'.length)];
+        if (!d) return;
+        import('./partidas.js').then(m => {
+          const nuevo = m.partidaDe(d);
+          Object.keys(p).forEach(k => { delete p[k]; });
+          Object.assign(p, nuevo);
+          if (p.escenas.some(x => x.id === escId)) { openEscena(p, escId, can, guarda); restaura([...document.querySelectorAll('.modal')].pop(), como); }
+        });
+      } });
+    return;
+  }
   ok.addEventListener('click', async () => {
-    const t = tIn.value.trim(), texto = txtIn.value.trim();
+    const t = tIn.value.trim();
     if (!t) { falta(tIn, 'Ponle un título a la escena.'); return; }
     ok.disabled = true;
-    refs.filter(r => r.n).forEach(r => {
-      if (p[r.k].some(e => e.id === r.id)) return;
-      const ficha = r.pj ? S.pj[r.pj] : null;
-      p[r.k].push(Object.assign({ id: r.id, n: r.n, sub: ficha ? String(ficha.concepto || ficha.tipo || '') : '', d: '', fotos: [] }, ficha ? { pj: r.pj } : {}));
-    });
-    const esc = { id: vieja ? vieja.id : newId('escena ' + t), t: t, texto: texto, refs: refs.map(r => ({ k: r.k, id: r.id })), fecha: vieja && vieja.fecha ? vieja.fecha : fechaDeHoy(p) };
+    ponEntradas();
+    const esc = escena();
     if (!p.fecha) p.fecha = fechaDeHoy(p);
     if (vieja) p.escenas = p.escenas.map(x => (x.id === vieja.id ? esc : x)); else p.escenas.push(esc);
     if (await guarda(vieja ? 'Escena guardada' : 'Escena añadida')) { guardada = true; close(); } else ok.disabled = false;

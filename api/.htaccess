@@ -1,4 +1,4 @@
-# Solo api.php se puede abrir desde fuera: el resto es código y configuración.
-<FilesMatch "^(?!api\.php$).+\.(php|sqlite|db)$">
+# Solo api.php (y imagen.php, las imágenes de la saga) se puede abrir desde fuera: el resto es código y configuración.
+<FilesMatch "^(?!(api|imagen)\.php$).+\.(php|sqlite|db)$">
     Require all denied
 </FilesMatch>

@@ -1,7 +1,7 @@
 /* Los bloques de las ayudas de juego: texto, tablas, registro de vis y gráficos (R). */
 import { efectosDe } from './guias.js';
 import { openGenerador } from './generador.js';
-import { LIBROS, ABBR, artChip, artHref, artOf, ARTS, ARTS_F, ARTS_T, artVar, br, esc, fmt, h, ICON, IMG, inertOthers, load, norm, opify, R, signed, store, toNum } from './base.js';
+import { LIBROS, ABBR, artChip, artHref, artOf, ARTS, ARTS_F, ARTS_T, artVar, br, esc, fmt, h, ICON, IMG, inertOthers, load, norm, opify, R, signed, store, tipOn, toNum } from './base.js';
 import { cell, field, openModal, sel, toast } from './saga/core.js';
 import { resetIndex } from './search.js';
 import { canWrite } from './saga/rules.js';
@@ -565,7 +565,7 @@ R.visledger = (b) => {
 
 /* ---------------------------------------------------------------- charts */
 R.chart = b => {
-  const W = 760, H = 230, m = { l: 44, r: 12, t: 12, b: 34 };
+  const W = b.w || 760, H = b.h || 230, m = { l: 44, r: 12, t: 12, b: 34 };
   const iw = W - m.l - m.r, ih = H - m.t - m.b;
   const xs = b.x, n = xs.length;
   const all = b.series.flatMap(s => s.v.filter(v => v != null));
@@ -610,7 +610,7 @@ R.chart = b => {
         if (v == null) return;
         const x0 = xc(i) - (bw * k) / 2 + si * bw;
         const y0 = y(Math.max(0, v)), y1 = y(Math.min(0, v));
-        svg += '<rect x="' + x0.toFixed(1) + '" y="' + y0.toFixed(1) + '" width="' + (bw - 1).toFixed(1) + '" height="' + Math.max(1, y1 - y0).toFixed(1) + '" rx="1.5" fill="' + colors[si] + '" opacity="' + (si ? .75 : .9) + '"><title>' + esc((xs[i] || '') + ' · ' + s.n + ': ' + fmt(v)) + '</title></rect>';
+        svg += '<rect x="' + x0.toFixed(1) + '" y="' + y0.toFixed(1) + '" width="' + (bw - 1).toFixed(1) + '" height="' + Math.max(1, y1 - y0).toFixed(1) + '" rx="1.5" fill="' + ((s.c && s.c[i]) || colors[si]) + '" opacity="' + (si ? .75 : .9) + '" data-tip="' + esc('<b>' + esc(xs[i] || '') + '</b><br>' + esc(s.n) + ': ' + fmt(v)) + '"/>';
       });
     });
   } else {
@@ -624,21 +624,41 @@ R.chart = b => {
       if (b.kind !== 'step') {
         const base = y(Math.max(lo, 0));
         const pts = s.v.map((v, i) => v == null ? null : [xc(i), y(v)]).filter(Boolean);
-        if (pts.length) svg += '<path d="M' + pts[0][0] + ' ' + base + ' ' + pts.map(p => 'L' + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ') + ' L' + pts[pts.length - 1][0] + ' ' + base + ' Z" fill="' + colors[si] + '" opacity=".08"/>';
+        if (pts.length) svg += '<path d="M' + pts[0][0] + ' ' + base + ' ' + pts.map(p => 'L' + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ') + ' L' + pts[pts.length - 1][0] + ' ' + base + ' Z" fill="' + (s.color || colors[si]) + '" opacity=".08"/>';
       }
-      svg += '<path d="' + d + '" fill="none" stroke="' + colors[si] + '" stroke-width="2" stroke-linejoin="round"/>';
+      svg += '<path d="' + d + '" fill="none" stroke="' + (s.color || colors[si]) + '" stroke-width="2" stroke-linejoin="round"/>';
       const last = s.v.length - 1;
       s.v.forEach((v, i) => {
         if (v == null) return;
         const big = i === last;
-        svg += '<circle cx="' + xc(i).toFixed(1) + '" cy="' + y(v).toFixed(1) + '" r="' + (big ? 4.5 : 2.6) + '" fill="' + (big ? colors[si] : 'var(--card)') + '" stroke="' + colors[si] + '" stroke-width="1.5"><title>' + esc((xs[i] || '') + ' · ' + fmt(v)) + '</title></circle>';
+        svg += '<circle cx="' + xc(i).toFixed(1) + '" cy="' + y(v).toFixed(1) + '" r="' + (big ? 4.5 : 2.6) + '" fill="' + (big ? (s.color || colors[si]) : 'var(--card)') + '" stroke="' + (s.color || colors[si]) + '" stroke-width="1.5"/><circle class="g-hit" cx="' + xc(i).toFixed(1) + '" cy="' + y(v).toFixed(1) + '" r="10" fill="transparent" data-tip="' + esc('<b>' + esc(xs[i] || '') + '</b><br>' + esc(b.series.length > 1 || s.n ? s.n + ': ' : '') + fmt(v)) + '"/>';
       });
       if (last >= 0 && s.v[last] != null) svg += '<text x="' + (xc(last) - 8) + '" y="' + (y(s.v[last]) - 10) + '" text-anchor="end" style="fill:var(--ink);font-weight:500">' + fmt(s.v[last]) + '</text>';
     });
   }
   svg += '</svg>';
-  const cap = h('div', { class: 'cap' }, [h('span', { text: b.cap || '' })].concat(b.series.length > 1 ? b.series.map((s, si) => h('span', { class: 'leg', style: '--c:' + colors[si], html: '<i></i>' + esc(s.n) })) : []));
-  return h('div', { class: 'chart' }, [cap, h('div', { html: svg })]);
+  const cap = h('div', { class: 'cap' }, [h('span', { text: b.cap || '' })].concat(b.series.length > 1 ? b.series.map((s, si) => h('span', { class: 'leg', style: '--c:' + (s.color || colors[si]), html: '<i></i>' + esc(s.n) })) : []));
+  return h('div', { class: 'chart' }, [cap, tipOn(h('div', { html: svg }))]);
+};
+/* a pie chart: b = { items: [{ n, v, c }], unit, cap } (c: the colour of the slice); no legend: the name, the amount and the share of each slice
+   come up in a tooltip when the pointer is over it (or it is touched) */
+R.pie = b => {
+  const L = (b.items || []).filter(x => Number(x.v) > 0), tot = L.reduce((t, x) => t + Number(x.v), 0);
+  if (!tot) return h('div', { class: 'chart pie' }, [h('div', { class: 'cap' }, [h('span', { text: b.cap || '' })]), h('p', { class: 'fh', text: 'Nada que repartir todavía.' })]);
+  const cx = 100, cy = 100, r = 92, pct = v => { const p = v / tot * 100; return p < 1 ? '<1 %' : Math.round(p) + ' %'; };
+  const tip = x => '<b>' + esc(x.n) + '</b><br>' + Number(x.v).toLocaleString('es-ES') + (b.unit ? ' ' + esc(b.unit) : '') + ' · ' + pct(Number(x.v));
+  let svg = '<svg viewBox="0 0 200 200" role="img" aria-label="' + esc((b.cap || '') + ': ' + L.map(x => x.n + ' ' + pct(Number(x.v))).join(', ')) + '">', a0 = -Math.PI / 2;
+  L.forEach(x => {
+    const v = Number(x.v), t = esc(tip(x));
+    if (L.length === 1) { svg += '<circle class="pie-s" data-tip="' + t + '" cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + x.c + '"/>'; return; }
+    const a1 = a0 + v / tot * Math.PI * 2, big = a1 - a0 > Math.PI ? 1 : 0;
+    svg += '<path class="pie-s" data-tip="' + t + '" d="M' + cx + ' ' + cy + ' L' + (cx + r * Math.cos(a0)).toFixed(2) + ' ' + (cy + r * Math.sin(a0)).toFixed(2) + ' A' + r + ' ' + r + ' 0 ' + big + ' 1 ' + (cx + r * Math.cos(a1)).toFixed(2) + ' ' + (cy + r * Math.sin(a1)).toFixed(2)
+      + ' Z" fill="' + x.c + '" stroke="var(--card)" stroke-width="1.5"/>';
+    a0 = a1;
+  });
+  svg += '</svg>';
+  const box = tipOn(h('div', { class: 'pie-svg', html: svg }));
+  return h('div', { class: 'chart pie' }, [h('div', { class: 'cap' }, [h('span', { text: b.cap || '' })]), h('div', { class: 'pie-body' }, [box])]);
 };
 function niceStep(raw) {
   const p = Math.pow(10, Math.floor(Math.log10(Math.max(raw, 1e-9))));

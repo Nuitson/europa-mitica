@@ -3,6 +3,7 @@ import { ARTS, ARTS_F, ARTS_T, artVar, avisaEmbed, cancelaEmbed, fmt, h, load, n
 import { page } from '../views.js';
 import { ABIL_CATS, ABIL_STD, CASAS, CAT_OF, CHARS, S, TIPOS, tkey } from '../saga/state.js';
 import { CHAR_DESC, TAM_DESC } from '../saga/state.js';
+import { retratoPj } from '../saga/imagenes.js';
 import { allSeen, cell, confirmButton, datalist, dbWrite, field, inp, localPut, monogram, sagaCrumbs, sel, shrinkImage, stamp, statusNote, toast } from '../saga/core.js';
 import { borrarPj } from '../saga/pjfile.js';
 import { ESPECIALES } from '../saga/magiaregla.js';
@@ -15,6 +16,7 @@ import { openSpellTab } from './sptab.js';
 import { openGenerador } from '../generador.js';
 import { openPlantillas, tomaPlantilla } from '../saga/plantillas.js';
 import { grupoDe, openNuevo, tomaEleccion } from '../saga/nuevo.js';
+import { autoGuardado } from '../saga/autoguardado.js';
 
 /* ---------- editor */
 let EDITOR = null; // {d, isNew} of the form on screen
@@ -153,7 +155,8 @@ function viewEditor(id, override, opts) {
     field('Epíteto o apodo', inp(d.sub, v => { d.sub = v; }, { placeholder: 'fili de…' })),
     field('Tipo', sel(TIPOS, d.tipo, v => { d.tipo = v; resFld.hidden = v !== 'Grog'; syncCasa(); ensureGift(d); syncAnio(); drawLin(); drawVd(); drawHab(); if (artSec) artSec.hidden = !showArts(); if (eaField) eaField.hidden = !isMagic(CLASE[d.tipo]); }, { id: 'pj-tipo' })),
     // the gender of the names of the virtues and flaws on the sheet: «Compasivo», «Compasiva», «Compasive»
-    field('Género', sel(GENERO, d.genero || 'm', v => { d.genero = v; drawVd(); }, { id: 'pj-genero' }), 'Para los nombres de virtudes y defectos; el neutro, en -e.'),
+    // (hombre or mujer is asked for every character: the inhabitants of a covenant are counted by it; the names of the virtues and flaws follow it)
+    field('Género', sel([['', 'Elige…'], ['m', 'Hombre'], ['f', 'Mujer'], ['n', 'Neutro']], d.genero || '', v => { d.genero = v; drawVd(); const e = document.getElementById('pj-genero'); if (e) e.removeAttribute('aria-invalid'); }, { id: 'pj-genero' }), 'Hombre o mujer. También pone en masculino o femenino los nombres de las virtudes y los defectos (el neutro, en -e).', 'req'),
     casaFld,
     linFld,
     field('Jugador', inp(d.jugador, v => { d.jugador = v; })),
@@ -213,14 +216,14 @@ function viewEditor(id, override, opts) {
     h('span', { class: 'fh', text: 'También puedes arrastrar la foto.' })]);
   function ponPos(p) {
     d.retratoPos = { x: Math.max(0, Math.min(100, Math.round(p.x))), y: Math.max(0, Math.min(100, Math.round(p.y))) };
-    const img = prev.querySelector('img');
+    const img = prev.querySelector('img:not(.img-mini)');
     if (img) img.style.objectPosition = d.retratoPos.x + '% ' + d.retratoPos.y + '%';
     rx.value = String(d.retratoPos.x); ry.value = String(d.retratoPos.y);
     refresh();
   }
   // dragging moves the picture under the frame: dragging right shows more of its left side
   let arrastre = null;
-  prev.addEventListener('pointerdown', ev => { if (!prev.querySelector('img')) return; ev.preventDefault(); arrastre = { x: ev.clientX, y: ev.clientY, p: posDe() }; prev.setPointerCapture(ev.pointerId); });
+  prev.addEventListener('pointerdown', ev => { if (!prev.querySelector('img:not(.img-mini)')) return; ev.preventDefault(); arrastre = { x: ev.clientX, y: ev.clientY, p: posDe() }; prev.setPointerCapture(ev.pointerId); });
   prev.addEventListener('pointermove', ev => {
     if (!arrastre) return;
     const r = prev.getBoundingClientRect();
@@ -228,8 +231,8 @@ function viewEditor(id, override, opts) {
   });
   ['pointerup', 'pointercancel'].forEach(t => prev.addEventListener(t, () => { arrastre = null; }));
   const drawPrev = () => {
-    prev.innerHTML = ''; prev.appendChild(monogram(d, 'pj-portrait'));
-    const hay = !!prev.querySelector('img');
+    prev.innerHTML = ''; prev.appendChild(retratoPj(d, 'pj-portrait'));   // (without a portrait, the figure of its kind: it cannot be moved)
+    const hay = !!prev.querySelector('img:not(.img-mini)');
     prev.classList.toggle('ret-mueve', hay); encuadre.hidden = !hay;
     const p = posDe(); rx.value = String(p.x); ry.value = String(p.y);
   };
@@ -248,7 +251,7 @@ function viewEditor(id, override, opts) {
         let r;
         try { r = await up(); } catch (e) { if (e && e.code === 'store_unavailable') r = await up(); else throw e; }
         d.retrato = { id: r.id }; d._retUrl = r.url; delete d.retratoStatic; delete d.retratoPos; rm.hidden = false; drawPrev(); refresh();
-        toast('Retrato subido. Guarda la ficha para conservarlo.');
+        toast(orig ? 'Retrato cambiado.' : 'Retrato subido. Guarda la ficha para conservarlo.');
       } catch (e) { toast(e && (e.code === 'unsupported_type' || e.code === 'invalid_request') ? 'Ese formato de imagen no se admite; prueba con JPG o PNG.' : 'No se ha podido subir la imagen.'); }
       fi.value = '';
     });
@@ -456,7 +459,7 @@ function viewEditor(id, override, opts) {
       // an apprentice who becomes a magus is a Magus from now on
       if (evo.magus && d.tipo === 'Aprendiz') { const t = document.getElementById('pj-tipo'); if (t) { t.value = 'Magus'; t.dispatchEvent(new Event('change')); } }
       afterVd({ k: k, i: i, el: 'name' });
-      toast(evo.nota + ': ahora es ' + vdGen(evo.to.n, d.genero) + '. Guarda la ficha para conservarlo.');
+      toast(evo.nota + ': ahora es ' + vdGen(evo.to.n, d.genero) + (orig ? '.' : '. Guarda la ficha para conservarlo.'));
     } }, evo.label + ' → ' + vdGen(evo.to.n, d.genero)) : null;
     // what gives it: the grant of the compendium, or one marked by hand (a free virtue of a variant the saga made up)
     let porCtl = null;
@@ -854,9 +857,20 @@ function viewEditor(id, override, opts) {
   // save bar with the live budget
   const chips = scrollHint(h('div', { class: 'cc-chips', 'aria-live': 'polite' }));
   const save = h('button', { type: 'button', class: 'btn', id: 'pj-save' }, orig ? 'Guardar cambios' : 'Crear personaje');
-  const bar = h('div', { class: 'form-bar' }, [showRules ? chips : null, save, h('a', { class: 'btn ghost', href: orig ? '#pj--' + id : seccion[1], text: 'Cancelar', onclick: ev => { if (cancelaEmbed()) ev.preventDefault(); } })]);
+  // a sheet that exists saves itself as it goes (autoGuardado, below): «Cerrar» goes back to it, with what is pending saved first
+  let auto = null;
+  const salir = ev => {
+    if (cancelaEmbed()) { ev.preventDefault(); return; }
+    if (!auto) return;
+    const m = auto.alCerrar();
+    if (m) { ev.preventDefault(); toast(m); const n = document.getElementById('pj-nombre'); if (n) n.focus(); }
+  };
+  const bar = h('div', { class: 'form-bar' }, [showRules ? chips : null, save, h('a', { class: 'btn ghost', href: orig ? '#pj--' + id : seccion[1], text: orig ? 'Cerrar' : 'Cancelar', onclick: salir })]);
   if (orig) bar.appendChild(confirmButton('Borrar personaje', entries.length ? 'Pulsa otra vez: se borra con sus ' + entries.length + ' estaciones' : 'Pulsa otra vez para borrar', async () => {
+    // (no saving in the middle: a save after the delete would bring the sheet back)
+    if (auto) { await auto.ya(); await auto.apaga(); auto.estado.remove(); auto.deshacer.remove(); auto = null; }
     if (await borrarPj(id)) location.hash = '#personajes';
+    else arranca();
   }));
   f.appendChild(bar);
   // live check
@@ -882,10 +896,10 @@ function viewEditor(id, override, opts) {
   const vd0 = orig ? clone({ virtudes: d.virtudes, defectos: d.defectos }) : null;
   drawVd(); drawHab(); drawArts(); drawSp();
   // the sheet as this form opened it: on save, what the form did not change is taken from the latest copy instead
-  const start = orig ? Object.assign(clone(d), vd0) : null;
-  save.addEventListener('click', async () => {
-    const name = String(d.nombre || '').trim();
-    if (!name) { toast('El personaje necesita un nombre.'); const n = document.getElementById('pj-nombre'); if (n) n.focus(); return; }
+  // (after each automatic save, the sheet as it was saved)
+  let start = orig ? Object.assign(clone(d), vd0) : null;
+  // the sheet to store, from the form
+  function salida(pid, name) {
     const out = clone(d);
     delete out._retUrl;
     out.nombre = name;
@@ -899,7 +913,6 @@ function viewEditor(id, override, opts) {
     out.tam = numv(out.tam);
     ARTS.forEach(a => { out.artes[a] = numv(out.artes[a]); });
     CHARS.forEach(n => { out.car[n] = numv(out.car[n]); });
-    const pid = id || newId(name);
     // others may have written to this sheet while the form was open (wounds and fatigue, the shape, a spell from the
     // catalogue): keep their changes in every field this form left as it found it
     const live = orig && S.pj[pid];
@@ -909,6 +922,12 @@ function viewEditor(id, override, opts) {
         if (k === 'actualizado' || k === 'por' || !same(k)) return;
         if (k in live) out[k] = clone(live[k]); else delete out[k];
       });
+      // a ritual already saved that is no longer in the latest copy was removed by someone else (the master rejected it):
+      // it does not come back because this form also touched the spells
+      if (!same('hechizos')) {
+        const kr = s => s.cat || tkey(s.n || ''), had = new Set((start.hechizos || []).filter(s => s && isRitual(s)).map(kr)), now2 = new Set((live.hechizos || []).filter(Boolean).map(kr));
+        out.hechizos = (out.hechizos || []).filter(s => !(s && isRitual(s) && had.has(kr(s)) && !now2.has(kr(s))));
+      }
     }
     // El Don without a value (older sheets): always free, also when the rest of the virtues come from the live copy
     (out.virtudes || []).forEach(x => { if (x && !x.valor && vdFx(x, 'virtud') === 'don') x.valor = 'Gratuita'; });
@@ -926,6 +945,14 @@ function viewEditor(id, override, opts) {
         if (!p || p.pendiente) s.pendiente = true;
       });
     }
+    return out;
+  }
+  save.addEventListener('click', async () => {
+    const name = String(d.nombre || '').trim();
+    if (!name) { toast('El personaje necesita un nombre.'); const n = document.getElementById('pj-nombre'); if (n) n.focus(); return; }
+    if (!d.genero) { toast('Elige si es hombre o mujer.'); const n = document.getElementById('pj-genero'); if (n) n.focus(); return; }
+    const pid = id || newId(name);
+    const out = salida(pid, name);
     save.disabled = true;
     const ok = await dbWrite(() => S.db.doc('personajes/' + pid).set(stamp(out, !orig)), orig ? 'Ficha guardada' : esPnj ? 'PNJ creado: solo lo ves tú hasta que lo publiques' : out.publicado === false ? 'Personaje creado: solo lo veis tú y el máster hasta que lo publiques' : 'Personaje creado');
     save.disabled = false;
@@ -942,6 +969,40 @@ function viewEditor(id, override, opts) {
     }
   });
   page.appendChild(f);
+  // a sheet that exists: each change is saved a moment after it is made, on the same document, with no message each time
+  // (a new one is still made with «Crear personaje», and its draft stays in this browser until then)
+  function arranca() {
+    if (!orig) return;
+    auto = autoGuardado({
+      caja: f,
+      // (_retUrl and _otra are only for the form: left out, with no copy of the sheet each time)
+      foto: () => JSON.stringify(d, (k, v) => (k === '_retUrl' || k === '_otra' ? undefined : v)),
+      valida: () => (!String(d.nombre || '').trim() ? [document.getElementById('pj-nombre'), 'El personaje necesita un nombre.'] : !d.genero ? [document.getElementById('pj-genero'), 'Elige si es hombre o mujer.'] : !(parseInt(d.nacimiento, 10) > 0) ? [document.getElementById('pj-nac'), 'Escribe su año de nacimiento: de él sale la edad.'] : null),
+      guardar: async () => {
+        // someone else deleted the sheet meanwhile: it is not made again
+        if (!S.pj[id]) { if (auto) auto.apaga(); toast('Otra persona lo ha borrado.'); location.hash = seccion[1]; return false; }
+        const hecho = clone(d), out = salida(id, String(d.nombre || '').trim());
+        if (!(await dbWrite(() => S.db.doc('personajes/' + id).set(stamp(out, false)), null))) return false;
+        localPut('pj', id, out);
+        start = hecho;
+        return true;
+      },
+      rutas: ['personajes/' + id],
+      // drawn again from what is saved (after «Deshacer»): the same scroll and field
+      recargar: () => {
+        const y = window.scrollY, L = [...f.querySelectorAll('input, select, textarea, button')], i = L.indexOf(document.activeElement);
+        viewEditor(id);
+        window.scrollTo(0, y);
+        const nf = document.getElementById('pj-form'), L2 = nf ? [...nf.querySelectorAll('input, select, textarea, button')] : [];
+        if (i >= 0 && L2[i]) L2[i].focus({ preventScroll: true });
+      },
+      cierra: () => { location.hash = '#pj--' + id; },
+      boton: save
+    });
+    // (the page has no window footer: how it goes is said in the bar at the bottom)
+    bar.append(auto.deshacer, auto.estado);
+  }
+  arranca();
   document.title = (orig ? 'Editar ' + orig.nombre : nuevoTxt) + ' — Europa Mítica';
 }
 function drawPanel(panel, r) {

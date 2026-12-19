@@ -9,7 +9,8 @@
    Va en saga/estado → ficha → gob; lo cambia el máster y lo ven todos (la pestaña «Gobierno» de la ficha de la alianza). */
 import { h, norm, R } from '../base.js';
 import { S, SEASONS } from './state.js';
-import { DS } from './alianzactx.js';
+import { ctxId, DS } from './alianzactx.js';
+import { autoGuardado, restaura } from './autoguardado.js';
 import { field, inp, openModal, sel } from './core.js';
 import { curSeason, numv } from './rules.js';
 
@@ -199,10 +200,19 @@ function editMiembros(f, guarda) {
         'Traer ' + (cand.length === 1 ? 'a ' + cand[0].n : 'a los ' + cand.length + ' del concilio del censo y los magi de la saga')) : null])]));
   }
   draw();
-  const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
-  const close = openModal('Miembros de la alianza', [h('p', { class: 'fh', text: 'Los estatus son los de los estatutos de Arae Flaviae: un Miembro a Prueba lo es siete estaciones; los Invitados Protegidos no tienen voz ni voto. La cuenta que vota es la del jugador que lleva a ese miembro: sin ella, vota el máster.' }), box],
-    [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
-  save.addEventListener('click', async () => { save.disabled = true; const ok = await guarda(f, 'Miembros guardados'); save.disabled = false; if (ok) close(); });
+  ventanaViva('Miembros de la alianza', [h('p', { class: 'fh', text: 'Los estatus son los de los estatutos de Arae Flaviae: un Miembro a Prueba lo es siete estaciones; los Invitados Protegidos no tienen voz ni voto. La cuenta que vota es la del jugador que lleva a ese miembro: sin ella, vota el máster.' }), box],
+    f, guarda, () => JSON.stringify(f.gob.miembros), editMiembros);
+}
+/* a window of the government: it saves as it changes (autoguardado.js), into the covenant it was opened for, with no message;
+   after «Deshacer» or someone else's change it opens again (reabre) with the covenant's sheet as it is saved now */
+function ventanaViva(titulo, body, f, guarda, foto, reabre) {
+  const cid = ctxId();
+  let auto = null;
+  const close = openModal(titulo, body, [h('button', { type: 'button', class: 'btn ghost', onclick: () => close.ask() }, 'Cerrar')], () => (auto ? auto.alCerrar() : ''));
+  // (guarda is bound to the covenant of the view that opened it: alianza.js)
+  auto = autoGuardado({ caja: [...document.querySelectorAll('.modal')].pop(), foto: foto, guardar: () => guarda(f, null), rutas: [cid ? 'alianzas/' + cid : 'saga/estado'], cierra: () => close(),
+    recargar: c => { close(); import('./alianza.js').then(m => { reabre(m.fichaDe(cid), guarda); restaura([...document.querySelectorAll('.modal')].pop(), c); }); } });
+
 }
 
 const miembro = (g, id) => (g.miembros || []).find(m => m.id === id) || null;
@@ -339,9 +349,7 @@ function editServicios(f, guarda) {
       h('p', { class: 'fh', text: 'Un Servicio Estándar a la alianza puede consistir en un trabajo de una estación con bajo riesgo personal; un mes de trabajo de riesgo moderado; o un día de trabajo de alto riesgo. Lo que se considera o no arriesgado se determina mediante una votación del concilio.' }));
   }
   draw();
-  const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
-  const close = openModal('Servicios a la alianza', [box], [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
-  save.addEventListener('click', async () => { save.disabled = true; const ok = await guarda(f, 'Servicios guardados'); save.disabled = false; if (ok) close(); });
+  ventanaViva('Servicios a la alianza', [box], f, guarda, () => JSON.stringify([g.palo, g.servicios]), editServicios);
 }
 
 /* ---------- the government's window */
@@ -399,9 +407,7 @@ function editGobierno(f, guarda) {
       textoLibro('Ejemplo de un método complejo de gobierno (texto del libro)', TXT_EJEMPLO));
   }
   draw();
-  const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
-  const close = openModal('Gobierno de la alianza', [box], [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
-  save.addEventListener('click', async () => { save.disabled = true; const ok = await guarda(f, 'Gobierno guardado'); save.disabled = false; if (ok) close(); });
+  ventanaViva('Gobierno de la alianza', [box], f, guarda, () => JSON.stringify(Object.assign({}, g, { miembros: null, servicios: null })), editGobierno);
 }
 
 

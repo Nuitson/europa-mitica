@@ -1,13 +1,13 @@
-/* Europa Mítica: keeps the page in this browser so the game aids open without a connection.
+/* Europa MÃ­tica: keeps the page in this browser so the game aids open without a connection.
    Network first: online, every file comes fresh from the server (and refreshes the copy); offline, or when the network
    takes too long, the copy answers. The saga's server (api/api.php) is never cached: its data stay live, and writes
    (POST) never reach this worker.
-   The hosting tells browsers to keep .js and .css for a month (Cache-Control: max-age=2592000), so «fresh from the
-   server» has to say so: every request asks the server (cache: 'no-cache', a short 304 when nothing changed), and a new
+   The hosting tells browsers to keep .js and .css for a month (Cache-Control: max-age=2592000), so Â«fresh from the
+   serverÂ» has to say so: every request asks the server (cache: 'no-cache', a short 304 when nothing changed), and a new
    version fetches all its files again (cache: 'reload'). When a new version replaces an older one, the open tabs
    reload once, so they stop running the old files.
    Keep FILES in step with the repository: a new module, image or data file goes here too. */
-const CACHE = 'europa-mitica-v387';
+const CACHE = 'europa-mitica-v460';
 const FILES = [
   './',
   'index.html',
@@ -36,6 +36,17 @@ const FILES = [
   'js/app/saga/alianzactx.js',
   'js/app/saga/tarjetalibro.js',
   'js/app/saga/imagenlibro.js',
+  'js/app/saga/imagenvt.js',
+  'js/app/saga/deshacer.js',
+  'js/app/saga/autoguardado.js',
+  'js/app/saga/imagenes.js',
+  'js/app/saga/imagenarte.js',
+  'js/app/saga/aegis.js',
+  'js/app/saga/auravis.js',
+  'js/app/saga/filtros.js',
+  'js/app/saga/reglasalianza.js',
+  'js/app/saga/graficasalianza.js',
+  'js/app/saga/fichaalianza.js',
   'js/app/saga/creadoralianza.js',
   'js/app/saga/finanzaslibro.js',
   'js/app/saga/precios.js',
@@ -204,6 +215,7 @@ const FILES = [
   'js/app/saga/home.js',
   'js/app/saga/homebrew.js',
   'js/app/saga/labwork.js',
+  'js/app/saga/laboratory.js',
   'js/app/saga/library.js',
   'js/app/saga/pjfile.js',
   'js/app/saga/rules.js',
@@ -272,6 +284,111 @@ const FILES = [
   'data/libros.json',
   'data/homebrew/index.json', // each group's file is kept the first time it is opened
   // data/astro.json (600 KB, only the master's screen uses it) is kept the first time it is opened
+  'img/defecto/alianza.svg',
+  'img/tribunales/hibernia.svg',
+  'img/tribunales/loch-leglean.svg',
+  'img/tribunales/stonehenge.svg',
+  'img/tribunales/normandia.svg',
+  'img/tribunales/rin.svg',
+  'img/tribunales/alpes.svg',
+  'img/tribunales/provenza.svg',
+  'img/tribunales/iberia.svg',
+  'img/tribunales/roma.svg',
+  'img/tribunales/tebas.svg',
+  'img/tribunales/levante.svg',
+  'img/tribunales/transilvania.svg',
+  'img/tribunales/novgorod.svg',
+  'img/defecto/animal.svg',
+  'img/defecto/companero.svg',
+  'img/defecto/dinero.svg',
+  'img/defecto/especialista.svg',
+  'img/defecto/fuente.svg',
+  'img/defecto/grog.svg',
+  'img/defecto/pj-soldado.svg',
+  'img/defecto/pj-capitan.svg',
+  'img/defecto/pj-caballero.svg',
+  'img/defecto/pj-noble.svg',
+  'img/defecto/pj-arquero.svg',
+  'img/defecto/pj-viajero.svg',
+  'img/defecto/pj-sirviente.svg',
+  'img/defecto/pj-cocinero.svg',
+  'img/defecto/pj-transportista.svg',
+  'img/defecto/pj-jornalero.svg',
+  'img/defecto/pj-herrero.svg',
+  'img/defecto/pj-artesano.svg',
+  'img/defecto/pj-escriba.svg',
+  'img/defecto/pj-sanador.svg',
+  'img/defecto/pj-erudito.svg',
+  'img/defecto/pj-clerigo.svg',
+  'img/defecto/pj-mercader.svg',
+  'img/defecto/pj-juglar.svg',
+  'img/defecto/pj-ladron.svg',
+  'img/defecto/pj-vidente.svg',
+  'img/defecto/pj-marinero.svg',
+  'img/defecto/laboratorio.svg',
+  'img/defecto/mago.svg',
+  'img/defecto/objeto.svg',
+  'img/defecto/otros.svg',
+  'img/defecto/posesion.svg',
+  'img/defecto/summa.svg',
+  'img/defecto/texto.svg',
+  'img/defecto/tierra.svg',
+  'img/defecto/tractatus.svg',
+  'img/defecto/vis.svg',
+  'img/vt/arco.svg',
+  'img/vt/artilleria.svg',
+  'img/vt/aura.svg',
+  'img/vt/bosque.svg',
+  'img/vt/caballo.svg',
+  'img/vt/cadenas.svg',
+  'img/vt/calavera.svg',
+  'img/vt/camino.svg',
+  'img/vt/casa.svg',
+  'img/vt/castillo.svg',
+  'img/vt/ciudad.svg',
+  'img/vt/consejo.svg',
+  'img/vt/corona.svg',
+  'img/vt/demonio.svg',
+  'img/vt/deudas.svg',
+  'img/vt/espada.svg',
+  'img/vt/fantasma.svg',
+  'img/vt/gente.svg',
+  'img/vt/hada.svg',
+  'img/vt/iglesia.svg',
+  'img/vt/isla.svg',
+  'img/vt/laurel.svg',
+  'img/vt/libro.svg',
+  'img/vt/luna.svg',
+  'img/vt/maldicion.svg',
+  'img/vt/manos.svg',
+  'img/vt/monedas.svg',
+  'img/vt/monstruo.svg',
+  'img/vt/ojo.svg',
+  'img/vt/portal.svg',
+  'img/vt/puerta.svg',
+  'img/vt/regio.svg',
+  'img/vt/remolino.svg',
+  'img/vt/roca.svg',
+  'img/vt/ruinas.svg',
+  'img/vt/sello.svg',
+  'img/vt/sinaura.svg',
+  'img/vt/tiempo.svg',
+  'img/vt/tormenta.svg',
+  'img/vt/torre.svg',
+  'img/vt/vis.svg',
+  'img/defecto/mago-bjornaer.svg',
+  'img/defecto/mago-bonisagus.svg',
+  'img/defecto/mago-criamon.svg',
+  'img/defecto/mago-exmiscellanea.svg',
+  'img/defecto/mago-flambeau.svg',
+  'img/defecto/mago-guernicus.svg',
+  'img/defecto/mago-jerbiton.svg',
+  'img/defecto/mago-mercere.svg',
+  'img/defecto/mago-merinita.svg',
+  'img/defecto/mago-sincasa.svg',
+  'img/defecto/mago-tremere.svg',
+  'img/defecto/mago-tytalus.svg',
+  'img/defecto/mago-verditius.svg',
   'img/artes/cr.png',
   'img/artes/in.png',
   'img/artes/mu.png',
@@ -309,16 +426,18 @@ const FONTS = /^(fonts\.googleapis\.com|fonts\.gstatic\.com)$/;
 const TIMEOUT = 4000; // after this, answer from the copy and let the network refresh it in the background
 
 self.addEventListener('install', e => {
-  // one missing file must not leave the whole site without a copy; each comes from the server, not the browser's cache
-  e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => c.add(new Request(f, { cache: 'reload' })).catch(() => null)))).then(() => self.skipWaiting()));
+  // one missing file must not leave the whole site without a copy; each is checked with the server (an unchanged one comes back as a
+  // short «not modified», not downloaded again)
+  e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => c.add(new Request(f, { cache: 'no-cache' })).catch(() => null)))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
     const viejas = (await caches.keys()).filter(k => k.startsWith('europa-mitica-') && k !== CACHE);
     await Promise.all(viejas.map(k => caches.delete(k)));
     await self.clients.claim();
-    // an update, not the first visit: the open tabs still run the old files
-    if (viejas.length) (await self.clients.matchAll({ type: 'window' })).forEach(c => { if (c.navigate) c.navigate(c.url).catch(() => null); });
+    // an update, not the first visit: the open tabs still run the old files; they are told (gate.js shows «Hay una versión nueva»), not
+    // reloaded by force, so nobody loses what they are writing
+    if (viejas.length) (await self.clients.matchAll({ type: 'window' })).forEach(c => c.postMessage({ tipo: 'nueva-version' }));
   })());
 });
 
@@ -343,10 +462,22 @@ async function cacheFirst(e) {
   const cache = await caches.open(CACHE);
   return (await cache.match(e.request)) || fromNetwork(e.request, cache);
 }
+// the saga's images (api/imagen.php?…): an address names one upload, which never changes; kept in their own cache, which a new
+// version of the web does not empty, and looked up by the whole address (never another image's)
+const IMAGENES = 'em-imagenes';
+async function imagen(e) {
+  const cache = await caches.open(IMAGENES);
+  const copy = await cache.match(e.request);
+  if (copy) return copy;
+  const res = await fetch(e.request);
+  if (res.ok) e.waitUntil(cache.put(e.request, res.clone()).catch(() => null));
+  return res;
+}
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
   if (url.origin === location.origin && /\/libros\//.test(url.pathname)) return; // the books' PDFs are big: the browser fetches them itself, never kept here
-  if (url.origin === location.origin) e.respondWith(networkFirst(e));
+  if (url.origin === location.origin && /\/api\/imagen\.php$/.test(url.pathname)) e.respondWith(imagen(e));
+  else if (url.origin === location.origin) e.respondWith(networkFirst(e));
   else if (FONTS.test(url.hostname)) e.respondWith(cacheFirst(e)); // a font's address never changes its content
 });

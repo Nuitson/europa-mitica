@@ -18,6 +18,7 @@ import { efectosDe } from './virtudesjuego.js';
 import * as M from './magiaregla.js';
 import { pifiaDoble } from './reinosregla.js';
 import { TABLETAS } from './bibliotecalibro.js';
+import { autoGuardado } from './autoguardado.js';
 
 const simple = () => { const r = new Uint32Array(1); crypto.getRandomValues(r); return r[0] % 10 + 1; };
 const caras = d => d.caras.join(' → ') + (d.caras.length > 1 ? ' = ' + d.v : '');
@@ -469,19 +470,39 @@ function pTableta(ctx) {
 const det = (t, ...cuerpo) => h('details', { class: 'vdr' }, [h('summary', { text: t })].concat(cuerpo));
 function impronta(ctx) {
   const { pj, id } = ctx, imp = { impronta: pj.impronta || '', sigil: pj.sigil || '' };
-  const out = [nota('Todo magus tiene una impronta: algo que sus hechizos y objetos tienen en común (olor a azahar, un escalofrío, chispas en el pelo, todo en blanco…). Nunca da bonos ni problemas y permite a un investigador saber quién lanzó un hechizo. El voto sigil es un objeto pequeño que lo identifica en el Tribunal.'),
-    h('label', { class: 'fld' }, [h('span', { class: 'fl', text: 'Impronta' }), inp(imp.impronta, v => { imp.impronta = v; }, { disabled: !ctx.can })]),
-    h('label', { class: 'fld' }, [h('span', { class: 'fl', text: 'Voto sigil' }), inp(imp.sigil, v => { imp.sigil = v; }, { disabled: !ctx.can })])];
+  const iI = inp(imp.impronta, v => { imp.impronta = v; }, { disabled: !ctx.can }), iS = inp(imp.sigil, v => { imp.sigil = v; }, { disabled: !ctx.can });
+  const campos = h('div', {}, [h('label', { class: 'fld' }, [h('span', { class: 'fl', text: 'Impronta' }), iI]), h('label', { class: 'fld' }, [h('span', { class: 'fl', text: 'Voto sigil' }), iS])]);
+  const out = [nota('Todo magus tiene una impronta: algo que sus hechizos y objetos tienen en común (olor a azahar, un escalofrío, chispas en el pelo, todo en blanco…). Nunca da bonos ni problemas y permite a un investigador saber quién lanzó un hechizo. El voto sigil es un objeto pequeño que lo identifica en el Tribunal.'), campos];
   if (ctx.can && id) {
-    const b = h('button', { type: 'button', class: 'btn ghost' }, 'Guardar');
-    b.addEventListener('click', async () => {
-      b.disabled = true;
+    // saved as it is written (autoguardado.js, over this part of the page): it starts when a field is entered, from what the
+    // character has saved now, and stops when the focus leaves, after saving what is pending
+    let auto = null, parando = null;
+    const foto = () => JSON.stringify(imp);
+    const guardar = async () => {
       const patch = { impronta: imp.impronta.trim(), sigil: imp.sigil.trim() };
-      const ok = await dbWrite(() => S.db.doc('personajes/' + id).update(stamp(patch)), 'Impronta guardada');
-      if (ok) localPut('pj', id, Object.assign({}, S.pj[id], patch)); else toast('No se pudo guardar.');
-      b.disabled = false;
+      if (!(await dbWrite(() => S.db.doc('personajes/' + id).update(stamp(patch)), null))) return false;
+      localPut('pj', id, Object.assign({}, S.pj[id], patch));
+      return true;
+    };
+    const arranca = () => {
+      // (unless the last stop is still saving: then what the fields have is newer)
+      if (!parando) {
+        const p = S.pj[id] || {};
+        imp.impronta = p.impronta || ''; imp.sigil = p.sigil || '';
+        if (iI.value !== imp.impronta) iI.value = imp.impronta;
+        if (iS.value !== imp.sigil) iS.value = imp.sigil;
+      }
+      campos.querySelectorAll('.auto-estado').forEach(x => x.remove());
+      auto = autoGuardado({ caja: campos, foto: foto, guardar: guardar, rutas: ['personajes/' + id], recargar: () => { auto = null; arranca(); }, cierra: () => { auto = null; } });
+      campos.append(auto.deshacer, auto.estado);
+    };
+    campos.addEventListener('focusin', () => { if (!auto && campos.isConnected) arranca(); });
+    campos.addEventListener('focusout', e => {
+      if (!auto || campos.contains(e.relatedTarget)) return;
+      const a = auto;
+      auto = null;
+      const fin = parando = a.ya().then(() => a.apaga(), () => a.apaga()).then(() => { if (parando === fin) parando = null; });
     });
-    out.push(b);
   }
   return out;
 }

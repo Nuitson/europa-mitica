@@ -5,7 +5,8 @@
    - Los efectos de la puntuación (Defectos, Virtud mística, Defectos Mayores) se apuntan en pj.infNotas. */
 import { h, fmt } from '../base.js';
 import { S, SEASONS } from './state.js';
-import { dbWrite, field, inp, localPut, openModal, pjsSorted, sel, stamp, toast } from './core.js';
+import { dbWrite, field, inp, localPut, openModal, pjsSorted, sel, stamp } from './core.js';
+import { autoGuardado, restaura } from './autoguardado.js';
 import { abCost, abLvl, calc, canWrite, curSeason, entriesOf, numv } from './rules.js';
 import { envDe } from './envejecimiento.js';
 import { REINOS } from './combate.js';
@@ -108,7 +109,7 @@ function huecos(pj, lv) {
   return l;
 }
 
-function openInformidad(pjId) {
+function openInformidad(pjId, re) {
   const pj = S.pj[pjId];
   if (!pj) return;
   const can = canWrite();
@@ -168,19 +169,22 @@ function openInformidad(pjId) {
     efTxt.appendChild(field(t, inp(notas[i].nombre || '', v => { notas[i].nombre = v; notas[i].tipo = t; }, { placeholder: 'Cuál es (debe reflejar la fuente principal de la Informidad)', disabled: !can })));
   });
   body.push(efTxt);
-  const actions = [];
-  if (can) {
-    const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
-    save.addEventListener('click', async () => {
-      save.disabled = true;
-      const patch = { exposicion: { aura: { nivel: ex.aura.nivel === '' ? '' : numv(ex.aura.nivel), tiempo: ex.aura.tiempo || '' }, mismoReino: !!ex.mismoReino, efectos: efectos.filter(x => String(x.n || '').trim() || x.poderoso || x.constante) }, infNotas: notas.filter(x => x && x.nombre), reinos: { pertenece: reinos.pertenece || '', afin: reinos.pertenece ? [] : reinos.afin } };
-      const ok = await dbWrite(() => S.db.doc('personajes/' + pjId).update(stamp(patch)), 'Exposición mística guardada');
-      if (ok) { localPut('pj', pjId, Object.assign({}, S.pj[pjId], patch)); close(); } else { save.disabled = false; toast('No se pudo guardar.'); }
-    });
-    actions.push(save);
-  }
-  actions.push(h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, can ? 'Cancelar' : 'Cerrar'));
-  const close = openModal('Informidad · ' + pj.nombre, body, actions);
+  // saved as it changes (autoguardado.js)
+  const patchDe = () => ({ exposicion: { aura: { nivel: ex.aura.nivel === '' ? '' : numv(ex.aura.nivel), tiempo: ex.aura.tiempo || '' }, mismoReino: !!ex.mismoReino, efectos: efectos.filter(x => String(x.n || '').trim() || x.poderoso || x.constante) }, infNotas: notas.filter(x => x && x.nombre), reinos: { pertenece: reinos.pertenece || '', afin: reinos.pertenece ? [] : reinos.afin } });
+  let auto = null;
+  if (re && re.antes) re.antes();   // (drawn again from what is saved: the old window goes away just now)
+  const close = openModal('Informidad · ' + pj.nombre, body, [h('button', { type: 'button', class: 'btn ghost', onclick: () => close.ask() }, 'Cerrar')], () => (auto ? auto.alCerrar() : ''));
+  if (!can) return;
+  const caja = [...document.querySelectorAll('.modal')].pop();
+  if (re && re.como) restaura(caja, re.como);
+  auto = autoGuardado({ caja: caja, foto: () => JSON.stringify(patchDe()), rutas: ['personajes/' + pjId], cierra: () => close(),
+    guardar: async () => {
+      const patch = patchDe();
+      if (!(await dbWrite(() => S.db.doc('personajes/' + pjId).update(stamp(patch)), null))) return false;
+      localPut('pj', pjId, Object.assign({}, S.pj[pjId], patch));
+      return true;
+    },
+    recargar: como => { if (S.pj[pjId]) openInformidad(pjId, { como: como, antes: () => close() }); else close(); } });
 }
 
 export { anotaAvance, anotaInformidad, efectosDe, huecos, openInformidad, propuestasInf, puntosDe, tasaAura };

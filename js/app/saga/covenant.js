@@ -8,11 +8,13 @@ import { S } from './state.js';
 import { confirmButton, datalist, dbWrite, falta, field, inp, localDel, localPut, openModal, pjsSorted, sagaChanged, sagaCrumbs, sel, stamp, statusNote, toast } from './core.js';
 import { canWrite, numv } from './rules.js';
 import { writeEstado } from './seasons.js';
+import { autoGuardado, restaura } from './autoguardado.js';
 import { openCombate, openPeligros } from './combate.js';
 import { cargar as cargarVT, cargarLibGen, datos as datosVT, libGen, viewFicha } from './alianza.js';
 import { detalleSituacion } from '../situacion.js';
 import { TRIBUNALES } from '../tribunales.js';
 import { PESTANAS_RECURSOS, viewRecursos } from './alianzarecursos.js';
+import { miniatura } from './imagenes.js';
 import { viewInteracciones } from './interacciones.js';
 
 const tribName = k => { const t = TRIBUNALES.find(x => x[0] === k); return t ? t[1] : k; };
@@ -40,6 +42,15 @@ const bookOf = n => bookCovs().find(b => normName(b.n) === normName(n)) || null;
    F&F and ToH:R have none) */
 const BLASONES = new Set(["atd-coeris", "atd-evredika", "atd-histria", "atd-kezdo-valasz", "atd-laniena", "atd-lycaneon", "atd-scholomance", "atd-seuthopolis", "atd-tablinum", "gotf-dankmar", "gotf-durenmar", "gotf-fengheld", "gotf-heorot", "gotf-irencillia", "gotf-roznov", "gotf-triamore", "gotf-waddenzee", "l-l-confluensis", "l-l-cunfin", "l-l-exspectatio", "l-l-fudarus", "l-l-montverte", "l-l-nidi", "l-l-requies-aeterna", "l-l-spiders-palace", "tdi-aedes-saturni-casa-mercer-de-yubal", "tdi-ajabeba", "tdi-al-minzar", "tdi-al-qussas", "tdi-al-zahra", "tdi-alif", "tdi-alma-mater", "tdi-barda", "tdi-barzaj", "tdi-beit-midrash", "tdi-brigantia", "tdi-caium", "tdi-campus-stellae", "tdi-chazair", "tdi-durato", "tdi-duresca", "tdi-harra", "tdi-inverneira", "tdi-issah", "tdi-izaro", "tdi-jusjasun", "tdi-laminium", "tdi-lucis", "tdi-mare-iacum", "tdi-mons-niger", "tdi-olam-wa-ed", "tdi-pallantia-studium-generale", "tdi-pico-sacro", "tdi-porta-pandere", "tdi-posada-de-occelum-durii-casa-mercer", "tdi-praesidium-abditus", "tdi-prima", "tdi-qasr-dar-al-muchaddad", "tdi-salionca", "tdi-secunda", "tdi-serra-da-lousa", "tdi-tertia", "tdi-tremebriga", "tdi-victrix", "tdi-zaloquia", "tse-aegaea", "tse-epidauros", "tse-erebos", "tse-favonius", "tse-gigas", "tse-hedyosmos", "tse-ingasia", "tse-michaels-tabula", "tse-moeros-garden", "tse-oikos-tou-eleous", "tse-polyaigos", "tse-the-covenant-of-alexandria", "tse-xylinites"]);
 const blasonDe = c => { const b = c && bookOf(c.n); return b && BLASONES.has(b.id) ? 'img/blasones/' + b.id + '.webp' : ''; };
+/* the small pictures of a covenant in the lists: its own (the sheet's imgs.alianza), else its blazon of the Tribunal book, else the one of every covenant;
+   and its tribunal as a map */
+function imgAlianzaDe(c, cls) {
+  const ficha = c.propia ? (S.estado || {}).ficha : (S.al[c._id] || {}).ficha, id = ficha && ficha.imgs && ficha.imgs.alianza || null, el = miniatura(id, 'alianza', cls || 'img-s', '');
+  const bl = !id && blasonDe(c);
+  if (bl) { el.src = bl; el.addEventListener('error', () => { el.src = 'img/defecto/alianza.svg'; }, { once: true }); }
+  return el;
+}
+const imgTribDe = k => h('img', { class: 'img-mini img-s', src: 'img/tribunales/' + k + '.svg', alt: '', title: tribName(k), loading: 'lazy', decoding: 'async' });
 /* the covenants of a Tribunal: the saga's own first, then the master's and the books', by name (one added by the master with a
    book covenant's name is that one, with the book's magi) */
 function covenantsOf(k) {
@@ -117,6 +128,7 @@ function viewOtras() {
             if (lb && !(fi && ((fi.vt || []).length || String(fi.notas || '').trim() || String(fi.lugar || '').trim()))) openAlEditor(c._id, c.trib, null, lb.id);
           });
           res.appendChild(h('li', { style: 'display:flex;align-items:center;gap:12px;padding:8px 12px;border-bottom:1px solid var(--line, #3a312b)' }, [
+            imgAlianzaDe(c), imgTribDe(c.trib),
             h('div', { style: 'flex:1;min-width:0' }, [h('b', { text: c.n }), h('div', { class: 'note', text: tribName(c.trib).replace(/^(el|los) /, '').replace(/^./, m => m.toUpperCase()) + (c.libro ? ' · ' + c.libro : '') + (c.ruinas ? ' · en ruinas' : '') })]), b]));
         });
         nota.textContent = L2.length ? (L2.length > 80 ? 'Mostrando 80 de ' + L2.length + ': escribe para afinar.' : L2.length + (L2.length === 1 ? ' alianza' : ' alianzas')) : 'Ninguna coincide.';
@@ -136,8 +148,8 @@ function viewOtras() {
   else {
     const tb = h('tbody');
     L.forEach(c => tb.appendChild(h('tr', null, [
-      h('td', null, h('a', { class: 'lnk', href: c.href, text: c.n })),
-      h('td', { text: tribTitle(c.trib) + (c.libro ? ' · ' + c.libro : '') }),
+      h('td', null, h('div', { class: 'cov-cel' }, [imgAlianzaDe(c), h('a', { class: 'lnk', href: c.href, text: c.n })])),
+      h('td', null, h('div', { class: 'cov-cel' }, [imgTribDe(c.trib), h('span', { text: tribTitle(c.trib) + (c.libro ? ' · ' + c.libro : '') })])),
       can ? h('td', null, visToggle(c)) : null,
       can ? h('td', { class: 'act' }, [c.libro ? null : h('button', { type: 'button', class: 'lnk', onclick: () => openAlEditor(c._id) }, 'Editar '), h('button', { type: 'button', class: 'lnk', onclick: () => writeEstado({ otrasAlianzas: otrasIds().filter(x => x !== c._id), otrasOcultas: [...otrasOcultas()].filter(x => x !== c._id) }, 'Otras alianzas: quitada ' + c.n) }, 'Quitar')]) : null])));
     content.appendChild(h('div', { class: 'tw' }, h('table', { class: 'mini' }, [
@@ -186,12 +198,14 @@ function openArmEditor(id) {
     h('div', { class: 'fld-row tri' }, [field('Tipo', sel(ARM_TIPOS, d.tipo, v => { d.tipo = v; })), field('Cantidad', inp(d.cant, v => { d.cant = v; }, { type: 'number', min: '0', inputmode: 'numeric' })),
       field('Quién lo lleva', inp(d.donde, v => { d.donde = v; }, { list: dl, autocomplete: 'off' }))]),
     field('Nota', inp(d.nota, v => { d.nota = v; }, { placeholder: 'Calidad, estado, de dónde viene…' }))];
+  const valida = () => (String(d.n || '').trim() ? null : [nIn, 'Escribe qué es.']);
+  const doc = () => Object.assign({ n: String(d.n || '').trim(), tipo: d.tipo, cant: d.cant === '' || d.cant == null ? 1 : Math.max(0, parseInt(d.cant, 10) || 0), donde: String(d.donde || '').trim(), nota: String(d.nota || '').trim() },
+    ex && ex.nivel ? { nivel: ex.nivel } : {}, ex && ex.auto ? { auto: ex.auto } : {});   // the level of the effects of a magic item, when the covenant's sheet put it there (saga/pcedit.js)
   saveModal(ex ? 'Armería' : 'Añadir a la armería', 'armeria', 'arm', id, ex, body, () => {
-    const n = String(d.n || '').trim();
-    if (!n) { falta(nIn, 'Escribe qué es.'); return null; }
-    return Object.assign({ n: n, tipo: d.tipo, cant: d.cant === '' || d.cant == null ? 1 : Math.max(0, parseInt(d.cant, 10) || 0), donde: String(d.donde || '').trim(), nota: String(d.nota || '').trim() },
-      ex && ex.nivel ? { nivel: ex.nivel } : {}, ex && ex.auto ? { auto: ex.auto } : {});   // the level of the effects of a magic item, when the covenant's sheet put it there (saga/pcedit.js)
-  });
+    const e = valida();
+    if (e) { falta(e[0], e[1]); return null; }
+    return doc();
+  }, null, { valida: valida, doc: doc, recargar: () => openArmEditor(id) });
 }
 
 /* ---------- other covenants */
@@ -323,21 +337,46 @@ function viewBookCov(id, tab) {
 // create or edit a covenant of the Tribunals: the one creator of alianzas (creadoralianza.js)
 function openAlEditor(id, trib, onSaved, libro) { import('./creadoralianza.js').then(m => m.abrirCreador({ id: id || null, trib: trib, onSaved: onSaved, libro: libro })); }
 
-/* a modal that saves one document of a collection: col (server path), key (in S), build() → the document or null */
-function saveModal(title, col, key, id, ex, body, build, onSaved) {
+/* a modal that saves one document of a collection: col (server path), key (in S), build() → the document or null. With ed
+   ({ valida() → [field, reason] or null, doc() → the document, recargar() → the same editor again }), one that exists saves as it
+   changes (autoguardado.js); a new one is still made with its button */
+function saveModal(title, col, key, id, ex, body, build, onSaved, ed) {
   const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
-  const actions = [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')];
-  if (ex) actions.push(confirmButton('Borrar', 'Pulsa otra vez para borrar', async () => { if (await dbWrite(() => S.db.doc(col + '/' + id).delete(), 'Borrado')) { localDel(key, id); close(); } }));
-  const close = openModal(title, body, actions);
+  const vivo = !!(ex && ed);
+  let auto = null;
+  const actions = [vivo ? null : save, h('button', { type: 'button', class: 'btn ghost', onclick: () => (vivo ? close.ask() : close()) }, vivo ? 'Cerrar' : 'Cancelar')].filter(Boolean);
+  // (the saving stops first, and whatever was saving ends; if it cannot be deleted, the editor opens again, saving as it changes)
+  if (ex) actions.push(confirmButton('Borrar', 'Pulsa otra vez para borrar', async () => {
+    if (auto) await auto.apaga();
+    if (await dbWrite(() => S.db.doc(col + '/' + id).delete(), 'Borrado')) { localDel(key, id); close(); }
+    else if (vivo) { close(); if (S[key] && S[key][id]) ed.recargar(); }
+  }));
+  const close = openModal(title, body, actions, () => (auto ? auto.alCerrar() : ''));
+  // the document as it is now with the form's fields over it: what the form does not know (its picture, the marks of the sheet…) stays
+  const sobre = o => Object.assign({}, S[key] && S[key][id], o);
+  if (vivo) {
+    const out = () => Object.assign(ed.doc(), ex.creado ? { creado: ex.creado } : {});
+    auto = autoGuardado({ caja: [...document.querySelectorAll('.modal')].pop(), foto: () => JSON.stringify(out()), valida: ed.valida, rutas: [col + '/' + id], cierra: () => close(),
+      guardar: async () => {
+        if (!(S[key] && S[key][id])) { auto.apaga(); close(); toast('Otra persona lo ha borrado.'); return false; }
+        const o = sobre(out()), ok = await dbWrite(() => S.db.doc(col + '/' + id).set(stamp(o, false)), null);
+        if (ok) localPut(key, id, o);
+        return !!ok;
+      },
+      recargar: como => { close(); if (S[key] && S[key][id]) { ed.recargar(); restaura([...document.querySelectorAll('.modal')].pop(), como); } } });
+    return;
+  }
   save.addEventListener('click', async () => {
     const out = build();
     if (!out) return;
     if (ex && ex.creado) out.creado = ex.creado;
-    const ref = ex ? S.db.doc(col + '/' + id) : S.db.collection(col).doc();
+    if (ex && !(S[key] && S[key][id])) { close(); toast('Otra persona lo ha borrado.'); return; }
+    const ref = ex ? S.db.doc(col + '/' + id) : S.db.collection(col).doc(), o = ex ? sobre(out) : out;
     save.disabled = true;
-    const ok = await dbWrite(() => ref.set(stamp(out, !ex)), 'Guardado');
+    const ok = await dbWrite(() => ref.set(stamp(o, !ex)), 'Guardado');
     save.disabled = false;
-    if (ok) { localPut(key, ref.id, out); close(); if (onSaved) onSaved(ref.id); }
+    if (ok) { localPut(key, ref.id, o); close(); if (onSaved) onSaved(ref.id); }
+
   });
 }
 
@@ -367,8 +406,8 @@ function masterTribunales() {
   TRIBUNALES.forEach(([k]) => {
     const L = covenantsOf(k);
     if (!L.length) return;
-    list.appendChild(h('h3', { class: 'm-sub', text: tribTitle(k) + (hidden.has(k) ? ' · oculto en el índice' : '') }));
-    const li = a => h('li', null, [h('a', { class: 'lnk', href: a.href, text: a.n }), a.propia ? h('small', { text: ' · la alianza de la saga' })
+    list.appendChild(h('h3', { class: 'm-sub con-img' }, [imgTribDe(k), h('span', { text: tribTitle(k) + (hidden.has(k) ? ' · oculto en el índice' : '') })]));
+    const li = a => h('li', { class: 'm-cov-i' }, [imgAlianzaDe(a), h('a', { class: 'lnk', href: a.href, text: a.n }), a.propia ? h('small', { text: ' · la alianza de la saga' })
       : a.libro ? h('small', { text: ' · ' + a.libro }) : can ? h('button', { type: 'button', class: 'lnk', onclick: () => openAlEditor(a._id) }, ' Editar') : null]);
     list.appendChild(h('ul', { class: 'm-cov-l' }, L.filter(a => !a.ruinas).map(li)));
     const R = L.filter(a => a.ruinas);
@@ -378,4 +417,4 @@ function masterTribunales() {
   return sec;
 }
 
-export { aliadas, blasonDe, bookCovs, docDeCov, covenantsOf, fichaArchivo, libroF, masterTribunales, sagaCov, sagaTrib, TRIBUNALES, tribHidden, tribName, tribTitle, viewAlianza, viewArmeria, otrasList, viewOtras };
+export { aliadas, blasonDe, imgAlianzaDe, bookCovs, docDeCov, covenantsOf, fichaArchivo, libroF, masterTribunales, sagaCov, sagaTrib, TRIBUNALES, tribHidden, tribName, tribTitle, viewAlianza, viewArmeria, otrasList, viewOtras };

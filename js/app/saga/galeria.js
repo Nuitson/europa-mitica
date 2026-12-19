@@ -16,6 +16,7 @@
 import { h, load, store } from '../base.js';
 import { lightbox, zoomImg } from '../blocks.js';
 import { KEYP, S } from './state.js';
+import { defecto, retratoDe, tipoPj } from './imagenes.js';
 import { confirmButton, dbWrite, falta, field, inp, pjsSorted, shrinkImage, toast } from './core.js';
 import { canWrite } from './rules.js';
 import { writeEstado } from './seasons.js';
@@ -23,7 +24,12 @@ import { notasDe, openNotas, viewPartida } from './partidas.js';
 
 const IMG_MAX = 1280;
 const SUBIDAS = {};   // the photos just uploaded, until the saga's data brings them
-const fotoSrc = id => SUBIDAS[id] || window.EM_WEB.blobUrl(id) || null;
+// (an upload of this session is kept until the saga's copy arrives, then let go)
+const fotoSrc = id => {
+  const u = window.EM_WEB.blobUrl(id);
+  if (u) { delete SUBIDAS[id]; return u; }
+  return SUBIDAS[id] || null;
+};
 const nuevoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 // the presentation mode: which characters go at its side (pjs: null, those with a player in their sheet); what of each thing
 // goes on its screen is in the thing (pi: its picture, pn: its name)
@@ -41,6 +47,12 @@ function fotosDe(x) {
   const pj = x.pj && S.pj[x.pj];
   const ret = pj && pj.retrato && pj.retrato.id ? window.EM_WEB.blobUrl(pj.retrato.id) : null;
   return ret ? [ret].concat(out) : out;
+}
+// the same photos as ids (with whether each is here yet), to compare without the images' data
+function firmaFotos(x) {
+  const out = (x.fotos || []).filter(f => f && f.id).map(f => f.id + (fotoSrc(f.id) ? '' : '?'));
+  const pj = x.pj && S.pj[x.pj], rid = pj && pj.retrato && pj.retrato.id;
+  return rid ? ['r:' + rid + (window.EM_WEB.blobUrl(rid) ? '' : '?')].concat(out) : out;
 }
 /* quieto: a change of the presentation alone, which does not tell the players there is something new */
 async function guarda(g, msg, quieto) {
@@ -234,7 +246,7 @@ function viewGaleria(content, sub) {
           const ok = await guarda(g, 'Foto quitada');
           if (ok && fotoLibre(f.id, g)) dbWrite(() => S.db.doc(f.id).delete(), null);
         } }, '×') : null]);
-      }) : [h('span', { class: 'gal-sin', text: 'Sin fotos' })]),
+      }) : [x.pj && S.pj[x.pj] ? retratoDe(x, 'gal-def') : h('span', { class: 'gal-sin', text: 'Sin fotos' })]),   // (a character with no portrait: the figure of its kind)
       h('div', { class: 'gal-b' }, [nombre, sub, x.pj ? h('small', { class: 'fh', text: 'Personaje de la saga: su retrato va primero.' }) : null,
         x.par && S.par && S.par[x.par] ? h('small', { class: 'fh' }, ['De la partida ', h('a', { href: '#master--galeria--' + x.par, text: S.par[x.par].n || 'sin título' }), '.']) : null,
         botonesPantalla(x, x),
@@ -273,13 +285,14 @@ function galeriaFlotante() {
   FLOT.tab.classList.toggle('nuevo', plegada && g.cambio > oculta);
   marcaBotones(true, plegada && g.cambio > oculta);
   FLOT.tabN.textContent = String(items.length);
-  const firma = JSON.stringify(items.map(x => [x.n, x.sub, fotosDe(x), x.par && x.ref ? notasDe(x.par, x.ref).length : null]));
+  const firma = JSON.stringify(items.map(x => [x.n, x.sub, firmaFotos(x), x.par && x.ref ? notasDe(x.par, x.ref).length : null]));
   if (firma === FIRMA) return;
   FIRMA = firma;
   FLOT.titulo.textContent = 'Galería de la sesión · ' + items.length;
   FLOT.body.replaceChildren(...items.map(x => {
     const fotos = fotosDe(x);
-    const principal = fotos[0] ? zoomImg(h('img', { src: fotos[0], alt: x.n, loading: 'lazy' }), fotos[0]) : h('span', { class: 'gf-sin', 'aria-hidden': 'true', text: x.n.slice(0, 1).toUpperCase() });
+    // (no photo: a character of the saga has the figure of its kind; the rest, its initial)
+    const principal = fotos[0] ? zoomImg(h('img', { src: fotos[0], alt: x.n, loading: 'lazy' }), fotos[0]) : x.pj && S.pj[x.pj] ? h('img', { src: defecto(tipoPj(S.pj[x.pj])), alt: x.n, loading: 'lazy' }) : h('span', { class: 'gf-sin', 'aria-hidden': 'true', text: x.n.slice(0, 1).toUpperCase() });
     return h('figure', { class: 'gf-it' }, [h('div', { class: 'gf-img' }, principal),
       fotos.length > 1 ? h('div', { class: 'gf-mas' }, fotos.slice(1).map((src, k) => h('button', { type: 'button', 'aria-label': 'Ver la foto ' + (k + 2) + ' de ' + x.n, onclick: () => lightbox(src) }, h('img', { src: src, alt: '', loading: 'lazy' })))) : null,
       h('figcaption', null, [h('b', { text: x.n }), x.sub ? h('small', { text: x.sub }) : null,
