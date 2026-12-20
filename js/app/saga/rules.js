@@ -217,14 +217,22 @@ function formaBlock(pj, c, f) {
 }
 /* a formulaic spell's casting total: Technique + Form (with Puissant Arts) + Stamina (of the shape the character is in) + aura modifier + mastery;
    with the homebrew rule «lanzamiento-atributos», the Technique's own Characteristic instead of Stamina */
-function spellTotal(pj, c, s, aura, cer) {
+/* the casting total part by part, [label, value]: the two Arts first. spellTotal is their sum, so what a tooltip lists always matches the figure */
+function spellParts(pj, c, s, aura, cer) {
   const t = artOf(s.tec), f = artOf(s.forma);
   if (!t || !f) return null;
   const ac = isRitual(s) || (cer && canCeremony(c)) ? academic(c).sum : 0;
-  let tv = artLvl(c.arts[t]) + manaArt(c, t), fv = artLvl(c.arts[f]) + manaArt(c, f);
+  let tv = artLvl(c.arts[t]) + manaArt(c, t), fv = artLvl(c.arts[f]) + manaArt(c, f), tn = t, fn = f;
   const rq = reqDe(s, spellCat(s));   // with requirements, the lowest Art of each kind counts (ArM5, Hermetic Spells)
-  if (rq.length) { const r = conRequisitos(t, f, rq, a => artLvl(c.arts[a]) + manaArt(c, a)); tv = r.tec; fv = r.forma; }
-  return tv + fv + numv(pjCar(pj, formaActiva(pj))[castCar(t)]) + aura + domLvl(c, s) + ac + malusOf(pj) + impioBonus(pj, c, t, f);
+  if (rq.length) { const r = conRequisitos(t, f, rq, a => artLvl(c.arts[a]) + manaArt(c, a)); tv = r.tec; fv = r.forma; tn = r.usadaT; fn = r.usadaF; }
+  const art = (n, v, orig) => [n + (n === orig ? '' : ' (requisito)') + (manaArt(c, n) ? ' (con su Maña)' : ''), v];
+  const car = castCar(t);
+  return [art(tn, tv, t), art(fn, fv, f), [car, numv(pjCar(pj, formaActiva(pj))[car])], ['Aura', aura], ['Maestría', domLvl(c, s)],
+    [(isRitual(s) ? 'Ritual' : 'Ceremonial') + ': Artes Liberales + Filosofía', ac], ['Heridas y fatiga', malusOf(pj)], ['Acto impío', impioBonus(pj, c, t, f)]];
+}
+function spellTotal(pj, c, s, aura, cer) {
+  const p = spellParts(pj, c, s, aura, cer);
+  return p ? p.reduce((n, x) => n + x[1], 0) : null;
 }
 /* Ceremonial casting and Ritual spells (ArM5, Hermetic Magic): + Artes Liberales + Filosofía, fifteen minutes per magnitude.
    Ceremony needs some experience in at least one of the two; a Ritual always adds them. */
@@ -461,4 +469,4 @@ function calendarioAlianza() {
   return L;
 }
 const TXT_CALENDARIO = 'Sitúa en un calendario todos los eventos que se producen al año. Por ejemplo, podrías anotar las tiradas de Envejecimiento durante el solsticio de invierno, el lanzamiento anual del ritual Aegis de la Alianza, las reuniones del concilio y la recolección de las diferentes fuentes de vis de la alianza.';
-export { DOM_ROW, domName, domXp, domLvl, VIS_NIVELES, VIS_NIVEL_TXT, VIS_PROD, VIS_PRODS, visAnual, visDeEstacion, visDeTabla, visEst, visEstTxt, visNivel, visNivelTxt, reservaVis, calendarioAlianza, TXT_CALENDARIO, ID_TIEMPO, tiempoAlianza, tiempoTxt, fatTrack, habCanon, habLevel, labBonos, labDe, labTotal, labTxt, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, edadTxt, abCost, abLvl, academic, afXp, artCost, artLvl, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, clone, currentRaw, curSeason, entriesOf, estadoFisico, estadoTxt, formaActiva, formaBlock, formaButtons, formasOf, guessCat, HER, isRitual, magnitude, malusOf, manaArt, manaHab, newId, numv, pjCar, REALM_POW, realmMod, refocusCer, sagaAura, saveHurt, sgn, skey, sname, snext, spellTotal, sprev, traitLevel, vdCards, vdTreeCards, TXT_RESERVA, esReserva };
+export { DOM_ROW, domName, domXp, domLvl, VIS_NIVELES, VIS_NIVEL_TXT, VIS_PROD, VIS_PRODS, visAnual, visDeEstacion, visDeTabla, visEst, visEstTxt, visNivel, visNivelTxt, reservaVis, calendarioAlianza, TXT_CALENDARIO, ID_TIEMPO, tiempoAlianza, tiempoTxt, fatTrack, habCanon, habLevel, labBonos, labDe, labTotal, labTxt, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, edadTxt, abCost, abLvl, academic, afXp, artCost, artLvl, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, clone, currentRaw, curSeason, entriesOf, estadoFisico, estadoTxt, formaActiva, formaBlock, formaButtons, formasOf, guessCat, HER, isRitual, magnitude, malusOf, manaArt, manaHab, newId, numv, pjCar, REALM_POW, realmMod, refocusCer, sagaAura, saveHurt, sgn, skey, sname, snext, spellParts, spellTotal, sprev, traitLevel, vdCards, vdTreeCards, TXT_RESERVA, esReserva };

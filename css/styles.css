@@ -52,7 +52,7 @@
 }
 
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; }  /* the same width with or without a scrollbar: the header does not move between tabs */
 body {
   margin: 0; background: var(--paper); color: var(--ink);
   font: 400 18px/1.55 var(--f-body);
@@ -3353,16 +3353,14 @@ td.hj-con-img { display: flex; align-items: center; gap: 6px; }
 .eq-esf-n { justify-self: start; }
 .eq-stat .eq-esf-b[aria-pressed="true"], .eq-esf-b.on { background: var(--blood); color: var(--paper); border-color: var(--blood); }
 
-/* ---------- the character header: complete in Ficha; a sticky strip (photo, name, personality, role, age, description) when it goes up, and in every other tab from the start */
+/* ---------- the character header: complete, the same in every tab; a sticky strip (photo, name, personality, role, age, description) takes its place when it goes up */
 :root { --cab-h: 54px; --cab-top: 0px; }
 @media (max-width: 960px) { :root { --cab-h: 58px; --cab-top: calc(53px + env(safe-area-inset-top, 0px)); } }
-.pj-top { position: sticky; z-index: 21; margin: 22px 0 26px; }
-.pj-top.flota { top: calc(var(--cab-top) + var(--cab-h)); }
-.pj-top.fija { top: var(--cab-top); margin-top: 8px; }
+.pj-top { position: sticky; top: calc(var(--cab-top) + var(--cab-h)); z-index: 21; margin: 22px 0 26px; }
 .pj-top .tabs-wrap { position: static; margin: 0; }
 .sh-cab-comp { display: flex; align-items: center; gap: 12px; height: var(--cab-h); box-sizing: border-box; padding: 6px 2px; background: var(--paper); border-bottom: 1px solid var(--rule-2); }
-.pj-top.flota .sh-cab-comp { position: absolute; left: 0; right: 0; bottom: 100%; opacity: 0; transform: translateY(-10px); pointer-events: none; visibility: hidden; transition: opacity .22s ease, transform .22s ease, visibility 0s .22s; }
-.pj-top.flota.on .sh-cab-comp { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition: opacity .22s ease, transform .22s ease; }
+.pj-top .sh-cab-comp { position: absolute; left: 0; right: 0; bottom: 100%; opacity: 0; transform: translateY(-10px); pointer-events: none; visibility: hidden; transition: opacity .22s ease, transform .22s ease, visibility 0s .22s; }
+.pj-top.on .sh-cab-comp { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition: opacity .22s ease, transform .22s ease; }
 .sh-cab-comp .pj-portrait { flex: none; width: 40px; height: 40px; border-radius: 8px; float: none; margin: 0; }
 .sh-cab-comp .pj-portrait.ini { font-size: 18px; }
 .cab-body { flex: 1 1 auto; min-width: 0; display: grid; gap: 1px; }
@@ -3373,26 +3371,21 @@ td.hj-con-img { display: flex; align-items: center; gap: 6px; }
 .cab-r { flex: none; max-width: 45%; font-size: 14px; color: var(--ink-3); }
 .cab-d { flex: 1 1 0; font-style: italic; }
 .cab-her { flex: none; color: var(--neg); font-weight: 600; font-size: 14px; }
-.sh-cab-comp .cab-up, .sh-cab-comp .pj-mas > summary { flex: none; padding: 2px 14px; font-size: 20px; line-height: 1.2; }
-.pj-mas { position: relative; flex: none; margin-left: auto; }
-.pj-mas > summary { list-style: none; cursor: pointer; user-select: none; }
-.pj-mas > summary::-webkit-details-marker { display: none; }
-.pj-mas[open] > .pj-mas-p { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; width: min(380px, 86vw); box-sizing: border-box; padding: 12px; background: var(--card); border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
-.pj-mas-p .actions { margin: 0; }
-.pj-mas-p .pub-note { margin: 0 0 10px; }
-.pj-mas:not([open]) > .pj-mas-p { display: none; }
+.sh-cab-comp .cab-up { flex: none; padding: 2px 14px; font-size: 20px; line-height: 1.2; }
 @media (max-width: 600px) {
   .sh-cab-comp { gap: 10px; }
   .sh-cab-comp .pj-portrait { width: 34px; height: 34px; }
   .cab-n { font-size: 19px; max-width: 55%; }
   .cab-p, .cab-d { font-size: 14px; }
   .cab-r { max-width: 40%; font-size: 13px; }
-  .sh-cab-comp .cab-up, .sh-cab-comp .pj-mas > summary { padding: 2px 10px; font-size: 17px; }
+  .sh-cab-comp .cab-up { padding: 2px 10px; font-size: 17px; }
 }
-.cab-sent { height: 0; }
 @media (min-width: 901px) {
   .pj-top.on .sh-cab-comp { padding-right: 56px; }
   body:not(.side-pinned) .pj-top.on .sh-cab-comp { padding-left: 96px; }
 }
-@media (prefers-reduced-motion: reduce) { .pj-top.flota .sh-cab-comp, .pj-top.flota.on .sh-cab-comp { transition: none; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .pj-top .sh-cab-comp, .pj-top.on .sh-cab-comp { transition: none; transform: none; } }
 @media print { .sh-cab-comp { display: none !important; } }
+
+/* a figure that says what it adds up under the pointer */
+.dt-tip, .sp-cast-res[title]:not([title=""]) { cursor: help; }

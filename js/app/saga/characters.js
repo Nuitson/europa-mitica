@@ -8,7 +8,7 @@ import { botonGaleria } from './galeria.js';
 import { autoGuardado, restaura } from './autoguardado.js';
 import { retratoDe } from './imagenes.js';
 import { allSeen, confirmButton, dbWrite, falta, field, inp, localPut, monogram, openModal, portraitSrc, pjsSorted, sagaCrumbs, sel, stamp, statusNote, sumRep, toast } from './core.js';
-import { labTotal, skey, edadTxt, abCost, abLvl, academic, artLvl, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, curSeason, entriesOf, estadoFisico, formaActiva, formaBlock, formaButtons, formasOf, HER, isRitual, magnitude, labBonos, labDe, malusOf, manaArt, manaHab, numv, pjCar, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, realmMod, refocusCer, sagaAura, saveHurt, sgn, sname, spellTotal, vdCards, esReserva, TXT_RESERVA, domLvl, domXp } from './rules.js';
+import { labTotal, skey, edadTxt, abCost, abLvl, academic, artLvl, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, curSeason, entriesOf, estadoFisico, formaActiva, formaBlock, formaButtons, formasOf, HER, isRitual, magnitude, labBonos, labDe, malusOf, manaArt, manaHab, numv, pjCar, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, realmMod, refocusCer, sagaAura, saveHurt, sgn, sname, spellParts, spellTotal, vdCards, esReserva, TXT_RESERVA, domLvl, domXp } from './rules.js';
 import { vidaDePj } from './alianzahojas.js';
 import { envDe, openRitual } from './envejecimiento.js';
 import { objetivoTxt, pjObjetivos } from './objetivos.js';
@@ -257,8 +257,8 @@ function viewPj(id, tab) {
   const cur = TABS.some(t => t[0] === tab) ? tab : 'ficha';
   const tabs = h('div', { class: 'tabs', role: 'navigation', 'aria-label': 'Pestañas de ' + pj.nombre }, TABS.map(([k, t]) => h('a', { class: 'tab', href: '#pj--' + id + '--' + k, 'aria-current': k === cur ? 'page' : null, text: t + (k === 'avance' && entries.length ? ' · ' + entries.length : k === 'hechizos' && (pj.hechizos || []).length ? ' · ' + pj.hechizos.length : '') })));
   const tabsWrap = h('div', { class: 'tabs-wrap' }, tabs);
-  // the header is complete only in «Ficha». A strip (photo, name, personality, role, age and description in two lines) takes its place: in the other tabs from the start,
-  // and in «Ficha» once the full header has gone up out of the screen (it sticks under the top and the tabs stay just below it)
+  // the header is the same, complete, in every tab. Once it has gone up out of the screen, a strip (photo, name, personality, role, age and description
+  // in two lines) takes its place: it sticks under the top, with the tabs just below it
   const pers = (pj.personalidad || []).filter(t => t && String(t.n || '').trim()).map(t => String(t.n) + ' ' + sgn(numv(t.v))).join(' · ');
   const e0 = estadoFisico(pj), rolTxt = [edadTxt(ca, pj.nacimiento) || '', role].filter(Boolean).join(' · ');
   const cab = h('div', { class: 'sh-cab-comp', role: 'group', 'aria-label': pj.nombre }, [
@@ -266,25 +266,13 @@ function viewPj(id, tab) {
     h('div', { class: 'cab-body' }, [
       h('div', { class: 'cab-l1' }, [h('b', { class: 'cab-n', text: pj.nombre }), pers ? h('span', { class: 'cab-p', title: pers, text: pers }) : null, e0.total || e0.fuera ? h('span', { class: 'cab-her', title: 'Malus a las tiradas por heridas y fatiga', text: e0.fuera || 'Malus ' + sgn(e0.total) }) : null].filter(Boolean)),
       h('div', { class: 'cab-l2' }, [h('span', { class: 'cab-r', text: rolTxt }), pj.concepto ? h('span', { class: 'cab-d', title: pj.concepto, text: pj.concepto }) : null].filter(Boolean))])]);
-  const top = h('div', { class: 'pj-top ' + (cur === 'ficha' ? 'flota' : 'fija') }, [cab, tabsWrap]);
+  const top = h('div', { class: 'pj-top' }, [cab, tabsWrap]);
   page.appendChild(top);
-  if (top.classList.contains('fija')) {
-    // the buttons (and the «not published» note) go in a «⋯» menu of the strip
-    head.remove();
-    const sent = h('div', { class: 'cab-sent', 'aria-hidden': 'true' });   // «on» = the strip is stuck at the top (it gets room for the buttons that float over the page)
-    page.insertBefore(sent, top); cabWatch(top, sent);
-    const mas = h('details', { class: 'pj-mas' }, [h('summary', { class: 'btn ghost', 'aria-label': 'Acciones de ' + pj.nombre, title: 'Editar, exportar, imprimir…' }, '⋯')]);
-    mas.appendChild(h('div', { class: 'pj-mas-p' }, [pubNote, actsBox].filter(Boolean)));
-    cab.appendChild(mas);
-    document.addEventListener('click', ev => { if (mas.isConnected && mas.open && !mas.contains(ev.target)) mas.open = false; });
-    mas.addEventListener('keydown', ev => { if (ev.key === 'Escape') { mas.open = false; mas.querySelector('summary').focus(); } });
-  } else {
-    // «Ficha»: the strip shows when the full header is no longer in sight; «⋯» goes back up to it (where the buttons are)
-    const up = h('button', { type: 'button', class: 'btn ghost cab-up', 'aria-label': 'Subir a la cabecera completa', title: 'Subir a la cabecera, con los botones' }, '⋯');
-    up.addEventListener('click', () => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
-    cab.appendChild(up);
-    cabWatch(top, head);
-  }
+  // «⋯» in the strip goes back up to the full header (where the buttons are)
+  const up = h('button', { type: 'button', class: 'btn ghost cab-up', 'aria-label': 'Subir a la cabecera completa', title: 'Subir a la cabecera, con los botones' }, '⋯');
+  up.addEventListener('click', () => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+  cab.appendChild(up);
+  cabWatch(top, head);
   scrollHint(tabs, tabs.querySelector('[aria-current="page"]'));
   const content = h('div', { class: 'content' });
   const note = statusNote(); if (note) content.appendChild(note);
@@ -329,7 +317,7 @@ function viewPj(id, tab) {
             dz.mags != null ? String(dz.mags) : '—', [s.nota || '', slow, espTxt(s)].filter(Boolean).join(' · ')];
           return r;
         });
-        tabla.replaceChildren(R.table({ id: 'pjh-' + id, _k: 'pjh', cols: cols, rows: rows, filters: [4, 5, 1], num: [1, 2, 3, 6, 10, 11], art: [4, 5], sort: 1, more: [6, 7, 8, 9, 10, 11, 12], search: rows.length > 8, info: i => spellInfo(id, i) }));
+        tabla.replaceChildren(R.table({ id: 'pjh-' + id, _k: 'pjh', cols: cols, rows: rows, filters: [4, 5, 1], num: [1, 2, 3, 6, 10, 11], art: [4, 5], sort: 1, more: [6, 7, 8, 9, 10, 11, 12], tip: (i, ci) => (ci === 3 ? cast.desglose(i) : ''), search: rows.length > 8, info: i => spellInfo(id, i) }));
       };
       main.appendChild(cast.node);
       drawTabla();
@@ -719,12 +707,20 @@ function spellCasting(id, pj, c, hz, aura, cer, onChange) {
     const need = x && isRitual(x) ? magnitude(x) : 0;
     return { x: x, por: por, n: n, max: max, need: need, bonus: 2 * Math.max(0, n - need), pasado: por.filter(y => y.q > y.max) };
   }
-  const vg = i => { const s = vozGestosEsp(ESP.voz, ESP.gestos, (hz[i] || {}).domEsp); return s.voz + s.gestos; };
   const ev = evDe(id), conEv = tieneEstimulo(pj);
   // another spell: it starts again (a new casting)
   const evSync = () => { if (ev.hz !== ESP.hz) Object.assign(ev, { hz: ESP.hz, gastado: 0, on: false, extra: 0, dano: null }); };
   const evPlus = i => { evSync(); return conEv && ev.on && String(i) === ESP.hz ? 5 * ev.gastado : 0; };
-  const extra = i => vg(i) + (String(i) === ESP.hz ? cuenta().bonus : 0) + evPlus(i);
+  // what the tab adds to the total of the spell i: voice, gestures, the vis spent on it and Estímulo vital
+  const sumandos = i => { const s = vozGestosEsp(ESP.voz, ESP.gestos, (hz[i] || {}).domEsp); return [['Voz', s.voz], ['Gestos', s.gestos], ['Vis', String(i) === ESP.hz ? cuenta().bonus : 0], ['Estímulo vital', evPlus(i)]]; };
+  const extra = i => sumandos(i).reduce((n, x) => n + x[1], 0);
+  // the tooltip of a casting total: the Arts and the Characteristic always, the rest only when it adds or takes away
+  const desglose = i => {
+    const p = hz[i] && spellParts(pj, c, hz[i], aura, cer);
+    if (!p || estadoFisico(pj).muerto) return '';
+    const todos = p.concat(sumandos(i));
+    return todos.filter((x, n) => n < 3 || x[1]).map(([l, v], n) => l + ' ' + (n < 2 ? v : sgn(v))).join('\n') + '\n= ' + todos.reduce((t, x) => t + x[1], 0);
+  };
   const hzSel = h('select', { 'aria-label': 'Hechizo en el que se gasta la vis' }, [h('option', { value: '', text: 'Elige el hechizo' })]
     .concat(hz.map((x, i) => h('option', { value: String(i), text: x.n || 'Sin nombre', selected: String(i) === ESP.hz ? true : null }))));
   const campos = h('span', { class: 'sp-cast-vis' });
@@ -756,6 +752,7 @@ function spellCasting(id, pj, c, hz, aura, cer, onChange) {
       v.pasado.forEach(y => { txt += ' De ' + y.a + ' como mucho ' + y.max + ' (' + visPor(c, reserva, y.a) + ').'; });
     } else txt = parts.length ? 'Sumado a todos los hechizos: ' + parts.join(' + ') + '.' : 'Para gastar vis, elige el hechizo: solo vale la de su Técnica y su Forma, y de cada una no más peones que su puntuación en ese Arte.';
     res.textContent = txt;
+    res.title = x ? desglose(Number(ESP.hz)) : '';
     if (gasta) {
       gasta.textContent = v.n ? 'Gastar ' + v.por.filter(y => y.n).map(y => y.n + ' de ' + y.a).join(' y ') : 'Gastar los peones';
       gasta.disabled = !(v.n && !v.pasado.length && v.n >= v.need);
@@ -857,7 +854,7 @@ function spellCasting(id, pj, c, hz, aura, cer, onChange) {
   const node = h('div', { class: 'sp-cast' }, [h('div', { class: 'sh-esp sh-cast fx' }, [...vozGestos(cambia), hzSel, campos, gasta]), res,
     evBox,
     h('div', { class: 'sh-esp fx' }, [reqSel, lanza, h('label', { class: 'chk' }, [calma, h('span', { text: 'Con calma (sin presión: dado simple, sin pifia)' })]), h('label', { class: 'chk', title: 'Sin embargo, cualquier poder utilizado en una regio extraña hace que tires el doble de dados de pifia que tirarías normalmente.' }, [regioX, h('span', { text: 'En una regio extraña (×2 dados de pifia)' })]), h('label', { class: 'chk', title: 'Como poco, utilizar vis Infernal duplica el número de dados de pifia cuando se lanzan hechizos, y obliga a tirar en la tabla de Resultados Extraordinarios cuando se utiliza en objetos encantados.' }, [visInf, h('span', { text: 'Con vis Infernal (×2 dados de pifia)' })]), talSel]), lanzado, visReserva(id, pj)]);
-  return { node: node, extra: extra };
+  return { node: node, extra: extra, desglose: desglose };
 }
 function sheetArts(pj, c, id) {
   const MODES = ['Lanzamiento', 'Espontáneo', 'Laboratorio'];

@@ -501,6 +501,8 @@ R.table = (b, ctx) => {
         else if (ci === 0 && auto.has(o.i)) td.appendChild(h('i', { title: 'Traducción automática', text: v }));
         else if (num.has(ci) && isFinite(toNum(v))) td.textContent = String(v).replace(/^-/, '−');
         else td.innerHTML = br(v);
+        const tip = b.tip ? b.tip(o.i, ci) : '';   // b.tip(row, column): what the cell says under the pointer
+        if (tip) { td.title = tip; td.classList.add('dt-tip'); }
         if (editing) {
           td.classList.add('ed');
           td.addEventListener('click', e => { if (e.target.closest('a')) return; e.preventDefault(); e.stopPropagation(); editCell(o, ci); });
