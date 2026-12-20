@@ -46,9 +46,13 @@ const PRESETS = () => (DATA.creacion && DATA.creacion.infancias) || [];
 const FX = {
   'the-gift': 'don', 'el-don': 'don', 'hermetic-magus': 'magus', 'improved-characteristics': 'carMas', 'weak-characteristics': 'carMenos',
   'great-characteristic': 'carGrande', 'poor-characteristic': 'carPobre', 'wealthy': 'rico', 'poor': 'pobre', 'privileged-upbringing': 'crianza',
-  'warrior': 'guerrero', 'educated': 'instruido', 'educated-islamic': 'instruido', 'educated-hebrew': 'instruido',
+  'warrior': 'guerrero', 'educated': 'instruido', 'educated-islamic': 'instruidoIsl', 'educated-hebrew': 'instruidoHeb',
   'skilled-parens': 'maestro', 'weak-parens': 'malMaestro', 'arcane-lore': 'arcano', 'well-traveled': 'trotamundos', 'mastered-spells': 'dominados',
   'magister-in-artibus': 'magister', 'redcap': 'redcap', 'feral-upbringing': 'feral', 'custos': 'custos',
+  // Lords of Men, Art & Academe, Realms of Power: Infernal and Divine: the ones that bring extra px at character generation
+  'falconer': 'cetrero', 'marshal': 'mariscal', 'master-of-kennels': 'perreras', 'baccalaureus': 'bachiller', 'cathedral-school-master': 'escuelaCat',
+  'doctor-in-faculty': 'doctorFac', 'herbalism': 'herbolario', 'physician-of-salerno': 'salerno', 'mentored-by-demons': 'demonios',
+  'rosh-beth-din': 'rosh', 'shadchan': 'shadjan', 'zahid': 'zahid', 'perfectus-perfecta': 'perfecto',
   'affinity-with-ability': 'afHab', 'affinity-with-art': 'afArte', 'puissant-ability': 'manaHab', 'puissant-art': 'manaArte'
 };
 /* the ones that apply to something the player chooses: an Ability, an Art or a Characteristic */
@@ -88,6 +92,8 @@ const ACCESS = {
   'brother-knight': ['Marciales'], 'warrior': ['Marciales'],
   'mendicant-friar': ['Académicas'], 'priest': ['Académicas'], 'clerk': ['Académicas'], 'magister-in-artibus': ['Académicas'], 'magister-in-medicina': ['Académicas'],
   'educated': ['Académicas'], 'educated-islamic': ['Académicas'], 'educated-hebrew': ['Académicas'],
+  'baccalaureus': ['Académicas'], 'cathedral-school-master': ['Académicas'], 'doctor-in-faculty': ['Académicas'], 'rosh-beth-din': ['Académicas'],
+  'marshal': ['Marciales'], 'master-of-kennels': ['Marciales'],
   'wise-one': ['Académicas', 'Arcanas'], 'arcane-lore': ['Arcanas'], 'privileged-upbringing': ['Académicas', 'Marciales'],
   'failed-apprentice': G_RESTR, 'redcap': G_RESTR
 };
@@ -226,6 +232,11 @@ const GRANTS = {
   'virtud:mythic-blood-zmey': [{ c: 'virtud', en: ['Minor Magical Focus'], nota: 'Tormentas' }, { c: 'defecto', en: ['Meddler', 'Lecherous', 'Proud'], valor: 'Menor' }],
   'virtud:hyperborean-descent|Mayor': [{ c: 'virtud', en: ['Hyperborean Descent'], valor: 'Menor' }, { c: 'defecto', en: ['Dutybound'], nota: 'Código de Apolo' }],
   'virtud:faerie-doctor': [{ c: 'virtud', en: ['Dowsing'] }],
+  // Realms of Power: The Divine: the Virtues a mythic companion must take besides the free one (they do not count in his 10 + 10 points)
+  'virtud:naphil': [{ c: 'virtud', en: ['Blood of the Nephilim'] }, { c: 'virtud', en: ['Greater Immunity'], nota: 'Enfermedad' }, { c: 'virtud', en: ['Great (Characteristic)'], obj: 'Vitalidad' },
+    { c: 'virtud', en: ['Great (Characteristic)'], obj: 'Fuerza' }, { c: 'virtud', en: ['Improved Characteristics'] }, { c: 'virtud', en: ['Sense Holiness and Unholiness'] }, { c: 'virtud', en: ['Strong Angelic Heritage'] }],
+  'virtud:zahid': [{ c: 'virtud', en: ['True Faith'] }, { c: 'virtud', en: ['Meditation'] }, { c: 'virtud', en: ['Understanding'] }, { c: 'virtud', en: ['Second Sight'] }],
+  'virtud:perfectus-perfecta': [{ c: 'virtud', en: ['Purity'] }, { c: 'virtud', en: ['Second Sight'] }, { c: 'virtud', en: ['Transcendence'] }],
   'virtud:spirit-votary': [{ c: 'virtud', en: ['Second Sight'] }],
   'virtud:strong-faerie-blood': [{ c: 'virtud', en: ['Second Sight'] }],
   'virtud:maestro': [{ c: 'virtud', en: ['Affinity with Ability', 'Puissant (Ability)', 'Free Expression', 'Inspirational'] }],
@@ -434,6 +445,22 @@ function magiaFx(pj) {
   });
   return o;
 }
+/* Flaws whose detail is chosen from a list (stored in obj, so the sheet shows «Compulsión (bebida)»); «Otra…» writes it by hand.
+   key (the English name's) → [[group, [[value, text shown]]]]. The Realms of Power: Infernal gives no closed list of compulsions: the
+   examples are the sins of its «Infernal Deformation» and the demonic weakness «Compulsiveness» */
+const LISTAS_DETALLE = {
+  compulsion: { w: 'la compulsión', grupos: [
+    ['Libro básico (ArM5, p. 52); también Goliardos', [['bebida', 'Bebida'], ['sexo', 'Sexo'], ['perfección', 'Perfección'], ['arrogancia', 'Arrogancia'], ['juego', 'Juego']]],
+    ['Reinos de Poder: Infernal (Deformación infernal: pecados)', [['avaricia', 'Avaricia'], ['envidia', 'Envidia'], ['gula', 'Gula'], ['lujuria', 'Lujuria'], ['soberbia', 'Soberbia'], ['ira', 'Ira'], ['pereza', 'Pereza']]],
+    ['Reinos de Poder: Divino', [['oración', 'Oración'], ['autoflagelación', 'Autoflagelación']]],
+    ['Reinos de Poder: Magia', [['el fuego', 'El fuego (Danzarines del Fuego)'], ['el mar', 'El mar (Hombres Ahogados)'], ['el Territorio', 'El Territorio (animales mágicos)']]],
+    ['Reinos de Poder: Infernal, cap. 4', [['contar objetos esparcidos', 'Contar objetos esparcidos (debilidad demoníaca: Niño Demoníaco o Maldición menor)']]]] }
+};
+const listaDeDetalle = e => e && LISTAS_DETALLE[tkey(e.en || e.n)] ? tkey(e.en || e.n) : '';
+const detalleOptsHtml = key => {
+  const L = LISTAS_DETALLE[key], esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  return '<option value="">— Elige ' + esc(L.w) + ' —</option>' + L.grupos.map(([g, l]) => '<optgroup label="' + esc(g) + '">' + l.map(([v, t]) => '<option value="' + esc(v) + '">' + esc(t) + '</option>').join('') + '</optgroup>').join('') + '<option value="__otra">Otra…</option>';
+};
 /* what the player fills in for this virtue or flaw: [{k: kind, w: the bracket's word}] — the target of a Maña,
    Afinidad or Característica Notable/Mediocre (stored in obj), or each bracket of the name (obj, then obj2) */
 function vdSlots(x, clase) {
@@ -441,6 +468,8 @@ function vdSlots(x, clase) {
   if (FX_OBJ[f]) return [{ k: FX_OBJ[f], w: '' }];
   const e = x && String(x.n || x.en || '').trim() ? vdEntry(x, clase) : null;
   if (!e) return [];
+  const lis = listaDeDetalle(e);
+  if (lis) return [{ k: 'lista', w: LISTAS_DETALLE[lis].w, lista: lis }];
   return [...String(e.n).matchAll(/\(([^)]+)\)/g)].map(m => ({ k: SLOT_KIND[tkey(m[1])], w: m[1].trim() })).filter(s => s.k).slice(0, 2);
 }
 /* the effects on the sheet: used by the editor, the live sheet (calc) and the season editor */
@@ -513,6 +542,20 @@ function vdNormalize(x) {
   return x;
 }
 const valorOf = (x, clase) => x.valor || (vdEntry(x, clase) || {}).valor || '';
+/* ArM5 (Virtudes y Defectos): a Personality Flaw is shown by a Personality Trait: +1 (Minor) or +3 (Major), editable by hand afterwards.
+   The ones a list of Flaws asks for: [{ k: stable key, n: the trait's name (the flaw's, with what was chosen), min }] */
+function rasgosDeDefectos(defectos, genero) {
+  const out = [];
+  (Array.isArray(defectos) ? defectos : []).forEach(x => {
+    if (!x || typeof x !== 'object' || !String(x.n || '').trim()) return;
+    const e = vdEntry(x, 'defecto');
+    if (tkey((e && e.cat) || x.cat || '') !== 'personalidad') return;
+    const v = valorOf(x, 'defecto'), min = v === 'Mayor' ? 3 : v === 'Menor' ? 1 : 0;
+    const k = tkey((e && (e.en || e.n)) || x.n);
+    if (min && !out.some(o => o.k === k)) out.push({ k: k, n: vdLabel(x, genero), min: min, x: x });
+  });
+  return out;
+}
 const catOf = (x, clase) => x.cat || (vdEntry(x, clase) || {}).cat || '';
 function ensureGift(d) {
   // the House's virtue comes and goes with the type too (only magi have it)
@@ -874,6 +917,25 @@ function creationCheck(d) {
   if (hasV('arcano')) pool('Conocimiento arcano', 50, 'habilidades arcanas', enCat(['Arcanas']), 2);
   if (hasV('trotamundos')) pool('Trotamundos', 50, 'habilidades', habT, 5);
   if (hasV('magister')) pool('Magister in Artibus (8 años de universidad × 30)', 240, 'habilidades académicas, lenguas muertas o Enseñanza', t => habT(t) && (['Académicas', 'Lenguas muertas'].includes(t.cat) || t.k === 'ensenanza'), 2);
+  // Lords of Men, Art & Academe, Realms of Power: the Virtues that give extra px for certain Abilities at character generation
+  const enP = (ks, pre) => t => habT(t) && (ks.includes(t.k) || (pre || []).some(p => t.k.startsWith(p)));
+  const PROF = ['profesion'];
+  const LOM_K = ['manejo-de-animales', 'trato-con-animales', 'etiqueta', 'cazar', 'latin', 'montar'];
+  if (hasV('cetrero')) pool('Cetrero', 50, 'Manejo de animales, Conocimiento de área, Etiqueta, Cazar, Latín, Profesión: Cetrero y Montar', t => habT(t) && (LOM_K.includes(t.k) || t.cat === 'Conocimientos de área' || t.k.startsWith('profesion')), 2);
+  if (hasV('mariscal')) pool('Mariscal', 50, 'Manejo de animales, Etiqueta, Cazar, Latín, Profesión: Marshal y Montar', enP(LOM_K, PROF), 2);
+  if (hasV('perreras')) pool('Maestro de Perreras', 50, 'Manejo de animales, Etiqueta, Cazar, Latín, Profesión: Master of Kennels y Montar', enP(LOM_K, PROF), 2);
+  if (hasV('bachiller')) pool('Baccalaureus (3 años de universidad × 30)', 90, 'Latín y Artes Liberales', enK(['latin', 'artes-liberales']), 1);
+  if (hasV('escuelaCat')) pool('Maestro de la Escuela Catedrática', 240, 'habilidades académicas y Enseñanza', t => habT(t) && (t.cat === 'Académicas' || t.k === 'ensenanza'), 2);
+  if (hasV('doctorFac')) pool('Doctor en una Facultad (10 años de universidad × 30)', 300, 'Latín y habilidades académicas', t => habT(t) && (t.cat === 'Académicas' || t.k === 'latin'), 2);
+  if (hasV('herbolario')) pool('Herboristería', 50, 'Herboristería, Profesión: Boticario y fórmulas de triaca', enP(['herboristeria', 'herbolaria'], PROF), 2);
+  if (hasV('salerno')) pool('Médico de Salerno', 50, 'Medicina, Filosofía y fórmulas médicas', enK(['medicina', 'filosofia', 'philosophiae']), 2);
+  if (hasV('instruidoIsl')) pool('Instruido (islámico)', 50, 'árabe, persa, griego, latín, Teología islámica, Derecho islámico y Artes Liberales', enK(['arabe', 'persa', 'griego', 'latin', 'teologia-islamica', 'derecho-islamico', 'artes-liberales']), 1);
+  if (hasV('instruidoHeb')) pool('Instruido (hebreo)', 50, 'hebreo, arameo, Teología hebrea y Conocimiento judaico', enK(['hebreo', 'arameo', 'teologia-hebrea', 'judaic-lore', 'conocimiento-judaico']), 1);
+  if (hasV('rosh')) pool('Rosh Beth Din', 50, 'las Habilidades que exige el cargo', t => habT(t), 2);
+  if (hasV('shadjan')) pool('Shadján', 50, 'Habilidades sociales y un Conocimiento de área de su comunidad', t => habT(t) && (['Generales', 'Conocimientos de área'].includes(t.cat)), 2);
+  if (hasV('demonios')) pool('Entrenado por Demonios (' + fxV.filter(f => f === 'demonios').length + ' × 50)', 50 * fxV.filter(f => f === 'demonios').length, 'cualquier habilidad', habT, 5);
+  if (hasV('zahid')) pool('Zahid (mínimos de Habilidades)', 90, 'Concentración, Conocimiento del Dominio, Derecho islámico, Meditación, Segunda vista, Teología islámica y Comprensión', enK(['concentracion', 'conocimiento-del-dominio', 'con-divino', 'derecho-islamico', 'meditacion', 'segunda-vista', 'teologia-islamica', 'comprension']), 1);
+  if (hasV('perfecto')) pool('Perfecto (mínimos de Habilidades)', 50, 'Iglesia, Concentración, Conocimiento del Dominio, Pureza, Teología y Trascendencia', enK(['iglesia', 'concentracion', 'conocimiento-del-dominio', 'con-divino', 'pureza', 'teologia', 'trascendencia']), 1);
   if (hasV('redcap')) {
     const y = age != null ? Math.max(0, Math.min(15, age - 5)) : 0;
     pool('Boina Roja (' + y + ' años de formación a 20 px en vez de 15)', y * 5, 'habilidades', habT, 5);
@@ -1032,4 +1094,4 @@ function vdEffTxt(x, clase, f) {
   return acc ? 'Permite habilidades ' + acc.map(g => G_TXT[g]).join(', ').replace(/, ([^,]*)$/, ' y $1') + ' al crearlo.' : '';
 }
 
-export { etqChips, VD_ETQ, spellCap, pideNota, sobGranted, vdBloqueo, vdReset, AFIN_POR, casaVariantes, ensureHouse, habReino, magiaFx, vdReinoFijo, REINO_POW, REINO_POW_TXT, vdSobHab, abilityCap, accessOf, ageOf, catOf, CLASE, CLASE_TXT, creationCheck, DRAFT_KEY, ensureGift, FX_OBJ, G_HOW, G_RESTR, G_TXT, GENERO, GENERO_TXT, grpOf, isMagic, vdGen, objOptionsHtml, PRESETS, PROPIAS, SLOT_TXT, valorOf, vdEffects, vdEffTxt, vdEntry, vdFind, vdFx, vdGrantOf, vdGrantSync, vdIndex, vdLabel, vdNest, vdNormalize, vdEvolve, vdNota, vdRef, vdOptionsHtml, vdSlots, vdTarget };
+export { rasgosDeDefectos, LISTAS_DETALLE, detalleOptsHtml, etqChips, VD_ETQ, spellCap, pideNota, sobGranted, vdBloqueo, vdReset, AFIN_POR, casaVariantes, ensureHouse, habReino, magiaFx, vdReinoFijo, REINO_POW, REINO_POW_TXT, vdSobHab, abilityCap, accessOf, ageOf, catOf, CLASE, CLASE_TXT, creationCheck, DRAFT_KEY, ensureGift, FX_OBJ, G_HOW, G_RESTR, G_TXT, GENERO, GENERO_TXT, grpOf, isMagic, vdGen, objOptionsHtml, PRESETS, PROPIAS, SLOT_TXT, valorOf, vdEffects, vdEffTxt, vdEntry, vdFind, vdFx, vdGrantOf, vdGrantSync, vdIndex, vdLabel, vdNest, vdNormalize, vdEvolve, vdNota, vdRef, vdOptionsHtml, vdSlots, vdTarget };

@@ -222,7 +222,7 @@ export function bloqueVD(o) {
     } else if (huecos.length) {
       const ctl = huecos.map((s, j) => {
         const key = j ? 'obj2' : 'obj', cur = limpio(x[key]), lbl = 'Elige ' + (SLOT_TXT[s.k] || s.w.toLowerCase());
-        if (s.k === 'txt') {
+        if (s.k === 'txt' || s.k === 'lista') {
           const ti = inp(cur, v => { x[key] = v.trim(); ti.classList.toggle('need', !v.trim()); cambio(); }, { 'aria-label': lbl, title: lbl, placeholder: s.w, autocomplete: 'off', class: cur ? null : 'need' });
           return ti;
         }

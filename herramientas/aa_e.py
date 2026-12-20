@@ -384,7 +384,7 @@ GIL = junta(S(98, 'Characteristics:'))
 GIL_CAMPOS = [x.strip() for x in re.split(r'(?<=[\s.])(?=(?:' + '|'.join(ETQ) + r'): |Gilpatrick is )', GIL) if x.strip()]
 assert GIL_CAMPOS[0].startswith('Characteristics:') and GIL_CAMPOS[-1].startswith('Gilpatrick is a companion-level'), GIL_CAMPOS
 seccion('e-gilpatrick', 'Gilpatrick, estudiante de París (ficha)', '98',
-        [{'caja': 'Gilpatrick', 'p': GIL_CAMPOS}])
+        [{'n': '[Ficha en el Bestiario (reino mundano): Gilpatrick, p. 98]'}])
 
 # ---------------------------------------------------------------------------------------------------- 9. Exámenes (pp. 98-100)
 seccion('e-examenes', 'Exámenes', '98-100',

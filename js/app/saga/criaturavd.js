@@ -26,6 +26,8 @@ function hastaPunto(s) {
   }
   return [s, ''];
 }
+// the names the books of «Reinos de Poder» use for a Virtue or Flaw that the compendium knows by another name
+const VD_ALIAS = { 'convocador': 'Invocador', 'convocacion': 'Invocación', 'poder-falso': 'Falso Poder', 'mancillado-por-el-mal': 'Impuro', 'hijo-del-diablo': 'Niño Demoníaco' };
 // one name of a list: «Características Mejoradas (x2)», «2 x Poder feérico mayor», «Duro*», «Gula (Menor)», «Maña con (Ley Islámica)»
 function item(x, gi) {
   // a note glued to the name («Visiones  Esta Virtud otorga…», «Fantasía (volver a ser humano) Ver recuadro…»)
@@ -37,7 +39,12 @@ function item(x, gi) {
   const m = /^(.*?)\s*\(([^)]*)\)\s*$/.exec(x), o = { n: (m ? m[1] : x).trim(), g: gi };
   if (m && /^(mayor|menor)$/i.test(m[2].trim())) o.valor = m[2].trim().charAt(0).toUpperCase() + m[2].trim().slice(1).toLowerCase();
   else if (m && /\b(con|de|del|en)$/i.test(o.n)) o.n += ' ' + m[2].trim();
+  else if (m && /^gratuit[ao]s?$/i.test(m[2].trim())) o.valor = 'Gratuita';   // «Instruido (gratuita)»: the book gives it free, it is not a detail
   else if (m) o.detalle = m[2].trim();
+  // the book's name for it when the compendium has another («Convocador» is the Invocador…); «Maleficio menor (debilidad demoníaca: …)» is that Flaw
+  const dem = /^maleficio\s+menor$/i.test(o.n) && o.detalle && /^debilidad\s+demon[ií]aca\s*:?\s*(.*)$/i.exec(o.detalle);
+  if (dem) { o.n = 'Debilidad demoníaca'; if (dem[1]) o.detalle = dem[1].trim(); else delete o.detalle; }
+  else if (VD_ALIAS[tkey(o.n)]) o.n = VD_ALIAS[tkey(o.n)];
   if (veces > 1) o.veces = veces;
   if (nota.length) o.nota = nota.join(' ').trim();
   return o;
@@ -57,8 +64,10 @@ function claseVD(o) {
    (social status; Virtues; Flaws): one nobody knows is a Flaw if it comes after the last group with a known Virtue (the first group, the
    status, may be either); with no Virtue known, from the first group with a known Flaw; else only the last group */
 function vdDeCualidades(txt) {
-  const s = String(txt || '').replace(/^\s*Virtudes y Defectos:\s*/i, '');
-  const [lista, resto] = hastaPunto(s);
+  // what comes before «Virtudes y Defectos:» (the Infernal's «Jerarquía: 1.») stays in the rest of the text
+  const t = String(txt || ''), m = /(^|\.\s+)Virtudes y Defectos:\s*/i.exec(t), antes = m ? t.slice(0, m.index + (m[1] ? 1 : 0)).trim() : '';
+  const s = m ? t.slice(m.index + m[0].length) : t;
+  const [lista, resto0] = hastaPunto(s), resto = [antes, resto0].filter(Boolean).join(' ');
   const grupos = /^ningun[oa]s?\b/i.test(lista.trim()) ? [] : partes(lista, ';');
   const vd = grupos.flatMap((g, gi) => partes(g, ',').map(x => item(x, gi))).filter(esNombre);
   const tras = vd.filter(o => o.g >= 1), conVir = tras.filter(o => claseVD(o) === 'v').map(o => o.g), conDef = tras.filter(o => claseVD(o) === 'f').map(o => o.g);

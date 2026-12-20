@@ -76,7 +76,7 @@
   ["I. Los Misterios", "si", "Su página (#misterios) con el texto, las tablas y las calculadoras; 9 hechizos en el catálogo y 2 guías de Artes. Las Virtudes Mistéricas están en el compendio y las fórmulas de iniciación en «Fórmulas».", "#misterios"],
   ["II. La Casa Bjornaer", "si", "Su página, en «Orden de Hermes», con el texto y las calculadoras; 19 hechizos en el catálogo y sus magi y animales en el Bestiario. La historia y las Virtudes y Defectos no se repiten (están en el compendio).", "#bjornaer"],
   ["III. La Casa Criamon", "si", "Su página, en «Orden de Hermes», con 13 pestañas (las cinco Sendas, la Caverna de las Sombras Danzantes…) y calculadoras; 5 hechizos en el catálogo y sus magi en el Bestiario.", "#criamon"],
-  ["IV. La Casa Merinita", "si", "Su página, en «Orden de Hermes», con el texto y las calculadoras; 19 hechizos en el catálogo, 22 guías de Artes (animae y glamour), «Alcances Merinita» y sus magi en el Bestiario. La historia y las Virtudes y Defectos no se repiten.", "#merinita"],
+  ["IV. La Casa Merinita", "si", "Su página, en «Orden de Hermes», con el texto y las calculadoras; 19 hechizos en el catálogo, 22 guías de Artes (animae y glamour), «Alcances y duraciones» (pestaña Merinita) y sus magi en el Bestiario. La historia y las Virtudes y Defectos no se repiten.", "#merinita"],
   ["V. La Casa Verditius", "si", "Su página, en «Orden de Hermes», con 16 pestañas (los ocho Misterios Interiores, objetos y bonos por Forma y Material) y calculadoras; 6 hechizos en el catálogo, 5 guías de Artes y sus magi en el Bestiario.", "#verditius"],
   ["Virtudes y Defectos", "si", "Los 98 del libro, en el compendio, con su texto.", "#virtudes-defectos"]
  ]},
@@ -107,7 +107,7 @@
   ["8. Bestias corruptas", "si", "Sus fichas y sus reglas de creación.", "#bestiario--infernal"],
   ["9. Personajes infernales", "si", "Sus Virtudes y Defectos con texto en el compendio, las Habilidades y el texto del capítulo con calculadoras, en «El Reino Infernal».", "#reino-infernal--d-intro"],
   ["10. Los maleficia", "si", "Las Guías de maleficios.", "#guias-maleficios"],
-  ["11. Ars Goetia", "si", "Ars Goetia con calculadoras, en «El Reino Infernal».", "#reino-infernal--e-goetia"],
+  ["11. Ars Goetia", "si", "Ars Goetia con calculadoras, en «Guías de maleficios».", "#guias-maleficios--ars-goetia"],
   ["12. Magia negra", "si", "Magia negra y hechizos apotropaicos, en «El Reino Infernal».", "#reino-infernal--e-magianegra"],
   ["13. Tradiciones infernales", "si", "Las tradiciones infernales, en «El Reino Infernal».", "#reino-infernal--f-intro"],
   ["Fórmulas", "si", "Las 20 fórmulas de reglas del libro, en la pestaña «Fórmulas» del máster.", "#master--formulas"]
@@ -267,6 +267,15 @@
   ["VIII. Combate de masas y asedios (pp. 102-116)", "si", "Simulador de eventos de batalla, planificador de ejército, ficha de castillo y asedio; los 4 hechizos de asedio están en el catálogo y las 3 Habilidades nuevas en la Guía de Habilidades.", "#lords-of-men--d-ejercito"],
   ["IX. Reglas de combate opcionales (pp. 117-135)", "si", "Acciones e interrupciones, movimiento, combate montado, cobertura y ocultación, Bruises, maniobras especiales y grupos (Disciplina, Moral, Reagrupar), con calculadoras.", "#lords-of-men--e-ronda"],
   ["Armas y armaduras (pp. 136-142)", "si", "Tablas de armas y armaduras con calculadoras (calidad, ballestas, rotura, armadura por prendas y por zonas), y en el Equipo de las fichas: las armas y el escudo nuevos (en un grupo «Lords of Men») y la armadura por cuerpo, sobrevesta o grebas y yelmo.", "#lords-of-men--f-reglas"]
+ ]},
+ {"ab": "CG", "nota": "Solo hay PDF en inglés: el texto de la web va en inglés, literal.", "caps": [
+  ["I. Ciudades (pp. 5-36)", "si", "Introducción, origen y cartas de villa, comuna, población y enfermedades, crimen y justicia, y ciudades de ejemplo, con su texto.", "#cities-guilds--a-intro"],
+  ["II-III. Trabajo y gremios (pp. 37-60)", "si", "Puntos de Trabajo con calculadora y coste de subir de nivel de riqueza, aprendices, oficiales y maestros; las 4 fichas de PNJ de gremio en el Bestiario (reino mundano).", "#cities-guilds--b-trabajo"],
+  ["IV. Artesanos (pp. 61-79)", "si", "Talleres, producción, calidad y mercancía dañada, con su texto.", "#cities-guilds--c-artesanos"],
+  ["V. Viajes (pp. 80-90)", "si", "Medios de transporte, navegación y combate naval, con su texto.", "#cities-guilds--d-transporte"],
+  ["VI-VII. Ferias y comercio (pp. 91-133)", "si", "Mercados, ferias, mercaderes, factores y capos, con la dote de las hijas de mercaderes como calculadora. El comercio infernal y feérico va en una pestaña aparte (magia no hermética).", "#cities-guilds--e-mercados"],
+  ["VIII. Bienes de Europa y precios (pp. 134-145)", "si", "Bienes, precios y la lista de precios, con su texto (las tablas van como texto).", "#cities-guilds--f-bienes"],
+  ["Virtudes y Defectos", "si", "14 Virtudes y 6 Defectos nuevos (de gremio, artesano y mercader) en el compendio, con su texto.", "#virtudes-defectos"]
  ]},
  {"ab": "LoH", "nota": "Solo hay PDF en inglés.", "caps": [
   ["Virtudes y Defectos", "parcial", "Los 4 del libro están en el compendio; ninguno tiene su texto (columna «Descripción»).", "#virtudes-defectos"],

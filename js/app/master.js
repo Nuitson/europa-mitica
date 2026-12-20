@@ -17,6 +17,7 @@ import { seresSec } from './saga/nuevo.js';
 import { viewGaleria } from './saga/galeria.js';
 import { viewPartidas } from './saga/partidas.js';
 import { ritualesSec } from './saga/rituales.js';
+import { crepPendSec } from './saga/crepusculopend.js';
 import { auraReferencia } from './saga/auras.js';
 import { masterTablas } from './saga/tablas.js';
 import { masterViaje } from './saga/viaje.js';
@@ -68,6 +69,9 @@ function viewMaster(tab, sub) {
   // the rituals the players picked, waiting for approval (saga/rituales.js)
   const rit = ritualesSec();
   if (rit) content.appendChild(rit);
+  // the Crepúsculos the players resolved, waiting for the scar and the rest (saga/crepusculopend.js)
+  const crp = crepPendSec();
+  if (crp) content.appendChild(crp);
   if (gal && sub) { viewGaleria(content, sub); return; }   // one game (saga/partidas.js)
   if (cur === 'libros') { content.appendChild(masterHecho()); content.appendChild(masterLibros()); return; }
   if (cur === 'tribunales') { content.appendChild(masterTribunales()); return; }

@@ -218,7 +218,8 @@ def campos(L):
 def ficha(id, nombre, pag, L, prosa=(), sec='', extra=None):
     f = campos(L)
     FICHAS.append({'id': id, 'nombre': nombre, 'pag': pag, 'campos': f, 'prosa': list(prosa), 'sec': sec, 'extra': extra or {}})
-    return {'caja': nombre, 'p': f + list(prosa)}
+    # la ficha está en el Bestiario (bestiariolomb.js, con su texto en «notas»): en el libro queda solo la nota
+    return {'n': '[Ficha en el Bestiario (reino mundano): ' + nombre + ', p. ' + str(pag) + ']'}
 
 
 # ---------------------------------------------------------------------------------------------------- 1. Ocio y pasatiempos (pp. 44-46)

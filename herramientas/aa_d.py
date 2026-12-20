@@ -253,7 +253,8 @@ FJ_CAMPOS = FJ[:-1]
 cierre = apar.index('young age.') + len('young age.')
 assert cierre == len(apar), apar
 PROSA_J = parrafos(JULIAN[iA:])
-seccion('d-julian', 'El hermano Julián', '85', [{'h': 'Brother Julian'}, {'l': FJ_CAMPOS + [apar]}] + [{'p': t} for t in PROSA_J])
+# la ficha y su texto están en el Bestiario (bestiarioaad.js, el texto en «notas»): en el libro queda solo la nota
+seccion('d-julian', 'El hermano Julián', '85', [{'h': 'Brother Julian'}, {'n': '[Ficha en el Bestiario (reino mundano): Brother Julian, p. 85]'}])
 
 # ---------------------------------------------------------------------------------------------------- 10. Escuelas urbanas (pp. 86-87)
 seccion('d-urbanas', 'Escuelas urbanas', '86-87', (

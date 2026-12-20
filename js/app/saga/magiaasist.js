@@ -14,55 +14,16 @@ import { estres } from './combate.js';
 import { dadoEstres } from './envejecimiento.js';
 import { anotaInformidad } from './informidad.js';
 import { openDecideCrep } from './crepusculo.js';
+import { avisaMaster } from './crepusculopend.js';
 import { efectosDe } from './virtudesjuego.js';
 import * as M from './magiaregla.js';
 import { pifiaDoble } from './reinosregla.js';
 import { TABLETAS } from './bibliotecalibro.js';
 import { autoGuardado } from './autoguardado.js';
+import { caras, cajaDado, ceros, dadosDe, dadosVerdad, estresN, lee, nota, num, salida, simple, simpleDe } from './crepcomun.js';
 
-const simple = () => { const r = new Uint32Array(1); crypto.getRandomValues(r); return r[0] % 10 + 1; };
-const caras = d => d.caras.join(' → ') + (d.caras.length > 1 ? ' = ' + d.v : '');
-const ceros = d => (d.pifia ? (d.dados || []).filter(n => n === 0).length : 0);
-const nota = t => h('p', { class: 'fh', text: t });
 const esMaster = () => S.owner === true && canWrite();
-const salida = () => h('p', { class: 'note', 'aria-live': 'polite' });
-/* un dado de estrés con pifia y n dados de pifia (0 o menos: no puede pifiar) */
-function estresN(n) { const d = estres(Math.max(1, n)); if (n < 1 && d.pifia) { d.pifia = false; d.txt += ' (sin dados de pifia)'; } return d; }
-/* los dados de verdad: las caras que has sacado, en orden («1 1 6»: dos unos y un 6 = 24). Vacío: null (tira la web). Si sale 0 en un dado de
-   estrés, los que siguen son los dados de pifia («0 3 0»). plano: el dado del rival (sin pifia: el 0 vale 10). Si algo no cuadra, lanza un Error con lo que falta. */
-function dadosDe(txt, plano) {
-  const t = String(txt || '').trim();
-  if (!t) return null;
-  const n = t.split(/[^0-9]+/).filter(Boolean).map(Number);
-  if (!n.length || n.some(x => x > 10)) throw new Error('Los dados van de 0 a 10: «' + t + '» no vale.');
-  if (n[0] === 0 && !plano) {
-    const pif = n.slice(1);
-    if (!pif.length) throw new Error('Salió un 0: apunta también los dados de pifia («0 3 0»).');
-    return { v: 0, caras: [0], pifia: pif.some(x => x === 0), dados: pif, txt: '0' + (pif.some(x => x === 0) ? ' · pifia (' + pif.join(', ') + ')' : ' · sin pifia (' + pif.join(', ') + ')') };
-  }
-  let x = 1, i = 0, r = n[0];
-  const caras = [r];
-  while (r === 1) {
-    x *= 2;
-    if (++i >= n.length) throw new Error('Salió un 1: se dobla y se tira otra vez; apunta el dado siguiente («1 6»).');
-    r = n[i]; caras.push(r);
-    if (r === 0) r = 10;
-  }
-  if (i < n.length - 1) throw new Error('Sobran dados: solo se sigue tirando mientras sale 1.');
-  return { v: x * (r === 0 ? 10 : r), caras: caras, pifia: false, txt: caras.join(' → ') + (caras.length > 1 ? ' = ' + x * (r === 0 ? 10 : r) : '') };
-}
-const simpleDe = txt => {
-  const t = String(txt || '').trim();
-  if (!t) return null;
-  const v = Number(t);
-  if (!Number.isInteger(v) || v < 0 || v > 10) throw new Error('El dado simple va de 1 a 10 (el 0 vale 10).');
-  return v || 10;
-};
-/* una casilla numérica con su rótulo */
-function num(label, val, on, attrs) {
-  const i = inp(val == null ? '' : String(val), v => on(v), Object.assign({ type: 'number', inputmode: 'numeric', style: 'width:5.5em', 'aria-label': label }, attrs || {}));
-  return { el: h('label', { class: 'fh' }, [label + ' ', i]), i: i };
-}
+
 const arteDe = (c, a) => artLvl(c.arts[a]) + manaArt(c, a);
 const cars = pj => pjCar(pj);
 const botchAura = (pj, c) => numv(magiaAura(pj, c).botch);
@@ -159,11 +120,8 @@ function pCrep(ctx) {
     h('li', null, [h('b', { text: 'Después: ' }), '+ dado simple Puntos de Informidad; tiempo según la Informidad (−1 escalón por cada punto de sobra al comprenderlo, +1 por cada cero de pifia al no comprenderlo).'])]));
   const campos = [['Puntuación de Informidad', 'inf'], ['Puntos ganados ahora', 'pts'], ['Aura local', 'aura'], ['Sabiduría Enigmática', 'sab'], ['Vitalidad', 'vit'], ['Concentración', 'conc'], ['Bono de Vim', 'vim'], ['Inteligencia', 'int']];
   root.appendChild(h('div', { class: 'fld-row' }, campos.map(([l, k]) => num(l, st[k], v => { st[k] = numv(v); }).el)));
-  const caja = (l, k, ph) => h('label', { class: 'fh' }, [l + ' ', inp(F[k], v => { F[k] = v; }, { style: 'width:8.5em', placeholder: ph, 'aria-label': l })]);
-  root.appendChild(h('details', { class: 'vdr', open: true }, [h('summary', { text: 'Dados de verdad (opcional)' }),
-    h('p', { class: 'fh', text: 'Si tiras dados físicos, apunta aquí las caras en orden (con espacios): «1 1 6» son dos unos y un 6 (= 24); si sale 0, apunta después los dados de pifia («0 3 0»). Lo que dejes vacío lo tira la web.' }),
-    h('div', { class: 'fld-row' }, [caja('Evitarlo: tu dado', 'evi', 'p. ej. 1 6'), caja('Evitarlo: el del Crepúsculo', 'evi2', 'p. ej. 4'), caja('Comprenderlo: tu dado', 'com', 'p. ej. 0 3 5'), caja('Comprenderlo: el del Crepúsculo', 'riv', 'p. ej. 7'), caja('Dado simple (Informidad)', 'sim', '1 a 10')])]));
-  const lee = fn => { try { return fn(); } catch (e) { toast(e.message); return false; } };
+  const caja = (l, k, ph) => cajaDado(F, k, l, ph);
+  root.appendChild(dadosVerdad([caja('Evitarlo: tu dado', 'evi', 'p. ej. 1 6'), caja('Evitarlo: el del Crepúsculo', 'evi2', 'p. ej. 4'), caja('Comprenderlo: tu dado', 'com', 'p. ej. 0 3 5'), caja('Comprenderlo: el del Crepúsculo', 'riv', 'p. ej. 7'), caja('Dado simple (Informidad)', 'sim', '1 a 10')]));
   const b1 = h('button', { type: 'button', class: 'btn' }, 'Tirar para evitarlo'), b2 = h('button', { type: 'button', class: 'btn ghost' }, 'No resistir: entra en Crepúsculo'), b3 = h('button', { type: 'button', class: 'btn' }, 'Comprender el Crepúsculo');
   b3.hidden = true;
   const o1 = salida(), o2 = salida();
@@ -195,6 +153,10 @@ function pCrep(ctx) {
       dec.addEventListener('click', () => openDecideCrep(id, { comprende: comprende, pts: pts }));
       efectos.appendChild(h('div', { class: 'actions' }, dec));
       openDecideCrep(id, { comprende: comprende, pts: pts });
+    } else if (id && ctx.can) {
+      // a player: the master gets a note to choose the scar and what is won or lost (crepusculopend.js)
+      avisaMaster(id, { tipo: 'crep', comprende: comprende, pts: pts });
+      efectos.appendChild(nota('Se avisa al máster: él elige la cicatriz y lo que ganas o pierdes.'));
     }
     if (ctx.can && id) {
       const solo = op.ya ? extra : pts, b = h('button', { type: 'button', class: 'btn ghost' }, 'Anotar ' + solo + (solo === 1 ? ' punto' : ' puntos') + ' de Informidad' + (op.ya ? ' (los de la pifia ya están)' : ''));

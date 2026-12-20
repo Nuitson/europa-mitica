@@ -352,7 +352,7 @@ seccion('a-aritmetica', 'Lógica y aritmética (con Leonardo de Pisa)', '14-15',
         C('Arithmetic'),
         T((14, 'According to scholastics', 'Story Seed: An Authoritative')),
         B('Story Seed: The Golden Section', (14, 'Besides nature, Leonardo')),
-        [{'caja': 'Leonardo Fibonacci of Pisa', 'p': LEO_PARRAFOS}])
+        [{'n': '[Ficha en el Bestiario (reino mundano): Leonardo Fibonacci of Pisa, p. 15]'}])
 
 # ---------------------------------------------------------------------------------------------------- 11. Música (pp. 15-16)
 seccion('a-musica', 'Música', '15-16',

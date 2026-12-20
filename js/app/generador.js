@@ -6,7 +6,7 @@
      (cada uno suma magnitudes), complejidad, nombre, descripción y etiquetas. El nivel sale solo (base + magnitudes: 1 por
      magnitud hasta el nivel 5, 5 a partir de ahí). Se puede rellenar «paso a paso» o en un «formulario» con todo a la vista.
      No tiene maestría: un hechizo nuevo la empieza en 0.
-   o: { tec, forma, totales(t, f) → { form, esp, espSin } | null, quien (nombre del personaje), alAnadir(x) → true si se guardó,
+   o: { tec, forma, totales(t, f) → { form, esp, espSin } | null, labTotal(t, f) → el Total de laboratorio del mago al inventar | null, quien (nombre del personaje), alAnadir(x) → true si se guardó,
         textoAnadir, master, pjId (el mago que sale elegido para «Añadir a los proyectos del mago»), sinProyectos (sin ese botón:
         desde un objetivo, donde el diseño vuelve al objetivo), poder (diseña el poder de una criatura, que se hace como un hechizo:
         sin el total de lanzamiento ni ritual pendiente del máster; saga/criaturaelige.js) }
@@ -26,6 +26,13 @@ const mag = (lista, v) => { const x = lista.find(y => y[0] === v); return x ? x[
 const arrib5 = n => Math.ceil(n / 5) * 5;
 /* «Individuo base: un humano de hasta tamaño +1»; vacío cuando la hoja solo trae imágenes */
 const baseTxt = forma => { const b = basesDe(forma)[0]; const t = b ? b.x.replace(/^individuo base\s*[,:]?\s*(de\s+)?/i, '').replace(/[:\s]+$/, '') : ''; return t ? 'Individuo base: ' + t : ''; };
+
+/* hasta dónde llega cada alcance (el libro no da metros: es lo que dice la regla) */
+const DISTANCIA = { 'Personal': 'el propio lanzador', 'Toque': 'lo que toca', 'Ojo': 'lo que mira', 'Voz': 'hasta donde llega su voz', 'Vista': 'todo lo que ve', 'Conexión Arcana': 'a cualquier distancia, con una conexión' };
+/* a quién alcanza cada Objetivo (tamaños base de hechizoregla.js: un Grupo son diez individuos, una Sala cien, una Estructura diez salas, un Límite cien metros de diámetro) */
+const AFECTADOS = { 'Individuo': '1 individuo', 'Círculo': 'lo que cabe en un círculo', 'Parte': 'una parte de un individuo', 'Grupo': 'hasta ~10 individuos', 'Habitación': 'todos en una habitación (~100)', 'Sala': 'todos en una sala (~100)', 'Estructura': 'toda una estructura (~1000)', 'Límite': 'todo un lugar (~100 m)' };
+const afectados = obj => { const n = String(obj).replace(/\s*\(.*$/, ''), d = AFECTADOS[n] || AFECTADOS[(/como ([^)]+)\)/.exec(obj) || [])[1]]; return 'Afecta a: ' + (d || n); };
+const distancia = alc => { const n = String(alc).replace(/\s*\(.*$/, ''), d = DISTANCIA[n] || DISTANCIA[(/como ([^)]+)\)/.exec(alc) || [])[1]]; return 'Alcance ' + n + (d ? ' (' + d + ')' : ''); };
 
 /* ---------------------------------------------------------------- los efectos de una guía, como fichas */
 /* tope: el nivel más alto que se puede lanzar (null: sin límite); pick(entrada, efecto): al elegir una, o null para solo mirar */
@@ -104,6 +111,15 @@ function openGuiaRapida(o) {
   draw();
 }
 
+/* el botón «^» que minimiza el tarjetón (queda solo la cabecera); el estado se recuerda para todos los diseñadores */
+function botonMinimizar(res) {
+  const b = h('button', { type: 'button', class: 'sh-plg gn-min', html: '<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2 8.2 6 4l4 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' });
+  const pon = mini => { res.classList.toggle('gn-mini', mini); b.setAttribute('aria-expanded', String(!mini)); b.setAttribute('aria-label', mini ? 'Mostrar el resumen' : 'Minimizar el resumen'); b.title = mini ? 'Mostrar' : 'Minimizar'; };
+  b.addEventListener('click', () => { const m = !res.classList.contains('gn-mini'); store('gen:tarjeton', m ? '1' : null); pon(m); });
+  pon(load('gen:tarjeton') === '1');
+  return b;
+}
+
 /* ---------------------------------------------------------------- generador */
 const PASOS = ['Artes', 'Efecto', 'Alcance, duración y objetivo', 'Nombre y descripción'];
 function openGenerador(o) {
@@ -140,7 +156,7 @@ function openGenerador(o) {
       ? 'El efecto que elijas da la base del hechizo: su nivel en la guía.' + (bs ? ' ' + bs : '')
       : 'No hay guía de ' + g.tec + ' ' + g.forma + ' en las hojas; escribe la base a mano.';
     const w = norm(efQ.value).split(/\s+/).filter(Boolean);
-    efBox.replaceChildren(fichasDeEfectos(gd, null, (e, c) => { g.base = e.num; g.guia = (c.nombre ? c.nombre + ': ' : '') + (c.lead ? c.lead + ' ' : '') + e.txt; baseIn.value = ''; drawEfecto(); drawRes(); },
+    efBox.replaceChildren(fichasDeEfectos(gd, null, (e, c) => { g.base = e.num; g.guia = (c.nombre ? c.nombre + ': ' : '') + (c.lead ? c.lead + ' ' : '') + e.txt; baseIn.value = ''; pend = false; drawEfecto(); drawRes(); avanza(); },
       (e, c) => g.guia && g.base === e.num && g.guia === (c.nombre ? c.nombre + ': ' : '') + (c.lead ? c.lead + ' ' : '') + e.txt));
     efBox.querySelectorAll('.gl-c').forEach(c => {
       let vis = 0;
@@ -150,7 +166,11 @@ function openGenerador(o) {
     efQ.hidden = !gd;
   }
   efQ.addEventListener('input', drawEfecto);
-  baseIn.addEventListener('input', () => { const v = parseInt(baseIn.value, 10); g.base = v > 0 ? v : null; g.guia = ''; efBox.querySelectorAll('.on').forEach(x => x.classList.remove('on')); drawRes(); });
+  // elegida la base, se pasa solo a Alcance, duración y objetivo (en el formulario, se desplaza hasta ahí); con la base a mano, al dar Intro o salir del campo
+  let pend = false, avanza = () => {};
+  baseIn.addEventListener('input', () => { const v = parseInt(baseIn.value, 10); g.base = v > 0 ? v : null; g.guia = ''; pend = g.base != null; efBox.querySelectorAll('.on').forEach(x => x.classList.remove('on')); drawRes(); });
+  baseIn.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); if (pend) { pend = false; avanza(); } } });
+  baseIn.addEventListener('blur', e => { if (pend && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('button'))) { pend = false; avanza(); } });
   const cambiaArte = () => { g.tec = tecS.value; g.forma = formaS.value; g.base = null; g.guia = ''; baseIn.value = ''; drawEfecto(); drawRes(); };
   tecS.addEventListener('change', cambiaArte); formaS.addEventListener('change', cambiaArte);
 
@@ -196,30 +216,59 @@ function openGenerador(o) {
 
   /* el resumen, siempre a la vista */
   const res = h('div', { class: 'gn-res', 'aria-live': 'polite' });
+  const minBtn = botonMinimizar(res);
+  let detAbierto = false;
   function drawRes() {
     ritIn.checked = esRitual(); ritIn.disabled = ritualForzado();
     ritNota.textContent = ritualForzado() ? (SOLO_RITUAL.has(g.dur) ? 'Un ' + que + ' con esta duración debe ser un ritual.' : 'Un ' + que + ' con este objetivo debe ser un ritual.') : !esRitual() ? ''
       : o.poder ? 'Un efecto ritual es un Poder Ritual: como poco de nivel 20.' : 'Los hechizos rituales tardan más en lanzarse que los formulaicos y requieren el uso de vis. Un jugador necesita que el máster lo apruebe.';
     const L = nivel(), b = nivelBruto();
-    res.replaceChildren();
+    res.replaceChildren(minBtn);
     if (!g.tec || !g.forma) { res.appendChild(h('p', { class: 'fh', text: 'Elige la Técnica y la Forma para empezar.' })); drawEtq(); return; }
-    const partes = [['Alcance', g.alc, mag(ALCANCES, g.alc)], ['Duración', g.dur, mag(DURACIONES, g.dur)], ['Objetivo', g.obj, mag(OBJETIVOS, g.obj)]].filter(p => p[2]).map(p => p[1] + ' ' + sg(p[2]));
-    if (g.comp) partes.push('complejidad ' + sg(g.comp));
-    res.appendChild(h('div', { class: 'gn-niv' }, [h('span', { class: 'fl', text: ABBR[g.tec] + ABBR[g.forma] }), h('b', { text: L == null ? '—' : 'Nivel ' + L })]));
-    res.appendChild(h('p', { class: 'gn-calc', text: b == null ? 'Elige un efecto de la guía (o escribe su base a mano) para ver el nivel.'
-      : 'Base ' + g.base + (magsTot() ? ' + ' + plural(magsTot(), 'magnitud', 'magnitudes') + ' (' + (partes.join(', ') || '—') + ')' : ' · sin magnitudes de más') + ' = ' + b + (esRitual() && L !== b ? ' · como ritual, ' + L + ' (múltiplo de 5)' : '') }));
-    if (L != null) {
-      limites({ nivel: L, alc: g.alc, dur: g.dur, obj: g.obj, ritual: esRitual() }).av.filter(t => !/^Anillo:/.test(t)).concat(!esRitual() && L > 50 ? [] : []).forEach(t => res.appendChild(h('p', { class: 'fh', role: 'status', text: '⚠ ' + t })));
-      const tot = o.totales ? o.totales(g.tec, g.forma) : null;
-      const lin = [['Formulaico', L], ['Espontáneo con fatiga', L * 2], ['Espontáneo sin fatiga', L * 5]];
-      if (!o.poder) res.appendChild(h('p', { class: 'fh', text: 'Total de lanzamiento (sin el dado) que hace falta: ' + lin.map(([t, v]) => t.toLowerCase() + ' ' + v).join(' · ') + '.' }));
-      if (tot) {
-        const ok = (v, need) => v + 1e-9 >= need;
-        res.appendChild(h('p', { class: 'gn-puede' }, [h('b', { text: (o.quien || 'El personaje') + ': ' }),
-          'formulaico ' + (ok(tot.form, L) ? 'sí' : 'no') + ' (' + fmt(tot.form) + ') · espontáneo con fatiga ' + (ok(tot.esp, L) ? 'sí' : 'no') + ' (hasta ' + fmt(tot.esp) + ') · sin fatiga ' + (ok(tot.espSin, L) ? 'sí' : 'no') + ' (hasta ' + fmt(tot.espSin) + ').']));
-      }
+    // el tarjetón: el nivel y si se lanza sin fatigarse; debajo la composición y, debajo, el texto de la base, la distancia y las magnitudes
+    const tot = o.totales ? o.totales(g.tec, g.forma) : null, labT = o.labTotal && L != null ? o.labTotal(g.tec, g.forma) : null;
+    const rit = esRitual(), need = tot && L != null ? Math.ceil(L - tot.form - 1e-9) : null;
+    const labFrase = labT == null || L == null ? '' : labT <= L ? 'no se puede inventar (Total ' + labT + ', no supera ' + L + ')' : plural(Math.ceil(L / (labT - L)), 'estación', 'estaciones') + ' en el laboratorio (Total ' + labT + ')';
+    // la cabecera, en una línea: «Nivel N» a la izquierda y, a la derecha, lo que cuesta lanzarlo de forma ESPONTÁNEA (sin fatiga, o el dado que hace falta con fatiga) y las estaciones de laboratorio
+    const k = t => h('small', { class: 'gn-k', text: t }), n_ = (t, c) => h('b', { class: 'gn-n' + (c ? ' ' + c : ''), text: String(t) });
+    const tr = (...x) => h('span', { class: 'gn-t' }, x.reduce((r, e, i) => r.concat(i ? [' ', e] : [e]), []));
+    const izq = h('span', { class: 'gn-izq' }, [h('span', { class: 'fl', text: ABBR[g.tec] + ABBR[g.forma] }), h('b', { class: 'gn-nv', text: L == null ? 'Nivel —' : 'Nivel ' + L })]);
+    const der = [];
+    // espontáneo: sin fatiga con total ÷ 5 (sin dado); con fatiga, (total + dado) ÷ 2, o sea dado ≥ 2 × nivel − total
+    const needEsp = tot && L != null ? Math.ceil(2 * L - tot.form - 1e-9) : null;
+    if (L != null && tot && !o.poder) {
+      if (rit) der.push(tr(k('ritual: cuesta Fatiga')));
+      else if (tot.espSin + 1e-9 >= L) der.push(tr(k('sin fatiga')));
+      else if (needEsp <= 0) der.push(tr(k('con fatiga, sin dado')));
+      else if (needEsp > 50) der.push(tr(k('fuera de alcance')));
+      else der.push(tr(k('un'), n_('+' + needEsp, 'dado'), k('en el dado' + (needEsp > 10 ? ' (doblando)' : ''))));
     }
-    if (g.guia) res.appendChild(h('p', { class: 'fh', text: 'Guía: ' + g.tec + ' ' + g.forma + ' · ' + g.guia }));
+    if (L != null && labT != null) der.push(labT <= L ? tr(k('no se puede inventar')) : (n => tr(n_(n, 'lab'), k(n === 1 ? 'estación de laboratorio' : 'estaciones de laboratorio')))(Math.ceil(L / (labT - L))));
+    res.appendChild(h('div', { class: 'gn-niv gn-cab' }, [izq, h('span', { class: 'gn-der' }, der)]));
+    if (b == null) { res.appendChild(h('p', { class: 'gn-lin', text: 'Elige un efecto de la guía (o escribe su base a mano) para ver el nivel.' })); drawEtq(); ok(); return; }
+    const mm = m => '+' + m;
+    res.appendChild(h('p', { class: 'gn-lin gn-comp', text: 'Base ' + g.base + ' + ' + g.dur + ' ' + mm(mag(DURACIONES, g.dur)) + ' + ' + g.alc + ' ' + mm(mag(ALCANCES, g.alc)) + ' + ' + g.obj + ' ' + mm(mag(OBJETIVOS, g.obj))
+      + (g.comp ? ' + ' + plural(g.comp, 'magnitud', 'magnitudes') + ' de más' : '') + ' = ' + b + (rit && L !== b ? ' · ritual: ' + L : '') }));
+    const txtBase = g.guia ? g.guia : g.base != null ? 'base escrita a mano' : '';
+    res.appendChild(h('p', { class: 'gn-lin gn-base', title: g.guia || null }, [h('span', { class: 'gn-bt', text: txtBase }), h('span', { class: 'gn-d', text: ' · ' + distancia(g.alc) + ' · ' + afectados(g.obj) })]));
+    const det = [];
+    if (L != null) {
+      limites({ nivel: L, alc: g.alc, dur: g.dur, obj: g.obj, ritual: rit }).av.filter(t => !/^Anillo:/.test(t)).forEach(t => det.push(h('p', { class: 'fh', role: 'status', text: '⚠ ' + t })));
+      const nAv = det.length;
+      if (!o.poder) {
+        if (tot) det.push(h('p', { class: 'gn-puede' }, [h('b', { text: (o.quien || 'El personaje') + ': ' }),
+          'formulaico ' + (tot.form + 1e-9 >= L ? 'sí' : 'no') + ' (' + fmt(tot.form) + ') · espontáneo con fatiga ' + (tot.esp + 1e-9 >= L ? 'sí' : 'no') + ' (hasta ' + fmt(tot.esp) + ') · sin fatiga ' + (tot.espSin + 1e-9 >= L ? 'sí' : 'no') + ' (hasta ' + fmt(tot.espSin) + ').']));
+        else det.push(h('p', { class: 'fh', text: 'Total de lanzamiento (sin el dado) que hace falta: formulaico ' + L + ' · espontáneo con fatiga ' + L * 2 + ' · sin fatiga ' + L * 5 + '. En el laboratorio, cada estación suma el Total de laboratorio menos el nivel hasta juntar el nivel; con un mago elegido, aquí sale la tirada y las estaciones.' }));
+        if (tot && !rit) det.push(h('p', { class: 'fh', text: 'Formulaico: ' + (need <= 0 ? 'se lanza sin fatiga.' : 'sin fatiga hace falta un +' + need + ' en el dado; con 1 nivel de Fatiga, ' + (need > 10 ? 'basta un +' + (need - 10) : 'sirve cualquier dado') + '.') + ' Espontáneo: sin fatiga con el total ÷ 5 y sin dado; con fatiga, (total + dado) ÷ 2.' }));
+        if (labFrase) det.push(h('p', { class: 'fh', text: 'Laboratorio: ' + labFrase + '.' }));
+      }
+      res._avisos = nAv;
+    }
+    if (det.length) {
+      const dt = h('details', { class: 'gn-mas', open: detAbierto ? true : null }, [h('summary', { text: 'Más detalle' + (res._avisos ? ' · ⚠ ' + plural(res._avisos, 'aviso', 'avisos') : '') })].concat(det));
+      dt.addEventListener('toggle', () => { detAbierto = dt.open; });
+      res.appendChild(dt);
+    }
     drawEtq();
     ok(); // refresh the buttons
   }
@@ -260,6 +309,16 @@ function openGenerador(o) {
     pasoT.textContent = 'Paso ' + (paso + 1) + ' de ' + secs.length + ' · ' + PASOS[paso];
     ok();
   }
+  avanza = () => {
+    if (g.base == null) return;
+    const suave = el => { try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch { el.scrollIntoView(); } };
+    if (modo === 'pasos') {
+      if (paso !== 1) return;
+      paso = 2; vista();
+      const f = sRdo.querySelector('select'); if (f) f.focus({ preventScroll: true });
+      suave(pasoT);
+    } else suave(sRdo);
+  };
   atras.addEventListener('click', () => { paso = Math.max(0, paso - 1); vista(); });
   sigue.addEventListener('click', () => { if (pasoOk(paso)) { paso = Math.min(secs.length - 1, paso + 1); vista(); const f = secs[paso].querySelector('input,select,textarea'); if (f) f.focus(); } });
 
@@ -301,4 +360,4 @@ function openGenerador(o) {
   drawEfecto(); drawRes(); vista();
 }
 
-export { baseTxt, fichasDeEfectos, openGenerador, openGuiaRapida };
+export { afectados, baseTxt, botonMinimizar, distancia, fichasDeEfectos, openGenerador, openGuiaRapida };

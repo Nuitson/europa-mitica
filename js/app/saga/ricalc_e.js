@@ -424,6 +424,7 @@ function goetica() {
   }, 'p. 124: solo para hechizos que afecten a espíritus (demonios, fantasmas, sombras feéricas) con Poder. Se suma al Total de lanzamiento una Arte goética; contra un demonio, tu Jerarquía × 5 a la Penetración y la suya × 5 se resta del resultado.'))];
 }
 
+export { fallo, textoFallo };
 export const CALC = {
   'e-maleficium': maleficium,
   'e-metodos': metodos,

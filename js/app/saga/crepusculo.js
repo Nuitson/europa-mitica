@@ -132,6 +132,7 @@ function openDecideCrep(pjId, o) {
     if (bien && px) { bien = await anotaAvance(pjId, D.rasgo, px, 'Crepúsculo: ' + (bueno ? 'lo comprende' : 'no lo comprende')); if (bien) hechos.push((px > 0 ? '+' : '') + px + ' px en ' + D.rasgo); }
     ok.disabled = false;
     if (!bien) return;
+    if (typeof o.alAplicar === 'function') o.alAplicar();   // (the master's pending note goes: crepusculopend.js)
     toast(hechos.length ? 'Crepúsculo de ' + pj.nombre + ': ' + hechos.join(', ') : 'Sin cambios');
     close();
   });

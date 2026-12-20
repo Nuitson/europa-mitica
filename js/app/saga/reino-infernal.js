@@ -5,6 +5,7 @@
    inglés, literal; las fichas de los demonios ya están, traducidas, en el Bestiario (reino infernal). «Realms of Power: The Infernal» (Atlas Games, 2006;
    © Trident, Inc. d/b/a Atlas Games). */
 import { h } from '../base.js';
+import { destino, enLibro } from '../libroguia.js';
 import { page } from '../views.js';
 import { tablaDe } from './tradiciones.js';
 import { CALC as CA } from './ricalc_a.js';
@@ -33,6 +34,8 @@ function texto(S) {
 }
 
 function viewReinoInfernal(k) {
+  const va = destino('ri', k); // una pestaña que se fue a las guías: su enlace viejo lleva allí
+  if (va) { location.replace('#' + va); return Promise.resolve(); }
   page.innerHTML = '';
   document.title = 'El Reino Infernal — Europa Mítica';
   const area = h('div', { class: 'mg-panel', style: 'margin-top:14px' });
@@ -41,7 +44,7 @@ function viewReinoInfernal(k) {
   area.appendChild(h('p', { class: 'note', text: 'Cargando…' }));
   return cargar().then(Ds => {
     const L = [];
-    Ds.forEach((D, i) => (D.sec || []).forEach(t => L.push({ t, g: GRUPOS[i], D })));
+    Ds.forEach((D, i) => (D.sec || []).map(t => enLibro('ri', t)).filter(Boolean).forEach(t => L.push({ t, g: GRUPOS[i], D }))); // sin lo que se fue a las guías (libroguia.js)
     if (!L.length) { area.replaceChildren(h('p', { class: 'note', text: 'Todavía no hay pestañas.' })); return; }
     const grupo = h('div', { role: 'group', 'aria-label': 'Temas del libro' }), panel = h('div');
     GRUPOS.forEach(g => {

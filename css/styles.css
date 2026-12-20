@@ -856,15 +856,9 @@ h3.est-h small { font: 500 13px/1 var(--f-ui); letter-spacing: .06em; color: var
 .fgrid.chars-in { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 760px; }
 .ret-row { display: flex; flex-wrap: wrap; gap: 16px 22px; align-items: center; }
 .ret-ctl { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
-/* the Equipo tab, on top: wounds and fatigue on the left, what is in use in the middle, the combat virtues and flaws on the
-   right; below, what they carry (saga/equipo.js) */
-.eq-top { display: grid; grid-template-columns: minmax(250px, 1fr) minmax(0, 1.7fr) minmax(220px, 1fr); gap: 22px; align-items: start; }
-.eq-top.sin-her { grid-template-columns: minmax(0, 1.7fr) minmax(220px, 1fr); }
-.eq-top .eq-sec, .eq-top .sh-sec { margin: 0; }
-.eq-top .her-grid { grid-template-columns: minmax(0, 1fr); }
+/* the Equipo tab: the sheet's three columns (see «the sheet», below) — wounds, fatigue and state on the left, what is in use and what they carry
+   in the middle, the combat virtues and flaws and the load on the right (saga/equipo.js) */
 .eq-col-uso .eq-pj-in { grid-template-columns: minmax(0, 1fr); }
-@media (max-width: 1180px) { .eq-top { grid-template-columns: minmax(250px, 1fr) minmax(0, 1.7fr); } .eq-col-vd { grid-column: 1 / -1; } }
-@media (max-width: 760px) { .eq-top, .eq-top.sin-her { grid-template-columns: 1fr; } }
 .her-dano { display: grid; gap: 4px; margin: 10px 0 4px; }
 .her-dano > label { font: 600 11px/1.2 var(--f-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
 .her-dano-in { display: flex; gap: 8px; align-items: center; }
@@ -2768,11 +2762,22 @@ body.gate-on > .fx-fijo, body.pres-on .fx-fijo { display: none !important; }
 .ef-barra > span { display: block; height: 100%; background: var(--acc, #8a5a2b); }
 .ef-quedan { margin: 4px 0 0; font-weight: 600; }
 /* the character's description with the personality on its right (characters.js, viewPj) */
-.pj-desc.con-pers { display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 280px); gap: 6px 36px; align-items: start; margin-top: 12px; }
-.pj-desc.con-pers > .doc-blurb { margin-top: 0; }
-.pj-desc .s-pers .sh-h { font: 400 22px/1.15 var(--f-head); color: var(--blood-ink); margin: 0 0 6px; }
-.pj-desc .s-pers .sh-ledger li { font-size: 16px; padding: 5px 0 4px; }
-@media (max-width: 720px) { .pj-desc.con-pers { grid-template-columns: minmax(0, 1fr); } }
+.pj-hi .s-pers .sh-h { font: 400 22px/1.15 var(--f-head); color: var(--blood-ink); margin: 0 0 6px; }
+.pj-hi .s-pers .sh-ledger li { font-size: 16px; padding: 5px 0 4px; }
+.pj-hi.con-pers { display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 280px); gap: 0 36px; align-items: start; }
+.pj-hi > .actions, .pj-hi > .pub-note { grid-column: 1 / -1; }
+.pj-hi > .s-pers { grid-column: 2; grid-row: 1; margin: 0; }
+@media (max-width: 720px) {
+  /* narrow: the personality right under the name */
+  .pj-hi.con-pers { display: flex; flex-direction: column; }
+  .pj-hi.con-pers > .pj-id { display: contents; }
+  .pj-hi.con-pers .pj-id > h1, .pj-hi.con-pers .pj-id > .pj-sub { order: 0; }
+  .pj-hi.con-pers > .s-pers { order: 1; margin: 6px 0 4px; }
+  .pj-hi.con-pers .pj-id > .pj-meta { order: 2; }
+  .pj-hi.con-pers .pj-id > .pj-desc { order: 3; }
+  .pj-hi.con-pers > .actions { order: 4; }
+  .pj-hi.con-pers > .pub-note { order: 5; }
+}
 /* the Form of the spell resisted, in the sheet's Magic Resistance (resistencia.js, filasFicha) */
 .res-forma-w { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
 .res-forma { font: 400 14px/1.2 var(--f-body); padding: 1px 4px; max-width: 9.5em; }
@@ -3216,3 +3221,178 @@ td.hj-con-img { display: flex; align-items: center; gap: 6px; }
 .sob-mas { margin: 14px 0 0; border: 1px solid var(--rule-2); border-radius: 8px; padding: 8px 14px; background: var(--card); }
 .sob-mas > summary { cursor: pointer; font: 500 13px/1.6 var(--f-ui); color: var(--ink-2); }
 .sob-mas[open] > summary { margin-bottom: 10px; }
+
+/* ficha: tiradas sobrenaturales (Maleficia, Milagros): solo lo que se lanza y el botón; lo demás plegado en «Más opciones» (saga/sobreui.js) */
+.sob .sob-fila { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: flex-end; margin: 6px 0; }
+.sob .sob-f { display: flex; flex-direction: column; gap: 2px; font-size: .85rem; }
+.sob .sob-f input { width: 5.5em; }
+.sob .sob-f select { max-width: 15em; }
+.sob .sob-c { display: block; font-size: .85rem; margin: 4px 0; }
+.sob .sob-total { margin: 2px 0 4px; }
+.sob .sob-mas { margin-top: 8px; }
+.sob .sob-mas summary { cursor: pointer; font-size: .85rem; color: var(--muted, #6b5d4a); }
+.sob .sob-campos { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 8px; align-items: flex-end; }
+.sob .sob-campos > p, .sob .sob-campos > .sob-c { flex: 1 1 100%; }
+
+/* secciones de la ficha que se pliegan (Artes, Maleficia, Milagros): el botón «^» junto al título; plegadas, solo queda el nombre */
+.sh-tit { display: flex; align-items: center; gap: 8px; }
+.sh-plg { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; padding: 0; border: 1px solid var(--rule-2); border-radius: 50%; background: transparent; color: var(--blood-ink); cursor: pointer; }
+.sh-plg:hover, .sh-plg:focus-visible { background: var(--card); }
+.sh-plg svg { transition: transform .18s; }
+.sh-plegada .sh-plg svg { transform: rotate(180deg); }
+.sh-sec.sh-plegada > :not(.sh-tit):not(.sh-arts-h), .sh-sec.sh-plegada .sh-arts-tools { display: none; }
+@media (prefers-reduced-motion: reduce) { .sh-plg svg { transition: none; } }
+
+/* el tarjetón de los diseñadores de magia (generador.js, generadormagia.js): compacto, con el nivel arriba, la composición debajo y la base, la distancia y las magnitudes después */
+.gn-res { padding: 6px 12px 8px; }
+.gn-res .gn-niv { flex-wrap: wrap; gap: 4px 10px; }
+.gn-res .gn-niv b { font-size: 24px; }
+.gn-chip { font: 500 12.5px/1.3 var(--f-ui); border-radius: 99px; padding: 2px 9px; border: 1px solid var(--rule-2); color: var(--ink-2); }
+.gn-chip.ok { border-color: color-mix(in srgb, #3b7a3b 70%, var(--rule-2)); color: #2f6a2f; background: color-mix(in srgb, #3b7a3b 10%, var(--card)); }
+.gn-chip.warn { border-color: var(--blood-ink); color: var(--blood-ink); background: color-mix(in srgb, var(--blood-ink) 8%, var(--card)); }
+.gn-chip.lab { background: var(--card); }
+.gn-lin { margin: 2px 0 0; font-size: 14.5px; line-height: 1.35; }
+.gn-comp { color: var(--ink-2); }
+.gn-base { display: flex; gap: 0; white-space: nowrap; overflow: hidden; color: var(--ink-3); font-size: 13.5px; }
+.gn-base .gn-bt { overflow: hidden; text-overflow: ellipsis; flex: 0 1 auto; min-width: 4em; }
+.gn-base .gn-d { flex: 0 0 auto; margin-left: .4em; }
+.gn-mas { margin-top: 4px; font-size: 13.5px; }
+.gn-mas summary { cursor: pointer; color: var(--ink-3); }
+.gn-mas p { margin: 4px 0 0; }
+.gm-res { position: static; box-shadow: none; margin: 4px 0; }
+
+/* la cabecera del tarjetón de los diseñadores: Nivel N · sin fatiga / un +X en el dado · N estaciones de laboratorio (números grandes, texto pequeño) */
+.gn-cab { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 28px; }
+.gn-t { display: inline-flex; align-items: baseline; gap: 6px; white-space: nowrap; }
+.gn-k { font: 500 12.5px/1.2 var(--f-ui); color: var(--ink-3); letter-spacing: .02em; }
+.gn-res .gn-cab .gn-n { font: 700 28px/1.1 var(--f-head); color: var(--ink); }
+.gn-res .gn-cab .gn-n.dado { color: var(--blood-ink); }
+
+/* el botón para minimizar el tarjetón de los diseñadores: queda solo la cabecera en una franja estrecha */
+.gm-res { position: relative; }
+.gn-res .gn-min { position: absolute; top: 6px; right: 8px; width: 24px; height: 24px; }
+.gn-res .gn-cab { padding-right: 32px; }
+.gn-res.gn-mini { padding-top: 2px; padding-bottom: 2px; }
+.gn-res.gn-mini > :not(.gn-cab):not(.gn-min) { display: none; }
+.gn-res.gn-mini .gn-cab { align-items: center; }
+.gn-res.gn-mini .gn-cab .gn-n { font-size: 20px; }
+.gn-res.gn-mini .gn-min { top: 50%; transform: translateY(-50%); }
+.gn-res.gn-mini .gn-min svg { transform: rotate(180deg); }
+
+/* la cabecera: «Nivel N» grande a la izquierda y, pegado a la derecha, lo demás (si no cabe, baja a la línea siguiente, a la derecha) */
+.gn-res .gn-cab { justify-content: space-between; align-items: baseline; gap: 2px 16px; }
+.gn-cab .gn-izq { display: inline-flex; align-items: baseline; gap: 10px; }
+.gn-res .gn-cab .gn-nv { font: 400 30px/1.1 var(--f-head); color: var(--blood-ink); }
+.gn-cab .gn-der { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: 2px 20px; margin-left: auto; text-align: right; }
+.gn-res .gn-cab .gn-n { font: 700 20px/1.1 var(--f-head); }
+.gn-res.gn-mini .gn-cab .gn-nv { font-size: 22px; }
+.gn-res.gn-mini .gn-cab .gn-n { font-size: 16px; }
+.gn-res { min-width: 0; }
+
+/* «Efectos en juego»: cada subapartado se pliega con la flechita; cada Virtud o Defecto, una línea con su resumen y, al pulsarla, el texto completo */
+.s-efectos .ef-sub .ef-tit { margin-top: 10px; }
+.s-efectos .ef-sub .ef-tit .ef-grupo { margin: 0; flex: 1; }
+.ef-sub.sh-plegada > .ef-cont { display: none; }
+.s-efectos .ef-list { list-style: none; padding-left: 0; }
+.s-efectos .ef-list > li { padding: 2px 0; }
+.s-efectos .ef-l { display: block; width: 100%; padding: 2px 22px 2px 0; border: 0; background: transparent; font: inherit; color: inherit; text-align: left; cursor: pointer; position: relative; }
+.s-efectos .ef-l:hover b, .s-efectos .ef-l:focus-visible b { color: var(--blood); }
+.s-efectos .ef-l::after { content: '▾'; position: absolute; right: 4px; top: 2px; color: var(--ink-3); transition: transform .18s; }
+.s-efectos .ef-l[aria-expanded="true"]::after { transform: rotate(180deg); }
+.s-efectos .ef-full { margin: 2px 0 8px 10px; padding-left: 10px; border-left: 2px solid var(--rule); font-size: .94em; }
+.s-efectos .ef-full .ef-txt { margin: 3px 0; }
+.s-efectos .ef-full .ef-comp { color: var(--ink-2); }
+@media (prefers-reduced-motion: reduce) { .s-efectos .ef-l::after { transition: none; } }
+
+/* editor de personajes: la pregunta de añadir un Defecto de Personalidad a los Rasgos, y la lista de detalles de un Defecto (Compulsión) */
+.lrow.vd > .vd-pers { grid-column: 1 / -1; order: 7; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 2px 0 0; padding: 5px 10px; border-left: 3px solid var(--gold); background: color-mix(in srgb, var(--gold) 9%, transparent); font-size: 14px; }
+.vd-pers .vd-pers-t { flex: 1 1 14em; }
+.vd-pers .btn { padding: 3px 14px; min-height: 0; }
+.vd-lista { display: flex; flex-wrap: wrap; gap: 4px; width: 100%; }
+.vd-lista > select, .vd-lista > input { flex: 1 1 8em; min-width: 0; }
+.vd-lista > input[hidden] { display: none; }
+
+/* Hechizos and Equipo tabs on the sheet's columns: narrow, one column in play order (the table or what is in use first, then wounds and state,
+   then the effects); wide, the side columns of the Ficha tab */
+.sheet-hz .sheet-main > *, .sheet-eq .sheet-main > * { order: 2; }
+.sheet-hz .sheet-rail > * { order: 3; }
+.sheet-hz .sheet-rail-r > * { order: 4; }
+.sheet-eq .sheet-rail > * { order: 1; }
+.sheet-eq .sheet-main > .eq-sec { order: 4; }
+.sheet-eq .sheet-rail-r > * { order: 3; }
+.sheet-main.eq { display: contents; }
+@container sheet (min-width: 900px) { .sheet-main.eq { display: flex; flex-direction: column; gap: 34px; min-width: 0; } }
+.sheet-hz .sheet-main > *, .sheet-eq .sheet-main > * { min-width: 0; }
+/* the «+» of each row of a table with hidden columns (R.table, b.more) and its detail line */
+.dt th.dt-mas-h, .dt td.dt-mas-c { width: 1%; text-align: center; white-space: nowrap; }
+.dt .dt-mas { all: unset; cursor: pointer; box-sizing: border-box; min-width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--rule-2); border-radius: 50%; color: var(--blood-ink); font: 600 17px/1 var(--f-ui); background: var(--card); }
+.dt .dt-mas:hover { background: color-mix(in srgb, var(--lav) 35%, var(--card)); }
+.dt .dt-mas:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.dt tr.dt-more td { background: color-mix(in srgb, var(--lav) 14%, var(--paper-2)); padding: 8px 14px 12px; }
+.dt tr.dt-abierta td { border-bottom-color: transparent; }
+.dt-det { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px 22px; }
+.dt-det > div { min-width: 0; }
+.dt-det dt { font: 500 10.5px/1.3 var(--f-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.dt-det dd { margin: 1px 0 0; font: 400 16px/1.35 var(--f-body); color: var(--ink); overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .dt table.stack td.dt-mas-c { width: auto; text-align: left; padding-top: 6px; }
+  .dt table.stack td.dt-mas-c::before { content: 'Detalle'; font: 500 10.5px/1.2 var(--f-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin-right: 8px; }
+  .dt table.stack tr.dt-more { margin-top: -8px; border-top: 0; border-radius: 0 0 8px 8px; }
+  .dt table.stack tr.dt-more td { padding: 4px 0 6px; background: none; }
+}
+/* a table with hidden columns is narrower: tighter cells, so the visible ones fit in the middle column */
+.dt-mas-t th, .dt-mas-t td { padding: 7px 8px; }
+.dt-mas-t td.name { min-width: 120px; }
+.dt-mas-t th button { font-size: .92em; }
+/* «Fatiga ataque» / «Fatiga defensa»: a small button in the cell of the Attack and Defence totals, and the line with the result */
+.eq-stat .eq-esf-b { margin-top: 6px; padding: 4px 8px; min-height: 0; font-size: 11px; line-height: 1.2; justify-self: start; white-space: normal; text-align: left; }
+.eq-esf { grid-column: 1 / -1; margin: 0; }
+.eq-esf-w { grid-column: 1 / -1; display: grid; gap: 4px; }
+.eq-esf-w:empty { display: none; }
+.eq-esf-w p { margin: 0; }
+.eq-esf-n { justify-self: start; }
+.eq-stat .eq-esf-b[aria-pressed="true"], .eq-esf-b.on { background: var(--blood); color: var(--paper); border-color: var(--blood); }
+
+/* ---------- the character header: complete in Ficha; a sticky strip (photo, name, personality, role, age, description) when it goes up, and in every other tab from the start */
+:root { --cab-h: 54px; --cab-top: 0px; }
+@media (max-width: 960px) { :root { --cab-h: 58px; --cab-top: calc(53px + env(safe-area-inset-top, 0px)); } }
+.pj-top { position: sticky; z-index: 21; margin: 22px 0 26px; }
+.pj-top.flota { top: calc(var(--cab-top) + var(--cab-h)); }
+.pj-top.fija { top: var(--cab-top); margin-top: 8px; }
+.pj-top .tabs-wrap { position: static; margin: 0; }
+.sh-cab-comp { display: flex; align-items: center; gap: 12px; height: var(--cab-h); box-sizing: border-box; padding: 6px 2px; background: var(--paper); border-bottom: 1px solid var(--rule-2); }
+.pj-top.flota .sh-cab-comp { position: absolute; left: 0; right: 0; bottom: 100%; opacity: 0; transform: translateY(-10px); pointer-events: none; visibility: hidden; transition: opacity .22s ease, transform .22s ease, visibility 0s .22s; }
+.pj-top.flota.on .sh-cab-comp { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition: opacity .22s ease, transform .22s ease; }
+.sh-cab-comp .pj-portrait { flex: none; width: 40px; height: 40px; border-radius: 8px; float: none; margin: 0; }
+.sh-cab-comp .pj-portrait.ini { font-size: 18px; }
+.cab-body { flex: 1 1 auto; min-width: 0; display: grid; gap: 1px; }
+.cab-l1, .cab-l2 { display: flex; align-items: baseline; gap: 4px 14px; min-width: 0; white-space: nowrap; }
+.cab-n { flex: none; max-width: 60%; overflow: hidden; text-overflow: ellipsis; font: 400 22px/1.15 var(--f-head); color: var(--ink); }
+.cab-p, .cab-d, .cab-r { overflow: hidden; text-overflow: ellipsis; min-width: 0; font: 400 15px/1.3 var(--f-body); color: var(--ink-2); }
+.cab-p { flex: 0 1 auto; color: var(--blood-ink); }
+.cab-r { flex: none; max-width: 45%; font-size: 14px; color: var(--ink-3); }
+.cab-d { flex: 1 1 0; font-style: italic; }
+.cab-her { flex: none; color: var(--neg); font-weight: 600; font-size: 14px; }
+.sh-cab-comp .cab-up, .sh-cab-comp .pj-mas > summary { flex: none; padding: 2px 14px; font-size: 20px; line-height: 1.2; }
+.pj-mas { position: relative; flex: none; margin-left: auto; }
+.pj-mas > summary { list-style: none; cursor: pointer; user-select: none; }
+.pj-mas > summary::-webkit-details-marker { display: none; }
+.pj-mas[open] > .pj-mas-p { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; width: min(380px, 86vw); box-sizing: border-box; padding: 12px; background: var(--card); border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+.pj-mas-p .actions { margin: 0; }
+.pj-mas-p .pub-note { margin: 0 0 10px; }
+.pj-mas:not([open]) > .pj-mas-p { display: none; }
+@media (max-width: 600px) {
+  .sh-cab-comp { gap: 10px; }
+  .sh-cab-comp .pj-portrait { width: 34px; height: 34px; }
+  .cab-n { font-size: 19px; max-width: 55%; }
+  .cab-p, .cab-d { font-size: 14px; }
+  .cab-r { max-width: 40%; font-size: 13px; }
+  .sh-cab-comp .cab-up, .sh-cab-comp .pj-mas > summary { padding: 2px 10px; font-size: 17px; }
+}
+.cab-sent { height: 0; }
+@media (min-width: 901px) {
+  .pj-top.on .sh-cab-comp { padding-right: 56px; }
+  body:not(.side-pinned) .pj-top.on .sh-cab-comp { padding-left: 96px; }
+}
+@media (prefers-reduced-motion: reduce) { .pj-top.flota .sh-cab-comp, .pj-top.flota.on .sh-cab-comp { transition: none; transform: none; } }
+@media print { .sh-cab-comp { display: none !important; } }

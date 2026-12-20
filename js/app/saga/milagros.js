@@ -1,0 +1,116 @@
+/* Milagros en la ficha («Realms of Power: The Divine», cap. 3, pp. 46-49 y 60-61): rezar por un milagro con la Fe verdadera, o producir un efecto con un Método
+   santo (Invocación, Meditación o Pureza) y un Poder (Abjuración, Bendición, Maldición, Intervención, Trascendencia, Comprensión o Maravillas), con la Ceremonia
+   de un grupo. Es la misma opción que el hechizo hermético tiene en la ficha. Las guías están en «Guías de milagros» (Ayudas); los Puntos de Fe son los de «Reinos»
+   (pj.fe y pj.feGastada). En la ficha solo se ve lo que se pide y el botón (con un Poder santo, también «Diseñar milagro», que abre el generador de milagros de
+   generadormagia.js y, con «Usar este nivel», pone en la ficha el Método, el Poder y el Nivel); el resto va en «Más opciones». */
+import { h } from '../base.js';
+import { S } from './state.js';
+import { dbWrite, localPut, stamp, toast } from './core.js';
+import { auraNow, canWrite, estadoFisico, habAura, habLevel, numv, pjCar, saveHurt, sgn } from './rules.js';
+import { estres } from './combate.js';
+import { feDisponible } from './reinosregla.js';
+import { chk, fila, mas, num, plegable, sel } from './sobreui.js';
+import { openGeneradorMagia } from '../generadormagia.js';
+
+const METODOS = [['Invocación', 'Invocation', 'Comunicación', ['Abjuración', 'Bendición', 'Maldición', 'Maravillas']], ['Meditación', 'Meditation', 'Inteligencia', ['Bendición', 'Intervención', 'Trascendencia', 'Comprensión']],
+  ['Pureza', 'Purity', 'Vitalidad', ['Abjuración', 'Maldición', 'Intervención', 'Trascendencia']]];
+const PODERES = [['Abjuración', 'Adjuration'], ['Bendición', 'Blessing'], ['Maldición', 'Malediction'], ['Maldecir', 'Cursing'], ['Intervención', 'Intervention'], ['Trascendencia', 'Transcendence'],
+  ['Comprensión', 'Understanding'], ['Maravillas', 'Wonders']];
+const COSTE = { Invocación: 'Coste: 1 punto de Confianza o de Fe.', Meditación: 'Una hora de meditación (Vitalidad cada diez minutos contra 6).', Pureza: 'Coste: un nivel de Fatiga duradero o una herida leve.' };
+const TRAGEDIA = ['', 'Tragedia menor: una Habilidad a la mitad, un Defecto menor, una herida leve, tres dados de pifia más en todo o un Punto de Deformación.',
+  'Tragedia mayor: pierde una Habilidad, un Defecto mayor, una herida grave, una tragedia menor para siempre o un punto de Decrepitud.',
+  'Tragedia definitiva: pierde todas las Habilidades sobrenaturales, lo posee una criatura, queda incapacitado o una plaga o guerra azota la región.'];
+const lvl = (c, par) => Math.max(habLevel(c, par[0]), habLevel(c, par[1]));
+const DIVINAS = ['Intervención', 'Maravillas', 'Invocación', 'Bendición', 'Maldecir', 'Magia Sagrada', 'Ayuda del Santo', 'Abjuración (divina)', 'Ars Notoria', 'Pureza', 'Trascendencia', 'Comprensión', 'Meditación'];
+/* ¿Tiene un Poder santo (un Método, un Poder o una Habilidad milagrosa)? Con solo Fe o una Virtud divina no sufre la Ascensión divina, sino la Informidad normal */
+export function poderSanto(c) { return METODOS.some(m => lvl(c, m) >= 1) || PODERES.some(p => lvl(c, p) >= 1) || DIVINAS.some(n => habLevel(c, n) >= 1); }
+const simple = () => { const r = new Uint32Array(1); crypto.getRandomValues(r); return r[0] % 10 + 1; };
+
+/* the section of the sheet, or null when the character has neither Faith nor a divine Ability */
+export function sheetMilagros(pj, c, id) {
+  const fe = Math.max(numv(pj.fe), numv(pj.reliquia));
+  if (!fe && !DIVINAS.some(n => habLevel(c, n) >= 1)) return null;
+  const mets = METODOS.filter(m => lvl(c, m) >= 1);
+  const sec = h('section', { class: 'sh-sec s-milagros sob', 'aria-labelledby': 'sh-milagros' }, [h('h3', { class: 'sh-h', id: 'sh-milagros', text: 'Milagros' })]);
+  import('./rdcalc_c.js').then(({ OPORTUNIDAD, NECESIDAD }) => {
+    const an = auraNow(), car = pjCar(pj), est = estadoFisico(pj);
+    let gastados = Math.max(0, numv(pj.feGastada));
+    const v = { modo: 'rezar', met: (mets[0] || [])[0], pod: '', niv: 15, tie: 10, nec: -5, pfx: 0, pc: 0, aura: habAura(pj, an.tipo, an.nivel, 'divina'), dp: 1, con: habLevel(c, 'Concentración'),
+      estres: false, cerN: 0, cerSuma: 0, lid: false, cerLid: 0, aporte: 0 };
+    const podsDe = () => { const m = METODOS.find(x => x[0] === v.met); return m ? PODERES.filter(p => lvl(c, p) >= 1 && m[3].includes(p[0])) : []; };
+    const poder = () => { const L = podsDe(); if (!L.some(p => p[0] === v.pod)) v.pod = L.length ? L[0][0] : ''; return L; };
+    const info = h('p', { class: 'fh sob-total' }), out = h('div', { class: 'mg-res', 'aria-live': 'polite' }), cuerpo = h('div'), campos = h('div');
+    // Ceremony (RoP: Divine, p. 36): with a leader, his score says how many join and each adds his own roll; without one, the group adds (sum of scores − people)
+    const cerMod = () => v.cerN < 1 ? 0 : (v.lid ? v.aporte : v.aporte + v.cerSuma - (v.cerN + 1));
+    const modo = () => v.modo === 'poder' && mets.length;
+    const nivel = () => modo() ? v.niv : v.niv + v.tie + v.nec;
+    const base = () => {
+      const m = METODOS.find(x => x[0] === v.met), p = PODERES.find(x => x[0] === v.pod);
+      const nuc = modo() ? (m && p ? numv(car[m[2]]) + lvl(c, m) + lvl(c, p) : 0) + v.aura : (fe > 0 ? fe + v.con : 0) + v.aura;
+      return nuc + 3 * v.pfx + 3 * v.pc + cerMod() + (modo() && v.met === 'Pureza' ? 0 : est.total * 0);
+    };
+    const pinta = () => { info.textContent = 'Total sin dado: ' + base() + ' (aura ' + sgn(v.aura) + ') · nivel ' + nivel(); };
+    const dado = () => modo() && !v.estres ? { v: simple(), pifia: false, txt: String(0), dados: [], simple: true } : estres(Math.max(1, v.dp));
+    const lanza = () => {
+      const b0 = base(), niv = nivel(), d = dado(), total = d.pifia ? 0 : b0 + d.v, ceros = d.pifia ? (d.dados || []).filter(n => n === 0).length : 0;
+      const tirada = d.pifia ? 'Pifia en el dado (' + d.txt + ')' : (d.simple ? 'Dado ' + d.v : 'Dado ' + d.txt) + ' + ' + b0 + ' = ' + total;
+      let res;
+      if (!modo()) res = total >= niv ? 'Alcanza el nivel: se concede el milagro (la última palabra es del narrador).' : 'No alcanza: el narrador puede dar una ayuda menor, pero no está obligado.';
+      else {
+        const efec = fe > 0 ? Math.max(total, fe * 10) : total, falta = niv - efec;
+        res = total >= niv ? 'El efecto se produce.' : 'No se produce. ' + (falta <= 0 ? 'Sin tragedia: su Fe ' + fe + ' × 10 = ' + fe * 10 + ' cubre el nivel.' : TRAGEDIA[falta <= 10 ? 1 : falta <= 20 ? 2 : 3]);
+      }
+      const box = h('div', {}, [h('p', { class: 'note', text: tirada + ' contra ' + niv + '. ' + res })]);
+      if (d.pifia) box.appendChild(h('p', { class: 'note warn', text: (ceros === 1 ? 'Una pifia' : ceros + ' pifias') + ': ' + (fe > 0 ? 'pierde sus Puntos de Fe ' + ceros + (ceros === 1 ? ' semana' : ' semanas') : 'no se atiende ninguna oración suya ' + ceros + (ceros === 1 ? ' mes' : ' meses')) + ' y puede haber una tragedia de soberbia.' }));
+      const acts = h('div', { class: 'actions' });
+      // 2 o más ceros: 2 o más Puntos de Informidad de golpe, y con un Poder santo, la Ascensión divina (RoP: Divine, p. 63)
+      if (ceros >= 2 && id && poderSanto(c)) acts.appendChild(h('button', { type: 'button', class: 'btn', onclick: () => import('./crepusculos.js').then(m => m.openCrepNoHerm(id, 'asc', { pts: ceros, ya: false })) }, 'Resolver la Ascensión divina'));
+      const usa = (modo() && v.met !== 'Invocación' ? 0 : 1) + v.pfx;
+      if (fe > 0 && usa > 0 && canWrite() && id) {
+        const b = h('button', { type: 'button', class: 'btn ghost' }, 'Gastar ' + usa + (usa === 1 ? ' Punto de Fe' : ' Puntos de Fe'));
+        b.addEventListener('click', async () => {
+          if (feDisponible(fe, gastados) < usa) { toast('No le quedan tantos Puntos de Fe hoy.'); return; }
+          b.disabled = true;
+          const patch = { feGastada: gastados + usa };
+          const ok = await dbWrite(() => S.db.doc('personajes/' + id).update(stamp(patch)), 'Puntos de Fe gastados');
+          if (ok) { localPut('pj', id, Object.assign({}, S.pj[id], patch)); gastados += usa; toast('Quedan ' + feDisponible(fe, gastados) + ' de ' + fe + ' Puntos de Fe hoy.'); } else b.disabled = false;
+        });
+        acts.appendChild(b);
+      }
+      if (modo() && v.met === 'Pureza' && canWrite() && id) {
+        const b = h('button', { type: 'button', class: 'btn ghost' }, 'Pagar el coste: herida leve');
+        b.addEventListener('click', () => { const hw = Object.assign({}, (S.pj[id] || pj).heridas || {}); hw.ligera = Math.max(0, Math.round(numv(hw.ligera))) + 1; saveHurt(id, { heridas: hw }); b.disabled = true; toast('Herida leve marcada.'); });
+        acts.appendChild(b);
+      }
+      box.appendChild(h('p', { class: 'fh', text: modo() ? COSTE[v.met] : 'Rezar cuesta un Punto de Fe' + (fe > 0 ? ' (hoy le quedan ' + feDisponible(fe, gastados) + ' de ' + fe + ')' : '') + '.' }));
+      if (acts.childNodes.length) box.appendChild(acts);
+      out.replaceChildren(box);
+    };
+    const dibuja = () => {
+      poder();
+      const principal = modo() ? [sel('Método', mets.map(m => [m[0], m[0] + ' ' + lvl(c, m)]), () => v.met, x => { v.met = x; dibuja(); }),
+        sel('Poder', podsDe().map(p => [p[0], p[0] + ' ' + lvl(c, p)]), () => v.pod, x => { v.pod = x; pinta(); }), num('Nivel', v.niv, x => { v.niv = Math.max(1, x); pinta(); }, 1)]
+        : [num('Nivel que se pide', v.niv, x => { v.niv = Math.max(1, x); pinta(); }, 1), sel('Oportunidad', OPORTUNIDAD, () => v.tie, x => { v.tie = x; pinta(); }), sel('Necesidad', NECESIDAD, () => v.nec, x => { v.nec = x; pinta(); })];
+      const ops = [num('Aura (bonificación)', v.aura, x => { v.aura = x; pinta(); })];
+      if (!modo()) ops.push(num('Concentración', v.con, x => { v.con = x; pinta(); }));
+      if (modo() && v.met === 'Invocación') ops.push(chk('Dado de estrés: mandar en vez de pedir', () => v.estres, x => { v.estres = x; pinta(); }));
+      ops.push(num('Dados de pifia', v.dp, x => { v.dp = Math.max(0, x); pinta(); }, 0), num('Puntos de Fe de más (+3)', v.pfx, x => { v.pfx = Math.max(0, x); pinta(); }, 0), num('Puntos de Confianza (+3)', v.pc, x => { v.pc = Math.max(0, x); pinta(); }, 0),
+        num('Ceremonia: personas que se unen', v.cerN, x => { v.cerN = Math.max(0, x); pinta(); }, 0), num('Ceremonia: suma de la de todos', v.cerSuma, x => { v.cerSuma = Math.max(0, x); pinta(); }, 0),
+        chk('Con líder', () => v.lid, x => { v.lid = x; pinta(); }), num('Ceremonia del líder (cuántos suman)', v.cerLid, x => { v.cerLid = Math.max(0, x); pinta(); }, 0),
+        num('Lo que suman los demás (' + (modo() ? 'Característica + Método + Poder' : 'Fe + Concentración') + ')', v.aporte, x => { v.aporte = Math.max(0, x); pinta(); }, 0),
+        h('p', { class: 'fh', text: modo() ? 'Total = Característica del Método (Comunicación, Inteligencia o Vitalidad) + Método + Poder + aura, y un dado simple (RoP: Divine, p. 46). Si no llega, hay una tragedia de soberbia; la Fe verdadera × 10 puede sustituir al Total para evitarla.'
+          : 'Total = Fe verdadera + Concentración + aura + Puntos de Fe y Confianza (+3 cada uno), y el dado de estrés contra el nivel con la Oportunidad y la Necesidad (RoP: Divine, pp. 60-61).' }));
+      const botones = [h('button', { type: 'button', class: 'btn', onclick: lanza }, modo() ? 'Lanzar' : 'Rezar')];
+      if (modo()) botones.push(h('button', { type: 'button', class: 'btn ghost', onclick: () => openGeneradorMagia('milagro', { a: v.met, b: v.pod, total: base(), alUsar: (n, d) => {
+        if (mets.some(m => m[0] === d.a)) v.met = d.a;
+        v.pod = d.b; v.niv = n; out.replaceChildren(); dibuja();
+      } }) }, 'Diseñar milagro'));
+      campos.replaceChildren(fila(principal.concat(botones)), info, out, mas('Más opciones', ops));
+      pinta();
+    };
+    if (mets.length) sec.appendChild(fila([sel('Qué haces', [['rezar', 'Rezar por un milagro'], ['poder', 'Usar un Poder santo']], () => v.modo, x => { v.modo = x; out.replaceChildren(); dibuja(); })]));
+    sec.append(campos);
+    dibuja();
+  });
+  return plegable(sec, id, 'milagros');
+}

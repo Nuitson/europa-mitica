@@ -74,6 +74,10 @@ function aBorrador(t) {
   d.tam = (t.tam || 0) - (ef.tam || 0);
   Object.keys(ef.car).forEach(k => { d.car[k] = (Number(d.car[k]) || 0) - ef.car[k]; });
   if (t.cicatrices) d.cicatrices = t.cicatrices;
+  // what a person of the Bestiary has (bestiarioasist.js): the apparent age, Decrepitude (points), and the Confidence points
+  if (t.aparenta) d.aparenta = String(t.aparenta);
+  if (t.env) d.env = clone(t.env);
+  if (t.confPts != null && t.confPts !== '') d.confPts = Number(t.confPts);
   casaGratis(d);
   return d;
 }

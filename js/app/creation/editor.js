@@ -8,7 +8,7 @@ import { allSeen, cell, confirmButton, datalist, dbWrite, field, inp, localPut, 
 import { borrarPj } from '../saga/pjfile.js';
 import { ESPECIALES } from '../saga/magiaregla.js';
 import { abCost, abLvl, afXp, artCost, artLvl, calc, canWrite, clone, curSeason, entriesOf, guessCat, isRitual, newId, numv, sgn, TXT_RESERVA } from '../saga/rules.js';
-import { spellCap, pideNota, sobGranted, vdBloqueo, abilityCap, accessOf, ageOf, catOf, CLASE, CLASE_TXT, casaVariantes, creationCheck, DRAFT_KEY, ensureGift, ensureHouse, FX_OBJ, G_HOW, G_RESTR, G_TXT, GENERO, grpOf, isMagic, objOptionsHtml, PRESETS, SLOT_TXT, vdEvolve, vdGen, valorOf, vdEffects, vdEffTxt, REINO_POW, vdReinoFijo, vdSobHab, vdEntry, vdFind, vdFx, vdGrantOf, vdGrantSync, vdIndex, vdLabel, vdNest, vdNormalize, vdNota, vdOptionsHtml, vdRef, vdSlots, vdTarget } from './rules.js';
+import { rasgosDeDefectos, LISTAS_DETALLE, detalleOptsHtml, spellCap, pideNota, sobGranted, vdBloqueo, abilityCap, accessOf, ageOf, catOf, CLASE, CLASE_TXT, casaVariantes, creationCheck, DRAFT_KEY, ensureGift, ensureHouse, FX_OBJ, G_HOW, G_RESTR, G_TXT, GENERO, grpOf, isMagic, objOptionsHtml, PRESETS, SLOT_TXT, vdEvolve, vdGen, valorOf, vdEffects, vdEffTxt, REINO_POW, vdReinoFijo, vdSobHab, vdEntry, vdFind, vdFx, vdGrantOf, vdGrantSync, vdIndex, vdLabel, vdNest, vdNormalize, vdNota, vdOptionsHtml, vdRef, vdSlots, vdTarget } from './rules.js';
 import { hechCat, spellCat, spellDiseno } from '../info.js';
 import { openVdTab } from './vdtab.js';
 import { efectosDe } from '../saga/virtudesjuego.js';
@@ -68,6 +68,12 @@ function viewEditor(id, override, opts) {
     return acc;
   }, []);
   d.car = d.car || {}; d.artes = d.artes || {};
+  // Personality Flaws: when one is chosen it comes out by itself as a Personality Trait (+1 Minor, +3 Major; the player can change it); persBase: the ones already there
+  // when the form opened, or whose trait the player took over or removed (they are not made again)
+  const persBase = new Set(rasgosDeDefectos(d.defectos, d.genero).map(w => w.k));
+  let persSyncFn = null, persOfertas = new Map();
+  const vdFilas = new Map();   // each Flaw → its row, to put the question under it
+  const persSuelta = t => { if (t.auto === 'vd') { persBase.add(t.vd); delete t.auto; delete t.vd; } };
   d.creacion = Object.assign({ lengua: '', tierra: '', infancia: '', edadAprendizaje: 10, infAplicada: [], nativaAuto: false }, d.creacion || {});
   if (!Array.isArray(d.creacion.infAplicada)) d.creacion.infAplicada = [];
   const entries = id ? entriesOf(id) : [];
@@ -288,16 +294,61 @@ function viewEditor(id, override, opts) {
   const drawPers = focusLast => {
     persBox.innerHTML = '';
     d.personalidad.forEach((t, i) => {
-      const nameIn = inp(t.n, v => { t.n = v; }, { 'aria-label': 'Rasgo', placeholder: i === 0 ? 'Valiente, leal, curiosa…' : 'Rasgo' });
+      const nameIn = inp(t.n, v => { persSuelta(t); t.n = v; }, { 'aria-label': 'Rasgo', placeholder: i === 0 ? 'Valiente, leal, curiosa…' : 'Rasgo' });
       persBox.appendChild(h('div', { class: 'lrow pers' }, [cell('Rasgo', nameIn),
-        cell('Valor', sel([3, 2, 1, 0, -1, -2, -3].map(v => [v, sgn(v)]), t.v || 0, v => { t.v = Number(v); }, { 'aria-label': 'Valor del rasgo' })),
-        h('button', { type: 'button', class: 'x', 'aria-label': 'Quitar rasgo', onclick: () => { d.personalidad.splice(i, 1); drawPers(); refresh(); } }, '×')]));
+        cell('Valor', sel([6, 5, 4, 3, 2, 1, 0, -1, -2, -3].map(v => [v, sgn(v)]), t.v || 0, v => { persSuelta(t); t.v = Number(v); }, { 'aria-label': 'Valor del rasgo' })),
+        h('button', { type: 'button', class: 'x', 'aria-label': 'Quitar rasgo', onclick: () => { persSuelta(d.personalidad[i]); d.personalidad.splice(i, 1); drawPers(); refresh(); } }, '×')]));
       if (focusLast && i === d.personalidad.length - 1) setTimeout(() => nameIn.focus(), 0);
     });
     if (d.personalidad.length < 6) persBox.appendChild(h('button', { type: 'button', class: 'lnk', onclick: () => { d.personalidad.push({ n: '', v: 0 }); drawPers(true); } }, '+ Añadir rasgo'));
   };
   drawPers();
-  f.appendChild(sec('Personalidad', [h('p', { class: 'fh', text: 'Tres rasgos que lo definan, de −3 a +3.' }), persBox]));
+  function persSync() {
+    const want = rasgosDeDefectos(d.defectos, d.genero), ks = new Set(want.map(w => w.k));
+    persBase.forEach(k => { if (!ks.has(k)) persBase.delete(k); });
+    let cambio = false;
+    // the traits made for a flaw that is gone (and that the player has not touched) go with it
+    for (let i = d.personalidad.length - 1; i >= 0; i--) { const t = d.personalidad[i]; if (t.auto === 'vd' && !ks.has(t.vd)) { d.personalidad.splice(i, 1); cambio = true; } }
+    persOfertas = new Map();
+    want.forEach(w => {
+      const mio = d.personalidad.find(t => t.auto === 'vd' && t.vd === w.k);
+      if (mio) { if (mio.n !== w.n || numv(mio.v) !== w.min) { mio.n = w.n; mio.v = w.min; cambio = true; } return; }   // one the player accepted: it follows the flaw
+      if (persBase.has(w.k)) return;
+      const igual = d.personalidad.find(t => tkey(t.n) === tkey(w.n));
+      if (igual && numv(igual.v) >= w.min) return;
+      persOfertas.set(w.k, w);
+    });
+    if (cambio) drawPers();
+    pintaPreguntas();
+  }
+  // «¿Añadir «Compulsión (bebida)» +3 a los Rasgos de Personalidad?»: Añadir / No, under the Flaw (it does not block anything)
+  function persAnade(w) {
+    const igual = d.personalidad.find(t => tkey(t.n) === tkey(w.n));
+    if (igual) igual.v = Math.max(numv(igual.v), w.min);   // a trait with that name: raised to the minimum, never lowered
+    else {
+      const vacio = d.personalidad.find(t => !String(t.n || '').trim() && !numv(t.v) && !t.auto);   // an empty row is filled before another is added
+      if (vacio) Object.assign(vacio, { n: w.n, v: w.min, auto: 'vd', vd: w.k }); else d.personalidad.push({ n: w.n, v: w.min, auto: 'vd', vd: w.k });
+    }
+    drawPers(); persSync(); refresh();
+  }
+  function pintaPreguntas() {
+    vdBox.querySelectorAll('.vd-pers').forEach(q => { if (!persOfertas.has(q.dataset.k) || vdFilas.get((persOfertas.get(q.dataset.k) || {}).x) !== q.parentNode) q.remove(); });
+    persOfertas.forEach(w => {
+      const row = vdFilas.get(w.x);
+      if (!row || !row.isConnected) return;
+      let q = row.querySelector(':scope > .vd-pers');
+      if (!q) {
+        q = h('div', { class: 'vd-pers', role: 'group' }, [h('span', { class: 'vd-pers-t' }),
+          h('button', { type: 'button', class: 'btn', onclick: () => { const o = persOfertas.get(q.dataset.k); if (o) persAnade(o); } }, 'Añadir'),
+          h('button', { type: 'button', class: 'btn ghost', onclick: () => { persBase.add(q.dataset.k); persSync(); } }, 'No')]);
+        row.appendChild(q);
+      }
+      q.dataset.k = w.k;
+      q.querySelector('.vd-pers-t').textContent = '¿Añadir «' + w.n + '» ' + (w.min > 0 ? '+' : '') + w.min + ' a los Rasgos de Personalidad?';
+    });
+  }
+  persSyncFn = persSync;
+  f.appendChild(sec('Personalidad', [h('p', { class: 'fh', text: 'Tres rasgos que lo definan, de −3 a +3. Al elegir un Defecto de Personalidad se pregunta si añadirlo aquí: +1 si es Menor, +3 si es Mayor; después se puede cambiar a mano.' }), persBox]));
   // virtues & flaws: drop-downs from the compendium that fill the row and apply what the page knows of them
   const vdBox = h('div', { class: 'vd-cols' });
   /* keep the characteristics in step with Característica Notable/Mediocre */
@@ -405,6 +456,25 @@ function viewEditor(id, override, opts) {
       const ctl = slots.map((s, j) => {
         const key = j ? 'obj2' : 'obj', cur = String(x[key] || '').trim();
         const lbl = 'Elige ' + (SLOT_TXT[s.k] || s.w.toLowerCase());
+        if (s.k === 'lista') {
+          // a list with its sources, and «Otra…» to write it by hand (Compulsión: Bebida, Juego, Avaricia…)
+          const L = LISTAS_DETALLE[s.lista], enLista = L.grupos.some(([, l]) => l.some(([v]) => v === cur));
+          const sl = h('select', { 'aria-label': lbl, title: lbl, class: cur ? null : 'need' });
+          sl.innerHTML = detalleOptsHtml(s.lista);
+          const ti = inp(enLista ? '' : cur, v => { x[key] = v.trim(); ti.classList.toggle('need', !v.trim()); }, { 'aria-label': 'Otra: ' + s.w, placeholder: 'Escríbela', autocomplete: 'off', class: 'vd-otra' + (cur && !enLista ? '' : ' need') });
+          ti.hidden = !(cur && !enLista);
+          sl.value = !cur ? '' : enLista ? cur : '__otra';
+          ti.addEventListener('change', () => refresh());
+          sl.addEventListener('change', () => {
+            const otra = sl.value === '__otra';
+            ti.hidden = !otra;
+            x[key] = otra ? ti.value.trim() : sl.value;
+            sl.classList.toggle('need', !sl.value);
+            if (otra) ti.focus();
+            refresh();
+          });
+          return h('span', { class: 'vd-lista' }, [sl, ti]);
+        }
         if (s.k === 'txt') {
           const ti = inp(cur, v => { x[key] = v.trim(); ti.classList.toggle('need', !v.trim()); }, { 'aria-label': lbl, title: lbl, placeholder: s.w, autocomplete: 'off', class: cur ? null : 'need' });
           ti.addEventListener('change', () => refresh());
@@ -505,6 +575,7 @@ function viewEditor(id, override, opts) {
       locked ? h('span', { class: 'lock', title: 'Obligatorio para los magos', text: 'oblig.' }) : h('button', { type: 'button', class: 'x', 'aria-label': 'Quitar ' + (vdLabel(x) || 'fila'), onclick: () => { vdMutate(() => { dropGranted(x); d[k].splice(i, 1); }); afterVd(); } }, '×'),
       desc || eff || asTxt ? h('p', { class: 'vd-desc', title: full.length > 220 ? full : null }, [asTxt ? h('i', { text: asTxt }) : null, desc ? document.createTextNode(desc + (eff ? ' ' : '')) : null, eff ? h('b', { text: eff }) : null]) : null,
       named ? detBox : null]);
+    vdFilas.set(x, row);
     if (focus && focus.el !== 'obj') setTimeout(() => { const t = focus.el === 'other' ? other : focus.el === 'valor' ? valSel : nameSel; if (t && !t.disabled) t.focus(); }, 0);
     return row;
   }
@@ -515,6 +586,7 @@ function viewEditor(id, override, opts) {
   }
   function drawVd(focus) {
     // what the virtues and flaws grant comes with them, and goes with them
+    vdFilas.clear();
     const beforeCar = vdEffects(d).car;
     if (vdGrantSync(d)) vdCarSync(beforeCar);
     drawCarHints();   // a virtue of size or of Strength and Stamina may have come or gone
@@ -875,7 +947,7 @@ function viewEditor(id, override, opts) {
   f.appendChild(bar);
   // live check
   let rt = null;
-  function refresh() { clearTimeout(rt); rt = setTimeout(doRefresh, 90); }
+  function refresh() { if (persSyncFn) persSyncFn(); clearTimeout(rt); rt = setTimeout(doRefresh, 90); }
   function doRefresh() {
     if (!f.isConnected) return;
     syncCasa();
@@ -909,7 +981,7 @@ function viewEditor(id, override, opts) {
     out.hechizos = out.hechizos.filter(x => String(x.n || '').trim()).map(x => { const m = Math.max(0, Math.round(numv(x.maestria))); const o = Object.assign({}, x); if (Array.isArray(o.req) && !o.req.length) delete o.req; if (m) o.maestria = m; else delete o.maestria; if (Array.isArray(o.domEsp) && o.domEsp.length && m) o.domEsp = o.domEsp.slice(); else delete o.domEsp; if (String(o.desc || '').trim()) o.desc = String(o.desc).trim(); else delete o.desc; return o; });
     out.virtudes = cleanVd(out.virtudes);
     out.defectos = cleanVd(out.defectos);
-    out.personalidad = (out.personalidad || []).filter(t => String(t.n || '').trim()).map(t => ({ n: String(t.n).trim(), v: numv(t.v) }));
+    out.personalidad = (out.personalidad || []).filter(t => String(t.n || '').trim()).map(t => (t.auto === 'vd' ? { n: String(t.n).trim(), v: numv(t.v), auto: 'vd', vd: t.vd } : { n: String(t.n).trim(), v: numv(t.v) }));   // (auto: the trait a Personality Flaw made)
     out.tam = numv(out.tam);
     ARTS.forEach(a => { out.artes[a] = numv(out.artes[a]); });
     CHARS.forEach(n => { out.car[n] = numv(out.car[n]); });

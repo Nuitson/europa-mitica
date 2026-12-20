@@ -56,6 +56,7 @@ const abreReinoInfernal = k => import('./saga/reino-infernal.js').then(m => m.vi
 const abreReinoDivino = k => import('./saga/reino-divino.js').then(m => m.viewReinoDivino(k));
 const abreArtAcademe = k => import('./saga/art-academe.js').then(m => m.viewArtAcademe(k));
 const abreLordsOfMen = k => import('./saga/lords-of-men.js').then(m => m.viewLordsOfMen(k));
+const abreCitiesGuilds = k => import('./saga/cities-guilds.js').then(m => m.viewCitiesGuilds(k));
 const abreReinoMagico = k => import('./saga/reino-magico.js').then(m => m.viewReinoMagico(k));
 const abreFlambeau = k => conCasa('Flambeau', import('./saga/flambeau.js').then(m => m.viewFlambeau(k)));
 /* the Mystery Cults book (saga/misterios.js, bjornaer.js, criamon.js, merinita.js, verditius.js): pages too, #misterios, #bjornaer, #criamon, #merinita, #verditius */
@@ -92,6 +93,9 @@ function artAcademeLi() {
 function lordsOfMenLi() {
   return h('li', null, h('a', { class: 't-doc', href: '#lords-of-men', html: ESTRELLA + '<span>Señores de Hombres</span>' }));
 }
+function citiesGuildsLi() {
+  return h('li', null, h('a', { class: 't-doc', href: '#cities-guilds', html: ESTRELLA + '<span>Ciudades y Gremios</span>' }));
+}
 /* the non-Hermetic traditions of the books, by Tribunal (saga/nohermetica.js): a page, #nohermetica, that leads to each Tribunal's (Magia de Iberia…) */
 const abreNoHermetica = k => import('./saga/nohermetica.js').then(m => m.viewNoHermetica(k));
 function noHermeticaLi() {
@@ -113,7 +117,7 @@ function renderTree() {
         const aids = !trail.length && n.f === 'Ayudas de juego', esGuia = c => c.d && /^Guía/.test(DOCS[c.d].title);
         const dentro = ul((n.children || []).filter(c => !aids || !esGuia(c)), trail.concat(n.f));
         if (aids) dentro.insertBefore(foldLi('t:' + key + '/Guías', folderLabel('Guías'), ul(n.children.filter(esGuia), trail.concat(n.f, 'Guías'))), dentro.firstChild);
-        if (!trail.length && n.f === 'Ayudas de juego') { dentro.appendChild(bestiarioLi()); dentro.appendChild(noHermeticaLi()); dentro.appendChild(ordenLi()); dentro.appendChild(reinoMagicoLi()); dentro.appendChild(lordsOfMenLi()); dentro.appendChild(artAcademeLi()); dentro.appendChild(reinoInfernalLi()); dentro.appendChild(reinoDivinoLi()); }
+        if (!trail.length && n.f === 'Ayudas de juego') { dentro.appendChild(bestiarioLi()); dentro.appendChild(noHermeticaLi()); dentro.appendChild(ordenLi()); dentro.appendChild(reinoMagicoLi()); dentro.appendChild(lordsOfMenLi()); dentro.appendChild(citiesGuildsLi()); dentro.appendChild(artAcademeLi()); dentro.appendChild(reinoInfernalLi()); dentro.appendChild(reinoDivinoLi()); }
         u.appendChild(foldLi('t:' + key, folderLabel(n.f), dentro));
       }
     });
@@ -122,4 +126,4 @@ function renderTree() {
   root.appendChild(ul(DATA.tree.filter(n => !n.saga), []));
 }
 
-export { abreReinoDivino, abreReinoInfernal, abreArtAcademe, abreLordsOfMen, abreReinoMagico, abreBestiario, abreBonisagus, abreCronologia, abreFlambeau, abreMisterios, abreBjornaer, abreCriamon, abreMerinita, abreVerditius, abreJerbiton, abreTytalus, abreExMiscellanea, abreAgencias, abreNoHermetica, abreOrden, abreGuernicus, abreMercere, abreTremere, abreTradiciones, abreMagiaProvenza, foldLi, folderLabel, PATH, renderTree };
+export { abreReinoDivino, abreReinoInfernal, abreArtAcademe, abreLordsOfMen, abreCitiesGuilds, abreReinoMagico, abreBestiario, abreBonisagus, abreCronologia, abreFlambeau, abreMisterios, abreBjornaer, abreCriamon, abreMerinita, abreVerditius, abreJerbiton, abreTytalus, abreExMiscellanea, abreAgencias, abreNoHermetica, abreOrden, abreGuernicus, abreMercere, abreTremere, abreTradiciones, abreMagiaProvenza, foldLi, folderLabel, PATH, renderTree };

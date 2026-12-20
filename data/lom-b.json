@@ -74,54 +74,13 @@
      "p": "Some medieval pets seem unusual to a modern reader, but were widely kept even by monks and nuns. Game statistics are given for some of these animals here. These animals may be trained by their owners. The animals’ Qualities are described here in terms of the rules given in Houses of Hermes: Mystery Cults, page 40 but necessary skill modifiers are summarized here for ease of reference. These statistics are for mundane versions of these animals, but may be used as templates for Magical Animal Companions."
     },
     {
-     "caja": "Magpie",
-     "p": [
-      "Characteristics: Cun 0, Per +2, Pre –2, Com +1, Str –8, Sta 0, Dex +3, Qik +5",
-      "Size: –4",
-      "Qualities: Crafty, Mimicry, Timid, Vocal",
-      "Personality Traits: Mischievous +2",
-      "Combat:",
-      "Bite: Init +4, Attack +9, Defense +9, Damage –7",
-      "Dodge: Init +4, Attack n/a, Defense +9, Damage n/a",
-      "Soak: 0",
-      "Fatigue Levels: OK, 0, –1, –3, –5, Unconscious",
-      "Wound Penalties: –1 (1), –3 (2), –5 (3), Incapacitated (4), Dead (5+)",
-      "Abilities: Athletics 3 (flying), Awareness 4 (predators), Brawl 4 (dodge), Music 3 (mimicry), Stealth 4 (hiding), Survival 3 (foraging)"
-     ]
+     "n": "[Ficha en el Bestiario (reino mundano): Magpie, p. 45]"
     },
     {
-     "caja": "Monkey",
-     "p": [
-      "Characteristics: Cun +2, Per 0, Pre –3, Com –3, Str –6, Sta 0, Dex +2, Qik +3",
-      "Size: –3",
-      "Qualities: Crafty, Defensive Fighter, Skilled Climber, Timid",
-      "+3 to all climb rolls.",
-      "Personality Traits: Mischievous +2",
-      "Combat:",
-      "Bite: Init +3, Attack +9, Defense +8, Damage –5",
-      "Dodge: Init +3, Attack n/a, Defense +8, Damage n/a",
-      "Soak: 0",
-      "Fatigue Levels: OK, 0, –1, –3, –5, Unconscious",
-      "Wound Penalties: –1 (1–2), –3 (3–4), –5 (5–6), Incapacitated (7–8), Dead (9+)",
-      "Abilities: Athletics 3 (climbing), Awareness 4 (food), Brawl 4 (dodge), Stealth 4 (hiding), Survival 3 (foraging)"
-     ]
+     "n": "[Ficha en el Bestiario (reino mundano): Monkey, p. 45]"
     },
     {
-     "caja": "Squirrel",
-     "p": [
-      "Characteristics: Cun +1, Per 0, Pre –3, Com –5, Str –12, Sta +1, Dex +3, Qik +5",
-      "Size: –7",
-      "Qualities: Crafty, Defensive Fighter, Skilled Climber, Timid",
-      "+3 to all climb rolls.",
-      "Virtues & Flaws: Lightning Reflexes",
-      "Personality Traits: Timid +3, Acquisitive +2, Inquisitive +1",
-      "Combat:",
-      "Dodge: Init +5, Attack n/a, Defense +10, Damage n/a",
-      "Soak: +1",
-      "Fatigue Levels: OK, 0, –1, –3, –5, Unconscious",
-      "Wound Penalties: –1 (1), –3 (2), –5 (3), Incapacitated (4), Dead (5+)",
-      "Abilities: Athletics 3 (climbing), Awareness 4 (food), Brawl 4 (dodge), Stealth 4 (hiding), Survival 3 (foraging)"
-     ]
+     "n": "[Ficha en el Bestiario (reino mundano): Squirrel, p. 45]"
     }
    ]
   },
@@ -295,96 +254,19 @@
      "p": "The hunting dog statistics presented here are based upon the rules in Houses of Hermes: Mystery Cults, page 38, but can be used fully without that book."
     },
     {
-     "caja": "Lymer",
-     "p": [
-      "Characteristics: Cun 0, Per +3, Pre –3, Com 0, Str -4, Sta +1, Dex +2, Qik +2",
-      "Size: –2",
-      "Qualities: Domesticated, Keen Sense of Smell, Pursuit Predator, Timid, Vocal (silent)",
-      "+2 to all Hunt rolls.",
-      "Personality Traits: Obedient +3, Placid +1",
-      "Combat:",
-      "Bite: Init +2, Attack +9, Defense +7, Damage –3",
-      "Dodge: Init +2, Attack n/a, Defense +5, Damage n/a",
-      "Soak: +1",
-      "Fatigue Levels: OK, 0,–1, –1, –3, –5, Unconscious",
-      "Wound Penalties: –1 (1–3), –3 (4–6), –5 (7–9), Incapacitated (10–12), Dead (13+)",
-      "Abilities: Athletics 3 (running), Awareness 4 (deer), Brawl 3 (bite), Hunt 4 (deer), Stealth 4 (stalking)"
-     ]
+     "n": "[Ficha en el Bestiario (reino mundano): Lymer, p. 50]"
     },
     {
-     "caja": "Alaunt",
-     "p": [
-      "Characteristics: Cun +1, Per +1, Pre –2, Com –4, Str +2, Sta +1, Dex 0, Qik 0",
-      "Size: –1",
-      "Confidence: 1 (3)",
-      "Virtues & Flaws: Ferocity (Boar)",
-      "Qualities: Aggressive, Domesticated, Grapple, Keen Sense of Smell, Pursuit Predator",
-      "+2 to all Hunt rolls.",
-      "Personality Traits: Aggressive +3",
-      "Combat:",
-      "Bite: Init +0, Attack +9, Defense +7, Damage +3",
-      "Dodge: Init +0, Attack n/a, Defense 0, Damage n/a",
-      "Grapple: Init +0, Attack +5, Defense +5, Damage special (see ArM5, page 174)",
-      "Soak: +1",
-      "Fatigue Levels: OK, 0,–1, –1, –3, –5, Unconscious",
-      "Wound Penalties: –1 (1–4), –3 (5–8), –5 (9–12), Incapacitated (13–16), Dead (17+)",
-      "Abilities: Athletics 3 (running), Awareness 3 (deer), Brawl 5 (bite), Hunt 4 (boar)"
-     ]
+     "n": "[Ficha en el Bestiario (reino mundano): Alaunt, p. 50]"
     },
     {
-     "caja": "Greyhound",
-     "p": [
-      "Characteristics: Cun 0, Per +1, Pre –2, Com –4, Str –4, Sta 0, Dex +1, Qik +5",
-      "Size: –2",
-      "Qualities: Domesticated, Fast Runner, Grappler, Keen Eyesight, Pursuit Predator",
-      "+3 to all running rolls, +3 to all sight rolls.",
-      "Personality Traits: Persistent +3",
-      "Combat:",
-      "Bite: Init +5, Attack +8, Defense +10, Damage –3",
-      "Dodge: Init +5, Attack n/a, Defense +8, Damage n/a",
-      "Grapple: Init +5, Attack +4, Defense +8, Damage special (see ArM5, page 174)",
-      "Soak: 0",
-      "Fatigue Levels: OK, 0,–1, –1, –3, –5, Unconscious",
-      "Wound Penalties: –1 (1–3), –3 (4–6), –5 (7–9), Incapacitated (10–12), Dead (13+)",
-      "Abilities: Athletics 3 (running), Awareness 3 (deer), Brawl 3 (bite), Hunt 4 (deer)"
-     ]
+     "n": "[Ficha en el Bestiario (reino mundano): Greyhound, p. 50]"
     },
     {
-     "caja": "Running Dog",
-     "p": [
-      "Characteristics: Cun 0, Per +3, Pre –2, Com –4, Str –4, Sta +1, Dex 0, Qik +4",
-      "Size: –2",
-      "Qualities: Domesticated, Fast Runner, Keen Sense of Smell, Pack Animal, Pursuit Predator, Tireless",
-      "+3 to all running rolls, +2 to all Hunt rolls.",
-      "The Pack leader has Com –3, Leadership 5.",
-      "Personality Traits: Cooperative +3, Loyal +3",
-      "Combat:",
-      "Bite: Init +4, Attack +7, Defense +9, Damage –3",
-      "Dodge: Init +4, Attack n/a, Defense +7, Damage n/a",
-      "Soak: +1",
-      "Fatigue Levels: OK, 0,–1, –1, –1, –3, –3, –5, Unconscious",
-      "Wound Penalties: –1 (1–3), –3 (4–6), –5 (7–9), Incapacitated (10–12), Dead (13+)",
-      "Abilities: Athletics 3 (running), Awareness 3 (deer), Brawl 3 (bite), Hunt 4 (deer)"
-     ]
+     "n": "[Ficha en el Bestiario (reino mundano): Running Dog, p. 50]"
     },
     {
-     "caja": "Mastiff",
-     "p": [
-      "Characteristics: Cun +1, Per +1, Pre –4, Com –4, Str +1, Sta +2, Dex +1, Qik +1",
-      "Size: –1",
-      "Confidence: 1 (3)",
-      "Virtues & Flaws: Ferocity (defending owner)",
-      "Qualities: Aggressive, Domesticated, Keen Sense of Smell, Large Teeth",
-      "+3 to all rolls using scent, +2 to all Hunt rolls.",
-      "Personality Traits: Loyal +3, Vicious +1",
-      "Combat:",
-      "Bite: Init +1, Attack +11, Defense +8, Damage +4",
-      "Dodge: Init +1, Attack n/a, Defense +6, Damage n/a",
-      "Soak: +1",
-      "Fatigue Levels: OK, 0,–1, –3, –5, Unconscious",
-      "Wound Penalties: –1 (1–4), –3 (5–8), –5 (9–12), Incapacitated (13–16), Dead (17+)",
-      "Abilities: Athletics 3 (running), Awareness 3 (intruders), Brawl 5 (bite)"
-     ]
+     "n": "[Ficha en el Bestiario (reino mundano): Mastiff, p. 50]"
     }
    ]
   },
@@ -604,86 +486,19 @@
      "p": "The following templates describe the types of horse most commonly found in Mythic Europe."
     },
     {
-     "caja": "Noble Warhorse (Destrier)",
-     "p": [
-      "Characteristics: Cun –2, Per +1, Pre +1, Com –4, Str +6, Sta +3, Dex +1, Qik 0",
-      "Size: +3",
-      "Confidence Score: 1 (3)",
-      "Virtues & Flaws: Ferocity (when ridden in battle), Improved Characteristics x 2, Long-Winded, Proud (minor)",
-      "Qualities: Domesticated, Fast Runner, Herd Animal, Imposing Appearance, Tireless",
-      "Personality Traits: Proud +3, Loyal +2, Brave +1",
-      "Soak: +3",
-      "Fatigue Levels: OK, 0/0, –1/–1, –3, –5, Unconscious",
-      "Wound Penalties: –1 (1–8), –3 (9–16), –5 (17–24), Incapacitated (25–32), Dead (33+)",
-      "Abilities: Athletics 5 (in battle), Awareness 2 (bad footing), Brawl 3 (hooves)",
-      "Combat:",
-      "Hooves: Init +2, Attack +7, Defense +7, Damage +7",
-      "Destriers are the highest-status horses in Mythic Europe. Often from Spain, these fine animals may stand fifteen hands (sixty inches) high, and are superb warhorses. Extremely rare, they can command prices from 50 to 140 pounds, and for an exceptional horse far more. A disproportionate number are aligned with the Magic, Faerie, Divine, or Infernal realm in some way, and these often possess Might and powers appropriate to that realm. The best tournament horses are destriers. Only major nobility and the extremely wealthy are ever likely to possess such a fine animal, unless found through a story, granted as a gift, or won as a prize in a tournament. Owning such a beast is worth at least a single experience point in Reputation: Prudhomme."
-     ]
+     "n": "[Ficha en el Bestiario (reino mundano): Noble Warhorse (Destrier), p. 55]"
     },
     {
-     "caja": "Warhorse (Courser or Rouncey)",
-     "p": [
-      "Characteristics: Cun –2, Per 0, Pre 0, Com –4, Str +4, Sta +3, Dex +1, Qik 0",
-      "Size: +2",
-      "Confidence Score 1 (3)",
-      "Virtues & Flaws: Ferocity (when ridden in battle), Improved Characteristics, Long-Winded, Proud (minor)",
-      "Qualities: Domesticated, Fast Runner, Herd Animal, Imposing Appearance, Tireless",
-      "Personality Traits: Proud +3, Loyal +2, Brave +1",
-      "Soak: +3",
-      "Fatigue Levels: OK, 0/0, –1/–1, –3, –5, Unconscious",
-      "Wound Penalties: –1 (1–7), –3 (8–14), –5 (15–21), Incapacitated (22–28), Dead (29+)",
-      "Abilities: Athletics 5 (in battle), Awareness 2 (bad footing), Brawl 3 (hooves)",
-      "Combat:",
-      "Hooves: Init +2, Attack +7, Defense +7, Damage +5",
-      "Coursers are the most common combat-trained warhorses of the era. Like most horses in Mythic Europe, they are between fourteen and fifteen hands in height. A courser usually costs around 10 to 20 pounds, varying based on the horse’s quality, with 16 pounds being the average price for most sagas (see Covenants, page 71). Coursers are completed unsuited as pack animals and workhorses, and are temperamentally unsuited as general riding horses for travel. A rouncey, often favored by squires, can be used as a general utility horse, but retains the combat training of the courser; such horses lack Ferocity and Confidence, and gain the Flaw Proud. A rouncey costs between five and ten pounds, though some fine specimens cost many times that sum. A commoner or squire who rides a particularly fine rouncey may attract a Reputation as having ideas above his station, and the scorn of his betters."
-     ]
+     "n": "[Ficha en el Bestiario (reino mundano): Warhorse (Courser or Rouncey), p. 55]"
     },
     {
-     "caja": "Riding Horse (Palfrey or Jennet)",
-     "p": [
-      "Characteristics: Cun –2, Per –1, Pre 0, Com –4, Str +4, Sta +3, Dex +1, Qik +1",
-      "Size: +2",
-      "Virtues & Flaws: Improved Characteristics, Long-Winded",
-      "Qualities: Domesticated, Fast Runner, Herd Animal, Imposing Appearance, Tireless",
-      "Personality Traits: Skittish +3, Brave –2 (Jennet: Docile +1, Brave –3)",
-      "Soak: +3",
-      "Fatigue Levels: OK, 0/0, –1/–1, –3, –5, Unconscious",
-      "Wound Penalties: –1 (1–7), –3 (8–14), –5 (15–21), Incapacitated (22–28), Dead (29+)",
-      "Abilities: Athletics 5 (distance riding), Awareness 2 (escape routes), Brawl 1 (hooves)",
-      "Combat:",
-      "Hooves: Init +3, Attack +5, Defense +6, Damage +5",
-      "Palfreys are the standard riding horse favored for general usage, capable of being ridden in a hunt, being controlled in combat by anyone with a Ride Ability of 3 or more, and suitable for long-distance travel, being able to make thirty miles a day or more on good roads if ridden hard. Most palfreys are mares rather than stallions. They lack the aggression of coursers. The palfrey, if ridden by a lady, is often referred to as a jennet, which is always a mare. It is extremely uncommon for ladies to ride side-saddle in Mythic Europe, though a few might if their gowns are particularly unsuited to riding and the need is urgent. (Riding side-saddle is not a feature of etiquette in this period, simply something forced upon ladies in some circumstances. Riding astride a horse is entirely normal and provokes no unfavorable comment.) A palfrey or jennet stands a little over fourteen hands, and can be purchased for around two pounds."
-     ]
+     "n": "[Ficha en el Bestiario (reino mundano): Riding Horse (Palfrey or Jennet), p. 56]"
     },
     {
-     "caja": "Draught Horse (Hackney)",
-     "p": [
-      "Characteristics: Cun –3, Per –1, Pre 0, Com –4, Str +6, Sta +4, Dex +1, Qik –2",
-      "Size: +3",
-      "Virtues & Flaws: Long-Winded, Noncombatant",
-      "Qualities: Domesticated, Herd Animal, Imposing Appearance, Tireless",
-      "Personality Traits: Placid +2, Stubborn +1, Brave –2",
-      "Fatigue Levels: OK, 0/0, –1/–1, –3, –5, Unconscious",
-      "Wound Penalties: –1 (1–8), –3 (9–16), –5 (17–24), Incapacitated (25–32), Dead (33+)",
-      "Abilities: Athletics 3 (stamina), Awareness 2 (commands), Brawl 1 (hooves)",
-      "The hackney is a large horse of up to sixteen hands used for general riding, and as a workhorse. With the new horse collar, and teamed either one in front of the other or in parallel pairs, they are half again as efficient as a similar number of oxen. Hackneys are slow and ponderous beasts not suited for combat or hunting, but they can be ridden for long journeys, or by those not bothered about appearances or speed. Primarily they are used for farm work. A pair of hackneys can be bought for as little as a pound, but no noble would ever be seen riding such a beast. A hackney with a horse collar can easily pull a heavily laden cart, which might otherwise require two oxen."
-     ]
+     "n": "[Ficha en el Bestiario (reino mundano): Draught Horse (Hackney), p. 56]"
     },
     {
-     "caja": "Working Pony (Fell or Icelandic)",
-     "p": [
-      "Characteristics: Cun –2, Per +1, Pre 0, Com –4, Str +2, Sta +3, Dex +2, Qik 0",
-      "Size: +1",
-      "Virtues & Flaws: Improved Characteristics, Long-Winded, Perfect Balance, Noncombatant",
-      "Qualities: Domesticated, Herd Animal, Imposing Appearance, Tireless",
-      "Personality Traits: Brave+2, Resilient +1",
-      "Soak: +3",
-      "Fatigue Levels: OK, 0/0, –1/–1, –3, –5, Unconscious",
-      "Wound Penalties: –1 (1–6), –3 (7–12), –5 (13–18), Incapacitated (19–24), Dead (25+)",
-      "Abilities: Awareness 2 (footing)",
-      "This sturdy pony is suited for use on the roughest terrain. These statistics may be used to represent animals from the north of England and Scotland, or Iceland, and such beasts are greatly prized for their ability to cross mountain trails and treacherous moors. A working pony costs about one pound in Northern Europe, but far more in southern regions. Superb pack animals, sure footed and sturdy, they are used to carry supplies over long distances where no cart can go, and across country. The Perfect Balance Virtue represents their abilities on treacherous mountain paths."
-     ]
+     "n": "[Ficha en el Bestiario (reino mundano): Working Pony (Fell or Icelandic), p. 56]"
     },
     {
      "h": "The Care of Horses"
@@ -913,30 +728,7 @@
      "p": "Rather than provide characteristics for each type of hawk and falcon, the gyrfalcon template can be modified to represent better quality birds and different breeds as appropriate and as described below. The Size characteristic reflects a female bird, the gender primarily used in hawking. Many male birds are a Size smaller, usually weighing one-half to two-thirds the body weight of a female."
     },
     {
-     "caja": "Gyrfalcon (Falco)",
-     "p": [
-      "Characteristics: Cun –1, Per +3, Pre –1, Com 0, Str –6, Sta –2, Dex +1, Qik +6",
-      "Size: –3",
-      "Qualities: Accomplished Flier, Fast Flier, Keen Eyesight, Pursuit Predator, Extra Natural Weapons",
-      "Confidence Score: 1 (3)",
-      "Virtues and Flaws: Ferocity (swooping attack), Keen Vision, Fragile Constitution",
-      "Personality Traits: Fierce +3",
-      "Combat:",
-      "Talons: Init +8*, Attack +6, Defense +12, Damage –4",
-      "Beak: Init +9*, Attack +6, Defense +9, Damage –5",
-      "* Includes +3 bonus for Fast Flyer Quality.",
-      "Soak: –2",
-      "Fatigue levels: OK, 0/0, –1, –3, –5, Unc.",
-      "Wound Penalties: –1 (1–2), –3 (3–4), –5 (5–6), Incapacitated (7–8), Dead (9+)",
-      "Abilities: Athletics 5 (swift flight), Awareness 4 (spotting prey), Brawl 2 (talons), Hunt 4 (game birds), Survival 3 (cold climates)",
-      "Natural Weapons: The unmodified weapon statistics for a falcon’s talons are Init –1, Attack +2, Defense +3, Damage +2. The statistics for its beak are Init 0, Attack +3, Defense +1, Damage +1.",
-      "Gyrfalcon: These statistics are for a gyrfalcon, the largest and most prized of falcons. Its wingspan can exceed four feet. It has a short, hooked beak and dark eyes. Its plumage may be white, grey, or dark brown and has a banded pattern. The gyrfalcon is among the swiftest of birds and hunts on the wing, overtaking its prey in flight. Nobles use falcons to hunt game birds such as partridge. In the wild, the gyrfalcon can kill prey as large as a goose, and usually hunts birds and small rodents. It lives in cold northern lands including Scandinavia, Iceland, and Russia. An untrained bird costs about three to four pounds, and they are greatly prized.",
-      "Peregrine Falcon: Smaller than the gyrfalcon, with Size –4, the peregrine attacks from flight, hovering overhead and then falling like a stone to grab its prey in outstretched talons in a swooping attack. The peregrine is an Ambush Predator, not a Pursuit Predator, and has Str –8, Qik +7, and Talons with Init +7, Attack +6, Defense +14, Damage –6. It has Stealth 3 (ambush prey) but only Athletics 3 (climbing flight). If it makes a stealthy attack on unsuspecting prey it automatically gains +3 to its attack total and wins initiative. A peregrine falcon costs around one pound untrained.",
-      "Goshawk: The female goshawk is the same size as a gyrfalcon, but the goshawk is flown from the fist, with a distinctive graceful flight style. Remove the Quality Fast Flyer and add Aggressive for a +3 bonus to Attack. Despite this aggression, goshawks do not attack prey larger than Size –2 unless specifically trained to hunt that particular type of prey. An untrained goshawk can be purchased for a pound.",
-      "Merlin: A small but very fast falcon. Modify the gyrfalcon statistics to Size –5, Str –10, Qik +8, and Beak Init +11*, Attack +6, Defense +11, Damage –9. Merlins are useful for hunting small prey up to partridge size (–6). Four untrained birds can be purchased for a pound.",
-      "Lanner: Found mainly in North Africa and Mediterranean climes, the lanner is often used to teach falconry. A Size –4 falcon, it lacks the Ferocity virtue and Confidence Score and is therefore easy to train. Lanners are, uniquely, usually taught to hunt in pairs. The lanner has Str –8, Qik+7, and Talons with Init +7, Attack +6, Defense +14, Damage –6, but a pair can be taught to fight as a trained group, and a lanner has Leadership 1. A trained pair therefore attacks with Str –8, Qik +7, and Talons with Init +7, Attack +12, Defense +14, Damage –6. A pair of untrained birds can be purchased for a pound.",
-      "Sparrowhawk: The most commonly found hawk in Mythic Europe, and hence the most widely flown, sparrowhawks are often captured in the wild. If purchased, six untrained bird can be bought for a pound. Remove the Quality Fast Flyer, reduce Size to –4, and add Beak Init +8, Attack +6, Defense +13, Damage –7. Sparrowhawks are notoriously difficult to raise, with an Aging rolls modifier of –3 and a Stamina of –3, giving them Soak –3 to reflect their extreme fragility. They are naturally perverse, sometimes dying just to spite their owners."
-     ]
+     "n": "[Ficha en el Bestiario (reino mundano): Gyrfalcon (Falco), p. 59]"
     }
    ]
   },

@@ -186,4 +186,4 @@ const CALC = {
   ],
 };
 
-export { CALC };
+export { CALC, NECESIDAD, OPORTUNIDAD };

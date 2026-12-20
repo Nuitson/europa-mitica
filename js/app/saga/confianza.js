@@ -105,4 +105,4 @@ function openSesionConfianza() {
   });
   const close = openModal('Puntos de Confianza de la sesión', body, [lista.length ? ok : null, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')].filter(Boolean));
 }
-export { conConfianza, INICIAL, openConfianza, openSesionConfianza, puntosDe, puntuacion, SESION };
+export { conConfianza, guarda, INICIAL, openConfianza, openSesionConfianza, puntosDe, puntuacion, SESION };

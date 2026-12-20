@@ -72,6 +72,24 @@ function indice() {
   });
   return IDX;
 }
+/* los efectos de cualquier guía de Ayudas (maleficios, hechicería feérica…) para su generador (generadormagia.js): { 'a|b': { a, b, cats } }, donde a y b son los dos
+   títulos de cada bloque «sec» (Método y Poder) o, en una guía sin «sec» (los ritos feéricos), '' y el título de la hoja; las hojas de texto no entran */
+function paresDoc(docId, sinHojas) {
+  const doc = DOCS[docId], out = {};
+  if (!doc) return out;
+  doc.sheets.forEach(s => {
+    if (s.id === 'principal' || (sinHojas || []).includes(s.id)) return;
+    let cur = null;
+    s.blocks.forEach(b => {
+      if (b.t === 'sec') { cur = { a: b.a, b: b.b || '', cats: [] }; out[cur.a + '|' + cur.b] = cur; }
+      else if (b.t === 'levels') {
+        if (!cur) { cur = { a: '', b: s.title, cats: [] }; out['|' + s.title] = cur; }
+        cur.cats.push(...efectosDe(b));
+      }
+    });
+  });
+  return out;
+}
 const guiaDe = (tec, forma) => indice().pares[tec + '|' + forma] || null;
 const basesDe = forma => indice().bases[forma] || [];
 
@@ -141,4 +159,4 @@ function etiquetas(e) {
 }
 const grupoDe = etq => ETQ_GRUPO[etq] || '';
 
-export { ALCANCES, basesDe, DURACIONES, efectosDe, ETQ, ETQ_GRUPO, ETQ_TODAS, etiquetas, grupoDe, guiaDe, indice, magsMax, nivelDe, OBJETIVOS, SOLO_RITUAL };
+export { ALCANCES, basesDe, DURACIONES, efectosDe, ETQ, ETQ_GRUPO, ETQ_TODAS, etiquetas, grupoDe, guiaDe, indice, magsMax, paresDoc, nivelDe, OBJETIVOS, SOLO_RITUAL };

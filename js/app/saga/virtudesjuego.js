@@ -80,7 +80,7 @@ const clave = x => [tkey(x.n || ''), tkey(x.en || '')].filter(Boolean);
 const NUM = ['ag', 'ini', 'ata', 'def', 'dan', 'iniLanz', 'libro', 'libroCond', 'visDado', 'escribe', 'alumnos', 'ense', 'labTexto', 'avent', 'practica'];
 const ESTUDIO = ['libro', 'libroCond', 'visDado', 'escribe', 'alumnos', 'ense', 'labTexto', 'avent', 'practica'];
 const COMBATE = ['ag', 'ini', 'ata', 'def', 'dan', 'iniLanz'];
-const AUTO = COMBATE.concat(['tam', 'car', 'lanzMago', 'resiste']);   // what is added to the figures by itself
+const AUTO = COMBATE.concat(['tam', 'car', 'lanzMago', 'resiste', 'penDiv']);   // what is added to the figures by itself
 
 /* all the effects of a sheet: { it: [{ n, clase, t, cond, acc }], ag, ini, ata, def, dan, tam, iniLanz, lanz, … } */
 /* the magical effects on a character (pj.efectos, the «Efectos mágicos» tab: efectosmagicos.js) and what they change while they last */
@@ -129,7 +129,7 @@ function efectosDe(pj) {
     if (f.lanzMago && mago) { r.lanz += f.lanzMago; pon('lanz', nombre, f.lanzMago); }
     if (f.tam != null) { r.tam = (r.tam || 0) + f.tam; r.tamPor.push(nombre); pon('tam', nombre, f.tam); }
     if (f.car) Object.keys(f.car).forEach(k => { r.car[k] = (r.car[k] || 0) + f.car[k]; (r.carPor[k] = r.carPor[k] || []).push(nombre); pon('car:' + k, nombre, f.car[k]); });
-    if (f.penDiv) r.penDiv = Math.max(r.penDiv, f.penDiv);
+    if (f.penDiv) { r.penDiv = Math.max(r.penDiv, f.penDiv); pon('penDiv', nombre, f.penDiv); }
     if (f.resiste) { r.resiste = true; pon('resiste', nombre, 0); }
     if (f.sinVejez) r.sinVejez = true;
     if (f.rapido) r.rapido = true;

@@ -4,6 +4,7 @@
    (cada una exporta CALC: {id de pestaña: () => [nodos]}). Solo hay PDF en inglés: el texto va en inglés, literal. «Lords of Men»
    (Atlas Games, 2011; © Trident, Inc. d/b/a Atlas Games). */
 import { h } from '../base.js';
+import { destino, enLibro } from '../libroguia.js';
 import { page } from '../views.js';
 import { tablaDe } from './tradiciones.js';
 import { CALC as CA } from './lomcalc_a.js';
@@ -32,6 +33,8 @@ function texto(S) {
 }
 
 function viewLordsOfMen(k) {
+  const va = destino('lom', k); // una pestaña que se fue a las guías: su enlace viejo lleva allí
+  if (va) { location.replace('#' + va); return Promise.resolve(); }
   page.innerHTML = '';
   document.title = 'Señores de Hombres — Europa Mítica';
   const area = h('div', { class: 'mg-panel', style: 'margin-top:14px' });
@@ -40,7 +43,7 @@ function viewLordsOfMen(k) {
   area.appendChild(h('p', { class: 'note', text: 'Cargando…' }));
   return cargar().then(Ds => {
     const L = [];
-    Ds.forEach((D, i) => (D.sec || []).forEach(t => L.push({ t, g: GRUPOS[i], D })));
+    Ds.forEach((D, i) => (D.sec || []).map(t => enLibro('lom', t)).filter(Boolean).forEach(t => L.push({ t, g: GRUPOS[i], D }))); // sin lo que se fue a las guías (libroguia.js)
     if (!L.length) { area.replaceChildren(h('p', { class: 'note', text: 'Todavía no hay pestañas.' })); return; }
     const grupo = h('div', { role: 'group', 'aria-label': 'Temas del libro' }), panel = h('div');
     GRUPOS.forEach(g => {

@@ -88,7 +88,7 @@ ETIQ_BROGO = ('Characteristics:', 'Size:', 'Age:', 'Decrepitude:', 'Warping Scor
               'Combat:', 'Dodge:', 'Soak:', 'Fatigue Levels:', 'Wound Penalties:', 'Abilities:', 'Equipment:', 'Encumbrance:', 'Appearance:',
               'Brogo was born', 'Brogo is a composer', 'Brogo can be used')
 BROGO = caja_de(desde(122, 'Brogo the Dwarf$'), rompe=ETIQ_BROGO, ind=False)
-seccion('f-brogo', 'Brogo el enano (trouvère)', '122', [BROGO])
+seccion('f-brogo', 'Brogo el enano (trouvère)', '122', [{'n': '[Ficha en el Bestiario (reino mundano): Brogo the Dwarf, p. 122]'}])
 
 seccion('f-juglares', 'Juglares (minstrels)', '123', secuencia(S(desde(123, 'Minstrels$', 'Creating Art$'), h=['Minstrels'])))
 

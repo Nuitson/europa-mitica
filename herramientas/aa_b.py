@@ -420,7 +420,8 @@ def campos(L):
 def ficha(id, nombre, pag, L, prosa=(), sec=''):
     f = campos(L)
     FICHAS.append({'id': id, 'nombre': nombre, 'pag': pag, 'campos': f, 'prosa': list(prosa), 'sec': sec})
-    return {'caja': nombre, 'p': f + list(prosa)}
+    # la ficha está en el Bestiario (bestiarioaab.js, con su texto en «notas»): en el libro queda solo la nota
+    return {'n': '[Ficha en el Bestiario (reino mundano): ' + nombre + ', p. ' + str(pag) + ']'}
 
 
 _g = ex(51, '=Gilles de Corbeil')[1:]

@@ -5,16 +5,22 @@
    con de dónde viene cada cifra; de esas Virtudes la lista solo da lo que no se suma solo (Tullido: −6 a moverse con rapidez…).
    La lista va por temas: Combate y cuerpo, Sentidos y voluntad, Magia, Trato social, Familiar y Otros. Los efectos mágicos (pestaña
    «Efectos mágicos») ya se suman a sus cifras; aquí salen plegados: «Mejoras permanentes (N)», los efectos perpetuos, y «Hechizos
-   temporales (N)», los formulaicos que aún duran; al pulsarlos se despliegan con lo que da cada uno. */
-import { h } from '../base.js';
-import { S } from './state.js';
-import { canWrite, numv, pjCar, sgn } from './rules.js';
+   temporales (N)», los formulaicos que aún duran; al pulsarlos se despliegan con lo que da cada uno.
+   Cada subapartado se pliega con la flechita «^» (el estado se recuerda por personaje). Cada Virtud o Defecto sale en una línea con su resumen breve
+   (data/vd-breve.json: { v: {clave: {b, j, g}}, d: {…} }, la clave es la del nombre español o inglés; si falta, la primera frase del texto) y,
+   al pulsarla, el texto completo y la descripción del compendio. Las que no están en la lista hecha a mano de virtudesjuego.js pero el resumen
+   marca como útiles en partida (j) salen también, en su grupo. El resumen se carga una sola vez; mientras no llega el panel sale como siempre. */
+import { h, load, store } from '../base.js';
+import { S, tkey } from './state.js';
+import { auraNow, canWrite, habLevel, magiaAura, numv, pjCar, sgn } from './rules.js';
 import { dbWrite, localPut, stamp, toast } from './core.js';
 import { shHead } from './characters.js';
 import { dadoEstres } from './envejecimiento.js';
 import { efectosDe, efectosOf, modsTxt } from './virtudesjuego.js';
 import { estadoHechizo } from './efectosdur.js';
-import { vdEntry } from '../creation/rules.js';
+import { FX_OBJ, magiaFx, vdEntry, vdFx, vdLabel, vdTarget } from '../creation/rules.js';
+import { puntuacion } from './confianza.js';
+import { resistencias } from './resistencia.js';
 import { aegisAfecta } from './visitas.js';
 
 const NO_EN_JUEGO = ['Mejoras sociales', 'Mejora al subterfugio', 'Mejora de la artesanía'];
@@ -24,39 +30,142 @@ const GRUPOS = [['cuerpo', 'Combate y cuerpo'], ['sentidos', 'Sentidos y volunta
 // where a figure comes from: «(Duro)», or «(Duro +3, Piel de corteza +2)» when there are several
 const fuente = l => (!l || !l.length ? '' : ' (' + (l.length === 1 ? l[0][0] : l.map(([n, v]) => n + ' ' + sgn(v)).join(', ')) + ')');
 
-function panelEfectos(pj, id) {
-  const ef = efectosDe(pj), it = ef.it.filter(util);
+/* los resúmenes breves de las Virtudes y Defectos (data/vd-breve.json): se piden una vez y, al llegar, se repinta el panel */
+let VB = null, VBP = null;
+const cargaVB = () => VBP || (VBP = fetch('data/vd-breve.json').then(r => (r.ok ? r.json() : null)).then(d => { VB = d && typeof d === 'object' ? d : {}; return d; }).catch(() => { VB = {}; return null; }));
+const breveDe = (vd, clase) => {
+  const m = VB && VB[clase === 'defecto' ? 'd' : 'v'];
+  if (!m || !vd) return null;
+  const e = vdEntry(vd, clase);
+  for (const n of [vd.n, vd.en, e && e.n, e && e.en]) { const k = n && tkey(n); if (k && m[k]) return m[k]; }
+  return null;
+};
+// the first short sentence of a text, for when there is no brief summary
+const corto = t => {
+  t = String(t || '').replace(/\s+/g, ' ').trim();
+  const i = t.search(/[.;]\s/);
+  let r = i > 0 ? t.slice(0, i + 1) : t;
+  if (r.length > 90) r = r.slice(0, 90).replace(/\s+\S*$/, '') + '…';
+  return r;
+};
+const FLECHA = '<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2 8.2 6 4l4 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+/* a fold-away part of the panel: its title with the «^» arrow; the state is kept per character and part (plegado: how it starts) */
+function sub(id, clave, titulo, nodos, plegado) {
+  const k = 'ficha:plegada:' + (id || '-') + ':ef-' + clave, v = load(k);
+  const b = h('button', { type: 'button', class: 'sh-plg', html: FLECHA }), wrap = h('div', { class: 'ef-sub' });
+  const pon = p => { wrap.classList.toggle('sh-plegada', p); b.setAttribute('aria-expanded', String(!p)); b.setAttribute('aria-label', (p ? 'Mostrar ' : 'Ocultar ') + titulo); b.title = p ? 'Mostrar' : 'Ocultar'; };
+  b.addEventListener('click', () => { const p = !wrap.classList.contains('sh-plegada'); store(k, p ? '1' : '0'); pon(p); });
+  wrap.append(h('div', { class: 'sh-tit ef-tit' }, [h('p', { class: 'ef-grupo', text: titulo }), b]), h('div', { class: 'ef-cont' }, nodos));
+  pon(v == null ? !!plegado : v === '1');
+  return wrap;
+}
+
+/* the panel; while the summaries have not arrived it is painted without them and repainted when they do */
+/* o.modo: 'magia' (the Hechizos tab: only the magical effects that are not added to the figures: permanent improvements, temporary spells, the Aegis and the Magic group) */
+function panelEfectos(pj, id, c, o) {
+  const sec = construye(pj, id, c, o);
+  if (!VB) cargaVB().then(d => {
+    if (!d || !sec || !sec.isConnected) return;
+    const n = construye(pj, id, c, o);
+    if (n) sec.replaceWith(n); else sec.remove();
+  });
+  return sec;
+}
+/* what the sheet adds by itself that efectosDe (virtudesjuego.js) does not count: Puissant Art and Ability, Affinity, Notable/Poor Characteristic,
+   Confidence from Determinación, the aura of a magic of another realm, the Magic Resistance and the division of the Penetration;
+   [lines, the Virtues and Flaws whose whole effect is already in them] */
+const RE_CONF = /^(determinacion|self-confident|personalidad-heroica|heroic-personality|poca-determinacion|low-self-worth|low-self-confidence)\b/;
+function sumadoExtra(pj, c) {
+  const lin = [], propias = new Set(), g = pj.genero;
+  [['virtudes', 'virtud'], ['defectos', 'defecto']].forEach(([k, clase]) => (Array.isArray(pj[k]) ? pj[k] : []).forEach(x => {
+    if (!x || typeof x !== 'object') return;
+    const f = vdFx(x, clase);
+    if (FX_OBJ[f]) {
+      const t = vdTarget(x, f);
+      if (t) {
+        const nom = vdLabel(x, g);
+        propias.add(x);
+        if (f === 'manaArte') lin.push('Arte ' + t + ' +3 (' + nom + ')');
+        else if (f === 'manaHab') lin.push('Habilidad ' + t + ' +2 (' + nom + ')');
+        else if (f === 'afArte') lin.push('Arte ' + t + ': px ×1,5 (' + nom + ')');
+        else if (f === 'afHab') lin.push('Habilidad ' + t + ': px ×1,5 (' + nom + ')');
+        else lin.push(t + ' ' + sgn(f === 'carGrande' ? 1 : -1) + ' (' + nom.replace(/\s*\(.*\)$/, '') + ')');
+      }
+    }
+    if (RE_CONF.test(tkey((x.n || '') + ' ' + (x.en || '')))) propias.add(x);
+  }));
+  const conf = puntuacion(pj);
+  if (conf.por) lin.push('Puntuación de Confianza ' + conf.v + ' (' + conf.por + ')');
+  const m = magiaFx(pj);
+  if (m.por.length) {
+    (pj.virtudes || []).forEach(x => { if (x && typeof x === 'object' && m.por.includes(vdLabel(x, g))) propias.add(x); });
+    if (c) { const a = magiaAura(pj, c); lin.push('Aura en sus lanzamientos ' + sgn(a.mod) + ' (' + m.por.join(', ') + ')'); }
+  }
+  if (c) {
+    const parma = habLevel(c, 'Parma Mágica');
+    resistencias(pj, c, auraNow()).filter(r => r.k !== 'hermetica2').forEach(r => lin.push('Resistencia Mágica ' + r.total + ' (' + (r.k === 'hermetica' ? 'Parma Mágica ' + parma + (r.base === 5 * parma ? ' × 5' : ' ajustada') : r.k === 'fe' ? r.n : r.n) + (r.mod ? ', aura ' + sgn(r.mod) : '') + ')'));
+  }
+  return [lin, propias];
+}
+function construye(pj, id, c, o) {
+  const magia = !!(o && o.modo === 'magia');
+  const ef = efectosDe(pj), it = ef.it.filter(util).filter(x => !magia || x.g === 'magia');
+  const [extraAuto, vdAuto] = sumadoExtra(pj, c);
+  // the Virtues and Flaws that are not in the hand-made list but the summaries mark as useful in play (j), in their group
+  if (VB) {
+    const hechas = new Set(ef.it.map(x => x.vd).filter(Boolean));
+    (pj.virtudes || []).map(x => ['virtud', x]).concat((pj.defectos || []).map(x => ['defecto', x])).forEach(([clase, x]) => {
+      if (!x || typeof x !== 'object' || hechas.has(x) || !String(x.n || x.en || '').trim()) return;
+      const b = breveDe(x, clase);
+      if (!b || !b.j) return;
+      const e = { n: String(x.n || x.en).trim() + (x.obj ? ' (' + x.obj + ')' : ''), clase: clase, t: '', cond: '', acc: '', bono: 0, vd: x, g: b.g || 'otros', extra: true, auto: vdAuto.has(x) };
+      if (util(e) && (!magia || e.g === 'magia')) it.push(e);
+    });
+  }
   const sec = h('section', { class: 'sh-sec s-efectos', 'aria-labelledby': 'sh-efectos' }, [shHead('sh-efectos', 'Efectos en juego')]);
-  const auto = [];
+  const auto = [];   // (in the Hechizos tab nothing is added up here: the figures are on the sheet)
   const de = ef.de || {};
   [['ag', 'Aguante'], ['ini', 'Iniciativa'], ['ata', 'Ataque'], ['def', 'Defensa'], ['dan', 'Daño'], ['iniLanz', 'Iniciativa al lanzar']].forEach(([k, l]) => { if (ef[k]) auto.push(l + ' ' + sgn(ef[k]) + fuente(de[k])); });
   if (ef.tam != null) auto.push('Tamaño ' + sgn(ef.tam) + fuente(de.tam));
   Object.keys(ef.car || {}).filter(k => ef.car[k]).forEach(k => auto.push(k + ' ' + sgn(ef.car[k]) + fuente(de['car:' + k])));   // Sangre de Gigantes, Enano, magical effects
   if (ef.lanz) auto.push('Lanzamiento ' + sgn(ef.lanz) + fuente(de.lanz));
+  if (de.penDiv) auto.push('Penetración ÷' + ef.penDiv + ' (' + de.penDiv.map(x => x[0]).join(', ') + ')');
   if (ef.resiste) auto.push('un punto menos de malus por heridas y fatiga' + fuente(de.resiste));
+  auto.push(...extraAuto);
+  if (magia) auto.length = 0;
   // the spells on the character, folded: the perpetual ones and the formulaic ones still lasting
   const L = efectosOf(pj), perm = L.filter(x => x.clase !== 'formulaico'), temp = L.filter(x => x.clase === 'formulaico').map(x => [x, estadoHechizo(x)]).filter(([, st]) => !st.agotado);
   const aeg = aegisAfecta(id);   // de visita en una alianza sin acceso a su Aegis (visitas.js)
-  if (!it.length && !auto.length && !ef.tieneFuria && !ef.reflejos && !perm.length && !temp.length && !aeg.length) return null;
-  if (auto.length) sec.append(h('p', { class: 'ef-grupo', text: 'Ya sumado en las cifras' }), h('ul', { class: 'ef-list ef-auto' }, auto.map(t => h('li', { text: t }))));   // one figure a line, with where it comes from
-  if (aeg.length) sec.append(h('p', { class: 'ef-grupo', text: 'Aegis de una alianza que visita' }), h('ul', { class: 'ef-list' }, aeg.map(a => h('li', { class: 'ef-defecto' }, [h('b', { text: a.n + ' (nivel ' + a.nivel + '): ' }),
-    'está de visita y no tiene acceso a su Aegis, que le afecta: los hechizos que lance en la alianza, o contra algo de dentro, tienen que penetrarlo (su Total de Penetración debe superar ' + a.nivel + '). El máster le da acceso con «Aegis» en la pestaña «Interacciones» de la alianza.']))));
+  if (!it.length && !auto.length && !(!magia && (ef.tieneFuria || ef.reflejos)) && !perm.length && !temp.length && !aeg.length) return !VB && (pj.virtudes || []).length + (pj.defectos || []).length ? h('section', { class: 's-efectos', hidden: true }) : null;   // (a placeholder: the summaries may add some)
+  if (auto.length) sec.append(sub(id, 'auto', 'Ya sumado en las cifras', [h('ul', { class: 'ef-list ef-auto' }, auto.map(t => h('li', { text: t })))]));   // one figure a line, with where it comes from
+  if (aeg.length) sec.append(sub(id, 'aegis', 'Aegis de una alianza que visita', [h('ul', { class: 'ef-list' }, aeg.map(a => h('li', { class: 'ef-defecto' }, [h('b', { text: a.n + ' (nivel ' + a.nivel + '): ' }),
+    'está de visita y no tiene acceso a su Aegis, que le afecta: los hechizos que lance en la alianza, o contra algo de dentro, tienen que penetrarlo (su Total de Penetración debe superar ' + a.nivel + '). El máster le da acceso con «Aegis» en la pestaña «Interacciones» de la alianza.'])))]));
   const ver = id ? h('a', { class: 'lnk', href: '#pj--' + id + '--efectos', text: 'Ver en «Efectos mágicos»' }) : null;
-  const pliegue = (tit, list, linea) => list.length ? h('details', { class: 'ef-plegado' }, [h('summary', { text: tit + ' (' + list.length + ')' }),
-    h('ul', { class: 'ef-list' }, list.map(linea)), ver ? h('p', { class: 'fh' }, ver.cloneNode(true)) : null]) : null;
+  const pliegue = (clave, tit, list, linea) => list.length ? sub(id, clave, tit + ' (' + list.length + ')', [h('ul', { class: 'ef-list' }, list.map(linea)), ver ? h('p', { class: 'fh' }, ver.cloneNode(true)) : null], true) : null;   // (they start folded)
   const dice = x => { const m = modsTxt(x.mods); return [m, x.desc || ''].filter(Boolean).join('. '); };
-  [pliegue('Mejoras permanentes', perm, x => h('li', { class: 'ef-virtud' }, [h('b', { text: x.n + (x.nivel ? ' (nivel ' + x.nivel + ')' : '') + ': ' }), dice(x) || 'sin modificadores apuntados', x.lanzador ? h('i', { text: ' · de ' + x.lanzador }) : ''])),
-    pliegue('Hechizos temporales', temp, ([x, st]) => h('li', { class: 'ef-virtud' }, [h('b', { text: x.n + ': ' }), dice(x) || 'sin modificadores apuntados', h('i', { text: ' · ' + st.txt })]))]
+  [pliegue('perm', 'Mejoras permanentes', perm, x => h('li', { class: 'ef-virtud' }, [h('b', { text: x.n + (x.nivel ? ' (nivel ' + x.nivel + ')' : '') + ': ' }), dice(x) || 'sin modificadores apuntados', x.lanzador ? h('i', { text: ' · de ' + x.lanzador }) : ''])),
+    pliegue('temp', 'Hechizos temporales', temp, ([x, st]) => h('li', { class: 'ef-virtud' }, [h('b', { text: x.n + ': ' }), dice(x) || 'sin modificadores apuntados', h('i', { text: ' · ' + st.txt })]))]
     .forEach(d => { if (d) sec.appendChild(d); });
-  // by theme; of an effect already added, only what is not (its t says what is added)
-  const linea = x => { const t = x.auto ? '' : x.t, n = x.g === 'familiar' ? x.n.replace(/^Familiar: l/, 'L') : x.n;   // (under «Familiar», «Lazo de oro +1»)
-    return h('li', { class: 'ef-' + x.clase }, [h('b', { text: n + ': ' }), t ? t + ' ' : '', x.cond ? h('i', { text: (t ? 'Además, ' : 'Si procede: ') + x.cond.charAt(0).toLowerCase() + x.cond.slice(1) }) : '', x.acc ? x.acc : '']); };
+  // by theme; of an effect already added, only what is not (its t says what is added). One line with the brief summary; pressing it opens the full text and the compendium's description
+  const linea = x => {
+    const t = x.auto ? '' : x.t, n = x.g === 'familiar' ? x.n.replace(/^Familiar: l/, 'L') : x.n;   // (under «Familiar», «Lazo de oro +1»)
+    const e = x.vd ? vdEntry(x.vd, x.clase) : null, b = x.vd ? breveDe(x.vd, x.clase) : null, desc = e && e.desc ? String(e.desc).trim() : '';
+    const completo = [t, x.cond ? (t ? 'Además, ' : 'Si procede: ') + x.cond.charAt(0).toLowerCase() + x.cond.slice(1) : '', x.acc || ''].filter(Boolean).join(' ');
+    const resumen = (b && b.b) || corto(completo || desc);
+    const det = [];
+    if (completo && completo !== resumen) det.push(h('p', { class: 'ef-txt', text: completo }));
+    if (desc && desc !== resumen) det.push(h('p', { class: 'ef-txt ef-comp' }, [h('i', { text: 'Descripción: ' }), desc]));
+    if (!det.length) return h('li', { class: 'ef-' + x.clase }, [h('b', { text: n + ': ' }), resumen]);
+    const btn = h('button', { type: 'button', class: 'ef-l', 'aria-expanded': 'false' }, [h('b', { text: n + ': ' }), resumen]), cuerpo = h('div', { class: 'ef-full', hidden: true }, det);
+    btn.addEventListener('click', () => { const abierto = btn.getAttribute('aria-expanded') === 'true'; btn.setAttribute('aria-expanded', String(!abierto)); cuerpo.hidden = abierto; });
+    return h('li', { class: 'ef-' + x.clase }, [btn, cuerpo]);
+  };
   GRUPOS.forEach(([g, tit]) => {
     const l = it.filter(x => (GRUPOS.some(([k]) => k === x.g) ? x.g : 'otros') === g);
-    if (l.length) sec.append(h('p', { class: 'ef-grupo', text: tit }), h('ul', { class: 'ef-list' }, l.map(linea)));
+    if (l.length) sec.append(sub(id, g, tit, [h('ul', { class: 'ef-list' }, l.map(linea))]));
   });
   const acts = h('div', { class: 'actions' }), out = h('p', { class: 'fh', 'aria-live': 'polite' });
-  if (ef.tieneFuria && id && canWrite()) {
+  if (!magia && ef.tieneFuria && id && canWrite()) {
     const chk = h('input', { type: 'checkbox', checked: pj.furia ? true : null, 'aria-label': 'En estado berserker' });
     chk.addEventListener('change', async () => {
       chk.disabled = true;
@@ -67,7 +176,7 @@ function panelEfectos(pj, id) {
     });
     acts.appendChild(h('label', { class: 'chk' }, [chk, h('span', { text: 'En estado berserker (Ataque +2, Aguante +2, Defensa −2)' })]));
   }
-  if (ef.reflejos) {
+  if (!magia && ef.reflejos) {
     const b = h('button', { type: 'button', class: 'btn ghost' }, 'Reflejos Rápidos: tirar');
     b.addEventListener('click', () => {
       const d = dadoEstres(), rap = numv(pjCar(pj).Rapidez), t = d.v + rap;
@@ -76,7 +185,7 @@ function panelEfectos(pj, id) {
     acts.appendChild(b);
   }
   // the situational bonuses: tick the ones that apply to this roll, and roll with them
-  const bonos = it.filter(x => x.bono);
+  const bonos = magia ? [] : it.filter(x => x.bono);
   if (bonos.length) {
     const marcas = bonos.map(x => ({ x: x, chk: h('input', { type: 'checkbox', 'aria-label': x.n + ' ' + sgn(x.bono) }) }));
     const base = h('input', { type: 'number', inputmode: 'numeric', placeholder: '0', style: 'width:5.5em', 'aria-label': 'Total de la tirada sin dado' });
@@ -86,8 +195,8 @@ function panelEfectos(pj, id) {
       const on = marcas.filter(m => m.chk.checked), suma = on.reduce((t, m) => t + m.x.bono, 0), d = dadoEstres(), b0 = numv(base.value), tot = d.v + b0 + suma;
       res.textContent = 'Dado ' + d.caras.join(' → ') + (d.caras.length > 1 ? ' = ' + d.v : '') + ' + ' + b0 + (on.length ? ' ' + on.map(m => m.x.n + ' ' + sgn(m.x.bono)).join(' ') : '') + ' = ' + tot + '.';
     });
-    sec.appendChild(h('div', { class: 'ef-bonos' }, [h('p', { class: 'fh', text: 'Bonos según la situación (marca los que valgan en esta tirada):' })]
-      .concat(marcas.map(m => h('label', { class: 'chk' }, [m.chk, h('span', { text: m.x.n + ' ' + sgn(m.x.bono) })])), [h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Total sin dado ', base]), go]), res])));
+    sec.appendChild(sub(id, 'bonos', 'Bonos según la situación', [h('div', { class: 'ef-bonos' }, [h('p', { class: 'fh', text: 'Marca los que valgan en esta tirada:' })]
+      .concat(marcas.map(m => h('label', { class: 'chk' }, [m.chk, h('span', { text: m.x.n + ' ' + sgn(m.x.bono) })])), [h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Total sin dado ', base]), go]), res]))]));
   }
   if (acts.childNodes.length) sec.appendChild(acts);
   sec.appendChild(out);

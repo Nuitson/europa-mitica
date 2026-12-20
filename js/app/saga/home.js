@@ -11,6 +11,7 @@ import { openTesEditor, openVisEditor, tesMiniTable } from './seasons.js';
 import { VIS_AVISO, VIS_NOM, visContaminada } from './auras.js';
 import { galeriaFlotante } from './galeria.js';
 import { avisaCartas, sinLeerYo } from './correspondencia.js';
+import { avisaCrepPend, cuantos as crepCuantos } from './crepusculopend.js';
 import { criaturasSorted } from './criaturas.js';
 
 /* ---------- side panel, home and live figures on the Excel pages */
@@ -44,6 +45,8 @@ function renderSagaSide() {
   galeriaFlotante();
   // a new letter (the master's answer): the toast, once per letter, for the characters that are this user's
   avisaCartas();
+  // a Crepúsculo a player resolved and the master has to decide: the toast, once per new one
+  avisaCrepPend();
   const box = document.getElementById('sagaside'), mbox = document.getElementById('masterside');
   if (!box) return;
   box.innerHTML = '';
@@ -116,7 +119,7 @@ function renderSagaSide() {
   }
   // the master's: the screen, and the Tribunals with their covenants (the master hides the ones the saga does not use)
   if (S.owner === true && mbox) {
-    const m = h('ul', null, h('li', null, docLink('#master', SVG.master, 'Pantalla del máster', /^master(--|$)/.test(raw) && raw !== 'master--tribunales', auraTxt(auraNow().tipo, auraNow().nivel))));
+    const m = h('ul', null, h('li', null, docLink('#master', SVG.master, 'Pantalla del máster', /^master(--|$)/.test(raw) && raw !== 'master--tribunales', (crepCuantos() ? '⚠ ' + crepCuantos() + (crepCuantos() === 1 ? ' Crepúsculo · ' : ' Crepúsculos · ') : '') + auraTxt(auraNow().tipo, auraNow().nivel))));
     const hidden = tribHidden(), tl = h('ul');
     TRIBUNALES.filter(([k]) => !hidden.has(k)).forEach(([k, n]) => {
       const L = covenantsOf(k), vivas = L.filter(c => !c.ruinas), ruinas = L.filter(c => c.ruinas);

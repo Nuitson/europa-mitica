@@ -12,7 +12,7 @@ const CATS = [['', 'Todas'], ['guias', 'Guías de juego'], ['formulas', 'Fórmul
 /* the list's order, what is looked up most at the table first; the Houses, always at the end. An apartado not named here goes before them */
 const ORDEN = ['Pantalla del jugador', 'Fórmulas: Habilidades y otras tiradas', 'Fórmulas: Combate, heridas y salud', 'Fórmulas: Lanzamiento de hechizos',
   'Guías de hechizos', 'Habilidades', 'Virtudes y Defectos', 'Fórmulas: Criaturas, reinos y auras', 'Fórmulas: Social, mundano y viajes',
-  'Fórmulas: Crepúsculo e Informidad', 'Fórmulas: Certamen', 'Guías de maleficios', 'Guías de hechicería feérica', 'Alcances Merinita',
+  'Fórmulas: Crepúsculo e Informidad', 'Fórmulas: Certamen', 'Guías de maleficios', 'Guías de milagros', 'Guías de hechicería feérica', 'Alcances y duraciones',
   'Fórmulas: Misterios e iniciación', 'Fórmulas: Otras', 'Magia de Iberia', 'Magia de Provenza'];
 const puesto = e => { if (e.cat === 'casas') return ORDEN.length + 1; const i = ORDEN.indexOf(e.g); return i < 0 ? ORDEN.length : i; };
 /* never used while playing: these guides (by document) and these topics of the formulas */

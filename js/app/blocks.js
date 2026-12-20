@@ -1,6 +1,7 @@
 /* Los bloques de las ayudas de juego: texto, tablas, registro de vis y gráficos (R). */
 import { efectosDe } from './guias.js';
 import { openGenerador } from './generador.js';
+import { openGeneradorMagia } from './generadormagia.js';
 import { LIBROS, ABBR, artChip, artHref, artOf, ARTS, ARTS_F, ARTS_T, artVar, br, esc, fmt, h, ICON, IMG, inertOthers, load, norm, opify, R, signed, store, tipOn, toNum } from './base.js';
 import { cell, field, openModal, sel, toast } from './saga/core.js';
 import { resetIndex } from './search.js';
@@ -41,6 +42,8 @@ R.base = b => {
   if (gal) n.lastChild.appendChild(gal);
   return n;
 };
+/* a button that opens the designer of a tradition: {t: 'disenador', trad: 'milagro', a, b, modo} */
+R.disenador = b => { const D = Object.values(DISENO).find(x => x[0] === b.trad) || [b.trad, 'Diseñar']; return h('p', null, h('button', { type: 'button', class: 'btn', onclick: () => openGeneradorMagia(b.trad, { a: b.a, b: b.b, modo: b.modo }) }, D[1])); };
 R.h3 = b => h('h3', { id: b.id ? 'a-' + b.id : null, text: b.x });
 R.h4 = b => h('h4', { text: b.x });
 R.ul = b => h('ul', { class: 'list' }, b.items.map(x => h('li', { html: br(x) })));
@@ -49,7 +52,7 @@ R.sec = (b, ctx) => {
   const n = h('div', { class: 'sec', id: 'a-' + b.id });
   n.appendChild(h('h3', { html: esc(b.a) + (b.b ? ' <em>' + esc(b.b) + '</em>' : '') }));
   if (tech && form) n.appendChild(h('span', { class: 'abbr' }, [h('span', { class: 'art-ic art-' + ABBR[tech].toLowerCase(), style: 'color:' + artVar(tech), 'aria-hidden': 'true' }), h('span', { class: 'art-ic art-' + ABBR[form].toLowerCase(), style: 'color:' + artVar(form), 'aria-hidden': 'true' }), ABBR[tech] + ABBR[form]]));
-  if (ctx && ctx.doc && /^guias-/.test(ctx.doc.id) && ctx.sheet && ctx.sheet.id !== 'principal') n.appendChild(guiaTools(n, b.a, b.b));
+  if (ctx && ctx.doc && /^guias-/.test(ctx.doc.id) && ctx.sheet && ctx.sheet.id !== 'principal') n.appendChild(guiaTools(n, b.a, b.b, ctx.doc.id));
   return n;
 };
 /* the level tables of the guides, as one card per effect (js/app/guias.js cleans the sheet's split sentences): the title, how
@@ -77,12 +80,15 @@ R.levels = (b) => {
 };
 /* the bar under the title of each pair of a guide: a search and the highest level to show; what is left out is hidden in the
    cards that follow, up to the next pair */
-function guiaTools(n, tec, forma) {
+/* the designer of each guide: the Hermetic spell designer, or the one of its own tradition (generadormagia.js) */
+const DISENO = { 'guias-maleficios': ['maleficio', 'Diseñar un maleficio'], 'guias-hechiceria-feerica': ['rito', 'Diseñar un rito feérico'], 'guias-milagros': ['milagro', 'Diseñar un milagro'] };
+function guiaTools(n, tec, forma, docId) {
   const q = h('input', { type: 'search', placeholder: 'Buscar un efecto…', 'aria-label': 'Buscar un efecto de esta guía' });
   const niv = h('select', { 'aria-label': 'Nivel más alto' }, [h('option', { value: '', text: 'Todos los niveles' })].concat([5, 10, 15, 20, 25, 30, 40].map(v => h('option', { value: String(v), text: 'Hasta el nivel ' + v }))));
   const info = h('span', { class: 'gl-cnt', 'aria-live': 'polite' });
-  const dis = h('button', { type: 'button', class: 'btn ghost gl-dis' }, 'Diseñar un hechizo');
-  dis.addEventListener('click', () => openGenerador({ tec: artOf(tec), forma: artOf(forma) }));
+  const D = DISENO[docId];
+  const dis = h('button', { type: 'button', class: 'btn ghost gl-dis' }, D ? D[1] : 'Diseñar un hechizo');
+  dis.addEventListener('click', () => D ? openGeneradorMagia(D[0], { a: tec, b: forma }) : openGenerador({ tec: artOf(tec), forma: artOf(forma) }));
   const bar = h('div', { class: 'gl-tools' }, [q, niv, dis, info]);
   function aplica() {
     const w = norm(q.value).split(/\s+/).filter(Boolean), max = niv.value === '' ? Infinity : Number(niv.value);
@@ -236,14 +242,20 @@ R.details = (b, ctx) => {
   d.appendChild(di);
   return d;
 };
+/* a section of a book page that was moved into this guide (libroguia.js): its literal text and its calculators, loaded on demand */
+R.libro = b => {
+  const n = h('div', { class: 'content libro-g', style: 'gap:10px' }, h('p', { class: 'note', text: 'Cargando el texto del libro…' }));
+  import('./libroguia.js').then(m => m.pinta(n, b));
+  return n;
+};
 R.matrix = b => {
   const wrap = h('div', { class: 'tw fit' });
   const t = h('table', { class: 'matrix' });
-  t.appendChild(h('thead', null, h('tr', null, [h('th', { scope: 'col', text: 'Forma' })].concat(b.rows.map(tc => h('th', { scope: 'col', class: artOf(tc) ? 'art-ic art-' + ABBR[artOf(tc)].toLowerCase() : null, style: artOf(tc) ? '--a:' + artVar(tc) : null, text: tc }))))));
+  t.appendChild(h('thead', null, h('tr', null, [h('th', { scope: 'col', text: b.colLbl || 'Forma' })].concat(b.rows.map(tc => h('th', { scope: 'col', class: artOf(tc) ? 'art-ic art-' + ABBR[artOf(tc)].toLowerCase() : null, style: artOf(tc) ? '--a:' + (artOf(tc) ? artVar(tc) : 'var(--blood)') : null, text: tc }))))));
   const tb = h('tbody');
   b.cols.forEach(form => {
-    const tr = h('tr', null, [h('th', { class: 'fcl', scope: 'row' }, [artOf(form) ? h('span', { class: 'art-ic art-' + ABBR[artOf(form)].toLowerCase(), style: '--a:' + artVar(form) + ';color:var(--a)', 'aria-hidden': 'true' }) : null, h('a', { href: '#' + b.doc + '--' + norm(form), style: '--a:' + artVar(form) + ';display:inline;background:none;border:0;padding:0;font:inherit;color:var(--ink)', text: form })])]);
-    b.rows.forEach(tc => tr.appendChild(h('td', null, h('a', { href: '#' + b.doc + '--' + norm(form) + '--' + norm(tc), style: '--a:' + artVar(form), title: tc + ' ' + form, text: (b.abbr[tc] || tc) + (b.abbr[form] || form) }))));
+    const tr = h('tr', null, [h('th', { class: 'fcl', scope: 'row' }, [artOf(form) ? h('span', { class: 'art-ic art-' + ABBR[artOf(form)].toLowerCase(), style: '--a:' + (artOf(form) ? artVar(form) : 'var(--blood)') + ';color:var(--a)', 'aria-hidden': 'true' }) : null, h('a', { href: '#' + b.doc + '--' + norm(form), style: '--a:' + (artOf(form) ? artVar(form) : 'var(--blood)') + ';display:inline;background:none;border:0;padding:0;font:inherit;color:var(--ink)', text: form })])]);
+    b.rows.forEach(tc => tr.appendChild(h('td', null, h('a', { href: '#' + b.doc + '--' + norm(form) + '--' + norm(tc), style: '--a:' + (artOf(form) ? artVar(form) : 'var(--blood)'), title: tc + ' ' + form, text: (b.abbr[tc] || tc) + (b.abbr[form] || form) }))));
     tb.appendChild(tr);
   });
   t.appendChild(tb);
@@ -345,6 +357,7 @@ R.artstock = b => { const vals = b.live ? liveStock(b.v) : b.v; return h('div', 
 })); };
 
 /* ---------------------------------------------------------------- data table */
+const MAS_ABIERTAS = new Map();
 R.table = (b, ctx) => {
   // a table that changes with the saga (its library of lab texts, with what the seasons did): rows and a footer from saga/library.js
   const live = R.tableRows && R.tableRows(b, ctx);
@@ -360,6 +373,13 @@ R.table = (b, ctx) => {
   const num = new Set(b.num || []), long = new Set(b.long || []), art = new Set(b.art || []), auto = new Set(b.auto || []), nw = new Set(b.nw || []);
   // columns with several values in a cell («Mejora combate · Mejora magia»): their filter offers each value apart
   const multi = new Set(b.multi || []);
+  // b.more: columns that stay hidden and open with a «+» on each row (and one in the header for all of them): the rest of the row goes in a detail line under it
+  const more = new Set((b.more || []).filter(ci => ci >= 0 && ci < b.cols.length)), visCols = b.cols.map((c, ci) => ci).filter(ci => !more.has(ci)), nCol = visCols.length + (more.size ? 1 : 0);
+  // the rows (their index) with the detail open: kept for the table of the same id, also when it is painted again
+  if (more.size) wrap.classList.add('dt-mas-t');
+  const abiertas = (b.id && MAS_ABIERTAS.get(b.id)) || new Set();
+  if (b.id) MAS_ABIERTAS.set(b.id, abiertas);
+  let todas = false;
   const valsOf = (r, ci) => { const v = r[ci]; return !v ? [] : multi.has(ci) ? String(v).split(/\s*·\s*/).filter(Boolean) : [v]; };
   let input = null;
   if (b.search !== false) {
@@ -398,7 +418,17 @@ R.table = (b, ctx) => {
     th.appendChild(h('button', { type: 'button', onclick: () => { if (st.sort === ci) st.dir = -st.dir; else { st.sort = ci; st.dir = 1; } draw(); } }, c || ' '));
     return th;
   });
-  t.appendChild(h('thead', null, h('tr', null, ths)));
+  const hdr = visCols.map(ci => ths[ci]);
+  let masTodas = null;
+  if (more.size) {
+    masTodas = h('button', { type: 'button', class: 'dt-mas', 'aria-expanded': 'false', 'aria-label': 'Abrir o cerrar el detalle de todas las filas', title: 'Abrir o cerrar el detalle de todas', onclick: () => {
+      todas = !todas; abiertas.clear();
+      if (todas) rowsN.forEach(o => abiertas.add(o.i));
+      draw();
+    } }, '+');
+    hdr.push(h('th', { scope: 'col', class: 'dt-mas-h' }, masTodas));
+  }
+  t.appendChild(h('thead', null, h('tr', null, hdr)));
   const tb = h('tbody');
   t.appendChild(tb);
   tw.appendChild(t);
@@ -453,10 +483,11 @@ R.table = (b, ctx) => {
     rows.forEach(o => {
       if (useGroup && o.r[b.group] !== grp) {
         grp = o.r[b.group];
-        frag.appendChild(h('tr', { class: 'grp' }, h('td', { colspan: b.cols.length, text: grp })));
+        frag.appendChild(h('tr', { class: 'grp' }, h('td', { colspan: nCol, text: grp })));
       }
       const tr = h('tr', { 'data-k': b._k + '.' + o.i });
       o.r.forEach((v, ci) => {
+        if (more.has(ci)) return;
         if (useGroup && ci === b.group) { tr.appendChild(h('td', { class: 'sub', text: '' })); return; }
         let cls = [];
         if (num.has(ci)) cls.push('num');
@@ -476,12 +507,28 @@ R.table = (b, ctx) => {
         }
         tr.appendChild(td);
       });
+      if (more.size) {
+        const abierta = abiertas.has(o.i), nom = String(o.r[0] || 'la fila');
+        const bt = h('button', { type: 'button', class: 'dt-mas', 'aria-expanded': String(abierta), 'aria-label': (abierta ? 'Cerrar' : 'Abrir') + ' el detalle de ' + nom, title: abierta ? 'Cerrar el detalle' : 'Abrir el detalle',
+          onclick: () => { if (abiertas.has(o.i)) abiertas.delete(o.i); else abiertas.add(o.i); todas = rows.length > 0 && rows.every(x => abiertas.has(x.i)); draw(); } }, abierta ? '−' : '+');
+        tr.appendChild(h('td', { class: 'dt-mas-c' }, bt));
+        tr.classList.toggle('dt-abierta', abierta);
+        frag.appendChild(tr);
+        if (abierta) {
+          const dl = h('dl', { class: 'dt-det' });
+          [...more].forEach(ci => { const v = o.r[ci]; if (v == null || v === '' || v === '—') return; dl.appendChild(h('div', null, [h('dt', { text: b.cols[ci] }), h('dd', { html: br(v) })])); });
+          if (!dl.childNodes.length) dl.appendChild(h('div', null, h('dd', { class: 'fh', text: 'Sin más datos.' })));
+          frag.appendChild(h('tr', { class: 'dt-more' }, h('td', { colspan: nCol }, dl)));
+        }
+        return;
+      }
       frag.appendChild(tr);
     });
     tb.appendChild(frag);
-    if (!rows.length) tb.appendChild(h('tr', null, h('td', { colspan: b.cols.length, class: 'dt-empty', text: 'Ninguna fila coincide con el filtro.' })));
+    if (!rows.length) tb.appendChild(h('tr', null, h('td', { colspan: nCol, class: 'dt-empty', text: 'Ninguna fila coincide con el filtro.' })));
     count.textContent = rows.length === b.rows.length ? b.rows.length + ' filas' : rows.length + ' de ' + b.rows.length;
     clear.hidden = !(st.q || Object.values(st.f).some(Boolean));
+    if (masTodas) { masTodas.setAttribute('aria-expanded', String(todas)); masTodas.textContent = todas ? '−' : '+'; }
   }
   if (b.sort != null && b.group == null) { st.sort = b.sort; }
   draw();
@@ -709,4 +756,37 @@ function refCell(v, name) {
   return box;
 }
 
-export { lightbox, renderBlocks, zoomImg };
+/* The two side columns of a sheet (Ficha, Hechizos, Equipo) on a wide screen (3 columns): each block goes to the column that leaves them of the most alike height.
+   bloques: [{ n: the block, lado: 0 (left) or 1 (right): where it goes when the columns are not side by side }], in their logical order.
+   The heights are measured on the page (the columns are 310 px wide, whichever holds a block); of all the ways to split them (at most 2^6) it picks the smallest
+   difference, charging a little for each block that leaves its usual side (so a small gain does not move anything). The same blocks give the same split each time
+   (it only runs when the sheet's width changes). With the columns stacked (narrow screen, or two columns) the usual split stays, which is what the stacked order follows. */
+function repartoLaterales(sheet, rail, rail2, bloques) {
+  const bl = bloques.filter(b => b && b.n);
+  const poner = lados => { rail.replaceChildren(); rail2.replaceChildren(); bl.forEach((b, i) => (lados[i] ? rail2 : rail).appendChild(b.n)); };
+  const usual = bl.map(b => b.lado ? 1 : 0);
+  poner(usual);
+  if (bl.length < 2 || typeof ResizeObserver !== 'function') return;
+  let ancho = -1, actual = usual.join('');
+  const ro = new ResizeObserver(() => {
+    if (!sheet.isConnected) { ro.disconnect(); return; }
+    const w = sheet.clientWidth;
+    if (w === ancho) return;
+    ancho = w;
+    let elegido = usual;
+    if (rail2.getBoundingClientRect().left > rail.getBoundingClientRect().left + 100) {
+      const hs = bl.map(b => b.n.getBoundingClientRect().height + 34), n = bl.length;
+      let mejor = Infinity;
+      for (let m = 0; m < (1 << n); m++) {
+        let a = 0, b2 = 0, dev = 0;
+        for (let i = 0; i < n; i++) { const r = (m >> i) & 1; if (r) b2 += hs[i]; else a += hs[i]; if (r !== usual[i]) dev++; }
+        const costo = Math.abs(a - b2) + 40 * dev;
+        if (costo < mejor - 0.5) { mejor = costo; elegido = bl.map((x, i) => (m >> i) & 1); }
+      }
+    }
+    if (elegido.join('') !== actual) { actual = elegido.join(''); poner(elegido); }
+  });
+  ro.observe(sheet);
+}
+
+export { lightbox, renderBlocks, repartoLaterales, zoomImg };

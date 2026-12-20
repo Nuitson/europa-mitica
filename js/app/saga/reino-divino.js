@@ -4,6 +4,7 @@
    Solo hay PDF en inglés: el texto va en inglés, literal; las fichas de los ángeles ya están, traducidas, en el Bestiario (reino divino). «Realms of Power: The Divine»
    (Atlas Games, 2006; © Trident, Inc. d/b/a Atlas Games). */
 import { h } from '../base.js';
+import { destino, enLibro } from '../libroguia.js';
 import { page } from '../views.js';
 import { tablaDe } from './tradiciones.js';
 import { CALC as CA } from './rdcalc_a.js';
@@ -32,6 +33,8 @@ function texto(S) {
 }
 
 function viewReinoDivino(k) {
+  const va = destino('rd', k); // una pestaña que se fue a las guías: su enlace viejo lleva allí
+  if (va) { location.replace('#' + va); return Promise.resolve(); }
   page.innerHTML = '';
   document.title = 'El Reino Divino — Europa Mítica';
   const area = h('div', { class: 'mg-panel', style: 'margin-top:14px' });
@@ -40,7 +43,7 @@ function viewReinoDivino(k) {
   area.appendChild(h('p', { class: 'note', text: 'Cargando…' }));
   return cargar().then(Ds => {
     const L = [];
-    Ds.forEach((D, i) => (D.sec || []).forEach(t => L.push({ t, g: GRUPOS[i], D })));
+    Ds.forEach((D, i) => (D.sec || []).map(t => enLibro('rd', t)).filter(Boolean).forEach(t => L.push({ t, g: GRUPOS[i], D }))); // sin lo que se fue a las guías (libroguia.js)
     if (!L.length) { area.replaceChildren(h('p', { class: 'note', text: 'Todavía no hay pestañas.' })); return; }
     const grupo = h('div', { role: 'group', 'aria-label': 'Temas del libro' }), panel = h('div');
     GRUPOS.forEach(g => {
@@ -50,7 +53,7 @@ function viewReinoDivino(k) {
         h('div', { class: 'cg-tools' }, mine.map(x => h('button', { type: 'button', class: 'seg', 'data-k': x.t.id, onclick: () => show(x.t.id) }, x.t.n))));
     });
     const show = (id, inicio) => {
-      const x = L.find(y => y.t.id === id) || L[0], t = x.t, c = x.g[2][t.id] ? x.g[2][t.id](t) : null;
+      const x = L.find(y => y.t.id === id) || L[0], t = x.t, c = !t.sinCalc && x.g[2][t.id] ? x.g[2][t.id](t) : null;
       grupo.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === t.id ? 'true' : 'false'));
       panel.replaceChildren(h('h2', { class: 'm-h', text: t.n }), h('p', { class: 'fh', text: 'Realms of Power: The Divine, pp. ' + String(t.pags).replace('-', '–') + '.' }),
         ...(c && c.length ? [h('details', { class: 'cr-card', open: true }, [h('summary', null, h('b', { text: c.length > 1 ? 'Calculadoras' : 'Calculadora' })), ...c])] : []), ...texto(t));

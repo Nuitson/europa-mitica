@@ -3,11 +3,12 @@
    figures they give. Kept in pj.equipo; whoever can change the sheet changes it here.
    The tables are ArM5's (core book, weapons, shields and armour), as the sheets' «Data» tab has them. */
 import { ARTS, artVar, h, norm } from '../base.js';
+import { repartoLaterales } from '../blocks.js';
 import { S, tkey } from './state.js';
 import { dbWrite, field, localPut, openModal, stamp, toast } from './core.js';
 import { autoGuardado, restaura } from './autoguardado.js';
 import { efectosDe } from './virtudesjuego.js';
-import { calc, canWrite, entriesOf, estadoFisico, habLevel, numv, pjCar, sgn } from './rules.js';
+import { calc, canWrite, entriesOf, estadoFisico, habLevel, numv, pjCar, saveHurt, sgn } from './rules.js';
 import { ARMAS_LOM, ARMADURAS_LOM, SURCOATS_LOM, YELMOS_LOM } from './equipolom.js';
 
 /* ---------- the tables */
@@ -460,11 +461,12 @@ function naturales(pj, ef, mal, muerto) {
     h('div', { class: 'tw' }, h('table', { class: 'grid eq-armas' }, [h('thead', null, h('tr', null, ['Arma', 'Ini', 'Ata', 'Def', 'Daño'].map(t => h('th', { scope: 'col', text: t })))), tb])),
     h('p', { class: 'fh', text: ['Sus totales, de su ficha (con Pelea, sus Características y su Tamaño).'].concat(notas).join(' ') })]);
 }
+let ESF = null;   // the effort of the «Fatiga ataque / defensa» switches: { id, arma, ata: { g: spent, on: adding }, def: {…} }; it stays until «Nuevo turno», another character or another weapon in hand
 function viewEquipo(content, pj, id, opts) {
   const eq = equipoDe(pj), c = calc(pj, entriesOf(id)), cb = combate(pj, c, eq);
   const can = !!id && canWrite() && !!S.db;
   const btn = (t, f, cls) => can ? h('button', { type: 'button', class: cls || 'lnk', onclick: f }, t) : null;
-  const wrap = h('div', { class: 'eq' });
+  const wrap = h('div', { class: 'sheet-main eq' });   // the centre of the sheet's columns (the side ones are below, where the three are put together)
 
   // 1. in use: the slots and the figures they give, like a game's character screen
   const slot = (k, label, item, sub, stats, onEdit) => h(can ? 'button' : 'div', { type: can ? 'button' : null, class: 'eq-slot ' + k + (item ? '' : ' vacio'), onclick: can ? onEdit : null,
@@ -489,14 +491,59 @@ function viewEquipo(content, pj, id, opts) {
     stat('Ataque', fig(m.ata + mal), 'Des ' + fig(cb.car('Destreza')) + ' · ' + w.hab + ' ' + m.hab + (w.ata ? ' · arma ' + fig(w.ata) : '') + (cb.ef.ata ? ' · virtudes ' + sgn(cb.ef.ata) : '') + malTxt, mal ? 'neg' : ''),
     stat('Defensa', fig(m.def + mal), 'Rap ' + fig(cb.car('Rapidez')) + ' · ' + w.hab + ' ' + m.hab + (w.def ? ' · arma ' + fig(w.def) : '') + (m.escudo ? ' · escudo +' + m.escudo : '') + (cb.ef.def ? ' · virtudes ' + sgn(cb.ef.def) : '') + malTxt, mal ? 'neg' : ''),
     stat('Daño', fig(m.dan), 'Fue ' + fig(cb.car('Fuerza')) + (w.dan ? ' · arma ' + fig(w.dan) : '') + (cb.ef.dan ? ' · virtudes ' + sgn(cb.ef.dan) : '')),
-    stat('Absorción', fig(cb.soak), 'Vit ' + fig(cb.car('Vitalidad')) + (cb.prot ? ' · armadura +' + cb.prot : '') + (cb.ef.ag ? ' · virtudes ' + sgn(cb.ef.ag) : '')),
-    stat('Carga', String(cb.carga), 'peso ' + cb.peso + ' → sobrecarga ' + cb.sob + ' − Fue', cb.carga ? 'neg' : '')]);
-  // three columns: the wounds and fatigue (characters.js, sheetHurt, with the box for the damage received), what is in use,
-  // and the virtues and flaws that count in a fight
-  const uso = h('section', { class: 'eq-pj', 'aria-labelledby': 'eq-h1' }, [h('h3', { id: 'eq-h1', class: 'sh-h', text: 'En uso' }), h('div', { class: 'eq-pj-in' }, [slots, stats]),
+    stat('Absorción', fig(cb.soak), 'Vit ' + fig(cb.car('Vitalidad')) + (cb.prot ? ' · armadura +' + cb.prot : '') + (cb.ef.ag ? ' · virtudes ' + sgn(cb.ef.ag) : ''))]);
+  // «Fatiga ataque» and «Fatiga defensa» (ArM5, overexertion in combat): spend one level of Fatigue before rolling to add the weapon's Ability to the Attack or Defence total.
+  // They are switches (aria-pressed): the first press asks, spends the level and adds the Ability; pressed again it stops adding but the Fatigue is NOT given back;
+  // pressed a third time it adds again without spending (the level is already gone). «Nuevo turno» (or another character or weapon) starts again
+  if (ESF && (ESF.id !== id || ESF.arma !== eq.enUso)) ESF = null;
+  const esfSt = tipo => { if (!ESF) ESF = { id: id, arma: eq.enUso, ata: { g: false, on: false }, def: { g: false, on: false } }; return ESF[tipo]; };
+  const NOMS = { ata: 'Ataque', def: 'Defensa' }, botonesEsf = {}, avisoEsf = h('div', { class: 'eq-esf-w', 'aria-live': 'polite' });
+  const totalEsf = tipo => (tipo === 'ata' ? m.ata : m.def) + numv(m.hab) + e.total;   // (e.total already has the new Fatigue malus)
+  const pintaEsf = () => {
+    const L = [];
+    ['ata', 'def'].forEach(tipo => {
+      const st = ESF && ESF[tipo], b = botonesEsf[tipo];
+      if (b) { b.setAttribute('aria-pressed', String(!!(st && st.on))); b.classList.toggle('on', !!(st && st.on)); }
+      if (!st || !st.g) return;
+      L.push(st.on ? h('p', { class: 'note eq-esf' }, [NOMS[tipo] + ' con esfuerzo: ' + (tipo === 'ata' ? m.ata : m.def) + ' + ' + numv(m.hab) + (e.total ? ' ' + sgn(e.total) + ' (fatiga)' : '') + ' = ' + totalEsf(tipo) + ', sin el dado.'])
+        : h('p', { class: 'fh eq-esf' }, NOMS[tipo] + ': ya no suma el esfuerzo (el nivel de Fatiga ya está gastado; si se vuelve a pulsar, suma otra vez sin gastar otro).'));
+    });
+    if (L.length) L.push(h('button', { type: 'button', class: 'lnk eq-esf-n', title: 'Empezar de nuevo: el siguiente esfuerzo vuelve a gastar un nivel de Fatiga', onclick: () => { ESF = null; pintaEsf(); } }, 'Nuevo turno'));
+    avisoEsf.replaceChildren(...L);
+  };
+  const esfuerzo = tipo => {
+    const st = esfSt(tipo);
+    if (st.on) { st.on = false; pintaEsf(); return; }   // stops adding; the Fatigue stays spent
+    if (st.g) { st.on = true; pintaEsf(); return; }   // adds again, without spending
+    const nom = NOMS[tipo], N = numv(m.hab), base = tipo === 'ata' ? m.ata : m.def;
+    const nf = Math.min(5, e.fl + 1), e2 = estadoFisico(Object.assign({}, pj, { fatiga: nf })), total = base + N + e2.total;
+    const suma = nom + ' con esfuerzo: ' + base + ' + ' + N + (e2.total ? ' ' + sgn(e2.total) + ' (fatiga)' : '') + ' = ' + total + ', sin el dado';
+    const ok = h('button', { type: 'button', class: 'btn' }, 'Gastar el nivel de Fatiga');
+    const close = openModal(nom + ' con esfuerzo · ' + pj.nombre, [
+      h('p', { text: 'Gastas 1 nivel de Fatiga (de «' + e.tr[e.fl].n + '» a «' + e.tr[nf].n + '»): ' + nom + ' +' + N + ' (tu Habilidad de arma, ' + w.hab + ' ' + m.hab + ').' }),
+      h('p', { class: 'note', text: suma + '.' + (e2.fuera ? ' Quedas inconsciente.' : '') }),
+      h('p', { class: 'fh', text: 'Antes de tirar, un nivel de Fatiga suma la Habilidad del arma al Total de ' + nom + '. El nivel de Fatiga se pierde y su malus ya cuenta. Si luego dejas de sumarlo, la Fatiga no se devuelve.' })],
+      [ok, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
+    ok.addEventListener('click', () => { st.g = true; st.on = true; saveHurt(id, { fatiga: nf }); close(); pintaEsf(); });
+  };
+  if (pj.tipo !== 'Criatura' && can) {
+    [[stats.children[1], 'ata', 'Fatiga ataque'], [stats.children[2], 'def', 'Fatiga defensa']].forEach(([cel, tipo, txt]) => {
+      if (!cel) return;
+      const st = ESF && ESF[tipo], libre = !e.muerto && (!!(st && st.g) || !e.fuera);
+      const b = h('button', { type: 'button', class: 'btn ghost eq-esf-b', 'aria-pressed': 'false', disabled: libre ? null : true, onclick: () => esfuerzo(tipo),
+        title: libre ? 'Gasta un nivel de Fatiga y suma tu Habilidad de arma, ' + w.hab + ' ' + m.hab + ', al ' + NOMS[tipo] + '; pulsado otra vez deja de sumar (la Fatiga no se devuelve)' : e.muerto ? 'Muerto' : e.fuera }, txt);
+      botonesEsf[tipo] = b;
+      cel.appendChild(b);
+    });
+  }
+  pintaEsf();
+  // the sheet's three columns (as the Ficha and Hechizos tabs): left, the wounds and fatigue (characters.js, sheetHurt, with the box for the damage received)
+  // and the state (confidence, warping, resistance); centre, what is in use and below it what they carry; right, the combat virtues and flaws and the load
+  const uso = h('section', { class: 'eq-pj', 'aria-labelledby': 'eq-h1' }, [h('h3', { id: 'eq-h1', class: 'sh-h', text: 'En uso' }), h('div', { class: 'eq-pj-in' }, [slots, stats, avisoEsf]),
     h('p', { class: 'fh', text: e.muerto ? 'Muerto: sus totales ya no cuentan.' : 'Sin el dado. ' + (e.fuera ? e.fuera + '. ' : '') + (mal ? 'Iniciativa, Ataque y Defensa llevan ya el malus de ' + sgn(mal) + ' por heridas y fatiga (la absorción y el daño, no). ' : '') + (m.falta ? 'Le falta ' + m.falta + ' de Fuerza para esta arma. ' : '') + 'La carga resta a la Iniciativa y a las tiradas de fatiga.' })]);
   const hurt = opts && opts.hurt ? opts.hurt(pj, id, { soak: cb.soak }) : null;
-  wrap.appendChild(h('div', { class: 'eq-top' + (hurt ? '' : ' sin-her') }, [hurt ? h('div', { class: 'eq-col eq-col-her' }, hurt) : null, h('div', { class: 'eq-col eq-col-uso' }, uso), h('div', { class: 'eq-col eq-col-vd' }, combateVd(pj, cb.ef))].filter(Boolean)));
+  const estado = opts && opts.estado ? opts.estado(pj, c, id) : null;
+  wrap.appendChild(uso);
 
   // a creature's natural weapons (its sheet: pj.criatura.ataques), with its own totals, the wounds and fatigue, and what its
   // virtues add that its sheet does not have yet (berserker, a weapon's flaw…: efectosDe)
@@ -567,7 +614,16 @@ function viewEquipo(content, pj, id, opts) {
   const arm = quien.length >= 3 ? Object.entries(S.arm || {}).filter(([k, x]) => x && x.n && !usados.has(k) && String(x.donde || '').toLowerCase().split(/[^a-záéíóúñü0-9]+/).includes(quien)).map(([, x]) => x) : [];
   if (arm.length) sb.appendChild(h('p', null, [h('b', { text: 'Además, según la armería de la alianza: ' }), arm.map(x => x.n).join(', ') + '.']));
   wrap.appendChild(sb);
-  content.appendChild(wrap);
+  const carga = h('section', { class: 'sh-sec eq-carga', 'aria-labelledby': 'eq-hcar' }, [h('h3', { id: 'eq-hcar', class: 'sh-h', text: 'Carga' }),
+    h('ul', { class: 'sh-ledger' }, [
+      h('li', null, [h('span', null, ['Peso que lleva ', h('small', { text: 'armas, armadura y mochila' })]), ' ', h('b', { text: String(cb.peso) })]),
+      h('li', null, [h('span', null, ['Sobrecarga ', h('small', { text: 'según el peso' })]), ' ', h('b', { text: String(cb.sob) })]),
+      h('li', null, [h('span', null, ['Carga ', h('small', { text: 'sobrecarga − Fuerza: resta a la Iniciativa' })]), ' ', h('b', { class: cb.carga ? 'neg' : null }, cb.carga ? '−' + cb.carga : '0')])]),
+    h('p', { class: 'fh', text: 'Lo que pasa de la Fuerza, el cuerpo lo nota: la carga ya está restada en la Iniciativa de «En uso».' })]);
+  const rail = h('div', { class: 'sheet-rail' }), rail2 = h('div', { class: 'sheet-rail sheet-rail-r' });
+  const sheet = h('div', { class: 'sheet sheet-eq' }, h('div', { class: 'sheet-in' }, [rail, wrap, rail2]));
+  content.appendChild(sheet);
+  repartoLaterales(sheet, rail, rail2, [{ n: hurt, lado: 0 }, { n: estado, lado: 0 }, { n: combateVd(pj, cb.ef), lado: 1 }, { n: carga, lado: 1 }]);
 }
 
 /* the equipment a book's sheet lists as text («Maza, escudo de lágrima, armadura completa de escamas de metal, un fardo…»), as the tab's:

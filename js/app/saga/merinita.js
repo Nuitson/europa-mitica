@@ -4,7 +4,7 @@
    Viaje a Arcadia, la Metamorfosis, los sortilegios, los hechizos recurrentes, el Despertar, la Naturalización y el Guardián de la Naturaleza.
    El texto está en data/merinita.json (lo hace herramientas/merinita_cultos.py). Los hechizos nuevos están en el catálogo (herramientas/merinita_catalogo.py),
    las guías de Artes de las animae y del glamour en las guías de hechizos y las fichas de Conundrum y de Handri en el Bestiario.
-   Los alcances, objetivos y duraciones especiales de la Casa están en «Alcances Merinita» (#alcances-merinita).
+   Los alcances, objetivos y duraciones especiales de la Casa están en «Alcances y duraciones», pestaña Merinita (#alcances-duraciones--merinita).
    Texto de «Casas de Hermes: Cultos Mistéricos» (Holocubierta Ediciones; © Trident, Inc. d/b/a Atlas Games). */
 import { h } from '../base.js';
 import { page } from '../views.js';
@@ -123,7 +123,7 @@ function viewMerinita(k) {
   const area = h('div', { class: 'mg-panel', style: 'margin-top:14px' });
   page.append(h('h1', { class: 'doc-title', text: 'La Casa Merinita' }),
     h('p', { class: 'doc-blurb' }, ['El capítulo IV de «Casas de Hermes: Cultos Mistéricos», con su texto y calculadoras: la búsqueda de Arcadia, los Caminantes, los Custodios, los Maestros de las Sombras y las Vestales; los Misterios Merinitae (Arcadia, Folclóricos, Ilusiones y Naturaleza), los familiares feéricos y sus lazos, y el relato de Zhar-Ptitsa. Los alcances y duraciones especiales están en ',
-      h('a', { href: '#alcances-merinita', text: 'Alcances Merinita' }), '; Conundrum y Handri, en el ', h('a', { href: '#bestiario', text: 'Bestiario' }), '.']), area);
+      h('a', { href: '#alcances-duraciones--merinita', text: 'Alcances y duraciones' }), '; Conundrum y Handri, en el ', h('a', { href: '#bestiario', text: 'Bestiario' }), '.']), area);
   area.appendChild(h('p', { class: 'note', text: 'Cargando…' }));
   return cargar().then(D => {
     const L = D.sec;

@@ -286,6 +286,16 @@ function openCriatura(id, base, opts, re) {
     body.push(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => import('./bestiarioasist.js').then(m => m.plantillaCriatura(e => { close(); openCriatura(null, e, opts); }, escrito(), opts.ser)) }, 'Empezar desde una plantilla'),
       h('span', { class: 'fh', text: base ? (base.origen === 'reglas' ? 'Hecha paso a paso con las reglas de su reino. Repásala antes de crearla.' : 'Plantilla: «' + base.nombre + '» del Bestiario del libro. Cámbiala a tu gusto antes de crearla.') : opts.ser === 'animal' ? 'Una de las bestias del Bestiario del libro.' : opts.ser ? 'Una de las criaturas de su reino del Bestiario del libro.' : 'Una criatura o una bestia del Bestiario del libro.' })]));
   }
+  // one that is really a person of the book (Nicolai, Malachi…, added as a creature before they were characters): the master can make it a character
+  if (id && S.owner === true) {
+    const caja = h('div', { class: 'actions' });
+    body.push(caja);
+    import('./bestiarioasist.js').then(m => {
+      if (!S.pj[id] || !m.esPersona(m.deSaga(id))) return;
+      caja.append(h('button', { type: 'button', class: 'btn ghost', onclick: () => convertirEnPersonaje(id, async () => { if (auto) await auto.ya(); }, () => close()) }, 'Convertir en personaje'),
+        h('span', { class: 'fh', text: 'Esta ficha es una persona del libro: como personaje lleva su edad, Decrepitud, Informidad, Confianza, Habilidades, Virtudes y Defectos' + (numv(c.poder) > 0 ? ', su Poder y sus Poderes' : '') + ' en su sitio.' }));
+    }).catch(() => {});
+  }
   // step by step with the rules of its realm (Reinos de Poder); the result replaces what is written, and the creation stays with the creature
   // the creation page with the rules of its realm or of the Bestiary (criaturaasist.js): for this one (what it makes is saved into its
   // sheet), or for a new one, with what is written here
@@ -355,6 +365,40 @@ function openCriatura(id, base, opts, re) {
     recargar: como => { if (S.pj[id]) openCriatura(id, null, null, { como: como, antes: () => close() }); else close(); } });
 }
 
+
+/* «Convertir en personaje» of a creature that is a person of the book (bestiarioasist.js, esPersona): asks whether to make a new character
+   (the creature stays) or to replace this sheet (the same id, so the games and letters that name it keep working; it keeps its PNJ,
+   published, active, portrait and player). antes(): saves what the editor has; cierra(): closes the editor */
+function convertirEnPersonaje(id, antes, cierra) {
+  const orig = S.pj[id];
+  if (!orig) return;
+  let modo = 'nueva';
+  const opcion = (v, t, sub) => h('label', { class: 'fh', style: 'display:block;margin:.5em 0' }, [h('input', { type: 'radio', name: 'conv-modo', checked: v === modo, onchange: () => { modo = v; } }), ' ', h('b', { text: t }), h('span', { class: 'fh', style: 'display:block;margin-left:1.6em', text: sub })]);
+  const go = h('button', { type: 'button', class: 'btn' }, 'Convertir');
+  const close = openModal('Convertir en personaje', [h('p', { text: '«' + orig.nombre + '» es una persona del libro: como personaje sale con sus Habilidades, Virtudes y Defectos, edad, Confianza' + (numv((orig.criatura || {}).poder) > 0 ? ', Poder y Poderes' : '') + ' en su sitio. Elige cómo:' }),
+    opcion('nueva', 'Crear la ficha de personaje (la criatura se queda)', 'Recomendado: la criatura sigue como está y el personaje es una copia nueva.'),
+    opcion('reemplaza', 'Reemplazar esta ficha', 'Mantiene el mismo enlace (partidas, cartas), pero la ficha de criatura deja de existir y no se puede recuperar.')],
+    [go, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
+  go.addEventListener('click', async () => {
+    go.disabled = true;
+    if (antes) await antes();
+    const m = await import('./bestiarioasist.js'), cur = S.pj[id] || orig;
+    const d = m.borradorPersona(m.deSaga(id), { origen: 'Convertida de la criatura «' + cur.nombre + '» de la saga.' });
+    d.nombre = cur.nombre;
+    d.activo = cur.activo !== false;
+    if (cur.pnj) d.pnj = true;
+    d.publicado = cur.pnj ? false : cur.publicado === true;
+    if (modo === 'reemplaza') ['retrato', 'jugador', 'creado'].forEach(k => { if (cur[k] != null && cur[k] !== '') d[k] = cur[k]; });
+    if (modo === 'reemplaza' && cur.pnj) d.publicado = cur.publicado === true;
+    const pid = modo === 'reemplaza' ? id : newId(cur.nombre);
+    const ok = await dbWrite(() => S.db.doc('personajes/' + pid).set(stamp(d, modo !== 'reemplaza')), modo === 'reemplaza' ? 'Ficha convertida en personaje: ' + cur.nombre : 'Personaje creado: ' + cur.nombre);
+    if (!ok) { go.disabled = false; return; }
+    localPut('pj', pid, d);
+    close();
+    if (cierra) cierra();
+    location.hash = '#pj--' + pid + '--editar';
+  });
+}
 
 /* the creature as it is saved, and saving it: d { nombre, concepto, tam, car }, c its data (as datosDe gives it), opts for a new one
    { pnj }. Also the creation pages with the rules of each realm (criaturaasist.js). Gives the id, or null if it could not be saved.
