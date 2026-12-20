@@ -7,7 +7,7 @@
 import { selectorTextos } from './tarjetalibro.js';
 import { ARTS_F, ARTS_T, artOf, h, norm } from '../base.js';
 import { S, tkey } from './state.js';
-import { clone, entriesOf, habLevel, labTotal, labTxt, numv } from './rules.js';
+import { clone, entriesOf, focoVd, habLevel, labTotal, labTxt, numv } from './rules.js';
 import { datalist, field, inp, localPut, sel, stamp } from './core.js';
 import { cifrasDe, first, hasUsed, ownNotes, tefo, txLabel, txList, txProblems } from './library.js';
 import { hechCat } from '../info.js';
@@ -31,6 +31,7 @@ function labPanel(pjId, pj, base, origId, pre) {
   const w = { textos: [], mod: '', proyecto: '', texto: '', hechizo: BLANK(), q: '' };
   if (prev) {
     w.mod = prev.mod || '';
+    w.foco = !!prev.foco;
     if (prev.tipo === 'aprender') w.textos = (prev.textos || []).slice();
     if (prev.tipo === 'traducir') w.textos = (prev.textos || []).map(x => x.id || x);
     if (prev.tipo === 'inventar') { w.proyecto = prev.proyecto || ''; w.hechizo = Object.assign(BLANK(), prev.hechizo || {}); }
@@ -181,15 +182,20 @@ function labPanel(pjId, pj, base, origId, pre) {
       box.appendChild(h('div', { class: 'fld-row tri' }, [field('Técnica', tecS), field('Forma', forS), field('Nivel', nivI)]));
     }
     box.appendChild(modIn());
+    if (focoVd(pj)) {
+      const chk = h('input', { type: 'checkbox', class: 'foco-in', checked: w.foco ? true : null });
+      chk.addEventListener('change', () => { w.foco = chk.checked; upd(); alMod(); });
+      box.appendChild(h('label', { class: 'chk cer' }, [chk, h('span', { text: 'Foco mágico' }), h('small', { class: 'fh', text: 'Si el hechizo entra en tu foco: el Total de Laboratorio suma otra vez el Arte más bajo' })]));
+    }
     box.appendChild(sum);
     upd = () => {
       sum.innerHTML = '';
       const x = cur ? cur.hechizo : w.hechizo, nivel = numv(x.nivel);
       // the matrix: pick the Technique and Form in it while the spell is not started
-      const mx = (u) => matrizLab(pj, base, pjId, { opts: { inventar: true, mod: w.mod, rut: rx.bono, horas: rx.horas, act: ['Hechizos'] }, usado: u, marca: artOf(x.tec) && artOf(x.forma) ? new Set([clave(artOf(x.tec), artOf(x.forma))]) : new Set(),
+      const mx = (u) => matrizLab(pj, base, pjId, { opts: { inventar: true, foco: w.foco, mod: w.mod, rut: rx.bono, horas: rx.horas, act: ['Hechizos'] }, usado: u, marca: artOf(x.tec) && artOf(x.forma) ? new Set([clave(artOf(x.tec), artOf(x.forma))]) : new Set(),
         titulo: 'Matriz de laboratorio de ' + pj.nombre + (cur ? '' : ' (pulsa una casilla para elegir Técnica y Forma)'), pick: cur ? null : (t, f) => { x.tec = t; x.forma = f; draw(kind); } });
       if (!artOf(x.tec) || !artOf(x.forma) || !nivel) { sum.appendChild(h('p', { class: 'fh', text: 'Elige el hechizo, su Técnica, su Forma y su nivel.' })); sum.appendChild(mx(new Map())); return; }
-      const LT = labTotal(pj, base, x.tec, x.forma, { inventar: true, mod: w.mod, rut: rx.bono, horas: rx.horas, pjId: pjId, act: ['Hechizos'] });
+      const LT = labTotal(pj, base, x.tec, x.forma, { inventar: true, foco: w.foco, mod: w.mod, rut: rx.bono, horas: rx.horas, pjId: pjId, act: ['Hechizos'] });
       const pts = Math.max(0, LT.total - nivel), acc = (cur ? cur.acc : 0) + pts, av = [];
       if (LT.total <= nivel) av.push('El Total de Laboratorio (' + LT.total + ') tiene que superar el nivel del hechizo (' + nivel + ').');
       if (spells.has(tkey(x.n))) av.push((x.n || 'Ese hechizo') + ': ya lo conoce.');
@@ -272,9 +278,9 @@ function labPanel(pjId, pj, base, origId, pre) {
       const cur = projects().get(w.proyecto), x = cur ? cur.hechizo : w.hechizo, nivel = numv(x.nivel);
       if (!String(x.n || '').trim() || !artOf(x.tec) || !artOf(x.forma) || !nivel) return { error: 'Escribe el hechizo que inventa, su Técnica, su Forma y su nivel.' };
       const hech = spellOf(Object.assign({}, x, { n: String(x.n).trim(), tec: artOf(x.tec), forma: artOf(x.forma) }));
-      const LT = labTotal(pj, base, hech.tec, hech.forma, { inventar: true, mod: w.mod, rut: rx.bono, horas: rx.horas, pjId: pjId, act: ['Hechizos'] });
+      const LT = labTotal(pj, base, hech.tec, hech.forma, { inventar: true, foco: w.foco, mod: w.mod, rut: rx.bono, horas: rx.horas, pjId: pjId, act: ['Hechizos'] });
       const pts = Math.max(0, LT.total - nivel), acc = (cur ? cur.acc : 0) + pts, fin = acc >= nivel;
-      const lab = { tipo: kind, proyecto: w.proyecto || ('p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)), hechizo: hech, total: LT.total, puntos: pts, acumulado: acc, fin: fin, mod: numv(w.mod) || 0 };
+      const lab = { tipo: kind, proyecto: w.proyecto || ('p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)), hechizo: hech, total: LT.total, puntos: pts, acumulado: acc, fin: fin, mod: numv(w.mod) || 0, foco: !!w.foco };
       return { lab: lab, add: fin && !spells.has(tkey(hech.n)) ? [hech] : [] };
     }
     if (kind === 'descifrar') {

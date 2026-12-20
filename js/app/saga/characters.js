@@ -8,7 +8,7 @@ import { botonGaleria } from './galeria.js';
 import { autoGuardado, restaura } from './autoguardado.js';
 import { retratoDe } from './imagenes.js';
 import { allSeen, confirmButton, dbWrite, falta, field, inp, localPut, monogram, openModal, portraitSrc, pjsSorted, sagaCrumbs, sel, stamp, statusNote, sumRep, toast } from './core.js';
-import { labTotal, skey, edadTxt, abCost, abLvl, academic, artLvl, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, curSeason, entriesOf, estadoFisico, formaActiva, formaBlock, formaButtons, formasOf, HER, isRitual, magnitude, labBonos, labDe, malusOf, manaArt, manaHab, numv, pjCar, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, realmMod, refocusCer, sagaAura, saveHurt, sgn, sname, spellParts, spellTotal, vdCards, esReserva, TXT_RESERVA, domLvl, domXp } from './rules.js';
+import { labTotal, skey, edadTxt, abCost, abLvl, academic, artLvl, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, curSeason, entriesOf, estadoFisico, formaActiva, formaBlock, formaButtons, formasOf, HER, isRitual, magnitude, labBonos, labDe, malusOf, manaArt, manaHab, numv, pjCar, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, realmMod, refocusCer, sagaAura, saveHurt, sgn, sname, focoOn, focoToggle, spellParts, spellTotal, vdCards, esReserva, TXT_RESERVA, domLvl, domXp } from './rules.js';
 import { vidaDePj } from './alianzahojas.js';
 import { envDe, openRitual } from './envejecimiento.js';
 import { objetivoTxt, pjObjetivos } from './objetivos.js';
@@ -294,6 +294,8 @@ function viewPj(id, tab) {
       if (pend.length) main.appendChild(h('div', { class: 'note rit-note' }, [h('p', { text: (pend.length === 1 ? 'Un ritual está pendiente' : pend.length + ' rituales están pendientes') + ' de que lo apruebe el máster.' }),
         h('ul', { class: 'rit-list' }, pend.map(([s, i]) => h('li', null, [h('b', { text: s.n }), ritBotones(id, i, s)])))]));
       main.appendChild(ceremonyToggle(c, refocusCer));
+      const foco = focoToggle(pj, refocusCer);
+      if (foco) main.appendChild(foco);
       const imp = impioToggle(pj, refocusCer);
       if (imp) main.appendChild(imp);
       // how each level is made: Base + the magnitudes of Range, Duration, Target and complexity (info.js, spellDiseno)
@@ -306,7 +308,7 @@ function viewPj(id, tab) {
         const muertoH = estadoFisico(pj).muerto;
         const rows = hz.map((s, i) => {
           const m = ms(s);
-          const tot = spellTotal(pj, c, s, aura, cer);
+          const tot = spellTotal(pj, c, s, aura, cer, focoOn(pj));
           const slow = isRitual(s) || cer ? 'Lanzamiento: ' + ceremonyTime(s) : '';
           const dz = spellDiseno(s), mag = v => (v == null ? '' : ' (+' + v + ')');
           const nv = s.nivel != null && s.nivel !== '' ? String(s.nivel) : '';
@@ -716,7 +718,7 @@ function spellCasting(id, pj, c, hz, aura, cer, onChange) {
   const extra = i => sumandos(i).reduce((n, x) => n + x[1], 0);
   // the tooltip of a casting total: the Arts and the Characteristic always, the rest only when it adds or takes away
   const desglose = i => {
-    const p = hz[i] && spellParts(pj, c, hz[i], aura, cer);
+    const p = hz[i] && spellParts(pj, c, hz[i], aura, cer, focoOn(pj));
     if (!p || estadoFisico(pj).muerto) return '';
     const todos = p.concat(sumandos(i));
     return todos.filter((x, n) => n < 3 || x[1]).map(([l, v], n) => l + ' ' + (n < 2 ? v : sgn(v))).join('\n') + '\n= ' + todos.reduce((t, x) => t + x[1], 0);
@@ -739,7 +741,7 @@ function spellCasting(id, pj, c, hz, aura, cer, onChange) {
     const gastados = v.por.filter(y => y.n).map(y => y.n + ' de ' + y.a).join(' y ');
     let txt = '';
     if (x) {
-      const nombre = '«' + (x.n || 'Sin nombre') + '»', tot = spellTotal(pj, c, x, aura, cer), lv = Number(x.nivel);
+      const nombre = '«' + (x.n || 'Sin nombre') + '»', tot = spellTotal(pj, c, x, aura, cer, focoOn(pj)), lv = Number(x.nivel);
       if (v.bonus) parts.push('vis +' + v.bonus + ' (' + gastados + ')');
       if (evPlus(Number(ESP.hz))) parts.push('Estímulo vital +5×' + ev.gastado + ' (+' + 5 * ev.gastado + ')');
       if (tot != null && estadoFisico(pj).muerto) txt = nombre + ': lanzamiento —. Está muerto.';
@@ -838,7 +840,7 @@ function spellCasting(id, pj, c, hz, aura, cer, onChange) {
     const x = elegido();
     if (!x) { lanzado.replaceChildren(h('p', { class: 'note', text: 'Elige primero el hechizo.' })); return; }
     const xr = reqSel.value ? Object.assign({}, x, { req: (Array.isArray(x.req) ? x.req : []).concat([reqSel.value]) }) : x;
-    const tot = spellTotal(pj, c, xr, aura, cer);
+    const tot = spellTotal(pj, c, xr, aura, cer, focoOn(pj));
     if (tot == null) { lanzado.replaceChildren(h('p', { class: 'note', text: 'El hechizo no tiene Técnica y Forma.' })); return; }
     if (estadoFisico(pj).muerto) { lanzado.replaceChildren(h('p', { class: 'note', text: 'Está muerto: no puede lanzar.' })); return; }
     lanzado.replaceChildren(tiraLanzamiento({ pj: pj, id: id, c: c, x: x, punt: tot + extra(Number(ESP.hz)) + (talSel && talSel.value !== '' ? numv(sint[Number(talSel.value)] && sint[Number(talSel.value)].b) : 0), ritual: isRitual(x), calma: calma.checked, vis: cuenta().n, regioExtrana: regioX.checked, visInfernal: visInf.checked }));
@@ -918,7 +920,8 @@ function sheetArts(pj, c, id) {
   const oscIn = h('input', { type: 'checkbox', id: 'lab-oscuro', checked: ESP.oscuro ? true : null });
   oscIn.addEventListener('change', () => { ESP.oscuro = oscIn.checked; draw(); });
   const oscBox = mfx.ctonica ? h('label', { class: 'chk cer', for: 'lab-oscuro' }, [oscIn, h('span', { text: 'Efecto oscuro' }), h('small', { class: 'fh', text: 'Magia ctónica (' + habLvN('Magia ctónica') + ') en lugar de ' + teo0 + ' (' + habLvN(teo0) + ')' })]) : null;
-  if (impBox || oscBox) sec.appendChild(h('div', { class: 'sh-esp fx' }, [impBox, oscBox]));
+  const focoBox = focoToggle(pj, () => draw());
+  if (focoBox || impBox || oscBox) sec.appendChild(h('div', { class: 'sh-esp fx' }, [focoBox, impBox, oscBox]));
   tirIn.addEventListener('input', () => { ESP.tirada = tirIn.value; draw(); });
   cerIn.addEventListener('change', () => { ESP.cer = cerIn.checked; draw(); });
   const head = a => {
@@ -966,8 +969,9 @@ function sheetArts(pj, c, id) {
     const mt = mtOf(), teo = teoOf();
     const imp = impBox && impioOn();
     const low = (t, f) => imp ? Math.min(lv(t), lv(f)) : 0;
+    const foco = focoBox && focoOn(pj), lowF = (t, f) => foco ? Math.min(lv(t), lv(f)) : 0;
     const extra = lab ? int + mt + labAura : aura + cer + mal + efC.lanz;
-    const parts = (t, f) => [t + ' ' + lv(t), f + ' ' + lv(f)].concat(imp ? ['acto impío ' + low(t, f)] : []).concat(lab ? ['Inteligencia ' + sgn(int), teo + ' ' + mt, 'aura ' + sgn(labAura)].concat(labBonos(labDe(id), t, f).map(([l, v]) => l + ' ' + sgn(v)))
+    const parts = (t, f) => [t + ' ' + lv(t), f + ' ' + lv(f)].concat(imp ? ['acto impío ' + low(t, f)] : []).concat(foco ? ['foco mágico ' + lowF(t, f)] : []).concat(lab ? ['Inteligencia ' + sgn(int), teo + ' ' + mt, 'aura ' + sgn(labAura)].concat(labBonos(labDe(id), t, f).map(([l, v]) => l + ' ' + sgn(v)))
       : [castCar(t) + ' ' + sgn(carT(t)), 'aura ' + sgn(aura)].concat(cer ? ['ceremonial ' + sgn(cer)] : [], mal ? ['malus ' + sgn(mal)] : [], efC.lanz ? ['virtudes ' + sgn(efC.lanz)] : [], esp && ESP.fat ? ['tirada ' + roll] : [])).join(' + ');
     const labB = (t, f) => lab ? labBonos(labDe(id), t, f).reduce((s, x) => s + x[1], 0) : 0;
     // voice, gestures and vis: on casting totals only, after dividing a spontaneous one. The vis counts only where its Art
@@ -976,7 +980,7 @@ function sheetArts(pj, c, id) {
     const conVis = (t, f) => peones > 0 && (t === ESP.visArt || f === ESP.visArt);
     const post = (t, f) => lab ? 0 : ESP.voz + ESP.gestos + (conVis(t, f) ? 2 * peones : 0);
     const postTxt = (t, f) => lab ? '' : vozGestosTxt().concat(conVis(t, f) ? ['vis +' + 2 * peones] : []).join(' + ');
-    const val = (t, f) => { const sc = lv(t) + lv(f) + low(t, f) + extra + labB(t, f) + (lab ? 0 : carT(t)); return (esp ? (ESP.fat ? (sc + roll) / 2 : sc / 5) : sc) + post(t, f); };
+    const val = (t, f) => { const sc = lv(t) + lv(f) + low(t, f) + lowF(t, f) + extra + labB(t, f) + (lab ? 0 : carT(t)); return (esp ? (ESP.fat ? (sc + roll) / 2 : sc / 5) : sc) + post(t, f); };
     cellVal = val;
     gBox.hidden = lab;
     const vals = ARTS_F.map(f => ARTS_T.map(t => val(t, f)));
@@ -1007,6 +1011,7 @@ function sheetArts(pj, c, id) {
         : 'Espontáneo sin fatiga: (Técnica + Forma + ' + carNote() + ' + aura (' + auraTxt + ')' + (cer ? ' + Artes Liberales y Filosofía (' + sgn(cer) + ')' : '') + malTxt + ') ÷ 5, sin tirada.')
         + ' Sin redondear: el hechizo sale si el resultado llega a su nivel. Incluye las Mañas; sin otras virtudes.'
       : 'Lanzamiento: Técnica + Forma + ' + carNote() + ' + aura (' + auraTxt + ')' + malTxt + '. Incluye las Mañas; sin dado ni otras virtudes.';
+    if (foco) note.textContent += ' Foco mágico: cada casilla suma otra vez el Arte más bajo de los dos (vale solo para lo que entre en el foco).';
     if (imp) note.textContent += ' Acto impío (Magia Ctónica): cada casilla suma otra vez el Arte más bajo de los dos.';
     castBox.hidden = lab;
     if (!lab && vozGestosTxt().length) note.textContent += ' Sumado' + (esp ? ' después de dividir' : '') + ': ' + vozGestosTxt().join(' + ') + '.';

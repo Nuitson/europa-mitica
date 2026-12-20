@@ -91,6 +91,23 @@ function impioBonus(pj, c, t, f) {
   if (!impioOn() || !magiaFx(pj).ctonica || !t || !f) return 0;
   return Math.min(artLvl(c.arts[t]) + manaArt(c, t), artLvl(c.arts[f]) + manaArt(c, f));
 }
+/* Magical Focus (ArM5, Magical Focus): inside its field, the lowest of the two Arts is added once more, to casting and Lab Totals.
+   Which spells fall inside is the table's call, so it is a switch of each character, kept in this browser */
+const focoVd = pj => [].concat((pj && pj.virtudes) || []).find(x => x && typeof x === 'object' && [x.n, x.en].some(n => /(^|-)(foco|focus)-magico|magical-focus/.test(tkey(n || ''))));
+const focoKey = pj => KEYP + 'foco:' + tkey(pj.nombre || '');
+const focoOn = pj => !!focoVd(pj) && load(focoKey(pj)) === '1';
+function focoBonus(pj, c, t, f) {
+  const a = artOf(t), b = artOf(f);
+  return a && b ? Math.min(artLvl(c.arts[a]) + manaArt(c, a), artLvl(c.arts[b]) + manaArt(c, b)) : 0;
+}
+function focoToggle(pj, onChange) {
+  const v = focoVd(pj);
+  if (!v) return null;
+  const box = h('input', { type: 'checkbox', class: 'foco-in', checked: focoOn(pj) ? true : null });
+  box.addEventListener('change', () => { store(focoKey(pj), box.checked ? '1' : null); onChange(); });
+  return h('label', { class: 'chk cer' }, [box, h('span', { text: 'Foco mágico' }),
+    h('small', { class: 'fh', text: 'Si entra en tu foco' + (v.obj || v.nota ? ' (' + (v.obj || String(v.nota).split(' · ')[0]) + ')' : '') + ': suma otra vez el Arte más bajo (la Técnica o la Forma)' })]);
+}
 function impioToggle(pj, onChange) {
   if (!magiaFx(pj).ctonica) return null;
   const box = h('input', { type: 'checkbox', class: 'impio-in', checked: impioOn() ? true : null });
@@ -218,7 +235,7 @@ function formaBlock(pj, c, f) {
 /* a formulaic spell's casting total: Technique + Form (with Puissant Arts) + Stamina (of the shape the character is in) + aura modifier + mastery;
    with the homebrew rule «lanzamiento-atributos», the Technique's own Characteristic instead of Stamina */
 /* the casting total part by part, [label, value]: the two Arts first. spellTotal is their sum, so what a tooltip lists always matches the figure */
-function spellParts(pj, c, s, aura, cer) {
+function spellParts(pj, c, s, aura, cer, foco) {
   const t = artOf(s.tec), f = artOf(s.forma);
   if (!t || !f) return null;
   const ac = isRitual(s) || (cer && canCeremony(c)) ? academic(c).sum : 0;
@@ -228,10 +245,10 @@ function spellParts(pj, c, s, aura, cer) {
   const art = (n, v, orig) => [n + (n === orig ? '' : ' (requisito)') + (manaArt(c, n) ? ' (con su Maña)' : ''), v];
   const car = castCar(t);
   return [art(tn, tv, t), art(fn, fv, f), [car, numv(pjCar(pj, formaActiva(pj))[car])], ['Aura', aura], ['Maestría', domLvl(c, s)],
-    [(isRitual(s) ? 'Ritual' : 'Ceremonial') + ': Artes Liberales + Filosofía', ac], ['Heridas y fatiga', malusOf(pj)], ['Acto impío', impioBonus(pj, c, t, f)]];
+    [(isRitual(s) ? 'Ritual' : 'Ceremonial') + ': Artes Liberales + Filosofía', ac], ['Heridas y fatiga', malusOf(pj)], ['Acto impío', impioBonus(pj, c, t, f)], ['Foco mágico', foco ? Math.min(tv, fv) : 0]];
 }
-function spellTotal(pj, c, s, aura, cer) {
-  const p = spellParts(pj, c, s, aura, cer);
+function spellTotal(pj, c, s, aura, cer, foco) {
+  const p = spellParts(pj, c, s, aura, cer, foco);
   return p ? p.reduce((n, x) => n + x[1], 0) : null;
 }
 /* Ceremonial casting and Ritual spells (ArM5, Hermetic Magic): + Artes Liberales + Filosofía, fifteen minutes per magnitude.
@@ -376,6 +393,7 @@ function labTotal(pj, c, tec, forma, o) {
   if (o.ajeno && hasVd(pj, LAB_VD.aplicado)) add('Estudiante Aplicado', 6);
   if (o.ajeno && hasVd(pj, LAB_VD.malEst)) add('Mal estudiante', -6);
   if (o.inventar && hasVd(pj, LAB_VD.bloqueo)) add('Bloqueo Creativo', -3);
+  if (o.foco) add('Foco mágico', focoBonus(pj, c, tec, forma));
   add('otros bonos', numv(o.mod));
   add('rutina', numv(o.rut));   // rutinas poco frecuentes (saga/rutinas.js)
   const suma = parts.reduce((s, x) => s + x[1], 0), horas = Math.max(0, Math.min(9, Math.round(numv(o.horas))));
@@ -469,4 +487,4 @@ function calendarioAlianza() {
   return L;
 }
 const TXT_CALENDARIO = 'Sitúa en un calendario todos los eventos que se producen al año. Por ejemplo, podrías anotar las tiradas de Envejecimiento durante el solsticio de invierno, el lanzamiento anual del ritual Aegis de la Alianza, las reuniones del concilio y la recolección de las diferentes fuentes de vis de la alianza.';
-export { DOM_ROW, domName, domXp, domLvl, VIS_NIVELES, VIS_NIVEL_TXT, VIS_PROD, VIS_PRODS, visAnual, visDeEstacion, visDeTabla, visEst, visEstTxt, visNivel, visNivelTxt, reservaVis, calendarioAlianza, TXT_CALENDARIO, ID_TIEMPO, tiempoAlianza, tiempoTxt, fatTrack, habCanon, habLevel, labBonos, labDe, labTotal, labTxt, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, edadTxt, abCost, abLvl, academic, afXp, artCost, artLvl, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, clone, currentRaw, curSeason, entriesOf, estadoFisico, estadoTxt, formaActiva, formaBlock, formaButtons, formasOf, guessCat, HER, isRitual, magnitude, malusOf, manaArt, manaHab, newId, numv, pjCar, REALM_POW, realmMod, refocusCer, sagaAura, saveHurt, sgn, skey, sname, snext, spellParts, spellTotal, sprev, traitLevel, vdCards, vdTreeCards, TXT_RESERVA, esReserva };
+export { focoBonus, focoOn, focoToggle, focoVd, DOM_ROW, domName, domXp, domLvl, VIS_NIVELES, VIS_NIVEL_TXT, VIS_PROD, VIS_PRODS, visAnual, visDeEstacion, visDeTabla, visEst, visEstTxt, visNivel, visNivelTxt, reservaVis, calendarioAlianza, TXT_CALENDARIO, ID_TIEMPO, tiempoAlianza, tiempoTxt, fatTrack, habCanon, habLevel, labBonos, labDe, labTotal, labTxt, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, edadTxt, abCost, abLvl, academic, afXp, artCost, artLvl, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, clone, currentRaw, curSeason, entriesOf, estadoFisico, estadoTxt, formaActiva, formaBlock, formaButtons, formasOf, guessCat, HER, isRitual, magnitude, malusOf, manaArt, manaHab, newId, numv, pjCar, REALM_POW, realmMod, refocusCer, sagaAura, saveHurt, sgn, skey, sname, snext, spellParts, spellTotal, sprev, traitLevel, vdCards, vdTreeCards, TXT_RESERVA, esReserva };
