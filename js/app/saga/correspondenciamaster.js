@@ -6,8 +6,8 @@
 import { h } from '../base.js';
 import { S } from './state.js';
 import { canWrite, sname } from './rules.js';
-import { falta, field, inp, monogram, openModal } from './core.js';
-import { buzonGrupos, marcaRespondida, responde } from './correspondencia.js';
+import { datalist, falta, field, inp, monogram, openModal, sel, toast } from './core.js';
+import { buzonGrupos, envia, marcaRespondida, pnjsConocidos, responde } from './correspondencia.js';
 
 const plural = (n, una, varias) => n + ' ' + (n === 1 ? una : varias);
 let SEL = null;   // the icon (a group's key) whose mailbox is open; null, all of them
@@ -31,10 +31,39 @@ function openResponder(g, x) {
   });
 }
 
+/* the window to write a letter on his own: from a PNJ (or any name) to one of the characters; it arrives in the sheet as a new letter */
+function openNueva(de) {
+  const pjs = Object.keys(S.pj).filter(k => { const p = S.pj[k]; return p && !p.pnj && p.tipo !== 'Criatura' && p.nombre && !p.enterrado; }).sort((a, b) => S.pj[a].nombre.localeCompare(S.pj[b].nombre, 'es'));
+  if (!pjs.length) { toast('Todavía no hay personajes a quienes escribir.'); return; }
+  const d = { a: pjs[0], de: de || '', asunto: '', texto: '' };
+  const pnjs = pnjsConocidos();
+  datalist('dl-remitentes', pnjs.map(p => p.nombre));
+  const aS = sel(pjs.map(k => [k, S.pj[k].nombre]), d.a, v => { d.a = v; });
+  const deI = inp(d.de, v => { d.de = v; }, { list: 'dl-remitentes', placeholder: 'Un PNJ conocido, o cualquier nombre', maxlength: '120', autocomplete: 'off' });
+  const asI = inp('', v => { d.asunto = v; }, { maxlength: '200', placeholder: 'De qué trata' });
+  const txI = h('textarea', { class: 'corr-pluma', rows: 9, maxlength: '4000', placeholder: 'El texto de la carta', oninput: ev => { d.texto = ev.target.value; } });
+  const envia_ = h('button', { type: 'button', class: 'btn' }, 'Enviar la carta');
+  const close = openModal('Nueva carta', [
+    h('p', { class: 'note', text: 'Le llegará a su ficha como carta nueva, con el aviso del sobre.' }),
+    h('div', { class: 'fld-row' }, [field('Para', aS), field('De', deI, null, 'w2')]), field('Asunto', asI), field('Texto', txI)],
+  [envia_, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
+  envia_.addEventListener('click', async () => {
+    if (!String(d.de || '').trim()) { falta(deI, 'Indica quién escribe.'); return; }
+    if (!String(d.texto || '').trim() && !String(d.asunto || '').trim()) { falta(txI, 'Escribe la carta.'); return; }
+    envia_.disabled = true;
+    const ok = await envia(d.a, d.de, d);
+    envia_.disabled = false;
+    if (ok) { close(); SEL_REDIBUJA && SEL_REDIBUJA(); }
+  });
+}
+let SEL_REDIBUJA = null;
+
 function masterCorrespondencia() {
   const box = h('div', { class: 'm-corr' });
   const G = buzonGrupos(), puede = canWrite();
-  box.appendChild(h('p', { class: 'doc-blurb', text: 'Las cartas que los personajes escriben a los PNJ. Arriba, un icono por cada PNJ al que le han escrito, con las cartas sin responder en su esquina; pulsa uno para ver su buzón y responder.' }));
+  box.appendChild(h('p', { class: 'doc-blurb', text: 'Las cartas que los personajes escriben a los PNJ. Arriba, un icono por cada PNJ al que le han escrito, con las cartas sin responder en su esquina; pulsa uno para ver su buzón y responder. Con «Nueva carta» escribes tú a un personaje, sin que haya escrito antes.' }));
+  SEL_REDIBUJA = () => box.replaceWith(masterCorrespondencia());
+  if (puede) box.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn', onclick: () => openNueva(SEL && G.find(g => g.key === SEL) ? G.find(g => g.key === SEL).nombre : '') }, 'Nueva carta')));
   if (!G.length) {
     box.appendChild(h('div', { class: 'empty' }, [h('p', { text: 'Todavía no hay cartas para los PNJ. Cuando un jugador escriba a uno (desde el sobre de su ficha), aparecerá aquí.' })]));
     return box;

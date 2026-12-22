@@ -849,6 +849,8 @@ function openXpEditor(pjId, anio, est, pre) {
     if (mj.error) { toast(mj.error); return; }
     if (mj.mej) out.mej = mj.mej;
     if (!out.reparto.length && !out.actividad && !out.lab && !Object.keys(ac.out).length) { toast('Añade al menos un arte o habilidad con sus PX, o describe la actividad.'); return; }
+    // every activity shares out its px (the +1 of the correspondence does not count; only writing or copying a book gives none to the character)
+    if (!/^(Escribir|Copiar) un libro$/.test(out.tipo) && !out.reparto.some(r => !r.corr && numv(r.px) > 0)) { toast('Reparte los PX de la actividad: añade al menos un arte o habilidad con sus PX.'); return; }
     // the spells this season's work gives reach the sheet when the season has passed: until then they wait in the entry («dif»), and «Pasar a…» puts them on
     const nuevos = (lw.add || []).concat(ac.add || []), futura = skey(out.anio, out.est) >= skey(...curSeason());
     if (futura && nuevos.length) out.dif = nuevos;

@@ -88,6 +88,14 @@ async function responde(from, orig, quien, datos) {
   const cartas = ((S.pj[from] || {}).cartas || []).map(c => c.id === orig.id ? Object.assign({}, c, { respondida: carta.id }) : c).concat(carta);
   return guardaCartas(from, cartas, 'Respuesta enviada a ' + ((S.pj[from] || {}).nombre || 'el personaje'));
 }
+/* a letter the master writes on his own (nobody wrote first): from a PNJ or any name to the character `a`; it arrives as a new one */
+async function envia(a, de, datos, pnjId) {
+  const [ca, ce] = curSeason();
+  const carta = { id: nuevoId(), anio: ca, est: ce, dir: 'recibida', con: String(de || '').trim(), asunto: String(datos.asunto || '').trim(), texto: String(datos.texto || '').trim(), creada: Date.now(), nueva: true };
+  const pnj = pnjId || pnjPorNombre(carta.con);
+  if (pnj) carta.pnj = pnj;
+  return guardaCartas(a, ((S.pj[a] || {}).cartas || []).concat(carta), 'Carta enviada a ' + ((S.pj[a] || {}).nombre || 'el personaje'));
+}
 // «answered» without writing back (or the other way: the letter is waiting again)
 const marcaRespondida = (from, c, hecha) => guardaCartas(from, ((S.pj[from] || {}).cartas || []).map(x => x.id === c.id ? Object.assign({}, x, { respondida: hecha ? 'x' : '' }) : x), null);
 
@@ -255,4 +263,4 @@ function openCorrespondencia(id, opts) {
   if (caja) caja.classList.add('corr-ancha');
 }
 
-export { avisaCartas, botonSobre, buzonGrupos, cartasDe, cartasEn, marcaRespondida, openCorrespondencia, responde, sinLeer, sinLeerYo };
+export { avisaCartas, botonSobre, buzonGrupos, cartasDe, cartasEn, envia, pnjsConocidos, marcaRespondida, openCorrespondencia, responde, sinLeer, sinLeerYo };
