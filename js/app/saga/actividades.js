@@ -48,7 +48,7 @@ function temasDe(c) {
   const L = ARTS.filter(a => traitLevel(c, a).lv >= 5).concat((c.hab || []).filter(x => x.cat !== 'Reputaciones' && traitLevel(c, x.n).lv >= 2).map(x => x.n));
   return L.sort((x, y) => traitLevel(c, y).lv - traitLevel(c, x).lv);
 }
-const baseDe = (id, sin) => calc(S.pj[id], entriesOf(id), sin);
+const baseDe = (id, sin) => calc(S.pj[id], entriesOf(id), sin, true);   // (the editor plans: it counts the seasons still to come)
 
 /* a class of an Ability or an Art: the teacher's figures for n students */
 function clase(tId, a, e, tema, n) {

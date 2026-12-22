@@ -311,7 +311,10 @@ const afXp = (b, on) => on ? Math.ceil(b * 1.5) : b;
    puts its px there (not in the Abilities); the level the spell had on the sheet counts as the px it is worth. */
 const DOM_ROW = /^\s*maestr[ií]a\s*(?:de\b|:)\s*(.+?)\s*$/i;
 const domName = r => { const m = DOM_ROW.exec(String(r || '')); return m ? m[1] : ''; };
-function calc(pj, entries, skip) {
+/* A season's experience counts on the sheet only once the season has passed (the master moves the saga on): what is written for the
+   current season or a later one is planned, not earned. todo = true counts everything (the season editor plans on top of the later ones). */
+const pasadaSt = e => skey(Number(e.anio), Number(e.est)) < skey(...curSeason());
+function calc(pj, entries, skip, todo) {
   const fx = vdEffects(pj);
   const dom = {};
   (pj.hechizos || []).forEach(x => { if (x && x.n) dom[tkey(x.n)] = abCost(Math.max(0, Math.round(numv(x.maestria)))); });
@@ -326,6 +329,7 @@ function calc(pj, entries, skip) {
   let inf = numv(pj.informidad), total = 0;
   entries.forEach(e => {
     if (skip && e._id === skip) return;
+    if (!todo && !pasadaSt(e)) return;
     (e.reparto || []).forEach(r => {
       const px = numv(r.px);
       if (!r.r || !px) return;
@@ -488,4 +492,4 @@ function calendarioAlianza() {
   return L;
 }
 const TXT_CALENDARIO = 'Sitúa en un calendario todos los eventos que se producen al año. Por ejemplo, podrías anotar las tiradas de Envejecimiento durante el solsticio de invierno, el lanzamiento anual del ritual Aegis de la Alianza, las reuniones del concilio y la recolección de las diferentes fuentes de vis de la alianza.';
-export { focoBonus, focoOn, focoToggle, focoVd, DOM_ROW, domName, domXp, domLvl, VIS_NIVELES, VIS_NIVEL_TXT, VIS_PROD, VIS_PRODS, visAnual, visDeEstacion, visDeTabla, visEst, visEstTxt, visNivel, visNivelTxt, reservaVis, calendarioAlianza, TXT_CALENDARIO, ID_TIEMPO, tiempoAlianza, tiempoTxt, fatTrack, habCanon, habLevel, labBonos, labDe, labTotal, labTxt, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, edadTxt, abCost, abLvl, academic, afXp, artCost, artLvl, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, clone, currentRaw, curSeason, entriesOf, estadoFisico, estadoTxt, formaActiva, formaBlock, formaButtons, formasOf, setForma, guessCat, HER, isRitual, magnitude, malusOf, manaArt, manaHab, newId, numv, pjCar, REALM_POW, realmMod, refocusCer, sagaAura, saveHurt, sgn, skey, sname, snext, spellParts, spellTotal, sprev, traitLevel, vdCards, vdTreeCards, TXT_RESERVA, esReserva };
+export { focoBonus, focoOn, focoToggle, focoVd, DOM_ROW, domName, domXp, domLvl, VIS_NIVELES, VIS_NIVEL_TXT, VIS_PROD, VIS_PRODS, visAnual, visDeEstacion, visDeTabla, visEst, visEstTxt, visNivel, visNivelTxt, reservaVis, calendarioAlianza, TXT_CALENDARIO, ID_TIEMPO, tiempoAlianza, tiempoTxt, fatTrack, habCanon, habLevel, labBonos, labDe, labTotal, labTxt, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, edadTxt, abCost, abLvl, academic, afXp, artCost, artLvl, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, pasadaSt, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, clone, currentRaw, curSeason, entriesOf, estadoFisico, estadoTxt, formaActiva, formaBlock, formaButtons, formasOf, setForma, guessCat, HER, isRitual, magnitude, malusOf, manaArt, manaHab, newId, numv, pjCar, REALM_POW, realmMod, refocusCer, sagaAura, saveHurt, sgn, skey, sname, snext, spellParts, spellTotal, sprev, traitLevel, vdCards, vdTreeCards, TXT_RESERVA, esReserva };

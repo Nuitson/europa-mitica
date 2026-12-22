@@ -6,9 +6,9 @@
      en la contabilidad sencilla es un solo movimiento, y en la detallada uno por ingreso y por gasto, con su categoría.
    Cada movimiento propuesto lleva una marca (auto) para no repetirlo si se vuelve a pasar por esa estación. */
 import { ARTS, h } from '../base.js';
-import { S, SEASONS } from './state.js';
+import { S, SEASONS, tkey } from './state.js';
 import { dbWrite, localPut, openModal, pjLink, pjsSorted, stamp, toast } from './core.js';
-import { canWrite, snext, sname, visDeEstacion } from './rules.js';
+import { canWrite, clone, snext, sname, visDeEstacion } from './rules.js';
 import { finDeAlianza } from './alianza.js';
 import { propuestaPago } from './gobierno.js';
 import { contabilidad, writeEstado } from './seasons.js';
@@ -73,12 +73,27 @@ function pendientesDe(a, e, conPaquete) {
   return out;
 }
 
+/* the spells the season that ends gave (the entries' «dif», kept apart until the season passed): they go onto the sheets now */
+function hechizosPendientes(a, e) {
+  return Object.keys(S.av || {}).filter(k => { const x = S.av[k]; return x && Number(x.anio) === a && Number(x.est) === e && Array.isArray(x.dif) && x.dif.length && S.pj[x.pj]; }).map(k => {
+    const x = S.av[k], pj = S.pj[x.pj];
+    return { tag: 'Hechizos', txt: pj.nombre + ' aprende ' + x.dif.map(s => s.n).join(', '), run: async () => {
+      const doc = clone(pj), av = clone(x), saben = new Set((doc.hechizos || []).map(s => tkey(s.n)));
+      doc.hechizos = (doc.hechizos || []).concat(x.dif.filter(s => !saben.has(tkey(s.n))).map(s => Object.assign({}, s, { est: k })));
+      delete av.dif;
+      const d1 = stamp(doc), d2 = stamp(av);
+      if (!(await dbWrite(() => { const b = S.db.batch(); b.set('personajes/' + x.pj, d1); b.set('avance/' + k, d2); return b.commit(); }, null))) return false;
+      localPut('pj', x.pj, d1); localPut('av', k, d2); return true;
+    } };
+  });
+}
+
 /* the window of «Pasar a …»: the pending and the proposed movements, with a tick each */
 async function openPasar(a, e) {
   const paq = await propuestasPaq(a, e);
   if (!paq) return;
   // the grogs that follow a package get it now (it is their activity), before the Informidad goes into the same entry
-  const [na, ne] = snext(a, e), prop = propuestas(na, ne), pend = pendientesDe(a, e, new Set(paq.map(x => x.pj))), pnj = paq.concat(S.owner === true ? propuestasPnj(a, e) : [], propuestasInf(a, e));
+  const [na, ne] = snext(a, e), prop = propuestas(na, ne), pend = pendientesDe(a, e, new Set(paq.map(x => x.pj))), pnj = paq.concat(S.owner === true ? propuestasPnj(a, e) : [], propuestasInf(a, e), hechizosPendientes(a, e));
   // the Arcane Connections fixed this season go into the armoury when it ends (actividades.js)
   conexionesPendientes(a, e).forEach(c => pnj.push({ tag: 'Armería', txt: c.txt, run: async () => { const doc = stamp(c.doc, true); if (!(await dbWrite(() => S.db.doc('armeria/' + c.id).set(doc), null))) return false; localPut('arm', c.id, doc); return true; } }));
   const body = [];

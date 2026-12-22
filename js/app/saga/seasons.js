@@ -372,7 +372,7 @@ function openXpEditor(pjId, anio, est, pre) {
   syncCorr();
   // an adventure is no longer a type of activity: it goes below the type, as where the season's experience comes from
   if (d.tipo === 'Aventura' && existing && existing.premio) d.tipo = '';
-  const base = calc(pj, entriesOf(pjId), origId);
+  const base = calc(pj, entriesOf(pjId), origId, true);   // (the editor plans: it counts the seasons still to come)
   // the season's lab work: learning from texts, inventing, deciphering, translating (labwork.js)
   const lab = labPanel(pjId, pj, base, existing ? origId : null, existing ? null : pre);
   const affOn = name => { const a = artOf(name); return a ? base.fx.af.art.has(a) : base.fx.af.hab.has(tkey(name)); };
@@ -829,6 +829,9 @@ function openXpEditor(pjId, anio, est, pre) {
     if (mj.error) { toast(mj.error); return; }
     if (mj.mej) out.mej = mj.mej;
     if (!out.reparto.length && !out.actividad && !out.lab && !Object.keys(ac.out).length) { toast('Añade al menos un arte o habilidad con sus PX, o describe la actividad.'); return; }
+    // the spells this season's work gives reach the sheet when the season has passed: until then they wait in the entry («dif»), and «Pasar a…» puts them on
+    const nuevos = (lw.add || []).concat(ac.add || []), futura = skey(out.anio, out.est) >= skey(...curSeason());
+    if (futura && nuevos.length) out.dif = nuevos;
     save.disabled = true;
     // moved to another season: the new entry and the removal of the old one go in one request, never half of it
     let local = [], visDoc = null, visRef = null, visBorra = null, visDoc2 = null, visRef2 = null, visBorra2 = null, extra = [];
@@ -853,7 +856,7 @@ function openXpEditor(pjId, anio, est, pre) {
       }
       if (existing && id !== origId) b.delete('avance/' + origId);
       // and what its lab work changes: spells on the sheet, texts in the library (undoing what the entry did before)
-      local = labOps(b, pjId, existing ? origId : null, { id: id, lab: out.lab || null, add: (lw.add || []).concat(ac.add || []), tx: lw.tx || [] });
+      local = labOps(b, pjId, existing ? origId : null, { id: id, lab: out.lab || null, add: futura ? [] : nuevos, tx: lw.tx || [] });
       local = local.concat(mejOps(b, pj, base, existing, out));
       // the finished book, the Arcane Connection and its vis; and the other students of a class, with one more, one less or another subject
       extra = extrasOps(b, pj, existing ? origId : null, existing || null, id, out);
