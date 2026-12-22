@@ -1,7 +1,7 @@
 {
  "v": 1,
  "nota": "English dictionary of the page. Keys are the Spanish texts exactly as the page paints them (spaces collapsed); re are patterns with $1, $2. It grows page by page: EM_I18N.faltan() lists what is missing in the page that is open.",
- "mas": ["en-inicio.json"],
+ "mas": ["en-inicio.json", "en-saga.json", "en-ficha.json", "en-ficha2.json"],
  "exact": {
   "Europa Mítica": "Mythic Europe",
   "Índice": "Index",

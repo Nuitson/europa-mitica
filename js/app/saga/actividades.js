@@ -308,6 +308,9 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
     else lin.push('Continúa «' + cur.n + '»: nivel ' + nivel + ', calidad ' + calidad + ' (no cambian a mitad).');
     lin.push('Cada estación suma Comunicación ' + com + ' + ' + idioma + ' ' + len + ' = ' + s.pts + (meses ? ', y con ' + meses + (meses === 1 ? ' mes perdido' : ' meses perdidos') + ', ' + pts : '') + ' puntos; hacen falta ' + total + (arte ? ' (el nivel)' : ' (5 × el nivel)') + '. Lleva ' + acc + '.');
     if (!nivel) av.push('El nivel tiene que ser 1 o más.');
+    if (!cur && w.nivel !== '' && w.nivel != null && numv(w.nivel) > s.max) av.push('El nivel de la summa no puede pasar de la mitad de ' + tema + ' (' + lv + '): como máximo ' + s.max + '.');
+    if (s.pts <= 0) av.push('Con Comunicación ' + com + ' + ' + idioma + ' ' + len + ' no suma puntos por estación: no podría terminar la summa.');
+    else if (!cur && nivel > 0 && s.estaciones > 1) lin.push('A ese ritmo la termina en ' + s.estaciones + ' estaciones.');
     return { tema, idioma, nivel, calidad, puntos: pts, acumulado: acc, total, fin: nivel > 0 && acc >= total, av, lin, cur };
   }
   function drawEscribir() {

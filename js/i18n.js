@@ -17,7 +17,7 @@ var M = modo(), API = { modo: M, modos: MODOS, pon: pon, faltan: function () { r
 window.EM_I18N = API;
 if (M === 'hibrido') return;
 
-var EX = Object.create(null), SAL = Object.create(null), RE = [], FALTA = Object.create(null), HECHO = new WeakMap(), LISTO = false;
+var EX = Object.create(null), EXL = Object.create(null), RQ = null, QUITA = [], SAL = Object.create(null), RE = [], FALTA = Object.create(null), HECHO = new WeakMap(), LISTO = false;
 var ATTR = ['placeholder', 'title', 'aria-label', 'alt'], SKIP = /^(SCRIPT|STYLE|TEXTAREA|CODE|PRE|NOSCRIPT)$/;
 document.documentElement.lang = M;
 
@@ -25,7 +25,15 @@ function tr(s) {
   var m = /^(\s*)([\s\S]*?)(\s*)$/.exec(s), k = m[2].replace(/\s+/g, ' ');
   if (!k || !/[A-Za-zÁÉÍÓÚÑáéíóúñ]{2}/.test(k)) return null;
   var v = EX[k];
-  if (v == null) for (var i = 0; i < RE.length; i++) if (RE[i][0].test(k)) { v = k.replace(RE[i][0], RE[i][1]); break; }
+  if (v == null) v = EXL[k.toLowerCase()];
+  if (v == null && RQ) { RQ.lastIndex = 0; if (RQ.test(k)) { RQ.lastIndex = 0; v = k.replace(RQ, ""); } }
+  if (v == null) for (var i = 0; i < RE.length; i++) {
+    var m2 = RE[i][0].exec(k);
+    if (!m2) continue;
+    // the groups that are texts of the dictionary are translated too; «(s)» is the plural: dropped after a 1
+    v = RE[i][1].replace(/\$(\d)/g, function (_, d) { var g = m2[+d]; return g == null ? "" : EX[g] != null ? EX[g] : g; }).replace(/\b1 (\w+)\(s\)/g, "1 $1").replace(/\(s\)/g, "s");
+    break;
+  }
   if (v == null) { if (!SAL[k]) FALTA[k] = 1; return null; }
   SAL[v] = 1;
   return m[1] + v + m[3];
@@ -73,7 +81,17 @@ API.plantilla = function () { var o = {}; API.faltan().forEach(function (k) { o[
 // the dictionary (data/i18n/<modo>.json, and the parts it lists in «mas»): the page works with what it has until it arrives, and is
 // translated once it does
 function junta(d) {
-  Object.keys(d.exact || {}).forEach(function (k) { if (d.exact[k]) EX[k.replace(/\s+/g, ' ')] = d.exact[k]; });
+  Object.keys(d.exact || {}).forEach(function (k) {
+    if (!d.exact[k]) return;
+    var kk = k.replace(/\s+/g, ' ');
+    EX[kk] = d.exact[k];
+    if (d.ci) EXL[kk.toLowerCase()] = d.exact[k];   // «ci»: the part is also looked up ignoring capitals
+  });
+  // «quita»: English names that follow a Spanish one in brackets, «Nombre (English Name)»: in this mode the brackets are dropped
+  if (d.quita && d.quita.length) {
+    QUITA = QUITA.concat(d.quita);
+    RQ = new RegExp('\\s*\\((?:' + QUITA.map(function (s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')\\)', 'gi');
+  }
   (d.re || []).forEach(function (x) { RE.push([new RegExp(x[0]), x[1]]); });
 }
 function carga(f) { return fetch('data/i18n/' + f, { cache: 'no-cache' }).then(function (r) { return r.json(); }); }
