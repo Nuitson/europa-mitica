@@ -776,7 +776,7 @@ function masterWeb() {
         try { await W.api('asignar', { ruta: 'personajes/' + p._id, usuario: s.value || null }); autores['personajes/' + p._id] = s.value; toast(s.value ? p.nombre + ' asignado.' : p.nombre + ' ya no es de nadie.'); }
         catch (e) { toast(e.message || 'No se ha podido asignar.'); s.value = autores['personajes/' + p._id] || ''; }
       });
-      const n = entriesOf(p._id).length;
+      const n = entriesOf(p._id).filter(e => !e.paquete).length;
       const borrar = confirmButton('Borrar', 'Pulsa otra vez para borrar', () => borrarPj(p._id));
       asig.appendChild(h('div', { class: 'member pj-row' }, [h('div', { class: 'member-t' }, [h('b', { text: p.nombre }),
         h('small', { text: [p.tipo, p.jugador ? 'jugador: ' + p.jugador : '', n ? (n === 1 ? '1 estación' : n + ' estaciones') : ''].filter(Boolean).join(' · ') })]), s, borrar]));

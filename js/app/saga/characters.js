@@ -11,6 +11,7 @@ import { allSeen, confirmButton, dbWrite, falta, field, inp, localPut, monogram,
 import { labTotal, skey, edadTxt, abCost, abLvl, academic, artLvl, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, curSeason, entriesOf, estadoFisico, formaActiva, formaBlock, formaButtons, formasOf, HER, isRitual, magnitude, labBonos, labDe, malusOf, manaArt, manaHab, numv, pjCar, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, realmMod, refocusCer, sagaAura, saveHurt, sgn, sname, focoOn, focoToggle, spellParts, spellTotal, vdCards, esReserva, TXT_RESERVA, domLvl, domXp } from './rules.js';
 import { vidaDePj } from './alianzahojas.js';
 import { envDe, openRitual } from './envejecimiento.js';
+import { openPaquete, pintaSeguido } from './paquetes.js';
 import { objetivoTxt, pjObjetivos } from './objetivos.js';
 import { openInformidad } from './informidad.js';
 import { filasFicha, openResistencia } from './resistencia.js';
@@ -79,7 +80,7 @@ function viewCharacters() {
     content.appendChild(h('h3', { text: TIPOS_PL[t] }));
     const grid = h('div', { class: 'docs saga-cards' });
     list.forEach(p => {
-      const ent = entriesOf(p._id);
+      const ent = entriesOf(p._id).filter(e => !e.paquete);
       grid.appendChild(h('a', { class: 'dcard pj-card' + (p.activo === false ? ' inactive' : ''), href: '#pj--' + p._id }, [retrato(p, 'mono big'), h('div', { class: 'in' }, [
         h('div', { class: 'dp', text: [p.casa, esReserva(p) ? 'grog de reserva: cualquier jugador' : p.jugador ? 'juega ' + p.jugador : ''].filter(Boolean).join(' · ') }),
         h('div', { class: 'dt1', text: p.nombre }),
@@ -1227,6 +1228,7 @@ function abilBlock(c, mod, sob, ctl, info, muerto) {
   })))));
 }
 function pjAvance(content, id, entries, c) {
+  const est = entries.filter(e => !e.paquete);   // (the experience packages are not the activity of any season)
   // the experience written down in its seasons (calc: the Informidad points are not experience)
   const total = c ? c.total : entries.reduce((s, e) => s + sumRep(e.reparto), 0);
   // what the winter's ageing roll takes from this character (saga/envejecimiento.js): the living conditions of its group in the
@@ -1235,10 +1237,13 @@ function pjAvance(content, id, entries, c) {
   const bronce = Math.max(0, numv(pj.familiar && pj.familiar.lazos && pj.familiar.lazos.bronce));
   const sg = n => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n);
   content.appendChild(R.stats({ items: [
-    { l: 'Estaciones registradas', v: String(entries.length), s: entries.length ? sname(entries[0].anio, entries[0].est) + ' – ' + sname(entries[entries.length - 1].anio, entries[entries.length - 1].est) : '' },
+    { l: 'Estaciones registradas', v: String(est.length), s: est.length ? sname(est[0].anio, est[0].est) + ' – ' + sname(est[est.length - 1].anio, est[est.length - 1].est) : '' },
     { l: 'Experiencia anotada', v: fmt(total), s: 'px en total' },
     { l: 'Condiciones de vida', v: vida ? sg(vida.mod) : '—', s: vida ? vida.grupo + (vida.lab ? ': ' + sg(vida.base) + ' de la alianza y ' + sg(vida.lab) + ' de la Salubridad del laboratorio' : ', de la hoja de Finanzas de la alianza') + '; se resta al envejecer' : 'Falta la hoja de Finanzas de la alianza' },
     { l: 'Ritual de longevidad', v: rit ? '−' + ritMod : 'No', s: rit ? 'a las tiradas de envejecimiento' + (bronce ? '; el lazo de bronce del familiar resta ' + bronce + ' más' : '') : bronce ? 'el lazo de bronce del familiar resta ' + bronce + ' al envejecer' : 'No tiene ritual de longevidad' }] }));
+  // the experience packages of the «Grogs» book (saga/paquetes.js)
+  if (canWrite() && pj.tipo === 'Grog') content.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn', onclick: () => openPaquete(id) }, 'Paquete de experiencia')]));
+  if (pj.tipo === 'Grog' && pj.paqSeg) { const sg = h('section', { class: 'sh-sec av-paq' }); content.appendChild(sg); pintaSeguido(sg, id); }
   // the ritual is set here, for anyone (saga/envejecimiento.js)
   if (canWrite() && pj.tipo !== 'Criatura') content.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => openRitual(id) }, rit ? 'Cambiar el ritual de longevidad' : 'Poner un ritual de longevidad')]));
   if (canWrite()) {
@@ -1255,7 +1260,7 @@ function pjAvance(content, id, entries, c) {
     pjObjetivos(obj, id);
     content.appendChild(obj);
   }
-  if (entries.length > 1 && total > 0) content.appendChild(R.chart({ kind: 'bars', x: entries.map(e => SEASONS[e.est - 1].slice(0, 3) + ' ' + e.anio), series: [{ n: 'PX', v: entries.map(e => sumRep(e.reparto)) }], y: 'PX', cap: 'Experiencia por estación' }));
+  if (est.length > 1 && total > 0) content.appendChild(R.chart({ kind: 'bars', x: est.map(e => SEASONS[e.est - 1].slice(0, 3) + ' ' + e.anio), series: [{ n: 'PX', v: est.map(e => sumRep(e.reparto)) }], y: 'PX', cap: 'Experiencia por estación' }));
   // Abilities with experience but still below level 1: not on the sheet yet
   const low = c ? c.hab.filter(x => x.xp > 0 && habLv(c, x) < 1).sort((a, b) => b.xp - a.xp || a.n.localeCompare(b.n, 'es')) : [];
   if (low.length) {
@@ -1270,11 +1275,11 @@ function pjAvance(content, id, entries, c) {
   entries.slice().reverse().forEach(e => {
     if (e.anio !== year) { year = e.anio; tl.appendChild(h('div', { class: 'tl-year', text: String(year) })); }
     tl.appendChild(h('div', { class: 'tl-item', 'data-k': 'av.' + e._id }, [
-      h('div', { class: 's', text: SEASONS[e.est - 1] }),
+      h('div', { class: 's', text: e.paquete ? 'Paquete' : SEASONS[e.est - 1] }),
       h('div', { class: 'px', html: sumRep(e.reparto) ? esc(fmt(sumRep(e.reparto))) + ' <small>px</small>' : '' }),
       h('div', null, [
         h('div', { class: 'a' }, [h('span', { text: [e.tipo, e.actividad].filter(Boolean).join(' · ') || 'Sin descripción' }),
-          canWrite() ? h('button', { type: 'button', class: 'lnk', onclick: () => openXpEditor(id, e.anio, e.est) }, 'Editar') : null]),
+          canWrite() ? h('button', { type: 'button', class: 'lnk', onclick: () => (e.paquete ? openPaquete(id, e._id) : openXpEditor(id, e.anio, e.est)) }, 'Editar') : null]),
         (e.reparto || []).length ? h('div', { class: 'subj' }, e.reparto.map(r => h('span', { text: r.r + ' ' + signed(numv(r.px)) }))) : null,
         e.lab ? h('div', { class: 'lab-line', text: labSummary(e) }) : null,
         e.nota ? h('div', { class: 'note', text: e.nota }) : null])]));

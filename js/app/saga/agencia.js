@@ -11,7 +11,7 @@ import { guarda, objetivosDe, opciones, progreso, tiraVis } from './objetivos.js
 
 function propuestasPnj(a, e) {
   const out = [];
-  pjsSorted(false).filter(p => p.pnj && !S.av[p._id + '--' + a + '-' + e]).forEach(p => {
+  pjsSorted(false).filter(p => p.pnj && !p.paqSeg && !S.av[p._id + '--' + a + '-' + e]).forEach(p => {
     const id = p._id, o = objetivosDe(p).find(x => !x.hecho && !progreso(id, x).hecho);
     if (!o) return;
     if (o.tipo === 'arte' || o.tipo === 'hab') {

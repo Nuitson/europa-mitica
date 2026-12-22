@@ -17,6 +17,7 @@ import { propuestasPnj } from './agencia.js';
 import { propuestasInf } from './informidad.js';
 import { aventurasDe } from './escenas.js';
 import { conexionesPendientes } from './actividades.js';
+import { propuestasPaq, sigue } from './paquetes.js';
 
 const r2 = x => Math.round(x * 100) / 100;
 const CAT_GASTO = { 'Armas y armaduras': 'Armas y armaduras', 'Consumibles': 'Consumibles', 'Edificios': 'Edificios', 'Laboratorios': 'Laboratorios', 'Materiales de escritura': 'Materiales de escritura', 'Provisiones': 'Provisiones', 'Salarios': 'Salarios' };
@@ -59,9 +60,9 @@ function propuestas(na, ne) {
 }
 
 /* what is left to do in the season that ends (a, e), in lines { txt, links? } */
-function pendientesDe(a, e) {
+function pendientesDe(a, e, conPaquete) {
   const k = '--' + a + '-' + e, out = [];
-  const sinReparto = pjsSorted(false).filter(p => !p.pnj && !S.av[p._id + k]);   // (the NPCs are the master's, apart)
+  const sinReparto = pjsSorted(false).filter(p => !p.pnj && !S.av[p._id + k] && !(conPaquete ? conPaquete.has(p._id) : sigue(p)));   // (the NPCs are the master's, apart)
   if (sinReparto.length) out.push({ txt: 'Sin actividad elegida en esta estación', pjs: sinReparto });
   const conAventura = sinReparto.filter(p => aventurasDe(p, a, e).length);
   if (conAventura.length) out.push({ txt: 'De ellos, con una aventura que elegir', pjs: conAventura });
@@ -73,8 +74,11 @@ function pendientesDe(a, e) {
 }
 
 /* the window of «Pasar a …»: the pending and the proposed movements, with a tick each */
-function openPasar(a, e) {
-  const [na, ne] = snext(a, e), prop = propuestas(na, ne), pend = pendientesDe(a, e), pnj = (S.owner === true ? propuestasPnj(a, e) : []).concat(propuestasInf(a, e));
+async function openPasar(a, e) {
+  const paq = await propuestasPaq(a, e);
+  if (!paq) return;
+  // the grogs that follow a package get it now (it is their activity), before the Informidad goes into the same entry
+  const [na, ne] = snext(a, e), prop = propuestas(na, ne), pend = pendientesDe(a, e, new Set(paq.map(x => x.pj))), pnj = paq.concat(S.owner === true ? propuestasPnj(a, e) : [], propuestasInf(a, e));
   // the Arcane Connections fixed this season go into the armoury when it ends (actividades.js)
   conexionesPendientes(a, e).forEach(c => pnj.push({ tag: 'Armería', txt: c.txt, run: async () => { const doc = stamp(c.doc, true); if (!(await dbWrite(() => S.db.doc('armeria/' + c.id).set(doc), null))) return false; localPut('arm', c.id, doc); return true; } }));
   const body = [];
@@ -94,7 +98,7 @@ function openPasar(a, e) {
     });
   }
   if (pnj.length) {
-    body.push(h('p', { class: 'fh', text: 'Avances de ' + sname(a, e) + ' (PNJ hacia sus objetivos e Informidad por la exposición mística; las tiradas se repiten si cierras y vuelves a abrir):' }));
+    body.push(h('p', { class: 'fh', text: 'Avances de ' + sname(a, e) + ' (paquetes de los grogs, PNJ hacia sus objetivos e Informidad por la exposición mística; las tiradas se repiten si cierras y vuelves a abrir):' }));
     pnj.forEach(x => {
       const c = h('input', { type: 'checkbox', checked: true, 'aria-label': x.txt });
       ticks.push([c, x]);

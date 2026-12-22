@@ -335,7 +335,7 @@ function calc(pj, entries, skip) {
       if (!art && k === 'informidad') { inf += px; return; }   // Informidad points are not experience
       total += px;
       if (art) { arts[art] += px; return; }
-      if (!hab.has(k)) hab.set(k, { n: String(r.r).trim(), esp: '', cat: guessCat(r.r), base: 0, paid: 0, xp: 0, implicit: true, af: fx.af.hab.has(k) });
+      if (!hab.has(k)) hab.set(k, { n: String(r.r).trim(), esp: '', cat: r.cat || guessCat(r.r), base: 0, paid: 0, xp: 0, implicit: true, af: fx.af.hab.has(k) });
       hab.get(k).xp += px;
     });
   });

@@ -64,17 +64,21 @@ function leerArchivo(d) {
   const estaciones = [];
   (Array.isArray(d.estaciones) ? d.estaciones : []).forEach(e => {
     const anio = isObj(e) ? Math.round(Number(e.anio)) : NaN, est = isObj(e) ? Math.round(Number(e.est)) : NaN;
-    if (!(anio >= 1 && anio <= 9999) || !(est >= 1 && est <= SEASONS.length) || vistas.has(anio + '-' + est)) { malas++; return; }
-    vistas.add(anio + '-' + est);
+    const paq = isObj(e) && isObj(e.paquete) && /^paq-[a-z0-9-]{1,30}$/.test(e.paquete.key) ? e.paquete.key : '';   // (an experience package is not a season's entry)
+    if (!(anio >= 1 && anio <= 9999) || !(est >= 1 && est <= SEASONS.length) || vistas.has(paq || anio + '-' + est)) { malas++; return; }
+    vistas.add(paq || anio + '-' + est);
     const c = clone(e);
     SELLO.forEach(k => { delete c[k]; });
     c.anio = anio; c.est = est;
     if ('reparto' in c && !Array.isArray(c.reparto)) c.reparto = [];
+    if (!paq) delete c.paquete;
     estaciones.push(c);
   });
   const retrato = typeof d.retrato === 'string' && IMG_OK.test(d.retrato) ? d.retrato : null;
   return { p: p, estaciones: estaciones, malas: malas, retrato: retrato, origen: isObj(d.origen) ? d.origen : {} };
 }
+// the id of an entry of the history: its season, or the key of its experience package (saga/paquetes.js)
+const idAv = (pid, e) => pid + '--' + (e.paquete ? e.paquete.key : e.anio + '-' + e.est);
 function rid(n) { const a = 'abcdefghijklmnopqrstuvwxyz0123456789'; const r = new Uint32Array(n); crypto.getRandomValues(r); return Array.from(r, x => a[x % 36]).join(''); }
 
 async function crearPj(x) {
@@ -89,7 +93,7 @@ async function crearPj(x) {
     pj.retrato = { id: rp };
   }
   ops.unshift(['pj', 'personajes/' + pid, stamp(pj, true)]);
-  x.estaciones.forEach(e => ops.push(['av', 'avance/' + pid + '--' + e.anio + '-' + e.est, stamp(Object.assign(clone(e), { pj: pid }), true)]));
+  x.estaciones.forEach(e => ops.push(['av', 'avance/' + idAv(pid, e), stamp(Object.assign(clone(e), { pj: pid }), true)]));
   // one request when it fits (all or nothing); a character with a very long history goes in several, the sheet first
   for (let i = 0; i < ops.length; i += MAX_OPS) {
     const part = ops.slice(i, i + MAX_OPS);
@@ -193,9 +197,9 @@ async function reemplazarPj(id, x) {
     const r0 = viejo.retrato && viejo.retrato.id;
     if (r0 && !Object.keys(S.pj).some(k => k !== id && S.pj[k].retrato && S.pj[k].retrato.id === r0)) retViejo = r0;
   } else if (viejo.retrato) pj.retrato = viejo.retrato;
-  const nuevas = new Set(x.estaciones.map(e => id + '--' + e.anio + '-' + e.est));
+  const nuevas = new Set(x.estaciones.map(e => idAv(id, e)));
   entriesOf(id).forEach(e => { if (!nuevas.has(e._id)) ops.push(['av', 'avance/' + e._id]); });
-  x.estaciones.forEach(e => ops.push(['av', 'avance/' + id + '--' + e.anio + '-' + e.est, stamp(Object.assign(clone(e), { pj: id }), true)]));
+  x.estaciones.forEach(e => ops.push(['av', 'avance/' + idAv(id, e), stamp(Object.assign(clone(e), { pj: id }), true)]));
   if (retViejo) ops.push(['retratos', retViejo]);
   const sheet = stamp(pj, false);
   if (viejo.creado) sheet.creado = viejo.creado;

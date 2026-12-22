@@ -13,6 +13,7 @@ import { galeriaFlotante } from './galeria.js';
 import { avisaCartas, sinLeerYo } from './correspondencia.js';
 import { avisaCrepPend, cuantos as crepCuantos } from './crepusculopend.js';
 import { criaturasSorted } from './criaturas.js';
+import { sigue } from './paquetes.js';
 
 /* ---------- side panel, home and live figures on the Excel pages */
 const SVG = {
@@ -144,7 +145,7 @@ function homeSaga() {
   const note = statusNote();
   if (S.status === 'off' || S.status === 'revoked') { s.appendChild(note); return s; }
   const pjs = pjsSorted(false).filter(p => !p.pnj);   // the master's characters (PNJ) have their own section
-  const done = pjs.filter(p => S.av[p._id + '--' + a + '-' + e]).length;
+  const done = pjs.filter(p => S.av[p._id + '--' + a + '-' + e] || sigue(p)).length;
   const grid = h('div', { class: 'docs saga-cards' });
   grid.appendChild(h('a', { class: 'dcard season-card', href: '#estaciones' }, h('div', { class: 'in' }, [
     h('div', { class: 'dp', text: 'Estación actual' }),
@@ -152,7 +153,7 @@ function homeSaga() {
     h('div', { class: 'db', text: pjs.length ? done + ' de ' + pjs.length + (pjs.length === 1 ? ' personaje' : ' personajes') + ' con el reparto de PX hecho.' : 'Crea los personajes y reparte la experiencia de cada estación.' }),
     h('div', { class: 'dm', text: 'Repartir la experiencia →' })])));
   pjs.slice(0, 7).forEach(p => {
-    const ent = entriesOf(p._id);
+    const ent = entriesOf(p._id).filter(e => !e.paquete);
     const last = ent[ent.length - 1];
     grid.appendChild(h('a', { class: 'dcard pj-card', href: '#pj--' + p._id }, [retratoPj(p, 'mono big'), h('div', { class: 'in' }, [
       h('div', { class: 'dp', text: [p.tipo, p.casa].filter(Boolean).join(' · ') }),
