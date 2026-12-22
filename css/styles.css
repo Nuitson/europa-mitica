@@ -1539,6 +1539,16 @@ button.eq-slot:hover { border-color: var(--gold); }
   color: var(--gold); background: color-mix(in srgb, var(--gold) 12%, var(--card)); border: 1px solid color-mix(in srgb, var(--gold) 40%, transparent); }
 .eq-ico svg { width: 100%; height: 100%; display: block; }
 .eq-slot.vacio .eq-ico { color: var(--ink-3); background: transparent; border-style: dashed; border-color: var(--rule-2); }
+.eq-mini { display: inline-block; width: 1.2em; height: 1.2em; vertical-align: -.22em; margin-right: 5px; color: var(--blood); }
+.eq-mini svg { width: 100%; height: 100%; display: block; }
+.ab-ico { display: inline-block; width: 1.1em; height: 1.1em; vertical-align: -.18em; margin-right: 6px; color: var(--blood); opacity: .85; }
+.ab-ico svg { width: 100%; height: 100%; display: block; }
+.abil h4 .ab-ico { width: 1.15em; height: 1.15em; }
+.eq-2m { color: var(--ink-3); }
+.eq-picks { display: grid; gap: 8px; }
+.eq-pick { display: flex; align-items: center; gap: 4px; text-align: left; flex-wrap: wrap; }
+.eq-pick.on { border-color: var(--gold); }
+.eq-pick .eq-mini { width: 1.6em; height: 1.6em; }
 .eq-slot-k { font: 600 10px/1.2 var(--f-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
 .eq-slot b { font-size: 16px; }
 .eq-slot small { color: var(--ink-2); }
