@@ -742,6 +742,8 @@ h3.est-h small { font: 500 13px/1 var(--f-ui); letter-spacing: .06em; color: var
 .xst.ok { color: var(--pos); background: color-mix(in srgb, var(--pos) 12%, var(--card)); }
 .xst.pend { color: var(--gold); background: color-mix(in srgb, var(--gold) 14%, var(--card)); }
 .xst.corr { color: var(--ink-2); background: color-mix(in srgb, var(--ink) 7%, var(--card)); text-transform: none; letter-spacing: .02em; }
+.xst.mal { color: var(--blood); background: color-mix(in srgb, var(--blood) 12%, var(--card)); }
+.t-mal { margin-left: 6px; }
 /* the envelope of the sheet and its letters (correspondencia.js) */
 .btn.sobre { position: relative; display: inline-flex; align-items: center; justify-content: center; padding-left: 12px; padding-right: 12px; }
 .sobre-i { display: flex; }

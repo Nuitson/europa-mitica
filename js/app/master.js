@@ -12,7 +12,7 @@ import { GENERO_TXT } from './creation/rules.js';
 import { masterTribunales } from './saga/covenant.js';
 import { borrarPj } from './saga/pjfile.js';
 import { cargarAstro, cargarIberia, cielo, coordsDe, coordsTxt, cuando, fechaError, hora, iberiaDia, lugarDe, MESES, sucesos } from './astro.js';
-import { contabilidadSec, visSec } from './saga/alianzahojas.js';
+import { contabilidadSec, estudioSec, visSec } from './saga/alianzahojas.js';
 import { seresSec } from './saga/nuevo.js';
 import { viewGaleria } from './saga/galeria.js';
 import { viewPartidas } from './saga/partidas.js';
@@ -107,7 +107,7 @@ function viewMaster(tab, sub) {
 
 /* ---------- OPCIONES: lo que se ajusta de la saga y casi nunca cambia (solo el máster): sus miembros, la invitación y las copias de
    seguridad, la contabilidad de la alianza y las reglas caseras con el material de blogs */
-const O_TABS = [['saga', 'Miembros y copias'], ['contabilidad', 'Contabilidad y vis'], ['homebrew', 'Homebrew']];
+const O_TABS = [['saga', 'Miembros y copias'], ['contabilidad', 'Contabilidad y vis'], ['estudio', 'Estudio'], ['homebrew', 'Homebrew']];
 function viewOpciones(tab) {
   page.innerHTML = '';
   page.appendChild(sagaCrumbs([['Opciones', null]]));
@@ -130,6 +130,7 @@ function viewOpciones(tab) {
   }
   if (cur === 'saga') { content.appendChild(seresSec()); content.appendChild(masterWeb()); }   // seresSec: which beings the players may create
   else if (cur === 'contabilidad') { content.appendChild(contabilidadSec()); content.appendChild(visSec()); }   // visSec: how much vis the saga has
+  else if (cur === 'estudio') content.appendChild(estudioSec());
   else { content.appendChild(masterHomebrew()); content.appendChild(masterHbContent()); }
 }
 

@@ -11,6 +11,7 @@ import { openTesEditor, openVisEditor, tesMiniTable } from './seasons.js';
 import { VIS_AVISO, VIS_NOM, visContaminada } from './auras.js';
 import { galeriaFlotante } from './galeria.js';
 import { avisaCartas, sinLeerYo } from './correspondencia.js';
+import { avisaRevisiones, marcadasDe } from './revision.js';
 import { avisaCrepPend, cuantos as crepCuantos } from './crepusculopend.js';
 import { criaturasSorted } from './criaturas.js';
 import { sigue } from './paquetes.js';
@@ -46,6 +47,8 @@ function renderSagaSide() {
   galeriaFlotante();
   // a new letter (the master's answer): the toast, once per letter, for the characters that are this user's
   avisaCartas();
+  // an activity the master marked as wrong: the toast, once per mark, for the player's own characters
+  avisaRevisiones();
   // a Crepúsculo a player resolved and the master has to decide: the toast, once per new one
   avisaCrepPend();
   const box = document.getElementById('sagaside'), mbox = document.getElementById('masterside');
@@ -68,7 +71,7 @@ function renderSagaSide() {
   const groups = h('ul');
   PJ_GRUPOS.forEach(([k, name, tipos]) => {
     const L = pjs.filter(p => k === 'comp' ? !['Magus', 'Aprendiz', 'Grog'].includes(p.tipo) : tipos.includes(p.tipo));
-    const sub = h('ul', null, L.map(p => h('li', null, h('a', { class: 't-doc t-pj', href: '#pj--' + p._id, 'aria-current': raw === 'pj--' + p._id || raw.startsWith('pj--' + p._id + '--') ? 'page' : null, title: esReserva(p) ? 'Grog de reserva: lo puede llevar cualquier jugador' : null, }, [retratoDe(p, 'img-xs'), h('span', { text: p.nombre + (esReserva(p) ? ' · reserva' : '') }), sinLeerYo(p._id).length ? h('span', { class: 't-carta', title: 'Carta nueva', 'aria-label': 'Carta nueva', text: '✉' }) : null]))));
+    const sub = h('ul', null, L.map(p => h('li', null, h('a', { class: 't-doc t-pj', href: '#pj--' + p._id, 'aria-current': raw === 'pj--' + p._id || raw.startsWith('pj--' + p._id + '--') ? 'page' : null, title: esReserva(p) ? 'Grog de reserva: lo puede llevar cualquier jugador' : null, }, [retratoDe(p, 'img-xs'), h('span', { text: p.nombre + (esReserva(p) ? ' · reserva' : '') }), sinLeerYo(p._id).length ? h('span', { class: 't-carta', title: 'Carta nueva', 'aria-label': 'Carta nueva', text: '✉' }) : null, marcadasDe(p._id).length ? h('span', { class: 't-carta t-mal', title: 'El máster ha marcado una estación para revisar', 'aria-label': 'Estación para revisar', text: '⚠' }) : null]))));
     // the characters' own spreadsheets in the saga's archive (Astrid's…) go with the magi
     if (k === 'magi') sd.pj.forEach(d => sub.appendChild(h('li', null, sheetLink(d, raw))));
     if (!sub.children.length) sub.appendChild(h('li', { class: 't-none', text: 'Ninguno' }));

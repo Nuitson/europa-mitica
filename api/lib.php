@@ -948,7 +948,7 @@ function permisoJugador(string $saga, string $uid, string $ruta, string $que, st
 /* un jugador no cambia la estación de la saga ni su aura (saga/estado): quedan como estaban */
 function estadoIntacto(string $saga, stdClass $datos): stdClass {
     $e = json_decode((string) consulta("SELECT datos FROM docs WHERE saga = ? AND ruta = 'saga/estado'", [$saga])->fetchColumn());
-    foreach (['anio', 'est', 'aura'] as $k) {
+    foreach (['anio', 'est', 'aura', 'extrasEstudio'] as $k) {
         if ($e instanceof stdClass && property_exists($e, $k)) $datos->$k = $e->$k;
         else unset($datos->$k);
     }

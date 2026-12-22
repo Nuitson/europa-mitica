@@ -18,7 +18,7 @@ import { autoGuardado, restaura } from './autoguardado.js';
 import { dbWrite, falta, field, inp, localPut, openModal, sel, stamp, toast } from './core.js';
 import { visPermanentes } from './aegis.js';
 import { calc, canWrite, curSeason, entriesOf, guessCat, habLevel, newId, numv, pjCar, skey, sname, VIS_NIVELES, VIS_NIVEL_TXT, VIS_PROD, VIS_PRODS, visAnual, visDeEstacion, visDeTabla, visEst, visEstTxt, visNivel, visNivelTxt, reservaVis } from './rules.js';
-import { contabilidad, lsd, openTesEditor, openVisEditor, plataCreada, tesMiniTable, writeEstado } from './seasons.js';
+import { contabilidad, extrasEstudio, lsd, openTesEditor, openVisEditor, plataCreada, tesMiniTable, writeEstado } from './seasons.js';
 import { VIS_AVISO, VIS_NOM, visContaminada } from './auras.js';
 import { labCalc, labData } from './laboratory.js';
 import { openCalculoAura } from './aura.js';
@@ -718,6 +718,14 @@ function contabilidadSec() {
   sec.appendChild(box);
   return sec;
 }
+function estudioSec() {
+  const sec = h('section', { class: 'm-sec', 'aria-labelledby': 'm-est-h' }, [h('h2', { class: 'm-h', id: 'm-est-h', text: 'Estudio de libros' }),
+    h('p', { class: 'doc-blurb', text: 'Una summa no da PX por encima de su nivel: al llegar a él, el personaje deja de ganar (si le faltan 5 PX y el estudio daría 8, entran 5). Aquí eliges qué pasa con los PX extra de las Virtudes (el Bono de Estudio) en esa estación: el Lector Perceptivo nunca los suma por encima del nivel.' })]);
+  const c = h('input', { type: 'checkbox', checked: extrasEstudio() ? true : null, disabled: canWrite() ? null : true });
+  c.addEventListener('change', async () => { if (!(await writeEstado({ extrasEstudio: c.checked }, 'Estudio de libros: ' + (c.checked ? 'los extras de Virtudes suman' : 'todo con el tope de la summa')))) c.checked = !c.checked; });
+  sec.appendChild(h('label', { class: 'cont-modo' }, [c, h('span', null, [h('b', { text: 'Los PX extra de las Virtudes (Bono de Estudio) se suman aunque la summa llegue a su nivel' }), h('small', { text: 'Activada: la Calidad de la summa se corta en lo que falta para su nivel y el Bono de Estudio se suma encima. Desactivada: el tope vale para todo.' })])]));
+  return sec;
+}
 // the option chosen, marked (the page of the options is not drawn again when the saga changes)
 const marca = box => box.querySelectorAll('.cont-modo').forEach(l => l.classList.toggle('on', !!l.querySelector('input:checked')));
 /* how much vis the saga has («Alianzas», pág. 98), in «Opciones» (master.js), beside the accounting: the master's (saga/estado
@@ -1364,4 +1372,4 @@ function viewHoja(tab, content, f, can, vt, guarda, alianza) {
   else if (tab === 'concilio') viewConcilio(content, f, can);
 }
 
-export { genDe, nacDe, basico, reservaPorArte, graficoHabitantes, personaDe, hojasDe, ARMAS, CALIDAD, DONES, GRUPOS, movimientos, resumenDe, nivelVida, ptsDe, vidaDePj, calcFin, calcHab, contabilidadSec, generar, visSec, HOJAS, hojasDesdeArchivo, limpiaHojas, normalizaHojas, viewHoja };
+export { genDe, nacDe, basico, reservaPorArte, graficoHabitantes, personaDe, hojasDe, ARMAS, CALIDAD, DONES, GRUPOS, movimientos, resumenDe, nivelVida, ptsDe, vidaDePj, calcFin, calcHab, contabilidadSec, estudioSec, generar, visSec, HOJAS, hojasDesdeArchivo, limpiaHojas, normalizaHojas, viewHoja };

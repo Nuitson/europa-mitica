@@ -1,6 +1,7 @@
 /* Estaciones: reparto de experiencia, vis y tesorería. */
 import { selectorLibros } from './tarjetalibro.js';
 import { cartasEn } from './correspondencia.js';
+import { openMarcar, quitaMarca, revisionDe } from './revision.js';
 import { ABBR, artHref, artOf, ARTS, ARTS_F, ARTS_T, artVar, DOCS, esc, fmt, h, R, signed, toNum } from '../base.js';
 import { efectosDe, estudioTxt } from './virtudesjuego.js';
 import { ESTUDIO_TXT, SIGNIFICATOS_TXT } from './bibliotecalibro.js';
@@ -118,7 +119,8 @@ function viewSeasons(slug) {
       const nc = cartasEn(p._id, a, e).length;
       const info = h('div', { class: 'xi' }, [h('div', { class: 'xn' }, [pjLink(p._id), h('span', { class: 'xt', text: [p.tipo, p.casa].filter(Boolean).join(' · ') }),
         h('span', { class: 'xst ' + (!sinActividad(ent) || sigue(p) ? 'ok' : 'pend'), text: !sinActividad(ent) ? '✓ Hecha' : sigue(p) ? 'Paquete' : 'Pendiente' }),
-        nc ? h('span', { class: 'xst corr', title: 'Correspondencia: +1 PX en la actividad de esta estación', text: '✉ ' + nc + (nc === 1 ? ' carta' : ' cartas') }) : null])]);
+        nc ? h('span', { class: 'xst corr', title: 'Correspondencia: +1 PX en la actividad de esta estación', text: '✉ ' + nc + (nc === 1 ? ' carta' : ' cartas') }) : null,
+        revisionDe(ent) ? h('span', { class: 'xst mal', title: 'El máster ha marcado esta actividad: hay que revisarla', text: '⚠ Revisar' }) : null])]);
       if (ent) {
         info.appendChild(h('div', { class: 'xa', text: [ent.tipo, ent.actividad].filter(Boolean).join(' · ') || 'Sin descripción' }));
         if (ent.premio && ent.tipo !== 'Aventura') info.appendChild(h('div', { class: 'xa lab-line', text: 'Aventura «' + ent.premio.n + '»: la experiencia de la estación es la suya.' }));
@@ -127,6 +129,7 @@ function viewSeasons(slug) {
         if (rutTxt(ent)) info.appendChild(h('div', { class: 'xa lab-line', text: rutTxt(ent) }));
         info.appendChild(repChips(ent.reparto));
         if (ent.nota) info.appendChild(h('div', { class: 'note', text: ent.nota }));
+        if (revisionDe(ent)) info.appendChild(h('div', { class: 'note warn xa-mal', text: 'El máster dice: ' + (revisionDe(ent).nota || 'hay que revisarla') }));
       } else {
         info.appendChild(h('div', { class: 'xa muted', text: sigue(p) ? 'Sigue un paquete de experiencia: lo recibe al pasar de estación, salvo que elija otra actividad.' : 'Sin actividad elegida.' }));
         aventurasDe(p, a, e).forEach(x => info.appendChild(h('div', { class: 'xa lab-line', text: 'Puede elegir la aventura. ' + premioTxt(x) })));
@@ -134,6 +137,7 @@ function viewSeasons(slug) {
       row.appendChild(info);
       const side = h('div', { class: 'xs' }, [ent && sumRep(ent.reparto) ? h('div', { class: 'xpx', html: '<b>' + esc(fmt(sumRep(ent.reparto))) + '</b> px' }) : null]);
       if (canWrite() && esMio(p._id)) side.appendChild(h('button', { type: 'button', class: 'btn' + (ent ? ' ghost' : ''), onclick: () => openXpEditor(p._id, a, e) }, ent ? 'Editar' : 'Elegir actividad'));
+      if (ent && canWrite() && S.owner === true) side.appendChild(revisionDe(ent) ? h('button', { type: 'button', class: 'btn ghost', onclick: () => quitaMarca(p._id + k) }, 'Quitar la marca') : h('button', { type: 'button', class: 'btn ghost', title: 'Avisar al jugador de que esta actividad está mal', onclick: () => openMarcar(p._id + k) }, 'Marcar como mal'));
       row.appendChild(side);
       list.appendChild(row);
     });
@@ -270,6 +274,8 @@ function visMiniTable(rows) {
    «sin contabilidad» (the storyguide puts in any surplus or deficit); 'compleja', the option «contabilidad extremadamente
    compleja» (to the shilling and the penny, each movement with its category). The master chooses it (saga/estado) */
 const contabilidad = () => { const v = S.estado && S.estado.contabilidad; return v === 'ninguna' || v === 'compleja' ? v : 'estandar'; };
+// option (Opciones › Estudio): with a summa at its level, the extra px of the Virtues (Bono de Estudio) still count; the Lector Perceptivo's never do
+const extrasEstudio = () => !(S.estado && S.estado.extrasEstudio === false);
 // pounds, shillings and pence: 1 £ = 20 s = 240 d
 function aLsd(x) {
   const n = Math.round(Math.abs(numv(x)) * 240);
@@ -379,6 +385,8 @@ function openXpEditor(pjId, anio, est, pre) {
   // an adventure is no longer a type of activity: it goes below the type, as where the season's experience comes from
   if (d.tipo === 'Aventura' && existing && existing.premio) d.tipo = '';
   const base = calc(pj, entriesOf(pjId), origId, skey(anio, est));   // (the editor plans: it counts the seasons before this one, passed or not)
+  // a summa that has nothing left to teach this character: it has its subject at the summa's level or more (it is not studied)
+  const agotada = b => !!b && b.tipo === 'Summa' && numv(b.nivel) > 0 && !!String(b.tema || '').trim() && traitLevel(base, b.tema).lv >= numv(b.nivel);
   // the season's lab work: learning from texts, inventing, deciphering, translating (labwork.js)
   const lab = labPanel(pjId, pj, base, existing ? origId : null, existing ? null : pre, skey(anio, est));
   const affOn = name => { const a = artOf(name); return a ? base.fx.af.art.has(a) : base.fx.af.hab.has(tkey(name)); };
@@ -506,7 +514,8 @@ function openXpEditor(pjId, anio, est, pre) {
         // the books of the Arts (Techniques and Forms) are for magi and apprentices: the rest only get those of Abilities (a book already chosen stays)
         .filter(x => /^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '') || x._id === d.libro || !ARTS.some(a => tkey(a) === tkey(x.tema || '')));
       const porNombre = (a, b) => String(a.n).localeCompare(String(b.n), 'es');
-      const sumas = libros.filter(x => x.tipo === 'Summa').sort(porNombre);
+      const sumasTodas = libros.filter(x => x.tipo === 'Summa').sort(porNombre);
+      const gastadas = sumasTodas.filter(x => agotada(x) && x._id !== d.libro), sumas = sumasTodas.filter(x => !gastadas.includes(x));
       const tratados = libros.filter(x => x.tipo === 'Tractatus' || x.tipo === 'Realia'), leidos = tratados.filter(tratadoLeido), tratL = tratados.filter(x => !leidos.includes(x)).sort(porNombre);
       const L = summa ? sumas : tratL;
       const res = h('p', { class: 'fh', 'aria-live': 'polite' });
@@ -515,13 +524,17 @@ function openXpEditor(pjId, anio, est, pre) {
         const b = L.find(x => x._id === d.libro);
         if (!b) { res.textContent = L.length ? 'Elige el libro para proponer los PX.' : 'La biblioteca no tiene ' + (summa ? 'summae.' : 'tractatus ni realia.'); return null; }
         const bo = d.bonoEst && e.libroCond ? e.libroCond : 0, virN = e.it.filter(x => /lector|mediocre/i.test(x.n)).map(x => x.n).join(', ') || 'Virtudes y Defectos';
-        const cond = Math.min(0, Math.max(-6, Math.round(numv(d.cond)))), vir = numv(e.libro), px = Math.max(1, numv(b.calidad) + vir + bo + cond);
+        const cond = Math.min(0, Math.max(-6, Math.round(numv(d.cond)))), vir = numv(e.libro), bruto = Math.max(1, numv(b.calidad) + vir + cond);
         const lvl = traitLevel(base, b.tema || ''), tope = summa && numv(b.nivel) && lvl.lv >= numv(b.nivel);
-        res.textContent = 'Calidad ' + numv(b.calidad) + (vir ? ' ' + signed(vir) + ' (' + virN + ')' : '') + (bo ? ' +' + bo + ' (Bono de Estudio)' : '') + (cond ? ' ' + cond + ' (malas condiciones)' : '') + ' = ' + px + ' px en ' + (b.tema || '?') + '.' + (summa ? ' La summa no sube ' + (b.tema || 'el rasgo') + ' por encima de su nivel (' + (b.nivel || '?') + ')' + (tope ? ': ya lo tiene a ' + lvl.lv + ', no aprende nada.' : '.') : '');
+        // a summa gives no px beyond its level: only what is left to reach it counts (the Lector Perceptivo's +3 is part of that; the Bono de Estudio's extra goes on top if the option says so)
+        const falta = tope ? 0 : summa && numv(b.nivel) && String(b.tema || '').trim() ? Math.max(0, (artOf(b.tema) ? artCost : abCost)(numv(b.nivel)) - lvl.xp) : Infinity;
+        const px = extrasEstudio() ? Math.min(bruto, falta) + bo : Math.min(bruto + bo, falta), corta = px < bruto + bo;
+        res.textContent = 'Calidad ' + numv(b.calidad) + (vir ? ' ' + signed(vir) + ' (' + virN + ')' : '') + (bo ? ' +' + bo + ' (Bono de Estudio)' : '') + (cond ? ' ' + cond + ' (malas condiciones)' : '') + ' = ' + (bruto + bo) + ' px en ' + (b.tema || '?') + '.' + (summa ? ' La summa no sube ' + (b.tema || 'el rasgo') + ' por encima de su nivel (' + (b.nivel || '?') + ')' + (tope ? ': ya lo tiene a ' + lvl.lv + ', no aprende nada.' : corta ? ': solo faltan ' + fmt(falta) + ' px, así que entran ' + fmt(px) + (extrasEstudio() && bo ? ' (con el extra del Bono de Estudio)' : '') + '.' : '.') : '');
         return { b, px };
       };
       estCalc = calc2;
       if (leidos.length && !summa) kids.push(h('p', { class: 'fh', text: 'Cada mago lee un tractatus una sola vez: no salen los que ya ha estudiado (' + leidos.map(x => x.n).join(', ') + ').' }));
+      if (gastadas.length) kids.push(h('p', { class: 'fh', text: 'No salen las summae que ya no le enseñan nada (tiene el rasgo a su nivel o más): ' + gastadas.map(x => x.n + ' (' + x.tema + ' ' + x.nivel + ')').join(', ') + '.' }));
       // the two buttons: a summa or a tractatus (the one chosen shows its card)
       kids.push(h('div', { class: 'fld-row' }, [
         h('div', { class: 'fld w2' }, [h('span', { class: 'fl', text: 'Summa de la biblioteca' }), selectorLibros(sumas, summa ? d.libro || '' : '', v => eligeLibro('Estudio: summa', v), { rotulo: 'Elegir una summa', vacio: 'Elige el libro: verás su tarjeta.', titulo: 'Elige una summa', sin: 'La biblioteca no tiene summae.' })]),
@@ -811,7 +824,17 @@ function openXpEditor(pjId, anio, est, pre) {
       out.reparto.push(row);
     }
     { const m0 = Math.max(0, Math.min(3, Number(d.meses) || 0)); if (m0) out.meses = m0; }
+    // a summa studied: the row of its subject cannot go past what is left to reach its level (plus the Bono de Estudio's extra, if the option says so)
+    if (out.tipo === 'Estudio: summa' && d.libro) {
+      const lb = S.li[d.libro] || libroAliado(d.libro), tema = lb && String(lb.tema || '').trim();
+      if (tema && numv(lb.nivel) > 0) {
+        const fila = out.reparto.find(r => !r.corr && !r.ind && !r.rut && !r.apr && clave(r.r) === clave(tema));
+        const tope = Math.max(0, (artOf(tema) ? artCost : abCost)(numv(lb.nivel)) - traitLevel(base, tema).xp) + (extrasEstudio() && d.bonoEst ? numv(efectosDe(pj).libroCond) : 0);
+        if (fila && tope > 0 && fila.px > tope) { toast('La summa solo da ' + fmt(tope) + ' px a ' + tema + ' (llega a su nivel ' + lb.nivel + '): se ajusta de ' + fmt(fila.px) + ' a ' + fmt(tope) + '.'); fila.px = tope; delete fila.raw; }
+      }
+    }
     if (out.tipo === 'Estudio: textos') { toast('Elige una summa o un tractatus de la biblioteca.'); return; }
+    if (out.tipo === 'Estudio: summa' && d.libro) { const lb = S.li[d.libro] || libroAliado(d.libro); if (agotada(lb)) { toast('«' + lb.n + '» es de nivel ' + lb.nivel + ' y ' + pj.nombre + ' ya tiene ' + lb.tema + ' a ' + traitLevel(base, lb.tema).lv + ': ya sabe todo lo que enseña.'); return; } }
     if (out.tipo === 'Estudio: tractatus' && d.libro && (S.li[d.libro] || libroAliado(d.libro)) && tratadoLeido(Object.assign({ _id: d.libro }, S.li[d.libro] || libroAliado(d.libro)))) { toast('«' + (S.li[d.libro] || libroAliado(d.libro)).n + '» ya lo ha estudiado ' + pj.nombre + ': un tractatus solo se lee una vez por mago.'); return; }
     if (/^Estudio: (summa|tractatus)$/.test(out.tipo)) { if (d.libro && (S.li[d.libro] || libroAliado(d.libro))) out.libro = d.libro; if (numv(d.cond) < 0) out.cond = Math.max(-6, Math.round(numv(d.cond))); if (d.bonoEst) out.bonoEst = true; }
     if (out.tipo === 'Práctica' && d.practica) { out.practica = d.practica; if (d.practica === 'hechizo' && d.hechPrac) out.hechPrac = d.hechPrac; }
@@ -1070,4 +1093,4 @@ function openTesEditor(id, anio, est, pre) {
   });
 }
 
-export { contabilidad, lsd, openTesEditor, openVisPlata, plataCreada, openVisEditor, openXpEditor, TES_CATS, tesMiniTable, viewSeasons, writeEstado };
+export { contabilidad, extrasEstudio, lsd, openTesEditor, openVisPlata, plataCreada, openVisEditor, openXpEditor, TES_CATS, tesMiniTable, viewSeasons, writeEstado };
