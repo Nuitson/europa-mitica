@@ -15,7 +15,7 @@ import { simple, tiraExtraordinaria } from './labasist.js';
 import { anotaInformidad } from './informidad.js';
 import { MEZCLA_TXT, artesMenores, barraNiveles, clave, matrizLab, mezclaArtes } from './matrizlab.js';
 
-const LAB_KIND = { 'Laboratorio: aprender de textos': 'aprender', 'Laboratorio: inventar un hechizo': 'inventar', 'Laboratorio: descifrar un texto': 'descifrar', 'Traducir textos de laboratorio': 'traducir' };
+const LAB_KIND = { 'Laboratorio: extraer vis': 'extraer', 'Laboratorio: aprender de textos': 'aprender', 'Laboratorio: inventar un hechizo': 'inventar', 'Laboratorio: descifrar un texto': 'descifrar', 'Traducir textos de laboratorio': 'traducir' };
 const POR_LATIN = 20; // levels of lab text translated per point of Latin in a season (ArM5 p. 161)
 // base, comp, desc, etq: what the spell generator designs (a project of the magus, saga/proyectos.js) goes on to the sheet
 const SPELL_KEYS = ['n', 'tec', 'forma', 'nivel', 'alc', 'dur', 'obj', 'cat', 'ritual', 'base', 'comp', 'desc', 'etq'];
@@ -58,6 +58,9 @@ function labPanel(pjId, pj, base, origId, pre) {
   const modIn = () => field('Otros bonos al Total de Laboratorio', inp(w.mod, v => { w.mod = v; upd(); alMod(); }, { type: 'number', step: '1', inputmode: 'numeric', placeholder: '0' }), 'Calidad del laboratorio, familiar, especialidad de Teoría Mágica, hechizos parecidos…');
   const sum = h('div', { class: 'lab-sum', 'aria-live': 'polite' });
   let upd = () => {};
+  // what the panel warns of keeps the entry from being saved (the one note that is not a requirement is left out)
+  let bloq = [];
+  const aviso = av => { bloq = av.filter(t => !/copia con errores/.test(t)); return warnList(av); };
   // las rutinas poco frecuentes de la estación (rutinas.js): su bono, o lo que resta dejar la Estimulada, y las horas de menos
   const rx = { bono: 0, horas: 0 };
 
@@ -135,7 +138,7 @@ function labPanel(pjId, pj, base, origId, pre) {
       sum.appendChild(h('ul', { class: 'lv-lista' }, chosen.map(t => { resto -= numv(t.nivel); return h('li', { class: resto < 0 ? 'mal' : null, text: txLabel(t) + ': −' + numv(t.nivel) + ' → quedan ' + resto }); })));
       const usado = new Map(); chosen.forEach(t => { const k = clave(t.tec, t.forma); usado.set(k, (usado.get(k) || 0) + numv(t.nivel)); });
       sum.appendChild(matrizLab(pj, base, pjId, { opts: { ajeno: chosen.some(ajeno), mod: w.mod, rut: rx.bono, horas: rx.horas, act: ['Hechizos', 'Textos'] }, usado: usado, marca: new Set(usado.keys()), titulo: 'Matriz de laboratorio de ' + pj.nombre }));
-      sum.appendChild(warnList(av) || okLine('Aprende ' + chosen.map(t => t.n).join(', ') + ': pasa' + (chosen.length > 1 ? 'n' : '') + ' a la ficha y a «Agotado por» al guardar.'));
+      sum.appendChild(aviso(av) || okLine('Aprende ' + chosen.map(t => t.n).join(', ') + ': pasa' + (chosen.length > 1 ? 'n' : '') + ' a la ficha y a «Agotado por» al guardar.'));
     };
   }
 
@@ -240,7 +243,7 @@ function labPanel(pjId, pj, base, origId, pre) {
       const rest = nivel - acc, more = pts ? Math.ceil(rest / pts) : 0;
       sum.appendChild(barraNiveles(Math.min(acc, nivel), nivel, 'Puntos del hechizo (' + (cur ? cur.acc + ' antes + ' : '') + pts + ' esta estación)'));
       sum.appendChild(mx(new Map([[clave(artOf(x.tec), artOf(x.forma)), nivel]])));
-      sum.appendChild(warnList(av) || okLine(rest <= 0 ? 'Lo termina esta estación: pasa a la ficha, y su texto, en sus notas cifradas, a la biblioteca.'
+      sum.appendChild(aviso(av) || okLine(rest <= 0 ? 'Lo termina esta estación: pasa a la ficha, y su texto, en sus notas cifradas, a la biblioteca.'
         : 'Faltan ' + rest + ' puntos' + (!pts ? '.' : more === 1 ? ': una estación más a este ritmo.' : ': unas ' + more + ' estaciones más a este ritmo.')));
     };
   }
@@ -286,24 +289,43 @@ function labPanel(pjId, pj, base, origId, pre) {
       if (niv > cap) av.push('Los niveles suman ' + niv + ' y le caben ' + cap + ' (Latín × ' + POR_LATIN + ').');
       chosen.forEach(t => { const p = trProblems(t); if (p.length) av.push(txLabel(t) + ': ' + p.join('; ') + '.'); });
       sum.appendChild(h('p', { class: 'fh', text: 'Niveles: ' + niv + ' de ' + cap + '.' }));
-      sum.appendChild(warnList(av) || okLine('Al guardar, ' + (chosen.length === 1 ? 'el texto queda' : 'los ' + chosen.length + ' textos quedan') + ' en latín en la biblioteca, legibles para cualquier mago.'));
+      sum.appendChild(aviso(av) || okLine('Al guardar, ' + (chosen.length === 1 ? 'el texto queda' : 'los ' + chosen.length + ' textos quedan') + ' en latín en la biblioteca, legibles para cualquier mago.'));
+    };
+  }
+
+  /* Extracción de vis (ArM5 p. 100): Total de Laboratorio de Creo Vim; un peón de vis Vim por cada diez puntos o fracción */
+  function drawExtraer() {
+    box.appendChild(modIn());
+    box.appendChild(sum);
+    upd = () => {
+      sum.innerHTML = '';
+      const LT = labTotal(pj, base, 'Creo', 'Vim', { mod: w.mod, rut: rx.bono, horas: rx.horas, pjId: pjId, act: ['Extracción de vis'] }), pe = Math.max(0, Math.ceil(Math.max(0, LT.total) / 10)), av = [];
+      if (sagaAura() <= 0) av.push('Hace falta un aura mágica: la vis se extrae del ambiente mágico.');
+      if (!pe) av.push('Con un Total de Laboratorio de ' + LT.total + ' no extrae ningún peón.');
+      sum.appendChild(h('p', { class: 'fh', text: 'Total de Laboratorio de Creo Vim: ' + labTxt(LT) + '. Extrae ' + pe + (pe === 1 ? ' peón' : ' peones') + ' de vis Vim (uno por cada diez puntos o fracción).' }));
+      sum.appendChild(aviso(av) || okLine('Al guardar, ' + (pe === 1 ? 'el peón entra' : 'los ' + pe + ' peones entran') + ' en la reserva de vis (Vim).'));
     };
   }
 
   function draw(k) {
     kind = k || '';
     box.innerHTML = '';
-    upd = () => {}; alMod = () => {};
+    upd = () => {}; alMod = () => {}; bloq = [];
     box.hidden = !kind;
     if (!kind) return;
     if (!/^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '')) box.appendChild(h('p', { class: 'note', text: 'El trabajo de laboratorio es cosa de magos y aprendices.' }));
-    ({ aprender: drawAprender, inventar: drawInventar, descifrar: drawDescifrar, traducir: drawTraducir })[kind]();
+    ({ aprender: drawAprender, inventar: drawInventar, descifrar: drawDescifrar, traducir: drawTraducir, extraer: drawExtraer })[kind]();
     upd();
   }
 
   /* what the entry stores (lab) and the spells it puts on the sheet (add) */
   function collect() {
     if (!kind) return { lab: null, add: [] };
+    if (bloq.length) return { error: 'No se cumplen los requisitos: ' + bloq[0] };
+    if (kind === 'extraer') {
+      const LT = labTotal(pj, base, 'Creo', 'Vim', { mod: w.mod, rut: rx.bono, horas: rx.horas, pjId: pjId, act: ['Extracción de vis'] });
+      return { lab: { tipo: kind, total: LT.total, peones: Math.max(0, Math.ceil(Math.max(0, LT.total) / 10)), arte: 'Vim', mod: numv(w.mod) || 0 }, add: [] };
+    }
     if (kind === 'aprender') {
       const chosen = w.textos.map(id => byId.get(id)).filter(Boolean);
       if (!chosen.length) return { error: 'Marca al menos un texto del que aprende.' };

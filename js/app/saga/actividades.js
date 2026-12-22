@@ -433,6 +433,7 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
     if (tipo === 'Escribir un libro') {
       const w = d.esc, r = calcEsc();
       if (!r.tema) return { error: 'Elige el tema del libro.' };
+      { const req = r.av.filter(t => !/tres meses/.test(t)); if (req.length) return { error: 'No se cumplen los requisitos: ' + req[0] }; }
       if (w.tipo === 'Summa' && !r.nivel) return { error: 'El nivel de la summa tiene que ser 1 o más.' };
       const n = r.cur ? r.cur.n : String(w.n || '').trim() || (w.tipo === 'Summa' ? 'Summa' : 'Tractatus') + ' de ' + r.tema;
       const esc = { tipo: w.tipo, tema: artOf(r.tema) || r.tema, idioma: r.idioma, calidad: r.calidad, n: n, puntos: r.puntos, acumulado: r.acumulado, total: r.total, fin: !!r.fin };
@@ -442,6 +443,7 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
     if (tipo === TIPO_OBJ) {
       const r = calcObj(), w = d.obj;
       if (!r) return { error: 'Elige la Técnica, la Forma y el nivel del efecto.' };
+      if (r.LT <= r.nivel) return { error: 'No se cumplen los requisitos: el Total de Laboratorio (' + r.LT + ') tiene que superar el nivel del efecto (' + r.nivel + ').' };
       const n = r.cur ? r.cur.n : String(w.n || '').trim() || 'Objeto encantado';
       return { out: { obj: { proyecto: w.proyecto || ('o' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)), n: n, efecto: r.cur ? r.cur.efecto : String(w.efecto || '').trim(),
         tec: artOf(r.x.tec), forma: artOf(r.x.forma), nivel: r.nivel, total: r.LT, puntos: r.pts, acumulado: r.acc, fin: r.fin } }, add: [] };

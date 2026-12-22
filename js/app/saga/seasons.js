@@ -665,14 +665,20 @@ function openXpEditor(pjId, anio, est, pre) {
     const f = d.reparto.find(x => String(x.r || '').trim() && !x.apr);
     d.reparto.push({ r: f ? f.r : '', px: n, _in: n, _raw: false, ind: true });
   };
+  const esLab = t => /^Laboratorio|^Traducir textos de laboratorio/.test(t || '');
+  const esLib = t => /^(Escribir|Copiar) un libro$/.test(t || '');
   const ponTipo = () => {
     // vis and the laboratory are for magi and apprentices: who is not one does not get them (unless it already has one of them written down)
     const nada = !/^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '');
-    const tipos = ACT_TIPOS.map(x => x[0]).filter(t => (!ACT_OCULTOS.includes(t) || t === d.tipo) && !(nada && t !== d.tipo && (t === 'Estudio: vis' || /^Laboratorio|^Traducir textos de laboratorio/.test(t))))
+    const tipos = ACT_TIPOS.map(x => x[0]).filter(t => (!ACT_OCULTOS.includes(t) || t === d.tipo) && !(nada && t !== d.tipo && (t === 'Estudio: vis' || esLab(t))))
       // summa and tractatus are one entry, «Estudiar de textos»: its two buttons choose which (the saved type is still 'Estudio: summa' or 'Estudio: tractatus')
-      .filter(t => t !== 'Estudio: tractatus').map(t => (t === 'Estudio: summa' ? ['Estudio: textos', 'Estudiar de textos'] : t));
-    const actual = /^Estudio: (summa|tractatus)$/.test(d.tipo || '') ? 'Estudio: textos' : d.tipo;
+      // the laboratory and the books are one entry each: a second list chooses the work (the saved type is still the specific one)
+      .filter(t => t !== 'Estudio: tractatus' && t !== 'Copiar un libro' && (!esLab(t) || t === 'Laboratorio'))
+      .map(t => (t === 'Estudio: summa' ? ['Estudio: textos', 'Estudiar de textos'] : t === 'Laboratorio' ? ['Laboratorio', 'Trabajo de laboratorio'] : t === 'Escribir un libro' ? ['Escribir un libro', 'Trabajo con libros'] : t));
+    const actual = /^Estudio: (summa|tractatus)$/.test(d.tipo || '') ? 'Estudio: textos' : esLab(d.tipo) ? 'Laboratorio' : esLib(d.tipo) ? 'Escribir un libro' : d.tipo;
     tipoBox.replaceChildren(field('Tipo de actividad', sel([['', '—']].concat(tipos), actual, elige)));
+    if (esLab(d.tipo)) tipoBox.append(field('Trabajo de laboratorio', sel([['Laboratorio', '—']].concat(ACT_TIPOS.map(x => x[0]).filter(t => esLab(t) && t !== 'Laboratorio').map(t => [t, t.replace(/^Laboratorio: /, '').replace(/^./, c => c.toUpperCase())])), d.tipo, elige)));
+    if (esLib(d.tipo)) tipoBox.append(field('Trabajo con libros', sel([['Escribir un libro', 'Escribir un libro'], ['Copiar un libro', 'Copiar un libro']], d.tipo, elige)));
     ponAventura();
   };
   function elige(v) {
@@ -752,15 +758,15 @@ function openXpEditor(pjId, anio, est, pre) {
   if (existing) actions.push(confirmButton('Borrar', 'Pulsa otra vez para borrar', async () => {
     let local = [], extra = [];
     // and the vis it spent goes back to the reserve
-    const visV = Object.keys(S.vis).find(k => S.vis[k].auto === 'estudio-' + origId);
+    const visV = Object.keys(S.vis).find(k => S.vis[k].auto === 'estudio-' + origId), visX = Object.keys(S.vis).find(k => S.vis[k].auto === 'extrae-' + origId);
     if (await dbWrite(() => {
-      const b = S.db.batch(); b.delete('avance/' + origId); if (visV) b.delete('vis/' + visV);
+      const b = S.db.batch(); b.delete('avance/' + origId); if (visV) b.delete('vis/' + visV); if (visX) b.delete('vis/' + visX);
       local = labOps(b, pjId, origId, null).concat(mejOps(b, pj, base, existing, null));
       extra = extrasOps(b, pj, origId, existing, null, null);
       // one student less: the others of the class get their px again
       local = local.concat(recalcAlumnos(b, [existing.apr && existing.apr.maestro, /^(Enseñar|Entrenar)$/.test(existing.tipo) ? pjId : null, existing.entr && existing.entr.maestro], Number(existing.anio), Number(existing.est), new Map([[origId, null]])));
       return b.commit();
-    }, 'Actividad borrada')) { localDel('av', origId); if (visV) localDel('vis', visV); applyLocal(local); aplicaExtra(extra); close(); }
+    }, 'Actividad borrada')) { localDel('av', origId); if (visV) localDel('vis', visV); if (visX) localDel('vis', visX); applyLocal(local); aplicaExtra(extra); close(); }
   }));
   const close = openModal('Actividad de la estación · ' + pj.nombre, body, actions);
   // the whole screen
@@ -825,7 +831,7 @@ function openXpEditor(pjId, anio, est, pre) {
     if (!out.reparto.length && !out.actividad && !out.lab && !Object.keys(ac.out).length) { toast('Añade al menos un arte o habilidad con sus PX, o describe la actividad.'); return; }
     save.disabled = true;
     // moved to another season: the new entry and the removal of the old one go in one request, never half of it
-    let local = [], visDoc = null, visRef = null, visBorra = null, extra = [];
+    let local = [], visDoc = null, visRef = null, visBorra = null, visDoc2 = null, visRef2 = null, visBorra2 = null, extra = [];
     const ok = await dbWrite(() => {
       const b = S.db.batch();
       b.set('avance/' + id, stamp(out, !existing));
@@ -837,6 +843,13 @@ function openXpEditor(pjId, anio, est, pre) {
           visDoc = stamp(Object.assign({}, viejo ? S.vis[viejo] : {}, { anio: out.anio, est: out.est, tipo: 'Estudio', nota: pj.nombre + ' estudia vis de ' + ve.arte, v: { [ve.arte]: -ve.peones }, auto: 'estudio-' + id }), !viejo);
           visRef = viejo ? { id: viejo } : S.db.collection('vis').doc(); b.set('vis/' + visRef.id, visDoc);
         } else if (viejo) { b.delete('vis/' + viejo); visBorra = viejo; }
+      }
+      // the vis extracted from the aura (Laboratorio: extraer vis): its pawns enter the reserve in the same request
+      { const v2 = Object.keys(S.vis).find(k => S.vis[k].auto === 'extrae-' + origId) || Object.keys(S.vis).find(k => S.vis[k].auto === 'extrae-' + id), pe = out.lab && out.lab.tipo === 'extraer' ? numv(out.lab.peones) : 0;
+        if (pe > 0) {
+          visDoc2 = stamp(Object.assign({}, v2 ? S.vis[v2] : {}, { anio: out.anio, est: out.est, tipo: 'Extracción', nota: pj.nombre + ' extrae vis del aura', v: { Vim: pe }, auto: 'extrae-' + id }), !v2);
+          visRef2 = v2 ? { id: v2 } : S.db.collection('vis').doc(); b.set('vis/' + visRef2.id, visDoc2);
+        } else if (v2) { b.delete('vis/' + v2); visBorra2 = v2; }
       }
       if (existing && id !== origId) b.delete('avance/' + origId);
       // and what its lab work changes: spells on the sheet, texts in the library (undoing what the entry did before)
@@ -852,7 +865,7 @@ function openXpEditor(pjId, anio, est, pre) {
       return b.commit();
     }, 'Actividad guardada: ' + sname(out.anio, out.est));
     save.disabled = false;
-    if (ok) { if (existing && id !== origId) localDel('av', origId); localPut('av', id, out); if (visDoc) localPut('vis', visRef.id, visDoc); if (visBorra) localDel('vis', visBorra); applyLocal(local); aplicaExtra(extra); close(); }
+    if (ok) { if (existing && id !== origId) localDel('av', origId); localPut('av', id, out); if (visDoc) localPut('vis', visRef.id, visDoc); if (visBorra) localDel('vis', visBorra); if (visDoc2) localPut('vis', visRef2.id, visDoc2); if (visBorra2) localDel('vis', visBorra2); applyLocal(local); aplicaExtra(extra); close(); }
   });
 }
 const aplicaExtra = L => L.forEach(([k, id, doc]) => { if (doc) localPut(k, id, doc); else localDel(k, id); });

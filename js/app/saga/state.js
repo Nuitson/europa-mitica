@@ -47,6 +47,7 @@ const ACT_TIPOS = [
   ['Práctica', '4 a 8, normalmente 4.'],
   ['Exposición', '2 px.'],
   ['Laboratorio', 'exposición: 2 px en algo relacionado.'],
+  ['Laboratorio: extraer vis', 'exposición: 2 px en algo relacionado. Un peón de vis Vim por cada diez puntos del Total de Creo Vim.'],
   ['Laboratorio: aprender de textos', 'exposición: 2 px en algo relacionado.'],
   ['Laboratorio: inventar un hechizo', 'exposición: 2 px en algo relacionado.'],
   ['Laboratorio: descifrar un texto', 'exposición: 2 px en algo relacionado.'],
