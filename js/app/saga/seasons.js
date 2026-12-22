@@ -37,6 +37,8 @@ const PRACTICA = [
   ['area7', 'Conocimiento de Área: la explora a fondo', 7, 'Quien tiene la estación entera libre para recorrerla, o trabaja de mensajero por ella, practica con 7.'],
   ['forzado', 'Obligado a trabajar o comerciar en ese entorno', 5, 'Estar forzado a comerciar o trabajar en un entorno que pone en contacto directo con esa actividad (por ejemplo, trabajar en un barco) da 5.'],
   ['hechizo', 'Dominar un hechizo, lanzándolo una y otra vez', 5, 'Practicar un hechizo para dominarlo, lanzándolo repetidas veces, da 5. Los PX van a la Maestría de ese hechizo.']];
+/* what the parchment and ink of a finished book cost («Alianzas», p. 95: enough for four undecorated books, 1 libra): its Tesorería movement */
+const LIBRAS_LIBRO = 0.25;
 const PRACTICA_TXT = 'Los PX de la práctica se pueden repartir entre varias Habilidades; si la calidad no es la misma para todas, vale la menor. Las Artes Herméticas no suben con la práctica (su equivalente es estudiar vis). En cualquier otro caso, la calidad es 4.';
 
 /* ---------- ESTACIONES */
@@ -715,6 +717,8 @@ function openXpEditor(pjId, anio, est, pre) {
     tipoBox.replaceChildren(field('Tipo de actividad', sel([['', '—']].concat(tipos), actual, elige)));
     if (esLab(d.tipo)) tipoBox.append(field('Trabajo de laboratorio', sel([['Laboratorio', '—']].concat(ACT_TIPOS.map(x => x[0]).filter(t => esLab(t) && t !== 'Laboratorio').map(t => [t, t.replace(/^Laboratorio: /, '').replace(/^./, c => c.toUpperCase())])), d.tipo, elige)));
     if (esLib(d.tipo)) tipoBox.append(field('Trabajo con libros', sel([['Escribir un libro', 'Escribir un libro'], ['Copiar un libro', 'Copiar un libro']], d.tipo, elige)));
+    // the copies that are finished this season: each costs the parchment and ink of a book (a summa copied over several seasons: 0 until the last)
+    if (d.tipo === 'Copiar un libro') tipoBox.append(field('Copias que termina esta estación', inp(d.copias == null ? 1 : d.copias, v => { d.copias = v; }, { type: 'number', min: '0', step: '1', inputmode: 'numeric' }), 'Cada copia termina un libro y cuesta ' + String(LIBRAS_LIBRO).replace('.', ',') + ' libras de pergamino y tinta; una summa que lleva varias estaciones, 0 hasta la última.'));
     fondo();
     ponAventura();
   };
@@ -797,15 +801,15 @@ function openXpEditor(pjId, anio, est, pre) {
   if (existing) actions.push(confirmButton('Borrar', 'Pulsa otra vez para borrar', async () => {
     let local = [], extra = [];
     // and the vis it spent goes back to the reserve
-    const visV = Object.keys(S.vis).find(k => S.vis[k].auto === 'estudio-' + origId), visX = Object.keys(S.vis).find(k => S.vis[k].auto === 'extrae-' + origId);
+    const visV = Object.keys(S.vis).find(k => S.vis[k].auto === 'estudio-' + origId), visX = Object.keys(S.vis).find(k => S.vis[k].auto === 'extrae-' + origId), tesL = Object.keys(S.tes).find(k => S.tes[k].auto === 'libro-' + origId);
     if (await dbWrite(() => {
-      const b = S.db.batch(); b.delete('avance/' + origId); if (visV) b.delete('vis/' + visV); if (visX) b.delete('vis/' + visX);
+      const b = S.db.batch(); b.delete('avance/' + origId); if (visV) b.delete('vis/' + visV); if (visX) b.delete('vis/' + visX); if (tesL) b.delete('tesoreria/' + tesL);
       local = labOps(b, pjId, origId, null).concat(mejOps(b, pj, base, existing, null));
       extra = extrasOps(b, pj, origId, existing, null, null);
       // one student less: the others of the class get their px again
       local = local.concat(recalcAlumnos(b, [existing.apr && existing.apr.maestro, /^(Enseñar|Entrenar)$/.test(existing.tipo) ? pjId : null, existing.entr && existing.entr.maestro], Number(existing.anio), Number(existing.est), new Map([[origId, null]])));
       return b.commit();
-    }, 'Actividad borrada')) { localDel('av', origId); if (visV) localDel('vis', visV); if (visX) localDel('vis', visX); applyLocal(local); aplicaExtra(extra); close(); aplicaRutinas(pjId); }
+    }, 'Actividad borrada')) { localDel('av', origId); if (visV) localDel('vis', visV); if (visX) localDel('vis', visX); if (tesL) localDel('tes', tesL); applyLocal(local); aplicaExtra(extra); close(); aplicaRutinas(pjId); }
   }));
   const close = openModal('Actividad de la estación · ' + pj.nombre, body, actions);
   // the whole screen
@@ -854,6 +858,7 @@ function openXpEditor(pjId, anio, est, pre) {
     }
     if (out.tipo === 'Estudio: vis' && d.signif) out.signif = { n: String(d.signif.n || '').trim(), poder: Math.max(0, Math.round(numv(d.signif.poder))) };
     if (d.corr) out.corr = true;
+    if (out.tipo === 'Copiar un libro') out.copias = Math.max(0, Math.min(99, Math.round(numv(d.copias == null ? 1 : d.copias))));
     rutGuarda(d, out);
     if (existing && existing.origen) out.origen = existing.origen;
     // (a season of a followed experience package keeps its place in the count while it is still that: paquetes.js)
@@ -893,7 +898,7 @@ function openXpEditor(pjId, anio, est, pre) {
     if (futura && ((out.esc && out.esc.fin) || (out.obj && out.obj.fin) || out.ca || (out.tipo === 'Estudio: vis' && !out.signif && out.visEst) || (out.lab && out.lab.tipo === 'extraer' && numv(out.lab.peones) > 0))) out.pend = true;
     save.disabled = true;
     // moved to another season: the new entry and the removal of the old one go in one request, never half of it
-    let local = [], visDoc = null, visRef = null, visBorra = null, visDoc2 = null, visRef2 = null, visBorra2 = null, extra = [];
+    let local = [], visDoc = null, visRef = null, visBorra = null, visDoc2 = null, visRef2 = null, visBorra2 = null, tesDoc = null, tesRef = null, tesBorra = null, extra = [];
     const ok = await dbWrite(() => {
       const b = S.db.batch();
       b.set('avance/' + id, stamp(out, !existing));
@@ -913,6 +918,13 @@ function openXpEditor(pjId, anio, est, pre) {
           visRef2 = v2 ? { id: v2 } : S.db.collection('vis').doc(); b.set('vis/' + visRef2.id, visDoc2);
         } else if (v2) { b.delete('vis/' + v2); visBorra2 = v2; }
       }
+      // the parchment and ink of a book that is finished with this entry: one Tesorería movement (changed or removed with the entry; none without accounting)
+      { const viejoT = Object.keys(S.tes).find(k => S.tes[k].auto === 'libro-' + origId) || Object.keys(S.tes).find(k => S.tes[k].auto === 'libro-' + id);
+        const nLib = (out.esc && out.esc.fin ? 1 : 0) + (out.tipo === 'Copiar un libro' ? numv(out.copias) : 0);
+        if (nLib > 0 && contabilidad() !== 'ninguna') {
+          tesDoc = stamp(Object.assign({}, viejoT ? S.tes[viejoT] : {}, { anio: out.anio, est: out.est, concepto: out.esc ? 'Pergamino y tinta de «' + out.esc.n + '»' : 'Pergamino y tinta de ' + (nLib === 1 ? 'una copia' : nLib + ' copias') + ' de libros', libras: -Math.round(nLib * LIBRAS_LIBRO * 100) / 100, cat: 'Materiales de escritura', auto: 'libro-' + id }), !viejoT);
+          tesRef = viejoT ? { id: viejoT } : S.db.collection('tesoreria').doc(); b.set('tesoreria/' + tesRef.id, tesDoc);
+        } else if (viejoT) { b.delete('tesoreria/' + viejoT); tesBorra = viejoT; } }
       if (existing && id !== origId) b.delete('avance/' + origId);
       // and what its lab work changes: spells on the sheet, texts in the library (undoing what the entry did before)
       local = labOps(b, pjId, existing ? origId : null, { id: id, lab: out.lab || null, add: futura ? [] : nuevos, tx: lw.tx || [] });
@@ -927,7 +939,7 @@ function openXpEditor(pjId, anio, est, pre) {
       return b.commit();
     }, 'Actividad guardada: ' + sname(out.anio, out.est));
     save.disabled = false;
-    if (ok) { if (existing && id !== origId) localDel('av', origId); localPut('av', id, out); if (visDoc) localPut('vis', visRef.id, visDoc); if (visBorra) localDel('vis', visBorra); if (visDoc2) localPut('vis', visRef2.id, visDoc2); if (visBorra2) localDel('vis', visBorra2); applyLocal(local); aplicaExtra(extra); close(); aplicaRutinas(pjId); }
+    if (ok) { if (existing && id !== origId) localDel('av', origId); localPut('av', id, out); if (visDoc) localPut('vis', visRef.id, visDoc); if (visBorra) localDel('vis', visBorra); if (visDoc2) localPut('vis', visRef2.id, visDoc2); if (visBorra2) localDel('vis', visBorra2); if (tesDoc) localPut('tes', tesRef.id, tesDoc); if (tesBorra) localDel('tes', tesBorra); applyLocal(local); aplicaExtra(extra); close(); aplicaRutinas(pjId); }
   });
 }
 const aplicaExtra = L => L.forEach(([k, id, doc]) => { if (doc) localPut(k, id, doc); else localDel(k, id); });

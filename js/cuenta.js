@@ -423,7 +423,12 @@ function crear(ctx) {
         try { const r = await api('cerrarSesiones', { token: ses.token }); ctx.putSession({ token: r.token }, !!lsGet('em:sesion')); ses.token = r.token; dice('Se ha cerrado la sesión en los demás dispositivos.'); }
         catch (e) { dice(e.message); }
       } });
-      [imagen, datos, clave].forEach(f => panel.appendChild(f));
+      // the language of the page (js/i18n.js): kept in this browser; the hybrid, the web as it is, comes by default
+      const I = window.EM_I18N || { modo: 'hibrido', modos: [], pon: () => {} };
+      const idioma = el('div', { class: 'gate-form gate-plain' }, [
+        el('h3', { class: 'gate-h2', text: 'Idioma de la página' }),
+        fld('p-idioma', 'Idioma', el('select', { id: 'p-idioma', translate: 'no', onchange: ev => { I.pon(ev.target.value); location.reload(); } }, I.modos.map(([v, t]) => el('option', { value: v, text: t, selected: v === I.modo ? true : null }))), 'Híbrido: la web como es hoy. Castellano: todo en castellano. English: everything in English. Se guarda en este navegador.')]);
+      [imagen, datos, idioma, clave].forEach(f => panel.appendChild(f));
       panel.appendChild(el('div', { class: 'gate-act' }, [cerrar]));
       panel.appendChild(estado);
     }
