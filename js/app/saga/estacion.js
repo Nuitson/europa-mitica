@@ -8,7 +8,7 @@
 import { ARTS, h } from '../base.js';
 import { S, SEASONS, tkey } from './state.js';
 import { dbWrite, localPut, openModal, pjLink, pjsSorted, stamp, toast } from './core.js';
-import { canWrite, clone, snext, sname, visDeEstacion } from './rules.js';
+import { canWrite, skey, snext, sname, visDeEstacion } from './rules.js';
 import { finDeAlianza } from './alianza.js';
 import { propuestaPago } from './gobierno.js';
 import { contabilidad, writeEstado } from './seasons.js';
@@ -18,6 +18,7 @@ import { propuestasInf } from './informidad.js';
 import { aventurasDe } from './escenas.js';
 import { conexionesPendientes, entregasPendientes } from './actividades.js';
 import { propuestasPaq, sigue } from './paquetes.js';
+import { mejoresPendientes } from './mejoralab.js';
 
 const r2 = x => Math.round(x * 100) / 100;
 const CAT_GASTO = { 'Armas y armaduras': 'Armas y armaduras', 'Consumibles': 'Consumibles', 'Edificios': 'Edificios', 'Laboratorios': 'Laboratorios', 'Materiales de escritura': 'Materiales de escritura', 'Provisiones': 'Provisiones', 'Salarios': 'Salarios' };
@@ -73,19 +74,29 @@ function pendientesDe(a, e, conPaquete) {
   return out;
 }
 
-/* the spells the season that ends gave (the entries' «dif», kept apart until the season passed): they go onto the sheets now */
+/* the spells the seasons that end gave (the entries' «dif», kept apart until the season passed): they go onto the sheets now.
+   Every entry up to (a, e) that still holds some: a season skipped with «Marcar como estación actual», or a box unticked, is handed over the next time.
+   It reads the sheet and the entry when it runs and writes only what it changes (hechizos, dif): the Informidad row just added, or what the player changed meanwhile, stays. */
 function hechizosPendientes(a, e) {
-  return Object.keys(S.av || {}).filter(k => { const x = S.av[k]; return x && Number(x.anio) === a && Number(x.est) === e && Array.isArray(x.dif) && x.dif.length && S.pj[x.pj]; }).map(k => {
+  return Object.keys(S.av || {}).filter(k => { const x = S.av[k]; return x && skey(Number(x.anio), Number(x.est)) <= skey(a, e) && Array.isArray(x.dif) && x.dif.length && S.pj[x.pj]; }).map(k => {
     const x = S.av[k], pj = S.pj[x.pj];
-    return { tag: 'Hechizos', txt: pj.nombre + ' aprende ' + x.dif.map(s => s.n).join(', '), run: async () => {
-      const doc = clone(pj), av = clone(x), saben = new Set((doc.hechizos || []).map(s => tkey(s.n)));
-      doc.hechizos = (doc.hechizos || []).concat(x.dif.filter(s => !saben.has(tkey(s.n))).map(s => Object.assign({}, s, { est: k })));
-      delete av.dif;
-      const d1 = stamp(doc), d2 = stamp(av);
-      if (!(await dbWrite(() => { const b = S.db.batch(); b.set('personajes/' + x.pj, d1); b.set('avance/' + k, d2); return b.commit(); }, null))) return false;
-      localPut('pj', x.pj, d1); localPut('av', k, d2); return true;
+    return { tag: 'Hechizos', txt: pj.nombre + ' aprende ' + x.dif.map(s => s.n).join(', ') + (skey(Number(x.anio), Number(x.est)) < skey(a, e) ? ' (' + sname(Number(x.anio), Number(x.est)) + ')' : ''), run: async () => {
+      const av = S.av[k], p = S.pj[x.pj];
+      if (!av || !p) return true;
+      const saben = new Set((p.hechizos || []).map(s => tkey(s.n)));
+      const hz = (p.hechizos || []).concat((av.dif || []).filter(s => !saben.has(tkey(s.n))).map(s => Object.assign({}, s, { est: k })));
+      const d1 = stamp({ hechizos: hz }, false), d2 = stamp({ dif: [] }, false);
+      if (!(await dbWrite(() => { const b = S.db.batch(); b.update('personajes/' + x.pj, d1); b.update('avance/' + k, d2); return b.commit(); }, null))) return false;
+      localPut('pj', x.pj, Object.assign({}, S.pj[x.pj], d1)); localPut('av', k, Object.assign({}, S.av[k], d2)); return true;
     } };
   });
+}
+
+/* everything that waits for the season (a, e) to end, as items { tag, txt, run }: the spells, the books, objects and vis, the Arcane Connections */
+function entregasDe(a, e) {
+  const L = hechizosPendientes(a, e).concat(entregasPendientes(a, e), mejoresPendientes(a, e));
+  conexionesPendientes(a, e).forEach(c => L.push({ tag: 'Armería', txt: c.txt, run: async () => { const doc = stamp(c.doc, true); if (!(await dbWrite(() => S.db.doc('armeria/' + c.id).set(doc), null))) return false; localPut('arm', c.id, doc); return true; } }));
+  return L;
 }
 
 /* the window of «Pasar a …»: the pending and the proposed movements, with a tick each */
@@ -93,9 +104,7 @@ async function openPasar(a, e) {
   const paq = await propuestasPaq(a, e);
   if (!paq) return;
   // the grogs that follow a package get it now (it is their activity), before the Informidad goes into the same entry
-  const [na, ne] = snext(a, e), prop = propuestas(na, ne), pend = pendientesDe(a, e, new Set(paq.map(x => x.pj))), pnj = paq.concat(S.owner === true ? propuestasPnj(a, e) : [], propuestasInf(a, e), hechizosPendientes(a, e), entregasPendientes(a, e));
-  // the Arcane Connections fixed this season go into the armoury when it ends (actividades.js)
-  conexionesPendientes(a, e).forEach(c => pnj.push({ tag: 'Armería', txt: c.txt, run: async () => { const doc = stamp(c.doc, true); if (!(await dbWrite(() => S.db.doc('armeria/' + c.id).set(doc), null))) return false; localPut('arm', c.id, doc); return true; } }));
+  const [na, ne] = snext(a, e), prop = propuestas(na, ne), pend = pendientesDe(a, e, new Set(paq.map(x => x.pj))), pnj = paq.concat(S.owner === true ? propuestasPnj(a, e) : [], propuestasInf(a, e), entregasDe(a, e));
   const body = [];
   if (pend.length) {
     body.push(h('p', { class: 'note warn', text: 'Queda esto por hacer en ' + sname(a, e) + ' (puedes pasar igualmente):' }));
@@ -140,4 +149,4 @@ async function openPasar(a, e) {
   });
 }
 
-export { openPasar, pendientesDe, propuestas };
+export { entregasDe, openPasar, pendientesDe, propuestas };

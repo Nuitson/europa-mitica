@@ -12,8 +12,8 @@
      si pifia, además Deficiencia Oculta. */
 import { h } from '../base.js';
 import { S } from './state.js';
-import { field, inp, sel, stamp } from './core.js';
-import { entriesOf, habLevel, numv, pjCar, skey } from './rules.js';
+import { dbWrite, field, inp, localPut, sel, stamp } from './core.js';
+import { calc, entriesOf, habLevel, numv, pjCar, skey } from './rules.js';
 import { estres } from './combate.js';
 import { labCalc, labData, PTS } from './laboratory.js';
 import { LAB_ADUENARSE, LAB_DEFECTOS, LAB_PERFEC, LAB_VIRTUDES } from './laboratoriolibro.js';
@@ -154,9 +154,26 @@ function mejoraBox(d, pj, pjId, origId, c) {
 function mejOps(b, pj, c, oldEnt, nuevo) {
   const D = labData(), docs = {};
   const actual = id => docs[id] || (S.lab[id] ? clon(S.lab[id]) : null);
-  if (oldEnt && oldEnt.mej && oldEnt.mej.antes) { const L = actual(oldEnt.mej.lab); if (L) docs[oldEnt.mej.lab] = Object.assign(L, clon(oldEnt.mej.antes)); }
-  if (nuevo && nuevo.mej && D) { const L = actual(nuevo.mej.lab); if (L) docs[nuevo.mej.lab] = aplica(L, nuevo.mej, habLevel(c, 'Teoría Mágica'), D).lab; }
+  if (oldEnt && oldEnt.mej && oldEnt.mej.antes && !oldEnt.mejPend) { const L = actual(oldEnt.mej.lab); if (L) docs[oldEnt.mej.lab] = Object.assign(L, clon(oldEnt.mej.antes)); }
+  if (nuevo && nuevo.mej && D && !nuevo.mejPend) { const L = actual(nuevo.mej.lab); if (L) docs[nuevo.mej.lab] = aplica(L, nuevo.mej, habLevel(c, 'Teoría Mágica'), D).lab; }
   return Object.keys(docs).map(id => { const doc = stamp(docs[id], false); b.set('laboratorios/' + id, doc); return ['lab', id, doc]; });
+}
+/* the improvement of a season still to come waits (mejPend): when the season ends it is applied to the laboratory as it is then.
+   Every entry up to (a, e) that still holds one: { tag, txt, run } */
+function mejoresPendientes(a, e) {
+  return Object.keys(S.av || {}).filter(k => { const x = S.av[k]; return x && x.mej && x.mejPend && skey(Number(x.anio), Number(x.est)) <= skey(a, e) && S.pj[x.pj] && S.lab[x.mej.lab]; }).map(k => {
+    const x = S.av[k];
+    return { tag: 'Laboratorio', txt: S.pj[x.pj].nombre + ': ' + mejTxt(x).replace(/^Mejora el laboratorio: /, 'mejora el laboratorio, '), run: async () => {
+      const av = S.av[k], L = av && av.mej && S.lab[av.mej.lab], D = labData();
+      if (!av || !L) return true;
+      if (!D) return false;
+      const mej = clon(av.mej);
+      mej.antes = { perf: Math.round(numv(L.perf)), vd: clon(L.vd || []), previo: L.previo || '', calc: clon(L.calc || {}) };
+      const lab = stamp(aplica(clon(L), mej, habLevel(calc(S.pj[av.pj], entriesOf(av.pj)), 'Teoría Mágica'), D).lab, false), d2 = stamp({ mej: mej, mejPend: false }, false);
+      if (!(await dbWrite(() => { const b = S.db.batch(); b.set('laboratorios/' + mej.lab, lab); b.update('avance/' + k, d2); return b.commit(); }, null))) return false;
+      localPut('lab', mej.lab, lab); localPut('av', k, Object.assign({}, S.av[k], d2)); return true;
+    } };
+  });
 }
 const mejTxt = e => {
   const m = e && e.mej;
@@ -164,4 +181,4 @@ const mejTxt = e => {
   return 'Mejora el laboratorio: ' + [m.adu ? 'se adueña de él' : '', m.perf ? 'Perfeccionamiento ' + (numv(m.antes && m.antes.perf) + 1) : '', ...(m.pon || []).map(x => 'instala ' + x.n + (x.hecha ? '' : ' (1 de 2)')), ...(m.quita || []).map(x => 'quita ' + x.n + (x.hecha ? '' : ' (1 de 2)'))].filter(Boolean).join(', ');
 };
 
-export { aplica, mejOps, mejoraBox, mejTxt, TIPO as MEJORA_TIPO };
+export { aplica, mejOps, mejoresPendientes, mejoraBox, mejTxt, TIPO as MEJORA_TIPO };

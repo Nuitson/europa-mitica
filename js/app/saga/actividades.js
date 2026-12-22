@@ -48,7 +48,8 @@ function temasDe(c) {
   const L = ARTS.filter(a => traitLevel(c, a).lv >= 5).concat((c.hab || []).filter(x => x.cat !== 'Reputaciones' && traitLevel(c, x.n).lv >= 2).map(x => x.n));
   return L.sort((x, y) => traitLevel(c, y).lv - traitLevel(c, x).lv);
 }
-const baseDe = (id, sin) => calc(S.pj[id], entriesOf(id), sin, true);   // (the editor plans: it counts the seasons still to come)
+/* the character as the editor plans it: the seasons before the entry's (sin: its id, «pj--año-est»), passed or not */
+const baseDe = (id, sin) => { const m = /--(\d+)-(\d)$/.exec(String(sin || '')); return calc(S.pj[id], entriesOf(id), sin, m ? skey(m[1], m[2]) : true); };
 
 /* a class of an Ability or an Art: the teacher's figures for n students */
 function clase(tId, a, e, tema, n) {
@@ -471,9 +472,14 @@ const objetoDe = (pj, id, doc) => ({ n: doc.obj.n, tipo: 'Objeto mágico', cant:
 const visCaDe = (pj, id, doc) => ({ anio: Number(doc.anio), est: Number(doc.est), tipo: 'Laboratorio', nota: pj.nombre + ' fija una Conexión Arcana con ' + doc.ca.con, v: { Vim: -1 }, auto: 'ca-' + id });
 /* at the end of a season (estacion.js): what its entries give that waited for it (finished books, enchanted objects, vis spent or extracted),
    one item per entry: { tag, txt, run } */
+/* the entries whose deliveries are due when the season (a, e) ends: its own, and the earlier ones that still wait (x.pend: a season skipped, a box unticked) */
+function porEntregar(a, e) {
+  const k0 = skey(a, e);
+  return Object.keys(S.av || {}).filter(k => { const x = S.av[k], kx = x ? skey(Number(x.anio), Number(x.est)) : 0; return x && (kx === k0 || (x.pend && kx < k0)); }).map(k => [k, S.av[k]]);
+}
 function entregasPendientes(a, e) {
   const out = [], vis = Object.values(S.vis || {});
-  [...delaEstacion(a, e)].forEach(([k, x]) => {
+  porEntregar(a, e).forEach(([k, x]) => {
     const pj = S.pj[x.pj]; if (!pj) return;
     const docs = [], txt = [];
     if (x.esc && x.esc.fin && !(S.li || {})['esc-' + k]) { docs.push(['libros', 'li', 'esc-' + k, libroDe(pj, k, x)]); txt.push('libro «' + (x.esc.n || '') + '»'); }
@@ -490,8 +496,11 @@ function entregasPendientes(a, e) {
     if (!docs.length) return;
     out.push({ tag: 'Libros y vis', txt: pj.nombre + ': ' + txt.join(', '), run: async () => {
       const hechos = docs.map(([col, key, kid, d]) => [col, key, kid || S.db.collection(col).doc().id, stamp(d, true)]);
-      if (!(await dbWrite(() => { const b = S.db.batch(); hechos.forEach(([col, , kid, d]) => b.set(col + '/' + kid, d)); return b.commit(); }, null))) return false;
-      hechos.forEach(([, key, kid, d]) => localPut(key, kid, d)); return true;
+      const marca = x.pend ? stamp({ pend: false }, false) : null;   // (the entry is delivered: written apart, so what changed in it meanwhile stays)
+      if (!(await dbWrite(() => { const b = S.db.batch(); hechos.forEach(([col, , kid, d]) => b.set(col + '/' + kid, d)); if (marca) b.update('avance/' + k, marca); return b.commit(); }, null))) return false;
+      hechos.forEach(([, key, kid, d]) => localPut(key, kid, d));
+      if (marca && S.av[k]) localPut('av', k, Object.assign({}, S.av[k], marca));
+      return true;
     } });
   });
   return out;
@@ -516,7 +525,7 @@ function extrasOps(b, pj, oldId, old, id, doc) {
 }
 /* at the end of a season (estacion.js): the Arcane Connections fixed in it that are not in the armoury yet */
 function conexionesPendientes(a, e) {
-  return [...delaEstacion(a, e)].filter(([k, x]) => x.ca && x.ca.con && S.pj[x.pj] && !(S.arm || {})['ca-' + k]).map(([k, x]) => ({ id: 'ca-' + k, doc: conexionDe(S.pj[x.pj], k, x), txt: S.pj[x.pj].nombre + ': Conexión Arcana con ' + x.ca.con }));
+  return porEntregar(a, e).filter(([k, x]) => x.ca && x.ca.con && S.pj[x.pj] && !(S.arm || {})['ca-' + k]).map(([k, x]) => ({ id: 'ca-' + k, doc: conexionDe(S.pj[x.pj], k, x), txt: S.pj[x.pj].nombre + ': Conexión Arcana con ' + x.ca.con }));
 }
 
 /* the students of the teachers touched by this request get their px again (one more or one less in the class, or another subject).

@@ -312,7 +312,9 @@ const afXp = (b, on) => on ? Math.ceil(b * 1.5) : b;
 const DOM_ROW = /^\s*maestr[ií]a\s*(?:de\b|:)\s*(.+?)\s*$/i;
 const domName = r => { const m = DOM_ROW.exec(String(r || '')); return m ? m[1] : ''; };
 /* A season's experience counts on the sheet only once the season has passed (the master moves the saga on): what is written for the
-   current season or a later one is planned, not earned. todo = true counts everything (the season editor plans on top of the later ones). */
+   current season or a later one is planned, not earned. Exceptions: the experience packages (paquete), and the rows written during play (auto: Informidad,
+   corr: the correspondence, ahora: Reputation, Twilight…) in the current season. todo = true counts everything; todo = a season key (skey) counts the
+   seasons before it (the season editor plans on top of the earlier ones, passed or not). */
 const pasadaSt = e => skey(Number(e.anio), Number(e.est)) < skey(...curSeason());
 function calc(pj, entries, skip, todo) {
   const fx = vdEffects(pj);
@@ -329,10 +331,14 @@ function calc(pj, entries, skip, todo) {
   let inf = numv(pj.informidad), total = 0;
   entries.forEach(e => {
     if (skip && e._id === skip) return;
-    if (!todo && !pasadaSt(e)) return;
+    const kE = skey(Number(e.anio), Number(e.est)), kC = skey(...curSeason());
+    if (typeof todo === 'number' && kE >= todo) return;
+    if (!todo && !e.paquete && kE > kC) return;
+    const juego = !todo && !e.paquete && kE === kC;   // (the current season: only the rows written during play)
     (e.reparto || []).forEach(r => {
       const px = numv(r.px);
       if (!r.r || !px) return;
+      if (juego && !(r.auto || r.corr || r.ahora)) return;
       const dn = domName(r.r);
       if (dn) { total += px; dom[tkey(dn)] = (dom[tkey(dn)] || 0) + px; return; }
       const art = artOf(r.r), k = tkey(r.r);

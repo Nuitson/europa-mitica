@@ -8,7 +8,7 @@
 import { campoImagen, dibujoArte, guardaImagen } from './imagenlibro.js';
 import { ABBR, ARTS_F, ARTS_T, artOf, DOCS, h, R } from '../base.js';
 import { S, tkey } from './state.js';
-import { canWrite, numv, sname, skey } from './rules.js';
+import { canWrite, curSeason, numv, sname, skey } from './rules.js';
 import { confirmButton, datalist, dbWrite, falta, field, inp, localDel, localPut, openModal, pjsSorted, sel, stamp, toast } from './core.js';
 import { hechCat } from '../info.js';
 import { textosAliados } from './bibaliada.js';
@@ -68,8 +68,10 @@ function hojaRows() {
 }
 /* the enchantment texts (textos/{id} with clase 'enc', «Biblioteca» → Encantamientos): not spells to learn */
 const esEnc = d => !!d && d.clase === 'enc';
+/* does an entry's season count? hasta: the season key the editor is on (the seasons before it, passed or not); without it, only the seasons that passed */
+const dentro = (e, hasta) => skey(Number(e.anio), Number(e.est)) < (hasta != null ? hasta : skey(...curSeason()));
 /* every text, with what the seasons did (in their order); skip: an entry to leave out (the one being edited) */
-function txList(skip, conAliada, pjId) {
+function txList(skip, conAliada, pjId, hasta) {
   const out = [], byId = new Map();
   const put = t => { t.cifra = cipherOf(t); out.push(t); byId.set(t._id, t); };
   // a text brought from the sheet into the web (hoja: its row's id) keeps that id, so what the seasons say of it still holds
@@ -83,7 +85,7 @@ function txList(skip, conAliada, pjId) {
   // los textos de las bibliotecas de las alianzas aliadas con acceso (solo para aprender en una estación)
   if (conAliada) textosAliados(pjId).forEach(put);
   // the seasons, oldest first: inventions add their text, learning marks it used, translations put it in Latin
-  Object.keys(S.av).filter(id => id !== skip && S.av[id].lab).map(id => Object.assign({ _id: id }, S.av[id]))
+  Object.keys(S.av).filter(id => id !== skip && S.av[id].lab && dentro(S.av[id], hasta)).map(id => Object.assign({ _id: id }, S.av[id]))
     .sort((x, y) => skey(x.anio, x.est) - skey(y.anio, y.est)).forEach(e => {
       const L2 = e.lab, pj = S.pj[e.pj] || {}, who = String(pj.nombre || '').trim();
       if (L2.tipo === 'inventar' && L2.fin && L2.hechizo) {
@@ -97,11 +99,11 @@ function txList(skip, conAliada, pjId) {
 
 /* the ciphers a magus has broken: { first name of the cipher's magus: highest level deciphered }. Deciphering a text takes
    seasons of Lab Total points (lab.tipo «descifrar»); once they reach its level, the magus reads that author's notes up to it */
-function cifrasDe(pjId, skip) {
+function cifrasDe(pjId, skip, hasta) {
   const acc = new Map(), out = {};
   Object.keys(S.av).forEach(id => {
     const e = S.av[id], L = e.lab;
-    if (e.pj !== pjId || id === skip || !L || L.tipo !== 'descifrar' || !L.texto) return;
+    if (e.pj !== pjId || id === skip || !dentro(e, hasta) || !L || L.tipo !== 'descifrar' || !L.texto) return;
     const a = acc.get(L.texto) || { pts: 0, nivel: numv(L.nivel), autor: L.autor || '' };
     a.pts += numv(L.puntos);
     acc.set(L.texto, a);

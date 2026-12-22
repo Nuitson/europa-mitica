@@ -34,7 +34,7 @@ js/app/               la aplicación, en módulos de JavaScript (ES modules):
   saga/home.js          la saga en la barra lateral, en el inicio y en las cifras vivas de las hojas
   saga/homebrew.js      reglas caseras y material de blogs que el máster activa (pestaña «Homebrew» de las Opciones)
   saga/hbview.js        las páginas del material homebrew: #hb, cada grupo de tipo y autor y cada entrada
-  saga/seasons.js       estaciones: reparto de experiencia, vis y tesorería (los px y los hechizos de una estación entran en la ficha cuando el máster la pasa; hasta entonces son un plan)
+  saga/seasons.js       estaciones: reparto de experiencia, vis y tesorería (los px de una estación entran en la ficha cuando el máster la pasa, salvo los paquetes y lo anotado en juego; los hechizos, libros, objetos, vis y mejoras del laboratorio esperan igual y se entregan en «Pasar a…» o al «Marcar como estación actual»; hasta entonces son un plan)
   saga/correspondencia.js  el sobre de la ficha: ventana con pestañas Cartas, Escribir y Contactos; las cartas del personaje, cada una en la estación en curso (+1 PX en esa estación); el aviso de carta nueva
   saga/correspondenciamaster.js  pestaña «Correspondencia» del máster: el buzón de los PNJ, con las cartas sin responder y «Responder»
   saga/actividades.js   actividad de la estación: enseñar, aprender de un maestro, escribir un libro, crear un objeto mágico, fijar una Conexión Arcana

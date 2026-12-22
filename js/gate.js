@@ -636,7 +636,7 @@ function makeDb(ses) {
     }),
     onConnection: cb => { connSubs.add(cb); return () => connSubs.delete(cb); },
     // several changes in one request, so a retry never repeats only half of them
-    batch: () => { const ops = []; return { set: (p, d, opts) => { ops.push(Object.assign({ op: 'set', ruta: p, datos: clean(d) }, opts && opts.si ? { si: true } : {})); }, delete: (p, opts) => { ops.push(Object.assign({ op: 'delete', ruta: p }, opts && opts.si ? { si: true } : {})); }, commit: () => write(ops) }; },
+    batch: () => { const ops = []; return { set: (p, d, opts) => { ops.push(Object.assign({ op: 'set', ruta: p, datos: clean(d) }, opts && opts.si ? { si: true } : {})); }, update: (p, d, opts) => { ops.push(Object.assign({ op: 'update', ruta: p, datos: clean(d) }, opts && opts.si ? { si: true } : {})); }, delete: (p, opts) => { ops.push(Object.assign({ op: 'delete', ruta: p }, opts && opts.si ? { si: true } : {})); }, commit: () => write(ops) }; },
     onWrite: cb => { writeSubs.add(cb); return () => writeSubs.delete(cb); },
     onRemote: cb => { remoteSubs.add(cb); return () => remoteSubs.delete(cb); },
     onClash: cb => { clashSubs.add(cb); return () => clashSubs.delete(cb); },

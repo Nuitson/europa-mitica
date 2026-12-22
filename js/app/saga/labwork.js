@@ -7,7 +7,7 @@
 import { selectorTextos } from './tarjetalibro.js';
 import { ARTS_F, ARTS_T, artOf, h, norm } from '../base.js';
 import { S, tkey } from './state.js';
-import { canWrite, clone, entriesOf, focoVd, habLevel, labTotal, labTxt, numv, pjCar, sagaAura } from './rules.js';
+import { canWrite, clone, entriesOf, focoVd, habLevel, labTotal, labTxt, numv, pjCar, sagaAura, skey } from './rules.js';
 import { datalist, field, inp, localPut, sel, stamp } from './core.js';
 import { cifrasDe, first, hasUsed, ownNotes, tefo, txLabel, txList, txProblems } from './library.js';
 import { hechCat } from '../info.js';
@@ -27,7 +27,7 @@ const BLANK = () => ({ n: '', tec: '', forma: '', nivel: '', alc: '', dur: '', o
 /* the panel inside the season's editor. pj: the sheet; base: calc() without this season; origId: the entry being edited (or
    null); pre: for a new entry, what it starts from ({ proyecto }: the magus's project to invent, objetivos.js).
    Returns { box, draw(kind), collect() → { lab, add } or { error } } */
-function labPanel(pjId, pj, base, origId, pre) {
+function labPanel(pjId, pj, base, origId, pre, hasta) {
   const ex = origId ? S.av[origId] : null;
   const prev = ex && ex.lab ? clone(ex.lab) : null;
   const w = { textos: [], mod: '', proyecto: '', texto: '', hechizo: BLANK(), q: '' };
@@ -46,13 +46,13 @@ function labPanel(pjId, pj, base, origId, pre) {
     if (Array.isArray(pre.textos)) w.textos = pre.textos.slice();
   }
   // the library as it was before this season
-  const lib = txList(origId, true, pjId), byId = new Map(lib.map(t => [t._id, t]));
-  const cif = cifrasDe(pjId, origId);
+  const lib = txList(origId, true, pjId, hasta), byId = new Map(lib.map(t => [t._id, t]));
+  const cif = cifrasDe(pjId, origId, hasta);
   const spells = new Set((pj.hechizos || []).filter(s => !(origId && s.est === origId)).map(s => tkey(s.n)));
   const known = t => spells.has(tkey(t.n)) || hasUsed(pj, t);
   const ajeno = t => !(t.autor && first(t.autor) === first(pj.nombre));
   const problems = t => txProblems(pj, t, base, cif, habLevel);
-  const others = entriesOf(pjId).filter(e => e._id !== origId);
+  const others = entriesOf(pjId).filter(e => e._id !== origId && (hasta == null || skey(Number(e.anio), Number(e.est)) < hasta));
   const box = h('div', { class: 'lab-box' });
   let kind = '';
   const modIn = () => field('Otros bonos al Total de Laboratorio', inp(w.mod, v => { w.mod = v; upd(); alMod(); }, { type: 'number', step: '1', inputmode: 'numeric', placeholder: '0' }), 'Calidad del laboratorio, familiar, especialidad de Teoría Mágica, hechizos parecidos…');
@@ -365,7 +365,9 @@ function labOps(b, pjId, oldId, next) {
   const add = next ? next.add : [];
   if (!had && !add.length) return [];
   const doc = clone(pj);
-  doc.hechizos = (pj.hechizos || []).filter(s => !(oldId && s.est === oldId)).concat(add.map(s => Object.assign({}, s, { est: next.id })));
+  // a spell the entry gave before and gives again keeps what the sheet added to it (Mastery, notes…): only its own fields are renewed
+  const antes = new Map((pj.hechizos || []).filter(s => oldId && s.est === oldId).map(s => [tkey(s.n), s]));
+  doc.hechizos = (pj.hechizos || []).filter(s => !(oldId && s.est === oldId)).concat(add.map(s => Object.assign({}, antes.get(tkey(s.n)) || {}, s, { est: next.id })));
   b.set('personajes/' + pjId, stamp(doc));
   return [['pj', pjId, doc]];
 }

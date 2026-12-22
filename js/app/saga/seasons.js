@@ -16,7 +16,7 @@ import { mejOps, mejoraBox, mejTxt } from './mejoralab.js';
 import { labSummary } from './library.js';
 import { matrizLab } from './matrizlab.js';
 import { openEnvejecimiento, pendientes } from './envejecimiento.js';
-import { openPasar } from './estacion.js';
+import { entregasDe, openPasar } from './estacion.js';
 import { propuestasPaq, sigue } from './paquetes.js';
 import { panelMaestro } from './objetivos.js';
 import { aventurasDe, diasAventura, mesesPerdidos, premioTxt } from './escenas.js';
@@ -221,13 +221,17 @@ async function setCurrent(a, e) {
   let [x, y] = curSeason();
   const antes = [];
   while (skey(x, y) < skey(a, e) && antes.length < 40) { antes.push([x, y]); [x, y] = snext(x, y); }
-  if (antes.length && Object.values(S.pj).some(sigue)) {
-    if (!(await confirmar('Marcar ' + sname(a, e) + ' como estación actual', 'Los grogs que siguen un paquete de experiencia reciben la parte de las estaciones que pasan (las que no tengan ya actividad):', antes.map(([i, j]) => sname(i, j)), 'Sí, pasar'))) return;
+  // what the seasons that pass leave waiting (spells, books, objects, vis, Arcane Connections of the entries up to the last one) is handed over too
+  const ents = antes.length ? entregasDe(...antes[antes.length - 1]) : [];
+  if (antes.length && (Object.values(S.pj).some(sigue) || ents.length)) {
+    const lineas = antes.map(([i, j]) => sname(i, j)).concat(ents.map(x => x.tag + ': ' + x.txt));
+    if (!(await confirmar('Marcar ' + sname(a, e) + ' como estación actual', 'Las estaciones que pasan: los grogs que siguen un paquete de experiencia reciben su parte (las que no tengan ya actividad), y se entrega lo que esperaba (hechizos, libros, objetos, vis):', lineas, 'Sí, pasar'))) return;
     for (const [i, j] of antes) {
       const L = await propuestasPaq(i, j);
       if (!L) return;
       for (const p of L) if (!(await p.run())) { toast('No se pudo guardar un paquete; la estación no ha cambiado.'); return; }
     }
+    for (const x of entregasDe(...antes[antes.length - 1])) if (!(await x.run())) { toast('No se pudo entregar un avance; la estación no ha cambiado.'); return; }
   }
   if (await writeEstado({ anio: a, est: e }, 'Estación actual: ' + sname(a, e))) location.hash = '#estaciones';
 }
@@ -372,9 +376,9 @@ function openXpEditor(pjId, anio, est, pre) {
   syncCorr();
   // an adventure is no longer a type of activity: it goes below the type, as where the season's experience comes from
   if (d.tipo === 'Aventura' && existing && existing.premio) d.tipo = '';
-  const base = calc(pj, entriesOf(pjId), origId, true);   // (the editor plans: it counts the seasons still to come)
+  const base = calc(pj, entriesOf(pjId), origId, skey(anio, est));   // (the editor plans: it counts the seasons before this one, passed or not)
   // the season's lab work: learning from texts, inventing, deciphering, translating (labwork.js)
-  const lab = labPanel(pjId, pj, base, existing ? origId : null, existing ? null : pre);
+  const lab = labPanel(pjId, pj, base, existing ? origId : null, existing ? null : pre, skey(anio, est));
   const affOn = name => { const a = artOf(name); return a ? base.fx.af.art.has(a) : base.fx.af.hab.has(tkey(name)); };
   // Distracciones duraderas: por cada mes completo perdido, un tercio menos del total (fracciones hacia arriba)
   // (the adventure's px, when they are the season's experience, are not reduced: the time lost is the activity's)
@@ -788,6 +792,8 @@ function openXpEditor(pjId, anio, est, pre) {
       if (r.rut) row.rut = r.rut;
       if (r.apr) row.apr = true;
       if (r.ind) row.ind = true;
+      if (r.auto) row.auto = r.auto;
+      if (r.ahora) row.ahora = true;
       out.reparto.push(row);
     }
     { const m0 = Math.max(0, Math.min(3, Number(d.meses) || 0)); if (m0) out.meses = m0; }
@@ -832,6 +838,9 @@ function openXpEditor(pjId, anio, est, pre) {
     // the spells this season's work gives reach the sheet when the season has passed: until then they wait in the entry («dif»), and «Pasar a…» puts them on
     const nuevos = (lw.add || []).concat(ac.add || []), futura = skey(out.anio, out.est) >= skey(...curSeason());
     if (futura && nuevos.length) out.dif = nuevos;
+    if (futura && out.mej) out.mejPend = true;   // (the laboratory improvement waits too: mejoralab.js, mejoresPendientes)
+    // a book, an object, vis or an Arcane Connection that waits for the season to pass: «pend» (estacion.js hands them over, even if the season is skipped)
+    if (futura && ((out.esc && out.esc.fin) || (out.obj && out.obj.fin) || out.ca || (out.tipo === 'Estudio: vis' && !out.signif && out.visEst) || (out.lab && out.lab.tipo === 'extraer' && numv(out.lab.peones) > 0))) out.pend = true;
     save.disabled = true;
     // moved to another season: the new entry and the removal of the old one go in one request, never half of it
     let local = [], visDoc = null, visRef = null, visBorra = null, visDoc2 = null, visRef2 = null, visBorra2 = null, extra = [];
