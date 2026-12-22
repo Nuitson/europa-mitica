@@ -841,14 +841,14 @@ function openXpEditor(pjId, anio, est, pre) {
       // the vis studied (proposed by objetivos.js): one pawn spent, written with the entry so it is never half done
       // the vis studied: its pawns leave the reserve in the same request (one movement per entry, changed or removed with it)
       { const viejo = Object.keys(S.vis).find(k => S.vis[k].auto === 'estudio-' + origId) || Object.keys(S.vis).find(k => S.vis[k].auto === 'estudio-' + id);
-        const ve = out.tipo === 'Estudio: vis' && !out.signif && out.visEst ? out.visEst : null;
+        const ve = out.tipo === 'Estudio: vis' && !out.signif && out.visEst && (!futura || viejo) ? out.visEst : null;
         if (ve) {
           visDoc = stamp(Object.assign({}, viejo ? S.vis[viejo] : {}, { anio: out.anio, est: out.est, tipo: 'Estudio', nota: pj.nombre + ' estudia vis de ' + ve.arte, v: { [ve.arte]: -ve.peones }, auto: 'estudio-' + id }), !viejo);
           visRef = viejo ? { id: viejo } : S.db.collection('vis').doc(); b.set('vis/' + visRef.id, visDoc);
         } else if (viejo) { b.delete('vis/' + viejo); visBorra = viejo; }
       }
       // the vis extracted from the aura (Laboratorio: extraer vis): its pawns enter the reserve in the same request
-      { const v2 = Object.keys(S.vis).find(k => S.vis[k].auto === 'extrae-' + origId) || Object.keys(S.vis).find(k => S.vis[k].auto === 'extrae-' + id), pe = out.lab && out.lab.tipo === 'extraer' ? numv(out.lab.peones) : 0;
+      { const v2 = Object.keys(S.vis).find(k => S.vis[k].auto === 'extrae-' + origId) || Object.keys(S.vis).find(k => S.vis[k].auto === 'extrae-' + id), pe = out.lab && out.lab.tipo === 'extraer' ? ((!futura || v2) ? numv(out.lab.peones) : 0) : 0;
         if (pe > 0) {
           visDoc2 = stamp(Object.assign({}, v2 ? S.vis[v2] : {}, { anio: out.anio, est: out.est, tipo: 'Extracción', nota: pj.nombre + ' extrae vis del aura', v: { Vim: pe }, auto: 'extrae-' + id }), !v2);
           visRef2 = v2 ? { id: v2 } : S.db.collection('vis').doc(); b.set('vis/' + visRef2.id, visDoc2);

@@ -13,7 +13,7 @@
      (estacion.js). */
 import { ARTS, ARTS_F, ARTS_T, artOf, h } from '../base.js';
 import { S, tkey } from './state.js';
-import { field, inp, sel, stamp } from './core.js';
+import { dbWrite, field, inp, localPut, sel, stamp } from './core.js';
 import { abCost, artCost, calc, clone, curSeason, entriesOf, labTotal, numv, pjCar, skey, sname, traitLevel } from './rules.js';
 import { avanceEnsenado, efectosDe } from './virtudesjuego.js';
 import * as P from './pasoregla.js';
@@ -466,20 +466,51 @@ const libroDe = (pj, id, doc) => { const x = doc.esc; return Object.assign({ n: 
 const conexionDe = (pj, id, x) => ({ n: 'Conexión Arcana: ' + x.ca.con, tipo: 'Conexión Arcana', cant: 1, donde: 'En la armería',
   nota: [x.ca.obj, 'Fijada por ' + pj.nombre + ' en ' + sname(Number(x.anio), Number(x.est)).toLowerCase() + ' (imperecedera)'].filter(Boolean).join('. ') + '.', auto: 'ca-' + id });
 const caPasada = x => skey(Number(x.anio), Number(x.est)) < skey(...curSeason());
+const objetoDe = (pj, id, doc) => ({ n: doc.obj.n, tipo: 'Objeto mágico', cant: 1, donde: pj.nombre,
+  nota: [doc.obj.efecto, tefo(doc.obj) + ' ' + doc.obj.nivel, 'Encantado por ' + pj.nombre + ' en ' + sname(Number(doc.anio), Number(doc.est)).toLowerCase()].filter(Boolean).join('. ') + '.', nivel: doc.obj.nivel, auto: 'obj-' + id });
+const visCaDe = (pj, id, doc) => ({ anio: Number(doc.anio), est: Number(doc.est), tipo: 'Laboratorio', nota: pj.nombre + ' fija una Conexión Arcana con ' + doc.ca.con, v: { Vim: -1 }, auto: 'ca-' + id });
+/* at the end of a season (estacion.js): what its entries give that waited for it (finished books, enchanted objects, vis spent or extracted),
+   one item per entry: { tag, txt, run } */
+function entregasPendientes(a, e) {
+  const out = [], vis = Object.values(S.vis || {});
+  [...delaEstacion(a, e)].forEach(([k, x]) => {
+    const pj = S.pj[x.pj]; if (!pj) return;
+    const docs = [], txt = [];
+    if (x.esc && x.esc.fin && !(S.li || {})['esc-' + k]) { docs.push(['libros', 'li', 'esc-' + k, libroDe(pj, k, x)]); txt.push('libro «' + (x.esc.n || '') + '»'); }
+    if (x.obj && x.obj.fin && !(S.arm || {})['obj-' + k]) { docs.push(['armeria', 'arm', 'obj-' + k, objetoDe(pj, k, x)]); txt.push('objeto «' + (x.obj.n || '') + '»'); }
+    if (x.ca && x.ca.vis && !(S.vis || {})['ca-' + k]) { docs.push(['vis', 'vis', 'ca-' + k, visCaDe(pj, k, x)]); txt.push('1 peón de Vim de la Conexión Arcana'); }
+    if (x.tipo === 'Estudio: vis' && !x.signif && x.visEst && !vis.some(v => v.auto === 'estudio-' + k)) {
+      docs.push(['vis', 'vis', null, { anio: Number(x.anio), est: Number(x.est), tipo: 'Estudio', nota: pj.nombre + ' estudia vis de ' + x.visEst.arte, v: { [x.visEst.arte]: -x.visEst.peones }, auto: 'estudio-' + k }]);
+      txt.push(x.visEst.peones + ' de vis de ' + x.visEst.arte + ' estudiado');
+    }
+    if (x.lab && x.lab.tipo === 'extraer' && numv(x.lab.peones) > 0 && !vis.some(v => v.auto === 'extrae-' + k)) {
+      docs.push(['vis', 'vis', null, { anio: Number(x.anio), est: Number(x.est), tipo: 'Extracción', nota: pj.nombre + ' extrae vis del aura', v: { Vim: numv(x.lab.peones) }, auto: 'extrae-' + k }]);
+      txt.push(numv(x.lab.peones) + ' de vis Vim extraído');
+    }
+    if (!docs.length) return;
+    out.push({ tag: 'Libros y vis', txt: pj.nombre + ': ' + txt.join(', '), run: async () => {
+      const hechos = docs.map(([col, key, kid, d]) => [col, key, kid || S.db.collection(col).doc().id, stamp(d, true)]);
+      if (!(await dbWrite(() => { const b = S.db.batch(); hechos.forEach(([col, , kid, d]) => b.set(col + '/' + kid, d)); return b.commit(); }, null))) return false;
+      hechos.forEach(([, key, kid, d]) => localPut(key, kid, d)); return true;
+    } });
+  });
+  return out;
+}
 function extrasOps(b, pj, oldId, old, id, doc) {
   const local = [];
   const put = (col, key, k, v) => { b.set(col + '/' + k, stamp(v)); local.push([key, k, v]); };
   const del = (col, key, k) => { if (S[key] && S[key][k]) { b.delete(col + '/' + k); local.push([key, k, null]); } };
   if (oldId && (oldId !== id || !(doc && doc.esc && doc.esc.fin))) del('libros', 'li', 'esc-' + oldId);
-  if (doc && doc.esc && doc.esc.fin) put('libros', 'li', 'esc-' + id, Object.assign({}, (S.li || {})['esc-' + id] || {}, libroDe(pj, id, doc)));
+  // (what an entry of a season still to come gives waits until the season passes: pendientesDe… in estacion.js; one already made stays up to date)
+  const lista = k => caPasada(doc) || !!((S.li || {})[k] || (S.arm || {})[k] || (S.vis || {})[k]);
+  if (doc && doc.esc && doc.esc.fin && lista('esc-' + id)) put('libros', 'li', 'esc-' + id, Object.assign({}, (S.li || {})['esc-' + id] || {}, libroDe(pj, id, doc)));
   if (oldId && (oldId !== id || !(doc && doc.ca))) { del('armeria', 'arm', 'ca-' + oldId); }
   if (oldId && (oldId !== id || !(doc && doc.ca && doc.ca.vis))) del('vis', 'vis', 'ca-' + oldId);
   if (oldId && (oldId !== id || !(doc && doc.obj && doc.obj.fin))) del('armeria', 'arm', 'obj-' + oldId);
-  if (doc && doc.obj && doc.obj.fin) put('armeria', 'arm', 'obj-' + id, Object.assign({}, (S.arm || {})['obj-' + id] || {}, { n: doc.obj.n, tipo: 'Objeto mágico', cant: 1, donde: pj.nombre,
-    nota: [doc.obj.efecto, tefo(doc.obj) + ' ' + doc.obj.nivel, 'Encantado por ' + pj.nombre + ' en ' + sname(Number(doc.anio), Number(doc.est)).toLowerCase()].filter(Boolean).join('. ') + '.', nivel: doc.obj.nivel, auto: 'obj-' + id }));
+  if (doc && doc.obj && doc.obj.fin && lista('obj-' + id)) put('armeria', 'arm', 'obj-' + id, Object.assign({}, (S.arm || {})['obj-' + id] || {}, objetoDe(pj, id, doc)));
   if (doc && doc.ca) {
     if (caPasada(doc) || (S.arm || {})['ca-' + id]) put('armeria', 'arm', 'ca-' + id, Object.assign({}, (S.arm || {})['ca-' + id] || {}, conexionDe(pj, id, doc)));
-    if (doc.ca.vis) put('vis', 'vis', 'ca-' + id, { anio: Number(doc.anio), est: Number(doc.est), tipo: 'Laboratorio', nota: pj.nombre + ' fija una Conexión Arcana con ' + doc.ca.con, v: { Vim: -1 }, auto: 'ca-' + id });
+    if (doc.ca.vis && lista('ca-' + id)) put('vis', 'vis', 'ca-' + id, visCaDe(pj, id, doc));
   }
   return local;
 }
@@ -532,4 +563,4 @@ function recalcAlumnos(b, tIds, a, e, cambios) {
   return local;
 }
 
-export { actividadPanel, conexionDe, conexionesPendientes, extrasOps, recalcAlumnos, TIPO_CA, TIPO_OBJ };
+export { actividadPanel, conexionDe, conexionesPendientes, entregasPendientes, extrasOps, recalcAlumnos, TIPO_CA, TIPO_OBJ };

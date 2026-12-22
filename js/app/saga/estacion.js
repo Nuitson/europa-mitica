@@ -16,7 +16,7 @@ import { pendientes } from './envejecimiento.js';
 import { propuestasPnj } from './agencia.js';
 import { propuestasInf } from './informidad.js';
 import { aventurasDe } from './escenas.js';
-import { conexionesPendientes } from './actividades.js';
+import { conexionesPendientes, entregasPendientes } from './actividades.js';
 import { propuestasPaq, sigue } from './paquetes.js';
 
 const r2 = x => Math.round(x * 100) / 100;
@@ -93,7 +93,7 @@ async function openPasar(a, e) {
   const paq = await propuestasPaq(a, e);
   if (!paq) return;
   // the grogs that follow a package get it now (it is their activity), before the Informidad goes into the same entry
-  const [na, ne] = snext(a, e), prop = propuestas(na, ne), pend = pendientesDe(a, e, new Set(paq.map(x => x.pj))), pnj = paq.concat(S.owner === true ? propuestasPnj(a, e) : [], propuestasInf(a, e), hechizosPendientes(a, e));
+  const [na, ne] = snext(a, e), prop = propuestas(na, ne), pend = pendientesDe(a, e, new Set(paq.map(x => x.pj))), pnj = paq.concat(S.owner === true ? propuestasPnj(a, e) : [], propuestasInf(a, e), hechizosPendientes(a, e), entregasPendientes(a, e));
   // the Arcane Connections fixed this season go into the armoury when it ends (actividades.js)
   conexionesPendientes(a, e).forEach(c => pnj.push({ tag: 'Armería', txt: c.txt, run: async () => { const doc = stamp(c.doc, true); if (!(await dbWrite(() => S.db.doc('armeria/' + c.id).set(doc), null))) return false; localPut('arm', c.id, doc); return true; } }));
   const body = [];
