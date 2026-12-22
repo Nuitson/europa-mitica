@@ -35,6 +35,7 @@ import { viewCreacion } from './criaturaasist.js';
 import { botonMenos, conConfianza, openConfianza, puntosDe, puntuacion } from './confianza.js';
 import { openTiradasPers } from './tiradas.js';
 import { openXpEditor, viewSeasons } from './seasons.js';
+import { viewAnalisis } from './analisis.js';
 import { borrarPj, exportPj, importButton, replaceButton } from './pjfile.js';
 import { imprimirHoja } from './hojapdf.js';
 import { viewEquipo } from './equipo.js';
@@ -1360,6 +1361,7 @@ function sagaIndex(push) {
 }
 function sagaRoute(raw) {
   usaAjena(null);   // every page works on the saga's own covenant, until one of another's sets its own (alianzactx.js)
+  if (raw === 'estaciones--analisis' || raw.startsWith('estaciones--analisis--')) { viewAnalisis(raw.split('--')[2]); return true; }
   if (raw === 'estaciones' || raw.startsWith('estaciones--')) { viewSeasons(raw.split('--')[1]); return true; }
   if (raw === 'personajes') { viewCharacters(); return true; }
   if (raw === 'armeria') { viewArmeria(); return true; }

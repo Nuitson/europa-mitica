@@ -27,6 +27,7 @@ import { VIS_AVISO, VIS_NOM, VIS_REINOS } from './auras.js';
 import { PLATA_TXT, VIS_TXT } from './finanzaslibro.js';
 import { autoGuardado, restaura } from './autoguardado.js';
 import { finDeAlianza } from './alianza.js';
+import { tabsEstaciones } from './analisis.js';
 
 /* the Source Qualities of practice (ArM5, pág. 245): [key, what, px, explanation] */
 const PRACTICA = [
@@ -84,6 +85,7 @@ function viewSeasons(slug) {
     h('div', { class: 'est-hero-c' }, [h('div', { class: 'est-kicker', text: SEASONS[e - 1] }), h('h1', { class: 'doc-title est-title', text: sname(a, e) }), meta]),
     h('a', { class: 'est-nav', href: '#estaciones--' + na + '-' + ne, title: sname(na, ne), 'aria-label': 'Estación siguiente: ' + sname(na, ne), text: '›' }),
     prog || actions.firstChild ? h('div', { class: 'est-hero-f' }, [prog, actions.firstChild ? actions : null]) : null]));
+  page.appendChild(tabsEstaciones('est'));
   if (tiempoTxt()) page.appendChild(h('p', { class: 'note', text: tiempoTxt() }));
   // what the covenant's year brings in this season (the calendar of its sheet)
   { const ev = calendarioAlianza()[e - 1];

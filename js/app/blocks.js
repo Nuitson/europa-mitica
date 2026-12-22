@@ -659,7 +659,7 @@ R.chart = b => {
         if (v == null) return;
         const x0 = xc(i) - (bw * k) / 2 + si * bw;
         const y0 = y(Math.max(0, v)), y1 = y(Math.min(0, v));
-        svg += '<rect x="' + x0.toFixed(1) + '" y="' + y0.toFixed(1) + '" width="' + (bw - 1).toFixed(1) + '" height="' + Math.max(1, y1 - y0).toFixed(1) + '" rx="1.5" fill="' + ((s.c && s.c[i]) || colors[si]) + '" opacity="' + (si ? .75 : .9) + '" data-tip="' + esc('<b>' + esc(xs[i] || '') + '</b><br>' + esc(s.n) + ': ' + fmt(v)) + '"/>';
+        svg += '<rect x="' + x0.toFixed(1) + '" y="' + y0.toFixed(1) + '" width="' + (bw - 1).toFixed(1) + '" height="' + Math.max(1, y1 - y0).toFixed(1) + '" rx="1.5" fill="' + ((s.c && s.c[i]) || colors[si]) + '" opacity="' + (si ? .75 : .9) + '" data-tip="' + esc('<b>' + esc((b.xt && b.xt[i]) || xs[i] || '') + '</b><br>' + esc(s.n) + ': ' + fmt(v)) + '"/>';
       });
     });
   } else {
@@ -673,20 +673,20 @@ R.chart = b => {
       if (b.kind !== 'step') {
         const base = y(Math.max(lo, 0));
         const pts = s.v.map((v, i) => v == null ? null : [xc(i), y(v)]).filter(Boolean);
-        if (pts.length) svg += '<path d="M' + pts[0][0] + ' ' + base + ' ' + pts.map(p => 'L' + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ') + ' L' + pts[pts.length - 1][0] + ' ' + base + ' Z" fill="' + (s.color || colors[si]) + '" opacity=".08"/>';
+        if (pts.length && s.area !== false) svg += '<path d="M' + pts[0][0] + ' ' + base + ' ' + pts.map(p => 'L' + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ') + ' L' + pts[pts.length - 1][0] + ' ' + base + ' Z" fill="' + (s.color || colors[si]) + '" opacity=".08"/>';
       }
-      svg += '<path d="' + d + '" fill="none" stroke="' + (s.color || colors[si]) + '" stroke-width="2" stroke-linejoin="round"/>';
+      svg += '<path d="' + d + '" fill="none" stroke="' + (s.color || colors[si]) + '" stroke-width="2" stroke-linejoin="round"' + (s.dash ? ' stroke-dasharray="5 4" opacity=".75"' : '') + '/>';
       const last = s.v.length - 1;
       s.v.forEach((v, i) => {
-        if (v == null) return;
+        if (v == null || s.dots === false) return;
         const big = i === last;
         svg += '<circle cx="' + xc(i).toFixed(1) + '" cy="' + y(v).toFixed(1) + '" r="' + (big ? 4.5 : 2.6) + '" fill="' + (big ? (s.color || colors[si]) : 'var(--card)') + '" stroke="' + (s.color || colors[si]) + '" stroke-width="1.5"/><circle class="g-hit" cx="' + xc(i).toFixed(1) + '" cy="' + y(v).toFixed(1) + '" r="10" fill="transparent" data-tip="' + esc('<b>' + esc(xs[i] || '') + '</b><br>' + esc(b.series.length > 1 || s.n ? s.n + ': ' : '') + fmt(v)) + '"/>';
       });
-      if (last >= 0 && s.v[last] != null) svg += '<text x="' + (xc(last) - 8) + '" y="' + (y(s.v[last]) - 10) + '" text-anchor="end" style="fill:var(--ink);font-weight:500">' + fmt(s.v[last]) + '</text>';
+      if (s.dots !== false && last >= 0 && s.v[last] != null) svg += '<text x="' + (xc(last) - 8) + '" y="' + (y(s.v[last]) - 10) + '" text-anchor="end" style="fill:var(--ink);font-weight:500">' + fmt(s.v[last]) + '</text>';
     });
   }
   svg += '</svg>';
-  const cap = h('div', { class: 'cap' }, [h('span', { text: b.cap || '' })].concat(b.series.length > 1 ? b.series.map((s, si) => h('span', { class: 'leg', style: '--c:' + (s.color || colors[si]), html: '<i></i>' + esc(s.n) })) : []));
+  const cap = h('div', { class: 'cap' }, [h('span', { text: b.cap || '' })].concat(b.series.length > 1 ? b.series.map((s, si) => s.leg === false ? null : h('span', { class: 'leg', style: '--c:' + (s.color || colors[si]), html: '<i></i>' + esc(s.n) })).filter(Boolean) : []));
   return h('div', { class: 'chart' }, [cap, tipOn(h('div', { html: svg }))]);
 };
 /* a pie chart: b = { items: [{ n, v, c }], unit, cap } (c: the colour of the slice); no legend: the name, the amount and the share of each slice

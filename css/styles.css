@@ -3509,3 +3509,5 @@ td.hj-con-img { display: flex; align-items: center; gap: 6px; }
   .vm-nueva .vmc label:has(> input[type=radio]), .vm-nueva .vmc label:has(> input[type=checkbox]) { min-height: 44px; min-width: 44px; }
   .vm-nueva .vmc .sh-ledger li > span button.btn, .vm-nueva .vmc .sh-ledger li .btn { min-width: 44px; }
 }
+.pie-leg { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; margin: 8px 0 0; padding: 0; font: 400 13px/1.4 var(--f-ui); color: var(--ink-2); }
+.pie-leg i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; background: var(--c); vertical-align: -1px; }
