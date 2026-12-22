@@ -7,7 +7,7 @@
   ["II. La Orden de Hermes", "parcial", "Las doce Casas en «Orden de Hermes» y un magus por Casa entre las plantillas. Falta: el texto de la Orden y de cada Casa del libro básico.", "#orden"],
   ["III. Personajes", "si", "El editor de personajes (tipos, Características, Puntos de Confianza) y las 23 plantillas del libro."],
   ["IV. Virtudes y Defectos", "si", "Los 316 del libro, en el compendio, con su texto; lo que hacen en el juego, en «Efectos en juego» de la ficha.", "#virtudes-defectos"],
-  ["V. Habilidades", "si", "Guía de Habilidades (las 57 del libro): descripción, especialidades, dificultades y tirada."],
+  ["V. Habilidades", "si", "Guía de Habilidades (las 57 del libro): descripción, especialidades, dificultades y tirada. Más 54 Habilidades nuevas y 18 ampliaciones de otros libros (HoH:MC, HoH:S, RoP:M, RoP:F, Magia Antigua, Magia Limítrofe, Magia Rival, Contra la Oscuridad, Guardianes de los Bosques, Leyendas de Hermes, La Cuna y la Media Luna, Arte y Academia, Ciudad y Gremio, La Iglesia, Los Misterios, Grogs): herramientas/habilidades_libros.py."],
   ["VI. Alianzas", "si", "Ficha de la alianza: Ventajas y Trabas compensadas y Puntos de Construcción."],
   ["VII. Magia Hermética", "si", "«Magia Hermética» en la ficha del magus (fatiga, Crepúsculo, Certamen, Concentración, Penetración, Don) y Resistencia Mágica."],
   ["VIII. Laboratorio", "si", "«Asistentes de laboratorio», generador de objetos mágicos y Guía de creación de objetos.", "#guia-creacion-objetos"],

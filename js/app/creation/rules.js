@@ -354,9 +354,20 @@ function habReino(pj, habName) {
      Sangre Mítica.
    - Mystery: gained by initiation into the cult, so only the master puts them (master = true asks only for the rest); a
      House's mystery, only for a magus of that House; one that needs another («Requiere Magia onírica»), only with it. */
+function tieneDon(d) {
+  const vs = (Array.isArray(d && d.virtudes) ? d.virtudes : []).filter(x => x && String(x.n || '').trim());
+  return isMagic(CLASE[d && d.tipo]) || vs.some(x => vdFx(x, 'virtud') === 'don');
+}
+/* the Hermetic virtues and flaws: only whoever has the Gift takes them (ArM5 p. 36: «unless you have The Gift») */
+const esHermetica = e => !!e && /^herm/.test(norm(e.cat));
 function vdBloqueo(e, d, master) {
   if (!e) return '';
   const vs = (Array.isArray(d && d.virtudes) ? d.virtudes : []).filter(x => x && String(x.n || '').trim());
+  const cls = CLASE[d && d.tipo] || 'otro';
+  if (esHermetica(e) && !tieneDon(d)) return 'Solo con El Don: sin él no hay virtudes ni defectos herméticos.';
+  const fxe = vdFx({ n: e.n, en: e.en, valor: e.valor }, e.clase || 'virtud');
+  if (fxe === 'magus' && !isMagic(cls)) return 'Estatus solo para magos herméticos.';
+  if ((fxe === 'rico' || fxe === 'pobre') && cls !== 'companero' && cls !== 'otro') return 'Rico y Pobre son solo para compañeros.';
   const k2 = s => tkey(s).replace(/s$/, '');
   const tiene = n => vs.some(x => [x.n, x.en, vdLabel(x)].some(y => y && k2(y) === k2(n)));
   // Heroic virtues open with Sangre de los Héroes (a mythic companion) or Sangre Mítica (a magus's, Zmey too)
@@ -382,6 +393,7 @@ function vdBloqueo(e, d, master) {
    target on the sheet (an Art, an Ability, a Form) do not count */
 const PIDE = /(debes (?:realizar|elegir|escoger|especificar|definir|decidir|describir|nombrar)|tienes que (?:elegir|escoger|especificar|definir|decidir|describir)|\b(?:elige|escoge|especifica|define|determina) (?:un|una|el|la|qu[eé]|cu[aá]l)|acci[oó]n espec[ií]fica|(?:una|un) (?:situaci[oó]n|circunstancia|condici[oó]n|tipo|objeto|lugar|persona|criatura) (?:concret|espec[ií]fic)|el jugador (?:debe|elige|decide))/i;
 function pideNota(x, clase) {
+  x = sangreUnica(x);
   if (!x || !String(x.n || '').trim() || String(x.detalle || '').trim() || x.obj) return false;
   const e = vdEntry(x, clase);
   return !!(e && PIDE.test(String(e.desc || e.resumen || '').slice(0, 700)));
@@ -454,9 +466,61 @@ const LISTAS_DETALLE = {
     ['Reinos de Poder: Infernal (Deformación infernal: pecados)', [['avaricia', 'Avaricia'], ['envidia', 'Envidia'], ['gula', 'Gula'], ['lujuria', 'Lujuria'], ['soberbia', 'Soberbia'], ['ira', 'Ira'], ['pereza', 'Pereza']]],
     ['Reinos de Poder: Divino', [['oración', 'Oración'], ['autoflagelación', 'Autoflagelación']]],
     ['Reinos de Poder: Magia', [['el fuego', 'El fuego (Danzarines del Fuego)'], ['el mar', 'El mar (Hombres Ahogados)'], ['el Territorio', 'El Territorio (animales mágicos)']]],
-    ['Reinos de Poder: Infernal, cap. 4', [['contar objetos esparcidos', 'Contar objetos esparcidos (debilidad demoníaca: Niño Demoníaco o Maldición menor)']]]] }
+    ['Reinos de Poder: Infernal, cap. 4', [['contar objetos esparcidos', 'Contar objetos esparcidos (debilidad demoníaca: Niño Demoníaco o Maldición menor)']]]] },
+  // one Faerie Blood, with the kind chosen: the books' ones (Bloodcap, Spinnen, Samovily, Jentil, Laminak…) are kinds of it
+  'faerie-blood': { w: 'el tipo de sangre', get grupos() { return SANGRES_FEERICAS; } },
+  'strong-faerie-blood': { w: 'el tipo de sangre', get grupos() { return SANGRES_FEERICAS; } },
+  // Skinchanger (ArM5 p. 48): any mundane animal from Size −10 (a robin) to +2 (a bear); the animal the garment is made of
+  'skinchanger': { w: 'el animal', get grupos() { return animalOpts(); } }
 };
+/* the animals a skinchanger or shapeshifter takes: the Bestiary's (ArM5, chapter 13, without the war horse: Size +3, above the Skinchanger's
+   limit) and the robin, the book's example of the smallest (p. 48). [name, Size] — saga/cambiaformas.js finds their figures by name */
+const ANIMALES_FORMA = [['Petirrojo', -10], ['Víbora', -4], ['Gato', -3], ['Halcón', -3], ['Lobo', -1], ['Jabalí', 0], ['Perro', 0], ['Caballo Ligero', 2], ['Ciervo', 2], ['León', 2], ['Oso', 2], ['Toro', 2]];
+const tamTxt = t => 'Tamaño ' + (t > 0 ? '+' + t : t < 0 ? '−' + Math.abs(t) : '0');
+const animalOpts = () => [['Animales (Bestiario de ArM5; Petirrojo, p. 48): Tamaño −10 a +2', ANIMALES_FORMA.map(([n, t]) => [n, n + ' (' + tamTxt(t) + ')'])]];
+/* the same list, for the groups of LISTAS_DETALLE: the kinds of Faerie Blood (ArM5 p. 41 and the other books). Strong Faerie Blood
+   (Linaje Feérico, p. 49) takes the same kinds: «you gain the benefits of a particular kind of faerie heritage» */
+const SANGRES_FEERICAS = [
+  ['Libro básico (ArM5, p. 41)', [['Enano', 'Enano: +1 a los totales con Manufactura'], ['Goblin', 'Goblin: +1 a los totales con Sigilo'], ['Sátiro', 'Sátiro: +1 a Comunicación y Presencia con quien sea compatible'], ['Sidhe', 'Sidhe: +1 a Presencia (hasta +3)'], ['Ondina', 'Ondina: +2 a lo que se haga bajo el agua']]],
+  ['Casas de Hermes: Linajes verdaderos (HoH:TL)', [['Boina Roja', 'Boina Roja (p. 104): +1 a Fuerza, casa Mercere'], ['Samovily', 'Samovily (pp. 142-143): los bonos de Sangre Feérica y uno de su lista']]],
+  ['El León y el Lirio (L&L, p. 97)', [['Spinnen', 'Spinnen: convierte su peso en fibra en tela']]],
+  ['Faith & Flame: el Tribunal Provenzal (F&F, p. 91)', [['Jentil', 'Jentil: descendiente de los gigantes vascos (Menor; Mayor, con Linaje Feérico)'], ['Laminak', 'Laminak: +1 a Vitalidad o Presencia']]]
+];
 const listaDeDetalle = e => e && LISTAS_DETALLE[tkey(e.en || e.n)] ? tkey(e.en || e.n) : '';
+/* Faerie Blood used to be one entry per book («Sangre Feérica (Boina Roja)», «Sangre de hadas (Spinnen)», «Sangre de Samovily»,
+   «Sangre Feérica: jentil», «…: laminak»): now it is one Virtue and the kind is chosen (stored in obj). A saved sheet that has the old
+   names, or a note naming the kind, comes out with the kind chosen; the Major Jentil of Faith & Flame is a kind of Linaje Feérico */
+const SANGRE_VIEJA = { 'sangre-feerica-boina-roja': 'Boina Roja', 'faerie-blood-bloodcap': 'Boina Roja', 'sangre-de-hadas-spinnen': 'Spinnen', 'faerie-blood-spinnen': 'Spinnen',
+  'sangre-de-samovily': 'Samovily', 'sangre-samovily': 'Samovily', 'samovily-blood': 'Samovily', 'sangre-feerica-jentil': 'Jentil', 'faerie-blood-jentil': 'Jentil',
+  'sangre-feerica-laminak': 'Laminak', 'faerie-blood-laminak': 'Laminak' };
+function tipoSangreDe(txt) {
+  const k = tkey(String(txt || '').replace(/^\s*sangre\s+(de\s+)?(los\s+|las\s+)?/i, ''));
+  if (!k) return '';
+  const todos = [].concat(...SANGRES_FEERICAS.map(g => g[1]));
+  const t = todos.find(([v]) => tkey(v) === k) || todos.find(([, tx]) => tkey(tx) === k);
+  return t ? t[0] : '';
+}
+function sangreUnica(x) {
+  if (!x || typeof x !== 'object') return x;
+  const k = tkey(x.n || ''), ke = tkey(x.en || '');
+  const viejo = SANGRE_VIEJA[k] || SANGRE_VIEJA[ke];
+  if (viejo) {
+    const linaje = viejo === 'Jentil' && x.valor === 'Mayor';
+    const o = Object.assign({}, x, linaje ? { n: 'Linaje Feérico', en: 'Strong Faerie Blood', valor: 'Mayor' } : { n: 'Sangre Feérica', en: 'Faerie Blood', valor: x.valor === 'Mayor' ? 'Mayor' : 'Menor' }, { cat: 'Sobrenatural' });
+    if (!String(o.obj || '').trim()) o.obj = viejo;
+    return o;
+  }
+  if ((k === 'sangre-feerica' || ke === 'faerie-blood' || k === 'linaje-feerico' || ke === 'strong-faerie-blood') && !String(x.obj || '').trim()) {
+    const t = tipoSangreDe(x.detalle);
+    if (t) { const o = Object.assign({}, x, { obj: t }); delete o.detalle; return o; }
+  }
+  // a Skinchanger whose note already names the animal of the list
+  if ((k === 'cambiapieles' || ke === 'skinchanger') && !String(x.obj || '').trim() && String(x.detalle || '').trim()) {
+    const a = ANIMALES_FORMA.find(([n]) => tkey(n) === tkey(x.detalle));
+    if (a) { const o = Object.assign({}, x, { obj: a[0] }); delete o.detalle; return o; }
+  }
+  return x;
+}
 const detalleOptsHtml = key => {
   const L = LISTAS_DETALLE[key], esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   return '<option value="">— Elige ' + esc(L.w) + ' —</option>' + L.grupos.map(([g, l]) => '<optgroup label="' + esc(g) + '">' + l.map(([v, t]) => '<option value="' + esc(v) + '">' + esc(t) + '</option>').join('') + '</optgroup>').join('') + '<option value="__otra">Otra…</option>';
@@ -494,6 +558,7 @@ function vdEffects(pj) {
 /* «(Reino) estigmático» + Dominio → «Dominio estigmático»: each bracket to fill takes its choice, in order;
    g, the character's gender, turns the name into its feminine or neutral form first («Dominio estigmática») */
 function vdLabel(x, g) {
+  x = sangreUnica(x);
   const n = vdGen(String((x && x.n) || '').trim(), g), o = String((x && x.obj) || '').trim(), o2 = String((x && x.obj2) || '').trim();
   if (!o && !o2) return n;
   const vals = [o, o2];
@@ -523,6 +588,7 @@ const LIBRO_VD = [
 ];
 /* «Afinidad con Vim» (Excel) → the compendium's «Afinidad con Arte» applied to Vim; and the book's names above */
 function vdNormalize(x) {
+  x = sangreUnica(x);
   if (!x || typeof x !== 'object' || x.obj || !String(x.n || '').trim() || vdEntry(x, 'virtud') || vdEntry(x, 'defecto')) return x;
   const L = legacyObj(x.n);
   const e = L && vdFind(FX_GENERIC[L.fx], 'virtud');
@@ -814,7 +880,14 @@ function creationCheck(d) {
   // «Alianzas» (pág. 59): «se suele hacer una excepción con los grogs. Un grog con dos Defectos Menores de Personalidad muy dispares
   // puede convertirse en un personaje claramente definido dentro de la saga».
   if (pers.filter(x => valD(x) === 'Mayor').length > 1 || pers.length > 2) avisos.push('Demasiados defectos de Personalidad: ' + (cls === 'grog' ? 'un grog lleva dos como mucho («Alianzas»: «Un grog con dos Defectos Menores de Personalidad muy dispares puede convertirse en un personaje claramente definido dentro de la saga»).' : 'como mucho uno mayor y dos en total.'));  const hermV = V.filter(x => /^herm/.test(catV(x))), hermD = D.filter(x => /^herm/.test(catD(x)));
-  if ((hermV.length || hermD.length) && !gift) avisos.push('Las virtudes y defectos herméticos solo los llevan personajes con el Don.');
+  if ((hermV.length || hermD.length) && !gift) {
+    const t = 'Las virtudes y defectos herméticos solo los llevan personajes con el Don (ArM5 p. 36).';
+    if (cls === 'companero' || cls === 'grog') errors.push(t); else avisos.push(t);
+  }
+  if (cls === 'companero' && gift && (hermV.length || hermD.length)) avisos.push('Un compañero con el Don solo lleva las herméticas de capacidad intrínseca, no las de trasfondo o formación (ArM5 p. 36).');
+  if (cls !== 'mago' && cls !== 'aprendiz' && hasV('magus')) avisos.push('«Magus Hermético» es solo para magos herméticos.');
+  if ((cls === 'grog' || isMagic(cls)) && hasD('pobre')) avisos.push('Pobre es solo para compañeros.');
+  if (cls === 'grog' && hasV('rico')) avisos.push('Rico es solo para compañeros.');
   if (cls === 'mago' && hermV.filter(x => valV(x) === 'Mayor').length > 1) avisos.push('Un mago solo puede llevar una virtud hermética mayor.');
   if (cls === 'mago' && !hermD.length) avisos.push('Según el reglamento, un mago debería llevar al menos un defecto hermético.');
   if (cls !== 'otro' && !V.some(x => catV(x) === 'estatus social') && !D.some(x => catD(x) === 'estatus social')) {
@@ -835,7 +908,9 @@ function creationCheck(d) {
     if (!FX_OBJ[F[i]]) {
       // the other brackets to fill: the realm, the Form, the beings…
       const sl = vdSlots(x, clase);
-      if (sl.some((s, j) => !String((j ? x.obj2 : x.obj) || '').trim())) noObj.push('«' + x.n + '»');
+      const sinLista = sl.find(s => s.k === 'lista' && s.lista !== 'compulsion' && !String(x.obj || '').trim());
+      if (sinLista) errors.push('Elige ' + sinLista.w + ' de «' + x.n + '»' + (sinLista.lista === 'skinchanger' ? ': el animal en que se transforma' : '') + ' (columna «Se aplica a»).');
+      else if (sl.some((s, j) => !String((j ? x.obj2 : x.obj) || '').trim())) noObj.push('«' + x.n + '»');
       return;
     }
     const t = vdTarget(x, F[i]);
@@ -1094,4 +1169,4 @@ function vdEffTxt(x, clase, f) {
   return acc ? 'Permite habilidades ' + acc.map(g => G_TXT[g]).join(', ').replace(/, ([^,]*)$/, ' y $1') + ' al crearlo.' : '';
 }
 
-export { rasgosDeDefectos, LISTAS_DETALLE, detalleOptsHtml, etqChips, VD_ETQ, spellCap, pideNota, sobGranted, vdBloqueo, vdReset, AFIN_POR, casaVariantes, ensureHouse, habReino, magiaFx, vdReinoFijo, REINO_POW, REINO_POW_TXT, vdSobHab, abilityCap, accessOf, ageOf, catOf, CLASE, CLASE_TXT, creationCheck, DRAFT_KEY, ensureGift, FX_OBJ, G_HOW, G_RESTR, G_TXT, GENERO, GENERO_TXT, grpOf, isMagic, vdGen, objOptionsHtml, PRESETS, PROPIAS, SLOT_TXT, valorOf, vdEffects, vdEffTxt, vdEntry, vdFind, vdFx, vdGrantOf, vdGrantSync, vdIndex, vdLabel, vdNest, vdNormalize, vdEvolve, vdNota, vdRef, vdOptionsHtml, vdSlots, vdTarget };
+export { ANIMALES_FORMA, tamTxt, tipoSangreDe, sangreUnica, tieneDon, esHermetica, rasgosDeDefectos, LISTAS_DETALLE, detalleOptsHtml, etqChips, VD_ETQ, spellCap, pideNota, sobGranted, vdBloqueo, vdReset, AFIN_POR, casaVariantes, ensureHouse, habReino, magiaFx, vdReinoFijo, REINO_POW, REINO_POW_TXT, vdSobHab, abilityCap, accessOf, ageOf, catOf, CLASE, CLASE_TXT, creationCheck, DRAFT_KEY, ensureGift, FX_OBJ, G_HOW, G_RESTR, G_TXT, GENERO, GENERO_TXT, grpOf, isMagic, vdGen, objOptionsHtml, PRESETS, PROPIAS, SLOT_TXT, valorOf, vdEffects, vdEffTxt, vdEntry, vdFind, vdFx, vdGrantOf, vdGrantSync, vdIndex, vdLabel, vdNest, vdNormalize, vdEvolve, vdNota, vdRef, vdOptionsHtml, vdSlots, vdTarget };

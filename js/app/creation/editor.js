@@ -8,9 +8,10 @@ import { allSeen, cell, confirmButton, datalist, dbWrite, field, inp, localPut, 
 import { borrarPj } from '../saga/pjfile.js';
 import { ESPECIALES } from '../saga/magiaregla.js';
 import { abCost, abLvl, afXp, artCost, artLvl, calc, canWrite, clone, curSeason, entriesOf, guessCat, isRitual, newId, numv, sgn, TXT_RESERVA } from '../saga/rules.js';
-import { rasgosDeDefectos, LISTAS_DETALLE, detalleOptsHtml, spellCap, pideNota, sobGranted, vdBloqueo, abilityCap, accessOf, ageOf, catOf, CLASE, CLASE_TXT, casaVariantes, creationCheck, DRAFT_KEY, ensureGift, ensureHouse, FX_OBJ, G_HOW, G_RESTR, G_TXT, GENERO, grpOf, isMagic, objOptionsHtml, PRESETS, SLOT_TXT, vdEvolve, vdGen, valorOf, vdEffects, vdEffTxt, REINO_POW, vdReinoFijo, vdSobHab, vdEntry, vdFind, vdFx, vdGrantOf, vdGrantSync, vdIndex, vdLabel, vdNest, vdNormalize, vdNota, vdOptionsHtml, vdRef, vdSlots, vdTarget } from './rules.js';
+import { tieneDon, esHermetica, rasgosDeDefectos, LISTAS_DETALLE, detalleOptsHtml, spellCap, pideNota, sobGranted, vdBloqueo, abilityCap, accessOf, ageOf, catOf, CLASE, CLASE_TXT, casaVariantes, creationCheck, DRAFT_KEY, ensureGift, ensureHouse, FX_OBJ, G_HOW, G_RESTR, G_TXT, GENERO, grpOf, isMagic, objOptionsHtml, PRESETS, SLOT_TXT, vdEvolve, vdGen, valorOf, vdEffects, vdEffTxt, REINO_POW, vdReinoFijo, vdSobHab, vdEntry, vdFind, vdFx, vdGrantOf, vdGrantSync, vdIndex, vdLabel, vdNest, vdNormalize, vdNota, vdOptionsHtml, vdRef, vdSlots, vdTarget } from './rules.js';
 import { hechCat, spellCat, spellDiseno } from '../info.js';
 import { openVdTab } from './vdtab.js';
+import { formasDeVirtudes } from '../saga/cambiaformas.js';
 import { efectosDe } from '../saga/virtudesjuego.js';
 import { openSpellTab } from './sptab.js';
 import { openGenerador } from '../generador.js';
@@ -616,13 +617,13 @@ function viewEditor(id, override, opts) {
   // the compendium tab (vdtab.js): a box per entry adds it to the sheet or takes it out; the rows below keep the rest
   const vdKind = clase => clase === 'virtud' ? 'virtudes' : 'defectos';
   const sameVd = (x, e) => { const xe = String(x.n || '').trim() ? vdEntry(x, e.clase) : null; return !!xe && xe.dk === e.dk; };
-  // the names this character cannot choose (Heroic or Mystery without their requirements): greyed out, saying why; the chosen one stays
+  // the names this character cannot choose (Hermetic without the Gift, Heroic or Mystery without their requirements): greyed out, saying why; the chosen one stays
   function bloquea(s) {
     const idx = vdIndex();
     [...s.options].forEach(op => {
       if (!/^\d+$/.test(op.value) || op.value === s.value) return;
       const e = idx.list[Number(op.value)];
-      if (!e || !['Heroica', 'Mistérica', 'Especial'].includes(e.cat)) return;
+      if (!e) return;
       const r = vdBloqueo(e, d, S.owner === true);
       if (r) { op.disabled = true; op.textContent += ' — ' + r.replace(/\.$/, ''); }
     });
@@ -635,6 +636,8 @@ function viewEditor(id, override, opts) {
     locked: e => e.clase === 'virtud' && vdFx({ n: e.n, en: e.en, valor: e.valor }, 'virtud') === 'don' && isMagic(CLASE[d.tipo]),
     // Heroic and Mystery virtues: only with their requirements (creation/rules.js, vdBloqueo)
     bloqueo: e => vdBloqueo(e, d, S.owner === true),
+    // the Hermetic ones are not even listed for whoever lacks the Gift (the «Hermética» type filter still shows them, greyed out)
+    oculta: e => esHermetica(e) && !tieneDon(d),
     toggle(e, on) {
       const kind = vdKind(e.clase);
       if (on) {
@@ -1025,9 +1028,11 @@ function viewEditor(id, override, opts) {
     if (!d.genero) { toast('Elige si es hombre o mujer.'); const n = document.getElementById('pj-genero'); if (n) n.focus(); return; }
     const pid = id || newId(name);
     const out = salida(pid, name);
+    const sinForma = await formasDeVirtudes(out);   // (the animal of a Cambiapieles has its form: saga/cambiaformas.js)
     save.disabled = true;
     const ok = await dbWrite(() => S.db.doc('personajes/' + pid).set(stamp(out, !orig)), orig ? 'Ficha guardada' : esPnj ? 'PNJ creado: solo lo ves tú hasta que lo publiques' : out.publicado === false ? 'Personaje creado: solo lo veis tú y el máster hasta que lo publiques' : 'Personaje creado');
     save.disabled = false;
+    if (ok && sinForma.length) toast('«' + sinForma.join('», «') + '» no está en el Bestiario: su forma solo lleva el nombre; el máster puede completar su Tamaño, Características y armas.');
     if (ok) {
       if (!orig && !esPnj) store(DRAFT_KEY, null);
       localPut('pj', pid, out);
@@ -1054,6 +1059,8 @@ function viewEditor(id, override, opts) {
         // someone else deleted the sheet meanwhile: it is not made again
         if (!S.pj[id]) { if (auto) auto.apaga(); toast('Otra persona lo ha borrado.'); location.hash = seccion[1]; return false; }
         const hecho = clone(d), out = salida(id, String(d.nombre || '').trim());
+        const sinForma = await formasDeVirtudes(out);
+        if (sinForma.length) toast('«' + sinForma.join('», «') + '» no está en el Bestiario: su forma solo lleva el nombre; el máster puede completar su Tamaño, Características y armas.');
         if (!(await dbWrite(() => S.db.doc('personajes/' + id).set(stamp(out, false)), null))) return false;
         localPut('pj', id, out);
         start = hecho;

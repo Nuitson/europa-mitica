@@ -9,6 +9,11 @@ import { abLvl, auraNow, habLevel, numv, sgn } from './rules.js';
 import { estres } from './combate.js';
 import { openModal } from './core.js';
 
+/* the short name of a book out of a «lib» text: what goes before the first «, «» or comma */
+const LIB_ALIAS = { 'Art & Academe': 'Arte y Academia' };
+const libCorto = lib => { const n = String(lib || '').split(/,\s*[«(]|,\s/)[0].replace(/\s*\(.*$/, '').trim(); return LIB_ALIAS[n] || n; };
+const libros = x => [x.lib].concat((x.ampliaciones || []).map(a => a.lib)).filter(Boolean).map(libCorto);
+const parrafos = t => String(t || '').split('\n').filter(Boolean).map(l => h('p', { text: l }));
 let DATOS = null, INDICE = null;
 async function cargar() {
   if (DATOS) return DATOS;
@@ -58,11 +63,22 @@ function abre(name, ctx) {
   const body = [];
   const ast = e ? e.ast : llevaAsterisco(name, cat);
   body.push(h('p', { class: 'fh', text: (e ? e.tipo + (ast ? ' · lleva asterisco (no se puede usar sin puntuación)' : '') : 'Habilidad que el libro no describe: es de la saga o de otra fuente.') + (e && e.web !== e.n && tkey(e.web) !== tkey(e.n) ? ' · en el libro: «' + e.n + '»' : '') }));
-  if (e) body.push(h('p', { text: e.desc }));
-  if (e && e.esp.length) body.push(h('p', { class: 'fh' }, [h('b', { text: 'Especialidades sugeridas: ' }), e.esp.join(', ') + '. Con especialidad, la puntuación cuenta +1 en esa actividad.']));
+  if (e) parrafos(e.desc).forEach(p => body.push(p));
+  const espAll = e ? e.esp.concat(...(e.ampliaciones || []).map(a => a.esp || [])).filter((t, i, v) => v.findIndex(u => tkey(u) === tkey(t)) === i) : [];
+  if (espAll.length) body.push(h('p', { class: 'fh' }, [h('b', { text: 'Especialidades sugeridas: ' }), espAll.join(', ') + '. Con especialidad, la puntuación cuenta +1 en esa actividad.']));
   // the accelerated Abilities of Iberia: they advance like an Art (the sheet still counts them like an Ability)
   if (e && e.acel && DATOS && DATOS.aceleradas) body.push(h('details', { class: 'ef-bonos' }, [h('summary', { text: 'Habilidad acelerada: avanza como un Arte' }), h('p', { class: 'fh', text: DATOS.aceleradas }), h('p', { class: 'fh', text: 'En la ficha de la web su nivel se cuenta todavía con la tabla de las Habilidades: con la de las Artes, cada nivel cuesta tantos px como el nivel (1, 2, 3…), en lugar de 5 × el nivel.' })]));
   if (e && e.lib) body.push(h('p', { class: 'fh', text: 'Del libro ' + e.lib + '.' }));
+  // what the other books add to it
+  if (e && e.ampliaciones) e.ampliaciones.forEach(a => {
+    const cuerpo = [];
+    parrafos(a.desc).forEach(p => cuerpo.push(p));
+    if (a.esp && a.esp.length) cuerpo.push(h('p', { class: 'fh' }, [h('b', { text: 'Especialidades: ' }), a.esp.join(', ') + '.']));
+    if (a.df) cuerpo.push(h('ul', { class: 'ef-list' }, a.df.map(x => h('li', null, [x[0] + ': ', h('b', { text: String(x[1]) })]))));
+    if (a.tabla) cuerpo.push(h('table', { class: 'tbl' }, [h('thead', null, h('tr', null, a.tabla.cab.map(t => h('th', { scope: 'col', text: t })))), h('tbody', null, a.tabla.filas.map(f => h('tr', null, f.map(t => h('td', { text: t })))))]));
+    cuerpo.push(h('p', { class: 'fh', text: 'Del libro ' + a.lib + '.' }));
+    body.push(h('details', { class: 'ef-bonos' }, [h('summary', { text: 'Ampliado en ' + libCorto(a.lib) }), ...cuerpo]));
+  });
   if (e && e.car) body.push(h('p', { class: 'fh', text: 'Se tira con ' + e.car + '.' }));
   const uso = usoSinNivel(name, cat, xp);
   body.push(h('p', { class: 'ef-bonos' }, [h('b', { text: c ? 'Su nivel: ' + lv + (esp ? ' (especialidad: ' + esp + ')' : '') + '. ' : '' }), c && lv < 1 ? uso.txt : '']));
@@ -123,20 +139,22 @@ function openGuiaHabilidades(ctx) {
   cargar().then(draw).catch(() => draw());
   function draw() {
     if (!DATOS) return;
-    let tipo = '', q = '';
+    let tipo = '', q = '', libro = '';
     const lista = h('div', { class: 'guia-hab' });
     const pinta = () => {
       lista.replaceChildren();
-      DATOS.hab.filter(x => (!tipo || x.tipo === tipo) && (!q || tkey(x.n + ' ' + x.web + ' ' + x.desc).includes(tkey(q)))).forEach(x => {
+      DATOS.hab.filter(x => (!tipo || x.tipo === tipo) && (!libro || libros(x).includes(libro)) && (!q || tkey(x.n + ' ' + x.web + ' ' + x.desc + ' ' + (x.ampliaciones || []).map(a => a.desc || '').join(' ')).includes(tkey(q)))).forEach(x => {
         const hb = ctx && ctx.c ? ctx.c.hab.find(y => tkey(y.n) === tkey(x.web)) : null;
-        lista.appendChild(h('button', { type: 'button', class: 'lnk', style: 'display:block', onclick: () => abre(x.web, ctx || {}) }, x.n + (x.ast ? '*' : '') + ' · ' + x.tipo + (x.acel ? ' (acelerada)' : '') + (x.lib ? (/^Faith/.test(x.lib) ? ' · Provenza' : ' · Iberia') : '') + (hb ? ' · nivel ' + abLvl(hb.xp) : '')));
+        lista.appendChild(h('button', { type: 'button', class: 'lnk', style: 'display:block', onclick: () => abre(x.web, ctx || {}) }, x.n + (x.ast ? '*' : '') + ' · ' + x.tipo + (x.acel ? ' (acelerada)' : '') + (x.lib ? ' · ' + libCorto(x.lib) : '') + (x.ampliaciones ? ' (ampliada)' : '') + (hb ? ' · nivel ' + abLvl(hb.xp) : '')));
       });
       if (!lista.childNodes.length) lista.appendChild(h('p', { class: 'fh', text: 'Ninguna coincide.' }));
     };
     const sel = h('select', { 'aria-label': 'Tipo', onchange: ev => { tipo = ev.target.value; pinta(); } }, [h('option', { value: '', text: 'Todos los tipos' })].concat(['Académica', 'Arcana', 'General', 'Marcial', 'Sobrenatural'].map(t => h('option', { value: t, text: t }))));
+    const nombresLib = [...new Set(DATOS.hab.flatMap(libros))].sort((a, b) => a.localeCompare(b, 'es'));
+    const selLib = h('select', { 'aria-label': 'Libro', onchange: ev => { libro = ev.target.value; pinta(); } }, [h('option', { value: '', text: 'Todos los libros' })].concat(nombresLib.map(t => h('option', { value: t, text: t }))));
     const busca = h('input', { type: 'search', placeholder: 'Buscar…', 'aria-label': 'Buscar una Habilidad', oninput: ev => { q = ev.target.value; pinta(); } });
     pinta();
-    const close = openModal('Guía de Habilidades', [h('p', { class: 'fh', text: 'El asterisco (*) marca las que no se pueden usar sin puntuación. Sin asterisco se usan con 0 y 3 dados extra de pifia; con 1 px, con 0 y sin dados extra.' }), h('div', { class: 'fld-row' }, [sel, busca]), lista],
+    const close = openModal('Guía de Habilidades', [h('p', { class: 'fh', text: 'El asterisco (*) marca las que no se pueden usar sin puntuación. Sin asterisco se usan con 0 y 3 dados extra de pifia; con 1 px, con 0 y sin dados extra.' }), h('div', { class: 'fld-row' }, [sel, selLib, busca]), lista],
       [h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')]);
   }
 }

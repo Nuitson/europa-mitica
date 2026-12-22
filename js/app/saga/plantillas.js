@@ -8,7 +8,7 @@ import { ARTS, h } from '../base.js';
 import { CHARS, S, tkey } from './state.js';
 import { canWrite, clone, curSeason, guessCat, newId } from './rules.js';
 import { dbWrite, falta, localDel, localPut, openModal, pjsSorted, stamp, toast } from './core.js';
-import { casaVariantes, ensureHouse, vdEntry, vdNormalize, vdSlots } from '../creation/rules.js';
+import { casaVariantes, ensureHouse, tipoSangreDe, vdEntry, vdNormalize, vdSlots } from '../creation/rules.js';
 import { efectosDe } from './virtudesjuego.js';
 
 let CACHE = null;
@@ -43,7 +43,7 @@ function aBorrador(t) {
       // «Característica Notable» + Destreza, «Negado con (Tipo Habilidad)» + Habilidades Marciales: the note fills the name's choice
       if (!o.obj && o.detalle) {
         const clase = vdEntry(o, 'virtud') ? 'virtud' : 'defecto', s = (vdSlots(o, clase) || [])[0];
-        const pick = s && (s.k === 'car' ? CHARS.find(c => c.toLowerCase() === o.detalle.toLowerCase()) : s.k === 'art' || s.k === 'forma' || s.k === 'tec' ? ARTS.find(a => a.toLowerCase() === o.detalle.toLowerCase()) : s.k ? o.detalle : '');
+        const pick = s && (s.k === 'car' ? CHARS.find(c => c.toLowerCase() === o.detalle.toLowerCase()) : s.k === 'art' || s.k === 'forma' || s.k === 'tec' ? ARTS.find(a => a.toLowerCase() === o.detalle.toLowerCase()) : s.k === 'lista' ? (tipoSangreDe(o.detalle) || o.detalle) : s.k ? o.detalle : '');
         if (pick) { o.obj = pick; delete o.detalle; }
       }
       if (vdEntry(o, 'virtud')) virtudes.push(o);

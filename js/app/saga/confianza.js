@@ -41,6 +41,24 @@ async function guarda(id, patch, ok) {
   return bien;
 }
 
+/* spends one Point (+3 to a roll); false when it cannot (no Points, Score 0, not allowed or the write failed) */
+async function gastaUno(id) {
+  const pj = S.pj[id];
+  if (!pj || !canWrite()) return false;
+  const t = puntosDe(pj);
+  if (t < 1 || puntuacion(pj).v < 1) { toast(t < 1 ? 'No le quedan Puntos de Confianza.' : 'Con Puntuación 0 no se puede gastar Confianza.'); return false; }
+  return guarda(id, { confPts: t - 1 }, 'Un Punto de Confianza gastado: +3 a la tirada (quedan ' + (t - 1) + ')');
+}
+/* the «−» next to Confianza (sheet, spells, equipment and the master's screen): spends one Point. null without the right to write */
+function botonMenos(id) {
+  const pj = S.pj[id];
+  if (!pj || !conConfianza(pj) || !canWrite()) return null;
+  const sin = puntosDe(pj) < 1 || puntuacion(pj).v < 1;
+  const b = h('button', { type: 'button', class: 'esp-btn conf-menos', 'aria-label': 'Gastar un Punto de Confianza', title: sin ? (puntosDe(pj) < 1 ? 'No le quedan Puntos de Confianza' : 'Con Puntuación 0 no se gasta Confianza') : 'Gastar un Punto de Confianza (+3 a la tirada)', disabled: sin ? true : null }, '−');
+  b.addEventListener('click', async () => { b.disabled = true; if (!(await gastaUno(id))) b.disabled = false; });
+  return b;
+}
+
 /* one character: spend (a button for each number of Points that can go at once: as many as the score), gain, raise the score */
 function openConfianza(id) {
   const pj = S.pj[id];
@@ -105,4 +123,4 @@ function openSesionConfianza() {
   });
   const close = openModal('Puntos de Confianza de la sesión', body, [lista.length ? ok : null, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')].filter(Boolean));
 }
-export { conConfianza, guarda, INICIAL, openConfianza, openSesionConfianza, puntosDe, puntuacion, SESION };
+export { botonMenos, conConfianza, gastaUno, guarda, INICIAL, openConfianza, openSesionConfianza, puntosDe, puntuacion, SESION };

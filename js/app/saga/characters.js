@@ -31,7 +31,7 @@ import { pjCriaturaVirtudes, tieneVD } from './criaturavd.js';
 import { pjEfectos } from './efectosmagicos.js';
 import { openNuevo } from './nuevo.js';
 import { viewCreacion } from './criaturaasist.js';
-import { conConfianza, openConfianza, puntosDe, puntuacion } from './confianza.js';
+import { botonMenos, conConfianza, openConfianza, puntosDe, puntuacion } from './confianza.js';
 import { openTiradasPers } from './tiradas.js';
 import { openXpEditor, viewSeasons } from './seasons.js';
 import { borrarPj, exportPj, importButton, replaceButton } from './pjfile.js';
@@ -56,6 +56,7 @@ import { viewPresentacion } from './presentacion.js';
 import { tamEf, efectosDe } from './virtudesjuego.js';
 import { panelEfectos } from './virtudesficha.js';
 import { botonInfo, openGuiaHabilidades } from './habilidades.js';
+import { cfAviso, cfCtl } from './cambiaformas.js';
 // the portrait of a character; without one, the figure of its kind (a grog, a servant, a house…) and not its initials
 const retrato = (p, cls) => { const m = monogram(p, cls); return m.tagName === 'IMG' ? m : retratoDe(p, cls); };
 
@@ -432,7 +433,7 @@ function sheetState(pj, c, id) {
   const sec = h('section', { class: 'sh-sec s-est', 'aria-label': 'Confianza, informidad y experiencia' });
   sec.appendChild(ledger('sh-est', [
     // pressed, the window to spend them (confianza.js); the score counts Determinación, Personalidad Heroica and Poca Determinación
-    { l: 'Confianza', n: conConfianza(pj) ? puntosDe(pj) + (puntosDe(pj) === 1 ? ' Punto' : ' Puntos') : '', v: String(conConfianza(pj) ? puntuacion(pj).v : numv(pj.confianza)), info: conConfianza(pj) && id ? () => openConfianza(id) : null },
+    { l: 'Confianza', n: conConfianza(pj) ? puntosDe(pj) + (puntosDe(pj) === 1 ? ' Punto' : ' Puntos') : '', v: String(conConfianza(pj) ? puntuacion(pj).v : numv(pj.confianza)), info: conConfianza(pj) && id ? () => openConfianza(id) : null, ctl: conConfianza(pj) && id ? botonMenos(id) : null },
     { l: 'Informidad', n: fmt(c.inf) + ' puntos', v: String(abLvl(c.inf)) }].concat(filasFicha(pj, c, id))));   // the experience written down is in Avance
   return sec;
 }
@@ -1088,13 +1089,16 @@ function sheetAbil(c, id, pj, fa) {
       + ': nivel + característica' + (e.total ? ' + malus' : '') + ', sin el dado.' + (e.fuera ? ' ' + e.fuera + '.' : '')
       + (anySob ? ' Las sobrenaturales suman además el aura según su reino (' + (an.escena && an.lugar ? an.lugar + ', ' : '') + 'aura ' + auraTxt(an.tipo, an.nivel) + ').' : '')
       + ' Pulsa ' + CAR_INI[habCar] + ' otra vez para ver solo los niveles.';
-    block.replaceChildren(abilBlock(c, habCar ? cv + e.total : null, sob, espCtl(id), x => botonInfo(x, ctxHab), e.muerto));
+    // Cambiaformas has its animals' button next to the specialty's
+    const ce = espCtl(id), cf = cfCtl(id, c, pj);
+    const ctl = !cf ? ce : x => { const a = ce ? ce(x) : null, b = cf(x); return a && b ? h('span', null, [a, b]) : a || b; };
+    block.replaceChildren(abilBlock(c, habCar ? cv + e.total : null, sob, ctl, x => botonInfo(x, ctxHab), e.muerto));
     bar.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.car === habCar)));
   };
   CHARS.forEach(n => bar.appendChild(h('button', { type: 'button', class: 'hab-car', 'data-car': n, title: n + ' ' + sgn(numv(car[n])), 'aria-label': 'Sumar ' + n + ' (' + sgn(numv(car[n])) + ')',
     onclick: () => { habCar = habCar === n ? '' : n; draw(); } }, CAR_INI[n])));
   draw();
-  [note, block, more, bar].forEach(x => { if (x) sec.appendChild(x); });
+  [note, cfAviso(id, c, pj), block, more, bar].forEach(x => { if (x) sec.appendChild(x); });
   sec.appendChild(h('button', { type: 'button', class: 'lnk', onclick: () => openGuiaHabilidades(ctxHab) }, 'Guía de Habilidades del libro'));
   return sec;
 }

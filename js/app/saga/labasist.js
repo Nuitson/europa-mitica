@@ -120,6 +120,26 @@ function pVis(ctx) {
 }
 
 /* =================================================================== Experimentación arcana */
+/* una tirada en la tabla de Resultados Extraordinarios (con sus tiradas encadenadas): sin pantalla, para el panel y para la casilla «Experimentar» de la estación.
+   o: { riesgo, aura, per }. Devuelve { lineas: [{ txt, z }] (z: puntos de Informidad), k, n: la fila de la primera tirada } */
+function tiraExtraordinaria(o) {
+  const riesgo = numv(o.riesgo), aura = Math.max(0, numv(o.aura)), per = numv(o.per), lineas = [], linea = (txt, z) => lineas.push({ txt: txt, z: z || 0 });
+  let primera = null;
+  function tira(prof) {
+    const dados = 1 + riesgo + aura, d = estres(Math.max(1, dados)), tir = d.pifia ? null : d.v + riesgo, f = L.filaExtra(tir, d.pifia);
+    if (!primera) primera = f;
+    const cab = 'Dado ' + d.txt + (riesgo ? ' + riesgo ' + riesgo : '') + (tir != null ? ' = ' + tir : '') + ' → ' + f.n + '. ';
+    if (f.k === 'pifia') { const v = simple() + riesgo - per, z = ceros(d); linea(cab + 'Desastre (dado simple ' + (v + per - riesgo) + ' + riesgo ' + riesgo + ' − Percepción ' + per + ' = ' + v + '): ' + L.desastre(v) + (v >= 9 && v <= 10 ? ' Ceros de la pifia: ' + z + '.' : ''), v >= 9 && v <= 10 ? z : 0); if (v >= 11 && prof < 3) { tira(prof + 1); tira(prof + 1); } }
+    else if (f.k === 'sec') linea(cab + L.secundario(simple()));
+    else if (f.k === 'mod') linea(cab + L.modificado(simple() + riesgo));
+    else if (f.k === 'desc') { const v = simple() + riesgo; linea(cab + 'Descubrimiento (' + v + '): ' + L.descubrimiento(v)); if (v >= 10 && prof < 3) { const v1 = simple() + riesgo, v2 = simple() + riesgo; linea('  Y dos descubrimientos más: ' + L.descubrimiento(v1) + ' / ' + L.descubrimiento(v2)); } }
+    else if (f.k === 'dos') { linea(cab + 'Tira dos veces más.'); if (prof < 3) { tira(prof + 1); tira(prof + 1); } else linea('  (Basta de tiradas: que el narrador decida.)'); }
+    else linea(cab + (L.TEXTO_FILA[f.k] || ''));
+  }
+  tira(0);
+  return { lineas: lineas, k: primera.k, n: primera.n };
+}
+
 function pExp(ctx) {
   const { pj, c, id } = ctx, root = h('div'), per = numv(pjCar(pj)['Percepción']);
   const st = { riesgo: 0, aura: Math.max(0, numv(sagaAura())), nivel: 0, hist: [] }, log = h('ul', { class: 'ef-list', 'aria-live': 'polite' }), b = h('button', { type: 'button', class: 'btn' }, 'Tirar en la tabla de Resultados Extraordinarios');
@@ -128,17 +148,8 @@ function pExp(ctx) {
     if (z && ctx.can && id) { const a = h('button', { type: 'button', class: 'btn ghost' }, 'Anotar ' + z + (z === 1 ? ' punto' : ' puntos') + ' de Informidad'); a.addEventListener('click', async () => { a.disabled = true; if (!(await anotaInformidad(id, z, 'Experimentación arcana'))) a.disabled = false; }); li.appendChild(a); }
     log.appendChild(li);
   };
-  function tira(prof) {
-    const dados = 1 + st.riesgo + st.aura, d = estres(Math.max(1, dados)), tir = d.pifia ? null : d.v + st.riesgo, f = L.filaExtra(tir, d.pifia);
-    const cab = 'Dado ' + d.txt + (st.riesgo ? ' + riesgo ' + st.riesgo : '') + (tir != null ? ' = ' + tir : '') + ' → ' + f.n + '. ';
-    if (f.k === 'pifia') { const v = simple() + st.riesgo - per, z = ceros(d); linea(cab + 'Desastre (dado simple ' + (v + per - st.riesgo) + ' + riesgo ' + st.riesgo + ' − Percepción ' + per + ' = ' + v + '): ' + L.desastre(v) + (v >= 9 && v <= 10 ? ' Ceros de la pifia: ' + z + '.' : ''), v >= 9 && v <= 10 ? z : 0); if (v >= 11 && prof < 3) { tira(prof + 1); tira(prof + 1); } }
-    else if (f.k === 'sec') linea(cab + L.secundario(simple()));
-    else if (f.k === 'mod') linea(cab + L.modificado(simple() + st.riesgo));
-    else if (f.k === 'desc') { const v = simple() + st.riesgo; linea(cab + 'Descubrimiento (' + v + '): ' + L.descubrimiento(v)); if (v >= 10 && prof < 3) { const v1 = simple() + st.riesgo, v2 = simple() + st.riesgo; linea('  Y dos descubrimientos más: ' + L.descubrimiento(v1) + ' / ' + L.descubrimiento(v2)); } }
-    else if (f.k === 'dos') { linea(cab + 'Tira dos veces más.'); if (prof < 3) { tira(prof + 1); tira(prof + 1); } else linea('  (Basta de tiradas: que el narrador decida.)'); }
-    else linea(cab + (L.TEXTO_FILA[f.k] || ''));
-  }
-  b.addEventListener('click', () => tira(0));
+  function tira() { tiraExtraordinaria({ riesgo: st.riesgo, aura: st.aura, per: per }).lineas.forEach(x => linea(x.txt, x.z)); }
+  b.addEventListener('click', () => tira());
   const clr = h('button', { type: 'button', class: 'btn ghost' }, 'Empezar de nuevo');
   clr.addEventListener('click', () => log.replaceChildren());
   root.append(...notas('En el comienzo de cada estación, podrás plantearte el proyecto en el que quieres trabajar y decidir si quieres experimentar con él. Si experimentas, suma un dado simple a tu Total del Laboratorio. Este bono representa el fruto de los riesgos que has asumido. Sin embargo, también tendrás que tirar un dado de estrés en la tabla de Resultados Extraordinarios durante cada estación que dure el proyecto. Si experimentas en varias estaciones inventando el mismo hechizo o imbuyendo el mismo poder en un objeto, el resultado de la tabla en cada una de las estaciones se acumulará y se aplicará a todo el proyecto.', 'Puedes elegir forzar aún más tus límites, sumando a la tirada de dado desde un +1 hasta un +3 (a tu elección); este bono se denomina tu “modificador de riesgo”. Cuando hagas esto, sumarás el modificador de riesgo a todas las tiradas que hagas en la tabla de Resultados Extraordinarios, y obtendrás en tus tiradas un número de dados de pifia extra igual al valor del bono.', 'Cuando te remitas a la tabla de Resultado Extraordinarios, tira un dado de estrés y súmale tu modificador de riesgo (si lo hubiera). Si sacas un 0, tira un dado de pifia más el número de dados de pifia igual a tu modificador de riesgo. Además, tirarás otro dado de pifia más por cada punto de tu aura mágica.'),
@@ -407,4 +418,4 @@ function pTal(ctx) {
   return root;
 }
 
-export { openLabAsist };
+export { openLabAsist, simple, tiraExtraordinaria };

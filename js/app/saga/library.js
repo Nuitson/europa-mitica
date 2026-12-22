@@ -127,7 +127,7 @@ function labSummary(e) {
   const L = e && e.lab;
   if (!L) return '';
   if (L.tipo === 'aprender') return 'Aprende de textos: ' + ((L.hechizos || []).join(', ') || 'ningún hechizo') + (L.total != null ? ' · Total de Laboratorio ' + L.total : '');
-  if (L.tipo === 'inventar') return 'Inventa ' + txLabel(L.hechizo || {}) + ' · ' + numv(L.acumulado) + ' de ' + numv((L.hechizo || {}).nivel) + ' puntos' + (L.fin ? ' · terminado' : '');
+  if (L.tipo === 'inventar') return 'Inventa ' + txLabel(L.hechizo || {}) + ' · ' + numv(L.acumulado) + ' de ' + numv((L.hechizo || {}).nivel) + ' puntos' + (L.fin ? ' · terminado' : '') + (L.exp ? ' · experimentando (+' + (L.exp.dado + L.exp.riesgo) + ', riesgo ' + L.exp.riesgo + '): ' + L.exp.fila : '');
   if (L.tipo === 'descifrar') return 'Descifra ' + (L.nombre || 'un texto') + ' de ' + (L.autorTxt || 'otro mago') + ' · ' + numv(L.acumulado) + ' de ' + numv(L.nivel) + ' puntos' + (numv(L.acumulado) >= numv(L.nivel) ? ' · descifrado' : '');
   if (L.tipo === 'traducir') return 'Traduce al latín: ' + ((L.textos || []).map(x => x.n || x).join(', ') || 'ningún texto');
   return '';

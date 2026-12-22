@@ -95,11 +95,14 @@ const VD_REGLAS = [
     'No pueden ser Ricos.']],
   ['companero', 'Compañeros', [
     'Defectos hasta 10 puntos (mayor = 3, menor = 1). Las virtudes cuestan lo mismo y no pueden pasar de lo que dan los defectos.',
-    'Sin el Don (salvo que vaya a acabar siendo mago), y por tanto sin virtudes ni defectos herméticos.',
-    'Pueden llevar virtudes y defectos mayores.']],
+    'Sin el Don (salvo que vaya a acabar siendo mago), y por tanto sin virtudes ni defectos herméticos: sin el Don ni se ven. Con el Don, solo las de capacidad intrínseca.',
+    'Pueden llevar virtudes y defectos mayores.',
+    'Son los únicos que pueden ser Ricos o Pobres, y no pueden ser «Magus Hermético».',
+    'Empiezan con Confianza 1 y 3 Puntos de Confianza.']],
   ['grog', 'Grogs', [
     'Defectos hasta 3 puntos, y solo menores: virtudes y defectos, todos menores.',
     'Sin el Don ni virtudes o defectos herméticos, y sin defectos de Historia.',
+    'Ni Ricos ni Pobres.',
     'Un defecto de Personalidad como mucho.']]];
 const VD_COMUNES = ['Un estatus social, virtud o defecto (los hay gratuitos, como Campesino o Habitante de la Alianza).',
   'Como mucho cinco defectos menores, un defecto de Historia y dos de Personalidad (uno mayor como mucho).'];
@@ -262,10 +265,14 @@ function openVdTab(o) {
     // what matches all the filters but the books: the difference is in the books that are not ticked
     const all = LIST.filter(e => (!st.clase || e.clase === st.clase) && (!st.tipo || e.cat === st.tipo) && (!st.valor || e.valor === st.valor)
       && (!st.etq || (e.tags || []).includes(st.etq)) && (!st.solo || o.chosen(e)) && terms.every(t => e.key.includes(t)));
-    hits = st.libros.size ? all.filter(e => st.libros.has(bookOf(e))) : all;
+    // what the character cannot even see (the Hermetic ones without the Gift), unless the type filter asks for them or it is chosen
+    const verHerm = st.tipo && /^herm/.test(norm(st.tipo));
+    const ocultas = o.oculta && !verHerm ? all.filter(e => o.oculta(e) && !o.chosen(e)) : [];
+    const vis = ocultas.length ? all.filter(e => !ocultas.includes(e)) : all;
+    hits = st.libros.size ? vis.filter(e => st.libros.has(bookOf(e))) : vis;
     const first = terms[0] || '';
     hits.sort((a, b) => (first ? norm(b.n).includes(first) - norm(a.n).includes(first) : 0) || (a.clase === b.clase ? 0 : a.clase === 'virtud' ? -1 : 1) || sortKey(a).localeCompare(sortKey(b), 'es'));
-    const otros = all.length - hits.length;
+    const otros = vis.length - hits.length;
     const any = st.q.trim() || st.clase || st.tipo || st.valor || st.etq || !isDefLibros(st.libros) || st.solo;
     libSum.textContent = !st.libros.size ? 'Todos los libros' : st.libros.size === 1 ? [...st.libros][0] : bothDef(st.libros) ? 'Libro básico y propias' : st.libros.size + ' libros';
     // the counter, with a way to what matches in the books that are not ticked, or to make what is not anywhere
@@ -275,6 +282,7 @@ function openVdTab(o) {
     if (hits.length) {
       count.append(hits.length + (hits.length === 1 ? ' resultado ' : ' resultados ') + whereTxt(st.libros));
       if (otros) count.append(' · ', verOtros('+' + otros + ' en otros libros'));
+      if (ocultas.length) count.append(' · ' + ocultas.length + (ocultas.length === 1 ? ' hermética oculta' : ' herméticas ocultas') + ' (solo con El Don)');
     } else if (otros) count.append('Nada ' + whereTxt(st.libros) + '. ', verOtros('Ver ' + otros + ' en otros libros'));
     else if (qq && S.db) count.append('Nada coincide con la búsqueda. ', h('button', { type: 'button', class: 'lnk', onclick: () => openForm(null, qq.slice(0, 80)) }, 'Crear «' + qq.slice(0, 80) + '» para esta saga'));
     else count.textContent = 'Nada coincide con la búsqueda.';

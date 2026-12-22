@@ -22,7 +22,7 @@ import { auraReferencia } from './saga/auras.js';
 import { masterTablas } from './saga/tablas.js';
 import { masterViaje } from './saga/viaje.js';
 import { masterCorrespondencia } from './saga/correspondenciamaster.js';
-import { openSesionConfianza } from './saga/confianza.js';
+import { botonMenos, conConfianza, openSesionConfianza, puntosDe, puntuacion } from './saga/confianza.js';
 
 /* ================================================================== PANTALLA DEL MÁSTER
    Solo para el máster (quien es máster de la saga). El aura de la escena —reino y nivel— cambia los totales de lanzamiento
@@ -633,6 +633,7 @@ function masterCard(p, compact) {
   // wounds and fatigue marked on the sheet: the master sees the malus at a glance
   const et = estadoTxt(p);
   if (et) card.appendChild(h('p', { class: 'm-her' + (estadoFisico(p).fuera ? ' out' : ''), text: et }));
+  if (conConfianza(p)) card.appendChild(h('p', { class: 'm-conf' }, ['Confianza ' + puntuacion(p).v + ' · ' + puntosDe(p) + (puntosDe(p) === 1 ? ' Punto' : ' Puntos'), ' ', botonMenos(id)]));
   const fa = formaActiva(p);
   if (formasOf(p).length) card.appendChild(h('div', { class: 'actions m-forma' }, [fa ? h('span', { class: 'badge-cur forma-on', text: 'En forma de ' + fa.n.toLowerCase() }) : null].concat(formaButtons(id, p))));
   const pers = (p.personalidad || []).filter(t => t && String(t.n || '').trim());
@@ -777,7 +778,7 @@ function masterWeb() {
         catch (e) { toast(e.message || 'No se ha podido asignar.'); s.value = autores['personajes/' + p._id] || ''; }
       });
       const n = entriesOf(p._id).filter(e => !e.paquete).length;
-      const borrar = confirmButton('Borrar', 'Pulsa otra vez para borrar', () => borrarPj(p._id));
+      const borrar = confirmButton('Borrar', 'Pulsa otra vez para borrar', async () => { if (await borrarPj(p._id)) pintaAsignar(); });
       asig.appendChild(h('div', { class: 'member pj-row' }, [h('div', { class: 'member-t' }, [h('b', { text: p.nombre }),
         h('small', { text: [p.tipo, p.jugador ? 'jugador: ' + p.jugador : '', n ? (n === 1 ? '1 estación' : n + ' estaciones') : ''].filter(Boolean).join(' · ') })]), s, borrar]));
     });

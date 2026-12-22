@@ -14,7 +14,7 @@ import { estres } from './combate.js';
 import { dadoEstres, decrepitud, edadEn, resultado } from './envejecimiento.js';
 import { vidaDePj } from './alianzahojas.js';
 import { anotaAvance } from './informidad.js';
-import { conConfianza, guarda, puntosDe, puntuacion } from './confianza.js';
+import { conConfianza, gastaUno, guarda, puntosDe, puntuacion } from './confianza.js';
 import * as M from './magiaregla.js';
 import { openReglaMagia } from './magiaasist.js';
 import { infernalista } from './maleficia.js';
@@ -263,7 +263,7 @@ function pCat(ctx) {
       if (conConfianza(pj) && canWrite() && id) {
         if (puntosDe(S.pj[id] || pj) < 1) { toast('No le quedan Puntos de Confianza.'); return; }
         bRec.disabled = true;
-        if (!(await guarda(id, { confPts: puntosDe(S.pj[id]) - 1 }, 'Un Punto de Confianza gastado'))) { bRec.disabled = false; return; }
+        if (!(await gastaUno(id))) { bRec.disabled = false; return; }
       }
       const d = fis || estres(1), r = d.pifia ? 0 : d.v + st.per + st.clari, z = ceros(d);
       if (d.pifia) { st.horas = rest * (1 + z); o3.textContent = 'Recobrar el juicio: pifia (' + d.txt + '): el tiempo se multiplica por ' + (1 + z) + ' (' + st.horas + ' horas).'; } else {

@@ -1,0 +1,1571 @@
+{
+ "nuevas": [
+  {
+   "n": "Mnemotecnia",
+   "web": "Mnemotecnia",
+   "tipo": "Académica",
+   "ast": true,
+   "car": "Inteligencia",
+   "esp": [],
+   "df": [
+    [
+     "Memorizar una página de una carta, una conversación de 5 minutos, una habitación vista desde un sitio o la distribución de un castillo (Medio)",
+     9
+    ],
+    [
+     "Memorizar una carta de 12 páginas, una conversación o debate de una hora o el contenido (no los detalles) de un castillo (Difícil)",
+     12
+    ],
+    [
+     "Memorizar una carta de 100 páginas, un día de debate, una casa señorial en detalle o los contenidos detallados de un castillo (Impresionante)",
+     18
+    ]
+   ],
+   "lib": "Casas de Hermes: Cultos Mistéricos, «Nueva Habilidad: Mnemotecnia» (Casa Bjornaer, Clan Arelie), p. 35",
+   "src": "es/hoh-mc",
+   "desde": "También llamada Ars Memoriae",
+   "hasta": "Factores de Dificultad\\n",
+   "partes": [
+    {
+     "desde": "También llamada Ars Memoriae",
+     "hasta": "Factores de Dificultad\\n"
+    },
+    {
+     "desde": "Todo aquello que sea más extenso",
+     "hasta": "\\nCAPÍTULO"
+    },
+    {
+     "desde": "utilizar Derecho Civil y Canónico para memo",
+     "hasta": "momento el Defecto Manos"
+    }
+   ]
+  },
+  {
+   "n": "Bestia Interior",
+   "web": "Bestia Interior",
+   "tipo": "Sobrenatural",
+   "ast": true,
+   "esp": [
+    "Iniciación",
+    "transformarse en humano"
+   ],
+   "lib": "Casas de Hermes: Cultos Mistéricos, «Habilidades Nuevas y Modificadas» (Casa Bjornaer), p. 67",
+   "src": "es/hoh-mc",
+   "desde": "Esta Habilidad solo la poseen aquellos",
+   "hasta": "Especialidades: Iniciación"
+  },
+  {
+   "n": "Conocimiento de la Casa Bjornaer",
+   "web": "Conocimiento de la Casa Bjornaer",
+   "tipo": "General",
+   "ast": true,
+   "esp": [
+    "ancestros",
+    "leyendas",
+    "linajes",
+    "Misterios del Clan"
+   ],
+   "lib": "Casas de Hermes: Cultos Mistéricos, «Habilidades Nuevas y Modificadas» (Casa Bjornaer), p. 67",
+   "src": "es/hoh-mc",
+   "desde": "Este es el Conocimiento de \\(Organización\\) de la Casa Bjornaer",
+   "hasta": "Especialidades: ancestros"
+  },
+  {
+   "n": "Lengua Muerta: Gótico",
+   "web": "Gótico",
+   "tipo": "Académica",
+   "ast": true,
+   "esp": [
+    "descifrar",
+    "rituales"
+   ],
+   "lib": "Casas de Hermes: Cultos Mistéricos, «Habilidades Nuevas y Modificadas» (Casa Bjornaer), p. 67",
+   "src": "es/hoh-mc",
+   "desde": "La Casa Bjornaer utiliza esta lengua en todos sus rituales",
+   "hasta": "Especialidades: descifrar"
+  },
+  {
+   "n": "Sabiduría Enigmática",
+   "web": "Sab. Enigmática",
+   "tipo": "Arcana",
+   "ast": true,
+   "car": "Inteligencia",
+   "esp": [],
+   "lib": "Casas de Hermes: Cultos Mistéricos, «Sabiduría Enigmática» (Casa Criamon), p. 106",
+   "src": "es/hoh-mc",
+   "desde": "La Sabiduría Enigmática se encuentra al comienzo de cada Senda",
+   "hasta": "El Crepúsculo\\nLos magi Criamon comprenden"
+  },
+  {
+   "n": "Conocimiento de la Casa Criamon",
+   "web": "Conocimiento de la Casa Criamon",
+   "tipo": "General",
+   "ast": true,
+   "esp": [],
+   "lib": "Casas de Hermes: Cultos Mistéricos, «Sabiduría Enigmática y Conocimiento de la Casa Criamon», p. 104",
+   "src": "es/hoh-mc",
+   "desde": "Esta última Habilidad mide la comprensión",
+   "hasta": "Guías\\n"
+  },
+  {
+   "n": "Conocimiento de la Casa Merinita",
+   "web": "Conocimiento de la Casa Merinita",
+   "tipo": "Arcana",
+   "ast": true,
+   "esp": [
+    "Iniciar a otros",
+    "Iniciarse a sí mismo",
+    "modificar Guiones de Iniciación"
+   ],
+   "lib": "Casas de Hermes: Cultos Mistéricos, «Nuevas Habilidades» (Casa Merinita), pp. 152-153",
+   "src": "es/hoh-mc",
+   "desde": "Los Merinitae utilizan esta Habilidad para realizar",
+   "hasta": "Especialidades: Iniciar a otros",
+   "quita": [
+    "Sortilegios\\nLos sortilegios son ayudas.*?(?=quieran Iniciarse)"
+   ]
+  },
+  {
+   "n": "Magia Feérica",
+   "web": "Magia Feérica",
+   "tipo": "Arcana",
+   "ast": true,
+   "esp": [
+    "experimentación",
+    "inventar hechizos",
+    "sabiduría popular",
+    "sortilegios",
+    "vis feérica"
+   ],
+   "lib": "Casas de Hermes: Cultos Mistéricos, «Nuevas Habilidades» (Casa Merinita), pp. 153-154",
+   "src": "es/hoh-mc",
+   "desde": "La Magia Feérica es una Habilidad Arcana",
+   "hasta": "Especialidades: experimentación",
+   "partes": [
+    {
+     "desde": "La Magia Feérica es una Habilidad Arcana",
+     "hasta": "Especialidades: experimentación"
+    },
+    {
+     "desde": "Sortilegios\\nLos sortilegios son ayudas",
+     "hasta": "quieran Iniciarse"
+    }
+   ]
+  },
+  {
+   "n": "Conocimiento del Culto de Verditius",
+   "web": "Conocimiento del Culto de Verditius",
+   "tipo": "Arcana",
+   "ast": true,
+   "esp": [],
+   "lib": "Casas de Hermes: Cultos Mistéricos, «Nueva Habilidad: Conocimiento del Culto de Verditius», p. 200",
+   "src": "es/hoh-mc",
+   "desde": "Al igual que los miembros de otros Cultos Mistéricos",
+   "hasta": "tuvo la Casa en sus primeros"
+  },
+  {
+   "n": "Persona",
+   "web": "Persona",
+   "tipo": "Sobrenatural",
+   "ast": true,
+   "esp": [
+    "sacerdotes",
+    "campesinos",
+    "magi"
+   ],
+   "lib": "Casas de Hermes: Societates, «Nueva Habilidad sobrenatural: Persona*» (Tytalus), p. 123",
+   "src": "es/hoh-s",
+   "desde": "El personaje con esta Habilidad \\(y la Virtud correspondiente",
+   "hasta": "Especialidades: sacerdotes"
+  },
+  {
+   "n": "Comprensión Mágica",
+   "web": "Comprensión Mágica",
+   "tipo": "Sobrenatural",
+   "ast": true,
+   "car": "Percepción",
+   "esp": [
+    "seres mágicos",
+    "un tipo específico de magia"
+   ],
+   "lib": "Casas de Hermes: Societates, «Nueva habilidad sobrenatural: comprensión mágica*» (linaje de Pralix), pp. 177-178",
+   "src": "es/hoh-s",
+   "tabla": {
+    "cab": [
+     "Fuente de la magia",
+     "Factor de Dificultad"
+    ],
+    "filas": [
+     [
+      "Magus o maga",
+      "12 menos la magnitud de su Arte más alta."
+     ],
+     [
+      "Personaje con Virtud Sobrenatural",
+      "15 menos la puntuación en la Habilidad asociada a dicha Virtud (se resta tres más si el personaje tiene el Don)."
+     ],
+     [
+      "Criatura con Poder",
+      "15 menos la magnitud de la puntuación de Poder."
+     ],
+     [
+      "Hechizo o poder tipo hechizo",
+      "18 menos la magnitud del hechizo."
+     ],
+     [
+      "Poder sobrenatural",
+      "18 menos el número de puntos de Poder gastados."
+     ],
+     [
+      "Objeto mágico",
+      "18 menos la magnitud del efecto más poderoso."
+     ],
+     [
+      "Aura mágica",
+      "12 menos el nivel del aura."
+     ],
+     [
+      "Vis",
+      "9 menos el número de peones de vis."
+     ]
+    ]
+   },
+   "partes": [
+    {
+     "desde": "A través del escrutinio de un objeto",
+     "hasta": "Fuente\\s+de la magia"
+    },
+    {
+     "desde": "Se supone que las Virtudes sobrenaturales que no otorgan",
+     "hasta": "Especialidades: seres"
+    }
+   ]
+  },
+  {
+   "n": "Invocar Animales",
+   "web": "Invocar Animales",
+   "tipo": "Sobrenatural",
+   "ast": true,
+   "car": "Comunicación",
+   "esp": [
+    "un tipo particular de animal"
+   ],
+   "df": [
+    [
+     "Llamar a los animales (llegan en una hora)",
+     9
+    ]
+   ],
+   "tabla": {
+    "cab": [
+     "Puntuación en la Habilidad",
+     "Número de animales que llegan"
+    ],
+    "filas": [
+     [
+      "1",
+      "Un animal de Tamaño -2 o su equivalente en masa: tres de Tamaño -3, cinco de Tamaño -4, diez de Tamaño -5, treinta de Tamaño -6, etc."
+     ],
+     [
+      "2",
+      "Tres animales de Tamaño -2 o su equivalente en masa: uno de Tamaño -1, cinco de Tamaño -3, diez de Tamaño -4, treinta de Tamaño -5, etc."
+     ],
+     [
+      "3",
+      "Cinco animales de Tamaño -2 o su equivalente en masa: uno de Tamaño 0, tres de Tamaño -1, diez de Tamaño -3, treinta de Tamaño -4, etc."
+     ],
+     [
+      "4",
+      "Diez animales de Tamaño -2 o su equivalente en masa: uno de Tamaño +1, tres de Tamaño 0, cinco de Tamaño -1, treinta de Tamaño -3, etc."
+     ],
+     [
+      "5",
+      "Treinta animales de Tamaño -2 o su equivalente en masa: uno de Tamaño +2, tres de Tamaño +1, cinco de Tamaño 0, diez de Tamaño -1, etc."
+     ]
+    ]
+   },
+   "lib": "Casas de Hermes: Societates, «Habilidades sobrenaturales de ejemplo» (Ex Miscellanea), pp. 146-147",
+   "src": "es/hoh-s",
+   "partes": [
+    {
+     "desde": "Los personajes con esta Habilidad pueden convocar animales mundanos",
+     "hasta": "\\nPuntuación en Número"
+    }
+   ]
+  },
+  {
+   "n": "Silbo de Viento",
+   "web": "Silbo de viento",
+   "tipo": "Sobrenatural",
+   "ast": true,
+   "esp": [
+    "en el mar",
+    "en la montaña",
+    "durante el invierno"
+   ],
+   "df": [
+    [
+     "Brisa",
+     6
+    ],
+    [
+     "Viento moderado",
+     9
+    ],
+    [
+     "Viento fuerte",
+     12
+    ],
+    [
+     "Vendaval",
+     15
+    ],
+    [
+     "Huracán",
+     18
+    ]
+   ],
+   "tabla": {
+    "cab": [
+     "Factor de dificultad",
+     "Fuerza del viento"
+    ],
+    "filas": [
+     [
+      "6",
+      "Genera una brisa lo suficientemente fuerte como para airear los malos olores de una habitación."
+     ],
+     [
+      "9",
+      "Genera un viento moderado, lo suficientemente fuerte como para afectar la precisión de las flechas."
+     ],
+     [
+      "12",
+      "Genera un viento fuerte, lo suficientemente potente como para propulsar un velero."
+     ],
+     [
+      "15",
+      "Genera un vendaval lo suficientemente fuerte como para derribar a alguien."
+     ],
+     [
+      "18",
+      "Genera un viento con la fuerza de un huracán, que es lo suficientemente fuerte como para desarraigar árboles."
+     ]
+    ]
+   },
+   "lib": "Casas de Hermes: Societates, «Habilidades sobrenaturales de ejemplo» (Ex Miscellanea), p. 147",
+   "src": "es/hoh-s",
+   "partes": [
+    {
+     "desde": "Los personajes con esta Habilidad pueden crear viento",
+     "hasta": "Factor de\\s+dificultad"
+    }
+   ]
+  },
+  {
+   "n": "Fertilidad",
+   "web": "Fertilidad",
+   "tipo": "Sobrenatural",
+   "ast": true,
+   "car": "Presencia",
+   "esp": [
+    "verduras",
+    "vacas",
+    "mujeres"
+   ],
+   "df": [
+    [
+     "Afectar al objetivo durante un mes",
+     9
+    ]
+   ],
+   "tabla": {
+    "cab": [
+     "Puntuación en la Habilidad",
+     "Efectos posibles"
+    ],
+    "filas": [
+     [
+      "1",
+      "Mantiene las enfermedades leves lejos de las plantas."
+     ],
+     [
+      "2",
+      "Duplica la producción diaria de un animal (huevos, leche, aumento de peso) o detiene la producción diaria."
+     ],
+     [
+      "3",
+      "Otorga un modificador de +3 o –3 a las tiradas de Vitalidad para evitar el contagio de una enfermedad. Incrementa o disminuye el rendimiento de la cosecha a la mitad."
+     ],
+     [
+      "4",
+      "Asegura la concepción de un bebé. Vuelve estéril a una criatura. Garantiza que un parto se desarrolle sin complicaciones. Otorga un modificador a las condiciones de vida de +1 o –1 para las tiradas de envejecimiento (debe durar un año)."
+     ],
+     [
+      "5",
+      "Otorga un modificador de +6 o –6 a las tiradas de Vitalidad para evitar el contagio de una enfermedad."
+     ]
+    ]
+   },
+   "lib": "Casas de Hermes: Societates, «Habilidades sobrenaturales de ejemplo» (Ex Miscellanea), pp. 147-148",
+   "src": "es/hoh-s",
+   "partes": [
+    {
+     "desde": "Los personajes con esta Habilidad pueden mejorar o expulsar",
+     "hasta": "Puntuación en la Habilidad Efectos"
+    }
+   ]
+  },
+  {
+   "n": "Destierro",
+   "web": "Destierro",
+   "tipo": "Sobrenatural",
+   "ast": true,
+   "acel": true,
+   "car": "Presencia",
+   "esp": [
+    "uno de los reinos sobrenaturales"
+   ],
+   "df": [
+    [
+     "Cerca (área de 10 m de radio)",
+     3
+    ],
+    [
+     "Estructura",
+     6
+    ],
+    [
+     "Límite",
+     9
+    ]
+   ],
+   "lib": "Casas de Hermes: Societates, «Destierro» (donatores requietis aeternae), pp. 164-165",
+   "src": "es/hoh-s",
+   "desde": "Elegir esta Virtud confiere la Habilidad sobrenatural acelerada Destierro",
+   "hasta": "Apariciones de santos",
+   "quita": [
+    "Factor de dificultad\\s+Área\\s+3\\s+Cerca\\s+6\\s+Estructura\\s+9\\s+Límite"
+   ]
+  },
+  {
+   "n": "Profesión: Apotecario",
+   "web": "Profesión (Apotecario)",
+   "tipo": "General",
+   "ast": false,
+   "esp": [
+    "buscar ingredientes",
+    "tratar enfermedades",
+    "preparar venenos"
+   ],
+   "lib": "Casas de Hermes: Societates, «Profesión apotecario» (pharmacopolae), p. 173",
+   "src": "es/hoh-s",
+   "desde": "Esta Habilidad permite al personaje identificar, cultivar y preparar hierbas",
+   "hasta": "Especialidades: buscar ingredientes"
+  },
+  {
+   "n": "Herbología Mítica",
+   "web": "Herbología Mítica",
+   "tipo": "Sobrenatural",
+   "ast": true,
+   "car": "Inteligencia",
+   "esp": [
+    "curar enfermedades",
+    "curar heridas",
+    "crear pociones",
+    "crear venenos",
+    "solucionar crisis de envejecimiento"
+   ],
+   "lib": "Casas de Hermes: Societates, «Nueva virtud: herbología mítica» (pharmacopolae), pp. 173-174 (tabla de Dificultades, p. 172)",
+   "src": "es/hoh-s",
+   "desde": "Esta Virtud mayor sobrenatural otorga una puntuación de uno en la Habilidad Herbología",
+   "hasta": "Especialidades: curar"
+  },
+  {
+   "n": "Canto de Sirena",
+   "web": "Canto de Sirena",
+   "tipo": "Sobrenatural",
+   "ast": true,
+   "car": "Comunicación",
+   "esp": [
+    "hombres",
+    "niños",
+    "ratas"
+   ],
+   "lib": "Casas de Hermes: Societates, «Nueva virtud: canto de sirena» (seirenes), p. 191",
+   "src": "es/hoh-s",
+   "tabla": {
+    "cab": [
+     "Orden",
+     "Ejemplo",
+     "Bonificación del objetivo"
+    ],
+    "filas": [
+     [
+      "Inocua",
+      "Escucha mi canción.",
+      "+0"
+     ],
+     [
+      "Cuestionable",
+      "Acompáñame.",
+      "+3"
+     ],
+     [
+      "Peligrosa",
+      "Sígueme hasta las afueras de la ciudad.",
+      "+6"
+     ],
+     [
+      "Atroz",
+      "Mata a tus compañeros.",
+      "+9"
+     ],
+     [
+      "Suicida",
+      "Lleva tu barco hasta las rocas.",
+      "+12"
+     ]
+    ]
+   },
+   "partes": [
+    {
+     "desde": "Esta Virtud otorga a la música del personaje la capacidad",
+     "hasta": "Orden\\s+Ejemplo\\s+Bonificación"
+    },
+    {
+     "desde": "Aunque la Virtud Canto de Sirena sea más poderosa",
+     "hasta": "\\n"
+    }
+   ],
+   "desde": "x",
+   "hasta": "x"
+  },
+  {
+   "n": "Meditación Mágica",
+   "web": "Meditación Mágica",
+   "tipo": "Sobrenatural",
+   "ast": true,
+   "esp": [],
+   "lib": "Reinos de Poder: La Magia, «Habilidades Nuevas y Modificadas», pp. 63-64",
+   "src": "es/rop-m",
+   "desde": "Esta Habilidad solo la pueden tener personajes con una Puntuación de Poder Mágico.\\nConcentrándose",
+   "hasta": "Resistencia a \\(Forma\\)\\*"
+  },
+  {
+   "n": "Resistencia a (Forma)",
+   "web": "Resistencia a (Forma)",
+   "tipo": "Sobrenatural",
+   "ast": true,
+   "esp": [
+    "una única fuente de daño infligido por esta Forma"
+   ],
+   "lib": "Reinos de Poder: La Magia, «Habilidades Nuevas y Modificadas», pp. 63-64",
+   "src": "es/rop-m",
+   "desde": "Esta Habilidad solo la pueden tener personajes con una Puntuación de Poder Mágico.\\nMediante",
+   "hasta": "Especialidades: una única fuente",
+   "partes": [
+    {
+     "desde": "Esta Habilidad solo la pueden tener personajes con una Puntuación de Poder Mágico.\\nMediante",
+     "hasta": "\\n63\\n"
+    },
+    {
+     "desde": "y como se describe en los ejemplos de las páginas",
+     "hasta": "Especialidades: una única fuente"
+    }
+   ]
+  },
+  {
+   "n": "Ceremonia (feérica)",
+   "web": "Ceremonia (feérica)",
+   "tipo": "Sobrenatural",
+   "ast": true,
+   "esp": [
+    "con una cierta habilidad",
+    "en circunstancias particulares",
+    "con una persona específica"
+   ],
+   "lib": "Reinos de Poder: Feérico, «Habilidades feéricas», pp. 115-116",
+   "src": "es/rop-f",
+   "desde": "x",
+   "hasta": "x",
+   "partes": [
+    {
+     "desde": "Esta Habilidad se utiliza en conjunción con otra Habilidad sobrenatural feérica",
+     "hasta": "\\n115\\n"
+    },
+    {
+     "desde": "producir un efecto mayor\\. Para utilizarlo",
+     "hasta": "Especialidades: Con una cierta"
+    }
+   ],
+   "quita": [
+    "MODIFICADOR DE GRUPO:[^\\n]*\\n"
+   ],
+   "anade": "Modificador de grupo: puntuaciones totales de Ceremonia − número de participantes."
+  },
+  {
+   "n": "Lanzar Maldiciones",
+   "web": "Lanzar maldiciones",
+   "tipo": "Sobrenatural",
+   "ast": true,
+   "car": "Presencia",
+   "esp": [
+    "enfermedades",
+    "maldiciones feéricas",
+    "ganado"
+   ],
+   "df": [
+    [
+     "Maldición: Enfermedad o Aflicción menor",
+     9
+    ],
+    [
+     "Maldición: Enfermedad o Aflicción seria",
+     12
+    ],
+    [
+     "Maldición: Enfermedad o Aflicción grave",
+     15
+    ],
+    [
+     "Maldición: Enfermedad o Aflicción crítica",
+     18
+    ]
+   ],
+   "tabla": {
+    "cab": [
+     "Maldición",
+     "Factor de Dificultad"
+    ],
+    "filas": [
+     [
+      "Enfermedad o Aflicción menor*",
+      "9"
+     ],
+     [
+      "Enfermedad o Aflicción seria*",
+      "12"
+     ],
+     [
+      "Enfermedad o Aflicción grave*",
+      "15"
+     ],
+     [
+      "Enfermedad o Aflicción crítica*",
+      "18"
+     ],
+     [
+      "Hechizo",
+      "12 + magnitud del hechizo"
+     ],
+     [
+      "Habilidad sobrenatural",
+      "12 + Puntuación de habilidad"
+     ],
+     [
+      "Poder",
+      "12 + puntos de Poder gastados"
+     ]
+    ]
+   },
+   "lib": "Reinos de Poder: Feérico, «Habilidades feéricas», pp. 116-117",
+   "src": "es/rop-f",
+   "desde": "Esta Habilidad sobrenatural normalmente está alineada con el Reino Feérico",
+   "hasta": "LANZAR\\s+MALDICIONES\\s+TOTAL",
+   "anade": "Total de lanzamiento: Presencia + Lanzar maldiciones + Aura + dado de estrés. Total de penetración: Total de lanzamiento − Factor de Dificultad + Bono de Penetración (ArM5, pág. 135). * Una Enfermedad menor inflige una Herida leve, una seria una Herida media, una grave una Herida grave y una crítica una Herida incapacitante (ver Art & Academe, capítulo 4: Medicina). Modificación al total de lanzamiento según la situación: destinatario presente en persona, 0; receptor representado por una Conexión arcana que dura décadas o más, −1; que dura meses o años, −3; que dura semanas o menos, −6; el receptor es de una especie diferente a la del objetivo, −3."
+  },
+  {
+   "n": "Conocimiento Defixio",
+   "web": "Conocimiento Defixio",
+   "tipo": "Sobrenatural",
+   "ast": true,
+   "car": "Inteligencia",
+   "esp": [
+    "un culto particular"
+   ],
+   "df": [
+    [
+     "Defixio con el nombre completo del objetivo y una conexión arcana con él",
+     0
+    ],
+    [
+     "Solo el nombre completo del objetivo",
+     3
+    ],
+    [
+     "Solo se conoce el seudónimo o el apodo",
+     6
+    ],
+    [
+     "Objetivo descrito con precisión, sin nombre completo ni seudónimo",
+     9
+    ],
+    [
+     "El objetivo no se conoce al crear la defixio",
+     12
+    ]
+   ],
+   "lib": "Magia Antigua, «Magia Defixio», pp. 42-43",
+   "src": "es/anm",
+   "desde": "x",
+   "hasta": "x",
+   "partes": [
+    {
+     "desde": "Conocimiento Defixio es una Virtud sobrenatural mayor",
+     "hasta": "FACTOR DE DIFI"
+    },
+    {
+     "desde": "activo hasta que expire de forma natural",
+     "hasta": "Especialidades: un culto"
+    }
+   ]
+  },
+  {
+   "n": "Conocimiento Fertilidad",
+   "web": "Conocimiento Fertilidad",
+   "tipo": "Arcana",
+   "ast": true,
+   "car": "Percepción",
+   "esp": [],
+   "df": [
+    [
+     "Saber si un personaje está embarazada y la fecha de parto",
+     3
+    ],
+    [
+     "Saber si dos personajes están emparentados (+1 por generación de separación, +3 si se quiere la relación exacta)",
+     3
+    ],
+    [
+     "Saber si un personaje es fértil",
+     12
+    ]
+   ],
+   "lib": "Magia Antigua, «Habilidad Arcana Conocimiento Fertilidad» (Magia de la Fertilidad), p. 55",
+   "src": "es/anm",
+   "desde": "x",
+   "hasta": "x",
+   "partes": [
+    {
+     "desde": "Esta habilidad abarca el Conocimiento Fertilidad",
+     "hasta": "• Una tirada de Percepción \\+ Conocimiento Fertilidad contra un Fac-"
+    },
+    {
+     "desde": "tor de Dificultad de 3 indica",
+     "hasta": "\\n"
+    },
+    {
+     "desde": "Se pueden escribir libros sobre la Habilidad Arcana Conocimiento Fertilidad",
+     "hasta": "\\n"
+    }
+   ]
+  },
+  {
+   "n": "Mecánica de Herón",
+   "web": "Mecánica de Herón",
+   "tipo": "Sobrenatural",
+   "ast": true,
+   "esp": [
+    "inventar la Mecánica",
+    "construir el Anima",
+    "trabajar con un material determinado"
+   ],
+   "lib": "Magia Antigua, «Habilidad Mecánica de Herón», p. 76",
+   "src": "es/anm",
+   "desde": "Conocimiento de lo que es una Mecánica, cómo construirla",
+   "hasta": "Especialidades: Inventar la Mec"
+  },
+  {
+   "n": "Himno Hiperbóreo",
+   "web": "Himno Hiperbóreo",
+   "tipo": "Sobrenatural",
+   "ast": true,
+   "esp": [
+    "efectos específicos",
+    "en circunstancias específicas",
+    "que involucren a personas específicas"
+   ],
+   "lib": "Magia Antigua, «Nueva Habilidad sobrenatural: Himno Hiperbóreo», p. 104",
+   "src": "es/anm",
+   "desde": "Tu personaje conoce el nombre sagrado de Apolo",
+   "hasta": "Especialidades: efectos específicos",
+   "quita": [
+    "Magia Antigua\\n"
+   ]
+  },
+  {
+   "n": "Lengua Muerta: Hiperbóreo",
+   "web": "Hiperbóreo",
+   "tipo": "Académica",
+   "ast": true,
+   "esp": [
+    "uso cotidiano",
+    "poesía",
+    "uso religioso",
+    "hablar con los espíritus"
+   ],
+   "lib": "Magia Antigua, «Lengua Muerta: Hiperbóreo», p. 104",
+   "src": "es/anm",
+   "desde": "Esta habilidad permite a tu personaje hablar la lengua nativa de Hiperbórea",
+   "hasta": "Especialidades: uso cotidiano"
+  },
+  {
+   "n": "Magia Rúnica",
+   "web": "Magia Rúnica",
+   "tipo": "Arcana",
+   "ast": true,
+   "esp": [
+    "ocultar las runas",
+    "identificar la Magia Rúnica",
+    "runas asociadas a un Arte en particular"
+   ],
+   "lib": "Magia Antigua, «Nueva Habilidad: Magia rúnica», p. 140",
+   "src": "es/anm",
+   "desde": "Esta es la versión de los hechiceros rúnicos adaptada a la Teoría Mágica",
+   "hasta": " Especialidades: ocultar"
+  },
+  {
+   "n": "Ceremonia",
+   "web": "Ceremonia",
+   "tipo": "Sobrenatural",
+   "ast": true,
+   "esp": [
+    "con una cierta Habilidad",
+    "en circunstancias particulares",
+    "con un grupo o líder específico"
+   ],
+   "lib": "Magia Antigua, «Habilidad: Ceremonia», p. 115",
+   "src": "es/anm",
+   "desde": "x",
+   "hasta": "x",
+   "partes": [
+    {
+     "desde": "Ceremonia es una habilidad que se utiliza conjuntamente",
+     "hasta": "\\nse invoca\\."
+    },
+    {
+     "desde": "zo; otros pueden seguir participando",
+     "hasta": "Especialidades: con una cierta"
+    }
+   ]
+  },
+  {
+   "n": "Teoría (Magia Limítrofe)",
+   "web": "Teoría (Magia Limítrofe)",
+   "tipo": "Arcana",
+   "ast": true,
+   "esp": [
+    "actividades particulares"
+   ],
+   "lib": "Magia Limítrofe, «Habilidades Arcanas» (hechiceros limítrofes), p. 15",
+   "src": "es/hmre",
+   "desde": "Esta Habilidad Arcana se ocupa de los detalles técnicos de cómo una tradición",
+   "hasta": "Especialidades: actividades"
+  },
+  {
+   "n": "Teoría Mágica Bruja Rural",
+   "web": "Teoría Mágica Bruja Rural",
+   "tipo": "Arcana",
+   "ast": true,
+   "esp": [
+    "actividades de laboratorio particulares"
+   ],
+   "lib": "Magia Limítrofe, «Brujas Rurales», p. 45",
+   "src": "es/hmre",
+   "desde": "Esta Habilidad Arcana es análoga a la Habilidad Teoría Mágica de los Magos Herméticos",
+   "hasta": "Especialidades: actividades de laboratorio"
+  },
+  {
+   "n": "Manufactura: Runas",
+   "web": "Manufactura (Runas)",
+   "tipo": "General",
+   "ast": false,
+   "esp": [
+    "grabar o inscribir un material determinado",
+    "ocultar runas"
+   ],
+   "lib": "Magia Limítrofe, «Nuevas Habilidades» (vitkir), pp. 138-139",
+   "src": "es/hmre",
+   "desde": "x",
+   "hasta": "x",
+   "partes": [
+    {
+     "desde": "El vitki puede grabar o inscribir el",
+     "hasta": "\\n138\\n"
+    },
+    {
+     "desde": "alfabeto rúnico en muchas clases diferentes",
+     "hasta": "Especialidades: Grabar"
+    }
+   ]
+  },
+  {
+   "n": "Vuelo",
+   "web": "Vuelo",
+   "tipo": "Sobrenatural",
+   "ast": true,
+   "car": "Vitalidad",
+   "esp": [],
+   "df": [
+    [
+     "Despegar",
+     9
+    ]
+   ],
+   "lib": "Magia Limítrofe, «Brujas Rurales», p. 43",
+   "src": "es/hmre",
+   "desde": "La Bruja Rural tiene la capacidad de volar",
+   "hasta": "\\n"
+  },
+  {
+   "n": "Sanar",
+   "web": "Sanar",
+   "tipo": "Sobrenatural",
+   "ast": true,
+   "car": "Vitalidad",
+   "esp": [],
+   "tabla": {
+    "cab": [
+     "Factor de Dificultad",
+     "Herida (vis Corpus)",
+     "Fatiga (vis Corpus)"
+    ],
+    "filas": [
+     [
+      "6",
+      "Leve (3 p)",
+      "Fatigado (1 p)"
+     ],
+     [
+      "9",
+      "Media (4 p)",
+      "Cansado (2 p)"
+     ],
+     [
+      "12",
+      "Grave (5 p)",
+      "Extenuado (3 p)"
+     ],
+     [
+      "15",
+      "Incapacitado (6 p)",
+      "Inconsciente (4 p)"
+     ]
+    ]
+   },
+   "lib": "Magia Limítrofe, «Brujas Rurales», pp. 43-44",
+   "src": "es/hmre",
+   "desde": "x",
+   "hasta": "x",
+   "partes": [
+    {
+     "desde": "La Bruja Rural puede curarse a sí misma o a otro personaje",
+     "hasta": "\\n43\\n"
+    },
+    {
+     "desde": "infligió la herida \\(trauma",
+     "hasta": "\\n"
+    }
+   ]
+  },
+  {
+   "n": "Sanar Animal",
+   "web": "Sanar Animal",
+   "tipo": "Sobrenatural",
+   "ast": true,
+   "car": "Vitalidad",
+   "esp": [],
+   "lib": "Magia Limítrofe, «Brujas Rurales» (Virtud Sanar Animal), p. 40",
+   "src": "es/hmre",
+   "desde": "La Bruja Rural puede curar animales, y tiene una Habilidad Sobrenatural Sanar Animal",
+   "hasta": "POCIONES CONCENTRADAS"
+  },
+  {
+   "n": "Conocimiento de la Amazonía",
+   "web": "Conocimiento de la Amazonía",
+   "tipo": "General",
+   "ast": true,
+   "esp": [],
+   "lib": "Magia Rival, «Amazonas», p. 17",
+   "src": "es/rm",
+   "desde": "Habilidad general Conocimiento de la Amazonía cubre",
+   "hasta": "\\nCONOCIMIENTO CULTO AMAZONA"
+  },
+  {
+   "n": "Conocimiento Culto Amazona",
+   "web": "Conocimiento culto amazona",
+   "tipo": "Arcana",
+   "ast": true,
+   "esp": [
+    "cualquier vocal"
+   ],
+   "lib": "Magia Rival, «Amazonas», p. 17",
+   "src": "es/rm",
+   "desde": "Habilidad arcana Conocimiento culto amazona cubre",
+   "hasta": "Especialidades: cualquier Vocal"
+  },
+  {
+   "n": "Canto Amazónico",
+   "web": "Canto amazónico",
+   "tipo": "Académica",
+   "ast": true,
+   "esp": [
+    "cualquier vocal"
+   ],
+   "lib": "Magia Rival, «Amazonas», p. 17",
+   "src": "es/rm",
+   "desde": "Habilidad académica El Canto amazónico es la lengua muerta",
+   "hasta": "Especialidades: cualquier Vocal"
+  },
+  {
+   "n": "Hechicería Amazónica",
+   "web": "Hechicería amazónica",
+   "tipo": "Arcana",
+   "ast": true,
+   "esp": [
+    "aprender hechizos",
+    "objetos encantados",
+    "un solo Arte"
+   ],
+   "lib": "Magia Rival, «Amazonas», p. 17",
+   "src": "es/rm",
+   "desde": "Habilidad arcana Hechicería amazónica detalla",
+   "hasta": "Especialidades: aprender hechizos"
+  },
+  {
+   "n": "Sjonhverfing",
+   "web": "Sjonhverfing",
+   "tipo": "Sobrenatural",
+   "ast": true,
+   "esp": [
+    "animales",
+    "características naturales",
+    "soldados"
+   ],
+   "lib": "Magia Rival, «Habilidades sobrenaturales muspelli», pp. 89-90",
+   "src": "es/rm",
+   "desde": "El personaje puede crear ilusiones visuales a través de",
+   "hasta": "Especialidades:",
+   "quita": [
+    "Magia Rival\\n"
+   ],
+   "car": "Inteligencia"
+  },
+  {
+   "n": "Spadomur",
+   "web": "Spadomur",
+   "tipo": "Sobrenatural",
+   "ast": true,
+   "esp": [
+    "muertes",
+    "guerras",
+    "amor"
+   ],
+   "lib": "Magia Rival, «Habilidades sobrenaturales muspelli», pp. 90-91",
+   "src": "es/rm",
+   "desde": "El personaje puede autoinducirse visiones que le permitan",
+   "hasta": "Especialidades:",
+   "quita": [
+    "Magia Rival\\n"
+   ]
+  },
+  {
+   "n": "Ojo de Tormenta",
+   "web": "Ojo de Tormenta",
+   "tipo": "Sobrenatural",
+   "ast": true,
+   "esp": [
+    "costa",
+    "montaña",
+    "de noche"
+   ],
+   "lib": "Magia Rival, «Habilidades sobrenaturales muspelli», pp. 91-92",
+   "src": "es/rm",
+   "desde": "El personaje puede provocar tormentas",
+   "hasta": "Especialidades:",
+   "quita": [
+    "Magia Rival\\n"
+   ]
+  },
+  {
+   "n": "Hilos del Destino",
+   "web": "Hilos del destino",
+   "tipo": "Sobrenatural",
+   "ast": true,
+   "esp": [
+    "empresas mercantiles",
+    "combate",
+    "rescate"
+   ],
+   "lib": "Magia Rival, «Habilidades sobrenaturales muspelli», p. 93",
+   "src": "es/rm",
+   "desde": "El personaje tiene el poder de alterar su destino",
+   "hasta": "Especialidades:",
+   "quita": [
+    "Magia Rival\\n"
+   ],
+   "car": "Inteligencia"
+  },
+  {
+   "n": "Valgaldrar",
+   "web": "Valgaldrar",
+   "tipo": "Sobrenatural",
+   "ast": true,
+   "esp": [
+    "reyes",
+    "soldados",
+    "verdades convincentes",
+    "animar a los muertos"
+   ],
+   "lib": "Magia Rival, «Habilidades sobrenaturales muspelli», pp. 94-95",
+   "src": "es/rm",
+   "desde": "El personaje puede usar Valgaldrar",
+   "hasta": "Especialidades:",
+   "quita": [
+    "Magia Rival\\n"
+   ],
+   "car": "Comunicación"
+  },
+  {
+   "n": "Fuego Salvaje",
+   "web": "Fuego Salvaje",
+   "tipo": "Sobrenatural",
+   "ast": true,
+   "esp": [
+    "quema de bosques",
+    "cambio de tamaño",
+    "fuegos de hogar",
+    "trucos pirotécnicos"
+   ],
+   "lib": "Magia Rival, «Habilidades sobrenaturales muspelli», p. 96",
+   "src": "es/rm",
+   "desde": "El personaje tiene control sobre las llamas y el humo",
+   "hasta": "Especialidades:",
+   "quita": [
+    "Magia Rival\\n"
+   ],
+   "car": "Presencia"
+  },
+  {
+   "n": "Aliento de Invierno",
+   "web": "Aliento de invierno",
+   "tipo": "Sobrenatural",
+   "ast": true,
+   "esp": [
+    "durante la primavera",
+    "nieve",
+    "sobre el agua"
+   ],
+   "lib": "Magia Rival, «Habilidades sobrenaturales muspelli», pp. 96-97",
+   "src": "es/rm",
+   "desde": "Un personaje con esta habilidad es capaz de crear escarcha",
+   "hasta": "Especialidades:",
+   "quita": [
+    "Magia Rival\\n"
+   ],
+   "car": "Vitalidad"
+  },
+  {
+   "n": "Invocar Tormentas",
+   "web": "Invocar Tormentas",
+   "tipo": "Sobrenatural",
+   "ast": true,
+   "car": "Comunicación",
+   "esp": [
+    "creación de tormentas",
+    "movimiento de tormentas"
+   ],
+   "desc": "Permite al mago de la tormenta crear o mover una tormenta. Para crearla se tira Comunicación + Invocar Tormentas + dado de tensión contra una Dificultad que depende del tamaño y la duración deseados (base 0): duración 1 Diámetro +3, 1 hora +6, Sol +9, Luna +12; tamaño Local (3 millas) +3, Provincial (21 millas) +6, Nacional (150 millas) +12. Además debe sacrificar vis de Auram: 1 peón (local), 2 (provincial) o 4 (nacional). La tormenta se centra donde está el mago al lanzarla y tarda en formarse tantos asaltos como la Dificultad. Para moverla la Dificultad depende solo del tamaño (sin coste de vis); se mueve a unas 1 milla por Diámetro y el mago debe verla. Una vez creada la tormenta es natural: no necesita Penetrar contra Resistencia Mágica. Como Habilidad sobrenatural, la tirada se ve afectada por el aura.",
+   "df": [
+    [
+     "Crear tormenta provincial de 1 hora (6+6; cuesta 2 peones de Auram)",
+     12
+    ],
+    [
+     "Mover esa misma tormenta (6, sin vis)",
+     6
+    ]
+   ],
+   "lib": "Contra la Oscuridad (Against the Dark), «Magos de la tormenta», pp. 128-129"
+  },
+  {
+   "n": "Cabalgar Tormentas",
+   "web": "Cabalgar Tormentas",
+   "tipo": "Sobrenatural",
+   "ast": true,
+   "car": "Percepción",
+   "esp": [
+    "ver",
+    "viajar (uno mismo)",
+    "viajar (otros)"
+   ],
+   "desc": "Permite al mago de la tormenta percibir o viajar a cualquier punto cubierto por una tormenta. Debe ver la tormenta, y recibe +3 si está dentro de ella. Tirada: Percepción + Cabalgar Tormentas + dado de tensión. Dificultad 9: usar sus sentidos desde cualquier punto de la tormenta (para «ver» a quien tiene Resistencia Mágica debe Penetrar), mientras se concentra. Dificultad 12: viajar instantáneamente a cualquier punto de la tormenta. Dificultad 15: hacer viajar a otro personaje (debe tocarlo y Penetrar su Resistencia Mágica).",
+   "df": [
+    [
+     "Usar los sentidos desde un punto de la tormenta",
+     9
+    ],
+    [
+     "Viajar al instante a un punto de la tormenta",
+     12
+    ],
+    [
+     "Hacer viajar a otro personaje",
+     15
+    ]
+   ],
+   "lib": "Contra la Oscuridad (Against the Dark), «Magos de la tormenta», p. 129"
+  },
+  {
+   "n": "Luchar con Tormentas",
+   "web": "Luchar con Tormentas",
+   "tipo": "Sobrenatural",
+   "ast": true,
+   "car": "Fuerza",
+   "esp": [
+    "objetivos de ataque concretos (gigantes)",
+    "tipos de ataque concretos"
+   ],
+   "desc": "Permite usar la furia de la tormenta contra personajes y estructuras. El mago debe ver la tormenta y el objetivo, y este debe estar dentro de la tormenta. Tirada: Fuerza + Luchar con Tormentas + dado de tensión. Embate: sin Dificultad; se trata como un ataque cuerpo a cuerpo normal (se puede parar con escudo o arma), hasta tantos por asalto como su puntuación, +10 de daño; Iniciativa 0; no Penetra. Diluvio (Dificultad 3): afecta a todos en un área de hasta 30 yardas; Destreza contra Dificultad 6 o caen (ataque dirigido, ignora Resistencia Mágica). Granizo (Dificultad 6): área de 30 yardas, +3 de daño (se puede absorber). Erosión (Dificultad 9): arrasa los cimientos de una estructura (un árbol, una casa, una torre pequeña o parte de una muralla).",
+   "df": [
+    [
+     "Diluvio",
+     3
+    ],
+    [
+     "Granizo",
+     6
+    ],
+    [
+     "Erosión",
+     9
+    ]
+   ],
+   "lib": "Contra la Oscuridad (Against the Dark), «Magos de la tormenta», pp. 129-130"
+  },
+  {
+   "n": "Conocimiento Forestal",
+   "web": "Conocimiento Forestal",
+   "tipo": "Arcana",
+   "ast": true,
+   "esp": [],
+   "desc": "Conocimiento del Bosque en todas sus manifestaciones. En lo más mundano cuenta como Conocimiento de Área del bosque donde se aprendió, pero abarca también los seres y lugares sobrenaturales del bosque y el sentido del espíritu que lo rige: qué le agrada, qué le enoja y si está Manifestado cerca del personaje. Salvo que se indique otra cosa, solo se aplica al bosque natal; con mayor comprensión se extiende a todos los bosques sobrenaturales, pero la Dificultad o la puntuación exigida suben 3 puntos en un bosque extranjero (p. ej., puntuación 4 en lugar de 1 para comulgar con un genius locus extranjero). Solo se aumenta con práctica y la Calidad de la Fuente es siempre igual a la fuerza del aura del bosque. Puntuación (bosque natal / extranjero): 0/3 comprensión elemental, localiza los sitios importantes y los peligros mayores; 1/4 comprensión básica, puede comulgar con un genius locus y hacer los sacrificios; 2/5 detecta cuándo un espíritu se Manifiesta en un animal o planta y quién ha recibido una Virtud o Defecto del espíritu, y localiza vis en unos días; 3/6 los habitantes sobrenaturales suelen ser neutrales o amistosos, y el espíritu a veces se comunica con él; 4/7 comunicación directa con el genius locus; 5/8 respetado por la mayoría de habitantes del bosque; 6/9 reconocido como aliado por el espíritu del bosque.",
+   "lib": "Guardianes de los Bosques (Guardians of the Forests), «Nueva Habilidad Arcana: Forest Lore», p. 37"
+  },
+  {
+   "n": "Viricultura Hermética",
+   "web": "Viricultura Hermética",
+   "tipo": "Sobrenatural",
+   "ast": true,
+   "esp": [],
+   "desc": "Permite producir variedades de vis autorreproductivo y cultivarlo como una agricultura mágica. Al incorporar plenamente la magia hermética puede enseñarse a otros magos sin restar las Artes de la Calidad de la Fuente; solo la pueden usar quienes tienen el Don abierto a las Artes Herméticas. Sustituye a Teoría Mágica en la Vitalización (actividad de laboratorio Creo Vim): el Nivel objetivo es la Fuerza Mágica de la criatura, planta u objeto base (Fuerza ≥ 0 y capacidad de reproducirse; no sirven animales muertos ni partes de plantas), y cada temporada se acumulan los puntos en que el Total de Vitalización supera el Nivel hasta completar el Stirps, fundador de un cultivar. Cuesta 1 peón de Vim por cada 10 puntos de Nivel.",
+   "lib": "Leyendas de Hermes (Legends of Hermes), «Viresculture», p. 72"
+  },
+  {
+   "n": "Conocimiento de los Mobeds",
+   "web": "Conocimiento de los Mobeds",
+   "tipo": "Arcana",
+   "ast": true,
+   "esp": [],
+   "desc": "Es el Conocimiento de (Organización) de los mobeds y se usa para sus rituales de iniciación. No da conocimiento específico de la fe, las creencias o los rituales mazdeanos (eso es Teología: Mazdeísmo), sino las leyendas, la historia y la estructura del sacerdocio, y los ritos de iniciación y la tradición oral de los mobeds. Los mobeds usan su Conocimiento de los Mobeds en los totales de iniciación.",
+   "lib": "La Cuna y la Media Luna (The Cradle & The Crescent), «Nueva Habilidad: Mobed Lore», p. 94"
+  },
+  {
+   "n": "Avéstico",
+   "web": "Avéstico",
+   "tipo": "Académica",
+   "ast": true,
+   "esp": [
+    "liturgias",
+    "escrituras",
+    "tradición oral",
+    "alfabetos",
+    "mitos"
+   ],
+   "desc": "Lengua litúrgica sagrada de las escrituras zoroástricas, usada por el propio Zoroastro. Ya no se habla ni se escribe fuera de los templos del fuego y solo se emplea en himnos y oraciones. Permite leer y escribir textos en avéstico y entender las oraciones pronunciadas en esta lengua. Para escribirla (de derecha a izquierda) el personaje necesita al menos 1 en Artes Liberales. Generalmente solo la poseen los mobeds.",
+   "lib": "La Cuna y la Media Luna (The Cradle & The Crescent), p. 92"
+  },
+  {
+   "n": "Herbolaria",
+   "web": "Herbolaria",
+   "tipo": "General",
+   "ast": true,
+   "esp": [],
+   "desc": "Habilidad general propia de quien tiene la Virtud Herbolaria: sustituye a Medicina en todas las tiradas y totales de diagnóstico, pronóstico y recuperación de enfermedades, y permite crear teriacas y ligaduras medicinales. No es Medicina: una herbolaria no puede ganar experiencia en ella con libros de Medicina ni instaurar un régimen para promover la salud sin la Habilidad Medicina. La Virtud concede 50 puntos de experiencia para repartir entre Herbolaria, Profesión: Apotecario y fórmulas de teriacas.",
+   "lib": "Arte y Academia (Art & Academe), Virtud «Herbalism», p. 55"
+  }
+ ],
+ "ampliaciones": [
+  {
+   "hab": "Manejo de Animales",
+   "lib": "Reinos de Poder: La Magia, «Habilidades Nuevas y Modificadas», p. 63",
+   "src": "es/rop-m",
+   "esp": [
+    "seres mágicos asociados con una Forma en particular",
+    "un tipo de ser mágico (espíritus mágicos, inánimes mágicos)",
+    "un tipo específico de manejo (adiestrar Habilidades, inspirar lealtad)"
+   ],
+   "desde": "Además de ser capaz de adiestrar y cuidar animales",
+   "hasta": "Especialidades: seres mágicos"
+  },
+  {
+   "hab": "Teoría Mágica",
+   "lib": "Casas de Hermes: Castas, «Tipos de Magi Bonisagi», p. 22",
+   "src": "es/hoh-tl",
+   "esp": [
+    "conservador",
+    "diletante",
+    "armonizador"
+   ],
+   "desde": "En líneas generales, se puede decir que hay tres tipos de magi Bonisagi",
+   "hasta": "Trabajar en grupo"
+  },
+  {
+   "hab": "Herbología Mítica",
+   "lib": "Magia Limítrofe, «Herbalismo mítico», pp. 92-93",
+   "src": "es/hmre",
+   "esp": [
+    "sanar heridas",
+    "crear pociones",
+    "crear venenos"
+   ],
+   "tabla": {
+    "cab": [
+     "Factor de Dificultad",
+     "Efectos sanadores",
+     "Venenos",
+     "Bonos físicos"
+    ],
+    "filas": [
+     [
+      "3",
+      "Añade la puntuación de Herbalismo mítico a la tirada de Vitalidad del paciente para resistir todas las enfermedades.",
+      "Factor de Dificultad 6, sueño",
+      "Añade +2 a las tiradas de fatiga."
+     ],
+     [
+      "6",
+      "Evitar que todas las heridas de un paciente empeoren durante un día.",
+      "Factor de Dificultad 6, herida leve",
+      "Ignora penalizaciones por heridas de hasta herida media."
+     ],
+     [
+      "9",
+      "Agrega la puntuación de Herbalismo mítico × 2 a las tiradas de Recuperación.",
+      "Factor de Dificultad 9, herida media",
+      "Suma +3 al Aguante."
+     ],
+     [
+      "12",
+      "Agrega la puntuación de Herbalismo mítico × 3 a las tiradas de Recuperación.",
+      "Factor de Dificultad 9, herida grave",
+      "Ignora un nivel de fatiga."
+     ],
+     [
+      "15",
+      "Agrega la puntuación de Herbalismo mítico × 4 a las tiradas de Recuperación.",
+      "Factor de Dificultad 9, herida incapacitante",
+      "Añade +5 al Aguante."
+     ],
+     [
+      "18",
+      "Cura los efectos secundarios debilitantes de una enfermedad, veneno o lesión.",
+      "Factor de Dificultad 9, muerte",
+      "Aumenta una característica física de negativo a 0."
+     ],
+     [
+      "21",
+      "Resuelve una crisis importante de envejecimiento.",
+      "Cura una herida media que fue causada por el veneno.",
+      "Aumenta una característica física a +1."
+     ],
+     [
+      "24",
+      "Resuelve una crisis de envejecimiento terminal.",
+      "Cura una herida incapacitante causada por el veneno.",
+      "Aumenta una característica física a +2."
+     ]
+    ]
+   },
+   "partes": [
+    {
+     "desde": "Herbalismo mítico es un Virtud Sobrenatural Mayor",
+     "hasta": "\\n"
+    },
+    {
+     "desde": "Después de una estación, una cataplasma",
+     "hasta": "\\n92\\n"
+    },
+    {
+     "desde": "Las pociones creadas por el Herbalismo mítico",
+     "hasta": "\\n92\\n"
+    }
+   ]
+  },
+  {
+   "hab": "Magia Rúnica",
+   "lib": "Magia Limítrofe, «Nuevas Habilidades» (vitkir), p. 139",
+   "src": "es/hmre",
+   "esp": [
+    "una sola runa",
+    "enseñar escritos",
+    "abrir las runas",
+    "leer las runas ocultas"
+   ],
+   "desde": "Este es el conocimiento de lo que es la magia del vitkir y cómo funciona",
+   "hasta": "Especialidades: Una sola runa"
+  },
+  {
+   "hab": "Conocimiento de (Organización)",
+   "lib": "Magia Limítrofe, «Habilidades comunes de los hechiceros limítrofes», pp. 15-16",
+   "src": "es/hmre",
+   "esp": [
+    "personalidades",
+    "historia",
+    "política"
+   ],
+   "desde": "Existe una Habilidad general de Conocimiento de \\(Organización\\) para cada tradición limítrofe",
+   "hasta": "Especialidades:",
+   "quita": [
+    "Magia Limítrofe\\n"
+   ]
+  },
+  {
+   "hab": "Clarividencia",
+   "lib": "Magia Limítrofe, «Brujas Rurales», p. 44",
+   "src": "es/hmre",
+   "desde": "Característica: Percepción Forma: Vim Método: Conjuro",
+   "hasta": "\\n"
+  },
+  {
+   "hab": "Cambiaformas",
+   "lib": "Magia Limítrofe, «Brujas Rurales», p. 44",
+   "src": "es/hmre",
+   "desde": "Característica: Vitalidad Forma: Animal Método: Fetiche o Poción",
+   "hasta": "\\n"
+  },
+  {
+   "hab": "Empatía Animal",
+   "lib": "Magia Limítrofe, «Brujas Rurales», p. 42",
+   "src": "es/hmre",
+   "desde": "Característica: Comunicación Forma: Animal Método: conjuro",
+   "hasta": "\\n"
+  },
+  {
+   "hab": "Malediction",
+   "lib": "Magia Rival, «Habilidades sobrenaturales muspelli», «Maldición» (la de Realms of Power: The Infernal), p. 88",
+   "src": "es/rm",
+   "esp": [
+    "una duración específica",
+    "un método de maldecir",
+    "un efecto particular"
+   ],
+   "desde": "El personaje tiene el poder de herir o arruinar a sus enemigos",
+   "hasta": "Especialidades: Una duración",
+   "quita": [
+    "Magia Rival\\n"
+   ]
+  },
+  {
+   "hab": "Mnemotecnia",
+   "lib": "Los Misterios, Edición Revisada (The Mysteries Revised Edition), «Art of Memory», p. 25",
+   "esp": [],
+   "desc": "Este libro trata el Arte de la Memoria como una Habilidad antes de Misterio que ya en la antigüedad se extendió entre los eruditos. Se puede enseñar y estudiar como una Habilidad normal o adquirir en la creación por un personaje con acceso a Habilidades Académicas (el grupo puede revisar la elección si deja de ser «poco común»). Para memorizar una escena, imagen o escrito complejo (no un texto entero): dado de tensión + Inteligencia + Arte de la Memoria contra Dificultad 9 o más; si tiene éxito lo recuerda con todo detalle. Sin la Habilidad se hace dado de tensión + Inteligencia (con tres dados extra de pifia) y hay que repetir la tirada para recordar; cada fallo introduce errores. El palacio de la memoria tiene tantas estancias como la puntuación (cada una con 5 loci: p. ej. 6 estancias = 30 recuerdos). Si el tema es técnico, +3 o +6 a la Dificultad; si cae en una Habilidad que se posee puede usarse en lugar del Arte de la Memoria (p. ej., Derecho Civil y Canónico, Teoría Mágica).",
+   "df": [
+    [
+     "Una carta de una página, una conversación de 5 minutos, una sala desde un punto o el plano de un castillo",
+     9
+    ],
+    [
+     "Una carta de 12 páginas, una hora de conversación o debate, un castillo (contenido sin detalle)",
+     12
+    ],
+    [
+     "Un escrito de hasta 100 páginas, un día de Tribunal o un castillo en detalle",
+     18
+    ]
+   ]
+  },
+  {
+   "hab": "Profesión: Apotecario",
+   "lib": "Arte y Academia (Art & Academe), «Profession Apothecary», p. 54",
+   "esp": [
+    "encontrar ingredientes",
+    "tratar enfermedades",
+    "preparar venenos"
+   ],
+   "desc": "Permite identificar, cultivar y preparar hierbas, plantas y otros ingredientes comunes para remedios medicinales. Sin acceso a suministros medicinales adecuados, las tiradas de Medicina sufren -3, penalización que el boticario reduce (nunca se convierte en bonificación). Es un complemento de Medicina, no una alternativa: Medicina da la base y cómo los medicamentos actúan sobre los humores; Profesión: Apotecario aporta el conocimiento enciclopédico de cada hierba, parte animal y mineral. Sin Medicina no puede prescribir un remedio con efecto terapéutico."
+  },
+  {
+   "hab": "Medicina",
+   "lib": "Arte y Academia (Art & Academe), «Specialties for Medicine», p. 54",
+   "esp": [
+    "diagnóstico",
+    "pronóstico",
+    "terapia",
+    "regímenes",
+    "triaca",
+    "una enfermedad concreta"
+   ]
+  },
+  {
+   "hab": "Cirugía",
+   "lib": "Arte y Academia (Art & Academe), «Specialties for Chirurgy», p. 59",
+   "esp": [
+    "cirugía",
+    "intervención quirúrgica",
+    "primeros auxilios",
+    "cuidados paliativos",
+    "partería"
+   ]
+  },
+  {
+   "hab": "Conocimiento de (Organización)",
+   "lib": "Ciudad y Gremio (City & Guild), «Guild Lore», p. 43",
+   "esp": [
+    "aprendices",
+    "oficiales",
+    "maestros",
+    "lista de miembros",
+    "normas de trabajo"
+   ],
+   "desc": "Conocimiento del Gremio: abarca las reglas y estatutos del gremio. Permite tiradas cuando el personaje siente curiosidad por su oficio o sus compañeros, o indaga sobre otros gremios: si otro gremio gana poder, si un oficial recién contratado vale la pena, cuán próspero es el decano, rumores sobre la fuente de materia prima de un rival o qué ha llevado a expulsar a un maestro. Los oficiales necesitan al menos 1, los maestros 2, y los maestros mayores y decanos 3."
+  },
+  {
+   "hab": "Conocimiento de (Organización)",
+   "lib": "La Iglesia (The Church), «Organization Lore: Knights Templar», p. 125",
+   "esp": [],
+   "desc": "Conocimiento de (Organización): Caballeros Templarios. Refleja conocimiento y experiencia de la regla y los reglamentos de los Pobres Caballeros del Templo de Salomón. Da acceso a los cifrados templarios, que permiten escribir cartas o mensajes que solo puede leer quien tenga la clave; descifrarlos sin ella exige Inteligencia + Artes Liberales (Aritmética) contra Dificultad 21. Un templario con Conocimiento de (Caballeros Templarios) 5 o más puede intentarlo con Inteligencia + esa Habilidad contra Dificultad 12."
+  },
+  {
+   "hab": "Conocimiento de (Organización)",
+   "lib": "Contra la Oscuridad (Against the Dark), «Magos de la tormenta», «Organization Lore: Storm Wizard», p. 130",
+   "esp": [
+    "recolección de hielo",
+    "iniciaciones",
+    "historia",
+    "localizaciones",
+    "personalidades"
+   ],
+   "desc": "Conocimiento de (Organización): Magos de la Tormenta (Habilidad arcana). Trata de la magia, personalidades y lugares especiales (como los emplazamientos de hielo mágico) de la tradición de los magos de la tormenta. También se usa en la recolección de hielo y en las iniciaciones; se genera con ella el Total de Apertura del Don (Inteligencia + Conocimiento de (Organización): Magos de la Tormenta)."
+  },
+  {
+   "hab": "Teología Islámica",
+   "lib": "La Cuna y la Media Luna (The Cradle & The Crescent), «New Abilities», p. 15",
+   "esp": [
+    "el Corán",
+    "debates",
+    "historia",
+    "profetas"
+   ],
+   "desc": "Equivalente islámico de la Teología cristiana. Las fuentes principales de la teología islámica son el Corán y la Sunna."
+  },
+  {
+   "hab": "Manufactura (Tipo)",
+   "lib": "Grogs (Grogs), «Craft: Farrier», p. 115",
+   "esp": [],
+   "desc": "Manufactura: Herrador. Es el oficio del cuidado de los cascos y el herraje de caballos. Se diferencia de Manejo de Animales por centrarse en los caballos y ampliar el conocimiento del cuidado de cascos, dientes y patas; es más artesanal, pues incluye adaptar las herraduras hechas por un herrero. Puede usarse en lugar de Manejo de Animales o Medicina para curar enfermedades equinas, con +1 respecto a Manejo de Animales (+3 si afecta a los pies). Muchos herradores tienen también Manufactura: Herrero. Según las reglas de calidad de Ciudad y Gremio (p. 67): un Total de Manufactura de 12 hace objetos Superiores (+1 a un solo rasgo, de las especialidades típicas de Cabalgar: velocidad, seguridad en el paso, daño por pisotón, salto…); 15 o más hace objetos Excelentes (bonificación de +1 o más a todos los usos de una sola Habilidad, limitada a Manufactura/3). Con medios mundanos las herraduras no afectan a otras especialidades (facilidad de control, resistencia)."
+  }
+ ]
+}

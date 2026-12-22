@@ -2416,6 +2416,9 @@ img.zoom:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 /* the specialty of an Ability, from the sheet (saga/characters.js): set once; then only the master changes it */
 .esp-btn { margin-left: 6px; padding: 0 6px; border: 1px dashed var(--rule-2); border-radius: 99px; background: none; font: 500 10.5px/1.6 var(--f-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); cursor: pointer; vertical-align: 1px; }
 .esp-btn:hover, .esp-btn:focus-visible { color: var(--blood-ink); border-color: var(--blood); }
+.cf-btn.pend { color: var(--blood-ink); border-color: var(--blood); border-style: solid; }
+.cf-aviso { color: var(--blood-ink); }
+.cf-lista { list-style: none; padding: 0; margin: 8px 0; } .cf-lista li { padding: 4px 0; } .cf-elige { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 6px 0; }
 @media print { .esp-btn { display: none; } }
 .esp-row.fija input { background: var(--paper); color: var(--ink-2); cursor: not-allowed; }
 /* a character not published yet (saga/characters.js): only its player and the master see it */

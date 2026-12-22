@@ -9,6 +9,7 @@
 import { ARTS, fmt, h, norm } from '../base.js';
 import { ABIL_CATS, CHARS, S } from './state.js';
 import { toast } from './core.js';
+import { conConfianza, puntuacion } from './confianza.js';
 import { abLvl, artLvl, calc, curSeason, entriesOf, habLevel, HER, malusOf, manaArt, manaHab, numv, pjCar, sagaAura, sgn, spellTotal, domLvl } from './rules.js';
 import { GENERO_TXT, vdLabel, vdNest } from '../creation/rules.js';
 import { combate, equipoDe, ropaTxt } from './equipo.js';
@@ -198,7 +199,7 @@ function valores(J, pj, id) {
   if (nac && ca >= nac) put(F.edad, ca - nac);
   put(F.nacimiento, pj.nacimiento);
   put(F.tam, num(tamEf(pj)));
-  put(F.confianza, pj.confianza != null && pj.confianza !== '' ? num(numv(pj.confianza)) : '');
+  put(F.confianza, conConfianza(pj) ? num(puntuacion(pj).v) : pj.confianza != null && pj.confianza !== '' ? num(numv(pj.confianza)) : '');
   put(F.informidad, abLvl(c.inf) + (c.inf ? ' (' + fmt(c.inf) + ')' : ''));
   put(F.efEdad, pj.aparenta);
   put(F.sexo, GENERO_TXT[pj.genero]);

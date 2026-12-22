@@ -7,10 +7,12 @@
 import { selectorTextos } from './tarjetalibro.js';
 import { ARTS_F, ARTS_T, artOf, h, norm } from '../base.js';
 import { S, tkey } from './state.js';
-import { clone, entriesOf, focoVd, habLevel, labTotal, labTxt, numv } from './rules.js';
+import { canWrite, clone, entriesOf, focoVd, habLevel, labTotal, labTxt, numv, pjCar, sagaAura } from './rules.js';
 import { datalist, field, inp, localPut, sel, stamp } from './core.js';
 import { cifrasDe, first, hasUsed, ownNotes, tefo, txLabel, txList, txProblems } from './library.js';
 import { hechCat } from '../info.js';
+import { simple, tiraExtraordinaria } from './labasist.js';
+import { anotaInformidad } from './informidad.js';
 import { MEZCLA_TXT, artesMenores, barraNiveles, clave, matrizLab, mezclaArtes } from './matrizlab.js';
 
 const LAB_KIND = { 'Laboratorio: aprender de textos': 'aprender', 'Laboratorio: inventar un hechizo': 'inventar', 'Laboratorio: descifrar un texto': 'descifrar', 'Traducir textos de laboratorio': 'traducir' };
@@ -32,6 +34,7 @@ function labPanel(pjId, pj, base, origId, pre) {
   if (prev) {
     w.mod = prev.mod || '';
     w.foco = !!prev.foco;
+    if (prev.exp) w.exp = clone(prev.exp);
     if (prev.tipo === 'aprender') w.textos = (prev.textos || []).slice();
     if (prev.tipo === 'traducir') w.textos = (prev.textos || []).map(x => x.id || x);
     if (prev.tipo === 'inventar') { w.proyecto = prev.proyecto || ''; w.hechizo = Object.assign(BLANK(), prev.hechizo || {}); }
@@ -152,6 +155,38 @@ function labPanel(pjId, pj, base, origId, pre) {
   // the spells the magus has among his projects (designed with the generator) and has not started yet: the id of the objective
   // becomes the id of the project, so the seasons that follow carry on with it
   const planes = () => (pj.objetivos || []).filter(o => o && o.tipo === 'hechizo' && o.hechizo && !o.hecho && o.via !== 'aprender');
+  // Experimentación arcana (ArM5 p. 107): dado simple + riesgo al Total; la tirada en la tabla de Resultados Extraordinarios se guarda con la estación
+  const expBono = () => w.exp && !['sinben', 'fracaso', 'pifia'].includes(w.exp.k) ? numv(w.exp.dado) + numv(w.exp.riesgo) : 0;
+  const expPierde = () => !!w.exp && ['fracaso', 'pifia'].includes(w.exp.k);
+  const expTira = riesgo => {
+    const r = tiraExtraordinaria({ riesgo: riesgo, aura: Math.max(0, numv(sagaAura())), per: numv(pjCar(pj)['Percepción']) });
+    w.exp = { riesgo: numv(riesgo), dado: simple(), k: r.k, fila: r.n, lineas: r.lineas };
+  };
+  function expBox() {
+    const box2 = h('div', { class: 'lab-exp' });
+    const chk = h('input', { type: 'checkbox', class: 'exp-in', checked: w.exp ? true : null });
+    const dibuja = () => {
+      box2.replaceChildren();
+      const e = w.exp;
+      box2.appendChild(h('label', { class: 'chk cer' }, [chk, h('span', { text: 'Experimentar' }), h('small', { class: 'fh', text: 'Experimentación arcana: suma un dado simple + el riesgo al Total de Laboratorio, y se tira en la tabla de Resultados Extraordinarios' })]));
+      const riesgo = sel([[0, '0'], [1, '+1'], [2, '+2'], [3, '+3']], e ? e.riesgo : numv(w.riesgoSel), v => { w.riesgoSel = numv(v); if (e) { expTira(numv(v)); dibuja(); upd(); alMod(); } }, { 'aria-label': 'Modificador de riesgo' });
+      if (e && S.owner !== true) riesgo.disabled = true;
+      box2.appendChild(h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Riesgo ', riesgo])]));
+      if (!e) return;
+      box2.appendChild(h('div', { class: 'fld-row' }, [h('span', { class: 'fh', text: 'Dado simple ' + e.dado + (e.riesgo ? ' + riesgo ' + e.riesgo : '') + ' = ' + (e.dado + e.riesgo) + ' → ' + e.fila + (expBono() ? ': suma ' + expBono() + ' al Total' : ': no suma al Total') + (expPierde() ? ' (pierde la estación: 0 puntos)' : '') }),
+        S.owner === true ? h('button', { type: 'button', class: 'btn ghost', onclick: () => { expTira(w.exp.riesgo); dibuja(); upd(); alMod(); } }, 'Volver a tirar') : null]));
+      if (S.owner !== true) box2.appendChild(h('p', { class: 'fh', text: 'El riesgo se elige antes de marcar; solo el máster puede volver a tirar o cambiarlo.' }));
+      box2.appendChild(h('ul', { class: 'ef-list' }, e.lineas.map(x => {
+        const li = h('li', { text: x.txt });
+        if (x.z && canWrite() && pjId) { const a = h('button', { type: 'button', class: 'btn ghost' }, 'Anotar ' + x.z + (x.z === 1 ? ' punto' : ' puntos') + ' de Informidad'); a.addEventListener('click', async () => { a.disabled = true; if (!(await anotaInformidad(pjId, x.z, 'Experimentación arcana'))) a.disabled = false; }); li.appendChild(a); }
+        return li;
+      })));
+      box2.appendChild(h('p', { class: 'fh', text: 'Descubrimientos y efectos secundarios: solo texto; el máster apunta la experiencia. En un proyecto de varias estaciones cada estación tiene su tirada y los resultados se acumulan.' }));
+    };
+    chk.addEventListener('change', () => { if (chk.checked) expTira(numv(w.riesgoSel)); else w.exp = null; dibuja(); upd(); alMod(); });
+    dibuja();
+    return box2;
+  }
   function drawInventar() {
     const P = projects(), open = [...P.values()].filter(p => !p.fin);
     const plan = planes().filter(o => !P.has(o.id));
@@ -187,17 +222,19 @@ function labPanel(pjId, pj, base, origId, pre) {
       chk.addEventListener('change', () => { w.foco = chk.checked; upd(); alMod(); });
       box.appendChild(h('label', { class: 'chk cer' }, [chk, h('span', { text: 'Foco mágico' }), h('small', { class: 'fh', text: 'Si el hechizo entra en tu foco: el Total de Laboratorio suma otra vez el Arte más bajo' })]));
     }
+    box.appendChild(expBox());
     box.appendChild(sum);
     upd = () => {
       sum.innerHTML = '';
       const x = cur ? cur.hechizo : w.hechizo, nivel = numv(x.nivel);
       // the matrix: pick the Technique and Form in it while the spell is not started
-      const mx = (u) => matrizLab(pj, base, pjId, { opts: { inventar: true, foco: w.foco, mod: w.mod, rut: rx.bono, horas: rx.horas, act: ['Hechizos'] }, usado: u, marca: artOf(x.tec) && artOf(x.forma) ? new Set([clave(artOf(x.tec), artOf(x.forma))]) : new Set(),
+      const mx = (u) => matrizLab(pj, base, pjId, { opts: { inventar: true, foco: w.foco, exp: expBono(), mod: w.mod, rut: rx.bono, horas: rx.horas, act: ['Hechizos'] }, usado: u, marca: artOf(x.tec) && artOf(x.forma) ? new Set([clave(artOf(x.tec), artOf(x.forma))]) : new Set(),
         titulo: 'Matriz de laboratorio de ' + pj.nombre + (cur ? '' : ' (pulsa una casilla para elegir Técnica y Forma)'), pick: cur ? null : (t, f) => { x.tec = t; x.forma = f; draw(kind); } });
       if (!artOf(x.tec) || !artOf(x.forma) || !nivel) { sum.appendChild(h('p', { class: 'fh', text: 'Elige el hechizo, su Técnica, su Forma y su nivel.' })); sum.appendChild(mx(new Map())); return; }
-      const LT = labTotal(pj, base, x.tec, x.forma, { inventar: true, foco: w.foco, mod: w.mod, rut: rx.bono, horas: rx.horas, pjId: pjId, act: ['Hechizos'] });
-      const pts = Math.max(0, LT.total - nivel), acc = (cur ? cur.acc : 0) + pts, av = [];
-      if (LT.total <= nivel) av.push('El Total de Laboratorio (' + LT.total + ') tiene que superar el nivel del hechizo (' + nivel + ').');
+      const LT = labTotal(pj, base, x.tec, x.forma, { inventar: true, foco: w.foco, exp: expBono(), mod: w.mod, rut: rx.bono, horas: rx.horas, pjId: pjId, act: ['Hechizos'] });
+      const pts = expPierde() ? 0 : Math.max(0, LT.total - nivel), acc = (cur ? cur.acc : 0) + pts, av = [];
+      if (expPierde()) av.push('La tirada de experimentación (' + w.exp.fila + ') hace perder la estación: 0 puntos.');
+      else if (LT.total <= nivel) av.push('El Total de Laboratorio (' + LT.total + ') tiene que superar el nivel del hechizo (' + nivel + ').');
       if (spells.has(tkey(x.n))) av.push((x.n || 'Ese hechizo') + ': ya lo conoce.');
       sum.appendChild(h('p', { class: 'fh', text: 'Total de Laboratorio de ' + tefo(x) + ': ' + labTxt(LT) + '. Esta estación suma ' + pts + ' puntos' + (cur ? ' (lleva ' + cur.acc + ')' : '') + ': ' + acc + ' de ' + nivel + '.' }));
       const rest = nivel - acc, more = pts ? Math.ceil(rest / pts) : 0;
@@ -278,9 +315,9 @@ function labPanel(pjId, pj, base, origId, pre) {
       const cur = projects().get(w.proyecto), x = cur ? cur.hechizo : w.hechizo, nivel = numv(x.nivel);
       if (!String(x.n || '').trim() || !artOf(x.tec) || !artOf(x.forma) || !nivel) return { error: 'Escribe el hechizo que inventa, su Técnica, su Forma y su nivel.' };
       const hech = spellOf(Object.assign({}, x, { n: String(x.n).trim(), tec: artOf(x.tec), forma: artOf(x.forma) }));
-      const LT = labTotal(pj, base, hech.tec, hech.forma, { inventar: true, foco: w.foco, mod: w.mod, rut: rx.bono, horas: rx.horas, pjId: pjId, act: ['Hechizos'] });
-      const pts = Math.max(0, LT.total - nivel), acc = (cur ? cur.acc : 0) + pts, fin = acc >= nivel;
-      const lab = { tipo: kind, proyecto: w.proyecto || ('p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)), hechizo: hech, total: LT.total, puntos: pts, acumulado: acc, fin: fin, mod: numv(w.mod) || 0, foco: !!w.foco };
+      const LT = labTotal(pj, base, hech.tec, hech.forma, { inventar: true, foco: w.foco, exp: expBono(), mod: w.mod, rut: rx.bono, horas: rx.horas, pjId: pjId, act: ['Hechizos'] });
+      const pts = expPierde() ? 0 : Math.max(0, LT.total - nivel), acc = (cur ? cur.acc : 0) + pts, fin = acc >= nivel && !expPierde();
+      const lab = { tipo: kind, proyecto: w.proyecto || ('p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)), hechizo: hech, total: LT.total, puntos: pts, acumulado: acc, fin: fin, mod: numv(w.mod) || 0, foco: !!w.foco, exp: w.exp ? clone(w.exp) : null };
       return { lab: lab, add: fin && !spells.has(tkey(hech.n)) ? [hech] : [] };
     }
     if (kind === 'descifrar') {
