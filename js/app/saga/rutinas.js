@@ -9,18 +9,19 @@
    - Al dejar la Estimulada: Vitalidad − Adicto + dado de estrés contra 3 × las estaciones Estimuladas seguidas; por cada punto
      que falla, −1 al Total de Laboratorio; por cada 5 o fracción, −1 al Total de Avance y un nivel de Fatiga; más de 20, nada. */
 import { h } from '../base.js';
-import { field, inp, sel } from './core.js';
-import { entriesOf, numv, pjCar, sprev } from './rules.js';
+import { dbWrite, field, inp, localPut, sel, stamp } from './core.js';
+import { S } from './state.js';
+import { curSeason, entriesOf, numv, pjCar, sprev } from './rules.js';
 import { estres } from './combate.js';
 import { LAB_RUTINAS } from './laboratoriolibro.js';
 
 const RUTINAS = [
-  { n: 'Tempranera', bono: 1, i: 3, efe: ['Pierde un nivel de Fatiga por Agotamiento al caer la noche y tira un dado de pifia más en todo lo que haga de noche.'] },
-  { n: 'Nocturna', bono: 2, i: 4, cv: 1, efe: ['Pierde un nivel de Fatiga por Agotamiento al amanecer y tira un dado de pifia más en todo lo que haga de día.'] },
-  { n: 'Estimulada', bono: 3, i: 5, inf: 2, efe: ['Tres dados de pifia más en todo lo que haga esta estación, también en el laboratorio.', 'Al dejarla, tirada de Vitalidad − Adicto contra 3 × las estaciones Estimuladas seguidas.'] },
-  { n: 'Prolongada', bono: 3, i: 7, cv: 1, inf: 4, prol: true, efe: ['Pasa la estación como mínimo Sofocado.', 'Un dado de pifia más en todo lo que haga esta estación.', '−3 a las tiradas de Recuperación de Heridas.'] },
-  { n: 'Doble prolongada', bono: 6, i: 8, cv: 2, envAnio: true, inf: 2, prol: true, efe: ['Pasa la estación como mínimo Fatigado.', 'Dos dados de pifia más en todo lo que haga esta estación.', '−6 a las tiradas de Recuperación de Heridas.', 'Una tirada de Envejecimiento más este año.'] },
-  { n: 'Triple prolongada', bono: 9, i: 9, cv: 3, envEst: true, inf: 1, prol: true, efe: ['Pasa la estación como mínimo Cansado.', 'Tres dados de pifia más en todo lo que haga esta estación.', '−9 a las tiradas de Recuperación de Heridas.', 'Una tirada de Envejecimiento más por esta estación.'] }
+  { n: 'Tempranera', bono: 1, i: 3, pif: 1, parte: 'de noche', efe: ['Pierde un nivel de Fatiga por Agotamiento al caer la noche y tira un dado de pifia más en todo lo que haga de noche.'] },
+  { n: 'Nocturna', bono: 2, i: 4, cv: 1, pif: 1, parte: 'de día', efe: ['Pierde un nivel de Fatiga por Agotamiento al amanecer y tira un dado de pifia más en todo lo que haga de día.'] },
+  { n: 'Estimulada', bono: 3, i: 5, inf: 2, pif: 3, efe: ['Tres dados de pifia más en todo lo que haga esta estación, también en el laboratorio.', 'Al dejarla, tirada de Vitalidad − Adicto contra 3 × las estaciones Estimuladas seguidas.'] },
+  { n: 'Prolongada', bono: 3, i: 7, cv: 1, inf: 4, prol: true, pif: 1, fat: 1, rec: -3, efe: ['Pasa la estación como mínimo Sofocado.', 'Un dado de pifia más en todo lo que haga esta estación.', '−3 a las tiradas de Recuperación de Heridas.'] },
+  { n: 'Doble prolongada', bono: 6, i: 8, cv: 2, envAnio: true, inf: 2, prol: true, pif: 2, fat: 2, rec: -6, efe: ['Pasa la estación como mínimo Fatigado.', 'Dos dados de pifia más en todo lo que haga esta estación.', '−6 a las tiradas de Recuperación de Heridas.', 'Una tirada de Envejecimiento más este año.'] },
+  { n: 'Triple prolongada', bono: 9, i: 9, cv: 3, envEst: true, inf: 1, prol: true, pif: 3, fat: 3, rec: -9, efe: ['Pasa la estación como mínimo Cansado.', 'Tres dados de pifia más en todo lo que haga esta estación.', '−9 a las tiradas de Recuperación de Heridas.', 'Una tirada de Envejecimiento más por esta estación.'] }
 ];
 const R_ = n => RUTINAS.find(r => r.n === n);
 const esLab = t => /^Laboratorio/.test(t || '') || t === 'Traducir textos de laboratorio';
@@ -59,9 +60,49 @@ function rutinasAnio(pjId, anio) {
   return { cv: cv, extra: extra, txt: txt };
 }
 
+/* lo que las rutinas de una estación (su entrada de avance) hacen a la ficha mientras la saga está en ella:
+   fat = nivel de fatiga mínimo (1 Sin aliento, 2 Cansado, 3 Fatigado; el de la Prolongada, la Doble y la Triple), y, al dejar la
+   Estimulada, un nivel por cada 5 puntos o fracción que falla la tirada (más de 20: Aturdido, el último en pie); pif = dados de pifia
+   de más en todo lo que haga esta estación (Estimulada, Prolongadas); noche / dia = el dado de pifia de la Tempranera / la Nocturna;
+   rec = penalización a la Recuperación de Heridas */
+function efectosEst(e) {
+  const L = ((e && e.rut) || []).map(R_).filter(Boolean), falla = e && e.abst ? numv(e.abst.falla) : 0;
+  const todo = L.filter(r => !r.parte);
+  return { rut: L.map(r => r.n), abst: falla > 0 ? falla : 0,
+    fat: Math.max(0, ...L.map(r => r.fat || 0), falla > 20 ? 4 : falla > 0 ? Math.ceil(falla / 5) : 0),
+    pif: todo.reduce((s, r) => s + (r.pif || 0), 0), noche: L.some(r => r.n === 'Tempranera') ? 1 : 0, dia: L.some(r => r.n === 'Nocturna') ? 1 : 0,
+    rec: L.reduce((s, r) => s + (r.rec || 0), 0) };
+}
+const CAMPOS = ['anio', 'est', 'fat', 'pif', 'noche', 'dia', 'rec', 'abst'];
+/* escribe en la ficha (pj.rutEst) lo que las rutinas de la estación en curso le hacen, o lo quita; no escribe si ya está igual */
+async function aplicaRutinas(pjId) {
+  const pj = S.pj[pjId];
+  if (!pj || !S.db) return true;
+  const [a, e] = curSeason(), ent = entriesOf(pjId).find(x => numv(x.anio) === a && numv(x.est) === e), f = efectosEst(ent);
+  const nuevo = f.rut.length || f.abst ? { anio: a, est: e, rut: f.rut, fat: f.fat, pif: f.pif, noche: f.noche, dia: f.dia, rec: f.rec, abst: f.abst } : null;
+  const antes = pj.rutEst && typeof pj.rutEst === 'object' ? pj.rutEst : null;
+  if (!nuevo && !antes) return true;
+  if (nuevo && antes && CAMPOS.every(k => numv(nuevo[k]) === numv(antes[k])) && JSON.stringify(nuevo.rut) === JSON.stringify(antes.rut || [])) return true;
+  const datos = stamp({ rutEst: nuevo }, false);
+  const ok = await dbWrite(() => S.db.doc('personajes/' + pjId).update(datos), null);
+  if (ok) localPut('pj', pjId, Object.assign({}, S.pj[pjId], datos));
+  return ok;
+}
+/* las líneas del aviso de la ficha para las rutinas de esta estación (rs: pj.rutEst) */
+function rutinaLineas(rs) {
+  const L = [];
+  if (rs.fat) L.push('Nivel de fatiga mínimo esta estación: ' + ['', 'Sin aliento', 'Cansado', 'Fatigado', 'Aturdido'][Math.min(4, rs.fat)] + ' (ya cuenta en el malus de la ficha).');
+  if (rs.pif) L.push('+' + rs.pif + (rs.pif === 1 ? ' dado' : ' dados') + ' de pifia en todo lo que haga esta estación, también en el laboratorio.');
+  if (rs.noche) L.push('Tempranera: pierde un nivel de Fatiga por Agotamiento al caer la noche y tira un dado de pifia más en lo que haga de noche.');
+  if (rs.dia) L.push('Nocturna: pierde un nivel de Fatiga por Agotamiento al amanecer y tira un dado de pifia más en lo que haga de día.');
+  if (rs.rec) L.push(rs.rec + ' a las tiradas de Recuperación de Heridas (ya se resta en «Recuperación»).');
+  if (rs.abst) L.push('Deja la Estimulada y falla la recuperación por ' + rs.abst + (rs.abst > 20 ? ': pasa la estación debilitado y no puede hacer ningún trabajo de utilidad.' : ': −' + rs.abst + ' al Total de Laboratorio y −' + Math.ceil(rs.abst / 5) + ' al Total de Avance.'));
+  return L;
+}
+
 /* el recuadro del editor de la estación. d: la estación que se edita (d.rut, d.horas, d.abst); onChange({ bono, horas }) avisa
    al panel de laboratorio; ponInf(px, nota) añade Informidad al reparto. Devuelve { box, draw(), lab() } */
-function rutinaBox(d, pj, pjId, origId, onChange, ponInf) {
+function rutinaBox(d, pj, pjId, origId, onChange, ponInf, onReparto) {
   const box = h('div', { class: 'rut-box' });
   const estado = () => {
     const L = estaciones(pjId, origId, { anio: numv(d.anio), est: numv(d.est), rut: esLab(d.tipo) ? d.rut || [] : [] });
@@ -77,6 +118,10 @@ function rutinaBox(d, pj, pjId, origId, onChange, ponInf) {
   function draw() {
     box.innerHTML = '';
     const st = estado(), kids = [];
+    // an Informidad row of a routine that is no longer ticked (or no longer reaches its turn) goes away
+    { const cuenta = n => st.L.filter(x => sk(x.anio, x.est) <= sk(numv(d.anio), numv(d.est)) && x.rut.includes(n)).length;
+      const sobra = x => x.rut && !(esLab(d.tipo) && (d.rut || []).includes(x.rut) && R_(x.rut) && R_(x.rut).inf && cuenta(x.rut) % R_(x.rut).inf === 0);
+      if ((d.reparto || []).some(sobra)) { d.reparto = d.reparto.filter(x => !sobra(x)); if (!d.reparto.length) d.reparto.push({ r: '', px: '', _in: '', _raw: true }); if (onReparto) onReparto(); } }
     if (esLab(d.tipo)) {
       d.rut = (d.rut || []).filter(R_);
       const toggles = h('div', { class: 'rut-tg' }, RUTINAS.map(r => h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: d.rut.includes(r.n) ? true : null, onchange: ev => {
@@ -151,4 +196,4 @@ function rutGuarda(d, out) {
 }
 const rutTxt = e => [(e.rut || []).length ? 'Rutina ' + e.rut.join(' y ') : '', numv(e.horas) ? numv(e.horas) + ' h menos al día' : '', e.abst && numv(e.abst.falla) > 0 ? 'deja la Estimulada: falla por ' + numv(e.abst.falla) : ''].filter(Boolean).join(' · ');
 
-export { RUTINAS, rutBono, rutErrores, rutGuarda, rutinaBox, rutinasAnio, rutTxt };
+export { RUTINAS, aplicaRutinas, efectosEst, rutBono, rutErrores, rutGuarda, rutinaBox, rutinaLineas, rutinasAnio, rutTxt };

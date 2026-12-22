@@ -333,7 +333,7 @@ function limpiaHojas(f) {
       objSirv: (Array.isArray(f.hab.objSirv) ? f.hab.objSirv : []).filter(o => t(o.n) || numv(o.mag)).map(o => ({ n: t(o.n) || 'Objeto encantado', mag: Math.max(0, Math.floor(numv(o.mag))), para: o.para === 'transportistas' ? 'transportistas' : 'sirvientes' })),
       natalidad: t(f.hab.natalidad), ...limpiaSucesos(f.hab) },
     aura: { area: t(f.aura.area), regio: t(f.aura.regio), tipo: t(f.aura.tipo), enRegio: !!f.aura.enRegio, regiones: (f.aura.regiones || []).filter(x => t(x.aura) !== '' || t(x.n)).map(x => ({ n: t(x.n), aura: t(x.aura), tipo: t(x.tipo) })), hist: f.aura.hist.filter(x => t(x.a)).map(x => fila(x, ['a', 'base', 'act', 'peones', 'mod', 'res', 'pifia', 'lat', 'nota'])) },
-    fin: { vida: { magi: n(f.fin.vida.magi), comp: n(f.fin.vida.comp), grogs: n(f.fin.vida.grogs) }, fuentes: f.fin.fuentes.filter(x => t(x.n)).map(x => fila(x, ['n', 'tipo', 'clase', 'det', 'libras', 'anioA', 'anioK', 'anioM'])), visf: f.fin.visf.filter(x => t(x.n) || t(x.arte)).map(x => fila(x, ['n', 'arte', 'peones', 'prod', 'est', 'lib', 'pc'])), labs: f.fin.labs.filter(x => t(x.n) || x.id).map(x => fila(x, ['n', 'id', 'pts', 'uso'])),
+    fin: { vida: { magi: n(f.fin.vida.magi), comp: n(f.fin.vida.comp), grogs: n(f.fin.vida.grogs) }, fuentes: f.fin.fuentes.filter(x => t(x.n)).map(x => fila(x, ['n', 'tipo', 'clase', 'det', 'libras', 'anioA', 'anioK', 'anioM'])), visf: f.fin.visf.filter(x => t(x.n) || t(x.arte)).map(x => fila(x, ['n', 'arte', 'peones', 'prod', 'est', 'lib', 'pc', 'auto'])), labs: f.fin.labs.filter(x => t(x.n) || x.id).map(x => fila(x, ['n', 'id', 'pts', 'uso'])),
       armas: Object.fromEntries(ARMAS.map(([k]) => [k, [0, 1, 2].map(i => numv((f.fin.armas[k] || [])[i]) || 0)])), inflacion: numv(f.fin.inflacion) || 0,
       escritura: n(f.fin.escritura), visNivel: VIS_PROD[f.fin.visNivel] ? f.fin.visNivel : '', enumerus: n(f.fin.enumerus), sinInfl: !!f.fin.sinInfl, emergencia: !!f.fin.emergencia, inflAnio: numv(f.fin.inflAnio) || '', inflGastos: numv(f.fin.inflGastos) || '', soldados: numv(f.fin.soldados) || 0, fortif: n(f.fin.fortif), desastre: numv(f.fin.desastre) || '', modAnio: numv(f.fin.modAnio) || '',
       modHist: (Array.isArray(f.fin.modHist) ? f.fin.modHist : []).filter(x => x && numv(x.a)).slice(-200).map(x => fila(x, ['a', 'n', 'k', 'mult', 'solo', 'antes', 'despues'])),
@@ -844,6 +844,9 @@ function cuentasDelAnio(content, c) {
 /* the covenant's vis sources (Finanzas, fin.visf): their pawns a year and when they are collected, the rules of the book's ones and
    the book's list; in Finanzas and in the «Vis» sheet */
 function fuentesVis(content, f, guarda) {
+  // the master can leave a source's collection automatic: «Pasar a…» adds its movement without asking (estacion.js)
+  const puede = !!guarda && canWrite() && S.owner === true;
+  const autoSet = async (L, v, msg) => { const antes = L.map(x => x.auto); L.forEach(x => { x.auto = v ? '1' : ''; }); if (!(await guarda(f, msg))) L.forEach((x, i) => { x.auto = antes[i]; }); };
   if (f.fin.visf.length) {
     // each source a line: its Art (symbol and colour), the pawns a year with a thin bar, and when they are collected
     const L = f.fin.visf, max = Math.max(1, ...L.map(x => visAnual(x, f.fin))), total = L.reduce((s, x) => s + visAnual(x, f.fin), 0);
@@ -852,7 +855,8 @@ function fuentesVis(content, f, guarda) {
         h('span', { class: 'vr-n' }, [c ? h('span', { class: 'art art-' + ABBR[x.arte].toLowerCase(), title: x.arte, 'aria-hidden': 'true' }) : null, document.createTextNode(x.n || (c ? 'Fuente de ' + x.arte : 'Fuente de vis'))]),
         h('span', { class: 'vr-b', 'aria-hidden': 'true' }, h('i', { style: 'width:' + Math.max(4, Math.round(100 * n / max)) + '%' })),
         h('span', { class: 'vr-v', text: n + (n === 1 ? ' peón' : ' peones') + ' al año' }),
-        h('span', { class: 'vr-s', text: [c ? x.arte : '', 'Se recoge en ' + visEstTxt(x).toLowerCase() + (visEst(x) === 0 ? ' (' + [1, 2, 3, 4].map(e => visDeEstacion(x, e, f.fin)).join(' + ') + ')' : ''), visDeTabla(x, f.fin) != null ? 'productividad ' + (VIS_PRODS.find(p => p[0] === x.prod) || ['', ''])[1].toLowerCase() : ''].filter(Boolean).join(' · ') })]); })),
+        h('span', { class: 'vr-s', text: [c ? x.arte : '', 'Se recoge en ' + visEstTxt(x).toLowerCase() + (visEst(x) === 0 ? ' (' + [1, 2, 3, 4].map(e => visDeEstacion(x, e, f.fin)).join(' + ') + ')' : ''), x.auto ? 'automática: el movimiento se añade solo al pasar a esa estación' : '', visDeTabla(x, f.fin) != null ? 'productividad ' + (VIS_PRODS.find(p => p[0] === x.prod) || ['', ''])[1].toLowerCase() : ''].filter(Boolean).join(' · ') }),
+        puede ? h('button', { type: 'button', class: 'btn ghost vr-auto', onclick: () => autoSet([x], !x.auto, (x.auto ? 'Fuente de vis sin automatizar: ' : 'Fuente de vis automatizada: ') + (x.n || x.arte || 'Fuente de vis')) }, x.auto ? 'Quitar lo automático' : 'Automatizar') : null]); })),
       h('p', { class: 'vr-tot', text: 'Total: ' + total + (total === 1 ? ' peón' : ' peones') + ' al año' })]));
   }
   else content.appendChild(h('p', { class: 'note', text: 'Sin fuentes de vis. Si las apuntas aquí, al pasar a la estación en que se recogen la web añade sola el movimiento de vis.' }));
@@ -860,6 +864,9 @@ function fuentesVis(content, f, guarda) {
   const conRegla = f.fin.visf.filter(x => x.lib);
   if (conRegla.length) { const box = h('div'); content.appendChild(box); import('./visreglas.js').then(m => { const L = [...new Map(conRegla.filter(x => m.VIS_REGLAS[x.lib]).map(x => [x.lib, x])).values()];
     if (L.length) box.replaceChildren(h('details', { class: 'hj-g' }, [h('summary', { text: 'Reglas de las fuentes de vis de la alianza («Alianzas», cap. VI)' })].concat(L.map(x => h('div', {}, [h('p', {}, h('b', { text: x.n.replace(/ \([A-Za-z]+\)$/, '') })), m.reglaVis(x.lib)]))))); }); }
+  if (puede && f.fin.visf.length) content.appendChild(h('div', { class: 'actions' }, [
+    h('button', { type: 'button', class: 'btn', title: 'Al pasar de estación, el movimiento de vis de cada fuente se añade solo, sin preguntar', onclick: () => autoSet(f.fin.visf, true, 'Todas las fuentes de vis automatizadas') }, 'Automatizar todas'),
+    h('button', { type: 'button', class: 'btn ghost', onclick: () => autoSet(f.fin.visf, false, 'Fuentes de vis sin automatizar') }, 'Quitar lo automático de todas')]));
   content.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => openVisLibro(f.fin.visf, guarda && canWrite() ? async filas => { f.fin.visf.push(...filas); return guarda(f, 'Fuente de vis añadida: ' + filas.map(x => x.n).join(', ')); } : null) }, 'Las fuentes de vis del libro'),
     h('button', { type: 'button', class: 'btn ghost', title: 'El Registro de la Vis de «Alianzas», con estas fuentes y las reservas por Arte, en una pestaña nueva', onclick: () => import('./hojasimp.js').then(m => m.imprimirVis()) }, 'Imprimir el registro de la vis')]));
 }

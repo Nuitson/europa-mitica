@@ -7,7 +7,7 @@
 import { apaga, h } from '../base.js';
 import { S } from './state.js';
 import { field, inp, openModal, pjsSorted, sel, toast } from './core.js';
-import { AURA_TIPOS, botchDice, calc, canWrite, entriesOf, estadoFisico, fatTrack, HER, habLevel, numv, pjCar, realmMod, saveHurt, sgn } from './rules.js';
+import { AURA_TIPOS, botchDice, calc, canWrite, entriesOf, estadoFisico, fatTrack, HER, habLevel, numv, pjCar, realmMod, rutinaEst, saveHurt, sgn } from './rules.js';
 import { combate as combatePj, equipoDe } from './equipo.js';
 import { dadoEstres } from './envejecimiento.js';
 import { tablasDesplegable } from './tablas.js';
@@ -45,14 +45,14 @@ function heridasDe(pj) { const o = {}; KEYS.forEach(k => { o[k] = cuenta(pj, k);
 
 /* one recovery roll of a wound: stress die (no botch) + Vitalidad + Surgery/Medicine + magic help + the accumulated bonus */
 function tiraRecup(pj, k, med, ayuda, bono) {
-  const d = dadoEstres(), vit = numv(pjCar(pj).Vitalidad), total = d.v + vit + numv(med) + numv(ayuda) + numv(bono);
+  const d = dadoEstres(), vit = numv(pjCar(pj).Vitalidad), rec = numv((rutinaEst(pj) || {}).rec), total = d.v + vit + numv(med) + numv(ayuda) + numv(bono) + rec;   // (rec: the laboratory routine of the season, −3, −6 or −9)
   if (k === 'incapacitado') {
     const res = total <= 0 ? 'muere' : total >= 9 ? 'mejora' : 'empeora';
-    return { d: d, total: total, res: res, txt: 'Dado ' + d.v + ' + Vitalidad ' + sgn(vit) + (numv(med) ? ' + ' + numv(med) : '') + (numv(ayuda) ? ' + ' + numv(ayuda) : '') + (numv(bono) ? ' ' + sgn(numv(bono)) : '') + ' = ' + total
+    return { d: d, total: total, res: res, txt: 'Dado ' + d.v + ' + Vitalidad ' + sgn(vit) + (numv(med) ? ' + ' + numv(med) : '') + (numv(ayuda) ? ' + ' + numv(ayuda) : '') + (numv(bono) ? ' ' + sgn(numv(bono)) : '') + (rec ? ' ' + sgn(rec) + ' (rutina de laboratorio)' : '') + ' = ' + total
       + (res === 'muere' ? ': 0 o menos, el personaje muere.' : res === 'mejora' ? ': 9 o más, todas las heridas Incapacitado pasan a Graves.' : ': empeora; las siguientes tiradas llevan −1 acumulativo.') };
   }
   const R = RECUP[k], res = total >= R.mej ? 'mejora' : total >= R.est ? 'estable' : 'empeora';
-  return { d: d, total: total, res: res, txt: 'Dado ' + d.v + ' + Vitalidad ' + sgn(vit) + (numv(med) ? ' + ' + numv(med) : '') + (numv(ayuda) ? ' + ' + numv(ayuda) : '') + (numv(bono) ? ' ' + sgn(numv(bono)) : '') + ' = ' + total + ' (estabilidad ' + R.est + ', mejoría ' + R.mej + '): '
+  return { d: d, total: total, res: res, txt: 'Dado ' + d.v + ' + Vitalidad ' + sgn(vit) + (numv(med) ? ' + ' + numv(med) : '') + (numv(ayuda) ? ' + ' + numv(ayuda) : '') + (numv(bono) ? ' ' + sgn(numv(bono)) : '') + (rec ? ' ' + sgn(rec) + ' (rutina de laboratorio)' : '') + ' = ' + total + ' (estabilidad ' + R.est + ', mejoría ' + R.mej + '): '
     + (res === 'mejora' ? 'la herida mejora un nivel.' : res === 'estable' ? 'se mantiene y gana +3 para las siguientes tiradas.' : 'se infecta y empeora un nivel.') };
 }
 /* the character's wounds after the roll: { heridas, bono } */

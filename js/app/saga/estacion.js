@@ -19,6 +19,7 @@ import { aventurasDe } from './escenas.js';
 import { cierraPend, conexionesPendientes, entregasPendientes } from './actividades.js';
 import { propuestasPaq, sigue, sinActividad } from './paquetes.js';
 import { mejoresPendientes } from './mejoralab.js';
+import { aplicaRutinas } from './rutinas.js';
 
 const r2 = x => Math.round(x * 100) / 100;
 const CAT_GASTO = { 'Armas y armaduras': 'Armas y armaduras', 'Consumibles': 'Consumibles', 'Edificios': 'Edificios', 'Laboratorios': 'Laboratorios', 'Materiales de escritura': 'Materiales de escritura', 'Provisiones': 'Provisiones', 'Salarios': 'Salarios' };
@@ -28,14 +29,14 @@ const lb = x => (x > 0 ? '+' : x < 0 ? '−' : '') + String(Math.abs(r2(x))).rep
 function propuestas(na, ne) {
   const out = [], fd = finDeAlianza();
   if (!fd) return out;
-  const hay = (col, key) => Object.values(col === 'vis' ? S.vis : S.tes).some(x => x.auto === key);
+  const hay = (col, key) => Object.values(col === 'vis' ? S.vis : S.tes).some(x => x.auto === key || (x.fuentes || []).includes(key));
   fd.f.fin.visf.forEach((x, i) => {
     const p = visDeEstacion(x, ne, fd.f.fin), a = ARTS.find(y => y === x.arte);
     if (!p || !a) return;
     const key = 'visf-' + i + '-' + na + '-' + ne;
     if (hay('vis', key)) return;
-    out.push({ col: 'vis', key: key, lib: x.lib || '', txt: (x.n || 'Fuente de vis') + ': ' + p + (p === 1 ? ' peón' : ' peones') + ' de ' + a,
-      doc: { anio: na, est: ne, tipo: 'Recolección', nota: x.n || '', v: { [a]: p }, auto: key } });
+    out.push({ col: 'vis', key: key, lib: x.lib || '', autom: !!x.auto, txt: (x.n || 'Fuente de vis') + ': ' + p + (p === 1 ? ' peón' : ' peones') + ' de ' + a,
+      doc: { anio: na, est: ne, tipo: 'Recolección', nota: x.n || '', v: { [a]: p }, auto: key, fuentes: [key] } });
   });
   // «El palo y la zanahoria»: the yearly vis payment, the day after the Winter Solstice
   if (ne === 4) { const pp = propuestaPago(fd.f, na); if (pp && !hay('vis', pp.key)) out.push({ col: 'vis', key: pp.key, txt: pp.txt, doc: pp.doc }); }
@@ -112,11 +113,12 @@ async function openPasar(a, e) {
   } else body.push(h('p', { class: 'note', text: 'Todo está hecho en ' + sname(a, e) + '.' }));
   const ticks = [];
   if (prop.length) {
-    body.push(h('p', { class: 'fh', text: 'La web propone estos movimientos para ' + sname(na, ne) + '. Quita la marca a los que no quieras.' }));
+    body.push(h('p', { class: 'fh', text: 'La web propone estos movimientos para ' + sname(na, ne) + '. Quita la marca a los que no quieras (los de una fuente de vis automatizada se añaden solos).' }));
     prop.forEach(x => {
       const c = h('input', { type: 'checkbox', checked: true, 'aria-label': x.txt });
+      if (x.autom) { c.disabled = true; c.title = 'Fuente de vis automatizada: se añade sola'; }
       ticks.push([c, x]);
-      body.push(h('label', { class: 'pasar-mov' }, [c, h('span', { class: 'pasar-tag', text: x.col === 'vis' ? 'Vis' : 'Tesorería' }), ' ' + x.txt]));
+      body.push(h('label', { class: 'pasar-mov' }, [c, h('span', { class: 'pasar-tag', text: x.col === 'vis' ? (x.autom ? 'Vis · automático' : 'Vis') : 'Tesorería' }), ' ' + x.txt]));
       // a source of «Alianzas» with a rule of its own: the book's text, and its roll
       if (x.lib) { const box = h('div'); body.push(box); import('./visreglas.js').then(m => { const r = m.reglaVis(x.lib); if (r) box.replaceChildren(r); }); }
     });
@@ -145,6 +147,8 @@ async function openPasar(a, e) {
     const movs = ticks.filter(([c, x]) => c.checked && !x.run).map(([, x]) => { const ref = S.db.collection(x.col).doc(); return [x.col + '/' + ref.id, x.doc, x.col === 'vis' ? 'vis' : 'tes', ref.id]; });
     if (await writeEstado({ anio: na, est: ne }, 'La saga pasa a ' + sname(na, ne), movs.map(([p, d]) => [p, Object.assign({}, d, { creado: Date.now() })]))) {
       movs.forEach(([p, d, key, id]) => localPut(key, id, stamp(d, true)));
+      // the routines of the laboratory season that begins go onto the sheets (fatigue, recovery), and the old ones come off
+      Object.keys(S.pj).forEach(id => { if (S.pj[id] && !S.pj[id].pnj) aplicaRutinas(id); });
       close(); location.hash = '#estaciones';
     } else go.disabled = false;
   });

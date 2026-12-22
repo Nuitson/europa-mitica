@@ -155,16 +155,20 @@ function fatTrack(pj) {
   return [{ n: 'Descansado', p: 0 }].concat(pens.map((p, i) => ({ n: FAT_N[String(p)] || 'Cansancio ' + sgn(p), p: p, t: DESCANSO[Math.min(i, DESCANSO.length - 1)] })))
     .concat([{ n: 'Inconsciente', p: null, t: '2 horas' }]);
 }
+/* the laboratory routines of the season in course (saga/rutinas.js writes pj.rutEst when the season starts or its activity is saved):
+   their fatigue floor and wound-recovery penalty apply to the sheet while the saga is in that season */
+const rutinaEst = pj => { const r = pj && pj.rutEst; if (!r || typeof r !== 'object') return null; const c = curSeason(); return Number(r.anio) === c[0] && Number(r.est) === c[1] ? r : null; };
 function estadoFisico(pj) {
   const hw = pj && pj.heridas && typeof pj.heridas === 'object' ? pj.heridas : {};
   const n = k => Math.max(0, Math.round(numv(hw[k])));
   const her = ajustaMalus(pj, HER.reduce((t, x) => t + (x[2] ? x[2] * n(x[0]) : 0), 0));
   const tr = fatTrack(pj);
-  const fl = Math.min(tr.length - 1, Math.max(0, Math.round(numv(pj && pj.fatiga))));
+  const rs = rutinaEst(pj), piso = Math.min(tr.length - 1, rs ? Math.max(0, Math.round(numv(rs.fat))) : 0);
+  const fl = Math.min(tr.length - 1, Math.max(piso, Math.max(0, Math.round(numv(pj && pj.fatiga)))));
   const fat = ajustaMalus(pj, tr[fl].p || 0);
   const fuera = n('muerto') ? 'Muerto' : n('incapacitado') ? 'Incapacitado: no puede actuar' : tr[fl].p === null ? 'Inconsciente' : '';
   // dead: its totals no longer count, and the sheets show them as «—»
-  return { her: her, fat: fat, total: her + fat, fl: fl, tr: tr, n: n, fuera: fuera, muerto: n('muerto') > 0 };
+  return { her: her, fat: fat, total: her + fat, fl: fl, piso: piso, tr: tr, n: n, fuera: fuera, muerto: n('muerto') > 0 };
 }
 const malusOf = pj => estadoFisico(pj).total;
 function estadoTxt(pj) {
@@ -509,4 +513,4 @@ function calendarioAlianza() {
   return L;
 }
 const TXT_CALENDARIO = 'Sitúa en un calendario todos los eventos que se producen al año. Por ejemplo, podrías anotar las tiradas de Envejecimiento durante el solsticio de invierno, el lanzamiento anual del ritual Aegis de la Alianza, las reuniones del concilio y la recolección de las diferentes fuentes de vis de la alianza.';
-export { esMio, fichaCerrada, focoBonus, focoOn, focoToggle, focoVd, DOM_ROW, domName, domXp, domLvl, VIS_NIVELES, VIS_NIVEL_TXT, VIS_PROD, VIS_PRODS, visAnual, visDeEstacion, visDeTabla, visEst, visEstTxt, visNivel, visNivelTxt, reservaVis, calendarioAlianza, TXT_CALENDARIO, ID_TIEMPO, tiempoAlianza, tiempoTxt, fatTrack, habCanon, habLevel, labBonos, labDe, labTotal, labTxt, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, edadTxt, abCost, abLvl, academic, afXp, artCost, artLvl, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, esperaSt, pasadaSt, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, clone, currentRaw, curSeason, entriesOf, estadoFisico, estadoTxt, formaActiva, formaBlock, formaButtons, formasOf, setForma, guessCat, HER, isRitual, magnitude, malusOf, manaArt, manaHab, newId, numv, pjCar, REALM_POW, realmMod, refocusCer, sagaAura, saveHurt, sgn, skey, sname, snext, spellParts, spellTotal, sprev, traitLevel, vdCards, vdTreeCards, TXT_RESERVA, esReserva };
+export { esMio, fichaCerrada, rutinaEst, focoBonus, focoOn, focoToggle, focoVd, DOM_ROW, domName, domXp, domLvl, VIS_NIVELES, VIS_NIVEL_TXT, VIS_PROD, VIS_PRODS, visAnual, visDeEstacion, visDeTabla, visEst, visEstTxt, visNivel, visNivelTxt, reservaVis, calendarioAlianza, TXT_CALENDARIO, ID_TIEMPO, tiempoAlianza, tiempoTxt, fatTrack, habCanon, habLevel, labBonos, labDe, labTotal, labTxt, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, edadTxt, abCost, abLvl, academic, afXp, artCost, artLvl, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, esperaSt, pasadaSt, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, clone, currentRaw, curSeason, entriesOf, estadoFisico, estadoTxt, formaActiva, formaBlock, formaButtons, formasOf, setForma, guessCat, HER, isRitual, magnitude, malusOf, manaArt, manaHab, newId, numv, pjCar, REALM_POW, realmMod, refocusCer, sagaAura, saveHurt, sgn, skey, sname, snext, spellParts, spellTotal, sprev, traitLevel, vdCards, vdTreeCards, TXT_RESERVA, esReserva };

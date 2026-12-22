@@ -458,6 +458,8 @@ table.cg th.fcl { white-space: nowrap; }
 .vr-fu .vr-f { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto; row-gap: 2px; }
 .vr-fu .vr-n { display: flex; align-items: center; gap: 6px; }
 .vr-fu .vr-v { white-space: nowrap; font-size: 15px; }
+.vr-auto { grid-column: 1 / -1; justify-self: start; padding: 2px 10px; font-size: 12px; }
+.vis-fuentes { margin: 4px 0 10px; }
 .vr-s { grid-column: 1 / -1; font: 400 13px/1.45 var(--f-ui); color: var(--ink-3); }
 .vr-tot { margin: 12px 0 0; font: 600 15px/1.4 var(--f-body); text-align: right; }
 .vr-sin { margin-top: 12px; }
@@ -1546,6 +1548,8 @@ button.eq-slot:hover { border-color: var(--gold); }
 .ab-ico { display: inline-block; width: 1.1em; height: 1.1em; vertical-align: -.18em; margin-right: 6px; color: var(--blood); opacity: .85; }
 .ab-ico svg { width: 100%; height: 100%; display: block; }
 .abil h4 .ab-ico { width: 1.15em; height: 1.15em; }
+.her-rut ul { margin: 6px 0 0 18px; padding: 0; }
+.her-rut li { margin: 2px 0; }
 .eq-2m { color: var(--ink-3); }
 .eq-picks { display: grid; gap: 8px; }
 .eq-pick { display: flex; align-items: center; gap: 4px; text-align: left; flex-wrap: wrap; }

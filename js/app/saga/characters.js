@@ -8,7 +8,7 @@ import { botonGaleria } from './galeria.js';
 import { autoGuardado, restaura } from './autoguardado.js';
 import { retratoDe } from './imagenes.js';
 import { allSeen, confirmButton, dbWrite, falta, field, inp, localPut, monogram, openModal, portraitSrc, pjsSorted, sagaCrumbs, sel, stamp, statusNote, sumRep, toast } from './core.js';
-import { esMio, fichaCerrada, labTotal, skey, esperaSt, pasadaSt, edadTxt, abCost, abLvl, academic, artLvl, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, curSeason, entriesOf, estadoFisico, formaActiva, formaBlock, formaButtons, formasOf, HER, isRitual, magnitude, labBonos, labDe, malusOf, manaArt, manaHab, numv, pjCar, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, realmMod, refocusCer, sagaAura, saveHurt, sgn, sname, focoOn, focoToggle, spellParts, spellTotal, vdCards, esReserva, TXT_RESERVA, domLvl, domXp } from './rules.js';
+import { esMio, fichaCerrada, rutinaEst, labTotal, skey, esperaSt, pasadaSt, edadTxt, abCost, abLvl, academic, artLvl, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, curSeason, entriesOf, estadoFisico, formaActiva, formaBlock, formaButtons, formasOf, HER, isRitual, magnitude, labBonos, labDe, malusOf, manaArt, manaHab, numv, pjCar, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, realmMod, refocusCer, sagaAura, saveHurt, sgn, sname, focoOn, focoToggle, spellParts, spellTotal, vdCards, esReserva, TXT_RESERVA, domLvl, domXp } from './rules.js';
 import { vidaDePj } from './alianzahojas.js';
 import { envDe, openRitual } from './envejecimiento.js';
 import { openPaquete, pintaSeguido } from './paquetes.js';
@@ -43,6 +43,7 @@ import { crepPendNota } from './crepusculopend.js';
 import { GENERO_TXT, habReino, magiaFx, pideNota, REINO_POW_TXT, vdLabel, vdNest } from '../creation/rules.js';
 import { viewEditor } from '../creation/editor.js';
 import { iconoCat, iconoHab } from './iconos.js';
+import { aplicaRutinas, rutinaLineas } from './rutinas.js';
 import { labSummary } from './library.js';
 import { pjLab } from './laboratory.js';
 import { viewAlianza, viewArmeria, viewOtras } from './covenant.js';
@@ -487,6 +488,9 @@ function sheetHurt(pj, id, o) {
   const sec = h('section', { class: 'sh-sec s-her', 'aria-labelledby': 'sh-her' }, [shHead('sh-her', 'Heridas y fatiga')]);
   const sum = h('div', { class: 'her-sum', 'aria-live': 'polite' });
   sec.appendChild(sum);
+  // the laboratory routines of the season in course: their fatigue floor and recovery penalty already count; the rest is told here
+  if (can && id) aplicaRutinas(id);
+  { const rs = rutinaEst(pj); if (rs) sec.appendChild(h('div', { class: 'note warn her-rut' }, [h('b', { text: 'Rutinas de laboratorio de esta estación (' + (rs.rut || []).join(', ') + ')' }), h('ul', null, rutinaLineas(rs).map(t => h('li', { text: t })))])); }
   const paint = () => {
     sum.innerHTML = '';
     sum.classList.toggle('on', !!(e.total || e.fuera));
@@ -548,8 +552,9 @@ function sheetHurt(pj, id, o) {
   e.tr.forEach((lv, i) => {
     const rb = h('input', { type: 'radio', name: 'fat-' + (id || 'x'), value: String(i), checked: i === e.fl ? true : null, disabled: can ? null : true });
     rb.addEventListener('change', () => {
-      fl.querySelectorAll('label').forEach((x, j) => x.classList.toggle('on', j === i));
       e = estadoFisico(Object.assign({}, S.pj[id] || pj, { fatiga: i }));
+      fl.querySelectorAll('label').forEach((x, j) => x.classList.toggle('on', j === e.fl));
+      { const rbs = fl.querySelectorAll('input'); if (rbs[e.fl]) rbs[e.fl].checked = true; }   // (a routine's floor: it cannot go below it)
       paint();
       saveHurt(id, { fatiga: i });
     });
