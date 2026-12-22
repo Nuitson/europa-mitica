@@ -18,6 +18,7 @@ import { filasFicha, openResistencia } from './resistencia.js';
 import { MAGIA_SECC, openMagia, openReglaMagia, tiraLanzamiento } from './magiaasist.js';
 import { sheetMaleficia } from './maleficia.js';
 import { plegable } from './sobreui.js';
+import { vmBotonVista, vmCabecera, vmOn, vmPestana, vmPlegables, vmTablas } from './vistamovil.js';
 import { crepBotones } from './crepusculos.js';
 import { sheetMilagros } from './milagros.js';
 import { openHechizoAsist } from './hechizoasist.js';
@@ -228,6 +229,7 @@ function viewPj(id, tab) {
     }));
   }
   let pubNote = null;
+  acts.unshift(vmBotonVista());   // «Vista móvil ↔ Vista clásica»: solo se ve en pantallas estrechas (vistamovil.js)
   const actsBox = h('div', { class: 'actions' }, acts);
   hi.appendChild(actsBox);
   // not published yet: only its player and the master see it (a player only receives it if it is theirs: api/lib.php, leer)
@@ -242,6 +244,12 @@ function viewPj(id, tab) {
     hi.appendChild(pubNote);
   }
   head.appendChild(hi);
+  // vista móvil: cabecera compacta (retrato, nombre, «Magus · Casa», «Elegir actividad» y «⋯» con el resto de botones); en escritorio no se ve
+  const vmRol = [pj.tipo, pj.casa].filter(Boolean).join(' · '), vmEx = [pj.activo === false ? 'Fuera de juego' : '', pj.enterrado ? 'Enterrado' : '', fa ? 'En forma de ' + fa.n.toLowerCase() : '', pj.publicado === false ? 'Sin publicar' : ''].filter(Boolean);
+  idBox.appendChild(h('div', { class: 'vm-rol', text: [vmRol].concat(vmEx).filter(Boolean).join(' · ') }));
+  const vmAct = canWrite() ? (pj.tipo === 'Criatura' ? h('button', { type: 'button', class: 'btn vm-act', onclick: () => openCriatura(id) }, 'Editar criatura')
+    : h('button', { type: 'button', class: 'btn vm-act', title: sname(ca, ce), onclick: () => openXpEditor(id, ca, ce) }, S.av[id + '--' + ca + '-' + ce] ? 'Editar actividad' : 'Elegir actividad')) : null;
+  const vmCab = vmCabecera(head, actsBox, vmRol, vmAct);
   page.appendChild(head);
   // the laboratory: for the magi (and anyone who has one assigned)
   // the objectives are in Avance (an old link to their tab lands there, on them)
@@ -272,11 +280,11 @@ function viewPj(id, tab) {
   page.appendChild(top);
   // «⋯» in the strip goes back up to the full header (where the buttons are)
   const up = h('button', { type: 'button', class: 'btn ghost cab-up', 'aria-label': 'Subir a la cabecera completa', title: 'Subir a la cabecera, con los botones' }, '⋯');
-  up.addEventListener('click', () => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+  up.addEventListener('click', () => vmOn() ? (window.scrollTo(0, 0), vmCab.abre()) : window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
   cab.appendChild(up);
   cabWatch(top, head);
   scrollHint(tabs, tabs.querySelector('[aria-current="page"]'));
-  const content = h('div', { class: 'content' });
+  const content = h('div', { class: 'content vmc' });
   const note = statusNote(); if (note) content.appendChild(note);
   const crpN = crepPendNota(id); if (crpN) content.appendChild(crpN);   // a Crepúsculo waiting for the master
   if (cur === 'ficha' && pj.tipo === 'Criatura') pjCriatura(content, pj, id, { hurt: sheetHurt });
@@ -378,8 +386,10 @@ function viewPj(id, tab) {
     else content.appendChild(h('p', { class: 'note', text: 'Sin notas.' }));
   }
   page.appendChild(content);
+  vmPlegables(content, id);   // vista móvil: secciones plegables y tablas en tarjetas
+  vmTablas(content, id);
   document.title = pj.nombre + ' — Europa Mítica';
-  requestAnimationFrame(() => { const t = tabs.querySelector('[aria-current]'); if (t) tabs.scrollLeft = Math.max(0, t.offsetLeft - 40); });
+  requestAnimationFrame(() => { if (vmPestana(tabs)) return; const t = tabs.querySelector('[aria-current]'); if (t) tabs.scrollLeft = Math.max(0, t.offsetLeft - 40); });
 }
 
 /* ---------- the sheet (Ficha tab), laid out as a folio: a margin column with who the character is —Characteristics,
@@ -945,6 +955,9 @@ function sheetArts(pj, c, id) {
   table.appendChild(tb);
   const frame = h('div', { class: 'mx-frame', id: 'mx-frame' }, table);
   sec.appendChild(frame);
+  // vista móvil: en lugar de la cuadrícula, una tarjeta por Arte (css: solo se ve en pantallas estrechas con la vista móvil)
+  const cards = h('div', { class: 'mx-cards' });
+  sec.appendChild(cards);
   const note = h('p', { class: 'sh-aside mx-note' });
   sec.appendChild(note);
   const ponMx = abierta => {
@@ -987,6 +1000,24 @@ function sheetArts(pj, c, id) {
     gBox.hidden = lab;
     const vals = ARTS_F.map(f => ARTS_T.map(t => val(t, f)));
     const all = [].concat(...vals), max = Math.max(...all), min = Math.min(...all);
+    const tip = (t, f, v) => { const expr = parts(t, f), pt = postTxt(t, f); return est.muerto ? 'Muerto' : (esp ? '(' + expr + ') ÷ ' + (ESP.fat ? 2 : 5) : expr) + (pt ? ' + ' + pt : '') + ' = ' + decs(v); };
+    // las tarjetas: cada Arte con su puntuación, Maña, Afinidad y total; abierta, sus totales (con el desglose al tocar)
+    const abiertas = new Set([...cards.querySelectorAll('details[open]')].map(d => d.dataset.art));
+    cards.replaceChildren(...[['Técnicas', ARTS_T], ['Formas', ARTS_F]].map(([tit, L]) => h('div', { class: 'mx-grupo' }, [h('h4', { class: 'mx-gt', text: tit })].concat(L.map(a => {
+      const x = head(a), esT = ARTS_T.includes(a), par = esT ? ARTS_F : ARTS_T, afin = c.fx.af.art.has(a), px = Math.round(c.arts[a] * 100) / 100;
+      const filas = par.map(o => {
+        const t = esT ? a : o, f = esT ? o : a, v = val(t, f);
+        const ds = h('div', { class: 'mx-ds', hidden: true }, [h('span', { text: tip(t, f, v) }), lab || est.muerto ? null : h('button', { type: 'button', class: 'btn ghost', onclick: () => guiaDeCasilla(t, f, v, esp, pj, c, id) }, 'Qué efectos llegan')]);
+        const b = h('button', { type: 'button', class: 'mx-rb', 'aria-expanded': 'false', title: 'Toca para ver cómo se calcula' }, [h('span', { text: "+ " + o }), h('b', { text: est.muerto ? '—' : decs(v) })]);
+        b.addEventListener('click', () => { ds.hidden = !ds.hidden; b.setAttribute('aria-expanded', String(!ds.hidden)); });
+        return h('li', { class: 'mx-r' }, [b, ds]);
+      });
+      return h('details', { class: 'mx-card', 'data-art': a, style: '--a:' + artVar(a), open: abiertas.has(a) ? true : null }, [
+        h('summary', null, [h('span', { class: 'mx-cn art-ic art-' + ABBR[a].toLowerCase(), text: a }),
+          h('span', { class: 'mx-cd', text: [afin ? 'Afinidad' : '', x.b ? 'Maña ' + sgn(x.b) : '', fmt(px) + ' px'].filter(Boolean).join(' · ') }),
+          h('b', { class: 'mx-ct', title: 'Puntuación ' + x.L + (x.b ? ' + Maña ' + x.b : ''), text: String(x.L + x.b) })]),
+        h('ul', { class: 'mx-rs', 'aria-label': (lab ? 'Totales de laboratorio' : esp ? 'Totales espontáneos' : 'Totales de lanzamiento') + ' de ' + a }, filas)]);
+    })))));
     tb.innerHTML = '';
     ARTS_F.forEach((f, i) => tb.appendChild(h('tr', null, [artTh(f, 'row', 'mx-f')].concat(vals[i].map((v, j) => {
       const k = max > min ? (v - min) / (max - min) : 0;

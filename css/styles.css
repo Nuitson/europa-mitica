@@ -3392,3 +3392,98 @@ td.hj-con-img { display: flex; align-items: center; gap: 6px; }
 
 /* a figure that says what it adds up under the pointer */
 .dt-tip, .sp-cast-res[title]:not([title=""]) { cursor: help; }
+
+/* ---------- ficha del personaje: vista móvil (saga/vistamovil.js). Todo cuelga de html.vm-nueva y de pantallas de 600 px o menos;
+   sin la clase la ficha queda como la «clásica». El botón de cambio solo se ve en pantallas estrechas. */
+.vm-sw, .vm-mas, .vm-bar, .vm-rol, .vm-cierra, .mx-cards { display: none; }
+@media (max-width: 600px) {
+  .vm-sw { display: inline-flex; }
+}
+@media (max-width: 600px) {
+  /* cabecera compacta: retrato pequeño, nombre, «Magus · Casa», «Elegir actividad» y «⋯» (menú con el resto de botones) */
+  .vm-nueva .pj-head { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 6px 12px; align-items: center; margin-top: 4px; }
+  .vm-nueva .pj-head .pj-portrait { float: none; width: 56px; height: 56px; margin: 0; border-radius: 10px; }
+  .vm-nueva .pj-head .pj-portrait.ini { font-size: 26px; }
+  .vm-nueva .pj-hi, .vm-nueva .pj-hi.con-pers { display: block; min-width: 0; }
+  .vm-nueva .pj-hi .doc-title { font-size: 25px; line-height: 1.12; margin: 0; }
+  .vm-nueva .pj-hi .pj-sub, .vm-nueva .pj-hi .pj-meta, .vm-nueva .pj-hi .pj-desc, .vm-nueva .pj-hi .s-pers { display: none; }
+  .vm-nueva .pj-hi .vm-rol { display: block; font: 400 15px/1.3 var(--f-body); color: var(--ink-3); margin-top: 2px; }
+  .vm-nueva .pj-hi .pub-note { margin-top: 8px; }
+  .vm-nueva .pj-head > .vm-bar { grid-column: 1 / -1; display: flex; gap: 8px; }
+  .vm-nueva .vm-bar .vm-act { flex: 1 1 auto; min-height: 44px; }
+  .vm-nueva .vm-bar .vm-mas { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 52px; min-height: 44px; padding: 0; font-size: 24px; line-height: 1; }
+  /* el menú «⋯»: una hoja bajo la cabecera con todos los botones (no es fixed: <main> tiene un filtro que lo impediría) */
+  .vm-nueva .pj-head { position: relative; }
+  .vm-nueva .pj-head .actions { display: none; margin: 0; }
+  .vm-nueva .pj-head.vm-open .actions { display: flex; flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: 8px; position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 40;
+    padding: 12px; background: var(--paper); border: 1px solid var(--rule-2); border-radius: 12px; box-shadow: 0 10px 30px rgba(0, 0, 0, .28); }
+  .vm-nueva .pj-head.vm-open .actions > .btn, .vm-nueva .pj-head.vm-open .actions > a.btn { display: flex; align-items: center; justify-content: center; min-height: 48px; text-align: center; }
+  .vm-nueva .pj-head.vm-open .actions > .vm-sw { order: 98; }
+  .vm-nueva .pj-head.vm-open .actions > .vm-cierra { display: flex; order: 99; align-items: center; justify-content: center; min-height: 48px; border: 0; background: none; color: var(--ink-3); font: 500 14px var(--f-ui); }
+  .vm-nueva .pj-head.vm-open .actions .confirm, .vm-nueva .pj-head.vm-open .actions button { min-height: 48px; }
+
+  /* pestañas: degradado en el borde con más pestañas y toques cómodos */
+  .vm-nueva .pj-top .tabs { scroll-snap-type: x proximity; scroll-padding-inline: 40px; }
+  .vm-nueva .pj-top .tab { min-height: 44px; display: inline-flex; align-items: center; scroll-snap-align: center; }
+
+  /* orden de la ficha: lo del juego primero; los efectos en juego, al final */
+  .vm-nueva .vmc .s-car { order: 1; } .vm-nueva .vmc .s-est { order: 2; } .vm-nueva .vmc .s-her { order: 3; } .vm-nueva .vmc .s-pers { order: 4; }
+  .vm-nueva .vmc .sheet-main > .forma { order: 5; } .vm-nueva .vmc .s-artes { order: 6; } .vm-nueva .vmc .s-hab { order: 7; } .vm-nueva .vmc .s-vd { order: 8; }
+  .vm-nueva .vmc .sheet-in .sh-sec.s-efectos, .vm-nueva .vmc .sheet-in .s-cic { order: 9; }
+  .vm-nueva .vmc .sheet-in .sh-sec:not([class*="s-car"]):not(.s-est):not(.s-her):not(.s-pers):not(.forma):not(.s-artes):not(.s-hab):not(.s-vd):not(.s-efectos):not(.s-cic) { order: 8; }
+  .vm-nueva .vmc .sheet-in { gap: 22px; }
+
+  /* secciones plegables: el título con ⌃ (abierta) o ⌄ (plegada) */
+  .vm-nueva .vmc .sh-h.vm-plg { display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; min-height: 44px; -webkit-tap-highlight-color: transparent; }
+  .vm-nueva .vmc .sh-h.vm-plg::after { content: '⌃'; flex: none; width: 36px; text-align: center; font: 400 22px/1 var(--f-ui); color: var(--ink-3); }
+  .vm-nueva .vmc .vm-plegada > .sh-h.vm-plg::after, .vm-nueva .vmc .vm-plegada > .sh-arts-h > .sh-h.vm-plg::after { content: '⌄'; }
+  .vm-nueva .vmc .sh-arts-h > .sh-h.vm-plg { flex: 1 1 100%; }
+  .vm-nueva .vmc .sh-sec.vm-plegada > :not(.sh-h):not(.sh-arts-h), .vm-nueva .vmc .sh-vdcol.vm-plegada > :not(.sh-h), .vm-nueva .vmc .sh-sec.vm-plegada .sh-arts-tools { display: none; }
+  .vm-nueva .vmc .sh-plg, .vm-nueva .vmc .mx-ver { display: none; }
+
+  /* Artes: una tarjeta por Arte, en lugar de la cuadrícula Técnica × Forma */
+  .vm-nueva .vmc .mx-frame { display: none; }
+  .vm-nueva .vmc .mx-cards { display: flex; flex-direction: column; gap: 14px; }
+  .vm-nueva .vmc .mx-grupo { display: flex; flex-direction: column; gap: 8px; }
+  .vm-nueva .vmc .mx-gt { margin: 4px 0 0; font: 500 12px/1.3 var(--f-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+  .vm-nueva .vmc .mx-card { border: 1px solid var(--rule-2); border-left: 4px solid var(--a, var(--rule-2)); border-radius: 10px; background: var(--card); }
+  .vm-nueva .vmc .mx-card > summary { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 12px; padding: 8px 12px; min-height: 56px; cursor: pointer; }
+  .vm-nueva .vmc .mx-card > summary::-webkit-details-marker { display: none; }
+  .vm-nueva .vmc .mx-cn { font: 400 20px/1.15 var(--f-head); color: var(--a, var(--ink)); }
+  .vm-nueva .vmc .mx-cd { grid-column: 1; font: 400 13.5px/1.3 var(--f-body); color: var(--ink-3); }
+  .vm-nueva .vmc .mx-ct { grid-column: 2; grid-row: 1 / span 2; font: 500 28px/1 var(--f-body); font-variant-numeric: tabular-nums lining-nums; color: var(--ink); }
+  .vm-nueva .vmc .mx-card[open] > summary { border-bottom: 1px solid var(--rule); }
+  .vm-nueva .vmc .mx-rs { list-style: none; margin: 0; padding: 0 12px 4px; }
+  .vm-nueva .vmc .mx-r { border-bottom: 1px solid var(--rule); }
+  .vm-nueva .vmc .mx-r:last-child { border-bottom: 0; }
+  .vm-nueva .vmc .mx-rb { all: unset; box-sizing: border-box; width: 100%; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; font: 400 17px/1.2 var(--f-body); color: var(--ink-2); }
+  .vm-nueva .vmc .mx-rb b { font: 500 20px/1 var(--f-body); font-variant-numeric: tabular-nums lining-nums; color: var(--ink); }
+  .vm-nueva .vmc .mx-rb:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .vm-nueva .vmc .mx-ds { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 2px 0 10px; font: italic 400 14px/1.4 var(--f-body); color: var(--ink-3); }
+  .vm-nueva .vmc .mx-ds[hidden] { display: none; }
+
+  /* tablas anchas: una tarjeta por fila (título a la izquierda, dato principal a la derecha, el resto debajo) */
+  .vm-nueva .vmc .tw:has(table.vm-t) { border: 0; background: none; overflow: visible; }
+  .vm-nueva .vmc table.vm-t, .vm-nueva .vmc table.vm-t tbody { display: block; width: 100%; }
+  .vm-nueva .vmc table.vm-t thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .vm-nueva .vmc table.vm-t tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: start; background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; }
+  .vm-nueva .vmc table.vm-t th, .vm-nueva .vmc table.vm-t td { display: block; grid-column: 1 / -1; min-width: 0; border: 0; padding: 2px 0; text-align: left; white-space: normal; background: none; }
+  .vm-nueva .vmc table.vm-t .vm-ti { grid-column: 1; grid-row: 1; font-weight: 600; font-size: 17px; }
+  .vm-nueva .vmc table.vm-t .vm-pr { grid-column: 2; grid-row: 1; text-align: right; font-weight: 600; white-space: nowrap; max-width: 58vw; }
+  .vm-nueva .vmc table.vm-t input, .vm-nueva .vmc table.vm-t select { max-width: 100%; box-sizing: border-box; }
+  .vm-nueva .vmc table.vm-t .vm-pr[data-l]::before { content: none; }
+  .vm-nueva .vmc table.vm-t td[data-l]:not(.vm-pr):not(:empty)::before { content: attr(data-l); display: block; font: 500 10.5px/1.2 var(--f-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin-top: 4px; }
+  .vm-nueva .vmc table.vm-t td:empty { display: none; }
+  .vm-nueva .vmc table.vm-t .vm-ad { grid-column: 1 / -1; grid-row: auto; }
+  .vm-nueva .vmc table.vm-t .vm-ac { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 8px; }
+  .vm-nueva .vmc table.vm-t tr.total, .vm-nueva .vmc table.vm-t tr:last-child > * { border-bottom: 0; }
+
+  /* controles táctiles: 44 px de alto como mínimo */
+  .vm-nueva .vmc button, .vm-nueva .vmc .btn, .vm-nueva .vmc a.btn, .vm-nueva .vmc .lnk, .vm-nueva .vmc .info-btn, .vm-nueva .vmc select, .vm-nueva .vmc input:not([type=checkbox]):not([type=radio]) { min-height: 44px; }
+  .vm-nueva .vmc .info-btn, .vm-nueva .vmc .lnk { display: inline-flex; align-items: center; }
+  .vm-nueva .vmc .sh-ledger li { min-height: 44px; align-items: center; }
+  .vm-nueva .vmc label.chk, .vm-nueva .vmc .sh-aura { min-height: 44px; align-items: center; }
+  .vm-nueva .vmc input[type=checkbox], .vm-nueva .vmc input[type=radio] { width: 24px; height: 24px; }
+  .vm-nueva .vmc label:has(> input[type=radio]), .vm-nueva .vmc label:has(> input[type=checkbox]) { min-height: 44px; min-width: 44px; }
+  .vm-nueva .vmc .sh-ledger li > span button.btn, .vm-nueva .vmc .sh-ledger li .btn { min-width: 44px; }
+}

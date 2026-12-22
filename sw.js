@@ -7,7 +7,7 @@
    version fetches all its files again (cache: 'reload'). When a new version replaces an older one, the open tabs
    reload once, so they stop running the old files.
    Keep FILES in step with the repository: a new module, image or data file goes here too. */
-const CACHE = 'europa-mitica-v500';
+const CACHE = 'europa-mitica-v501';
 const FILES = [
   './',
   'index.html',
@@ -86,6 +86,7 @@ const FILES = [
   'js/app/saga/maleficia.js',
   'js/app/saga/milagros.js',
   'js/app/saga/sobreui.js',
+  'js/app/saga/vistamovil.js',
   'js/app/saga/combate.js',
   'js/app/saga/resistencia.js',
   'js/app/saga/criaturas.js',

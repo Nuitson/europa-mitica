@@ -1,6 +1,7 @@
 /* Piezas comunes de las tiradas sobrenaturales de la ficha (maleficia.js, milagros.js): una casilla numérica, un desplegable y el bloque «Más opciones»,
    para que la ficha enseñe solo lo necesario (qué lanzas y el botón) y lo demás quede plegado. */
 import { h, load, store } from '../base.js';
+import { vmOn } from './vistamovil.js';
 
 const caja = (label, el) => h('label', { class: 'sob-f' }, [h('span', { text: label }), el]);
 
@@ -33,7 +34,7 @@ export const fila = hijos => h('div', { class: 'sob-fila' }, hijos);
    se dejó, en este aparato, por personaje y sección (clave = 'maleficia', 'artes'…); por defecto desplegada. */
 export function plegable(sec, id, clave) {
   const tit = sec.querySelector('.sh-h');
-  if (!tit) return sec;
+  if (!tit || vmOn()) return sec;   // (la vista móvil pliega por el título: vistamovil.js)
   const k = 'ficha:plegada:' + (id || '-') + ':' + clave, nombre = tit.textContent;
   const b = h('button', { type: 'button', class: 'sh-plg', html: '<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2 8.2 6 4l4 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' });
   const pon = plegada => {
