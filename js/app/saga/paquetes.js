@@ -63,7 +63,7 @@ const siguiente = (pjId, key) => dadas(pjId, key).reduce((n, e) => Math.max(n, n
 // who receives it: a living, active grog that follows one
 const sigue = p => !!(p && p.paqSeg && p.tipo === 'Grog' && p.activo !== false && !p.enterrado && !estadoFisico(p).muerto);
 // an entry that only holds what the page notes by itself (Informidad, the letters) is not an activity
-const sinActividad = e => !e || ((!e.tipo || e.tipo === 'Informidad') && !e.lab && (e.reparto || []).every(r => r.auto || r.corr));
+const sinActividad = e => !e || ((!e.tipo || e.tipo === 'Informidad') && !e.lab && (e.reparto || []).every(r => r.auto || r.corr || r.ahora));
 
 /* what entering the next season gives for the season that ends (a, e): [{ pj, txt, run }] (estacion.js and seasons.js) */
 async function propuestasPaq(a, e) {
@@ -282,4 +282,4 @@ async function sumaEdad(pjId, anios, msg) {
   else toast('El paquete se ha guardado, pero la edad no: cambia su año de nacimiento en la ficha.');
 }
 
-export { openPaquete, parte, pintaSeguido, propuestasPaq, repartoSeg, sigue };
+export { openPaquete, parte, pintaSeguido, propuestasPaq, repartoSeg, sigue, sinActividad };

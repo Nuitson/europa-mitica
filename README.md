@@ -400,6 +400,11 @@ Cambiar la estación actual y el aura de la alianza es cosa del máster: los jug
 
 Cada persona tiene su **cuenta** (usuario, contraseña, correo, nombre que se ve e imagen). Las contraseñas se guardan con bcrypt; entrar mal muchas veces bloquea unos minutos; las sesiones duran 120 días y se pueden cerrar en todos los dispositivos desde «Mi perfil». Quien olvida la contraseña la cambia con un enlace que llega por correo (vale una hora y una sola vez). El correo sale con `mail()` del servidor o, si en el hosting no llega (en Plesk suele pasar), por SMTP con un buzón real del dominio: en `api/config.php`, `'correo' => ['modo' => 'smtp', 'host' => …, 'puerto' => 587, 'seguridad' => 'tls', 'usuario' => …, 'clave' => …, 'desde' => …]` (hay un ejemplo en `api/config.ejemplo.php`). Si un envío falla, el motivo queda en el registro de errores de PHP.
 
+- **Quién cambia qué (jugadores y máster):** un jugador solo cambia **sus** personajes (los que creó o los que el máster le asignó en «Asignar», y los grogs de reserva) y las estaciones de esos personajes; solo los másteres cambian todo lo demás. Lo comprueba el servidor (`permisoJugador` en `api/lib.php`): un jugador no escribe en la ficha ni en las estaciones de otro (salvo las filas de clase «apr» que calcula un maestro para su alumno), no cambia la estación ni el aura de la saga (`saga/estado`) y no reabre su ficha ni la despublica. La web lo sabe por `api: mios` (`S.mios`, `esMio` en `saga/rules.js`) y esconde los botones de lo ajeno; en «Diseñar un hechizo» → «Añadir a los proyectos del mago» y en las estaciones solo salen sus personajes.
+- **Ficha base cerrada:** cuando un personaje está terminado (publicado), su ficha base se cierra para su jugador: no sale «Editar ficha» ni «Añadir o cambiar hechizos», y `#pj--…--editar` explica que los cambios llegan desde las estaciones. El máster siempre puede editarla y la reabre o la vuelve a cerrar con «Reabrir la ficha» / «Cerrar la ficha» en la ficha del personaje (`pj.cerrada: false` = abierta; `fichaCerrada` en `saga/rules.js`). Un personaje sin publicar (en creación), un PNJ y una criatura no se cierran.
+- **«Añadir a mis estaciones»:** en la tarjeta de una summa, un tractatus o una realia de la biblioteca el jugador elige personaje (solo los suyos) y estación (desde la actual; la primera libre de entrada) y se abre el editor de esa estación con el libro puesto y sus PX propuestos (`planificaLibro` en `saga/tarjetalibro.js`).
+- **Fondos de la ventana de actividad:** según el tipo de trabajo, la ventana de una estación lleva de fondo el laboratorio (`img/actividades/laboratorio.jpg`), el scriptorium para «Trabajo con libros» (`scriptorium.jpg`) o la biblioteca para «Estudiar de textos» (`estudio-textos.jpg`); clases `.fondo-lab`, `.fondo-lib` y `.fondo-est` en `styles.css`, puestas por `saga/seasons.js`.
+
 - **Registrarse es libre**, pero una cuenta nueva no ve ninguna saga. Para entrar en una hay dos caminos:
   - **El enlace de invitación** (o su código). Cada saga tiene un código de 8 caracteres (`ABCD-EFGH`, sin 0, O, 1, I ni L). El máster lo ve en su pantalla («Opciones» → «Miembros y copias» → «Quién está en la saga»), con su enlace (`…/#unirse=ABCD-EFGH`); puede copiar los dos y cambiar el código, y entonces el anterior deja de valer. Quien abre el enlace entra con su cuenta, o se crea una, y queda dentro de la saga como jugador. Con el código, se une desde «Mi zona» → «Unirme a una saga con un código». Probar códigos a ciegas está frenado, por cuenta y por dirección.
   - **El máster la añade con su usuario**, en el mismo sitio, como jugador o como máster.
@@ -443,7 +448,7 @@ Si al importar una copia grande falla, sube `post_max_size` en el Selector PHP.
 - Acción de despliegue adicional, que quita lo que no es de la web (la base de datos local con sus cuentas, las herramientas y los scripts de local):
 
   ```
-  for d in . httpdocs; do if [ -f "$d/index.html" ] && [ -d "$d/api" ] && [ -f "$d/sw.js" ]; then (cd "$d" && rm -rf datos herramientas servir.bat servir.ps1 README.md .gitignore .gitattributes); fi; done
+  for d in . httpdocs; do if [ -f "$d/index.html" ] && [ -d "$d/api" ] && [ -f "$d/sw.js" ]; then (cd "$d" && rm -rf datos herramientas servir.bat servir.ps1 router-local.php README.md .gitignore .gitattributes); fi; done
   ```
 
 - En GitHub, Settings → Webhooks, la dirección de webhook que da Plesk en la página del repositorio: así cada `push` a `main` avisa a Plesk y se publica al momento.
@@ -457,6 +462,8 @@ Si al importar una copia grande falla, sube `post_max_size` en el Selector PHP.
 ## Probarla en local
 
 La página no funciona abriendo `index.html` con doble clic (`file://`): necesita el servidor PHP. En local se usa SQLite, así que **no hace falta instalar MySQL** (en el hosting se usa MySQL; el código es el mismo). Sobre los datos: ver «La base de datos compartida en git».
+
+`servir.ps1` arranca el servidor con `router-local.php`, que cierra las mismas puertas que el `.htaccess` de la web (la base de datos `datos/`, `CLAUDE.md`, `api/lib.php`, `api/config.php`, `.git`): en local tampoco se sirven.
 
 **1. Instalar PHP 8.1 o superior** (Windows, en PowerShell):
 

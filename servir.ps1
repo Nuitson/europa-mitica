@@ -39,4 +39,4 @@ return [
 }
 
 Write-Host "Europa Mítica en http://localhost:$Puerto  (Ctrl+C para parar)"
-& $php @phpArgs -S "localhost:$Puerto" -t $PSScriptRoot
+& $php @phpArgs -S "localhost:$Puerto" -t $PSScriptRoot (Join-Path $PSScriptRoot "router-local.php")

@@ -5,8 +5,9 @@
    - abreLibro(l) / abreTexto(t): la tarjeta grande con todos sus datos y, para quien puede escribir, el botón de editarlo.
    - cuadricula(items, dibuja, o): la lista de tarjetas con su buscador. */
 import { ABBR, artOf, artVar, ARTS_T, h } from '../base.js';
-import { canWrite, guessCat, numv } from './rules.js';
-import { openModal } from './core.js';
+import { canWrite, curSeason, esMio, guessCat, numv, sname, snext } from './rules.js';
+import { openModal, pjsSorted, sel } from './core.js';
+import { S } from './state.js';
 import { dibujoLibro, urlImagen } from './imagenlibro.js';
 import { libroLabel, libroPts, libroProblemas, openLibroEditor } from './libros.js';
 import { openTextEditor, tefo } from './library.js';
@@ -94,6 +95,26 @@ function filas(pares) {
   const L = pares.filter(([, v]) => v != null && String(v).trim() !== '');
   return h('dl', { class: 'bk-dl' }, L.flatMap(([k, v]) => [h('dt', { text: k }), h('dd', { text: String(v) })]));
 }
+/* «Añadir a mis estaciones»: elige quién lo estudia y en qué estación (desde la actual en adelante; de entrada, la primera libre de ese
+   personaje) y abre el editor de esa estación con el libro ya puesto: lo guarda quien lo planifica */
+function planificaLibro(l, cierra) {
+  const quienes = pjsSorted(false).filter(p => !p.pnj && esMio(p._id));
+  if (!quienes.length) { openModal('Añadir a mis estaciones', [h('p', { class: 'note', text: 'No tienes ningún personaje al que añadírselo.' })], []); return; }
+  const est = [];
+  let [a, e] = curSeason();
+  for (let i = 0; i < 16; i++) { est.push([a, e]); [a, e] = snext(a, e); }
+  let pid = quienes[0]._id, k = 0;
+  const libre = () => { const i = est.findIndex(([x, y]) => !S.av[pid + '--' + x + '-' + y]); return i < 0 ? 0 : i; };
+  const selE = h('select', { 'aria-label': 'Estación' });
+  const pinta = () => selE.replaceChildren(...est.map(([x, y], i) => h('option', { value: String(i), selected: i === k ? true : null }, sname(x, y) + (S.av[pid + '--' + x + '-' + y] ? ' (ya tiene actividad)' : ''))));
+  k = libre(); pinta();
+  selE.addEventListener('change', () => { k = Number(selE.value); });
+  const selP = sel(quienes.map(p => [p._id, p.nombre]), pid, v => { pid = v; k = libre(); pinta(); }, { 'aria-label': 'Personaje' });
+  const ok = h('button', { type: 'button', class: 'btn' }, 'Abrir la estación');
+  const close = openModal('Añadir a mis estaciones', [h('p', { class: 'fh', text: 'Estudiar «' + (txt(l.n) || 'este libro') + '»: elige quién y en qué estación; se abre el editor con el libro puesto y lo guardas tú.' }),
+    h('div', { class: 'fld-row' }, [h('label', null, ['Personaje ', selP]), h('label', null, ['Estación ', selE])])], [ok, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
+  ok.addEventListener('click', () => { const [x, y] = est[k]; close(); if (cierra) cierra(); import('./seasons.js').then(m => m.openXpEditor(pid, x, y, { tipo: l.tipo === 'Summa' ? 'Estudio: summa' : 'Estudio: tractatus', actividad: 'Estudiar «' + (txt(l.n) || l.tipo) + '»', libro: l._id })); });
+}
 function abreLibro(l) {
   const pts = libroPts(l), prob = libroProblemas(l);
   const cuerpo = [libroTarjeta(l, { grande: true }),
@@ -102,7 +123,8 @@ function abreLibro(l) {
     l.nota ? h('p', { class: 'bk-nota', text: l.nota }) : null,
     prob.length ? h('div', { class: 'note warn' }, prob.map(p => h('p', { text: p }))) : null].filter(Boolean);
   const edit = canWrite() && l._id ? h('button', { type: 'button', class: 'btn', onclick: () => { close(); openLibroEditor(l._id); } }, 'Editar') : null;
-  const close = openModal(txt(l.n) || 'Libro', cuerpo, [edit, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')].filter(Boolean));
+  const plan = canWrite() && l._id && /^(Summa|Tractatus|Realia)$/.test(l.tipo || 'Summa') ? h('button', { type: 'button', class: 'btn ghost', onclick: () => planificaLibro(l, () => close()) }, 'Añadir a mis estaciones') : null;
+  const close = openModal(txt(l.n) || 'Libro', cuerpo, [edit, plan, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')].filter(Boolean));
 }
 function abreTexto(t) {
   const enc = t.clase === 'enc';

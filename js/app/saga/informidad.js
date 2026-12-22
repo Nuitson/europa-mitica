@@ -92,7 +92,7 @@ async function anotaInformidad(id, px, nota) {
 async function anotaAvance(id, rasgo, px, nota, tipo) {
   const cs = curSeason(), a = cs[0], e = cs[1], docId = id + '--' + a + '-' + e, ex = S.av[docId], row = { r: rasgo, px: px, ahora: true };   // (ahora: written during play, it counts at once)
   const doc = ex ? stamp(Object.assign({}, ex, { reparto: (ex.reparto || []).concat([row]) }), false)
-    : stamp({ pj: id, anio: a, est: e, tipo: tipo || 'Otro', actividad: nota || rasgo, reparto: [row], nota: nota || '' }, true);
+    : stamp({ pj: id, anio: a, est: e, tipo: tipo || 'Informidad', actividad: nota || rasgo, reparto: [row], nota: nota || '' }, true);
   const ok = await dbWrite(() => S.db.doc('avance/' + docId).set(doc), px + (px === 1 ? ' punto' : ' puntos') + ' de ' + rasgo + ' anotados');
   if (ok) localPut('av', docId, doc);
   return ok;

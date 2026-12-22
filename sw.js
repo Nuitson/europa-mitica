@@ -1,13 +1,13 @@
-/* Europa MÃ­tica: keeps the page in this browser so the game aids open without a connection.
+/* Europa Mítica: keeps the page in this browser so the game aids open without a connection.
    Network first: online, every file comes fresh from the server (and refreshes the copy); offline, or when the network
    takes too long, the copy answers. The saga's server (api/api.php) is never cached: its data stay live, and writes
    (POST) never reach this worker.
-   The hosting tells browsers to keep .js and .css for a month (Cache-Control: max-age=2592000), so Â«fresh from the
-   serverÂ» has to say so: every request asks the server (cache: 'no-cache', a short 304 when nothing changed), and a new
+   The hosting tells browsers to keep .js and .css for a month (Cache-Control: max-age=2592000), so «fresh from the
+   server» has to say so: every request asks the server (cache: 'no-cache', a short 304 when nothing changed), and a new
    version fetches all its files again (cache: 'reload'). When a new version replaces an older one, the open tabs
    reload once, so they stop running the old files.
    Keep FILES in step with the repository: a new module, image or data file goes here too. */
-const CACHE = 'europa-mitica-v504';
+const CACHE = 'europa-mitica-v505';
 const FILES = [
   './',
   'index.html',
@@ -312,6 +312,9 @@ const FILES = [
   'data/homebrew/index.json', // each group's file is kept the first time it is opened
   // data/astro.json (600 KB, only the master's screen uses it) is kept the first time it is opened
   'img/defecto/alianza.svg',
+  'img/actividades/laboratorio.jpg',
+  'img/actividades/scriptorium.jpg',
+  'img/actividades/estudio-textos.jpg',
   'img/tribunales/hibernia.svg',
   'img/tribunales/loch-leglean.svg',
   'img/tribunales/stonehenge.svg',

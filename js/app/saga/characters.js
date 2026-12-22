@@ -8,7 +8,7 @@ import { botonGaleria } from './galeria.js';
 import { autoGuardado, restaura } from './autoguardado.js';
 import { retratoDe } from './imagenes.js';
 import { allSeen, confirmButton, dbWrite, falta, field, inp, localPut, monogram, openModal, portraitSrc, pjsSorted, sagaCrumbs, sel, stamp, statusNote, sumRep, toast } from './core.js';
-import { labTotal, skey, pasadaSt, edadTxt, abCost, abLvl, academic, artLvl, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, curSeason, entriesOf, estadoFisico, formaActiva, formaBlock, formaButtons, formasOf, HER, isRitual, magnitude, labBonos, labDe, malusOf, manaArt, manaHab, numv, pjCar, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, realmMod, refocusCer, sagaAura, saveHurt, sgn, sname, focoOn, focoToggle, spellParts, spellTotal, vdCards, esReserva, TXT_RESERVA, domLvl, domXp } from './rules.js';
+import { esMio, fichaCerrada, labTotal, skey, esperaSt, pasadaSt, edadTxt, abCost, abLvl, academic, artLvl, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, curSeason, entriesOf, estadoFisico, formaActiva, formaBlock, formaButtons, formasOf, HER, isRitual, magnitude, labBonos, labDe, malusOf, manaArt, manaHab, numv, pjCar, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, realmMod, refocusCer, sagaAura, saveHurt, sgn, sname, focoOn, focoToggle, spellParts, spellTotal, vdCards, esReserva, TXT_RESERVA, domLvl, domXp } from './rules.js';
 import { vidaDePj } from './alianzahojas.js';
 import { envDe, openRitual } from './envejecimiento.js';
 import { openPaquete, pintaSeguido } from './paquetes.js';
@@ -96,6 +96,8 @@ function viewCharacters() {
   page.appendChild(content);
   document.title = 'Personajes — Europa Mítica';
 }
+/* does this account change this character? (a player: their own and the reserve grogs; the master: all) */
+const puedo = id => canWrite() && esMio(id);
 /* el cementerio: los personajes (y PNJ y criaturas) a los que se enterró desde su ficha cuando murieron (pj.enterrado = { anio, est }); por fecha */
 const enterrados = () => pjsSorted(true).concat(criaturasSorted()).filter(p => p.enterrado)
   .sort((a, b) => skey(numv(a.enterrado.anio), numv(a.enterrado.est)) - skey(numv(b.enterrado.anio), numv(b.enterrado.est)) || String(a.nombre).localeCompare(String(b.nombre), 'es'));
@@ -194,11 +196,25 @@ function viewPj(id, tab) {
   const acts = [botonGaleria()].concat(pj.tipo === 'Criatura' ? [] : [botonSobre(id)]);
   // a game in course (saga/partidas.js → saga/estado.enCurso): what the master shows on the screen, in its own window
   if (S.estado && S.estado.enCurso && S.estado.enCurso.par) acts.push(h('a', { class: 'btn', href: '#presentacion', target: '_blank', rel: 'opener', title: 'La pantalla de la partida «' + (S.estado.enCurso.n || '') + '»: lo que el máster muestra', text: 'Ver la presentación' }));
-  if (canWrite()) {
+  // (a player only changes their own characters; the base sheet is closed once the character is finished, and what changes comes
+  // from the seasons: only the master reopens it: «Reabrir la ficha»)
+  if (puedo(id)) {
     const has = S.av[id + '--' + ca + '-' + ce];
     if (pj.tipo === 'Criatura') acts.push(h('button', { type: 'button', class: 'btn', onclick: () => openCriatura(id) }, 'Editar criatura'));
-    else acts.push(h('button', { type: 'button', class: 'btn', onclick: () => openXpEditor(id, ca, ce) }, (has ? 'Editar la actividad de ' : 'Elegir actividad de ') + sname(ca, ce)),
-      h('a', { class: 'btn ghost', href: '#pj--' + id + '--editar', text: 'Editar ficha' }), ...formaButtons(id, pj));
+    else {
+      acts.push(h('button', { type: 'button', class: 'btn', onclick: () => openXpEditor(id, ca, ce) }, (has ? 'Editar la actividad de ' : 'Elegir actividad de ') + sname(ca, ce)));
+      if (S.owner === true || !fichaCerrada(pj)) acts.push(h('a', { class: 'btn ghost', href: '#pj--' + id + '--editar', text: 'Editar ficha' }));
+      acts.push(...formaButtons(id, pj));
+    }
+  }
+  if (S.owner === true && canWrite() && !pj.pnj && pj.tipo !== 'Criatura' && pj.publicado !== false) {
+    const cerrada = fichaCerrada(pj);
+    acts.push(h('button', { type: 'button', class: 'btn ghost', title: cerrada ? 'La ficha base está cerrada: el jugador solo la cambia desde Estaciones. Reábrela para que pueda editarla.' : 'La ficha base está abierta: el jugador puede editarla. Ciérrala para que los cambios lleguen solo desde Estaciones.', onclick: async ev => {
+      ev.currentTarget.disabled = true;
+      const datos = stamp({ cerrada: !cerrada }, false);
+      if (await dbWrite(() => S.db.doc('personajes/' + id).update(datos), cerrada ? 'Ficha reabierta: ' + pj.nombre + ' se puede editar' : 'Ficha cerrada: ' + pj.nombre + ' solo cambia desde Estaciones')) localPut('pj', id, Object.assign({}, S.pj[id] || pj, datos));
+      else ev.currentTarget.disabled = false;
+    } }, cerrada ? 'Reabrir la ficha' : 'Cerrar la ficha'));
   }
   // on paper: the Ars Magica character sheet, filled in and still editable, in a new tab ready to print (saga/hojapdf.js).
   // The tab on screen still prints with the browser's own Print (the print style drops the index, the buttons and the dark theme)
@@ -206,7 +222,7 @@ function viewPj(id, tab) {
   // a file with the sheet, its seasons and the portrait, to keep or to import into this saga or another one
   acts.push(h('button', { type: 'button', class: 'btn ghost', onclick: () => exportPj(id) }, 'Exportar'));
   // dead: «Enterrar» moves the character to the cemetery (Personajes) and out of the game; the master can take it out again
-  if (canWrite() && !pj.enterrado && estadoFisico(pj).muerto) {
+  if (puedo(id) && !pj.enterrado && estadoFisico(pj).muerto) {
     acts.push(confirmButton('Enterrar', 'Pulsa otra vez: pasa al cementerio de Personajes', async () => {
       const datos = stamp({ enterrado: { anio: ca, est: ce }, activo: false }, false);
       if (await dbWrite(() => S.db.doc('personajes/' + id).update(datos), pj.nombre + ' descansa en el cementerio')) localPut('pj', id, Object.assign({}, S.pj[id] || pj, datos));
@@ -247,7 +263,7 @@ function viewPj(id, tab) {
   // vista móvil: cabecera compacta (retrato, nombre, «Magus · Casa», «Elegir actividad» y «⋯» con el resto de botones); en escritorio no se ve
   const vmRol = [pj.tipo, pj.casa].filter(Boolean).join(' · '), vmEx = [pj.activo === false ? 'Fuera de juego' : '', pj.enterrado ? 'Enterrado' : '', fa ? 'En forma de ' + fa.n.toLowerCase() : '', pj.publicado === false ? 'Sin publicar' : ''].filter(Boolean);
   idBox.appendChild(h('div', { class: 'vm-rol', text: [vmRol].concat(vmEx).filter(Boolean).join(' · ') }));
-  const vmAct = canWrite() ? (pj.tipo === 'Criatura' ? h('button', { type: 'button', class: 'btn vm-act', onclick: () => openCriatura(id) }, 'Editar criatura')
+  const vmAct = puedo(id) ? (pj.tipo === 'Criatura' ? h('button', { type: 'button', class: 'btn vm-act', onclick: () => openCriatura(id) }, 'Editar criatura')
     : h('button', { type: 'button', class: 'btn vm-act', title: sname(ca, ce), onclick: () => openXpEditor(id, ca, ce) }, S.av[id + '--' + ca + '-' + ce] ? 'Editar actividad' : 'Elegir actividad')) : null;
   const vmCab = vmCabecera(head, actsBox, vmRol, vmAct);
   page.appendChild(head);
@@ -341,9 +357,9 @@ function viewPj(id, tab) {
       main.appendChild(h('p', { class: 'note', text: 'Ceremonial y rituales: 15 minutos por magnitud. En ArM5 el lanzamiento ceremonial es para hechizos espontáneos; con un formulaico hace falta la maestría Lanzamiento ceremonial (Houses of Hermes: Societates p. 60). La casilla se recuerda en este navegador.' }));
     } else main.appendChild(h('p', { class: 'note', text: 'Sin hechizos todavía.' }));
     main.appendChild(h('div', { class: 'actions' }, [
-      canWrite() ? h('button', { type: 'button', class: 'btn', onclick: () => abreGenerador(id, pj, c) }, 'Diseñar un hechizo') : null,
+      puedo(id) ? h('button', { type: 'button', class: 'btn', onclick: () => abreGenerador(id, pj, c) }, 'Diseñar un hechizo') : null,
       h('a', { class: 'btn ghost', href: '#guias-hechizos', text: 'Guías de hechizos' }),
-      canWrite() ? h('a', { class: 'btn ghost', href: '#pj--' + id + '--editar', text: 'Añadir o cambiar hechizos' }) : null]));
+      puedo(id) && (S.owner === true || !fichaCerrada(pj)) ? h('a', { class: 'btn ghost', href: '#pj--' + id + '--editar', text: 'Añadir o cambiar hechizos' }) : null]));
     // wide screens: the side columns of the Ficha tab (wounds, fatigue, state and resistance on the left; the magical effects not added to the figures on the right); narrow, all in one column
     const rail = h('div', { class: 'sheet-rail' }), rail2 = h('div', { class: 'sheet-rail sheet-rail-r' });
     const efs = panelEfectos(pj, id, c, { modo: 'magia' });
@@ -465,7 +481,7 @@ function sheetReglas(pj, c, id) {
 /* o.soak (the Equipo tab): a box for the damage received, whose excess over the Soak becomes the wound */
 function sheetHurt(pj, id, o) {
   const fa = formaActiva(pj), tam = fa ? numv(fa.tam) : tamEf(pj), r = Math.max(1, 5 + tam);
-  const can = canWrite() && !!id;
+  const can = puedo(id) && !!id;
   let e = estadoFisico(pj);
   const sec = h('section', { class: 'sh-sec s-her', 'aria-labelledby': 'sh-her' }, [shHead('sh-her', 'Heridas y fatiga')]);
   const sum = h('div', { class: 'her-sum', 'aria-live': 'polite' });
@@ -640,7 +656,7 @@ function maestriaPanel(id, pj, c, hz, ms, redraw) {
       const quedan = lv - esp.length;
       const setK = (k, veces) => { const nueva = esp.filter(y => y !== k).concat(Array.from({ length: veces }, () => k)); guarda(i, nueva, 'Habilidades de ' + s.n + ' guardadas'); };
       const checks = ESPECIALES.map(e => {
-        const mk = (n, rot) => { const ok = cuenta(e.k) >= n, bloq = !canWrite() || (!ok && quedan <= 0) || (n === 2 && cuenta(e.k) < 1);
+        const mk = (n, rot) => { const ok = cuenta(e.k) >= n, bloq = !puedo(id) || (!ok && quedan <= 0) || (n === 2 && cuenta(e.k) < 1);
           const c1 = h('input', { type: 'checkbox', checked: ok ? true : null, disabled: bloq ? true : null, 'aria-label': rot + ' de ' + s.n }); c1.addEventListener('change', () => setK(e.k, c1.checked ? n : n - 1)); return h('label', { class: 'chk', title: e.t }, [c1, h('span', { text: rot })]); };
         return e.dos ? h('span', null, [mk(1, e.n), mk(2, e.n + ' (2.ª vez)')]) : mk(1, e.n);
       });
@@ -696,7 +712,7 @@ function visReserva(id, pj) {
   const r = visOf(pj), arts = Object.keys(r);
   return h('div', { class: 'sh-vis' }, [h('span', { class: 'sh-vis-l', text: 'Reserva de vis' }),
     h('span', { text: arts.length ? arts.map(a => a + ' ' + r[a]).join(' · ') : 'sin peones' }),
-    canWrite() ? h('button', { type: 'button', class: 'lnk', onclick: () => openVisPj(id) }, 'Editar') : null]);
+    puedo(id) ? h('button', { type: 'button', class: 'lnk', onclick: () => openVisPj(id) }, 'Editar') : null]);
 }
 /* the Hechizos tab: voice and gestures for every spell, and the vis spent on one of them, of its Technique and of its
    Form, each up to its limit. extra(i): what to add to the casting total of the spell i */
@@ -739,7 +755,7 @@ function spellCasting(id, pj, c, hz, aura, cer, onChange) {
     .concat(hz.map((x, i) => h('option', { value: String(i), text: x.n || 'Sin nombre', selected: String(i) === ESP.hz ? true : null }))));
   const campos = h('span', { class: 'sp-cast-vis' });
   const res = h('p', { class: 'sh-aside sp-cast-res', 'aria-live': 'polite' });
-  const gasta = canWrite() ? h('button', { type: 'button', class: 'btn ghost', id: 'vis-gasta-hz' }) : null;
+  const gasta = puedo(id) ? h('button', { type: 'button', class: 'btn ghost', id: 'vis-gasta-hz' }) : null;
   // one field for each Art of the chosen spell, with its limit
   function fill() {
     campos.replaceChildren(...cuenta().por.map(y => {
@@ -803,7 +819,7 @@ function spellCasting(id, pj, c, hz, aura, cer, onChange) {
       if (ev.extra > 0) {
         nodos.push(h('p', { class: 'note' }, 'Gastó ' + ev.extra + (ev.extra === 1 ? ' nivel' : ' niveles') + ' más de los que tenía: se arriesga una herida (dado de estrés + 5 × ' + ev.extra + ' contra su Aguante sin armadura + dado de estrés).'));
         if (ev.dano) nodos.push(h('p', { class: 'note' }, ev.dano.txt));
-        if (!ev.dano && canWrite() && id) {
+        if (!ev.dano && puedo(id) && id) {
           const t = h('button', { type: 'button', class: 'btn ghost' }, 'Tirar el daño de Estímulo vital');
           t.addEventListener('click', () => {
             const fa = formaActiva(pj), tam = fa ? numv(fa.tam) : tamEf(pj), agu = numv(pjCar(pj).Vitalidad) + numv(efectosDe(pj).ag);
@@ -813,7 +829,7 @@ function spellCasting(id, pj, c, hz, aura, cer, onChange) {
             pintaEv();
           });
           nodos.push(t);
-        } else if (ev.dano && ev.dano.k && !ev.dano.hecho && canWrite() && id) {
+        } else if (ev.dano && ev.dano.k && !ev.dano.hecho && puedo(id) && id) {
           const t = h('button', { type: 'button', class: 'btn' }, 'Anotar la herida');
           t.addEventListener('click', () => {
             const e2 = estadoFisico(S.pj[id] || pj), hw = {};
@@ -834,7 +850,7 @@ function spellCasting(id, pj, c, hz, aura, cer, onChange) {
       if (ev.gastado) { ev.on = true; cambia(); pintaEv(); return; }   // adds again, without spending
       const n = Math.max(1, Math.round(numv(niv.value)) || 1), e = estadoFisico(pj), tengo = Math.max(0, 5 - e.fl);
       ev.n = n; ev.gastado = n; ev.on = true; ev.extra = Math.max(0, n - tengo); ev.dano = null;
-      if (canWrite() && id) saveHurt(id, { fatiga: Math.min(5, e.fl + n) });   // (the sheet is painted again; the state is kept above)
+      if (puedo(id) && id) saveHurt(id, { fatiga: Math.min(5, e.fl + n) });   // (the sheet is painted again; the state is kept above)
       cambia(); pintaEv();
     });
     evBox = h('div', { class: 'sh-esp fx sp-ev' }, [btn, h('label', { class: 'sh-aura' }, ['Niveles de Fatiga ', niv]), nuevo, nota, danoBox]);
@@ -904,7 +920,7 @@ function sheetArts(pj, c, id) {
   const cerBox = h('label', { class: 'chk cer', for: 'esp-cer' }, [cerIn, h('span', { text: 'Ceremonial' }),
     h('small', { class: 'fh', text: canCer ? sgn(ac.sum) + ' (Artes Liberales ' + ac.al + ', Filosofía ' + ac.fi + ') · 15 min por magnitud' : 'Sin Artes Liberales ni Filosofía' })]);
   const nextF = Math.min(est.tr.length - 1, est.fl + 1);
-  const spend = canWrite() && id && est.fl < est.tr.length - 1 ? h('button', { type: 'button', class: 'btn ghost', id: 'esp-gasta',
+  const spend = puedo(id) && id && est.fl < est.tr.length - 1 ? h('button', { type: 'button', class: 'btn ghost', id: 'esp-gasta',
     onclick: () => { saveHurt(id, { fatiga: nextF }); toast('Fatiga marcada: ' + est.tr[nextF].n.toLowerCase() + '.'); } }, 'Marcar el nivel de fatiga') : null;
   const espBox = h('div', { class: 'sh-esp fx' }, [fatSeg, tirBox, cerBox, spend]);
   sec.appendChild(espBox);
@@ -916,7 +932,7 @@ function sheetArts(pj, c, id) {
   const visIn = h('input', { type: 'number', min: '0', step: '1', inputmode: 'numeric', value: ESP.vis, placeholder: '0', class: 'aura-in', 'aria-label': 'Peones de vis' });
   const visSel = h('select', { 'aria-label': 'Arte de la vis', disabled: visArts.length ? null : true },
     visArts.length ? visArts.map(a => h('option', { value: a, text: a + ' (' + reserva[a] + ')', selected: a === ESP.visArt ? true : null })) : [h('option', { value: '', text: 'Sin vis en su reserva' })]);
-  const gasta = canWrite() && id ? h('button', { type: 'button', class: 'btn ghost', id: 'vis-gasta' }) : null;
+  const gasta = puedo(id) && id ? h('button', { type: 'button', class: 'btn ghost', id: 'vis-gasta' }) : null;
   const castBox = h('div', { class: 'sh-esp sh-cast fx' }, [...vozGestos(() => draw()), h('label', { class: 'sh-aura' }, ['Peones de vis ', visIn]), visSel, gasta]);
   sec.appendChild(castBox);
   visIn.addEventListener('input', () => { ESP.vis = visIn.value; draw(); });
@@ -1076,7 +1092,7 @@ function sheetArts(pj, c, id) {
 /* the generator, with what this character can cast: the formulaic total, and what the spontaneous ones reach */
 function abreGenerador(id, pj, c, pre) {
   const aura = castAura(pj, c), cer = ceremonialOn() && canCeremony(c);
-  openGenerador(Object.assign({ quien: pj.nombre, pjId: id, master: S.owner === true, textoAnadir: 'Añadir a la ficha', alAnadir: canWrite() && id ? x => addSpell(id, x) : null,
+  openGenerador(Object.assign({ quien: pj.nombre, pjId: id, master: S.owner === true, textoAnadir: 'Añadir a la ficha', alAnadir: puedo(id) && id ? x => addSpell(id, x) : null,
     totales: (t, f) => { const tot = spellTotal(pj, c, { tec: t, forma: f }, aura, cer); return tot == null ? null : { form: tot, esp: tot / 2, espSin: tot / 5 }; },
     // el Total de laboratorio al inventar un hechizo (las estaciones que tardaría: cada una suma el Total menos el nivel)
     labTotal: (t, f) => id ? labTotal(pj, c, t, f, { inventar: true, pjId: id, act: ['Hechizos'] }).total : null }, pre || {}));
@@ -1139,7 +1155,7 @@ function sheetAbil(c, id, pj, fa) {
 /* the specialty of an Ability: it is set from the sheet, once; after that only the master changes it.
    ctl(x): the small button by the Ability (null when this account may not touch it) */
 function espCtl(id) {
-  if (!id || !canWrite()) return null;
+  if (!id || !puedo(id)) return null;
   return x => {
     const tiene = String(x.esp || '').trim();
     if (tiene && S.owner !== true) return null;
@@ -1193,7 +1209,7 @@ function openEsp(id, x, re) {
 
 /* the player's note on a virtue or flaw (x.detalle): which condition, which creature, which place… It shows under its
    name on the sheet and first in its description. Whoever can change the sheet writes it */
-function notaOpts(id, x, clase) { return id && canWrite() ? { nota: () => openNotaVd(id, x, clase) } : null; }
+function notaOpts(id, x, clase) { return id && puedo(id) ? { nota: () => openNotaVd(id, x, clase) } : null; }
 function openNotaVd(id, x, clase, re) {
   const pj = S.pj[id];
   if (!pj) { if (re && re.antes) re.antes(); return; }   // (gone: a window drawn again from what is saved just closes)
@@ -1235,7 +1251,7 @@ function openNotaVd(id, x, clase, re) {
 }
 // the Virtues tab: name (its description), type, value, the player's note, and the button to write it
 function vdTabla(pj, id, l, col) {
-  const can = !!id && canWrite();
+  const can = !!id && puedo(id);
   const tb = h('tbody', null, l.map(it => {
     const x = it.x, det = String(x.detalle || '').trim(), falta = pideNota(x, it.clase);
     return h('tr', { class: falta ? 'vd-falta' : null }, [
@@ -1277,11 +1293,11 @@ function pjAvance(content, id, entries, c) {
     { l: 'Condiciones de vida', v: vida ? sg(vida.mod) : '—', s: vida ? vida.grupo + (vida.lab ? ': ' + sg(vida.base) + ' de la alianza y ' + sg(vida.lab) + ' de la Salubridad del laboratorio' : ', de la hoja de Finanzas de la alianza') + '; se resta al envejecer' : 'Falta la hoja de Finanzas de la alianza' },
     { l: 'Ritual de longevidad', v: rit ? '−' + ritMod : 'No', s: rit ? 'a las tiradas de envejecimiento' + (bronce ? '; el lazo de bronce del familiar resta ' + bronce + ' más' : '') : bronce ? 'el lazo de bronce del familiar resta ' + bronce + ' al envejecer' : 'No tiene ritual de longevidad' }] }));
   // the experience packages of the «Grogs» book (saga/paquetes.js)
-  if (canWrite() && pj.tipo === 'Grog') content.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn', onclick: () => openPaquete(id) }, 'Paquete de experiencia')]));
+  if (puedo(id) && pj.tipo === 'Grog') content.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn', onclick: () => openPaquete(id) }, 'Paquete de experiencia')]));
   if (pj.tipo === 'Grog' && pj.paqSeg) { const sg = h('section', { class: 'sh-sec av-paq' }); content.appendChild(sg); pintaSeguido(sg, id); }
   // the ritual is set here, for anyone (saga/envejecimiento.js)
-  if (canWrite() && pj.tipo !== 'Criatura') content.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => openRitual(id) }, rit ? 'Cambiar el ritual de longevidad' : 'Poner un ritual de longevidad')]));
-  if (canWrite()) {
+  if (puedo(id) && pj.tipo !== 'Criatura') content.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => openRitual(id) }, rit ? 'Cambiar el ritual de longevidad' : 'Poner un ritual de longevidad')]));
+  if (puedo(id)) {
     const [ca, ce] = curSeason();
     const oa = h('input', { type: 'number', value: String(ca), min: '1000', max: '1500', inputmode: 'numeric', 'aria-label': 'Año' });
     const oe = h('select', { 'aria-label': 'Estación' }, SEASONS.map((s, i) => h('option', { value: i + 1, selected: i + 1 === ce ? true : null }, s)));
@@ -1314,10 +1330,10 @@ function pjAvance(content, id, entries, c) {
       h('div', { class: 'px', html: sumRep(e.reparto) ? esc(fmt(sumRep(e.reparto))) + ' <small>px</small>' : '' }),
       h('div', null, [
         h('div', { class: 'a' }, [h('span', { text: [e.tipo, e.actividad].filter(Boolean).join(' · ') || 'Sin descripción' }),
-          canWrite() ? h('button', { type: 'button', class: 'lnk', onclick: () => (e.paquete ? openPaquete(id, e._id) : openXpEditor(id, e.anio, e.est)) }, 'Editar') : null]),
+          puedo(id) ? h('button', { type: 'button', class: 'lnk', onclick: () => (e.paquete ? openPaquete(id, e._id) : openXpEditor(id, e.anio, e.est)) }, 'Editar') : null]),
         (e.reparto || []).length ? h('div', { class: 'subj' }, e.reparto.map(r => h('span', { text: r.r + ' ' + signed(numv(r.px)) }))) : null,
         e.lab ? h('div', { class: 'lab-line', text: labSummary(e) }) : null,
-        !e.paquete && !pasadaSt(e) ? h('div', { class: 'note', text: 'Aún no cuenta en la ficha: sus px' + (e.dif && e.dif.length ? ' y sus hechizos' : '') + ' se suman cuando el máster pase de estación.' }) : null,
+        esperaSt(e) ? h('div', { class: 'note', text: 'Aún no cuenta en la ficha: sus px' + (e.dif && e.dif.length ? ' y sus hechizos' : '') + ' se suman cuando el máster pase de estación.' }) : null,
         e.nota ? h('div', { class: 'note', text: e.nota }) : null])]));
   });
   content.appendChild(tl);

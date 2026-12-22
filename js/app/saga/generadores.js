@@ -11,7 +11,7 @@
 import { ARTS, ARTS_F, ARTS_T, ABBR, artOf, h } from '../base.js';
 import { S } from './state.js';
 import { dbWrite, field, inp, localPut, openModal, sel, stamp, toast } from './core.js';
-import { artLvl, calc, canWrite, curSeason, entriesOf, numv } from './rules.js';
+import { artLvl, calc, canWrite, curSeason, entriesOf, esMio, numv } from './rules.js';
 import { libroPts, libroProblemas } from './libros.js';
 import { cargarNombres, habilidadesLibro, nombraLibro } from './librosnombres.js';
 import { efectivo, labCalc, labData, openLabEditor, opciones, PTS } from './laboratory.js';
@@ -19,7 +19,7 @@ import { efectivo, labCalc, labData, openLabEditor, opciones, PTS } from './labo
 const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const pick = L => L[Math.floor(Math.random() * L.length)];
 const esMago = p => /^(Magus|Maga)$/.test(p.tipo || '');
-const magos = () => Object.keys(S.pj).filter(id => esMago(S.pj[id])).map(id => ({ id: id, pj: S.pj[id], c: calc(S.pj[id], entriesOf(id)) }));
+const magos = () => Object.keys(S.pj).filter(id => esMago(S.pj[id]) && esMio(id)).map(id => ({ id: id, pj: S.pj[id], c: calc(S.pj[id], entriesOf(id)) }));
 
 /* ================================================================== biblioteca */
 // the Abilities a library favours (and the ones the saga's magi lack, below); the rest of the Abilities of data/libros-nombres.json

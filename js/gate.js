@@ -122,7 +122,7 @@ function putSession(s, remember) {
   if (s) lsSet(K_SES, JSON.stringify({ token: s.token }), !remember);
 }
 // sign out, or go back to «Mi zona» (the page reloads: the next start shows what was asked for)
-function salir(msg) { putSession(null); if (msg) lsSet(K_MSG, msg, true); location.hash = ''; location.reload(); }
+function salir(msg) { putSession(null); try { if (window.caches) caches.delete('em-imagenes'); } catch (e) { /* no cache: nothing to drop */ } if (msg) lsSet(K_MSG, msg, true); location.hash = ''; location.reload(); }
 function aZona(msg) { if (msg) lsSet(K_MSG, msg, true); lsSet(K_ZONA, '1', true); location.hash = ''; location.reload(); }
 function sessionLost(msg) { putSession(null); lsSet(K_MSG, msg || 'Tu sesión ha caducado. Vuelve a entrar.', true); location.hash = '#entrar'; location.reload(); }
 // guests browse the public part; «Entrar» (or the sign-in link) asks for the account

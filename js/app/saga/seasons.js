@@ -9,15 +9,15 @@ import { ABIL_CATS, ABIL_STD, ACT_OCULTOS, ACT_TIPOS, S, SEASONS, tkey } from '.
 import { retratoPj } from './imagenes.js';
 import { allSeen, confirmButton, confirmar, datalist, dbWrite, falta, field, inp, localDel, localPut, monogram, openModal, pjLink, pjsSorted, repChips, sagaChanged, sagaCrumbs, seasonPicker, sel, stamp, statusNote, sumRep, toast } from './core.js';
 import { libroAliado, librosAliados } from './bibaliada.js';
-import { abCost, abLvl, artCost, artLvl, calc, canWrite, clone, curSeason, entriesOf, numv, sagaAura, skey, sname, snext, sprev, tiempoTxt, traitLevel, calendarioAlianza, guessCat, reservaVis } from './rules.js';
+import { abCost, abLvl, artCost, artLvl, calc, canWrite, clone, curSeason, entriesOf, esMio, numv, sagaAura, skey, sname, snext, sprev, tiempoTxt, traitLevel, calendarioAlianza, guessCat, reservaVis } from './rules.js';
 import { applyLocal, LAB_KIND, labOps, labPanel } from './labwork.js';
 import { rutGuarda, rutinaBox, rutTxt } from './rutinas.js';
 import { mejOps, mejoraBox, mejTxt } from './mejoralab.js';
 import { labSummary } from './library.js';
 import { matrizLab } from './matrizlab.js';
 import { openEnvejecimiento, pendientes } from './envejecimiento.js';
-import { entregasDe, openPasar } from './estacion.js';
-import { propuestasPaq, sigue } from './paquetes.js';
+import { cierraPend, entregasDe, openPasar } from './estacion.js';
+import { propuestasPaq, sigue, sinActividad } from './paquetes.js';
 import { panelMaestro } from './objetivos.js';
 import { aventurasDe, diasAventura, mesesPerdidos, premioTxt } from './escenas.js';
 import { actividadPanel, extrasOps, recalcAlumnos } from './actividades.js';
@@ -51,7 +51,7 @@ function viewSeasons(slug) {
   const todos = pjsSorted(true).filter(p => p.activo !== false || S.av[p._id + k]);
   const pjs = todos.filter(p => !p.pnj), pnjs = master ? todos.filter(p => p.pnj) : [];
   if (!pnjs.length) ESTTAB = 'pj';
-  const pending = pjs.filter(p => !S.av[p._id + k] && !sigue(p)).length;
+  const pending = pjs.filter(p => sinActividad(S.av[p._id + k]) && !sigue(p)).length;
   page.innerHTML = '';
   page.appendChild(sagaCrumbs([['Estación actual', '#estaciones'], [sname(a, e), null]]));
   const [pa, pe] = sprev(a, e), [na, ne] = snext(a, e);
@@ -99,7 +99,7 @@ function viewSeasons(slug) {
   const tabsAct = pnjs.length ? h('div', { class: 'tabs-wrap' }, [h('div', { class: 'tabs', role: 'tablist', 'aria-label': 'Actividad de la estación' })]) : null;
   const pintaAct = tab => {
     ESTTAB = tab;
-    const lista = tab === 'pnj' ? pnjs : pjs, hechosL = lista.filter(p => S.av[p._id + k] || sigue(p)).length;
+    const lista = tab === 'pnj' ? pnjs : pjs, hechosL = lista.filter(p => !sinActividad(S.av[p._id + k]) || sigue(p)).length;
     if (tabsAct) tabsAct.firstChild.replaceChildren(...[['pj', 'Personajes'], ['pnj', 'PNJ']].map(([t, n]) => h('button', { type: 'button', class: 'tab', role: 'tab', 'aria-selected': String(t === tab), 'aria-current': t === tab ? 'page' : null, onclick: () => pintaAct(t) }, n)));
     actH.replaceChildren(document.createTextNode(tab === 'pnj' ? 'Actividad de los PNJ' : 'Actividad de la estación'), lista.length ? h('small', { text: hechosL + ' / ' + lista.length }) : null);
     actCaja.replaceChildren(filasAct(lista));
@@ -117,7 +117,7 @@ function viewSeasons(slug) {
       row.appendChild(retratoPj(p, 'mono'));
       const nc = cartasEn(p._id, a, e).length;
       const info = h('div', { class: 'xi' }, [h('div', { class: 'xn' }, [pjLink(p._id), h('span', { class: 'xt', text: [p.tipo, p.casa].filter(Boolean).join(' · ') }),
-        h('span', { class: 'xst ' + (ent || sigue(p) ? 'ok' : 'pend'), text: ent ? '✓ Hecha' : sigue(p) ? 'Paquete' : 'Pendiente' }),
+        h('span', { class: 'xst ' + (!sinActividad(ent) || sigue(p) ? 'ok' : 'pend'), text: !sinActividad(ent) ? '✓ Hecha' : sigue(p) ? 'Paquete' : 'Pendiente' }),
         nc ? h('span', { class: 'xst corr', title: 'Correspondencia: +1 PX en la actividad de esta estación', text: '✉ ' + nc + (nc === 1 ? ' carta' : ' cartas') }) : null])]);
       if (ent) {
         info.appendChild(h('div', { class: 'xa', text: [ent.tipo, ent.actividad].filter(Boolean).join(' · ') || 'Sin descripción' }));
@@ -133,7 +133,7 @@ function viewSeasons(slug) {
       }
       row.appendChild(info);
       const side = h('div', { class: 'xs' }, [ent && sumRep(ent.reparto) ? h('div', { class: 'xpx', html: '<b>' + esc(fmt(sumRep(ent.reparto))) + '</b> px' }) : null]);
-      if (canWrite()) side.appendChild(h('button', { type: 'button', class: 'btn' + (ent ? ' ghost' : ''), onclick: () => openXpEditor(p._id, a, e) }, ent ? 'Editar' : 'Elegir actividad'));
+      if (canWrite() && esMio(p._id)) side.appendChild(h('button', { type: 'button', class: 'btn' + (ent ? ' ghost' : ''), onclick: () => openXpEditor(p._id, a, e) }, ent ? 'Editar' : 'Elegir actividad'));
       row.appendChild(side);
       list.appendChild(row);
     });
@@ -231,7 +231,9 @@ async function setCurrent(a, e) {
       if (!L) return;
       for (const p of L) if (!(await p.run())) { toast('No se pudo guardar un paquete; la estación no ha cambiado.'); return; }
     }
-    for (const x of entregasDe(...antes[antes.length - 1])) if (!(await x.run())) { toast('No se pudo entregar un avance; la estación no ha cambiado.'); return; }
+    const ult = antes[antes.length - 1];
+    for (const x of entregasDe(...ult)) if (!(await x.run())) { toast('No se pudo entregar un avance; la estación no ha cambiado.'); return; }
+    if (!(await cierraPend(...ult))) { toast('No se pudo cerrar una entrega; la estación no ha cambiado.'); return; }
   }
   if (await writeEstado({ anio: a, est: e }, 'Estación actual: ' + sname(a, e))) location.hash = '#estaciones';
 }
@@ -357,7 +359,7 @@ function openXpEditor(pjId, anio, est, pre) {
   const origId = pjId + '--' + anio + '-' + est;
   const existing = S.av[origId];
   const d = existing ? clone(existing) : { pj: pjId, anio: anio, est: est, tipo: '', actividad: '', reparto: [], nota: '' };
-  if (!existing && pre) { d.tipo = pre.tipo || ''; d.actividad = pre.actividad || ''; d.nota = pre.nota || ''; d.reparto = (pre.reparto || []).map(r => ({ r: r.r, px: r.px })); if (pre.vis) d.visEst = { arte: pre.vis.arte, dado: '' }; }
+  if (!existing && pre) { d.tipo = pre.tipo || ''; d.actividad = pre.actividad || ''; d.nota = pre.nota || ''; d.reparto = (pre.reparto || []).map(r => ({ r: r.r, px: r.px })); if (pre.vis) d.visEst = { arte: pre.vis.arte, dado: '' }; if (pre.libro) d.libro = pre.libro; }
   // what the player types: the advancement total; with Affinity the page stores it ×1.5 (and keeps the typed figure as raw).
   // Entries written before this (e.g. from the Excel) already hold the final px and are left as they are.
   (d.reparto || []).forEach(r => { r._in = r.raw != null ? r.raw : r.px; r._raw = r.raw != null && !r.corr; });
@@ -671,6 +673,13 @@ function openXpEditor(pjId, anio, est, pre) {
   };
   const esLab = t => /^Laboratorio|^Traducir textos de laboratorio/.test(t || '');
   const esLib = t => /^(Escribir|Copiar) un libro$/.test(t || '');
+  // the picture behind the window by kind of work: the laboratory, the scriptorium (books) and the study of texts (img/actividades; styles.css, .fondo-*)
+  let tarjeta = null;
+  const fondo = () => {
+    if (!tarjeta) return;
+    const k = esLab(d.tipo) ? 'lab' : esLib(d.tipo) ? 'lib' : /^Estudio: (summa|tractatus|textos)$/.test(d.tipo || '') ? 'est' : '';
+    ['lab', 'lib', 'est'].forEach(x => tarjeta.classList.toggle('fondo-' + x, x === k));
+  };
   const ponTipo = () => {
     // vis and the laboratory are for magi and apprentices: who is not one does not get them (unless it already has one of them written down)
     const nada = !/^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '');
@@ -683,6 +692,7 @@ function openXpEditor(pjId, anio, est, pre) {
     tipoBox.replaceChildren(field('Tipo de actividad', sel([['', '—']].concat(tipos), actual, elige)));
     if (esLab(d.tipo)) tipoBox.append(field('Trabajo de laboratorio', sel([['Laboratorio', '—']].concat(ACT_TIPOS.map(x => x[0]).filter(t => esLab(t) && t !== 'Laboratorio').map(t => [t, t.replace(/^Laboratorio: /, '').replace(/^./, c => c.toUpperCase())])), d.tipo, elige)));
     if (esLib(d.tipo)) tipoBox.append(field('Trabajo con libros', sel([['Escribir un libro', 'Escribir un libro'], ['Copiar un libro', 'Copiar un libro']], d.tipo, elige)));
+    fondo();
     ponAventura();
   };
   function elige(v) {
@@ -756,6 +766,8 @@ function openXpEditor(pjId, anio, est, pre) {
   rutina.draw();
   mejora.draw();
   act.draw(d.tipo);
+  // coming from a book of the library («Añadir a mis estaciones»): its PX are proposed as if it had been chosen here
+  if (!existing && pre && pre.libro) { const r = estCalc && estCalc(); if (r) autoFila(r.b.tema || '', r.px, r.b.n); }
   const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
   const actions = [save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')];
   // deleting the season also undoes its lab work (spells on the sheet, texts in the library)
@@ -775,6 +787,8 @@ function openXpEditor(pjId, anio, est, pre) {
   const close = openModal('Actividad de la estación · ' + pj.nombre, body, actions);
   // the whole screen
   { const mb = [...document.querySelectorAll('.modal')].pop(); if (mb) mb.classList.add('pleno'); }
+  tarjeta = [...document.querySelectorAll('.modal-card')].pop() || null;
+  fondo();
   save.addEventListener('click', async () => {
     { const r0 = d.reparto.find(x => !x.corr && String(x.r || '').trim()); d.reparto.forEach(x => { if (x.corr && !String(x.r || '').trim() && r0) x.r = r0.r; }); }
     const out = { pj: pjId, anio: Number(d.anio), est: Number(d.est), tipo: d.tipo || '', actividad: String(d.actividad || '').trim(), nota: String(d.nota || '').trim(), reparto: [] };

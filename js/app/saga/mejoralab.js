@@ -54,7 +54,16 @@ function mejoraBox(d, pj, pjId, origId, c) {
   const prev = ex && ex.mej ? ex.mej : null;
   // el laboratorio tal como estaba antes de esta estación
   const labId = prev ? prev.lab : labDeDueno(pjId);
-  const antes = () => { const L = S.lab[labId]; return L ? Object.assign({}, clon(L), prev ? clon(prev.antes) : {}) : null; };
+  // (an improvement of a season still to come has not touched the laboratory: the earlier ones that wait are applied on top, in order, as they will be)
+  const antes = () => {
+    const L0 = S.lab[labId];
+    if (!L0) return null;
+    let L = Object.assign({}, clon(L0), prev && !(ex && ex.mejPend) ? clon(prev.antes) : {});
+    const D = labData(), hasta = skey(numv(d.anio), numv(d.est));
+    if (D) entriesOf(pjId).filter(e => e._id !== origId && e.mejPend && e.mej && e.mej.lab === labId && skey(Number(e.anio), Number(e.est)) < hasta)
+      .sort((x, y) => skey(Number(x.anio), Number(x.est)) - skey(Number(y.anio), Number(y.est))).forEach(e => { L = aplica(L, e.mej, habLevel(c, 'Teoría Mágica'), D).lab; });
+    return L;
+  };
   const m = d.mej = d.mej || (prev ? clon(prev) : { pon: [], quita: [] });
   delete m.antes;
   const tm = habLevel(c, 'Teoría Mágica'), int = numv(pjCar(pj).Inteligencia), per = numv(pjCar(pj)['Percepción']);

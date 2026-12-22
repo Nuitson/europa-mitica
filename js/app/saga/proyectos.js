@@ -6,13 +6,13 @@
 import { ABBR, ARTS_F, ARTS_T, artOf } from '../base.js';
 import { S } from './state.js';
 import { dbWrite, localPut, pjsSorted, stamp } from './core.js';
-import { artLvl, calc, canWrite, entriesOf, habLevel, labTotal, manaArt, newId, numv } from './rules.js';
+import { artLvl, calc, canWrite, entriesOf, esMio, habLevel, labTotal, manaArt, newId, numv } from './rules.js';
 
 const esMago = p => /^(Magus|Aprendiz)$/.test(p.tipo || '');
 
 /* [[id, nombre]] de los magos a los que se puede añadir un proyecto: vacío fuera de una saga o sin permiso para escribir */
 function magosProyecto() {
-  return S.db && canWrite() && S.pj ? pjsSorted(false).filter(esMago).map(p => [p._id, p.nombre || p._id]) : [];
+  return S.db && canWrite() && S.pj ? pjsSorted(false).filter(p => esMago(p) && esMio(p._id)).map(p => [p._id, p.nombre || p._id]) : [];
 }
 
 /* what the item generator (objetos.js) needs of a magus: his Magic Theory, the Lab Total for an item in a Technique and Form

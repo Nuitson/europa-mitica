@@ -13,7 +13,7 @@ import { destello } from '../efectos.js';
 import { CHARS, S } from './state.js';
 import { datalist, dbWrite, falta, field, inp, localDel, localPut, openModal, pjLink, pjsSorted, sel, stamp, toast } from './core.js';
 import { autoGuardado, restaura } from './autoguardado.js';
-import { abLvl, abCost, calc, canWrite, entriesOf, numv, pjCar, tiempoTxt, traitLevel } from './rules.js';
+import { abLvl, abCost, calc, canWrite, entriesOf, esMio, numv, pjCar, tiempoTxt, traitLevel } from './rules.js';
 import { vidaDePj } from './alianzahojas.js';
 import { efectosDe } from './virtudesjuego.js';
 import { crcoDeCrisis, decrepitudTxt, informidadCrCo } from './pasoregla.js';
@@ -235,7 +235,7 @@ function openEnvejecimiento(anio) {
       if (canWrite() && S.owner === true) row.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', onclick: async () => { if (await deshace(id, anio)) draw(); } }, 'Deshacer y volver a tirar')));
       return row;
     }
-    if (!canWrite()) { row.appendChild(h('p', { class: 'fh', text: 'Pendiente de tirar.' })); return row; }
+    if (!canWrite() || !esMio(id)) { row.appendChild(h('p', { class: 'fh', text: 'Pendiente de tirar.' })); return row; }
     const out = h('div');
     const dadoIn = inp('', () => {}, { type: 'number', min: '1', inputmode: 'numeric', placeholder: 'dado', 'aria-label': 'Poner el dado a mano', style: 'width:5.5em' });
     const rit = inp(env.rit ? env.rit.mod : '', () => {}, { type: 'number', inputmode: 'numeric', placeholder: 'Ritual', 'aria-label': 'Modificador del Ritual de Longevidad', style: 'width:5.5em' });
@@ -279,7 +279,7 @@ function openEnvejecimiento(anio) {
    out with his own laboratory (Asistentes de laboratorio → Longevidad). It lasts until the next crisis, which spends it (aplica) */
 function openRitual(id, re) {
   const pj = S.pj[id];
-  if (!pj || !canWrite()) return;
+  if (!pj || !canWrite() || !esMio(id)) return;
   const rit = envDe(pj).rit, out = h('p', { class: 'fh', 'aria-live': 'polite' });
   let para = /^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '') ? 'sobrenatural' : 'mundano';   // (the Gift: a supernatural one)
   const mod = inp(rit ? String(numv(rit.mod)) : '', () => { out.textContent = ''; }, { type: 'number', inputmode: 'numeric', min: '0', style: 'width:6em' });

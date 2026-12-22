@@ -22,6 +22,9 @@ function sagaInit() {
   S.db = W.db; S.assets = W.assets; S.uid = W.uid;
   S.canWrite = true; // the server decides what each role may write
   S.owner = W.rol === 'master';
+  // the characters this account runs (the server knows: docs.autor); a master runs all
+  S.mios = null;
+  if (!S.owner && W.api) { const pide = () => W.api('mios').then(r => { S.mios = new Set(r.mios || []); sagaChanged(); }).catch(() => null); pide(); setInterval(pide, 90000); }
   // the server stops (or starts again) answering: say so, and drop the note once it is back
   W.db.onConnection(ok => {
     if (!ok && S.status !== 'revoked' && S.status !== 'error') { clearTimeout(S.timer); S.status = 'error'; sagaChanged(); }

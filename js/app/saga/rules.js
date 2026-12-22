@@ -280,6 +280,10 @@ function clone(o) { return JSON.parse(JSON.stringify(o)); }
 /* «Alianzas», pág. 58 (Estilos de Juego y Habitantes de la Alianza): a grog «de reserva» (pj.reserva) is the covenant's, for any player */
 const TXT_RESERVA = 'Aunque la Quinta Edición de Ars Magica describe los Personajes de Reserva como un estilo de juego distinto, si utilizas a los habitantes de la alianza como Personajes Alternativos, acabarán mezclándose los dos estilos. Un grog diseñado por un jugador como un personaje adicional puede acabar siendo un personaje de reserva para otros jugadores si su dueño está jugando con su magus o compañero. Alternativamente, un grog diseñado como personaje de reserva puede terminar siendo jugado con más frecuencia por un jugador en particular, y acabar adoptándolo finalmente como suyo. En sagas muy largas, lo más seguro es que los personajes pasen de un estilo a otro varias veces.';
 const esReserva = pj => !!pj && pj.tipo === 'Grog' && !!pj.reserva;
+/* does this account run the character? (a master: all of them; a player: the ones they made or the master gave them, and the reserve grogs). S.mios comes from the server (api «mios»); until it comes, yes: the server decides what is written */
+const esMio = id => S.owner === true || !S.mios || S.mios.has(id) || esReserva(S.pj[id]);
+/* the base sheet is closed once the character is finished (published): what changes comes from the seasons. Only a master reopens it (cerrada: false). A PNJ and a creature are the master's */
+const fichaCerrada = pj => !!pj && pj.publicado !== false && pj.cerrada !== false && !pj.pnj && pj.tipo !== 'Criatura';
 function canWrite() { return !!S.db && S.canWrite !== false; }
 function slugify(s) { return tkey(s).slice(0, 40); }
 function newId(prefix) { return (slugify(prefix) || 'pj') + '-' + Math.random().toString(36).slice(2, 7); }
@@ -316,6 +320,12 @@ const domName = r => { const m = DOM_ROW.exec(String(r || '')); return m ? m[1] 
    corr: the correspondence, ahora: Reputation, Twilight…) in the current season. todo = true counts everything; todo = a season key (skey) counts the
    seasons before it (the season editor plans on top of the earlier ones, passed or not). */
 const pasadaSt = e => skey(Number(e.anio), Number(e.est)) < skey(...curSeason());
+/* does an entry still hold something that waits for its season to pass? (its px, or the rows not written in play, or spells) */
+const esperaSt = e => {
+  if (e.paquete || pasadaSt(e)) return false;
+  if (skey(Number(e.anio), Number(e.est)) > skey(...curSeason())) return true;
+  return !!(e.dif && e.dif.length) || (e.tipo !== 'Informidad' && (e.reparto || []).some(r => !(r.auto || r.corr || r.ahora)));
+};
 function calc(pj, entries, skip, todo) {
   const fx = vdEffects(pj);
   const dom = {};
@@ -333,12 +343,13 @@ function calc(pj, entries, skip, todo) {
     if (skip && e._id === skip) return;
     const kE = skey(Number(e.anio), Number(e.est)), kC = skey(...curSeason());
     if (typeof todo === 'number' && kE >= todo) return;
-    if (!todo && !e.paquete && kE > kC) return;
-    const juego = !todo && !e.paquete && kE === kC;   // (the current season: only the rows written during play)
+    if (!todo && kE > kC) return;
+    const juego = !todo && !e.paquete && kE === kC;   // (the current season: only the rows written during play; a package is the grog's own, and counts)
+    const deJuego = e.tipo === 'Informidad';
     (e.reparto || []).forEach(r => {
       const px = numv(r.px);
       if (!r.r || !px) return;
-      if (juego && !(r.auto || r.corr || r.ahora)) return;
+      if (juego && !deJuego && !(r.auto || r.corr || r.ahora)) return;
       const dn = domName(r.r);
       if (dn) { total += px; dom[tkey(dn)] = (dom[tkey(dn)] || 0) + px; return; }
       const art = artOf(r.r), k = tkey(r.r);
@@ -498,4 +509,4 @@ function calendarioAlianza() {
   return L;
 }
 const TXT_CALENDARIO = 'Sitúa en un calendario todos los eventos que se producen al año. Por ejemplo, podrías anotar las tiradas de Envejecimiento durante el solsticio de invierno, el lanzamiento anual del ritual Aegis de la Alianza, las reuniones del concilio y la recolección de las diferentes fuentes de vis de la alianza.';
-export { focoBonus, focoOn, focoToggle, focoVd, DOM_ROW, domName, domXp, domLvl, VIS_NIVELES, VIS_NIVEL_TXT, VIS_PROD, VIS_PRODS, visAnual, visDeEstacion, visDeTabla, visEst, visEstTxt, visNivel, visNivelTxt, reservaVis, calendarioAlianza, TXT_CALENDARIO, ID_TIEMPO, tiempoAlianza, tiempoTxt, fatTrack, habCanon, habLevel, labBonos, labDe, labTotal, labTxt, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, edadTxt, abCost, abLvl, academic, afXp, artCost, artLvl, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, pasadaSt, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, clone, currentRaw, curSeason, entriesOf, estadoFisico, estadoTxt, formaActiva, formaBlock, formaButtons, formasOf, setForma, guessCat, HER, isRitual, magnitude, malusOf, manaArt, manaHab, newId, numv, pjCar, REALM_POW, realmMod, refocusCer, sagaAura, saveHurt, sgn, skey, sname, snext, spellParts, spellTotal, sprev, traitLevel, vdCards, vdTreeCards, TXT_RESERVA, esReserva };
+export { esMio, fichaCerrada, focoBonus, focoOn, focoToggle, focoVd, DOM_ROW, domName, domXp, domLvl, VIS_NIVELES, VIS_NIVEL_TXT, VIS_PROD, VIS_PRODS, visAnual, visDeEstacion, visDeTabla, visEst, visEstTxt, visNivel, visNivelTxt, reservaVis, calendarioAlianza, TXT_CALENDARIO, ID_TIEMPO, tiempoAlianza, tiempoTxt, fatTrack, habCanon, habLevel, labBonos, labDe, labTotal, labTxt, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, edadTxt, abCost, abLvl, academic, afXp, artCost, artLvl, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, esperaSt, pasadaSt, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, clone, currentRaw, curSeason, entriesOf, estadoFisico, estadoTxt, formaActiva, formaBlock, formaButtons, formasOf, setForma, guessCat, HER, isRitual, magnitude, malusOf, manaArt, manaHab, newId, numv, pjCar, REALM_POW, realmMod, refocusCer, sagaAura, saveHurt, sgn, skey, sname, snext, spellParts, spellTotal, sprev, traitLevel, vdCards, vdTreeCards, TXT_RESERVA, esReserva };

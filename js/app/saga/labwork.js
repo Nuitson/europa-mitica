@@ -48,7 +48,9 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
   // the library as it was before this season
   const lib = txList(origId, true, pjId, hasta), byId = new Map(lib.map(t => [t._id, t]));
   const cif = cifrasDe(pjId, origId, hasta);
+  // (the spells of the earlier seasons that still wait on their entries, «dif», count as known: they will be on the sheet)
   const spells = new Set((pj.hechizos || []).filter(s => !(origId && s.est === origId)).map(s => tkey(s.n)));
+  entriesOf(pjId).filter(e => e._id !== origId && Array.isArray(e.dif) && (hasta == null || skey(Number(e.anio), Number(e.est)) < hasta)).forEach(e => e.dif.forEach(s => spells.add(tkey(s.n))));
   const known = t => spells.has(tkey(t.n)) || hasUsed(pj, t);
   const ajeno = t => !(t.autor && first(t.autor) === first(pj.nombre));
   const problems = t => txProblems(pj, t, base, cif, habLevel);

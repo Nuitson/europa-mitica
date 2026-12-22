@@ -672,8 +672,11 @@ function bloquear(string $id): void {
 function ocultosPara(string $saga, string $rol, string $uid): array {
     if ($rol === 'master') return [];
     $o = [];
-    foreach (consulta("SELECT ruta FROM docs WHERE saga = ? AND ruta LIKE 'personajes/%' AND datos LIKE ? AND (autor IS NULL OR autor <> ?)", [$saga, '%"publicado":false%', $uid]) as $f)
-        $o[substr($f['ruta'], 11)] = true;
+    // (LIKE only narrows it down: «publicado»:false is looked for at the top of the document, not in a note that happens to say it)
+    foreach (consulta("SELECT ruta, datos FROM docs WHERE saga = ? AND ruta LIKE 'personajes/%' AND datos LIKE ? AND (autor IS NULL OR autor <> ?)", [$saga, '%"publicado":false%', $uid]) as $f) {
+        $d = json_decode((string) $f['datos']);
+        if ($d instanceof stdClass && ($d->publicado ?? null) === false) $o[substr($f['ruta'], 11)] = true;
+    }
     return $o;
 }
 /* whether a document belongs to a hidden character: its sheet or one of its seasons (avance/{pj}--{año}-{estación}) */
@@ -817,6 +820,7 @@ function escribir(array $saga, array $u, $ops, string $rol = 'master'): array {
         bloquear($saga['id']);
         $saltadas = [];
         $usadas = null;
+        $escritas = [];
         foreach ($ops as $op) {
             $ruta = (string) $op->ruta;
             $que = $op->op ?? 'set';
@@ -828,10 +832,12 @@ function escribir(array $saga, array $u, $ops, string $rol = 'master'): array {
                 if ($usadas === null) $usadas = imagenesUsadas($saga['id'], array_map(fn($o) => (string) $o->ruta, array_filter($ops, fn($o) => ($o->op ?? '') === 'delete' && !empty($o->suelta))));
                 if (isset($usadas[$ruta])) { $saltadas[] = $ruta; continue; }
             }
-            if (isset($op->si)) {
+            // (a document the same request wrote before is not checked again: its «actualizado» is this request's own)
+            if (isset($op->si) && !isset($escritas[$ruta])) {
                 $ver = consulta('SELECT actualizado FROM docs WHERE saga = ? AND ruta = ?', [$saga['id'], $ruta])->fetchColumn();
                 if ((int) ($ver === false ? 0 : $ver) !== (int) $op->si) throw new Fallo('conflicto', 'Otra persona acaba de cambiar esto.');
             }
+            if ($rol !== 'master') permisoJugador($saga['id'], $u['id'], $ruta, (string) $que, $op);
             if (str_starts_with($ruta, 'partidas/')) {
                 if ($rol !== 'master') throw new Fallo('permiso', 'Solo los másteres preparan partidas.');
                 $fila = consulta('SELECT autor, datos FROM docs WHERE saga = ? AND ruta = ?', [$saga['id'], $ruta])->fetch();
@@ -883,17 +889,90 @@ function escribir(array $saga, array $u, $ops, string $rol = 'master'): array {
             }
             if ($img) unset($datos->k);
             if ($que === 'update') {
+                foreach ($datos as $k => $v) if ($k === '') throw new Fallo('peticion', 'Un campo sin nombre.');
                 $actual = consulta('SELECT datos FROM docs WHERE saga = ? AND ruta = ?', [$saga['id'], $ruta])->fetchColumn();
                 if ($actual === false) throw new Fallo('no_encontrado', 'No existe ' . $ruta);
                 $nuevo = json_decode($actual);
                 foreach ($datos as $k => $v) $nuevo->$k = $v;
                 $datos = $nuevo;
             }
-            if ($ruta === 'saga/estado' && $rol !== 'master') $datos = votoIntacto($saga['id'], $datos);
+            if ($ruta === 'saga/estado' && $rol !== 'master') $datos = estadoIntacto($saga['id'], votoIntacto($saga['id'], $datos));
+            if ($rol !== 'master' && str_starts_with($ruta, 'personajes/')) $datos = fichaCerradaIntacta($saga['id'], $ruta, $datos);
             guardarDoc($saga['id'], $ruta, json_encode($datos, JSON_OUT), $t, $u['id']);
+            $escritas[$ruta] = true;
         }
         return ['ok' => true, 'rev' => subirRev($saga['id']), 't' => $t, 'saltadas' => $saltadas];
     });
+}
+
+/* Lo que un jugador puede cambiar: sus personajes (los que creó o los que el máster le asignó: docs.autor) y los grogs de reserva,
+   que lleva cualquiera; de ellos, la ficha y las estaciones (avance/{personaje}--{año}-{estación}). De los demás personajes solo se
+   toca la parte que un maestro calcula para su alumno (las filas «apr» de su estación, al dar la clase). La estación de la saga,
+   su aura y todo lo que cambia el cuerpo de la saga lo cambia un máster. */
+function personajeDe(string $saga, string $id): ?array {
+    $f = consulta('SELECT autor, datos FROM docs WHERE saga = ? AND ruta = ?', [$saga, 'personajes/' . $id])->fetch();
+    return $f ?: null;
+}
+function esReservaDoc(?string $json): bool {
+    $d = json_decode((string) $json);
+    return $d instanceof stdClass && ($d->tipo ?? '') === 'Grog' && !empty($d->reserva);
+}
+/* un avance ajeno solo cambia en lo que calcula el maestro: sin las filas «apr», los objetos apr y entr y las marcas, queda igual */
+function avanceAjenoIgual(?string $antes, stdClass $despues): bool {
+    $viejo = json_decode((string) $antes);
+    if (!($viejo instanceof stdClass)) return false;
+    $f = function ($o) {
+        $o = json_decode(json_encode($o));
+        foreach (['actualizado', 'por', 'apr', 'entr'] as $k) unset($o->$k);
+        if (isset($o->reparto) && is_array($o->reparto)) $o->reparto = array_values(array_filter($o->reparto, fn($r) => !($r instanceof stdClass && !empty($r->apr))));
+        return json_encode($o);
+    };
+    return $f($viejo) === $f($despues);
+}
+function permisoJugador(string $saga, string $uid, string $ruta, string $que, stdClass $op): void {
+    if ($ruta === 'saga/estado' && $que === 'delete') throw new Fallo('permiso', 'Solo los másteres cambian eso.');
+    if (str_starts_with($ruta, 'personajes/')) {
+        $f = personajeDe($saga, substr($ruta, 11));
+        if (!$f) { if ($que === 'delete') throw new Fallo('no_encontrado', 'No existe ' . $ruta); return; }   // (uno nuevo: queda a nombre de quien lo crea)
+        if ($f['autor'] !== $uid && !esReservaDoc($f['datos'])) throw new Fallo('permiso', 'Solo puedes cambiar tus personajes: lo demás es del máster.');
+    } elseif (str_starts_with($ruta, 'avance/') && ($i = strrpos($ruta, '--')) !== false) {
+        $f = personajeDe($saga, substr($ruta, 7, $i - 7));
+        if (!$f) throw new Fallo('permiso', 'Esa estación es de un personaje que no existe.');
+        if ($f['autor'] === $uid || esReservaDoc($f['datos'])) return;
+        $a = consulta('SELECT datos FROM docs WHERE saga = ? AND ruta = ?', [$saga, $ruta])->fetchColumn();
+        if ($a === false || $que === 'delete' || !isset($op->datos) || !($op->datos instanceof stdClass)) throw new Fallo('permiso', 'Solo puedes pasar las estaciones de tus personajes.');
+        $nuevo = $que === 'update' ? (function () use ($a, $op) { $n = json_decode($a); foreach ($op->datos as $k => $v) $n->$k = $v; return $n; })() : $op->datos;
+        if (!avanceAjenoIgual($a, $nuevo)) throw new Fallo('permiso', 'Solo puedes pasar las estaciones de tus personajes.');
+    }
+}
+/* un jugador no cambia la estación de la saga ni su aura (saga/estado): quedan como estaban */
+function estadoIntacto(string $saga, stdClass $datos): stdClass {
+    $e = json_decode((string) consulta("SELECT datos FROM docs WHERE saga = ? AND ruta = 'saga/estado'", [$saga])->fetchColumn());
+    foreach (['anio', 'est', 'aura'] as $k) {
+        if ($e instanceof stdClass && property_exists($e, $k)) $datos->$k = $e->$k;
+        else unset($datos->$k);
+    }
+    return $datos;
+}
+/* la ficha base cerrada (cerrada distinto de false) solo la reabre el máster: un jugador no pasa «cerrada» a false ni «publicado» a false */
+function fichaCerradaIntacta(string $saga, string $ruta, stdClass $datos): stdClass {
+    $reabre = property_exists($datos, 'cerrada') && $datos->cerrada === false;
+    $despublica = property_exists($datos, 'publicado') && $datos->publicado === false;
+    if (!$reabre && !$despublica) return $datos;
+    $f = consulta('SELECT datos FROM docs WHERE saga = ? AND ruta = ?', [$saga, $ruta])->fetchColumn();
+    $v = $f === false ? null : json_decode($f);
+    if (!($v instanceof stdClass)) return $datos;   // (a new sheet: it starts as its player leaves it, unpublished)
+    if ($reabre && !(property_exists($v, 'cerrada') && $v->cerrada === false)) { if (property_exists($v, 'cerrada')) $datos->cerrada = $v->cerrada; else unset($datos->cerrada); }
+    // (a published character is not hidden again by its player: that would open its sheet)
+    if ($despublica && (!property_exists($v, 'publicado') || $v->publicado !== false)) { if (property_exists($v, 'publicado')) $datos->publicado = $v->publicado; else unset($datos->publicado); }
+    return $datos;
+}
+/* los personajes de esta cuenta (los que creó o le asignó el máster); al máster, todos */
+function mios(array $saga, string $rol, string $uid): array {
+    $ids = [];
+    foreach (consulta("SELECT ruta, autor FROM docs WHERE saga = ? AND ruta LIKE 'personajes/%'", [$saga['id']]) as $f)
+        if ($rol === 'master' || $f['autor'] === $uid) $ids[] = substr($f['ruta'], 11);
+    return ['mios' => $ids];
 }
 
 /* lo que decide quién vota en el concilio (votoPermitido: de cada miembro, su cuenta, censura, expulsión y estado) solo lo cambia un
@@ -1112,6 +1191,7 @@ function atender(array $p) {
             case 'nuevaInvitacion': [$s] = acceso($p, 'master'); return nuevaInvitacion($s);
             case 'asignar': [$s] = acceso($p, 'master'); return asignar($s, $p);
             case 'autores': [$s] = acceso($p, 'master'); return autores($s);
+            case 'mios': [$s, $rol, $u] = acceso($p); return mios($s, $rol, $u['id']);
             default: return ['error' => 'accion', 'mensaje' => 'Acción desconocida.'];
         }
     } catch (Fallo $e) {

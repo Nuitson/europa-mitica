@@ -472,10 +472,10 @@ const objetoDe = (pj, id, doc) => ({ n: doc.obj.n, tipo: 'Objeto mágico', cant:
 const visCaDe = (pj, id, doc) => ({ anio: Number(doc.anio), est: Number(doc.est), tipo: 'Laboratorio', nota: pj.nombre + ' fija una Conexión Arcana con ' + doc.ca.con, v: { Vim: -1 }, auto: 'ca-' + id });
 /* at the end of a season (estacion.js): what its entries give that waited for it (finished books, enchanted objects, vis spent or extracted),
    one item per entry: { tag, txt, run } */
-/* the entries whose deliveries are due when the season (a, e) ends: its own, and the earlier ones that still wait (x.pend: a season skipped, a box unticked) */
+/* the entries whose deliveries are due when the season (a, e) ends: its own, those of the seasons skipped since the current one, and the earlier ones that still wait (x.pend: a box unticked) */
 function porEntregar(a, e) {
   const k0 = skey(a, e);
-  return Object.keys(S.av || {}).filter(k => { const x = S.av[k], kx = x ? skey(Number(x.anio), Number(x.est)) : 0; return x && (kx === k0 || (x.pend && kx < k0)); }).map(k => [k, S.av[k]]);
+  return Object.keys(S.av || {}).filter(k => { const x = S.av[k], kx = x ? skey(Number(x.anio), Number(x.est)) : 0; return x && (kx === k0 || (kx < k0 && (x.pend || kx >= skey(...curSeason())))); }).map(k => [k, S.av[k]]);
 }
 function entregasPendientes(a, e) {
   const out = [], vis = Object.values(S.vis || {});
@@ -494,12 +494,10 @@ function entregasPendientes(a, e) {
       txt.push(numv(x.lab.peones) + ' de vis Vim extraído');
     }
     if (!docs.length) return;
-    out.push({ tag: 'Libros y vis', txt: pj.nombre + ': ' + txt.join(', '), run: async () => {
+    out.push({ tag: 'Libros y vis', k: k, txt: pj.nombre + ': ' + txt.join(', '), run: async () => {
       const hechos = docs.map(([col, key, kid, d]) => [col, key, kid || S.db.collection(col).doc().id, stamp(d, true)]);
-      const marca = x.pend ? stamp({ pend: false }, false) : null;   // (the entry is delivered: written apart, so what changed in it meanwhile stays)
-      if (!(await dbWrite(() => { const b = S.db.batch(); hechos.forEach(([col, , kid, d]) => b.set(col + '/' + kid, d)); if (marca) b.update('avance/' + k, marca); return b.commit(); }, null))) return false;
+      if (!(await dbWrite(() => { const b = S.db.batch(); hechos.forEach(([col, , kid, d]) => b.set(col + '/' + kid, d)); return b.commit(); }, null))) return false;
       hechos.forEach(([, key, kid, d]) => localPut(key, kid, d));
-      if (marca && S.av[k]) localPut('av', k, Object.assign({}, S.av[k], marca));
       return true;
     } });
   });
@@ -522,6 +520,16 @@ function extrasOps(b, pj, oldId, old, id, doc) {
     if (doc.ca.vis && lista('ca-' + id)) put('vis', 'vis', 'ca-' + id, visCaDe(pj, id, doc));
   }
   return local;
+}
+/* once the deliveries are made: the entries that wait no more lose their mark (what the master unticked keeps it, and is offered again) */
+async function cierraPend(a, e) {
+  const faltan = new Set(entregasPendientes(a, e).map(i => i.k).concat(conexionesPendientes(a, e).map(c => c.id.slice(3))));
+  const ks = porEntregar(a, e).filter(([k, x]) => x.pend && !faltan.has(k)).map(([k]) => k);
+  if (!ks.length) return true;
+  const d = stamp({ pend: false }, false);
+  if (!(await dbWrite(() => { const b = S.db.batch(); ks.forEach(k => b.update('avance/' + k, d)); return b.commit(); }, null))) return false;
+  ks.forEach(k => { if (S.av[k]) localPut('av', k, Object.assign({}, S.av[k], d)); });
+  return true;
 }
 /* at the end of a season (estacion.js): the Arcane Connections fixed in it that are not in the armoury yet */
 function conexionesPendientes(a, e) {
@@ -572,4 +580,4 @@ function recalcAlumnos(b, tIds, a, e, cambios) {
   return local;
 }
 
-export { actividadPanel, conexionDe, conexionesPendientes, entregasPendientes, extrasOps, recalcAlumnos, TIPO_CA, TIPO_OBJ };
+export { actividadPanel, cierraPend, conexionDe, conexionesPendientes, entregasPendientes, extrasOps, recalcAlumnos, TIPO_CA, TIPO_OBJ };

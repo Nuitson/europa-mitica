@@ -7,7 +7,7 @@ import { retratoPj } from '../saga/imagenes.js';
 import { allSeen, cell, confirmButton, datalist, dbWrite, field, inp, localPut, monogram, sagaCrumbs, sel, shrinkImage, stamp, statusNote, toast } from '../saga/core.js';
 import { borrarPj } from '../saga/pjfile.js';
 import { ESPECIALES } from '../saga/magiaregla.js';
-import { abCost, abLvl, afXp, artCost, artLvl, calc, canWrite, clone, curSeason, entriesOf, guessCat, isRitual, newId, numv, sgn, TXT_RESERVA } from '../saga/rules.js';
+import { abCost, abLvl, afXp, artCost, artLvl, calc, canWrite, clone, curSeason, entriesOf, esMio, fichaCerrada, guessCat, pasadaSt, isRitual, newId, numv, sgn, TXT_RESERVA } from '../saga/rules.js';
 import { tieneDon, esHermetica, rasgosDeDefectos, LISTAS_DETALLE, detalleOptsHtml, spellCap, pideNota, sobGranted, vdBloqueo, abilityCap, accessOf, ageOf, catOf, CLASE, CLASE_TXT, casaVariantes, creationCheck, DRAFT_KEY, ensureGift, ensureHouse, FX_OBJ, G_HOW, G_RESTR, G_TXT, GENERO, grpOf, isMagic, objOptionsHtml, PRESETS, SLOT_TXT, vdEvolve, vdGen, valorOf, vdEffects, vdEffTxt, REINO_POW, vdReinoFijo, vdSobHab, vdEntry, vdFind, vdFx, vdGrantOf, vdGrantSync, vdIndex, vdLabel, vdNest, vdNormalize, vdNota, vdOptionsHtml, vdRef, vdSlots, vdTarget } from './rules.js';
 import { hechCat, spellCat, spellDiseno } from '../info.js';
 import { openVdTab } from './vdtab.js';
@@ -50,6 +50,14 @@ function viewEditor(id, override, opts) {
   page.appendChild(sagaCrumbs(orig ? [seccion, [orig.nombre, '#pj--' + id], ['Editar', null]] : [seccion, [nuevoTxt, null]]));
   if (id && !orig) { page.appendChild(h('h1', { class: 'doc-title', text: S.status === 'ready' || allSeen() ? 'Personaje no encontrado' : 'Cargando…' })); const n = statusNote(); if (n) page.appendChild(n); return; }
   if (!canWrite()) { page.appendChild(h('h1', { class: 'doc-title', text: orig ? orig.nombre : nuevoTxt })); page.appendChild(statusNote() || h('p', { class: 'note', text: 'No tienes permiso para guardar cambios.' })); return; }
+  // a player does not change a character that is not theirs, nor the base sheet once it is closed (the character is finished: what changes
+  // comes from the seasons); the master always can, and reopens it from the sheet («Reabrir la ficha»)
+  if (orig && !S.owner && (!esMio(id) || fichaCerrada(orig))) {
+    page.appendChild(h('h1', { class: 'doc-title', text: orig.nombre }));
+    page.appendChild(h('p', { class: 'note', text: !esMio(id) ? 'Solo cambias tus personajes: este es de otra persona.' : 'La ficha está cerrada: el personaje está terminado y lo que cambia le llega desde Estaciones (actividad de cada estación). Si hace falta cambiar algo de la ficha base, pídeselo al máster: puede reabrirla.' }));
+    page.appendChild(h('p', null, h('a', { class: 'btn', href: '#pj--' + id, text: 'Volver a la ficha' })));
+    return;
+  }
   let restored = false;
   const elec = !orig && !override ? tomaEleccion(esPnj) : null;
   let d = override ? clone(override) : (!orig ? tomaPlantilla() : null);
@@ -87,7 +95,7 @@ function viewEditor(id, override, opts) {
   EDITOR = { d: d, isNew: !orig };
   const [ca] = curSeason();
   page.appendChild(h('h1', { class: 'doc-title', text: orig ? 'Editar ' + orig.nombre : nuevoTxt }));
-  page.appendChild(h('p', { class: 'doc-blurb', text: entries.length ? 'Los PX de este formulario son los iniciales, anteriores a las ' + entries.length + ' estaciones registradas; lo que se gane después se reparte en Estaciones. La columna «Actual» ya incluye esas estaciones.'
+  page.appendChild(h('p', { class: 'doc-blurb', text: entries.length ? 'Los PX de este formulario son los iniciales, anteriores a las ' + entries.filter(e => e.paquete || pasadaSt(e)).length + ' estaciones ya pasadas; lo que se gane después se reparte en Estaciones. La columna «Actual» incluye esas estaciones' + (entries.some(e => !e.paquete && !pasadaSt(e)) ? ' (las planeadas que aún no han pasado no cuentan)' : '') + '.'
     : 'Rellena la ficha con las reglas de creación de Ars Magica: la página va comprobando los puntos mientras escribes. Lo que se gane después se reparte en cada estación.' }));
   if (restored) page.appendChild(h('p', { class: 'note draft-note' }, ['Se ha recuperado el personaje que dejaste a medias. ',
     h('button', { type: 'button', class: 'lnk', onclick: () => { store(DRAFT_KEY, null); viewEditor(null, blankPj()); } }, 'Empezar de cero')]));

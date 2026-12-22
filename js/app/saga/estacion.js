@@ -16,8 +16,8 @@ import { pendientes } from './envejecimiento.js';
 import { propuestasPnj } from './agencia.js';
 import { propuestasInf } from './informidad.js';
 import { aventurasDe } from './escenas.js';
-import { conexionesPendientes, entregasPendientes } from './actividades.js';
-import { propuestasPaq, sigue } from './paquetes.js';
+import { cierraPend, conexionesPendientes, entregasPendientes } from './actividades.js';
+import { propuestasPaq, sigue, sinActividad } from './paquetes.js';
 import { mejoresPendientes } from './mejoralab.js';
 
 const r2 = x => Math.round(x * 100) / 100;
@@ -63,7 +63,7 @@ function propuestas(na, ne) {
 /* what is left to do in the season that ends (a, e), in lines { txt, links? } */
 function pendientesDe(a, e, conPaquete) {
   const k = '--' + a + '-' + e, out = [];
-  const sinReparto = pjsSorted(false).filter(p => !p.pnj && !S.av[p._id + k] && !(conPaquete ? conPaquete.has(p._id) : sigue(p)));   // (the NPCs are the master's, apart)
+  const sinReparto = pjsSorted(false).filter(p => !p.pnj && sinActividad(S.av[p._id + k]) && !(conPaquete ? conPaquete.has(p._id) : sigue(p)));   // (the NPCs are the master's, apart)
   if (sinReparto.length) out.push({ txt: 'Sin actividad elegida en esta estación', pjs: sinReparto });
   const conAventura = sinReparto.filter(p => aventurasDe(p, a, e).length);
   if (conAventura.length) out.push({ txt: 'De ellos, con una aventura que elegir', pjs: conAventura });
@@ -122,7 +122,7 @@ async function openPasar(a, e) {
     });
   }
   if (pnj.length) {
-    body.push(h('p', { class: 'fh', text: 'Avances de ' + sname(a, e) + ' (paquetes de los grogs, PNJ hacia sus objetivos e Informidad por la exposición mística; las tiradas se repiten si cierras y vuelves a abrir):' }));
+    body.push(h('p', { class: 'fh', text: 'Avances de ' + sname(a, e) + ' (paquetes de los grogs, PNJ hacia sus objetivos, Informidad por la exposición mística, y lo que esperaba a que acabase la estación: hechizos, libros, objetos, vis, Conexiones Arcanas y mejoras del laboratorio; las tiradas se repiten si cierras y vuelves a abrir):' }));
     pnj.forEach(x => {
       const c = h('input', { type: 'checkbox', checked: true, 'aria-label': x.txt });
       ticks.push([c, x]);
@@ -140,6 +140,7 @@ async function openPasar(a, e) {
       if (!(await x.run())) { go.disabled = false; toast('No se pudo guardar un avance; la estación no ha cambiado.'); return; }
       c.checked = false; c.disabled = true;
     }
+    if (!(await cierraPend(a, e))) { go.disabled = false; toast('No se pudo cerrar una entrega; la estación no ha cambiado.'); return; }
     // the movements go in the same request as the new season: all or none, so a retry never makes them twice
     const movs = ticks.filter(([c, x]) => c.checked && !x.run).map(([, x]) => { const ref = S.db.collection(x.col).doc(); return [x.col + '/' + ref.id, x.doc, x.col === 'vis' ? 'vis' : 'tes', ref.id]; });
     if (await writeEstado({ anio: na, est: ne }, 'La saga pasa a ' + sname(na, ne), movs.map(([p, d]) => [p, Object.assign({}, d, { creado: Date.now() })]))) {
@@ -149,4 +150,4 @@ async function openPasar(a, e) {
   });
 }
 
-export { entregasDe, openPasar, pendientesDe, propuestas };
+export { cierraPend, entregasDe, openPasar, pendientesDe, propuestas };
