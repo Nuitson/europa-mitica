@@ -178,6 +178,8 @@ function viewEditor(id, override, opts) {
     resFld,
     h('label', { class: 'fld' }, [h('span', { class: 'fl', text: 'Año de nacimiento' }), inp(d.nacimiento, v => { d.nacimiento = parseInt(v, 10) || ''; drawAge(); drawHab(); }, { type: 'number', inputmode: 'numeric', id: 'pj-nac' }), ageNote]),
     field('En juego', h('span', { class: 'chk' }, [h('input', { type: 'checkbox', checked: d.activo !== false ? true : null, onchange: ev => { d.activo = ev.target.checked; } }), h('span', { text: 'Activo en la saga' })])),
+    // a PNJ belongs to a place or covenant: the PNJ page groups them by it
+    esPnj ? field('Lugar o alianza', inp(d.lugar || '', v => { const t = String(v).trim(); if (t) d.lugar = t; else delete d.lugar; }, { list: datalist('dl-lugares', Object.values(S.pj).filter(p => p.pnj && p.lugar).map(p => p.lugar)), autocomplete: 'off', placeholder: 'Arazas, Zaragoza…' }), 'La página de PNJ los agrupa por lugar o alianza.') : null,
     field('Concepto', h('textarea', { rows: 2, oninput: ev => { d.concepto = ev.target.value; } }, d.concepto || ''), null, 'w3')])]));
   // creation rules
   const panel = h('div', { class: 'cc-panel', id: 'cc-panel' });

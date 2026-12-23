@@ -139,8 +139,17 @@ function viewPnjs() {
   const all = pjsSorted(true).filter(p => p.pnj && !p.enterrado), crias = criaturasSorted().filter(p => p.pnj && !p.enterrado);
   if (!all.length && !crias.length && (S.status === 'ready' || allSeen())) content.appendChild(h('div', { class: 'empty' }, [h('p', { text: 'Todavía no hay PNJ en la saga.' }), master ? h('button', { type: 'button', class: 'btn', onclick: () => openNuevo({ pnj: true }) }, 'Crear el primero') : null]));
   const [ca] = curSeason();
+  // grouped by place or covenant (pj.lugar, set in the editor); those without one go last under «Sin lugar»
+  const lugares = [], lugKey = p => tkey(String(p.lugar || '').trim());
+  all.forEach(p => { const k = lugKey(p); if (k && !lugares.some(l => l.k === k)) lugares.push({ k, n: String(p.lugar).trim() }); });
+  lugares.sort((a, b) => a.n.localeCompare(b.n, 'es'));
+  const grupos = lugares.map(l => ({ n: l.n, lista: all.filter(p => lugKey(p) === l.k) }));
+  const sinLugar = all.filter(p => !lugKey(p));
+  if (sinLugar.length) grupos.push({ n: grupos.length ? 'Sin lugar' : '', lista: sinLugar });
+  grupos.forEach(g => {
+  if (g.n) content.appendChild(h('h2', { class: 'pnj-lugar', text: g.n + ' (' + g.lista.length + ')' }));
   TIPOS.forEach(t => {
-    const list = all.filter(p => (TIPOS.includes(p.tipo) ? p.tipo : 'Otro') === t);
+    const list = g.lista.filter(p => (TIPOS.includes(p.tipo) ? p.tipo : 'Otro') === t);
     if (!list.length) return;
     content.appendChild(h('h3', { text: TIPOS_PL[t] }));
     const grid = h('div', { class: 'docs saga-cards' });
@@ -153,6 +162,7 @@ function viewPnjs() {
         h('div', { class: 'dm', text: [ob ? 'Objetivo: ' + ob : 'Sin objetivo', p.activo === false ? 'fuera de juego' : '', p.publicado === false ? 'sin publicar' : ''].filter(Boolean).join(' · ') })])]));
     });
     content.appendChild(grid);
+  });
   });
   if (crias.length) content.append(...gridCriaturas(crias));
   page.appendChild(content);

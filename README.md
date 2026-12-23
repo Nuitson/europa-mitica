@@ -96,7 +96,7 @@ js/app/               la aplicación, en módulos de JavaScript (ES modules):
   saga/librosnombres.js los títulos y autores de los libros que hace la web (generadores.js y alianzaazar.js), de data/libros-nombres.json
   saga/alianzarecursos.js la biblioteca y los Puntos de Construcción de las demás alianzas de los Tribunales (covenant.js), generados al azar
   efectos.js            efectos de luz: siguen el aura de la escena o de la alianza (cada reino distinto, más fuerte con más nivel), chispas de dados y hechizos; botón ✦
-  saga/agencia.js       los PNJ (pj.pnj) avanzan solos hacia su objetivo al pasar de estación
+  saga/agencia.js       los PNJ (pj.pnj) avanzan solos hacia su objetivo al pasar de estación (en `#pnj` salen agrupados por lugar o alianza: el campo `pj.lugar` de su editor, «Lugar o alianza», con los sin lugar al final)
   saga/resistencia.js   Resistencia Mágica (Parma, Fe Verdadera, Poder) con el aura y calculadora de Penetración; con el pliegue de la Parma Magica del día (Ablativa, Absorbea, Condensa, Custodia, Repercussa o Restricta, de «Casas de Hermes: Castas»), que se guarda en la ficha (pj.pliegue)
   saga/tiradas.js       Tiradas de Personalidad y de Reputación (¿han oído hablar de él?) con las tablas del libro
   saga/nuevo.js         la ventana de «Nuevo personaje» y «Nuevo PNJ» (papel y qué ser es) y el permiso del máster para los seres no humanos
