@@ -1356,7 +1356,7 @@ table.lib-t td.num { text-align: right; font-variant-numeric: tabular-nums linin
   .sheet-main { grid-column: 2; grid-row: 1 / span 2; }
 }
 /* wide screens (the sheet is 1400 px or more): the page grows and the side columns take the margins —
-   left: Characteristics, state and wounds; right: effects in play, scars, Virtues and Flaws */
+   always the same: left, Characteristics, state and wounds; right, effects in play, Virtues and Flaws */
 .page:has(.sheet) { max-width: 1620px; }
 @container sheet (min-width: 1400px) {
   .sheet-in { grid-template-columns: 310px minmax(0, 1fr) 310px; grid-template-rows: auto; gap: 0 44px; }
@@ -2020,8 +2020,12 @@ body.pres-on { overflow: hidden; }
 .content .forma-line { font: 400 16.5px/1.45 var(--f-body); color: var(--ink); margin: 0; max-width: none; }
 .forma-line i { color: var(--ink-3); }
 
-/* wounds and fatigue, marked during play */
+/* wounds and fatigue, marked during play; then, the effects in play */
 .s-her { order: 3; }
+@media (min-width: 601px) {   /* (a phone keeps its own order) */
+  .sheet-in .s-efectos { order: 4; }
+  .sheet-main > .s-malef, .sheet-main > .s-milagros { order: 5; }
+}
 .s-pers { order: 4; }
 .sheet-main > .forma { order: 5; }
 .s-artes { order: 6; }
@@ -2795,13 +2799,23 @@ body.gate-on > .fx-fijo, body.pres-on .fx-fijo { display: none !important; }
 .pj-hi .s-pers .sh-ledger li { font-size: 16px; padding: 5px 0 4px; }
 .pj-hi.con-pers { display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 280px); gap: 0 36px; align-items: start; }
 .pj-hi > .actions, .pj-hi > .pub-note { grid-column: 1 / -1; }
-.pj-hi > .s-pers { grid-column: 2; grid-row: 1; margin: 0; }
+.pj-hi > .pj-lat { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.pj-lat .s-pers { margin: 0; }
+.pj-lat .s-cic .sh-h { font: 400 22px/1.15 var(--f-head); color: var(--blood-ink); margin: 0 0 6px; }
+.pj-lat > .sh-sec { order: 0; }
+.pj-lat .s-cic .sh-ledger li { font-size: 16px; padding: 5px 0 4px; overflow-wrap: anywhere; }
+@media (min-width: 1200px) {
+  /* wide: the personality and the Twilight Scars side by side */
+  .pj-hi.con-pers:has(> .pj-lat.dos) { grid-template-columns: minmax(0, 1fr) minmax(420px, 560px); }
+  .pj-hi > .pj-lat.dos { flex-direction: row; gap: 32px; }
+  .pj-lat.dos > .sh-sec { flex: 1 1 0; min-width: 0; }
+}
 @media (max-width: 720px) {
   /* narrow: the personality right under the name */
   .pj-hi.con-pers { display: flex; flex-direction: column; }
   .pj-hi.con-pers > .pj-id { display: contents; }
   .pj-hi.con-pers .pj-id > h1, .pj-hi.con-pers .pj-id > .pj-sub { order: 0; }
-  .pj-hi.con-pers > .s-pers { order: 1; margin: 6px 0 4px; }
+  .pj-hi.con-pers > .pj-lat { order: 1; margin: 6px 0 4px; }
   .pj-hi.con-pers .pj-id > .pj-meta { order: 2; }
   .pj-hi.con-pers .pj-id > .pj-desc { order: 3; }
   .pj-hi.con-pers > .actions { order: 4; }
@@ -3269,6 +3283,8 @@ td.hj-con-img { display: flex; align-items: center; gap: 6px; }
 .sh-plg:hover, .sh-plg:focus-visible { background: var(--card); }
 .sh-plg svg { transition: transform .18s; }
 .sh-plegada .sh-plg svg { transform: rotate(180deg); }
+.her-col.sh-plegada > :not(.sh-tit) { display: none; }
+.her-col > .sh-tit { justify-content: space-between; }
 .sh-sec.sh-plegada > :not(.sh-tit):not(.sh-arts-h), .sh-sec.sh-plegada .sh-arts-tools { display: none; }
 @media (prefers-reduced-motion: reduce) { .sh-plg svg { transition: none; } }
 
@@ -3432,7 +3448,7 @@ td.hj-con-img { display: flex; align-items: center; gap: 6px; }
   .vm-nueva .pj-head .pj-portrait.ini { font-size: 26px; }
   .vm-nueva .pj-hi, .vm-nueva .pj-hi.con-pers { display: block; min-width: 0; }
   .vm-nueva .pj-hi .doc-title { font-size: 25px; line-height: 1.12; margin: 0; }
-  .vm-nueva .pj-hi .pj-sub, .vm-nueva .pj-hi .pj-meta, .vm-nueva .pj-hi .pj-desc, .vm-nueva .pj-hi .s-pers { display: none; }
+  .vm-nueva .pj-hi .pj-sub, .vm-nueva .pj-hi .pj-meta, .vm-nueva .pj-hi .pj-desc, .vm-nueva .pj-hi .pj-lat { display: none; }
   .vm-nueva .pj-hi .vm-rol { display: block; font: 400 15px/1.3 var(--f-body); color: var(--ink-3); margin-top: 2px; }
   .vm-nueva .pj-hi .pub-note { margin-top: 8px; }
   .vm-nueva .pj-head > .vm-bar { grid-column: 1 / -1; display: flex; gap: 8px; }

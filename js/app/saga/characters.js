@@ -2,7 +2,7 @@
 import { botonSobre } from './correspondencia.js';
 import { ABBR, artOf, ARTS, ARTS_F, ARTS_T, artVar, DOCS, esc, fmt, h, load, R, scrollHint, signed, store } from '../base.js';
 import { page } from '../views.js';
-import { repartoLaterales, zoomImg } from '../blocks.js';
+import { zoomImg } from '../blocks.js';
 import { ABIL_CATS, CHAR_DESC, CHARS, S, SEASONS, TIPOS, TIPOS_PL, tkey } from './state.js';
 import { botonGaleria } from './galeria.js';
 import { autoGuardado, restaura } from './autoguardado.js';
@@ -18,7 +18,7 @@ import { filasFicha, openResistencia } from './resistencia.js';
 import { MAGIA_SECC, openMagia, openReglaMagia, tiraLanzamiento } from './magiaasist.js';
 import { sheetMaleficia } from './maleficia.js';
 import { plegable } from './sobreui.js';
-import { vmBotonVista, vmCabecera, vmOn, vmPestana, vmPlegables, vmTablas } from './vistamovil.js';
+import { esMovil, vmBotonVista, vmCabecera, vmOn, vmPestana, vmPlegables, vmTablas } from './vistamovil.js';
 import { crepBotones } from './crepusculos.js';
 import { sheetMilagros } from './milagros.js';
 import { openHechizoAsist } from './hechizoasist.js';
@@ -187,7 +187,9 @@ function viewPj(id, tab) {
   if (ret.tagName === 'IMG' && portraitSrc(pj)) zoomImg(ret, ret.src);   // pressed, the portrait opens big
   head.appendChild(ret);
   const persHead = sheetPers(pj);   // the personality goes up to the name's row (the header's right column; under the name on narrow screens)
-  const hi = h('div', { class: 'pj-hi' + (persHead ? ' con-pers' : '') });
+  const cicHead = esMovil() ? null : sheetCicatrices(pj);   // the Twilight Scars go with it (a phone keeps them in the Ficha tab)
+  const latHead = persHead || cicHead ? h('div', { class: 'pj-lat' + (persHead && cicHead ? ' dos' : '') }, [persHead, cicHead].filter(Boolean)) : null;
+  const hi = h('div', { class: 'pj-hi' + (latHead ? ' con-pers' : '') });
   const idBox = h('div', { class: 'pj-id' });
   hi.appendChild(idBox);
   idBox.appendChild(h('h1', { class: 'doc-title', text: pj.nombre }));
@@ -204,7 +206,7 @@ function viewPj(id, tab) {
   if (fa) meta.appendChild(h('span', { class: 'badge-cur forma-on', text: 'En forma de ' + fa.n.toLowerCase() }));
   idBox.appendChild(meta);
   if (pj.concepto) idBox.appendChild(h('div', { class: 'pj-desc' }, h('p', { class: 'doc-blurb', text: pj.concepto })));
-  if (persHead) hi.appendChild(persHead);
+  if (latHead) hi.appendChild(latHead);
   // the envelope: the character's letters (correspondencia.js); they count in the season in course
   const acts = [botonGaleria()].concat(pj.tipo === 'Criatura' ? [] : [botonSobre(id)]);
   // a game in course (saga/partidas.js → saga/estado.enCurso): what the master shows on the screen, in its own window
@@ -378,7 +380,9 @@ function viewPj(id, tab) {
     const efs = panelEfectos(pj, id, c, { modo: 'magia' });
     const sheet = h('div', { class: 'sheet sheet-hz' }, h('div', { class: 'sheet-in' }, [rail, main, rail2]));
     content.appendChild(sheet);
-    repartoLaterales(sheet, rail, rail2, [{ n: sheetHurt(pj, id), lado: 0 }, { n: pj.tipo !== 'Criatura' ? sheetState(pj, c, id) : null, lado: 0 }, { n: efs, lado: 1 }]);
+    const lat = [pj.tipo !== 'Criatura' ? sheetState(pj, c, id) : null, sheetHurt(pj, id)].filter(Boolean);
+    rail.append(...(esMovil() ? lat.reverse() : lat));   // (a phone: the wounds first)
+    if (efs) rail2.appendChild(efs);
   } else if (cur === 'efectos') {
     pjEfectos(content, pj, id);
   } else if (cur === 'virtudes' && pj.tipo === 'Criatura') {
@@ -428,12 +432,13 @@ function viewPj(id, tab) {
 function pjFicha(content, pj, c, id) {
   const fa = formaActiva(pj);
   const rail = h('div', { class: 'sheet-rail' }), rail2 = h('div', { class: 'sheet-rail sheet-rail-r' }), main = h('div', { class: 'sheet-main' });
-  const blq = [{ n: sheetChars(pj, fa), lado: 0 }, { n: sheetState(pj, c, id), lado: 0 }, { n: sheetHurt(pj, id), lado: 0 }];
+  // the side columns, always in the same order: Characteristics; confidence, warping and resistance; wounds and fatigue · effects in play; Virtues and Flaws
+  rail.append(sheetChars(pj, fa), sheetState(pj, c, id), sheetHurt(pj, id));
   const efs = panelEfectos(pj, id, c);
-  if (efs) blq.push({ n: efs, lado: 1 });
-  // the personality is in the header, beside the description (viewPj)
-  if (String(pj.cicatrices || '').trim()) blq.push({ lado: 1, n: h('section', { class: 'sh-sec s-cic', 'aria-label': 'Cicatrices del Crepúsculo' }, [shHead('sh-cic', 'Cicatrices del Crepúsculo'), h('p', { text: String(pj.cicatrices).trim() })]) });
-  blq.push({ n: sheetVd(pj, id), lado: 1 });
+  if (efs) rail2.appendChild(efs);
+  // the personality and the Twilight Scars are in the header, beside the description (viewPj)
+  if (esMovil() && String(pj.cicatrices || '').trim()) rail2.appendChild(h('section', { class: 'sh-sec s-cic', 'aria-label': 'Cicatrices del Crepúsculo' }, [shHead('sh-cic', 'Cicatrices del Crepúsculo'), h('p', { text: String(pj.cicatrices).trim() })]));
+  rail2.appendChild(sheetVd(pj, id));
   if (fa) main.appendChild(formaBlock(pj, c, fa));
   const hasArts = ARTS.some(a => c.arts[a] > 0);
   if (hasArts || pj.tipo === 'Magus' || pj.tipo === 'Aprendiz') main.appendChild(sheetArts(pj, c, id));
@@ -444,7 +449,6 @@ function pjFicha(content, pj, c, id) {
   main.appendChild(sheetAbil(c, id, pj, fa));
   const sheet = h('div', { class: 'sheet' }, h('div', { class: 'sheet-in' }, [rail, main, rail2]));
   content.appendChild(sheet);
-  repartoLaterales(sheet, rail, rail2, blq);
 }
 const shHead = (id, t) => h('h3', { class: 'sh-h', id: id, text: t });
 function sheetChars(pj, fa) {
@@ -573,9 +577,16 @@ function sheetHurt(pj, id, o) {
       h('small', { text: lv.p === null ? 'no puede actuar' : lv.p ? sgn(lv.p) : 'sin malus' })]));
   });
   colF.appendChild(fl);
+  if (!esMovil()) { plegable(colW, id, 'heridas', '.sh-rub'); plegable(colF, id, 'fatiga', '.sh-rub'); }   // each one folds away on its own (not on a phone)
   if (can && id) sec.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => openDano(id) }, 'Recibir daño'), h('button', { type: 'button', class: 'btn ghost', onclick: () => openRecuperacion(id) }, 'Recuperación'), h('button', { type: 'button', class: 'btn ghost', onclick: () => openFatiga(id) }, 'Fatiga')]));
   if (!can) sec.appendChild(h('p', { class: 'sh-aside', text: S.db ? 'Solo quien puede editar la saga marca heridas y fatiga.' : 'Inicia sesión para marcar heridas y fatiga.' }));
   return sec;
+}
+/* the Twilight Scars, one a line */
+function sheetCicatrices(pj) {
+  const l = String(pj.cicatrices || '').split(/\n+/).map(x => x.trim()).filter(Boolean);
+  if (!l.length) return null;
+  return h('section', { class: 'sh-sec s-cic', 'aria-labelledby': 'sh-cic' }, [shHead('sh-cic', 'Cicatrices del Crepúsculo'), h('ul', { class: 'sh-ledger' }, l.map(t => h('li', null, h('span', { text: t }))))]);
 }
 function sheetPers(pj) {
   const pers = (pj.personalidad || []).filter(t => t && String(t.n || '').trim());

@@ -3,7 +3,6 @@
    figures they give. Kept in pj.equipo; whoever can change the sheet changes it here.
    The tables are ArM5's (core book, weapons, shields and armour), as the sheets' «Data» tab has them. */
 import { ARTS, artVar, h, norm } from '../base.js';
-import { repartoLaterales } from '../blocks.js';
 import { S, tkey } from './state.js';
 import { dbWrite, field, localPut, openModal, stamp, toast } from './core.js';
 import { autoGuardado, restaura } from './autoguardado.js';
@@ -11,6 +10,7 @@ import { efectosDe } from './virtudesjuego.js';
 import { calc, canWrite, entriesOf, estadoFisico, habLevel, numv, pjCar, saveHurt, sgn } from './rules.js';
 import { ARMAS_LOM, ARMADURAS_LOM, SURCOATS_LOM, YELMOS_LOM } from './equipolom.js';
 import { ICONOS } from './iconos.js';
+import { esMovil } from './vistamovil.js';
 
 /* ---------- the tables */
 // [name, Ability, Initiative, Attack, Defence, Damage, range (paces), minimum Strength, load, cost]
@@ -570,8 +570,8 @@ function viewEquipo(content, pj, id, opts) {
     });
   }
   pintaEsf();
-  // the sheet's three columns (as the Ficha and Hechizos tabs): left, the wounds and fatigue (characters.js, sheetHurt, with the box for the damage received)
-  // and the state (confidence, warping, resistance); centre, what is in use and below it what they carry; right, the combat virtues and flaws and the load
+  // the sheet's three columns (as the Ficha and Hechizos tabs): left, the state (confidence, warping, resistance) and the wounds
+  // and fatigue (characters.js, sheetHurt, with the box for the damage received); centre, what is in use and below it what they carry; right, the combat virtues and flaws and the load
   const uso = h('section', { class: 'eq-pj', 'aria-labelledby': 'eq-h1' }, [h('h3', { id: 'eq-h1', class: 'sh-h', text: 'En uso' }), h('div', { class: 'eq-pj-in' }, [slots, stats, avisoEsf]),
     h('p', { class: 'fh', text: e.muerto ? 'Muerto: sus totales ya no cuentan.' : 'Sin el dado. ' + (e.fuera ? e.fuera + '. ' : '') + (mal ? 'Iniciativa, Ataque y Defensa llevan ya el malus de ' + sgn(mal) + ' por heridas y fatiga (la absorción y el daño, no). ' : '') + (m.falta ? 'Le falta ' + m.falta + ' de Fuerza para esta arma. ' : '') + 'La carga resta a la Iniciativa y a las tiradas de fatiga.' })]);
   const hurt = opts && opts.hurt ? opts.hurt(pj, id, { soak: cb.soak }) : null;
@@ -658,7 +658,8 @@ function viewEquipo(content, pj, id, opts) {
   const rail = h('div', { class: 'sheet-rail' }), rail2 = h('div', { class: 'sheet-rail sheet-rail-r' });
   const sheet = h('div', { class: 'sheet sheet-eq' }, h('div', { class: 'sheet-in' }, [rail, wrap, rail2]));
   content.appendChild(sheet);
-  repartoLaterales(sheet, rail, rail2, [{ n: hurt, lado: 0 }, { n: estado, lado: 0 }, { n: combateVd(pj, cb.ef), lado: 1 }, { n: carga, lado: 1 }]);
+  rail.append(...(esMovil() ? [hurt, estado] : [estado, hurt]).filter(Boolean));   // (a phone: the wounds first)
+  rail2.append(...[combateVd(pj, cb.ef), carga].filter(Boolean));
 }
 
 /* the equipment a book's sheet lists as text («Maza, escudo de lágrima, armadura completa de escamas de metal, un fardo…»), as the tab's:

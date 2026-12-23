@@ -758,37 +758,4 @@ function refCell(v, name) {
   return box;
 }
 
-/* The two side columns of a sheet (Ficha, Hechizos, Equipo) on a wide screen (3 columns): each block goes to the column that leaves them of the most alike height.
-   bloques: [{ n: the block, lado: 0 (left) or 1 (right): where it goes when the columns are not side by side }], in their logical order.
-   The heights are measured on the page (the columns are 310 px wide, whichever holds a block); of all the ways to split them (at most 2^6) it picks the smallest
-   difference, charging a little for each block that leaves its usual side (so a small gain does not move anything). The same blocks give the same split each time
-   (it only runs when the sheet's width changes). With the columns stacked (narrow screen, or two columns) the usual split stays, which is what the stacked order follows. */
-function repartoLaterales(sheet, rail, rail2, bloques) {
-  const bl = bloques.filter(b => b && b.n);
-  const poner = lados => { rail.replaceChildren(); rail2.replaceChildren(); bl.forEach((b, i) => (lados[i] ? rail2 : rail).appendChild(b.n)); };
-  const usual = bl.map(b => b.lado ? 1 : 0);
-  poner(usual);
-  if (bl.length < 2 || typeof ResizeObserver !== 'function') return;
-  let ancho = -1, actual = usual.join('');
-  const ro = new ResizeObserver(() => {
-    if (!sheet.isConnected) { ro.disconnect(); return; }
-    const w = sheet.clientWidth;
-    if (w === ancho) return;
-    ancho = w;
-    let elegido = usual;
-    if (rail2.getBoundingClientRect().left > rail.getBoundingClientRect().left + 100) {
-      const hs = bl.map(b => b.n.getBoundingClientRect().height + 34), n = bl.length;
-      let mejor = Infinity;
-      for (let m = 0; m < (1 << n); m++) {
-        let a = 0, b2 = 0, dev = 0;
-        for (let i = 0; i < n; i++) { const r = (m >> i) & 1; if (r) b2 += hs[i]; else a += hs[i]; if (r !== usual[i]) dev++; }
-        const costo = Math.abs(a - b2) + 40 * dev;
-        if (costo < mejor - 0.5) { mejor = costo; elegido = bl.map((x, i) => (m >> i) & 1); }
-      }
-    }
-    if (elegido.join('') !== actual) { actual = elegido.join(''); poner(elegido); }
-  });
-  ro.observe(sheet);
-}
-
-export { lightbox, renderBlocks, repartoLaterales, zoomImg };
+export { lightbox, renderBlocks, zoomImg };
